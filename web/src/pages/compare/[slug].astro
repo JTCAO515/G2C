@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import { COPY } from '../../data/locales';
 import { buildCompareJsonLd, canonicalUrl } from '../../data/seo';
 import {
+  ATTRACTIONS_TOTAL_RULES,
   CITY_COMPARISONS,
   getAttractionsForCity,
   getCity,
@@ -154,7 +155,7 @@ const jsonLd = buildCompareJsonLd({
         <div class="guide-cta-actions">
           <a class="btn btn-primary btn-sm" href={`/cities/${cityA.slug}`}>{cityA.name_en} city guide →</a>
           <a class="btn btn-primary btn-sm" href={`/cities/${cityB.slug}`}>{cityB.name_en} city guide →</a>
-          <a class="btn btn-glass btn-sm" href="/tickets">15 ticket rules</a>
+          <a class="btn btn-glass btn-sm" href="/tickets">{ATTRACTIONS_TOTAL_RULES} ticket rules</a>
           <a class="btn btn-glass btn-sm" href="/tools/china-train-vs-flight">Train vs flight</a>
           <a class="btn btn-glass btn-sm" href="/compare">All comparisons</a>
         </div>

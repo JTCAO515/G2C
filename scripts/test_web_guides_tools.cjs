@@ -1,6 +1,6 @@
 "use strict";
 // Offline CI tests for Go2China Website 2.0 (W1 + W2 + W3):
-// - Fact snapshot parity (6 snapshots incl. 14-city LioPlaces catalogue)
+// - Fact snapshot parity (23 snapshots incl. 100-city places, 49 attractions & 16 domains)
 // - Pure unit tests: visa-checker.ts (incl. 14 check_official transit countries regression),
 //   ticket-calculator.ts, ics.ts, payment-fee.ts, train-vs-flight.ts
 // - Behavioral test for v2-interactive.ts data-lang-routes language switcher branch
@@ -527,13 +527,13 @@ test("G01/G02 behavioral check on compiled v2-interactive #ea-form: preserves St
   formListeners.submit({ preventDefault() {} });
   await flushAsync();
   assert.equal(fetchCalls.length, 1);
-  assert.equal(fetchCalls[0].body.policyVersion, "1.8");
+  assert.equal(fetchCalls[0].body.policyVersion, "2.0");
   assert.equal(submitBtn.disabled, false, "buttons must re-enable after 429 retry prompt");
   assert.equal(submitNowBtn.disabled, false);
   assert.equal(form.classList.contains("sent"), false);
 
   // 3) G01 + G02: Successful submit displays refId, marks .sent, keeps buttons disabled, and blocks duplicate submit
-  nextReply = { status: 200, ok: true, body: { ok: true, refId: "G2C-EA-AABBCC112233", policyVersion: "1.8" } };
+  nextReply = { status: 200, ok: true, body: { ok: true, refId: "G2C-EA-AABBCC112233", policyVersion: "2.0" } };
   formListeners.submit({ preventDefault() {} });
   await flushAsync();
   assert.equal(fetchCalls.length, 2);
@@ -605,8 +605,38 @@ test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) 
           assert.ok(md.includes("> Note:"), `${mdRel}: missing non-EN review note banner`);
         }
         assert.doesNotMatch(md, /<div|<script|CJ Agent|\/Users\//i);
+        // Verify German guide route is included in data-lang-routes
+        const lrM = html.match(/data-lang-routes="([^"]+)"/);
+        assert.ok(lrM, `${rel}: missing data-lang-routes`);
+        const lr = JSON.parse(lrM[1].replace(/&#34;|&quot;/g, '"'));
+        assert.equal(lr.de, `/de/guides/${slug}`, `${rel}: missing de in data-lang-routes`);
       } else {
         assert.ok(types.has("CollectionPage"));
+        const lrM = html.match(/data-lang-routes="([^"]+)"/);
+        assert.ok(lrM, `${rel}: missing data-lang-routes`);
+        const lr = JSON.parse(lrM[1].replace(/&#34;|&quot;/g, '"'));
+        assert.equal(lr.de, "/de/guides", `${rel}: missing de in data-lang-routes`);
+        for (const stale of ["14 China City Guides", "15 Attraction Ticket Rules", "14 City Guides", "15 Ticket Rules"]) {
+          assert.ok(!html.includes(stale), `${rel}: leaked legacy count "${stale}"`);
+        }
+        if (loc.code === "en") {
+          assert.ok(html.includes("100 City Guides"), `${rel}: missing dynamic 100 City Guides CTA`);
+          assert.ok(html.includes("49 Ticket Rules"), `${rel}: missing dynamic 49 Ticket Rules CTA`);
+        } else {
+          for (const eng of [
+            "100 City Guides",
+            "49 Ticket Rules",
+            "City Comparisons",
+            "City Decision Comparisons",
+            "Practical China trip checkers",
+          ]) {
+            assert.ok(!html.includes(eng), `${rel}: leaked hardcoded English "${eng}"`);
+          }
+          assert.ok(
+            html.includes(`href="/${loc.code}/tools/visa-free-checker"`),
+            `${rel}: tool strip should link to localized /${loc.code}/tools/visa-free-checker`,
+          );
+        }
       }
       if (loc.code !== "en") {
         assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing review note`);
@@ -654,7 +684,7 @@ test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) 
     }
   }
 
-  // 3) 14 cities + /cities index
+  // 3) 100 cities + /cities index
   const citiesIndexHtml = fs.readFileSync(path.join(WEB, "cities/index.html"), "utf8");
   assertPageBasics(citiesIndexHtml, "cities/index.html", titles, descs, canonicalOf("/cities"));
   for (const city of citiesSnapshot.cities) {
@@ -667,7 +697,7 @@ test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) 
     assert.ok(html.includes('class="verified-summary"'));
   }
 
-  // 4) 15 attractions + /tickets index
+  // 4) 49 attractions + /tickets index
   const ticketsIndexHtml = fs.readFileSync(path.join(WEB, "tickets/index.html"), "utf8");
   assertPageBasics(ticketsIndexHtml, "tickets/index.html", titles, descs, canonicalOf("/tickets"));
   for (const rule of attractionsSnapshot.rules) {

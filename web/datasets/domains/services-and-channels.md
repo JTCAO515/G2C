@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/services-and-channels.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `7197eea657a4ec2d0efe0b5ee05ed4a4834f11b03743873f3ed1c663a7c79d84`
-- **Entries**: 178 (9 packs · 162 official_fact · 16 community_experience · S1=162, S2=0, S3=16)
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `5d62ccbdf7444479f80a38b01ccf4f49bbdeabc643e6c40595a1d25540cc50ba`
+- **Entries**: 192 (10 packs · 176 official_fact · 16 community_experience · S1=176, S2=0, S3=16)
 - **Latest checked**: 2026-12-30
 
-## Entries (178)
+## Entries (192)
 
 ### Air China weather diversion and overnight arrangements (国航因天气备降，餐宿该找谁)
 - **ID**: `cdx_r.services_channels.ca-diversion-meals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-12
@@ -887,6 +887,194 @@
 - **Sources**:
   - [S1] 瑞典驻上海总领事馆: https://www.swedenabroad.se/sv/utlandsmyndigheter/kina-shanghai/service-till-svenskar-i-shanghai/pass-och-id-kort-shanghai/provisoriskt-pass/
   - [S1] 中国驻美国大使馆: https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm
+
+### Toy missing between a Chimelong show and the resort hotel (长隆看演出后回酒店，玩具可能落在两个地方)
+- **ID**: `cdx_r6.services_channels.chimelong-hotel-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou, zhuhai
+- **Summary (EN)**: For a show venue or park, ask at the entrance guest service center or station during regular operations. For a hotel loss ask housekeeping or the lobby manager. After leaving the resort, call 4008-830083. Listed staffed hours are 09:00–18:00.
+- **Summary (ZH)**: 演出或乐园内遗失，常规运营时间向场馆入口的游客服务中心或驿站询问。酒店内找客房中心或大堂经理。已经离开度假区可拨 4008-830083，官网列人工服务 09:00–18:00。
+- **Actionable steps**:
+  - Check separately using the show seat and the last time seen in the room. Confirm the handover point.
+  - “The toy may be in the audience area or hotel room. Which two desks should I check with?”
+- **Pitfalls / warnings**:
+  - 未满18岁拨打前须获父母或监护人许可。不能假定两处共用失物库。
+- **Sources**:
+  - [S1] 长隆旅游度假区: https://www.chimelong.com/question/
+
+### A seat-pocket item on a China Southern flight into Guangzhou (南航抵达广州，座椅袋里落了物品找哪个部门)
+- **ID**: `cdx_r6.services_channels.cz-can-cabin-claim` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For the Baiyun service listed by China Southern, contact Guangzhou domestic baggage enquiries at 020-86122921 or international enquiries at 020-86122913. Confirm the match before going to the assigned pickup address.
+- **Summary (ZH)**: 南航官网所列白云机场遗失物查询可通过广州南航国内行李查询 020-86122921、国际行李查询 020-86122913 联系。核实失物后，按指定地址领取。
+- **Actionable steps**:
+  - Have the flight, date, seat and item description ready. Bring valid ID. A representative needs authorization and both parties’ valid IDs.
+  - “It was in the seat pocket, not checked baggage. Please confirm the collection address and proxy requirements.”
+- **Pitfalls / warnings**:
+  - 不能用于推断其他机场的交付点或托运行李赔付。
+- **Sources**:
+  - [S1] 中国南方航空: https://www.csair.com/cn/tourguide/faq/baggage/lost-and-found.shtml
+
+### Arrange courier pickup at Hangzhou Xiaoshan Airport (杭州萧山机场找到失物，怎样委托快递取件)
+- **ID**: `cdx_r6.services_channels.hgh-courier-authorization` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: Verify the item and location with the airport. Submit the required authorization through its designated email or mini program, then arrange courier pickup yourself. The courier needs valid ID and signs after checking the item.
+- **Summary (ZH)**: 向机场核实物品特征、遗失地点后，先通过指定邮箱或小程序按要求提交授权委托书，再自己联系快递上门。取件员须出示有效身份证明，核对物品并签字。
+- **Actionable steps**:
+  - Call 0571-96299 ext. 5 to confirm the authorization format and pickup location.
+  - “I’ve left Hangzhou. Where do I submit the authorization and where should the courier collect the item?”
+- **Pitfalls / warnings**:
+  - 须另核实承运限制和收件范围，机场未承诺国际寄送。
+- **Sources**:
+  - [S1] 杭州萧山国际机场: https://www.hzairport.com/mobile/notice/lost.html
+
+### Power bank versus charger retention at Hangzhou Airport (萧山机场遗落充电宝和充电器，保管期一样吗)
+- **ID**: `cdx_r6.services_channels.hgh-power-bank-hold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: The airport lists chargers as ordinary accessories generally kept for a year. Power banks and spare lithium batteries that fall within its specified seven-day category have a much shorter window. Ask staff to classify the item promptly.
+- **Summary (ZH)**: 机场把充电器列为普通数码配件，通常保管一年。落在机场公告所列危险品类别、且符合该条限定的充电宝和备用锂电池只保管七日。尽快让失物处确认分类。
+- **Actionable steps**:
+  - Call 0571-96299 ext. 5. T3 is diagonally opposite arrivals door 12. T4 is about 50 m right of the international and regional arrivals exit on level 2.
+  - “There’s a power bank and a wall charger. Could you check each item’s retention period and last pickup date?”
+- **Pitfalls / warnings**:
+  - 不推及所有电池，保管期不表示可寄递或可带上飞机。
+- **Sources**:
+  - [S1] 杭州萧山国际机场: https://www.hzairport.com/mobile/notice/lost.html
+
+### Earbuds left in the cabin or arrivals at Hong Kong Airport (香港机场，耳机可能在机舱或到达大厅)
+- **ID**: `cdx_r6.services_channels.hkg-cabin-public-split` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: For public areas at Hong Kong Airport, contact Airport Lost and Found in T1 arrivals, L5, room 5A005, on +852 2182 2018. For cabin items or missing baggage use the baggage enquiry desk in reclaim or the airline’s passenger handling agent.
+- **Summary (ZH)**: 香港机场公共区域失物可联系 T1 抵港层 L5 的 5A005 室，电话 +852 2182 2018。机上遗留物和未到行李应问行李认领大厅的行李查询柜台，或联系该航司的客运代理。
+- **Actionable steps**:
+  - Note the flight, seat and stops in arrivals. If outside reclaim, contact the airline’s handling agent.
+  - “I used my earbuds on board and in arrivals. Can you check the airport register and identify my airline’s handling agent?”
+- **Pitfalls / warnings**:
+  - 交到机场失物处的物品最长保管三个月，易腐食品除外。不能直接套用到航司。
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/detail.page?dcrPath=lost-and-found
+
+### Lost property between Hong Kong Light Rail and an MTR Bus (香港轻铁转港铁巴士，发现物品不见了)
+- **ID**: `cdx_r6.services_channels.mtr-bus-online-status` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: MTR’s online service includes heavy rail, Light Rail and MTR Bus. For losses within the previous six weeks, use Lost Property Registration. Use Lost Property Handling Status to check reports from the past six weeks.
+- **Summary (ZH)**: 港铁线上失物登记涵盖重铁、轻铁和港铁巴士。过去六周内遗失可用 Lost Property Registration，已登记可用 Lost Property Handling Status 查近六周报失进度。
+- **Actionable steps**:
+  - List both routes and the interchange. The local lost-property hotline is 2861 0020, listed daily from 08:00 to 20:00.
+  - “I lost something between Light Rail and an MTR Bus. How can I track my existing report?”
+- **Pitfalls / warnings**:
+  - 六周是在线登记或查询范围，不能当作承诺保管期。
+- **Sources**:
+  - [S1] 港铁公司: https://www.mtr.com.hk/en/customer/services/lost.html
+  - [S1] 港铁公司: https://www.mtr.com.hk/en/customer/main/contact_us.html
+
+### Can MTR send a recovered laptop and scarf outside Hong Kong (香港港铁找到电脑和围巾，可以一起寄到外地吗)
+- **ID**: `cdx_r6.services_channels.mtr-delivery-exclusions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: MTR’s Lost Property Office decides after verification. Delivery is within Hong Kong only, paid by the recipient. Items requiring in-person checks such as electronics, valuables, cash, time-sensitive tickets and restricted items are excluded.
+- **Summary (ZH)**: 港铁核实后由失物办决定寄递资格。只限香港本地，到付。需当面核验的电子设备、现金及贵重物、时效性门票和承运限制品不适用。
+- **Actionable steps**:
+  - Ask item by item about a local residence or collection point, charges and identity checks.
+  - “Do I need to collect the laptop in person? Could the scarf go separately to a Hong Kong pickup point?”
+- **Pitfalls / warnings**:
+  - 不保证拆分寄件或酒店代收。符合条件的物品也须由失物办确认。
+- **Sources**:
+  - [S1] 港铁公司: https://www.mtr.com.hk/en/customer/services/lost.html
+
+### Ride booking or hailed taxi in Nan’an, Fujian (福建南安把包落在车里，网约车和路边出租车找法不同)
+- **ID**: `cdx_r6.services_channels.nanan-ride-vs-cab` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: quanzhou, nanan
+- **Summary (EN)**: Nan’an transport guidance directs ride-hailing passengers to the trip record to contact the driver. For a street taxi, use the company, payment record or receipt, or consult 12328.
+- **Summary (ZH)**: 南安市交通运输局指引建议网约车乘客从手机叫车信息联系司机。巡游出租车可联系车属公司，按支付记录或发票查找，也可向 12328 咨询。
+- **Actionable steps**:
+  - Identify the booking account and app, then note pickup, drop-off, time and seat.
+  - “I was in the back and may have left my bag by my feet. Could you contact the driver through this trip?”
+- **Pitfalls / warnings**:
+  - 不能从支付方式单独判断车型，热线不保证找回或提供司机私人资料。
+- **Sources**:
+  - [S1] 南安市交通运输局: https://www.nanan.gov.cn/wsbs/hdzsk/jtysj/202211/t20221125_2806143.htm
+
+### A partly hidden listing on Qingdao Metro’s lost-property notice (青岛地铁失物公告里有星号，怎么确认是不是自己的)
+- **ID**: `cdx_r6.services_channels.qingdao-masked-found-list` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Qingdao Metro masks parts of its listings with asterisks. Compare the date, station and category, call station staff or 0532-55770000, and bring the requested ID for verification.
+- **Summary (ZH)**: 青岛地铁公告用星号隐去部分信息。先按拾获时间、站点和类别比对，可向车站或 0532-55770000 咨询，再按要求带相关证件到站核验。
+- **Actionable steps**:
+  - Note the posting date and station. Save distinguishing details for the staff check.
+  - “Only part of the description is public. Which station still holds it, and what proof should I bring?”
+- **Pitfalls / warnings**:
+  - 旧公告不代表物品仍在，星号也不表示无需证明归属。
+- **Sources**:
+  - [S1] 青岛地铁: https://www.qd-metro.com/informationInfo.php?id=10130
+
+### A lost train bag containing food and other items (列车上落下装食品的袋子，能把东西一起寄回吗)
+- **ID**: `cdx_r6.services_channels.rail-food-parcel-claim` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: China Railway does not undertake to store food or fresh perishables. Ask the holding station whether it can ship other items. Storage and delivery may cost extra. Personal collection requires valid ID, item checks and a signature.
+- **Summary (ZH)**: 铁路不负责保管食品或鲜活易腐物。其他物品可问暂存站是否提供快递，保管及寄递可能收费。本人到站领时须核验有效证件和失物信息，再签收。
+- **Actionable steps**:
+  - List food separately and prepare the time, place, train number, item count and weight for verification.
+  - “There were clothes as well as food. What is still held, can it be sent and what fees apply?”
+- **Pitfalls / warnings**:
+  - 不能保证整包保留、免费快递或跨境寄送。
+- **Sources**:
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means4
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/lostItem.html
+
+### Where a bag might go after you change trains (铁路换乘后才发现背包不见了，可能交到哪一站)
+- **ID**: `cdx_r6.services_channels.rail-transfer-handover` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: If the bag was aboard the first train, it can be handed to the station where you got off. If staff cannot identify that station, it may go to a later stop or the terminus. For the transfer hall, search by station.
+- **Summary (ZH)**: 如果背包遗留在第一趟列车，铁路确认下车站后可移交该站。无法判明时，可能交前方站或终到站。换乘大厅遗失则按车站线索查找。
+- **Actionable steps**:
+  - Tell rail staff both possible locations. Search 12306 by service or station and report the date, location, packaging and item count.
+  - “It may be on the first train’s rack or in the transfer hall. Could you check the handover and holding station?”
+- **Pitfalls / warnings**:
+  - 不保证送到第二程目的地。先确认暂存站再折返。
+- **Sources**:
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means4
+  - [S1] 中国铁路12306: https://hzfw.12306.cn/zgzfw/resources/web/yswpzl.html
+
+### Lost something in a Shenzhen street taxi without a receipt or plate (深圳扬招出租车，没有发票也没记车牌)
+- **ID**: `cdx_r6.services_channels.sz-hail-no-plate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: For a Shenzhen street taxi with no receipt or vehicle details, ask the transport lost-property desk for a time-and-route search at 0755-36882104. Published weekday hours are 09:00–12:00 and 14:00–18:00 excluding public holidays.
+- **Summary (ZH)**: 深圳市内巡游车无发票且没有车辆或司机线索时，可向「深i交通 圳为您寻」窗口申请按时间和路线查车。电话 0755-36882104，公布受理时段为工作日 09:00–12:00、14:00–18:00，法定节假日除外。
+- **Actionable steps**:
+  - List pickup and drop-off times, places and route. The in-person desk is in the transport bureau reception office on Zhuzilin 4th Road, Futian.
+  - “I have no receipt or plate number. Can you identify the street taxi from these times and this route?”
+- **Pitfalls / warnings**:
+  - 窗口受理时间与12328不同，不能获得车辆实时轨迹或保证定位成功。
+- **Sources**:
+  - [S1] 深圳市交通运输局: https://www.sz.gov.cn/xxgk/sydwxxgk/jt/czc/ywxx/swzl/content/post_12632347.html
+
+### Report a loss after leaving Universal Beijing Resort (北京环球度假区离园后才发现东西丢了)
+- **ID**: `cdx_r6.services_channels.ubr-left-park` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Lost and Found is inside the theme park near the entrance. After leaving, contact Guest Services at 4008 778899 from mainland China, +86 10 5802 8899 from elsewhere or GuestServices@universalbeijing.com.
+- **Summary (ZH)**: 园内失物招领处在主题公园内入口处。已经离园可先找宾客服务，内地 4008 778899，其他国家或地区 +86 10 5802 8899，邮箱 GuestServices@universalbeijing.com。
+- **Actionable steps**:
+  - Give the date, last attraction or shop and description. Confirm collection arrangements.
+  - “I’ve left the park. Can I file a report remotely? If found, can I collect it without re-entering?”
+- **Pitfalls / warnings**:
+  - 没有确认可免票重新入园、邮寄或代领。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/service/shiwuzhaolingchu
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/contactus
+
+### Original documents for a friend collecting at Xiamen Airport (厦门机场候机楼失物，朋友代领要带哪些原件)
+- **ID**: `cdx_r6.services_channels.xmn-proxy-originals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-19
+- **Cities**: xiamen
+- **Summary (EN)**: For terminal property at Xiamen Airport, the representative needs a letter signed by the owner, the owner’s original valid ID or a copy, and the representative’s own original valid ID. Owners collecting in person bring original ID.
+- **Summary (ZH)**: 厦门机场候机楼失物代领需失主亲笔签名的委托书、失主有效证件原件或复印件，以及代领人本人有效证件原件。本人去领则带自己的有效证件原件。
+- **Actionable steps**:
+  - Describe the location and item and confirm which terminal holds it.
+  - “My friend has their original passport, a copy of mine and my signed letter. Is anything else needed?”
+- **Pitfalls / warnings**:
+  - 不能把代领人手机里的证件照片当成原件。机上物品须先查实际保管单位。
+  - 重大转场警示：厦门高崎国际机场定于2027年1月21日00:00永久关闭并整体一夜转场至厦门翔安国际机场；2027年1月21日及之后抵离厦门航班切勿沿用高崎机场航站楼位置、距离或车费指引，须按翔安国际机场最新公告核实。
+  - Critical airport relocation alert: Xiamen Gaoqi International Airport permanently closes at 00:00 on 2027-01-21 with an overnight relocation to Xiamen Xiang’an International Airport; on or after 2027-01-21, do not rely on Gaoqi terminal facilities, distances, or taxi estimates—verify Xiang’an International Airport guidance directly.
+- **Sources**:
+  - [S1] 厦门高崎国际机场: https://www.xiamenairport.com.cn/lkzn/jcfw.aspx
 
 ### Dianping nearby suggestions look wrong (大众点评附近推荐不准)
 - **ID**: `digital-apps-and-miniprograms.food.dianping-location` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28

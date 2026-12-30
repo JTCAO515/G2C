@@ -1,6 +1,6 @@
 # Comment réserver les grands sites chinois avec un passeport étranger
 
-> Horaires exacts d’ouverture des ventes (heure de Pékin), fermetures du lundi/mardi et acceptation du passeport sur 15 sites vérifiés.
+> Horaires exacts d’ouverture des ventes (heure de Pékin), fermetures du lundi/mardi et acceptation du passeport sur 49 sites vérifiés.
 
 - Canonical HTML: https://go2china.space/fr/guides/book-china-attractions-foreign-passport
 - Dernière vérification: 2026-12-30

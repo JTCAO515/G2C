@@ -2,6 +2,7 @@
 // hidden allergen sources and tools hub CTAs — eliminates hardcoded English strings
 // on all non-English tool pages.
 import type { ToolLocale } from './guides-types';
+import { ATTRACTIONS_TOTAL_RULES, CITIES_COUNT } from '../lib/city-data';
 
 export const TOOL_HUB_CTA_LABELS: Record<
   ToolLocale,
@@ -9,56 +10,56 @@ export const TOOL_HUB_CTA_LABELS: Record<
 > = {
   en: {
     concierge: 'Bilingual Concierge',
-    cities: '14 City Guides',
-    tickets: '15 Ticket Rules',
+    cities: `${CITIES_COUNT} City Guides`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} Ticket Rules`,
     compare: 'City Comparisons',
   },
   zh: {
     concierge: '双语远程帮办',
-    cities: '14 城出行指南',
-    tickets: '15 处景点放票规则',
+    cities: `${CITIES_COUNT} 城出行指南`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} 处景点放票规则`,
     compare: '热门城市对比',
   },
   ja: {
     concierge: 'バイリンガル遠隔コンシェルジュ',
-    cities: '14都市ガイド',
-    tickets: '15施設の公式チケット規則',
+    cities: `${CITIES_COUNT}都市ガイド`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES}施設の公式チケット規則`,
     compare: '都市比較ガイド',
   },
   ko: {
     concierge: '이중언어 원격 컨시어지',
-    cities: '14개 도시 가이드',
-    tickets: '15곳 공식 티켓 규정',
+    cities: `${CITIES_COUNT}개 도시 가이드`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES}곳 공식 티켓 규정`,
     compare: '도시 비교 가이드',
   },
   fr: {
     concierge: 'Conciergerie bilingue',
-    cities: '14 guides de villes',
-    tickets: '15 règles de billets',
+    cities: `${CITIES_COUNT} guides de villes`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} règles de billets`,
     compare: 'Comparatifs de villes',
   },
   es: {
     concierge: 'Concierge bilingüe',
-    cities: '14 guías de ciudades',
-    tickets: '15 reglas de entradas',
+    cities: `${CITIES_COUNT} guías de ciudades`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} reglas de entradas`,
     compare: 'Comparativas de ciudades',
   },
   ru: {
     concierge: 'Двуязычный консьерж',
-    cities: '14 гидов по городам',
-    tickets: '15 правил билетов',
+    cities: `${CITIES_COUNT} гидов по городам`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} правил билетов`,
     compare: 'Сравнение городов',
   },
   de: {
     concierge: 'Zweisprachiger Concierge',
-    cities: '14 Städte-Guides',
-    tickets: '15 Ticket-Regeln',
+    cities: `${CITIES_COUNT} Städte-Guides`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} Ticket-Regeln`,
     compare: 'Städtevergleiche',
   },
   ar: {
     concierge: 'الكونسيرج ثنائي اللغة',
-    cities: 'أدلة 14 مدينة',
-    tickets: '15 قاعدة رسمية للتذاكر',
+    cities: `أدلة ${CITIES_COUNT} مدينة`,
+    tickets: `${ATTRACTIONS_TOTAL_RULES} قاعدة رسمية للتذاكر`,
     compare: 'مقارنات المدن',
   },
 };

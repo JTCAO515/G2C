@@ -18,7 +18,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     openTool: '打开工具',
     roadmapHeading: '需要真人双语远程帮办或热门餐厅订座？',
     roadmapNote:
-      '除 8 款免费自助工具外，也可查阅 14 城指南、15 处景点官方预约规则，或前往双语远程帮办页提交中文代打电话/订座预约需求。',
+      '除 8 款免费自助工具外，也可查阅 100 城指南、49 处景点官方预约规则，或前往双语远程帮办页提交中文代打电话/订座预约需求。',
     allergyCardLinkLabel: '独立过敏与清真饮食提示卡',
     reviewNote: '',
     visa: {
@@ -139,11 +139,11 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: '中国热门景点官方放票倒计时与 .ics 日历提醒 — Go2China',
       seoDesc:
-        '一键换算故宫、国博、八达岭、兵马俑、成都熊猫基地等 15 处官方核验景点的北京放票时间与本地时区，标注常规闭馆日并免费导出 .ics 提醒。',
+        '一键换算故宫、国博、八达岭、兵马俑、成都熊猫基地等 49 处官方核验景点的北京放票时间与本地时区，标注常规闭馆日并免费导出 .ics 提醒。',
       eyebrow: '免费放票倒计时（官方零返佣）',
       heading: '中国热门景点官方放票时间计算器',
       answerFirst:
-        '从 Go2China 官方核验的 15 处热门景区中选择目标景点与游览日期，即可换算准确的北京放票时间（UTC+8）与您当地时区，提示周一/周二常规闭馆日，并在浏览器本地免费导出 .ics 日历提醒。',
+        '从 Go2China 官方核验的 49 处热门景区中选择目标景点与游览日期，即可换算准确的北京放票时间（UTC+8）与您当地时区，提示周一/周二常规闭馆日，并在浏览器本地免费导出 .ics 日历提醒。',
       lastVerifiedLabel: '景点规则最新核验',
       attractionLabel: '选择景点',
       dateLabel: '计划游览日期',
@@ -169,7 +169,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
       notesHeading: '实用提示',
       disclaimerBody:
         '景点放票窗口、开放时间与节假日安排可能临时调整，购票前请务必以上方官方渠道为准。未公布固定放票时间的场馆（如上海豫园）不作猜测展示。',
-      tableHeading: '全部 15 处核验景点官方放票规则',
+      tableHeading: '全部 49 处核验景点官方放票规则',
       tableHeaders: ['景点', '城市', '提前窗口', '放票时间（北京）', '常规闭馆', '外籍护照'],
       daysBeforeSuffix: '天前',
       notPublished: '官方未公布',
@@ -217,7 +217,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     openTool: 'Ouvrir l’outil',
     roadmapHeading: 'Besoin d’un appel en chinois ou d’une réservation de restaurant ?',
     roadmapNote:
-      'Découvrez aussi nos 14 guides de villes, 15 règles de billets officiels et notre page Conciergerie bilingue à distance.',
+      'Découvrez aussi nos 100 guides de villes, 49 règles de billets officiels et notre page Conciergerie bilingue à distance.',
     allergyCardLinkLabel: 'Carte allergies et Halal en chinois',
     reviewNote:
       'Cette page française est en attente de relecture finale par un locuteur natif. Pour les règles critiques, la version anglaise vérifiée et les sources officielles prévalent.',
@@ -280,11 +280,11 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: 'Calculateur d’ouverture des billets d’attractions en Chine (.ics) — Go2China',
       seoDesc:
-        'Calculez l’heure exacte d’ouverture des billets (heure de Pékin et fuseau local) pour la Cité interdite, Grande Muraille, Armée de terre cuite et 15 sites officiels avec export .ics gratuit.',
+        'Calculez l’heure exacte d’ouverture des billets (heure de Pékin et fuseau local) pour la Cité interdite, Grande Muraille, Armée de terre cuite et 49 sites officiels avec export .ics gratuit.',
       eyebrow: 'Calculateur officiel gratuit',
       heading: 'Compte à rebours d’ouverture des billets en Chine',
       answerFirst:
-        'Sélectionnez l’un des 15 sites officiels vérifiés et votre date de visite pour convertir l’heure exacte de mise en vente (Pékin UTC+8) dans votre fuseau horaire, repérer les jours de fermeture et télécharger une alerte .ics locale.',
+        'Sélectionnez l’un des 49 sites officiels vérifiés et votre date de visite pour convertir l’heure exacte de mise en vente (Pékin UTC+8) dans votre fuseau horaire, repérer les jours de fermeture et télécharger une alerte .ics locale.',
       lastVerifiedLabel: 'Dernière vérification',
       attractionLabel: 'Site / Attraction',
       dateLabel: 'Date de visite prévue',
@@ -309,7 +309,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
       limitsHeading: 'Limites de réservation vérifiées',
       notesHeading: 'Notes pratiques',
       disclaimerBody: 'Les fenêtres d’ouverture et exceptions peuvent changer sans préavis. Confirmez toujours sur le portail officiel avant de réserver vols ou hôtels.',
-      tableHeading: 'Les 15 sites vérifiés en un coup d’œil',
+      tableHeading: 'Les 49 sites vérifiés en un coup d’œil',
       tableHeaders: ['Site', 'Ville', 'Délai', 'Heure (Pékin)', 'Fermeture', 'Passeport'],
       daysBeforeSuffix: 'jours avant',
       notPublished: 'Non publié',
@@ -340,7 +340,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     openTool: 'Abrir herramienta',
     roadmapHeading: '¿Necesitas una llamada en chino o reserva en un restaurante?',
     roadmapNote:
-      'Explora también nuestras 14 guías de ciudades, 15 reglas oficiales de entradas o solicita asistencia en nuestra página de Concierge bilingüe.',
+      'Explora también nuestras 100 guías de ciudades, 49 reglas oficiales de entradas o solicita asistencia en nuestra página de Concierge bilingüe.',
     allergyCardLinkLabel: 'Tarjeta china de alergias y Halal',
     reviewNote:
       'Esta página en español está pendiente de revisión humana nativa final. Para normas críticas prevalece la versión inglesa verificada y los avisos oficiales.',
@@ -403,11 +403,11 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: 'Calculadora de salida de entradas de atracciones en China (.ics) — Go2China',
       seoDesc:
-        'Calcula la hora exacta de apertura de entradas (Pekín UTC+8 y tu hora local) para Ciudad Prohibida, Gran Muralla, Guerreros de Terracota y 15 recintos oficiales con alerta .ics.',
+        'Calcula la hora exacta de apertura de entradas (Pekín UTC+8 y tu hora local) para Ciudad Prohibida, Gran Muralla, Guerreros de Terracota y 49 recintos oficiales con alerta .ics.',
       eyebrow: 'Calculadora oficial gratuita',
       heading: 'Cuenta atrás de entradas de atracciones en China',
       answerFirst:
-        'Elige uno de los 15 recintos verificados y tu fecha de visita para ver la hora exacta en Pekín (UTC+8) convertida a tu zona horaria, alertas de cierre semanal y descarga gratuita de recordatorio .ics.',
+        'Elige uno de los 49 recintos verificados y tu fecha de visita para ver la hora exacta en Pekín (UTC+8) convertida a tu zona horaria, alertas de cierre semanal y descarga gratuita de recordatorio .ics.',
       lastVerifiedLabel: 'Última comprobación',
       attractionLabel: 'Atracción',
       dateLabel: 'Fecha de visita prevista',
@@ -432,7 +432,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
       limitsHeading: 'Límites verificados',
       notesHeading: 'Notas prácticas',
       disclaimerBody: 'Las ventanas y festivos pueden cambiar sin aviso previo. Verifica siempre en el canal oficial antes de comprar vuelos u hoteles.',
-      tableHeading: 'Las 15 reglas oficiales verificadas',
+      tableHeading: 'Las 49 reglas oficiales verificadas',
       tableHeaders: ['Atracción', 'Ciudad', 'Antelación', 'Hora (Pekín)', 'Cierre', 'Pasaporte'],
       daysBeforeSuffix: 'días antes',
       notPublished: 'No publicado',
@@ -463,7 +463,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     openTool: 'Открыть инструмент',
     roadmapHeading: 'Нужен звонок на китайском или бронь популярного ресторана?',
     roadmapNote:
-      'Также изучите 14 гидов по городам, 15 официальных правил билетов или отправьте заявку в наш двуязычный удалённый консьерж.',
+      'Также изучите 100 гидов по городам, 49 официальных правил билетов или отправьте заявку в наш двуязычный удалённый консьерж.',
     allergyCardLinkLabel: 'Карточка аллергии и Халяль на китайском',
     reviewNote:
       'Русская версия ожидает финальной вычитки носителем языка. Для критически важных правил приоритет имеет проверенная английская версия и официальные источники.',
@@ -526,11 +526,11 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: 'Калькулятор старта продажи билетов в Китае и экспорт .ics — Go2China',
       seoDesc:
-        'Точное время открытия билетов по Пекину (UTC+8) и вашему часовому поясу для Запретного города, Великой стены, Терракотовой армии и 15 объектов с бесплатным .ics.',
+        'Точное время открытия билетов по Пекину (UTC+8) и вашему часовому поясу для Запретного города, Великой стены, Терракотовой армии и 49 объектов с бесплатным .ics.',
       eyebrow: 'Бесплатный калькулятор билетов',
       heading: 'Обратный отсчёт открытия билетов на достопримечательности Китая',
       answerFirst:
-        'Выберите один из 15 проверенных объектов и дату посещения: калькулятор переведёт пекинское время старта продаж (UTC+8) в ваш часовой пояс, предупредит о выходных днях и создаст локальное напоминание .ics.',
+        'Выберите один из 49 проверенных объектов и дату посещения: калькулятор переведёт пекинское время старта продаж (UTC+8) в ваш часовой пояс, предупредит о выходных днях и создаст локальное напоминание .ics.',
       lastVerifiedLabel: 'Последняя проверка',
       attractionLabel: 'Достопримечательность',
       dateLabel: 'Планируемая дата визита',
@@ -555,7 +555,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
       limitsHeading: 'Проверенные лимиты',
       notesHeading: 'Практические заметки',
       disclaimerBody: 'Сроки открытия и праздничные исключения могут меняться без уведомления. Всегда сверяйтесь с официальным сайтом.',
-      tableHeading: 'Все 15 проверенных правил открытия билетов',
+      tableHeading: 'Все 49 проверенных правил открытия билетов',
       tableHeaders: ['Объект', 'Город', 'За сколько дней', 'Время (Пекин)', 'Выходной', 'Паспорт'],
       daysBeforeSuffix: 'дн. до',
       notPublished: 'Не указано',
@@ -586,7 +586,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     openTool: 'Tool öffnen',
     roadmapHeading: 'Brauchen Sie einen Anruf auf Chinesisch oder eine Restaurantreservierung?',
     roadmapNote:
-      'Entdecken Sie außerdem unsere 14 Stadtguides, 15 offiziellen Ticketregeln oder senden Sie eine Anfrage über unseren zweisprachigen Remote-Concierge.',
+      'Entdecken Sie außerdem unsere 100 Stadtguides, 49 offiziellen Ticketregeln oder senden Sie eine Anfrage über unseren zweisprachigen Remote-Concierge.',
     allergyCardLinkLabel: 'Chinesische Allergie- & Halal-Karte',
     reviewNote:
       'Diese deutsche Seite wartet noch auf eine abschließende muttersprachliche Prüfung. Bei kritischen Einreise-, Zahlungs-, Sicherheits- und Allergieregeln gelten die geprüfte englische Fassung und offizielle Mitteilungen.',
@@ -649,11 +649,11 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: 'China Attraktionen Ticket-Verkaufsstart-Rechner & .ics-Alarm — Go2China',
       seoDesc:
-        'Berechnen Sie die genaue Freischaltzeit (Peking UTC+8 und lokale Zeitzone) für Verbotene Stadt, Chinesische Mauer, Terrakotta-Armee und 15 offizielle Sehenswürdigkeiten inkl. .ics-Export.',
+        'Berechnen Sie die genaue Freischaltzeit (Peking UTC+8 und lokale Zeitzone) für Verbotene Stadt, Chinesische Mauer, Terrakotta-Armee und 49 offizielle Sehenswürdigkeiten inkl. .ics-Export.',
       eyebrow: 'Kostenloser Ticket-Rechner',
       heading: 'Countdown für China-Sehenswürdigkeiten-Tickets',
       answerFirst:
-        'Wählen Sie eine von 15 offiziell geprüften Sehenswürdigkeiten und Ihr Besuchsdatum: Der Rechner bestimmt die Pekinger Freischaltzeit (UTC+8), rechnet sie in Ihre Ortszeit um, warnt vor Ruhetagen und erstellt eine lokale .ics-Kalenderdatei.',
+        'Wählen Sie eine von 49 offiziell geprüften Sehenswürdigkeiten und Ihr Besuchsdatum: Der Rechner bestimmt die Pekinger Freischaltzeit (UTC+8), rechnet sie in Ihre Ortszeit um, warnt vor Ruhetagen und erstellt eine lokale .ics-Kalenderdatei.',
       lastVerifiedLabel: 'Zuletzt geprüft',
       attractionLabel: 'Sehenswürdigkeit',
       dateLabel: 'Geplantes Besuchsdatum',
@@ -678,7 +678,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
       limitsHeading: 'Geprüfte Buchungslimits',
       notesHeading: 'Praktische Hinweise',
       disclaimerBody: 'Vorverkaufsfenster und Feiertagsausnahmen können sich kurzfristig ändern. Prüfen Sie stets das oben verlinkte offizielle Portal.',
-      tableHeading: 'Alle 15 geprüften Ticketregeln im Überblick',
+      tableHeading: 'Alle 49 geprüften Ticketregeln im Überblick',
       tableHeaders: ['Sehenswürdigkeit', 'Stadt', 'Vorlauf', 'Uhrzeit (Peking)', 'Ruhetag', 'Reisepass'],
       daysBeforeSuffix: 'Tage vorher',
       notPublished: 'Nicht veröffentlicht',
@@ -709,7 +709,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     openTool: 'فتح الأداة',
     roadmapHeading: 'هل تحتاج مساعدة هاتفية بالصينية أو حجز مطعم؟',
     roadmapNote:
-      'تصفح أيضاً أدلة 14 مدينة و15 قاعدة رسمية للتذاكر، أو اطلب مساعدة ثنائية اللغة عن بُعد عبر صفحة الكونسيرج.',
+      'تصفح أيضاً أدلة 100 مدينة و49 قاعدة رسمية للتذاكر، أو اطلب مساعدة ثنائية اللغة عن بُعد عبر صفحة الكونسيرج.',
     allergyCardLinkLabel: 'بطاقة الحساسية والطعام الحلال بالصينية',
     reviewNote:
       'لم تخضع هذه الصفحة العربية بعد لمراجعة بشرية نهائية من متحدث أصلي. في القواعد الحساسة يُعتد بالنسخة الإنجليزية الموثقة والمصادر الرسمية.',
@@ -772,11 +772,11 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: 'حاسبة مواعيد طرح تذاكر معالم الصين وتنبيه .ics — Go2China',
       seoDesc:
-        'احسب موعد فتح تذاكر المدينة المحرمة وسور الصين وجيش التيراكوتا و15 معلماً رسمياً بتوقيت بكين وتوقيتك المحلي مع تنزيل مجاني لتنبيه .ics.',
+        'احسب موعد فتح تذاكر المدينة المحرمة وسور الصين وجيش التيراكوتا و49 معلماً رسمياً بتوقيت بكين وتوقيتك المحلي مع تنزيل مجاني لتنبيه .ics.',
       eyebrow: 'حاسبة حجز رسمية مجانية',
       heading: 'العد التنازلي لطرح تذاكر معالم الصين',
       answerFirst:
-        'اختر أحد 15 معلماً موثقاً وتاريخ زيارتك لتحويل موعد فتح التذاكر بتوقيت بكين (UTC+8) إلى توقيتك المحلي، مع تنبيهات أيام الإغلاق الأسبوعي وتصدير مجاني لملف تقويم .ics داخل المتصفح.',
+        'اختر أحد 49 معلماً موثقاً وتاريخ زيارتك لتحويل موعد فتح التذاكر بتوقيت بكين (UTC+8) إلى توقيتك المحلي، مع تنبيهات أيام الإغلاق الأسبوعي وتصدير مجاني لملف تقويم .ics داخل المتصفح.',
       lastVerifiedLabel: 'آخر فحص للمعالم',
       attractionLabel: 'المعلم السياحي',
       dateLabel: 'تاريخ الزيارة المخطط',
@@ -801,7 +801,7 @@ export const TOOLS_UI_EXTRA: Record<ExtraToolLocale, ToolsUiCopy> = {
       limitsHeading: 'قيود الحجز الموثقة',
       notesHeading: 'ملاحظات عملية',
       disclaimerBody: 'قد تتغير مواعيد الطرح واستثناءات العطلات دون إشعار مسبق. تأكد دائماً من القناة الرسمية أعلاه.',
-      tableHeading: 'قواعد الطرح لـ 15 معلماً موثقاً',
+      tableHeading: 'قواعد الطرح لـ 49 معلماً موثقاً',
       tableHeaders: ['المعلم', 'المدينة', 'مدة الحجز المسبق', 'الوقت (بكين)', 'الإغلاق', 'الجواز'],
       daysBeforeSuffix: 'أيام قبل',
       notPublished: 'غير منشور',

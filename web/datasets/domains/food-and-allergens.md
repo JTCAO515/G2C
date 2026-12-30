@@ -7,14 +7,14 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/food-and-allergens.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `4ad76ae060071339875396a7cf5a222dfecdb2777d00b166c4f71516124b98b7`
-- **Entries**: 112 (7 packs · 74 official_fact · 38 community_experience · S1=74, S2=0, S3=38)
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `936f8e8e5e38338f1aa20d9aea227a17339fdc908830bbdea84ad8cabf6ead03`
+- **Entries**: 139 (9 packs · 101 official_fact · 38 community_experience · S1=101, S2=0, S3=38)
 - **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120.
 
-## Entries (112)
+## Entries (139)
 
 ### Beijing · What else is in chaogan besides liver? (北京炒肝只有肝吗？)
 - **ID**: `cdx_f.food-and-allergens.beijing-chaogan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -953,6 +953,443 @@
   - Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear.
 - **Sources**:
   - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ad17b77b65d549728f0aff96cdc7a186
+
+### Why check the grain ingredients in Ambrosial mango yogurt? (安慕希“甜郁芒果”也加了燕麦吗？)
+- **ID**: `cdx_f5.food_and_allergens.ambrosial-mango-oats` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Yili lists an oat and mango fruit preparation for 甜郁芒果酸奶. The oats are in the fruit mixture, so looking for a separate cereal packet can miss them.
+- **Summary (ZH)**: 伊利产品页在“甜郁芒果酸奶”下写明添加燕麦芒果酱。燕麦就在果酱里，不能只看口味名称或找独立谷物包。
+- **Actionable steps**:
+  - Check the mainland China version. Match 甜郁芒果, then read the ingredients in parentheses after the fruit preparation.
+  - Ask “Could you check whether this mango yogurt has oats in the fruit preparation?”
+  - Show staff in Chinese: "请帮我看一下，这瓶芒果酸奶的果酱里加了燕麦吗？"
+- **Pitfalls / warnings**:
+  - 不是所有芒果味酸奶都采用同一果酱，不能推断其他产品的燕麦或麸质情况。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 伊利: https://www.yili.com/product/1122
+
+### Chengde · Are hawthorn rolls made from fruit alone? (承德的山楂果丹皮只是水果压成片吗？)
+- **ID**: `cdx_f5.food_and_allergens.chengde-yida-hawthorn` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: chengde
+- **Summary (EN)**: Yida’s history groups hawthorn fruit rolls under the older name 果子单. It mentions honey in the historical recipe and cooking fruit in syrup in the traditional process. The thin fruit sheet alone does not tell you what was added.
+- **Summary (ZH)**: 怡达档案将果丹皮等山楂食品归入旧称“果子单”。历史原料提到蜂蜜，传统工艺还记载糖浆熬煮。山楂片状外观不能说明只用了水果。
+- **Actionable steps**:
+  - This is a traditional recipe. Check the actual pack. Check the chosen flavor for honey, sugar or syrup on the ingredient panel.
+  - Ask “Does this pack use honey or syrup? Is there a version made only from hawthorn?”
+  - Show staff in Chinese: "这袋果丹皮现在用蜂蜜还是糖浆？有只用山楂的款吗？"
+- **Pitfalls / warnings**:
+  - 历史配方不能证明现售产品一定含蜂蜜或一定加糖。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ddd1718ef85f4271a802c68d3589f701
+
+### Tianjin mahua · What else is in the sesame twists? (天津十八街麻花表面有芝麻，里面还要查花生吗？)
+- **ID**: `cdx_f5.food_and_allergens.guifaxiang-mahua` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: tianjin
+- **Summary (EN)**: The Guifaxiang archive names both sesame seeds and peanut kernels alongside flour, vegetable oil and sugar. Looking only at the visible sesame can miss the peanuts in the recipe.
+- **Summary (ZH)**: 桂发祥十八街麻花传统工艺除了面粉、植物油和白糖，还列芝麻仁、花生仁等小料。只看外面裹的芝麻，容易漏掉配方中的花生。
+- **Actionable steps**:
+  - This is a traditional recipe. Check the actual pack. Identify each flavor in an assortment and check its ingredient and production statements.
+  - Ask “Which flavors use peanuts? Do any of the twists without visible kernels contain peanuts too?”
+  - Show staff in Chinese: "这袋麻花里哪些口味用了花生仁？没有整粒花生的款也加了花生吗？"
+- **Pitfalls / warnings**:
+  - 传统工艺覆盖的原料不代表该品牌每一种麻花都含花生。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/2fefb39d3dbd4c7ebabf3394fe1611b5
+
+### Does 蜜香 on this Hong Kong black tea mean added honey? (香港淳茶舍的“蜜香紅茶”是加了蜂蜜吗？)
+- **ID**: `cdx_f5.food_and_allergens.hk-honey-aroma-tea` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Hong Kong ingredient list for this 500 ml bottle names honey-aroma black tea leaves, other black tea leaves, water and two additives. Honey is not listed separately. 蜜香 is part of the tea leaf name.
+- **Summary (ZH)**: 香港站这款500毫升冷萃茶的配料列蜜香红茶叶、红茶叶、水和两种添加剂，未单列蜂蜜。“蜜香”在这里也出现在茶叶名称中。
+- **Actionable steps**:
+  - Check the Hong Kong version. Match the volume and full Chinese name. Check the bottle for a separate 蜂蜜 entry.
+  - Ask “Is “honey aroma” part of the tea leaf name? Does the ingredient list separately mention honey?”
+  - Show staff in Chinese: "這瓶的「蜜香」是茶葉名稱嗎？配料表有另外列蜂蜜嗎？"
+- **Pitfalls / warnings**:
+  - 仅限香港站该规格；未单列蜂蜜不能作纯素认证。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 香港可口可乐: https://www.coca-cola.com/hk/zh/brands/authentic-tea-house
+
+### Where are the milk and egg in this Korean beef noodle bowl? (香港出前一丁韓式牛骨湯碗麵的蛋和奶分别藏在哪？)
+- **ID**: `cdx_f5.food_and_allergens.hk-nissin-beef` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: For this 105 g Hong Kong bowl, the creamer in the soup powder contains milk protein. The dried egg in the toppings contains whole egg powder. Skipping the egg topping leaves the milk in the soup powder.
+- **Summary (ZH)**: 香港版105克碗面把汤粉和配料分开列。汤粉里的植脂末含牛奶蛋白，配料中的脱水蛋含全蛋粉。即使不加蛋块，汤粉里的奶仍在。
+- **Actionable steps**:
+  - Check the Hong Kong version. Match the weight and barcode, then look under 湯粉 for creamer and 配料 for dried egg.
+  - Ask “Could you check for milk protein in this bowl’s creamer and whole egg powder in the toppings?”
+  - Show staff in Chinese: "能幫我看一下這碗的植脂末有沒有牛奶蛋白、配料有沒有全蛋粉嗎？"
+- **Pitfalls / warnings**:
+  - 同一官网页面的检索快照与直读版本有配比差异，具体以手中包装为准。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 香港日清食品: https://www.nissinfoods.com.hk/tch/products/demae-iccho/bowl-korean-beef-flavour
+
+### Can I avoid pork or seafood by skipping the oil in this Hong Kong noodle cup? (香港出前一丁豬骨濃湯杯麵，拿掉香油包能避开猪肉或海鲜吗？)
+- **ID**: `cdx_f5.food_and_allergens.hk-nissin-tonkotsu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: In this 74 g Hong Kong cup, the aromatic oil contains lard. The main mix also includes dehydrated pork, and the seasoning names pork, shrimp, clam and fish. Leaving out the oil does not remove those ingredients.
+- **Summary (ZH)**: 日清香港这款74克杯面的豚骨香油列有猪油。主配料另列脱水猪肉，调味料还列猪肉、虾、蛤和鱼。只去掉香油包无法去掉这些原料。
+- **Actionable steps**:
+  - Check the Hong Kong version. Match the cup format, flavor and barcode. Read both 成分 and 過敏成分.
+  - Ask “Apart from the pork oil, does the seasoning in this cup contain pork, shrimp, clam and fish?”
+  - Show staff in Chinese: "請問除了豚骨香油，麵杯裡的調味料是不是也含豬肉、蝦、蛤和魚？"
+- **Pitfalls / warnings**:
+  - 不能外推到出前一丁袋面、其他规格或内地版。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 香港日清食品: https://www.nissinfoods.com.hk/tch/products/demae-iccho/demae-cup-tonkotsu-flavour
+
+### Hong Kong palmiers · Which ingredients are in the pastry and which are factory warnings? (糖不甩蝴蝶酥里实际用了什么？“厂房也处理”又是什么意思？)
+- **ID**: `cdx_f5.food_and_allergens.hk-palmiers-factory` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The product page lists toasted peanuts, coconut, white sesame and brown sugar for the 10-piece box. The brand FAQ warns that products may contain crustaceans and fish, among other allergens. The facility also handles these foods. Neither statement establishes a shared line or deliberate use of fish or crustaceans in this pastry.
+- **Summary (ZH)**: 这款10件装明确用了炒花生粒、椰丝、白芝麻和黄糖粉。品牌问答另提示产品可能含甲壳类、鱼类等，厂房也处理这些食物。不能据此认定这款酥主动添加了甲壳类或鱼类，也不能确定是否共线。
+- **Actionable steps**:
+  - Check the Hong Kong version. Read the pastry ingredients and facility warning separately. Keep the box and batch code when sharing pieces.
+  - Ask “Is this batch made in the same factory as foods with crustaceans, and is the production line shared too?”
+  - Show staff in Chinese: "請問這批糖不甩蝴蝶酥和含甲殼類的食品是同廠，還是也共用生產線？"
+- **Pitfalls / warnings**:
+  - 同厂不证明共线，也不证明存在独立生产线。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] THE 24. ST 餅禮專門店: https://www.24st.com.hk/products/%E7%B6%93%E5%85%B8%E7%B3%96%E4%B8%8D%E7%94%A9%E8%9D%B4%E8%9D%B6%E9%85%A5%E7%A6%AE%E7%9B%9210%E4%BB%B6%E8%A3%9DGlutinousRiceBallswithPeanutsPalmiersGiftBox10pcs-691bf1a06800f5da.html
+  - [S1] THE 24. ST 餅禮專門店: https://www.24st.com.hk/pages/faq
+
+### Does switching from Kinder Bueno to Tronky avoid hazelnuts or soy? (健达缤纷乐换成轻脆怡，能避开榛子或大豆吗？)
+- **ID**: `cdx_f5.food_and_allergens.kinder-wafer-swap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Kinder China declares dairy, gluten, hazelnuts and soy for both products. Tronky’s description highlights milk cream and chocolate, but its ingredient list also names hazelnuts.
+- **Summary (ZH)**: 健达中国给这两款都标了乳制品、麸质、榛子和大豆。轻脆怡虽然介绍的是奶酱和巧克力夹心，配料表仍有榛子。
+- **Actionable steps**:
+  - Check the mainland China version. Match the Chinese product name and allergen panel. If avoiding any of the four, check a different product.
+  - Ask “Do both wafers list hazelnuts and soy? May I see the full packaging for a different product?”
+  - Show staff in Chinese: "这两种威化都标了榛子和大豆吗？能让我看一下其他款的完整包装吗？"
+- **Pitfalls / warnings**:
+  - 仅限这两款中国站配方，不外推到其他健达零食或海外版本。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 健达中国: https://www.kinder.com/cn/zh/kinder-bueno
+  - [S1] 健达中国: https://www.kinder.com/cn/zh/kinder-tronky
+
+### Guangzhou · Could a lotus mooncake without a yolk center still use egg? (广州莲香楼月饼没有整颗蛋黄，饼面也要查蛋吗？)
+- **ID**: `cdx_f5.food_and_allergens.lianxianglou-egg-glaze` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Lian Xiang Lou’s archived method brushes egg yolk on the surface twice between bakes. Checking only for a salted yolk in the filling misses the glaze.
+- **Summary (ZH)**: 莲香楼的广式月饼工艺记载，第一轮烘烤后，饼面刷蛋黄两次再烤。检查有没有咸蛋黄馅，不能代替检查表面的蛋液。
+- **Actionable steps**:
+  - This is a traditional recipe. Check the actual pack. Look for 蛋黄, 蛋液 and 蛋制品 on the wrapper. Check the glaze separately.
+  - Ask “Does this plain lotus paste mooncake use egg in the crust or glaze? May I see the individual wrapper?”
+  - Show staff in Chinese: "这款纯莲蓉月饼的饼皮或刷面用蛋了吗？能看单个包装的配料表吗？"
+- **Pitfalls / warnings**:
+  - 工艺说明没有覆盖所有在售莲蓉款，也不能确定所用蛋的种类。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/d7d04cc2803b4e00a59f765446d93624
+
+### What do the three peanut statements on a Chinese label mean? (“含有花生”“可能含有花生”“本生产线也加工花生”怎么区分？)
+- **ID**: `cdx_f5.food_and_allergens.mainland-shared-line-wording` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: In the official labeling Q&A, 含有 means “contains.” 可能含有 means “may contain.” 本生产线也加工 describes a shared line. The last two statements alone do not establish that the ingredient was deliberately added.
+- **Summary (ZH)**: 国家卫健委的标签问答把“含有”列为明确的成分提示。“可能含有”提示生产时可能带入。“本生产线也加工……”说明共线，不能据此认定本品配方主动加了该原料。
+- **Actionable steps**:
+  - Check the ingredient list, the contains statement and any shared-line notice. If the line is unclear, retain the product name and batch code for the manufacturer.
+  - Ask “Is peanut an ingredient in this batch or a possible carryover? Is equipment shared with peanut products?”
+  - Show staff in Chinese: "这批产品是配方里用了花生，还是只提示可能带入？和花生产品共用设备吗？"
+- **Pitfalls / warnings**:
+  - 这里只解释问答第38、39项中的用语，不据此判断新旧标签是否合规。未标共线不等于独立生产。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 鄂尔多斯市卫生健康委员会（国家卫生健康委问答）: https://wjw.ordos.gov.cn/hdjl/zcwdk/wsjkzc/202602/t20260228_1286500.html
+
+### Is Minute Maid 果粒奶优 a fruit juice or a milk drink? (美汁源“果粒奶优”的水果口味也有奶吗？)
+- **ID**: `cdx_f5.food_and_allergens.minute-maid-fruit-milk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Minute Maid China describes 果粒奶优 as a fruit milk drink, including mango, strawberry and pineapple flavors. It lists 果粒橙 separately as an orange juice drink. The shared words 果粒 refer to pulp.
+- **Summary (ZH)**: 中国站将“果粒奶优”归为水果牛奶饮料，列出的口味包括芒果、草莓、菠萝等。“果粒橙”另列为橙汁饮料。两者都写“果粒”，饮料类别不同。
+- **Actionable steps**:
+  - Check the mainland China version. Read the beverage category first, then check each bottle for dairy ingredients.
+  - Ask “Does this say fruit milk drink or orange juice drink? Could we check for milk powder or whey?”
+  - Show staff in Chinese: "这瓶写的是水果牛奶饮料还是橙汁饮料？可以看一下有没有奶粉或乳清吗？"
+- **Pitfalls / warnings**:
+  - 厂商产品分类没有给出两款全部配方，不能据此保证另一瓶无乳。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 可口可乐中国: https://www.coca-cola.com/cn/zh/brands/minute-maid
+
+### Is SHUHUA zero-lactose skim milk a plant drink? (舒化“0乳糖、0脂肪”是植物饮料吗？)
+- **ID**: `cdx_f5.food_and_allergens.shuhua-skim-milk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Yili identifies cow’s milk as the source of this skimmed lactose-free milk. The two zero claims concern lactose and fat. The drink is still dairy.
+- **Summary (ZH)**: 伊利列明这款脱脂无乳糖牛奶以生牛乳为奶源。包装上的“0乳糖”和“0脂肪”描述的是乳糖和脂肪，产品仍是牛奶。
+- **Actionable steps**:
+  - Check the mainland China version. Look for 牛奶 in the name and verify the ingredients. For a dairy-free choice, check another drink.
+  - Ask “I avoid all dairy. Could you confirm whether this is made from cow’s milk?”
+  - Show staff in Chinese: "我需要避开所有乳制品。能帮我确认这款的原料是不是生牛乳吗？"
+- **Pitfalls / warnings**:
+  - 仅针对舒化脱脂无乳糖牛奶，不据此判断个人耐受性。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 伊利: https://www.yili.com/en/product/1833
+
+### Taigu cakes · Why confirm honey and egg when switching brands? (同叫太谷饼，为何换个牌子又要问蜂蜜和鸡蛋？)
+- **ID**: `cdx_f5.food_and_allergens.taigu-cake-brand-recipes` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: jinzhong
+- **Summary (EN)**: Xinbingji’s traditional ingredients include honey. Rongxintang’s account describes a past maker using oil and egg white in the dough. Both archives mention sesame and wheat. Check each recipe independently.
+- **Summary (ZH)**: 鑫炳记传统配料列蜂蜜。荣欣堂传承资料提到一位传承人以食油、鸡蛋蛋清和面。两个档案都写了芝麻和小麦，不能把一家的描述当作另一家的配方。
+- **Actionable steps**:
+  - This is a traditional recipe. Check the actual pack. Check the brand and flavor, then the current pack for honey, egg white and other animal ingredients.
+  - Ask “Who made this pack of Taigu cakes? Is egg white used in the dough? Is honey listed?”
+  - Show staff in Chinese: "这袋太谷饼是哪家做的？和面时加蛋清了吗？配料里有蜂蜜吗？"
+- **Pitfalls / warnings**:
+  - 不同传承配方不能代表当前批次；一方没提到的原料也不能反推不存在。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/1ab0b6a63c9f4bb9b0cd48f52512b3a2
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/43a122fdcb9f4bd58b65d4c0e03e31a8
+
+### Suzhou · Does a sweet Ye Shou He mooncake always use vegetable oil? (苏州叶受和的甜月饼一定用植物油起酥吗？)
+- **ID**: `cdx_f5.food_and_allergens.yeshouhe-mooncake-fat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: suzhou
+- **Summary (EN)**: The Ye Shou He profile separates flavor from pastry fat. It lists rendered lard for the nonvegetarian crust and vegetable oil for the vegetarian crust. Even the sweet selection includes a variety named for lard.
+- **Summary (ZH)**: 叶受和档案按甜、咸等区分口味，另按荤素区分饼皮油脂。荤皮用熟猪油，素皮用植物油。甜味品种里也有带“猪油”字样的名称。
+- **Actionable steps**:
+  - This is a traditional recipe. Check the actual pack. Check the pastry and filling independently of the sweet or savory label.
+  - Ask “Does this sweet mooncake have a vegetable-oil or lard crust? Is there also lard in the filling?”
+  - Show staff in Chinese: "这款甜月饼用的是素酥皮还是猪油酥皮？馅里另外加了猪油吗？"
+- **Pitfalls / warnings**:
+  - 档案区分饼皮用油，不构成任何具体包装的纯素证明。
+  - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
+  - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/0176bde994b049658d8abfc3f0456f27
+
+### Changsha · What remains when the meat topping is removed? (长沙杨裕兴不加肉码，面和汤能吃纯素吗？)
+- **ID**: `cdx_f6.food_and_allergens.changsha-yangyuxing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: changsha
+- **Summary (EN)**: The Changsha Catering Group archive for Yang Yuxing describes fresh egg in the noodles and marrow bones and chicken bones in the broth. Removing the topping leaves both issues unresolved.
+- **Summary (ZH)**: 长沙饮食集团长沙杨裕兴的档案将鲜鸡蛋列入面条原料，汤底用筒子骨和鸡骨。点餐时要同时问面、汤和浇头。
+- **Actionable steps**:
+  - Ask “Can you use egg-free noodles and separately prepared vegetable broth, with no animal fat in the toppings?”
+  - Show staff in Chinese: "能换成不加蛋的面和单独熬的素汤吗？浇头能不用动物油吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限所引企业和工艺，不能套给所有同名店。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/63895bccc3d04e4e9354ae33b367c26e
+
+### Four Seasons Dalian · What comes with Rice Crispies? (大连四季选米脆片还要问核桃吗？)
+- **ID**: `cdx_f6.food_and_allergens.dalian-cereal-sides` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dalian
+- **Summary (EN)**: Rice Crispies are one cereal choice on the room-service menu. The section lists honey, walnuts, dried fruit and whole or skim milk as accompaniments. It does not say whether they are pre-mixed.
+- **Summary (ZH)**: 客房早餐把米脆片等列作谷物选项，整栏的搭配包括蜂蜜、核桃、干果以及全脂或脱脂奶。选择谷物种类并没有选定上桌方式。
+- **Actionable steps**:
+  - Ask “Are walnuts mixed in already? May I see the original pack and check whether serving spoons are shared?”
+  - Show staff in Chinese: "核桃已经拌进谷物了吗？能看原包装，并确认分装时有没有共用勺吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 搭配说明不能证明原厂麦片含核桃或独立包装。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 大连四季酒店客房送餐: https://www.fourseasons.com/dalian/dining/in-room_dining/in-room_dining/a-la-carte-breakfast/
+
+### Four Seasons Dalian · Does VG mean vegan? (大连四季的小米粥标 VG，为什么还有咸鸭蛋？)
+- **ID**: `cdx_f6.food_and_allergens.dalian-vg-millet` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dalian
+- **Summary (EN)**: The in-room breakfast key defines VG as vegetarian and GF as gluten-free. The millet congee carries both marks and comes with salted duck egg. Neither mark excludes egg.
+- **Summary (ZH)**: 这份客房单点早餐菜单把 VG 解释为素食。标 VG、GF 的小米粥搭配咸鸭蛋。GF 指无麸质，两个标记都没有排除蛋。
+- **Actionable steps**:
+  - Ask “Is the duck egg separate? Is the millet cooked in water or meat broth?”
+  - Show staff in Chinese: "我不吃蛋，咸鸭蛋是另放的吗？小米粥用水还是肉汤煮的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 菜单没有写粥底或是否能另做。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 大连四季酒店客房送餐: https://www.fourseasons.com/dalian/dining/in-room_dining/in-room_dining/a-la-carte-breakfast/
+
+### Guangzhou Four Seasons · Do mini wonton noodles have a different filling? (广州四季客房菜单的迷你云吞面会换馅吗？)
+- **ID**: `cdx_f6.food_and_allergens.guangzhou-wonton-size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: The room-service breakfast lists Mini and Regular under the same pork and prawn wonton noodle soup. The menu gives no separate filling for the smaller portion.
+- **Summary (ZH)**: 客房早餐同一云吞汤面条目下列了迷你和常规两种份量，说明为猪肉虾云吞。菜单没有另列迷你份的不同馅料。
+- **Actionable steps**:
+  - Ask “Does the mini portion also use pork and prawn wontons? Is shrimp used in the broth as well?”
+  - Show staff in Chinese: "迷你份也用猪肉虾云吞吗？汤底另用了虾吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 汤底成分及可否替换未列明。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 广州四季酒店客房送餐: https://www.fourseasons.com/guangzhou/dining/in_room_dining/in_room_dining/in-room-dining-menu/
+
+### Hangzhou at West Lake · What does the P beside Eggs Florentine mean? (杭州西子湖四季的菠菜水波蛋有火腿吗？)
+- **ID**: `cdx_f6.food_and_allergens.hangzhou-florentine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hangzhou
+- **Summary (EN)**: The in-room menu lists ham with the spinach and poached egg. Its P symbol means pork. Egg dishes also list a choice of sides including pork sausage, chicken sausage, ham or bacon.
+- **Summary (ZH)**: 这家酒店的客房早餐把火腿和菠菜同时列在 Eggs Florentine 下，P 的图例是猪肉。鸡蛋栏还列猪肉肠、鸡肉肠、火腿或培根作配菜。
+- **Actionable steps**:
+  - Ask “If I choose chicken sausage, will the muffin still have ham? Can the main dish also be prepared without pork?”
+  - Show staff in Chinese: "换成鸡肉肠以后，麦芬上还有火腿吗？主菜能不能也不放猪肉？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 换配菜不代表能换主菜配料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 杭州西子湖四季酒店客房送餐: https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-breakfast-menu/
+
+### PizzaExpress Hong Kong · How do I read V, N and C? (香港 PizzaExpress 的 V、N、C 各指什么？)
+- **ID**: `cdx_f6.food_and_allergens.hk-pizza-symbols` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: On the Hong Kong vegetarian menu, circled V means lacto-ovo vegetarian, N indicates nuts or nut oils, and C means chilli. Look beyond visible toppings.
+- **Summary (ZH)**: 香港素食菜单的圈 V 指蛋奶素，圈 N 指含坚果或坚果油，圈 C 指含辣椒。即使看不到坚果颗粒也要核对油和酱。
+- **Actionable steps**:
+  - Ask “Are nuts in the sauce or oil? Can you check for egg and dairy too?”
+  - Show staff in Chinese: "請問這道的堅果是在醬料裡還是用油裡？可以查一下有沒有蛋奶嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 图例只适用于该页，缺少图标不能证明没有交叉接触。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] PizzaExpress 香港: https://www.pizzaexpress.com.hk/main-menu-vegetarian
+
+### Pret Hong Kong · Does the oat latte have dedicated equipment? (香港 Pret 燕麦拿铁标无乳，吧台会共用设备吗？)
+- **ID**: `cdx_f6.food_and_allergens.hk-pret-oat-latte` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Hong Kong product page describes espresso with steamed oat milk as dairy-free. Pret’s guide warns that equipment is shared when making drinks and that allergens cannot be ruled out.
+- **Summary (ZH)**: 香港产品页写浓缩咖啡配蒸燕麦奶，称为无乳配方。品牌指南同时说明现制饮品使用共用设备，无法保证无过敏原。
+- **Actionable steps**:
+  - Ask “I have a milk allergy. Which oat drink is used? Are the jug and steam wand shared with dairy milk?”
+  - Show staff in Chinese: "我對牛奶過敏。這杯用哪款燕麥奶？奶缸和蒸汽棒跟牛奶共用嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实这家店哪件工具共用，不能推断燕麦奶工厂共线。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] Pret 香港: https://www.pret.hk/en-HK/products/HK002772/prets-oat-latte
+  - [S1] Pret 香港: https://www.pret.hk/en-HK/allergen-guide
+  - [S1] Pret 香港: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+
+### Shake Shack Hong Kong · Which mushroom burger is vegetarian? (香港 Shake Shack 的蘑菇堡和叠堡都能点成素食吗？)
+- **ID**: `cdx_f6.food_and_allergens.hk-shake-mushroom` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Hong Kong menu marks the Shroom Burger vegetarian and fills its fried mushroom with muenster and cheddar. Shack Stack puts it on a cheeseburger. Removing a slice on top would leave the cheese inside.
+- **Summary (ZH)**: 香港菜单把 Shroom Burger 标为素食，炸大蘑菇内填两种芝士。Shack Stack 是芝士汉堡再叠蘑菇堡。去掉表面的芝士也无法去掉菇内夹心。
+- **Actionable steps**:
+  - Ask “I want the one without a meat patty. Is cheese sealed inside the mushroom? Is the frying oil shared?”
+  - Show staff in Chinese: "我想點沒有肉餅的那款。蘑菇裡已經包了芝士嗎？炸油跟其他食物共用嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只限香港菜单，未确认改配或炸油分开。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] Shake Shack 香港: https://www.shakeshack.com.hk/en-HK/menu/
+
+### Starbucks China · What does coffee-free mean in the Black Tea Latte? (星巴克中国红茶拿铁“不含咖啡”就没有奶吗？)
+- **ID**: `cdx_f6.food_and_allergens.mainland-black-tea-latte` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The mainland menu says the Black Tea Latte contains no coffee. It still lists black tea, milk, foam and a flavor sauce. The page does not establish zero caffeine.
+- **Summary (ZH)**: 中国站的红茶拿铁写明不含咖啡，标准描述仍有红茶、牛奶、奶泡及经典风味酱。该页没有给出零咖啡因承诺。
+- **Actionable steps**:
+  - Ask “Does this tea latte use dairy milk? Can you check the tea’s caffeine information and the sauce ingredients?”
+  - Show staff in Chinese: "这款红茶拿铁用牛奶吗？能查茶底的咖啡因信息和风味酱配料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实替换奶选择或咖啡因含量，不能套用海外配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/beverages/teavana/black-tea-latte/
+
+### Four Seasons Shenzhen · Is the green smoothie breakfast plant-based? (深圳四季的绿色果蔬饮套餐有蛋奶吗？)
+- **ID**: `cdx_f6.food_and_allergens.shenzhen-pick-me-up` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: The room-service smoothie lists spinach, celery, apple and ginger. The Pick-me-up set also includes an egg-white omelette, granola with Greek yogurt and a nori baguette. Check the set separately from the drink.
+- **Summary (ZH)**: 客房菜单的绿色饮品列菠菜、芹菜、苹果和姜。Pick-me-up 套餐另含蛋白煎蛋及配希腊酸奶的格兰诺拉麦片，还列海苔法棍。
+- **Actionable steps**:
+  - Ask “Can I order the smoothie alone? Is any milk added, and does the nori baguette contain egg or dairy?”
+  - Show staff in Chinese: "可以单点绿饮吗？请确认里面还加不加奶，海苔法棍里有没有蛋奶？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 饮品介绍不是全配方，单点或替换未确认。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 深圳四季酒店客房送餐: https://www.fourseasons.com/shenzhen/dining/menus/in-room-dining-breakfast/
+
+### Wuhan · What goes on Cai Lin Ji hot dry noodles? (武汉蔡林记热干面，芝麻酱和卤水要分开问吗？)
+- **ID**: `cdx_f6.food_and_allergens.wuhan-cailinji-sauce` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: wuhan
+- **Summary (EN)**: The brand archive lists sesame paste, a separately seasoned braising liquid and diced radish. It does not establish whether the shop adds peanuts to its sauce.
+- **Summary (ZH)**: 商务部品牌档案分别写了以芝麻制作的芝麻酱和用香料卤制的卤水，还提到萝卜丁。档案未说明当店调酱是否另加花生。
+- **Actionable steps**:
+  - Ask “Is the paste made only from sesame? Are peanut butter or crushed peanuts added? Are the ladles shared?”
+  - Show staff in Chinese: "麻酱是纯芝麻磨的吗？另加花生酱或花生碎吗？卤水和酱共用勺吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅指档案做法，花生是待核项。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c013fe50a3ad48ec9cd3e99ba02c47a7
+
+### Wuxi · What makes the soup in Wang Xing Ji crab buns? (无锡王兴记蟹粉小笼的汤汁只来自蟹吗？)
+- **ID**: `cdx_f6.food_and_allergens.wuxi-wangxingji` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: wuxi
+- **Summary (EN)**: The archived crab bun method lists preparing skin jelly separately from the crab mixture. The meat buns also use jelly. The profile does not identify the species used for the crab bun jelly.
+- **Summary (ZH)**: 档案的蟹粉小笼工序分别列出熬制皮冻和熬制蟹粉。鲜肉小笼的做法也有皮冻，但资料没有指明蟹粉款皮冻的动物来源。
+- **Actionable steps**:
+  - Ask “What skin is used to make the jelly in the crab buns? Is other meat mixed into the filling?”
+  - Show staff in Chinese: "请问蟹粉小笼的皮冻是什么皮熬的？馅里还拌了其他肉吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能凭皮冻二字确认猪肉，也不能凭蟹粉排除肉类。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/5cff3c4172d7480a8fc81c4dc885ee15
+
+### Xi’an · Does the filling tell you which stock is in the bun? (西安贾三灌汤包只看馅名，能判断汤汁肉源吗？)
+- **ID**: `cdx_f6.food_and_allergens.xian-jiasan-broth` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: xian
+- **Summary (EN)**: The Jia San profile describes fillings separately from a beef and mutton marrow stock. It does not identify the exact stock in every variety. Ask about the liquid inside the bun.
+- **Summary (ZH)**: 贾三灌汤包档案把馅料和汤汁分开介绍，馅料举例包括牛肉、羊肉和时蔬海鲜，汤汁写的是牛羊骨髓原汤。具体口味的汤汁需逐款确认。
+- **Actionable steps**:
+  - Ask “Is the broth inside these lamb buns made only with lamb bones? Does it use any beef or beef bones?”
+  - Show staff in Chinese: "这笼羊肉包里面的汤汁只用羊骨吗？有没有牛骨或牛肉成分？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不判断门店实时配方或另作宗教认证。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/b01b60b1b7ef49a1abacc7be55382916
 
 ### Lower-Risk Fallback Dining & Preparedness for Severe Food Allergies in China (严重食物过敏赴华低风险兜底就餐策略：国际酒店厨房、可控单人锅、大型商超与应急准备)
 - **ID**: `food_allergens.cuisine.allergy-emergency-and-safer-fallbacks` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27

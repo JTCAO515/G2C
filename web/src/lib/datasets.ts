@@ -1013,7 +1013,7 @@ function build100CitiesDirectoryDataset(): FlagshipDatasetMeta {
     },
     officialSources,
     scopeNotice:
-      'Coordinate provenance lock: only explicitly labeled Wikidata CC0-1.0 WGS84 reference coordinates are published; all other coordinates are set to null. Unverified ratings and prices are intentionally omitted.',
+      'Coordinate provenance lock: only explicitly labeled Wikidata CC0-1.0 WGS84 reference coordinates are published; all other coordinates are intentionally omitted. Unverified ratings and prices are intentionally omitted.',
     relatedLinks: [
       { label: 'Explore all 100 City Guides', href: '/cities', primary: true },
       { label: 'Chinese Taxi Address Card Builder', href: '/tools/chinese-taxi-address-card' },

@@ -1,6 +1,6 @@
 # 外国パスポートで中国の人気景区・博物館を予約する方法
 
-> 検証済み15施設の事前予約開始日・北京時間の発売時刻・休館日・パスポート対応状況を一覧で解説します。
+> 検証済み49施設の事前予約開始日・北京時間の発売時刻・休館日・パスポート対応状況を一覧で解説します。
 
 - Canonical HTML: https://go2china.space/ja/guides/book-china-attractions-foreign-passport
 - 最終確認日: 2026-12-30
@@ -52,7 +52,7 @@ _主要施設の公式予約ルール（時刻は北京時間 UTC+8、日本は+
 
 ## 無料インタラクティブツール
 
-- [日本時間に自動換算する「チケット発売計算ツール」を使う](https://go2china.space/ja/tools/china-ticket-release-calculator): 検証済み15施設の発売カウントダウン、休館警告、.icsカレンダー登録が無料です。
+- [日本時間に自動換算する「チケット発売計算ツール」を使う](https://go2china.space/ja/tools/china-ticket-release-calculator): 検証済み49施設の発売カウントダウン、休館警告、.icsカレンダー登録が無料です。
 
 ## よくある質問
 

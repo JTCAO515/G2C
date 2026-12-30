@@ -7,14 +7,207 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/policies-and-safety.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `5dd5160557a17c10bba7b2bb4a54bf8bedab779d512706711ca357bd9a552382`
-- **Entries**: 90 (5 packs · 81 official_fact · 9 community_experience · S1=81, S2=0, S3=9)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `c16f8e9b685d86ff5775b1c280abccf45bd682880072270faf77ff31254455c4`
+- **Entries**: 104 (6 packs · 95 official_fact · 9 community_experience · S1=95, S2=0, S3=9)
+- **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367.
 
-## Entries (90)
+## Entries (104)
+
+### Argentine visitor in Zhejiang without an original DNI after passport loss (阿根廷旅客在浙江丢护照，没带 DNI 原件怎么办)
+- **ID**: `cdx_r7.policies_safety.ar-shanghai-visitor-loss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, nanjing, hangzhou, hefei
+- **Summary (EN)**: Argentina’s Shanghai post covers Shanghai, Anhui, Jiangsu and Zhejiang. Non-resident visitors who lose an ordinary passport or have it stolen should report to police and contact the consulate with the report. Without the original DNI, the guide lists a copy of the DNI or ordinary passport.
+- **Summary (ZH)**: 阿根廷驻上海总领馆负责上海、安徽、江苏、浙江。非本领区居民的普通护照遗失或被盗，先报警，持报案记录联系领馆。没有 DNI 原件时，馆方列出 DNI 或普通护照副本。
+- **Actionable steps**:
+  - Check the loss procedure with local Exit-Entry. Email cshan@mrecic.gov.ar or use the duty mobile +86 18017937266 for emergencies.
+  - “I’m visiting this district. I have a passport copy and police report. Can I apply for an emergency passport?”
+- **Pitfalls / warnings**:
+  - 副本用于申请核验，不能替代登机证件。中国离境、转机许可须另核。
+- **Sources**:
+  - [S1] 阿根廷驻上海总领事馆: https://cshan.cancilleria.gob.ar/es/contacto-sede
+  - [S1] 阿根廷驻上海总领事馆: https://cshan.cancilleria.gob.ar/es/pasaporte-de-emergencia-no-residentes-por-robohurtoextrav%C3%ADofalta-de-hojas-%C3%BAtiles-de-pasaporte
+
+### Chilean traveller in Anhui checking which consulate to call (智利公民在安徽遇事，别把别馆紧急电话当上海热线)
+- **ID**: `cdx_r7.policies_safety.cl-east-china-contact` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, nanjing, hangzhou, hefei
+- **Summary (EN)**: Chile’s Shanghai consulate covers Anhui, Jiangsu, Zhejiang and Shanghai. Its general number is +86 21 62360770, with published reception hours Monday to Friday, 09:00–16:00. The Chengdu emergency contact in the directory belongs to that post.
+- **Summary (ZH)**: 智利驻上海总领馆辖安徽、江苏、浙江和上海。该馆公布的一般电话为 +86 21 62360770，接待时间为周一至周五 09:00–16:00。驻华名录另列的成都紧急号码属于成都馆。
+- **Actionable steps**:
+  - Give the city of the incident and ask if attendance is required. The office is Suite 2501, Shanghaimart Office Tower, 2299 Yan An West Road.
+  - “I’m a Chilean citizen in Anhui. Could you confirm today’s intake and the correct after-hours channel?”
+- **Pitfalls / warnings**:
+  - 没有确认上海号码为全天值班。节假日和到场要求先核实。
+- **Sources**:
+  - [S1] 智利驻上海总领事馆: https://www.chile.gob.cl/shanghai/sobre-el-consulado/donde-estamos/circunscripcion/circunscripcion
+  - [S1] 智利驻上海总领事馆: https://www.chile.gob.cl/shanghai/sobre-el-consulado/donde-estamos/donde-estamos
+  - [S1] 智利驻华使馆: https://www.chile.gob.cl/china/sobre-la-embajada/consulados-de-chile-en-china/consulados-de-chile-en-china
+
+### Does Guangzhou’s shelter directory mean a site is open (广州避难场所在名录里，能直接去住吗)
+- **ID**: `cdx_r7.policies_safety.gz-shelter-activation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangzhou’s emergency management directory identifies sites. District governments decide activation according to warnings and need and announce openings and closures. Activated facilities are free for people receiving emergency shelter.
+- **Summary (ZH)**: 广州市应急管理局的场所名录只用于查点。区政府按预警和实际需要决定启用、发布开放或关闭公告。确定启用开放的场所应对避护人员免费开放。
+- **Actionable steps**:
+  - Check the district’s latest notice and follow staff instructions on registration and placement.
+  - “Has this shelter been activated? Where do I register and is space available?”
+- **Pitfalls / warnings**:
+  - 不提供日常免费住宿保证。现场要按要求登记，开放及容量需确认。
+- **Sources**:
+  - [S1] 广州市应急管理局: https://yjglj.gz.gov.cn/zwgk/tzgg/content/post_10977895.html
+  - [S1] 广州市应急管理局: https://yjglj.gz.gov.cn/gkmlpt/content/9/9127/post_9127741.html
+
+### Why a Hong Kong connection may still be down after signal 9 drops to 8 (香港风球从九号降为八号，为什么接驳还没恢复)
+- **ID**: `cdx_r7.policies_safety.hk-mtr-downgrade` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: After signal 9 or 10 drops to 8, open railway sections resume gradually when safe, initially at reduced frequency. MTR Bus remains suspended. MTR lists bus resumption when the signal drops to 3.
+- **Summary (ZH)**: 从九号或十号降为八号后，铁路露天段须视安全情况逐步恢复，初期班次有限。港铁巴士仍停，指引列降为三号后恢复。
+- **Actionable steps**:
+  - Check station updates, MTR Mobile or the website. Outside operating hours look for notices before service starts.
+  - “Have both trains and connecting buses resumed? Which section is still awaiting inspection?”
+- **Pitfalls / warnings**:
+  - 不重算升八号时的三小时，也不保证首班车或开通时刻。
+- **Sources**:
+  - [S1] 香港铁路有限公司: https://www.mtr.com.hk/en/customer/main/typhoon_readiness.html
+
+### Hong Kong MTR Bus when signal 8 is upgraded to 9 (香港八号风球升九号，港铁巴士还能等原定时间吗)
+- **ID**: `cdx_r7.policies_safety.hk-mtr-signal-upgrade` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: MTR lists suspension of MTR Bus three hours after signal 8. If signal 9 or above comes first, MTR Bus, Light Rail and open railway sections suspend immediately. Underground services may be limited or stop if conditions worsen.
+- **Summary (ZH)**: 港铁指引列八号信号发出三小时后暂停港铁巴士。若先升至九号或以上，港铁巴士、轻铁及铁路露天段立即暂停。地下段也可能减班或随天气突变停运。
+- **Actionable steps**:
+  - Check MTR Mobile, the MTR website or station announcements and follow staff directions.
+  - “Does this route include an open section? Which connections are suspended?”
+- **Pitfalls / warnings**:
+  - 三小时并非保证服务窗口。身处安全且有遮蔽的地方应留在原处。
+- **Sources**:
+  - [S1] 香港铁路有限公司: https://www.mtr.com.hk/en/customer/main/typhoon_readiness.html
+
+### Check Hong Kong temporary shelters during a red rainstorm warning (香港红雨时怎样确认临时庇护中心是否开放)
+- **ID**: `cdx_r7.policies_safety.hk-shelter-activation-line` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: Hong Kong Home Affairs activates emergency coordination for red or black rainstorm warnings, landslip warnings or cyclone signal 8 and above. Activation notices list 2572 8427 for enquiries. The hotline stops when the center stands down.
+- **Summary (ZH)**: 香港民政事务总署列明红雨、黑雨、山泥倾泻警告或八号及以上风球生效时会启动紧急协调中心。启动公告曾列查询电话 2572 8427，协调中心撤销后热线也会停止。
+- **Actionable steps**:
+  - Check the latest Hong Kong government activation or stand-down notice and confirm the site with the active center.
+  - “I need temporary accommodation in this district. Which shelter is open now?”
+- **Pitfalls / warnings**:
+  - 不是常设全天热线。历史启动公告和庇护名单都不能证明今天有位置。
+- **Sources**:
+  - [S1] 香港民政事务总署: https://www.had.gov.hk/en/public_services/emergency_services/emergency.htm
+  - [S1] 香港特区政府新闻公报: https://www.info.gov.hk/gia/general/202607/20/P2026072000239p.htm
+  - [S1] 香港特区政府新闻公报: https://www.info.gov.hk/gia/general/202606/26/P2026062600612p.htm
+
+### Hong Kong airport recovery announcement but no confirmed seat (香港机场宣布逐步复航，改签后的座位还要确认吗)
+- **ID**: `cdx_r7.policies_safety.hkia-after-storm-seats` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: In a July 2026 recovery notice, Hong Kong Airport Authority advised confirming both flight timing and seat arrangements with the airline before setting out. Allow extra travel time. General airport recovery news cannot confirm your booking.
+- **Summary (ZH)**: 香港机管局在 2026 年 7 月风暴后曾提醒，出发到机场前向航空公司确认最新航班时间和座位安排，另预留交通时间。机场整体复航消息不能确认个人行程。
+- **Actionable steps**:
+  - Confirm your seat with the carrier, then check airport-bound services on MTR Mobile or the official site.
+  - “I saw the airport recovery notice. Could you confirm my seat, revised departure time and check-in arrangements?”
+- **Pitfalls / warnings**:
+  - 不推断今天航班运行、临时休息设施或港铁服务已恢复。
+- **Sources**:
+  - [S1] 香港机场管理局: https://www.hongkongairport.com/en/media-centre/press-release/2026/pr_1879
+  - [S1] 香港铁路有限公司: https://www.mtr.com.hk/en/customer/main/typhoon_readiness.html
+
+### Hungarian travellers registering for crisis contact in China (匈牙利旅客担心灾害中失联，怎样预先登记)
+- **ID**: `cdx_r7.policies_safety.hu-crisis-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Hungary’s Beijing embassy points travellers to the Konzinfo Ügysegéd consular registration service. The information can help consular staff locate you and contact relatives during a natural disaster or other serious incident.
+- **Summary (ZH)**: 匈牙利驻华大使馆指向领事服务的 Konzinfo Ügysegéd 登记入口。提交的资料可帮助领事部门在自然灾害等紧急情形下寻找本人并联系家人。
+- **Actionable steps**:
+  - Use the link on the embassy page and verify the domain konzinfougyseged.mfa.gov.hu. The long-stay community mailing list serves a different purpose.
+  - “Which consular service should I use to register crisis contacts for myself and my family?”
+- **Pitfalls / warnings**:
+  - 登记不能替代即时报警，也不保证实时定位、救援或撤离。
+- **Sources**:
+  - [S1] 匈牙利驻华大使馆: https://peking.mfa.gov.hu/hu/hogyan-lehet-konzuli-vedelemre-jelentkezni
+
+### Damaged Israeli passport in Jiangxi after office hours (以色列旅客在江西损坏护照，夜间求助和预约怎么分)
+- **ID**: `cdx_r7.policies_safety.il-jiangxi-after-hours` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, nanjing, hangzhou, hefei, nanchang
+- **Summary (EN)**: Jiangxi falls within Israel’s Shanghai district. The after-hours number +86 18616978780 is for emergencies only. Book routine visits in advance. Published hours are Monday to Friday, 09:00–12:00, subject to local and Jewish holiday closures.
+- **Summary (ZH)**: 江西在以色列驻上海总领馆服务范围内。下班后确属紧急情况可拨 +86 18616978780。普通办证先预约，公布接待为周一至周五 09:00–12:00，当地及犹太节假日另查。
+- **Actionable steps**:
+  - For English or Hebrew, email consul-assistant2@shanghai.mfa.gov.il. Prepare the application and damage declaration and attend in person.
+  - “I’m in Nanchang with a damaged passport and imminent travel. Can you assess urgency and confirm what to bring?”
+- **Pitfalls / warnings**:
+  - 值班电话不等于即时签发。证件类别由领事人员决定，出境手续另核。
+- **Sources**:
+  - [S1] 以色列驻上海总领事馆: https://embassies.gov.il/shanghai/en/the-consulate/about
+  - [S1] 以色列驻上海总领事馆: https://embassies.gov.il/shanghai/en/contacts
+  - [S1] 以色列驻上海总领事馆: https://embassies.gov.il/shanghai/en/services/israeli-citizens/issuance-israeli-travel-document-passport-following-loss-theft-or-damage
+
+### Find official emergency shelter locations in Putuo, Shanghai (上海普陀区，怎样在随申办找应急避难场所)
+- **ID**: `cdx_r7.policies_safety.sh-putuo-official-shelters` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: In Suishenban search 普陀旗舰店, open 应急避难场所 and sort by distance. The district guide describes bilingual signs at entrances.
+- **Summary (ZH)**: 打开随申办，搜索「普陀旗舰店」，进入「应急避难场所」按距离排序。区政府指南说明场所门口有双语标志牌。
+- **Actionable steps**:
+  - Check the district and ask staff which sites are active for this event.
+  - “Is this site activated today? Which entrance is open?”
+- **Pitfalls / warnings**:
+  - 列表和标志说明点位，仍要核实是否启用、可通行路线和现场安排。
+- **Sources**:
+  - [S1] 上海市人民政府·普陀区人民政府: https://www.shanghai.gov.cn/nw17239/20260519/ab91734ca1e54a7f86c7d8ead6d49c71.html
+
+### Yangpu storm calls for shelter information versus people trapped (上海杨浦风雨中，问避雨点和有人被困分别打什么电话)
+- **ID**: `cdx_r7.policies_safety.sh-yangpu-trapped-vs-information` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: In Yangpu, Shanghai, call 12345 for temporary refuge information. If someone is trapped, call 110 or 119 immediately. Site hours and services can change.
+- **Summary (ZH)**: 在上海杨浦查临时避险驿站等公共信息可拨 12345。有人被困等紧急情况应立即拨 110 或 119。驿站开放时间和服务会调整。
+- **Actionable steps**:
+  - When someone is trapped, report the location and situation without waiting for a general enquiry response.
+  - “Someone is trapped here. The location is … The nearest landmark is … What else do you need?”
+- **Pitfalls / warnings**:
+  - 咨询热线不替代紧急报警，不能假定每个点都有充电设施或能住宿。
+- **Sources**:
+  - [S1] 上海市人民政府·杨浦区人民政府: https://www.shanghai.gov.cn/nw17239/20260810/2a8b1fc27b2348469c806cf11b288afe.html
+
+### Reporting a waterway incident in Wujiang, Suzhou (苏州吴江航道遇险，协助船方报告时要说什么)
+- **ID**: `cdx_r7.policies_safety.wujiang-water-distress` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Wujiang’s transport authority lists the information boat operators should provide to 12395. Give the location, vessel name and number, people in distress, their situation and steps already taken. Supply coordinates if known.
+- **Summary (ZH)**: 吴江区交通局对船方拨打 12395 的指引要求说明准确位置、船名船号、遇险人数和状况、已采取的措施。已有经纬度可报给接线员。
+- **Actionable steps**:
+  - Report the known location and incident, keep the phone reachable and follow the operator’s instructions.
+  - “Vessel name and number … Location … People in distress … Actions taken so far …”
+- **Pitfalls / warnings**:
+  - 不猜测位置或人数，不承诺救援时间。
+- **Sources**:
+  - [S1] 苏州市吴江区交通局: https://www.wujiang.gov.cn/zgwj/rdwdjtcx/202512/dd006dd1ca944c4aa0763d33575b633f.shtml
+
+### Tracking a South African passport application after changing cities (南非护照补办已交件，换城市后找谁催进度)
+- **ID**: `cdx_r7.policies_safety.za-document-tracking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: South African missions assist on behalf of Home Affairs. Use your application reference to follow up with the post where you submitted or with Home Affairs in South Africa. DIRCO cannot control issuance time.
+- **Summary (ZH)**: 南非驻外机构代内政部协助补发。已递交后，凭受理编号向原递交馆或南非内政部查询。外交部门不能控制新护照的签发时间。
+- **Actionable steps**:
+  - Find the original post and reference. For a Beijing filing, ask beijingconsular@dirco.gov.za about follow-up.
+  - “I filed in Beijing and have since moved. Can you check the status and collection arrangements using my reference?”
+- **Pitfalls / warnings**:
+  - 不得推定换城市后自动转案、可加急或持回执出境。
+- **Sources**:
+  - [S1] 南非国际关系与合作部 DIRCO: https://dirco.gov.za/consular-services/
+  - [S1] 南非国际关系与合作部 DIRCO: https://dirco.gov.za/south-african-representation-abroad-c/
+
+### South African stranded by cancellations and unable to contact family (南非旅客因停运滞留，领馆能联系家人或付房费吗)
+- **ID**: `cdx_r7.policies_safety.za-stranded-nonfinancial` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, shanghai
+- **Summary (EN)**: South African consular teams can help communicate with family or friends in South Africa in emergencies and offer non-financial assistance. They cannot arrange accommodation or pay hotel bills. The Beijing consular email is beijingconsular@dirco.gov.za.
+- **Summary (ZH)**: 南非领事部门在紧急情况下可协助联系南非亲友，提供非财务性质的人道协助。不能替旅客订住宿或支付酒店账单。北京使馆领事邮箱 beijingconsular@dirco.gov.za。
+- **Actionable steps**:
+  - Call Beijing at +86 10 8532 0000 or Shanghai at +86 21 5359 4977. State your location and ask for consular assistance.
+  - “I’m a South African citizen stranded here and can’t reach my family. Could you help pass on an update?”
+- **Pitfalls / warnings**:
+  - 名录总机非经确认的24小时当地专线，不保证转接或资助。
+- **Sources**:
+  - [S1] 南非国际关系与合作部 DIRCO: https://dirco.gov.za/south-african-representation-abroad-c/
+  - [S1] 南非国际关系与合作部 DIRCO: https://dirco.gov.za/consular-services/
 
 ### A declined Visa payment abroad (Visa刷卡失败就一定被冻结了吗)
 - **ID**: `embassies-lost-passport-and-crisis-playbooks.bank.declined` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -1241,7 +1434,7 @@
 - **Summary (EN)**: China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.
 - **Summary (ZH)**: 国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持有效国际旅行证件人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。
 - **Actionable steps**:
-  - Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region != Next Destination Country/Region.
+  - Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region!= Next Destination Country/Region.
   - Book a confirmed onward ticket departing within 240 hours (counted from 00:00 the day after arrival) and print an English itinerary showing ticket number, dates, and airport/port codes.
   - Inform the airline check-in agent you are using China's 240-hour TWOV policy; on arrival, proceed to the port's Temporary Entry Permit counter before regular immigration.
 - **Pitfalls / warnings**:
@@ -1275,7 +1468,7 @@
 - **Summary (EN)**: The core legal requirement of China's 240-hour visa-free transit is transiting mainland China to a third country or region—meaning the country/region immediately before entering mainland China (A) must differ from the country/region immediately after leaving mainland China (B) (A->CN->B). Any A->CN->A round-trip (such as US->Beijing->US, HKG->Shanghai->HKG, or Tokyo->Beijing->Tokyo) is invalid and causes immediate airline check-in denial of boarding. Hong Kong, Macao, and Taiwan each count as separate regions from mainland China and from each other, so US->Beijing->HKG or HKG->Mainland->Macao satisfies the third-region test.
 - **Summary (ZH)**: 240 小时过境免签的法定前提是“经中国内地过境前往第三国或地区”，即紧邻入境中国内地前的始发国/地区（A）与紧邻离开中国内地后的下一目的地国/地区（B）必须不同（A->CN->B）。任何 `A->CN->A` 往返行程（例如 US->Beijing->US，或 HKG->Shanghai->HKG，或 Tokyo->Beijing->Tokyo）均不符合过境免签条件，始发地航司值机柜台将直接拒载。中国香港、中国澳门、中国台湾在过境免签规则中均独立视为不同“地区”，因此 `US->Beijing->HKG` 或 `HKG->Mainland->Macao` 满足第三地区要求。
 - **Actionable steps**:
-  - Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A != B.
+  - Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A!= B.
   - Audit itineraries involving Hong Kong or Macao carefully: avoid HKG -> Mainland -> HKG; instead structure as US -> Mainland -> HKG -> US or HKG -> Mainland -> Macao -> HKG.
   - Hold a fully ticketed, date-and-seat-confirmed onward ticket out of mainland China before arriving at your departure check-in counter.
 - **Pitfalls / warnings**:

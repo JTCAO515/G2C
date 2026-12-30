@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-visa-free-240h-65-ports-2026",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
   "checked_on": "2026-12-29",
   "evidence_counts": {
     "official_fact": 28,
@@ -1270,7 +1270,7 @@
         "从香港西九龙站乘高铁入境内地使用240h过境免签时，离境目的地C不能是香港，必须前往澳门、台湾或其他外国（如飞往东京/首尔/新加坡或经横琴/港珠澳大桥出境赴澳门）。"
       ],
       "structured_facts": {
-        "routing_formula": "A -> Mainland China -> C (A != C)",
+        "routing_formula": "A -> Mainland China -> C (A!= C)",
         "hk_macau_taiwan_qualify_as_third_region": true,
         "round_trip_allowed": false,
         "standby_or_open_date_ticket_allowed": false,
@@ -1929,7 +1929,7 @@
       ],
       "actionable_steps_en": [
         "If you lack 30-day visa-free eligibility and want an HK -> Shenzhen/Guangzhou -> HK round trip (ineligible for 240h TWOV), book a 2+ group itinerary through a legally registered Hong Kong or Macao travel agency under the Guangdong 144-hour group policy.",
-        "If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A != C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.",
+        "If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A!= C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.",
         "Verify the HK/Macao agency's official license and confirm group roster filing cutoffs and synchronized entry/exit schedules before payment."
       ],
       "pitfalls_or_warnings": [
@@ -2457,7 +2457,7 @@
           "必须携带纸质打印版离境客票行程单与官方英文政策说明"
         ],
         "limitations": [
-          "属于 S3 社区用户实操经验，不同航司与不同机场地勤核验尺度差异大，不能保证 100% 免审通过",
+          "属于社区用户实操经验，不同航司与不同机场地勤核验尺度差异大，不能保证 100% 免审通过",
           "通过澳门或船运/铁路口岸离境时，务必事先核对具体口岸（如横琴、拱北、蛇口等）是否列入当前 65 口岸表，切勿盲目复制旧帖路线"
         ]
       },
@@ -2950,7 +2950,7 @@
         "起飞值机时明确告知航司地勤适用“China 240-hour Visa-Free Transit (TWOV)”，抵华后前往机场/口岸“24/240小时临时入境许可办理专区”提交申请。"
       ],
       "actionable_steps_en": [
-        "Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region != Next Destination Country/Region.",
+        "Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region!= Next Destination Country/Region.",
         "Book a confirmed onward ticket departing within 240 hours (counted from 00:00 the day after arrival) and print an English itinerary showing ticket number, dates, and airport/port codes.",
         "Inform the airline check-in agent you are using China's 240-hour TWOV policy; on arrival, proceed to the port's Temporary Entry Permit counter before regular immigration."
       ],
@@ -3110,12 +3110,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "订票前先画出跨中国内地边境的紧邻三点链条：`境外上一段(A) -> 中国内地(CN) -> 境外下一段(B)`，严格确认 `A != B`。",
+        "订票前先画出跨中国内地边境的紧邻三点链条：`境外上一段(A) -> 中国内地(CN) -> 境外下一段(B)`，严格确认 `A!= B`。",
         "特别排查含港澳中转的复杂联程票：切忌出现 `HKG -> 内地 -> HKG`；若需经港澳回美/欧，可改为 `US -> 内地 -> HKG -> US` 或 `HKG -> 内地 -> 澳门 -> HKG`。",
         "确保离境段的客票为已出票且确定日期与座位的客票，不要依赖抵达后再买离境票。"
       ],
       "actionable_steps_en": [
-        "Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A != B.",
+        "Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A!= B.",
         "Audit itineraries involving Hong Kong or Macao carefully: avoid HKG -> Mainland -> HKG; instead structure as US -> Mainland -> HKG -> US or HKG -> Mainland -> Macao -> HKG.",
         "Hold a fully ticketed, date-and-seat-confirmed onward ticket out of mainland China before arriving at your departure check-in counter."
       ],
@@ -3124,7 +3124,7 @@
         "即便在同一城市转机，若去程与回程均为同一境外国家/地区（如首尔往返北京），无签证时绝对无法使用 240h 过境免签。"
       ],
       "structured_facts": {
-        "valid_pattern": "A -> Mainland China -> B (where A != B)",
+        "valid_pattern": "A -> Mainland China -> B (where A!= B)",
         "invalid_pattern": "A -> Mainland China -> A (strictly ineligible)",
         "hk_macao_taiwan_treated_as_separate_regions": true,
         "valid_examples": [

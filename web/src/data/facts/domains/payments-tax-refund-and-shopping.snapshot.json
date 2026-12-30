@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
-  "domain_sha256": "594ce810c38b8a3e3455b2a610e0c3bbbaacd5fea08522e773a961a09ae52077",
-  "pack_count": 7,
-  "entry_count": 106,
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
+  "domain_sha256": "80504f478750f7491a79550af510d8c318c97436e844a334e1fedb78a0309a23",
+  "pack_count": 9,
+  "entry_count": 134,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 102,
+    "official_fact": 130,
     "community_experience": 4
   },
   "source_tier_counts": {
-    "S1": 101,
+    "S1": 129,
     "S2": 1,
     "S3": 4
   },
@@ -3622,11 +3622,11 @@
       },
       "actionable_steps_zh": [
         "在 Home 逐笔点开。若一笔完成、其余待处理超过 7 天，联系商家取消多余授权。",
-        "多笔已完成且商家未解决时，保留小票和沟通记录。在 Activity 选多收的已完成交易，点右上角 ? → I want a refund → Report this transaction。"
+        "多笔已完成且商家未解决时，保留小票和沟通记录。在 Activity 选多收的已完成交易，点右上角? → I want a refund → Report this transaction。"
       ],
       "actionable_steps_en": [
         "Open each entry in Home. With one completed and others still pending after seven days, ask the shop to cancel the extra authorizations.",
-        "If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose ? → I want a refund → Report this transaction."
+        "If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose? → I want a refund → Report this transaction."
       ],
       "pitfalls_or_warnings": [
         "不适用本人完全不认识的交易。申请争议不保证退款，不能把待处理金额当作已重复入账。"
@@ -3636,7 +3636,7 @@
         "mixed_status_contact_after_days": 7,
         "completed_duplicate_first_contact": "原商户",
         "pending_disputable": false,
-        "dispute_path": "Activity → Completed transaction → ? → I want a refund → Report this transaction"
+        "dispute_path": "Activity → Completed transaction →? → I want a refund → Report this transaction"
       },
       "sources": [
         {
@@ -3713,6 +3713,1683 @@
       ]
     },
     {
+      "id": "cdx_s5.payments_tax_shopping.canon-new-refurbished",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "佳能大陆镜头带到香港或澳门，新品和翻新品都能保修吗",
+      "title_en": "Does Canon cover a mainland lens in Hong Kong or Macao if it is refurbished?",
+      "summary_zh": "佳能中国对镜头、数码相机和数码摄像机列出两套一年维修条款。新品保修区域包括中国大陆、香港和澳门。翻新品的免费维修限中国大陆，不含退换货服务。",
+      "summary_en": "Canon China lists one year of repair coverage for lenses, digital cameras and camcorders. Its new-product warranty covers mainland China, Hong Kong and Macao. Refurbished coverage is mainland-only and provides repair without returns or exchanges under that service.",
+      "applicability": {
+        "who": "准备在大陆买佳能影像产品的旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "适用佳能中国对应新品或翻新品保修卡"
+        ],
+        "limitations": [
+          "港澳维修范围不等于大陆三包在港澳适用。邮寄等杂费另计，官网提示有差异时核对随附保修卡。",
+          "翻新品的一年维修计划本身不含退换。首次作为新品出售时尚未届满的三包责任另按佳能条款核实，不能据此断定任何情况下都不能调换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员在单据上确认是新品还是翻新品，核对保修卡上的编号与实物。",
+        "新品核对购买日期、型号、发票号和销售店印章，保留保修卡与购机发票。"
+      ],
+      "actionable_steps_en": [
+        "Ask the seller to confirm new or refurbished status on the paperwork. Match the warranty serial number to the item.",
+        "For a new item check the date, model, invoice number and seller stamp. Keep both the warranty card and invoice."
+      ],
+      "pitfalls_or_warnings": [
+        "港澳维修范围不等于大陆三包在港澳适用。邮寄等杂费另计，官网提示有差异时核对随附保修卡。"
+      ],
+      "structured_facts": {
+        "product_types": [
+          "数码相机",
+          "相机镜头",
+          "数码摄像机"
+        ],
+        "new_service_regions": [
+          "中国大陆",
+          "香港",
+          "澳门"
+        ],
+        "refurbished_service_regions": [
+          "中国大陆"
+        ],
+        "repair_years": 1,
+        "documents": [
+          "保修卡",
+          "购机发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.canon.com.cn/supports/policy/5364.html",
+          "publisher": "佳能（中国）服务政策",
+          "tier": "S1",
+          "excerpt": "新品条款第9项与翻新品第10项的地域不同，另列保修卡、购机发票与编号要求。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.cartier-photo-id",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "卡地亚官网买礼物，能用收礼人护照取货吗",
+      "title_en": "Can a gift recipient collect your Cartier China order with their passport?",
+      "summary_zh": "卡地亚中国官网精品店提货只交给下单人。需出示订单提取短信和带照片的正式身份证明，证件姓名须与订单一致。护照在接受的证件之列。",
+      "summary_en": "Cartier China releases a boutique pickup order only to the person who placed it. The collection text and official photo ID are required. A passport is accepted if its name matches the order.",
+      "applicability": {
+        "who": "准备在大陆官网下单、由精品店交付礼物的境外旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "订单配送选项实际提供精品店提货"
+        ],
+        "limitations": [
+          "不接受他人代领。官网配送也排除香港、澳门，不能假定可以改寄港澳酒店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确定谁能亲自到店，再由这位旅客按其护照姓名下单并核对手机号。",
+        "收到提取短信后本人带护照到所选精品店出示两项凭证。"
+      ],
+      "actionable_steps_en": [
+        "Decide who can attend in person. That traveler should order using their passport name and check the phone number.",
+        "Once notified, present the collection text and matching passport yourself at the chosen boutique."
+      ],
+      "pitfalls_or_warnings": [
+        "不接受他人代领。官网配送也排除香港、澳门，不能假定可以改寄港澳酒店。"
+      ],
+      "structured_facts": {
+        "channel": "Cartier 中国大陆官网精品店提货",
+        "collector": "下单人本人",
+        "evidence": [
+          "订单提取短信",
+          "同名带照片的正式证件，含护照"
+        ],
+        "excluded_delivery_regions": [
+          "香港",
+          "澳门"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cartier.cn/services/your-purchase-concierge/faq/transportation-and-distribution",
+          "publisher": "卡地亚中国大陆运输与配送帮助",
+          "tier": "S1",
+          "excerpt": "精品店提货仅限下单人，要求同名照片证件及短信。大陆官网配送排除港澳。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.hermes-sms",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海爱马仕自提，能把短信转给朋友代领吗",
+      "title_en": "Can a friend collect a Hermès order in Shanghai with a forwarded text?",
+      "summary_zh": "Hermes.cn 的专卖店自提限下单人本人。上海门店的到店时间通常为 2–3 个工作日，收到到货短信后 10 天内领取。转发短信无效，取货门店不能改寄其他地址。",
+      "summary_en": "Hermes.cn requires personal collection. Shanghai store delivery usually takes two to three business days. Collect within ten days of receiving the arrival text. Forwarded messages are invalid and the pickup store cannot reroute the order.",
+      "applicability": {
+        "who": "在上海短暂停留、使用爱马仕中国官网的境外旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "结账时可选上海指定专卖店且能接收到货短信"
+        ],
+        "limitations": [
+          "预计备货时间不保证到店日期。未核实境外号码收信或具体门店当日营业。",
+          "取货说明前段列身份证或护照，后段只提身份证。仅持护照时如有疑问，请先向所选店确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下单前对照离沪时间，确认取货人就是下单人，姓名和预留证件信息一致。",
+        "等到货通知后，带原始短信和与订单一致的护照到所选店。"
+      ],
+      "actionable_steps_en": [
+        "Compare your departure date with expected availability and make sure the buyer will collect using matching ID.",
+        "Wait for the arrival text and bring the original message and matching passport to the selected store."
+      ],
+      "pitfalls_or_warnings": [
+        "预计备货时间不保证到店日期。未核实境外号码收信或具体门店当日营业。"
+      ],
+      "structured_facts": {
+        "channel": "Hermes.cn 上海指定专卖店",
+        "typical_arrival_business_days": [
+          2,
+          3
+        ],
+        "collect_within_days_of_sms": 10,
+        "proxy_allowed": false,
+        "forwarded_sms_accepted": false,
+        "rerouting_by_store": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hermes.cn/cn/zh/faq/online-shopping/collect-store/",
+          "publisher": "爱马仕中国专卖店取货说明",
+          "tier": "S1",
+          "excerpt": "上海到店通常2至3个工作日，通知后10天内由本人持原短信和相符证件领取，不代提或改寄。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.huawei-wearable-overseas",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_product_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆买华为手表或手环，回国能配海外手机吗",
+      "title_en": "Will a mainland Huawei wearable pair with a phone bought abroad?",
+      "summary_zh": "华为要求先核实该型号是否在目的地销售，以及手机和华为账号的地区。官方举例，通话手环 B7 仅在大陆销售，配对要求大陆华为账号。其他型号即便能配对，支付等应用也可能有区域差异。",
+      "summary_en": "Huawei advises checking whether the model was sold in your destination and which phone and account regions it supports. Its example, TalkBand B7, requires a mainland Huawei ID. Even a compatible model can have regional limits on payment apps.",
+      "applicability": {
+        "who": "使用海外手机或非大陆华为账号的境外旅客",
+        "when": "在大陆购买手表或手环前",
+        "conditions": [
+          "限华为指引列出的中国大陆版本穿戴设备，港澳台发售版本另查"
+        ],
+        "limitations": [
+          "不按系列名保证全部型号可用。配对成功不能证明境外银行卡或 eSIM 服务可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向华为客服提供完整型号、目的地、手机发售地区和账号注册地区，逐项确认兼容性。",
+        "把需要的显示语言和支付功能分别核实。华为说明设备不支持手机所用语言时可能显示英文。"
+      ],
+      "actionable_steps_en": [
+        "Give Huawei the exact model, destination, phone market and Huawei ID region to check compatibility.",
+        "Verify display language and payment support separately. Huawei says unsupported phone languages can result in an English display."
+      ],
+      "pitfalls_or_warnings": [
+        "不按系列名保证全部型号可用。配对成功不能证明境外银行卡或 eSIM 服务可用。"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆版华为穿戴设备",
+        "checks": [
+          "型号在目的地销售情况",
+          "手机版本",
+          "华为账号地区",
+          "应用地区支持"
+        ],
+        "mainland_id_example": "华为通话手环 B7",
+        "unsupported_language": "英文"
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn15954963/",
+          "publisher": "华为中国消费者支持",
+          "tier": "S1",
+          "excerpt": "华为说明目的地销售和账号限制，举通话手环B7为例，并提示预置应用和语言差异。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.huawei-windows-display",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_product_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "华为笔记本预装 Windows 家庭中文版，装语言包能换英文吗",
+      "title_en": "Can a mainland Huawei laptop switch to English with a language pack?",
+      "summary_zh": "华为明确 Windows 家庭中文版是单语言系统，下载语言包不能直接改系统显示语言。若需要其他显示语言，先核对实际交付的 Windows 版本。",
+      "summary_en": "Huawei identifies Windows 家庭中文版 as a single-language edition. Installing a language pack alone cannot change its display language. Confirm the edition supplied with the actual laptop before buying.",
+      "applicability": {
+        "who": "需要非中文系统界面的境外旅客",
+        "when": "在大陆门店验看华为 Windows 11 笔记本时",
+        "conditions": [
+          "适用预装 Windows 家庭中文版的机型"
+        ],
+        "limitations": [
+          "不能由样机语言推断库存机的授权版本。可能涉及另付费的版本升级，未估价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员在同配置样机打开设置 → 系统 → 系统信息或关于，查看 Windows 规格下的版本。",
+        "核对订单上的预装版本。需要英文界面时，付款前确认是否支持多语言或需另购升级。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to open Settings → System → About on a matching demo unit. Read Edition under Windows specifications.",
+        "Match that edition to the order. If English is essential, check whether multilingual display is included or needs a paid edition upgrade."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由样机语言推断库存机的授权版本。可能涉及另付费的版本升级，未估价。"
+      ],
+      "structured_facts": {
+        "edition": "Windows 家庭中文版",
+        "language_pack_alone_sufficient": false,
+        "check_path": "Settings → System → About → Windows specifications → Edition",
+        "possible_paid_upgrade": "Windows 专业版"
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn00688375/",
+          "publisher": "华为中国消费者支持",
+          "tier": "S1",
+          "excerpt": "华为说明家庭中文版为单语言系统，列有付费升级专业版选项。"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/check-whether-a-version-of-windows-supports-multiple-languages",
+          "publisher": "Microsoft Support",
+          "tier": "S1",
+          "excerpt": "微软支持页列 Windows 版本查看入口和单语言限制。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.ikea-warehouse-collection",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家自提能寄存到旅程最后一天吗",
+      "title_en": "Can IKEA hold a pickup order until the last day of a trip?",
+      "summary_zh": "宜家中国的门店与仓库自提要求收到短信或 App 推送后 24 小时内取走。逾期按退货处理。自提地点可能是商场，也可能是仓库自提点。",
+      "summary_en": "IKEA China asks you to collect within 24 hours of its SMS or app notification. Uncollected items are processed as returns. The location may be a store or a warehouse pickup point.",
+      "applicability": {
+        "who": "在大陆使用宜家线上自提服务的旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "结账页确实提供自提，持有取货短信或线上订单"
+        ],
+        "limitations": [
+          "24 小时是收到通知后的取货期限，不代表网点全天开放。自行运输损坏由顾客承担。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按订单页确认具体提货点，核对包装尺寸和车辆空间再选自提。",
+        "按通知到店或仓库出示短信或线上订单页。旅程不合适时不要依赖网点长期存放。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact collection point, package size and vehicle space before selecting pickup.",
+        "Follow the notification to the store or warehouse and show the SMS or online order page. Do not rely on extended storage."
+      ],
+      "pitfalls_or_warnings": [
+        "24 小时是收到通知后的取货期限，不代表网点全天开放。自行运输损坏由顾客承担。"
+      ],
+      "structured_facts": {
+        "pickup_types": [
+          "宜家商场",
+          "宜家仓库自提点"
+        ],
+        "after_notice_hours": 24,
+        "proof_options": [
+          "短信",
+          "线上订单页"
+        ],
+        "overdue": "退货处理"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/click-collect/",
+          "publisher": "宜家中国门店提货服务",
+          "tier": "S1",
+          "excerpt": "自提服务列出商场或仓库、短信或订单页凭证、收到通知后24小时及自行运输责任。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.insta360-region",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在大陆买影石相机，回国能免费送修吗",
+      "title_en": "Getting an Insta360 camera serviced outside the purchase region",
+      "summary_zh": "影石标准售后政策不提供全球联保。非购买地区的指定维修中心按当地库存决定能否处理，受理时只提供付费服务。跨境寄回产生的关税和清关等费用由用户承担。",
+      "summary_en": "For direct personal purchases, Insta360’s standard policy does not provide worldwide warranty coverage. A designated center outside the purchase region may offer paid service depending on local stock. The customer bears any customs duties and clearance costs for cross-border returns.",
+      "applicability": {
+        "who": "在影石官方渠道购买相机的境外旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "官方渠道直接购买自用，适用影石标准售后政策，未使用另有条款的增值服务"
+        ],
+        "limitations": [
+          "不能从海外有服务点推断一定能修。授权第三方平台订单的退换货找销售方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前向影石说明具体版本和回国后的维修地区，确认服务中心、配件供应与收费。",
+        "保存纸质或电子发票，跨境寄修前向影石索取寄修指引并核对额外费用。"
+      ],
+      "actionable_steps_en": [
+        "Give Insta360 the exact version and intended service region. Confirm the designated center, parts availability and charges.",
+        "Keep a paper or electronic invoice. Ask Insta360 for shipping instructions and possible charges before mailing across borders."
+      ],
+      "pitfalls_or_warnings": [
+        "不能从海外有服务点推断一定能修。授权第三方平台订单的退换货找销售方。"
+      ],
+      "structured_facts": {
+        "global_warranty": false,
+        "outside_purchase_region": "按库存酌情受理，仅付费服务",
+        "cross_border_customs_costs": "用户承担",
+        "service_plan_exception": "增值服务冲突时以对应服务条款为准"
+      },
+      "sources": [
+        {
+          "url": "https://onlinemanual.insta360.com/service/zh-cn/service/service-policy",
+          "publisher": "影石 Insta360 官方售后服务政策",
+          "tier": "S1",
+          "excerpt": "标准售后第1、7节区分渠道与跨区维修，非购买区仅视库存提供付费服务。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.longines-strap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浪琴机械表和单买的备用表带，全球保修一样长吗",
+      "title_en": "Does a separately bought Longines strap share the mechanical watch warranty?",
+      "summary_zh": "浪琴中文手册列出，2021 年 1 月 1 日起购买的机械腕表保修五年。另买的表带或表链出现材料或制造缺陷，保修为 24 个月，正常磨损与老化除外。",
+      "summary_en": "Longines lists five years for mechanical watches purchased on or after January 1, 2021. Separately sold straps and bracelets have 24 months for material or manufacturing defects. Normal wear and aging are excluded.",
+      "applicability": {
+        "who": "在大陆同时购买机械腕表和备用带的旅客",
+        "when": "结账前核对各件商品的保障时",
+        "conditions": [
+          "适用所引浪琴全球保修条款，表带或表链为单独销售"
+        ],
+        "limitations": [
+          "不能把单售配件期限套到原装配件或把机械表期限套给所有表款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请官方经销商填妥腕表保修卡并写明销售日期。",
+        "另购表带时单独留存购买凭证，核对该配件的保修说明。"
+      ],
+      "actionable_steps_en": [
+        "Have the official retailer complete and date the watch warranty card.",
+        "Keep separate proof of purchase for the extra strap and check its own coverage."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把单售配件期限套到原装配件或把机械表期限套给所有表款。"
+      ],
+      "structured_facts": {
+        "mechanical_purchased_from": "2021-01-01",
+        "mechanical_years": 5,
+        "separately_sold_strap_months": 24,
+        "accessory_scope": "材料或制造缺陷",
+        "excluded": "正常磨损和老化"
+      },
+      "sources": [
+        {
+          "url": "https://api.ecom.longines.com/media/manual/pdf/mode_emploi_l688_061224_zhs.pdf#page=2",
+          "publisher": "浪琴表官方使用手册（简体中文，全球保修第2页）",
+          "tier": "S1",
+          "excerpt": "中文手册第2页分别列机械腕表与单售表带、表链期限及保修卡条件。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.lv-perfume-seal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sealed_goods_return",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "路易威登网购香水还想保留退货选择，能拆外膜试闻吗",
+      "title_en": "Can I unwrap Louis Vuitton perfume and still use the online change-of-mind policy?",
+      "summary_zh": "路易威登中国官网规定，符合七日改变主意退货条件的香水，盒外透明塑封膜或封口防揭贴纸要保持原始密封。唇膏、润唇膏和眼影的外盒防揭贴也要完整。",
+      "summary_en": "Louis Vuitton China requires the original cellophane or tamper seal on perfume boxes to remain intact for eligible seven-day change-of-mind returns. Lipstick, lip balm and eye shadow also require intact box seals. This online policy excludes in-store purchases and personalized items.",
+      "applicability": {
+        "who": "在中国大陆官网购买香水或彩妆的旅客",
+        "when": "准备开封或把网购商品送人前",
+        "conditions": [
+          "限适用第8条的官网订单，期限自收到商品之日起算"
+        ],
+        "limitations": [
+          "不适用于专卖店现场购买或个性化订制。礼品服务由购买人行使取消权，瑕疵问题另行处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "想保留改变主意退货的选择，先保持外膜或封贴完整，保留原盒、赠品、销售单据和已开纸票。",
+        "由购买人通过官网列明的顾客服务渠道咨询退货，确认行程能配合收件及检查。"
+      ],
+      "actionable_steps_en": [
+        "If you may change your mind, leave the seal intact and keep the box, gifts, sales documents and any paper invoice.",
+        "The buyer should contact the official service channel and check that pickup and inspection fit the itinerary."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于专卖店现场购买或个性化订制。礼品服务由购买人行使取消权，瑕疵问题另行处理。"
+      ],
+      "structured_facts": {
+        "channel": "路易威登中国官网适格订单",
+        "change_of_mind_days_from_receipt": 7,
+        "perfume_seal": "透明塑封膜或防揭贴保持原始密封",
+        "cosmetics": [
+          "唇膏",
+          "润唇膏",
+          "眼影"
+        ],
+        "gift_cancellation_by": "购买人"
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国官方线上旗舰店销售条款",
+          "tier": "S1",
+          "excerpt": "第8.1、8.3及8.5至8.9条规定原封、收取检查、礼品取消人和适用渠道。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.lv-shenzhen-mixc",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "路易威登深圳两家万象城，怎么认准自提点和代领规则",
+      "title_en": "Which Shenzhen MixC is on my Louis Vuitton pickup order?",
+      "summary_zh": "中国官网条款分别列出南山区深圳湾万象城（科苑南路 2888 号）和罗湖万象城（宝安南路 1881 号）。按通知到指定店取货。需代领要事先联系顾客服务中心，可能被拒。",
+      "summary_en": "The terms distinguish Shenzhen Bay MixC in Nanshan, 2888 Keyuan South Road, from Luohu MixC, 1881 Bao’an South Road. Follow the named store in your notice. Third-party pickup requires advance contact and may be refused. Confirm availability on your actual order.",
+      "applicability": {
+        "who": "路易威登中国官网深圳店取订单的境外旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "通知明确指定其中一家门店"
+        ],
+        "limitations": [
+          "名单不能证明当日营业或可跨店领取。未在保留期内领取会取消订单，未提货款原路退回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对店名、区和路名。从通知可领取当天起算 14 天，安排在所选店营业时段内领取。",
+        "带提货邮件或短信，当场检查商品，有损坏立即告知员工。需要发票时向取货店索取。"
+      ],
+      "actionable_steps_en": [
+        "Match the branch, district and street. The 14-day window includes the day the ready notice is issued. Check opening times before visiting.",
+        "Bring the pickup email or text, inspect the item at handover and report damage immediately. Ask the pickup store for the invoice if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "名单不能证明当日营业或可跨店领取。未在保留期内领取会取消订单，未提货款原路退回。"
+      ],
+      "structured_facts": {
+        "locations": {
+          "深圳南山区店": "深圳湾万象城，科苑南路2888号",
+          "深圳罗湖店": "万象城一期，宝安南路1881号"
+        },
+        "hold_days_including_notice": 14,
+        "proxy": "提前联系客户服务，可能拒绝",
+        "invoice_issuer": "所选提货店",
+        "missed_pickup": "取消，未提货款原路退回"
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国官方线上旗舰店销售条款",
+          "tier": "S1",
+          "excerpt": "第5.2、6.7至6.10条载取货店、发票、交接检查、代领及未提货处理。"
+        },
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/faq/delivery/how-to-collect-in-store-china",
+          "publisher": "路易威登中国专卖店取货帮助",
+          "tier": "S1",
+          "excerpt": "通知当日起保留14天，需出示取货邮件或短信。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.playstation-disc-region",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_product_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "买 PlayStation 实体光盘和兑换券前，分别看哪两个地区",
+      "title_en": "Checking PlayStation disc add-ons and physical vouchers against your region",
+      "summary_zh": "追加内容要与光盘版游戏的授权地区匹配。实体兑换券代码则要与账号地区一致。账号创建后不能更改地区。",
+      "summary_en": "Add-ons must match the disc game’s licensed region. Physical voucher codes must match the account region. An existing account’s region cannot be changed.",
+      "applicability": {
+        "who": "带着现有海外账号在大陆选购实体光盘或兑换券的旅客",
+        "when": "结账、拆封或购买追加内容前",
+        "conditions": [
+          "使用已有 PlayStation 账号，准备使用特定追加内容或代码"
+        ],
+        "limitations": [
+          "这两项核对不保证所有主机版本兼容或提供所需语言，不凭销售地推断授权区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在账号管理选「您的信息」，进入编辑居住地址页面，只查看底部的国家或地区。",
+        "看光盘盒背面小字核对追加内容授权区，再对照实体券标志与账号地区。看不清先问零售商。"
+      ],
+      "actionable_steps_en": [
+        "In Account Management open Your Information and the residential address editor. Read the country or region at the bottom without changing details.",
+        "Check the small print on the case against the add-on region. Match the voucher marking to the account region. Ask the retailer if unclear."
+      ],
+      "pitfalls_or_warnings": [
+        "这两项核对不保证所有主机版本兼容或提供所需语言，不凭销售地推断授权区。"
+      ],
+      "structured_facts": {
+        "disc_region_location": "游戏盒背面授权说明",
+        "addon_matches": "光盘版游戏授权地区",
+        "voucher_matches": "账号地区",
+        "account_region_changeable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.playstation.com/zh-hans-cn/support/account/check-account-country-region/",
+          "publisher": "PlayStation 中国大陆支持",
+          "tier": "S1",
+          "excerpt": "官方说明列账号地区查看路径、游戏盒及兑换券地区对应关系和不可改区限制。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.ps5-mainland-controller",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国行 PS5 主机和无线控制器保修到同一天吗",
+      "title_en": "Do a mainland PS5 console and its wireless controller have the same warranty?",
+      "summary_zh": "PlayStation 中国大陆条款从销售发票开具日计算，PS5 主机两年、无线控制器一年。服务区域仅限大陆，不含香港、澳门或台湾。",
+      "summary_en": "Under PlayStation’s mainland terms, the invoice date starts two years for a PS5 console and one year for the wireless controller. The service area excludes Hong Kong, Macao and Taiwan.",
+      "applicability": {
+        "who": "在大陆购买 PS5 主机套装的境外旅客",
+        "when": "辨别行货版本或核对保修时",
+        "conditions": [
+          "适用索尼互动娱乐（上海）在大陆生产、销售的产品"
+        ],
+        "limitations": [
+          "不据此判断港澳版主机或境外服务中心能否受理。其他配件期限单独确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认套装适用的销售地区，核对包装内保修卡与产品信息。",
+        "保留发票及其他有效凭证，按开票日分别记录主机和无线控制器期限。"
+      ],
+      "actionable_steps_en": [
+        "Check the distribution region and match the enclosed warranty card to the product.",
+        "Keep the invoice and other valid proof. Track the two coverage periods separately from the invoice date."
+      ],
+      "pitfalls_or_warnings": [
+        "不据此判断港澳版主机或境外服务中心能否受理。其他配件期限单独确认。"
+      ],
+      "structured_facts": {
+        "product": "中国大陆版 PlayStation 5",
+        "start": "销售发票开具日",
+        "console_years": 2,
+        "wireless_controller_years": 1,
+        "service_area": "仅中国大陆"
+      },
+      "sources": [
+        {
+          "url": "https://www.playstation.com/zh-hans-cn/legal/warranties/ps5/",
+          "publisher": "PlayStation 中国大陆保修服务",
+          "tier": "S1",
+          "excerpt": "PS5保修服务表分别列主机和控制器期限，说明适用区域、开票起算及凭证。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.rimowa-functional",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "RIMOWA 旅行箱终生质保也管表面划痕吗",
+      "title_en": "Does RIMOWA’s lifetime suitcase guarantee cover cosmetic scratches?",
+      "summary_zh": "中国大陆官网将 2022 年 7 月 25 日后购买的行李箱功能性损坏列入终生质保。只有表面磨损、功能正常时，品牌可评估维修并报价。包袋和其他特殊产品按各自期限。",
+      "summary_en": "RIMOWA’s mainland site lists lifetime coverage for functional damage to suitcases purchased after July 25, 2022. Cosmetic wear without impairment can be assessed and quoted separately. Bags and special products have separate terms.",
+      "applicability": {
+        "who": "在大陆选购旅行箱并计划带回境外的旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "实际商品属于官网所称行李箱，损坏性质由品牌评估"
+        ],
+        "limitations": [
+          "有全球服务网络不保证每件损坏都免费维修或现场换新。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款时确认商品类别并保存原始收据，别只保留行李箱照片。",
+        "需要服务时向门店、经销商或授权中心说明使用受影响的地方，按要求连同填好的保修申请书或原始收据送检。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the product category and keep the original receipt with your records.",
+        "Explain any loss of function to a store, dealer or authorized center. Present the item with a completed claim form or original receipt as requested."
+      ],
+      "pitfalls_or_warnings": [
+        "有全球服务网络不保证每件损坏都免费维修或现场换新。"
+      ],
+      "structured_facts": {
+        "applies_to": "行李箱",
+        "purchase_after": "2022-07-25",
+        "lifetime_scope": "功能性损坏",
+        "cosmetic_only": "评估报价",
+        "proof_options": [
+          "已填妥保修申请书",
+          "原始收据"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.rimowa.com/cn/zh/care-and-repair",
+          "publisher": "RIMOWA 中国大陆维修保养服务",
+          "tier": "S1",
+          "excerpt": "维修页区分行李箱功能性损坏、非功能性表面磨损和其他品类。"
+        },
+        {
+          "url": "https://www.rimowa.com/cn/zh/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/rimowa-%E8%B4%A8%E4%BF%9D%E6%9C%8D%E5%8A%A1/faq-question-2.html",
+          "publisher": "RIMOWA 中国大陆质保申请帮助",
+          "tier": "S1",
+          "excerpt": "提交时附已填保修申请书或收据原件，由品牌评估。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.rolex-guarantee",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆买新劳力士，保用证要让店员完成什么",
+      "title_en": "What to check on a new Rolex guarantee before leaving the store",
+      "summary_zh": "全球五年保用保证适用于特约零售商售出的全新劳力士腕表。零售商应在购买时完整填妥保用证、注明日期并注册。保用期内送修时要连同腕表交出保用证。",
+      "summary_en": "The five-year worldwide guarantee applies to new watches sold by Official Rolex Retailers. The retailer must complete and date the card and register the guarantee at purchase. Present the watch with its guarantee card for covered service.",
+      "applicability": {
+        "who": "从大陆劳力士特约零售商买新表的旅客",
+        "when": "店内交接及回国后申请保用时",
+        "conditions": [
+          "由特约零售商售出的全新腕表"
+        ],
+        "limitations": [
+          "不扩大到二手交易或非授权店。正常磨损、遗失、失窃及使用不当造成的损坏不在保用范围。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离店前核对零售商身份、保用证填写情况和日期，请其确认已注册。",
+        "妥善保管保用证。送修时连同腕表交给特约零售商或保用手册所列服务中心。"
+      ],
+      "actionable_steps_en": [
+        "Verify the retailer’s status and the completed, dated card. Ask the retailer to confirm registration.",
+        "Keep the guarantee card. Present it with the watch to an official retailer or a service center listed in the guarantee booklet."
+      ],
+      "pitfalls_or_warnings": [
+        "不扩大到二手交易或非授权店。正常磨损、遗失、失窃及使用不当造成的损坏不在保用范围。"
+      ],
+      "structured_facts": {
+        "condition": "特约零售商售出的全新腕表",
+        "worldwide_years": 5,
+        "retailer_actions": [
+          "填妥保用证",
+          "注明日期",
+          "注册"
+        ],
+        "service_requires": [
+          "腕表",
+          "保用证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/buying-a-rolex/the-rolex-guarantee",
+          "publisher": "劳力士中国大陆保用保证",
+          "tier": "S1",
+          "excerpt": "品牌保用条款列出全球五年、零售商填写注册、送修凭证及排除事项。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.sony-proof",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "索尼耳机纸质保修卡丢了，订单截图能证明什么",
+      "title_en": "What a Sony headphone order screenshot can prove",
+      "summary_zh": "索尼中国列出能证明真实购机日期的订单截图等凭证。纸质保修卡丢失不补，可在索尼会员中心小程序注册产品并激活电子保修卡。大陆三包服务区域不含港澳台。",
+      "summary_en": "Sony China accepts evidence such as an order screenshot showing the actual purchase date. Lost paper warranty cards are not reissued. An activated electronic card in the Sony membership mini program can serve as the warranty card. Mainland service terms exclude Hong Kong, Macao and Taiwan.",
+      "applicability": {
+        "who": "购买适用索尼中国保修政策耳机的旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "索尼中国销售、可按该页办理保修的型号"
+        ],
+        "limitations": [
+          "截图用于证明购买日期，不保证单凭截图能保修。未核实境外账号能否使用会员小程序。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "丢弃包装前找出纸质保修卡，保留纸质或电子发票，并保存有日期的订单。",
+        "遗失纸卡时，向索尼会员中心查询型号能否注册并激活电子保修卡，再确认受理地区。"
+      ],
+      "actionable_steps_en": [
+        "Before discarding packaging locate the warranty card. Keep your invoice and a dated order record.",
+        "If the paper card is missing, check registration and e-card activation in 索尼会员中心 and confirm where service is available."
+      ],
+      "pitfalls_or_warnings": [
+        "截图用于证明购买日期，不保证单凭截图能保修。未核实境外账号能否使用会员小程序。"
+      ],
+      "structured_facts": {
+        "scope": "索尼中国大陆三包",
+        "date_evidence": "显示真实购买日期的有效订单截图等",
+        "paper_card_reissued": false,
+        "electronic_card": "索尼会员中心小程序注册产品并激活"
+      },
+      "sources": [
+        {
+          "url": "https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html",
+          "publisher": "索尼中国服务支持",
+          "tier": "S1",
+          "excerpt": "3.1、3.2列服务区域、电子保修卡及订单截图适用目的，保修说明载纸卡不补。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.wuhan-pilot-sealed-bag",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sealed_tax_refund_pickup",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉 SKP 或武商梦时代退税商品，封袋后还能加礼品纸吗",
+      "title_en": "Can I gift-wrap a sealed tax-refund purchase at Wuhan SKP or Wushang Mengshidai?",
+      "summary_zh": "武汉「一单一包一码」试点自愿参加，商店不得另收标准袋费用。袋内要能看清商品原包装上的品种、规格和数量，不能另加礼品包装、在袋上涂抹、加贴或遮住商品及单据。",
+      "summary_en": "Wuhan’s one-form, one-bag, one-code pilot is optional. The store cannot charge for the standard bag. Keep the original product type, specifications and quantity visible. Do not add gift wrap, mark the bag or put extra stickers on it.",
+      "applicability": {
+        "who": "在武汉试点商场有退税资质的门店购买实物的境外旅客",
+        "when": "门店封袋交货至离境验核前",
+        "conditions": [
+          "商店实际参加试点，旅客选择该模式"
+        ],
+        "limitations": [
+          "不代表商场内每家店都参与。密封袋完整也不保证免检，离境时仍按海关要求办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让店员把申请单放在袋外专用位置或贴上对应二维码，核对一单一袋一码。",
+        "保持袋子清洁完整。若破损，向离境海关主动报告并配合可能的开袋查验，随后到代理点办后续手续。"
+      ],
+      "actionable_steps_en": [
+        "Have staff place the form in the outer sleeve or attach its matching QR code. Check that each bag matches one form and code.",
+        "Keep the bag clean and intact. Report any damage to departure Customs and cooperate if asked to open it. Then complete the remaining steps with the refund agent."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表商场内每家店都参与。密封袋完整也不保证免检，离境时仍按海关要求办理。"
+      ],
+      "structured_facts": {
+        "pilot_malls": [
+          "武汉恒隆广场",
+          "武商MALL",
+          "武汉SKP",
+          "武商梦时代",
+          "武商城市奥莱"
+        ],
+        "eligible_stores": "试点内已备案退税门店",
+        "voluntary": true,
+        "extra_bag_fee_cny": 0,
+        "label": "申请单外层专用处或对应二维码",
+        "damaged_bag": "主动向海关报告并配合验核"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml",
+          "publisher": "武汉市商务局、武汉市财政局、武汉海关、武汉市税务局",
+          "tier": "S1",
+          "excerpt": "四部门试点通知明确范围、自愿和免费封装、原包装可见、不得加包及破损报告。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.beijing-tianjin-reroute",
+      "domain": "payments_tax_shopping",
+      "subtopic": "airport_change",
+      "cities": [
+        "beijing",
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京领过预付款，改飞天津滨海由谁办结",
+      "title_en": "Who handles a Beijing advance after a switch to Tianjin Binhai?",
+      "summary_zh": "京津税务部门列出的互认机场包括北京首都、大兴和天津滨海。天津市税务局指定中行天津市分行代理服务期为 2025 年 10 月 1 日至 2027 年 9 月 30 日。",
+      "summary_en": "The Beijing–Tianjin arrangement includes Beijing Capital, Daxing and Tianjin Binhai. Tianjin names Bank of China’s Tianjin branch as agent from October 1, 2025 through September 30, 2027.",
+      "applicability": {
+        "who": "在北京办即买即退后变更机场的旅客",
+        "when": "重新确认离境航班时",
+        "conditions": [
+          "天津滨海是实际离境机场且新日期符合协议"
+        ],
+        "limitations": [
+          "通告明确机构任期，未确认具体登机口、当班时间或所有订单自动迁移。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改签前让开单方核对具体申请、期限和新机场，确认可异地办理。",
+        "按海关提示处理后，在滨海口岸寻找中行退税代理点核对本人身份及办结状态。"
+      ],
+      "actionable_steps_en": [
+        "Check the application, deadline and new airport with the issuing side before rebooking.",
+        "After following Customs prompts at Binhai, find the Bank of China refund point to verify identity and completion."
+      ],
+      "pitfalls_or_warnings": [
+        "通告明确机构任期，未确认具体登机口、当班时间或所有订单自动迁移。"
+      ],
+      "structured_facts": {
+        "regional_start_month": "2025-06",
+        "airports": [
+          "北京首都",
+          "北京大兴",
+          "天津滨海"
+        ],
+        "agent": "中国银行天津市分行",
+        "term": [
+          "2025-10-01",
+          "2027-09-30"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://tianjin.chinatax.gov.cn/11294000000/0200/020001/20260331163116810.shtml",
+          "publisher": "天津港保税区税务分局（京津互认业务说明）",
+          "tier": "S1",
+          "excerpt": "保税区税务分局整理的京津互认办事说明列三机场。"
+        },
+        {
+          "url": "https://tianjin.chinatax.gov.cn/11200000000/0100/010003/20250929145252941.shtml",
+          "publisher": "国家税务总局天津市税务局",
+          "tier": "S1",
+          "excerpt": "天津税务局2025年第7号通告明确中行天津分行任期。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "开单地代理和离境地代理审核分工。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.east-hub-departure",
+      "domain": "payments_tax_shopping",
+      "subtopic": "restricted_area_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "从上海东方枢纽国际商务合作区离境，退税跟哪边的时间走",
+      "title_en": "Refund hours when exiting via Shanghai’s Eastern Hub business zone",
+      "summary_zh": "上海税务局单列合作区代理点，在联检大楼二楼出发层隔离区、登机转泊口附近。周一至周日按区内办公时间办理。",
+      "summary_en": "The zone has a separately listed agent near the boarding transfer point in the restricted departures area on level 2 of the joint inspection building. Daily service follows the zone’s office hours.",
+      "applicability": {
+        "who": "已获准经该区离境的境外商务旅客",
+        "when": "确认合作区实际离境动线时",
+        "conditions": [
+          "从上海东方枢纽国际商务合作区联检大楼出发"
+        ],
+        "limitations": [
+          "普通浦东机场机票不代表有权进入该区，未确认固定钟点或深夜服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先与区内服务人员核实当天办公时间及本人能否到达该隔离区。",
+        "按需完成海关验核后在二楼登机转泊口附近找代理点。"
+      ],
+      "actionable_steps_en": [
+        "Ask zone staff about office hours and whether your route reaches this restricted area.",
+        "After any required Customs check, find the agent near the level 2 boarding transfer point."
+      ],
+      "pitfalls_or_warnings": [
+        "普通浦东机场机票不代表有权进入该区，未确认固定钟点或深夜服务。"
+      ],
+      "structured_facts": {
+        "location_list_date": "2026-07-15",
+        "counter": "合作区联检大楼二楼出发层隔离区登机转泊口附近",
+        "hours": "每天按区内办公时间",
+        "fixed_clock_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/blwz/201812/t443138.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "办理位置清单第6项单列合作区二楼代理点和区内办公时间。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "区分海关验核与代理审核。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.flight-change-after-deadline",
+      "domain": "payments_tax_shopping",
+      "subtopic": "airport_change",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海预领后航班改到承诺期限外，扣回后还能申请吗",
+      "title_en": "Flight moved past the Shanghai advance deadline",
+      "summary_zh": "上海税务局说明，未履行协议而超期时，代理机构自承诺离境期限期满之日起三个工作日内通过预授权追回预付金。实际离境时再由离境地代理按规定审核。",
+      "summary_en": "Shanghai tax guidance says that if the agreed exit deadline is missed, the agent recovers the advance through the card authorization within three working days of that deadline. The exit agent reviews eligibility again at actual departure.",
+      "applicability": {
+        "who": "在上海已领取即买即退预付金的境外旅客",
+        "when": "航班延期导致无法履行离境期限时",
+        "conditions": [
+          "仅为未按期离境，区别于审核认定商品等不符合政策"
+        ],
+        "limitations": [
+          "不能保证延期或再次获退。符合期限但经审核不符合政策的，公告另列追回且不再办理该笔退税。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照预付协议和改签日期，向原代理确认是否已超期、款项是否被追回。",
+        "实际离境时携带商品、身份和交易资料，说明追回情况并请离境代理重新审核。"
+      ],
+      "actionable_steps_en": [
+        "Compare the new date with the agreement. Ask the original agent about the deadline and recovery.",
+        "At actual exit bring the goods, ID and transaction records. Explain any recovery and request the applicable review."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证延期或再次获退。符合期限但经审核不符合政策的，公告另列追回且不再办理该笔退税。"
+      ],
+      "structured_facts": {
+        "guidance_date": "2026-08-07",
+        "trigger": "未履行承诺离境期限",
+        "recovery_workdays_from_deadline": 3,
+        "reassessment": "实际离境地按政策审核",
+        "automatic_extension_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "第三问分别说明协议超期与不符合退税政策的处理结果。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249785/content.html",
+          "publisher": "商务部等六部门（商消费发〔2026〕74号）",
+          "tier": "S1",
+          "excerpt": "异地口岸可办结，预付期限另有要求。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.hekou-nanxi-road",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_land",
+      "cities": [
+        "hekou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河口公路口岸出境，退税去哪一层，能收现金吗",
+      "title_en": "Where is the Hekou road crossing refund desk and can it pay cash?",
+      "summary_zh": "自 2026 年 7 月 1 日起，河口公路口岸在南溪河联检大楼二楼办完出境手续后的指定区域设退税点。普通退税以人民币办理，退税金额不超过 2 万元可选现金或银行转账，超过则转账。",
+      "summary_en": "Since July 1, 2026, Hekou road port has a refund area on level 2 of the Nanxi River inspection building after exit formalities. Standard refunds up to CNY 20,000 inclusive can be cash or bank transfer. Larger refunds require bank transfer.",
+      "applicability": {
+        "who": "经河口公路口岸离境的境外旅客",
+        "when": "在南溪河联检大楼办理普通退税时",
+        "conditions": [
+          "未在店内领取预付金，实际走公路口岸"
+        ],
+        "limitations": [
+          "现金判断看退税额，非购物总价。工行云南省分行公告合作期至2027年3月31日，届满须重查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留商品、证件、申请单和发票资料，按海关提示完成必要验核。",
+        "办妥出境手续后到二楼指定区域向工行代理点确认可用退付方式。"
+      ],
+      "actionable_steps_en": [
+        "Keep the goods, ID, application and invoice available for any required Customs checks.",
+        "After exit formalities, ask the ICBC agent in the designated level 2 area about your payout options."
+      ],
+      "pitfalls_or_warnings": [
+        "现金判断看退税额，非购物总价。工行云南省分行公告合作期至2027年3月31日，届满须重查。"
+      ],
+      "structured_facts": {
+        "service_from": "2026-07-01",
+        "location": "南溪河联检大楼二楼出境手续后指定区域",
+        "agent": "工行云南省分行",
+        "agent_term_through": "2027-03-31",
+        "cash_option_refund_cny_lte": 20000
+      },
+      "sources": [
+        {
+          "url": "https://www.hhhk.gov.cn/info/3751/400891.htm",
+          "publisher": "红河州财政局等五部门、河口海关（2026年第2号公告）",
+          "tier": "S1",
+          "excerpt": "公告第一至三项和第六项列启动日期、地点、代理期、人民币现金或转账及线上确认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "系统决定是否需海关验核。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.hengqin-boundary",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_land",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "从横琴回珠海市区能办赴澳离境退税吗",
+      "title_en": "Does returning to downtown Zhuhai count as exiting via Hengqin?",
+      "summary_zh": "横琴离境退税服务点于 2026 年 7 月 1 日启用。横琴口岸连接澳门。经横琴大桥或城轨横琴站去内地其他地区属于二线通行，不能按经横琴赴澳离境处理。",
+      "summary_en": "Hengqin’s departure refund service opened July 1, 2026. Hengqin Port connects to Macao. Traveling over Hengqin Bridge or by rail to another mainland destination is a secondary boundary crossing, not a departure to Macao.",
+      "applicability": {
+        "who": "在横琴购物后前往珠海市区或澳门的旅客",
+        "when": "选择实际出境通道时",
+        "conditions": [
+          "已在备案商店开单，核对本人实际离境行程"
+        ],
+        "limitations": [
+          "不推定任何通行资格、退税柜台楼层或全天受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购物时先向退税商店索取申请单，确认封装商品与单据对应。",
+        "若从横琴口岸赴澳，按提示完成海关环节后找退税代理。若回市区，另核实后续实际离境口岸。"
+      ],
+      "actionable_steps_en": [
+        "Get the refund form at the participating store and match any sealed goods to the paperwork.",
+        "For Macao via Hengqin Port, follow Customs instructions and then see the agent. For downtown Zhuhai, check your later exit point instead."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定任何通行资格、退税柜台楼层或全天受理。"
+      ],
+      "structured_facts": {
+        "opened": "2026-07-01",
+        "macao_exit": "横琴口岸",
+        "mainland_routes": [
+          "横琴大桥",
+          "城轨横琴站"
+        ],
+        "counter_floor": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3920814.html",
+          "publisher": "横琴粤澳深度合作区财政局",
+          "tier": "S1",
+          "excerpt": "合作区财政局7月2日发布前一日启用及密封袋政策。"
+        },
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3927076.html",
+          "publisher": "横琴粤澳深度合作区行政法务局",
+          "tier": "S1",
+          "excerpt": "行政法务局区分一线口岸、二线通道及购物开单与申报流程。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.jiefangbei-chengdu",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_payout",
+      "cities": [
+        "chongqing",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "解放碑预领可选现金吗，改从成都天府飞怎么办",
+      "title_en": "Cash at Jiefangbei and a change to Chengdu Tianfu",
+      "summary_zh": "重庆税务局列举民族路工行重庆解放碑支行集中退付点，现场签约、信用卡预授权后可问现金或第三方支付。川渝互认明确列有成都天府与重庆江北机场。",
+      "summary_en": "Chongqing tax authorities identify the ICBC Jiefangbei branch on Minzu Road for advances by cash or third-party payment after agreement and card authorization. The regional arrangement names Chengdu Tianfu and Chongqing Jiangbei airports.",
+      "applicability": {
+        "who": "在重庆办理即买即退后改飞成都的旅客",
+        "when": "选择市内预付方式及重新订票前",
+        "conditions": [
+          "申请符合条件且预付协议仍可履行"
+        ],
+        "limitations": [
+          "两机场是已列例子，并非全国仅限两处。不能推断双流机场、任意钱包或实时到账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去民族路网点前确认当日服务，说明拟从天府离境，核对协议及可用收款方式。",
+        "在天府按海关提示办理并请离境地代理核对身份办结，勿重复领款。"
+      ],
+      "actionable_steps_en": [
+        "Confirm desk availability, tell the Minzu Road branch about Tianfu and check the agreement and payout options.",
+        "Follow Customs prompts at Tianfu and have the exit agent verify identity and finalize the advance. Do not claim it twice."
+      ],
+      "pitfalls_or_warnings": [
+        "两机场是已列例子，并非全国仅限两处。不能推断双流机场、任意钱包或实时到账。"
+      ],
+      "structured_facts": {
+        "local_report": "2025-09-05",
+        "downtown": "民族路工行重庆解放碑支行",
+        "advance_options": [
+          "现金",
+          "第三方便捷支付"
+        ],
+        "named_airports": [
+          "成都天府",
+          "重庆江北"
+        ],
+        "remote_review_from": "2026-09-01"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242918/content.html",
+          "publisher": "国家税务总局重庆市税务局",
+          "tier": "S1",
+          "excerpt": "重庆税务列解放碑支行、预授权及现金或第三方支付，另列川渝两机场互认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "9月1日起符合协作条件的开单地可线上审核，离境地核对身份办结。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.online-order-eligibility",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_document_gap",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "网购送到酒店，品牌实体店能退税就代表网单也行吗",
+      "title_en": "Does a brand’s refund-store status cover its online orders?",
+      "summary_zh": "税总货劳发〔2026〕37号允许地方按条件试点网上商店离境退税。实体店有标识不能证明网店参加试点。关键是该笔线上订单能否由参与的退税商店开具对应申请单。",
+      "summary_en": "National guidance allows local pilots for online refund stores. A sign at a physical branch does not establish online participation. Confirm that a participating seller can issue a departure refund form for the exact online order.",
+      "applicability": {
+        "who": "通过网上商店购买实物并寄送到境内酒店的境外旅客",
+        "when": "下单前或离境前只有电子普通发票时",
+        "conditions": [
+          "商品本人携带离境，尚需核实线上销售主体及开单资格"
+        ],
+        "limitations": [
+          "没有核实任何具体平台、酒店或分店参加试点。电子发票本身不能替代申请单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前问清发票销售方、具体网上渠道是否参加试点、如何取得申请单。",
+        "已下单时拿本人证件和发票信息找实际退税商店核对，别指望同品牌另一家店代开。"
+      ],
+      "actionable_steps_en": [
+        "Before payment identify the invoicing seller, check the specific online channel and ask how to get the form.",
+        "For an existing order, show ID and invoice details to the actual seller. Do not rely on another branch to issue its form."
+      ],
+      "pitfalls_or_warnings": [
+        "没有核实任何具体平台、酒店或分店参加试点。电子发票本身不能替代申请单。"
+      ],
+      "structured_facts": {
+        "pilot_notice_date": "2026-07-13",
+        "scope": "地方网上商店试点",
+        "confirm": [
+          "销售主体",
+          "具体网上渠道参与情况",
+          "本单申请单开具能力"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "第三部分要求地方选取符合对接条件的网上退税商店试点。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局（2025年第11号公告修订管理办法）",
+          "tier": "S1",
+          "excerpt": "第八、九条规定向退税商店索取申请单并记录对应发票信息。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.return-trip-invoice",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_document_gap",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上次来华买的货，这次入境能补开退税申请单吗",
+      "title_en": "Can I get a new refund form for a purchase on my previous visit?",
+      "summary_zh": "商店开单时要核实最后一次入境日期。销售发票日期早于最后入境日，或凭证件无法确认最后入境日期，商店不得开具申请单。",
+      "summary_en": "The store must check the latest entry date. It cannot issue the application if the invoice predates that entry or the latest entry date cannot be determined from the valid ID.",
+      "applicability": {
+        "who": "短期内多次出入境、原购物未开申请单的旅客",
+        "when": "返程前准备补开退税申请单时",
+        "conditions": [
+          "申请的是新单，原销售发票开在上一次停留期间"
+        ],
+        "limitations": [
+          "仅针对商店开单，不判断已办结业务。距购买时间短不能消除跨次入境问题。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将销售发票日期与本人最近入境日对照。",
+        "请原店按真实证件记录核对。若发票在上次停留期开具，不要等到机场才要求补单。"
+      ],
+      "actionable_steps_en": [
+        "Compare the invoice date with your most recent entry.",
+        "Have the original store check your actual documents. Do not rely on an airport desk to issue a form for a previous stay."
+      ],
+      "pitfalls_or_warnings": [
+        "仅针对商店开单，不判断已办结业务。距购买时间短不能消除跨次入境问题。"
+      ],
+      "structured_facts": {
+        "basis": "离境退税管理办法第九、十条",
+        "date_test": "发票不得早于最后入境日",
+        "latest_entry_unverifiable": "不得开单"
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局（2025年第11号公告修订管理办法）",
+          "tier": "S1",
+          "excerpt": "第九、十条列最后入境日期核对义务及不得开单情况。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.service-code-proof",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_document_gap",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "退税服务码里有发票，怎么确认是否已经退到钱",
+      "title_en": "Does an invoice in the departure refund code mean payment is complete?",
+      "summary_zh": "全国离境退税服务码可以查申请单、销售发票、办理进度和资金退付情况。发票可见只证明有发票记录，应分别查看办理及资金状态。",
+      "summary_en": "The national departure tax refund code can show the application, invoice, processing progress and payout status. A visible invoice alone does not confirm that money has been paid.",
+      "applicability": {
+        "who": "持电子资料且需核实状态的境外旅客",
+        "when": "离境前确认申请单和实际退付状态时",
+        "conditions": [
+          "已通过税务部门离境退税服务码办理或查询"
+        ],
+        "limitations": [
+          "服务码不替代本人证件和必要的实物验核。未确认某个柜台设备状态或账户入账时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过商店或代理点的官方服务码入口分别查看申请单和退付状态。",
+        "若需要纸质资料，向退税商店索取。记录不齐时离境前向商店或代理核对。"
+      ],
+      "actionable_steps_en": [
+        "Use the official code at a store or agent to check the application and payout separately.",
+        "Request paper copies from the refund store if needed. Ask the store or agent about missing records before departure."
+      ],
+      "pitfalls_or_warnings": [
+        "服务码不替代本人证件和必要的实物验核。未确认某个柜台设备状态或账户入账时间。"
+      ],
+      "structured_facts": {
+        "notice_date": "2026-07-13",
+        "query_fields": [
+          "申请单",
+          "销售发票",
+          "退税办理进度",
+          "资金退付情况"
+        ],
+        "paper_copies_from": "退税商店"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "第一、四部分列纸质资料应需提供及服务码四类查询信息。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.shanghai-yantai-transfer",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_airport",
+      "cities": [
+        "shanghai",
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海买的相机从烟台飞走，国内段就要退税吗",
+      "title_en": "Shanghai purchase with an international departure from Yantai",
+      "summary_zh": "山东税务局记录过上海购物、烟台蓬莱国际机场离境退税的实例。若先到烟台再飞出境，找蓬莱机场离境退税代理服务中心。直挂行李前要先确认在离境地能否出示商品。",
+      "summary_en": "Shandong tax authorities document a Shanghai purchase refunded at Yantai Penglai International Airport. If you leave China there, use the airport’s departure refund service center. Before checking through a bag, confirm you can present the goods at exit.",
+      "applicability": {
+        "who": "从上海乘国内段到烟台后离境的旅客",
+        "when": "国内段首次交运行李前",
+        "conditions": [
+          "普通退税申请，烟台为实际离境点"
+        ],
+        "limitations": [
+          "个案不证明机场提供行李调取或直挂件转验，未核实代理中心楼层、时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在上海交运前说明需要离境退税，问航空公司能否在烟台提取商品供查验。",
+        "到烟台按海关提示处理，之后到蓬莱机场离境退税窗口办理。"
+      ],
+      "actionable_steps_en": [
+        "Before bag drop in Shanghai, ask the airline whether your goods can be made available in Yantai for inspection.",
+        "In Yantai follow Customs prompts, then use the departure tax refund desk at Penglai Airport."
+      ],
+      "pitfalls_or_warnings": [
+        "个案不证明机场提供行李调取或直挂件转验，未核实代理中心楼层、时刻。"
+      ],
+      "structured_facts": {
+        "case_report": "2026-04-01",
+        "purchase": "上海",
+        "exit": "烟台蓬莱国际机场离境退税代理服务中心",
+        "through_bag_transfer_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5248613/content.html",
+          "publisher": "国家税务总局山东省税务局",
+          "tier": "S1",
+          "excerpt": "税务局披露上海购物在烟台蓬莱机场窗口办理的实例及代理服务中心。"
+        },
+        {
+          "url": "https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14",
+          "publisher": "吉林省商务厅《离境退税政策问答手册》第13问",
+          "tier": "S1",
+          "excerpt": "需出示商品时注意先验核后托运。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "需验核的旅客须有物品、证件和电子资料。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.system-match-transfer",
+      "domain": "payments_tax_shopping",
+      "subtopic": "payout_exception",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "退税柜台系统无法比对，小额也能要求当场给现金吗",
+      "title_en": "Can I insist on cash if the refund system cannot match my claim?",
+      "summary_zh": "管理办法第二十三条允许代理机构在系统一时不能比对时先计算应退税额。待信息可用且比对无误后，在系统确认并通过银行转账办理。",
+      "summary_en": "Under Article 23 the agent may calculate the amount while the system cannot compare records. Once data are available and match, the agent confirms the claim in the system and pays by bank transfer.",
+      "applicability": {
+        "who": "已到离境退税代理点办理普通退税的旅客",
+        "when": "代理明确告知系统暂时无法比对时",
+        "conditions": [
+          "申请已交给代理，故障属于系统无法及时提供比对信息"
+        ],
+        "limitations": [
+          "不适用于未到柜台或资料本身不符。没有保证现金先付、固定到账时间或任意境外账户均受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问清是系统暂时无法比对，还是单据内容不一致。",
+        "若按第二十三条处理，离开前核实转账资料提交渠道及查询方式，保留办理记录。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the system is unavailable or the records actually disagree.",
+        "If Article 23 applies, confirm the bank-detail submission channel and follow-up method before leaving. Keep the case record."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于未到柜台或资料本身不符。没有保证现金先付、固定到账时间或任意境外账户均受理。"
+      ],
+      "structured_facts": {
+        "basis": "2025年第11号公告所附办法第二十三条",
+        "trigger": "系统暂不能提供信息比对",
+        "payment_after_match": "银行转账",
+        "fixed_posting_days": null
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局（2025年第11号公告修订管理办法）",
+          "tier": "S1",
+          "excerpt": "第二十三条规定可先算税额，恢复后核对无误再确认转账。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s6.payments_tax_shopping.wuxi-t1-bag",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_airport",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡硕放 T1 退税物品在箱里，何时可以交运",
+      "title_en": "When can I hand over my suitcase at Wuxi Shuofang T1?",
+      "summary_zh": "无锡税务局列明的退税代办点在 T1 国际出发隔离厅内。先在托运前确认海关验核状态，需要出示物品就先验核，完成后再交运。",
+      "summary_en": "Wuxi’s refund agent is inside the international departures restricted area of T1. Check Customs status before bag drop. Present the goods first if selected, then hand over the bag.",
+      "applicability": {
+        "who": "携退税商品从无锡直接离境的境外旅客",
+        "when": "在硕放机场交运行李前",
+        "conditions": [
+          "实际从T1国际出发，商品仍可取出"
+        ],
+        "limitations": [
+          "未公布海关验核台编号或柜台当班时间。税务局所列隔离厅位置是代理点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示证件和申请资料，告诉工作人员箱内有退税物品，按海关提示处理。",
+        "确认免验或验核办结后交运，到 T1 国际出发隔离厅找退税代办点。"
+      ],
+      "actionable_steps_en": [
+        "Have your ID and application ready. Tell staff the bag contains refund goods and follow Customs instructions.",
+        "Once exempt or cleared, check the bag. Find the refund agent in the T1 international departures restricted area."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布海关验核台编号或柜台当班时间。税务局所列隔离厅位置是代理点。"
+      ],
+      "structured_facts": {
+        "agent": "T1候机楼国际出发隔离厅",
+        "location_report": "2026-04-22",
+        "paperless_from": "2026-07-01",
+        "before_bag_drop": "核对验核状态并完成所需查验",
+        "customs_desk_number": null
+      },
+      "sources": [
+        {
+          "url": "https://jiangsu.chinatax.gov.cn/art/2026/4/22/art_8504_1730320.html",
+          "publisher": "无锡高新区（新吴区）税务局",
+          "tier": "S1",
+          "excerpt": "无锡税务部门现场核实代办点在T1国际出发隔离厅内。"
+        },
+        {
+          "url": "https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14",
+          "publisher": "吉林省商务厅《离境退税政策问答手册》第13问",
+          "tier": "S1",
+          "excerpt": "只引用托运前完成必要验核的顺序。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249785/content.html",
+          "publisher": "商务部等六部门（商消费发〔2026〕74号）",
+          "tier": "S1",
+          "excerpt": "2026年7月1日起推行无纸化和小额抽检。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局（税总货劳发〔2026〕37号）",
+          "tier": "S1",
+          "excerpt": "按系统提示区分需验核和免验。"
+        }
+      ]
+    },
+    {
       "id": "dutyfree.community.tax-refund-vs-downtown-vs-hainan-choice",
       "domain": "payments_tax_shopping",
       "subtopic": "channel_comparison_community",
@@ -3742,7 +5419,7 @@
           "高税率进口奢侈品或欧美日韩大牌美妆在免税店的价格优势通常显著大于普通有税商场退9%税，但在国内购买前仍应与旅客母国/中转机场免税价横向比价"
         ],
         "limitations": [
-          "属于S3社区综合经验与消费选型参考，单品实际标价、门店促销活动及汇率波动均会导致最终价差变化"
+          "属于社区综合经验与消费选型参考，单品实际标价、门店促销活动及汇率波动均会导致最终价差变化"
         ]
       },
       "actionable_steps_zh": [
@@ -3799,7 +5476,7 @@
           "旅客随身带入的免税烟酒总价值同时计入个人整体免税限额"
         ],
         "limitations": [
-          "上海英文旧版指南（2023年12月）仍写雪茄100支，而2024年底《进境物品关税、增值税、消费税征收办法》配套规定将雪茄免税额调整为20支（港澳10支）并对电子烟设专项限量——本条目已显式标明该口径差异（conflicts），携带雪茄或电子烟前务必按最新公告执行"
+          "上海英文旧版指南（2023年12月）仍写雪茄100支，而2024年底《进境物品关税、增值税、消费税征收办法》配套规定将雪茄免税额调整为20支（港澳10支）并对电子烟设专项限量——该口径存在新旧差异，携带雪茄或电子烟前务必按最新公告执行"
         ]
       },
       "actionable_steps_zh": [
@@ -4076,7 +5753,7 @@
           "深圳、广州、成都、上海新开/重装市内免税店普遍采取“免税区（60日内出境口岸提货）+有税区（面向所有消费者，支持离境退税/即买即退）”双轨模式，并设有国潮文创与科技精品专区"
         ],
         "limitations": [
-          "北京现有市内免税店新址重装进展及杭州未来是否获批增设市内免税店属于动态政策事项",
+          "北京现有市内免税店新址重装进展及杭州未来是否获批增设市内免税店属于动态政策事项，请以官方最新公告为准",
           "具体各店当日营业时间与最晚机场提货截单时间请以到店前官方查询为准"
         ]
       },
@@ -4682,7 +6359,7 @@
           "社区经验因发卡行（如Chase、Revolut、Wise、Amex等）及所属国监管差异存在明显个体差别，不能替代平台最新官方条款"
         ],
         "limitations": [
-          "属于S3用户社区经验汇总；部分用户提到的“请求商家拆单至200元以下免3%手续费”在实务中需完全尊重商户意愿，不可强求且部分连锁收银系统不支持拆单"
+          "属于用户社区经验汇总；部分用户提到的“请求商家拆单至200元以下免3%手续费”在实务中需完全尊重商户意愿，不可强求且部分连锁收银系统不支持拆单"
         ]
       },
       "actionable_steps_zh": [
@@ -5284,7 +6961,7 @@
         ],
         "limitations": [
           "城际铁路、有轨电车或跨市接驳线路的卡组织支持范围可能与市内地铁主网略有差异，以现场闸机标识为准",
-          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认"
+          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认，相关字段，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -5737,7 +7414,7 @@
           "使用手机计算器直接向摊主输入心理价位数字，是跨越语言障碍礼貌议价的最清晰方式"
         ],
         "limitations": [
-          "属于S3社区文化经验指引，不同城市集市摊主的报价水分与议价空间差异较大，切勿生搬硬套单一砍价比例"
+          "属于社区文化经验指引，不同城市集市摊主的报价水分与议价空间差异较大，切勿生搬硬套单一砍价比例"
         ]
       },
       "actionable_steps_zh": [
@@ -6363,7 +8040,7 @@
           "社区分享基于特定航班与航站楼个案，2026年7月全面实施1万元以下小额抽检后排队时长已有显著改善，但大额商品与高峰时段仍须留足余量"
         ],
         "limitations": [
-          "属于S3旅客社区实战经验，各机场现场柜台排班与投递箱规则以离境当日口岸官方公告为准"
+          "属于旅客社区实战经验，各机场现场柜台排班与投递箱规则以离境当日口岸官方公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -6878,7 +8555,7 @@
         ],
         "limitations": [
           "天府机场距成都市区较远（地铁18号线/打车约需50–70分钟），加上退税核验建议至少提前3小时从市区出发",
-          "两机场2026年底夜间深夜时段退税柜台是否24小时人工值守未在本次公开页逐一核实"
+          "两机场2026年底夜间深夜时段退税柜台是否24小时人工值守未在本次公开页逐一核实，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [

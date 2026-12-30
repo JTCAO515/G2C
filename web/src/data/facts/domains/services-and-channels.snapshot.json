@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
-  "domain_sha256": "7197eea657a4ec2d0efe0b5ee05ed4a4834f11b03743873f3ed1c663a7c79d84",
-  "pack_count": 9,
-  "entry_count": 178,
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
+  "domain_sha256": "5d62ccbdf7444479f80a38b01ccf4f49bbdeabc643e6c40595a1d25540cc50ba",
+  "pack_count": 10,
+  "entry_count": 192,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 162,
+    "official_fact": 176,
     "community_experience": 16
   },
   "source_tier_counts": {
-    "S1": 162,
+    "S1": 176,
     "S2": 0,
     "S3": 16
   },
@@ -3865,6 +3865,841 @@
           "publisher": "中国驻美国大使馆",
           "tier": "S1",
           "excerpt": "单方面免签旅客换证出境的核验规则见第14项。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.chimelong-hotel-show",
+      "domain": "services_channels",
+      "subtopic": "attraction_lost_property",
+      "cities": [
+        "guangzhou",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长隆看演出后回酒店，玩具可能落在两个地方",
+      "title_en": "Toy missing between a Chimelong show and the resort hotel",
+      "summary_zh": "演出或乐园内遗失，常规运营时间向场馆入口的游客服务中心或驿站询问。酒店内找客房中心或大堂经理。已经离开度假区可拨 4008-830083，官网列人工服务 09:00–18:00。",
+      "summary_en": "For a show venue or park, ask at the entrance guest service center or station during regular operations. For a hotel loss ask housekeeping or the lobby manager. After leaving the resort, call 4008-830083. Listed staffed hours are 09:00–18:00.",
+      "applicability": {
+        "who": "长隆度假区游客",
+        "when": "行程包括乐园、演出或度假区酒店",
+        "conditions": [
+          "先指明广州或珠海及确切场馆、酒店"
+        ],
+        "limitations": [
+          "未满18岁拨打前须获父母或监护人许可。不能假定两处共用失物库。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别按演出座位和客房最后见到的时间查询，问清物品交接点。",
+        "「玩具可能落在观众席，也可能留在客房。可以分别联系哪两个服务点？」"
+      ],
+      "actionable_steps_en": [
+        "Check separately using the show seat and the last time seen in the room. Confirm the handover point.",
+        "“The toy may be in the audience area or hotel room. Which two desks should I check with?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未满18岁拨打前须获父母或监护人许可。不能假定两处共用失物库。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "after_departure": "4008-830083",
+        "published_contact_hours": "09:00–18:00",
+        "parental_permission_below": 18,
+        "hotel": [
+          "housekeeping",
+          "lobby manager"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/question/",
+          "publisher": "长隆旅游度假区",
+          "tier": "S1",
+          "excerpt": "长隆FAQ按演艺场馆或乐园入口、酒店客房中心或大堂经理、离开后分流，列电话及未成年人许可。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.cz-can-cabin-claim",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航抵达广州，座椅袋里落了物品找哪个部门",
+      "title_en": "A seat-pocket item on a China Southern flight into Guangzhou",
+      "summary_zh": "南航官网所列白云机场遗失物查询可通过广州南航国内行李查询 020-86122921、国际行李查询 020-86122913 联系。核实失物后，按指定地址领取。",
+      "summary_en": "For the Baiyun service listed by China Southern, contact Guangzhou domestic baggage enquiries at 020-86122921 or international enquiries at 020-86122913. Confirm the match before going to the assigned pickup address.",
+      "applicability": {
+        "who": "乘南航抵达广州白云的旅客",
+        "when": "发现物品遗落在客舱",
+        "conditions": [
+          "限南航FAQ明确的白云机场服务"
+        ],
+        "limitations": [
+          "不能用于推断其他机场的交付点或托运行李赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备航班、日期、座位和物品描述。本人带有效证件，代领需委托书及双方有效证件。",
+        "「东西在座椅袋里，不是托运行李。请确认领回地址及代领要求。」"
+      ],
+      "actionable_steps_en": [
+        "Have the flight, date, seat and item description ready. Bring valid ID. A representative needs authorization and both parties’ valid IDs.",
+        "“It was in the seat pocket, not checked baggage. Please confirm the collection address and proxy requirements.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能用于推断其他机场的交付点或托运行李赔付。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "carrier": "CZ",
+        "airport": "CAN",
+        "domestic": "020-86122921",
+        "international": "020-86122913",
+        "proxy_requires": [
+          "authorization",
+          "both IDs"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/baggage/lost-and-found.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航FAQ将该查领服务限定在广州白云，提供国内、国际行李查询部门分工与交付核验要求。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.hgh-courier-authorization",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州萧山机场找到失物，怎样委托快递取件",
+      "title_en": "Arrange courier pickup at Hangzhou Xiaoshan Airport",
+      "summary_zh": "向机场核实物品特征、遗失地点后，先通过指定邮箱或小程序按要求提交授权委托书，再自己联系快递上门。取件员须出示有效身份证明，核对物品并签字。",
+      "summary_en": "Verify the item and location with the airport. Submit the required authorization through its designated email or mini program, then arrange courier pickup yourself. The courier needs valid ID and signs after checking the item.",
+      "applicability": {
+        "who": "失物已由萧山机场接收的旅客",
+        "when": "已经离开杭州，无法到场",
+        "conditions": [
+          "仅限机场失物招领确认可交接的物品"
+        ],
+        "limitations": [
+          "须另核实承运限制和收件范围，机场未承诺国际寄送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨 0571-96299 转 5 确认授权格式和取件位置。",
+        "「我已经离开杭州。授权书通过哪个入口提交？快递员到哪里取件？」"
+      ],
+      "actionable_steps_en": [
+        "Call 0571-96299 ext. 5 to confirm the authorization format and pickup location.",
+        "“I’ve left Hangzhou. Where do I submit the authorization and where should the courier collect the item?”"
+      ],
+      "pitfalls_or_warnings": [
+        "须另核实承运限制和收件范围，机场未承诺国际寄送。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "HGH",
+        "inquiry": "0571-96299",
+        "extension": "5",
+        "courier_booked_by": "owner",
+        "advance_authorization": true,
+        "courier_id_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/mobile/notice/lost.html",
+          "publisher": "杭州萧山国际机场",
+          "tier": "S1",
+          "excerpt": "失物认领第1、4项。核实地点与特征，先交授权书，失主自行联络快递，取件员出示证件并签收。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.hgh-power-bank-hold",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "萧山机场遗落充电宝和充电器，保管期一样吗",
+      "title_en": "Power bank versus charger retention at Hangzhou Airport",
+      "summary_zh": "机场把充电器列为普通数码配件，通常保管一年。落在机场公告所列危险品类别、且符合该条限定的充电宝和备用锂电池只保管七日。尽快让失物处确认分类。",
+      "summary_en": "The airport lists chargers as ordinary accessories generally kept for a year. Power banks and spare lithium batteries that fall within its specified seven-day category have a much shorter window. Ask staff to classify the item promptly.",
+      "applicability": {
+        "who": "在萧山机场丢失数码配件的旅客",
+        "when": "想等返程再认领",
+        "conditions": [
+          "七日仅指机场规定中不受所列航空危险品规则限制的相应失物"
+        ],
+        "limitations": [
+          "不推及所有电池，保管期不表示可寄递或可带上飞机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨0571-96299转5核实保管地点。T3到达层12号门斜对面，T4二层国际及港澳台到达出口右侧约50米。",
+        "「有一个充电宝和一个插墙充电器。能分别查保管期限和最后领取日吗？」"
+      ],
+      "actionable_steps_en": [
+        "Call 0571-96299 ext. 5. T3 is diagonally opposite arrivals door 12. T4 is about 50 m right of the international and regional arrivals exit on level 2.",
+        "“There’s a power bank and a wall charger. Could you check each item’s retention period and last pickup date?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推及所有电池，保管期不表示可寄递或可带上飞机。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "HGH",
+        "ordinary_charger_years": 1,
+        "qualifying_power_bank_days": 7,
+        "scope_zh": "仅按机场公告第5项适用范围分类"
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/mobile/notice/lost.html",
+          "publisher": "杭州萧山国际机场",
+          "tier": "S1",
+          "excerpt": "失物保管提示区分手机、充电器和符合公告条件的充电宝或备用锂电池，列出T3与T4位置。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.hkg-cabin-public-split",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场，耳机可能在机舱或到达大厅",
+      "title_en": "Earbuds left in the cabin or arrivals at Hong Kong Airport",
+      "summary_zh": "香港机场公共区域失物可联系 T1 抵港层 L5 的 5A005 室，电话 +852 2182 2018。机上遗留物和未到行李应问行李认领大厅的行李查询柜台，或联系该航司的客运代理。",
+      "summary_en": "For public areas at Hong Kong Airport, contact Airport Lost and Found in T1 arrivals, L5, room 5A005, on +852 2182 2018. For cabin items or missing baggage use the baggage enquiry desk in reclaim or the airline’s passenger handling agent.",
+      "applicability": {
+        "who": "到港旅客",
+        "when": "无法确定最后使用物品的位置",
+        "conditions": [
+          "香港国际机场，区分航站楼与机上"
+        ],
+        "limitations": [
+          "交到机场失物处的物品最长保管三个月，易腐食品除外。不能直接套用到航司。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别记下航班座位与到达厅停留位置。已离开限制区可联系航司代理。",
+        "「我在飞机上和抵港大厅都用过耳机。能查一下机场的登记，并告诉我航司代理是哪家吗？」"
+      ],
+      "actionable_steps_en": [
+        "Note the flight, seat and stops in arrivals. If outside reclaim, contact the airline’s handling agent.",
+        "“I used my earbuds on board and in arrivals. Can you check the airport register and identify my airline’s handling agent?”"
+      ],
+      "pitfalls_or_warnings": [
+        "交到机场失物处的物品最长保管三个月，易腐食品除外。不能直接套用到航司。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "HKG",
+        "terminal_office": "T1 L5 5A005",
+        "telephone": "+85221822018",
+        "aircraft_channel": "airline passenger handling agent",
+        "max_months_excluding_perishable_food": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/detail.page?dcrPath=lost-and-found",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "机场失物处与机上遗留物分流，列明T1抵港层位置和电话，易腐食品不适用一般最长保管期。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.mtr-bus-online-status",
+      "domain": "services_channels",
+      "subtopic": "metro_lost_property",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港轻铁转港铁巴士，发现物品不见了",
+      "title_en": "Lost property between Hong Kong Light Rail and an MTR Bus",
+      "summary_zh": "港铁线上失物登记涵盖重铁、轻铁和港铁巴士。过去六周内遗失可用 Lost Property Registration，已登记可用 Lost Property Handling Status 查近六周报失进度。",
+      "summary_en": "MTR’s online service includes heavy rail, Light Rail and MTR Bus. For losses within the previous six weeks, use Lost Property Registration. Use Lost Property Handling Status to check reports from the past six weeks.",
+      "applicability": {
+        "who": "香港港铁网络乘客",
+        "when": "不确定遗失在轻铁还是港铁巴士上",
+        "conditions": [
+          "先确认巴士由港铁运营"
+        ],
+        "limitations": [
+          "六周是在线登记或查询范围，不能当作承诺保管期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "列明两程路线和换乘点。香港本地失物热线 2861 0020，官网列每天 08:00–20:00。",
+        "「我在轻铁转港铁巴士时遗失物品。已登记了，请问怎样跟进？」"
+      ],
+      "actionable_steps_en": [
+        "List both routes and the interchange. The local lost-property hotline is 2861 0020, listed daily from 08:00 to 20:00.",
+        "“I lost something between Light Rail and an MTR Bus. How can I track my existing report?”"
+      ],
+      "pitfalls_or_warnings": [
+        "六周是在线登记或查询范围，不能当作承诺保管期。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "operator": "MTR",
+        "included": [
+          "Heavy Rail",
+          "Light Rail",
+          "MTR Bus"
+        ],
+        "online_weeks": 6,
+        "local_phone": "2861 0020"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/lost.html",
+          "publisher": "港铁公司",
+          "tier": "S1",
+          "excerpt": "登记页覆盖港铁重铁、轻铁和港铁巴士，过去六周遗失可登记并在处理进度入口查询。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/contact_us.html",
+          "publisher": "港铁公司",
+          "tier": "S1",
+          "excerpt": "联络页列失物热线2861 0020及每天8时至20时电话服务。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.mtr-delivery-exclusions",
+      "domain": "services_channels",
+      "subtopic": "metro_lost_property",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港港铁找到电脑和围巾，可以一起寄到外地吗",
+      "title_en": "Can MTR send a recovered laptop and scarf outside Hong Kong",
+      "summary_zh": "港铁核实后由失物办决定寄递资格。只限香港本地，到付。需当面核验的电子设备、现金及贵重物、时效性门票和承运限制品不适用。",
+      "summary_en": "MTR’s Lost Property Office decides after verification. Delivery is within Hong Kong only, paid by the recipient. Items requiring in-person checks such as electronics, valuables, cash, time-sensitive tickets and restricted items are excluded.",
+      "applicability": {
+        "who": "已由香港港铁确认失物的乘客",
+        "when": "无法亲自领取全部物品",
+        "conditions": [
+          "仅指港铁提供的失物寄递服务"
+        ],
+        "limitations": [
+          "不保证拆分寄件或酒店代收。符合条件的物品也须由失物办确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐件问是否可寄到本地住宅或指定自取点，另核收费和身份核验办法。",
+        "「电脑需要本人到场吗？围巾可以单独送到香港的自取点吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask item by item about a local residence or collection point, charges and identity checks.",
+        "“Do I need to collect the laptop in person? Could the scarf go separately to a Hong Kong pickup point?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证拆分寄件或酒店代收。符合条件的物品也须由失物办确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "local_only": true,
+        "payment": "receiver pays",
+        "decision_by": "MTR Lost Property Office",
+        "excluded_examples": [
+          "electronics requiring in-person checks",
+          "cash",
+          "jewellery",
+          "concert tickets"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/lost.html",
+          "publisher": "港铁公司",
+          "tier": "S1",
+          "excerpt": "港铁失物寄递仅本地到付，经核实后由失物办判断。需当面核实的电子器材、现金贵重品及时效性门票等排除。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.nanan-ride-vs-cab",
+      "domain": "services_channels",
+      "subtopic": "taxi_lost_property",
+      "cities": [
+        "quanzhou",
+        "nanan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "福建南安把包落在车里，网约车和路边出租车找法不同",
+      "title_en": "Ride booking or hailed taxi in Nan’an, Fujian",
+      "summary_zh": "南安市交通运输局指引建议网约车乘客从手机叫车信息联系司机。巡游出租车可联系车属公司，按支付记录或发票查找，也可向 12328 咨询。",
+      "summary_en": "Nan’an transport guidance directs ride-hailing passengers to the trip record to contact the driver. For a street taxi, use the company, payment record or receipt, or consult 12328.",
+      "applicability": {
+        "who": "在福建南安市乘车的旅客",
+        "when": "需要判断先查叫车订单还是出租车凭证",
+        "conditions": [
+          "南安市2022年交通运输局问答，平台入口以当前订单为准"
+        ],
+        "limitations": [
+          "不能从支付方式单独判断车型，热线不保证找回或提供司机私人资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认谁下单、在哪个应用下单，记下上下车时间地点和座位。",
+        "「我坐后排，可能把包留在脚边了。可以通过这笔订单帮我联系司机核实吗？」"
+      ],
+      "actionable_steps_en": [
+        "Identify the booking account and app, then note pickup, drop-off, time and seat.",
+        "“I was in the back and may have left my bag by my feet. Could you contact the driver through this trip?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能从支付方式单独判断车型，热线不保证找回或提供司机私人资料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "Nan’an, Fujian",
+        "ride_hailing": "booking record",
+        "street_taxi": [
+          "company",
+          "payment record",
+          "receipt",
+          "12328"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nanan.gov.cn/wsbs/hdzsk/jtysj/202211/t20221125_2806143.htm",
+          "publisher": "南安市交通运输局",
+          "tier": "S1",
+          "excerpt": "南安市交通运输局问答区分网约车叫车记录联系司机与出租车车属公司、付款凭证、12328等路径。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.qingdao-masked-found-list",
+      "domain": "services_channels",
+      "subtopic": "metro_lost_property",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛地铁失物公告里有星号，怎么确认是不是自己的",
+      "title_en": "A partly hidden listing on Qingdao Metro’s lost-property notice",
+      "summary_zh": "青岛地铁公告用星号隐去部分信息。先按拾获时间、站点和类别比对，可向车站或 0532-55770000 咨询，再按要求带相关证件到站核验。",
+      "summary_en": "Qingdao Metro masks parts of its listings with asterisks. Compare the date, station and category, call station staff or 0532-55770000, and bring the requested ID for verification.",
+      "applicability": {
+        "who": "青岛地铁乘客",
+        "when": "发现部分描述相符的拾遗公告",
+        "conditions": [
+          "依据2025年6月招领提示，需确认现存地点"
+        ],
+        "limitations": [
+          "旧公告不代表物品仍在，星号也不表示无需证明归属。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留公告日期和站名，把未公开的特征留给工作人员核验。",
+        "「公告里只显示部分信息，能核实一下还在哪个站保管、要带什么证明吗？」"
+      ],
+      "actionable_steps_en": [
+        "Note the posting date and station. Save distinguishing details for the staff check.",
+        "“Only part of the description is public. Which station still holds it, and what proof should I bring?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧公告不代表物品仍在，星号也不表示无需证明归属。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "notice_date": "2025-06-11",
+        "operator": "Qingdao Metro",
+        "published_hotline": "0532-55770000",
+        "masked": true
+      },
+      "sources": [
+        {
+          "url": "https://www.qd-metro.com/informationInfo.php?id=10130",
+          "publisher": "青岛地铁",
+          "tier": "S1",
+          "excerpt": "青岛地铁2025年6月公告说明招领信息模糊化，列拾获时间地点、车站核验和热线。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.rail-food-parcel-claim",
+      "domain": "services_channels",
+      "subtopic": "rail_lost_property",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "列车上落下装食品的袋子，能把东西一起寄回吗",
+      "title_en": "A lost train bag containing food and other items",
+      "summary_zh": "铁路不负责保管食品或鲜活易腐物。其他物品可问暂存站是否提供快递，保管及寄递可能收费。本人到站领时须核验有效证件和失物信息，再签收。",
+      "summary_en": "China Railway does not undertake to store food or fresh perishables. Ask the holding station whether it can ship other items. Storage and delivery may cost extra. Personal collection requires valid ID, item checks and a signature.",
+      "applicability": {
+        "who": "在国铁境内列车遗落随身物品者",
+        "when": "袋内既有食品也有其他物品",
+        "conditions": [
+          "车站实际保管范围及承运限制分别核实"
+        ],
+        "limitations": [
+          "不能保证整包保留、免费快递或跨境寄送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别列出食品和其他物品，准备时间、地点、车次、件数和重量供核对。",
+        "「食品以外还有衣服。能确认哪些仍在、能不能寄，以及要付什么费用吗？」"
+      ],
+      "actionable_steps_en": [
+        "List food separately and prepare the time, place, train number, item count and weight for verification.",
+        "“There were clothes as well as food. What is still held, can it be sent and what fees apply?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证整包保留、免费快递或跨境寄送。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "storage_exclusions": [
+          "food",
+          "fresh perishables"
+        ],
+        "delivery": "check holding station",
+        "possible_fees": [
+          "storage",
+          "delivery"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means4",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第六十一条列身份及物品核验、签收、可收保管及快递费，食品和鲜活易腐物不负责保管。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/lostItem.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "12306遗失物品FAQ要求及时向站车人员反映并说明不保管食品。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.rail-transfer-handover",
+      "domain": "services_channels",
+      "subtopic": "rail_lost_property",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铁路换乘后才发现背包不见了，可能交到哪一站",
+      "title_en": "Where a bag might go after you change trains",
+      "summary_zh": "如果背包遗留在第一趟列车，铁路确认下车站后可移交该站。无法判明时，可能交前方站或终到站。换乘大厅遗失则按车站线索查找。",
+      "summary_en": "If the bag was aboard the first train, it can be handed to the station where you got off. If staff cannot identify that station, it may go to a later stop or the terminus. For the transfer hall, search by station.",
+      "applicability": {
+        "who": "国铁境内换乘旅客",
+        "when": "已经登上第二趟车，不能确定在哪一段遗失",
+        "conditions": [
+          "普通随身物品，区分列车及车站登记"
+        ],
+        "limitations": [
+          "不保证送到第二程目的地。先确认暂存站再折返。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告诉铁路工作人员两个可能的位置。在12306按车次或车站查，登记乘车日期、遗失位置、包装和件数。",
+        "「可能在第一趟车行李架，也可能在换乘厅。能查一下交接记录和实际保管站吗？」"
+      ],
+      "actionable_steps_en": [
+        "Tell rail staff both possible locations. Search 12306 by service or station and report the date, location, packaging and item count.",
+        "“It may be on the first train’s rack or in the transfer hall. Could you check the handover and holding station?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证送到第二程目的地。先确认暂存站再折返。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "train_handover": "alighting station if identifiable",
+        "other_possible_handover": [
+          "later stop",
+          "terminus"
+        ],
+        "search_modes": [
+          "train",
+          "station"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means4",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第六十条。旅客下车后发现的物品有客运记录，交下车站，无法确定则交前方站或终到站。"
+        },
+        {
+          "url": "https://hzfw.12306.cn/zgzfw/resources/web/yswpzl.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "失物登记表区分列车和车站，列有乘车日期、车次、具体位置、物品名称、包装与件数。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.sz-hail-no-plate",
+      "domain": "services_channels",
+      "subtopic": "taxi_lost_property",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳扬招出租车，没有发票也没记车牌",
+      "title_en": "Lost something in a Shenzhen street taxi without a receipt or plate",
+      "summary_zh": "深圳市内巡游车无发票且没有车辆或司机线索时，可向「深i交通 圳为您寻」窗口申请按时间和路线查车。电话 0755-36882104，公布受理时段为工作日 09:00–12:00、14:00–18:00，法定节假日除外。",
+      "summary_en": "For a Shenzhen street taxi with no receipt or vehicle details, ask the transport lost-property desk for a time-and-route search at 0755-36882104. Published weekday hours are 09:00–12:00 and 14:00–18:00 excluding public holidays.",
+      "applicability": {
+        "who": "深圳市内巡游出租车乘客",
+        "when": "现金乘车，无法提供发票、车牌或驾驶员信息",
+        "conditions": [
+          "2026年2月官方指引，不适用普通网约车"
+        ],
+        "limitations": [
+          "窗口受理时间与12328不同，不能获得车辆实时轨迹或保证定位成功。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "写下上下车时间、地点和途经道路。现场窗口在福田区竹子林四路深圳市交通运输局信访接待室。",
+        "「我没有发票和车牌。能根据这两个时间点和路线帮我查是哪辆巡游车吗？」"
+      ],
+      "actionable_steps_en": [
+        "List pickup and drop-off times, places and route. The in-person desk is in the transport bureau reception office on Zhuzilin 4th Road, Futian.",
+        "“I have no receipt or plate number. Can you identify the street taxi from these times and this route?”"
+      ],
+      "pitfalls_or_warnings": [
+        "窗口受理时间与12328不同，不能获得车辆实时轨迹或保证定位成功。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "desk_phone": "0755-36882104",
+        "guide_date": "2026-02-04",
+        "search_inputs": [
+          "pickup and drop-off times",
+          "locations",
+          "route"
+        ],
+        "service": "street taxi"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/czc/ywxx/swzl/content/post_12632347.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳交通局2026年2月指引列无票无车牌的定时定位查询、所需路线信息及人工受理时段。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.ubr-left-park",
+      "domain": "services_channels",
+      "subtopic": "attraction_lost_property",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球度假区离园后才发现东西丢了",
+      "title_en": "Report a loss after leaving Universal Beijing Resort",
+      "summary_zh": "园内失物招领处在主题公园内入口处。已经离园可先找宾客服务，内地 4008 778899，其他国家或地区 +86 10 5802 8899，邮箱 GuestServices@universalbeijing.com。",
+      "summary_en": "Lost and Found is inside the theme park near the entrance. After leaving, contact Guest Services at 4008 778899 from mainland China, +86 10 5802 8899 from elsewhere or GuestServices@universalbeijing.com.",
+      "applicability": {
+        "who": "北京环球度假区游客",
+        "when": "离园后发现遗失或已回境外",
+        "conditions": [
+          "按度假区宾客服务失物招领渠道办理"
+        ],
+        "limitations": [
+          "没有确认可免票重新入园、邮寄或代领。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明游玩日期、最后见到物品的项目或商店、物品外观，问清交接方式。",
+        "「我已离园，能远程登记吗？若找到，怎样在不重新入园的情况下领取？」"
+      ],
+      "actionable_steps_en": [
+        "Give the date, last attraction or shop and description. Confirm collection arrangements.",
+        "“I’ve left the park. Can I file a report remotely? If found, can I collect it without re-entering?”"
+      ],
+      "pitfalls_or_warnings": [
+        "没有确认可免票重新入园、邮寄或代领。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "department": "Guest Services",
+        "mainland": "4008 778899",
+        "other_regions": "+86 10 5802 8899",
+        "email": "GuestServices@universalbeijing.com"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/service/shiwuzhaolingchu",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "园内入口处设失物招领处。"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/contactus",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "联系页将失物招领列为宾客服务事项，区分内地及其他地区来电与邮件入口。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_r6.services_channels.xmn-proxy-originals",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-19",
+      "update_cadence": "monthly",
+      "title_zh": "厦门机场候机楼失物，朋友代领要带哪些原件",
+      "title_en": "Original documents for a friend collecting at Xiamen Airport",
+      "summary_zh": "厦门机场候机楼失物代领需失主亲笔签名的委托书、失主有效证件原件或复印件，以及代领人本人有效证件原件。本人去领则带自己的有效证件原件。",
+      "summary_en": "For terminal property at Xiamen Airport, the representative needs a letter signed by the owner, the owner’s original valid ID or a copy, and the representative’s own original valid ID. Owners collecting in person bring original ID.",
+      "applicability": {
+        "who": "请朋友代领的外籍旅客",
+        "when": "候机楼失物已匹配",
+        "conditions": [
+          "限厦门机场候机楼失物招领，需核验归属"
+        ],
+        "limitations": [
+          "不能把代领人手机里的证件照片当成原件。机上物品须先查实际保管单位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明丢失地点和物品特征，确认由哪个候机楼交接。",
+        "「朋友会带自己的护照原件、我的护照复印件和亲签委托书。还缺什么？」"
+      ],
+      "actionable_steps_en": [
+        "Describe the location and item and confirm which terminal holds it.",
+        "“My friend has their original passport, a copy of mine and my signed letter. Is anything else needed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把代领人手机里的证件照片当成原件。机上物品须先查实际保管单位。",
+        "重大转场警示：厦门高崎国际机场定于2027年1月21日00:00永久关闭并整体一夜转场至厦门翔安国际机场；2027年1月21日及之后抵离厦门航班切勿沿用高崎机场航站楼位置、距离或车费指引，须按翔安国际机场最新公告核实。",
+        "Critical airport relocation alert: Xiamen Gaoqi International Airport permanently closes at 00:00 on 2027-01-21 with an overnight relocation to Xiamen Xiang’an International Airport; on or after 2027-01-21, do not rely on Gaoqi terminal facilities, distances, or taxi estimates—verify Xiang’an International Airport guidance directly."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "XMN",
+        "owner_id_copy_for_proxy": true,
+        "proxy_original_id": true,
+        "authorization": "signed by owner"
+      },
+      "sources": [
+        {
+          "url": "https://www.xiamenairport.com.cn/lkzn/jcfw.aspx",
+          "publisher": "厦门高崎国际机场",
+          "tier": "S1",
+          "excerpt": "候机楼认领须知第2至4点。本人取件出示原件，代领需亲签委托书、失主证件原件或复印件及代领人证件原件。"
         }
       ]
     },

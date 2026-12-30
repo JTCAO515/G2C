@@ -558,7 +558,7 @@ test("Arabic RTL tool pages and safety boundaries on all 9 languages of allergy/
       assert.ok(!taxiHtml.includes(">Offline · Zero PII<"), `${prefix} taxi chip hardcoded English`);
 
       const hubHtml = fs.readFileSync(path.join(WEB, `${prefix}tools/index.html`), "utf8");
-      for (const eng of ["Bilingual Concierge", "14 City Guides", "15 Ticket Rules", "City Comparisons"]) {
+      for (const eng of ["Bilingual Concierge", "100 City Guides", "49 Ticket Rules", "14 City Guides", "15 Ticket Rules", "City Comparisons"]) {
         assert.ok(!hubHtml.includes(eng), `${prefix}tools/index.html leaked hardcoded English "${eng}"`);
       }
     }

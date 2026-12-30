@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-public-holidays-24h-registration-2026-2027",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
   "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 20,
@@ -446,7 +446,7 @@
         "在12306重新核对车次、停站和接驳时间。"
       ],
       "actionable_steps_en": [
-        "Recheck your train, stops and onward connection in 12306."
+        "confirm your train, stops and onward connection in 12306."
       ],
       "pitfalls_or_warnings": [
         "旧行程截图不能证明当前停站。"

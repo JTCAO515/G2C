@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/sourcing-and-trade-fairs.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `32a534eb67fd8bc395fb20a05de501c90ba8d628cb2418c9f1b08e28df50e639`
-- **Entries**: 58 (5 packs · 51 official_fact · 7 community_experience · S1=48, S2=3, S3=7)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `4f79f3e42d9053221e851d063e52454178ff210dc1b00bac71cdd9f6e0954ac0`
+- **Entries**: 71 (6 packs · 64 official_fact · 7 community_experience · S1=61, S2=3, S3=7)
+- **Latest checked**: 2026-12-30
 
-## Entries (58)
+## Entries (71)
 
 ### Damaged, lost or forgotten Canton Fair card? (广交会旧卡损坏和遗失，补办有什么差别)
 - **ID**: `cdx_s2.sourcing_and_trade_fairs.canton-damaged-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -178,6 +178,180 @@
   - [S1] 海关总署政务服务平台: https://online.customs.gov.cn/static/pages/guides/000629017002/000629017002.html
   - [S1] 海关总署（商务部公告库）: https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2018/art_ab63d612cedb4119a3622ca74c690327.html
 
+### Does a CHINA AID 2027 invitation count as a badge and where should we meet? (2027 上海 CHINA AID 邀请券是入场证吗，在哪碰头)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.aid-invitation-badge` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: An exhibitor invitation can be scanned for registration. With completed website pre-registration, use the admission number in the pre-registration lane to collect a trade badge. The June 10–12 show occupies W1–W5 at SNIEC, 2345 Longyang Road, Pudong.
+- **Summary (ZH)**: 展商邀请券可扫码登记。官网预登记成功后凭入场凭证号在预登记通道领专业观众胸卡。6 月 10–12 日展区在浦东龙阳路 2345 号上海新国际博览中心 W1–W5。
+- **Actionable steps**:
+  - Complete visitor registration and keep your own admission number as well as the invitation.
+  - Collect your badge with the number. Agree on a specific W hall and booth with the supplier.
+- **Pitfalls / warnings**:
+  - 6月8–9日是布展期。未确认海外证件核验窗口、受理材料或指定入口编号。
+- **Sources**:
+  - [S1] CHINA AID 2027 主办方展商问答: https://www.china-aid.com/exhibitor-faqs
+
+### Can a supplier run an impromptu materials demo at CCE Shenzhen 2027? (深圳复材展洽谈时，供应商能临时做材料演示吗)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.cce-demo-clearance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Exhibitors need advance approval from both the organizer and local fire department for in-hall demonstrations. They must follow material and display rules and use qualified, experienced personnel.
+- **Summary (ZH)**: 展商在馆内演示须事先取得主办方和当地消防部门批准。展商带进材料或计划演示还须遵守展览展示规则，确保操作人员具备资格和经验。
+- **Actionable steps**:
+  - Before scheduling, ask the exhibitor to check the proposed demonstration, materials and scope of approval.
+  - Without approval, keep the meeting to discussion and arrange an authorized demonstration separately.
+- **Pitfalls / warnings**:
+  - 此处针对展商演示，不等于采购商可以自行携带材料或动手操作。
+- **Sources**:
+  - [S1] CCE Shenzhen 2027 参展规则: https://shenzhen.chinacompositesexpo.com/biaodan/baoming_en.php?show=reg_message
+  - [S1] CCE Shenzhen 2027 主办方常见问题: https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id=
+
+### Which Shenzhen venue and time work on the final day of CCE 2027? (深圳复材展末日见供应商，约福田还是宝安)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.cce-futian-last-day` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The organizer lists April 14–16, 2027 at Shenzhen Convention & Exhibition Center in Futian. Meet at Convention & Exhibition Center station Exit D on Lines 1 or 4. Visitor hours are 09:00–17:30 on days one and two and 09:00–14:00 on day three.
+- **Summary (ZH)**: 主办方问答正文列 2027 年 4 月 14–16 日在深圳会展中心（福田）。可约地铁 1、4 号线会展中心站 D 口。前两天观众时段 09:00–17:30，末日 09:00–14:00。
+- **Actionable steps**:
+  - Specify Futian to the driver or agree on Exit D with colleagues taking the metro.
+  - Schedule the April 16 meeting before 14:00 and allow time for admission.
+- **Pitfalls / warnings**:
+  - 展商早入场及撤展不属于观众时段。站口是碰头建议，未核实当日管制。
+- **Sources**:
+  - [S1] CCE Shenzhen 2027 主办方常见问题: https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id=
+
+### Lost your CCE Shenzhen 2027 registration email? (深圳复材展预登记邮件丢了，怎样找回记录)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.cce-missing-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The fair emails a registration number for free badge collection at visitor reception. If already registered but missing the number, ask the registration desk to look up the registered name and print the badge.
+- **Summary (ZH)**: 2027 年深圳复材展预登记号通过邮件发送，观众接待处凭号发放免费参观胸卡。已登记但号码遗失时，可在观众登记处提供登记姓名查找记录并打印胸卡。
+- **Actionable steps**:
+  - Check the registration inbox and keep the exact name spelling.
+  - At visitor registration explain that the number was lost after registration and follow identity checks.
+- **Pitfalls / warnings**:
+  - 按姓名查询不保证无需护照或其他核验，不能代替未完成的登记。
+- **Sources**:
+  - [S1] CCE Shenzhen 2027 主办方常见问题: https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id=
+
+### Can I pay at a booth and take a sample at CCE Shenzhen 2027? (深圳复材展能在展位付款把样件带走吗)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.cce-sample-sale` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Section 9 permits exhibitors to provide samples, discuss and demonstrate products, but prohibits sales involving direct exchange of money. Sample availability alone does not establish permission to remove exhibits.
+- **Summary (ZH)**: 2027 年参展规则第 9 条允许展商提供样品和洽谈、展示产品，但禁止现场直接发生钱款交换的销售。可提供样品并不意味着所有展品都可带出。
+- **Actionable steps**:
+  - Ask the exhibitor whether the item is a sample they can provide or a controlled exhibit.
+  - Confirm release procedures with the organizer before removal. Discuss commercial orders through compliant channels.
+- **Pitfalls / warnings**:
+  - 未核实访客样件出门凭证、物流或跨境通关条件。
+- **Sources**:
+  - [S1] CCE Shenzhen 2027 参展规则: https://shenzhen.chinacompositesexpo.com/biaodan/baoming_en.php?show=reg_message
+  - [S1] CCE Shenzhen 2027 主办方常见问题: https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id=
+
+### Can I collect a foreign exhibit at the end of the 2027 Shanghai horticulture show? (上海花卉园艺展结束后能直接接收境外展品吗)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.flower-customs-exhibits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The organizer requires the designated official freight contractor for overseas exhibits. Customs-controlled exhibits must be shipped back or destroyed after the show. An exhibitor’s verbal offer does not authorize collection.
+- **Summary (ZH)**: 主办方要求海外展品通过大会指定的主场运输公司运输。展后仍在海关监管下的展品须回运或销毁，不能凭参展方口头同意当作普通样品带走。
+- **Actionable steps**:
+  - Confirm the exhibit’s Customs status and the appointed freight channel before the trip.
+  - Do not collect controlled exhibits. Confirm handling with the organizer and its contractor under the edition’s manual.
+- **Pitfalls / warnings**:
+  - 不推断普通国产宣传品受相同处置限制，不提供检疫、进口或携带许可结论。
+- **Sources**:
+  - [S1] 中国国际花卉园艺展览会主办方展商问答: https://hfexpo.net/exhibitor-faq
+
+### Can a child join a buyer at the 2027 Shanghai horticulture trade day? (2027 上海花卉园艺展，专业采购日能带孩子吗)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.flower-trade-day` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Children cannot attend the April 9 trade day at SNIEC. On the April 10–11 public days, minors must be accompanied by a guardian who completes ID registration and signs the undertaking.
+- **Summary (ZH)**: 上海新国际博览中心 4 月 9 日的专业观众日谢绝儿童。4 月 10–11 日为大众专场，未成年人须由监护人登记身份证、签承诺书并陪同。
+- **Actionable steps**:
+  - Arrange childcare on April 9. Pre-registered trade visitors can collect badges in the pre-registration lane with their admission QR code.
+  - For a public-day visit, confirm accepted guardian documents and signing requirements first.
+- **Pitfalls / warnings**:
+  - 未确认外国护照可否替代监护人身份证登记，需事先询问主办方。
+- **Sources**:
+  - [S1] 中国国际花卉园艺展览会主办方展商问答: https://hfexpo.net/exhibitor-faq
+
+### Arriving at Xingangdong at 15:40 on the last day of Printing South China (华南印刷展末日 15:40 到新港东，还能进馆吗)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.print-last-entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: On March 6, 2027, admission ends at 15:30 before the 16:00 close. On March 4–5 it ends at 17:00 before the 17:30 close. Exit A at Xingangdong on Line 8 is a useful meeting point.
+- **Summary (ZH)**: 2027 年 3 月 6 日 16:00 闭馆，提前半小时停入，最晚入场节点为 15:30。3 月 4、5 日 17:30 闭馆，17:00 停入。可约在地铁 8 号线新港东站 A 口碰头。
+- **Actionable steps**:
+  - Share Area A, 380 Yuejiang Zhong Road, Pazhou and agree on Xingangdong Exit A.
+  - Work backwards from admission closing time. Arrive at the station well before 15:30 on the final day.
+- **Pitfalls / warnings**:
+  - 地铁口是建议碰头点，未核实有工作人员接团。停入时间不含从车站步行、换证及排队时间。
+- **Sources**:
+  - [S1] 第33届华南国际印刷工业展览会观众问答: https://www.printingsouthchina.com/PRT/visitor/FAQ/simp
+  - [S1] Printing South China 2027 交通指南: https://www.printingsouthchina.com/PRT/visitor/Transportation/esp
+
+### Collecting a four-show badge at Printing South China 2027 (2027 广州华南印刷展，海外护照买家怎样领四展通用证)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.print-overseas` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For March 4–6 in Area A, adult trade visitors should pre-register for free. Bring your passport, confirmation and two business cards to the overseas visitor counter. The badge covers Printing South China, SINO-LABEL, Sino-Pack and PACKINNO.
+- **Summary (ZH)**: 3 月 4–6 日广州琶洲 A 区，成年专业观众应提前免费预登记。海外护照持有人带护照、确认信和两张名片到境外观众柜台换证，一证可看印刷、标签、包装工业及包装制品与材料四展。
+- **Actionable steps**:
+  - Match your passport name during registration and save or print the confirmation.
+  - Collect the badge at the overseas desk with your two cards, passport and confirmation.
+- **Pitfalls / warnings**:
+  - 仅限所列联展，不能把场馆名称当成广交会采购商证规则。
+- **Sources**:
+  - [S1] 第33届华南国际印刷工业展览会观众问答: https://www.printingsouthchina.com/PRT/visitor/FAQ/simp
+
+### Can I use the linked hotel shuttle timetable for the March 2027 apparel fabrics fair? (上海服装面料春展酒店班车附件能用于 2027 年吗)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.textile-bus-edition` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The spring apparel fabrics fair is March 10–12, 2027. The travel page mentions selected hotel shuttles, but the linked schedule is for March 11–13, 2026. Pickup points and times for 2027 remain unconfirmed.
+- **Summary (ZH)**: 服装面料春展为 2027 年 3 月 10–12 日。出行页写有指定酒店接驳，但链接的班车表日期仍为 2026 年 3 月 11–13 日。2027 年班次和集合点待核。
+- **Actionable steps**:
+  - Read the year on the download and ask the hotel for the updated notice.
+  - If the shuttle remains unconfirmed, agree to meet at NECC’s south entrance, 168 East Yinggang Road.
+- **Pitfalls / warnings**:
+  - 不可用旧表承诺酒店、发车或返程安排。南入口是可自行约定的会合点。
+- **Sources**:
+  - [S1] Messe Frankfurt 上海春季服装面料展出行指南: https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/arrival-stay.html
+  - [S1] Messe Frankfurt 上海春季服装面料展班车附件（旧届）: https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/intertextile_shanghai_apparel_fabrics_spring/downloads/itsas26/ITSAS26_Hotel_Shuttle_Schedule.pdf
+  - [S1] Messe Frankfurt 上海春季服装面料展访客指南: https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
+
+### Overseas buyer groups at Intertextile Shanghai Apparel Fabrics Spring 2027 (2027 上海服装面料春展，海外协会组团要多少人)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.textile-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The overseas group program is for relevant apparel and textile professionals organized through an industry chamber, association or media body. It requires at least ten people. Submit the application two months before the fair. Successful groups receive confirmation one month before it.
+- **Summary (ZH)**: 海外买家团计划面向行业商会、协会或媒体组织的相关服装纺织行业成员，至少 10 人。主办方要求展前两个月交表，成功申请者在展前一个月收到确认。
+- **Actionable steps**:
+  - Check organizer eligibility, member roles and headcount before requesting the group form.
+  - Submit two months in advance and await official confirmation before relying on group benefits.
+- **Pitfalls / warnings**:
+  - 达到人数不等于获批。酒店、交通支持及快速通道不能提前承诺。
+- **Sources**:
+  - [S1] Messe Frankfurt 上海春季服装面料展访客指南: https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
+
+### Shortlisting mills before the 2027 Shanghai spring apparel fabrics fair (上海服装面料春展，怎么在到场前筛选面料厂)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.textile-mill-shortlist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Connect PLUS supports online sourcing and meeting requests. Buyers sourcing for established fashion brands can also submit mill requirements to the VIP team, choose exhibitors from an emailed shortlist and request a meeting schedule.
+- **Summary (ZH)**: 主办方提供 Connect PLUS 线上对接和预约。为知名时装品牌采购的买家还可向 VIP 对接团队提交需求，收到邮件推荐后挑选展商，由团队协助安排日程。
+- **Actionable steps**:
+  - Use Connect PLUS on the organizer’s visitor page to find exhibitors and request appointments.
+  - For VIP matching, submit mill requirements, select from the email shortlist and confirm meetings against the returned schedule.
+- **Pitfalls / warnings**:
+  - 推荐名单不能当作验厂结论，未确认指定供应商可约、VIP名额或补贴资格。
+- **Sources**:
+  - [S1] Messe Frankfurt 上海春季服装面料展访客指南: https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
+
+### Registration deadline and south entrance for Shanghai’s 2027 spring apparel fabrics fair (上海春季服装面料展能到场再登记吗，南入口在哪)
+- **ID**: `cdx_s7.sourcing_and_trade_fairs.textile-south-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: For March 10–12 at NECC Shanghai, use 168 East Yinggang Road for the south entrance. Admission is free for trade visitors aged 18 or older. Register online at least one day ahead and bring a valid travel document.
+- **Summary (ZH)**: 2027 年 3 月 10–12 日上海国家会展中心，南入口为盈港东路 168 号。免费面向年满 18 岁的专业观众，所有参加者须至少提前一天在线预登记，带有效旅行证件。
+- **Actionable steps**:
+  - Register at least one day before your visit and keep the mobile or printed badge.
+  - Bring your passport, share the south entrance address and confirm the exhibitor’s booth separately.
+- **Pitfalls / warnings**:
+  - 电子证不替代护照。未核实临时补登、快速入场或当前入口通行状态。
+- **Sources**:
+  - [S1] Messe Frankfurt 上海春季服装面料展访客指南: https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
+
 ### Canton Fair Remote Badge Pickup: Baiyun Airport, Pazhou Ferry Port, Designated Hotels & Venue Offices (广交会境外采购商广州口岸、白云机场、合作酒店与琶洲展馆现场换证全点位)
 - **ID**: `sourcing.canton_fair.airport-hotel-and-venue-badge-pickup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
 - **Cities**: guangzhou
@@ -207,7 +381,7 @@
   - Prepare for 20,000–25,000 steps per day: wear broken-in sneakers, carry a small rolling cabin case for physical samples, and photograph booth numbers next to business cards/QR codes instead of collecting kilos of paper catalogs.
 - **Pitfalls / warnings**:
   - 社区实测提醒：非官方实测反馈，晚间17:00–19:00展馆周边叫车排队常超40–60分钟，可先乘地铁8号线坐出2–3站到客村/磨碟沙外围再打车或就餐。
-  - 本条为海外社区经验（S3），酒店价格波动幅度与具体班车政策不具官方保证。
+  - 本条为海外社区经验，酒店价格波动幅度与具体班车政策不具官方保证。
 - **Sources**:
   - [S3] Reddit r/GuangzhouGuide（社区实战经验）: https://www.reddit.com/r/GuangzhouGuide/comments/1tafofi/canton_fair_firsttime_visitor_guide_where_to_stay/
   - [S3] Reddit r/chinatravel（社区实战经验）: https://www.reddit.com/r/chinatravel/comments/1xbkhxe/china_tips_for_a_very_lastminute_canton_fair_visit/
@@ -693,7 +867,7 @@
   - Record exact booth numbers, Chinese legal company names, material/component specs, packaging counts, and delivery dates on formal receipts and recap them in writing via WeChat rather than relying on verbal assurances.
 - **Pitfalls / warnings**:
   - 切勿一味压榨超出合理成本底线的极端低价——社区普遍反馈，当买家强行把单价压到低于材料成本时，部分不良商家往往通过偷偷减料、降克重或换次级电芯来保利润。
-  - 本条目为社区经验总结（S3），遇涉嫌消费欺诈或违法违规行为应及时保留收据与付款凭证并向市场管理方或12315举报。
+  - 本条目为社区经验总结，遇涉嫌消费欺诈或违法违规行为应及时保留收据与付款凭证并向市场管理方或12315举报。
 - **Sources**:
   - [S3] Reddit r/shenzhen（社区真实经历）: https://www.reddit.com/r/shenzhen/comments/1w0l1cq/is_this_normal_in_huaqiangbei_or_was_it_a_scam/
   - [S3] Reddit r/dropship（社区采购经验）: https://www.reddit.com/r/dropship/comments/1mulcw2/heres_how_i_verify_if_a_supplier_from_china_is/
@@ -790,7 +964,7 @@
   - Prohibit unauthorized subcontracting in writing and continue periodic PSI checks on repeat orders—quality fade commonly strikes on the 2nd or 3rd production run.
 - **Pitfalls / warnings**:
   - 切勿接受工厂以“我们帮你补贴一半模具费”为诱饵放弃模具独家所有权——这类“共享补贴模具”事后几乎必然被工厂用于向你的竞争对手低价供货。
-  - 本条目为社区实操经验总结（S3），关键模具与核心知识产权合同建议由专业中国涉外律师审校。
+  - 本条目为社区实操经验总结，关键模具与核心知识产权合同建议由专业中国涉外律师审校。
 - **Sources**:
   - [S3] Reddit r/guangzhou（社区采购实战讨论）: https://www.reddit.com/r/guangzhou/comments/1vmktgq/first_time_at_canton_fair_phase_1_oct_1518/
   - [S3] Reddit r/FulfillmentByAmazon（社区制造防坑经验）: https://www.reddit.com/r/FulfillmentByAmazon/comments/1qxwcj6/sourcing_in_china_honest_advice_and_local/
@@ -806,7 +980,7 @@
   - Have suppliers write core unit prices, MOQs, lead times, and specs directly onto quotation sheets, calculators, or shared WeChat threads so critical numbers are never filtered solely through verbal translation.
 - **Pitfalls / warnings**:
   - 如果发现你的翻译或带路司机在进厂前频频单独给某家工厂打电话、急于否定你自己提前预约好的工厂并极力推荐“自己熟人开的更好工厂”，属于高度疑似吃回扣信号，务必保持警惕并坚持按原计划独立比价。
-  - 本条目为海外社区经验（S3），涉及任何商业代理佣金安排均应以书面合同明示并如实入账，严守中外反商业贿赂法律。
+  - 本条目为海外社区经验，涉及任何商业代理佣金安排均应以书面合同明示并如实入账，严守中外反商业贿赂法律。
 - **Sources**:
   - [S3] Reddit r/FulfillmentByAmazon（社区翻译防坑经验）: https://www.reddit.com/r/FulfillmentByAmazon/comments/1tjtnt6/where_to_find_a_chinese_negotiatortranslator_to/
   - [S3] Reddit r/Business_China（社区采购模式探讨）: https://www.reddit.com/r/Business_China/comments/1uilmxx/sourcing_from_china_as_a_small_business_is_a_35/

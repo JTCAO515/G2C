@@ -1,6 +1,6 @@
 # How to book China’s top attractions with a foreign passport
 
-> Exact advance booking windows, Beijing-time drop hours, weekly closures and passport acceptance across 15 verified museums, walls and heritage sites.
+> Exact advance booking windows, Beijing-time drop hours, weekly closures and passport acceptance across 49 verified museums, walls and heritage sites.
 
 - Canonical HTML: https://go2china.space/guides/book-china-attractions-foreign-passport
 - Last verified: 2026-12-30
@@ -56,7 +56,7 @@ Always carry the exact physical passport used for the reservation. Some sites (s
 
 ## Free interactive tool
 
-- [Calculate exact ticket drops in your local timezone](https://go2china.space/tools/china-ticket-release-calculator): Live Beijing-to-local countdown, closure alerts and free .ics calendar export for all 15 verified venues.
+- [Calculate exact ticket drops in your local timezone](https://go2china.space/tools/china-ticket-release-calculator): Live Beijing-to-local countdown, closure alerts and free .ics calendar export for all 49 verified venues.
 
 ## Frequently asked questions
 

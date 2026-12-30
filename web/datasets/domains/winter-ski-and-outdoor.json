@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
-  "domain_sha256": "063d99e91b189280a0642b9c41ede52398172ebbb71ee0780df3cfe8f07d0603",
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
+  "domain_sha256": "4f11e19b948a63465f44ae9e140193e962d3b0a6457db964b2c8f5946c83b1fe",
   "pack_count": 5,
   "entry_count": 58,
   "latest_checked_on": "2026-12-29",
@@ -1081,9 +1081,9 @@
       "summary_en": "Synthesizing 2025–2026 international skier and expat reports on Reddit (r/snowboarding, r/chinatravel, r/chinalife — non-official community experience), SF Express is highly reliable for shipping ski bags hotel-to-hotel across China, though its WeChat mini-program frequently blocks foreign passport IDs—making hotel concierge pickup requests or walk-in SF service counters the go-to workaround. Because resort rental fleets skew toward domestic sizing, travelers wearing Mondo 29+ (US 11+) ski boots or Western XL/XXL outerwear are strongly advised to bring their own boots and jackets, and to target weekdays outside Spring Festival and National Day Golden Week.",
       "applicability": {
         "who": "脚码或体型偏大、跨多城寄送雪板或需要避开中国国内节假日客流的外籍滑雪及户外旅行者",
-        "when": "全年冰雪与徒步旺季实操参考（属非官方S3社区经验）",
+        "when": "全年冰雪与徒步旺季实操参考（属非官方社区经验）",
         "conditions": [
-          "本条目为外籍用户实测社区经验（S3），快递运费、网点护照实名规则及各雪场当年租赁尺码库存请以现场核实为准"
+          "本条目为外籍用户实测社区经验，快递运费、网点护照实名规则及各雪场当年租赁尺码库存请以现场核实为准"
         ],
         "limitations": [
           "春节假期前夕快递运力紧张且部分偏远雪场网点可能加收旺季资源调节费或时效延长，跨省寄板须提前至少3—5天发出"
@@ -1809,7 +1809,7 @@
         "who": "计划将新疆（阿勒泰/喀纳斯/喀什帕米尔）与西藏纳入同一次中国西部探险行程的外籍独立旅行者",
         "when": "全年参考（检查站管控与地方办证细则存在动态调整，一切以现场公安边防与官方通告为准）",
         "conditions": [
-          "本条目属于社区实操经验分享（S3），不构成官方出入境承诺"
+          "本条目属于社区实操经验分享，不构成官方出入境承诺"
         ],
         "limitations": [
           "喀什现场办理塔县边防证的受理窗口位置、工本费及审批时长可能随2026年电子边防证改革发生微调，抵达喀什后须先向酒店或当地公安出入境部门核实"
@@ -3692,7 +3692,7 @@
         "who": "持外国护照自助或半自助行走虎跳峡、雨崩、四姑娘山、亚丁、黄山、张家界与武功山的入境徒步者",
         "when": "全年常规徒步季节（实测经验具有时效性与个体差异，入园规则仍以景区当日官方公告为准）",
         "conditions": [
-          "本条目为社区实操经验汇总（S3），不构成官方政策承诺"
+          "本条目为社区实操经验汇总，不构成官方政策承诺"
         ],
         "limitations": [
           "客栈行李拼车转运价格、门户酒店免费寄存时限及偏远民宿涉外扫描仪配置可能随季节变化，出发前须当面或在线二次确认"

@@ -7,14 +7,14 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/care-and-wellness.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `f9fa7a8855ab79ae355d5ab021f6df14757bf8ed4c559370d9b6dab40637be1e`
-- **Entries**: 57 (5 packs · 53 official_fact · 4 community_experience · S1=53, S2=0, S3=4)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `b5a2b243adbc2d776325545216498c1dacb279f40ea53e2adebf4e9960aa425c`
+- **Entries**: 73 (6 packs · 69 official_fact · 4 community_experience · S1=69, S2=0, S3=4)
+- **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Non-clinical administrative information only — not medical advice, diagnosis, or treatment guidance. For medical emergencies in mainland China, call 120.
 
-## Entries (57)
+## Entries (73)
 
 ### Traveler Community Experience: Administrative Tradeoffs Between Standard Public Outpatient Wings and International Departments (境外旅客社区经验：公立普通门诊/体检部与国际医疗部的行政动线权衡)
 - **ID**: `care.checkup.community-traveler-public-vs-intl-tradeoffs` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -942,6 +942,232 @@
   - The page does not guarantee every overseas card or payment terminal will work.
 - **Sources**:
   - [S1] 复旦大学附属中山医院国际医疗部: https://www.zs-hospital.sh.cn/guoji/channel/5344.html
+
+### Ask about reserving record copies before leaving Chengdu (成都华西医院，出院就走如何提前登记复印病历)
+- **ID**: `cdx_r5.care_and_wellness.cd-west-china-archive-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: West China Hospital’s July 2019 guide described registering a mailing address with Medical Records after discharge settlement, with copies sent after filing. Confirm that the option is still available before leaving.
+- **Summary (ZH)**: 华西医院 2019 年出院须知曾列出预约复印方式。出院结账后到病案科审核材料、登记收件地址，归档后再复制寄送。离院前先确认这一流程是否仍适用。
+- **Actionable steps**:
+  - List the documents and number of copies. The older guide used a domestic insurance set by default if unspecified and listed postage separately.
+  - “I’m leaving Chengdu. Can I register now for delivery after filing? Could you check my passport, delivery address and requested document list?”
+- **Pitfalls / warnings**:
+  - 旧指南不能证明当前受理时间、护照核验方式或国际快递范围。不要默认医保报账类材料满足境外理赔。
+- **Sources**:
+  - [S1] 四川大学华西医院: https://www.cd120.com/public/hospitalized/371.html
+  - [S1] 四川大学华西医院: https://www.cd120.com/public/notice/noticeer/71305.html
+  - [S1] 四川大学华西医院: https://www.cd120.com/public/about/281.html?_wap=1
+
+### Verify an assistance company’s cashless arrangement at West China Hospital (成都华西医院，旅行救援公司说能直付，怎么向院方确认)
+- **ID**: `cdx_r5.care_and_wellness.cd-west-china-cashless-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: West China Hospital’s Special Medical Center lists foreign-language assistance and cashless settlement arrangements with contracted insurers and assistance companies. Ask the center to verify the company, this visit’s coverage and any amount you must pay.
+- **Summary (ZH)**: 四川大学华西医院特需医疗中心列有外语接待，可为签约保险公司或救援机构的符合条件旅客办理免付现金结算。先请中心核实合作机构、本次费用范围和自付部分。
+- **Actionable steps**:
+  - Confirm the campus. Take the patient card, prior records and company name to the international service desk to check billing.
+  - “Here is the full name of my assistance company. Is it contracted with the hospital? What must I pay upfront, and how can I pay?”
+- **Pitfalls / warnings**:
+  - 机构签约不代表所有项目免付。外币结算系统不保证接受某种现金、币种或银行卡。
+- **Sources**:
+  - [S1] 四川大学华西医院: https://www.cd120.com/department_txylzx.html
+  - [S1] 四川大学华西医院: https://www.cd120.com/public/notice/noticeer/71305.html
+  - [S1] 四川大学华西医院: https://www.cd120.com/public/about/281.html?_wap=1
+
+### Does a Chongqing Children’s Hospital admission request reserve a bed (重庆医科大学附属儿童医院，拿到住院预约申请单就是有床了吗)
+- **ID**: `cdx_r5.care_and_wellness.cq-child-admission-notice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: Take the hospital-issued admission request to the first-floor patient service center or scan its WeChat code. If a bed is pending, the center calls separately. After notification, complete admission at the billing desk within the agreed time.
+- **Summary (ZH)**: 家属可持院方开具的住院预约申请单到一楼病员服务中心，或用微信扫单上二维码预约。需要候床时，服务中心另行电话通知。收到通知后要在约定时间内到结账处办手续。
+- **Actionable steps**:
+  - Ask staff to read back the contact number and confirm the status and notification method.
+  - “My overseas number may miss calls. Are we on a waiting list or has admission been confirmed? What is the deadline and where should we report?”
+- **Pitfalls / warnings**:
+  - 预约登记不等于床位确认，院方提示超过通知约定时间将不再保留床位。
+- **Sources**:
+  - [S1] 重庆医科大学附属儿童医院: https://www.chcmu.com/jydh/cryxz.htm
+  - [S1] 重庆医科大学附属儿童医院: https://www.chcmu.com/yygk.htm
+
+### English help finding a desk at Children’s Hospital of Chongqing Medical University (重庆医科大学附属儿童医院，夜间用英语问去哪个窗口)
+- **ID**: `cdx_r5.care_and_wellness.cq-child-english-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: Chongqing’s health commission listed 18983288441 in November 2024 for round-the-clock Chinese and English navigation help at this children’s hospital. Ask which campus and desk are staffed tonight.
+- **Summary (ZH)**: 重庆市卫健委 2024 年 11 月公告将 18983288441 列为该院 24 小时中英双语咨询电话，可询问院内就诊帮助。夜间窗口和院区请按当次答复确认。
+- **Actionable steps**:
+  - State the booked campus, documents available and the task you need help with. Ask staff to verify the right desk.
+  - “Could we speak English? My child has a passport only. Which campus can handle registration tonight, and which entrance should we use?”
+- **Pitfalls / warnings**:
+  - 没有实拨。咨询电话不代表所有窗口通宵开放，紧急医疗救助按公告拨120。
+- **Sources**:
+  - [S1] 重庆市卫生健康委员会: https://wsjkw.cq.gov.cn/zwgk_242/zxgk/202411/t20241114_13796451_wap.html
+  - [S1] 重庆医科大学附属儿童医院: https://www.chcmu.com/yygk.htm
+
+### Does the FAHZU English request form confirm an appointment (杭州浙大一院，填了英文预约表就能直接去吗)
+- **ID**: `cdx_r5.care_and_wellness.hz-fahzu-request-callback` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: The FAHZU International Healthcare Center lists Building 1, Yuhang Campus, Phase I. Its English request form asks staff to contact you by phone or email. Wait for confirmation and request the appointment at least one day ahead.
+- **Summary (ZH)**: 浙大一院国际医疗中心英文页列余杭院区一期 1 号楼。英文表单用于请求院方联系，需等待电话或邮件确认。中心提示至少提前一天预约。
+- **Actionable steps**:
+  - The official form requests a passport number, name, phone, email and preferred slot. Call +86 571 87234455 or email fahzuinternational@163.com to check how to book.
+  - “I submitted the English form but have no confirmation. Is my appointment confirmed at Building 1, Yuhang Campus, Phase I?”
+- **Pitfalls / warnings**:
+  - 普通门诊预约规则可能不同。表单提交不保证有号或当天受理。
+- **Sources**:
+  - [S1] 浙江大学医学院附属第一医院: https://en.zy91.com/department/Medical_Care
+  - [S1] 浙江大学医学院附属第一医院: https://www.zy91.com/index.php/content/default2/153/10112
+
+### Paying at FAHZU International Healthcare Center when the insurer is unlisted (杭州浙大一院国际中心，保险公司不在直付名单里)
+- **ID**: `cdx_r5.care_and_wellness.hz-fahzu-unlisted-insurer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: FAHZU asks visitors to verify individual coverage with their insurer. If you have no insurance or your insurer is unlisted, the center lists international debit or credit cards on UnionPay, Visa and Mastercard as payment options.
+- **Summary (ZH)**: 院方列出合作机构，但要求先向保险方核实个人保障。没有保险或机构不在名单中时，中心列出银联、Visa 和 Mastercard 的国际借记卡或信用卡作为支付方式。
+- **Actionable steps**:
+  - Check the insurer and plan name on your policy, then ask the center how this visit will be billed.
+  - “My insurer is not listed. Can I pay with this overseas debit card? Can I get an invoice and a separate itemized bill?”
+- **Pitfalls / warnings**:
+  - 不能保证某张卡交易成功、保险一定直付或事后赔付。
+- **Sources**:
+  - [S1] 浙江大学医学院附属第一医院: https://en.zy91.com/department/Medical_Care
+  - [S1] 浙江大学医学院附属第一医院: https://www.zy91.com/index.php/content/default2/153/10112
+
+### Requesting evening or weekend service in English at Sir Run Run Shaw Hospital (杭州邵逸夫医院英语夜间或周末门诊要提前约吗)
+- **ID**: `cdx_r5.care_and_wellness.hz-srrsh-after-hours` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: The December 2024 center guide lists English and Chinese service and asks for two days’ advance booking for evening or weekend sessions. Check the current schedule with isc@srrsh.com or +86 571 86006118.
+- **Summary (ZH)**: 院方 2024 年 12 月介绍列有中英文服务。夜间与周末延时门诊当时要求提前两天预约，可联系 isc@srrsh.com 或 +86 571 86006118 核实当前安排。
+- **Actionable steps**:
+  - Ask for the date, English assistance and check-in location. Wait for confirmation before travelling.
+  - “Is an English-language appointment available this weekend? Is check-in still on floor 11 of Building 6 on Qingchun East Road?”
+- **Pitfalls / warnings**:
+  - 历史介绍不能确认今晚或本周末营业，预约电话也不是夜间急救渠道。
+- **Sources**:
+  - [S1] 浙江大学医学院附属邵逸夫医院: https://www.srrsh.com/articleInfo/128
+  - [S1] 浙江大学医学院附属邵逸夫医院: https://www.srrsh.com/abouts
+
+### Print an invoice without a phone at Jiangsu Province Hospital of Chinese Medicine (南京江苏省中医院，没有智能手机怎样拿发票)
+- **ID**: `cdx_r5.care_and_wellness.nj-invoice-no-smartphone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanjing
+- **Summary (EN)**: The 2024 guide from Jiangsu Province Hospital of Chinese Medicine describes kiosk assistance for patients without smartphones. Scan the e-invoice code on the registration or payment slip. Kiosk printing is limited to one copy for invoices within 30 days.
+- **Summary (ZH)**: 江苏省中医院 2024 年指南列有电子发票辅助服务。无智能手机的患者可用挂号或收费凭条上的电子发票码到自助机打印，限 30 天内的发票且只能打印一次。
+- **Actionable steps**:
+  - Keep the slip and ask staff to identify the code. If you can sign into the hospital app, select 我的 → 我的发票 to download it.
+  - “I don’t have a working smartphone. Can you help print this invoice and check if it has already been printed?”
+- **Pitfalls / warnings**:
+  - 30天及一次限制针对辅助打印。不要把收费凭条当作已取得电子发票。
+- **Sources**:
+  - [S1] 江苏省中医院: https://www.jshtcm.com/gzb/treatment_w/detail/1845.html
+  - [S1] 江苏省中医院: https://www.jshtcm.com/single/detail/686.html
+
+### Paid appointment missing at Jiangsu Province Hospital of Chinese Medicine (南京江苏省中医院，已付款但现场查不到预约)
+- **ID**: `cdx_r5.care_and_wellness.nj-paid-booking-missing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanjing
+- **Summary (EN)**: For a paid booking missing from the hospital system, go to the outpatient general service desk on the first floor. Check the selected patient, document number, name and phone. Bring the patient’s valid ID for corrections.
+- **Summary (ZH)**: 按江苏省中医院预约平台指南，已付费却查不到号，可到门诊一楼总服务台核对。重点查实际就诊人、证件号、姓名和手机号。改个人资料需带患者有效证件。
+- **Actionable steps**:
+  - Bring the payment confirmation and patient ID. Check if the booking shows the person who made it instead of the patient.
+  - “I’ve already paid. Could you check the patient and passport number on this order before I book again?”
+- **Pitfalls / warnings**:
+  - 先核查原订单。不能保证更正后恢复原时段或自动退费。
+- **Sources**:
+  - [S1] 江苏省中医院: https://www.jshtcm.com/gzb/treatment_w/detail/1839.html
+  - [S1] 江苏省中医院: https://www.jshtcm.com/single/detail/686.html
+
+### Passport booking at Jiangsu Province Hospital of Chinese Medicine but no queue call (南京江苏省中医院，护照预约后为什么没叫到号)
+- **ID**: `cdx_r5.care_and_wellness.nj-passport-first-checkin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanjing
+- **Summary (EN)**: Under the hospital’s 2024 guide, first-time self-paying visitors take their passport to a staffed payment window for verification and ticket collection, then check in at the department kiosk. Check in again after missing a call.
+- **Summary (ZH)**: 按院方 2024 年须知，自费初诊当天先由本人持护照到人工收费窗口认证、取预约号，再到科室签到机签到。过号后还要重新签到。
+- **Actionable steps**:
+  - Show the booking and passport at the staffed window. Check your name on the ticket and ask where to check in.
+  - “I booked with my passport. Could you check whether I still need ID verification or department check-in?”
+- **Pitfalls / warnings**:
+  - 不假定自助机能直接核验护照，迟到后能否继续办理须问现场。
+- **Sources**:
+  - [S1] 江苏省中医院: https://www.jshtcm.com/gzb/treatment_w/detail/1841.html
+  - [S1] 江苏省中医院: https://www.jshtcm.com/single/detail/686.html
+
+### Find the correct Wuhan Union international outpatient campus (武汉协和国际门诊三个院区，预约单上写的是哪一个)
+- **ID**: `cdx_r5.care_and_wellness.wh-union-campus-routing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: At Wuhan Union, Main Campus uses outpatient floor 9, Auto Valley uses surgery building floor 16 and Jinyinhu uses outpatient floor 4. Match the campus on your confirmation before setting out.
+- **Summary (ZH)**: 主院区是门诊楼九楼，车谷院区（Auto Valley）是手术楼十六楼，金银湖院区是门诊楼四楼。确认英文预约单的院区再出发。
+- **Actionable steps**:
+  - Main Campus, 1277 Jiefang Avenue, 027-85726646. Auto Valley, 58 Shenlong Avenue, 027-84391539. Jinyinhu, 53 Huanhu Road, 027-83261150.
+  - “Could you check the campus, building and floor for my booking and write down the address in Chinese for my driver?”
+- **Pitfalls / warnings**:
+  - 仅限国际门诊，不能据此认定三个院区预约通用或当日都开诊。
+- **Sources**:
+  - [S1] 华中科技大学同济医学院附属协和医院: https://www.whuh.com/guide/gjmzb.htm
+  - [S1] 华中科技大学同济医学院附属协和医院: https://www.whuh.com/gzb2025/yykg/yyjj.htm
+
+### Cancelling or attending an international appointment at Wuhan Union Hospital (武汉协和国际门诊，预约后赶不上怎样取消)
+- **ID**: `cdx_r5.care_and_wellness.wh-union-international-arrival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: The Main Campus international outpatient department at Wuhan Union Hospital lists English assistance for visitors and booking number 027-85726646. It requests at least 24 hours’ notice for both booking and cancellation. If already inside that window, contact the department promptly.
+- **Summary (ZH)**: 武汉协和国际门诊接待外籍游客，可用英语沟通。院方列出的预约电话是 027-85726646，预约和取消都要求至少提前 24 小时。若已临近预约时间，请立即联系门诊说明。
+- **Actionable steps**:
+  - If attending, bring your passport or other valid ID and prior records. The guide asks you to arrive ten minutes early on the ninth floor of the new outpatient building.
+  - “I can’t make the appointment. Could you confirm cancellation and tell me whether English assistance is available if I rebook?”
+- **Pitfalls / warnings**:
+  - 不推及西院区分部。未按时取消并缺席可能影响以后预约，不保证能当场改期。
+- **Sources**:
+  - [S1] 华中科技大学同济医学院附属协和医院: https://www.whuh.com/guide/gjmzb.htm
+  - [S1] 华中科技大学同济医学院附属协和医院: https://www.whuh.com/gzb2025/yykg/yyjj.htm
+
+### Use a passport for a patient card at Wuhan Union Hospital (武汉协和医院普通门诊，只有外国护照怎么建卡)
+- **ID**: `cdx_r5.care_and_wellness.wh-union-passport-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Wuhan Union Hospital lists a passport as valid ID for creating a patient card. The outpatient service accepts your own physical, electronic or paper patient card. Verify the spelling before confirming because the guide warns that confirmed visit details cannot be changed.
+- **Summary (ZH)**: 武汉协和医院门诊须知把护照列为办卡有效证件。门诊可使用本人实体、电子或纸质就诊卡。录入资料时核对拼写，院方提示确认后就诊信息不能更改。
+- **Actionable steps**:
+  - Show your passport. If you already have a card, ask staff to locate the existing record.
+  - “Can I register my own patient card with my passport? May I check my surname, given names and number before you confirm?”
+- **Pitfalls / warnings**:
+  - 不能借用他人卡或病历。线上系统能否识别具体护照未获确认。
+- **Sources**:
+  - [S1] 华中科技大学同济医学院附属协和医院: https://www.whuh.com/guide/mzxz.htm
+  - [S1] 华中科技大学同济医学院附属协和医院: https://www.whuh.com/gzb2025/yykg/yyjj.htm
+
+### Retrieve an inpatient invoice in Xi’an when the SMS never arrives (陕西省人民医院，境外手机收不到住院发票怎么补领)
+- **ID**: `cdx_r5.care_and_wellness.xa-inpatient-invoice-email` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: Shaanxi Provincial People’s Hospital notes that e-invoices may take time after discharge settlement. Check the phone and ID on file. If retrieval still fails, call inpatient billing at 029-85251331 ext. 2419 to ask about receiving both the invoice and itemized charges by email.
+- **Summary (ZH)**: 陕西省人民医院提示，出院结算后电子发票可能延迟生成。先核对预留电话和证件资料。仍查不到时可联系住院结算科 029-85251331 转 2419，询问预留邮箱接收住院电子发票和费用清单。
+- **Actionable steps**:
+  - If you can open the wallet, use 收费明细 for the itemized bill and 发送至邮箱 for your own PDF invoice.
+  - “I’m not receiving texts. Could you verify my details and send the inpatient invoice and itemized charges to the email I register?”
+- **Pitfalls / warnings**:
+  - 未确认境外号码可登录电子票夹，也不保证境外保险方接受特定文件。
+- **Sources**:
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/info/2699/53391.htm
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/yygk/yyjs.htm
+
+### Collecting records from Shaanxi Provincial People’s Hospital before leaving Xi’an (西安陕西省人民医院，出院后要离城怎样取病历)
+- **ID**: `cdx_r5.care_and_wellness.xa-records-before-leaving` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: Settle the bill first. The hospital says copying is generally available five working days after discharge. Scan the ward desk code or use 住院服务 → 病案打印 in the official WeChat account to request pickup or delivery.
+- **Summary (ZH)**: 须先完成结算。院方说明一般出院五个工作日后才可复印。可在护士站扫码，或从医院微信公众号「住院服务 → 病案打印」选择预约复印自取或邮寄。
+- **Actionable steps**:
+  - At the main campus, enter the teaching building through the west entrance and look right on floor 1. At Xixian, take the outpatient lobby escalator to B1 and look ahead to the right.
+  - “I’m leaving Xi’an soon. Can I request delivery with a passport? Is this address eligible? If I choose pickup, what if I miss the text on my overseas number?”
+- **Pitfalls / warnings**:
+  - 自取需等短信，邮寄另付邮资。护照线上核验、境外收件和到件日期均未确认。
+- **Sources**:
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/info/2699/67541.htm
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/yygk/yyjs.htm
+
+### What a family member needs to request records in Xi’an (陕西省人民医院，家人代取病历只带委托书够吗)
+- **ID**: `cdx_r5.care_and_wellness.xa-records-family-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: Shaanxi Provincial People’s Hospital lists patient authorization, valid IDs for both people and legal evidence of the relationship for a representative. For a child’s records, a legal guardian needs valid ID and proof of guardianship.
+- **Summary (ZH)**: 陕西省人民医院对普通代理人列出患者授权委托书、双方有效身份证明和证明代理关系的法定材料。申请未成年孩子的病历时，法定监护人需提供本人有效证件和监护关系证明。
+- **Actionable steps**:
+  - For an adult’s authorization see the form attached to the official guide. A guardian can check whether the child’s birth certificate is acceptable.
+  - “I’m requesting copies on someone else’s behalf. Are these IDs and proof of relationship sufficient? Are there translation or format requirements?”
+- **Pitfalls / warnings**:
+  - 不能因是亲属省略核验。外文材料是否需要译件、如何出示原件，先请病案中心确认。
+- **Sources**:
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/info/2699/67541.htm
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/yygk/yyjs.htm
 
 ---
 *Attribution: Go2China Open Datasets ([go2china.space/datasets](https://go2china.space/datasets)) — CC-BY-4.0. [Interactive tools](https://go2china.space/tools) · [City guides](https://go2china.space/cities) · [Ticket cards](https://go2china.space/tickets).*

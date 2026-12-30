@@ -1,6 +1,6 @@
 # Cómo reservar las principales atracciones de China con pasaporte
 
-> Ventanas exactas de salida en hora de Pekín (UTC+8), cierres de lunes/martes y reglas de pasaporte en 15 recintos verificados.
+> Ventanas exactas de salida en hora de Pekín (UTC+8), cierres de lunes/martes y reglas de pasaporte en 49 recintos verificados.
 
 - Canonical HTML: https://go2china.space/es/guides/book-china-attractions-foreign-passport
 - Última verificación: 2026-12-30

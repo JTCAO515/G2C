@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transport.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `6013537210e46f7447b2a59cddc837cf121a934cb356bc967a905ad1c75a4a51`
-- **Entries**: 110 (7 packs · 102 official_fact · 8 community_experience · S1=92, S2=10, S3=8)
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `99901709a2b25261f39f00bee636f3d6682346482f22a74cc4e3d35d9e90b5b5`
+- **Entries**: 139 (9 packs · 131 official_fact · 8 community_experience · S1=121, S2=10, S3=8)
 - **Latest checked**: 2026-12-30
 
-## Entries (110)
+## Entries (139)
 
 ### One bay for two airports at Beijing Chaoyang Railway Station (北京朝阳站下火车，同一站台去两座机场)
 - **ID**: `cdx_t.transport.beijing-chaoyang-bay-ten` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -192,7 +192,7 @@
 - **Summary (ZH)**: 双流机场列天府机场公交专线夜间 5 号线经环球中心，双流往天府时段 00:00–05:00，约一小时一班。T1 到达层 6 号出口外南侧、T2 到达层 15 号出口外找站牌。
 - **Actionable steps**:
   - Check signs for night bus 5 and ask when the next bus leaves.
-  - Include waiting, road travel and bag recheck. If time is tight, check a direct ride or contact your airline.
+  - Include waiting, road travel and bag confirm. If time is tight, check a direct ride or contact your airline.
 - **Pitfalls / warnings**:
   - 不能用发车间隔估计车程，下一班不一定赶得上值机。
 - **Sources**:
@@ -801,6 +801,405 @@
   - 限制携带不代表可以寄送。站到门寄件不随车到下一站，不能替代联程行李转运。
 - **Sources**:
   - [S1] 中国铁路12306: https://www.12306.cn/index/view/station/hand.html
+
+### Chongming Nanmen to Baoyang, is there a 16:30 winter sailing? (崇明南门到宝杨，冬至期间还能赶 16:30 吗)
+- **ID**: `cdx_t5.transport.chongming-nanbao-solstice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-07
+- **Cities**: shanghai
+- **Summary (EN)**: From 1 December 2026 through 6 January 2027, the last two scheduled fast ferries from either Nanmen or Baoyang are 15:30 and 16:15. The base winter table’s 16:00 and 16:30 departures do not apply during this period.
+- **Summary (ZH)**: 2026 年 12 月 1 日至 2027 年 1 月 6 日，南门和宝杨两端高速船最后两班都列 15:30 和 16:15。冬季基础表中的 16:00 和 16:30 在这段时间不适用。
+- **Actionable steps**:
+  - Check the actual sailing date against the temporary window.
+  - From 7 January confirm the winter schedule and later notices. Confirm the day’s operations before leaving for the pier.
+- **Pitfalls / warnings**:
+  - 不是堡镇线或车客渡班表。冬至方案不能用于其他年份，也不证明当天开航。
+- **Sources**:
+  - [S1] 上海市客运轮船有限公司（上海市政府门户）: https://www.shanghai.gov.cn/nw17239/20261116/f653ea0aae774687a9326601821c041d.html
+  - [S1] 上海市客运轮船有限公司（上海市政府门户）: https://www.shanghai.gov.cn/nw17239/20260923/561e19bf5ce140c3a83d80cea944f00f.html
+
+### Bohai rail ferry delay, confirm the cause before cancelling (中铁轮渡延误，先问清原因再选退还是改)
+- **ID**: `cdx_t5.transport.cr-bohai-carrier-delay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai, dalian
+- **Summary (EN)**: China Railway Bohai Ferry lists a free change or refund when the carrier is responsible for a departure delay or cancellation. For voluntary individual refunds it lists a 20% fee more than two hours before departure and 40% less than two hours before.
+- **Summary (ZH)**: 中铁轮渡公开条款对承运人责任造成的延迟开船或取消，列有免费改签或免费退票。个人主动退散客票时，距开船超过两小时列 20% 手续费，不足两小时列 40%。
+- **Actionable steps**:
+  - Keep the notice and booking and ask the operator how it classifies the disruption. Weather alone does not establish carrier responsibility.
+  - Request the refund under the booked name before sailing. Confirm charges at exactly two hours or if the screen differs. Refunds are unavailable onboard or at the arrival port.
+- **Pitfalls / warnings**:
+  - 天气原因不自动归入承运人责任。团体票另有时限，船上和到达港不办理退票。
+- **Sources**:
+  - [S1] 中铁渤海铁路轮渡有限责任公司（烟台市政府运营服务栏目）: https://www.yantai.gov.cn/art/2024/12/2/art_85995_3230897.html
+
+### Yantai North ferry, passport checks and three different cutoffs (烟台北站坐中铁轮渡，护照购票和检票各看什么)
+- **ID**: `cdx_t5.transport.cr-bohai-passport-cutoffs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai, dalian
+- **Summary (EN)**: The published Yantai North to Lüshun West rules open ticket checks 40 minutes before sailing, stop sales 15 minutes before and close checks 10 minutes before. A valid passport is accepted for real-name travel. Bring the original for collection and inspection.
+- **Summary (ZH)**: 中铁轮渡烟台北至旅顺西的公开规则列开船前 40 分钟开始检票，前 15 分钟停售，前 10 分钟停检。实名乘船可用有效护照，取票和查验带购票所用原件。
+- **Actionable steps**:
+  - Match the vessel, sailing, date and passport details and verify the day’s check-in rules.
+  - Allow time for security and have the ticket and original passport ready. Ask for staffed collection if needed. Do not aim to arrive at the sales cutoff.
+- **Pitfalls / warnings**:
+  - 停售时间不能当作建议到港时间。未核定护照可使用自助闸机或汽车检票时限。
+- **Sources**:
+  - [S1] 中铁渤海铁路轮渡有限责任公司（烟台市政府运营服务栏目）: https://www.yantai.gov.cn/art/2024/12/2/art_85995_3230897.html
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633460.html
+
+### Booking the Yantai North–Lüshun West ferry in 12306 (中铁轮渡的烟台北站、旅顺西站，在 12306 哪一栏找)
+- **ID**: `cdx_t5.transport.cr-ferry-lushun-west` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: yantai, dalian
+- **Summary (EN)**: China Railway Bohai Ferry uses Yantai North (烟台北站) and Lüshun West (旅顺西站). In the Chinese 12306 app use 船票, the ferry service. The launch notice describes booking and ticket changes or refunds. Check live availability for your date.
+- **Summary (ZH)**: 中铁渤海铁路轮渡的烟台端是烟台北站，旅顺端是旅顺西站。铁路 12306 的入口叫“船票”。上线公告说明可查船班、购票、退改签，具体可售日期看实时页面。
+- **Actionable steps**:
+  - Choose 船票 under 汽车票 船票 or open 全部应用 then 出行服务.
+  - Confirm direction and berth. Yantai North is at 86 Huanhai Road and Lüshun West at 1020 Haiyun Road. Contact the operator if the app cannot accept your ID.
+- **Pitfalls / warnings**:
+  - 不代表外籍护照一定能在线完成购票。不能拿同城其他船公司的港口地址出发。
+- **Sources**:
+  - [S1] 烟台市政府·中铁轮渡12306上线说明: https://www.yantai.gov.cn/art/2025/4/16/art_11748_3249438.html
+  - [S1] 中铁渤海铁路轮渡有限责任公司（烟台市政府信息公开）: https://www.yantai.gov.cn/col/col65483/index.html
+
+### From Dongchang Road, does the alternative ferry still land at East Jinling Road? (东昌路过江，东金线停了还能到金陵东路吗)
+- **ID**: `cdx_t5.transport.dongchang-dongjin-dongfu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: From Dongchang Road in Pudong, the pedestrian-only Dongjin line lands at East Jinling Road. Dongfu lands at East Fuxing Road. The operator has suggested Dongfu during temporary Dongjin suspensions. It changes the landing pier in Puxi.
+- **Summary (ZH)**: 浦东东昌路渡口的东金线到浦西金陵东路，只载行人。东复线到复兴东路。上海轮渡曾在东金线临时停航时建议改乘东复线，但浦西下船地点随之改变。
+- **Actionable steps**:
+  - Check each route under 云上航线 in the 上海轮渡 WeChat account.
+  - If you take Dongfu, tell anyone meeting you to use East Fuxing Road and plan separate onward travel to East Jinling Road.
+- **Pitfalls / warnings**:
+  - 活动停航仅适用于公告日期。东复线不是东金线原址续班，不能保证同步运营。
+- **Sources**:
+  - [S1] 上海市人民政府英文网: https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html
+  - [S1] 上海市轮渡有限公司（上海市政府门户）: https://www.shanghai.gov.cn/nw17239/20260916/d438543a6a4b4eef9b5f0fa9c9825dd4.html
+
+### Why an old Guangzhou waterbus map shows Tianzi to Zhongda (旧表有广州天字到中大水巴，为什么现场找不到)
+- **ID**: `cdx_t5.transport.guangzhou-waterbus-withdrawal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: guangzhou
+- **Summary (EN)**: The Guangzhou ferry operator announced withdrawal of S02 Tianzi–Zhongda, S07 Tianzi–Fangzhi and S11 Zhongda–Haixinsha from 25 May 2024. The 2023 route table cannot establish that these services operate today.
+- **Summary (ZH)**: 广州公交集团客轮有限公司公告从 2024 年 5 月 25 日起停止三段水巴运营，分别为 S02 天字至中大、S07 天字至纺织、S11 中大至海心沙。2023 年的旧表不能证明这些班次今天仍有。
+- **Actionable steps**:
+  - Match both endpoints as well as the route number. Check whether S02 refers to the Tianzi or Fangcun route.
+  - Look for newer service notices. If no current sailing is confirmed, plan a land route.
+- **Pitfalls / warnings**:
+  - 不能推断码头整体关闭、其他同号定制航线也停运，或永远不会复航。
+- **Sources**:
+  - [S1] 广州公交集团客轮有限公司（广州市港务局）: https://gwj.gz.gov.cn/attachment/7/7595/7595291/9620996.pdf#page=1
+  - [S1] 广州市港务局·客轮公司停运通告: https://gwj.gz.gov.cn/ghzt/ggqy/content/post_9620996.html
+  - [S1] 广州市港务局: https://gwj.gz.gov.cn/ghzt/ggqy/content/post_9411823.html
+
+### Penglai to Changdao, checking the sailing and where to leave a car (蓬莱去长岛南北长山，船票和登岛前的车怎么安排)
+- **ID**: `cdx_t5.transport.pengchang-changdao-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai
+- **Summary (EN)**: Yantai’s guidance for the Changshan islands points to Pengchang Passenger Port (蓬长客港). Use the ticket hall or check 长岛船票 for departures. The guidance says vehicles registered outside the area must stay off the islands. Parking is available at the port. Wind or fog can disrupt sailings.
+- **Summary (ZH)**: 烟台文旅指引从蓬长客港去长岛南北长山，线下在客港售票厅购票，线上可查“长岛船票”小程序。当地指引要求外地车辆留在岛外，可停蓬长客港停车场。大风或大雾可能影响开航。
+- **Actionable steps**:
+  - Check both dates in 长岛船票 and follow parking signs at the port.
+  - If passport booking is unavailable online, take the original to the ticket hall to confirm procedures. Check for weather suspensions before setting out.
+- **Pitfalls / warnings**:
+  - 不推断外国护照可在线购票或自助取票。客票不证明车辆获准进岛，也不代表其他岛屿开放。
+- **Sources**:
+  - [S1] 烟台市交通运输局: https://www.yantai.gov.cn/col/col45946/art/2026/art_2179dad3519440809f578e329aeac41b.html
+  - [S1] 烟台市文化和旅游局: https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_b3af3d4c49734739a1caf20f6d1e2602.html
+
+### Shekou ferry changes, can I switch the passenger or island? (蛇口买错出发时间、乘船人或海岛，哪些能改签)
+- **ID**: `cdx_t5.transport.shekou-change-channel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: Eligible standard tickets sold directly by Shekou allow one date or time change if seats remain. You cannot change the passenger, ticket type or route. Unprinted website or official WeChat tickets can be changed online. Printed, kiosk and counter tickets require the Shekou desk. Third-party tickets are excluded.
+- **Summary (ZH)**: 蛇口母港官方渠道的合资格普通票，有余票时可改一次日期或时间。不能换乘船人、票种或航线。官网或公众号未取纸票可线上改，已取纸票及自助机、柜台票到母港柜台办。第三方票不支持这项改签。
+- **Actionable steps**:
+  - Check the original sailing, destination and name. For the wrong person or route ask the seller about cancelling and rebooking.
+  - For a time change check seats and bring your booking ID to the desk if required. The change fee is waived more than 60 minutes before sailing. The fee is 10% of face value in the final 60 minutes before sailing and 20% less than 60 minutes after. Changes close 60 minutes after the scheduled time.
+- **Pitfalls / warnings**:
+  - 票面开船前超过 60 分钟免改签手续费。开航后满 60 分钟不受理改签。改签不一定免票价差额。
+- **Sources**:
+  - [S1] 招商蛇口邮轮母港·国内航线乘船须知: https://www.cmskchp.com/common?code=CCXZ
+
+### Shekou island ferries, does a suitcase under 20 kg always travel free? (蛇口去海岛，箱子不到 20 公斤就一定免费吗)
+- **ID**: `cdx_t5.transport.shekou-island-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: For Wailingding, Dong’ao and Guishan, the island rules list 20 kg free per adult and half that for a child on a free ticket. Each piece is limited to 0.2 cubic metres and 1.5 metres in length, or 2 metres for rods. Separate carry-on guidance lists one free ordinary bag per person with dimensions totalling up to 158 cm. The island checked-bag section also lists 158 cm per bag.
+- **Summary (ZH)**: 蛇口去外伶仃、东澳、桂山的海岛条款列成人免费行李合计20公斤、免费票儿童减半，每件不超过0.2立方米、长1.5米，杆形物品最长2米。另列随身普通行李每人免费1件，三边合计不超过158厘米。三条海岛线托运栏也列每件三边合计不超过158厘米。
+- **Actionable steps**:
+  - For a regular case, check the sum of the three dimensions, volume, longest side, total weight and number of bags.
+  - Ask the carrier about any excess. Check baggage tickets at the level 2 ticket desk and checked bags at domestic departure security on level 2. Payment does not guarantee acceptance.
+- **Pitfalls / warnings**:
+  - 超过免费额度须问承运方能否携带。购买行李票不能让禁运品获准上船。
+- **Sources**:
+  - [S1] 招商蛇口邮轮母港·国内航线乘船须知: https://www.cmskchp.com/common?code=CCXZ
+
+### Where to collect an island return ticket to Shekou (从东澳、桂山或外伶仃回蛇口，网购返程票在哪里取)
+- **ID**: `cdx_t5.transport.shekou-island-return-collection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: For an online booking departing Dong’ao, Guishan or Wailingding Island, collect the ticket at the departure island’s pier. Shekou Cruise Homeport does not issue these return tickets. The island side also handles the invoice.
+- **Summary (ZH)**: 网购从东澳岛、桂山岛或外伶仃岛出发的票，要到相应的岛上码头取。蛇口邮轮母港不办这些岛上出发票的取票，发票也由相应海岛开具。
+- **Actionable steps**:
+  - Check the island shown as the origin and verify the return sailing.
+  - Bring the booking and original ID to that island’s pier for ticket collection. Ask there about an invoice.
+- **Pitfalls / warnings**:
+  - 不能凭蛇口出发的无纸化提示推断返程也免取票。未核实各岛取票窗口时间。
+- **Sources**:
+  - [S1] 招商蛇口邮轮母港·国内航线乘船须知: https://www.cmskchp.com/common?code=CCXZ
+  - [S1] 招商蛇口邮轮母港·国内高速客轮流程: https://web.cmskchp.com/common?code=HXCCXZ
+
+### Shekou to Zhuhai Jiuzhou Port with a passport (从蛇口坐船去珠海九洲港，用护照走哪里)
+- **ID**: `cdx_t5.transport.shekou-jiuzhou-domestic-gate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: For Zhuhai Jiuzhou Port, use the domestic fast ferry departures area on level 2 at Shekou. Entry opens 60 minutes before sailing. Sales end 10 minutes before and gates close 5 minutes before. Present the original valid passport used to book.
+- **Summary (ZH)**: 从蛇口出发去珠海九洲港，找二楼国内高速客轮出发区。官网列开航前一小时开始入闸，前 10 分钟停售、前 5 分钟关闸。实名查验请出示有效护照原件。
+- **Actionable steps**:
+  - Verify Jiuzhou Port rather than Hengqin or an island pier on the booking.
+  - Show your order and passport on level 2 early enough to check whether a paper ticket or staffed ID check is needed before security and boarding.
+- **Pitfalls / warnings**:
+  - 身份证免取票提示没有确认护照可直接刷闸，不要到关闸时才办理取票。
+- **Sources**:
+  - [S1] 招商蛇口邮轮母港·国内航线乘船须知: https://www.cmskchp.com/common?code=CCXZ
+  - [S1] 招商蛇口邮轮母港·国内高速客轮流程: https://web.cmskchp.com/common?code=HXCCXZ
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633460.html
+
+### Shekou island ferry cancelled by weather, what about a reseller ticket? (海岛船因天气取消，平台买的票也能申请全退吗)
+- **ID**: `cdx_t5.transport.shekou-weather-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: For a sailing changed or cancelled due to severe weather, other force majeure or carrier responsibility, Shekou’s rule covers direct and third-party tickets. Apply for a full refund within 30 calendar days starting on the date the port issues its suspension notice. A forecast alone does not qualify.
+- **Summary (ZH)**: 蛇口母港规定，恶劣天气等不可抗力或承运人责任导致船班变更或取消，官方和第三方票都可自母港发布停航通知之日起 30 个自然日内申请全额退款。只有预报、尚无实际变更时，不能按停航处理。
+- **Actionable steps**:
+  - Save the official notice, issue date and booking for the affected sailing.
+  - Request the disruption refund through the original seller. If a voluntary cancellation charge appears, ask support to check before confirming.
+- **Pitfalls / warnings**:
+  - 第三方订单向原售票方办理。不能保证自动到账，也不能把自愿取消等同于停航。
+- **Sources**:
+  - [S1] 招商蛇口邮轮母港·国内航线乘船须知: https://www.cmskchp.com/common?code=CCXZ
+
+### Guishan Island from Shenzhen Airport Ferry Terminal, what does # mean? (深圳机场码头去桂山岛，普通周六能坐井号班吗)
+- **ID**: `cdx_t5.transport.szx-guishan-symbols` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: On the published Guishan table, * marks weekends and statutory holidays, outbound 09:50 and return 12:20. The # pair, outbound 14:40 and return 16:20, is for statutory holidays only. A regular weekend does not qualify for #.
+- **Summary (ZH)**: 机场码头公布的桂山岛表中，星号是周六、周日及法定节假日班，去程 09:50、返程 12:20。井号只适用于法定节假日，去程 14:40、返程 16:20。普通周末不能据此安排井号班。
+- **Actionable steps**:
+  - Verify the departure pier and classify the outbound and return dates separately.
+  - Check both live sailings in 深圳机场客运码头 on WeChat, including holiday changes and suspension notices. This is not the Shekou timetable.
+- **Pitfalls / warnings**:
+  - 星号和井号不能套用于蛇口或其他岛。表列不保证当日开船、余票或可当天往返。
+- **Sources**:
+  - [S1] 深圳宝安国际机场·深圳机场客运码头珠海航线: https://www.szairport.com/szairport/lwgdgd/202507/c4b86c4d1d8c488aa855b771b5480be9.shtml
+
+### Shenzhen to Jiuzhou or Hengqin, does a suspension cover Shekou too? (深圳去九洲港或横琴，机场码头停航能拿原票去蛇口吗)
+- **ID**: `cdx_t5.transport.szx-shekou-different-piers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen, zhuhai
+- **Summary (EN)**: Shenzhen Airport Ferry Terminal posts suspensions in both directions for Jiuzhou from 5 August 2024 and Hengqin from 11 April 2026. Shekou publishes separate rules for both destinations. Check reopening notices and current sales for each pier separately.
+- **Summary (ZH)**: 深圳机场码头官网列有两条双向停航通知，九洲港自 2024 年 8 月 5 日起，横琴自 2026 年 4 月 11 日起。蛇口母港另列这两个目的地的客票规则。须分别查复航和当日可售情况。
+- **Actionable steps**:
+  - Read the departure pier on the booking. Check the airport pier’s latest notices and Shekou’s own sales.
+  - Before switching piers, ask the original seller about refunds or rebooking. Do not assume tickets are interchangeable.
+- **Pitfalls / warnings**:
+  - 不代表永久停航或蛇口必有船，未确认两码头互认客票。
+- **Sources**:
+  - [S1] 深圳宝安国际机场·深圳机场客运码头珠海航线: https://www.szairport.com/szairport/lwgdgd/202507/c4b86c4d1d8c488aa855b771b5480be9.shtml
+  - [S1] 招商蛇口邮轮母港·国内航线乘船须知: https://www.cmskchp.com/common?code=CCXZ
+
+### Wuhan ferry, should I board at Zhonghua Road Pier 3? (武汉关往返中华路，旧攻略说要在 3 号码头上船)
+- **ID**: `cdx_t5.transport.wuhan-zhonghua-pier-work` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: The Wuzhong line links Wuhan Guan in Hankou and Zhonghua Road in Wuchang. Arriving at pier 2 and departing from pier 3 was a temporary 2023 works arrangement. The operator announced a return to the original pier, and a 2026 public report shows service at pier 1.
+- **Summary (ZH)**: 武中线连接汉口武汉关和武昌中华路。中华路 2 号下客、3 号上客是 2023 年施工时的临时安排。轮渡公司随后宣布回到原码头，2026 年公开记录也显示中华路 1 号有武中线客船。
+- **Actionable steps**:
+  - Look for 武中线 and 武汉关 on the day’s notice at Zhonghua Road Pier 1.
+  - Follow any newer construction or water-level instructions. Do not rely on the old split between piers 2 and 3.
+- **Pitfalls / warnings**:
+  - 不是所有中华路航线都用同一座码头。历史复航或现场报道不代表今天必定开船。
+- **Sources**:
+  - [S1] 武汉市政府门户·利记轮渡公司复航说明: https://www.wuhan.gov.cn/sy/whyw/202309/t20230911_2262135.shtml
+  - [S1] 武汉市交通运输局: https://jtj.wuhan.gov.cn/jtzx/gjxldz/202308/t20230829_2254862_slhxq.shtml
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/mtjj/202605/t20260526_5943864.shtml
+
+### Yantai to Dalian, should my pickup go to Dalian Port or Dalian Bay? (烟台到大连，接船人该去大连港还是大连湾)
+- **ID**: `cdx_t5.transport.yantai-dalian-port-pair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: yantai, dalian
+- **Summary (EN)**: Yantai Port lists three departure terminals in Zhifu, 烟台港客运站, 同三客运站 and 烟台港客运北站. Check the sailing for Dalian Port (大连港) or Dalian Bay (大连湾). Penglai Port to Lüshun is a separate route.
+- **Summary (ZH)**: 烟台港客运公司提示，芝罘区有烟台港客运站、同三客运站和烟台港客运北站三个出发点。大连侧要看具体航次显示的大连港或大连湾。蓬莱港往旅顺是另一条航线。
+- **Actionable steps**:
+  - Check both terminal names on the sailing and save them in Chinese.
+  - Send the exact arrival port to your pickup and confirm both ends after a change. For Lüshun also check Penglai departures.
+- **Pitfalls / warnings**:
+  - 不能从城市名推算到达港，也不能套到中铁轮渡。是否开行以所选日期实际售票为准。
+- **Sources**:
+  - [S1] 烟台市政府在线访谈·山东港口烟台港客运公司: https://www.yantai.gov.cn/col/col118136/art/2026/art_b97a71c0ffe6477291c579839c886955.html
+
+### Changsha airport maglev, rail terminus and Xiaoxiang Card (长沙机场磁浮接哪座火车站，外国人能用潇湘卡吗)
+- **ID**: `cdx_t6.transport.csx-maglev-xiaoxiang` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: changsha
+- **Summary (EN)**: The Huanghua Airport maglev connects to Changsha South (长沙南站). Hunan’s guide lists non-personalized Xiaoxiang Cards as available to foreigners and usable on maglev services. Verify your onward railway booking separately.
+- **Summary (ZH)**: 黄花机场磁浮衔接长沙南站。湖南英文交通指南列不记名潇湘卡向外籍人士开放，支持磁浮支付。磁浮乘车与国铁车票须分开确认。
+- **Actionable steps**:
+  - Check that your ticket says 长沙南 and verify the maglev timetable separately.
+  - Check the card type and balance at the gate. At Changsha South follow railway entry procedures.
+- **Pitfalls / warnings**:
+  - 不能按长沙站使用，普通地铁时刻表也不能代替磁浮末班。
+- **Sources**:
+  - [S1] 湖南省政府英文网: https://www.enghunan.gov.cn/hneng/News/Localnews/202605/t20260507_33971119.html
+  - [S1] 湖南省政府英文网: https://enghunan.gov.cn/hneng/Services/Live/Transportation/UrbanTransport/202503/t20250321_33303784.html
+
+### Fuzhou Railway Station to Changle Airport, check the revised first express (福州站去长乐机场，旧表的 06:15 直达快车还算数吗)
+- **ID**: `cdx_t6.transport.foc-early-express` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: fuzhou
+- **Summary (EN)**: The February 2026 revision lists the first direct express from Fuzhou Railway Station at 05:55 via Mindu, Sanchajie and Airport to Wenling. The former 06:15 direct express was cancelled. Limited-stop services have a different pattern.
+- **Summary (ZH)**: 市政府 2026 年 2 月调整指引把福州火车站始发的直达快车提前到 05:55，经闽都、三叉街和机场，终到文岭。原 06:15 直达快车取消，另有大站快车。
+- **Actionable steps**:
+  - Check the train type and stops at 福州火车站, not Fuzhou South.
+  - Get off at Airport before Wenling and follow exit B toward the terminal.
+- **Pitfalls / warnings**:
+  - 机场是中途站，不能坐到终点文岭。须查当天运营变更。
+- **Sources**:
+  - [S1] 福州市政府·福州地铁运营调整: https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202602/t20260201_5279714.htm
+  - [S1] 福州新区管委会: https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202509/t20250918_5080023.htm
+
+### From the Binhai Express to Fuzhou Railway Station via exit F (福州机场来车，出 F 口怎样进国铁福州站)
+- **ID**: `cdx_t6.transport.foc-rail-f-exit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: fuzhou
+- **Summary (EN)**: At Fuzhou Railway Station on the Binhai Express, exit F leads through a covered link about 100 metres to the national railway’s South Square entrance. Follow rail security procedures. Fuzhou South is a different station.
+- **Summary (ZH)**: 从滨海快线福州火车站 F 口出站，穿连廊约 100 米到国铁南广场进站口，按铁路要求安检。南广场是福州站的一侧，福州南站是另一站。
+- **Actionable steps**:
+  - Check 福州 versus 福州南 on your ticket.
+  - For Fuzhou follow 国铁福州火车站 and exit F. Obey any construction diversions.
+- **Pitfalls / warnings**:
+  - 不能把另一方向免安检的规划当作进国铁的免检许可。
+- **Sources**:
+  - [S1] 福州新区管委会·福州地铁换乘指引: https://fzxq.fuzhou.gov.cn/xxgk/ggfw/202509/t20250926_5083951.htm
+
+### Meilan Station to a flight, what to do with checked bags (美兰站换飞机，机器打完登机牌后箱子交哪里)
+- **ID**: `cdx_t6.transport.hak-meilan-checked-bags` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: haikou
+- **Summary (EN)**: Haikou’s guide distinguishes self check-in at the Meilan railway ticket office from the air–rail counter in the T1 departures hall for travelers with checked bags. Confirm the actual bag drop for your flight.
+- **Summary (ZH)**: 海口官方案例把美兰高铁站售票处的自助值机和美兰机场 T1 出发厅空铁联运专柜分开说明。需要托运行李时还要确认收运行李的柜台。
+- **Actionable steps**:
+  - Verify your terminal and bag-drop deadline.
+  - For T1 ask at the air–rail counter. Otherwise use the desk designated by the airline. Confirm bag acceptance before leaving.
+- **Pitfalls / warnings**:
+  - 不能保证柜台现时开放或适用于 T2、所有航司及外籍证件。
+- **Sources**:
+  - [S1] 海口江东新区管理局: https://jdxq.haikou.gov.cn/xinwen/2024/show-7763.html
+
+### After midnight at Hankou, which direction serves Tianhe Airport? (汉口火车站过零点还能去天河机场吗)
+- **ID**: `cdx_t6.transport.hankou-midnight-direction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-02
+- **Cities**: wuhan
+- **Summary (EN)**: The July 2026 guide lists 00:10 the next day toward Tianhe Airport at Hankou Railway Station and 23:34 toward Fozuling. New Year’s Eve has separate arrangements. Network extensions do not give the exact airport departure at this stop.
+- **Summary (ZH)**: 市交通局 2026 年 7 月指引列汉口火车站 2 号线往天河机场末车为次日 00:10，往佛祖岭为 23:34。跨年夜有另行安排，线路延时不能当作本站机场方向发车时间。
+- **Actionable steps**:
+  - After midnight use the actual calendar date and check the service that began the previous evening.
+  - Read the destination display. A short run to Jinyintan stops short of the airport. Confirm a connection or look for a road alternative.
+- **Pitfalls / warnings**:
+  - 必须看列车终点。2026年12月31日下午至收班的小交路只在金银潭和佛祖岭间运行。
+- **Sources**:
+  - [S1] 武汉市交通运输局: https://jtj.wuhan.gov.cn/jtzx/zwdt/202607/t20260729_2826720_slhxq.shtml
+  - [S1] 武汉市政府·武汉地铁专项运营公告: https://www.wuhan.gov.cn/zwgk/tzgg/202612/t20261229_2904611.shtml
+
+### Last airport coach from Jinan West after a train (济南西站换飞机，机场班车最晚几点从西站开)
+- **ID**: `cdx_t6.transport.jinan-airport-bound` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: jinan
+- **Summary (EN)**: From the Jinan West bus hub, airport bus 2 lists hourly departures from 07:00 to 19:00. Bus 1 leaves the square at Jinan Railway Station from 05:00 to 19:00. The 21:00 departure is from the airport.
+- **Summary (ZH)**: 济南西站公交枢纽往机场的 2 号线列 07:00–19:00，每小时一班。济南站广场汽车站始发的 1 号线列 05:00–19:00。机场发出的 21:00 不能倒用。
+- **Actionable steps**:
+  - Check for 济南西 and follow bus hub signs.
+  - Allow for the walk and flight cutoff. Check another ride if you miss the last departure.
+- **Pitfalls / warnings**:
+  - 列车到站时刻不等于走到公交枢纽的时刻。
+- **Sources**:
+  - [S1] 济南市政府12345知识库·济南机场热线: https://www.jinan.gov.cn/col/col118356/art/2026/art_3bb348e12cd1416f9dab9e5f99b0d0d6.html
+  - [S1] 济南市政府12345知识库·济南机场热线: https://www.jinan.gov.cn/col/col118356/art/2026/art_e055d529388a408fb41e627989002061.html
+
+### At Guiyang Airport, does Guiyangbei mean Guiyang East? (贵阳机场的 Guiyangbei 巴士能接贵阳东的高铁吗)
+- **ID**: `cdx_t6.transport.kwe-bei-or-east` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: guiyang
+- **Summary (EN)**: The airport shuttle guide lists Guiyangbei (贵阳北, Guiyang North). Guiyang East (贵阳东) is in Wudang district. Both are distinct from Guiyang Railway Station (贵阳).
+- **Summary (ZH)**: 市政府列出的机场大巴目的地含 Guiyangbei，即贵阳北站。贵阳东站在乌当区。贵阳站、贵阳北站和贵阳东站是三座不同的铁路车站。
+- **Actionable steps**:
+  - Match the suffix on the ticket.
+  - For Guiyang East, ask about an explicit 贵阳东 stop. Otherwise check another route to the station in Wudang.
+- **Pitfalls / warnings**:
+  - 北站方向巴士不能据此当作直达东站，未核对东站直达班次。
+- **Sources**:
+  - [S1] 贵阳市政府英文网: https://english.guiyang.gov.cn/2026-07/01/c_1056566.htm
+  - [S1] 贵阳市政府英文网: https://english.guiyang.gov.cn/2026-07/01/c_1056567.htm
+
+### Which airport does the city terminal at Tianjin West serve? (天津西站的城市航站楼能托运去哪个机场)
+- **ID**: `cdx_t6.transport.tianjinxi-daxing-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: tianjin, beijing
+- **Summary (EN)**: The city terminal on the north side of Tianjin West’s level 2 elevated waiting hall serves Beijing Daxing (PKX). Eligible flights offer check-in and bag transfer. Check the Tianjin–Daxing intercity train for Daxing Airport Station.
+- **Summary (ZH)**: 天津西站二层高架候车厅北侧是北京大兴机场城市航站楼，可为符合条件的航班提前办理值机和行李直挂。津兴城际可到大兴机场站。
+- **Actionable steps**:
+  - Check PKX and 大兴机场站 on your bookings.
+  - Ask the counter to verify the flight, train, document and deadline. Allow time to check bags at the airport if ineligible.
+- **Pitfalls / warnings**:
+  - 不能给天津滨海或北京首都航班套用。未核定所有航司、车次或护照适用。
+- **Sources**:
+  - [S1] 天津市政府·天津西站服务信息: https://www.tj.gov.cn/sy/tjxw/202606/t20260620_7320967.html
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcjb/202410/t20241012_3917918.html
+
+### Late at Jinan Airport, does the night coach serve Jinan West? (济南机场晚到，21 点后的班车去西站吗)
+- **ID**: `cdx_t6.transport.tna-west-after-nine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: jinan
+- **Summary (EN)**: Airport bus 2 serves the Jinan West (济南西站) bus hub hourly from 09:00 to 21:00. The rolling departures after 21:00 until flights end are on bus 1 to the square at Jinan Railway Station (济南站).
+- **Summary (ZH)**: 机场公布的 2 号线直达济南西站公交枢纽，09:00–21:00 每小时一班。21:00 后视航班流水发车的是去济南站广场汽车站的 1 号线。
+- **Actionable steps**:
+  - Show your exact rail station at the outdoor level 1 desks between doors 3–4 or 5–6.
+  - After midnight use the new calendar date to confirm availability. Find another ride to West if needed.
+- **Pitfalls / warnings**:
+  - 流水发车不承诺固定间隔或送到西站。
+- **Sources**:
+  - [S1] 济南市政府12345知识库·济南机场热线: https://www.jinan.gov.cn/col/col118356/art/2026/art_e055d529388a408fb41e627989002061.html
+
+### Tianjin airport coach, can I board at the rear square? (天津机场定制巴士，天津站后广场能反向上车吗)
+- **ID**: `cdx_t6.transport.tsn-drop-only` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tianjin
+- **Summary (EN)**: The city guide lists Tianjin Railway Station (Rear Square), then Tianjinxi Railway Station (Tianjin West) on the outbound coach. Drop-off points do not accept boarding. At T2 the desk is opposite arrivals door 7 and boarding is outside door 5 under the bridge.
+- **Summary (ZH)**: 天津英文指南列机场往市区依次经天津站后广场、天津西站。沿途下客点不办理上客。机场 T2 到达厅 7 号门对面售票，5 号门外桥下乘车。
+- **Actionable steps**:
+  - Match 天津站 or 天津西站 to the train ticket.
+  - For the return, confirm a designated boarding point and current service. Do not wait at a drop-off stop.
+- **Pitfalls / warnings**:
+  - 旧指南不能确认今日班次，也不意味着后广场可反向乘车。
+- **Sources**:
+  - [S1] 天津市政府英文网: https://en.tj.gov.cn/services/ForeignServiceChecklist/Transportation/202401/t20240118_6513822.html
+
+### Urumqi airport coach, South Station or South Square? (乌鲁木齐机场大巴，南站与南广场如何区分)
+- **ID**: `cdx_t6.transport.urc-station-south-square` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: urumqi
+- **Summary (EN)**: The north terminal guide lists separate coach destinations for Urumqi Railway Station (乌鲁木齐站) and Urumqi South (乌鲁木齐南站). South Square belongs to the former and has a ground-level entrance for public transport users.
+- **Summary (ZH)**: 机场北航站楼接驳指引将乌鲁木齐站和乌鲁木齐南站分列。乌鲁木齐站南广场属于乌鲁木齐站，公共交通到达可查地面一层入口。
+- **Actionable steps**:
+  - Show the full railway name to staff at the north terminal.
+  - If dropped at Urumqi Station South Square, check level 1 entry. For Urumqi South, confirm a separate connection.
+- **Pitfalls / warnings**:
+  - 未确认大巴必停南广场或夜间运营。
+- **Sources**:
+  - [S1] 新疆维吾尔自治区交通运输厅: https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202504/8c376e6f20344be3b99ef04bb240a245.shtml
+  - [S1] 乌鲁木齐经济技术开发区管委会: https://www.uetd.gov.cn/jjjskfq/c119524/202308/abb1f139eab543f3bec1bd04ffbf24bc.shtml
+
+### Wuhan T2 arrivals to Tianhe Airport railway station (武汉天河 T2 到达，接天河机场站的火车)
+- **ID**: `cdx_t6.transport.wuh-t2-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: wuhan
+- **Summary (EN)**: From T2 follow signs for 空港3路 to level 1 of T3. Use the link lift or escalator to the transport center. Tianhe Airport railway station (天河机场站) is beneath T3, with separate signs for metro and rail.
+- **Summary (ZH)**: T2 下机可按指引乘空港 3 路到 T3 一层，用连廊电梯或扶梯去交通中心。天河机场站在 T3 下方，铁路和地铁在此分别换乘。
+- **Actionable steps**:
+  - Confirm the next 空港3路 shuttle to T3.
+  - At T3 level 1 take the connector and follow 高铁 signs to the railway waiting area.
+- **Pitfalls / warnings**:
+  - 未核定夜间摆渡班次，不能把地铁口当铁路检票口。
+- **Sources**:
+  - [S1] 武汉市交通运输局: https://jtj.wuhan.gov.cn/jtzx/zwdt/202601/t20260116_2712763.shtml
+  - [S1] 武汉市交通运输局: https://jtj.wuhan.gov.cn/jtzx/zwdt/202502/t20250227_2541193.shtml
+
+### Hankou to the airport, Tianhe Airport or Wuhan Tianhe? (汉口去天河机场，订票搜天河机场站还是武汉天河站)
+- **ID**: `cdx_t6.transport.wuh-two-tianhe-names` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: wuhan
+- **Summary (EN)**: For a train from Hankou (汉口站) look for Tianhe Airport (天河机场站). Wuhan Tianhe (武汉天河站) is a separate project. The December 2026 transport notice describes its bag drop and people mover as future facilities.
+- **Summary (ZH)**: 从汉口站查到天河机场站的实际车次。武汉天河站是另一项建设工程，2026 年 12 月交通局资料将站内交运行李和接驳捷运列为规划。
+- **Actionable steps**:
+  - Check the exact Hankou–Tianhe Airport service on 12306 for your date.
+  - Follow airline instructions at T3 and verify baggage handling separately.
+- **Pitfalls / warnings**:
+  - 项目招标和规划不能作为新站售票或行李直挂凭证。
+- **Sources**:
+  - [S1] 武汉市交通运输局: https://jtj.wuhan.gov.cn/jtzx/zwdt/202502/t20250227_2541193.shtml
+  - [S1] 武汉市交通运输局: https://jtj.wuhan.gov.cn/jtzx/zwdt/202612/t20261203_2889076_slhxq.shtml
 
 ### Guangzhou Baiyun Airport (CAN): Overnight Airport Buses, T2/T3 Luggage Storage & 24h Hotline (广州白云机场（CAN）深夜空港快线、T2/T3 行李寄存与 24 小时服务热线)
 - **ID**: `transport.airport.can.luggage-storage-and-night-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27

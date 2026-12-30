@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/payments-tax-refund-and-shopping.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `594ce810c38b8a3e3455b2a610e0c3bbbaacd5fea08522e773a961a09ae52077`
-- **Entries**: 106 (7 packs · 102 official_fact · 4 community_experience · S1=101, S2=1, S3=4)
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `80504f478750f7491a79550af510d8c318c97436e844a334e1fedb78a0309a23`
+- **Entries**: 134 (9 packs · 130 official_fact · 4 community_experience · S1=129, S2=1, S3=4)
 - **Latest checked**: 2026-12-30
 
-## Entries (106)
+## Entries (134)
 
 ### Starting a Dali return after arriving in Kunming (大理买的东西到了昆明才想退，联系哪里)
 - **ID**: `cdx_s.payments_tax_shopping.dali-kunming-contact` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -830,7 +830,7 @@
 - **Summary (ZH)**: 一笔 Completed、另一笔 Pending，只有前者已到商家。若两笔都已完成，先请商家退多收的那笔。Wise 不能受理仍在等待处理的交易争议。
 - **Actionable steps**:
   - Open each entry in Home. With one completed and others still pending after seven days, ask the shop to cancel the extra authorizations.
-  - If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose ? → I want a refund → Report this transaction.
+  - If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose? → I want a refund → Report this transaction.
 - **Pitfalls / warnings**:
   - 不适用本人完全不认识的交易。申请争议不保证退款，不能把待处理金额当作已重复入账。
 - **Sources**:
@@ -850,6 +850,386 @@
 - **Sources**:
   - [S1] Wise Help Centre: https://wise.com/help/articles/2899605/why-was-my-wise-card-declined
   - [S1] Wise Help Centre: https://wise.com/help/articles/2935789/contactless-payments-arent-working-for-my-wise-card
+
+### Does Canon cover a mainland lens in Hong Kong or Macao if it is refurbished? (佳能大陆镜头带到香港或澳门，新品和翻新品都能保修吗)
+- **ID**: `cdx_s5.payments_tax_shopping.canon-new-refurbished` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Canon China lists one year of repair coverage for lenses, digital cameras and camcorders. Its new-product warranty covers mainland China, Hong Kong and Macao. Refurbished coverage is mainland-only and provides repair without returns or exchanges under that service.
+- **Summary (ZH)**: 佳能中国对镜头、数码相机和数码摄像机列出两套一年维修条款。新品保修区域包括中国大陆、香港和澳门。翻新品的免费维修限中国大陆，不含退换货服务。
+- **Actionable steps**:
+  - Ask the seller to confirm new or refurbished status on the paperwork. Match the warranty serial number to the item.
+  - For a new item check the date, model, invoice number and seller stamp. Keep both the warranty card and invoice.
+- **Pitfalls / warnings**:
+  - 港澳维修范围不等于大陆三包在港澳适用。邮寄等杂费另计，官网提示有差异时核对随附保修卡。
+- **Sources**:
+  - [S1] 佳能（中国）服务政策: https://www.canon.com.cn/supports/policy/5364.html
+
+### Can a gift recipient collect your Cartier China order with their passport? (卡地亚官网买礼物，能用收礼人护照取货吗)
+- **ID**: `cdx_s5.payments_tax_shopping.cartier-photo-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Cartier China releases a boutique pickup order only to the person who placed it. The collection text and official photo ID are required. A passport is accepted if its name matches the order.
+- **Summary (ZH)**: 卡地亚中国官网精品店提货只交给下单人。需出示订单提取短信和带照片的正式身份证明，证件姓名须与订单一致。护照在接受的证件之列。
+- **Actionable steps**:
+  - Decide who can attend in person. That traveler should order using their passport name and check the phone number.
+  - Once notified, present the collection text and matching passport yourself at the chosen boutique.
+- **Pitfalls / warnings**:
+  - 不接受他人代领。官网配送也排除香港、澳门，不能假定可以改寄港澳酒店。
+- **Sources**:
+  - [S1] 卡地亚中国大陆运输与配送帮助: https://www.cartier.cn/services/your-purchase-concierge/faq/transportation-and-distribution
+
+### Can a friend collect a Hermès order in Shanghai with a forwarded text? (上海爱马仕自提，能把短信转给朋友代领吗)
+- **ID**: `cdx_s5.payments_tax_shopping.hermes-sms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Hermes.cn requires personal collection. Shanghai store delivery usually takes two to three business days. Collect within ten days of receiving the arrival text. Forwarded messages are invalid and the pickup store cannot reroute the order.
+- **Summary (ZH)**: Hermes.cn 的专卖店自提限下单人本人。上海门店的到店时间通常为 2–3 个工作日，收到到货短信后 10 天内领取。转发短信无效，取货门店不能改寄其他地址。
+- **Actionable steps**:
+  - Compare your departure date with expected availability and make sure the buyer will collect using matching ID.
+  - Wait for the arrival text and bring the original message and matching passport to the selected store.
+- **Pitfalls / warnings**:
+  - 预计备货时间不保证到店日期。未核实境外号码收信或具体门店当日营业。
+- **Sources**:
+  - [S1] 爱马仕中国专卖店取货说明: https://www.hermes.cn/cn/zh/faq/online-shopping/collect-store/
+
+### Will a mainland Huawei wearable pair with a phone bought abroad? (大陆买华为手表或手环，回国能配海外手机吗)
+- **ID**: `cdx_s5.payments_tax_shopping.huawei-wearable-overseas` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Huawei advises checking whether the model was sold in your destination and which phone and account regions it supports. Its example, TalkBand B7, requires a mainland Huawei ID. Even a compatible model can have regional limits on payment apps.
+- **Summary (ZH)**: 华为要求先核实该型号是否在目的地销售，以及手机和华为账号的地区。官方举例，通话手环 B7 仅在大陆销售，配对要求大陆华为账号。其他型号即便能配对，支付等应用也可能有区域差异。
+- **Actionable steps**:
+  - Give Huawei the exact model, destination, phone market and Huawei ID region to check compatibility.
+  - Verify display language and payment support separately. Huawei says unsupported phone languages can result in an English display.
+- **Pitfalls / warnings**:
+  - 不按系列名保证全部型号可用。配对成功不能证明境外银行卡或 eSIM 服务可用。
+- **Sources**:
+  - [S1] 华为中国消费者支持: https://consumer.huawei.com/cn/support/content/zh-cn15954963/
+
+### Can a mainland Huawei laptop switch to English with a language pack? (华为笔记本预装 Windows 家庭中文版，装语言包能换英文吗)
+- **ID**: `cdx_s5.payments_tax_shopping.huawei-windows-display` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Huawei identifies Windows 家庭中文版 as a single-language edition. Installing a language pack alone cannot change its display language. Confirm the edition supplied with the actual laptop before buying.
+- **Summary (ZH)**: 华为明确 Windows 家庭中文版是单语言系统，下载语言包不能直接改系统显示语言。若需要其他显示语言，先核对实际交付的 Windows 版本。
+- **Actionable steps**:
+  - Ask staff to open Settings → System → About on a matching demo unit. Read Edition under Windows specifications.
+  - Match that edition to the order. If English is essential, check whether multilingual display is included or needs a paid edition upgrade.
+- **Pitfalls / warnings**:
+  - 不能由样机语言推断库存机的授权版本。可能涉及另付费的版本升级，未估价。
+- **Sources**:
+  - [S1] 华为中国消费者支持: https://consumer.huawei.com/cn/support/content/zh-cn00688375/
+  - [S1] Microsoft Support: https://support.microsoft.com/en-us/windows/hardware/input-devices/check-whether-a-version-of-windows-supports-multiple-languages
+
+### Can IKEA hold a pickup order until the last day of a trip? (宜家自提能寄存到旅程最后一天吗)
+- **ID**: `cdx_s5.payments_tax_shopping.ikea-warehouse-collection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: IKEA China asks you to collect within 24 hours of its SMS or app notification. Uncollected items are processed as returns. The location may be a store or a warehouse pickup point.
+- **Summary (ZH)**: 宜家中国的门店与仓库自提要求收到短信或 App 推送后 24 小时内取走。逾期按退货处理。自提地点可能是商场，也可能是仓库自提点。
+- **Actionable steps**:
+  - Check the exact collection point, package size and vehicle space before selecting pickup.
+  - Follow the notification to the store or warehouse and show the SMS or online order page. Do not rely on extended storage.
+- **Pitfalls / warnings**:
+  - 24 小时是收到通知后的取货期限，不代表网点全天开放。自行运输损坏由顾客承担。
+- **Sources**:
+  - [S1] 宜家中国门店提货服务: https://www.ikea.cn/cn/zh/customer-service/services/click-collect/
+
+### Getting an Insta360 camera serviced outside the purchase region (在大陆买影石相机，回国能免费送修吗)
+- **ID**: `cdx_s5.payments_tax_shopping.insta360-region` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For direct personal purchases, Insta360’s standard policy does not provide worldwide warranty coverage. A designated center outside the purchase region may offer paid service depending on local stock. The customer bears any customs duties and clearance costs for cross-border returns.
+- **Summary (ZH)**: 影石标准售后政策不提供全球联保。非购买地区的指定维修中心按当地库存决定能否处理，受理时只提供付费服务。跨境寄回产生的关税和清关等费用由用户承担。
+- **Actionable steps**:
+  - Give Insta360 the exact version and intended service region. Confirm the designated center, parts availability and charges.
+  - Keep a paper or electronic invoice. Ask Insta360 for shipping instructions and possible charges before mailing across borders.
+- **Pitfalls / warnings**:
+  - 不能从海外有服务点推断一定能修。授权第三方平台订单的退换货找销售方。
+- **Sources**:
+  - [S1] 影石 Insta360 官方售后服务政策: https://onlinemanual.insta360.com/service/zh-cn/service/service-policy
+
+### Does a separately bought Longines strap share the mechanical watch warranty? (浪琴机械表和单买的备用表带，全球保修一样长吗)
+- **ID**: `cdx_s5.payments_tax_shopping.longines-strap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Longines lists five years for mechanical watches purchased on or after January 1, 2021. Separately sold straps and bracelets have 24 months for material or manufacturing defects. Normal wear and aging are excluded.
+- **Summary (ZH)**: 浪琴中文手册列出，2021 年 1 月 1 日起购买的机械腕表保修五年。另买的表带或表链出现材料或制造缺陷，保修为 24 个月，正常磨损与老化除外。
+- **Actionable steps**:
+  - Have the official retailer complete and date the watch warranty card.
+  - Keep separate proof of purchase for the extra strap and check its own coverage.
+- **Pitfalls / warnings**:
+  - 不能把单售配件期限套到原装配件或把机械表期限套给所有表款。
+- **Sources**:
+  - [S1] 浪琴表官方使用手册（简体中文，全球保修第2页）: https://api.ecom.longines.com/media/manual/pdf/mode_emploi_l688_061224_zhs.pdf#page=2
+
+### Can I unwrap Louis Vuitton perfume and still use the online change-of-mind policy? (路易威登网购香水还想保留退货选择，能拆外膜试闻吗)
+- **ID**: `cdx_s5.payments_tax_shopping.lv-perfume-seal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Louis Vuitton China requires the original cellophane or tamper seal on perfume boxes to remain intact for eligible seven-day change-of-mind returns. Lipstick, lip balm and eye shadow also require intact box seals. This online policy excludes in-store purchases and personalized items.
+- **Summary (ZH)**: 路易威登中国官网规定，符合七日改变主意退货条件的香水，盒外透明塑封膜或封口防揭贴纸要保持原始密封。唇膏、润唇膏和眼影的外盒防揭贴也要完整。
+- **Actionable steps**:
+  - If you may change your mind, leave the seal intact and keep the box, gifts, sales documents and any paper invoice.
+  - The buyer should contact the official service channel and check that pickup and inspection fit the itinerary.
+- **Pitfalls / warnings**:
+  - 不适用于专卖店现场购买或个性化订制。礼品服务由购买人行使取消权，瑕疵问题另行处理。
+- **Sources**:
+  - [S1] 路易威登中国官方线上旗舰店销售条款: https://www.louisvuitton.cn/zhs-cn/legal-privacy
+
+### Which Shenzhen MixC is on my Louis Vuitton pickup order? (路易威登深圳两家万象城，怎么认准自提点和代领规则)
+- **ID**: `cdx_s5.payments_tax_shopping.lv-shenzhen-mixc` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The terms distinguish Shenzhen Bay MixC in Nanshan, 2888 Keyuan South Road, from Luohu MixC, 1881 Bao’an South Road. Follow the named store in your notice. Third-party pickup requires advance contact and may be refused. Confirm availability on your actual order.
+- **Summary (ZH)**: 中国官网条款分别列出南山区深圳湾万象城（科苑南路 2888 号）和罗湖万象城（宝安南路 1881 号）。按通知到指定店取货。需代领要事先联系顾客服务中心，可能被拒。
+- **Actionable steps**:
+  - Match the branch, district and street. The 14-day window includes the day the ready notice is issued. Check opening times before visiting.
+  - Bring the pickup email or text, inspect the item at handover and report damage immediately. Ask the pickup store for the invoice if needed.
+- **Pitfalls / warnings**:
+  - 名单不能证明当日营业或可跨店领取。未在保留期内领取会取消订单，未提货款原路退回。
+- **Sources**:
+  - [S1] 路易威登中国官方线上旗舰店销售条款: https://www.louisvuitton.cn/zhs-cn/legal-privacy
+  - [S1] 路易威登中国专卖店取货帮助: https://www.louisvuitton.cn/zhs-cn/faq/delivery/how-to-collect-in-store-china
+
+### Checking PlayStation disc add-ons and physical vouchers against your region (买 PlayStation 实体光盘和兑换券前，分别看哪两个地区)
+- **ID**: `cdx_s5.payments_tax_shopping.playstation-disc-region` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Add-ons must match the disc game’s licensed region. Physical voucher codes must match the account region. An existing account’s region cannot be changed.
+- **Summary (ZH)**: 追加内容要与光盘版游戏的授权地区匹配。实体兑换券代码则要与账号地区一致。账号创建后不能更改地区。
+- **Actionable steps**:
+  - In Account Management open Your Information and the residential address editor. Read the country or region at the bottom without changing details.
+  - Check the small print on the case against the add-on region. Match the voucher marking to the account region. Ask the retailer if unclear.
+- **Pitfalls / warnings**:
+  - 这两项核对不保证所有主机版本兼容或提供所需语言，不凭销售地推断授权区。
+- **Sources**:
+  - [S1] PlayStation 中国大陆支持: https://www.playstation.com/zh-hans-cn/support/account/check-account-country-region/
+
+### Do a mainland PS5 console and its wireless controller have the same warranty? (国行 PS5 主机和无线控制器保修到同一天吗)
+- **ID**: `cdx_s5.payments_tax_shopping.ps5-mainland-controller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Under PlayStation’s mainland terms, the invoice date starts two years for a PS5 console and one year for the wireless controller. The service area excludes Hong Kong, Macao and Taiwan.
+- **Summary (ZH)**: PlayStation 中国大陆条款从销售发票开具日计算，PS5 主机两年、无线控制器一年。服务区域仅限大陆，不含香港、澳门或台湾。
+- **Actionable steps**:
+  - Check the distribution region and match the enclosed warranty card to the product.
+  - Keep the invoice and other valid proof. Track the two coverage periods separately from the invoice date.
+- **Pitfalls / warnings**:
+  - 不据此判断港澳版主机或境外服务中心能否受理。其他配件期限单独确认。
+- **Sources**:
+  - [S1] PlayStation 中国大陆保修服务: https://www.playstation.com/zh-hans-cn/legal/warranties/ps5/
+
+### Does RIMOWA’s lifetime suitcase guarantee cover cosmetic scratches? (RIMOWA 旅行箱终生质保也管表面划痕吗)
+- **ID**: `cdx_s5.payments_tax_shopping.rimowa-functional` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: RIMOWA’s mainland site lists lifetime coverage for functional damage to suitcases purchased after July 25, 2022. Cosmetic wear without impairment can be assessed and quoted separately. Bags and special products have separate terms.
+- **Summary (ZH)**: 中国大陆官网将 2022 年 7 月 25 日后购买的行李箱功能性损坏列入终生质保。只有表面磨损、功能正常时，品牌可评估维修并报价。包袋和其他特殊产品按各自期限。
+- **Actionable steps**:
+  - Confirm the product category and keep the original receipt with your records.
+  - Explain any loss of function to a store, dealer or authorized center. Present the item with a completed claim form or original receipt as requested.
+- **Pitfalls / warnings**:
+  - 有全球服务网络不保证每件损坏都免费维修或现场换新。
+- **Sources**:
+  - [S1] RIMOWA 中国大陆维修保养服务: https://www.rimowa.com/cn/zh/care-and-repair
+  - [S1] RIMOWA 中国大陆质保申请帮助: https://www.rimowa.com/cn/zh/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/rimowa-%E8%B4%A8%E4%BF%9D%E6%9C%8D%E5%8A%A1/faq-question-2.html
+
+### What to check on a new Rolex guarantee before leaving the store (大陆买新劳力士，保用证要让店员完成什么)
+- **ID**: `cdx_s5.payments_tax_shopping.rolex-guarantee` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The five-year worldwide guarantee applies to new watches sold by Official Rolex Retailers. The retailer must complete and date the card and register the guarantee at purchase. Present the watch with its guarantee card for covered service.
+- **Summary (ZH)**: 全球五年保用保证适用于特约零售商售出的全新劳力士腕表。零售商应在购买时完整填妥保用证、注明日期并注册。保用期内送修时要连同腕表交出保用证。
+- **Actionable steps**:
+  - Verify the retailer’s status and the completed, dated card. Ask the retailer to confirm registration.
+  - Keep the guarantee card. Present it with the watch to an official retailer or a service center listed in the guarantee booklet.
+- **Pitfalls / warnings**:
+  - 不扩大到二手交易或非授权店。正常磨损、遗失、失窃及使用不当造成的损坏不在保用范围。
+- **Sources**:
+  - [S1] 劳力士中国大陆保用保证: https://www.rolex.com/zh-hans-cn/buying-a-rolex/the-rolex-guarantee
+
+### What a Sony headphone order screenshot can prove (索尼耳机纸质保修卡丢了，订单截图能证明什么)
+- **ID**: `cdx_s5.payments_tax_shopping.sony-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Sony China accepts evidence such as an order screenshot showing the actual purchase date. Lost paper warranty cards are not reissued. An activated electronic card in the Sony membership mini program can serve as the warranty card. Mainland service terms exclude Hong Kong, Macao and Taiwan.
+- **Summary (ZH)**: 索尼中国列出能证明真实购机日期的订单截图等凭证。纸质保修卡丢失不补，可在索尼会员中心小程序注册产品并激活电子保修卡。大陆三包服务区域不含港澳台。
+- **Actionable steps**:
+  - Before discarding packaging locate the warranty card. Keep your invoice and a dated order record.
+  - If the paper card is missing, check registration and e-card activation in 索尼会员中心 and confirm where service is available.
+- **Pitfalls / warnings**:
+  - 截图用于证明购买日期，不保证单凭截图能保修。未核实境外账号能否使用会员小程序。
+- **Sources**:
+  - [S1] 索尼中国服务支持: https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html
+
+### Can I gift-wrap a sealed tax-refund purchase at Wuhan SKP or Wushang Mengshidai? (武汉 SKP 或武商梦时代退税商品，封袋后还能加礼品纸吗)
+- **ID**: `cdx_s5.payments_tax_shopping.wuhan-pilot-sealed-bag` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Wuhan’s one-form, one-bag, one-code pilot is optional. The store cannot charge for the standard bag. Keep the original product type, specifications and quantity visible. Do not add gift wrap, mark the bag or put extra stickers on it.
+- **Summary (ZH)**: 武汉「一单一包一码」试点自愿参加，商店不得另收标准袋费用。袋内要能看清商品原包装上的品种、规格和数量，不能另加礼品包装、在袋上涂抹、加贴或遮住商品及单据。
+- **Actionable steps**:
+  - Have staff place the form in the outer sleeve or attach its matching QR code. Check that each bag matches one form and code.
+  - Keep the bag clean and intact. Report any damage to departure Customs and cooperate if asked to open it. Then complete the remaining steps with the refund agent.
+- **Pitfalls / warnings**:
+  - 不代表商场内每家店都参与。密封袋完整也不保证免检，离境时仍按海关要求办理。
+- **Sources**:
+  - [S1] 武汉市商务局、武汉市财政局、武汉海关、武汉市税务局: https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml
+
+### Who handles a Beijing advance after a switch to Tianjin Binhai? (北京领过预付款，改飞天津滨海由谁办结)
+- **ID**: `cdx_s6.payments_tax_shopping.beijing-tianjin-reroute` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, tianjin
+- **Summary (EN)**: The Beijing–Tianjin arrangement includes Beijing Capital, Daxing and Tianjin Binhai. Tianjin names Bank of China’s Tianjin branch as agent from October 1, 2025 through September 30, 2027.
+- **Summary (ZH)**: 京津税务部门列出的互认机场包括北京首都、大兴和天津滨海。天津市税务局指定中行天津市分行代理服务期为 2025 年 10 月 1 日至 2027 年 9 月 30 日。
+- **Actionable steps**:
+  - Check the application, deadline and new airport with the issuing side before rebooking.
+  - After following Customs prompts at Binhai, find the Bank of China refund point to verify identity and completion.
+- **Pitfalls / warnings**:
+  - 通告明确机构任期，未确认具体登机口、当班时间或所有订单自动迁移。
+- **Sources**:
+  - [S1] 天津港保税区税务分局（京津互认业务说明）: https://tianjin.chinatax.gov.cn/11294000000/0200/020001/20260331163116810.shtml
+  - [S1] 国家税务总局天津市税务局: https://tianjin.chinatax.gov.cn/11200000000/0100/010003/20250929145252941.shtml
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Refund hours when exiting via Shanghai’s Eastern Hub business zone (从上海东方枢纽国际商务合作区离境，退税跟哪边的时间走)
+- **ID**: `cdx_s6.payments_tax_shopping.east-hub-departure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The zone has a separately listed agent near the boarding transfer point in the restricted departures area on level 2 of the joint inspection building. Daily service follows the zone’s office hours.
+- **Summary (ZH)**: 上海税务局单列合作区代理点，在联检大楼二楼出发层隔离区、登机转泊口附近。周一至周日按区内办公时间办理。
+- **Actionable steps**:
+  - Ask zone staff about office hours and whether your route reaches this restricted area.
+  - After any required Customs check, find the agent near the level 2 boarding transfer point.
+- **Pitfalls / warnings**:
+  - 普通浦东机场机票不代表有权进入该区，未确认固定钟点或深夜服务。
+- **Sources**:
+  - [S1] 国家税务总局上海市税务局: https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/blwz/201812/t443138.html
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Flight moved past the Shanghai advance deadline (上海预领后航班改到承诺期限外，扣回后还能申请吗)
+- **ID**: `cdx_s6.payments_tax_shopping.flight-change-after-deadline` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai tax guidance says that if the agreed exit deadline is missed, the agent recovers the advance through the card authorization within three working days of that deadline. The exit agent reviews eligibility again at actual departure.
+- **Summary (ZH)**: 上海税务局说明，未履行协议而超期时，代理机构自承诺离境期限期满之日起三个工作日内通过预授权追回预付金。实际离境时再由离境地代理按规定审核。
+- **Actionable steps**:
+  - Compare the new date with the agreement. Ask the original agent about the deadline and recovery.
+  - At actual exit bring the goods, ID and transaction records. Explain any recovery and request the applicable review.
+- **Pitfalls / warnings**:
+  - 不能保证延期或再次获退。符合期限但经审核不符合政策的，公告另列追回且不再办理该笔退税。
+- **Sources**:
+  - [S1] 国家税务总局上海市税务局: https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html
+  - [S1] 商务部等六部门（商消费发〔2026〕74号）: https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249785/content.html
+
+### Where is the Hekou road crossing refund desk and can it pay cash? (河口公路口岸出境，退税去哪一层，能收现金吗)
+- **ID**: `cdx_s6.payments_tax_shopping.hekou-nanxi-road` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hekou
+- **Summary (EN)**: Since July 1, 2026, Hekou road port has a refund area on level 2 of the Nanxi River inspection building after exit formalities. Standard refunds up to CNY 20,000 inclusive can be cash or bank transfer. Larger refunds require bank transfer.
+- **Summary (ZH)**: 自 2026 年 7 月 1 日起，河口公路口岸在南溪河联检大楼二楼办完出境手续后的指定区域设退税点。普通退税以人民币办理，退税金额不超过 2 万元可选现金或银行转账，超过则转账。
+- **Actionable steps**:
+  - Keep the goods, ID, application and invoice available for any required Customs checks.
+  - After exit formalities, ask the ICBC agent in the designated level 2 area about your payout options.
+- **Pitfalls / warnings**:
+  - 现金判断看退税额，非购物总价。工行云南省分行公告合作期至2027年3月31日，届满须重查。
+- **Sources**:
+  - [S1] 红河州财政局等五部门、河口海关（2026年第2号公告）: https://www.hhhk.gov.cn/info/3751/400891.htm
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Does returning to downtown Zhuhai count as exiting via Hengqin? (从横琴回珠海市区能办赴澳离境退税吗)
+- **ID**: `cdx_s6.payments_tax_shopping.hengqin-boundary` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhuhai
+- **Summary (EN)**: Hengqin’s departure refund service opened July 1, 2026. Hengqin Port connects to Macao. Traveling over Hengqin Bridge or by rail to another mainland destination is a secondary boundary crossing, not a departure to Macao.
+- **Summary (ZH)**: 横琴离境退税服务点于 2026 年 7 月 1 日启用。横琴口岸连接澳门。经横琴大桥或城轨横琴站去内地其他地区属于二线通行，不能按经横琴赴澳离境处理。
+- **Actionable steps**:
+  - Get the refund form at the participating store and match any sealed goods to the paperwork.
+  - For Macao via Hengqin Port, follow Customs instructions and then see the agent. For downtown Zhuhai, check your later exit point instead.
+- **Pitfalls / warnings**:
+  - 不推定任何通行资格、退税柜台楼层或全天受理。
+- **Sources**:
+  - [S1] 横琴粤澳深度合作区财政局: https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3920814.html
+  - [S1] 横琴粤澳深度合作区行政法务局: https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3927076.html
+
+### Cash at Jiefangbei and a change to Chengdu Tianfu (解放碑预领可选现金吗，改从成都天府飞怎么办)
+- **ID**: `cdx_s6.payments_tax_shopping.jiefangbei-chengdu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing, chengdu
+- **Summary (EN)**: Chongqing tax authorities identify the ICBC Jiefangbei branch on Minzu Road for advances by cash or third-party payment after agreement and card authorization. The regional arrangement names Chengdu Tianfu and Chongqing Jiangbei airports.
+- **Summary (ZH)**: 重庆税务局列举民族路工行重庆解放碑支行集中退付点，现场签约、信用卡预授权后可问现金或第三方支付。川渝互认明确列有成都天府与重庆江北机场。
+- **Actionable steps**:
+  - Confirm desk availability, tell the Minzu Road branch about Tianfu and check the agreement and payout options.
+  - Follow Customs prompts at Tianfu and have the exit agent verify identity and finalize the advance. Do not claim it twice.
+- **Pitfalls / warnings**:
+  - 两机场是已列例子，并非全国仅限两处。不能推断双流机场、任意钱包或实时到账。
+- **Sources**:
+  - [S1] 国家税务总局重庆市税务局: https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242918/content.html
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Does a brand’s refund-store status cover its online orders? (网购送到酒店，品牌实体店能退税就代表网单也行吗)
+- **ID**: `cdx_s6.payments_tax_shopping.online-order-eligibility` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: National guidance allows local pilots for online refund stores. A sign at a physical branch does not establish online participation. Confirm that a participating seller can issue a departure refund form for the exact online order.
+- **Summary (ZH)**: 税总货劳发〔2026〕37号允许地方按条件试点网上商店离境退税。实体店有标识不能证明网店参加试点。关键是该笔线上订单能否由参与的退税商店开具对应申请单。
+- **Actionable steps**:
+  - Before payment identify the invoicing seller, check the specific online channel and ask how to get the form.
+  - For an existing order, show ID and invoice details to the actual seller. Do not rely on another branch to issue its form.
+- **Pitfalls / warnings**:
+  - 没有核实任何具体平台、酒店或分店参加试点。电子发票本身不能替代申请单。
+- **Sources**:
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+  - [S1] 国家税务总局（2025年第11号公告修订管理办法）: https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html
+
+### Can I get a new refund form for a purchase on my previous visit? (上次来华买的货，这次入境能补开退税申请单吗)
+- **ID**: `cdx_s6.payments_tax_shopping.return-trip-invoice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The store must check the latest entry date. It cannot issue the application if the invoice predates that entry or the latest entry date cannot be determined from the valid ID.
+- **Summary (ZH)**: 商店开单时要核实最后一次入境日期。销售发票日期早于最后入境日，或凭证件无法确认最后入境日期，商店不得开具申请单。
+- **Actionable steps**:
+  - Compare the invoice date with your most recent entry.
+  - Have the original store check your actual documents. Do not rely on an airport desk to issue a form for a previous stay.
+- **Pitfalls / warnings**:
+  - 仅针对商店开单，不判断已办结业务。距购买时间短不能消除跨次入境问题。
+- **Sources**:
+  - [S1] 国家税务总局（2025年第11号公告修订管理办法）: https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html
+
+### Does an invoice in the departure refund code mean payment is complete? (退税服务码里有发票，怎么确认是否已经退到钱)
+- **ID**: `cdx_s6.payments_tax_shopping.service-code-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The national departure tax refund code can show the application, invoice, processing progress and payout status. A visible invoice alone does not confirm that money has been paid.
+- **Summary (ZH)**: 全国离境退税服务码可以查申请单、销售发票、办理进度和资金退付情况。发票可见只证明有发票记录，应分别查看办理及资金状态。
+- **Actionable steps**:
+  - Use the official code at a store or agent to check the application and payout separately.
+  - Request paper copies from the refund store if needed. Ask the store or agent about missing records before departure.
+- **Pitfalls / warnings**:
+  - 服务码不替代本人证件和必要的实物验核。未确认某个柜台设备状态或账户入账时间。
+- **Sources**:
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Shanghai purchase with an international departure from Yantai (上海买的相机从烟台飞走，国内段就要退税吗)
+- **ID**: `cdx_s6.payments_tax_shopping.shanghai-yantai-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, yantai
+- **Summary (EN)**: Shandong tax authorities document a Shanghai purchase refunded at Yantai Penglai International Airport. If you leave China there, use the airport’s departure refund service center. Before checking through a bag, confirm you can present the goods at exit.
+- **Summary (ZH)**: 山东税务局记录过上海购物、烟台蓬莱国际机场离境退税的实例。若先到烟台再飞出境，找蓬莱机场离境退税代理服务中心。直挂行李前要先确认在离境地能否出示商品。
+- **Actionable steps**:
+  - Before bag drop in Shanghai, ask the airline whether your goods can be made available in Yantai for inspection.
+  - In Yantai follow Customs prompts, then use the departure tax refund desk at Penglai Airport.
+- **Pitfalls / warnings**:
+  - 个案不证明机场提供行李调取或直挂件转验，未核实代理中心楼层、时刻。
+- **Sources**:
+  - [S1] 国家税务总局山东省税务局: https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5248613/content.html
+  - [S1] 吉林省商务厅《离境退税政策问答手册》第13问: https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Can I insist on cash if the refund system cannot match my claim? (退税柜台系统无法比对，小额也能要求当场给现金吗)
+- **ID**: `cdx_s6.payments_tax_shopping.system-match-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Under Article 23 the agent may calculate the amount while the system cannot compare records. Once data are available and match, the agent confirms the claim in the system and pays by bank transfer.
+- **Summary (ZH)**: 管理办法第二十三条允许代理机构在系统一时不能比对时先计算应退税额。待信息可用且比对无误后，在系统确认并通过银行转账办理。
+- **Actionable steps**:
+  - Ask whether the system is unavailable or the records actually disagree.
+  - If Article 23 applies, confirm the bank-detail submission channel and follow-up method before leaving. Keep the case record.
+- **Pitfalls / warnings**:
+  - 不适用于未到柜台或资料本身不符。没有保证现金先付、固定到账时间或任意境外账户均受理。
+- **Sources**:
+  - [S1] 国家税务总局（2025年第11号公告修订管理办法）: https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html
+
+### When can I hand over my suitcase at Wuxi Shuofang T1? (无锡硕放 T1 退税物品在箱里，何时可以交运)
+- **ID**: `cdx_s6.payments_tax_shopping.wuxi-t1-bag` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuxi
+- **Summary (EN)**: Wuxi’s refund agent is inside the international departures restricted area of T1. Check Customs status before bag drop. Present the goods first if selected, then hand over the bag.
+- **Summary (ZH)**: 无锡税务局列明的退税代办点在 T1 国际出发隔离厅内。先在托运前确认海关验核状态，需要出示物品就先验核，完成后再交运。
+- **Actionable steps**:
+  - Have your ID and application ready. Tell staff the bag contains refund goods and follow Customs instructions.
+  - Once exempt or cleared, check the bag. Find the refund agent in the T1 international departures restricted area.
+- **Pitfalls / warnings**:
+  - 未公布海关验核台编号或柜台当班时间。税务局所列隔离厅位置是代理点。
+- **Sources**:
+  - [S1] 无锡高新区（新吴区）税务局: https://jiangsu.chinatax.gov.cn/art/2026/4/22/art_8504_1730320.html
+  - [S1] 吉林省商务厅《离境退税政策问答手册》第13问: https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14
+  - [S1] 商务部等六部门（商消费发〔2026〕74号）: https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249785/content.html
+  - [S1] 国家税务总局（税总货劳发〔2026〕37号）: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
 
 ### Practical Traveler Comparison: Departure Tax Refund (~9% Net) vs. Downtown Duty-Free vs. Hainan Offshore Duty-Free (实操对比：离境退税（净退约9%）vs 市内免税店 vs 海南离岛免税，外籍旅客怎么选？)
 - **ID**: `dutyfree.community.tax-refund-vs-downtown-vs-hainan-choice` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29

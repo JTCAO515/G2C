@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/experiences-nightlife-family.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `ceefea646f26e6032574c3c59e796bdb27fe339225e8d2eaa18245613e1a6db7`
-- **Entries**: 65 (5 packs · 49 official_fact · 16 community_experience · S1=43, S2=6, S3=16)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `08c508f22f88539a19e4c23567c059a01f3a2f3be89a1845387b70f80d332b62`
+- **Entries**: 93 (7 packs · 77 official_fact · 16 community_experience · S1=71, S2=6, S3=16)
+- **Latest checked**: 2026-12-30
 
-## Entries (65)
+## Entries (93)
 
 ### Collecting tickets for an evening show at Beijing Performing Arts Centre (北京艺术中心晚场取票，别把取票处当演出地址)
 - **ID**: `cdx_a2.experiences_nightlife_family.bpac-ticket-collection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -174,6 +174,387 @@
   - 不表示仍可购买早鸟票，有码不保证当天有名额。
 - **Sources**:
   - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037
+
+### Are the two January Changsha Symphony concerts at the same venue? (长沙交响乐团1月8日和9日演出在同一地点吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.changsha-january-venues` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-10
+- **Cities**: changsha
+- **Summary (EN)**: The provincial listings put Tan Dun’s French Impressionism concert on 8 January 2027 at Changsha Concert Hall and Lang Lang’s New Year Concert on 9 January at Qicai Hezi Theatre F. Both feature the Changsha Symphony Orchestra.
+- **Summary (ZH)**: 湖南省文旅厅预告，2027年1月8日晚“谭盾与法国印象派”在长沙音乐厅，1月9日郎朗新年音乐会在长沙七彩盒子F剧场。两场都有长沙交响乐团。
+- **Actionable steps**:
+  - Check the date and featured artist on your ticket before sharing the venue.
+  - Send the exact venue name to your group. Verify entry doors and arrival time in the event notice.
+- **Pitfalls / warnings**:
+  - 预告不能确认场次不变、余票或检票入口。
+- **Sources**:
+  - [S1] 湖南省文化和旅游厅: https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202612/t20261210_34122915.html
+  - [S1] 湖南省文化和旅游厅: https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202610/t20261029_34090629.html
+
+### Which January 2027 nights are listed for Chongqing’s drone show? (重庆2027年1月无人机秀安排在哪几晚？)
+- **ID**: `cdx_a5.experiences_nightlife_family.chongqing-drone-jan-2027` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: Chongqing’s maritime notice lists 20:30–20:50 on 1, 2, 3, 9, 16, 23 and 30 January 2027, over the waters by Fuguishi on the south bank of the Chaotianmen channel. Sightseeing boats have separate controls.
+- **Summary (ZH)**: 重庆海事局通告列出1月1、2、3、9、16、23、30日20:30至20:50，活动水域为朝天门水道南岸侧夫归石。两江游船另有特别管控措施。
+- **Actionable steps**:
+  - Match your date and check for same-day changes and crowd directions.
+  - Confirm cruise timing and boarding location separately with the operator. The notice does not guarantee a show or a view.
+- **Pitfalls / warnings**:
+  - 水域不是观众集合点。通告不保证实际起飞、游船正常运行或船上视野。
+- **Sources**:
+  - [S1] 重庆海事局（长江海事局官网）: https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202612/t20261228_3640456_slhxq.shtml
+
+### How do the festival’s puppet shows compare with Long Day’s Journey into Night for a teenager? (香港艺术节木偶戏与《长夜漫漫路迢迢》适合多大孩子？)
+- **ID**: `cdx_a5.experiences_nightlife_family.hkaf-family-suitability` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Gabriadze Theatre recommends ages 12+ for its Georgian-language puppet programme. Ramona uses smoke effects. Long Day’s Journey into Night is in Romanian, recommended for 16+, with adult content and violence. Both offer Chinese and English surtitles.
+- **Summary (ZH)**: 加比奥泽木偶剧场建议12岁以上（含12），格鲁吉亚语对白，《Ramona》有烟雾效果。《长夜漫漫路迢迢》建议16岁以上（含16），罗马尼亚语，含成人内容和暴力场面。两者均配中英文字幕。
+- **Actionable steps**:
+  - Use language and content notes to shortlist shows, then check admission terms.
+  - The age recommendations are advisory. Under-sixes are not admitted unless otherwise stated.
+- **Pitfalls / warnings**:
+  - 12岁和16岁是选场建议。艺术节一般不接待未满6岁者，节目另有说明除外。
+- **Sources**:
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/programme/Gabriadze-Theatre/index.html
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/programme/Long-Days-Journey-into-Night
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/tickets/index.html
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/tc/programme/Gabriadze-Theatre/index.html
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/tc/programme/Long-Days-Journey-into-Night/index.html
+
+### What if I return late after the Hong Kong Arts Festival interval? (香港艺术节中场出去后迟回，还能入座吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.hkaf-late-reentry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Late arrival or a late return after the interval can mean refusal. If admitted, wait for a designated break. Refusal due to lateness does not qualify for a refund or exchange. Even an available lobby relay may lack readable surtitles.
+- **Summary (ZH)**: 开演后迟到或中场后迟回都可能被拒入。获准者也只能在指定节点入场。因迟到被拒不退换；若场外有电视转播，字幕也不保证可见。
+- **Actionable steps**:
+  - Ask an usher about re-entry before leaving.
+  - If late, wait where directed and ask whether any relay carries captions.
+- **Pitfalls / warnings**:
+  - 不保证中场能补入，也不能承诺一定提供转播。
+- **Sources**:
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/tickets/index.html
+
+### Can I wait for Hong Kong Arts Festival tickets by post in the final week? (香港艺术节临近开演才买票，能等邮寄吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.hkaf-urbtix-pickup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: For physical tickets ordered online or by phone through URBTIX with a credit card within seven days of the performance, collect at a URBTIX outlet or dispensing machine. Bring the card used to book.
+- **Summary (ZH)**: 通过城市售票网网站或电话信用卡订购的艺术节实体票，演出前7天内预订仅可到售票点或自助取票机领取。取票须带购票所用信用卡。
+- **Actionable steps**:
+  - Check the ticket system and format and locate a collection point before travelling.
+  - Present the original payment card and check the date, session and seats before leaving.
+- **Pitfalls / warnings**:
+  - 不套用到其他售票系统或电子票，不能保证剧场门口有取票机。
+- **Sources**:
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/tickets/index.html
+
+### Can I follow The Orphan of Zhao without Cantonese? (香港艺术节《赵氏孤儿》听不懂粤语怎么选座？)
+- **ID**: `cdx_a5.experiences_nightlife_family.hkaf-zhao-surtitles` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: This 55th Hong Kong Arts Festival production is in Cantonese with Chinese and English surtitles. Some seats may have an obstructed view of the text.
+- **Summary (ZH)**: 第55届香港艺术节这版《赵氏孤儿》用粤语演出，配中英文字幕。艺术节提示部分座位可能看不全字幕。
+- **Actionable steps**:
+  - Check the programme and edition for the Cantonese opera.
+  - Look for restricted-view warnings and ask the box office about the surtitle sightline.
+- **Pitfalls / warnings**:
+  - 不能把字幕理解为英语对白，也不能承诺任何票价都能看清。
+- **Sources**:
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/programme/The-Orphan-of-Zhao
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/tickets/index.html
+  - [S1] 香港艺术节协会: https://www.hk.artsfestival.org/en/press/press-release/press-release-20261006.html
+
+### Does the Houhu immersive play have English captions? (长沙后湖·戏码头的方言字幕是英文吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.houhu-dialect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changsha
+- **Summary (EN)**: Hunan’s tourism department describes a Houhu play about three graduates using Changsha dialect with dialect captions. It confirms neither English surtitles nor a standing schedule.
+- **Summary (ZH)**: 湖南省文旅厅介绍的后湖·戏码头创业题材演出用长沙话，配方言字幕。该介绍没有确认英文字幕，也未给出常驻演出日历。
+- **Actionable steps**:
+  - Verify the title and production at 后湖·戏码头.
+  - Before booking, ask the venue (show staff in Chinese): "这场说长沙话吗？有英文字幕吗？"
+- **Pitfalls / warnings**:
+  - 不能把演出报道推成当前营业、英语场或所有剧目均有字幕。
+- **Sources**:
+  - [S1] 湖南省文化和旅游厅: https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202612/t20261204_34118454.html
+
+### Is a seat slip enough at Huaqing Palace? (《长恨歌》电子座位凭证能直接过闸吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.huaqing-seat-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: For The Song of Everlasting Sorrow, the classic production guide requires a paper ticket or electronic seat slip before the identity check. Passport holders exchange tickets at Jinyang Gate (East Gate). Confirm the current procedure for your edition.
+- **Summary (ZH)**: 华清宫经典版指引要求先换纸票或电子座位凭证，入园还要核对人、证和票。护照游客到津阳门（东门）售票处换票。
+- **Actionable steps**:
+  - Check the edition, session and current instructions.
+  - Bring your booking passport to 津阳门售票处. Keep the original for checks.
+- **Pitfalls / warnings**:
+  - 2024年指引不证明本季排期，冰火版另查。
+- **Sources**:
+  - [S1] 华清宫景区: https://www.hqc.cn/news/Scenic/897.html
+
+### Does a garden annual pass cover the Humble Administrator’s Garden night visit? (拙政问雅能用园林年卡吗？几点停检？)
+- **ID**: `cdx_a5.experiences_nightlife_family.humble-garden-night-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: The annual pass excludes 拙政问雅. Regular checks end at 21:00 and the programme ends at 22:00. Closed Mondays except statutory holidays.
+- **Summary (ZH)**: 园林年卡不可用于“拙政问雅”。夜游通常21:00停止检票，22:00结束。周一除国家法定节假日外闭园。
+- **Actionable steps**:
+  - Confirm a named booking via 拙政问雅服务号. On site ask the night visitor hall ticket counter.
+  - Reach 东北街201号 in time for your slot and checks.
+- **Pitfalls / warnings**:
+  - 现场不保证余票，必须按预约时段入场。
+- **Sources**:
+  - [S1] 苏州市文化广电和旅游局（苏州市旅游咨询中心）: https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml
+  - [S1] 苏州市园林和绿化管理局: https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml
+
+### Sunday versus Friday last entry at the Master of the Nets Garden (苏州网师夜花园周日和周五最晚入园时间相同吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.nets-garden-last-entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: The city lists a mid-March to mid-November season. Last entry is 20:55 Sunday–Thursday and 21:35 on Fridays, Saturdays and statutory holidays. December is outside that published season.
+- **Summary (ZH)**: 文旅局列出的演出季为3月中旬至11月中旬。常规周日至周四20:55停入，周五、周六及法定节假日21:35停入。
+- **Actionable steps**:
+  - Check 苏州园林旅游 on WeChat for an actual date and slot before travelling.
+  - Go to 阔家头巷11号 for your slot. On Sundays check whether holiday hours apply.
+- **Pitfalls / warnings**:
+  - 12月不在指南所列演出季，不能把参考时刻当作今晚有场。
+- **Sources**:
+  - [S1] 苏州市文化广电和旅游局（苏州市旅游咨询中心）: https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/bb1e13819c024053b378d426455752d2.shtml
+
+### Which Qingdao schedule covers the Silk Road show and the electronic music party? (青岛《丝路千古情》和《电音派对》看哪张节目单？)
+- **ID**: `cdx_a5.experiences_nightlife_family.silk-road-two-schedules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Silk Road Romance is the main production. The electronic music party and Silk Road flash mob are park activities. Check the two schedules separately. Weather and site conditions can lead to changes or cancellations.
+- **Summary (ZH)**: 歌舞《丝路千古情》是主秀。《电音派对》《丝路快闪》列在园区活动中。官网分别列出千古情场次和园区节目单，天气或现场情况可能导致调整或取消。
+- **Actionable steps**:
+  - Before travelling to 和谐大道1号, use the official page’s QR code to check 千古情场次 and 园区节目单.
+  - Check notices on arrival. Park hours do not establish a party start time.
+- **Pitfalls / warnings**:
+  - 节目介绍不能证明当天有场、主秀票包含全部项目或取消后自动退款。
+- **Sources**:
+  - [S1] 宋城演艺: https://www.songcn.com/park/27
+
+### Meet at Debao Gate for Xi’an Romance Park (西安千古情会合写得宝门，别只写“长安门”)
+- **ID**: `cdx_a5.experiences_nightlife_family.xian-debao-gate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: The operator lists Debao Gate at Expo Park as the arrival point. Chang’an Gate and Songcheng Gate are landmarks inside.
+- **Summary (ZH)**: 官网列出的到达点是浐灞国际港世博园得宝门。长安门、宋城门列在园内景观中。
+- **Actionable steps**:
+  - Share the meeting point with your group (in Chinese): "西安千古情景区，浐灞国际港世博园得宝门".
+  - Once inside, match the main show on your ticket to the park map and schedule.
+- **Pitfalls / warnings**:
+  - 得宝门是景区地址标志，不代表主秀检票口。
+- **Sources**:
+  - [S1] 宋城演艺: https://www.songcn.com/park/3
+
+### Does a Guilin Romance booking guarantee a seat at the earthquake show? (看《桂林千古情》，《大地震》也保证有座吗？)
+- **ID**: `cdx_a5.experiences_nightlife_family.yangshuo-secondary-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guilin
+- **Summary (EN)**: Guilin Romance is the main production. Additional theatre shows like 大地震 seat visitors in arrival order until full. Weather or local conditions can change or cancel a performance.
+- **Summary (ZH)**: 主秀是《桂林千古情》。园内《大地震》等附加剧院演出不对票入座，先到先得，座满即止，可能因天气或现场情况调整或取消。
+- **Actionable steps**:
+  - Confirm the main performance first, then check today’s programme for 大地震.
+  - Check notices on arrival. If full, leave time for the main show.
+- **Pitfalls / warnings**:
+  - 此座位规则不适用于主秀，也不证明附加节目每晚演出。
+- **Sources**:
+  - [S1] 宋城演艺: https://songcn.com/park/8
+
+### Universal Beijing · Does breakfast included mean a character meal? (北京环球酒店订了含早房，就有角色互动吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.beijing-character-meal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The resort lists separately purchased character dining. The Lotus Garden on level 2 of Universal Studios Grand Hotel lists breakfast daily from 06:30 to 10:00. Café Royal at NUO lists character brunch on Sundays from 12:00 to 15:00. Ordinary breakfast alone does not confirm either.
+- **Summary (ZH)**: 官网区分另购的角色餐和常规早餐。环球影城大酒店二层莲花园的角色早餐列每日6:30–10:00，诺金度假酒店熙悦餐厅的角色早午餐列周日12:00–15:00。
+- **Actionable steps**:
+  - Ask “Does this booking include regular or character dining, and is the child included?”
+  - Show staff in Chinese: "订单里写的是普通早餐还是角色餐？孩子也有对应餐位吗？"
+- **Pitfalls / warnings**:
+  - 核对日期、餐厅和人数。角色轮换，无法指定出场或保证余位。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/en/contact/faq
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/faq
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/restaurant/lianhuayuan
+
+### Universal Beijing · Is a baby food jar treated like an adult self-heating meal? (北京环球度假区能带玻璃瓶辅食和大人的自热饭吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.beijing-studios-infant-exception` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: Universal Beijing lists infant, medical and special dietary exceptions to both its glass and food preparation restrictions. An adult’s ordinary self-heating meal does not qualify just because a baby is present.
+- **Summary (ZH)**: 北京环球度假区对玻璃制品及需加热加工食品的限制都列有婴幼儿、医疗或特殊饮食需求例外。成人普通自热饭不能因为和婴儿同行就按例外处理。
+- **Actionable steps**:
+  - Ask “Can you check this glass jar under the infant exception? What should we do with the adult self-heating food?”
+  - Show staff in Chinese: "这是宝宝的玻璃瓶辅食，能否按婴幼儿需要接受检查？成人的自热食品怎么处理？"
+- **Pitfalls / warnings**:
+  - 分开出示并接受检查，不能把例外扩大到全家餐食或保证放行。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/ubrbasepage/ruyuanxuzhi
+
+### Universal Beijing · Where should I ask for hot water? (北京环球影城的直饮水点能接热水吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.beijing-studios-water` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The resort lists drinking fountains separately from hot water at some indoor restaurants. Most food outlets sell drinks. Ask a team member which indoor restaurant currently offers hot water.
+- **Summary (ZH)**: 度假区把园内直饮水点和部分室内餐厅的热水分开列出。多数餐饮点有饮品出售。需要热水时直接问哪家室内餐厅现在提供。
+- **Actionable steps**:
+  - Ask “Where is the nearest drinking fountain, and which indoor restaurant currently offers hot water?”
+  - Show staff in Chinese: "最近的直饮水点在哪里？哪家室内餐厅现在能提供热水？"
+- **Pitfalls / warnings**:
+  - 未确认直饮点出热水、收费或温度，不以此判断婴儿配奶用水。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/faq
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/en/contact/faq
+
+### Chimelong Water Park Guangzhou · Can we bring lunch? (广州长隆水上乐园允许自带哪些午餐？)
+- **ID**: `cdx_f7.experiences_nightlife_family.guangzhou-waterpark-food` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: The water park permits personal food and drinks subject to restrictions. Items needing heating, preparation, refrigeration or temperature maintenance and pungent foods are excluded. Instant noodles needing hot water are an example. The can and glass restriction has a baby-food exception.
+- **Summary (ZH)**: 水上乐园允许带供本人食用的食品饮料，但排除需加热、加工、冷藏、保温或气味刺激的食品。需加热水的方便面不合要求。罐装或玻璃容器限制另列婴幼儿食品例外。
+- **Actionable steps**:
+  - Ask “Do these shelf-stable snacks and this canned baby food meet the water park rules?”
+  - Show staff in Chinese: "这些常温点心和宝宝罐装辅食符合水上乐园规定吗？"
+- **Pitfalls / warnings**:
+  - 只适用广州长隆水上乐园。容器例外不等于可带所有需冷藏食品。
+- **Sources**:
+  - [S1] 广州长隆水上乐园: https://www.chimelong.com/gz/waterpark/notice/
+
+### Shangri-La Hangzhou · Can three young children all eat free? (杭州香格里拉咖啡苑，三个未满七岁的孩子都免自助餐吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.hangzhou-coffee-garden` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hangzhou
+- **Summary (EN)**: For a staying Shangri-La Circle member paying for the buffet, the Chinese page limits free meals to two children aged six or younger per room. Additional children under seven and children aged seven to eleven get half price. Confirm nonresident terms separately.
+- **Summary (ZH)**: 按咖啡苑中文页，住店会员同行时每房最多两名6岁及以下孩子免全日餐厅自助餐费，额外同龄孩子及7至11岁儿童半价。英文页要求付费会员陪同。非住店会员不要套用住店免费档。
+- **Actionable steps**:
+  - Ask “We have one room, three children under seven and a paying member. Is the third child half price?”
+  - Show staff in Chinese: "我们一个房间，三名孩子都未满七岁，会员大人付费吃自助。第三名按半价吗？"
+- **Pitfalls / warnings**:
+  - 中英文页对住店条件详略不同，非住店中文页列未满12岁半价。仅限本店自助餐。
+- **Sources**:
+  - [S1] 杭州香格里拉咖啡苑: https://www.shangri-la.com/cn/restaurants-bars/hangzhou/shangrila/coffee-garden/
+  - [S1] Shangri-La Hangzhou: https://www.shangri-la.com/restaurants-bars/hangzhou/shangrila/coffee-garden/
+
+### Hong Kong Disneyland · Where can I feed my baby and ask about a microwave? (香港迪士尼哪里有喂食椅和微波炉？员工能代热辅食吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.hkdl-baby-kitchen` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The centers by Main Street Corner Cafe and near the Grizzly Gulch mine train entrance are free during regular park hours. Both list highchairs, a fridge, microwave and sink. Cast Members cannot store, prepare or reheat outside food for guests.
+- **Summary (ZH)**: 美国小镇大街转角餐厅旁和灰熊山谷矿车入口附近各有护理中心。正常开园时段免费，列有高脚椅、冰箱、微波炉和水槽。园方同时说明员工不能代存、处理或加热自带食物。
+- **Actionable steps**:
+  - Ask “Where is the nearest Baby Care Center? Can a parent use the microwave directly?”
+  - Show staff in Chinese: "請問最近的嬰兒護理中心在哪裡？家長可否自己使用微波爐？"
+- **Pitfalls / warnings**:
+  - 设备清单不改变入园食品限制。自助使用方式和可用状态到场确认。
+- **Sources**:
+  - [S1] 香港迪士尼乐园: https://www.hongkongdisneyland.com/en/guest-services/baby-care-center/
+  - [S1] 香港迪士尼乐园度假区: https://www.hongkongdisneyland.com/en/guest-services/dietary-requests/
+
+### Hong Kong Disneyland · When do I show a meal voucher? (香港迪士尼的餐饮兑换券能当入园票，或饭后再补用吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.hkdl-dining-voucher` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: For redemption inside the park, guests need valid admission. Check the venue and dates on the voucher or confirmation. Show it when ordering and paying. Redemption depends on opening hours and availability. A 10% service charge on the original price applies where applicable.
+- **Summary (ZH)**: 园内兑餐须另持有效乐园门票。核对券面或确认邮件所列餐厅和有效期，在点餐及付款时出示。兑换取决于营业时间和供应。适用服务费时按原价计10%。
+- **Actionable steps**:
+  - Ask “Can this voucher cover the child’s chosen meal? Is a service charge payable separately?”
+  - Show staff in Chinese: "這張券可以兌換小朋友選的套餐嗎？請問服務費是否另計？"
+- **Pitfalls / warnings**:
+  - 通用条款不能证明某一儿童套餐、座位或餐厅必可兑换，未承诺结账后补兑。
+- **Sources**:
+  - [S1] 香港迪士尼乐园度假区: https://www.hongkongdisneyland.com/ticket-general-terms-conditions/
+
+### Hong Kong Disneyland · Does a baby jar exemption cover chilled food? (香港迪士尼能带小玻璃辅食罐，就能带冷藏餐吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.hkdl-jar-cooler` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Small containers such as baby food jars are an exception to the glass restriction. Food for personal consumption must also need no heating, processing, refrigeration or temperature control and have no pungent smell. The jar exception alone does not qualify a chilled meal.
+- **Summary (ZH)**: 玻璃容器禁令为小型婴儿食品罐等留有例外。自带食品另需满足个人食用、不需加热、加工、冷藏或控温、无刺激气味等条件。容器符合并不解决食物本身的要求。
+- **Actionable steps**:
+  - Ask “Can you check these separately, a small baby food jar and a meal that needs refrigeration?”
+  - Show staff in Chinese: "這是小玻璃罐裝嬰兒食品，另一份需要冷藏，能分別確認入園規定嗎？"
+- **Pitfalls / warnings**:
+  - 不能将小罐例外扩大为所有玻璃瓶、所有婴儿餐或所有冷藏食品。
+- **Sources**:
+  - [S1] 香港迪士尼乐园: https://www.hongkongdisneyland.com/park-rules/
+
+### Hong Kong Disneyland · How should a family plan re-entry without a photo? (香港迪士尼出园用餐，返场时孩子不想拍照怎么办？)
+- **ID**: `cdx_f7.experiences_nightlife_family.hkdl-return-after-lunch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Park rules require the ticket and photo and/or applicable valid identification for re-entry. If you prefer not to have a photo taken of yourself or your child, ask about alternative verification before the first entry.
+- **Summary (ZH)**: 香港乐园规则要求返场使用门票及照片和／或适用的有效身份证明。若不希望自己或孩子被拍照，要在首次入园前向演职人员询问替代核验安排。
+- **Actionable steps**:
+  - Ask “We may leave for lunch. How do we arrange alternative verification before entry if our child will not be photographed?”
+  - Show staff in Chinese: "我們午飯會出園，孩子不想拍照。首次入園前可怎樣安排替代核驗？"
+- **Pitfalls / warnings**:
+  - 保留本人有效票；其他核验方式以现场安排为准，不能转票或承诺免核验。
+- **Sources**:
+  - [S1] 香港迪士尼乐园: https://www.hongkongdisneyland.com/park-rules/
+
+### Hongkou, Shanghai · Where was a bottle warmer listed at 上滨生活广场? (上海虹口上滨生活广场用餐前哪里能温奶？)
+- **ID**: `cdx_f7.experiences_nightlife_family.hongkou-shangbin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: A 2025 Hongkou district notice lists a B1 nursing room at 上滨生活广场 with a bottle warmer, child seating and private nursing rooms. Ask the desk whether the equipment is available today.
+- **Summary (ZH)**: 虹口区政府2025年介绍的上滨生活广场母婴室位于地下一层，有温奶器、儿童座椅和多个独立哺乳间。需向服务台核实今天是否可用。
+- **Actionable steps**:
+  - Ask “How do we reach the B1 nursing room? Is the warmer available today?”
+  - Show staff in Chinese: "请问去地下一层母婴室怎么走？今天温奶器可以用吗？"
+- **Pitfalls / warnings**:
+  - 区政府设施介绍不证明餐厅内有加热设备或可代存食物。
+- **Sources**:
+  - [S1] 上海市虹口区人民政府: https://www.shhk.gov.cn/xwzx/002014/20250313/d8bb27cb-6d20-492a-a6bc-3efc1819f64d.html
+
+### Beijing Palace Museum · Where can I ask about a bottle warmer? (北京故宫参观途中，去哪里问温奶器？)
+- **ID**: `cdx_f7.experiences_nightlife_family.palace-museum-warmer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The 2018 opening notice placed a nursing room inside Longzong Gate west of Qianqing Gate Square, south of the Grand Council offices, with a bottle warmer and child seating. The visitor guide marks nursing rooms. Verify the current location and equipment.
+- **Summary (ZH)**: 2018年馆方开设公告记载，乾清门广场西侧隆宗门内、军机处南侧的母婴护理室当时配温奶器和婴幼儿座椅。当前导览有母婴室图例，设备现况仍需问服务人员。
+- **Actionable steps**:
+  - Ask “Which nursing room has a working warmer today? Is the one inside Longzong Gate open?”
+  - Show staff in Chinese: "请问今天哪间母婴室可以使用温奶器？隆宗门那间现在开放吗？"
+- **Pitfalls / warnings**:
+  - 历史设施记录不能证明当日开放，不承诺微波炉或代热服务。
+- **Sources**:
+  - [S1] 文化和旅游部（故宫博物院）: https://www.mct.gov.cn/whzx/zsdw/ggbwy/201809/t20180921_835016.html
+  - [S1] 故宫博物院: https://www.dpm.org.cn/Visit.html
+
+### Hilton Shanghai City Center · What about a child who is exactly six? (上海城中希尔顿的孩子刚满六岁，早餐按哪档算？)
+- **ID**: `cdx_f7.experiences_nightlife_family.shanghai-hilton-six` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: The English page says under six eat free and ages seven to twelve pay half. It leaves age six unclear. The Chinese wording does not settle that boundary across both versions. Ask the hotel before paying.
+- **Summary (ZH)**: 酒店英文页列未满6岁免费、7至12岁半价，恰好6岁没有明确归档。中文“6岁以下”也不足以解决两种语言的边界。付费前请酒店按孩子用餐日年龄确认。
+- **Actionable steps**:
+  - Ask “Our child will be six, not yet seven, on the breakfast date. What applies to our booking?”
+  - Show staff in Chinese: "孩子用餐当天已经满六岁、还不到七岁。这份订单的儿童早餐收费怎么算？"
+- **Pitfalls / warnings**:
+  - 不要替酒店补齐年龄空档，另查房价是否已经含儿童餐。
+- **Sources**:
+  - [S1] 上海城中希尔顿酒店: https://www.hilton.com/zh-hans/hotels/shamshi-hilton-shanghai-city-center/
+  - [S1] Hilton Shanghai City Center: https://www.hilton.com/en/hotels/shamshi-hilton-shanghai-city-center/
+
+### Shanghai Disneyland · Is an 11-year-old eligible for the kids’ meal with water? (上海老藤树食栈11岁还能点儿童餐吗？可以选水吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.shanghai-tavern-kids` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: Page 3 lists ages 3 through 11 inclusive for the kids’ meal. The steamed egg and noodle option lists a choice of 190 ml milk, a 250 ml non-alcoholic cold beverage excluding specialty drinks, or 350 ml mineral water.
+- **Summary (ZH)**: 公开菜单第3页标儿童餐适用3至11周岁，含两端。米奇蒸蛋配面条的饮品选项列190毫升牛奶、250毫升无酒精冷饮（特色饮料除外）或350毫升矿泉水。
+- **Actionable steps**:
+  - Ask “My child is eleven. Can we choose mineral water today? Which cold drinks are excluded?”
+  - Show staff in Chinese: "孩子十一岁，今天这份儿童餐可以选矿泉水吗？哪些冷饮不在套餐内？"
+- **Pitfalls / warnings**:
+  - 年龄条件限此餐单，不代表乐园票龄。饮品库存、替换及具体套餐以当日说明为准。
+- **Sources**:
+  - [S1] 上海迪士尼度假区: https://static.shanghaidisneyresort.com/web-img-gallery/tangled_tree_tavern.pdf
+  - [S1] 上海迪士尼度假区: https://www.shanghaidisneyresort.com/zh-cn/experience/restaurant/tangled-tree-tavern/
+
+### Zhuhai Ocean Kingdom · Can we pack the same snacks as in Guangzhou? (珠海海洋王国能照搬广州水上乐园的零食规则吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.zhuhai-ocean-lunch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhuhai
+- **Summary (EN)**: Chimelong Ocean Kingdom in Zhuhai makes exceptions for baby food and a reasonable amount of drinking water for personal use. Other food and drinks are not permitted. The Guangzhou water park has a different rule.
+- **Summary (ZH)**: 珠海横琴长隆海洋王国只列婴儿食品和本人适量饮用水为例外，其他食品饮品谢绝带入。广州长隆水上乐园的自用食品政策不能直接套用。
+- **Actionable steps**:
+  - Ask “Is this amount of personal drinking water acceptable with the baby food? Should snacks for an older child stay outside?”
+  - Show staff in Chinese: "这是宝宝的辅食和个人饮用水，水量合适吗？孩子大一点的零食需要留在园外吗？"
+- **Pitfalls / warnings**:
+  - 适量没有给出固定毫升数，普通儿童零食不能自动算婴儿食品。
+- **Sources**:
+  - [S1] 珠海横琴长隆海洋王国: https://www.chimelong.com/zh/oceankingdom/notice/
+  - [S1] 广州长隆水上乐园: https://www.chimelong.com/gz/waterpark/notice/
+
+### Ocean Kingdom Zhuhai · Can we leave for lunch and come back? (珠海海洋王国普通当日票，可以出去吃饭再回来吗？)
+- **ID**: `cdx_f7.experiences_nightlife_family.zhuhai-ocean-reentry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhuhai
+- **Summary (EN)**: The same park notice describes ordinary day tickets as single-entry, yet elsewhere tells guests seeking same-day re-entry to present tickets and complete formalities at the entrance before leaving. Do not count on a return until staff confirm your ticket.
+- **Summary (ZH)**: 同一份官网须知一处说普通当日票一次入园、离园失效，另处写同日再进须在出园前到入闸口出示门票办手续。未确认票种权限前，不能把后一句当成普通票可返场的承诺。
+- **Actionable steps**:
+  - Ask “Can each of our tickets be used again today? If so, what must we do before leaving?”
+  - Show staff in Chinese: "请先查我们每个人的票能不能同日再进。可以的话，出园前要办什么手续？"
+- **Pitfalls / warnings**:
+  - 先在闸内问清。无法核实时按不能返场安排午餐，不能只凭酒店住宿推定可多次入园。
+- **Sources**:
+  - [S1] 珠海横琴长隆海洋王国: https://www.chimelong.com/zh/oceankingdom/notice/
 
 ### Beijing 798 Art District Guide: Free Public Grounds, Monday Closures & Metro Line 14/12 Access (北京 798 艺术区游览实操：免费园区与周一画廊闭馆规则、地铁14/12号线接驳)
 - **ID**: `experiences.art.beijing-798-art-district-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -459,7 +840,7 @@
 - **Summary (ZH)**: 外籍家长带娃游中国最容易踩坑的是“身高制”与“年龄制”并存的票务差异：高铁 12306、上海迪士尼和北京环球影城已全面实行**纯年龄制**（看护照出生日期，不论孩子多高）；而公立博物馆、熊猫基地与部分传统景区多实行**年龄与身高双轨就宽原则**（如 6岁以下或 1.3m 以下免票，中国科技馆宽至 8岁或 1.3m 以下）。此外，几乎所有实名制场馆即使对幼童免票，也要求**提前预约 0 元票并随身携带孩子本人的实体护照原件**。
 - **Actionable steps**:
   - Reference key official tiers: China Railway 12306 (<6 free lap-child must be declared, 6–13 discount, 14+ adult); Shanghai Disney & Universal Beijing (<3 free, 3–11 child ticket); Chengdu Panda Base/Valley & Shanghai Natural History/Astronomy (<=6 yrs or <=1.3m free); Beijing CSTM Main Hall (<=8 yrs or <=1.3m free); Chimelong (<1.0m or <3 free, 1.0–1.5m or 3–11 child, transitioning to age verification from Jan 4, 2027).
-  - Remember 'Free != No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
+  - Remember 'Free!= No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
   - Benefit for tall young kids: at age-based or 'age OR height' venues, showing your child's passport birthdate guarantees the age-eligible tier even if they exceed the Chinese height bar.
   - Keep every family member's physical passport in your daypack every day—never leave kids' passports in the hotel safe.
 - **Pitfalls / warnings**:
