@@ -1,0 +1,124 @@
+---
+import {
+  TOOL_CONVERSION_CTA_COPY,
+  buildOpenBridgePath,
+  isOfficialOnlyAttractionId,
+  type OpenBridgeSourceId,
+  type OpenBridgeToolId,
+} from '../lib/open-bridge.ts';
+import type { ToolLocaleCode } from '../data/seo.ts';
+
+export interface Props {
+  locale: ToolLocaleCode;
+  toolId: OpenBridgeToolId;
+  /** Optional zero-PII enum context forwarded to /r/open */
+  hub?: string;
+  cc?: string;
+  att?: string;
+  pair?: string;
+  src?: OpenBridgeSourceId;
+  /**
+   * Commercial separation mode:
+   * - 'standard' (default): App handoff (/r/open) + Web Starter Pack (/start)
+   * - 'esim_checkout': Adds direct Web Checkout (/checkout?sku=starter_pack_3499) on web (Apple 3.1.1 safe)
+   * - 'official_only': ADR-0018 zero-commission hard lock (hides all commercial checkout links)
+   * - 'dataset': Open Dataset page backlink to companion interactive web tool + /r/open + /start
+   */
+  mode?: 'standard' | 'esim_checkout' | 'official_only' | 'dataset';
+  /** Explicit ADR-0018 lock; forces official_only even if mode was not set */
+  officialOnly?: boolean;
+  /** Optional relative link to companion interactive web tool (used on /datasets/* pages) */
+  companionToolHref?: string;
+  companionToolLabel?: string;
+  /** Optional localized heading/description overrides */
+  heading?: string;
+  description?: string;
+}
+
+const {
+  locale,
+  toolId,
+  hub,
+  cc,
+  att,
+  pair,
+  src = 'tool_cta',
+  mode = 'standard',
+  officialOnly = false,
+  companionToolHref,
+  companionToolLabel,
+  heading,
+  description,
+} = Astro.props;
+
+const copy = TOOL_CONVERSION_CTA_COPY[locale] ?? TOOL_CONVERSION_CTA_COPY.en;
+const isOfficialLocked =
+  officialOnly || mode === 'official_only' || isOfficialOnlyAttractionId(att);
+const appOpenHref = buildOpenBridgePath({
+  tool: toolId,
+  lang: locale,
+  hub,
+  cc,
+  att,
+  pair,
+  src,
+});
+const safeCompanionHref =
+  typeof companionToolHref === 'string' && companionToolHref.startsWith('/')
+    ? companionToolHref
+    : null;
+const showDirectCheckout = !isOfficialLocked && mode === 'esim_checkout';
+---
+<aside
+  class="tool-conversion-cta"
+  data-conversion-cta="true"
+  data-cta-tool={toolId}
+  data-cta-mode={isOfficialLocked ? 'official_only' : mode}
+  data-adr0018-official-only={isOfficialLocked ? 'true' : 'false'}
+  aria-label={heading || copy.heading}
+>
+  <div class="tool-conversion-head">
+    <span class="eyebrow">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      {isOfficialLocked ? copy.officialOnlyBadge : copy.eyebrow}
+    </span>
+    <h2>{heading || copy.heading}</h2>
+    <p>{description || (isOfficialLocked ? copy.officialOnlyDesc : copy.description)}</p>
+  </div>
+
+  <div class="tool-conversion-grid">
+    <div class="tool-conversion-lane" data-cta-channel="app-universal-link">
+      <h3>{copy.appLaneTitle}</h3>
+      <p>{copy.appLaneDesc}</p>
+      <div class="guide-cta-actions">
+        <a class="btn btn-primary btn-sm" href={appOpenHref}>
+          {copy.appBtnLabel} <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
+        {safeCompanionHref && (
+          <a class="btn btn-glass btn-sm" href={safeCompanionHref}>
+            {companionToolLabel || copy.companionBtnDefault} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    </div>
+
+    {!isOfficialLocked && (
+      <div class="tool-conversion-lane" data-cta-channel="web-checkout">
+        <h3>{copy.webLaneTitle}</h3>
+        <p>{copy.webLaneDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-glass btn-sm" href="/start">
+            {copy.startBtnLabel} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+          {showDirectCheckout && (
+            <a class="btn btn-primary btn-sm" href="/checkout?sku=starter_pack_3499">
+              {copy.checkoutBtnLabel} <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <p class="tool-conversion-note">{copy.complianceFootnote}</p>
+</aside>

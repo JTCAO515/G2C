@@ -2763,6 +2763,8 @@ fieldset.choice legend em {
 .tool-card {
   border-color: rgba(70, 53, 73, 0.16);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 239, 242, 0.72));
+  padding-inline: 20px;
+  text-align: start;
 }
 
 .tool-callout,
@@ -4251,7 +4253,9 @@ fieldset.choice legend em {
   border: 2px solid #b82e24;
   border-radius: 14px;
   padding: 24px 20px;
-  text-align: left;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left; /* Explicit whitelist: Simplified Chinese BrightFace card for local staff/drivers */
   margin-bottom: 12px;
 }
 
@@ -4679,5 +4683,125 @@ fieldset.choice legend em {
   .care-peizhen-columns {
     grid-template-columns: 1fr;
   }
+}
+
+/* PR-W1: ToolConversionCta & Open Datasets logical-property layout + Arabic RTL BiDi rules (§4.2) */
+.dataset-meta-bar,
+.heatmap-cell {
+  padding-inline: 16px;
+  border-inline-start: 3px solid var(--crimson);
+  text-align: start;
+}
+
+.tool-conversion-cta {
+  margin-top: 32px;
+  padding-block: clamp(18px, 3vw, 26px);
+  padding-inline: clamp(18px, 3vw, 26px);
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+  border: 1px solid var(--plum-line);
+  border-inline-start: 3px solid var(--crimson);
+  display: grid;
+  gap: 16px;
+  text-align: start;
+}
+
+.tool-conversion-head {
+  display: grid;
+  gap: 8px;
+}
+
+.tool-conversion-head h2 {
+  font-size: 20px;
+}
+
+.tool-conversion-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tool-conversion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.tool-conversion-lane {
+  padding-block: 16px;
+  padding-inline: 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--plum-line);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.tool-conversion-lane h3 {
+  font-size: 16px;
+}
+
+.tool-conversion-lane p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.tool-conversion-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* BiDi isolation for numbers, currency, timestamps, IATA codes, routes, formulas & numeric/date/time inputs */
+[dir="rtl"] .bidi-ltr,
+[dir="rtl"] .time-tile [dir="ltr"],
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="date"],
+[dir="rtl"] input[type="time"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+}
+
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="date"],
+[dir="rtl"] input[type="time"] {
+  text-align: end;
+}
+
+/* Pure Simplified Chinese show-cards (taxi/allergy/tax-refund/24h-reg/terminal/care) strictly locked LTR */
+.showcard-zh-lock,
+.layover-brightface-zh,
+.care-brightface-zh {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left; /* Explicit whitelist: Simplified Chinese driver/staff/police/hospital show-cards */
+}
+
+/* Wide tables & crowd heatmaps horizontal scrolling in Safari iOS RTL */
+[dir="rtl"] .method-table-wrap,
+[dir="rtl"] .heatmap-scroll-wrap {
+  direction: rtl;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+[dir="rtl"] .method-table th,
+[dir="rtl"] .method-table td {
+  text-align: start;
+}
+
+/* Arabic typography breathing room & zero letter-spacing (prevents cursive glyph breakage) */
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) h3,
+:lang(ar) .btn,
+:lang(ar) .eyebrow {
+  letter-spacing: 0 !important;
+}
+
+:lang(ar) body {
+  line-height: 1.78;
 }
 

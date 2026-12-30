@@ -1,13 +1,14 @@
 ---
 import '../styles/v2.css';
 import { SITE_URL, PAGE_LOCALES, type PageLocaleCode } from '../data/seo';
-import { buildSmartAppBannerContent } from '../lib/aasa';
+import { assertAppleIdsConfigured, buildSmartAppBannerContent } from '../lib/aasa';
 
 interface Props {
   locale: PageLocaleCode;
   title: string;
   description: string;
   canonical: string;
+  robots?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogType?: 'website' | 'article';
@@ -22,6 +23,7 @@ const {
   title,
   description,
   canonical,
+  robots,
   ogTitle = title,
   ogDescription = description,
   ogType = 'website',
@@ -40,9 +42,16 @@ const fontPreload = isRtl
     ? '/assets/fonts/onest-cyrillic-700-normal.woff2'
     : '/assets/fonts/onest-latin-700-normal.woff2';
 
-const appStoreId =
-  import.meta.env.PUBLIC_APP_STORE_ID ??
-  (typeof process !== 'undefined' ? process.env.PUBLIC_APP_STORE_ID ?? process.env.APPLE_APP_STORE_ID : undefined);
+const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined;
+const aasaEnv = {
+  REQUIRE_APPLE_IDS: import.meta.env.REQUIRE_APPLE_IDS ?? runtimeEnv?.REQUIRE_APPLE_IDS,
+  APPLE_TEAM_ID: import.meta.env.APPLE_TEAM_ID ?? runtimeEnv?.APPLE_TEAM_ID,
+  PUBLIC_APPLE_TEAM_ID: import.meta.env.PUBLIC_APPLE_TEAM_ID ?? runtimeEnv?.PUBLIC_APPLE_TEAM_ID,
+  PUBLIC_APP_STORE_ID: import.meta.env.PUBLIC_APP_STORE_ID ?? runtimeEnv?.PUBLIC_APP_STORE_ID,
+  APPLE_APP_STORE_ID: import.meta.env.APPLE_APP_STORE_ID ?? runtimeEnv?.APPLE_APP_STORE_ID,
+};
+assertAppleIdsConfigured(aasaEnv);
+const appStoreId = aasaEnv.PUBLIC_APP_STORE_ID ?? aasaEnv.APPLE_APP_STORE_ID;
 const smartAppBanner = buildSmartAppBannerContent({
   appStoreId,
   canonicalUrl: canonical,
@@ -55,6 +64,7 @@ const smartAppBanner = buildSmartAppBannerContent({
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <meta name="theme-color" content="#FAF7F5" />
     {smartAppBanner && <meta name="apple-itunes-app" content={smartAppBanner} />}
     <link rel="canonical" href={canonical} />
