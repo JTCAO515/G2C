@@ -224,6 +224,93 @@ def test_intent_rule_bridge_terms_and_golden_week_multilingual_routing():
         assert any(blk.domain == 'corridors-and-decisions' for blk in b.blocks), (loc, [x.domain for x in b.blocks])
 
 
+def test_r2_can_i_english_queries_do_not_collide_with_iata_can_and_cafe_accent():
+    # R2 P1-1: English "Can I ..." MUST NEVER trigger IATA airport code `CAN` (transport_hsr_airports),
+    # and Latin accents like "café" under locale='en' MUST NOT trigger foreign pivot hijacking.
+    rent_routed, rent_primary, _, _ = grounding._route_domains_and_pivots(
+        'Can I rent an apartment in Shanghai as a foreigner?', locale='en'
+    )
+    assert 'transport' not in rent_routed and 'transport' not in rent_primary
+    assert 'living-and-expat-ops' in rent_primary
+    rent_bundle = grounding.build_lio_domain_grounding(
+        'Can I rent an apartment in Shanghai as a foreigner?',
+        locale='en',
+        as_of='2026-12-29',
+        enforce_switch=False,
+    )
+    assert rent_bundle.blocks[0].domain in ('living-and-expat-ops', 'services-and-channels')
+    assert any(b.domain == 'living-and-expat-ops' and 'housing' in b.entry_id for b in rent_bundle.blocks[:2])
+
+    cafe_routed, cafe_primary, cafe_queries, _ = grounding._route_domains_and_pivots(
+        'Can I use Alipay at a café in Beijing?', locale='en'
+    )
+    assert 'transport' not in cafe_routed and 'transport' not in cafe_primary
+    assert 'payments-tax-refund-and-shopping' in cafe_primary
+    assert cafe_queries == ('Can I use Alipay at a café in Beijing?',)
+    cafe_bundle = grounding.build_lio_domain_grounding(
+        'Can I use Alipay at a café in Beijing?',
+        locale='en',
+        as_of='2026-12-29',
+        enforce_switch=False,
+    )
+    assert cafe_bundle.blocks[0].domain in ('payments-tax-refund-and-shopping', 'services-and-channels')
+    assert not any('taxrefund.' in b.entry_id for b in cafe_bundle.blocks[:2])
+
+    visa_card_routed, visa_card_primary, _, _ = grounding._route_domains_and_pivots(
+        'Can I pay with Visa or Mastercard in China?', locale='en'
+    )
+    assert 'transport' not in visa_card_routed and 'transport' not in visa_card_primary
+    assert 'payments-tax-refund-and-shopping' in visa_card_primary
+    visa_card_bundle = grounding.build_lio_domain_grounding(
+        'Can I pay with Visa or Mastercard in China?',
+        locale='en',
+        as_of='2026-12-29',
+        enforce_switch=False,
+    )
+    assert visa_card_bundle.blocks[0].domain in ('payments-tax-refund-and-shopping', 'services-and-channels')
+
+    # Exact uppercase `CAN` MUST still route to transport / Baiyun Airport accurately!
+    can_routed, can_primary, _, _ = grounding._route_domains_and_pivots(
+        'CAN Guangzhou airport metro transfer', locale='en'
+    )
+    assert 'transport' in can_routed and 'transport' in can_primary
+    can_bundle = grounding.build_lio_domain_grounding(
+        'CAN Guangzhou Baiyun airport metro transfer',
+        locale='en',
+        as_of='2026-12-29',
+        enforce_switch=False,
+    )
+    assert any(b.domain in ('transport', 'transit-hubs-and-ports-240h') and 'can' in b.entry_id for b in can_bundle.blocks)
+
+
+@pytest.mark.parametrize(
+    'locale,query,expected_domain,expected_id_substring',
+    [
+        ('es', '¿Cómo alquilar un apartamento en Shanghái?', 'living-and-expat-ops', 'living.'),
+        ('de', 'Wie kann man eine Wohnung in Shanghai mieten?', 'living-and-expat-ops', 'living.'),
+        ('fr', 'Besoin dun accompagnateur médical en Chine', 'care-and-wellness', 'care.peizhen.'),
+        ('de', 'Medizinische Begleitung im Krankenhaus China', 'care-and-wellness', 'care.peizhen.'),
+    ],
+)
+def test_r2_natural_grammar_es_de_fr_regression(
+    locale, query, expected_domain, expected_id_substring
+):
+    bundle = grounding.build_lio_domain_grounding(
+        query,
+        locale=locale,
+        as_of='2026-12-29',
+        enforce_switch=False,
+    )
+    assert bundle.enabled is True
+    assert len(bundle.blocks) >= 1
+    assert any(b.domain == expected_domain for b in bundle.blocks), (
+        f'[{locale}] expected {expected_domain!r}, got {[b.domain for b in bundle.blocks]}'
+    )
+    assert any(expected_id_substring in b.entry_id for b in bundle.blocks), (
+        f'[{locale}] expected {expected_id_substring!r}, got {[b.entry_id for b in bundle.blocks]}'
+    )
+
+
 def test_locale_normalization_strict_parity_with_i18n_locales():
     # Simplified Chinese subtags map to 'zh'.
     for tag in ('zh', 'zh-Hans', 'zh-CN', 'zh-SG', 'zh_Hans', 'ZH-cn'):

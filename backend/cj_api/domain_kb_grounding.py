@@ -113,8 +113,12 @@ _INJECTION_DELIMITERS_RE = re.compile(
 _LINE_BREAK_RE = re.compile(r'[\r\n\v\f\x1c\x1d\x1e\x85\u2028\u2029]+')
 _MULTI_SPACE_RE = re.compile(r'\s+')
 _SAFE_CODE_RE = re.compile(r'^[A-Za-z0-9_.-]{1,64}$')
-_NON_ZH_EN_SCRIPT_RE = re.compile(r'[\u3040-\u30ff\uac00-\ud7af\u0400-\u04ff\u00c0-\u024f]')
-_PRESERVE_CODE_TOKEN_RE = re.compile(r'\b(?:240|183|200|120|12306|1039|144|81|108|65|15|24|30|f1|pvg|sha|pek|pkx|can|szx|tfu|hkg|xmn|kmg|esim|\+86)\b', re.I)
+# Only non-Latin foreign scripts (Japanese kana, Korean Hangul, Cyrillic) auto-trigger foreign
+# pivots under zh/en locales; Latin accents like "café" or "résumé" only trigger under non-zh/en locales.
+_NON_LATIN_FOREIGN_SCRIPT_RE = re.compile(r'[\u3040-\u30ff\uac00-\ud7af\u0400-\u04ff]')
+# Strictly case-sensitive IATA airport codes so English "Can I ..." never matches Guangzhou CAN.
+_IATA_AIRPORT_CODE_RE = re.compile(r'\b(?:PVG|SHA|PEK|PKX|CAN|SZX|TFU|HKG|XMN|KMG)\b')
+_PRESERVE_CODE_TOKEN_RE = re.compile(r'\b(?:240|183|200|120|12306|1039|144|81|108|65|15|24|30|f1|esim|\+86)\b', re.I)
 
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -153,7 +157,8 @@ _INTENT_RULES: tuple[_IntentRule, ...] = (
         domains=('payments-tax-refund-and-shopping', 'services-and-channels'),
         pattern=re.compile(
             r'支付宝|微信支付|外卡|刷卡|取现|离境退税|即买即退|退税|离岛免税|市内免税|免税店|正品购物|消费者维权|开票|刷外卡'
-            r'|\b(?:alipay|wechat\s*pay|unionpay|atm|cashless|tax[- ]?refund|instant\s+refund|vat\s+refund'
+            r'|\b(?:alipay|wechat\s*pay|unionpay|mastercard|credit\s+card|debit\s+card|foreign\s+card'
+            r'|visa\s+(?:or\s+mastercard|card|credit|debit)|atm|cashless|tax[- ]?refund|instant\s+refund|vat\s+refund'
             r'|duty[- ]?free|offshore\s+duty|shopping\s+rights|consumer\s+rights|mobile\s+pay)\b'
             r'|remboursement\s+de\s+(?:tva|taxe)|d[eé]taxe|achat\s+d[eé]tax[eé]|paiement\s+mobile|hors\s+taxes'
             r'|アリペイ|ウィーチャットペイ|免税|出国税還付|タックスリファンド|即時還付|キャッシュレス'
@@ -172,7 +177,7 @@ _INTENT_RULES: tuple[_IntentRule, ...] = (
             r'高铁|动车|12306|火车站|机场|浦东|虹桥|首都机场|大兴机场|白云机场|天府机场|双流机场|宝安机场|萧山机场|咸阳机场|高崎|翔安|长水'
             r'|地铁|滴滴|打车|磁悬浮|机场大巴|轮渡|充电宝|民航|锂电池|托运行李'
             r'|\b(?:high[- ]?speed\s+rail|hsr|bullet\s+train|12306|railway\s+station|airport|pudong|hongqiao|daxing'
-            r'|baiyun|tianfu|pvg|sha|pek|pkx|can|szx|tfu|metro|subway|didi|taxi|maglev|ferry|power\s*bank|caac)\b'
+            r'|baiyun|tianfu|metro|subway|didi|taxi|maglev|ferry|power\s*bank|caac)\b'
             r'|train\s+[àa]\s+grande\s+vitesse|a[eé]roport|m[eé]tro|batterie\s+externe'
             r'|高速鉄道|新幹線|空港|浦東|大興|地下鉄|モバイルバッテリー'
             r'|скоростн\w*\s+поезд|вокзал|аэропорт|метро|пауэрбанк'
@@ -207,17 +212,17 @@ _INTENT_RULES: tuple[_IntentRule, ...] = (
             r'工作许可|居留许可|证卡融合|183\s*天|税务居民|购汇|薪酬汇回|汇出|租房|租赁合同|押金|二房东|水电燃气|开户|银行卡'
             r'|临时驾照|带宠物|外籍长居|长居|安家|住宿登记|派出所登记'
             r'|\b(?:work\s+permit|residence\s+permit|183[- ]?day|tax\s+residen\w*|repatriat\w*|wire\s+salary|safe\s+fx'
-            r'|rent(?:ing|al)?\s+apartment|lease\s+contract|landlord|utilities|bank\s+account|driver[’\']?s?\s+licen[cs]e'
+            r'|rent(?:ing|al)?\s+(?:an?\s+)?apartment|lease\s+contract|landlord|utilities|bank\s+account|driver[’\']?s?\s+licen[cs]e'
             r'|bring(?:ing)?\s+pets?|expat|long[- ]?term\s+living|accommodation\s+registration)\b'
             r'|permis\s+de\s+travail|permis\s+de\s+s[eé]jour|louer\s+un\s+appartement|location\s+appartement|bail\s+d[’\']habitation'
             r'|r[eé]sidence\s+fiscale|183\s+jours|compte\s+bancaire|transf[eé]rer\s+(?:un\s+)?salaire|virement\s+international'
             r'|就労ビザ|就労許可|居留許可|賃貸契約|部屋を借りる|アパート賃貸|183日|銀行口座|海外送金|給与送金|長期滞在|運転免許'
             r'|разрешени\w*\s+на\s+работ|вид\s+на\s+жительств|аренд\w*\s+квартир|снять\s+квартир|договор\s+аренд|183\s+дн'
             r'|перевод\s+зарплат|открыть\s+банковск\w*\s+счет|банковск\w*\s+счет'
-            r'|permiso\s+de\s+trabajo|permiso\s+de\s+residencia|alquilar\s+(?:piso|apartamento)|contrato\s+de\s+alquiler'
+            r'|permiso\s+de\s+trabajo|permiso\s+de\s+residencia|alquilar\s+(?:un\s+)?(?:piso|apartamento|departamento)|contrato\s+de\s+alquiler'
             r'|183\s+d[ií]as|cuenta\s+bancaria|transferir\s+salario'
             r'|취업\s*허가|거류\s*허가|임대\s*계약|아파트\s*월세|월세\s*계약|집\s*구하기|183일|은행\s*계좌|해외\s*송금|급여\s*송금|장기\s*체류'
-            r'|arbeitserlaubnis|aufenthaltsgenehmigung|mietvertrag|wohnung\s+mieten|183\s+tage|bankkonto|gehalts[uü]berweisung|gehalt\s+[uü]berweisen',
+            r'|arbeitserlaubnis|aufenthaltsgenehmigung|mietvertrag|wohnung.{0,24}mieten|183\s+tage|bankkonto|gehalts[uü]berweisung|gehalt\s+[uü]berweisen',
             re.IGNORECASE,
         ),
         bridge_terms=('lease', 'housing', 'work', 'permit', '183', 'bank', 'repatriation'),
@@ -266,7 +271,7 @@ _INTENT_RULES: tuple[_IntentRule, ...] = (
             r'|\b(?:international\s+medical|public\s+hospital|pumch|ruijin|huashan\s+hospital|peizhen|medical\s+escort'
             r'|hospital\s+(?:visit|appointment|registration|escort)|emergency\s+120|health\s+checkup|medical\s+insurance'
             r'|direct\s+billing|tcm|traditional\s+chinese\s+medicine|wellness|acupuncture)\b'
-            r'|accompagnement\s+m[eé]dical|accompagnateur\s+h[oô]pital|h[oô]pital|m[eé]decin|urgences|assurance\s+(?:m[eé]dicale|maladie)'
+            r'|accompagnement\s+m[eé]dical|accompagnateur\s+(?:h[oô]pital|m[eé]dical)|h[oô]pital|m[eé]decin|urgences|assurance\s+(?:m[eé]dicale|maladie)'
             r'|m[eé]decine\s+traditionnelle\s+chinoise|bilan\s+de\s+sant[eé]'
             r'|受診付き添い|病院付き添い|医療通訳|病院|国際医療部|救急|医療保険|健康診断|漢方|中医学|付き添い'
             r'|сопровождени\w*\s+в\s+больниц|медицинск\w*\s+сопровождени|больниц|клиник|скор\w*\s+помощ|медицинск\w*\s+страхов|чекап'
@@ -274,7 +279,7 @@ _INTENT_RULES: tuple[_IntentRule, ...] = (
             r'|acompa[nñ]amiento\s+m[eé]dico|acompa[nñ]ante\s+hospital|hospital|m[eé]dico|urgencias|seguro\s+m[eé]dico|chequeo'
             r'|medicina\s+tradicional\s+china'
             r'|병원\s*동행|진료\s*동행|의료\s*통역|병원|국제진료|응급실|응급|의료보험|건강검진|한의학|중의학'
-            r'|krankenhausbegleitung|arztbegleitung|krankenhaus|notaufnahme|notfall|krankenversicherung|gesundheitscheck'
+            r'|krankenhausbegleitung|arztbegleitung|medizinische\s+begleitung|krankenhaus|notaufnahme|notfall|krankenversicherung|gesundheitscheck'
             r'|traditionelle\s+chinesische\s+medizin',
             re.IGNORECASE,
         ),
@@ -428,8 +433,8 @@ _MULTILINGUAL_PIVOTS: tuple[tuple[re.Pattern[str], str], ...] = (
     # Living / Expat (renting, banking, remittance, work/residence permits, 183-day)
     (re.compile(
         r'louer\s+un\s+appartement|location\s+appartement|bail\s+d[’\']habitation|賃貸契約|部屋を借りる|アパート賃貸'
-        r'|аренд\w*\s+квартир|снять\s+квартир|договор\s+аренд|alquilar\s+(?:piso|apartamento)|contrato\s+de\s+alquiler'
-        r'|아파트\s*월세|월세\s*계약|집\s*구하기|임대\s*계약|wohnung\s+mieten|mietvertrag',
+        r'|аренд\w*\s+квартир|снять\s+квартир|договор\s+аренд|alquilar\s+(?:un\s+)?(?:piso|apartamento|departamento)|contrato\s+de\s+alquiler'
+        r'|아파트\s*월세|월세\s*계약|집\s*구하기|임대\s*계약|wohnung.{0,24}mieten|mietvertrag',
         re.I,
     ), 'housing lease rent deposit landlord'),
     (re.compile(
@@ -455,9 +460,9 @@ _MULTILINGUAL_PIVOTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r'v[eé]g[eé]tarien|v[eé]gan|ベジタリアン|ヴィーガン|精進料理|вегетариан|веган|vegetariano|vegano|채식|비건|vegetarisch', re.I), 'vegetarian vegan buddhist dining'),
     # Care & Wellness: dedicated Peizhen medical escort + hospital/emergency/insurance
     (re.compile(
-        r'accompagnement\s+m[eé]dical|accompagnateur\s+h[oô]pital|受診付き添い|病院付き添い|医療通訳|付き添い'
+        r'accompagnement\s+m[eé]dical|accompagnateur\s+(?:h[oô]pital|m[eé]dical)|受診付き添い|病院付き添い|医療通訳|付き添い'
         r'|сопровождени\w*\s+в\s+больниц|медицинск\w*\s+сопровождени|acompa[nñ]amiento\s+m[eé]dico|acompa[nñ]ante\s+hospital'
-        r'|병원\s*동행|진료\s*동행|의료\s*통역|krankenhausbegleitung|arztbegleitung',
+        r'|병원\s*동행|진료\s*동행|의료\s*통역|krankenhausbegleitung|arztbegleitung|medizinische\s+begleitung',
         re.I,
     ), 'peizhen medical escort gbt 47801 administrative'),
     (re.compile(
@@ -502,7 +507,7 @@ _MULTILINGUAL_PIVOTS: tuple[tuple[re.Pattern[str], str], ...] = (
 # Multilingual city/region detection (used ONLY as a soft routing signal when city_hint is absent).
 _MULTILINGUAL_CITY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r'北京|\bbeijing\b|p[eé]kin|пекин|베이징|peking', re.I), 'beijing'),
-    (re.compile(r'上海|\bshanghai\b|шанхай|상하이', re.I), 'shanghai'),
+    (re.compile(r'上海|\bshangh[aá]i\b|шанхай|상하이', re.I), 'shanghai'),
     (re.compile(r'广州|廣州|\bguangzhou\b|\bcanton\b(?!\s+fair)|гуанчжоу|광저우', re.I), 'guangzhou'),
     (re.compile(r'深圳|\bshenzhen\b|шэньчжэн|선전', re.I), 'shenzhen'),
     (re.compile(r'成都|\bchengdu\b|чэнду|청두', re.I), 'chengdu'),
@@ -712,9 +717,18 @@ def _route_domains_and_pivots(
                     seen_domains.add(dom)
                     routed.append(dom)
 
+    # Strictly case-sensitive IATA airport code routing (prevents English "Can I ..." matching CAN).
+    iata_matches = [m.group(0) for m in _IATA_AIRPORT_CODE_RE.finditer(sanitized_query)]
+    if iata_matches:
+        primary_domains.add('transport')
+        for dom in ('transport', 'transit-hubs-and-ports-240h', 'policies-and-safety'):
+            if dom not in seen_domains:
+                seen_domains.add(dom)
+                routed.append(dom)
+
     is_foreign_locale_or_script = (
         locale not in ('zh', 'en')
-        or _NON_ZH_EN_SCRIPT_RE.search(sanitized_query) is not None
+        or _NON_LATIN_FOREIGN_SCRIPT_RE.search(sanitized_query) is not None
     )
 
     if is_foreign_locale_or_script:
@@ -743,7 +757,7 @@ def _route_domains_and_pivots(
     search_queries: list[str] = []
     if pivot_tokens:
         preserved_codes = [m.group(0) for m in _PRESERVE_CODE_TOKEN_RE.finditer(sanitized_query)]
-        for code in preserved_codes:
+        for code in (*preserved_codes, *iata_matches):
             _add_pivot(code)
         if inferred_city is not None:
             for part in inferred_city.split('_'):
