@@ -1,13 +1,15 @@
-// Offline 30-question GEO benchmark validator & Citation/Brand-Mention scorer.
+// Offline GEO benchmark validator & Citation/Brand-Mention scorer.
+// Supports both legacy benchmark-30.v1.json (default) and expanded benchmark-120.v1.json via --file.
 // ZERO network requests are made in either mode.
 //
 // Usage:
 //   node web/scripts/geo-benchmark.mjs --check
-//   node web/scripts/geo-benchmark.mjs --score <results.json>
+//   node web/scripts/geo-benchmark.mjs --check --file web/geo/benchmark-120.v1.json
+//   node web/scripts/geo-benchmark.mjs --score <results.json> [--file <benchmark.json>]
 //
 // Expected <results.json> shape for --score:
 //   {
-//     "run_date": "2026-12-23",
+//     "run_date": "2026-12-30",
 //     "entries": [
 //       { "id": "GEO-01", "engine": "perplexity", "cited_urls": ["https://go2china.space/"], "response_text": "..." }
 //     ]
@@ -17,19 +19,44 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BENCHMARK_PATH = path.join(WEB, 'geo', 'benchmark-30.v1.json');
+const DEFAULT_BENCHMARK_PATH = path.join(WEB, 'geo', 'benchmark-30.v1.json');
 const SITE_URL = 'https://go2china.space';
 const EXPECTED_ENGINES = ['chatgpt-search', 'perplexity', 'google-ai-overviews', 'claude'];
-const EXPECTED_CATEGORIES = ['app_tool', 'pain_point', 'city_compare_itinerary'];
+const LEGACY_30_CATEGORIES = ['app_tool', 'pain_point', 'city_compare_itinerary'];
 
-function loadBenchmark() {
-  return JSON.parse(fs.readFileSync(BENCHMARK_PATH, 'utf8'));
+function resolveBenchmarkPath(args) {
+  const fileIdx = args.indexOf('--file');
+  if (fileIdx === -1) return DEFAULT_BENCHMARK_PATH;
+  const raw = args[fileIdx + 1];
+  if (!raw || raw.startsWith('--')) {
+    throw new Error('Missing benchmark path after --file');
+  }
+  const cwdCandidate = path.resolve(process.cwd(), raw);
+  if (fs.existsSync(cwdCandidate)) return cwdCandidate;
+  const webCandidate = path.resolve(WEB, raw);
+  if (fs.existsSync(webCandidate)) return webCandidate;
+  throw new Error(`Benchmark file not found: ${raw}`);
 }
 
-function htmlPathForTarget(targetUrl) {
-  const root = fs.existsSync(path.join(WEB, 'dist')) ? path.join(WEB, 'dist') : WEB;
+function loadBenchmark(benchPath) {
+  return JSON.parse(fs.readFileSync(benchPath, 'utf8'));
+}
+
+function contentPathForTarget(targetUrl) {
+  const distRoot = path.join(WEB, 'dist');
+  const roots = fs.existsSync(distRoot) ? [distRoot, WEB] : [WEB];
   const clean = targetUrl === '/' ? '' : targetUrl.replace(/^\/+|\/+$/g, '');
-  return path.join(root, clean, 'index.html');
+  const isRawDoc = /\.(?:json|md|txt|xml)$/i.test(clean);
+
+  for (const root of roots) {
+    const candidate = isRawDoc ? path.join(root, clean) : path.join(root, clean, 'index.html');
+    if (fs.existsSync(candidate)) return { filePath: candidate, isRawDoc };
+  }
+  const fallbackRoot = roots[0];
+  return {
+    filePath: isRawDoc ? path.join(fallbackRoot, clean) : path.join(fallbackRoot, clean, 'index.html'),
+    isRawDoc,
+  };
 }
 
 function stripNonVisibleHtml(html) {
@@ -44,21 +71,51 @@ function stripNonVisibleHtml(html) {
     .replace(/\s+/g, ' ');
 }
 
-function runCheck() {
-  const bench = loadBenchmark();
-  const questions = bench.questions || [];
+function runCheck(benchPath) {
+  const bench = loadBenchmark(benchPath);
+  const questions = Array.isArray(bench.questions) ? bench.questions : [];
   const errors = [];
 
-  if (questions.length !== 30) {
-    errors.push(`Expected exactly 30 benchmark questions, found ${questions.length}`);
+  if (questions.length === 0) {
+    errors.push('Benchmark contains zero questions');
   }
+
+  if (typeof bench.expected_question_count === 'number') {
+    if (questions.length !== bench.expected_question_count) {
+      errors.push(
+        `Expected ${bench.expected_question_count} benchmark questions, found ${questions.length}`,
+      );
+    }
+  } else if (bench.version === 'geo-benchmark-30.v1' && questions.length !== 30) {
+    errors.push(`Expected 30 questions for geo-benchmark-30.v1, found ${questions.length}`);
+  }
+
   const catCounts = {};
+  const localeCounts = {};
   for (const q of questions) {
-    catCounts[q.category] = (catCounts[q.category] || 0) + 1;
+    if (!q.category || typeof q.category !== 'string') {
+      errors.push(`${q.id || '(missing id)'}: missing category`);
+    } else {
+      catCounts[q.category] = (catCounts[q.category] || 0) + 1;
+    }
+    if (!q.locale || typeof q.locale !== 'string') {
+      errors.push(`${q.id || '(missing id)'}: missing locale`);
+    } else {
+      localeCounts[q.locale] = (localeCounts[q.locale] || 0) + 1;
+    }
+    if (!q.query || typeof q.query !== 'string' || q.query.trim().length < 8) {
+      errors.push(`${q.id || '(missing id)'}: missing/short query`);
+    }
+    if (!Array.isArray(q.expectedEntities) || q.expectedEntities.length === 0) {
+      errors.push(`${q.id || '(missing id)'}: expectedEntities must be non-empty`);
+    }
   }
-  for (const cat of EXPECTED_CATEGORIES) {
-    if (catCounts[cat] !== 10) {
-      errors.push(`Expected 10 questions in category "${cat}", found ${catCounts[cat] || 0}`);
+
+  if (bench.version === 'geo-benchmark-30.v1') {
+    for (const cat of LEGACY_30_CATEGORIES) {
+      if (catCounts[cat] !== 10) {
+        errors.push(`Expected 10 questions in category "${cat}", found ${catCounts[cat] || 0}`);
+      }
     }
   }
 
@@ -73,25 +130,29 @@ function runCheck() {
 
   const seenIds = new Set();
   for (const q of questions) {
+    if (!q.id || typeof q.id !== 'string') {
+      errors.push('Question missing string id');
+      continue;
+    }
     if (seenIds.has(q.id)) errors.push(`Duplicate question id: ${q.id}`);
     seenIds.add(q.id);
 
+    const { filePath, isRawDoc } = contentPathForTarget(q.targetUrl);
     const canonical = q.targetUrl === '/' ? `${SITE_URL}/` : `${SITE_URL}${q.targetUrl}`;
-    if (!sitemapLocs.has(canonical)) {
+    if (!isRawDoc && !sitemapLocs.has(canonical)) {
       errors.push(`${q.id}: target URL missing from sitemap.xml: ${canonical}`);
     }
 
-    const htmlFile = htmlPathForTarget(q.targetUrl);
-    if (!fs.existsSync(htmlFile)) {
-      errors.push(`${q.id}: built HTML missing for ${q.targetUrl}`);
+    if (!fs.existsSync(filePath)) {
+      errors.push(`${q.id}: built content missing for ${q.targetUrl}`);
       continue;
     }
-    const rawHtml = fs.readFileSync(htmlFile, 'utf8');
-    const visibleText = stripNonVisibleHtml(rawHtml).toLowerCase();
+    const rawContent = fs.readFileSync(filePath, 'utf8');
+    const visibleText = (isRawDoc ? rawContent : stripNonVisibleHtml(rawContent)).toLowerCase();
 
     for (const entity of q.expectedEntities || []) {
       if (!visibleText.includes(String(entity).toLowerCase())) {
-        errors.push(`${q.id} (${q.targetUrl}): missing expected entity "${entity}" in static SSR HTML`);
+        errors.push(`${q.id} (${q.targetUrl}): missing expected entity "${entity}" in static SSR output`);
       }
     }
   }
@@ -105,9 +166,11 @@ function runCheck() {
     JSON.stringify(
       {
         mode: 'check',
+        file: path.relative(path.resolve(WEB, '..'), benchPath),
         benchmark: bench.version,
         questionCount: questions.length,
         categoryCounts: catCounts,
+        localeCounts,
         uniqueTargetUrls: new Set(questions.map((q) => q.targetUrl)).size,
         status: 'ok',
       },
@@ -117,8 +180,8 @@ function runCheck() {
   );
 }
 
-function runScore(resultsPath) {
-  const bench = loadBenchmark();
+function runScore(benchPath, resultsPath) {
+  const bench = loadBenchmark(benchPath);
   const qById = new Map(bench.questions.map((q) => [q.id, q]));
   const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), resultsPath), 'utf8'));
   const entries = Array.isArray(raw.entries) ? raw.entries : [];
@@ -193,6 +256,7 @@ function runScore(resultsPath) {
     JSON.stringify(
       {
         mode: 'score',
+        file: path.relative(path.resolve(WEB, '..'), benchPath),
         benchmark: bench.version,
         runDate: raw.run_date || null,
         totalEvaluations: total,
@@ -210,17 +274,20 @@ function runScore(resultsPath) {
 }
 
 const args = process.argv.slice(2);
+const benchPath = resolveBenchmarkPath(args);
 if (args.includes('--check')) {
-  runCheck();
+  runCheck(benchPath);
 } else if (args.includes('--score')) {
   const idx = args.indexOf('--score');
   const file = args[idx + 1];
-  if (!file) {
-    console.error('Usage: node web/scripts/geo-benchmark.mjs --score <results.json>');
+  if (!file || file.startsWith('--')) {
+    console.error('Usage: node web/scripts/geo-benchmark.mjs --score <results.json> [--file <benchmark.json>]');
     process.exit(1);
   }
-  runScore(file);
+  runScore(benchPath, file);
 } else {
-  console.error('Usage:\n  node web/scripts/geo-benchmark.mjs --check\n  node web/scripts/geo-benchmark.mjs --score <results.json>');
+  console.error(
+    'Usage:\n  node web/scripts/geo-benchmark.mjs --check [--file <benchmark.json>]\n  node web/scripts/geo-benchmark.mjs --score <results.json> [--file <benchmark.json>]',
+  );
   process.exit(1);
 }

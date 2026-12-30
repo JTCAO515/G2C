@@ -1,34 +1,105 @@
-// Data helpers for Go2China W3 pSEO pages (/cities, /tickets, /compare).
-// Every count, venue name, transit rule and booking window comes directly from synced repo snapshots.
+// Data helpers for Go2China pSEO & Open Dataset pages (/cities, /tickets, /compare, /datasets).
+// Every count, venue name, transit rule, booking window and CC0 coordinate comes directly from
+// synced, whitelist-sanitized repo snapshots in web/src/data/facts/.
 import citiesSnapshot from '../data/facts/cities_places.snapshot.json';
 import attractionSnapshot from '../data/facts/attraction_booking_rules.snapshot.json';
 import visitorSnapshot from '../data/facts/visitor_verified.snapshot.json';
 
+export interface Cc0Coordinates {
+  wgs84: {
+    lat: number;
+    lng: number;
+  };
+  coord_source: 'wikidata_cc0';
+  license: 'CC0-1.0';
+  wikidata_qid: string | null;
+}
+
+export interface PlaceForeignerSignals {
+  english_signage: boolean | null;
+  foreign_cards: boolean | null;
+  english_service: boolean | null;
+  evidence: string[];
+}
+
+export interface PlaceTicketMeta {
+  booking: string | null;
+  passport_required: boolean | null;
+  closed_weekdays: number[] | null;
+  booking_channel_zh: string | null;
+  booking_url: string | null;
+}
+
 export interface CityPlaceItem {
   id: string;
-  category: 'attraction' | 'food' | 'shopping' | 'hotel' | 'hub' | string;
+  city: string;
+  category: 'attraction' | 'food' | 'shopping' | 'hotel' | 'hub' | 'experience' | 'service' | string;
   kind: string;
+  subcategory?: string;
+  hub_type?: string;
+  code?: string;
   tier: string;
   rank?: number;
   name_en: string;
   name_zh: string;
+  aliases_zh?: string[];
+  aliases_en?: string[];
+  address_zh?: string;
+  address_en?: string;
+  district_zh?: string;
+  nearest_metro?: string;
+  foreigner_signals?: PlaceForeignerSignals;
+  official_url?: string | null;
+  sources?: string[];
+  checked_on?: string;
+  hours_zh?: string;
+  ticket?: PlaceTicketMeta;
   intro_short_en?: string;
   intro_short_zh?: string;
+  visit_minutes?: number;
+  best_time_zh?: string;
+  coordinates?: Cc0Coordinates | null;
+}
+
+export interface CityCounts {
+  total: number;
+  attraction: number;
+  food: number;
+  shopping: number;
+  hotel: number;
+  hub: number;
+  experience: number;
+  service: number;
+  cc0_coordinates: number;
 }
 
 export interface CitySummary {
   slug: string;
   name_en: string;
   name_zh: string;
-  counts: {
-    total: number;
-    attraction: number;
-    food: number;
-    shopping: number;
-    hotel: number;
-    hub: number;
-  };
+  counts: CityCounts;
   places: CityPlaceItem[];
+}
+
+export interface SyncedAttractionRule {
+  id: string;
+  name: { en: string; zh: string };
+  city: { en: string; zh: string };
+  aliases: string[];
+  requirement: string;
+  window_days: number | null;
+  release_time: string | null;
+  passport: string;
+  closed_weekdays: string[] | null;
+  open_on_public_holidays: boolean;
+  limits: { en: string[]; zh: string[] };
+  notes: { en: string[]; zh: string[] };
+  official_channel: { name: { en: string; zh: string }; url: string };
+  official_only: boolean;
+  partner_links: boolean;
+  commercial_policy: 'official_only_zero_commission' | 'official_primary_optional_partner' | string;
+  sources: string[];
+  checked_on: string;
 }
 
 export function getAllCities(): CitySummary[] {
@@ -44,33 +115,65 @@ export function getCity(slug: string): CitySummary {
 }
 
 export const CITIES_DATA_VERSION = citiesSnapshot.version;
+export const CITIES_COUNT = citiesSnapshot.city_count;
 export const CITIES_TOTAL_PLACES = citiesSnapshot.total_places;
+export const CITIES_CC0_COORDS_COUNT = citiesSnapshot.cc0_coordinates_count;
+export const ATTRACTIONS_TOTAL_RULES = attractionSnapshot.rules.length;
+export const ATTRACTIONS_OFFICIAL_ONLY_COUNT = attractionSnapshot.official_only_count;
 
 export function attractionSlugOf(ruleId: string): string {
   return ruleId.replace(/\./g, '-');
 }
 
+export function isOfficialOnlyAttraction(rule: Pick<SyncedAttractionRule, 'official_only' | 'partner_links' | 'commercial_policy'>): boolean {
+  return Boolean(
+    rule.official_only === true ||
+      rule.partner_links === false ||
+      rule.commercial_policy === 'official_only_zero_commission',
+  );
+}
+
+const CITY_NAME_SLUG_OVERRIDES: Record<string, string> = {
+  'deyang (guanghan / near chengdu)': 'chengdu',
+  'jiuzhaigou (aba, sichuan)': 'jiuzhaigou',
+  'chongqing (dazu)': 'chongqing',
+  'chengdu (dujiangyan)': 'dujiangyan',
+  "xi'an": 'xian',
+  'xi’an': 'xian',
+  'hong kong': 'hongkong',
+  'shangri-la': 'shangrila',
+  "tai'an": 'taian',
+};
+
 export function citySlugOfName(cityEn: string): string {
-  const normalized = cityEn.toLowerCase().replace(/[^a-z]/g, '');
+  const lower = cityEn.trim().toLowerCase();
+  if (Object.hasOwn(CITY_NAME_SLUG_OVERRIDES, lower)) {
+    return CITY_NAME_SLUG_OVERRIDES[lower];
+  }
+  const baseOnly = lower.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  if (Object.hasOwn(CITY_NAME_SLUG_OVERRIDES, baseOnly)) {
+    return CITY_NAME_SLUG_OVERRIDES[baseOnly];
+  }
+  const normalized = baseOnly.replace(/[^a-z]/g, '');
   const match = getAllCities().find(
-    (c) => c.name_en.toLowerCase().replace(/[^a-z]/g, '') === normalized,
+    (c) =>
+      c.slug === normalized ||
+      c.name_en.toLowerCase().replace(/[^a-z]/g, '') === normalized,
   );
   return match ? match.slug : normalized;
 }
 
-export function getAttractionsForCity(citySlug: string) {
-  return attractionSnapshot.rules.filter((r) => citySlugOfName(r.city.en) === citySlug);
+export function getAttractionsForCity(citySlug: string): SyncedAttractionRule[] {
+  return getAllAttractionRules().filter((r) => citySlugOfName(r.city.en) === citySlug);
 }
 
-export function getAllAttractionRules() {
-  return attractionSnapshot.rules;
+export function getAllAttractionRules(): SyncedAttractionRule[] {
+  return attractionSnapshot.rules as SyncedAttractionRule[];
 }
 
 export function getCityMetroNotes(citySlug: string) {
   return visitorSnapshot.entries.filter(
-    (e) =>
-      e.id.startsWith(`visitor.${citySlug}.`) &&
-      e.topic === 'transport',
+    (e) => e.id.startsWith(`visitor.${citySlug}.`) && e.topic === 'transport',
   );
 }
 

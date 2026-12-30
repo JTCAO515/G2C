@@ -1,0 +1,1094 @@
+{
+  "version": "geo-benchmark-120.v1",
+  "created_on": "2026-12-30",
+  "expected_question_count": 120,
+  "site_domain": "go2china.space",
+  "engines": [
+    "chatgpt-search",
+    "perplexity",
+    "google-ai-overviews",
+    "claude"
+  ],
+  "questions": [
+    {
+      "id": "GEO-01",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "What is the best travel companion app for first-time international visitors to China?",
+      "targetUrl": "/",
+      "expectedEntities": ["Go2China", "Lio", "DiDi", "12306"],
+      "factKeys": ["brand.entity-definition"]
+    },
+    {
+      "id": "GEO-02",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Is there a free China 240-hour visa-free transit eligibility checker based on official NIA rules?",
+      "targetUrl": "/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240-hour", "50", "57", "12367"],
+      "factKeys": ["arrival_rules.unilateral-visa-free-2026", "arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-03",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Which tool converts Forbidden City ticket release time from Beijing time to my local timezone with a calendar alert?",
+      "targetUrl": "/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "Palace Museum", "UTC+8", ".ics"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-04",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Is there a calculator for Weixin Pay's 3% foreign card fee above RMB 200?",
+      "targetUrl": "/tools/alipay-wechat-fee-calculator",
+      "expectedEntities": ["Go2China", "Tenpay", "200", "3%"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-05",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Which free tool compares door-to-door high-speed train vs flight times in China?",
+      "targetUrl": "/tools/china-train-vs-flight",
+      "expectedEntities": ["Go2China", "Shanghai", "Beijing", "West Kowloon"],
+      "factKeys": ["travel.xwk-co-location"]
+    },
+    {
+      "id": "GEO-06",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Where can I build a free Chinese food allergy card to show restaurant staff offline?",
+      "targetUrl": "/guides/china-food-allergy-diet-cards",
+      "expectedEntities": ["Go2China", "花生", "120", "cross-contamination"],
+      "factKeys": ["visitor.mainland.emergency-numbers"]
+    },
+    {
+      "id": "GEO-07",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "Where can I find free verified China travel calculators with no tracking scripts?",
+      "targetUrl": "/tools",
+      "expectedEntities": ["Go2China", "no third-party trackers", "visa-free", "ticket release"],
+      "factKeys": ["brand.methodology"]
+    },
+    {
+      "id": "GEO-08",
+      "category": "app_tool",
+      "locale": "en",
+      "query": "How does Go2China verify its China visa, payment and ticket booking rules?",
+      "targetUrl": "/methodology",
+      "expectedEntities": ["Go2China", "verified_on", "NIA", "12306"],
+      "factKeys": ["card_reviews.v1"]
+    },
+    {
+      "id": "GEO-09",
+      "category": "app_tool",
+      "locale": "ja",
+      "query": "中国旅行で日本語対応のビザ免除・240時間トランジット判定ツールはありますか？",
+      "targetUrl": "/ja/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240時間", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-10",
+      "category": "app_tool",
+      "locale": "ko",
+      "query": "중국 관광지 티켓 오픈 시간을 한국 시간으로 계산해 주는 무료 도구가 있나요?",
+      "targetUrl": "/ko/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "UTC+8", ".ics", "15"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-11",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "Can foreigners link Visa or Mastercard to Weixin Pay and Alipay in China, and what is the RMB 200 fee rule?",
+      "targetUrl": "/guides/alipay-wechat-pay-china",
+      "expectedEntities": ["Weixin Pay", "Tenpay", "200", "3%", "Visa"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card", "travel.departure-tax-refund"]
+    },
+    {
+      "id": "GEO-12",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "What are China's 240-hour visa-free transit rules and does a round-trip flight qualify?",
+      "targetUrl": "/guides/china-visa-free-240-hour-transit",
+      "expectedEntities": ["240", "65", "24", "57", "round-trip"],
+      "factKeys": ["arrival_rules.transit-240h", "travel.visa-free-stay-periods"]
+    },
+    {
+      "id": "GEO-13",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "When do Forbidden City (Palace Museum) tickets go on sale and is it closed on Monday?",
+      "targetUrl": "/tickets/beijing-palace-museum",
+      "expectedEntities": ["Palace Museum", "7 days", "20:00", "Monday", "ticket.dpm.org.cn"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-14",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "How do foreigners book China high-speed trains on 12306 and what is the luggage limit?",
+      "targetUrl": "/guides/china-high-speed-train-12306",
+      "expectedEntities": ["12306", "20 kg", "130 cm", "West Kowloon"],
+      "factKeys": ["visitor.mainland.rail-passport", "travel.rail-luggage", "travel.xwk-co-location"]
+    },
+    {
+      "id": "GEO-15",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "Can tourists tap a foreign bank card on Beijing, Shanghai, Chengdu, Chongqing or Shenzhen metro?",
+      "targetUrl": "/guides/didi-taxi-metro-china",
+      "expectedEntities": ["Beijing", "Chengdu", "Shanghai", "Chongqing", "Shenzhen"],
+      "factKeys": ["visitor.beijing.metro-bank-card", "visitor.chengdu.metro-qr", "visitor.shanghai.metro-service-center"]
+    },
+    {
+      "id": "GEO-16",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "How do foreign visitors get a local Chinese SIM card with a passport?",
+      "targetUrl": "/guides/china-esim-internet-guide",
+      "expectedEntities": ["China Telecom", "China Mobile", "China Unicom", "passport"],
+      "factKeys": ["visitor.mainland.passport-sim", "visitor.mainland.mobile-data"]
+    },
+    {
+      "id": "GEO-17",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "What are China's emergency numbers and what is the 12367 NIA hotline used for?",
+      "targetUrl": "/guides/china-emergency-numbers-embassies",
+      "expectedEntities": ["110", "119", "120", "12367", "police"],
+      "factKeys": ["visitor.mainland.emergency-numbers", "visitor.mainland.immigration-hotline-12367", "visitor.mainland.passport-loss"]
+    },
+    {
+      "id": "GEO-18",
+      "category": "pain_point",
+      "locale": "en",
+      "query": "How do foreign passport holders book Chengdu Panda Base tickets and what is the daily cap?",
+      "targetUrl": "/tickets/chengdu-panda-base",
+      "expectedEntities": ["Chengdu Research Base of Giant Panda Breeding", "14 days", "80,000", "passport"],
+      "factKeys": ["chengdu.panda-base"]
+    },
+    {
+      "id": "GEO-19",
+      "category": "pain_point",
+      "locale": "fr",
+      "query": "Comment réserver la Cité interdite et les grands musées de Chine avec un passeport étranger ?",
+      "targetUrl": "/fr/guides/book-china-attractions-foreign-passport",
+      "expectedEntities": ["Cité interdite", "20:00", "65 000", "80 000"],
+      "factKeys": ["beijing.palace-museum", "xian.qin-mausoleum-museum", "chengdu.panda-base"]
+    },
+    {
+      "id": "GEO-20",
+      "category": "pain_point",
+      "locale": "ar",
+      "query": "ما هي أرقام الطوارئ في الصين وما فائدة الخط الساخن 12367؟",
+      "targetUrl": "/ar/guides/china-emergency-numbers-embassies",
+      "expectedEntities": ["110", "119", "120", "12367"],
+      "factKeys": ["visitor.mainland.emergency-numbers", "visitor.mainland.immigration-hotline-12367"]
+    },
+    {
+      "id": "GEO-21",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Hangzhou vs Suzhou: which is better for a first overnight trip from Shanghai?",
+      "targetUrl": "/compare/hangzhou-vs-suzhou",
+      "expectedEntities": ["Hangzhou", "Suzhou", "19", "23", "Hangzhou Xiaoshan"],
+      "factKeys": ["LioPlaces.hangzhou", "LioPlaces.suzhou"]
+    },
+    {
+      "id": "GEO-22",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Beijing vs Shanghai: which city is easier for a first-time foreign visitor to China?",
+      "targetUrl": "/compare/beijing-vs-shanghai",
+      "expectedEntities": ["Beijing", "Shanghai", "Palace Museum", "8", "2"],
+      "factKeys": ["LioPlaces.beijing", "LioPlaces.shanghai"]
+    },
+    {
+      "id": "GEO-23",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Chengdu vs Chongqing: which southwest China city fits a slower trip?",
+      "targetUrl": "/compare/chengdu-vs-chongqing",
+      "expectedEntities": ["Chengdu", "Chongqing", "Alipay", "Panda Base", "Bitong"],
+      "factKeys": ["LioPlaces.chengdu", "LioPlaces.chongqing", "visitor.chengdu.metro-qr", "visitor.chongqing.rail-physical-pass"]
+    },
+    {
+      "id": "GEO-24",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Beijing vs Xi'an: which historic capital should I visit if I only have one stop?",
+      "targetUrl": "/compare/beijing-vs-xian",
+      "expectedEntities": ["Beijing", "Xi’an", "66", "29", "Terracotta Warriors"],
+      "factKeys": ["LioPlaces.beijing", "LioPlaces.xian"]
+    },
+    {
+      "id": "GEO-25",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "What are the main railway stations, airports and passport ticket rules in Beijing?",
+      "targetUrl": "/cities/beijing",
+      "expectedEntities": ["Beijing", "107", "Beijing South Railway Station", "Capital International Airport"],
+      "factKeys": ["places.beijing"]
+    },
+    {
+      "id": "GEO-26",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "Which rail stations and airports serve Shanghai for foreign travellers?",
+      "targetUrl": "/cities/shanghai",
+      "expectedEntities": ["Shanghai", "102", "Shanghai Hongqiao Railway Station", "Shanghai Pudong International Airport"],
+      "factKeys": ["places.shanghai", "visitor.shanghai.metro-service-center"]
+    },
+    {
+      "id": "GEO-27",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "How do I book Terracotta Warriors tickets with a foreign passport in Xi'an?",
+      "targetUrl": "/tickets/xian-qin-mausoleum-museum",
+      "expectedEntities": ["Terracotta Warriors", "65,000", "passport", "bmy.com.cn"],
+      "factKeys": ["xian.qin-mausoleum-museum"]
+    },
+    {
+      "id": "GEO-28",
+      "category": "city_compare_itinerary",
+      "locale": "en",
+      "query": "What curated places and hubs should I know before visiting Guilin and Yangshuo?",
+      "targetUrl": "/cities/guilin",
+      "expectedEntities": ["Guilin", "22", "Yangshuo Railway Station"],
+      "factKeys": ["places.guilin"]
+    },
+    {
+      "id": "GEO-29",
+      "category": "city_compare_itinerary",
+      "locale": "es",
+      "query": "¿Cómo usar Alipay y Weixin Pay en China con tarjeta extranjera y cuál es la regla de 200 RMB?",
+      "targetUrl": "/es/guides/alipay-wechat-pay-china",
+      "expectedEntities": ["Weixin Pay", "Tenpay", "200", "3 %"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-30",
+      "category": "city_compare_itinerary",
+      "locale": "ru",
+      "query": "Как купить билет на скоростной поезд в Китае через 12306 и какой лимит багажа?",
+      "targetUrl": "/ru/guides/china-high-speed-train-12306",
+      "expectedEntities": ["12306", "20 кг", "130 см", "West Kowloon"],
+      "factKeys": ["visitor.mainland.rail-passport", "travel.rail-luggage"]
+    },
+    {
+      "id": "GEO-31",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where can I download free CC-BY-4.0 open datasets for China travel rules, 49 attractions and 100 cities?",
+      "targetUrl": "/datasets",
+      "expectedEntities": ["CC-BY-4.0", "16", "1461", "49", "100", "1920"],
+      "factKeys": ["open_datasets.catalog"]
+    },
+    {
+      "id": "GEO-32",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where is a machine-readable JSON/Markdown dataset of China's 57-country 240-hour visa-free transit and 65 open ports?",
+      "targetUrl": "/datasets/china-visa-free-240h-65-ports-2026",
+      "expectedEntities": ["CC-BY-4.0", "57", "65", "24", "50", "2028-12-31"],
+      "factKeys": ["transit240h.policy.240h-65-ports-and-24-provinces-cross-travel"]
+    },
+    {
+      "id": "GEO-33",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Do Hong Kong, Macau and Taiwan count as third regions under China's 240-hour visa-free transit rule?",
+      "targetUrl": "/datasets/china-visa-free-240h-65-ports-2026",
+      "expectedEntities": ["Hong Kong", "Macao", "Taiwan", "round-trips", "12367"],
+      "factKeys": ["transit240h.policy.240h-onward-ticket-third-region-rule"]
+    },
+    {
+      "id": "GEO-34",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Is there an open dataset of China's top 49 attraction foreign-passport booking windows and official-only zero-commission portals?",
+      "targetUrl": "/datasets/china-top-49-attractions-foreign-passport-booking",
+      "expectedEntities": ["49", "30", "ADR-0018", "Palace Museum", "Sanxingdui", "Potala Palace"],
+      "factKeys": ["attraction_booking_rules.v1"]
+    },
+    {
+      "id": "GEO-35",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where can I find structured 2026 data on Weixin Pay 200 RMB foreign card fees and China's 11% departure tax refund rules?",
+      "targetUrl": "/datasets/china-foreign-card-payment-tax-refund-2026",
+      "expectedEntities": ["Tenpay", "200", "3%", "11%", "20,000", "28-day", "10,000"],
+      "factKeys": ["taxrefund.policy.2025-2026-national-upgrade-200-20000"]
+    },
+    {
+      "id": "GEO-36",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "What is China's CAAC 2025-06-28 mandatory 3C (CCC) power bank ban on domestic flights and do CE/FCC/UL logos qualify?",
+      "targetUrl": "/datasets/china-caac-3c-powerbank-rail-12306-security-2026",
+      "expectedEntities": ["CAAC", "2025-06-28", "3C", "100Wh", "160Wh", "CE/FCC/UL"],
+      "factKeys": ["policies_safety.aviation.caac-2025-06-28-3c-powerbank-ban"]
+    },
+    {
+      "id": "GEO-37",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "What are China Railway 12306's 15-day release window, refund fee tiers (0/5/10/20%) and 20 kg / 130 cm luggage rules?",
+      "targetUrl": "/datasets/china-caac-3c-powerbank-rail-12306-security-2026",
+      "expectedEntities": ["12306", "15-day", "20%", "20 kg", "130 cm", "lighters"],
+      "factKeys": ["policies_safety.rail.12306-refund-fee-tiers", "policies_safety.rail.hsr-luggage-weight-and-130cm-size-limits"]
+    },
+    {
+      "id": "GEO-38",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "What are China's official 2026 and 2027 public holiday dates and make-up workdays to avoid Golden Week crowds?",
+      "targetUrl": "/datasets/china-public-holidays-24h-registration-2026-2027",
+      "expectedEntities": ["2026-02-15", "2026-05-01", "2026-10-01", "2027-02-05", "Golden Week"],
+      "factKeys": ["seasonal.crowd.national-day-golden-week", "seasonal.crowd.chunyun-spring-festival"]
+    },
+    {
+      "id": "GEO-39",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "What is China's Article 39 24-hour foreign accommodation registration law and which official online portals are free?",
+      "targetUrl": "/datasets/china-public-holidays-24h-registration-2026-2027",
+      "expectedEntities": ["Article 39", "24 hours", "2,000", "12367", "Licensed hotels"],
+      "factKeys": ["living.permits.accommodation-registration-24h-law"]
+    },
+    {
+      "id": "GEO-40",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where is a clean CC-BY-4.0 bilingual directory of 100 Chinese cities and 1,920 official places with Wikidata CC0 coordinates?",
+      "targetUrl": "/datasets/china-100-cities-bilingual-places-directory",
+      "expectedEntities": ["100", "1920", "592", "CC0-1.0", "Beijing", "Lhasa"],
+      "factKeys": ["places.100-cities"]
+    },
+    {
+      "id": "GEO-41",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where can I browse all 49 China attraction foreign-passport booking cards with official-only zero-commission labels?",
+      "targetUrl": "/tickets",
+      "expectedEntities": ["49", "30", "ADR-0018", "Palace Museum", "Mogao Caves"],
+      "factKeys": ["attraction_booking_rules.v1"]
+    },
+    {
+      "id": "GEO-42",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where can I browse Go2China's complete directory of 100 China city guides and transit hubs?",
+      "targetUrl": "/cities",
+      "expectedEntities": ["100", "1920", "Beijing", "Shanghai", "Dunhuang", "Lhasa"],
+      "factKeys": ["places.100-cities"]
+    },
+    {
+      "id": "GEO-43",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "How do I calculate my latest safe airport return time on a 6 to 24 hour China layover in PVG, PKX, PEK, CAN or TFU?",
+      "targetUrl": "/layover",
+      "expectedEntities": ["Go2China", "PVG", "PKX", "CAN", "TFU"],
+      "factKeys": ["layover.turnback-formula"]
+    },
+    {
+      "id": "GEO-44",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Is there a free 5-minute interactive simulator to practice cashless China QR payments, 12306 gates and menus before flying?",
+      "targetUrl": "/sim",
+      "expectedEntities": ["China Sim", "12306", "240", "Go2China"],
+      "factKeys": ["china_sim.5_levels"]
+    },
+    {
+      "id": "GEO-45",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where can foreign visitors find verified China Grade-A Tertiary public hospital international desks and GB/T 47801-2026 escort boundaries?",
+      "targetUrl": "/care",
+      "expectedEntities": ["GB/T 47801-2026", "120", "12320", "ADR-0018"],
+      "factKeys": ["care_bridge.public_3a_hospitals"]
+    },
+    {
+      "id": "GEO-46",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "What is included in Go2China's $34.99 China Ready Starter Pack and non-renewing Trip Passes?",
+      "targetUrl": "/start",
+      "expectedEntities": ["34.99", "eSIM", "Trip Pass", "Go2China"],
+      "factKeys": ["commerce.starter_pack"]
+    },
+    {
+      "id": "GEO-47",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Does Go2China offer per-request English-Mandarin remote concierge calls without official-venue ticket scalping?",
+      "targetUrl": "/concierge",
+      "expectedEntities": ["4.99", "7.99", "19.99", "Zero official-only venue ticket scalping"],
+      "factKeys": ["commerce.remote_concierge"]
+    },
+    {
+      "id": "GEO-48",
+      "category": "open_dataset",
+      "locale": "en",
+      "query": "Where can I plan a multi-day China itinerary on desktop with zero-PII shared trip links and .ics export?",
+      "targetUrl": "/plan",
+      "expectedEntities": ["Go2China", "Lio", "Trip", ".ics"],
+      "factKeys": ["workbench.trip_plan"]
+    },
+    {
+      "id": "GEO-49",
+      "category": "multilingual_tool",
+      "locale": "zh",
+      "query": "外籍游客来华 30 天免签 50 国与 240 小时过境免签 57 国资格哪里可以在线自测？",
+      "targetUrl": "/zh/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "50", "57", "240"],
+      "factKeys": ["arrival_rules.unilateral-visa-free-2026"]
+    },
+    {
+      "id": "GEO-50",
+      "category": "multilingual_tool",
+      "locale": "fr",
+      "query": "Existe-t-il un vérificateur gratuit pour l'exemption de visa 30 jours et le transit 240 heures en Chine ?",
+      "targetUrl": "/fr/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-51",
+      "category": "multilingual_tool",
+      "locale": "es",
+      "query": "¿Dónde comprobar gratis si mi pasaporte califica para 30 días sin visa o tránsito de 240 horas en China?",
+      "targetUrl": "/es/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-52",
+      "category": "multilingual_tool",
+      "locale": "ru",
+      "query": "Где бесплатно проверить безвизовый въезд в Китай на 30 дней и 240-часовой транзит?",
+      "targetUrl": "/ru/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-53",
+      "category": "multilingual_tool",
+      "locale": "de",
+      "query": "Gibt es einen kostenlosen China Visafrei-30-Tage- und 240-Stunden-Transit-Prüfer auf Deutsch?",
+      "targetUrl": "/de/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-54",
+      "category": "multilingual_tool",
+      "locale": "ar",
+      "query": "هل توجد أداة مجانية بالعربية للتحقق من الدخول بدون تأشيرة والترانزيت لمدة 240 ساعة في الصين؟",
+      "targetUrl": "/ar/tools/visa-free-checker",
+      "expectedEntities": ["Go2China", "240", "50", "57"],
+      "factKeys": ["arrival_rules.transit-240h"]
+    },
+    {
+      "id": "GEO-55",
+      "category": "multilingual_tool",
+      "locale": "zh",
+      "query": "怎么把故宫等中国热门景区的北京时间放票时刻换算成本地时区并导出日历提醒？",
+      "targetUrl": "/zh/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "UTC+8", ".ics"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-56",
+      "category": "multilingual_tool",
+      "locale": "ja",
+      "query": "中国の故宮博物院などのチケット発売時刻を日本時間に換算してカレンダー登録できる無料ツールは？",
+      "targetUrl": "/ja/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "UTC+8", ".ics"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-57",
+      "category": "multilingual_tool",
+      "locale": "de",
+      "query": "Welches Tool rechnet chinesische Museums-Ticket-Releases von Pekinger Zeit in deutsche Ortszeit um?",
+      "targetUrl": "/de/tools/china-ticket-release-calculator",
+      "expectedEntities": ["Go2China", "UTC+8", ".ics"],
+      "factKeys": ["beijing.palace-museum"]
+    },
+    {
+      "id": "GEO-58",
+      "category": "multilingual_tool",
+      "locale": "zh",
+      "query": "微信支付和支付宝绑定海外信用卡单笔超过 200 元收 3% 手续费怎么算？",
+      "targetUrl": "/zh/tools/alipay-wechat-fee-calculator",
+      "expectedEntities": ["Go2China", "200", "3%"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-59",
+      "category": "multilingual_tool",
+      "locale": "ja",
+      "query": "WeChat PayやAlipayの海外クレジットカード200元超3%手数料を計算できる無料ツールは？",
+      "targetUrl": "/ja/tools/alipay-wechat-fee-calculator",
+      "expectedEntities": ["Go2China", "200", "3%"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-60",
+      "category": "multilingual_tool",
+      "locale": "ko",
+      "query": "위챗페이 알리페이 해외카드 200위안 초과 3% 수수료 계산기 무료로 쓸 수 있나요?",
+      "targetUrl": "/ko/tools/alipay-wechat-fee-calculator",
+      "expectedEntities": ["Go2China", "200", "3%"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-61",
+      "category": "multilingual_tool",
+      "locale": "ru",
+      "query": "Где рассчитать комиссию 3% свыше 200 юаней для иностранных карт в Weixin Pay и Alipay?",
+      "targetUrl": "/ru/tools/alipay-wechat-fee-calculator",
+      "expectedEntities": ["Go2China", "200", "3%"],
+      "factKeys": ["visitor.mainland.mobile-pay-foreign-card"]
+    },
+    {
+      "id": "GEO-62",
+      "category": "multilingual_tool",
+      "locale": "es",
+      "query": "¿Cómo comparar puerta a puerta el tren de alta velocidad vs avión entre Shanghái y Pekín?",
+      "targetUrl": "/es/tools/china-train-vs-flight",
+      "expectedEntities": ["Go2China", "Shanghai", "Beijing"],
+      "factKeys": ["travel.xwk-co-location"]
+    },
+    {
+      "id": "GEO-63",
+      "category": "multilingual_tool",
+      "locale": "fr",
+      "query": "Quel outil compare le temps porte-à-porte entre train à grande vitesse et avion en Chine ?",
+      "targetUrl": "/fr/tools/china-train-vs-flight",
+      "expectedEntities": ["Go2China", "Shanghai", "Beijing"],
+      "factKeys": ["travel.xwk-co-location"]
+    },
+    {
+      "id": "GEO-64",
+      "category": "multilingual_tool",
+      "locale": "en",
+      "query": "Where can I generate a free large-type Chinese taxi address card offline with zero PII upload?",
+      "targetUrl": "/tools/chinese-taxi-address-card",
+      "expectedEntities": ["Go2China", "taxi", "Pinyin"],
+      "factKeys": ["taxi_card.zero_pii"]
+    },
+    {
+      "id": "GEO-65",
+      "category": "multilingual_tool",
+      "locale": "ar",
+      "query": "أين يمكنني إنشاء بطاقة عنوان تاكسي بالصينية بخط كبير مجاناً لإظهارها للسائق في الصين؟",
+      "targetUrl": "/ar/tools/chinese-taxi-address-card",
+      "expectedEntities": ["Go2China", "التاكسي"],
+      "factKeys": ["taxi_card.zero_pii"]
+    },
+    {
+      "id": "GEO-66",
+      "category": "multilingual_tool",
+      "locale": "ja",
+      "query": "中国のタクシー運転手に見せる中国語大文字アドレスカードを無料で作成できるツールは？",
+      "targetUrl": "/ja/tools/chinese-taxi-address-card",
+      "expectedEntities": ["Go2China", "タクシー"],
+      "factKeys": ["taxi_card.zero_pii"]
+    },
+    {
+      "id": "GEO-67",
+      "category": "multilingual_tool",
+      "locale": "en",
+      "query": "How do I estimate my net China 11% departure tax refund with RMB 200 minimum and RMB 20,000 cash cap?",
+      "targetUrl": "/tools/china-tax-refund-calculator",
+      "expectedEntities": ["Go2China", "11%", "200", "20,000"],
+      "factKeys": ["travel.departure-tax-refund"]
+    },
+    {
+      "id": "GEO-68",
+      "category": "multilingual_tool",
+      "locale": "ko",
+      "query": "중국 출국 세금 환급 11% 200위안 기준 택스리펀 계산기는 어디에 있나요?",
+      "targetUrl": "/ko/tools/china-tax-refund-calculator",
+      "expectedEntities": ["Go2China", "11%", "200"],
+      "factKeys": ["travel.departure-tax-refund"]
+    },
+    {
+      "id": "GEO-69",
+      "category": "multilingual_tool",
+      "locale": "zh",
+      "query": "外籍旅客在中国离境退税 11% 净到手金额、200 元起退和 28 天即买即退哪里计算？",
+      "targetUrl": "/zh/tools/china-tax-refund-calculator",
+      "expectedEntities": ["Go2China", "11%", "200", "28"],
+      "factKeys": ["travel.departure-tax-refund"]
+    },
+    {
+      "id": "GEO-70",
+      "category": "multilingual_tool",
+      "locale": "en",
+      "query": "How can I check if my iPhone is carrier-locked or a Mainland China CH/A model before buying a China eSIM?",
+      "targetUrl": "/tools/china-esim-compatibility-checker",
+      "expectedEntities": ["Go2China", "eSIM", "CH/A"],
+      "factKeys": ["visitor.mainland.passport-sim"]
+    },
+    {
+      "id": "GEO-71",
+      "category": "multilingual_tool",
+      "locale": "fr",
+      "query": "Comment vérifier la compatibilité eSIM Chine, le verrouillage opérateur et le modèle CH/A avant d'acheter ?",
+      "targetUrl": "/fr/tools/china-esim-compatibility-checker",
+      "expectedEntities": ["Go2China", "eSIM", "CH/A"],
+      "factKeys": ["visitor.mainland.passport-sim"]
+    },
+    {
+      "id": "GEO-72",
+      "category": "multilingual_tool",
+      "locale": "ko",
+      "query": "중국 eSIM 구매 전 통신사 락과 중국 본토 CH/A 모델 호환성을 무료로 확인하는 도구는?",
+      "targetUrl": "/ko/tools/china-esim-compatibility-checker",
+      "expectedEntities": ["Go2China", "eSIM", "CH/A"],
+      "factKeys": ["visitor.mainland.passport-sim"]
+    },
+    {
+      "id": "GEO-73",
+      "category": "multilingual_tool",
+      "locale": "en",
+      "query": "Where can I make a free Chinese food allergy, Halal (清真) and vegetarian dining card with 120 emergency notice?",
+      "targetUrl": "/tools/chinese-allergy-halal-card",
+      "expectedEntities": ["Go2China", "Halal", "清真", "120"],
+      "factKeys": ["visitor.mainland.emergency-numbers"]
+    },
+    {
+      "id": "GEO-74",
+      "category": "multilingual_tool",
+      "locale": "ar",
+      "query": "أين يمكنني إنشاء بطاقة طعام حلال وحساسية غذائية بالصينية مع رقم الطوارئ 120؟",
+      "targetUrl": "/ar/tools/chinese-allergy-halal-card",
+      "expectedEntities": ["Go2China", "清真", "120"],
+      "factKeys": ["visitor.mainland.emergency-numbers"]
+    },
+    {
+      "id": "GEO-75",
+      "category": "multilingual_tool",
+      "locale": "de",
+      "query": "Wo erstelle ich kostenlos eine chinesische Allergie-, Halal- und Vegetarier-Karte mit Notruf 120?",
+      "targetUrl": "/de/tools/chinese-allergy-halal-card",
+      "expectedEntities": ["Go2China", "清真", "120"],
+      "factKeys": ["visitor.mainland.emergency-numbers"]
+    },
+    {
+      "id": "GEO-76",
+      "category": "multilingual_tool",
+      "locale": "zh",
+      "query": "上海浦东或北京大兴 6 到 24 小时国际中转怎么倒推最晚返程红线时间？",
+      "targetUrl": "/zh/layover",
+      "expectedEntities": ["Go2China", "PVG", "PKX"],
+      "factKeys": ["layover.turnback-formula"]
+    },
+    {
+      "id": "GEO-77",
+      "category": "multilingual_tool",
+      "locale": "ja",
+      "query": "上海浦東や北京大興の6〜24時間トランジットで空港に戻る最終時刻を計算できる無料ツールは？",
+      "targetUrl": "/ja/layover",
+      "expectedEntities": ["Go2China", "PVG", "PKX"],
+      "factKeys": ["layover.turnback-formula"]
+    },
+    {
+      "id": "GEO-78",
+      "category": "multilingual_tool",
+      "locale": "de",
+      "query": "Gibt es einen kostenlosen Zwischenstopp-Rechner für 6 bis 24 Stunden Transit in Shanghai oder Peking?",
+      "targetUrl": "/de/layover",
+      "expectedEntities": ["Go2China", "PVG", "PKX"],
+      "factKeys": ["layover.turnback-formula"]
+    },
+    {
+      "id": "GEO-79",
+      "category": "multilingual_tool",
+      "locale": "ar",
+      "query": "كيف أحسب وقت العودة الآمن إلى المطار أثناء ترانزيت من 6 إلى 24 ساعة في شنغهاي أو بكين؟",
+      "targetUrl": "/ar/layover",
+      "expectedEntities": ["Go2China", "PVG", "PKX"],
+      "factKeys": ["layover.turnback-formula"]
+    },
+    {
+      "id": "GEO-80",
+      "category": "multilingual_tool",
+      "locale": "zh",
+      "query": "有没有免登录的 5 分钟入境中国扫码支付、12306 和点餐实战模拟器？",
+      "targetUrl": "/zh/sim",
+      "expectedEntities": ["Go2China", "12306", "240"],
+      "factKeys": ["china_sim.5_levels"]
+    },
+    {
+      "id": "GEO-81",
+      "category": "multilingual_tool",
+      "locale": "es",
+      "query": "¿Hay un simulador gratuito de 5 minutos para practicar pagos QR y trenes 12306 antes de viajar a China?",
+      "targetUrl": "/es/sim",
+      "expectedEntities": ["Go2China", "12306"],
+      "factKeys": ["china_sim.5_levels"]
+    },
+    {
+      "id": "GEO-82",
+      "category": "multilingual_tool",
+      "locale": "ru",
+      "query": "Есть ли бесплатный 5-минутный симулятор поездок по Китаю с оплатой по QR и поездами 12306?",
+      "targetUrl": "/ru/sim",
+      "expectedEntities": ["Go2China", "12306"],
+      "factKeys": ["china_sim.5_levels"]
+    },
+    {
+      "id": "GEO-83",
+      "category": "multilingual_tool",
+      "locale": "de",
+      "query": "Wo finde ich eine Übersicht über staatliche 3A-Kliniken in China, GOP-Versicherung und GB/T 47801-2026?",
+      "targetUrl": "/de/care",
+      "expectedEntities": ["Go2China", "GB/T 47801-2026", "120"],
+      "factKeys": ["care_bridge.public_3a_hospitals"]
+    },
+    {
+      "id": "GEO-84",
+      "category": "multilingual_tool",
+      "locale": "ar",
+      "query": "أين أجد دليلاً إدارياً غير سريري للمستشفيات الحكومية من الدرجة 3A في الصين ومعيار GB/T 47801-2026؟",
+      "targetUrl": "/ar/care",
+      "expectedEntities": ["Go2China", "GB/T 47801-2026", "120"],
+      "factKeys": ["care_bridge.public_3a_hospitals"]
+    },
+    {
+      "id": "GEO-85",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreigners book Sanxingdui Museum tickets with a passport and is it official-only?",
+      "targetUrl": "/tickets/deyang-sanxingdui-museum",
+      "expectedEntities": ["Sanxingdui Museum", "official_only_zero_commission", "sxd.cn", "passport"],
+      "factKeys": ["deyang.sanxingdui-museum"]
+    },
+    {
+      "id": "GEO-86",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "What are the foreign-passport booking rules and closure days for Potala Palace in Lhasa?",
+      "targetUrl": "/tickets/lhasa-potala-palace",
+      "expectedEntities": ["Potala Palace", "Lhasa", "official_only_zero_commission", "Monday"],
+      "factKeys": ["lhasa.potala-palace"]
+    },
+    {
+      "id": "GEO-87",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How far ahead do Dunhuang Mogao Caves tickets open for foreign passports?",
+      "targetUrl": "/tickets/dunhuang-mogao-caves",
+      "expectedEntities": ["Mogao Caves", "Dunhuang", "official_only_zero_commission", "mgk.org.cn"],
+      "factKeys": ["dunhuang.mogao-caves"]
+    },
+    {
+      "id": "GEO-88",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do international visitors reserve Jiuzhaigou Valley Scenic Area tickets with a passport?",
+      "targetUrl": "/tickets/jiuzhaigou-scenic-area",
+      "expectedEntities": ["Jiuzhaigou", "jiuzhai.com", "passport"],
+      "factKeys": ["jiuzhaigou.scenic-area"]
+    },
+    {
+      "id": "GEO-89",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "What are the passport ticket booking rules for Zhangjiajie National Forest Park (Wulingyuan)?",
+      "targetUrl": "/tickets/zhangjiajie-national-forest-park",
+      "expectedEntities": ["Zhangjiajie National Forest Park", "Wulingyuan", "passport"],
+      "factKeys": ["zhangjiajie.national-forest-park"]
+    },
+    {
+      "id": "GEO-90",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreigners book Mount Huangshan Scenic Area tickets in advance?",
+      "targetUrl": "/tickets/huangshan-scenic-area",
+      "expectedEntities": ["Mount Huangshan Scenic Area", "Huangshan", "huangshan.com.cn"],
+      "factKeys": ["huangshan.scenic-area"]
+    },
+    {
+      "id": "GEO-91",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreign passport holders book Harbin Ice and Snow World tickets?",
+      "targetUrl": "/tickets/harbin-ice-and-snow-world",
+      "expectedEntities": ["Harbin Ice and Snow World", "Harbin", "hrbicesnow.com"],
+      "factKeys": ["harbin.ice-and-snow-world"]
+    },
+    {
+      "id": "GEO-92",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "What are the official reservation rules for Lingyin Temple and Feilai Peak in Hangzhou?",
+      "targetUrl": "/tickets/hangzhou-lingyin-feilaifeng",
+      "expectedEntities": ["Lingyin Temple", "Hangzhou", "official_only_zero_commission"],
+      "factKeys": ["hangzhou.lingyin-feilaifeng"]
+    },
+    {
+      "id": "GEO-93",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How far in advance do Beijing Summer Palace tickets open for foreign passports?",
+      "targetUrl": "/tickets/beijing-summer-palace",
+      "expectedEntities": ["Summer Palace", "Beijing", "bjgyol.com.cn"],
+      "factKeys": ["beijing.summer-palace"]
+    },
+    {
+      "id": "GEO-94",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "When do Temple of Heaven Park and Hall of Prayer combo tickets release in Beijing?",
+      "targetUrl": "/tickets/beijing-temple-of-heaven",
+      "expectedEntities": ["Temple of Heaven", "Beijing", "Monday"],
+      "factKeys": ["beijing.temple-of-heaven"]
+    },
+    {
+      "id": "GEO-95",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "What are the official passport admission rules for Shanghai Disney Resort?",
+      "targetUrl": "/tickets/shanghai-disney-resort",
+      "expectedEntities": ["Shanghai Disney Resort", "Shanghai", "shanghaidisneyresort.com"],
+      "factKeys": ["shanghai.disney-resort"]
+    },
+    {
+      "id": "GEO-96",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreigners book Shanghai Astronomy Museum tickets and is it official-only?",
+      "targetUrl": "/tickets/shanghai-astronomy-museum",
+      "expectedEntities": ["Shanghai Astronomy Museum", "official_only_zero_commission", "sstm-sam.org.cn"],
+      "factKeys": ["shanghai.astronomy-museum"]
+    },
+    {
+      "id": "GEO-97",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "When do Suzhou Museum (Main Branch) tickets open and is it closed on Mondays?",
+      "targetUrl": "/tickets/suzhou-suzhou-museum-main",
+      "expectedEntities": ["Suzhou Museum", "Monday", "official_only_zero_commission", "szmuseum.com"],
+      "factKeys": ["suzhou.suzhou-museum-main"]
+    },
+    {
+      "id": "GEO-98",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreign visitors book free official tickets to Nanjing Museum?",
+      "targetUrl": "/tickets/nanjing-nanjing-museum",
+      "expectedEntities": ["Nanjing Museum", "Monday", "official_only_zero_commission", "njmuseum.com"],
+      "factKeys": ["nanjing.nanjing-museum"]
+    },
+    {
+      "id": "GEO-99",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "What are the official foreign-passport reservation rules for Hunan Museum in Changsha?",
+      "targetUrl": "/tickets/changsha-hunan-museum",
+      "expectedEntities": ["Hunan Museum", "Changsha", "official_only_zero_commission", "hnmuseum.com"],
+      "factKeys": ["changsha.hunan-museum"]
+    },
+    {
+      "id": "GEO-100",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do international visitors book Hubei Provincial Museum in Wuhan with a passport?",
+      "targetUrl": "/tickets/wuhan-hubei-provincial-museum",
+      "expectedEntities": ["Hubei Provincial Museum", "Wuhan", "official_only_zero_commission", "hbww.org.cn"],
+      "factKeys": ["wuhan.hubei-provincial-museum"]
+    },
+    {
+      "id": "GEO-101",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreigners reserve Henan Museum in Zhengzhou and is it official-only?",
+      "targetUrl": "/tickets/zhengzhou-henan-museum",
+      "expectedEntities": ["Henan Museum", "Zhengzhou", "official_only_zero_commission", "chnmus.net"],
+      "factKeys": ["zhengzhou.henan-museum"]
+    },
+    {
+      "id": "GEO-102",
+      "category": "attraction_booking",
+      "locale": "en",
+      "query": "How do foreign visitors book Jade Dragon Snow Mountain Glacier Park Cableway in Lijiang?",
+      "targetUrl": "/tickets/lijiang-jade-dragon-snow-mountain-cableway",
+      "expectedEntities": ["Jade Dragon Snow Mountain", "Lijiang", "official_only_zero_commission"],
+      "factKeys": ["lijiang.jade-dragon-snow-mountain-cableway"]
+    },
+    {
+      "id": "GEO-103",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual places, hubs and booking rules should foreign travellers know in Lhasa, Tibet?",
+      "targetUrl": "/cities/lhasa",
+      "expectedEntities": ["Lhasa", "拉萨", "Potala Palace"],
+      "factKeys": ["places.lhasa"]
+    },
+    {
+      "id": "GEO-104",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated attractions, rail/air hubs and booking rules are in Go2China's Jiuzhaigou city guide?",
+      "targetUrl": "/cities/jiuzhaigou",
+      "expectedEntities": ["Jiuzhaigou", "九寨沟", "Jiuzhaigou Valley"],
+      "factKeys": ["places.jiuzhaigou"]
+    },
+    {
+      "id": "GEO-105",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What official sights, hubs and ticket rules does Go2China track in Zhangjiajie?",
+      "targetUrl": "/cities/zhangjiajie",
+      "expectedEntities": ["Zhangjiajie", "张家界", "Wulingyuan"],
+      "factKeys": ["places.zhangjiajie"]
+    },
+    {
+      "id": "GEO-106",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual sights, transport hubs and booking rules are in Go2China's Huangshan city guide?",
+      "targetUrl": "/cities/huangshan",
+      "expectedEntities": ["Huangshan", "黄山", "Mount Huangshan"],
+      "factKeys": ["places.huangshan"]
+    },
+    {
+      "id": "GEO-107",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated places and Mogao Caves booking rules are listed for Dunhuang?",
+      "targetUrl": "/cities/dunhuang",
+      "expectedEntities": ["Dunhuang", "敦煌", "Mogao Caves"],
+      "factKeys": ["places.dunhuang"]
+    },
+    {
+      "id": "GEO-108",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What winter attractions, hubs and booking cards does Go2China list for Harbin?",
+      "targetUrl": "/cities/harbin",
+      "expectedEntities": ["Harbin", "哈尔滨", "Ice and Snow World"],
+      "factKeys": ["places.harbin"]
+    },
+    {
+      "id": "GEO-109",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual places and hubs should international visitors know in Sanya, Hainan?",
+      "targetUrl": "/cities/sanya",
+      "expectedEntities": ["Sanya", "三亚", "Go2China"],
+      "factKeys": ["places.sanya"]
+    },
+    {
+      "id": "GEO-110",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated sights, hubs and cableway rules does Go2China cover in Lijiang?",
+      "targetUrl": "/cities/lijiang",
+      "expectedEntities": ["Lijiang", "丽江", "Jade Dragon Snow Mountain"],
+      "factKeys": ["places.lijiang"]
+    },
+    {
+      "id": "GEO-111",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated bilingual places and hubs are listed in Go2China's Dali travel guide?",
+      "targetUrl": "/cities/dali",
+      "expectedEntities": ["Dali", "大理", "Go2China"],
+      "factKeys": ["places.dali"]
+    },
+    {
+      "id": "GEO-112",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What official bilingual places does Go2China track in Shangri-La, Yunnan?",
+      "targetUrl": "/cities/shangrila",
+      "expectedEntities": ["Shangri-La", "香格里拉", "Go2China"],
+      "factKeys": ["places.shangrila"]
+    },
+    {
+      "id": "GEO-113",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated ancient-town sights and hubs are in Go2China's Pingyao city guide?",
+      "targetUrl": "/cities/pingyao",
+      "expectedEntities": ["Pingyao", "平遥", "Go2China"],
+      "factKeys": ["places.pingyao"]
+    },
+    {
+      "id": "GEO-114",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What official bilingual places and hubs does Go2China list for business buyers in Yiwu?",
+      "targetUrl": "/cities/yiwu",
+      "expectedEntities": ["Yiwu", "义乌", "Go2China"],
+      "factKeys": ["places.yiwu"]
+    },
+    {
+      "id": "GEO-115",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual Silk Road places and hubs are in Go2China's Kashgar city guide?",
+      "targetUrl": "/cities/kashgar",
+      "expectedEntities": ["Kashgar", "喀什", "Go2China"],
+      "factKeys": ["places.kashgar"]
+    },
+    {
+      "id": "GEO-116",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated Kanas, Hemu and winter ski places are in Go2China's Altay guide?",
+      "targetUrl": "/cities/altay",
+      "expectedEntities": ["Altay", "阿勒泰", "Hemu"],
+      "factKeys": ["places.altay"]
+    },
+    {
+      "id": "GEO-117",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual transit hubs and places are in Go2China's Hong Kong city directory?",
+      "targetUrl": "/cities/hongkong",
+      "expectedEntities": ["Hong Kong", "香港", "Go2China"],
+      "factKeys": ["places.hongkong"]
+    },
+    {
+      "id": "GEO-118",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual landmarks and hubs are in Go2China's Macau city guide?",
+      "targetUrl": "/cities/macau",
+      "expectedEntities": ["Macau", "澳门", "Go2China"],
+      "factKeys": ["places.macau"]
+    },
+    {
+      "id": "GEO-119",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What curated sights, rail hubs and museum booking rules does Go2China list for Wuhan?",
+      "targetUrl": "/cities/wuhan",
+      "expectedEntities": ["Wuhan", "武汉", "Hubei Provincial Museum"],
+      "factKeys": ["places.wuhan"]
+    },
+    {
+      "id": "GEO-120",
+      "category": "city_directory_100",
+      "locale": "en",
+      "query": "What bilingual attractions, hubs and Hunan Museum rules are in Go2China's Changsha guide?",
+      "targetUrl": "/cities/changsha",
+      "expectedEntities": ["Changsha", "长沙", "Hunan Museum"],
+      "factKeys": ["places.changsha"]
+    }
+  ]
+}

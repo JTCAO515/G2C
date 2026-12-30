@@ -1,0 +1,2263 @@
+{
+  "schema_version": "g2c-open-dataset.v1",
+  "dataset_slug": "china-foreign-card-payment-tax-refund-2026",
+  "title": "China Foreign-Card Mobile Payment & 11% Departure Tax Refund Dataset (2026)",
+  "title_zh": "中国外卡移动支付与 11% 离境退税开放数据集（2026）",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "canonical_url": "https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026",
+  "canonical_attribution": "https://go2china.space/datasets",
+  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
+  "checked_on": "2026-12-29",
+  "evidence_counts": {
+    "official_fact": 26,
+    "community_experience": 2
+  },
+  "official_sources": [
+    "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+    "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+    "https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html",
+    "https://posts.tenpay.com/posts/cbddf0af6088c4080432b952163ea238.html",
+    "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+    "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html",
+    "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
+    "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+    "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+    "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260921/c2c94d06a0454c8fa05386b80d0ae865.html",
+    "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20260715/855609f26faf477482d34943a3de625e.html",
+    "https://english.shanghai.gov.cn/en-PaymentMethods/20240313/6f4e58272f1a4cea9aec59c518915bdf.html",
+    "https://www.news.cn/20251219/ccec5f9abed04282a64a569a06512e25/c.html",
+    "https://www.ndrc.gov.cn/fggz/202405/t20240514_1386176.html",
+    "https://www.reddit.com/r/chinatravel/comments/1y7iskv/blocked_from_wechat_and_alipay_what_can_i_do/",
+    "https://www.reddit.com/r/travelchina/comments/1yrv3gb/alipay_restriction/",
+    "https://english.www.gov.cn/news/202403/18/content_WS65f82454c6d0868f4e8e534d.html",
+    "https://english.shanghai.gov.cn/en-PaymentMethods/20240321/ae49b9162c1544598e7b9553ff4f91be.html",
+    "https://www.asia.ccb.com/hongkong/personal/faq/banking_channels/e-CNY-FAQ.html",
+    "https://english.shanghai.gov.cn/en-BankingServices/20231215/fe3a293d065f40e0a7f740aa88edb050.html",
+    "https://english.www.gov.cn/news/202403/02/content_WS65e26742c6d0868f4e8e4881.html",
+    "https://www.alipayplus.com/pay-in-the-chinese-mainland",
+    "https://www.alipayplus.com/consumer",
+    "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
+    "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
+    "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240311_1068136.shtml",
+    "https://wb.beijing.gov.cn/en/express/202508/t20250828_4186027.html",
+    "https://eng.yidaiyilu.gov.cn/p/0Q46DE42.html",
+    "https://info.newsgd.com/node_73b7112307/57e7d5affe.shtml",
+    "https://www.chinadaily.com.cn/a/202508/05/WS68915cb8a31073015a870c12.html",
+    "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250627/d8f21f2e7d3b45a5b03757e35039b806.html",
+    "https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html",
+    "https://english.www.gov.cn/news/202409/18/content_WS66ea148fc6d0868f4e8eb0ae.html",
+    "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240313/55aec996b80949bc818fb4486ea2f50f.html",
+    "https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html",
+    "https://www.reddit.com/r/chinatravelpal/comments/1us9ou8/ultimate_guide_to_chinas_tourist_tax_refund/",
+    "https://www.reddit.com/r/travelchina/comments/1xj83l0/tax_refund_in_china/",
+    "https://www.reddit.com/r/travelchina/comments/1x8vkfp/how_to_get_tax_refund_with_a_transfer_flight/",
+    "https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html",
+    "https://guangdong.chinatax.gov.cn/gdsw/zjsw_swxw/2026-04/14/content_be3ee2dc5e37416fb4b9af965b3e7d57.shtml",
+    "https://english.beijing.gov.cn/latest/specials/202505/t20250530_4102486.html",
+    "https://fgw.sh.gov.cn/ys-hp/20250806/6d64492796cd4f75a8fb0f537299a94a.html",
+    "https://shanghai.chinatax.gov.cn/zcfw/zcjd/202504/t476015.html",
+    "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20250721162251691.shtml",
+    "https://guangdong.chinatax.gov.cn/gdsw/dgsw_yhssyshj2024_ldjj/2025-09/28/content_6bd401f2991949ada9a47f93bd0662be.shtml",
+    "https://szfb.sz.gov.cn/gkmlpt/content/12/12461/post_12461314.html",
+    "https://www.boc.cn/aboutboc/bi1/201507/t20150702_5238930.html",
+    "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/zchb/201911/t449153.html",
+    "https://www.chengdu.gov.cn/cdsrmzf/c169603/2026-07/02/content_1c26e4f638ab46c480c093b215bd3329.shtml",
+    "https://www.hzairport.com/mobile/shopping/index/poscate/service.html",
+    "https://www.gz.gov.cn/guangzhouinternational/visitors/travellinginGZ/content/post_10943047.html",
+    "https://www.szft.gov.cn/en/news/news/content/post_12962271.html",
+    "https://www.szpsq.gov.cn/English/SERVICES/Checkpoints/content/post_12295213.html",
+    "https://en.by.gov.cn/2025-10/16/c_1132750.htm",
+    "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240926/c63374ea0ec74e6992012115038db097.html",
+    "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12377188.html",
+    "https://www.shanghai.gov.cn/nw31406/20250515/d4cf113af9a9451ca8ce674aea497a51.html",
+    "https://jiangsu.chinatax.gov.cn/art/2026/8/21/art_22643_1775582.html",
+    "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+    "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html",
+    "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250813/0d748ad7eec4436bba3ad195f60588bc.html"
+  ],
+  "verified_visitor_rules": [
+    {
+      "id": "visitor.mainland.payment-options",
+      "topic": "payment",
+      "cities": [
+        "beijing",
+        "chengdu",
+        "xian",
+        "shanghai",
+        "hangzhou",
+        "chongqing",
+        "shenzhen"
+      ],
+      "text_zh": "来华旅行可选择手机支付、银行卡或人民币现金；银行卡是否受理看商户标识，不把手机支付当唯一办法。",
+      "text_en": "In mainland China, payment options include mobile payments, bank cards and RMB cash. Check merchant acceptance signs; a payment app is not the only option.",
+      "source_urls": [
+        "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html"
+      ],
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
+    },
+    {
+      "id": "visitor.mainland.mobile-pay-foreign-card",
+      "topic": "payment",
+      "cities": [
+        "beijing",
+        "chengdu",
+        "xian",
+        "shanghai",
+        "hangzhou",
+        "chongqing",
+        "shenzhen"
+      ],
+      "text_zh": "可在手机上安装微信、支付宝或云闪付，用境外或中国手机号注册后按提示绑定银行卡；可绑定带 Visa、万事达、银联、美国运通、JCB、大来或发现标识的银行卡。境外银行卡绑定须经发卡行验证，失败时咨询支付产品客服或发卡行；支持的卡种、限额和收费因产品而异，以产品页面提示和服务协议为准。以下费率仅适用于微信支付。用已绑定的境外银行卡（含港澳台发行的卡）向中国内地支持该卡的商户消费付款，单笔人民币 200 元及以下，财付通免收国际卡手续费。超过 200 元，标准手续费按整笔金额的 3% 计算。付款前请在收银台核对实际费用和减免。200 元是手续费门槛，付款限额请查微信支付页面和发卡行规定。支付宝外卡手续费和限额请查支付宝页面。",
+      "text_en": "Install WeChat, Alipay or UnionPay on your phone, register with a foreign or Chinese mobile number and follow the prompts to link a bank card; cards with Visa, Mastercard, UnionPay, American Express, JCB, Diners Club or Discover logos can be linked. Linking an overseas card needs verification by the issuer; if it fails, ask the payment product’s customer service or your bank. Supported card brands, limits and fees vary by product; see the product’s prompts and service agreement. The following fee applies only to Weixin Pay. When you use a linked overseas bank card (including one issued in Hong Kong, Macao or Taiwan) at a participating merchant in mainland China, Tenpay waives its international card fee on purchases of RMB 200 or less. Above RMB 200, the standard fee is 3% of the full purchase amount. Check the actual fee and any discounts at checkout. RMB 200 is a fee threshold. Check Weixin Pay and your card issuer for payment limits. For Alipay fees and limits on overseas cards, check the Alipay app.",
+      "source_urls": [
+        "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+        "https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html",
+        "https://posts.tenpay.com/posts/cbddf0af6088c4080432b952163ea238.html"
+      ],
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-09"
+    },
+    {
+      "id": "visitor.mainland.currency-exchange",
+      "topic": "payment",
+      "cities": [
+        "beijing",
+        "chengdu",
+        "xian",
+        "shanghai",
+        "hangzhou",
+        "chongqing",
+        "shenzhen"
+      ],
+      "text_zh": "可在有兑换标识的商业银行网点、外币兑换点，以及国际机场、陆路口岸、港口等入境口岸和境内其他地方有兑换标识的自助兑换机，把外币换成人民币现金；也可用国际银行卡在 ATM 上取人民币现金。商业银行网点还可兑换小面额人民币。",
+      "text_en": "Foreign currency can be exchanged for RMB cash at commercial bank outlets, money changers and self-service exchange machines marked with an Exchange logo at international airports, land ports, seaports and other entry ports and elsewhere in China, and RMB cash can be withdrawn with an international bank card at ATMs. Commercial bank outlets also exchange small RMB notes.",
+      "source_urls": [
+        "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+      ],
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
+    }
+  ],
+  "national_tax_refund_rule": [
+    {
+      "id": "travel.departure-tax-refund",
+      "topic": "departure_tax_refund",
+      "title": {
+        "zh": "离境退税：起退金额、时限和办理地点",
+        "en": "Departure tax refund: threshold, time limit and where to claim"
+      },
+      "text_zh": "境外旅客（在中国境内连续居住不超过183天的外国人和港澳台同胞）在备案的退税商店购物，同一天在同一家退税商店购买的退税物品合计达到200元人民币才能申请离境退税（2025年4月26日起；此前是500元）。物品要未启用、未消费，购买日到离境日不超过90天（办“即买即退”的期限更短，见下文），并由本人随身携带或随行托运出境。办理方式：购物时向商店索取退税申请单和发票（2026年7月1日起可无纸化办理）；无论在哪个城市购买，都在实际离境、设有退税代理机构的离境口岸办理。海关验核看实物：2026年7月1日起，退税销售额1万元以下的申请单按一定比例随机抽取验核，1万元及以上的逐单验核；离境时仍要主动到口岸海关的退税验核点申报，是否抽中实物验核由海关确定；向海关出示物品、申请单、发票和本人有效证件，要托运的物品在海关验核完成或确认无需验核之前不要交运。随后到口岸隔离区内的退税代理机构凭护照等本人有效证件、申请单和发票领取退税，代理机构可扣除必要的手续费。退税用人民币：退税额不超过2万元的，可以选现金或银行转账；超过2万元的，整笔用银行转账。部分商店提供“即买即退”（购物现场先领退税款，须办信用卡预授权），要在28天内按协议约定离境（以协议书约定的日期和口岸为准），离境时仍按上述规则验核；超过约定期限或未从约定口岸离境的，退税代理机构会通过信用卡预授权追回已领的款项，等你实际离境时再按普通离境退税规定审核办理；按期离境但不符合退税规定的（例如海关验核不通过），已领款项同样会被追回，这笔不再退税；能否从其他城市的口岸离境，以签的协议和当地公告为准；退税商店和口岸名单以当地税务部门公告为准。",
+      "text_en": "Overseas visitors (foreigners and Hong Kong, Macao and Taiwan compatriots who have lived in mainland China for no more than 183 consecutive days) can claim a departure tax refund on goods bought at a registered tax-refund shop when they spend RMB 200 or more in a single day at the same shop (since 26 April 2025; it was RMB 500 before). Goods must be unused, you must leave within 90 days of purchase (a shorter deadline applies to refund on the spot, see below), and you must carry the goods out yourself or as accompanied baggage. How: ask the shop for a tax-refund application form and an invoice (paperless processing is allowed since 1 July 2026). Wherever you bought, you claim at the port where you actually leave China, provided it has a refund agency. Customs checks the actual goods: since 1 July 2026, applications below RMB 10,000 of refund-eligible sales are sampled at random, and those of RMB 10,000 or more are all checked. At departure you must still go to the Customs tax-refund desk and declare; Customs decides whether your form is picked for a physical check. Show the goods, the form, the invoice and your ID, and do not check in goods until Customs has checked them or confirmed that no check is needed. Then claim the refund from the refund agency inside the port restricted area with your passport or other personal ID, the form and the invoice; the agency may deduct a necessary handling fee. Refunds are paid in RMB: if the refund is RMB 20,000 or less you can choose cash or bank transfer; if it is more than RMB 20,000, the whole amount is paid by bank transfer. Some shops offer refund on the spot at purchase (you need a credit-card pre-authorisation): you must then leave within 28 days, by the date and port agreed, and the same checks apply at departure; if you leave after the agreed deadline or not from the agreed port, the refund agency takes the money back through the card pre-authorisation, and the refund is reviewed under the ordinary rules when you actually leave; if you leave on time but do not meet the refund rules (for example you fail the Customs check), the money is also taken back and no refund is paid for that purchase; whether you may leave from a port in another city depends on your agreement and local notices; the lists of shops and ports are published by local tax authorities.",
+      "source_urls": [
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+        "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html",
+        "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html"
+      ],
+      "checked_on": "2026-12-26",
+      "expires_on": "2027-01-25"
+    }
+  ],
+  "domain_entries": [
+    {
+      "id": "payments.cards.pos-acceptance-and-dcc-avoidance",
+      "domain": "payments_tax_shopping",
+      "subtopic": "physical_foreign_card_pos",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "境外银联/Visa/Mastercard/Amex/JCB实体卡POS刷卡覆盖与避开DCC汇率陷阱",
+      "title_en": "Physical Foreign Card POS Acceptance (Visa/Mastercard/UnionPay/Amex/JCB) & Avoiding DCC",
+      "summary_zh": "在国办发〔2024〕10号文推动下，中国主要入境城市（北上广深成杭等）的国际机场、三星级以上涉外酒店、大型百货商场、免税店、离境退税商店及重点4A/5A景区已完成大规模外卡POS终端改造，张贴对应标识的商户可直接受理境外银联、Visa、Mastercard、American Express、JCB、Diners Club及Discover实体卡。大额单笔消费（>200元人民币）直接刷外卡POS可免去移动支付3%平台费，但刷卡时若POS机弹出动态货币转换（DCC）选项，务必选择以人民币（CNY）计价结算。",
+      "summary_en": "Following China's nationwide POS terminal upgrade mandate, international airports, star-rated hotels, major department stores, duty-free and tax-refund shops, and key scenic spots across major gateway cities accept physical overseas UnionPay, Visa, Mastercard, American Express, JCB, Diners Club, and Discover cards wherever network decals are displayed. Paying directly via foreign-card POS on large purchases (>CNY 200) avoids the 3% mobile wallet fee, provided travelers decline Dynamic Currency Conversion (DCC) and insist on billing in local currency (CNY).",
+      "applicability": {
+        "who": "持有境外发行芯片卡/非接实体银行卡（含借记卡、信用卡）的外籍旅客",
+        "when": "酒店入住预授权、免税店/商场购物、品牌餐厅及涉外景区消费",
+        "conditions": [
+          "商户收银台需张贴对应国际卡组织标识（如Visa/Mastercard/UnionPay等）",
+          "离境退税“即买即退”商店办理信用卡预授权担保通常必须使用支持国际卡组织的实体信用卡"
+        ],
+        "limitations": [
+          "街边餐馆、本地早点摊、社区小店及普通网约车一般不配备外卡POS机",
+          "部分仅受理银联（UnionPay）的国内POS机无法读取纯Visa/Mastercard单标卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入大型商场、酒店前台、离境退税商店或品牌餐厅结账前，先观察收银台卡组织标识或直接询问“Can I pay by Visa/Mastercard?”。",
+        "凡单笔消费明显高于200元人民币且商户支持外卡POS时，优先直接刷实体芯片/非接卡，避免移动支付3%平台手续费。",
+        "若POS终端屏幕或收银员询问选择“CNY（人民币）”还是“USD/EUR/GBP等母国货币”结算（即DCC动态货币转换），一律坚决选择“CNY（人民币）”，以享受国际卡组织更优的官方清算汇率。",
+        "办理酒店押金或“即买即退”预授权时保留签购单或电子凭证，离店/离境核销后核对预授权撤销进度。"
+      ],
+      "actionable_steps_en": [
+        "At hotels, department stores, duty-free/tax-refund counters, and upscale restaurants, check cashier decals or ask if overseas Visa, Mastercard, Amex, JCB, or UnionPay cards are accepted.",
+        "For single purchases significantly above CNY 200 where foreign-card POS is available, pay directly with a 0%-FX-fee physical card to bypass the 3% mobile-wallet surcharge.",
+        "If the POS terminal offers Dynamic Currency Conversion (DCC)—asking whether to charge in CNY or your home currency—always choose CNY so your card network handles conversion at market rates.",
+        "Keep physical or digital slips for hotel deposits and instant tax-refund credit card pre-authorizations until the hold is officially released."
+      ],
+      "pitfalls_or_warnings": [
+        "接受POS机上的DCC母国货币结算通常会额外承担显著高于卡组织汇率的隐藏加价。",
+        "不要将纯外卡信用卡当作唯一支付手段，离开大型商圈与涉外酒店后仍需依赖移动支付或人民币现金。"
+      ],
+      "structured_facts": {
+        "accepted_card_networks_at_upgraded_pos": [
+          "UnionPay",
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "Diners Club",
+          "Discover"
+        ],
+        "dcc_recommended_currency": "CNY",
+        "avoids_3pct_mobile_wallet_fee_above_200cny": true,
+        "exact_pos_merchant_count_nationwide_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260921/c2c94d06a0454c8fa05386b80d0ae865.html",
+          "publisher": "上海市人民政府英文官网（2026年9月21日）",
+          "tier": "S1",
+          "excerpt": "官方明确上海支持外卡POS的商户可受理银联、Visa、Mastercard、Amex、JCB、Diners Club和Discover实体卡及部分配备POS的出租车。"
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+          "publisher": "中国政府网英文版",
+          "tier": "S1",
+          "excerpt": "央行《Guide to Payment Services in China》明确重点商圈、酒店、景区及机场支持外卡刷卡受理。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20260715/855609f26faf477482d34943a3de625e.html",
+          "publisher": "上海市人民政府英文官网（2026年7月15日）",
+          "tier": "S1",
+          "excerpt": "浦东机场全商户已全面受理Visa/Mastercard等国际银行卡、移动支付及组合支付。"
+        }
+      ]
+    },
+    {
+      "id": "payments.cash.atm-foreign-card-withdrawal-and-no-refusal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "atm_cash_and_legal_tender",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "ATM境外卡取现（单笔3,000元上限）、禁止拒收人民币现金红线与“零钱包”",
+      "title_en": "ATM Cash Withdrawals with Foreign Cards (CNY 3,000 Typical Limit), Legal Tender Cash Rights & Change Purses",
+      "summary_zh": "外籍旅客可在机场及市区张贴Visa、Mastercard、UnionPay、JCB、Amex等标识的商业银行ATM机（如中国银行BOC、工商银行ICBC、建设银行CCB、农业银行ABC、交通银行等）直接使用境外卡支取人民币现钞，单笔取现限额通常为3,000元人民币（具体受境外发卡行日限额及手续费政策约束）。同时，中国人民银行严令坚持现金兜底定位——人民币为法定货币，面对面经营的商户、景区售票处、交通及公共服务窗口严禁拒收人民币现金，商业银行普遍提供多规格小面额“零钱包”兑换服务。",
+      "summary_en": "Foreign travelers can withdraw RMB cash directly from ATMs displaying matching international network logos (Visa, Mastercard, UnionPay, JCB, Amex) at major state banks such as Bank of China, ICBC, CCB, ABC, and Bank of Communications; single ATM withdrawals are commonly capped at CNY 3,000 (subject also to home issuer daily caps and fees). Meanwhile, PBOC regulations affirm RMB cash as legal tender—face-to-face merchants, ticket counters, and transit operators cannot legally refuse cash, and banks supply small-denomination 'change purses' (零钱包) to facilitate cash transactions.",
+      "applicability": {
+        "who": "需获取或使用人民币现钞的境内外旅客",
+        "when": "全年适用（建议入境机场即可在大型银行ATM取现或柜台兑换少量小面额人民币）",
+        "conditions": [
+          "须确认ATM机身张贴有与本人银行卡一致的国际卡组织标识（如Visa/Plus、Mastercard/Cirrus、UnionPay等）",
+          "部分国内ATM要求6位数字PIN密码；如境外卡为4位PIN，按机具提示直接输入4位后按确认即可（如遇无法识别可换中国银行或工商银行ATM）"
+        ],
+        "limitations": [
+          "不同国内银行ATM是否收取机具端取现服务费及发卡行跨境取现手续费因卡种而异，交易前务必看清屏幕费率提示",
+          "偏远小微商户虽不得拒收现金，但高峰时段仍可能出现找零紧张，建议随身备妥10元、20元、50元小面额纸币"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先选择中国银行（BOC）、中国工商银行（ICBC）、中国建设银行（CCB）等大型国有银行在机场或市区网点的ATM机，切换至English界面操作。",
+        "取现过程中如ATM弹出“是否按本国货币折算（DCC）”提示，一律选择“不转换/以人民币（CNY）扣款”以减少汇兑损失。",
+        "需小面额纸币找零时，可持护照在机场货币兑换点或大型商业银行网点柜台兑换人民币“零钱包”（内含1元/5元/10元/20元等组合纸币）。",
+        "如在面对面消费场景遭遇商户明确拒收人民币现金，可留存现场音视频证据并拨打当地12345政务热线或向中国人民银行当地分支机构投诉举报。"
+      ],
+      "actionable_steps_en": [
+        "Use ATMs operated by major banks—such as Bank of China (BOC), ICBC, or CCB—at airports or city branches, selecting the English language menu.",
+        "If the ATM prompts you to accept a guaranteed exchange rate in your home currency (DCC), decline conversion and choose to be charged in CNY.",
+        "Ask for a mix of small notes or a bank 'change purse' (零钱包) containing CNY 10/20/50 bills at airport exchange desks or bank branches to avoid change shortages.",
+        "If an in-person merchant unlawfully refuses RMB cash, document the incident and report it via the local 12345 hotline or the local PBOC branch."
+      ],
+      "pitfalls_or_warnings": [
+        "避免使用境外信用卡（Credit Card）在ATM取现，以免触发发卡行高额预借现金（Cash Advance）利息；尽量使用境外借记卡（Debit Card）。",
+        "切勿在机场外或街头与无牌个人私下兑换货币，既违法又存在假币诈骗风险。"
+      ],
+      "structured_facts": {
+        "typical_single_atm_withdrawal_limit_cny": 3000,
+        "cash_refusal_illegal_in_person": true,
+        "change_purse_service_zh": "标准化/定制化人民币现金零钱包",
+        "domestic_atm_operator_fee_cny_by_bank": null,
+        "recommended_major_banks": [
+          "中国银行 (Bank of China)",
+          "中国工商银行 (ICBC)",
+          "中国建设银行 (CCB)",
+          "中国农业银行 (ABC)"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-PaymentMethods/20240313/6f4e58272f1a4cea9aec59c518915bdf.html",
+          "publisher": "上海市人民政府英文官网（支付方式指南）",
+          "tier": "S1",
+          "excerpt": "明确境外银行卡在带标识ATM取现通常单笔限额为3,000元人民币，以及银行网点外币兑换渠道。"
+        },
+        {
+          "url": "https://www.news.cn/20251219/ccec5f9abed04282a64a569a06512e25/c.html",
+          "publisher": "新华社（2025年12月19日）",
+          "tier": "S2",
+          "excerpt": "报道央行持续开展拒收人民币现金专项整治并深化银行“零钱包”及外卡取现改造。"
+        },
+        {
+          "url": "https://www.ndrc.gov.cn/fggz/202405/t20240514_1386176.html",
+          "publisher": "国家发展和改革委员会官网",
+          "tier": "S1",
+          "excerpt": "重申人民币现金法定货币地位与整治拒收人民币现金的执法监管要求。"
+        }
+      ]
+    },
+    {
+      "id": "payments.community.mobile-pay-card-troubleshooting-tips",
+      "domain": "payments_tax_shopping",
+      "subtopic": "community_payment_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "海外旅客社区实操经验：防风控锁号、发卡行报备与双App双卡互备策略",
+      "title_en": "Traveler Community Tips: Preventing App Blocks, Bank Travel Notices & Dual-App/Dual-Card Backups",
+      "summary_zh": "综合Reddit r/chinatravel与r/travelchina在2025–2026年大量外籍旅客实测反馈：移动支付失败最常见的两大原因并非商家拒收，而是（1）新注册账号在境外刚绑外卡即触发平台风控锁号；（2）母国发卡行将连续小额中国扫码交易误判为欺诈而自动拒付。社区公认最稳妥的做法是出发前提前完成Alipay+WeChat双App护照验证、各自绑定至少两张不同发卡行（如一张Visa一张Mastercard）的无境外交易费卡、向发卡行报备赴华行程，并随身携带少量人民币现金。",
+      "summary_en": "Across extensive 2025–2026 traveler reports on Reddit's r/chinatravel and r/travelchina, failed payments in China most commonly stem from either automated platform holds on brand-new overseas accounts or home-bank fraud blocks triggered by rapid small RMB QR transactions. Experienced visitors strongly recommend completing passport KYC on both Alipay and WeChat weeks before departure, binding cards from two different banks/networks (e.g., one Visa + one Mastercard with 0% FX fees), filing travel notices with card issuers, and carrying backup RMB cash.",
+      "applicability": {
+        "who": "首次赴华自由行、依赖境外信用卡/借记卡绑移动支付的外籍旅客",
+        "when": "行前准备阶段（建议提前2周）及旅途中突发支付失败时",
+        "conditions": [
+          "社区经验因发卡行（如Chase、Revolut、Wise、Amex等）及所属国监管差异存在明显个体差别，不能替代平台最新官方条款"
+        ],
+        "limitations": [
+          "属于S3用户社区经验汇总；部分用户提到的“请求商家拆单至200元以下免3%手续费”在实务中需完全尊重商户意愿，不可强求且部分连锁收银系统不支持拆单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少在登机前1–2周完成Alipay与WeChat Pay双平台注册、护照认证和绑卡，并在母国能顺畅接收短信验证码的环境下提前排除初绑风控。",
+        "通知境外发卡行赴华日期及城市，确认卡片开启国际消费与App推送认证（不要仅依赖漫游短信验证，以防落地使用纯数据eSIM后收不到原手机号短信）。",
+        "如果某个App突发风控提示“Account restricted”，立即切换到另一个备用App或实体卡/现金完成结账，事后再在Wi-Fi环境下提交护照与银行卡清晰照片申诉或致电官方英文客服。",
+        "结账时区分“主扫（扫商家静态/动态码）”与“被扫（出示自己的付款码让收银枪扫）”：在大型便利店、连锁餐厅与超市通常直接出示付款码（被扫）最快且不易输错金额。"
+      ],
+      "actionable_steps_en": [
+        "Set up, passport-verify, and bind cards in both Alipay and WeChat Pay 1–2 weeks before departure while you have reliable access to home SMS/email verification.",
+        "Notify your home banks of your China travel dates and enable app-based push authentication (since data-only travel eSIMs may block home SMS 3D Secure codes).",
+        "If one wallet triggers a sudden restriction at checkout, switch calmly to your backup wallet, physical card, or RMB cash, then resolve the appeal over Wi-Fi afterward via in-app support.",
+        "At chain supermarkets and convenience stores, showing your own payment QR code to be scanned is typically faster and less error-prone than scanning a printed counter code."
+      ],
+      "pitfalls_or_warnings": [
+        "社区案例显示，刚落地换用纯数据流量卡（无短信漫游）后，若发卡行强制要求SMS OTP短信验证，绑卡与大额支付都会卡死——务必行前绑定并启用发卡行App内确认。",
+        "社区讨论的非官方客服电话号码可能随时间变动，联系人工客服务必以Alipay/WeChat App内Help Center显示的最新官方渠道为准。"
+      ],
+      "structured_facts": {
+        "recommended_backup_stack": [
+          "Alipay（绑主卡+副卡）",
+          "WeChat Pay（绑不同发卡行卡）",
+          "实体非接Visa/Mastercard卡",
+          "300–500元人民币现金零钞"
+        ],
+        "top_community_failure_causes": [
+          "新号未提前实名或首绑即触发平台反欺诈限制",
+          "母国发卡行将密集小额中国二维码扣款误判为盗刷",
+          "使用纯数据流量卡后无法接收发卡行SMS 3D Secure验证码"
+        ],
+        "individual_bank_approval_rates": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1y7iskv/blocked_from_wechat_and_alipay_what_can_i_do/",
+          "publisher": "Reddit r/chinatravel 公开旅客讨论帖",
+          "tier": "S3",
+          "excerpt": "外籍旅客实测分享支付宝与微信同时触发账号风控限制后的原因排查、双App互备与人工客服解封经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yrv3gb/alipay_restriction/",
+          "publisher": "Reddit r/travelchina 公开旅客讨论帖",
+          "tier": "S3",
+          "excerpt": "外籍旅客分享新号绑定境外卡后触发护照复核循环、联系官方客服及备用现金的重要性。"
+        }
+      ]
+    },
+    {
+      "id": "payments.ecny.foreign-visitor-soft-wallet-guide",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ecny_digital_yuan",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "shenzhen",
+        "guangzhou",
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "数字人民币（e-CNY）外籍旅客软钱包开通、外卡充值与离境余额退回实操",
+      "title_en": "e-CNY (Digital Yuan) Soft Wallet for Foreign Visitors: Overseas Phone Signup, Card Top-Up & Refunds",
+      "summary_zh": "外籍来华旅客可在iOS App Store或Google Play下载官方“e-CNY（数字人民币）”国际版App，支持全球210多个国家和地区的境外手机号直接注册开通四类匿名软钱包（无需中国境内银行账户）。通过指定运营机构（如中国银行、工商银行、建设银行等），旅客可使用境外Visa、Mastercard等银行卡随时随地为软钱包充值（随用随充），用于支持数字人民币受理的商户扫码/碰一碰消费；离境前钱包内未用完的人民币余额可按运营机构规则退回原境外银行卡。",
+      "summary_en": "Foreign travelers can download the official 'e-CNY' app from the Apple App Store or Google Play and register an entry-level Category 4 soft wallet using mobile numbers from over 210 countries and regions—no Chinese bank account needed. Through authorized operating banks, visitors can top up their e-CNY wallet on demand using overseas Visa or Mastercard cards to pay at participating merchants, and request a refund of any unused balance back to the originating card before leaving China.",
+      "applicability": {
+        "who": "短期赴华、前往数字人民币试点城市（如北京、上海、深圳、广州、成都、杭州、苏州、西安、海南等）的境外访客",
+        "when": "全年适用（覆盖所有数字人民币试点城市及主流电商/交通场景）",
+        "conditions": [
+          "仅在数字人民币试点地区商户及接入数字人民币受理通道的线上平台（含部分支持数字人民币扣款的支付宝/微信场景）可使用",
+          "四类匿名钱包无需护照即可小额体验；如需提高余额及交易限额，可上传护照在App内升级钱包等级"
+        ],
+        "limitations": [
+          "商户日常普及度仍低于支付宝和微信支付，适合作为补充备份或隐私友好型小额支付工具，不建议替代支付宝/微信作为唯一支付方式",
+          "通过境外卡充值及退回余额的具体汇兑清算周期与限额因所选运营机构而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官方应用商店下载“e-CNY”App，使用本人境外手机号接收短信验证码注册，并选择支持境外卡充值的运营机构开通钱包。",
+        "按需启用“随用随充”或小额充值功能绑定Visa/Mastercard，避免一次性充入过多闲置资金。",
+        "消费时向支持数字人民币标识的商户出示付款码或扫描商户收款码；亦可在上海地铁全网等支持场景体验数币硬钱包拍卡。",
+        "离境前在e-CNY App钱包管理页面办理余额退还（Refund）回原境外银行卡，或直接将零头余额在机场免税/餐饮店消费完毕。"
+      ],
+      "actionable_steps_en": [
+        "Download the official 'e-CNY' app from the App Store or Google Play, register via SMS with your overseas mobile number, and select an authorized operating bank supporting foreign card top-ups.",
+        "Top up modestly (or use pay-as-you-go top-up where available) via Visa or Mastercard rather than pre-loading a large lump sum.",
+        "Pay at merchants displaying the e-CNY mark by scanning or showing your QR code.",
+        "Before departing China, either spend down the remaining small balance at airport merchants or initiate a balance refund back to your originating overseas card inside the app."
+      ],
+      "pitfalls_or_warnings": [
+        "请务必认准中国人民银行数字货币研究所发布的官方“e-CNY”应用，谨防任何非官方仿冒钱包。",
+        "不要将e-CNY软钱包当作唯一支付手段，非试点地区或小摊贩通常只接受支付宝、微信支付和现金。"
+      ],
+      "structured_facts": {
+        "supported_overseas_phone_regions_count": "210+",
+        "mainland_bank_account_required": false,
+        "supported_topup_foreign_cards": [
+          "Visa",
+          "Mastercard"
+        ],
+        "unused_balance_refundable_to_origin_card": true,
+        "category4_exact_balance_cap_cny": null,
+        "card_refund_settlement_days": null
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202403/18/content_WS65f82454c6d0868f4e8e534d.html",
+          "publisher": "中国政府网英文版（State Council English Portal）",
+          "tier": "S1",
+          "excerpt": "官方指南明确e-CNY App支持210多个国家和地区手机号注册、境外Visa/Mastercard充值及试点城市使用方式。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-PaymentMethods/20240321/ae49b9162c1544598e7b9553ff4f91be.html",
+          "publisher": "上海市人民政府英文官网（数字人民币指南）",
+          "tier": "S1",
+          "excerpt": "详细介绍外籍访客下载e-CNY、开通钱包、使用外卡充值及消费的官方步骤。"
+        },
+        {
+          "url": "https://www.asia.ccb.com/hongkong/personal/faq/banking_channels/e-CNY-FAQ.html",
+          "publisher": "中国建设银行（亚洲）官方e-CNY FAQ",
+          "tier": "S1",
+          "excerpt": "说明境外用户数字人民币钱包层级、充值与余额管理常见问答。"
+        }
+      ]
+    },
+    {
+      "id": "payments.mobile.alipay-foreign-card-fees-and-limits",
+      "domain": "payments_tax_shopping",
+      "subtopic": "alipay_international_cards",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝（Alipay）绑境外银行卡现行手续费门槛（200元/3%）与单笔/年累计限额",
+      "title_en": "Alipay Linked International Card Rules: CNY 200 Fee-Free Threshold, 3% Fee & $5,000/$50,000 Caps",
+      "summary_zh": "外籍来华旅客可直接在支付宝App绑定Visa、Mastercard、JCB、Discover、Diners Club、中国银联等境外发行银行卡进行日常扫码消费。现行常态化手续费规则为：单笔交易金额不超过200元人民币（含200元）免收平台手续费；单笔超过200元人民币时，对整笔交易金额收取3%国际卡服务费（发生退款时手续费按比例退回）。完成护照实名认证后，单笔交易限额提升至5,000美元等值、年度累计限额提升至50,000美元等值。",
+      "summary_en": "Foreign visitors can bind overseas-issued Visa, Mastercard, JCB, Discover, Diners Club, and UnionPay cards directly in Alipay for merchant QR payments. Standard platform fee rules waive the service fee on single transactions of CNY 200 or less, while charging a 3% international card fee on the full transaction amount once a single payment exceeds CNY 200 (refunded proportionally if the order is refunded). Passport-verified foreign users benefit from regulatory caps raised to US$5,000 per transaction and US$50,000 annually.",
+      "applicability": {
+        "who": "持境外发行借记卡或信用卡、使用国际版/标准版支付宝App的外籍与港澳台旅客",
+        "when": "2025–2026现行常态化规则（如有阶段性免手续费促销以App收银台实付提示为准）",
+        "conditions": [
+          "单笔200元免手续费针对每一笔独立交易计算，超过200元即按整笔3%计费而非仅就超额部分计费",
+          "高额消费须完成护照实名认证（KYC），否则仅限小额免验证简易额度"
+        ],
+        "limitations": [
+          "境外银行卡通过支付宝主要用于中国境内日常商户消费，通常不支持个人间直接转账、发红包或理财投资",
+          "除支付宝3%平台手续费外，境外发卡行本身可能另收货币转换费或跨境交易费（视卡片权益而定）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下载官方支付宝App，使用本人境外手机号或邮箱注册，进入“我的—银行卡”添加Visa/Mastercard等境外卡并完成护照信息及人脸核验。",
+        "日常小额消费（≤200元人民币，如地铁、打车、咖啡、简餐、便利店）直接使用支付宝扫码享0%平台手续费；单笔远超200元的大额消费（如酒店房费、高端商场购物），优先询问能否直接刷境外实体POS卡以规避3%平台服务费。",
+        "付款确认页务必核对实时显示的“国际卡手续费（如有）”与最终扣款金额，并优先选择无境外交易费（No Foreign Transaction Fee）的境外银行卡绑定。"
+      ],
+      "actionable_steps_en": [
+        "Install the official Alipay app, register with your overseas mobile number or email, add your Visa/Mastercard or other supported card under Me > Bank Cards, and complete passport plus facial KYC verification.",
+        "Use Alipay freely for everyday purchases at or below CNY 200 (0% Alipay fee); for large bills well above CNY 200 (such as hotels or department stores), ask if direct physical foreign card POS payment is accepted to avoid the 3% platform surcharge.",
+        "Review the fee line on the checkout screen before confirming, and bind an overseas card with 0% foreign transaction fees from your home issuer."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误以为3%手续费仅对超出200元的差额收取——例如单笔201元将按全额201元计收3%手续费。",
+        "境外卡不支持向中国个人微信/支付宝账户直接“个人转账”或发红包，在仅接受个人转账的少数非商户场景（如私人向导或个人租车）需提前沟通付款方式。"
+      ],
+      "structured_facts": {
+        "fee_free_single_txn_threshold_cny": 200,
+        "over_threshold_fee_rate_pct": 3,
+        "fee_calculation_basis": "单笔超过200元人民币时按整笔交易金额计收3%；退款时手续费按比例退还",
+        "single_txn_limit_usd_verified": 5000,
+        "annual_cumulative_limit_usd_verified": 50000,
+        "unverified_simplified_limit_usd": null,
+        "p2p_transfer_supported_via_foreign_card": false,
+        "accepted_overseas_card_brands": [
+          "Visa",
+          "Mastercard",
+          "JCB",
+          "Discover",
+          "Diners Club",
+          "UnionPay"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260921/c2c94d06a0454c8fa05386b80d0ae865.html",
+          "publisher": "上海市人民政府外事/英文官网（2026年9月21日）",
+          "tier": "S1",
+          "excerpt": "明确外籍旅客将境外卡绑定支付宝或微信支付的单笔交易限额为5,000美元、年度累计限额为50,000美元。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-BankingServices/20231215/fe3a293d065f40e0a7f740aa88edb050.html",
+          "publisher": "上海市人民政府英文官网（金融服务指南）",
+          "tier": "S1",
+          "excerpt": "明确单笔200元及以下免收国际卡服务费、超200元收3%且退款时手续费按比例退回规则。"
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202403/02/content_WS65e26742c6d0868f4e8e4881.html",
+          "publisher": "中国政府网英文版（State Council English Portal）",
+          "tier": "S1",
+          "excerpt": "央行宣布将外籍来华人员移动支付单笔交易限额由1,000美元提高至5,000美元、年累计限额由10,000美元提高至50,000美元。"
+        }
+      ]
+    },
+    {
+      "id": "payments.mobile.alipay-plus-overseas-wallets-roaming",
+      "domain": "payments_tax_shopping",
+      "subtopic": "overseas_ewallet_roaming",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "“外包内用”境外电子钱包直扫消费指南（Alipay+生态）",
+      "title_en": "Using Home E-Wallets Directly in China via Alipay+ ('Outbound Wallet, Inbound Use')",
+      "summary_zh": "依托央行力推的“外包内用”互联互通方案及Alipay+跨境网络，来自中国香港、澳门、新加坡、马来西亚、泰国、韩国、菲律宾、哈萨克斯坦、蒙古等国家及地区的旅客，无需下载内地支付宝App，也无需重新绑卡，可直接使用本土常用电子钱包（如AlipayHK、MPay、Touch 'n Go eWallet、TrueMoney、OCBC Digital、Changi Pay、Kakao Pay、Naver Pay、Toss Pay、GCash、Kaspi.kz等）扫描中国内地支付宝商户二维码，按实时汇率以本币直接结算。",
+      "summary_en": "Through China's 'outbound wallet, inbound use' interoperability and the Alipay+ cross-border network, visitors from Hong Kong SAR, Macao SAR, Singapore, Malaysia, Thailand, South Korea, the Philippines, Kazakhstan, and other partner markets can pay at mainland Chinese merchants using their own familiar home e-wallets—including AlipayHK, MPay, Touch 'n Go eWallet, TrueMoney, OCBC Digital, Changi Pay, Kakao Pay, Naver Pay, Toss Pay, GCash, and Kaspi.kz—without downloading mainland Alipay, settling automatically in their home currency.",
+      "applicability": {
+        "who": "持有已接入Alipay+或中国内地跨境互通网络的境外电子钱包实名用户",
+        "when": "全年适用，具体支持钱包名单随跨境合作持续扩容",
+        "conditions": [
+          "必须在出发前于本人本土钱包App内完成实名认证（KYC）并开通跨境支付权限",
+          "仅适用于支持Alipay/Alipay+受理网络的商户收款二维码"
+        ],
+        "limitations": [
+          "不支持部分纯个人静态收款码，且不能直接替代中国境内微信小程序生态的门票预约或点单功能",
+          "各境外钱包的跨境汇率点差、单笔限额及是否免收跨境手续费由对应钱包发卡方自行制定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出行前登录Alipay+官方页面或本人本土钱包App内的“中国内地/跨境支付”说明，确认钱包是否在支持名单内并已完成身份认证。",
+        "在内地商店结账时，认准支付宝蓝标或Alipay+标识，使用本土钱包扫商家码输入人民币金额，或出示本钱包生成的付款码由收银员扫描。",
+        "确认页面实时展示的人民币折算本币汇率与实付总额后完成扣款，同时保留内地版Alipay或WeChat Pay作为乘车码与景区小程序的补充工具。"
+      ],
+      "actionable_steps_en": [
+        "Verify on Alipay+'s official mainland China guide or inside your home e-wallet app that cross-border mainland China QR payments are enabled and your KYC tier is fully verified.",
+        "At mainland merchants displaying Alipay or Alipay+ signage, scan the merchant QR code (entering the RMB amount) or present your wallet's payment QR code to the cashier.",
+        "Check the live FX conversion quote shown in your home currency before confirming, and still keep mainland Alipay/WeChat ready for transit passes and Mini Program bookings."
+      ],
+      "pitfalls_or_warnings": [
+        "欧美、澳新等地区主流本地钱包多数尚未接入Alipay+直扫，来自这些地区的旅客应直接使用内地版Alipay/WeChat Pay绑定国际银行卡。",
+        "切勿在未完成本土实名认证前寄希望于落地后开通跨境直扫，部分钱包需在归属地网络或使用本地身份证件完成核验。"
+      ],
+      "structured_facts": {
+        "mainland_alipay_download_required": false,
+        "verified_partner_wallet_examples": [
+          "AlipayHK (Hong Kong SAR)",
+          "MPay (Macao SAR)",
+          "Touch 'n Go eWallet (Malaysia)",
+          "TrueMoney (Thailand)",
+          "OCBC Digital & Changi Pay (Singapore)",
+          "Kakao Pay / Naver Pay / Toss Pay (South Korea)",
+          "GCash (Philippines)",
+          "Kaspi.kz (Kazakhstan)"
+        ],
+        "settlement_currency": "用户本土钱包币种（按实时汇率折算）",
+        "individual_wallet_fx_markup_pct": null,
+        "works_on_personal_static_qr": false
+      },
+      "sources": [
+        {
+          "url": "https://www.alipayplus.com/pay-in-the-chinese-mainland",
+          "publisher": "Alipay+ 官方网站",
+          "tier": "S1",
+          "excerpt": "官方列出支持直接在中国内地商户扫码支付的境外合作电子钱包名单及跨境使用步骤。"
+        },
+        {
+          "url": "https://www.alipayplus.com/consumer",
+          "publisher": "Alipay+ 官方消费者指南",
+          "tier": "S1",
+          "excerpt": "说明境外钱包无需换汇、实时汇率换算及扫码/被扫支付流程。"
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+          "publisher": "中国政府网英文版",
+          "tier": "S1",
+          "excerpt": "央行《外籍来华人员支付指南》专门介绍境外合作电子钱包在华直接扫码使用的政策安排。"
+        }
+      ]
+    },
+    {
+      "id": "payments.mobile.passport-kyc-and-risk-control-unblocking",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kyc_and_risk_control",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝/微信支付护照实名认证（KYC）要求与账户安全风控解封流程",
+      "title_en": "Alipay & WeChat Pay Passport Real-Name Verification (KYC) & Risk-Control Appeal Process",
+      "summary_zh": "根据央行支付便利化规定，外籍来华旅客在支付宝与微信支付上进行小额简易消费可免填身份信息，但达到一定金额或使用乘车码、小程序购票及高额消费（最高单笔5,000美元、年累计50,000美元）时必须完成有效护照实名认证（上传护照信息页及人脸活体核验）。当境外新账号出现异常设备切换、发卡行拒付或大额突发消费时，平台反洗钱与反欺诈风控可能临时限制支付，须通过App内自助申诉或官方英文客服人工核验解封。",
+      "summary_en": "Under PBOC simplified payment guidelines, minor everyday transactions may work under basic tiers, but unlocking higher limits (up to US$5,000 per transaction / US$50,000 annually), transit QR codes, and full Mini Program checkout requires real-name verification using a valid passport photo page and facial scan. Automated anti-fraud controls may temporarily restrict newly registered overseas accounts upon sudden high-value charges, repeated bank declines, or unusual device changes; users must unlock via in-app verification appeals or official English customer support.",
+      "applicability": {
+        "who": "准备或正在使用支付宝、微信支付的外籍旅客",
+        "when": "建议出发前至少提前7–14天在母国完成实名认证，抵达前即确认账号正常",
+        "conditions": [
+          "实名信息须使用仍在有效期内的本人护照原件拍摄（切勿翻拍屏幕或使用模糊复印件）",
+          "持卡人姓名建议与护照实名拼音一致，以大幅降低支付通道风控拦截概率"
+        ],
+        "limitations": [
+          "不同支付平台及发卡行的实时风控模型为动态黑盒机制，无法保证100%不触发安全复核",
+          "官方英文人工客服响应时间在节假日高峰期可能延长"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前在光线充足处使用手机拍摄护照信息页完成Alipay/WeChat实名认证，确保护照号、姓名拼写与到期日自动识别准确无误。",
+        "绑定本人名下境外银行卡，并提前在发卡行App中开启境外消费与3D Secure（短信/App推送验证），确保漫游状态下能接收发卡行验证短信或App弹窗。",
+        "若支付界面弹出账户限制或交易风控拦截，切勿在短时间内连续反复重试扣款；按App内“自助解除限制（Lift restriction）”提示补传护照及银行卡照片核验。",
+        "如自助申诉未通过，通过Alipay App内英文在线客服（Help Center / Customer Service）或WeChat内置英文客服提交工单，准备护照号、绑定手机号及失败交易截图以便人工处理。"
+      ],
+      "actionable_steps_en": [
+        "Complete passport KYC well before departure in bright lighting, verifying that OCR accurately captures your passport number, full name spelling, and expiration date.",
+        "Link cards in your own name matching your passport and ensure 3D Secure verification (via bank app push notification or roaming SMS) works while abroad.",
+        "If a payment fails or an account restriction pops up, stop repeated retry attempts immediately and follow the in-app self-service appeal workflow to upload clear passport/card verification photos.",
+        "If automated appeal fails, escalate through the official in-app English customer support center in Alipay or WeChat with your passport number, registered mobile number, and screenshots of the error message."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信社交平台上任何收费“代解封微信/支付宝”的第三方中介，提供护照或验证码存在严重盗刷与身份泄密风险。",
+        "短期内在同一商户反复尝试失败扣款，极易同时触发支付平台风控与境外发卡行锁卡。"
+      ],
+      "structured_facts": {
+        "passport_original_photo_required": true,
+        "facial_verification_typically_required": true,
+        "cardholder_name_match_recommended": true,
+        "verified_official_english_hotline_numbers": null,
+        "simplified_no_id_tier_available": true
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+          "publisher": "中国政府网英文版（PBOC官方支付指南）",
+          "tier": "S1",
+          "excerpt": "官方指南明确小额免验身份简易额度以及通过护照完成实名核验解锁更高支付限额的流程。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
+          "publisher": "中国驻美国大使馆官网（2026年7月官方支付指南）",
+          "tier": "S1",
+          "excerpt": "列明外籍旅客开通移动支付实名认证要求、发卡行校验提示与异常情况求助渠道。"
+        }
+      ]
+    },
+    {
+      "id": "payments.mobile.wechat-pay-foreign-card-fees-and-limits",
+      "domain": "payments_tax_shopping",
+      "subtopic": "wechat_pay_international_cards",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "微信支付（Weixin Pay）绑境外七大卡组织规则、200元免手续费红线与首绑优惠",
+      "title_en": "WeChat Pay (Weixin Pay) International Card Rules: 7 Card Brands, CNY 200 Threshold & First-Time Promo",
+      "summary_zh": "微信支付全面支持外籍用户直接绑定七大国际卡组织发行的境外银行卡（Visa、Mastercard、American Express、JCB、Discover、Diners Club及境外银联卡）。常态化费率为单笔不超过200元人民币免收3%手续费、超过200元按整笔收3%；此外，北京市政府外事英文门户2025年5月披露微信支付面向首次绑卡外籍用户推出阶段性优惠——自首笔交易起连续60天内，每日1,000元人民币以内消费免收3%手续费（单笔最高减免30元，具体是否延续须以App内实时活动规则为准）。",
+      "summary_en": "WeChat Pay (Weixin Pay) supports direct binding of overseas bank cards across seven major payment networks: Visa, Mastercard, American Express, JCB, Discover, Diners Club, and international UnionPay. Permanently, every single transaction at or below CNY 200 is exempt from the 3% fee while payments above CNY 200 incur 3%. As reported by Beijing's official municipal portal in May 2025, WeChat Pay also introduced a promotional waiver for first-time international card binders covering daily transactions under CNY 1,000 for 60 consecutive days (up to CNY 30 saved per transaction; verify active campaign status in-app).",
+      "applicability": {
+        "who": "持有有效护照及境外七大卡组织银行卡的外籍和港澳台旅客",
+        "when": "2025–2026现行规则（60天首绑免手续费属于阶段性营销活动，随时可能调整或续期）",
+        "conditions": [
+          "需在WeChat内开通“服务（Services）—钱包（Wallet）”并绑定境外卡；若在App中未看到“Pay and Services”，可在设置中切换语言或通过搜索“Weixin Pay”激活",
+          "监管最高限额与支付宝一致（实名认证后单笔最高5,000美元、年累计最高50,000美元），但平台对单笔或特定商户风控限额可能低于法定上限"
+        ],
+        "limitations": [
+          "境外卡在微信支付同样仅限日常消费场景（含餐饮点单小程序、打车、景区购票等），不能用于个人发红包、个人转账或金融理财",
+          "在部分小微商户扫描个人静态收款码时，外卡通道可能受限或触发平台风控提示"
+        ]
+      },
+      "actionable_steps_zh": [
+        "赴华前在WeChat中依次进入“我—服务—钱包—银行卡—添加银行卡”，按提示绑定境外Visa/Mastercard/Amex/JCB等卡，并上传护照资料完成实名认证。",
+        "在中国境内用餐、逛景点或预约博物馆时，许多官方小程序内嵌于微信生态，使用微信支付可直接完成点单与预约购票。",
+        "遇到单笔超过200元的商户账单时，留意微信收银台是否显示“首绑优惠减免手续费”字样；若未享减免且金额较大，优先改刷实体外卡POS终端。"
+      ],
+      "actionable_steps_en": [
+        "Before arrival, open WeChat > Me > Services > Wallet > Bank Cards > Add a Card, link your overseas Visa/Mastercard/Amex/JCB/Discover/Diners/UnionPay card, and complete passport identity verification.",
+        "Keep WeChat Pay ready for WeChat Mini Programs used by restaurants, museum reservations, and transit systems across China.",
+        "For bills exceeding CNY 200, check the payment confirmation page to see whether any promotional fee waiver applies; if a 3% surcharge appears on a large purchase, ask to pay via physical foreign card POS instead."
+      ],
+      "pitfalls_or_warnings": [
+        "60天每日1,000元免手续费属于微信支付阶段性推广政策，不可默认永久有效，付款前务必查看收银台实际手续费提示。",
+        "切勿在注册WeChat账号后立即频繁添加大量陌生好友或高频大额试刷，新号极易触发腾讯社交与支付双重安全风控。"
+      ],
+      "structured_facts": {
+        "permanent_fee_free_threshold_cny": 200,
+        "over_threshold_fee_rate_pct": 3,
+        "verified_2025_first_time_promo": "首次绑定国际卡用户自首笔消费起连续60天内每日1,000元以下免3%手续费（单笔最高省30元），以App内实时活动公告为准",
+        "promo_active_in_2027_confirmed": null,
+        "supported_card_networks_count": 7,
+        "supported_card_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "Discover",
+          "Diners Club",
+          "UnionPay"
+        ],
+        "regulatory_single_txn_limit_usd": 5000,
+        "regulatory_annual_limit_usd": 50000,
+        "p2p_red_packet_supported_via_foreign_card": false
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
+          "publisher": "北京市人民政府英文官网（2025年5月28日）",
+          "tier": "S1",
+          "excerpt": "明确微信支付支持七大国际卡组织、单笔200元以内永久免3%手续费，以及首次绑卡60天内每日1,000元以下免3%手续费优惠。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260921/c2c94d06a0454c8fa05386b80d0ae865.html",
+          "publisher": "上海市人民政府英文官网（2026年9月21日）",
+          "tier": "S1",
+          "excerpt": "确认外籍用户绑定微信支付/支付宝后的监管单笔5,000美元、年度50,000美元交易上限。"
+        }
+      ]
+    },
+    {
+      "id": "payments.policy.pboc-inbound-payment-framework-2024-2026",
+      "domain": "payments_tax_shopping",
+      "subtopic": "national_payment_policy",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "国务院与中国人民银行外籍来华支付便利化顶层框架（国办发〔2024〕10号及2026最新指南）",
+      "title_en": "State Council & PBOC Inbound Visitor Payment Framework (Document No. 10 & 2026 Official Guide)",
+      "summary_zh": "根据《国务院办公厅关于进一步优化支付服务提升支付便利性的意见》（国办发〔2024〕10号）及中国人民银行持续更新的《外籍来华人员支付指南》，中国推行“大额刷卡、小额扫码、现金兜底”的多元并行支付体系。外籍短期旅客无需开立中国境内银行账户，即可组合使用境外卡绑支付宝/微信支付（外卡内绑）、境外电子钱包直扫（外包内用）、境外实体卡POS刷卡、ATM外卡取现、数字人民币软钱包及人民币现金。",
+      "summary_en": "Under the State Council's Opinions on Further Optimizing Payment Services (Document No. 10 [2024]) and the People's Bank of China (PBOC) Guide to Payment Services in China (updated through 2026), China operates a parallel payment architecture: international bank cards for larger purchases, mobile QR payments for small everyday spending, and RMB cash as a guaranteed legal fallback. Short-term foreign visitors do not need a mainland Chinese bank account.",
+      "applicability": {
+        "who": "所有短期赴华旅游、商务、探亲的外籍及港澳台来华人员",
+        "when": "2024年3月政策印发后持续实施，2025–2026年持续在重点口岸、商圈与交通枢纽深化落地",
+        "conditions": [
+          "重点涉外机场、星级酒店、4A/5A级旅游景区、大型商业综合体和重点城市轨道交通优先完善外卡与现金受理"
+        ],
+        "limitations": [
+          "三四线城市小微摊贩、街边小店和偏远景区仍高度依赖移动支付二维码与现金，外卡实体POS机覆盖率低于一线城市核心商圈"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前提前在手机完成支付宝与微信支付（Weixin Pay）安装、护照实名认证及至少两张不同发卡行境外卡的绑定，作为日常主力支付方式。",
+        "随身携带1–2张支持非接拍卡（Contactless）的实体Visa/Mastercard/银联/JCB/Amex卡，用于星级酒店押金、大额商场刷卡及北京/上海/广州/成都地铁拍卡过闸。",
+        "入境机场或银行ATM提取少量人民币零钞（建议300–500元及小面额零钱），作为网络中断、手机没电或App临时风控时的应急兜底。"
+      ],
+      "actionable_steps_en": [
+        "Before flying to China, install both Alipay and WeChat (Weixin Pay), complete passport real-name verification, and link at least two international bank cards from different issuers for everyday QR payments.",
+        "Carry one or two physical contactless-enabled Visa, Mastercard, UnionPay, JCB, or Amex cards for hotel deposits, high-value retail POS payments, and direct tap-to-ride subway access in Beijing, Shanghai, Guangzhou, and Chengdu.",
+        "Withdraw a modest emergency reserve of RMB cash (especially small denominations) at an arrival airport ATM or exchange counter in case of phone battery loss, roaming drops, or temporary app security holds."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿只依赖单一支付工具赴华；单一境外卡被发卡行误判跨境欺诈拦截时，缺乏备用卡或现金会直接影响打车与购票。",
+        "部分小微商户收款码仅支持境内个人账户余额或特定通道，遇到无法用外卡支付时可换另一支付App或使用人民币现金。"
+      ],
+      "structured_facts": {
+        "policy_document": "《国务院办公厅关于进一步优化支付服务提升支付便利性的意见》（国办发〔2024〕10号）",
+        "mainland_bank_account_required": false,
+        "supported_payment_pillars": [
+          "移动支付外卡内绑（Alipay / Weixin Pay）",
+          "境外电子钱包外包内用（Alipay+等）",
+          "境外实体银行卡POS受理与地铁拍卡",
+          "ATM外卡取现与人民币现金兜底",
+          "数字人民币（e-CNY）外籍软钱包"
+        ],
+        "nationwide_small_merchant_pos_coverage_pct": null
+      },
+      "sources": [
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240311_1068136.shtml",
+          "publisher": "国务院办公厅（生态环境部政务公开转发原文）",
+          "tier": "S1",
+          "excerpt": "国办发〔2024〕10号明确推动移动支付、银行卡、现金等支付方式并行发展，解决外籍来华人员支付堵点。"
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+          "publisher": "中国政府网英文版（State Council English Portal）",
+          "tier": "S1",
+          "excerpt": "官方发布《Guide to Payment Services in China》，系统列出外籍旅客在华五大类可用支付工具。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
+          "publisher": "中国驻美国大使馆官网（2026年7月官方支付指南PDF）",
+          "tier": "S1",
+          "excerpt": "2026年官方更新版外籍来华人员支付服务指南，涵盖移动支付、外卡受理、现金及数字人民币实操。"
+        }
+      ]
+    },
+    {
+      "id": "payments.transit.beijing-metro-foreign-card-tap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "metro_contactless_beijing",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京地铁全路网（含首都/大兴机场线）五大卡组织外卡直接拍卡过闸",
+      "title_en": "Beijing Subway Full-Network Contactless Tap-to-Ride Across All 5 Major Card Networks",
+      "summary_zh": "北京轨道交通继2024年9月率先支持境外Visa和Mastercard拍卡过闸后，已于2025年6月15日起新增支持境外JCB及境内外American Express卡，成为全球首个全网覆盖银联、Visa、Mastercard、JCB、American Express五大国际卡组织非接拍卡过闸的城市轨道交通系统。全覆盖范围包括全部29条运营线路、523座车站（含首都机场线、大兴机场线、西郊线、亦庄T1线）及市郊铁路S2线。",
+      "summary_en": "Following its September 2024 launch of Visa and Mastercard tap-to-ride, Beijing Subway expanded on June 15, 2025 to add overseas JCB and domestic/overseas American Express cards—becoming the world's first urban rail network supporting contactless tap-to-ride across all five major card brands (UnionPay, Visa, Mastercard, JCB, and American Express). Coverage spans all 29 operational lines and 523 stations, including Capital Airport Express, Daxing Airport Express, Xijiao Line, Yizhuang T1 Line, and Suburban Railway Line S2.",
+      "applicability": {
+        "who": "持支持非接触式支付（Contactless）的境外或境内银联、Visa、Mastercard、JCB、American Express实体卡旅客",
+        "when": "2025年6月15日起全网五大卡组织常态化运营时间段",
+        "conditions": [
+          "银行卡须带有非接水波纹标识且由发卡行开通小额免密支付功能",
+          "进站与出站必须使用完全相同的同一张实体卡（切勿进站刷卡、出站换手机钱包或另一张卡）"
+        ],
+        "limitations": [
+          "境外银行卡绑定的Apple Pay等手机钱包在不同发卡行令牌化（Tokenization）机制下表现存在差异，官方与旅客均建议随身携带实体卡拍闸",
+          "每人限用一卡，同行多人不能共刷同一张银行卡进出站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵达北京首都机场（PEK）或大兴机场（PKX）换乘机场线及市区地铁时，无需购票或下载地铁App，直接持带有非接标识的实体Visa/Mastercard/Amex/JCB/银联卡轻触闸机感应区进站。",
+        "全程保留同一张实体卡并在到达目的地出站闸机再次轻触感应区，系统将自动按里程扣费并完成结算。",
+        "如闸机提示无法读取，先确认卡片已开启小额免密及境外消费，或向车站服务中心求助，亦可直接使用支付宝/微信“北京公共交通乘车码”备用。"
+      ],
+      "actionable_steps_en": [
+        "When boarding Beijing's Capital Airport Express, Daxing Airport Express, or any city subway line, tap your physical contactless Visa, Mastercard, Amex, JCB, or UnionPay card directly on the gate reader—no paper ticket or local transit app required.",
+        "Tap out at your destination using the exact same physical card so the system calculates the distance-based fare accurately.",
+        "If a gate declines your card, confirm small-amount PIN-free contactless payments are enabled with your issuer, ask station staff for assistance, or fall back to the Beijing Transit QR code inside Alipay or WeChat."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿用实体卡进站却用同一卡绑定的Apple Pay出站——由于设备卡号（DPAN）与实体卡号不同，会被系统判定为不完整行程并可能按最高票价扣费。",
+        "家庭或结伴出行时每位乘客需各持一张独立银行卡（或各自刷手机乘车码），无法一卡连续刷多人。"
+      ],
+      "structured_facts": {
+        "full_five_network_launch_date": "2025-06-15",
+        "initial_visa_mc_launch_month": "2024-09",
+        "supported_networks": [
+          "UnionPay",
+          "Visa",
+          "Mastercard",
+          "JCB",
+          "American Express"
+        ],
+        "verified_coverage": "全部29条运营线路、523座车站（含首都机场线、大兴机场线、西郊线、亦庄T1线）及市郊铁路S2线",
+        "same_card_in_and_out_required": true,
+        "mobile_wallet_token_guaranteed_all_issuers": null
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/en/express/202508/t20250828_4186027.html",
+          "publisher": "北京市人民政府外事办公室官网（Beijing Foreign Affairs Office）",
+          "tier": "S1",
+          "excerpt": "官方发布北京轨道交通于2025年6月实现五大国际卡组织（银联/Visa/Mastercard/JCB/Amex）全网29线523站及S2线直接拍卡过闸。"
+        }
+      ]
+    },
+    {
+      "id": "payments.transit.guangzhou-chengdu-metro-foreign-card-tap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "metro_contactless_guangzhou_chengdu",
+      "cities": [
+        "guangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都地铁（2025年7月起）与广州地铁（2025年10月起）全网外卡拍卡过闸实操",
+      "title_en": "Chengdu Metro (July 2025) & Guangzhou Metro (October 2025) Contactless Foreign Card Tap-to-Ride",
+      "summary_zh": "除京沪之外，成都地铁与广州地铁亦已于2025年下半年相继实现全路网境外银行卡直接拍卡过闸：成都地铁于2025年7月28日起全网支持境外发行的Visa、Mastercard、American Express及中国银联非接卡拍闸；广州地铁于2025年10月12日起全网支持境外Visa、Mastercard、American Express及JCB非接银行卡在标有对应标识的闸机直接拍卡乘车（大幅便利广交会及华南入境旅客）。",
+      "summary_en": "Beyond Beijing and Shanghai, both Chengdu Metro and Guangzhou Metro rolled out network-wide contactless foreign bank card tap-to-ride in the second half of 2025: Chengdu Metro launched on July 28, 2025 supporting overseas Visa, Mastercard, American Express, and China UnionPay contactless cards across all lines/stations, while Guangzhou Metro launched on October 12, 2025 supporting overseas Visa, Mastercard, American Express, and JCB contactless cards across its network.",
+      "applicability": {
+        "who": "在成都或广州搭乘城市轨道交通的外籍与港澳台旅客",
+        "when": "成都自2025年7月28日起、广州自2025年10月12日起常态化运行",
+        "conditions": [
+          "须使用带有非接标识且已开启小额免密支付的实体银行卡",
+          "在广州地铁请留意带有国际卡组织标识的专用/升级闸机通道，并确保进出站刷同一张卡"
+        ],
+        "limitations": [
+          "城际铁路、有轨电车或跨市接驳线路的卡组织支持范围可能与市内地铁主网略有差异，以现场闸机标识为准",
+          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在成都天府/双流机场或市区换乘成都地铁时，直接持非接Visa/Mastercard/Amex/银联实体卡在闸机拍卡进出站。",
+        "在广州白云机场或市区乘坐广州地铁时，选择标有Visa/Mastercard/Amex/JCB标识的闸机通道，同一张卡拍卡进站和出站。",
+        "同时在支付宝/微信中保留“成都地铁乘车码”或“广州地铁乘车码”，作为部分特殊支线或卡面异常时的无缝备份。"
+      ],
+      "actionable_steps_en": [
+        "When riding Chengdu Metro (including airport lines), tap your contactless Visa, Mastercard, American Express, or UnionPay card directly at entry and exit gates.",
+        "When riding Guangzhou Metro, look for gates displaying Visa, Mastercard, American Express, or JCB decals and tap the same card both in and out.",
+        "Keep Chengdu/Guangzhou transit QR codes available in Alipay or WeChat as an instant fallback if a specific card fails gate authentication."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在广州或成都地铁进站与出站时混用实体卡与手机Apple Pay/Google Wallet，否则将无法匹配出站记录。",
+        "发卡行若关闭境外无密/小额免密交易，闸机可能拒绝抬杆，建议出行前在发卡行App中确认已开启。"
+      ],
+      "structured_facts": {
+        "chengdu_metro_launch_date": "2025-07-28",
+        "chengdu_verified_networks": [
+          "UnionPay",
+          "Visa",
+          "Mastercard",
+          "American Express"
+        ],
+        "chengdu_jcb_supported": null,
+        "guangzhou_metro_launch_date": "2025-10-12",
+        "guangzhou_verified_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB"
+        ],
+        "same_card_in_and_out_required": true
+      },
+      "sources": [
+        {
+          "url": "https://eng.yidaiyilu.gov.cn/p/0Q46DE42.html",
+          "publisher": "中国一带一路网英文版（Belt and Road Portal）",
+          "tier": "S1",
+          "excerpt": "官方发布广州地铁自2025年10月12日起全网支持境外Visa、Mastercard、Amex和JCB非接银行卡拍卡过闸。"
+        },
+        {
+          "url": "https://info.newsgd.com/node_73b7112307/57e7d5affe.shtml",
+          "publisher": "南方英文网（Newsgd，广东官方外宣门户）",
+          "tier": "S2",
+          "excerpt": "报道广州地铁支持国际银行卡拍卡乘车及外籍旅客现场使用注意事项。"
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202508/05/WS68915cb8a31073015a870c12.html",
+          "publisher": "中国日报英文网（China Daily）",
+          "tier": "S2",
+          "excerpt": "报道成都地铁自2025年7月28日起全路网支持境外Visa、Mastercard、Amex及银联非接银行卡直接拍卡过闸。"
+        }
+      ]
+    },
+    {
+      "id": "payments.transit.shanghai-metro-foreign-card-tap-and-pass",
+      "domain": "payments_tax_shopping",
+      "subtopic": "metro_contactless_shanghai",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海地铁全网（含磁浮线）外卡/数字人民币硬钱包拍卡过闸与Shanghai Pass",
+      "title_en": "Shanghai Metro Full-Network Contactless Card & e-CNY Hard Wallet Tap-to-Ride + Shanghai Pass",
+      "summary_zh": "上海申通地铁自2025年6月28日起将外卡拍卡过闸试点正式扩展至上海轨道交通全路网（含全部市域线路及磁浮线）。乘客可直接在任意车站闸机拍卡使用银联芯片卡、支持ODA（脱机数据认证）功能的Visa（含国际Visa及银联-Visa双标卡）、Mastercard、American Express、JCB非接卡以及符合央行数研所规范的数字人民币硬钱包。不愿刷外卡的旅客亦可购买“Shanghai Pass”多用途不记名预付卡搭乘公交、地铁、出租车与轮渡。",
+      "summary_en": "Effective June 28, 2025, Shanghai Metro expanded contactless Tap to Ride across its entire urban rail network (including all municipal lines and the Maglev). Travelers can tap UnionPay chip cards, contactless Visa, Mastercard, American Express, and JCB cards supporting Offline Data Authentication (ODA), or PBOC-compliant e-CNY hard wallets directly at any station gate. Visitors preferring a prepaid local option can alternatively buy a Shanghai Pass card for metro, buses, taxis, ferries, and select attractions.",
+      "applicability": {
+        "who": "在上海搭乘地铁、磁浮线或公共交通的外籍及港澳台旅客",
+        "when": "2025年6月28日起全路网生效并持续运营",
+        "conditions": [
+          "银行卡须支持非接触式支付及ODA（脱机数据认证）功能，不含Type-B芯片卡或无ODA功能卡片",
+          "卡片须由发卡行开通小额免密功能且余额/信用额度充足；进出站须刷同一张卡"
+        ],
+        "limitations": [
+          "若卡片不支持ODA脱机数据认证，闸机可能无法直接放行，需改用站点服务中心购票、Shanghai Pass或支付宝/微信/Metro大都会乘车码"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在上海浦东机场（PVG）或虹桥枢纽乘磁浮线及全市地铁时，持支持非接与ODA功能的实体Visa/Mastercard/Amex/JCB/银联卡直接轻拍闸机感应区进出站。",
+        "若遇闸机无法识别特定外卡（如缺乏ODA支持），可直接在车站人工客服中心刷外卡购单程票，或在浦东/虹桥机场及主要地铁站购买可退余额的“Shanghai Pass”不记名预付卡。",
+        "亦可提前在支付宝或微信中激活“上海公共交通乘车码”或使用Metro大都会App绑定外卡扫码乘车。"
+      ],
+      "actionable_steps_en": [
+        "At Shanghai Pudong (PVG), Hongqiao, or any city metro station, tap an eligible contactless Visa, Mastercard, Amex, JCB, UnionPay chip card (with ODA enabled), or e-CNY hard wallet directly on the turnstile.",
+        "If your card lacks ODA support and is rejected at the gate, purchase a single-ride ticket with your foreign card at the station service center or pick up a refundable Shanghai Pass prepaid transit card.",
+        "Alternatively, activate the Shanghai Public Transport QR code in Alipay/WeChat Pay or link an international card inside the Shanghai Metro Daduhui app."
+      ],
+      "pitfalls_or_warnings": [
+        "Type-B芯片卡及不具备ODA（脱机数据认证）功能的境外卡无法直接在上海地铁闸机拍卡过闸，遇到拒刷并非卡内无余额，应及时切换乘车码或购票。",
+        "进出站必须坚持“同一张实体卡或同一部设备”，切勿混用。"
+      ],
+      "structured_facts": {
+        "full_network_launch_date": "2025-06-28",
+        "maglev_included": true,
+        "supported_networks": [
+          "UnionPay",
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "e-CNY Hard Wallet"
+        ],
+        "oda_requirement": true,
+        "excluded_card_types": [
+          "Type-B chip cards",
+          "Cards without Offline Data Authentication (ODA)"
+        ],
+        "prepaid_alternative": "Shanghai Pass（支持地铁、公交、出租车、轮渡及合作文旅消费）",
+        "shanghai_pass_current_max_balance_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250627/d8f21f2e7d3b45a5b03757e35039b806.html",
+          "publisher": "上海市人民政府英文官网（2025年6月27日）",
+          "tier": "S1",
+          "excerpt": "上海地铁宣布自2025年6月28日起全路网支持银联、Visa、Mastercard、Amex、JCB（须支持ODA）及数字人民币硬钱包拍卡过闸。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html",
+          "publisher": "上海市人民政府英文官网（2025年10月17日交通服务指南）",
+          "tier": "S1",
+          "excerpt": "列明上海地铁外卡拍卡、Metro大都会及移动支付乘车码等多种外籍旅客乘车方式。"
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202409/18/content_WS66ea148fc6d0868f4e8eb0ae.html",
+          "publisher": "中国政府网英文版",
+          "tier": "S1",
+          "excerpt": "官方介绍面向入境旅客推出的Shanghai Pass多用途预付卡，覆盖公共交通及文旅场景。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.airport.customs-before-checkin-sequence",
+      "domain": "payments_tax_shopping",
+      "subtopic": "airport_workflow_sequence",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "离境机场通关核心先后顺序：托运行李先验海关再值机、手提物品安检后领款",
+      "title_en": "Mandatory Airport Sequence: Customs Inspection Before Bag Drop for Checked Goods, Airside Payout After Security",
+      "summary_zh": "在中国国际机场办理离境退税分为严格不可颠倒的两大环节：（1）海关验核环节：凡放入托运行李中的退税物品（特别是超100毫升液体化妆品、酒类、大件箱包等），必须在办理航司行李托运前先携带实物、护照及单据前往陆侧（安检前）海关离境退税申报/验核台或自助抽检终端完成验核；仅有纯手提登机退税物品的旅客则可按机场指引在陆侧或安检/边检后海关窗口核验。（2）退税领款/核销环节：通过安检与边防检查进入国际出发隔离区（空侧）后，前往指定退税代理机构柜台领取现金/办理转账或解除“即买即退”信用卡预授权。",
+      "summary_en": "Airport departure tax refunds follow a strict two-stage sequence that cannot be reversed: (1) Customs Verification—if any tax-refundable goods (especially liquids over 100 ml, spirits, or bulky items) are going into checked luggage, you MUST present the physical sealed goods, passport, and forms at the landside (pre-security) Customs verification desk or kiosk BEFORE dropping your bags at check-in; (2) Refund Payout / Pre-Auth Release—after clearing security and immigration into the international airside lounge, visit the designated Tax Refund Agency counter to receive cash/transfer or release your instant-refund credit card hold.",
+      "applicability": {
+        "who": "经中国大陆国际机场离境并办理离境退税或“即买即退”核销的境外旅客",
+        "when": "航班起飞前（官方建议较常规国际航班多预留30–60分钟）",
+        "conditions": [
+          "液体类退税商品（如超100ml护肤品、香水、酒水）按民航安检规定必须托运，因此必须在陆侧值机托运前完成海关验核",
+          "部分机场（如大兴机场PKX）在海关验核区旁设有集成行李托运转盘，可验完即刻托运"
+        ],
+        "limitations": [
+          "若在境内中转联程航班离境（例如成都飞上海转国际航班离境），离境退税海关验核与领款通常须在实际办理出境边检的最终离境口岸办理，国内段前务必确认行李是否直挂以免无法向海关出示实物"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打包行李时将所有退税密封商品单独放在行李箱最上层或独立手提袋中，方便在机场快速取出配合海关查验。",
+        "到达机场出发大厅后，先不要直接去值机柜台托运行李！先找到陆侧“海关离境退税申报/验核处（Customs Tax Refund Verification）”（部分航司需先打印登机牌但暂不托运行李箱，向值机员说明“Tax Refund”即可领回箱子先去海关）。",
+        "海关扫码或人工核验放行（电子放行或纸质盖章）后，再将大件及液体商品办理行李托运，随后正常过安检与边检。",
+        "进入国际候机隔离区（空侧）后，前往银行/退税代理机构柜台出示护照及验核记录，选择领现、银行卡/支付宝收款或办理“即买即退”预授权解除。"
+      ],
+      "actionable_steps_en": [
+        "Pack all sealed tax-refund items near the top of your suitcase or in a separate bag so you can present them quickly if inspected.",
+        "Do NOT surrender checked bags containing tax-refund items before Customs verification! Locate the landside Customs Tax Refund desk/kiosk first (if an airline requires a boarding pass first, tell the check-in agent 'Tax Refund' so they tag and hand back your suitcase for Customs inspection).",
+        "Once Customs clears your claim digitally or stamps your form, drop your checked luggage, then proceed through security and immigration.",
+        "Inside the airside international departure area, visit the Tax Refund Agency counter with your passport and verification record to collect cash/card/Alipay payout or release your instant-refund hold."
+      ],
+      "pitfalls_or_warnings": [
+        "绝对禁忌：先把装有退税商品的行李托运进航司传送带再去海关——一旦被要求实物查验而无法出示商品，海关将直接拒批退税！",
+        "搭乘中国境内转机出境的联程航班时，务必将退税商品尽量随身携带或向航司确认能否在最终离境口岸海关查验，否则行李直挂导致无法出示实物将影响退税。"
+      ],
+      "structured_facts": {
+        "checked_goods_customs_location": "陆侧（值机行李托运及安检之前）海关退税验核台/自助终端",
+        "refund_agency_payout_location": "空侧（通过边检与安检后的国际出发隔离区内）",
+        "recommended_extra_buffer_minutes": "30-60",
+        "liquids_over_100ml_must_be_checked_after_customs": true,
+        "domestic_to_international_transfer_direct_bag_exception": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240313/55aec996b80949bc818fb4486ea2f50f.html",
+          "publisher": "上海市人民政府英文官网（浦东机场海关退税验核指南）",
+          "tier": "S1",
+          "excerpt": "官方明确退税物品海关验核与安检后隔离区领款的两阶段先后流程及柜台位置。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html",
+          "publisher": "北京市人民政府英文官网（2025年4月29日）",
+          "tier": "S1",
+          "excerpt": "报道北京大兴机场将海关退税验核与行李托运衔接优化，便利托运行李旅客先验核后托运。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.community.airport-timing-and-common-mistakes",
+      "domain": "payments_tax_shopping",
+      "subtopic": "community_tax_refund_tips",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "海外旅客机场退税实战经验：时间预留、中转联程行李陷阱与晚间柜台应对",
+      "title_en": "Traveler Community Tips: Airport Timing, Domestic-to-International Transfers & Late-Night Desks",
+      "summary_zh": "综合Reddit r/travelchina与r/chinatravelpal在2025–2026年实测分享，外籍旅客在机场办理离境退税最容易踩的四个实战坑分别是：（1）未预留额外30–60分钟，导致安检前找海关验核台或自助机排队误机；（2）忘记“先海关后托运”而提前交运行李；（3）国内转国际联程机票（例如国内小城市飞浦东/白云转机出境）在始发站把行李直挂到海外终点，导致在最终离境机场无法向海关出示实物；（4）深夜/非高峰航班在部分非24小时航站楼遭遇人工退税窗口无人值守。",
+      "summary_en": "According to 2025–2026 traveler reports on Reddit's r/travelchina and r/chinatravelpal, the four most frequent airport tax-refund snags are: (1) failing to budget an extra 30–60 minutes before check-in; (2) dropping checked luggage before Customs validation; (3) checking bags through on domestic-to-international connecting itineraries so the goods cannot be shown to Customs at the final exit hub; and (4) encountering unstaffed manual desks during late-night or off-peak departures at non-24-hour terminals.",
+      "applicability": {
+        "who": "计划在离境机场办理退税或有国内转国际联程行程的境外自由行旅客",
+        "when": "打包行李前、办理始发站值机前及抵达离境机场当日",
+        "conditions": [
+          "社区分享基于特定航班与航站楼个案，2026年7月全面实施1万元以下小额抽检后排队时长已有显著改善，但大额商品与高峰时段仍须留足余量"
+        ],
+        "limitations": [
+          "属于S3旅客社区实战经验，各机场现场柜台排班与投递箱规则以离境当日口岸官方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将所有高价值且符合登机安检尺寸/非液体的退税商品（如数码、珠宝、服装、箱包）尽量装入随身手提登机箱，尤其是乘坐国内转国际联程航班时，确保在最终离境口岸随时可向海关出示。",
+        "有托运类退税商品（如护肤品、酒类）时，比平时至少提前45–60分钟抵达机场，并在浦东T2等机场不要跳过安检前的自助扫码机直接去空侧柜台，否则会被退回。",
+        "若搭乘深夜红眼航班且所处非24小时口岸人工退税窗口暂停服务，留意窗口是否贴有官方扫码线上提交指引或“海关验核单投递箱”，切勿直接丢弃单据离境。",
+        "每次在门店拿到退税申请单与发票后，立即用手机拍照存进独立“Tax Refund”相册，核对护照号末位字母/数字有无录入笔误。"
+      ],
+      "actionable_steps_en": [
+        "Whenever possible—especially on domestic-to-international connecting flights—pack non-liquid tax-refund items (electronics, jewelry, apparel, bags) in your carry-on so you can present them at your final exit airport's Customs desk.",
+        "Arrive 45–60 minutes earlier than usual when claiming refunds on checked items, and never bypass required pre-security self-service kiosks (e.g., at PVG T2) or airside counters will turn you away.",
+        "If departing late at night from a non-24-hour terminal and the refund desk is unstaffed, check for official QR submission instructions or a drop-box next to the window rather than abandoning your claim.",
+        "Photograph every invoice and application form into a dedicated phone album right at the shop and verify every digit of your passport number immediately."
+      ],
+      "pitfalls_or_warnings": [
+        "国内段始发机场（非最终出境口岸）通常不办理离境退税海关验核；如果把退税品直挂至国外目的地，在最终中转口岸将完全拿不到行李接受海关检查。",
+        "个别商品如已被拆封或无原标签，即便有网友分享侥幸未抽中，海关依法有权当场拒签，切勿抱侥幸心理。"
+      ],
+      "structured_facts": {
+        "community_recommended_extra_time_minutes": "45-60",
+        "carry_on_preferred_for_connecting_flights": true,
+        "common_failure_modes": [
+          "提前托运行李未先过海关",
+          "国内转国际联程行李直挂导致离境口岸无法出示实物",
+          "跳过浦东T2等陆侧自助扫码前置步骤",
+          "商店录错护照号码导致海关系统无法匹配"
+        ],
+        "exact_queue_minutes_by_flight_wave": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravelpal/comments/1us9ou8/ultimate_guide_to_chinas_tourist_tax_refund/",
+          "publisher": "Reddit r/chinatravelpal 公开旅客实测攻略",
+          "tier": "S3",
+          "excerpt": "汇总2026年无纸化与1万元以下随机抽检落地后的机场退税动线、原包装保留与时间规划经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xj83l0/tax_refund_in_china/",
+          "publisher": "Reddit r/travelchina 公开旅客讨论帖",
+          "tier": "S3",
+          "excerpt": "旅客实测上海浦东机场T2安检前自助机步骤与空侧退税柜台实操提醒。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1x8vkfp/how_to_get_tax_refund_with_a_transfer_flight/",
+          "publisher": "Reddit r/travelchina 公开旅客讨论帖",
+          "tier": "S3",
+          "excerpt": "讨论国内转国际联程航班离境退税口岸判定、行李直挂坑点及非高峰时段柜台营业应对。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.instant.cross-region-recognition-and-centralized-points",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_region_and_centralized_refund",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "2026“即买即退”跨省市口岸互认与核心商圈“集中退付点”全市通退",
+      "title_en": "2026 Cross-Province Instant Tax Refund Recognition & Downtown Centralized Refund Hubs",
+      "summary_zh": "早年“即买即退”严格要求旅客必须从原购物城市本地口岸离境，极大限制了多城联游旅客。2026年这一壁垒被全面打破：4月1日起广东与福建（含深圳、厦门）率先打通粤闽跨省市互认，7月1日起湖南、福建、广东、广西、海南五省区全面互认，且国家税务总局2026年5月18日“2.0版”政策正式在全国具备条件地区推开跨区互认（例如在河北购买可从上海或四川口岸离境核销）。同时，北京、上海、广州、深圳、成都等在核心商圈设立“集中退付点”，实现“市内多店购物、商圈一点集中办理即买即退”。",
+      "summary_en": "Early instant tax refund pilots restricted travelers to departing only from the exact city where they shopped. In 2026, China dismantled that barrier: Guangdong and Fujian (including Shenzhen and Xiamen) launched cross-province mutual recognition on April 1, 2026, expanded to a five-province South/Central China zone (Hunan, Fujian, Guangdong, Guangxi, Hainan) on July 1, 2026, alongside STA's May 2026 '2.0 Version' enabling cross-region recognition nationwide among participating regions. Meanwhile, major cities established downtown Centralized Refund Hubs (集中退付点) allowing visitors to consolidate receipts from multiple shops in one convenient downtown counter.",
+      "applicability": {
+        "who": "多城市跨省联游中国（如北京进、上海出，或成都购、广州出）并希望使用“即买即退”的境外旅客",
+        "when": "2026年4月–7月起分阶段及全国“2.0版”实施后持续生效",
+        "conditions": [
+          "办理跨区“即买即退”前须向商店或集中退付点确认目标离境口岸已在互认与系统联通范围内",
+          "在商圈集中退付点办理“全市通退”须携带当日或有效期内由市内备案退税商店开具的正规发票与退税申请单"
+        ],
+        "limitations": [
+          "跨省互认需依托当地代理机构与税务系统对接，极少数未开通互联互通的偏远小型口岸仍可能仅支持常规口岸退税",
+          "不同集中退付点营业时间随所属商场调整（一般晚间21:00–22:00关闭）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划多城行程（例如上海购物、广州或成都飞离中国）时，在商店或集中退付点办理“即买即退”前直接告知工作人员实际离境机场代码，确认支持跨区核销。",
+        "若在同城多家商场分散购物，可先保留各店开具的发票与退税单，统一前往当地官方核心商圈“集中退付点”（如北京王府井/国贸等三大集中退付点、上海外滩中央/南京西路等全市通退点、广州天河集中退付点）一次性办理预付金领取。",
+        "仍须牢记在28天内携带未拆封商品前往离境口岸完成海关验核及解除信用卡预授权。"
+      ],
+      "actionable_steps_en": [
+        "If traveling multi-city (e.g., shopping in Shanghai or Chengdu and flying out via Guangzhou), tell the store or centralized refund desk your exact exit airport upfront to confirm cross-region instant-refund compatibility.",
+        "When shopping at multiple tax-refund stores across one city, bundle your invoices/forms and visit a downtown Centralized Refund Hub (e.g., Beijing's three hubs, Shanghai's Bund Central / citywide hubs, or Guangzhou's Tianhe hubs) to process instant refunds in one stop.",
+        "Still exit within 28 days and complete customs + airside agency verification at your departure port to release the credit card hold."
+      ],
+      "pitfalls_or_warnings": [
+        "若行程计划从尚不支持跨区互认的小众陆路口岸出境，建议跳过“即买即退”，直接走传统的机场/口岸常规离境退税以免预授权核销失败。"
+      ],
+      "structured_facts": {
+        "guangdong_fujian_cross_province_date": "2026-04-01",
+        "five_province_cross_recognition_date": "2026-07-01",
+        "five_province_zone": [
+          "湖南",
+          "福建（含厦门）",
+          "广东（含深圳）",
+          "广西",
+          "海南"
+        ],
+        "national_v2_cross_region_policy_date": "2026-05-18",
+        "beijing_centralized_daily_cap_cny": 220000,
+        "full_national_interoperable_port_list_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html",
+          "publisher": "国家税务总局官网英文版（2026年5月22日）",
+          "tier": "S1",
+          "excerpt": "明确2.0版政策推开跨区“即买即退”互认（举例在河北购物可于上海、四川等符合条件口岸完成离境核销）。"
+        },
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/zjsw_swxw/2026-04/14/content_be3ee2dc5e37416fb4b9af965b3e7d57.shtml",
+          "publisher": "国家税务总局广东省税务局官网（2026年4月14日）",
+          "tier": "S1",
+          "excerpt": "官方报道2026年4月1日起广东与福建（含深圳、厦门）两省四地正式实施离境退税“即买即退”跨省市互认。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/specials/202505/t20250530_4102486.html",
+          "publisher": "北京市人民政府英文官网（2025年5月30日）",
+          "tier": "S1",
+          "excerpt": "北京设立三大商圈“即买即退”集中退付点并将单日累计退税购物上限由5万元提升至22万元。"
+        },
+        {
+          "url": "https://fgw.sh.gov.cn/ys-hp/20250806/6d64492796cd4f75a8fb0f537299a94a.html",
+          "publisher": "上海市发展和改革委员会官网（2025年8月6日）",
+          "tier": "S1",
+          "excerpt": "介绍上海设立核心商圈集中退付点实现“全市通退”的便利化落地实践。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.instant.nationwide-rollout-and-preauth-rules",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_tax_refund_preauth",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "全国推广离境退税“即买即退”（税务总局2025年第9号公告）：信用卡预授权与28天离境核销",
+      "title_en": "Nationwide 'Refund-upon-Purchase' (STA Announcement No. 9 [2025]): Credit Card Pre-Auth & 28-Day Exit Rule",
+      "summary_zh": "国家税务总局于2025年4月印发《关于推广境外旅客购物离境退税“即买即退”服务措施的公告》（国家税务总局公告2025年第9号），将原先仅在北上广川杭深等少数城市试点的“即买即退”全面推向全国。境外旅客在挂牌“即买即退”商店或商圈集中退付点购物后，签订协议书并办理等额信用卡预授权担保，即可当场领取人民币预付金（相当于净退税款）；随后在2026年5月“2.0版”新政下，全国统一将“即买即退”承诺离境期限放宽至28天。离境时经海关验核及口岸代理机构审核通过后，系统解除信用卡预授权；若逾期未离境或未通过核验，代理机构将通过预授权直接扣回预付金。",
+      "summary_en": "State Taxation Administration Announcement No. 9 of 2025 expanded China's 'Refund-upon-Purchase' (即买即退) scheme nationwide from earlier pilot cities. At participating instant-refund stores or downtown centralized refund centers, eligible visitors sign an agreement and place a credit card pre-authorization guarantee to receive the net RMB tax refund immediately on the spot. Under the May 2026 '2.0 Version' upgrade, the allowable departure window for instant refunds was standardized and extended to 28 days nationwide. Upon completing customs verification and port agency review at exit, the credit card hold is released; failing to depart on time or skipping verification results in automatic recovery via the pre-authorized card.",
+      "applicability": {
+        "who": "持有可用国际/境内有效信用卡且计划在28天内离境的境外旅客",
+        "when": "2025年4月起全国推广，2026年7月起全国统一执行28天离境承诺期及跨区互认",
+        "conditions": [
+          "必须持有本人名下可用于办理预授权担保的信用卡（纯借记卡通常无法办理预授权）",
+          "即使已在市区当场拿走人民币预付金，离境时仍必须按规定在口岸接受海关验核并完成退税代理机构核销，绝非“拿完钱就结束了”"
+        ],
+        "limitations": [
+          "各城市或集中退付点可能对单日“即买即退”累计消费上限设有风控额度（如北京曾将单日累计限额由5万元提升至22万元），超高额消费可走传统机场离境退税",
+          "如果行程临时延期超过28天承诺期，预授权可能被扣款（扣回后若仍在90天内正常离境，可按规定补办常规离境退税）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在贴有“即买即退（Instant Tax Refund）”标识的商店或商场集中退付点出示护照原件、发票与本人实体信用卡，签署协议书并完成信用卡预授权。",
+        "现场领取等额人民币现金或电子钱包预付金（可直接用于后续在华旅途消费），妥善保管退税物品密封包装、协议书及电子申请单记录。",
+        "务必在协议承诺的28天期限内携带未启用、未拆封商品抵达离境口岸，先完成海关验核（含扫码抽检/实物验核），再前往隔离区内退税代理机构核销解除信用卡预授权。"
+      ],
+      "actionable_steps_en": [
+        "At a participating Instant Tax Refund store or downtown centralized refund desk, present your passport, official invoice, and physical credit card to sign the agreement and place the pre-authorization hold.",
+        "Collect the net RMB refund advance on the spot (which you can spend immediately during the rest of your trip) and keep all sealed items and confirmation records intact.",
+        "Depart mainland China within the 28-day commitment window, complete port customs verification with the unused/unopened items, and finalize verification with the airside refund agency so your credit card pre-authorization is released."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见踩坑：不少旅客误以为市区“即买即退”拿到钱后机场就不用再去海关和退税柜台，结果未核销导致离境后信用卡被强制扣回预付金！",
+        "请确认信用卡可用额度足以覆盖预授权金额及旅途其他消费，且卡片有效期长于行程结束日期。"
+      ],
+      "structured_facts": {
+        "sta_announcement_no": "国家税务总局公告2025年第9号（2025年4月发布）",
+        "guarantee_method": "信用卡预授权担保（Credit Card Pre-authorization）",
+        "nationwide_exit_window_days_2026": 28,
+        "customs_verification_still_mandatory_at_exit": true,
+        "failure_consequence": "通过信用卡预授权自动扣回已发放预付金",
+        "debit_card_accepted_for_preauth": false,
+        "preauth_release_bank_posting_days": null
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/zcjd/202504/t476015.html",
+          "publisher": "国家税务总局上海市税务局官网（2025年4月9日官方解读）",
+          "tier": "S1",
+          "excerpt": "官方逐条解读国家税务总局公告2025年第9号：信用卡预授权担保、现场领预付金、离境海关验核及违约预授权扣款机制。"
+        },
+        {
+          "url": "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20250721162251691.shtml",
+          "publisher": "国家税务总局天津市税务局官网",
+          "tier": "S1",
+          "excerpt": "发布《国家税务总局关于推广境外旅客购物离境退税“即买即退”服务措施的公告》完整政策条款。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html",
+          "publisher": "国家税务总局官网英文版（2026年5月22日）",
+          "tier": "S1",
+          "excerpt": "明确2026年“2.0版”政策将“即买即退”允许离境期限在全国范围内统一延长至28天。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.payout.cash-card-alipay-timelines",
+      "domain": "payments_tax_shopping",
+      "subtopic": "payout_methods_and_timelines",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "离境退税领取渠道与到账时效对比：人民币现金、支付宝秒退与银行卡转账",
+      "title_en": "Tax Refund Payout Channels & Timelines: RMB Cash, Real-Time Alipay & Bank Card Transfers",
+      "summary_zh": "根据2025–2026现行离境退税政策，实退税额在20,000元人民币以内（含）的，境外旅客可自主选择领取人民币现金、银行卡转账或在支持口岸/网点使用支付宝等便捷电子钱包实时入账；实退税额超过20,000元人民币的，法定仅能通过银行转账方式退付。在到账时效上，人民币现金当场结清，试点口岸及集中退付点的支付宝扫码/“碰一下”退税通常实时到账，而境外银行卡/银行账户转账因跨境清算周期一般需多个工作日（具体取决于发卡行与清算通道）。",
+      "summary_en": "Under current 2025–2026 regulations, net refunds of CNY 20,000 or less can be collected in RMB cash on the spot, via bank transfer/card, or via real-time mobile wallet payout (such as Alipay) at participating ports and hubs. Net refunds exceeding CNY 20,000 must be paid strictly via bank transfer. RMB cash is immediate, supported Alipay payouts typically arrive in real time, whereas overseas bank card or account transfers require multi-day international clearing depending on the receiving bank.",
+      "applicability": {
+        "who": "在离境口岸隔离区退税代理柜台或集中退付点领取退税款的境外旅客",
+        "when": "海关验核通过后于代理机构柜台办理领款时",
+        "conditions": [
+          "现金与银行转账的20,000元分界线按“实退税额”（净退税款）计算，而非商品发票总价",
+          "选择银行卡退税须确保卡片支持接收退汇/入账，且准确填写卡号、户名拼音及开户行信息"
+        ],
+        "limitations": [
+          "部分口岸的现金柜台若遇当日极端集中领现高峰，可能优先引导至电子钱包或银行卡入账",
+          "选择将人民币退税款直接转入外币账户时，具体入账天数和汇兑折算由境外收款行及卡组织决定，并非所有发卡行均支持极速入账"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若实退税额≤20,000元人民币且希望完全避免跨境卡清算等待，优先选择：已绑定海外卡/实名的支付宝实时入账（在支持口岸），或直接当场领取人民币现金（可用于隔离区免税店消费或机场换汇）。",
+        "若选择银行卡转账（含实退超20,000元强制转账），现场务必反复核对退税代理单据上的银行卡号、持卡人英文姓名及收款币种，妥善保留代理机构签发的退税凭证直至银行账单确认到账。",
+        "如领取人民币现金且计划带出中国，请同步遵守中国海关单人单次最高携带20,000元人民币现钞出境的法定上限。"
+      ],
+      "actionable_steps_en": [
+        "For net refunds of CNY 20,000 or less when you want zero settlement delay, choose either real-time Alipay payout (at participating ports) or immediate RMB cash (spendable at airside duty-free or exchangeable at airport desks).",
+        "When opting for—or required to use (>CNY 20,000)—bank card transfer, double-check your card number and account-holder spelling on the agency receipt and keep the slip until funds post to your statement.",
+        "If taking RMB cash out of China, keep total carried RMB notes within China Customs' strict CNY 20,000 outbound ceiling."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在银行卡尚未收到退税款前丢弃退税代理机构出具的回执单，若发生卡号录入错误或跨境退汇退票，回执单号是唯一追溯凭证。",
+        "如果机场隔离区领取了接近20,000元的人民币现金退税，叠加原本随身携带的人民币现钞，合计可能超过海关20,000元人民币出境携带上限——此时务必改选银行转账或机场合法换汇。"
+      ],
+      "structured_facts": {
+        "cash_payout_max_net_refund_cny": 20000,
+        "over_20000_net_refund_method": "仅限银行转账（Bank Transfer Only）",
+        "cash_arrival_time": "当场即时领取人民币现钞",
+        "alipay_pilot_arrival_time": "试点口岸/网点核验后实时到账（以现场支持为准）",
+        "bank_card_transfer_exact_days_by_issuer": null,
+        "verified_major_agency_example": "中国银行等经省市税务机关选定的退税代理机构"
+      },
+      "sources": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/dgsw_yhssyshj2024_ldjj/2025-09/28/content_6bd401f2991949ada9a47f93bd0662be.shtml",
+          "publisher": "国家税务总局广东省税务局官网（2025年9月28日）",
+          "tier": "S1",
+          "excerpt": "官方介绍境外旅客通过支付宝“碰一下”/退税码实现离境退税款实时入账电子钱包的新模式。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/gkmlpt/content/12/12461/post_12461314.html",
+          "publisher": "深圳市财政局官网（2025年10月28日）",
+          "tier": "S1",
+          "excerpt": "明确2万元人民币以内可自主选择现金或银行转账等多元化退税方式，超2万元通过银行转账退付。"
+        },
+        {
+          "url": "https://www.boc.cn/aboutboc/bi1/201507/t20150702_5238930.html",
+          "publisher": "中国银行官网（离境退税代理机构服务说明）",
+          "tier": "S1",
+          "excerpt": "说明中国银行作为指定离境退税代理机构承担审核、现金发放与银行转账职责。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.policy.2025-2026-national-upgrade-200-20000",
+      "domain": "payments_tax_shopping",
+      "subtopic": "national_policy_thresholds",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "2025–2026中国离境退税核心新政：起退点降至200元、现金上限提至20,000元及“2.0版”升级",
+      "title_en": "China's 2025–2026 Departure Tax Refund Upgrade: CNY 200 Minimum Spend, CNY 20,000 Cash Cap & 2.0 Rules",
+      "summary_zh": "根据商务部、财政部、国家税务总局等6部门2025年4月印发的《关于进一步优化离境退税政策扩大入境消费的通知》（商消费发〔2025〕84号）以及2026年5月18日六部门联合推出的离境退税“2.0版”八项升级措施，中国离境退税门槛大幅放宽：同日同店起退点由500元降至200元人民币；现金退税上限由10,000元提至20,000元人民币；适用对象为在中国内地连续居住不超过183天的外籍人士及港澳台同胞，标准离境退税要求购物日距离境日不超过90天。",
+      "summary_en": "Under the April 2025 six-ministry Notice on Optimizing Departure Tax Refund Policies (Document No. 84 [2025]) and the May 18, 2026 '2.0 Version' eight-measure upgrade jointly issued by MOFCOM, MOF, STA, and partner ministries, China lowered the minimum daily single-store spend from CNY 500 to CNY 200 and doubled the cash refund ceiling from CNY 10,000 to CNY 20,000. Eligible travelers include foreign nationals and Hong Kong/Macao/Taiwan compatriots staying in the Chinese mainland for no more than 183 consecutive days, departing within 90 days of purchase for standard refunds.",
+      "applicability": {
+        "who": "在中国内地连续居住不超过183天的外国人和港澳台同胞",
+        "when": "2025年4月起实施200元起退点与20,000元现金上限；2026年7月1日起叠加实施1万元以下小额随机抽检、无纸化及跨区互认等“2.0版”措施",
+        "conditions": [
+          "同一境外旅客同一日在同一退税商店购买退税物品金额达到200元人民币及以上",
+          "退税物品须尚未启用或消费，且离境日距购买日不超过90天（若办理“即买即退”，须遵守28天内离境承诺期）",
+          "必须由本人随身携带或随行托运出境（不可代购邮寄离境）"
+        ],
+        "limitations": [
+          "并非所有中国零售商都是退税商店，仅限经税务机关备案、张贴“退税商店（TAX FREE）”官方标识的商店",
+          "酒店住宿、餐饮、交通、门票等服务消费及免税品不适用离境退税"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购物前先确认店铺入口或收银台是否张贴官方蓝白色“退税商店（TAX FREE）”标识，或向店员确认是否支持开具《境外旅客购物离境退税申请单》。",
+        "同日同店消费满200元人民币即可在结账时主动出示本人有效护照原件，请店员开具增值税普通发票（含数电发票）并同步录入离境退税申请单。",
+        "当场仔细核对申请单上的护照号码、英文姓名、购物日期与商品明细金额，确保与护照及发票100%一致。"
+      ],
+      "actionable_steps_en": [
+        "Before shopping, confirm the store displays the official blue-and-white 'TAX FREE' (退税商店) emblem or ask staff if they issue Departure Tax Refund Application Forms.",
+        "Once your same-day purchases at that store reach CNY 200 or more, present your original passport at checkout to request an official VAT invoice (or digital e-fapiao) plus the tax refund application form.",
+        "Check your passport number, full name spelling, purchase date, and itemized amounts on the form before leaving the store."
+      ],
+      "pitfalls_or_warnings": [
+        "若同日同店多件商品分拆开票但合计满200元，请当场请店员合并开具申请单；跨店拼凑满200元不符合单店起退条件。",
+        "在中国内地连续居住超过183天（如长期居留的外籍工作/留学人员）不具备离境退税资格。"
+      ],
+      "structured_facts": {
+        "minimum_spend_same_store_same_day_cny": 200,
+        "previous_minimum_spend_cny": 500,
+        "cash_refund_ceiling_cny": 20000,
+        "previous_cash_refund_ceiling_cny": 10000,
+        "max_consecutive_stay_days": 183,
+        "standard_exit_window_days_from_purchase": 90,
+        "instant_refund_exit_window_days_nationwide": 28,
+        "policy_2025_doc": "商消费发〔2025〕84号（2025年4月）",
+        "policy_2026_v2_issue_date": "2026-05-18",
+        "policy_2026_v2_effective_date": "2026-07-01"
+      },
+      "sources": [
+        {
+          "url": "https://szfb.sz.gov.cn/gkmlpt/content/12/12461/post_12461314.html",
+          "publisher": "深圳市财政局官网（2025年10月28日政策解读）",
+          "tier": "S1",
+          "excerpt": "官方详述2025年4月商务部等6部门《关于进一步优化离境退税政策扩大入境消费的通知》下调起退点至200元、上调现金上限至2万元等举措。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html",
+          "publisher": "国家税务总局官网英文版（STA General Office，2026年5月22日）",
+          "tier": "S1",
+          "excerpt": "发布2026年5月18日六部门离境退税“2.0版”八项举措：7月1日起1万元以下小额随机抽检、全流程无纸化、跨区互认及即买即退离境期全国统一延长至28天。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.policy.rates-11-8-and-net-9-6-calculation",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_rate_calculation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "离境退税率（11% / 8%）与代理机构2%手续费净退率（约9% / 6%）精确公式",
+      "title_en": "Departure Tax Refund Rates (11% / 8%) & Net Payout Calculation (~9% / ~6% After 2% Agency Fee)",
+      "summary_zh": "中国离境退税额以退税物品的含增值税普通发票金额直接乘以法定退税率计算：适用13%增值税税率的商品（绝大多数服装、箱包、化妆品、钟表、珠宝、数码家电等）法定退税率为11%；适用9%增值税税率的商品（如部分图书、特定加工农产品等）法定退税率为8%。退税代理机构办理退税时会从应退税额中扣除一般为发票含税金额2%的手续费，因此旅客实际到手的净退税比例分别约为发票总额的9%（11%-2%）与6%（8%-2%）。",
+      "summary_en": "China calculates gross departure VAT refunds directly on the VAT-inclusive invoice total: goods taxed at 13% VAT (apparel, bags, cosmetics, watches, jewelry, electronics, etc.) receive an 11% statutory refund rate, while goods taxed at 9% VAT (such as books and certain processed agricultural goods) receive an 8% statutory refund rate. Authorized tax refund agencies deduct a handling fee—typically 2% of the VAT-inclusive invoice price—yielding an actual net refund of roughly 9% (11% minus 2%) or 6% (8% minus 2%).",
+      "applicability": {
+        "who": "所有在华办理离境退税或“即买即退”的境外旅客",
+        "when": "全年现行税率标准（按国家增值税税率档次同步联动）",
+        "conditions": [
+          "计算基数为合法增值税普通发票（含数电发票）上注明的含增值税销售金额",
+          "部分零售商如属于增值税小规模纳税人且适用低征收率，可能无法适用标准11%/8%退税，购物前以店内开单系统核定金额为准"
+        ],
+        "limitations": [
+          "退税代理机构手续费上限按当地财政税务机关核定标准执行，通常为含税销售额的2%，具体以申请单实际打印/显示的“实退税额”为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在购物比价时，直接以含税标价的9%（常规13%税率商品）或6%（9%税率图书/农产品类）估算实际可到手的净退税金额。",
+        "例如购买标价10,000元人民币的13%增值税商品：应退增值税额=10,000×11%=1,100元；扣除2%代理手续费（200元）后，实际到手净退税款为900元人民币。",
+        "开具离境退税申请单时，核对单据上显示的“应退增值税额”、“代理手续费”及“实退税额”三项数字。"
+      ],
+      "actionable_steps_en": [
+        "When budgeting or price-comparing in China, estimate your actual take-home refund at ~9% of the tax-inclusive retail price for standard 13%-VAT merchandise (or ~6% for 9%-VAT goods like books).",
+        "Example for a CNY 10,000 item taxed at 13% VAT: gross refund = CNY 1,100 (11%), agency fee = CNY 200 (2%), net cash/card payout = CNY 900 (9%).",
+        "Verify the itemized gross refund, agency fee, and net refund figures printed or displayed digitally on your Tax Refund Application Form before leaving the store."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误将商品13%的增值税率当作实际到手退税比例——因为13%是以不含税价为税基（13/113≈11.5%），法定退税率设为含税价的11%，再扣2%代理费后净到手约为9%。",
+        "选择外币银行卡退税时，发卡行或清算组织可能另行产生汇兑点差，人民币现金或支付宝实时到账通常无二次汇损。"
+      ],
+      "structured_facts": {
+        "vat_13pct_statutory_refund_rate_pct": 11,
+        "vat_9pct_statutory_refund_rate_pct": 8,
+        "typical_agency_fee_rate_pct_of_invoice": 2,
+        "net_refund_rate_vat_13_goods_pct": 9,
+        "net_refund_rate_vat_9_goods_pct": 6,
+        "formula_zh": "实退增值税额 = 离境退税物品销售发票金额（含增值税）× 退税率（11%或8%）- 退税代理机构手续费（一般为含税发票金额的2%）",
+        "regional_agency_fee_discounts_exist": null
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/zchb/201911/t449153.html",
+          "publisher": "国家税务总局上海市税务局官网（离境退税政策汇编）",
+          "tier": "S1",
+          "excerpt": "官方明确适用13%税率物品退税率为11%、适用9%税率物品退税率为8%，以及扣除代理机构手续费（2%）的实退增值税额计算公式。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/gkmlpt/content/12/12461/post_12461314.html",
+          "publisher": "深圳市财政局官网（2025年10月28日）",
+          "tier": "S1",
+          "excerpt": "确认2025年优化新政延续11%/8%退税率结构并持续提升退税实际体验。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.ports.beijing-pek-pkx-counters-and-downtown",
+      "domain": "payments_tax_shopping",
+      "subtopic": "beijing_airport_tax_refund",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都机场（PEK）与大兴机场（PKX）离境退税海关/领款柜台及市内集中退付点",
+      "title_en": "Beijing Capital (PEK) & Daxing (PKX) Airport Tax Refund Counters & Downtown Hubs",
+      "summary_zh": "北京两大国际机场均设有完善的离境退税海关验核区与隔离区领款柜台：首都国际机场（PEK）T2、T3航站楼均设有国际出发退税海关验核与空侧代理退税服务点（主力柜台配合国际航班24小时运营）；大兴国际机场（PKX）在4层出发大厅陆侧值机岛区设有海关离境退税验核台并配套一体化托运行李传送设施，过检后于国际出发隔离区中央区域办理退税领款或预授权解除。市内方面，北京已设立三大商圈“即买即退”集中退付点并将单日即买即退累计上限提至22万元人民币。",
+      "summary_en": "Both Beijing international gateways operate comprehensive departure tax refund facilities: Beijing Capital International Airport (PEK) provides customs verification and airside refund agency counters across Terminals 2 and 3 (covering 24-hour international flight operations), while Beijing Daxing International Airport (PKX) features landside customs verification integrated with baggage drop on the 4th floor departure hall and airside refund counters in the international departure zone. Downtown Beijing also operates three centralized Instant Tax Refund hubs with a raised daily cap of CNY 220,000.",
+      "applicability": {
+        "who": "从北京首都国际机场（PEK）或北京大兴国际机场（PKX）出境的境外旅客",
+        "when": "全年覆盖国际航班运行时段",
+        "conditions": [
+          "具体值机岛号与登机口附近柜台位置可能因航站楼改造微调，到场请跟随机场中英文“Tax Refund / 离境退税”发光指引牌"
+        ],
+        "limitations": [
+          "首都机场T2与T3相距较远，务必核对所乘国际航班航站楼并预留充足通行与验核时间",
+          "PEK T3与PKX 2026年底具体承办公告退税代理银行窗口确切编号以机场现场标识为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在北京市内各大百货（如王府井、国贸/SKP、燕莎奥莱等参与商店及三大集中退付点）购物时，可按需选择当场“即买即退”或保留单据至机场办理。",
+        "从大兴机场（PKX）离境且携带托运退税商品时，先前往4层出发大厅陆侧海关离境退税验核区（D岛区域）查验并直接通过配套传送带办理行李托运，过安检/边检后前往国际出发隔离区退税柜台。",
+        "从首都机场（PEK）T2或T3离境时，先在出发层陆侧海关申报验核处完成托运商品查验，再前往国际隔离区退税代理柜台办结领款或解除预授权。"
+      ],
+      "actionable_steps_en": [
+        "When shopping in downtown Beijing, use participating Instant Tax Refund department stores or the city's three centralized hubs if departing within 28 days, or save your receipts for airport processing.",
+        "When departing via Beijing Daxing (PKX) with checked tax-refund goods, go first to the 4F landside Customs verification area (Check-in Island D zone) equipped with integrated bag drop, then proceed airside to the international departure refund counter.",
+        "When departing via Beijing Capital (PEK) T2 or T3, clear landside Customs verification before dropping checked bags, then finalize payout or pre-auth release at the airside international departure refund desk."
+      ],
+      "pitfalls_or_warnings": [
+        "首都机场T3-E国际区需搭乘航站楼内小火车（APM），务必留足交通与过检时间，不要踩点办理退税。",
+        "离境退税柜台不办理普通货币兑换找零业务，大额现金（超20,000元人民币）须走银行转账。"
+      ],
+      "structured_facts": {
+        "pek_terminals_supported": [
+          "T2",
+          "T3"
+        ],
+        "pkx_landside_customs_floor": "4F出发大厅（配套行李托运衔接设施）",
+        "beijing_centralized_instant_refund_hubs_count": 3,
+        "beijing_instant_refund_daily_cap_cny": 220000,
+        "exact_gate_number_pek_t3_2026": null,
+        "exact_gate_number_pkx_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/specials/202505/t20250530_4102486.html",
+          "publisher": "北京市人民政府英文官网（2025年5月30日）",
+          "tier": "S1",
+          "excerpt": "官方发布北京外籍旅客离境退税指南，列明市内集中退付点、16+家即买即退百货及单日22万元限额。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html",
+          "publisher": "北京市人民政府英文官网（2025年4月29日）",
+          "tier": "S1",
+          "excerpt": "报道北京大兴国际机场优化离境退税海关验核与行李托运一体化便利流程。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.ports.chengdu-tfu-and-hangzhou-hgh-hubs",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_hubs_tfu_hgh",
+      "cities": [
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都天府机场（TFU T1）与杭州萧山机场（HGH T4）区域国际枢纽离境退税实操",
+      "title_en": "Regional International Hubs: Chengdu Tianfu (TFU T1) & Hangzhou Xiaoshan (HGH T4) Tax Refund Guide",
+      "summary_zh": "作为中西部与长三角重要入境门户，成都天府国际机场（TFU）与杭州萧山国际机场（HGH）均已建成成熟的离境退税及“一窗通办/无纸化”通道：成都天府机场国际航班集中在1号航站楼（T1），值机托运前先于海关退税申报台完成查验，过检后隔离区退税代理领款中心位于T1 117号登机口旁；杭州萧山机场国际航班集中在4号航站楼（T4），国际出发边防检查后向西约80米左侧设有离境退税服务柜台，并配套支持小额快速自助验核。",
+      "summary_en": "Two major regional international gateways operate streamlined departure tax refund desks: at Chengdu Tianfu International Airport (TFU), international departures use Terminal 1—complete landside customs verification before bag drop, then visit the airside Tax Refund Service Center next to Gate 117; at Hangzhou Xiaoshan International Airport (HGH), international departures use Terminal 4, where the airside tax refund counter is located approximately 80 meters west (left side) after exiting immigration control, supported by fast verification facilities.",
+      "applicability": {
+        "who": "经成都天府国际机场（TFU）或杭州萧山国际机场（HGH）直飞出境的境外旅客",
+        "when": "全年国际航班开放时段（具体柜台夜间值守时段以机场当日航班排期为准）",
+        "conditions": [
+          "成都双流机场（CTU）目前以国内航班为主，国际与港澳台离境退税主要在天府机场（TFU）T1办理",
+          "托运行李中的液体与大件退税物品在TFU与HGH同样须在值机托运前先向海关申报查验"
+        ],
+        "limitations": [
+          "天府机场距成都市区较远（地铁18号线/打车约需50–70分钟），加上退税核验建议至少提前3小时从市区出发",
+          "两机场2026年底夜间深夜时段退税柜台是否24小时人工值守未在本次公开页逐一核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从成都天府机场（TFU）T1离境时，提前携护照、未拆封商品与退税单前往海关申报验核（支持无纸化及小额抽检），过边检安检后直奔T1 117号登机口旁的退税代理服务中心领款或解除预授权。",
+        "从杭州萧山机场（HGH）T4离境时，托运类退税物品先按机场“海关申报/Tax Refund”标识完成陆侧海关核验，通过边检后向西步行约80米至左侧离境退税柜台办结手续。",
+        "在成都春熙路/太古里或杭州湖滨/武林商圈购物时，亦可留意市内“即买即退”集中退付点以减少机场排队。"
+      ],
+      "actionable_steps_en": [
+        "When departing Chengdu Tianfu (TFU) T1, clear customs verification with sealed items before checking bags, then visit the airside Tax Refund Service Center beside Gate 117 after security and immigration.",
+        "When departing Hangzhou Xiaoshan (HGH) T4, clear landside Customs for checked tax-refund goods first, then after immigration walk roughly 80 meters west to the tax refund counter on the left.",
+        "Allow extra commute time to TFU (50–70 minutes from central Chengdu) so you never rush through customs inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿跑错成都双流（CTU）与天府（TFU）两座机场；国际出港与离境退税核心服务设于天府机场T1。",
+        "深夜红眼航班出发前建议提前致电机场客服确认退税代理柜台是否有人值守或支持自助投递/线上办理。"
+      ],
+      "structured_facts": {
+        "tfu_international_terminal": "T1",
+        "tfu_airside_refund_counter": "T1隔离区内117号登机口旁",
+        "hgh_international_terminal": "T4",
+        "hgh_airside_refund_counter": "T4国际出发边防检查后向西约80米左侧",
+        "tfu_24h_staffed_confirmed": null,
+        "hgh_24h_staffed_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chengdu.gov.cn/cdsrmzf/c169603/2026-07/02/content_1c26e4f638ab46c480c093b215bd3329.shtml",
+          "publisher": "成都市人民政府官网（2026年7月2日）",
+          "tier": "S1",
+          "excerpt": "官方发布成都天府国际机场离境退税“一窗通办”、无纸化及小额抽检升级举措。"
+        },
+        {
+          "url": "https://www.hzairport.com/mobile/shopping/index/poscate/service.html",
+          "publisher": "杭州萧山国际机场官网（旅客服务设施指引）",
+          "tier": "S1",
+          "excerpt": "官方标注杭州萧山国际机场T4航站楼国际出发边防检查后向西约80米左侧的离境退税服务柜台位置。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.ports.guangzhou-can-and-shenzhen-six-ports",
+      "domain": "payments_tax_shopping",
+      "subtopic": "gba_ports_can_szx",
+      "cities": [
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州白云机场（CAN）扫码快验与深圳宝安机场（SZX，24小时服务）及深圳六大退税口岸",
+      "title_en": "Guangzhou Baiyun (CAN) QR Verification & Shenzhen's 24-Hour SZX Airport Plus 6 Tax-Refund Ports",
+      "summary_zh": "粤港澳大湾区离境退税口岸网络高度密集：广州白云国际机场（CAN）已自2026年7月1日起全面落地无纸化扫码验核与1万元以下小额免开箱随机抽检，支持现金、银行卡及支付宝扫码退税，同时市内天河等核心商圈已设多个集中退付点；深圳方面，深圳宝安国际机场（SZX T3）已于2026年8月10日起正式启用“人工柜台+多语种自助机”结合的24小时全天候离境退税服务，且深圳全市共有6个水陆空离境退税口岸——宝安机场、蛇口邮轮母港、文锦渡口岸、福田口岸、罗湖口岸与深圳湾口岸。",
+      "summary_en": "The Greater Bay Area offers China's densest multi-modal departure tax refund port network. At Guangzhou Baiyun International Airport (CAN), paperless QR customs verification and under-CNY 10,000 random spot checks launched July 1, 2026, supporting cash, bank card, and Alipay refunds alongside downtown centralized hubs. In Shenzhen, Bao'an International Airport (SZX T3) launched 24/7 departure tax refund operations on August 10, 2026 combining staffed counters with multilingual self-service kiosks, and travelers can exit via six approved Shenzhen air, sea, and land tax-refund ports: SZX Airport, Shekou Cruise Homeport, Wenjindu, Futian, Luohu, and Shenzhen Bay.",
+      "applicability": {
+        "who": "经广州白云机场或深圳机场/水路/深港陆路口岸离境的外籍及港澳台旅客",
+        "when": "CAN扫码快验自2026年7月1日起；SZX 24小时离境退税自2026年8月10日起",
+        "conditions": [
+          "经深圳陆路口岸（福田、罗湖、深圳湾、文锦渡）步行或乘车赴港离境办理退税时，必须走设有海关离境退税申报窗口的指定旅检通道，切勿直接走快捷通道未核验就出境",
+          "广州与深圳均已纳入2026年粤闽及五省区“即买即退”跨省互认网络"
+        ],
+        "limitations": [
+          "深港陆路口岸有各自固定开关闸运营时间（非全天候24小时，除特定口岸旅检安排外），陆路过关退税务必预留海关核验与退税柜台排队时间",
+          "西九龙高铁站等未列入上述深圳6口岸名单的出境通道须事先核实是否已开通离境退税"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从广州白云机场（CAN）离境时，提前携带密封商品前往国际出发区海关验核台出示电子退税二维码，1万元以下按系统抽检免开箱放行，过检后在隔离区退税代理柜台领现、退卡或支付宝秒退。",
+        "从深圳宝安机场（SZX T3）搭乘任意时段（含红眼航班）国际航班，均可享受24小时离境退税人工或自助服务。",
+        "计划经深港陆路口岸（福田、罗湖、深圳湾、文锦渡）或蛇口邮轮母港离境赴港的旅客，出境前按口岸指引先在海关旅检退税核验处查验未拆封商品，随后于隔离区退税点完成领款或预授权解除。"
+      ],
+      "actionable_steps_en": [
+        "At Guangzhou Baiyun (CAN), present your tax-refund QR code and sealed goods at the international departure customs desk (under-CNY 10,000 claims follow random spot checks), then collect cash, card, or Alipay payout airside.",
+        "At Shenzhen Bao'an (SZX T3), utilize the 24-hour staffed counters and multilingual self-service machines regardless of flight departure hour.",
+        "If exiting overland to Hong Kong via Futian, Luohu, Shenzhen Bay, or Wenjindu (or by ferry at Shekou Cruise Homeport), stop at the designated Customs tax-refund inspection lane before clearing immigration, then finalize payout inside the exit control zone."
+      ],
+      "pitfalls_or_warnings": [
+        "从福田、罗湖或深圳湾陆路口岸赴港时，若直接刷证件走边检快捷通道（e-Channel）而出境大厅未先经海关验核，出境后将无法回头补验退税。",
+        "深圳与广州均推行“一单一包”防拆封装，切勿在高铁/地铁前往口岸途中拆开购物密封袋。"
+      ],
+      "structured_facts": {
+        "can_paperless_qr_launch_date": "2026-07-01",
+        "szx_24hour_service_launch_date": "2026-08-10",
+        "shenzhen_six_approved_ports": [
+          "深圳宝安国际机场 (SZX)",
+          "蛇口邮轮母港 (Shekou Cruise Homeport)",
+          "文锦渡口岸 (Wenjindu)",
+          "福田口岸 (Futian)",
+          "罗湖口岸 (Luohu)",
+          "深圳湾口岸 (Shenzhen Bay)"
+        ],
+        "west_kowloon_hsr_port_tax_refund_status": null,
+        "can_t1_t2_exact_gate_numbers_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/visitors/travellinginGZ/content/post_10943047.html",
+          "publisher": "广州市人民政府英文官网（2026年7月29日）",
+          "tier": "S1",
+          "excerpt": "官方发布自2026年7月1日起广州白云国际机场启用扫码验核、1万元以下免开箱随机抽检、无纸化及天河集中退付点升级。"
+        },
+        {
+          "url": "https://www.szft.gov.cn/en/news/news/content/post_12962271.html",
+          "publisher": "深圳市福田区人民政府英文官网（2026年8月18日）",
+          "tier": "S1",
+          "excerpt": "官方报道深圳宝安国际机场自2026年8月10日起全面启用“人工+自助”24小时离境退税服务。"
+        },
+        {
+          "url": "https://www.szpsq.gov.cn/English/SERVICES/Checkpoints/content/post_12295213.html",
+          "publisher": "深圳市坪山区人民政府英文官网（口岸指南）",
+          "tier": "S1",
+          "excerpt": "官方完整列出深圳六大离境退税口岸（宝安机场、蛇口邮轮母港、文锦渡、福田、罗湖、深圳湾）。"
+        },
+        {
+          "url": "https://en.by.gov.cn/2025-10/16/c_1132750.htm",
+          "publisher": "广州市白云区人民政府英文官网（2025年10月16日）",
+          "tier": "S1",
+          "excerpt": "介绍白云机场国际出发隔离区离境退税与支付宝/现金/银行卡多元领款通道。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.ports.shanghai-pvg-sha-counters-and-kiosks",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shanghai_airport_tax_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东机场（PVG T1/T2）2026智能自助验核终端与隔离区24小时退税柜台实操",
+      "title_en": "Shanghai Pudong (PVG T1/T2) 2026 Smart Self-Service Tax Refund Kiosks & 24-Hour Airside Counters",
+      "summary_zh": "上海浦东国际机场（PVG）在T1与T2均设完整离境退税设施：T1、T2陆侧3层出发联检区附近均设海关验核点，空侧隔离区24小时退税领款柜台分别位于T1主楼19号登机口附近（卫星厅G135附近）以及T2主楼D83号登机口附近（卫星厅G152附近）。2026年7月起，浦东机场T2出发公共区F岛全新启用智能自助离境退税设施：单笔10,000元及以下退税旅客可直接在自助终端扫码查询是否被随机抽检，未抽中直接免人工查验放行，抽中者可在配备实时英汉语音转写翻译的视频智慧终端快速完成海关验核，全程支持数电发票无纸化。",
+      "summary_en": "Shanghai Pudong International Airport (PVG) operates full customs and 24-hour airside tax refund services in both terminals: landside customs inspection is on the 3rd floor near the Joint Inspection Area of T1 and T2, while 24-hour airside refund agency counters sit near Gate 19 in T1 (and Satellite G135) and near Gate D83 in T2 (and Satellite G152). In July 2026, PVG T2 Island F launched smart self-service kiosks where travelers with single claims of CNY 10,000 or less scan to see if randomly selected—unselected claims clear immediately without manual check, and selected claims use smart video terminals featuring real-time English translation and paperless invoice lookup.",
+      "applicability": {
+        "who": "从上海浦东国际机场（PVG）出境（及虹桥机场T1出境）的境外旅客",
+        "when": "浦东主楼退税柜台全年24小时运行；T2 F岛智能自助终端自2026年7月起正式启用",
+        "conditions": [
+          "卫星厅（S1/S2）出发旅客请留意主楼与卫星厅退税点分布及开放时段，深夜红眼航班优先在主楼24小时柜台办结后再乘捷运前往卫星厅"
+        ],
+        "limitations": [
+          "虹桥国际机场（SHA）T1虽亦设有国际出发离境退税柜台，但具体2026年底登机口编号与自助机部署情况需以机场当日指引为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从浦东T2离境且单笔退税购物≤10,000元时，先前往3层出发公共区F岛自助离境退税终端扫描护照/退税二维码，确认是否被随机抽检。",
+        "若终端提示免实物查验，直接正常办理托运并过检；若提示中签或单笔超过10,000元，按指引在F岛智能视频核验终端或人工海关台出示未拆封商品完成验核。",
+        "通过安检与边检进入国际候机区后，T1旅客前往19号登机口附近（或卫星厅G135）、T2旅客前往D83号登机口附近（或卫星厅G152）的退税代理柜台领取现金/转账或解除预授权。"
+      ],
+      "actionable_steps_en": [
+        "At PVG Terminal 2 with single claims of CNY 10,000 or less, head first to the self-service tax refund kiosks at Island F (3F public departure hall) to check random inspection status.",
+        "If cleared without physical inspection, drop your bags and proceed through security; if selected (or over CNY 10,000), complete verification at the Island F smart video terminal (with live English translation) or staffed Customs desk before bag drop.",
+        "Airside after immigration, proceed to the 24-hour refund counter near Gate 19 (T1) / Gate G135 (S1) or Gate D83 (T2) / Gate G152 (S2) to collect payout or release your instant-refund hold."
+      ],
+      "pitfalls_or_warnings": [
+        "浦东机场T1/T2主楼通往S1/S2卫星厅需搭乘捷运列车，建议在主楼24小时退税柜台办完手续再前往卫星厅登机口，避免卫星厅柜台夜间关闭或排队误机。",
+        "F岛自助终端前请勿先托运行李，以防系统随机抽中实物查验时拿不出商品。"
+      ],
+      "structured_facts": {
+        "pvg_t1_customs": "T1 3层出发陆侧联检区附近",
+        "pvg_t1_airside_refund_counters": [
+          "主楼19号登机口附近（24小时）",
+          "S1卫星厅G135登机口附近"
+        ],
+        "pvg_t2_customs_and_kiosks": "T2 3层出发陆侧联检区及F岛智能自助查验/英文翻译视频核验终端（2026年7月启用）",
+        "pvg_t2_airside_refund_counters": [
+          "主楼D83号登机口附近（24小时）",
+          "S2卫星厅G152登机口附近"
+        ],
+        "sha_t1_exact_counter_gate_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20260715/855609f26faf477482d34943a3de625e.html",
+          "publisher": "上海市人民政府英文官网（2026年7月15日）",
+          "tier": "S1",
+          "excerpt": "官方详述浦东机场T2出发公共区F岛启用1万元以下自助抽检终端、带实时英文转写翻译的智能视频验核终端及数电发票无纸化功能。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240926/c63374ea0ec74e6992012115038db097.html",
+          "publisher": "上海市人民政府英文官网（离境退税网点目录）",
+          "tier": "S1",
+          "excerpt": "列明浦东机场T1 19号登机口/G135、T2 D83号登机口/G152等隔离区退税柜台位置及24小时服务信息。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240313/55aec996b80949bc818fb4486ea2f50f.html",
+          "publisher": "上海市人民政府英文官网（海关验核指引）",
+          "tier": "S1",
+          "excerpt": "列明浦东机场T1/T2 3层联检区海关验核点位置。"
+        }
+      ]
+    },
+    {
+      "id": "taxrefund.rules.unopened-sealed-bag-and-paperless-spot-check",
+      "domain": "payments_tax_shopping",
+      "subtopic": "customs_sealed_bag_and_paperless",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "海关核验“未启用未消费”封袋硬规定、“一单一包”打码与2026年7月1万元以下小额抽检",
+      "title_en": "Mandatory Unopened/Sealed-Bag Customs Rule, 'One Receipt One Bag' & July 2026 Under-CNY 10,000 Spot Checks",
+      "summary_zh": "离境退税物品在通过口岸海关验核前，必须保持“尚未启用或未消费”状态；在推行“封装打码（一单一包）”的退税商店，店员会使用防拆封标准密封袋将退税商品与申请单二维码封装绑定，旅客出境前严禁自行拆封。自2026年7月1日起，中国离境退税迈入全面无纸化与分级查验时代：单笔申报金额在10,000元人民币以下的小额退税实行海关随机抽检（未中签者免人工开箱验核，直接放行），10,000元及以上仍须逐件实物验核；且依托数电发票系统数据互通，海关与代理机构在线调取电子单据，不再强制要求提交纸质申请单与纸质发票。",
+      "summary_en": "Tax-refund merchandise must remain strictly unused and unconsumed until clearing departure customs. At stores implementing China's 'One Receipt, One Sealed Bag' (封装打码 / 一单一包) protocol, items are sealed in tamper-evident QR-coded bags that must NEVER be opened before customs clearance. Starting July 1, 2026, China adopted paperless verification via digital VAT invoices (数电发票) and risk-based random spot checks for claims under CNY 10,000—meaning non-selected claims skip manual bag opening, while claims of CNY 10,000 or more still undergo full physical inspection.",
+      "applicability": {
+        "who": "所有申请离境退税（含常规与即买即退）的境外旅客",
+        "when": "2025年深圳/上海/北京等推行“封装打码”，2026年7月1日起全国推行1万元以下随机抽检与无纸化",
+        "conditions": [
+          "即使单笔不足1万元可能免抽检，商品依然必须处于未拆封、未启用、未消费状态并随身/随行携带至口岸，以防被系统随机抽中开箱查验"
+        ],
+        "limitations": [
+          "禁止/限制出境物品（如象牙、未经许可文物）、增值税免税商品、在境内已拆封穿戴/食用/激活使用的物品一律不得享受离境退税"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在退税商店结账封装后，绝对不要拆开透明密封袋、撕毁封口条或剪掉服装吊牌；电子产品与化妆品保持原厂塑封未拆封、未激活。",
+        "即使2026年7月起推行数电发票无纸化核验，仍建议将商家发送的电子发票PDF及申请单二维码截图保存在手机离线相册中以备查核。",
+        "单笔≤10,000元人民币的商品抵达支持自助终端的机场（如浦东T2 F岛）先扫码查询是否被随机抽中；若中签或单笔≥10,000元，完整出示密封袋交海关扫码或实物查验。"
+      ],
+      "actionable_steps_en": [
+        "Keep every tamper-evident tax-refund bag sealed, all retail price tags attached, and cosmetics/electronics factory-sealed and unactivated until you clear departure customs.",
+        "Although paperless lookup took effect on July 1, 2026, save offline screenshots of your digital VAT invoice (数电发票) and tax refund QR code on your phone as backup.",
+        "For claims under CNY 10,000 at airports equipped with self-service kiosks (such as PVG T2 Island F), scan your passport/QR code first to check if selected for inspection; for selected claims or claims of CNY 10,000+, present the sealed goods for physical customs verification."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿因“1万元以下实行随机抽检”就提前把新买的衣服穿在身上或拆开化妆品试用——一旦被系统随机抽中实物查验发现已拆封或已启用，海关将直接拒签退税单（即买即退还将被倒扣信用卡预授权）。",
+        "拆毁“封装打码”防拆袋封口条即丧失“免拆封秒级扫码验核”资格，甚至可能被认定为已启用。"
+      ],
+      "structured_facts": {
+        "unused_unconsumed_mandatory": true,
+        "sealed_bag_protocol_zh": "封装打码（一单一包一码）",
+        "random_spot_check_threshold_cny": 10000,
+        "random_spot_check_effective_date": "2026-07-01",
+        "paperless_e_fapiao_verification_effective_date": "2026-07-01",
+        "full_physical_check_threshold_cny": 10000,
+        "excluded_items": [
+          "禁止/限制出境物品",
+          "享受增值税免税政策的物品",
+          "餐饮住宿交通等服务项目",
+          "已拆封启用或消费的商品"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html",
+          "publisher": "国家税务总局官网英文版（2026年5月22日）",
+          "tier": "S1",
+          "excerpt": "官方明确自2026年7月1日起对1万元以下小额退税实行随机抽检，并实现电子退税申请单与发票在线无纸化验核。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12377188.html",
+          "publisher": "深圳市财政局官网（封装打码通告）",
+          "tier": "S1",
+          "excerpt": "明确“一单一包”防拆封密封袋与二维码绑定机制，实现海关核验提速。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw31406/20250515/d4cf113af9a9451ca8ce674aea497a51.html",
+          "publisher": "上海市人民政府官网（2025年5月15日）",
+          "tier": "S1",
+          "excerpt": "阐述数电发票在线调取接入离境退税管理系统与“封装打码”便利化核验。"
+        },
+        {
+          "url": "https://jiangsu.chinatax.gov.cn/art/2026/8/21/art_22643_1775582.html",
+          "publisher": "国家税务总局江苏省税务局官网（2026年8月21日）",
+          "tier": "S1",
+          "excerpt": "重申退税物品须保持未启用未消费状态及封装打码规范。"
+        }
+      ]
+    },
+    {
+      "id": "policies_safety.customs.cash-currency-20000rmb-5000usd-declaration",
+      "domain": "policies_safety",
+      "subtopic": "customs_baggage_cash",
+      "cities": [
+        "national"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "进出境现金申报红线：人民币 ¥20,000 限额与外币折合 US$5,000 申报",
+      "title_en": "China Customs Cash Limits: RMB 20,000 Cap & US$5,000 Foreign Currency Declaration",
+      "summary_zh": "中国海关对进出境旅客携带现钞实行严格额度管理：1）人民币现钞每人每次进出境限额均为 20,000 元，超出部分严禁携带出入境；2）外币现钞折合超过 5,000 美元（含等值欧元、英镑、日元等）入境时必须向海关书面申报；若携带超过等值 5,000 美元外币现钞出境，须凭本人入境时海关签章的书面申报单或银行/外汇局签发的《携带外汇出境许可证》放行。",
+      "summary_en": "China Customs enforces strict cash controls for both inbound and outbound travelers: (1) RMB cash is strictly capped at RMB 20,000 per person per trip in either direction; (2) foreign currency cash equivalent to more than US$5,000 must be declared in writing on entry. To take more than US$5,000 equivalent in foreign cash out of China, you must present either your Customs-stamped inbound declaration form or an official Foreign Currency Carry Permit issued by a bank or SAFE.",
+      "applicability": {
+        "who": "所有进出中国内地的国际及港澳台旅客",
+        "when": "每次入境及出境过海关时",
+        "conditions": [
+          "仅计算实际携带的纸币/硬币现钞（不含银行卡、信用卡余额及移动支付账户余额）",
+          "多种外币现钞按当日折算汇率合并计算是否超过等值 5,000 美元"
+        ],
+        "limitations": [
+          "人民币超过 20,000 元即使主动申报也不允许直接超额携行出入境",
+          "如入境携带超 5,000 美元外币现钞未走红通道申报，离境带回剩余超额现钞时将因无入境申报凭据而受阻并面临处罚"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通短期旅行尽量使用绑定国际卡的支付宝/微信支付或 ATM 按需取现，避免携带大额纸币。",
+        "如确需携带等值 >5,000 美元外币现钞入境，抵华务必走红色申报通道填报并妥善保管海关签章回执至离境。",
+        "出境前清点随身人民币现钞，确保每人不超过 20,000 元；多余人民币可在银行或机场正规兑换点换回外币或存入卡内。"
+      ],
+      "actionable_steps_en": [
+        "For routine travel, rely on Alipay/WeChat Pay linked to international cards or local ATM withdrawals rather than carrying large cash sums.",
+        "If bringing more than US$5,000 equivalent in foreign currency cash into China, declare it in the Red Channel and keep the Customs-stamped copy until you exit.",
+        "Count your RMB cash before departure so you never carry over RMB 20,000 per person across the border."
+      ],
+      "pitfalls_or_warnings": [
+        "未申报超额携行现钞出入境被海关查获，可能面临行政罚款及现钞暂扣。",
+        "离境退税若领取接近 20,000 元现金，叠加上原有随身人民币现金可能意外突破 20,000 元出境上限，大额退税建议直接选择银行转账。"
+      ],
+      "structured_facts": {
+        "rmb_cash_limit_inbound_cny": 20000,
+        "rmb_cash_limit_outbound_cny": 20000,
+        "foreign_currency_declaration_threshold_usd": 5000,
+        "stamped_entry_declaration_required_for_reexport": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "International Services Shanghai (China Customs Guide)",
+          "tier": "S1",
+          "excerpt": "Official guide detailing the RMB 20,000 cash limit and the US$5,000 equivalent foreign currency declaration rule for inbound and outbound passengers."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Inbound travelers intending to re-export over US$5,000 equivalent in foreign currency cash must declare on entry and keep the endorsed form."
+        }
+      ],
+      "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
+    },
+    {
+      "id": "policies_safety.customs.departure-tax-refund-2026-paperless-and-sampling",
+      "domain": "policies_safety",
+      "subtopic": "customs_tax_refund",
+      "cities": [
+        "national"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2026-07-01 起离境退税无纸化、海关分层抽验与 ¥20,000 现金/转账规则",
+      "title_en": "Paperless Departure Tax Refund (Since July 1, 2026), Tiered Customs Checks & RMB 20,000 Cash Cap",
+      "summary_zh": "自 2026 年 7 月 1 日起，中国离境退税支持无纸化电子办理并实行海关分层验核：单笔退税销售额 1 万元人民币以下的申请单按一定比例随机抽取实物验核，1 万元及以上的逐单验核实物。旅客离境时仍须主动前往口岸海关退税验核点申报（拟托运物品在海关验核完成或确认免验前严禁先行托运）。退税款以人民币支付：退税额 ≤20,000 元可选现金或银行转账；超过 20,000 元的整笔通过银行转账发放。",
+      "summary_en": "Effective July 1, 2026, China permits paperless departure tax refund processing and uses tiered Customs verification: applications under RMB 10,000 in refund-eligible sales are subject to random physical spot-checks, while claims of RMB 10,000 or more undergo mandatory physical inspection. Travelers must still proactively report to the port's Customs tax-refund desk before checking in any refund-eligible luggage. Refunds are paid in RMB: claims up to RMB 20,000 may be received in cash or bank transfer, whereas claims above RMB 20,000 must be paid entirely via bank transfer.",
+      "applicability": {
+        "who": "在中国设有离境退税代理机构的开放口岸办理离境退税的境外旅客",
+        "when": "2026-07-01 起施行无纸化及分层验核规则",
+        "conditions": [
+          "无论在内地哪座城市购物，均在实际离境且设有退税代理机构的口岸办理",
+          "需要托运的退税物品，必须在办理行李托运前先完成海关退税申报与验核（或系统确认免实物验核）"
+        ],
+        "limitations": [
+          "并非所有中国小型口岸均设有退税代理机构，离境前须核实离境机场/港口是否支持离境退税",
+          "随机抽验不等于免申报——跳过海关验核点直接过安检将无法在隔离区内领款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵达离境机场后，先不要交运装有退税商品的托运行李；携护照、商品、退税申请单（电子或纸质）及发票前往出发大厅海关退税验核点/自助端主动申报。",
+        "由海关确认是否抽中实物查验：≥1 万元申请单必查实物；<1 万元按系统随机抽查，确认放行并完成验核签章/电子核销后再办理值机托运。",
+        "通过出境边检与安检进入隔离区后，前往指定退税代理柜台凭护照领取人民币退税款（≤20,000 元可选现金或银行卡/移动支付转账，>20,000 元须银行转账）。"
+      ],
+      "actionable_steps_en": [
+        "At your departure airport, do NOT check in baggage containing tax-refund goods yet; go first to the landside Customs tax-refund desk/kiosk with your passport, goods, form, and invoice.",
+        "Complete Customs declaration: claims of RMB 10,000+ require physical inspection, while claims under RMB 10,000 are randomly sampled; only check in your suitcase after Customs confirms clearance.",
+        "After clearing exit immigration and security, visit the airside tax-refund agency desk with your passport to receive your RMB payout (cash or transfer up to RMB 20,000; bank transfer only above RMB 20,000)."
+      ],
+      "pitfalls_or_warnings": [
+        "致命失误：先办值机把退税奢侈品或电子产品托运进货舱，再去海关验核点——若被抽中或满 1 万元必查实物，因无法出示实物将直接失去全部退税资格。",
+        "切勿误以为“无纸化”或“<1 万元随机抽验”就不需要去海关柜台报到。"
+      ],
+      "structured_facts": {
+        "paperless_and_sampling_effective_date": "2026-07-01",
+        "random_sampling_threshold_cny": 10000,
+        "mandatory_inspection_at_or_above_cny": 10000,
+        "cash_refund_max_cny": 20000,
+        "above_20000_payout_method": "bank_transfer_only",
+        "must_declare_before_baggage_checkin": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
+          "publisher": "中国政府网（国务院政策文件库）",
+          "tier": "S1",
+          "excerpt": "关于离境退税无纸化办理及海关分类验核（1 万元以下随机抽验、1 万元及以上逐单验核）的官方政策文件（2026 年 7 月 1 日起实施）。"
+        },
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+          "publisher": "中国政府网（国务院政策文件库）",
+          "tier": "S1",
+          "excerpt": "2026 年离境退税优化实施配套细则与海关验核操作口径。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "退税额不超过 2 万元可选现金或银行转账，超过 2 万元整笔采用银行转账。"
+        }
+      ],
+      "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
+    },
+    {
+      "id": "policies_safety.customs.departure-tax-refund-instant-28d-preauth",
+      "domain": "policies_safety",
+      "subtopic": "customs_tax_refund",
+      "cities": [
+        "national"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "离境退税“即买即退”办理条件、28 天离境红线与信用卡预授权追回机制",
+      "title_en": "Refund-Upon-Purchase (Instant Tax Refund): 28-Day Departure Deadline & Credit Card Pre-Auth Clawback",
+      "summary_zh": "中国已在全国推广离境退税“即买即退”服务：境外旅客在试点商店或市内集中退付点购物后，签订协议书并办理本人信用卡预授权担保，即可当场领取等额人民币预付退税款。但“即买即退”离境期限大幅短于普通退税的 90 天——须在 28 天内按协议约定的日期与口岸离境，并在离境时照常完成海关验核及退税代理机构解除预授权。若逾期、未从约定口岸离境或海关验核不通过，退税代理机构将通过信用卡预授权自动追回已领款项。",
+      "summary_en": "Under China's nationwide 'Refund-Upon-Purchase' (即买即退) scheme, overseas visitors at participating stores or urban refund centers can receive their RMB refund immediately upon signing an agreement and placing a credit card pre-authorization hold. However, the exit deadline is much stricter than standard 90-day refunds: you must depart within 28 days in accordance with the agreed date and port, complete Customs verification at departure, and have the refund agency release the card hold. Failing to depart on time, exiting via a non-agreed port, or failing Customs inspection triggers automatic clawback via the credit card pre-authorization.",
+      "applicability": {
+        "who": "持有可用国际信用卡并计划在 28 天内离境、在“即买即退”试点商店购物的境外旅客",
+        "when": "2025–2026 年全国推广及 2026 年 7 月配套新规实施期间",
+        "conditions": [
+          "必须持有本人有效信用卡用于办理等额人民币预授权担保",
+          "必须签订《离境退税“即买即退”服务协议书》，并按协议约定期限（不超过 28 天）和约定离境口岸离境",
+          "离境时仍必须主动到口岸海关验核点及退税代理机构完成核销解冻"
+        ],
+        "limitations": [
+          "跨省/跨市异地离境核销是否适用，须以签署的协议条款及当地税务部门最新公告为准，切勿想当然认为任意口岸均可核销",
+          "若按期离境但商品已拆封使用导致海关验核不通过，已领款项会被追回且该笔购物不再退税"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅当确定 28 天内离境且确定离境口岸符合协议约定时，才选择“即买即退”；若行程超过 28 天或离境城市未定，请选择普通离境退税（90 天有效）。",
+        "现场保留好协议书、退税申请单及发票，注意记录协议注明的最后离境日与允许离境口岸。",
+        "离境当天务必按普通流程先找海关申报验核，再赴隔离区内退税代理柜台提交核验单解除信用卡预授权。"
+      ],
+      "actionable_steps_en": [
+        "Choose Refund-Upon-Purchase only if you are certain to depart China within 28 days through an agreed port; otherwise use ordinary departure tax refund (valid up to 90 days).",
+        "Keep the signed agreement, application form, and invoice, and double-check the exact deadline and eligible exit port(s) written on your agreement.",
+        "On departure day, complete Customs verification and present the verified record to the port's refund agency so your credit card pre-authorization is formally released."
+      ],
+      "pitfalls_or_warnings": [
+        "拿到现金≠流程结束！离境时若忘记去海关验核与代理柜台核销，信用卡预授权将在到期后直接扣款追回全部退税款。",
+        "因未从约定口岸或超过 28 天离境被追回款项的，若实际离境仍在 90 天内，可按普通离境退税重新审核；但若系海关验核不通过被追回，则永久丧失该笔退税。"
+      ],
+      "structured_facts": {
+        "instant_refund_max_departure_days": 28,
+        "credit_card_preauth_required": true,
+        "customs_verification_still_mandatory": true,
+        "clawback_on_missed_deadline_or_failed_check": true
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "国家税务总局关于推广境外旅客购物离境退税“即买即退”服务措施的公告：信用卡预授权担保、离境核验与追回机制。"
+        },
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+          "publisher": "中国政府网（国务院政策文件库）",
+          "tier": "S1",
+          "excerpt": "离境退税“即买即退”28 天离境约定期限及逾期/异地口岸处理规则。"
+        }
+      ],
+      "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
+    },
+    {
+      "id": "policies_safety.customs.departure-tax-refund-rates-and-200rmb-threshold",
+      "domain": "policies_safety",
+      "subtopic": "customs_tax_refund",
+      "cities": [
+        "national"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "中国离境退税核心规则：11%/8% 退税率、¥200 起退门槛与 90 天离境时限",
+      "title_en": "China Departure Tax Refund Core Rules: 11%/8% Rates, RMB 200 Minimum & 90-Day Limit",
+      "summary_zh": "在中国境内连续居住不超过 183 天的外国人和港澳台同胞（境外旅客），在备案的退税商店同一天同一家店购买退税物品满 200 元人民币（2025 年 4 月 26 日起由原 500 元下调），即可申请离境退税。适用 13% 增值税率的商品退税率为 11%，适用 9% 增值税率的商品退税率为 8%；退税代理机构可按规定扣除必要手续费（通常约 2%，净到手约 9% 或 6%）。物品须尚未启用或消费，购买日至离境日不超过 90 天，并由本人随身携带或随行托运出境。",
+      "summary_en": "Overseas visitors (foreign nationals and Hong Kong, Macao, and Taiwan residents staying in mainland China for no more than 183 consecutive days) can claim a departure VAT refund when spending at least RMB 200 on the same day at the same registered tax-refund shop (lowered from RMB 500 on April 26, 2025). Statutory refund rates are 11% for goods taxed at 13% VAT and 8% for goods taxed at 9% VAT, minus a necessary agency handling fee (typically ~2%, yielding roughly 9% or 6% net). Goods must remain unused/unconsumed, be taken out personally or as accompanied baggage, and exit within 90 days of purchase.",
+      "applicability": {
+        "who": "在中国内地连续居住不超过 183 天的外籍旅客及港澳台同胞",
+        "when": "2025-04-26 起执行 ¥200 起退标准",
+        "conditions": [
+          "须在挂有“退税商店（TAX FREE）”官方标识的备案商店购物",
+          "同一境外旅客同一日在同一退税商店购买退税物品金额合计 ≥200 元人民币",
+          "退税物品尚未启用或消费，且自购买日起 90 天内由本人随身携带或随行托运出境"
+        ],
+        "limitations": [
+          "食品餐饮消耗品、酒店住宿、服务消费以及《中华人民共和国禁止、限制进出境物品表》所列禁止限制出境物品不可退税",
+          "最终实得金额为法定退税率（11% 或 8%）扣除退税代理机构手续费后的净额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购物结账前确认门店为备案离境退税商店，并向店员出示本人护照原件。",
+        "单日同店消费满 200 元人民币后，索取增值税发票与《境外旅客购物离境退税申请单》（支持无纸化电子开具）。",
+        "离境前切勿拆封使用所购退税商品，于离境口岸先完成海关验核声明，再到隔离区内退税代理机构领取人民币退税款。"
+      ],
+      "actionable_steps_en": [
+        "Before paying, confirm the store is a registered Tax Free shop and present your original passport at checkout.",
+        "Once your same-day purchases at the same store reach RMB 200, request the VAT invoice and Departure Tax Refund Application Form (electronic paperless forms are supported).",
+        "Keep the goods unused and unopened until departure; declare at the port's Customs tax-refund desk first, then collect your RMB refund from the refund agency inside the restricted departure area."
+      ],
+      "pitfalls_or_warnings": [
+        "同一天在不同退税商店的消费不能合并凑满 200 元，必须是同一天、同一家退税商店满 200 元。",
+        "不要将待退税衣物穿在身上或拆封使用化妆品/电子产品，否则海关抽验发现已启用将直接拒批退税。"
+      ],
+      "structured_facts": {
+        "min_spend_cny": 200,
+        "min_spend_effective_date": "2025-04-26",
+        "previous_min_spend_cny": 500,
+        "max_consecutive_stay_days_eligibility": 183,
+        "standard_departure_window_days": 90,
+        "gross_refund_rate_standard_pct": 11,
+        "gross_refund_rate_reduced_pct": 8,
+        "typical_agency_handling_fee_pct": 2,
+        "refund_currency": "CNY"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "关于优化离境退税政策的通知：2025 年 4 月 26 日起将离境退税起退点由 500 元下调至 200 元，现金退税限额上调至 20,000 元。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "境外旅客购物离境退税管理办法：183 天连续居住上限、90 天离境时限、未启用未消费及 11%/8% 退税率规定。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250813/0d748ad7eec4436bba3ad195f60588bc.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official English guide covering RMB 200 minimum spend, 11%/8% rates, RMB 20,000 cash limit, and unused goods requirement."
+        }
+      ],
+      "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
+    }
+  ]
+}

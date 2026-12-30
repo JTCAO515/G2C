@@ -1,0 +1,1716 @@
+# China High-Speed Rail Stations, Airports, Metro & DiDi (中国高铁枢纽站、国际机场、地铁与打车出行)
+
+> Tier-1 & regional airport transfers, HSR mega-station layouts, metro contactless card tap rules and ride-hailing.
+
+- **Domain slug**: `transport` (`transport`)
+- **JSON endpoint**: https://go2china.space/datasets/domains/transport.json
+- **Markdown endpoint**: https://go2china.space/datasets/domains/transport.md
+- **Catalog**: https://go2china.space/datasets
+- **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
+- **Domain SHA-256**: `6013537210e46f7447b2a59cddc837cf121a934cb356bc967a905ad1c75a4a51`
+- **Entries**: 110 (7 packs · 102 official_fact · 8 community_experience · S1=92, S2=10, S3=8)
+- **Latest checked**: 2026-12-30
+
+## Entries (110)
+
+### One bay for two airports at Beijing Chaoyang Railway Station (北京朝阳站下火车，同一站台去两座机场)
+- **ID**: `cdx_t.transport.beijing-chaoyang-bay-ten` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: beijing
+- **Summary (EN)**: Both airport buses use bay 10 on level 2 of the transport hub. The published windows from the railway station are 08:30–22:30 to Capital and 08:30–21:30 to Daxing.
+- **Summary (ZH)**: 交通枢纽二层 10 号站台发往两场。站区公布的首都机场方向为 08:30–22:30，大兴方向为 08:30–21:30。
+- **Actionable steps**:
+  - Check PEK or PKX before going to level 2 bay 10.
+  - Check the airport and remaining departures at the bay. If too late, arrange another ride to that specific airport.
+- **Pitfalls / warnings**:
+  - 机场回程不适用。首都机场尚有车不能说明大兴还有车。
+- **Sources**:
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjcyzdq/bjcyzjtjb/202604/t20260401_4571954.html
+
+### At Airport North with a T3 flight, have your ticket ready (到机场北才发现要去 T3，先备好机票)
+- **ID**: `cdx_t.transport.can-airport-north-ticket-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou
+- **Summary (EN)**: The transport bureau lists a free 24-hour shuttle to T3 for passengers showing a flight ticket after exiting Airport North metro. If intercity rail is running, check trains to Baiyun Airport East too.
+- **Summary (ZH)**: 从机场北地铁站出站后，市交通局指引列出凭机票乘坐 24 小时免费穿梭巴士去 T3 的选择。城际仍在运营时也可查去白云机场东的车。
+- **Actionable steps**:
+  - Show your T3 ticket and ask staff about eligibility, the stop and next shuttle.
+  - For rail, check actual trains to Airport East separately from metro hours.
+- **Pitfalls / warnings**:
+  - 全天运营不代表随到随走。此指引不覆盖无票陪同人员或反向站位。
+- **Sources**:
+  - [S1] 广州市交通运输局（广州市政府门户）: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html
+
+### At Gaozeng use exit A for the Guangzhou T3 shuttle (高增转白云 T3，按新指引走 A 口)
+- **ID**: `cdx_t.transport.can-gaozeng-a` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou
+- **Summary (EN)**: The December 2026 transport guide directs riders from metro lines 3 or 9 to Gaozeng exit A, then along the covered walkway to the free T3 shuttle.
+- **Summary (ZH)**: 广州交通局 2026 年 12 月指引给出地铁 3 号线或 9 号线到高增，从 A 口经风雨连廊转 T3 免费接驳线。
+- **Actionable steps**:
+  - Before exiting, ask if the T3 shuttle still runs and follow the signs for A.
+  - Verify T3 before boarding and allow time for waiting and check-in.
+- **Pitfalls / warnings**:
+  - 没查到这条接驳线的全天运营承诺。机场北穿梭车的服务时间不适用。
+- **Sources**:
+  - [S1] 广州市交通运输局（广州市政府门户）: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html
+
+### Guangzhou South to Terminal 3 via Baiyun Airport East (广州南站换飞机，T3 对应白云机场东站)
+- **ID**: `cdx_t.transport.can-south-to-east` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou
+- **Summary (EN)**: At Guangzhou South follow signs for the Guangzhou East Ring intercity service. For T3 check that your train calls at Baiyun Airport East. Airport North serves T2.
+- **Summary (ZH)**: 去 T3 可从广州南站按换乘指引接广州东环城际，确认所乘列车停白云机场东站。机场北对应 T2。
+- **Actionable steps**:
+  - At Guangzhou South check the intercity destination and stops for Baiyun Airport East.
+  - Follow Terminal 3 signs upstairs. Use exit A or B and walk through level 2 of the transport center.
+- **Pitfalls / warnings**:
+  - 未核定每班停站及末车，不保证与高铁到达衔接。
+- **Sources**:
+  - [S1] 广州市交通运输局（广州市政府门户）: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html
+
+### From Guangzhou T3 arrivals to intercity rail with a stroller (白云 T3 带婴儿车转城际，从哪里下楼)
+- **ID**: `cdx_t.transport.can-t3-intercity-lift` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou
+- **Summary (EN)**: From either arrivals exit follow intercity rail signs to level 1 of the transport center. With a stroller or bulky bags, continue about 30 m beyond the descending escalator to the accessible lift for B2.
+- **Summary (ZH)**: 国内和国际到达出口都可跟“城际列车”指引到交通中心一层。大件行李或婴儿车可在下行扶梯处继续向前约 30 米，乘无障碍电梯到负二层。
+- **Actionable steps**:
+  - Enter level 1 of the transport center and locate the accessible lift.
+  - On B2 check for Baiyun Airport East and follow entrance B to security.
+- **Pitfalls / warnings**:
+  - 这是城际铁路入口，深夜需先查所去方向是否仍有车。
+- **Sources**:
+  - [S1] 广州市交通运输局（广州市政府门户）: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html
+
+### Chongqing East to the airport, check D620 before taking a night bus (重庆东站去江北机场，夜间疏运车会到机场吗)
+- **ID**: `cdx_t.transport.chongqing-east-d620` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chongqing
+- **Summary (EN)**: The transport commission lists D620 as a special bus between Chongqing East and Jiangbei Airport. The night service via Shangxinjie to Ciqi Street has a different destination.
+- **Summary (ZH)**: 市交通运输委把重庆东站至江北机场的 D620 列为定制公交。经上新街去磁器街的夜间疏运快线是另一条路线。
+- **Actionable steps**:
+  - Ask whether D620 operates that day and whether another airport departure remains.
+  - If service has ended, check the taxi queue estimate or confirm your booked car’s bay on the pickup display.
+- **Pitfalls / warnings**:
+  - 夜间疏运保障不能用来推算 D620 的末班。
+- **Sources**:
+  - [S1] 重庆市交通运输委员会: https://jtysw.cq.gov.cn/sy_240/jdtp/202506/t20250627_14753977.html
+
+### Chongqing airport railway, B2 is the interchange (江北机场转东环铁路，负二层还没到候车厅)
+- **ID**: `cdx_t.transport.ckg-airport-rail-levels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chongqing
+- **Summary (EN)**: The airport railway station beneath T3 uses B2 for transfers, B3 for waiting and B4 for platforms. It connects with T3A and metro line 10.
+- **Summary (ZH)**: T3 下方的东环铁路机场站分三层。负二层换乘，负三层候车，负四层站台。可从 T3A 或轨道 10 号线衔接。
+- **Actionable steps**:
+  - Check that the ticket does not name Chongqing North, West or East.
+  - Follow railway signs on B2, wait on B3 and proceed to the platform when boarding opens.
+- **Pitfalls / warnings**:
+  - 国铁东环铁路和城市轨道 10 号线的乘车凭证与入口不同。
+- **Sources**:
+  - [S1] 重庆市交通运输委员会: https://jtj.cq.gov.cn/sy_240/jdtp/202301/t20230103_11443884.html
+
+### Meeting a domestic arrival at Chongqing T3B (江北机场国内航班停 T3B，接机人在哪等)
+- **ID**: `cdx_t.transport.ckg-domestic-meetup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chongqing
+- **Summary (EN)**: T3B is a satellite concourse. For a domestic arrival meet at the domestic exit on T3A level 2. Checked bags are reclaimed in T3A.
+- **Summary (ZH)**: T3B 为卫星厅。国内到达接机点在 T3A 二层国内出口，托运行李也在 T3A 提取。
+- **Actionable steps**:
+  - Follow arrivals signs back to T3A for bags.
+  - Meet at the level 2 domestic exit. Arrange the ride around the actual exit time.
+- **Pitfalls / warnings**:
+  - 国际到达和空侧中转不套用此会合点。
+- **Sources**:
+  - [S1] 重庆市交通运输委员会: https://jtj.cq.gov.cn/sy_240/bmdt/202503/t20250331_14467078.html
+
+### From Jiangbei Airport to Chongqing West via North Station South Square (江北机场去重庆西，10 号线在哪个北站广场换环线)
+- **ID**: `cdx_t.transport.ckg-west-via-north-south` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chongqing
+- **Summary (EN)**: From the airport on line 10, change to the Loop Line at Chongqing North Station South Square for Chongqing West. North Square is the interchange for line 4.
+- **Summary (ZH)**: 从江北机场搭 10 号线接环线去重庆西站，要看重庆北站南广场。北广场标的是换 4 号线。
+- **Actionable steps**:
+  - At the airport check a line 10 train calling at South Square and the remaining Loop Line service to Chongqing West.
+  - Transfer at South Square and verify that the train serves Chongqing West before boarding.
+- **Pitfalls / warnings**:
+  - 南广场只是换乘点。末班须逐段核实，不能沿用展会延时。
+- **Sources**:
+  - [S1] 重庆市交通运输委员会: https://jtj.cq.gov.cn/sy_240/bmdt/202305/t20230518_11975390.html
+  - [S1] 重庆市交通运输委员会: https://jtj.cq.gov.cn/sy_240/bmdt/202101/t20210120_8788761.html
+
+### Shuangliu Airport and Shuangliu West are separate rail stops (双流落地接高铁，车票是双流机场还是双流西)
+- **ID**: `cdx_t.transport.ctu-airport-vs-west` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chengdu
+- **Summary (EN)**: Rail access at the airport is in T2 passage L3 on B2. The published rail corridors list Shuangliu Airport and Shuangliu West as separate stations.
+- **Summary (ZH)**: 机场铁路乘车点在 T2 负二层 L3 通道。机场公布的成绵乐、成贵沿线将双流机场站与双流西站分别列出。
+- **Actionable steps**:
+  - For Shuangliu Airport follow rail signs in L3.
+  - For Shuangliu West, check transport to that station on your actual arrival date and confirm the train stops.
+- **Pitfalls / warnings**:
+  - 线路示意不能证明每班车在两站都停。
+- **Sources**:
+  - [S1] 成都双流国际机场: https://www.cdairport.com/traffic3.aspx?t=35
+
+### Shuangliu to Chunxi Road after the metro closes (双流去春熙路，别把回机场的末班当成进城车)
+- **ID**: `cdx_t.transport.ctu-chunxi-after-metro` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chengdu
+- **Summary (EN)**: Night bus 1 lists 21:00–04:30 from Shuangliu to Chunxi Road and 22:00–05:30 in reverse. City-bound stops include Jinjiang Hotel and Yanshikou.
+- **Summary (ZH)**: 夜间 1 路从双流往春熙路表列 21:00 至次日 04:30，反方向 22:00 至次日 05:30。进城可在锦江宾馆、盐市口等站下车。
+- **Actionable steps**:
+  - If it is after midnight, check the service that started the previous evening.
+  - Confirm the city bus south of T1 level 1 exit 6 or at bay 4 outside T2 level 1 exit 15.
+- **Pitfalls / warnings**:
+  - 05:30 是市区发车方向。到达酒店的时间另算。
+- **Sources**:
+  - [S1] 成都双流国际机场: https://www.cdairport.com/traffic3.aspx?t=32
+
+### Line 19 to Tianfu, get off before Airport North (双流转天府，19 号线坐到航站楼站还是机场北)
+- **ID**: `cdx_t.transport.ctu-line19-terminal-stop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chengdu
+- **Summary (EN)**: From Shuangliu Airport Terminal 2 East, take line 19 toward Tianfu Airport North. Get off at Tianfu Airport Terminals 1 & 2 before the terminus. The listed last departure in this direction from T2 East is 23:30.
+- **Summary (ZH)**: 在双流机场 2 航站楼东站乘 19 号线往天府机场北方向，去乘机应看天府机场 1 号 2 号航站楼站。机场北还在后面。双流 T2 东往该方向表列末车 23:30。
+- **Actionable steps**:
+  - At T2 B2 passage L3 check line 19 departures and stops.
+  - Get off at Tianfu Airport Terminals 1 & 2. If rail service has ended, check night bus 5.
+- **Pitfalls / warnings**:
+  - 天府机场北的始发时刻不适用于双流上车。
+- **Sources**:
+  - [S1] 成都双流国际机场: https://www.cdairport.com/traffic3.aspx?t=36
+  - [S1] 成都双流国际机场: https://www.cdairport.com/traffic3.aspx?t=32
+
+### Shuangliu terminal shuttle, which side of doors 3 and 9? (双流两楼换乘，3 号门和 9 号门在哪一侧)
+- **ID**: `cdx_t.transport.ctu-shuttle-platforms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chengdu
+- **Summary (EN)**: The free Shuangliu shuttle uses the south platform outside T1 door 3 and the north platform outside T2 door 9. The airport estimates 8–10 minutes on foot between buildings.
+- **Summary (ZH)**: 双流 T1 和 T2 间免费摆渡。T1 在 3 号门外南侧平台，T2 在 9 号门外北侧平台。机场给出的楼间步行参考约 8–10 分钟。
+- **Actionable steps**:
+  - Verify the onward flight still says CTU and find the platform for your building.
+  - If there is no night departure, ask staff about the walking route and check your deadline.
+- **Pitfalls / warnings**:
+  - 参考步行时间不含安检、值机或去天府机场的路程。
+- **Sources**:
+  - [S1] 成都双流国际机场: https://www.cdairport.com/traffic3.aspx?t=199
+
+### Delayed at Shuangliu, night bus 5 to Tianfu (双流晚点错过地铁，凌晨换天府查夜间 5 号线)
+- **ID**: `cdx_t.transport.ctu-tfu-midnight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: chengdu
+- **Summary (EN)**: Night bus 5 from Shuangliu to Tianfu via Global Center lists 00:00–05:00, about hourly. Look south of T1 arrivals exit 6 or outside T2 arrivals exit 15. Confirm the bay on site.
+- **Summary (ZH)**: 双流机场列天府机场公交专线夜间 5 号线经环球中心，双流往天府时段 00:00–05:00，约一小时一班。T1 到达层 6 号出口外南侧、T2 到达层 15 号出口外找站牌。
+- **Actionable steps**:
+  - Check signs for night bus 5 and ask when the next bus leaves.
+  - Include waiting, road travel and bag recheck. If time is tight, check a direct ride or contact your airline.
+- **Pitfalls / warnings**:
+  - 不能用发车间隔估计车程，下一班不一定赶得上值机。
+- **Sources**:
+  - [S1] 成都双流国际机场: https://www.cdairport.com/traffic3.aspx?t=32
+  - [S1] 成都双流国际机场: https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60
+
+### Landing at PEK T2 for a flight from Daxing (首都机场 T2 落地转大兴，先查 T3 发车表)
+- **ID**: `cdx_t.transport.pek-pkx-via-t3` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: beijing
+- **Summary (EN)**: The bus to Daxing is listed outside T3 level 1 door 1 and calls at Universal Studios car park G. Check departures remaining on the actual arrival date before moving from T2.
+- **Summary (ZH)**: 首都机场官网把往大兴的巴士上车点列在 T3 一层 1 号门外，经环球影城 G 区停车场。航班晚点后先核实当天余班，再决定是否跨楼。
+- **Actionable steps**:
+  - Ask the bus desk for the next Daxing departure and ticket conditions.
+  - If it fits, shuttle to T3 and go outside door 1 on level 1. Otherwise compare a road transfer with your check-in deadline.
+- **Pitfalls / warnings**:
+  - T2 至 T3 摆渡车只在首都机场内运行。未确认夜间有跨场班车。
+- **Sources**:
+  - [S1] 北京首都国际机场: https://www.bcia.com.cn/wljc.html
+  - [S1] 北京首都国际机场: https://www.bcia.com.cn/mfbdc.html
+
+### From Capital Airport T2 to the Beijing Service counter in T3 (首都机场 T2 到达，怎么去 T3 的北京服务柜台)
+- **ID**: `cdx_t.transport.pek-t2-beijing-service` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: beijing
+- **Summary (EN)**: Take the free landside shuttle from T2 to T3. The Beijing Service counter is in the public area on level 2 opposite international arrivals exit B.
+- **Summary (ZH)**: T2 旅客可搭免费陆侧摆渡车去 T3。北京服务柜台在 T3 二层国际到达 B 出口对面的公共区，不必进入国际到达限制区。
+- **Actionable steps**:
+  - At T2 arrivals door 7 confirm the shuttle goes to T3.
+  - From T3 departures go to level 2 opposite international arrivals exit B. Check opening hours before making a late trip.
+- **Pitfalls / warnings**:
+  - 深夜摆渡车有班次不代表柜台营业。
+- **Sources**:
+  - [S1] 北京市政府英文网 12345: https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957891.html
+  - [S1] 北京首都国际机场: https://www.bcia.com.cn/mfbdc.html
+
+### Two different drop-offs at Beijing West after midnight from PEK (凌晨首都机场去北京西站，两班车下在不同广场)
+- **ID**: `cdx_t.transport.pek-west-two-squares` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: beijing
+- **Summary (EN)**: The Beijing West route ends at South Square. The Gongzhufen night route stops at North Square and continues to Gongzhufen South. Both also list Beijing Station East (北京站东), a different stop.
+- **Summary (ZH)**: 首都机场的北京西站线终到南广场。公主坟夜航线经停北京西站北广场，之后继续到公主坟南。两线都列有北京站东，别提前下车。
+- **Actionable steps**:
+  - At the counter give the actual date and ask which route and square the next bus serves.
+  - Stay aboard at Beijing Station East for Beijing West. Tell anyone meeting you which square to use.
+- **Pitfalls / warnings**:
+  - 西站线的全天标识不能当作每个时段都有南广场班车的保证。
+- **Sources**:
+  - [S1] 北京首都国际机场: https://www.bcia.com.cn/wljc.html
+
+### Daxing after midnight, Beijing Railway Station or Beijing South? (大兴机场凌晨去北京站，先核对车票有没有“南”字)
+- **ID**: `cdx_t.transport.pkx-beijing-not-south` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: beijing
+- **Summary (EN)**: The Daxing authority lists round-the-clock buses to and from Beijing Railway Station. The operator announced suspension of the Beijing South night route from 7 April 2026. For Beijing South, check current alternatives.
+- **Summary (ZH)**: 大兴自贸办公布北京站线双向全天运营。机场巴士公司另行公告自 2026 年 4 月 7 日停运夜间北京南站线。去南站应重新查询当晚可用线路。
+- **Actionable steps**:
+  - Show the full train station name and check departures for the date after baggage claim.
+  - For Beijing South, check for reinstatement or find a direct ride before boarding any Beijing Railway Station bus.
+- **Pitfalls / warnings**:
+  - 停运公告仅针对夜间南站线，不能推成白天所有南站车都停运。
+- **Sources**:
+  - [S1] 大兴自贸办（开放北京）: https://open.beijing.gov.cn/html/daxing/gzdt/2026/8/1786949878460.html
+  - [S1] 北京民航机场巴士有限公司（首都之窗）: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260330_4569298.html
+
+### After midnight at Pudong, which night bus reaches Hongqiao? (浦东晚点到凌晨，去虹桥看哪一晚的守航车)
+- **ID**: `cdx_t.transport.pvg-night-east-hub` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shanghai
+- **Summary (EN)**: The night bus to Hongqiao East Transportation Center runs on a published overnight schedule of 23:00–05:30 from T1 and 23:03–05:33 from T2. After midnight, check the run that began the previous evening. Allow time to reach the railway concourse.
+- **Summary (ZH)**: 浦东往虹桥枢纽东交通中心的守航夜宵线，T1 列 23:00 至次日 05:30，T2 列 23:03 至次日 05:33。凌晨出关按前一晚开始的班段查。终点是交通中心，赶高铁还要进站。
+- **Actionable steps**:
+  - Use the Shanghai date and time when you reach the stop after baggage claim. Check your own terminal row.
+  - Confirm the next departure to the East Center. If service has ended, check taxis and show the exact station on your train ticket.
+- **Pitfalls / warnings**:
+  - 不按航班落地后固定分钟数推算末班，也不能套用于返程。
+- **Sources**:
+  - [S1] 上海机场（集团）有限公司: https://www.shanghaiairport.com/pudong/dmjt/index.html
+
+### Pudong to Shanghai Railway Station or Shanghai South (浦东去上海站或上海南站，先分清四线和七线)
+- **ID**: `cdx_t.transport.pvg-rail-four-seven` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shanghai
+- **Summary (EN)**: Airport Bus 4 serves the North Square of Shanghai Railway Station. Bus 7 serves Shanghai South. Both list 23:00 as the last T1 departure. At T2 the respective times are 23:03 and 23:05.
+- **Summary (ZH)**: 机场四线到上海火车站北广场，七线到上海南站。机场出发的表列末班在 T1 都是 23:00，在 T2 分别为 23:03、23:05。
+- **Actionable steps**:
+  - Show the ticketed station to staff before choosing bus 4 or 7.
+  - Compare your arrival at the bus stop with the terminal cutoff. If too late, find transport to the named station. The Hongqiao night bus serves a different hub.
+- **Pitfalls / warnings**:
+  - 上海站北广场是下车方位，上海南站是另一座车站。两线均不能按虹桥站使用。
+- **Sources**:
+  - [S1] 上海机场（集团）有限公司: https://www.shanghaiairport.com/pudong/dmjt/index.html
+
+### Hongqiao to Pudong after midnight, waiting room 2 (虹桥转浦东，午夜后去东交通中心 2 号候车室)
+- **ID**: `cdx_t.transport.sha-pvg-fixed-overnight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shanghai
+- **Summary (EN)**: The one-way express from Hongqiao East Transportation Center to Pudong lists 22:30, 23:10 and 23:40, then 00:30 and 01:00 the next calendar day. The bus from Pudong has a different timetable.
+- **Summary (ZH)**: 虹桥东交通中心往浦东机场是单向直达定班车。晚间列 22:30、23:10、23:40，跨日后列 00:30、01:00。错过最后一班时，不能用浦东发车的时段推算下一班。
+- **Actionable steps**:
+  - Verify PVG and the local departure date, then go to waiting room 2 at the East Center.
+  - Check seats and the last bus when you reach the room. If you missed it, reassess road travel against the check-in deadline.
+- **Pitfalls / warnings**:
+  - 定班表不承诺等候晚点旅客或赶上后续航班。
+- **Sources**:
+  - [S1] 上海机场（集团）有限公司: https://www.shanghaiairport.com/hongqiao/dmjt/index.html
+
+### Late from Hongqiao to Shanghai Railway Station, bus 941 or 316? (虹桥夜间换到上海站，别把 316 当作 941 的续班)
+- **ID**: `cdx_t.transport.sha-rail-south-square-or-bund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shanghai
+- **Summary (EN)**: Bus 941 from waiting room 1 at Hongqiao East Transportation Center serves Shanghai Railway Station South Square until a listed 23:00. Night bus 316 uses the same room and ends at East Yan’an Road and East Zhongshan No. 1 Road.
+- **Summary (ZH)**: 虹桥东交通中心 1 号候车室的 941 路去上海火车站南广场，表列至 23:00。同室的 316 路夜间去延安东路中山东一路，终点不同。
+- **Actionable steps**:
+  - Confirm the ticket says Shanghai Railway Station, then ask in room 1 whether bus 941 is still running.
+  - If service has ended, look for another ride to Shanghai Railway Station. Choose 316 only if its downtown route suits you.
+- **Pitfalls / warnings**:
+  - 上海站南广场与上海南站不同。316 路不应当作直达上海站的替班车。
+- **Sources**:
+  - [S1] 上海机场（集团）有限公司: https://www.shanghaiairport.com/hongqiao/dmjt/index.html
+
+### Does the Luohu night bus stop at Shenzhen Railway Station? (去罗湖的 NA1 到不到深圳站)
+- **ID**: `cdx_t.transport.szx-na1-luohu-gap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shenzhen
+- **Summary (EN)**: NA1 runs toward Futian and Luohu from a listed 22:30 to 05:00 the next day. It ends at Huangbeiling Metro stop ②. Shenzhen Railway Station is absent from the stop list.
+- **Summary (ZH)**: NA1 往福田、罗湖，列 22:30 至次日 05:00，终点黄贝岭地铁站②。机场公布的沿途站表没有深圳火车站。
+- **Actionable steps**:
+  - Compare your destination with stops such as Hubei and Huangbeiling.
+  - For Shenzhen Railway Station, plan the onward leg first or check a direct ride.
+  - Confirm the last bus at Gate 17. Night departures can change with the final arriving flight.
+- **Pitfalls / warnings**:
+  - 站名含地铁不代表下车时还有地铁。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/jcdb/zlm_tt.shtml
+
+### Overnight to Shenzhen North, NA2 stops on the west side (深圳凌晨赶深圳北，NA2 下在西广场)
+- **ID**: `cdx_t.transport.szx-na2-north-west` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shenzhen
+- **Summary (EN)**: NA2 to Longhua lists 00:00–04:00 and ends at the emergency car park on Shenzhen North’s West Square. Use the calendar date when you actually reach the bus stop.
+- **Summary (ZH)**: 龙华夜班 NA2 表列 00:00–04:00，到北站西广场应急停车场。若航班从前一晚延至凌晨，按实际出站日看这段时间。
+- **Actionable steps**:
+  - Check for Shenzhen North on your ticket and arrange pickup on the west side.
+  - Follow railway signs from the car park and check which entrance is open.
+  - Confirm the last bus at Gate 17. Night departures can change with the final arriving flight.
+- **Pitfalls / warnings**:
+  - 停车场到检票口另需时间，不能保证车站已开放。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/jcdb/zlm_tt.shtml
+
+### Early flight after arriving at Shenzhen North, check T302 (深圳北下火车赶早班机，查 T302 回机场)
+- **ID**: `cdx_t.transport.szx-t302-airport-bound` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shenzhen
+- **Summary (EN)**: For an early flight, T302 leaves the emergency car park at Shenzhen North West Square for the airport terminal. The listed window is 04:30–06:30 with roughly hourly service.
+- **Summary (ZH)**: 机场官网在市区往机场方向列龙华早间线 T302，北站西广场应急停车场发往机场新航站楼，04:30–06:30，约一小时一班。
+- **Actionable steps**:
+  - Find the T302 airport stop at the emergency car park on the west side.
+  - Include the possible wait when checking your flight deadline. Look for another ride if time is short.
+- **Pitfalls / warnings**:
+  - NA2 是机场发往北站的夜班，不能倒用它的时间。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/jcdb/zlm_tt.shtml
+
+### Get off T308 before the terminus for Shenzhen East (深圳东站是布吉夜班 T308 的中途站)
+- **ID**: `cdx_t.transport.szx-t308-east-stop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shenzhen
+- **Summary (EN)**: T308 from the airport lists 00:00–04:00. Shenzhen East Railway Station stop ① comes before Mumianwan and Dafen.
+- **Summary (ZH)**: 机场开出的 T308 表列 00:00–04:00，在深圳东站①停靠，之后还有木棉湾和大芬。
+- **Actionable steps**:
+  - Look for T308 to Buji on the west platform.
+  - After Rongchao Garden stop ④, listen for Shenzhen East stop ① and get ready to leave.
+  - Confirm the last bus at Gate 17. Night departures can change with the final arriving flight.
+- **Pitfalls / warnings**:
+  - 坐到大芬就过了深圳东站，不能用深圳北的 NA2 替代。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/jcdb/zlm_tt.shtml
+
+### Which late bus from Hangzhou Airport stops short of Jiubao? (杭州机场夜班车去东站，哪一班不到九堡)
+- **ID**: `cdx_t3.transport.hgh-east-jiubao-exception` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: hangzhou
+- **Summary (EN)**: The East Station coach calls at Chengzhan, Honghui Hospital North and Hangzhou East. The 23:50 run ends at Hangzhou East. Listed departures at 00:30, 01:10 and 01:50 the next day continue to Jiubao Coach Station. This service has no return run to the airport.
+- **Summary (ZH)**: 火车东站专线依次经火车城站、红会医院北和杭州东站。23:50 的车终到东站，跨日后的 00:30、01:10、01:50 班次按表继续到九堡客运站。该专线不设回机场班车。
+- **Actionable steps**:
+  - Show the ticket seller the exact station name. For Jiubao confirm the final stop.
+  - After midnight check the new calendar date. Get off at Chengzhan for Hangzhou Railway Station, before Hangzhou East.
+- **Pitfalls / warnings**:
+  - 杭州站（城站）和杭州东站要按票面区分。车站是否已开放须另查。
+- **Sources**:
+  - [S1] 杭州萧山国际机场: https://www.hzairport.com/mobile/guide/index/gid/10007.html
+
+### Buying a coach ticket with a passport at Hangzhou Airport (萧山机场用护照买汽车票，先找人工柜台)
+- **ID**: `cdx_t3.transport.hgh-passport-coach-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: hangzhou
+- **Summary (EN)**: The coach station is on the northwest side of level 1 in the transport center. Tickets are sold under the traveler’s name. The airport directs passport and Hong Kong/Macao permit holders, as well as those buying child or half-fare tickets, to the staffed counter.
+- **Summary (ZH)**: 萧山机场汽车客运站在交通中心一层西北侧。车站实行实名购票，持护照或港澳通行证的旅客按机场指引到人工柜台办理，携童票和半票也走人工。
+- **Actionable steps**:
+  - Take your valid passport to the ticket hall on the northwest side of level 1.
+  - Show the staffed counter your destination in Chinese. Verify the travel date, stop and departure time.
+- **Pitfalls / warnings**:
+  - 网上有班次不代表护照可在自助机完成购票，未确认柜台通宵开放。
+- **Sources**:
+  - [S1] 杭州萧山国际机场: https://www.hzairport.com/Mobile/guide/index.html
+
+### Hangzhou arrivals after 01:30, ask about the Wulinmen coach (凌晨一点半后到杭州，武林门班车还发吗)
+- **ID**: `cdx_t3.transport.hgh-wulinmen-after-0130` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: hangzhou
+- **Summary (EN)**: From the airport to Wulinmen the timetable lists 23:30 and 23:55, then 00:30, 01:00 and 01:30 the next day. Later departures depend on arriving flights until flight operations end. Ask about the Second Affiliated Hospital bus stop or Pinghai Road en route.
+- **Summary (ZH)**: 机场往武林门的表列班次有 23:30、23:55 以及次日 00:30、01:00、01:30。此后至航班结束按到达情况安排。沿途可查浙医二院公交站、平海路。
+- **Actionable steps**:
+  - Use the time you reach the desk after baggage claim.
+  - After 01:30 ask dispatch if another coach will run and where it stops before choosing another ride.
+- **Pitfalls / warnings**:
+  - 动态发车不保证等候个人航班，清晨武林门开出的班次方向相反。
+- **Sources**:
+  - [S1] 杭州萧山国际机场: https://www.hzairport.com/Mobile/guide/index.html
+
+### Harbin airport buses, Harbin Station or Harbin West? (太平机场去哈站或哈西客站，核对哪一条巴士)
+- **ID**: `cdx_t3.transport.hrb-rail-west-vs-central` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **Cities**: harbin
+- **Summary (EN)**: China Southern’s airport guide lists Harbin Railway Station (哈站) on city-bound bus 1 and Harbin West (哈西客站) on bus 2. Both are intermediate stops. Check a separate stop list if traveling back to the airport.
+- **Summary (ZH)**: 南航机场指南将机场进城的 1 号线列为经哈站，2 号线经哈西客站。两站均是沿途站。机场回程表与去程表不同，不能靠反向站序找上车点。
+- **Actionable steps**:
+  - Show the full railway ticket at the airport bus desk and verify today’s stop for Harbin Station or Harbin West.
+  - Ask how to reach the railway entrance from the stop and listen for the announcement before the bus terminus.
+- **Pitfalls / warnings**:
+  - 航司页面未给出可核定的实时班次，不能保证停靠位置、末班或回程站点。
+- **Sources**:
+  - [S1] 中国南方航空·哈尔滨机场交通指南: https://www.csair.com/tw/zh/tourguide/airport_service/airports_info/domestic/18h96h7nrogsk.shtml
+  - [S1] 中国南方航空·哈尔滨机场巴士: https://www.csair.com/h5/cn/guonei/Harbin/1aqoi2jdb1u7p.shtml
+
+### Kunming Airport B1 door 3, taxi queue or city coach? (长水机场 B1 的 3 号门，排出租车还是坐市区大巴)
+- **ID**: `cdx_t3.transport.kmg-b1-cab-or-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: kunming
+- **Summary (EN)**: On B1 the taxi rank is opposite door 3. City airport coaches board between doors 3 and 4. The airport specifies metered taxi fares without an empty-return fee for destinations within Kunming municipality.
+- **Summary (ZH)**: 在长水机场 B1，3 号门正对面是出租车乘车点，3、4 号门之间是市区空港快线。机场说明，目的地在昆明市行政区域内的出租车按表计费，不收返空费。
+- **Actionable steps**:
+  - Ask between doors 3 and 4 if a coach still serves your stop.
+  - For a taxi, go opposite door 3, show the full address and check the meter.
+- **Pitfalls / warnings**:
+  - 返空费说明只适用于该范围的出租车，不能据此判断网约车价格或长途车站位置。
+- **Sources**:
+  - [S1] 云南机场集团·昆明长水国际机场: https://km.ynairport.com/zhjt/5752.jhtml
+  - [S1] 云南机场集团·昆明长水国际机场: https://km.ynairport.com/zhjt/5750.jhtml
+
+### Why the coach from Kunming Railway Station arrives on B2 (从昆明站坐接驳大巴，为什么停在机场 B2)
+- **ID**: `cdx_t3.transport.kmg-rail-to-terminal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: kunming
+- **Summary (EN)**: The airport describes B2 underpass stops at the east and west ends for coaches from Kunming Railway Station. Ask about check-in on B2 and security on B3. City coaches leaving the airport board on B1.
+- **Summary (ZH)**: 机场公布的昆明站来车在航站楼 B2 东西端下穿通道设接驳点，旅客可询问 B2 值机、B3 安检流程。反向的市区空港快线上车点在 B1。
+- **Actionable steps**:
+  - Confirm the coach from Kunming Railway Station and the terminal drop-off level.
+  - On B2 show your flight details and confirm the correct check-in and security points, especially for international flights or special bags.
+- **Pitfalls / warnings**:
+  - 未确认昆明南站同样适用，国际航班和特殊行李先核对航司指定柜台。
+- **Sources**:
+  - [S1] 云南机场集团·昆明长水国际机场: https://km.ynairport.com/jtnews/6853.jhtml
+  - [S1] 云南机场集团·昆明长水国际机场: https://km.ynairport.com/zhjt/5750.jhtml
+
+### Where to meet a booked car at Kunming Airport (昆明落地叫了网约车，车接单后为何不在到达层)
+- **ID**: `cdx_t3.transport.kmg-ride-h-zone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: kunming
+- **Summary (EN)**: The airport directs ride-hailing passengers to parking level B3, zone H, lane 01. Drivers come from a separate holding lot, so acceptance does not mean the car is already there. Check the display for the plate and bay.
+- **Summary (ZH)**: 机场把网约车上客区设在停车楼 B3 的 H 区，指引列 01 道。车辆从远端蓄车场驶入，接单时可能还没到。候车屏可协助按车牌找车位。
+- **Actionable steps**:
+  - From B1 follow ride-hailing signs down the escalator to B3 zone H.
+  - Match the plate, lane and bay against your booking and the display. Contact the platform if details differ.
+- **Pitfalls / warnings**:
+  - B1 到达层与 B3 接车区分开，显示接单不能当作车辆已经到位。
+- **Sources**:
+  - [S1] 云南机场集团·昆明长水国际机场: https://km.ynairport.com/zhjt/5753.jhtml
+  - [S1] 云南机场集团·昆明长水国际机场: https://km.ynairport.com/jtnews/6853.jhtml
+
+### From Lukou Airport, do I need to change at Nanjing South? (禄口机场进城，经过南京南站要不要下车)
+- **ID**: `cdx_t3.transport.nkg-line-six-through` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: nanjing
+- **Summary (EN)**: Metro lines S1 and 6 began through service on 29 September 2026. On a through train toward Qixia Mountain (栖霞山), stay aboard at Nanjing South for line 6 stops. Get off there for a high-speed train departing from Nanjing South.
+- **Summary (ZH)**: 南京 6 号线和 S1 自 2026 年 9 月 29 日起贯通运营。坐往栖霞山方向的贯通车去 6 号线沿线，可以留在车上过南京南站。要在南京南站转高铁则需下车。
+- **Actionable steps**:
+  - Check whether your destination is the railway station itself or a stop on metro line 6.
+  - Read the destination and stop display. If the train terminates at Nanjing South, follow transfer signs. Check the airport’s own last departure.
+- **Pitfalls / warnings**:
+  - 南京南站往栖霞山的末班始发时刻不能用于推算禄口机场的末车。
+- **Sources**:
+  - [S1] 南京市人民政府（南京地铁运营信息）: https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html
+
+### Lishui to Lukou Airport on S7, where to check for a transfer (溧水乘 S7 去禄口，在哪判断是否换车)
+- **ID**: `cdx_t3.transport.nkg-lishui-s7` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: nanjing
+- **Summary (EN)**: From Lishui take S7 to Konggang Xincheng Jiangning (空港新城江宁) and change to S1 for Lukou Airport. Selected peak trains run through on S7, S1 and line 6 with all stops. Check your train before staying aboard.
+- **Summary (ZH)**: 从溧水乘 S7 可在空港新城江宁换 S1 前往禄口机场。另有高峰贯通列车，按 6、S1、S7 贯通方案沿途各站停靠。普通车不能一概当作直达机场的车。
+- **Actionable steps**:
+  - Check whether the S7 train display lists Lukou Airport.
+  - If it terminates at Konggang Xincheng Jiangning, change there to S1 and confirm the airport stop and remaining services.
+- **Pitfalls / warnings**:
+  - 旧贯通快车的停站及耗时不适用于新列车。高峰也要看实际车次。
+- **Sources**:
+  - [S1] 南京市地铁集团（南京市政府网站）: https://www.nanjing.gov.cn/xxgkn/jytabljggk/2025njytabl/shirddbjy/202512/t20251205_5706124.html
+  - [S1] 南京市人民政府（南京地铁运营信息）: https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html
+
+### Sanya T3 ride pickup while the temporary lot shuttle is paused (三亚 T3 预约网约车，先确认司机在哪座楼等)
+- **ID**: `cdx_t3.transport.syx-t3-booked-car` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-12
+- **Cities**: sanya
+- **Summary (EN)**: Current airport guidance directs T3 passengers to take the shuttle outside east door 2 on level 1 to T1 and walk to ride pickup. Shuttle 2 to the temporary T3 lot is marked suspended.
+- **Summary (ZH)**: 机场当前指引让 T3 旅客从一层东侧 2 号门外搭摆渡车到 T1，再步行到网约车上车点。去 T3 临时停车点的摆渡 2 号线标注暂停。
+- **Actionable steps**:
+  - Confirm the pickup terminal and bay with your driver and check the shuttle to T1.
+  - Opposite T1 doors 2 and 3 on level 1 take the east or west ride-hailing entrance and use the marked crossing.
+- **Pitfalls / warnings**:
+  - 这是阶段性安排。若现场已启用 T3 临时停车场，先核对新指引。
+- **Sources**:
+  - [S1] 三亚凤凰国际机场: https://www.sanyaairport.com/wycc.jhtml
+  - [S1] 三亚凤凰国际机场: https://www.sanyaairport.com/jcbd.jhtml
+
+### Sanya T3 to Fenghuang Airport railway station by terminal shuttle (三亚 T3 到凤凰机场站，先认准楼间摆渡 1 号线)
+- **ID**: `cdx_t3.transport.syx-t3-rail-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: sanya
+- **Summary (EN)**: From T3 use terminal shuttle 1 toward T1/T2. The T1 stop diagonally opposite level 1 door 2 serves the railway station, whose main entrance is west of T1. Fenghuang Airport and Sanya are separate rail stops.
+- **Summary (ZH)**: T3 到达后去机场高铁站，找往 T1/T2 的楼间摆渡 1 号线。T1 一楼 2 号门斜对面站点可接高铁，铁路主入口在 T1 西侧。凤凰机场站和三亚站是两站。
+- **Actionable steps**:
+  - At T3 confirm the stop for the shuttle to T1. Avoid the Yalong Bay city coach with the same number.
+  - Walk toward the rail entrance west of T1 and verify the departure date and exact station on your ticket.
+- **Pitfalls / warnings**:
+  - 楼间摆渡 1 号线与去亚龙湾的机场巴士 1 号线用途不同。若车票写三亚站，须另行前往。
+- **Sources**:
+  - [S1] 三亚凤凰国际机场: https://www.sanyaairport.com/jcbd.jhtml
+  - [S1] 三亚凤凰国际机场: https://www.sanyaairport.com/gtdc
+  - [S1] 三亚凤凰国际机场: https://www.sanyaairport.com/jcbs/43749.jhtml
+
+### Late in Sanya, does the Yalong Bay bus serve Haitang Bay? (三亚晚到，亚龙湾的夜车能去海棠湾吗)
+- **ID**: `cdx_t3.transport.syx-yalong-haitang` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: sanya
+- **Summary (EN)**: Airport bus 1 serves Dadonghai and Yalong Bay with a listed final run at 02:00 the next day. Bus 2 serves Haitang Bay and the duty-free shopping complex, with a listed final run at 22:00. Check the hotel coverage separately.
+- **Summary (ZH)**: 机场巴士 1 号线经大东海、亚龙湾路口去亚龙湾，机场页列到次日 02:00。2 号线往海棠湾三亚国际免税城，列到 22:00。两线接送范围分开核对。
+- **Actionable steps**:
+  - Go to building C, level 1, opposite domestic arrivals door 5. Confirm the bay and actual hotel stop.
+  - Check Haiqi Xing for the travel date. If bus 2 has ended, find another ride to Haitang Bay instead of relying on bus 1.
+- **Pitfalls / warnings**:
+  - 亚龙湾路口不等于酒店门口。实际发班和接送范围以海汽行购票页为准。
+- **Sources**:
+  - [S1] 三亚凤凰国际机场: https://www.sanyaairport.com/jcbs/43749.jhtml
+
+### Which late Qingdao Airport express trains stop at Aokema Bridge? (胶东机场晚班快车，去澳柯玛桥能上哪几班)
+- **ID**: `cdx_t3.transport.tao-night-express-skips` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: qingdao
+- **Summary (EN)**: The line 8 opening timetable lists five night express departures from Jiaodong Airport toward May Fourth Square. Only 21:42 and 22:02 add Aokema Bridge (澳柯玛桥). The listed 22:25, 22:45 and 23:15 expresses skip it.
+- **Summary (ZH)**: 8 号线全线开通公告列胶东机场往五四广场的五班夜间快车。仅前两班 21:42、22:02 加停澳柯玛桥。22:25、22:45、23:15 的快车不能按同一停站表乘坐。
+- **Actionable steps**:
+  - Check today’s stop list for local and express trains at the airport.
+  - If the express skips the stop, check for a local train serving it or find ground transport.
+- **Pitfalls / warnings**:
+  - 开通公告不代表当天实时运行。胶州北站始发的常规末班时间不等于机场快车时间。
+- **Sources**:
+  - [S1] 青岛政务网（青岛地铁运营信息）: https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml
+
+### From Jiaodong Airport to Qingdao North, avoid the Jiaozhou North direction (从胶东机场赶青岛北站，别跟着“胶州北站”上车)
+- **ID**: `cdx_t3.transport.tao-north-vs-jiaozhou` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: qingdao
+- **Summary (EN)**: Jiaozhou North and Qingdao North are on opposite sides of Jiaodong Airport on line 8. For a train from Qingdao North, take a service toward May Fourth Square calling at Qingdao North. Metro lines 1 and 3 also connect there.
+- **Summary (ZH)**: 8 号线的胶州北站和青岛北站在机场两侧。从机场接国铁青岛北站，应看往五四广场方向、停青岛北站的列车。青岛北站还可换地铁 1、3 号线。
+- **Actionable steps**:
+  - Match 青岛北 on your ticket to the stop display.
+  - At Qingdao North follow national railway signs rather than the metro interchange for lines 1 and 3.
+- **Pitfalls / warnings**:
+  - 车站名都有“北”，要用全名对照。地铁到站后仍要进入国铁站区。
+- **Sources**:
+  - [S1] 青岛政务网（青岛地铁运营信息）: https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml
+
+### Late arrival at Xiamen Gaoqi, find the bus desk or taxi rank (高崎机场深夜出关，空港快线柜台和出租车在哪)
+- **ID**: `cdx_t3.transport.xmn-gaoqi-counter-taxi` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-19
+- **Cities**: xiamen
+- **Summary (EN)**: At Gaoqi T3 the airport coach desk is opposite arrivals door 9 and city taxis use door 7. At T4 find coach desks by door 7 and opposite door 3, and taxis at door 3. The published 05:30–23:00 window is for the desks.
+- **Summary (ZH)**: 高崎 T3 的空港快线柜台在到达层 9 号门对面，市区出租车在 7 号门。T4 快线柜台在到达层 7 号门及 3 号门对面，出租车在 3 号门。官网的 05:30–23:00 是柜台服务时段。
+- **Actionable steps**:
+  - The move is scheduled for 21 January 2027 at midnight local time. For a delay or date change verify the actual arrival airport with your airline. These directions do not apply at Xiang’an.
+  - Check your terminal and ask if another coach serves your destination that night.
+  - If no coach works, use your terminal’s official city taxi queue.
+- **Pitfalls / warnings**:
+  - 柜台时间不代表各线路末班。转场后旧楼门号失效。
+- **Sources**:
+  - [S1] 元翔（厦门）国际航空港股份有限公司: https://xiamenairport.com.cn/jcjt/jcjt-kgkx.aspx
+  - [S1] 元翔（厦门）国际航空港股份有限公司: https://xiamenairport.com.cn/jcjt/jcjt-czc.aspx
+  - [S1] 国务院台湾事务办公室新闻发布会: https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm
+
+### From Gaoqi T3 to Quanzhou, Shishi or Zhangzhou by intercity taxi (高崎落地后去泉州、石狮或漳州，长途的士在哪里)
+- **ID**: `cdx_t3.transport.xmn-gaoqi-west-lot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-19
+- **Cities**: xiamen
+- **Summary (EN)**: Gaoqi lists a separate intercity taxi location. Walk about 120 metres west from the T3 domestic arrivals hall to the west car park to ask about taxis serving Quanzhou, Shishi or Zhangzhou.
+- **Summary (ZH)**: 高崎机场把长途的士与市区车分开指引。从 T3 国内到达厅出来向西约 120 米，到候机楼西停车场，可询问前往泉州、石狮、漳州等地的异地出租车。
+- **Actionable steps**:
+  - The move is scheduled for 21 January 2027 at midnight local time. For a delay or date change verify the actual arrival airport with your airline. These directions do not apply at Xiang’an.
+  - Confirm vehicle availability and the pickup area with the airport. The distance starts at T3 domestic arrivals only.
+  - At the designated area confirm the destination city, address and fare basis. Keep the receipt.
+- **Pitfalls / warnings**:
+  - 未核定车辆供应、跨市费用或夜间服务时间。T4 或国际出口不能直接套用这段距离。
+- **Sources**:
+  - [S1] 元翔（厦门）国际航空港股份有限公司: https://xiamenairport.com.cn/jcjt/jcjt-czc.aspx
+  - [S1] 国务院台湾事务办公室新闻发布会: https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm
+
+### Guangzhou Baiyun, where to board the Guangqing Intercity (广州白云站接广清城际，为什么高铁候车厅找不到车次)
+- **ID**: `cdx_t4.transport.baiyun-guangqing-hall` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangqing Intercity uses a separate security and entry area on level 1 on the east side of Guangzhou Baiyun. The national railway waiting hall is elevated. From metro line 12 at Guangzhou Baiyun, look for exits E, D or B2.
+- **Summary (ZH)**: 广清城际在广州白云站东面一楼设安检进站区域，与国铁高架候车厅分开。若从地铁来，站方指引列 12 号线广州白云站 E、D、B2 口，就近可往城际进站区。
+- **Actionable steps**:
+  - Confirm the onward operator and ask for the east-side level 1 Guangqing entrance.
+  - From the metro follow intercity signs at Guangzhou Baiyun on line 12. B2 is an exit label. Check the stops before entry.
+- **Pitfalls / warnings**:
+  - 不要把地铁的 B2 出口编号误当作城际进站楼层。
+- **Sources**:
+  - [S1] 广州市政府门户·广东城际运营公司站方指引: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10666883.html
+  - [S1] 广州市人民政府门户网站: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9403764.html
+
+### Beijing Railway Station’s north entrance or Beijing North? (北京站的北侧入口和北京北站是一回事吗)
+- **ID**: `cdx_t4.transport.beijing-main-north-entrance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: beijing
+- **Summary (EN)**: For a ticket marked 北京 (Beijing Railway Station), the entrance is on the north side of the building. Beijing North (北京北, Beijingbei) is a different station at Xizhimen. If your passport cannot be read, use staffed identity verification at Beijing Railway Station.
+- **Summary (ZH)**: 票面写“北京”时，北京站的进站口在站楼正北侧。北京北站（Beijingbei）在西直门，是另一座车站。北京站指引要求持机器无法识别的护照到人工通道做实名核验。
+- **Actionable steps**:
+  - Show the driver 北京站 and check the destination against your booking.
+  - At the north entrance take the original valid passport used to book to the staffed ID lane. An itinerary alone will not work.
+- **Pitfalls / warnings**:
+  - 北侧指入口方位。行程单不能代替购票证件。
+- **Sources**:
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjzdq/bjzzqyd/202009/t20200907_1999131.html
+  - [S1] 北京市政府英文网: https://english.beijing.gov.cn/livinginbeijing/easyliving/202412/t20241211_3963022.html
+
+### Beijingbei or Qinghe, where should I leave the subway? (京张高铁票写 Beijingbei 还是 Qinghe，在哪下地铁)
+- **ID**: `cdx_t4.transport.beijingbei-or-qinghe` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: beijing
+- **Summary (EN)**: Both stations serve the Beijing–Zhangjiakou railway. Beijingbei (Beijing North, 北京北) is at Xizhimen. Qinghe (清河) has its own hub. Subway line 13 serves both.
+- **Summary (ZH)**: 北京北站和清河站都办理京张高铁业务。Beijingbei 也写作 Beijing North，在西直门枢纽。Qinghe 指清河站。地铁 13 号线能接两站，仅凭线路号无法选站。
+- **Actionable steps**:
+  - For Beijing North, get off at Xizhimen. Follow exit A signs for the Beijing North entrance on B1.
+  - For Qinghe, transfer at Qinghe. If the two tickets name different stations, check line 13 and allow time for security and boarding.
+- **Pitfalls / warnings**:
+  - 同条走廊不代表所订车次在两站都可上车。换站须重算进站时间。
+- **Sources**:
+  - [S1] 北京市政府英文网: https://english.beijing.gov.cn/livinginbeijing/easyliving/202412/t20241211_3963022.html
+  - [S1] 北京市政府英文网: https://english.beijing.gov.cn/livinginbeijing/easyliving/202412/t20241225_3973428.html
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202310/t20231012_3276142.html
+
+### Beijing South, finding gate 24B with heavy bags (北京南站显示 24B，行李多还要上二楼吗)
+- **ID**: `cdx_t4.transport.beijingnan-gate-24b` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: beijing
+- **Summary (EN)**: Beijing South added gate 24 on level 2. The existing gate on the south side of level 1 is now marked 24B. A lift serves the lower level.
+- **Summary (ZH)**: 北京南站启用二层 24 号检票口后，南侧一层原检票口保留并改标 24B。需要无障碍通行的旅客可乘直梯到一层。
+- **Actionable steps**:
+  - Check your train number and the full gate label including the letter.
+  - For 24B go to level 1 on the south side and ask for the lift if needed. If the display only says 24, confirm which gate is open.
+- **Pitfalls / warnings**:
+  - 不能仅凭目的地是天津就默认 24B，也不能假定两口随时互通。
+- **Sources**:
+  - [S1] 北京市政府门户·北京南站客运车间说明: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260727_4790854.html
+
+### Beijing Chaoyang, keep your passport handy after entering (北京朝阳站进了候车厅，为什么还要出示护照)
+- **ID**: `cdx_t4.transport.chaoyang-two-passport-checks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: beijing
+- **Summary (EN)**: At Beijing Chaoyang, staff can check your passport at the entrance ID desk. Later, present it again in the staffed lane at your train’s boarding gate. Gate 6B in the guide is an example.
+- **Summary (ZH)**: 北京朝阳站外宾指引分两步。入口先由工作人员核对护照，候车后再到本车次检票口的人工通道核票。指引照片里的 6B 是示例。
+- **Actionable steps**:
+  - Present the booking passport at the ID desk and keep it accessible after security.
+  - Find the gate by train number on the live board and show the passport to staff there when boarding starts.
+- **Pitfalls / warnings**:
+  - 通过实名核验仍需按车次检票，不能照示例图片固定找 6B。
+- **Sources**:
+  - [S1] 北京市人民政府外事办公室: https://wb.beijing.gov.cn/en/center_for_international_exchanges/information/202406/t20240604_3704058.html
+
+### Beijing Fengtai, can I use the underground express hall for high-speed rail? (北京丰台站赶高铁，可以走地下快速进站厅吗)
+- **ID**: `cdx_t4.transport.fengtai-conventional-only` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: beijing
+- **Summary (EN)**: The express hall on the west side of the underground interchange is for conventional trains within 30 minutes of departure. For high-speed rail follow regular entry signs to the level 2 waiting hall. High-speed platforms are on level 3 and conventional platforms on level 1.
+- **Summary (ZH)**: 丰台站地下换乘层西侧的快速进站厅面向发车前 30 分钟内的普速旅客。高铁旅客按正常进站指引去二层候车，三层才是高铁站台。普速站台在一层。
+- **Actionable steps**:
+  - Confirm the train type with staff if unsure.
+  - Eligible conventional passengers can follow signs west on the interchange level. Otherwise use regular entry and check the gate. The 30-minute window does not extend boarding.
+- **Pitfalls / warnings**:
+  - 30 分钟是快速厅适用范围，不能当作到站建议或延长停检的承诺。
+- **Sources**:
+  - [S1] 北京市政府门户·北京丰台站进站指引: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260512_4647498.html
+
+### Fuzhou South, which exit numbers lead to the train transfer passage? (福州南站换下一趟高铁，3、4、5、8 号口怎么选)
+- **ID**: `cdx_t4.transport.fuzhounan-platform-split` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: fuzhou
+- **Summary (EN)**: At Fuzhou South, use your arrival platform number. From platforms 1–12 the train transfer passage is only at exit 3 in the west building on level 1. From platforms 13–26 use exit 5 or 8 in the east building on level 2.
+- **Summary (ZH)**: 在福州南站（Fuzhou South）先看下车站台号。1–12 站台对应西站房一层，只有 3 号出站口设中转换乘通道。13–26 站台对应东站房二层，5、8 号出站口都有换乘通道。
+- **Actionable steps**:
+  - Follow floor markings toward exit 3 from platforms 1–12, or overhead signs toward exit 5 or 8 from platforms 13–26.
+  - Before exiting, take the branch marked 便捷换乘. Show staff your next train and follow the checks. This does not connect to Fuzhou Station.
+- **Pitfalls / warnings**:
+  - 4 号出站口虽在西站房，但不在铁路中转换乘口清单内。票面写福州站时不适用。
+- **Sources**:
+  - [S1] 福州市仓山区人民政府: https://www.fzcangshan.gov.cn/xjwz/xxgk/tzgg/bmgg/202610/t20261021_5384468.htm
+
+### Huadu to Guangzhou North, find the intercity transfer passage (城际花都站接国铁广州北站，先找换乘通道)
+- **ID**: `cdx_t4.transport.huadu-guangzhoubei` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: guangzhou
+- **Summary (EN)**: Huadu (花都) on Guangdong Intercity and Guangzhou North (广州北) on the national railway have a connecting passage. The Huadu guide directs transferring passengers through the platform 1 passage to level 1, then up to the level 2 waiting hall.
+- **Summary (ZH)**: 城际花都站（Huadu）与国铁广州北站（Guangzhou North）名称不同，但有便捷换乘通道。花都站换乘指引给出的走法是经换乘通道内的 1 站台便捷通道到一楼，再上二楼候车厅。
+- **Actionable steps**:
+  - Check that the next ticket says 广州北 and avoid joining the metro entrance queue.
+  - Follow the transfer signs for the platform 1 passage. Check your actual departure gate in the hall and follow any checks or rerouting by staff.
+- **Pitfalls / warnings**:
+  - 1 站台是换乘路线标志，下一程站台以车次信息为准。安检互认也要配合现场查验。
+- **Sources**:
+  - [S1] 广州市花都区交通运输局: https://www.huadu.gov.cn/gzhdjt/gkmlpt/content/9/9611/post_9611778.html
+  - [S1] 广州市交通运输局: https://jtj.gz.gov.cn/xwdt/gzdt/content/post_8494489.html
+
+### Jinan West, choose the transfer lift and verify your passport (济南西站拖箱换车，哪部直梯能回候车厅)
+- **ID**: `cdx_t4.transport.jinanxi-lift-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: China Railway’s Jinan West example distinguishes the lift for transfers from the accessible lift for exiting. Show the ID used for your e-ticket at the transfer checkpoint. Ask staff to verify it if the reader cannot read your passport.
+- **Summary (ZH)**: 中国铁路以济南西站为例，提醒换车旅客分清换乘电梯和出站无障碍电梯。持电子客票在换乘口出示购票证件，机器不能识读时请工作人员核验。
+- **Actionable steps**:
+  - Look for 便捷换乘 and the lift destination. If the sign only says Exit, ask first.
+  - Show the original ID at the transfer checkpoint. Once verified, find the new boarding gate by the second train number.
+- **Pitfalls / warnings**:
+  - 济南站与济南西站不同。直梯图标本身不能说明电梯去候车厅。
+- **Sources**:
+  - [S1] 中国铁路（中国政府网）: https://app.www.gov.cn/govdata/gov/201912/25/452381/article.html
+
+### First train to Nanjing South cancelled, what about the Hefei South ticket? (上海到南京南停运，去合肥南的第二张票要一起处理吗)
+- **ID**: `cdx_t4.transport.nanjingnan-cancelled-first-leg` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, nanjing, hefei
+- **Summary (EN)**: If Shanghai–Nanjing South is cancelled and you will also skip Nanjing South–Hefei South, ask 12306 to check the connection. Eligible linked tickets bought before the cancellation notice can be refunded together without a refund fee before the connecting train departs. Separate requests follow different rules.
+- **Summary (ZH)**: 上海至南京南停运，若南京南至合肥南的后段也不再乘坐，先让 12306 核对联程资格。停运公告前已购买、符合联程条件的票，在联程列车开车前一并办理退票可免退票费。分开办理适用不同规则。
+- **Actionable steps**:
+  - Keep both bookings intact. Verify the Nanjing South connection and the onward date.
+  - Before the onward train departs, request a joint refund through 12306 or a station window. Check the fee before submitting. Do not rely on an automatic refund for the connection.
+- **Pitfalls / warnings**:
+  - 不要等待后段自动退款。旅客自己误车、普通晚点或跨境车票不能直接套用本条。
+- **Sources**:
+  - [S1] 中国铁路12306·铁路旅客运输规程: https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html
+  - [S1] 上海市人民政府门户·铁路停运答疑: https://www.shanghai.gov.cn/xbhygq/20240919/aeddc747160245e9bfce467218980c79.html
+
+### An old guide says Songjiang South, your ticket says Shanghai Songjiang (旧攻略说松江南站，车票写上海松江，去哪里)
+- **ID**: `cdx_t4.transport.shanghai-songjiang-old-names` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: Former Songjiang South is now Shanghai Songjiang (上海松江). The old Songjiang station was renamed Songjiang North (松江北) and ended passenger service on 10 December 2024. The north building at Shanghai Songjiang is part of the active station.
+- **Summary (ZH)**: 原松江南站（Songjiang South）更名为上海松江站（Shanghai Songjiang）。原松江站更名为松江北站（Songjiang North），后者于 2024 年 12 月 10 日结束客运。上海松江站的北区是站房方位。
+- **Actionable steps**:
+  - Show the driver 上海松江站 in full and correct any pickup marked Songjiang North.
+  - At the station use the departure board to choose the south or north building.
+- **Pitfalls / warnings**:
+  - 不能把上海松江站北区缩写成松江北站。旧站名也不能决定当前检票口。
+- **Sources**:
+  - [S1] 上海市松江区人民政府: https://www.songjiang.gov.cn/xwzx/001001/20261207/59bc4a16-2bb6-4983-9f28-b84415591877.html
+  - [S1] 上海市松江区人民政府: https://www.songjiang.gov.cn/xwzx/001001/20241212/6febeb2e-200f-4cd8-b92b-299c90ea1094.html
+  - [S1] 上海市人民政府门户·上海松江站指引: https://www.shanghai.gov.cn/nw15343/20250121/f6b721a8605443c093379957af0172ca.html
+
+### Shanghai Songjiang, changing buildings with a suitcase (上海松江站走错南北区，带大箱子怎么过去)
+- **ID**: `cdx_t4.transport.songjiang-gate-bridge` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: The station guide places gates 1–2 in the south building and 3–15 in the north building. A connecting corridor has escalators, an accessible lift and rainbow-colored signs.
+- **Summary (ZH)**: 站方公布的分区是 1、2 号检票口在南区，3–15 号在北区。南北区间有换乘连廊，配有扶梯和无障碍电梯，可沿彩虹标识找路。
+- **Actionable steps**:
+  - Read both the gate number and building on the departure board. Confirm any change with staff.
+  - Follow the rainbow signs to the connecting corridor. Look for the accessible lift with a stroller or large bag.
+- **Pitfalls / warnings**:
+  - 分区可能调整，按当天检票口和站房提示走。连廊不能通往另一座火车站。
+- **Sources**:
+  - [S1] 上海市人民政府门户·上海松江站指引: https://www.shanghai.gov.cn/nw15343/20250121/f6b721a8605443c093379957af0172ca.html
+  - [S1] 上海市人民政府门户·上海松江站服务更新: https://www.shanghai.gov.cn/nw4411/20260204/14fdc891b13349069ab2802f4dda35fd.html
+
+### Suzhou, Suzhou North, Yuanqu or Xinqu, match the station before changing trains (苏州园区、苏州新区怎么读英文，换站看哪条地铁)
+- **ID**: `cdx_t4.transport.suzhou-rail-name-pairs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: suzhou
+- **Summary (EN)**: Suzhou and Suzhou North both connect to metro line 2. Suzhou Yuanqu (苏州园区) and Suzhou Xinqu (苏州新区) both connect to line 3. These are four different railway stations.
+- **Summary (ZH)**: 苏州站（Suzhou）和苏州北站（Suzhou North）均接地铁 2 号线。苏州园区站（Suzhou Yuanqu）和苏州新区站（Suzhou Xinqu）均接 3 号线。英文中 Yuanqu 与 Xinqu 不能互换。
+- **Actionable steps**:
+  - Compare the full names on both tickets, including any suffix. Different names here mean changing stations.
+  - Check line 2 between Suzhou and Suzhou North, or line 3 between Yuanqu and Xinqu. Allow time to re-enter the railway station.
+- **Pitfalls / warnings**:
+  - 同一地铁线能到两个站不代表能在原站候车。需核对地铁运营时段和下段停检。
+- **Sources**:
+  - [S1] 苏州市政府英文网: https://english.suzhou.gov.cn/szsenglish/ggzxclm/202411/df2987edc5d4490fb74c452dfb02c560.shtml
+  - [S1] 苏州市公安局: https://gonganju.suzhou.gov.cn/gaj/ghjh/202612/186c05b0345c461f82321ad14086cbb8.shtml
+
+### Can I use my passport if my QR screenshot fails at West Kowloon? (西九龙的乘车码截图刷不出，能改用购票护照吗)
+- **ID**: `cdx_t4.transport.west-kowloon-passport-vs-qr` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: At B1 use the passport used to book at a gate or Staff Assistance Counter. Identity and ticket checks stop 30 minutes before departure. After clearance, use your ID or an eligible live boarding QR code at B3. Screenshots do not work. B3 gates close 5 minutes before departure.
+- **Summary (ZH)**: 持护照购票的旅客先在 B1 票务大堂用购票护照完成实名验证和检票，可找职员辅助台，开车前 30 分钟停止办理。通关后到 B3 登车闸机，可用证件或符合条件的实时乘车码，截图无效。B3 闸机开车前 5 分钟关闭。
+- **Actionable steps**:
+  - Show your booking passport on B1 and use the staffed counter if needed. Allow extra time for security and immigration.
+  - At B3 use your ID. To use a live QR instead, open 本人车票 under 订单 in the Chinese 12306 app with a registered, facially verified account.
+- **Pitfalls / warnings**:
+  - B3 的 5 分钟截止时间不适用于 B1。乘车码不替代证件和出入境手续。
+- **Sources**:
+  - [S1] 港铁高速铁路英文乘车指引: https://www.highspeed.mtr.com.hk/en/guide/process-departure.html
+  - [S1] 港铁高速铁路中文乘车指引: https://www.highspeed.mtr.com.hk/sc/guide/process-departure.html
+
+### Arriving at Wuhan but leaving from Hankou, check the missing leg (到武汉站，下一段却从汉口开，中间这段怎么查)
+- **ID**: `cdx_t4.transport.wuhan-hankou-missing-leg` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: wuhan
+- **Summary (EN)**: Wuhan, Hankou and Wuchang are three different railway stations. If you arrive at Wuhan and depart from Hankou, search 12306 separately for a Wuhan–Hankou train. The gap between your two long-distance trains must cover that extra journey.
+- **Summary (ZH)**: 武汉站（Wuhan）、汉口站（Hankou）、武昌站（Wuchang）是三座火车站。若到武汉站后要从汉口走，可在 12306 单独查武汉到汉口的列车。两张长途票的时间间隔还要容纳这段跨站行程。
+- **Actionable steps**:
+  - Compare both names. To avoid a station change, choose 同站换乘 in the 12306 web transfer search.
+  - If keeping the itinerary, verify the middle ticket and both connection margins. Otherwise check local transport and allow for re-entry and screening.
+- **Pitfalls / warnings**:
+  - 不能把节假日公布的车次密度当作常态。便捷换乘通道只解决本站内的衔接。
+- **Sources**:
+  - [S1] 武汉市人民政府门户·铁路出行提示: https://www.wuhan.gov.cn/sy/whyw/202604/t20260429_2759053.shtml
+  - [S1] 中国铁路12306: https://help.12306.cn/cms/answer/h5/001531826591882817363440b580b2e0
+
+### Sending items home at Wuhan, Hankou or Wuchang station (武汉三站安检后想寄走物品，去哪里问)
+- **ID**: `cdx_t4.transport.wuhan-security-dispatch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: wuhan
+- **Summary (EN)**: 12306 lists Wuhan, Hankou and Wuchang for station-to-address parcel service. If security stops an item, look for 便民托运 at the screening desk. After screening, ask at the service counter about mailing accepted items.
+- **Summary (ZH)**: 12306 的高铁便民托运名单包括武汉、汉口和武昌。安检处发现物品不能随身上车时，可看安检处置台的便民托运指引。已过安检的旅客也可以到服务台咨询站到门寄送。
+- **Actionable steps**:
+  - Follow security instructions and ask if the item can be shipped. Inside the station look for 高铁便民托运服务台.
+  - Present valid ID, allow inspection and check the recipient, address, phone, cost and delivery terms. This is separate shipping to an address.
+- **Pitfalls / warnings**:
+  - 限制携带不代表可以寄送。站到门寄件不随车到下一站，不能替代联程行李转运。
+- **Sources**:
+  - [S1] 中国铁路12306: https://www.12306.cn/index/view/station/hand.html
+
+### Guangzhou Baiyun Airport (CAN): Overnight Airport Buses, T2/T3 Luggage Storage & 24h Hotline (广州白云机场（CAN）深夜空港快线、T2/T3 行李寄存与 24 小时服务热线)
+- **ID**: `transport.airport.can.luggage-storage-and-night-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou
+- **Summary (EN)**: After Metro Line 3 closes around 23:15, Guangzhou Baiyun Airport operates late-night Airport Express buses synced to final flight arrivals (toward Guangzhou Railway Station, Tianhe, and downtown), alongside 24/7 regulated taxi ranks and ride-hailing zones at T2 and T3. Staffed left-luggage counters operate in active terminals (passport + X-ray required); because T3 opened recently and T1 closed in May 2026, verify exact counter bays and tariffs on-site or via +86-20-96158.
+- **Summary (ZH)**: 地铁 3 号线机场北站约 23:15 停运后，广州白云机场提供配合末班航班抵港的深夜空港快线巴士（通往广州火车站、天河等核心区）及 T2/T3 24 小时正规出租车/网约车上客区。T2 与 T3 均设有官方人工行李寄存处（须凭护照登记并过 X 光安检）；因 2026 年 T3 新投运及 T1 关闭，精确柜台编号与价目表建议以现场或热线 +86-20-96158 为准。
+- **Actionable steps**:
+  - When landing after 23:00 at T3 or T2, check the Airport Express bus desk in the Ground Transportation Center for overnight routes to Tianhe, Yuexiu, or Guangzhou Railway Station.
+  - For hotels off the bus corridor or groups of 2–4, follow official signage to the regulated taxi stand or designated e-hailing/DiDi pickup zone.
+  - For baggage storage, follow 'Left Luggage' signage in T2 or T3 (do not go to closed T1), bring your original passport for X-ray screening and registration, and keep the claim ticket.
+  - For live counter locations or terminal questions, call the 24-hour airport hotline +86-20-96158 or check baiyunairport.com.
+- **Pitfalls / warnings**:
+  - 切勿轻信任何标注“T1 行李寄存”或“T1 机场大巴站”的过期网页信息，T1 自 2026 年 5 月 7 日起关闭改造。
+  - 广交会（4月/10月）期间白云机场深夜出租车和网约车排队可能较长，建议提前备好空港快线或酒店接机方案。
+- **Sources**:
+  - [S1] Guangzhou Baiyun International Airport Official Website: https://www.baiyunairport.com/
+  - [S2] Guangdong-Hong Kong-Macao Greater Bay Area Official Portal: https://www.cnbayarea.org.cn/english/Headlines/content/post_1309595.html
+
+### Guangzhou Baiyun Airport (CAN) 2025–2026 Major Restructure: T3 Open, T1 Closed & Metro/Intercity Access (广州白云国际机场（CAN）2025–2026重大航站楼重构：T3启用、T1停运改造与地铁/城际进城)
+- **ID**: `transport.airport.can.t2-t3-restructure-and-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou
+- **Summary (EN)**: CRITICAL 2025–2026 UPDATE: Guangzhou Baiyun Airport Terminal 3 (T3) opened Oct 30, 2025, with international flights relocated to T3 by Jan 22, 2026. Terminal 1 (T1) officially closed for renovation on May 7, 2026, and Metro Line 3 'Airport South Station' plus Baiyun Airport South intercity station are temporarily suspended (trains pass without stopping). Active terminals are T2 (China Southern & partners, Metro Line 3 Airport North Station, last train ~23:15) and T3 (international & other domestic carriers, served by Baiyun Airport East intercity rail, Gaozeng Metro Line 3/9 shuttle buses, and free 24-hour T2↔T3 shuttles).
+- **Summary (ZH)**: 重大最新变化！广州白云机场 T3 航站楼已于 2025 年 10 月 30 日启用，国际及地区航班已于 2026 年 1 月 22 日前整体转场至 T3；老 T1 航站楼已于 2026 年 5 月 7 日正式关闭改造，地铁 3 号线“机场南站”及城际“白云机场南站”同步暂停停靠！当前主力运行 T2（南航等，直连地铁3号线机场北站，末班约23:15）与 T3（国际及非南航国内航司，配城际白云机场东站 + 高增地铁站接驳专车 + 24小时T2↔T3免费穿梭巴士）。
+- **Actionable steps**:
+  - Verify your terminal before departure/arrival: international carriers and Air China/China Eastern/Shenzhen Airlines/Hainan Airlines now operate from T3; China Southern and select partners remain at T2; T1 is closed for renovation.
+  - From T3 to downtown: use intercity rail at Baiyun Airport East Station (inside T3's transport center), take the dedicated shuttle bus to Gaozeng Metro Station (Lines 3/9), or ride the free 24-hour inter-terminal shuttle to T2 for Metro Line 3.
+  - From T2 to downtown: walk directly to Metro Line 3 'Airport North Station' (toward Tiyu Xilu, ~06:00–23:15) and tap a contactless Visa/Mastercard/AmEx/JCB card or transit QR code.
+  - For T2↔T3 transfers: take the free 24-hour inter-terminal shuttle bus or the intercity train between Baiyun Airport North (T2) and Baiyun Airport East (T3).
+- **Pitfalls / warnings**:
+  - 旧版旅游攻略和地图可能仍标注国际航班在 T1 或指示乘地铁 3 号线至机场南站——2026 年 5 月 7 日起 T1 已关闭、机场南站飞站不停！
+  - 经 T3 乘地铁高增站接驳线赶航班时，务必比传统 T2 直达地铁多留 20–30 分钟缓冲。
+- **Sources**:
+  - [S1] Guangzhou Municipal Government Official English Portal: https://www.gz.gov.cn/guangzhouinternational/home/headline/content/post_10509533.html
+  - [S1] Guangzhou Municipal Government Service Portal (eGuangzhou): https://www.eguangzhou.gov.cn/gzservice/content/post_40759.html
+  - [S1] Guangzhou Municipal Government Official English Portal: https://www.gz.gov.cn/guangzhouinternational/home/bulletin/content/post_10800520.html
+  - [S1] Guangzhou Municipal Government Official English Portal: https://www.gz.gov.cn/guangzhouinternational/visitors/travellinginGZ/content/post_10808184.html
+
+### Chongqing Jiangbei Airport (CKG): Rail Transit Lines 10 & 3, K01 Night Bus & One-Stop Luggage Storage (重庆江北国际机场（CKG）T3/T2 轨道10号线与3号线、机场快线 K01 及一站式行李寄存)
+- **ID**: `transport.airport.ckg.t3-t2-rail-night-and-storage` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: chongqing
+- **Summary (EN)**: Chongqing Jiangbei Airport (CKG) operates international and most mainline domestic flights from Terminal 3 (T3A/T3B) and select domestic carriers from T2. Chongqing Rail Transit (CRT) Line 10 directly serves BOTH T3 and T2 (~20 min to Chongqing North Station and onward to Qixinggang for Jiefangbei; last train ~22:50–22:53), while Line 3 serves T2 ONLY (last train ~22:30). After rail closes, Airport Express Bus K01 runs to Jiefangbei until 30 min after the final arriving flight. T3 features left-luggage counters plus SF Express integrated luggage/locker hubs.
+- **Summary (ZH)**: 重庆江北国际机场（CKG）国际及绝大多数主力国内航班停靠 T3（T3A/T3B），部分国内航司在 T2。重庆轨道交通 10 号线同时直通 T3 与 T2，约 20 分钟直达重庆北站（南/北广场）并延伸至七星岗（换1号线到解放碑），末班约 22:50–22:53；轨道 3 号线仅通 T2（末班约 22:30）。轨交停运后，机场快线 K01（T3/T2 至解放碑）持续运营至末班抵达航班后 30 分钟；T3A 配备人工寄存与顺丰一站式寄存寄递服务。
+- **Actionable steps**:
+  - From T3 Arrivals, descend to B1 and ride CRT Line 10 (~20 min to Chongqing North Station North/South Squares, continuing to Qixinggang to transfer to Line 1 for Jiefangbei/Hongyadong).
+  - After ~22:50, board Airport Express Bus K01 to Jiefangbei (runs until 30 minutes after the final arriving flight), or head to the regulated taxi stand outside 1F Arrivals.
+  - For layover sightseeing, store bags at T3A staffed left-luggage counters (1F International / 2F Domestic Arrivals, ~05:30–last flight) or T3's SF Express one-stop service hub/smart lockers (fits up to 28-inch suitcases).
+  - On departure, respect Chongqing's bridge traffic jams: prefer CRT Line 10 and arrive 3 hours early for international flights (2 hours domestic).
+- **Pitfalls / warnings**:
+  - 重庆江北 T3 只有轨道 10 号线，没有 3 号线！返程如果坐 3 号线到了 T2 才发现航班在 T3，需再坐免费摆渡车或转 10 号线赶往 T3。
+  - 重庆地势立体，酒店门前主干道往往分上下多层，打滴滴返回机场前确认上车定位楼层，避免司机兜圈耽误值机。
+- **Sources**:
+  - [S2] iChongqing (Chongqing International Communication Center): https://www.ichongqing.info/2025/01/28/super-convenient-chongqing-launches-one-stop-luggage-and-parcel-services-at-major-transit-hubs/
+  - [S3] China Airline Travel (Supplementary Timetable & Storage Reference): https://www.chinaairlinetravel.com/airport-guide/chongqing-jiangbei/luggage.html
+
+### Chengdu Shuangliu Airport (CTU): Metro Lines 10/19, Direct Express to TFU & Official T2 Luggage Storage (成都双流国际机场（CTU）地铁10/19号线进城、直达天府快车与 T2 官方行李寄存)
+- **ID**: `transport.airport.ctu.arrival-metro-interairport-and-storage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: chengdu
+- **Summary (EN)**: Closer-in Chengdu Shuangliu Airport (CTU, primarily domestic trunk routes) connects at B2 (T1 and T2) to Metro Line 10 (~06:00–23:00; transfer at Taipingyuan to Line 3 or Sichuan Gymnasium to Line 1) and at T2 East to Metro Line 19 (non-stop express trains reach TFU in ~30 min). Per cdairport.com, official left-luggage is located in Terminal 2 behind Check-in Counters N and P (04:30 until last flight departure; +86-28-85207220), while T1 storage is suspended.
+- **Summary (ZH)**: 双流国际机场（CTU）紧邻成都市区西南，主营国内干线快线。T1 与 T2 地下 B2 层均通地铁 10 号线（约 06:00–23:00，在太平园换 3 号线或省体育馆换 1 号线进城），T2 东站通地铁 19 号线（直达快车约 30 分钟跨场衔接天府机场 TFU）。官网核实：官方行李寄存位于 T2 值机柜台 N、P 后方（04:30 至当日末班航班，热线 +86-28-85207220），T1 寄存服务已暂停。
+- **Actionable steps**:
+  - From CTU to downtown: descend to B2 for Metro Line 10 (transfer at Taipingyuan to Line 3 or Sichuan Gymnasium to Line 1), or take a 25–40 min taxi/DiDi.
+  - From CTU to Tianfu Airport (TFU): walk to 'East of Terminal 2 of Shuangliu International Airport' station on Metro Line 19 and board a direct express train (~30 min to TFU T1/T2).
+  - For luggage storage: go to T2 behind Check-in Counters N and P (04:30 until the last flight departure; storage desk +86-28-85207220, airport hotline +86-28-85205555).
+- **Pitfalls / warnings**:
+  - 双流 T1 航站楼已暂停行李寄存，勿在 T1 浪费时间寻找人工寄存台。
+  - 双流机场国内安检严格执行 CAAC 3C 充电宝认证规定，携带无 3C 海外充电宝将被拦截。
+- **Sources**:
+  - [S1] Chengdu Shuangliu International Airport Official Website: https://www.cdairport.com/en/guide3.aspx?t=135&cid=40
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city_content/detail.php?id=zdXSHoswcV0SI4jPVy
+
+### Hangzhou Xiaoshan Airport (HGH): T4 International Arrivals, Metro Line 19 Express & Official Luggage Storage (杭州萧山国际机场（HGH）T4 国际到达、地铁19号线机场快线末班车与官方行李寄存)
+- **ID**: `transport.airport.hgh.t4-arrival-line19-and-storage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: hangzhou
+- **Summary (EN)**: Hangzhou Xiaoshan Airport (HGH, T4 international & T3 domestic) integrates Metro Lines 1, 7, and 19 in its B1 Transportation Center. Metro Line 19 (Airport Express) connects directly to Hangzhou East Railway Station and downtown (~23–35 min; official last trains ~23:14 toward Tiaoxi/Hangzhou West and ~00:09 toward Yongsheng Rd; enter gates ≥5 min early). Note: Hangzhou Metro does NOT support direct foreign Visa/Mastercard tap—use Alipay Transport QR or Apple Pay transit card. Official staffed luggage counters operate at T4 (Island Q East) and T3 (Island F East), 06:30–23:00 (+86-571-83837005).
+- **Summary (ZH)**: 杭州萧山国际机场（HGH）B1 综合交通中心汇聚地铁 1、7、19 号线。地铁 19 号线（机场轨道快线）最快约 23–35 分钟直达杭州东站、西湖文化广场及杭州西站，官网核实往苕溪/杭州西站方向末班约 23:14、往永盛路方向末班约 00:09（需提前至少 5 分钟进站）；注意杭州地铁暂不支持直接拍境外信用卡，须用支付宝乘车码或 Apple Pay 杭州通。T4（Q岛东侧）与 T3（F岛东侧）均设官方人工寄存（06:30–23:00，参考 8/16/24 小时 10/15/20 元）。
+- **Actionable steps**:
+  - Upon arrival at T4, head to the B1 Transportation Center and choose Metro Line 19 (Airport Express) over Line 1—it reaches Hangzhou East Railway Station in ~23–35 min (~CNY 7–10), saving nearly half the travel time.
+  - Switch Alipay 'Transport' to Hangzhou to generate a Hangzhou Metro QR code (do not attempt direct foreign credit card tap at turnstiles).
+  - For luggage storage (06:30–23:00), visit the staffed counter east of Check-in Island Q in T4 Departures (near the T4 police office) or east of Island F in T3 Departures (+86-571-83837005).
+  - After 23:10, proceed to the late-night airport shuttle bus desk or designated taxi/DiDi pickup area.
+- **Pitfalls / warnings**:
+  - 不要坐地铁 1 号线去杭州东站或市区赶时间——1 号线绕行耗时约 60 分钟，19 号线直达快线快得多！
+  - 23:14 末班车前 5 分钟停止进站售检票，卡点到达将被拒入站。
+- **Sources**:
+  - [S1] Hangzhou Xiaoshan International Airport Official Website: https://www.hzairport.com/en/guide/metro.html
+  - [S1] Hangzhou Xiaoshan International Airport Official Website: https://www.hzairport.com/emobile/guide/metro.html
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city/detail.php?id=zkk4BKmn6CYlef7c4j&city_id=l5ywPe0ZhmTuy9cMGn&cata2=city_in_focus
+
+### Hong Kong International Airport (HKG): Airport Express Fares/Last Train, In-Town Check-In & A21/N21 Buses (香港国际机场（HKG）机场快线票价末班车、市区预办登机与城巴 A21/N21 通宵线)
+- **ID**: `transport.airport.hkg.airport-express-and-night-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: hongkong
+- **Summary (EN)**: HKG's MTR Airport Express runs every 10 minutes: 24 min to Hong Kong Station (HK$120 Octopus/contactless, HK$130 ticket), 22 min to Kowloon Station (HK$105 / HK$115), and 14 min to Tsing Yi (HK$73 / HK$80), with the last city-bound train departing the Airport at 00:48. In-Town Check-In is available at Hong Kong and Kowloon Stations for participating airlines (24h to 90 min pre-flight). For budget or post-00:48 travel to Mong Kok/Tsim Sha Tsui, take Citybus A21 (daytime, HK$34.6) or N21 (overnight, HK$23.8).
+- **Summary (ZH)**: 香港国际机场（HKG）机场快线每 10 分钟一班，24 分钟直达香港站（八达通/非接触卡 HK$120、单程票 HK$130）、22 分钟至九龙站（HK$105/HK$115）、14 分钟至青衣站（HK$73/HK$80），机场发往市区末班车为 00:48。香港站与九龙站提供参与航司的市区预办登机（航班起飞前 24 小时至 90 分钟）。预算优先或凌晨 00:48 后抵达可选城巴日间 A21（HK$34.6）或通宵 N21（HK$23.8）直达旺角/尖沙咀。
+- **Actionable steps**:
+  - Between 05:54 and 00:48, walk straight from Arrivals onto the Airport Express platform (no entry turnstile at the airport; pay on exit at Tsing Yi, Kowloon, or Hong Kong Station via Octopus, contactless bank card, QR code, or ticket).
+  - To connect to Mainland High-Speed Rail, take the Airport Express 22 minutes to Kowloon Station and follow indoor walkways (10–15 min) directly to Hong Kong West Kowloon Station.
+  - For budget daytime or post-00:48 overnight travel to Mong Kok/Tsim Sha Tsui, head to the Ground Transportation Centre for Citybus A21 (HK$34.6) or overnight N21 (HK$23.8).
+  - On departure, check if your airline participates in In-Town Check-In at Hong Kong or Kowloon Station (24h to 90 min pre-flight) to drop bags early and explore hands-free.
+- **Pitfalls / warnings**:
+  - 机场快线进站口在机场不设闸机，切勿误以为免费——出站闸机处会一次性扣除全程车费。
+  - 香港市区出租车按色分区：市区红的（港岛/九龙及多数地区）、新界绿的、大屿山蓝的，且大件后备箱行李与隧道费另计。
+- **Sources**:
+  - [S1] MTR Corporation Official Website: https://www.mtr.com.hk/en/customer/services/timetable_index.html
+  - [S1] MTR Corporation Official Website: https://www.mtr.com.hk/en/customer/services/complom_checkin.html
+  - [S1] Hong Kong International Airport Official Website: https://www.hongkongairport.com/en/baggage/airport-express-check-in.page
+  - [S1] Hong Kong International Airport Official Transport Portal: https://opsportal.hongkongairport.com/Transportation
+
+### Hong Kong International Airport (HKG): T1 Official Baggage Storage Rates (HK$14/hr, HK$165/day) & SkyPier Boundary (香港国际机场（HKG）T1 官方行李寄存收费锚点（HK$14/时·HK$165/日）与海天中转大楼边界)
+- **ID**: `transport.airport.hkg.luggage-storage-and-skypier-boundary` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: hongkong
+- **Summary (EN)**: HKG's official landside Baggage Storage counter on Terminal 1 Level 5 (operated by S.F. Express) runs daily 05:30–01:30 with verified standard rates of HK$14/hour or HK$165/day per item (under 30 kg and 199 cm total dimensions; charged at the lower applicable tier per 24h). IMPORTANT: SkyPier Terminal is strictly for air-sea/air-land Greater Bay Area transit passengers bypassing Hong Kong immigration—you cannot use SkyPier if originating/terminating in urban Hong Kong or accessing T1 landside storage.
+- **Summary (ZH)**: 香港国际机场 T1 5 楼非禁区到达层（由顺丰速运运营）提供官方行李寄存服务，每日 05:30–01:30 开放，标准行李（30公斤以内、长宽高总和 199 厘米以内）核实收费锚点为每件每小时 HK$14、每日 HK$165（24小时内按较低档计费）。特别提醒：海天中转大楼（SkyPier）严格仅限不入境香港的大湾区空海/空陆过境转乘旅客，不可用于入境游览香港或使用陆侧寄存。
+- **Actionable steps**:
+  - After clearing Hong Kong immigration and collecting baggage, stay on T1 Level 5 Arrivals (non-restricted landside) and follow 'Baggage Storage' signs to the S.F. Express counter.
+  - Budget HK$14/hour for short layovers (capped at HK$165 per 24-hour day for standard items <30 kg and <199 cm).
+  - Confirm your pickup falls strictly within the 05:30–01:30 operating window.
+  - If transferring directly by ferry to Shekou, Pazhou, or Macau via SkyPier, DO NOT clear Hong Kong immigration—follow 'Ferries to Mainland/Macao (Transfer Area E2)' signage airside.
+- **Pitfalls / warnings**:
+  - 不要在飞抵 HKG 计划乘 SkyPier 快船时误走香港入境通道——一旦过关入境，将失去 SkyPier 禁区转船资格，必须改走陆路口岸或市区渡轮！
+  - T1 寄存柜台并非 24 小时营业（01:30–05:30 关闭），红眼航班旅客切勿寄放急需物品。
+- **Sources**:
+  - [S1] Hong Kong International Airport Official Website: https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-storage
+  - [S1] Hong Kong International Airport Official Website: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
+
+### Kunming Changshui Airport (KMG): Metro Line 6, Airport Express Buses & Single-Terminal Storage/Buffer (昆明长水国际机场（KMG）地铁6号线、空港快线夜班巴士与单体大航站楼寄存缓冲)
+- **ID**: `transport.airport.kmg.arrival-line6-bus-and-storage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: kunming
+- **Summary (EN)**: Kunming Changshui International Airport (KMG) operates a single vast terminal (~2,100m altitude with long concourse walks). Metro Line 6 (B2 level, ~06:20–23:00, ~CNY 5–7) links directly to Tangzixiang in downtown Kunming (~20–33 min; transfer to Lines 1/2; Line 3 at East Coach Station; Line 4 at Juhua). Past 23:00, Konggang Express Airport Buses depart from B1 (~CNY 25 to Kunming Station/South Station) until final flights clear. Staffed and SF-partnered luggage storage counters operate on F3 Departures and B1 Arrivals.
+- **Summary (ZH)**: 昆明长水国际机场（KMG）采用单一巨型航站楼布局（海拔约2100米，廊桥步行距离长）。地铁 6 号线（机场线）位于 B2 层，约 06:20–23:00 运行，20–33 分钟直达市区塘子巷站（换乘 1/2 号线，票价约 5–7 元）。23:00 后抵港可于 B1 层乘坐空港快线（约 25 元，至昆明火车站/昆明南站，营运至末班航班结束）。航站楼 F3 出发层及 B1 到达层设有人工及顺丰合作行李寄存站点。
+- **Actionable steps**:
+  - Between 06:20 and 23:00, descend to B2 for Metro Line 6 (every 10–15 min, ~CNY 5–7): transfer at East Coach Station (Line 3), Juhua (Line 4 toward Kunming South HSR), or terminus Tangzixiang (Lines 1/2 downtown).
+  - After 23:00, proceed to B1 for Konggang Express Airport Buses (~CNY 25 toward Kunming Railway Station, running until final arrivals) or official taxis/DiDi.
+  - For luggage storage, locate staffed or SF Express partner counters on F3 Departures (west / Area A) or B1 Arrivals (west / Exit A); bring your passport for X-ray screening.
+  - For departures, allow 2 hours domestic / 3 hours international due to long terminal concourse walks and potential morning fog peaks.
+- **Pitfalls / warnings**:
+  - 昆明有“昆明站”（市区普通/部分动车）与“昆明南站”（呈贡远郊主力高铁站）两个火车站，乘空港快线或地铁中转去大理/丽江前务必看清车票站名！
+  - 长水机场地处高原，拉大件行李疾走赶机易气喘，务必比平原机场多预留 15–20 分钟步行余量。
+- **Sources**:
+  - [S1] China Southern Airlines Official KMG Airport Guide: https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=acavv5pkf5ki1&title=%E6%98%86%E6%98%8E
+  - [S3] Travel StackExchange (Supplementary Field Report): https://travel.stackexchange.com/questions/142313/storing-luggage-at-kunming-changshui-airport
+
+### Nanjing Lukou Airport (NKG): Metro Line S1 Direct to Nanjing South HSR, Night Bus & T1/T2 Storage (南京禄口国际机场（NKG）地铁 S1 机场线直通南京南站、夜班巴士与 T1/T2 寄存指引)
+- **ID**: `transport.airport.nkg.arrival-s1-bus-and-storage` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: nanjing
+- **Summary (EN)**: Nanjing Lukou International Airport (NKG) links Terminals 1 and 2 via covered walkways to a shared Ground Transportation Center (GTC). Metro Line S1 (B1 GTC) runs directly to Nanjing South Railway Station in ~35 minutes (~CNY 8; connect to Lines 1/3/S3 and nationwide HSR), with the last train from the airport around 22:42. Late arrivals take Airport Bus Line 1 from T1/T2 1F Gates 2–4 (~CNY 20–25, running until the last flight). Staffed luggage counters operate in T1 (1F Gate 3) and T2 (2F Island B), ~06:30–23:00.
+- **Summary (ZH)**: 南京禄口国际机场（NKG）T1 与 T2 经室内连廊共用综合交通中心（GTC）。地铁 S1 号线（机场线）位于 GTC B1 层，约 35 分钟（约 8 元）直达亚洲级高铁枢纽南京南站（无缝换乘 1/3/S3 号线及全国高铁），机场方向末班车约 22:42。22:42 后抵港可在 T1/T2 1F 2–4 号门乘机场大巴 1 号线（至南京火车站/市区，约 20–25 元，营运至末班航班）。T1（1F 3号门）与 T2（2F B岛）设人工寄存（约 06:30–23:00）。
+- **Actionable steps**:
+  - Before 22:35, follow 'Metro S1' signs to B1 of the shared GTC and ride Line S1 (~35 min, ~CNY 8) directly to Nanjing South Railway Station, then transfer to Line 1 (Xinjiekou) or Line 3 (Confucius Temple / Nanjing Railway Station).
+  - After 22:42, head outside 1F Gates 2–4 (T1 or T2) for Airport Bus Line 1 (~CNY 20–25, running until the last arriving flight) or regulated taxis/DiDi.
+  - For baggage storage (06:30–23:00), visit T1 1F near Gate 3 (+86-25-69822772) or T2 2F near Island B (+86-25-69820507); smart lockers are also available at Nanjing South Station (~CNY 4–6/hr, ~CNY 40–60/24h cap).
+- **Pitfalls / warnings**:
+  - 地铁 S1 线机场站 22:42 发末班车，夜航落地极易错过，请提前确认 1 号线大巴站点位置。
+  - 南京禄口机场距市中心约 40 公里，赶早班机（07:30 前起飞）时地铁首班车（约 06:00）可能时间过紧，建议改乘早班大巴或预约滴滴。
+- **Sources**:
+  - [S2] Jiangsu Broadcasting Corporation (荔枝新闻 / JSTV): https://m.jstv.com/news/2024/12/21/1320118559050989568.html
+  - [S3] TravelChinaGuide (Supplementary Timetable Reference): https://www.travelchinaguide.com/cityguides/jiangsu/nanjing/subway-line-s1.htm
+  - [S3] China Airline Travel (Supplementary Counter Reference): https://www.chinaairlinetravel.com/airport-guide/nanjing-lukou/luggage.html
+
+### Beijing Capital Airport (PEK): Capital Airport Express Timetable, CNY 25 Fare & Night Buses (北京首都国际机场（PEK）首都机场线时刻、25元票价与深夜机场巴士进城)
+- **ID**: `transport.airport.pek.arrival-express-and-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Capital Airport (PEK, Terminals 2 and 3) connects to downtown via the Capital Airport Express (CNY 25 flat fare, ~16–20 min to Sanyuanqiao, Dongzhimen, and Beixinqiao; accepts foreign contactless Visa/Mastercard/JCB/AmEx cards at turnstiles). Last inbound trains depart around 22:52 from T3 and 23:10 from T2. After rail closes, overnight airport buses (such as the Gongzhufen Night Line starting at 00:00 until final flights) and 24/7 taxis/DiDi serve arrivals.
+- **Summary (ZH)**: 首都国际机场（PEK）国际航班主要停靠 T3 与 T2。首都机场线单程统一票价 25 元，约 16–20 分钟直达三元桥（换10/12号线）、东直门（换2/13号线）及北新桥（换5号线），支持境外 Visa/Mastercard/JCB/AmEx 拍卡进站；T3 进城末班车约 22:52、T2 约 23:10。错过末班后可乘公主坟夜班线（00:00起至末班航班）或正规出租车/滴滴。
+- **Actionable steps**:
+  - If arriving at T3-E (international concourse), ride the automated people mover (APM) to T3-C for immigration, baggage claim, and customs (budget 40–75 minutes).
+  - If clearing customs before ~22:45 (T3) or ~23:05 (T2), follow signs for 'Airport Express' (T3 Parking Garage 3 Level 2; T2 Level B2) and tap a contactless Visa/Mastercard/JCB/AmEx card or transit QR code (CNY 25).
+  - Transfer at Sanyuanqiao (Line 10), Dongzhimen (Lines 2/13), or Beixinqiao (Line 5), keeping in mind downtown subway lines mostly close around 23:00–23:30.
+  - After 23:10, check the arrival-hall bus counter for overnight lines (e.g., Gongzhufen Night Line from 00:00) or follow official yellow signage to the regulated taxi stand or designated DiDi pickup garage.
+- **Pitfalls / warnings**:
+  - T3-E 到 T3-C 捷运加上国际边检往往耗时超 1 小时，21:45 后落地的国际航班极易错过 22:52 的首都机场线末班车。
+  - 严禁搭乘到达厅内主动搭讪的黑车；北京 12345 市民热线支持英文投诉，乘坐出租车时务必确认打表并留存电子支付记录。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/travellinginbeijing/transportation/airport/202207/t20220729_2781606.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html
+  - [S3] China Airline Travel (Supplementary Timetable Reference): https://www.chinaairlinetravel.com/airport-guide/beijing-international-airport/airport-express-railway.htm
+
+### Beijing Capital Airport (PEK): 24h Luggage Storage, Free Visa-Free Transit Storage & Security Item Holding (北京首都机场（PEK）24小时行李寄存点、过境免签免费寄存与安检暂存)
+- **ID**: `transport.airport.pek.luggage-storage-and-transit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Capital Airport operates 24-hour staffed left-luggage counters at T2 (1F Arrivals near Gate 7) and T3 (2F Public Arrivals West), with typical daily fees around CNY 20–50 by bag size. Eligible visa-free transit passengers can store 1 piece of luggage free of charge (typically up to 3 days) with their passport and temporary entry permit. PEK also offers dedicated temporary storage for security-restricted items.
+- **Summary (ZH)**: 北京首都机场 T2（1层到达厅7号门附近）与 T3（2层到达公共区西侧）均提供 24 小时人工行李寄存服务，普通收费参考约 20–50 元/24小时（依尺寸）。符合过境免签政策的国际中转旅客凭护照及临时入境许可可申请免费寄存 1 件行李（最长约3天）；此外机场对安检受限物品（如非3C充电宝）提供专门暂存服务。
+- **Actionable steps**:
+  - At T3, walk to the west side of the 2F Public Arrival Area in T3-C and follow 'Left Luggage' signage to the 24-hour counter.
+  - At T2, go to the 24-hour Left Luggage counter on 1F Arrivals near Gate 7.
+  - If entering under China's 240-hour visa-free transit policy, present your passport and temporary entry permit to request complimentary 1-piece storage.
+  - If an item (such as an uncertified power bank before a domestic leg) is stopped at security, ask the officer immediately about PEK's official temporary holding or courier options.
+- **Pitfalls / warnings**:
+  - 不要在安检通道随意丢弃贵重物品前未询问暂存服务——北京首都机场设有官方安检暂存流程，但通常要求原机场取回或办理顺丰邮寄（注意锂电池航空禁寄规则）。
+  - 跨 T2 与 T3 取行李需乘坐免费摆渡车，预留至少 30–40 分钟。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/livinginbeijing/easyliving/202507/t20250725_4158751.html
+
+### Beijing Daxing Airport (PKX): Daxing Airport Express, Caoqiao City Terminal Check-In & Rail Links (北京大兴国际机场（PKX）大兴机场线、草桥城市航站楼国际值机与轨道衔接)
+- **ID**: `transport.airport.pkx.arrival-express-and-caoqiao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Daxing Airport (PKX) connects to downtown Caoqiao Station in 19–22 minutes via the Daxing Airport Express (CNY 35 standard / CNY 50 business; every 8.5–10 min). Last trains from PKX depart at 23:00 Mon–Sat and 23:30 on Sundays, and turnstiles accept foreign contactless Visa/Mastercard/JCB/AmEx cards. Caoqiao connects to Subway Lines 10 and 19 and hosts a City Terminal offering advance check-in and remote customs-supervised baggage drop for participating domestic and international airlines.
+- **Summary (ZH)**: 大兴国际机场（PKX）位于北京南部，大兴机场线约 19–22 分钟直达草桥站（普通座 35 元 / 商务座 50 元，发车间隔 8.5–10 分钟），周一至周六大兴发末班 23:00、周日延至 23:30，且支持境外 Visa/Mastercard/JCB/AmEx 拍卡过闸。草桥站可无缝换乘地铁 10 号线与 19 号线，并设有城市航站楼，支持参与航司的国内及国际航班提前办票与行李托运。
+- **Actionable steps**:
+  - Upon international arrival at PKX, descend to the B1/B2 Ground Transportation Center and follow signs to the Daxing Airport Express.
+  - Tap a contactless Visa/Mastercard/JCB/AmEx card, Apple Pay, or Alipay/WeChat transit QR code at the gate (CNY 35 standard class to Caoqiao).
+  - Arrive at Caoqiao in ~19 minutes and transfer to Subway Line 19 (fast north-south corridor) or Line 10 (loop line to CBD/Guomao/Sanlitun).
+  - On departure, if your airline participates in the Caoqiao City Terminal (typically 07:00–20:00, closing 90–120 min pre-flight), check in and drop baggage at Caoqiao before riding the Express hands-free to PKX.
+- **Pitfalls / warnings**:
+  - 大兴机场距离市中心约 46 公里，高峰期地面打车极易堵车且费用高昂，在 23:00 前强烈优先选择大兴机场线 + 地铁 19 号线。
+  - 草桥站换乘地铁 10/19 号线末班车约在 23:00–23:30 左右，赶周日 23:30 延长末班大兴机场线到草桥后可能需要从草桥改乘滴滴进酒店。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202411/t20241110_3937243.html
+  - [S1] Foreign Affairs Office of the People's Government of Beijing Municipality: https://wb.beijing.gov.cn/en/center_for_international_exchanges/information/202406/t20240625_3726357.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html
+
+### Beijing Daxing Airport (PKX): Late-Night Post-23:00 Transfer & Terminal Luggage Storage Guide (北京大兴机场（PKX）深夜进城方案与航站楼行李寄存指引)
+- **ID**: `transport.airport.pkx.luggage-storage-and-late-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: After the Daxing Airport Express closes at 23:00 (23:30 Sundays), late-night PKX arrivals can take official overnight airport buses into urban Beijing or use 24/7 regulated taxi queues and designated ride-hailing (DiDi) garage pickup zones. PKX provides both staffed left-luggage counters and self-service smart lockers inside the terminal; verify current tariff tiers on-site or via +86-10-96158.
+- **Summary (ZH)**: 23:00（周日 23:30）大兴机场线停运后，抵港旅客可改乘机场夜间巴士（如夜间市区专线）或前往地面交通中心 24 小时正规出租车通道与指定网约车停车楼上客区。大兴机场航站楼内设有人工寄存柜台与自助智能寄存柜，北京市政平台已纳入重点枢纽寄存服务清单；详细实时格口价目需现场核对或拨打 96158。
+- **Actionable steps**:
+  - For flights landing after 22:15 at PKX, prepare your hotel's Chinese address and a linked Alipay/WeChat DiDi mini-program in advance.
+  - Upon exiting customs, verify if the Airport Express has closed (23:00 Mon–Sat / 23:30 Sun). If closed, check the ground transport bus desk for the next overnight city shuttle departure and drop-off points.
+  - For groups or heavy luggage, follow official signs to the regulated Taxi Stand or designated E-hailing/DiDi parking pickup zone; ignore all indoor solicitors.
+  - For baggage storage, follow terminal 'Baggage Storage' signs to staffed counters or smart lockers (bring passport), or call the 24-hour airport hotline +86-10-96158.
+- **Pitfalls / warnings**:
+  - 大兴机场单体航站楼面积巨大，国际到达通关步行至地下交通层或停车楼网约车区通常需 15–25 分钟。
+  - 部分夜班机场巴士仅停靠市内主干道站点，凌晨下车后可能仍需短途叫滴滴到酒店。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/livinginbeijing/easyliving/202504/t20250411_4062635.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202411/t20241110_3937243.html
+
+### Shanghai Pudong Airport (PVG) City Transfers: Maglev, Airport Link Line, Metro Line 2 & Late-Night Bus (上海浦东国际机场（PVG）国际到达进城：磁悬浮、市域机场线、地铁2号线与深夜夜宵巴士)
+- **ID**: `transport.airport.pvg.arrival-and-city-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai Pudong Airport (PVG, ~40 km east of downtown) connects to the city by Maglev (~8 min to Longyang Rd, CNY 50 or CNY 40 with same-day flight ticket), the Airport Link Line (~40 min direct to Hongqiao T2, CNY 26 full fare), and Metro Line 2 (~60–75 min to People's Square). After rail closes around 22:15–23:00, late-night arrivals rely on the Overnight Airport Bus (starting 23:00 T1 / 23:05 T2 until 45 min after the last flight, CNY 16–34) or official taxis/DiDi.
+- **Summary (ZH)**: 浦东机场（PVG）距离上海市中心约40公里，白天可通过磁悬浮（约8分钟至龙阳路，单程50元、凭当日机票40元）、市域机场线（约40分钟直达虹桥2号航站楼，全程26元）或地铁2号线（约60–75分钟至人民广场）进城；22:30后轨道陆续停运，深夜国际到达可乘23:00起发的守航夜宵线（T1 23:00 / T2 23:05起至末班航班后45分钟，16–34元）或正规出租车/网约车。
+- **Actionable steps**:
+  - After immigration and baggage claim, follow signs to the central transport walkway linking T1 and T2 for Maglev, Metro Line 2, and the Airport Link Line.
+  - For speed into Pudong/Puxi between 07:02 and 21:42: take the Maglev to Longyang Road (~8 min; show same-day boarding pass for CNY 40 instead of CNY 50), then transfer to Metro Lines 2, 7, 16, or 18.
+  - For Hongqiao Hub (HSR/SHA T2) or Shanghai Disney between 06:00 and 22:15: board the Airport Link Line (~15 min intervals, ~40 min end-to-end, CNY 26 full fare).
+  - For budget direct downtown access before ~22:15: take Metro Line 2 straight to Lujiazui, East Nanjing Road, People's Square, and Jing'an Temple (~60–75 min, CNY 4–9).
+  - After 22:30: buy a ticket for the Overnight Airport Bus (starts 23:00 T1 / 23:05 T2, stops at Longyang Rd, Century Ave, People's Square, Jing'an Temple, and Hongqiao East Transport Center; CNY 16–34) or follow official signs to the taxi rank or designated DiDi garage.
+- **Pitfalls / warnings**:
+  - 磁悬浮 21:42 从浦东发末班车，仅到龙阳路而非市中心，换乘地铁 2 号线仍需二次过安检/检票。
+  - 市域机场线东端覆盖 PVG T1/T2，西端仅接虹桥 T2 与虹桥火车站，去虹桥 T1 需再乘地铁 10 号线或免费摆渡车。
+  - 深夜 23:00 后切勿听信到达厅内拉客人员，仅使用官方守航巴士、正规出租车排队通道或支付宝/微信内滴滴网约车。
+- **Sources**:
+  - [S1] Shanghai Pudong New Area Government Official English Portal: https://english.pudong.gov.cn/chinashftz/2025-01/02/c_1062367.htm
+  - [S1] Shanghai Municipal Administration of Culture and Tourism: https://cmp.whlyj.sh.gov.cn/CMPEN/news_view.ac?id=647a71c88d0043e181abdded7b137bb5
+  - [S1] Shanghai Pudong New Area Government Official English Portal: https://english.pudong.gov.cn/2017-07/19/c_84852_2.htm
+
+### Shanghai Pudong Airport (PVG) Verified Terminal Luggage Storage Locations, 24h Counter & Metro Lockers (上海浦东机场（PVG）经核实航站楼行李寄存点、24小时柜台与地铁智能柜)
+- **ID**: `transport.airport.pvg.luggage-storage-and-terminals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shanghai
+- **Summary (EN)**: Verified via Shanghai Municipal Government official inbound guides: PVG operates staffed landside luggage storage in T1 (3F Departures between Doors 4–5 and 1F Arrivals opposite Door 7, 06:00–24:00) and T2 (3F Departures near Check-in Island A open 24 hours; 2F Arrivals beside International Arrivals Exit 2A, 06:00–24:00). Passport registration and X-ray screening are mandatory. Smart lockers are also available at key Shanghai Metro interchanges such as Longyang Road.
+- **Summary (ZH)**: 上海政府外事及入境服务官方指引核实：浦东机场 T1（出发3楼4–5号门间、到达1楼7号门对面，06:00–24:00）与 T2（出发3楼A岛附近24小时营业、到达2楼国际到达2A出口旁06:00–24:00）均设有陆侧人工行李寄存点；所有寄存行李须过X光安检并凭护照登记。此外龙阳路等主要上海地铁换乘站也配备智能寄存柜。
+- **Actionable steps**:
+  - T1 arrivals (06:00–24:00): use the left-luggage counter on 1F Arrivals opposite Door 7; departing passengers use 3F Departures between Doors 4 and 5.
+  - T2 arrivals (06:00–24:00): use the counter on 2F next to International Arrivals Exit 2A; between 00:00 and 06:00, take the elevator to T2 3F Departures near Check-in Island A (24-hour counter).
+  - Present your original passport, pass every bag through X-ray security screening, and retain the claim receipt; Alipay, WeChat Pay, and cash are accepted.
+  - Alternatively, ride the Maglev/Metro into the city and use smart lockers (XiaoIron / Hive Box mini-programs) at Longyang Road, People's Square, East Nanjing Road, Lujiazui, or Jing'an Temple metro stations.
+- **Pitfalls / warnings**:
+  - T1 柜台与 T2 到达层柜台午夜 24:00 关门，切勿把过夜取件寄存在非 24 小时点位导致次日凌晨无法取包。
+  - 严禁寄存易燃易爆物品、违禁品或未标明容量的破损锂电池，寄存前须现场过 X 光机。
+- **Sources**:
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html
+
+### [Community Tips] Regional Hub Check-In Buffers, Chongqing Layover Pacing & When HSR Beats Domestic Flights (【社区经验】区域枢纽值机安检缓冲、重庆短途过境节奏与“高铁替代国内航班”决策锚点)
+- **ID**: `transport.airport.regional.security-buffer-and-hsr-alternative` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: xian, hangzhou, chongqing, kunming, nanjing, xiamen
+- **Summary (EN)**: Synthesized from Reddit `r/chinatravel`: at busy regional tourism hubs (XIY, HGH, CKG), budget 2.5–3h for international departures and 2h for domestic (when leaving CKG on a long layover to see Hongyadong/Liziba, head back 3h before international flights due to hilly bridge traffic). For 500–1,200 km hops, travelers widely prefer High-Speed Rail over domestic flights: faster city-center access, no CAAC 3C power-bank confiscation, no strict airline bag-weighing fees, and far fewer weather delays.
+- **Summary (ZH)**: Reddit `r/chinatravel` 旅客实测总结：在西安（XIY）、杭州（HGH）、重庆（CKG）等旅游旺季枢纽，国际出境建议预留 2.5–3 小时、国内预留 2 小时（重庆中转出机场玩洪崖洞/李子坝后务必提前 3 小时返程防山地桥梁堵车）。对于 500–1200 公里跨城段（如西安—成都、上海—南京/杭州、杭州—厦门），社区普遍建议优先选高铁：无需机场 3C 充电宝安检卡关、行李不严格称重 20kg 限额、车站更近市区且极少受天气流控延误。
+- **Actionable steps**:
+  - For intercity legs under ~5 hours by rail (e.g., Shanghai–Hangzhou/Nanjing, Chengdu–Chongqing/Xi'an), favor High-Speed Rail to avoid suburban airport transfers, 2-hour check-in buffers, and the CAAC domestic 3C power-bank ban.
+  - For an 8–11 hour layover in Chongqing (CKG), store luggage at T3, ride CRT Line 10 into town, and depart back for the airport at least 3 hours before international flights.
+  - At peak holiday mornings in Xi'an, Hangzhou, or Kunming, account for manual foreign-passport check-in desk queues (many self-service kiosks only scan Chinese ID cards).
+- **Pitfalls / warnings**:
+  - 中国国内低成本航空（如春秋/九元）手提行李尺寸和托运重量极严，叠加远郊机场打车费后总成本与总耗时常常高于高铁二等座。
+  - 旅游旺季（7–8 月及黄金周）区域机场安检与滴滴排队时间可能翻倍。
+- **Sources**:
+  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1y49ede/some_advice_for_an_11_hour_layover_in_chongqing/
+  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1umz7ef/chengdu_airport_tfu_checkin_and_security_wait/
+
+### [Community Warning] Chengdu TFU vs CTU Airport Mix-Up: Never Book <4–5h Cross-Airport Self-Transfers (【社区实操避坑】成都双机场（TFU vs CTU）跨场换乘致命陷阱与航司改场应对)
+- **ID**: `transport.airport.regional.tfu-ctu-confusion-and-transfer-pitfalls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: chengdu
+- **Summary (EN)**: Top warning from Reddit `r/chinatravel`: Chengdu's TFU sits 50–75 km from downtown and CTU. Never attempt a self-transfer between CTU and TFU with less than 4–5 hours (clearing immigration, collecting luggage, transferring 1–1.5h via Line 19 or ~CNY 180+ taxi, and re-checking in). If an airline schedule change swaps one leg between TFU and CTU, contact the airline or OTA immediately for free rebooking rather than rushing. Even within TFU, many international-to-domestic transfers require collecting and re-checking bags across terminals.
+- **Summary (ZH)**: Reddit `r/chinatravel` 高频真实踩坑：成都天府（TFU）距双流（CTU）与市区均达 50–75 公里。社区强烈警告：凡涉及 CTU 与 TFU 跨场自行转机，任何少于 4–5 小时的衔接都极易误机（需入境、提行李、跨场地铁/打车 1–1.5 小时、再排队值机安检）。若原订同场联程被航司临时改为异场中转，切勿硬赶，应立即联系航司或订票平台要求免费改签保护。此外 TFU 国际转国内常需提取行李再二次托运。
+- **Actionable steps**:
+  - Double-check airport IATA codes (TFU vs CTU) before booking—never rely solely on 'Chengdu'. If forced to switch airports, leave at least 5 hours.
+  - If an airline schedule change moves one leg to the other Chengdu airport and breaks your connection, contact the carrier/booking platform immediately to request free rebooking.
+  - For TFU T1 (international) to T2 (domestic) connections, verify at origin check-in whether baggage is through-checked; if not, budget an extra 60–90 minutes to reclaim and re-check.
+- **Pitfalls / warnings**:
+  - 廉价分段拼票（非同一票号）若因 CTU↔TFU 换场赶不上第二段，后段航司通常视作误机作废且不赔付。
+  - 成都出租车/滴滴往返 TFU 单程约 180 元以上且高峰可能堵车，赶时间跨场优先地铁 19 号线直达快车。
+- **Sources**:
+  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1ux08sq/airline_changed_my_connecting_flight_to_a/
+  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1umz7ef/chengdu_airport_tfu_checkin_and_security_wait/
+
+### Shanghai Hongqiao Airport (SHA): T1 vs T2 Separation, PVG Airport Link Line & Luggage Storage (上海虹桥国际机场（SHA）T1/T2 隔离提醒、市域机场线接浦东与行李寄存)
+- **ID**: `transport.airport.sha.arrival-terminals-and-storage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shanghai
+- **Summary (EN)**: Hongqiao Airport T1 (handling international/regional flights such as Japan, Korea, HK/Macau/Taiwan plus Spring Airlines) and T2 (domestic mainline flights, directly attached to Hongqiao Railway Station) sit on opposite sides of the airfield with NO pedestrian walkway; transfer via free airport shuttle or Metro Line 10 (2 stops). T2 connects to PVG via the Airport Link Line (~40 min, CNY 26). T1 also offers free 1-piece transit luggage storage (up to 72h) for eligible visa-free transit travelers.
+- **Summary (ZH)**: 虹桥机场 T1（主营国际/港澳台短途如日韩港台航线及春秋航空）与 T2（主营国内干线并直连虹桥火车站）分处跑道东西两侧，无法步行互通，必须乘免费摆渡车或地铁10号线（2站）。T2 站可乘市域机场线 40 分钟（26元）直达浦东机场；T1 出发层 6 号门对面还为符合过境免签政策的旅客提供单件最多72小时免费寄存服务。
+- **Actionable steps**:
+  - Verify your terminal before arrival: regional international flights (e.g., Tokyo Haneda, Seoul Gimpo, Taipei Songshan, HK, Macau) typically use T1, while most domestic flights use T2.
+  - From T1 to downtown: take Metro Line 10 directly to Xintiandi, Yuyuan Garden, and East Nanjing Road. To reach T2 or Hongqiao Railway Station, ride Metro Line 10 (2 stops) or board the free inter-terminal shuttle bus.
+  - From T2 to Pudong Airport (PVG): between 05:45 and 22:00, take the Airport Link Line (~40 min, CNY 26 full fare) directly to PVG T1/T2.
+  - For luggage storage: eligible visa-free transit passengers at T1 can use the free single-piece storage (up to 72h) opposite Gate 6 on the Departure Floor; regular passengers can use paid T1/T2 counters or smart lockers in the T2–Hongqiao Railway Station corridor and metro stations.
+- **Pitfalls / warnings**:
+  - 虹桥 T1 与 T2 隔着跑道，绝对无法步行穿越，打车或滴滴前往虹桥机场时务必在目的地明确标注“1号航站楼”或“2号航站楼”。
+  - 市域机场线末班车 22:00 从虹桥 T2 发车，错过后跨场去浦东只能乘夜间巴士或打车（约 50–70 分钟）。
+- **Sources**:
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html
+  - [S1] Shanghai Pudong New Area Government Official English Portal: https://english.pudong.gov.cn/chinashftz/2025-01/02/c_1062367.htm
+  - [S1] Shanghai Municipal Administration of Culture and Tourism (Meet-in-Shanghai): https://www.meet-in-shanghai.net/en/traffic/hai-guide-how-to-use-hongqiao-airports-new-free-luggage-storage-service-455053/
+
+### Shenzhen Bao'an Airport (SZX): Metro Line 11 Midnight Last Train, 24h Night Buses & 24h Luggage Storage (深圳宝安国际机场（SZX）地铁11号线午夜末班、24小时机场快线与24小时寄存)
+- **ID**: `transport.airport.szx.arrival-metro-and-night-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen Bao'an International Airport (SZX, Terminal 3) offers late rail hours and 24-hour bus fallback: Metro Line 11 Express (B1 Ground Transportation Center) runs until 00:02 toward Gangxia North (Futian CBD) and 00:05 toward Bitou, and Shenzhen Metro accepts foreign contactless Visa/Mastercard/AmEx/JCB cards network-wide (including Line 11 Business Class validators). Past midnight, 24-hour overnight Airport Express buses depart outside GTC 2F Doors 16/17 to Futian, Luohu, Nanshan, and outer districts. Official 24/7 luggage storage is located at the end of Check-in Island A on T3 4F Departures.
+- **Summary (ZH)**: 深圳宝安国际机场（T3）轨道与深夜衔接体验在内地一线机场中尤为友好：地铁 11 号线快线位于地面交通中心（GTC）B1层，往岗厦北（福田中心）末班车达 00:02、往碧头达 00:05，且全网支持境外 Visa/Mastercard/AmEx/JCB 拍卡过闸（含11号线商务车厢核验机）。午夜后仍有覆盖福田、罗湖、南山等区的 24 小时机场快线夜间专线（GTC 2楼16/17号门外乘车）；T3 4楼出发厅 A 岛尽头提供 24 小时官方行李寄存。
+- **Actionable steps**:
+  - If exiting customs before midnight, walk to the Ground Transportation Center (GTC), descend to B1, and board Metro Line 11 toward Gangxia North (Futian CBD); tap a foreign contactless Visa/Mastercard/AmEx/JCB card or transit QR code.
+  - After 00:02, go outside GTC 2F Door 16 or Door 17 for 24-hour overnight Airport Express buses to Futian, Luohu, Nanshan, and other districts (tickets available at counters or via the Shenzhen Airport Express / Youdian Chuxing mini-program), or take an official taxi/DiDi.
+  - For 24/7 luggage storage, take the elevator to T3 4F Departures and proceed to the end of Check-in Island A (airport hotline: +86-755-23456789).
+- **Pitfalls / warnings**:
+  - 乘坐地铁 11 号线时，务必避开站台标有“商务车厢 / Business Class”的车厢，误入未核验会被补票或罚款。
+  - 若计划连夜过关去香港，地铁和大多数陆路口岸 22:30–24:00 关闭，仅皇岗口岸为 24 小时通关。
+- **Sources**:
+  - [S1] Shenzhen Bao'an International Airport Official Website: https://www.szairport.com/szairporten/lwszsq/tiaoz.shtml
+  - [S1] Shenzhen Municipal Government Official English Portal: https://www.sz.gov.cn/en_szgov/news/notices/content/post_10940871.html
+  - [S1] Shenzhen Bao'an International Airport Official Website: https://www.szairport.com/szairporten/blss/202008/19dbd978bb8748b28b3c641ce3ebd8c8.shtml
+
+### Shenzhen Airport Ferry Terminal (Fuyong): M590 Shuttle & Cross-Border Ferry to Macau (深圳机场码头（福永码头）空海联运：接驳巴士 M590 与澳门氹仔航线实操)
+- **ID**: `transport.airport.szx.fuyong-ferry-cross-border` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shenzhen, macau
+- **Summary (EN)**: Adjacent to SZX Terminal 3, the Shenzhen Airport Ferry Terminal (formerly Fuyong Ferry Terminal) operates high-speed cross-border passenger ferries to destinations including Macau Taipa Ferry Terminal. Connect from GTC 2F outside Gate 16 via shuttle bus M590 (~07:00–21:30) or a 4–5 minute taxi ride. Always verify daily sailings on Shenzhen Airport's official ferry portal and allow time for exit immigration.
+- **Summary (ZH)**: 深圳宝安机场紧邻深圳机场码头（原福永码头），提供直达澳门氹仔客运码头等珠江口高速客轮航线。旅客可从 T3 地面交通中心（GTC）2 楼 16 号门外乘坐接驳公交 M590（运营时间约 07:00–21:30）或打车 4–5 分钟直达码头。船班随季节调整，购票前需核对深圳机场官方客船时刻表并预留出境边检时间。
+- **Actionable steps**:
+  - Confirm daily sailings and book tickets in advance via Shenzhen Airport's official ferry page or WeChat account ('深圳机场发布').
+  - After arriving at SZX T3, head outside GTC 2F Gate 16 for bus M590 (~07:00–21:30), or take a 4–5 minute taxi to the Shenzhen Airport Ferry Terminal.
+  - Bring your original passport for ticket check, baggage security, and Mainland China exit immigration.
+  - Clear Macau entry immigration at Taipa Ferry Terminal and connect via Macau LRT or hotel shuttles.
+- **Pitfalls / warnings**:
+  - 部分持单次入境中国签证的旅客若乘船离开深圳进入澳门，可能无法再返回内地——请务必核实自身签证/免签入境次数！
+  - 台风及大雾天气高速客轮可能临时停航，建议预留陆路备选方案。
+- **Sources**:
+  - [S1] Shenzhen Bao'an International Airport Official Website: https://www.szairport.com/szairport/kechuan/zlm_tt.shtml
+  - [S1] Shenzhen Bao'an International Airport Official Website: https://www.szairport.com/szairporten/bashi/zlm_tt.shtml
+
+### Chengdu Tianfu Airport (TFU): Metro Line 18 Express/Local, Line 19 to CTU, Airport HSR & Overnight Buses (成都天府国际机场（TFU）进城交通：地铁18号线快慢车、19号线直达双流、机场高铁与通宵巴士)
+- **ID**: `transport.airport.tfu.arrival-rail-night-bus` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: chengdu
+- **Summary (EN)**: Located ~50–60 km southeast of downtown Chengdu, Tianfu International Airport (TFU; T1 international, T2 domestic) connects at B1 to Metro Line 18 (~33–35 min to Chengdu South Railway Station; express/direct vs local trains share platforms; last regular train ~23:03) and Metro Line 19 (direct non-stop express trains reach Shuangliu Airport CTU in ~30 min). An underground HSR station also runs trains to Chengdu East (~27–35 min). After rail closes, 24-hour Tianfu Airport Express Buses run overnight into the city.
+- **Summary (ZH)**: 成都天府国际机场（TFU）位于市区东南约 50–60 公里，T1（国际）与 T2（国内）下方 B1 层直接接入地铁 18 号线（往火车南站约 33–35 分钟，分直达/快车/普车，常规末班约 23:03）与地铁 19 号线（直达快车约 30 分钟无缝连通双流机场 CTU）；地下亦设天府机场高铁站（27–35 分钟直达成都东站）。地铁停运后，天府机场专线巴士 1–5 号线提供通宵夜间班次（23:30 后票价上浮，参考 15→25 元）。
+- **Actionable steps**:
+  - Descend to B1 Ground Transportation Center to enter 'Tianfu International Airport Terminal 1 & Terminal 2' metro station.
+  - For downtown Chengdu (Chunxi Rd / Tianfu Sq): ride Metro Line 18 (~33–35 min) to Chengdu South Railway Station and transfer to Line 1. For Chengdu East Railway Station, transfer at Chengdu South to Line 7 (~60–65 min, ~CNY 11) or book a direct HSR train from the underground Tianfu Airport HSR station (~27–35 min).
+  - To transfer to Shuangliu Airport (CTU): board Metro Line 19 (check overhead displays for direct/express trains reaching CTU T2 East in ~30 min).
+  - After 23:00: head to 1F Airport Express Bus bays for 24-hour overnight shuttle lines to Chengdu East, Chengdu South, or downtown, or use DiDi/taxis.
+- **Pitfalls / warnings**:
+  - 务必分清成都两个机场代码：TFU（天府，远郊、绝大多数国际航班）与 CTU（双流，近郊、国内干线为主），跑错机场耗时极长！
+  - 地铁 18/19 号线直达快车不经停中间站，如需在西博城/兴隆湖下车，切勿误登直达车。
+- **Sources**:
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city_content/detail.php?id=zdXSHoswcV0SI4jPVy
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city/detail.php?id=LTUYajDuW21ctOUj8U&city_id=vqfCSR2glJ3NcmheQS
+  - [S3] China Airline Travel (Supplementary Timetable Reference): https://www.chinaairlinetravel.com/airport-guide/chengdu-tianfu/metro.html
+
+### Chengdu Tianfu Airport (TFU): Luggage Storage, Metro Smart Lockers & Check-In Cutoff Buffers (成都天府机场（TFU）行李寄存位置、地铁智能柜与值机截载缓冲时间)
+- **ID**: `transport.airport.tfu.luggage-storage-and-checkin-buffer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: chengdu
+- **Summary (EN)**: TFU provides luggage storage in T1 Departures (near Counter B) and T2 Departures (behind Check-in Island G), plus scan-to-use smart lockers inside the Tianfu Airport T1/T2 Metro Station (matching metro hours). Because TFU has vast concourses and sits 50–60 km from downtown, strict check-in cutoffs are typically 45 min for domestic flights (40 min on select carriers) and 60 min for international flights—arrive 2–2.5 hours early for domestic and 3–3.5 hours early for international departures.
+- **Summary (ZH)**: 天府机场 T1（国际出发厅 B 值机岛附近）与 T2（国内出发厅 G 值机岛后方区域）均设有行李寄存点，且地铁天府机场 1号2号航站楼站已上线扫码自助智能行李寄存柜（与地铁运营同步）。由于天府机场航站楼尺度极大且距市区 50–60 公里，国内航班截载通常为起飞前 45 分钟（部分航司 40 分钟）、国际航班通常为 60 分钟，务必预留国内 2–2.5 小时、国际 3–3.5 小时到场缓冲。
+- **Actionable steps**:
+  - When departing downtown Chengdu for TFU, factor in 60–75 minutes of transit time: leave your hotel 4–4.5 hours before international flights and 3–3.5 hours before domestic flights.
+  - For baggage storage, use T1 Departures near Counter B (international) or T2 Departures behind Island G (domestic), or use the self-service smart lockers inside the B1 metro station.
+  - Before domestic security screening, verify your power bank displays a legible CCC (3C) mark to avoid confiscation.
+- **Pitfalls / warnings**:
+  - 天府机场步行至远端登机口动辄 15–20 分钟，卡着截载线前 10 分钟到达柜台极易被拒办托运。
+  - 千万不要混淆天府（TFU）与双流（CTU），订车或坐地铁前先核对机票三字码。
+- **Sources**:
+  - [S1] China Southern Airlines Official Website: https://www.csair.com/sg/en/tourguide/airport_service/airports_info/check-in-time/
+  - [S2] The Paper (澎湃新闻): https://www.thepaper.cn/newsDetail_forward_23651106
+
+### CAAC Mandatory CCC (3C) Power Bank Rule on China Domestic Flights (Major International-to-Domestic Transfer Trap) (中国民航局（CAAC）国内航班充电宝强制 3C（CCC）认证新规（国际转国内极易被扣！）)
+- **ID**: `transport.airport.tier1.caac-3c-powerbank-domestic-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: nationwide, beijing, shanghai, guangzhou, shenzhen
+- **Summary (EN)**: Effective June 28, 2025, the Civil Aviation Administration of China (CAAC) strictly bans power banks lacking a clear factory-printed China Compulsory Certification (CCC / 3C) mark, with faded/illegible markings, or from recalled batches on ALL Mainland China domestic flights—including domestic connecting legs after international arrival. Overseas-bought global brands showing only CE, FCC, UKCA, or UL marks are NOT accepted at domestic airport security. Power banks remain carry-on only (≤100Wh freely; 100–160Wh with airline approval; >160Wh banned).
+- **Summary (ZH)**: 自 2025 年 6 月 28 日起，中国民航局（CAAC）紧急规定全面禁止旅客携带无“CCC（3C）”认证标识、标识模糊不清或属被召回批次的充电宝乘坐中国内地境内航班（含国际抵港后的国内联程航班！）。即便在海外购买的知名品牌（仅含 CE/FCC/UL 标识）也无法通过国内航班安检，极易被现场扣留；且充电宝严禁托运、额定能量须 ≤100Wh（100–160Wh须航司批准）。
+- **Actionable steps**:
+  - Inspect your power bank casing before flying to China: if it only bears CE/FCC/UL marks without a legible oval 'CCC' logo, do NOT bring it onto Mainland China domestic flights.
+  - If your itinerary includes domestic flights within China, either buy an inexpensive CCC-certified power bank (≤100Wh) locally after arriving, or take High-Speed Rail instead of domestic flights.
+  - Remove power banks separately into the security tray at domestic checkpoints to prevent delays.
+  - If an expensive non-CCC power bank is flagged, ask immediately about official airport temporary storage (if returning via the same airport) before surrendering it.
+- **Pitfalls / warnings**:
+  - 很多外国旅客国际段顺利带入中国，却在 PVG/PEK/PKX/CAN 转乘国内联程航班过二次安检时被没收高价 Anker/Belkin 海外版充电宝。
+  - 严禁将无 3C 充电宝偷偷塞进托运行李试图蒙混过关——托运行李 X 光查出锂电池不仅会被开箱强制取出，还可能导致行李滞留或延误登机。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/news/202506/t20250628_4131163.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-MobileAndInternet/20250807/163f513d5ed343efb1932932cad43a68.html
+  - [S2] Channel NewsAsia (CNA): https://www.channelnewsasia.com/east-asia/china-ban-power-bank-uncertified-domestic-flights-fire-risk-5206791
+  - [S2] HKTDC Research: https://research.hktdc.com/en/article/MjA0OTU2NTUyNg
+
+### [Community Tips] Tier-1 Hubs (PVG/PEK/PKX) Late-Night Arrivals: Immigration Delays, Taxi Touts & DiDi Garage Tips (【社区实操避坑】一线枢纽机场（PVG/PEK/PKX）深夜抵港：边检误末班、防黑车拉客与滴滴找车技巧)
+- **ID**: `transport.airport.tier1.late-night-touts-and-didi-pitfalls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: shanghai, beijing, guangzhou, shenzhen
+- **Summary (EN)**: Consensus from Reddit `r/travelchina` and `r/chinatravel`: late-night international arrival banks frequently cause 30–60+ min immigration delays, causing travelers to miss last metro/airport express trains. Past midnight, ignore EVERYONE approaching you inside the terminal offering rides (touts quote CNY 400–750 for CNY 150–200 trips). Prefer DiDi inside Alipay/WeChat for upfront pricing, follow physical 'E-hailing' signs into the parking garage (indoor GPS drifts), or if using an official taxi rank, insist on the meter, photograph the dashboard driver ID, and pay digitally.
+- **Summary (ZH)**: 综合 Reddit `r/travelchina` 与 `r/chinatravel` 旅客实测：深夜抵港若遇多架宽体机叠加，入境边检与指纹采集极易耗时 30–60 分钟以上而错过地铁/机场快线末班车。凌晨出关时务必无视航站楼内一切主动搭讪报价（常漫天要价 400–750 元，正常仅 150–200 元），首选支付宝/微信内滴滴小程序并按实体标识找地下停车楼网约车上客区；若坐官方出租车，上车前核实打表、拍下服务监督卡并以电子支付留痕。
+- **Actionable steps**:
+  - For international flights landing after 21:30, plan assuming you will miss the last rail connection; save a screenshot of your hotel's Chinese name and address before boarding.
+  - Once landside, walk past anyone whispering 'Taxi?' or 'DiDi?' without engaging—go straight to official signage.
+  - When ordering DiDi via Alipay/WeChat, walk to the designated e-hailing parking garage zone BEFORE confirming pickup (indoor GPS bounces), select the pillar/zone code, and snap a photo of your pillar to send in-app to the driver.
+  - If taking an official airport taxi, verify the meter starts immediately (refuse flat-rate quotes), snap a photo of the dashboard driver permit, and pay via Alipay/WeChat for a digital trail; report overcharging to municipal hotline 12345 (English available in Beijing).
+- **Pitfalls / warnings**:
+  - 社区高发投诉：部分深夜不良出租车司机会在未关稳后备箱或催促下车时拒绝打表、索要 500–750 元高价，务必上车前确认打表并在付款前核对计价器金额。
+  - 切勿在滴滴行程中同意司机“取消平台订单改私下扫个人二维码付款”，脱离平台后将失去计价与安全保障。
+- **Sources**:
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1xm3vxl/late_transfer_from_beijing_daxing_to_city_center/
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1mlt1r3/taxi_at_1am_pvg/
+
+### Xi'an Xianyang Airport (XIY): New Terminal 5, Early Metro Line 14 Last Train (~22:24) & Luggage Storage (西安咸阳国际机场（XIY）全新 T5 航站楼、地铁14号线早末班提醒与寄存指引)
+- **ID**: `transport.airport.xiy.t5-arrival-metro14-and-storage` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: xian
+- **Summary (EN)**: Xi'an Xianyang Airport's new Terminal 5 (opened Feb 2025, featuring the Xi'an Western Airport Museum) handles all international and HK/Macau/Taiwan flights. Metro Line 14's 'Airport (T5)' Station (opened Feb 18, 2025 inside T5 GTC, <5 min walk) links directly to Xi'an North Railway Station in ~30–35 min (transfer to Lines 2/4 for downtown). WATCH THE EARLY LAST TRAIN: Line 14 closes around 22:24 from T5 and 22:20 from Airport West (T1–T3). Late arrivals use airport buses at T5 1F Gate 512 (~CNY 25) or taxis/DiDi.
+- **Summary (ZH)**: 西安咸阳国际机场三期 T5 航站楼已于 2025 年 2 月投运，承担全部国际及港澳台航班并内设全球首座机场在地文物博物馆（西部机场博物馆）。地铁 14 号线“机场（T5）站”于 2025 年 2 月 18 日开通，位于 T5 GTC 内步行不到 5 分钟，约 30–35 分钟直达西安北站（换 2/4 号线进城），但末班车较早（T5 站约 22:24、机场西 T1–T3 站约 22:20）！错过末班可乘 T5 1F 512 号门机场大巴夜班线（约25元）或打车。
+- **Actionable steps**:
+  - If exiting T5 arrivals before 22:10, walk <5 minutes into the GTC to board Metro Line 14 to Xi'an North Railway Station (~30–35 min), then transfer to Line 2 (Bell Tower / South Gate) or Line 4 (Big Wild Goose Pagoda / Xi'an Railway Station).
+  - After 22:20, go to T5 Level 1 near Gate 512 for late-night airport shuttle buses (~CNY 25 to downtown Xi'an) or descend to B1 GTC for regulated taxis/DiDi.
+  - On departure, verify whether your flight uses T5 ('Airport T5' station) or T2/T3 ('Airport West' station), and allow 2.5–3 hours for international flights.
+  - For baggage storage, use staffed left-luggage counters (not automated lockers) on Level 2 of T5 or T2/T3 (airport hotline: +86-29-96788).
+- **Pitfalls / warnings**:
+  - 西安地铁 14 号线末班车（约 22:20/22:24）明显早于北京/上海/深圳机场轨道线，夜航抵港切勿以为 23:00 还有地铁。
+  - T5 与 T2/T3 之间有距离，乘地铁 14 号线看清站名“机场（T5）”与“机场西（T1/T2/T3）”，避免下错站误机。
+- **Sources**:
+  - [S2] China Daily: https://regional.chinadaily.com.cn/en/2025-02/17/c_1070731.htm
+  - [S2] China Daily Shaanxi: https://shx.chinadaily.com.cn/a/202502/17/WS67b295e4a310ff9bbd9f35a8.html
+  - [S3] TravelChinaGuide (Supplementary Timetable Reference): https://www.travelchinaguide.com/cityguides/xian-metro-line-14.htm
+
+### Xiamen Gaoqi Airport (XMN): T3 vs T4 Metro Split, Official Storage & Gulangyu Ferry Luggage Strategy (厦门高崎国际机场（XMN）T3/T4 地铁差异、官方寄存低价锚点与鼓浪屿轻装衔接)
+- **ID**: `transport.airport.xmn.t3-t4-transit-storage-and-gulangyu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: xiamen
+- **Summary (EN)**: Located on Xiamen Island close to downtown, Xiamen Gaoqi Airport (XMN) splits flights between T3 (international, XiamenAir, China Southern, etc.) and T4 (other domestic carriers). Crucially, T4 connects on foot to Metro Line 3, whereas T3 has NO direct inside-terminal metro—T3 arrivals must take the free 24/7 T3↔T4 shuttle, Airport Express (T3 Exit 9 / T4 Exit 7, ~CNY 10–15), BRT feeder, or taxi/DiDi. Official luggage storage operates at T3 (1F Gate 7, +86-592-5706036) and T4 (1F Gate 3/opposite Gate 9, +86-592-5706016) from 05:30 until the last arriving flight (~CNY 3–10/day). Store heavy suitcases on the mainland before ferrying to pedestrian-only Gulangyu Island.
+- **Summary (ZH)**: 厦门高崎国际机场（XMN）位于厦门岛内，距市区与码头极近，但 T3（含国际/厦航/南航等）与 T4（其余国内航司）衔接差异明显：T4 步行直连地铁 3 号线高崎站，而 T3 航站楼内无直连地铁，需乘 24 小时免费跨楼摆渡车至 T4 或直接在 T3 乘机场快线（9号门外）/BRT/打车。官网核实：T3（1F 7号门，+86-592-5706036）与 T4（1F 3号门/9号门对面，+86-592-5706016）均设官方寄存（05:30 至末班航班，参考约 3–10 元/件/日）。去鼓浪屿（全岛禁车）强烈建议把大箱寄存在机场或邮轮中心厦鼓码头周边。
+- **Actionable steps**:
+  - Identify your terminal: T4 connects directly on foot to Metro Line 3; from T3 (international arrivals), either take the free 24/7 shuttle to T4 for Metro Line 3, board the Airport Express outside Exit 9, or take a quick 20–30 min taxi/DiDi directly to downtown or the Gulangyu ferry pier.
+  - Heading to Gulangyu Island? Since Gulangyu is car-free with steep stone steps, store bulky suitcases at XMN's official storage (T3 1F Gate 7 or T4 1F Gate 3, 05:30–last flight) or near Dongdu Cruise Terminal, taking only an overnight backpack.
+  - Book tourist Gulangyu ferry tickets in advance with your passport via official Xiamen Ferry channels (daytime departures from Dongdu Cruise International Terminal).
+- **Pitfalls / warnings**:
+  - 切勿拖着 28 寸大箱登鼓浪屿——无出租车且满岛坡道石阶，极其狼狈。
+  - 白班去鼓浪屿外地游客不能从旧轮渡码头（中山路对面）上岛（仅夜间开放给游客），日间必须去东渡邮轮中心厦鼓码头。
+- **Sources**:
+  - [S1] Xiamen Gaoqi International Airport Official Website: https://xiamenairport.com.cn/lkzn/lkxz-xlfw.aspx
+  - [S1] All Nippon Airways (ANA) Official XMN Airport Guide: https://www.ana.co.jp/en/jp/guide/prepare/airport-guide/international/xmn.html
+  - [S1] China Eastern Airlines Official XMN Airport Guide: https://www.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/X_Ariport/202208/t20220822_22476.html
+
+### [Community Tips] Backup for Alipay Metro Glitches, West Kowloon Weekend/TWOV Queues & Pre-Arrival Data Prep (【社区实测避坑】支付宝乘车码偶发异常兜底、香港西九龙周末/免签排队与入境前数据准备)
+- **ID**: `transport.crossborder-and-urban.reddit-pitfalls-alipay-didi-wkl` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: beijing, shanghai, hongkong, shenzhen
+- **Summary (EN)**: Field takeaways from Reddit `r/travelchina` and `r/chinatravel`: (1) While Alipay city-switching works smoothly in most cities, occasional foreign-account verification glitches still occur in Beijing—keep a contactless Visa/Mastercard/AmEx/JCB card ready as an instant tap-to-ride fallback; (2) Hong Kong West Kowloon immigration moves quickly on weekdays, but weekends, HK public holidays, and Transit Without Visa (TWOV) secondary supervisor checks can stretch queues considerably—always arrive 60–90 min early; (3) Activate international roaming or a travel eSIM before landing so Alipay, metro QR codes, and DiDi work immediately without relying on SMS-gated airport Wi-Fi.
+- **Summary (ZH)**: 综合 Reddit `r/travelchina` 与 `r/chinatravel` 真实旅客复盘：① 支付宝跨城切换乘车码整体流畅，但部分外籍账号在北京地铁偶遇短信验证或本地卡绑定报错——此时直接拍境外非接触式信用卡（北京全网已支持）或买单程票即可 5 秒化解，无须僵持在闸机口；② 香港西九龙站平日通关顺畅，但周末、香港公众假期及持过境免签（TWOV）走人工复核窗口时，队列可能拉长至 30–60 分钟，务必宁早勿晚；③ 抵达前备好国际漫游或旅行 eSIM 确保落地秒连支付宝/滴滴，避免依赖需要中国手机号收短信的机场公共 Wi-Fi。
+- **Actionable steps**:
+  - Run a 3-layer transit payment stack: (1) Alipay Transport QR / DiDi mini-program, (2) contactless Visa/Mastercard/AmEx/JCB card for direct tap in Beijing/Shanghai/Guangzhou/Shenzhen/Chengdu, and (3) a small RMB cash reserve for station machines.
+  - Activate international roaming or a travel eSIM before departure so you have immediate mobile data upon landing.
+  - For weekend or holiday departures from Hong Kong West Kowloon—or special visa-free transit entries—arrive 75–90 minutes early with printed/offline onward tickets and hotel confirmations.
+- **Pitfalls / warnings**:
+  - 不少中国机场与火车站的免费公共 Wi-Fi 需要接收手机短信登录，国际漫游未开短信接收时可能连不上网导致打不开滴滴与乘车码。
+  - 切勿在西九龙站仅提前 35 分钟才抵达 B1 层——任何排队小插曲都会直接错过 30 分钟硬停检红线。
+- **Sources**:
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1cbmxcx/how_does_one_use_alipay_or_wechat_pay_to_travel/
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1vvq0u1/question_about_border_control_and_train_to/
+
+### GBA Cross-Border Ferries: Shekou/Pazhou/Macau to HKIA SkyPier (Upstream Check-In & HK$200 Online Tax Refund) (粤港澳跨境高速客轮：蛇口/琶洲/澳门直达 HKIA 海天码头（上游值机 + HK$200 离境税网申退税）)
+- **ID**: `transport.crossborder.gba-ferries.shekou-skypier-and-tax-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shenzhen, guangzhou, hongkong, macau
+- **Summary (EN)**: Pearl River Delta cross-border ferries split into two distinct types: (1) Air-Sea Intermodal to HKIA SkyPier (from Shenzhen Shekou ~40 min, Guangzhou Pazhou, or Macau): STRICTLY for air-transfer passengers on participating airlines who bypass Hong Kong immigration via upstream check-in & baggage through-checking (complete ≥60 min pre-ferry). CRITICAL UPDATE: Hong Kong's Air Passenger Departure Tax (APDT) rose from HK$120 to **HK$200** for air tickets purchased on/after October 1, 2025, and on-site cash refund desks transitioned to the unified online portal (`apdtrefund.hk`)—apply within 28 calendar days of departure! (2) Public city-to-city ferries connect Shekou with HK Sheung Wan (~60 min) and Macau Outer Harbour/Taipa (~60 min) with normal immigration.
+- **Summary (ZH)**: 珠三角高速客轮分两类截然不同的路线：① 空海联运专线（深圳蛇口邮轮母港约 40 分钟、广州琶洲、澳门等直达香港机场海天中转大楼 SkyPier）：严格限已购参与航司当日/次日清晨机票的过境飞离旅客，可在蛇口/琶洲上游码头提前 ≥60 分钟办登机牌及行李直挂，免过香港入境关口！重点更新：香港飞机乘客离境税（APDT）自 2025 年 10 月 1 日起购票标准由 HK$120 上调至 HK$200，原海天码头线下退现金柜台已转为统一线上平台 `apdtrefund.hk` 申请（须于起飞后 28 个自然日内提交）；② 市区普通跨境客轮：蛇口邮轮母港 ↔ 香港上环（约 60 分钟）及澳门外港/氹仔（约 60 分钟），需常规出入境。
+- **Actionable steps**:
+  - For Shenzhen/Guangzhou to HKIA international flights: verify your airline participates in SkyPier Ferry Transfer on hongkongairport.com, and book tickets via Shekou Cruise Home Port (h5.cmskchp.com) or Pazhou Port.
+  - Arrive at Shekou ≥60–90 minutes before ferry departure to complete upstream airline check-in, through-check luggage to your final destination, clear Mainland exit immigration, and board (~40 min directly into HKIA airside—no HK immigration).
+  - To claim your Air Passenger Departure Tax refund (HK$200 for tickets bought on/after Oct 1, 2025; HK$120 prior), keep your ferry & flight boarding passes and apply online at https://www.apdtrefund.hk/ within 28 calendar days of departure.
+  - For city visits to Hong Kong or Macau, book the regular Shekou–Sheung Wan (~60 min) or Shekou–Macau Outer Harbour/Taipa (~60 min) public ferry and clear standard immigration.
+- **Pitfalls / warnings**:
+  - 旧攻略仍写“在海天码头退税柜台现场领 HK$120 现金”——2025年10月起税额已涨至 HK$200 且现场现金退税已切换为 `apdtrefund.hk` 线上申请！
+  - 绝对不要买错“香港机场（SkyPier）”船票企图进入香港市区——海天码头完全处于机场航空禁区，无入境香港通道，买错将无法下船入港。
+- **Sources**:
+  - [S1] Hong Kong International Airport Official Website: https://www.hongkongairport.com/en/passenger-guide/departures/air-passenger-departure-tax.page
+  - [S1] Hong Kong International Airport Official Website: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
+  - [S1] Civil Aviation Department, Hong Kong SAR Government: https://www.cad.gov.hk/english/departure_tax.html
+  - [S1] Hong Kong Air Passenger Departure Tax Online Refund Portal: https://www.apdtrefund.hk/
+  - [S1] Shenzhen Shekou Cruise Home Port Official Portal: https://h5.cmskchp.com/?trans=shipTicket&chanId=0
+
+### Hong Kong West Kowloon HSR: 'Co-Location' (一地两检) Immigration Flow, 30-Min Cutoff & Flexi-Trip Rules (广深港高铁·香港西九龙站“一地两检”通关流程、30分钟停检红线与“灵活行（Flexi-trip）”规则)
+- **ID**: `transport.crossborder.hk-west-kowloon.hsr-colocation-and-flexitrip` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: hongkong, shenzhen, guangzhou
+- **Summary (EN)**: Hong Kong West Kowloon Station operates under 'Co-location' (一地两检): departing northbound passengers clear B1 ticket/ID verification & security -> B3 Hong Kong exit immigration -> B3 Mainland China entry immigration & customs (foreigners must complete a Mainland Arrival Card and use staffed Foreigner Immigration Lanes) -> B4 platforms. Boarding gates close strictly 30 minutes before departure (general ticket changes require ≥45 min notice)—foreigners should arrive 60–90 minutes early. Journeys between West Kowloon and Futian or Shenzhen North qualify for same-day 'Flexi-trip' (灵活行) changes up to 1 hour post-departure and ≥15 min before the newly chosen train.
+- **Summary (ZH)**: 香港西九龙站实行“一地两检（Co-location）”，从香港乘高铁北上内地时，必须在西九龙站内依次完成 B1 实名验证安检 -> B3 香港出境边检 -> B3 内地入境边检及海关（外籍旅客须填入境卡并走人工外籍通道）-> B4 站台登车。港铁官网明确规定：西九龙站闸机在开车前 30 分钟准时停检（普通改签须早于发车前 45 分钟），外籍旅客强烈建议提前 60–90 分钟到站！往返福田/深圳北还可使用当日“灵活行（Flexi-trip）”变更（最迟原车开后 1 小时内、新车开前 15 分钟前申请）。
+- **Actionable steps**:
+  - Arrive at Hong Kong West Kowloon Station 60–90 minutes before departure (2 hours on holidays); connect indoors in 10–15 min from MTR Kowloon (Airport Express) or Austin stations.
+  - On Level B1, bring your original passport to the Staff Assistance Counter if self-service kiosks cannot read it, then pass baggage security.
+  - On Level B3, clear Hong Kong departure immigration, cross the Mainland Port Area line, fill out a Mainland China Arrival Card, and queue in the staffed Foreigner Immigration Lanes.
+  - Proceed to Level B4 platforms (remember: gates close strictly 30 minutes before departure).
+  - For Futian or Shenzhen North trains, apply for same-day 'Flexi-trip' changes via 12306 or station desks up to 1 hour after original departure and ≥15 min before the new train (still leave ample clearance time when departing HK).
+- **Pitfalls / warnings**:
+  - 一旦从香港出发错过 30 分钟停检线，非灵活行长途车票可能作废或仅限严格条件下改签。
+  - 由内地乘高铁南下抵达香港西九龙时，内地出发站不办出境，抵西九龙后在站内一并办理内地出境和香港入境，出站请预留 20–45 分钟。
+- **Sources**:
+  - [S1] MTR High Speed Rail Official Website: https://www.highspeed.mtr.com.hk/en/guide/process-departure.html
+  - [S1] MTR High Speed Rail Official Website: https://www.highspeed.mtr.com.hk/en/ticket/after-sales-service-flexi-trip.html
+  - [S1] MTR High Speed Rail Official Guide PDF: https://www.highspeed.mtr.com.hk/res/pdf/flexi-trip-lazy-pack-en.pdf
+  - [S1] China Railway 12306 Official Notice: https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/hongkongSYX.html?showTitleBar=false
+
+### Hong Kong–Zhuhai–Macao Bridge (HZMB) 24-Hour Golden Bus (金巴): Daytime/Nighttime Fares, Intervals & Access (港珠澳大桥（HZMB）24小时“金巴”穿梭巴士全攻略：日夜票价锚点、频次与口岸接驳)
+- **ID**: `transport.crossborder.hzmb.golden-bus-24h-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: hongkong, macau, zhuhai
+- **Summary (EN)**: The HZMB Shuttle Bus ('Golden Bus' / 金巴) runs 24/7 on two routes: Hong Kong Port ↔ Zhuhai Port and Hong Kong Port ↔ Macau Port. Verified official fares: Daytime (06:00–23:59) HK$65 / MOP$65 / RMB¥58 (every 5 min peak, 10–15 min off-peak); Nighttime (00:00–05:59) HK$70 / MOP$70 / RMB¥63 (every 15–30 min). Half-price concessions apply for ages 3–11, seniors 65+, and eligible disabled riders (HK$33/35 or RMB¥29/32). From HKIA, local bus B4 reaches HZMB Hong Kong Port in ~10 minutes.
+- **Summary (ZH)**: 港珠澳大桥穿梭巴士（俗称“金巴”）全天 24 小时往返香港口岸 ↔ 珠海口岸与香港口岸 ↔ 澳门口岸。官网核实精确票价：日间（06:00–23:59）普通票 HK$65 / MOP$65 / RMB¥58（高峰 5 分钟一班、非高峰 10–15 分钟）；夜间（00:00–05:59）普通票 HK$70 / MOP$70 / RMB¥63（每 15–30 分钟一班）。3–11 岁儿童、65 岁以上长者及合资格残障人士享半价优惠（日间 HK$33 / RMB¥29，夜间 HK$35 / RMB¥32）。香港机场抵港乘 B4 巴士约 10 分钟即达香港口岸，性价比极高！
+- **Actionable steps**:
+  - Reach HZMB Hong Kong Port via Bus B4 from HKIA (~10 min), Bus B6 from Tung Chung MTR, or 'A'-route city buses.
+  - Clear Hong Kong departure immigration first, then follow signs to either the 'Zhuhai' or 'Macao' ticket hall (pay via Octopus, Alipay, WeChat Pay, card, cash, or pre-book at hzmbus.com).
+  - Board the Golden Bus for the ~40–45 minute crossing over the sea bridge.
+  - Clear Mainland China immigration (Zhuhai Port) or Macau immigration (Macao Port), then transfer to local buses, free resort shuttles (in Macau), or taxis/DiDi.
+- **Pitfalls / warnings**:
+  - 切勿在香港口岸出境后排错珠海线与澳门线——两条线终点司法管辖区完全不同！
+  - 深夜 00:00–05:59 虽然金巴照常 24 小时运行，但部分澳门免费酒店发财车已停运，凌晨抵澳门口岸需乘夜间巴士（如 101X）或打车。
+- **Sources**:
+  - [S1] HZMB Shuttle Bus Official Website (hzmbus.com): https://www.hzmbus.com/en/message.html?tab=1
+  - [S1] HZMB Shuttle Bus Official Website (hzmbus.com): https://www.hzmbus.com/hk/message.html?tab=1
+  - [S1] Transport Department, Hong Kong SAR Government: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html
+
+### Shenzhen–Hong Kong 5 Major Land Ports: Official Hours & Best Checkpoint Selection Matrix (深港 5 大陆路口岸官方通关时间与选型矩阵（皇岗 24 小时、罗湖/福田接港铁、深圳湾一地两检）)
+- **ID**: `transport.crossborder.shenzhen-hk.land-ports-selection-matrix` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shenzhen, hongkong
+- **Summary (EN)**: Verified via HK Security Bureau, Transport Department, and Shenzhen Municipal Government: (1) Huanggang (24 HOURS, road coaches/shuttles—the ONLY overnight land crossing); (2) Lo Wu / Luohu (06:30–24:00, MTR East Rail <-> SZ Metro Line 1); (3) Shenzhen Bay (06:30–24:00, co-location road checkpoint—best for Nanshan/Qianhai/SZX Airport coaches); (4) Lok Ma Chau Spur Line / Futian (06:30–22:30, MTR East Rail <-> SZ Metro Lines 4 & 10—best for Futian CBD); (5) Heung Yuen Wai / Liantang (07:00–22:00, newer eastern road/pedestrian port with lighter queues).
+- **Summary (ZH)**: 香港保安局、运输署及深圳市政府官方核实五大深港陆路口岸开放时间与最优场景：① 皇岗口岸（24 小时公路通关，唯一深夜凌晨过关选择）；② 罗湖口岸 / Lo Wu（06:30–24:00，直连港铁东铁线与深圳地铁 1 号线，人流最密）；③ 深圳湾口岸（06:30–24:00，一地两检公路口岸，去南山/前海/深圳机场跨境巴士最顺路）；④ 福田口岸 / Lok Ma Chau Spur Line（06:30–22:30，直连港铁东铁线与深圳地铁 4/10 号线，去福田 CBD/深圳北最便捷）；⑤ 莲塘 / 香园围口岸（07:00–22:00，东部新口岸、人少通关快）。
+- **Actionable steps**:
+  - For Futian CBD or Shenzhen North (06:30–22:30): take MTR East Rail (Lok Ma Chau branch) to Futian Port, connecting immediately to Shenzhen Metro Lines 4 and 10.
+  - For Luohu / Dongmen / Shenzhen Railway Station (06:30–24:00): take MTR East Rail (Lo Wu branch) directly to Luohu Port (Shenzhen Metro Line 1).
+  - For Nanshan / Qianhai / Shekou / SZX Airport (06:30–24:00): use Shenzhen Bay Port (co-location inside one hall) via cross-border coaches or B2P/B3X buses.
+  - Between midnight and 06:30: Huanggang Port is the ONLY 24-hour Shenzhen–HK land border (served by 24h cross-border coaches from Mong Kok/Prince Edward/Wan Chai).
+  - Check live wait status on Hong Kong Security Bureau's portal (sb.gov.hk) before departing, and arrive well before closing times.
+- **Pitfalls / warnings**:
+  - 落马洲支线（福田口岸）22:30 就关闭，比罗湖和深圳湾早 1.5 小时！22:00 后勿再坐东铁线往落马洲方向。
+  - 港铁东铁线“落马洲站（福田口岸）”与公路“皇岗口岸（24小时）”并非同一建筑，夜间别混淆！
+- **Sources**:
+  - [S1] Security Bureau, Hong Kong SAR Government: https://www.sb.gov.hk/eng/bwt/status.html?type=outbound
+  - [S1] Transport Department, Hong Kong SAR Government: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/index.html
+  - [S1] Shenzhen Municipal Government Official English Portal: https://www.sz.gov.cn/en_szgov/services/personal/checkpoints/
+
+### Beijing Chaoyang Railway Station: Subway Line 3 Officially Open (Ending the Historic No-Metro Trap) (北京朝阳站（Beijing Chaoyang）：地铁3号线已正式开通！彻底告别“无地铁打车难”旧陷阱)
+- **ID**: `transport.hsr.beijing-chaoyang.line3-metro-and-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: Key update: Beijing Chaoyang Railway Station (the hub for Harbin, Shenyang, Changchun, and Chengde HSR lines) officially gained direct subway access on December 15, 2024 with the opening of Beijing Subway Line 3 Phase I. Travelers no longer face the old 'no-metro taxi bottleneck'—ride Line 3 straight from Chaoyang Railway Station into central Beijing (transferring to Line 10 at Tuanjiehu, Line 17 at Workers' Stadium, or Line 2 at Dongsishitiao) with full foreign contactless card tap support.
+- **Summary (ZH)**: 重要更新：承担北京往返哈尔滨（冰雪大世界）、沈阳、长春、承德等京哈高铁干线的北京朝阳站，已于 2024 年 12 月 15 日正式接入北京地铁 3 号线一期（朝阳站地铁站），彻底解决了此前多年“没有地铁、出站只能排大队打车”的历史痛点！乘客可从高铁站直接换乘地铁 3 号线前往东四十条（换2号线）、工人体育场（换17号线）、团结湖（换10号线）进城，支持境外银行卡直接拍卡过闸。
+- **Actionable steps**:
+  - Ignore outdated pre-Dec 2024 blogs claiming Beijing Chaoyang Station has no subway: take Beijing Subway Line 3 directly to avoid severe East 4th Ring Road traffic jams.
+  - From downtown Beijing, transfer to Line 3 at Dongsishitiao (Line 2), Workers' Stadium (Line 17), or Tuanjiehu (Line 10) directly to Chaoyang Railway Station.
+  - Upon arriving by HSR, exit via the manual passport lane and follow indoor signs straight to Line 3 (foreign contactless bank cards accepted at turnstiles).
+  - Allow 45–60 minutes before departure during winter Harbin peak season (Dec–Feb).
+- **Pitfalls / warnings**:
+  - 冬季去哈尔滨的早班高铁集中发车时段（06:30–08:30），安检排队长且站外低温，务必穿好保暖衣物并提前到站。
+  - 地铁 3 号线停运后的深夜抵京班次，仍需前往官方出租车排队区或网约车指定上客点。
+- **Sources**:
+  - [S1] Beijing Municipal Commission of Planning and Natural Resources: https://ghzrzyw.beijing.gov.cn/en/News/202412/t20241214_3965610.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/livinginbeijing/easyliving/202504/t20250411_4062635.html
+
+### Beijing South & Beijing West Railway Stations: Metro 4/14 & 7/9 Transfers, Foreign Card Tap & Pickup Guidance (北京南站与北京西站：地铁 4/14 号线与 7/9 号线接驳、外卡拍卡换乘与网约车引导)
+- **ID**: `transport.hsr.beijing-south-and-west.metro-and-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing's two core mega-hubs serve distinct corridors: Beijing South (Beijing–Shanghai HSR to Shanghai/Hangzhou/Nanjing & Tianjin intercity) connects to Subway Lines 4 and 14; Beijing West (Western/Southern HSR to Xi'an/Chengdu/Guangzhou/Hong Kong & Daxing Airport intercity) connects to Subway Lines 7 and 9. Both stations allow direct foreign contactless card tapping (Visa/Mastercard/JCB/AmEx) or BEIJING PASS at metro turnstiles; use physical passports at staffed rail lanes.
+- **Summary (ZH)**: 北京两大核心传统高铁枢纽分工明确：北京南站（京沪高铁往上海/杭州/南京、京津城际往天津）接入地铁 4 号线与 14 号线；北京西站（京广高铁往西安/成都/武汉/广州/香港西九龙、京雄城际往大兴机场）接入地铁 7 号线与 9 号线。两站地铁换乘均可直接刷境外非接触式 Visa/Mastercard/JCB/AmEx 卡或 BEIJING PASS 过闸，高铁进出站请携带护照走人工通道。
+- **Actionable steps**:
+  - From Beijing South to downtown: descend to the metro concourse for Line 4 (Xidan, Yuanmingyuan) or Line 14 (CBD / Dawanglu), tapping a foreign contactless bank card directly at the gate.
+  - From Beijing West to downtown: connect to Line 7 (Universal Resort corridor) or Line 9 (transfer to Line 1 for Tiananmen/Wangfujing); Beijing West also runs direct intercity trains to Daxing Airport (PKX).
+  - At both stations, always use your physical passport at the staffed Manual Channel if automated HSR gates fail to scan.
+  - For rideshares, follow underground 'E-hailing' signage into the designated garage pickup bays—never request a DiDi at upper drop-off curbsides—or join the official taxi rank.
+- **Pitfalls / warnings**:
+  - 北京南站夜间（尤其 21:00–23:30 沪宁杭末班高铁集中抵京时段）出租车和地下网约车极度拥堵，能坐地铁 4/14 号线先坐 2–3 站出站再打车往往快 30 分钟以上。
+  - 切勿混淆“北京站”“北京南站”“北京西站”“北京朝阳站”，进京前在 12306 订单核对准确中文站名。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/news/202412/t20241225_3973421.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html
+  - [S2] China Daily: https://studychina.chinadaily.com.cn/s/202410/28/WS671f3873498eec7e1f725caa/beijing-pass-user-manual.html
+
+### Chengdu East Railway Station: East/West Squares, Metro 2 & 7, TFU Links & B1 24h Smart Lockers (成都东站（Chengdu East）：东西广场区分、地铁 2/7 号线、直通天府机场与 B1 24小时智能柜)
+- **ID**: `transport.hsr.chengdu-east.squares-metro-and-storage` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: chengdu
+- **Summary (EN)**: Chengdu East Railway Station (metro stop 'East Chengdu Railway Station') splits into East Square (long-distance coach terminal & major city buses) and West Square (main passenger drop-off, taxis, and TFU Airport Bus No. 2). Underground B1/B2 connects directly to Metro Line 2 (Chunxi Rd / Tianfu Sq) and loop Line 7 (transfer at Chengdu South to Line 18 for TFU in ~60–65 min, ~CNY 11; direct HSR trains also link to TFU). Level B1 drop-off corridor offers 24-hour smart luggage lockers.
+- **Summary (ZH)**: 成都东站（地铁站名“成都东客站”）是西南最大高铁枢纽，分为东广场（紧邻汽车客运总站与主要公交枢纽）与西广场（核心落客与出租车/网约车区）。地下 B1/B2 直连地铁 2 号线（直达春熙路/天府广场/宽窄巷子片区）与 7 号线环线（至火车南站换乘 18 号线赴天府机场 TFU，总程约 60–65 分钟、11 元；亦可在站内直乘高铁赴 TFU，或于西广场乘机场巴士 2 号线）。成都东客站负一层落客通道已配备 24 小时智能行李寄存柜。
+- **Actionable steps**:
+  - Exit HSR via the manual passport lane and descend to B1/B2 for Metro Line 2 (~15–20 min to Chunxi Rd / Tianfu Sq) or Line 7, tapping a foreign contactless bank card directly.
+  - To reach Tianfu Airport (TFU): take Metro Line 7 to Chengdu South and transfer to Line 18 (~60–65 min, ~CNY 11), book a direct HSR train from Chengdu East to Tianfu Airport Station (~27–35 min), or board Airport Bus No. 2 at West Square (~60 min, ~CNY 35–40).
+  - For 24/7 luggage storage, use the smart lockers on the B1 drop-off corridor.
+  - Arrive 45–60 minutes before train departure to pass security and navigate the large concourse.
+- **Pitfalls / warnings**:
+  - 川西九寨沟/黄龙动车发车车次常有早班且抢手，注意核对发车站是“成都东”还是“成都南”或“成都西”。
+  - 节假日成都东站东/西广场地面出租车与网约车排长龙，强烈推荐直接坐地铁 2 号线进市区。
+- **Sources**:
+  - [S2] Sichuan Online (四川在线 · 省级官方媒体): https://sichuan.scol.com.cn/ggxw/202507/83093344.html
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city/detail.php?id=LTUYajDuW21ctOUj8U&city_id=vqfCSR2glJ3NcmheQS
+  - [S3] China Airline Travel (Supplementary Layout Reference): https://www.chinaairlinetravel.com/railway-station/chengdu-east/departures.html
+
+### Chongqing North (North/South Squares) & Chongqing West Stations: CRT Lines 3/4/5/10/Loop & Inter-Station Transfers (重庆北站（南北广场）与重庆西站：轨道 3/4/5/10/环线分工与两站直连换乘指南)
+- **ID**: `transport.hsr.chongqing-north-and-west.squares-and-crt-transfer` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: chongqing
+- **Summary (EN)**: Chongqing's two primary rail hubs have distinct Chongqing Rail Transit (CRT) layouts: (1) Chongqing North Railway Station has interconnected rail halls inside, yet separate metro stops—South Square Station (CRT Lines 3, 10, Loop) and North Square Station (CRT Lines 10, 4); Line 10 links BOTH squares and reaches Jiangbei Airport T2/T3 in ~20 min. (2) Chongqing West Railway Station connects to CRT Line 5 and the Loop Line. For transfers between Chongqing North and Chongqing West, ride the Loop Line directly without transfers (~37–55 min).
+- **Summary (ZH)**: 重庆两大主力高铁站轨道分工必须清晰掌握：① 重庆北站虽然内部候车厅已联通，但轨道站点仍分南广场站（接轨道 3 号线、10 号线、环线）与北广场站（接轨道 10 号线、4 号线），其中 10 号线横跨南北广场且约 20 分钟直达江北机场 T2/T3！② 重庆西站接入轨道 5 号线与环线（同层平行换乘便捷）。两站间换乘最省心方案是直乘轨道环线（重庆西站↔重庆北站南广场，无需换乘，约 37–55 分钟）。
+- **Actionable steps**:
+  - From Chongqing North: board CRT Line 10 directly to Jiangbei Airport T2/T3 (~20 min) or to Qixinggang (transfer to Line 1 for Jiefangbei); from South Square, Line 3 connects to Niujiaotuo (transfer to Monorail Line 2 via Liziba).
+  - If you exit at the wrong square of Chongqing North, ride Line 10 one stop or use the internal station walkway rather than walking outside.
+  - From Chongqing West: descend into the integrated underground metro hall for Line 5 (transfer at Shiqiaopu to Line 1 for Jiefangbei) or the Loop Line.
+  - To transfer between Chongqing North (South Square) and Chongqing West, ride the Loop Line directly (~37–55 min; check inner vs outer loop for the shorter arc).
+- **Pitfalls / warnings**:
+  - 千万不要把“重庆北站”“重庆西站”“沙坪坝站”混为一谈——它们位于城市不同片区，跑错站至少损失 45–60 分钟！
+  - 重庆西站位于城西，打车前往解放碑若遇晚高峰过桥可能超过 50 分钟，优先选择轨道交通。
+- **Sources**:
+  - [S2] iChongqing (Chongqing International Communication Center): https://www.ichongqing.info/2025/01/28/super-convenient-chongqing-launches-one-stop-luggage-and-parcel-services-at-major-transit-hubs/
+
+### China HSR 12306 Foreign Passport Verification, Manual Gates, Cutoff Times & Luggage/Power Bank Rules (全国高铁 12306 外籍护照核验、电子客票人工检票口与行李/充电宝安检红线)
+- **ID**: `transport.hsr.general.foreigner-passport-verification-and-gates` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: nationwide
+- **Summary (EN)**: China High-Speed Rail uses paperless e-tickets linked directly to your original passport. Register on Railway 12306 (`12306.cn/en` or app) matching your passport bio-page name order exactly; complete identity verification online or instantaneously at any station ticket counter. Automated gates often reject foreign passports—head straight to the staffed Manual Channel (人工通道) next to the turnstiles. Gates open ~15–20 min before departure and close strictly 5 min prior (arrive 45–60 min early). Limits on G/D/C trains: luggage ≤130 cm (L+W+H) & 20 kg; power banks ≤100Wh with legible labels (no 3C mark mandate on rail); pressurized aerosols ≤150 ml.
+- **Summary (ZH)**: 中国高铁全面实行无纸化电子客票，外籍旅客须在 12306 英文官网/App 严格按护照机读区姓名顺序注册并完成身份核验（支持在线传护照页照片核验，或持原件护照到任意火车站人工窗口秒级核验）。进站与检票时原件护照即车票；若自动闸机无法识别外籍护照，请直接走闸机侧端“人工检票通道（人工通道）”。检票口通常发车前 15–20 分钟开检、发车前 5 分钟准时停检！动车组携带行李长宽高总和限 130 厘米、20 公斤，充电宝额定能量 ≤100Wh 且标识清晰（高铁不强制查 3C，但喷雾限 150 毫升）。
+- **Actionable steps**:
+  - Register on Railway 12306 matching your passport bio-page name order strictly. Complete online passport verification in-app, or visit any station ticket window with your physical passport for instant permanent verification.
+  - Arrive at mega-stations 45–60 minutes before departure to clear security and walk to your gate.
+  - At both station entry and platform boarding gates, go directly to the staffed Manual Channel (人工通道) at the end of the turnstile bank and hand over your original passport.
+  - Board promptly when gates open (15–20 min before departure); gates lock strictly 5 minutes before departure.
+  - Pre-check carry-on items: power banks ≤100Wh with crisp labels, no pocket knives (>60mm blades banned), and aerosol sprays ≤150 ml per can.
+- **Pitfalls / warnings**:
+  - 姓名拼写或顺序与护照机读区不符会导致 12306 核验失败或无法刷护照进站。
+  - 千万不要等到发车前 10 分钟才从地铁口跑向安检——超级站从地铁出站到检票口仅步行就需 10–20 分钟！
+- **Sources**:
+  - [S1] Foreign Affairs Office of the People's Government of Beijing Municipality: https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city_content/detail.php?id=LX0kME1Z7PHtFtexSS
+
+### Decoding China HSR Platform Color-Coded Ground Markers (Blue/Yellow/Purple/Green/Orange) & Overhead Seat Lights (中国高铁站台“蓝/黄/紫/绿/橙”多色地标速读指南与复兴号座位指示灯含义)
+- **ID**: `transport.hsr.general.platform-color-markers-and-seat-lights` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: nationwide
+- **Summary (EN)**: Because the same HSR platform serves 8-car, 16-car/17-car, double-coupled, and forward/reverse-oriented trains, platform floors display multi-colored carriage markers (blue, yellow, purple, green, and occasionally orange). You do NOT need to memorize trainset geometry—use the 3-step visual check: (1) check the concourse/gate screen for your train's assigned marker color, (2) re-confirm color and carriage range (e.g., Cars 1–8 vs 9–16) on the overhead platform display, and (3) queue behind the yellow safety line at the floor marker matching your color and car number. Onboard Fuxing trains, overhead seat lights show Green (unreserved now & next stop), Yellow (sold at next stop), or Red (currently sold).
+- **Summary (ZH)**: 由于同一高铁站台会停靠 8 节短编组、16 节/17 节长编组或重联动车组及正/反编列车，地面刷有蓝、黄、紫、绿（部分车站含橙色）等多色车厢地标。旅客无须死记编组规则，只需掌握三步法：① 候车室/检票口大屏确认本车次指定地标颜色；② 下站台看上方悬挂屏再次核对颜色及车厢方向；③ 沿对应颜色找到车票车厢号并在黄色安全警戒线内排队，车门将精准对位停靠。上车后复兴号行李架下方绿/黄/红三色灯对应座位售票状态。
+- **Actionable steps**:
+  - Step 1 (Before gate): Check the gate overhead screen for your train number and its assigned ground marker color (e.g., Blue / Yellow / Purple / Green / Orange).
+  - Step 2 (On platform): Look up at the overhead platform board to verify the marker color and whether your car (e.g., Cars 1–8 vs 9–16) is left or right.
+  - Step 3 (On floor): Walk to the floor marker matching BOTH the assigned color and your ticket's carriage number, queuing strictly behind the yellow safety line.
+  - Double-coupled 16-car warning: Cars 8 and 9 are physically separated nose-to-nose—you cannot walk between Cars 1–8 and Cars 9–16 onboard, so board the correct half!
+  - On Fuxing trains, check overhead luggage-rack LEDs: Red = sold now, Yellow = sold at next station, Green = currently unsold.
+- **Pitfalls / warnings**:
+  - 千万不要盲目跟着前排人群排队——同一站台两侧常分别停靠不同车次，或相邻时段停靠不同颜色地标的列车。
+  - 重联 16 节动车组 8 车与 9 车之间无法从车厢内部穿行！一旦从错侧上车，只能在停站间隙飞奔下车改换另一半车厢。
+- **Sources**:
+  - [S2] Our China Story (当代中国): https://www.ourchinastory.com/cn/8168/%E9%AB%98%E9%93%81%E8%AF%9D%E4%BD%A0%E7%9F%A5%E4%B9%8B%E4%B8%89%EF%BD%9C%E9%AB%98%E9%93%81%E6%9C%88%E5%8F%B0%E2%80%9C%E5%BD%A9%E8%89%B2%E5%9C%B0%E6%A0%87%E2%80%9D%E8%A6%81%E6%80%8E%E6%A0%B7%E7%9C%8B%EF%BC%9F
+  - [S3] Reddit r/chinalife (Supplementary Traveler Confirmation): https://www.reddit.com/r/chinalife/comments/1h6c5cf/train_station_how_do_i_know_what_color_to_follow/
+
+### Guangzhou South Railway Station: 3F/1F/B1 Layout, 4-Line Metro (No-Security Transfer) & HK West Kowloon HSR (广州南站（Guangzhou South）：3F出发/1F到达/B1地铁四线换乘、免安检通道与广深港高铁)
+- **ID**: `transport.hsr.guangzhou-south.layout-metro-and-hk-xrl` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangzhou South Railway Station (3F Departures, 1F Arrivals, B1 Metro) is South China's busiest HSR hub and a primary anchor for cross-border trains to Hong Kong West Kowloon. Level B1 integrates Guangzhou Metro Lines 2 (downtown), 7 (Panyu/Foshan), 22 (160 km/h express), and Foshan Line 2, with dedicated one-way security-free transfer gates from HSR arrivals into Metro Lines 2 and 7. Guangzhou Metro accepts foreign contactless Visa/Mastercard/AmEx/JCB cards and routinely extends late-night limited-stop trains on major holidays.
+- **Summary (ZH)**: 广州南站是华南客流量最大的超级高铁枢纽（3F候车出发、1F到达大厅、B1地下地铁），也是广深港高铁直达香港西九龙的北端主力站。B1 汇聚广州地铁 2 号线（直达海珠广场/公园前）、7 号线（番禺/大学城/佛山）、22 号线（160km/h快线往芳村/番禺广场）及佛山地铁 2 号线，且高铁到达层设有单向免二次安检进地铁 2/7 号线便捷通道；节假日高峰广州地铁常延长 2/7/22 号线夜间大站快车服务。
+- **Actionable steps**:
+  - Upon exiting HSR gates into the 1F Arrival Hall, do NOT walk outside the building—follow indoor 'Metro' signage to use security-free transfer entrances down to B1 for Lines 2, 7, 22, and Foshan Line 2.
+  - Tap a contactless Visa/Mastercard/AmEx/JCB card or Alipay transit QR to enter the metro (Line 2 runs directly into central Guangzhou).
+  - For trains to Hong Kong West Kowloon: there is NO border check at Guangzhou South—board normally via the manual passport lane and clear both Mainland exit and HK entry together at West Kowloon.
+  - For departures, arrive 45–60 minutes early to clear security and ascend to the vast 3F Departure Hall.
+- **Pitfalls / warnings**:
+  - 切勿混淆“广州站”“广州东站”（部分香港直通高铁现亦经停广州东）与“广州南站”——三座车站相距甚远，买票后务必核实准确站名！
+  - 广州南站地下车库网约车高峰极度混乱，若无本地沟通能力，优先坐地铁或走警方监管的正规出租车排队区。
+- **Sources**:
+  - [S1] Guangzhou Municipal Government Official English Portal: https://www.gz.gov.cn/guangzhouinternational/home/citynews/content/post_9456742.html
+  - [S1] Guangzhou Municipal Government Official English Portal: https://www.gz.gov.cn/guangzhouinternational/home/citynews/content/post_8970502.html
+  - [S2] NewsGD (Guangdong Official English Portal): https://www.newsgd.com/node_5c070fdd03/a8adc0d867.shtml
+
+### Hangzhou East Railway Station: Navigating East/West Squares, Line 19 to HGH & B1 Numbered DiDi Zones (杭州东站（Hangzhou East）：著名迷宫破局法、地铁 19 号线直通机场与 B1 编号网约车区)
+- **ID**: `transport.hsr.hangzhou-east.squares-line19-and-didi-zones` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: hangzhou
+- **Summary (EN)**: Hangzhou East Railway Station is famously vast with symmetrical East and West Squares that can easily disorient newcomers. Underground B1/B2 connects Metro Lines 1 (direct to West Lake / Longxiangqiao), 4, 6, and 19 (Airport Express reaching HGH in ~23–35 min). Curbside rideshare pickups on ground driveways are strictly banned/fined—descend to B1 following '网约车 (Online Car-Hailing)' signs into numbered pickup zones/pillars and match the exact bay code in DiDi. Note: Hangzhou Metro requires Alipay Transport QR (no direct foreign card tap).
+- **Summary (ZH)**: 杭州东站以庞大的对称东西广场布局著称（常被旅客戏称为迷宫）。地下 B1/B2 汇聚地铁 1 号线（直达西湖龙翔桥/定安路）、4 号线（钱江新城）、6 号线及 19 号线机场快线（约 23–35 分钟直达萧山机场 HGH，亦可往杭州西站）。特别提醒：杭州东站地面主路严禁网约车停靠违停重罚，叫滴滴必须下至 B1 层按“网约车”标识进入编号停车区（如 A3 区等）再在 App 核对精确区号；杭州地铁不支持外卡拍卡，请备支付宝乘车码。
+- **Actionable steps**:
+  - Heading to West Lake? Skip ground traffic and ride Metro Line 1 directly from B1/B2 to Longxiangqiao (~20–25 min) using Alipay's Hangzhou Transport QR code.
+  - Heading to Hangzhou Xiaoshan Airport (HGH)? Follow signs to Metro Line 19 (East Square side, ~23–35 min)—avoid slower Line 1 (~60 min).
+  - Ordering DiDi? Do NOT wait on ground curbsides. Descend to B1 following '网约车 (Online Car-Hailing)' signs, locate your exact zone/pillar number, and select that exact bay in the DiDi mini-program.
+  - For departures, allow 45–60 minutes and use staffed manual passport lanes at both entry and boarding gates.
+- **Pitfalls / warnings**:
+  - 地铁 19 号线（机场快线）站厅偏东广场方向，与其他线路（1/4 号线）换乘步行约 5–8 分钟，换乘赶飞机请留足步程。
+  - 在杭州东站地面打车极易被系统定位错误导致司机取消订单，务必先走到 B1 编号网约车区再叫车。
+- **Sources**:
+  - [S1] Hangzhou Xiaoshan International Airport Official Website: https://www.hzairport.com/emobile/guide/metro.html
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city/detail.php?id=zkk4BKmn6CYlef7c4j&city_id=l5ywPe0ZhmTuy9cMGn&cata2=city_in_focus
+  - [S3] China Airline Travel (Supplementary Station Guide): https://www.chinaairlinetravel.com/railway-station/hangzhou-east/departures.html
+
+### [Community Tips] Mega HSR Station DiDi Chaos (Guangzhou South/Beijing South/Hangzhou East): Pillar Photos vs Official Taxi Queue (【社区避坑】广州南/北京南/杭州东等超级高铁站叫滴滴极易迷路：拍柱号照片或改走官方出租车队)
+- **ID**: `transport.hsr.mega-stations.didi-pickup-vs-official-taxi` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: guangzhou, beijing, hangzhou, shanghai
+- **Summary (EN)**: Strong consensus across Reddit `r/guangzhou` and `r/travelchina`: ordering DiDi inside multi-level subterranean garages at mega HSR hubs (e.g., Guangzhou South P3/P5, Beijing South, Hangzhou East) is notoriously chaotic due to GPS drift, heavy congestion, and Mandarin phone calls from drivers. Two practical fixes: (1) if using DiDi, walk physically to the designated e-hailing bay FIRST, then immediately snap and send a photo of your pillar/bay sign in the DiDi chat; (2) when tired or carrying heavy bags, simply join the well-policed official Taxi Queue (出租车)—lines move fast and eliminate garage hide-and-seek.
+- **Summary (ZH)**: Reddit `r/guangzhou` 与 `r/travelchina` 旅客高度一致的真实反馈：在广州南站（如 P3/P5 快速上客区）、北京南站、杭州东站等立体多层超级高铁站，地下网约车停车楼高峰极度拥堵、室内 GPS 漂移且司机几乎必打电话确认位置，对不会中文的旅客堪称噩梦。破局法：① 若坚持叫滴滴，务必先走到实体标识牌下的网约车区再下单，接单后立刻拍一张带柱号/区号的环境照片发进 App 聊天框；② 疲惫或带大行李且人多时，直接走站内警方监管的正规出租车（出租车）队列往往更快更省心！
+- **Actionable steps**:
+  - First check if your hotel is within a 10-minute walk of a metro stop—riding the integrated subway is almost always faster and less stressful than cars at mega HSR hubs.
+  - If calling DiDi, physically walk to the designated e-hailing parking bay BEFORE requesting the ride so the GPS/bay selector locks accurately.
+  - The moment a driver accepts, snap a photo showing your exact pillar number or nearby storefront and drop it in the in-app chat to eliminate Mandarin voice calls.
+  - If the e-hailing garage feels overwhelming or congested, walk straight to the regulated official Taxi Queue (出租车) and show your driver a screenshot of your hotel's Chinese address.
+- **Pitfalls / warnings**:
+  - 切勿在刚出高铁站台（还在室内到达大厅、距离停车楼 10 分钟步行距离）就提前叫滴滴——司机会在地下车库空等超时取消或收等候费。
+  - 一律无视到达大厅通道里主动拦路拉客的“黑车/假滴滴”。
+- **Sources**:
+  - [S3] Reddit r/guangzhou: https://www.reddit.com/r/guangzhou/comments/1g5991x/is_there_a_location_at_the_guangzhou_south_rail/
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1m15tvr/travel_tips_your_highspeed_rail_adventure_in/
+
+### [Community Tips] Foreigner HSR Survival: Skipping Finicky Auto-Gates, Large Suitcase Racks & Boarding Order (【社区实操经验】外籍旅客过高铁护照闸机、抢大件行李架与站台寻色实战技巧)
+- **ID**: `transport.hsr.mega-stations.passport-gate-and-luggage-tips` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: nationwide
+- **Summary (EN)**: Top consensus from Reddit `r/travelchina` and `r/chinalife`: (1) Even where automated turnstiles claim to scan foreign passports, frequent OCR/chip/0-vs-O failures stall queues—go straight to the far-left or far-right staffed Manual Lane every time; (2) Big suitcase racks at carriage ends fill up fast—if carrying a 24–28" suitcase, line up at the gate ~25 min before departure so you board early and secure a rack slot (though 28" technically exceeds 130 cm, staff rarely measure unless obstructive); (3) Check the overhead color screen on the platform before lining up.
+- **Summary (ZH)**: Reddit `r/travelchina` 与 `r/chinalife` 高票共识：① 尽管部分大站自动闸机宣称可读外籍芯片护照，但实战中常因字母 O 与数字 0 混淆或刷卡角度报错，外籍旅客最省心做法是进站和检票一律直接排队最边缘的“人工通道（Manned Gate）”；② 高铁车厢连接处大件行李架位非常有限，带 24–28 寸大箱建议在发车前 25 分钟先到检票口排队抢占车厢两端大件架，否则只能费力扛上头顶行李架；③ 上站台先抬头看屏再找对应颜色地面数字。
+- **Actionable steps**:
+  - Keep your physical passport in an easily accessible pocket (needed at station entry, boarding gate, and destination exit) and walk directly to the manned edge lane each time.
+  - If traveling with a 24–28" suitcase, queue early at the manual lane (~25 min pre-departure) to claim limited carriage-end luggage rack space before it fills up.
+  - Save a screenshot of your booking confirmation (Train No., Car/Seat e.g., Car 05 Seat 12F, and Gate) for quick visual reference—no paper ticket pickup is needed.
+- **Pitfalls / warnings**:
+  - 若人工通道前方恰好排着多位需要手工核验的老幼或团体旅客，排队会比自动闸机慢 3–5 分钟，切勿踩点赶发车前 5 分钟关闸。
+  - 不要把行李箱放在车厢过道或车门安全黄线处，乘务员会强制要求移走。
+- **Sources**:
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1m15tvr/travel_tips_your_highspeed_rail_adventure_in/
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1lvd3qp/i_bought_a_train_ticket_with_my_passport_now_what/
+
+### Nanjing South Railway Station: Vertical Layout, Metro 1/3/S1/S3, Direct NKG Link & Smart Lockers (南京南站（Nanjing South）：3F出发/1F换乘/B1地铁（1/3/S1/S3）、直达禄口机场与智能寄存)
+- **ID**: `transport.hsr.nanjing-south.tiers-metro-s1-and-storage` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: nanjing
+- **Summary (EN)**: Nanjing South Railway Station uses a clean vertical layout: 3F elevated Departure Hall, 1F Arrivals/Buses/Taxis, and B1/B2 underground Metro hub serving Lines 1 (Xinjiekou), 3 (Confucius Temple / Nanjing Station), S1 (Airport Line direct to NKG in ~35 min, ~CNY 8), and S3. Metro exits and concourses feature scan-to-use smart luggage lockers (~CNY 4–6/hr, ~CNY 40–60/24h cap), while DiDi pickups operate inside underground designated parking zones rather than curbside driveways.
+- **Summary (ZH)**: 南京南站是亚洲大型铁路枢纽之一，采用清晰垂直分层：3F 巨型高架候车出发厅、1F 地面到达与公交/出租车换乘、B1/B2 地下地铁枢纽。四条地铁汇聚于此：1 号线（新街口/玄武湖）、3 号线（夫子庙/鸡鸣寺/南京站）、S1 机场线（约 35 分钟、约 8 元直达禄口机场 NKG）及 S3 号线。站内地铁层配备自助智能寄存柜（约 4–6 元/小时，24 小时封顶约 40–60 元），地下车库设指定网约车上客区。
+- **Actionable steps**:
+  - Exit HSR via the manual passport lane and descend to the metro concourse for Line 1 (Xinjiekou / Xuanwu Lake) or Line 3 (Confucius Temple / Jiming Temple / Presidential Palace area).
+  - To connect to Nanjing Lukou Airport (NKG), board Metro Line S1 directly (~35 min, ~CNY 8 to Lukou International Airport Station).
+  - For day-trip luggage storage, use station smart lockers (~CNY 4–6/hr by locker size, ~CNY 40–60/24h cap) or staffed luggage counters.
+  - For DiDi, follow yellow '网约车' signage to underground pickup bays rather than waiting on elevated driveways.
+- **Pitfalls / warnings**:
+  - 南京南站候车厅体量极大且检票口按南北两侧排列，务必提前 45–60 分钟到达车站避免赶不上发车前 5 分钟关闸。
+  - 区分“南京南站”与玄武湖畔的“南京站”，两站可通过地铁 1 号线或 3 号线直连（约 25–30 分钟）。
+- **Sources**:
+  - [S2] Jiangsu Broadcasting Corporation (荔枝新闻 / JSTV): https://m.jstv.com/news/2024/12/21/1320118559050989568.html
+
+### Shanghai Hongqiao Railway Station: Foreigner Gates, Metro 2/10/17, Airport Link, SHA T2 Walkway & SH MaaS (上海虹桥站（Shanghai Hongqiao）：外籍人工检票、B1地铁/市域机场线、SHA T2室内连廊与英文导航)
+- **ID**: `transport.hsr.shanghai-hongqiao.layout-metro-and-airport-link` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai Hongqiao Railway Station connects on Level B1 to Metro Lines 2, 10, and 17 plus the Airport Link Line (~40 min, CNY 26 direct to PVG). An 800m fully indoor B1 corridor links directly to Hongqiao Airport Terminal 2 in 10–15 minutes (for T1, take Metro Line 10). Shanghai provides English indoor navigation via the 'SH MaaS' (Suishenxing) mini-program. Official North/South taxi ranks sit on B1, while DiDi pickups use P9/P10 parking garages.
+- **Summary (ZH)**: 上海虹桥站是华东最繁忙的高铁枢纽，B1 层直连地铁 2、10、17 号线及市域机场线（约 40 分钟、26 元直达浦东机场 PVG），并可通过全室内地下连廊步行约 800 米（10–15 分钟）直达虹桥机场 T2（注意不到 T1）。上海官方已在“随申行（SH MaaS）”推出虹桥枢纽英文室内导航服务；B1 层分设南北出租车候车点，网约车集中于 P9/P10 停车楼指定上客区。
+- **Actionable steps**:
+  - Exit HSR platforms via the staffed manual lane with your physical passport into Level B1; open the 'SH MaaS' (Suishenxing) mini-program in WeChat/Alipay for English indoor wayfinding.
+  - For downtown Shanghai, follow B1 metro signs to Line 2 (Jing'an, People's Square, Lujiazui) or Line 10 (Xintiandi, Yuyuan, East Nanjing Rd) and tap a foreign contactless card or transit QR.
+  - For air-rail transfer: walk 10–15 min indoors on B1 to Hongqiao Airport T2, or board the Airport Link Line (05:45–22:00, ~40 min, CNY 26) straight to Pudong Airport (PVG).
+  - For road pickup: join the official B1 North or South Taxi Rank, or follow 'Online Car-Hailing / P9 / P10 Garage' signs before ordering DiDi.
+- **Pitfalls / warnings**:
+  - 虹桥站出发大厅面积巨大，东西两翼共有超 20 对检票口，切勿低估安检后走到远端检票口的步行耗时。
+  - 不要在 B1 到达厅通道轻信任何声称“无需排队”的拉客黑车。
+- **Sources**:
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-LatestNews/20251107/2ee190bc581c4b53b953b64eb3749534.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-Transportation/20241231/f66f14bbd4b549ab88e6f3aec375790c.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250627/d8f21f2e7d3b45a5b03757e35039b806.html
+
+### Shenzhen North Railway Station: East/West Plazas, Split Metro 4/5/6 Layout & 18-Min Hong Kong HSR (深圳北站（Shenzhen North）：东西广场布局、高架/地下地铁 4/5/6 号线与18分钟抵香港西九龙)
+- **ID**: `transport.hsr.shenzhen-north.layout-metro-and-hk-xrl` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen North Railway Station integrates HSR with a split-level metro hub across its East and West Plazas: Metro Lines 4 (MTR Shenzhen, to Futian Checkpoint/CBD) and 6 operate on elevated platforms, while Line 5 (to Qianhai/Bao'an/Grand Theater) runs underground—all supporting foreign contactless card tap-to-ride. High-speed trains reach Hong Kong West Kowloon in ~18 minutes and qualify for the same-day 'Flexi-trip' (灵活行) change scheme.
+- **Summary (ZH)**: 深圳北站是深圳最大高铁枢纽，东、西广场分明且与地铁深度立体整合：地铁 4 号线（港铁深圳运营，往福田口岸/会展中心）与 6 号线（往科学馆/光明）为高架站台，地铁 5 号线（环中线，往宝安/前海/大剧院）为地下站台，全网支持境外银行卡直接拍卡过闸。深圳北站直达香港西九龙站仅需约 18 分钟，且纳入广深港高铁“灵活行（Flexi-trip）”当日变更适用范围！
+- **Actionable steps**:
+  - Exit HSR via the manual passport lane and follow signage to the proper metro level: ascend to elevated platforms for Line 4 (Futian CBD / Futian Checkpoint) or Line 6, or descend underground for Line 5 (Qianhai / Nanshan).
+  - Tap a foreign contactless Visa/Mastercard/AmEx/JCB card or transit QR code directly at metro turnstiles.
+  - For Hong Kong West Kowloon (~18 min), board normally via the manual passport gate (immigration happens on arrival at West Kowloon under co-location); eligible tickets can use same-day Flexi-trip changes.
+  - Follow plaza signs to official Taxi Stands or designated East/West Plaza DiDi pickup zones.
+- **Pitfalls / warnings**:
+  - 深圳同样存在多个火车站：深圳北站（主力高铁）、福田站（市中心地下高铁，往香港仅 14 分钟）、深圳站（罗湖口岸旁）、深圳东站——购票与打车务必核实站名！
+  - 周末及香港公众假期，深圳北站往香港西九龙车票常售罄，建议提前数日在 12306 购票。
+- **Sources**:
+  - [S1] Shenzhen Municipal Government Official English Portal: https://www.sz.gov.cn/en_szgov/life/transport/metro/
+  - [S1] MTR High Speed Rail Official Website: https://www.highspeed.mtr.com.hk/en/ticket/after-sales-service-flexi-trip.html
+  - [S2] NewsGD (Guangdong Official English Portal): https://info.newsgd.com/node_73b7112307/50b2fd916b.shtml
+
+### Xi'an North Railway Station: North/South Squares, Metro 2/4/14 Direct to XIY T5 & Concourse Buffers (西安北站（Xi'an North）：南北广场超大候车厅、地铁 2/4/14 号线直通机场 T5 与兵马俑接驳)
+- **ID**: `transport.hsr.xian-north.squares-metro14-airport-link` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **Cities**: xian
+- **Summary (EN)**: Xi'an North Railway Station (North & South Squares) is Northwest China's largest HSR hub, featuring a massive departure concourse requiring extra walking buffer. Underground metro links include Line 2 (Bell Tower, South Gate/Yongningmen, Xiaozhai), Line 4 (historic Xi'an Railway Station, Daming Palace, Big Wild Goose Pagoda), and Line 14 (direct ~30–35 min rail link to Xi'an Xianyang Airport T5 and T1–T3). Foreign passport holders should head directly to manual lanes at entry and boarding gates.
+- **Summary (ZH)**: 西安北站是西北核心高铁枢纽，分南北双广场，候车大厅东西跨度极大，进站步行需预留充足缓冲。地下无缝接入三条地铁：2 号线（南北中轴直达钟楼、永宁门/南门、小寨）、4 号线（直连西安火车站、大明宫、大雁塔）、以及 14 号线（约 30–35 分钟直达西安咸阳国际机场 T5 与 T1–T3 机场西站）。外籍旅客进出站与检票请径直走人工护照通道。
+- **Actionable steps**:
+  - Exit HSR via the manual passport lane and follow signs underground to Metro Line 2 (Bell Tower / South Gate) or Line 4 (Big Wild Goose Pagoda / Xi'an Railway Station).
+  - To connect to Xi'an Xianyang Airport (XIY), transfer underground to Metro Line 14 (~30–35 min to 'Airport T5' for international flights or 'Airport West' for T1–T3).
+  - For Mt. Huashan day trips, frequent HSR trains run from Xi'an North to Huashan North in ~30 minutes.
+  - Arrive 45–60 minutes before departure—Xi'an North's concourse is huge and peak-season queues are long.
+- **Pitfalls / warnings**:
+  - 切勿混淆“西安站”（明城墙边老站，以普速及部分动车为主）与“西安北站”（主力高铁站）——两站可用地铁 4 号线直连。
+  - 西安北站出口周边常有招揽“兵马俑一日游/拼车”的黑导游与黑车，一律拒绝，乘官方地铁或正规滴滴。
+- **Sources**:
+  - [S2] China Daily Shaanxi: https://shx.chinadaily.com.cn/a/202502/17/WS67b295e4a310ff9bbd9f35a8.html
+  - [S3] China Airline Travel (Supplementary Station Guide): https://www.chinaairlinetravel.com/railway-station/xian-north/departures.html
+
+### Alipay & WeChat Pay Metro QR Codes: Switching Cities Across China & Foreign Card Troubleshooting (支付宝/微信“乘车码”全国跨城切换实操：非付款码、逐城激活与外卡扣款排错)
+- **ID**: `transport.metro.alipay-wechat.qr-setup-and-city-switching` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: nationwide, beijing, shanghai, guangzhou, shenzhen, chengdu, hangzhou, xian
+- **Summary (EN)**: Foreign visitors can ride subways across China using Alipay or WeChat Pay registered with an overseas phone number and linked foreign bank card (Visa/Mastercard/AmEx/JCB/Discover + passport verification). Three essential rules: (1) regular store-payment QR codes will NOT open metro turnstiles—use the dedicated 'Transport (出行)' / 'Ride Code' QR; (2) transit codes are city-specific—each time you arrive in a new city, manually tap the city name at the top of 'Transport' and complete a quick one-time activation (your passport & card carry over automatically); (3) scan the exact same QR code on entry and exit.
+- **Summary (ZH)**: 外籍旅客无须中国银行卡或本地手机号，只需在入境前用海外手机号注册支付宝或微信支付并绑定境外 Visa/Mastercard/AmEx/JCB/Discover 银行卡（完成护照实名），即可在全国主要城市刷码乘地铁。核心必知：① 进地铁闸机不能刷日常商超付款码，必须打开专属“出行（Transport）”/“乘车码”；② 中国各城市地铁码相互独立，每到一个新城市（如从北京到上海/杭州/西安）必须在出行页面顶部手动切换城市并点击一次“开通/同意协议”（护照与外卡自动复用）；③ 进出站必须使用同一 App 同一乘车码。
+- **Actionable steps**:
+  - Set up before departure: install Alipay (and WeChat as backup), register with your international phone number, link your Visa/Mastercard/AmEx/JCB card, and complete passport ID verification.
+  - Activate your first city: tap 'Transport (出行)' on Alipay's home screen, select your current city, open the 'Metro' tab, and confirm activation to generate your local transit QR.
+  - Switch cities on arrival: whenever you move to a new city (e.g., Beijing to Hangzhou), tap the city name at the top of 'Transport', pick the new city, and tap 'Activate/Agree'—your card and ID auto-populate.
+  - Scan in and out: hold the QR code over the optical turnstile scanner at entry and again at exit; distance-based fare charges your linked foreign card automatically.
+  - Troubleshoot failures: if rejected for 'insufficient balance', change the transit mini-program's default deduction method from the zero-balance wallet to your linked foreign card—or buy a single ticket / tap a foreign contactless card where supported.
+- **Pitfalls / warnings**:
+  - 最常见新手错误：拿着支付宝首页“收付款（Pay/Receive）”二维码去扫地铁闸机——绝对打不开闸机，必须进入“Transport（出行）”！
+  - 进站刷支付宝、出站误刷微信或信用卡会导致两笔行程均无法闭合，均按全网最高票价扣费。
+- **Sources**:
+  - [S1] State Council of the People's Republic of China (english.www.gov.cn): https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635102.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/index.html
+
+### Beijing Subway Network-Wide Foreign Card Tap-to-Ride (Visa/MC/JCB/AmEx) & BEIJING PASS (北京地铁全网外卡“拍卡过闸”（Visa/MC/JCB/AmEx 全覆盖）与 BEIJING PASS 实体卡)
+- **ID**: `transport.metro.beijing.foreign-card-tap-and-beijing-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Subway supports direct contactless tap-to-ride across its entire 29-line, 500+ station network (including Capital & Daxing Airport Expresses) for all 5 major networks: Visa & Mastercard (since Sep 2024), overseas JCB & American Express (since Jun 2025), plus China UnionPay. Simply tap a physical contactless card or NFC wallet (e.g., Apple Pay) at entry and exit—no app or registration required (1 card per rider, same card/device in and out). Alternatively, purchase a prepaid BEIJING PASS tourist transit card at airports/major stations with your passport.
+- **Summary (ZH)**: 北京轨道交通全网 29 条线路、500 余座车站及首都/大兴机场快轨已全面实现五大卡组织非接触式“拍卡过闸”：2024 年 9 月起支持 Visa 与 Mastercard，2025 年 6 月起进一步拓展支持境外 JCB 与 American Express（连同银联）。无需下载 App 或实名注册，直接用境外实体非接触卡或绑卡 Apple Pay 在闸机感应区拍卡进出即可（一人一卡、进出同卡）。另可在两大机场及重点车站凭护照购买充值 BEIJING PASS 旅游交通卡。
+- **Actionable steps**:
+  - Verify your Visa, Mastercard, JCB, or AmEx card has the contactless symbol (or is loaded in Apple Pay) with international contactless transactions enabled.
+  - Tap directly on the turnstile reader at any Beijing Subway or Airport Express gate—no app setup needed.
+  - Tap out with the exact same physical card or exact same NFC device token (do NOT mix physical card and Apple Pay on one ride).
+  - For companions without individual cards (or for city buses/attractions), buy and top up a BEIJING PASS at PEK, PKX, or major railway hubs using your passport.
+- **Pitfalls / warnings**:
+  - 切勿用实体卡拍进站、再用 Apple Pay 里的同一张卡拍出站——虚拟卡号不同会导致无法配对并被收全程最高票价！
+  - 部分欧洲/北美发卡行默认屏蔽中国境内离线/小额无 PIN 交易，出发前建议在发卡行 App 确认开通海外非接触交易。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202408/t20240801_3764756.html
+  - [S2] China Daily: https://studychina.chinadaily.com.cn/s/202410/28/WS671f3873498eec7e1f725caa/beijing-pass-user-manual.html
+
+### [Practical Guide] China Metro Security Checks (X-Ray, Drink Sip Test, No Pocket Knives) vs HSR & Flights (【实操贴士】全国地铁必过安检（安检机/喝一口测水/禁带小刀）与高铁/航班安检尺度差异)
+- **ID**: `transport.metro.nationwide.security-check-rules` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: nationwide, beijing, shanghai, guangzhou
+- **Summary (EN)**: Unlike Western subways, virtually every Mainland China metro station requires bag X-ray screening before the fare gates. Key realities from traveler guides and Reddit: (1) NO passport/ID is checked for subways; (2) backpacks, handbags, and suitcases go on the X-ray belt; (3) bottled water/drinks ARE allowed, though guards may ask you to test the bottle on a scanner or 'take a sip'; (4) ALL knives (Swiss Army knives, Leatherman multi-tools, pocket knives) are strictly banned and permanently confiscated with no holding service; (5) regular personal power banks and everyday cosmetics pass smoothly (far more lenient than domestic flights).
+- **Summary (ZH)**: 与欧美地铁不同，中国内地几乎所有城市地铁站进站闸机前均设行李 X 光安检与安检门。实操要点：① 乘地铁无需出示护照或身份证；② 双肩包、手提包及大箱均须过 X 光传送带；③ 矿泉水/奶茶等饮品可带入地铁，但安检员常会要求把水杯放到液检仪上或当场“喝一口”自证安全；④ 折叠刀、瑞士军刀、多用工具钳等刀具一律严禁进地铁且没收不设暂存；⑤ 日常个人充电宝（常规容量）与普通护肤喷雾在地铁一般宽松放行（远宽于民航 3C/100ml 限制）。
+- **Actionable steps**:
+  - Take backpacks off before reaching the metro X-ray belt and drop keys/phones inside your bag for quick screening.
+  - Keep open water bottles or drinks handy—if a guard gestures to your bottle, place it on the liquid tester or take a quick sip to clear it.
+  - Leave pocket knives, Swiss Army knives, and multi-tools at your hotel—metros confiscate them permanently with no storage option.
+  - Budget an extra 3–5 minutes at busy interchange stations during morning (07:30–09:00) and evening (17:30–19:00) rush hours.
+- **Pitfalls / warnings**:
+  - 旅游极易踩坑：把钥匙扣上的迷你瑞士军刀带进地铁站被当场没收。
+  - 北京天安门周边地铁站（如天安门东、天安门西）在部分时段可能实行封闭或二次证件安检，去故宫/天安门须随身带护照原件。
+- **Sources**:
+  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1kw203j/security_checks_in_china_here_and_there/
+
+### 2025–2026 Metro Foreign Card Tap-to-Ride Matrix: Guangzhou, Shenzhen, Chengdu vs Hangzhou (2025–2026 广州、深圳、成都、杭州地铁外卡“拍卡过闸”支持现状对照矩阵)
+- **ID**: `transport.metro.other-tier1-cities.foreign-card-rollout-matrix` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: guangzhou, shenzhen, chengdu, hangzhou
+- **Summary (EN)**: Beyond Beijing and Shanghai, three more major hubs achieved network-wide contactless foreign card tap-to-ride in 2025–2026: (1) Guangzhou Metro (Oct 2025: Visa/Mastercard/AmEx/JCB); (2) Shenzhen Metro (Sep 2026: all 17 lines, 432 stations, plus Line 11 business-class validators — Visa/Mastercard/AmEx/JCB/UnionPay & Apple/Google Pay); (3) Chengdu Metro (Jul 2025: Visa/Mastercard/AmEx/UnionPay). By contrast, (4) Hangzhou Metro does NOT currently support direct foreign credit card tapping—use Alipay Transport QR or Apple Pay's virtual Hangzhou Transit Card.
+- **Summary (ZH)**: 截至 2026 年底，除北京、上海外，另外三大枢纽已先后实现全网境外银行卡直拍过闸：① 广州地铁（2025年10月起全网支持 Visa/Mastercard/AmEx/JCB）；② 深圳地铁（2026年9月起覆盖全网17条线432座车站及11号线商务车厢核验机，支持 Visa/Mastercard/AmEx/JCB/银联及 Apple Pay/Google Pay）；③ 成都地铁（2025年7月起全网支持 Visa/Mastercard/AmEx/银联）。但 ④ 杭州地铁目前尚不支持直接刷境外实体信用卡过闸，须用支付宝杭州乘车码或 Apple Pay 杭州通虚拟交通卡。
+- **Actionable steps**:
+  - In Guangzhou, Shenzhen, and Chengdu, tap your contactless Visa/Mastercard/AmEx card (plus JCB in GZ/SZ) or mobile wallet straight at any metro gate.
+  - In Hangzhou (and other cities not yet supporting direct foreign card tap), switch Alipay 'Transport' to the local city QR before entering the station, or add a virtual transit card in Apple Pay.
+  - Best nationwide strategy: keep Alipay Transport QR ready everywhere, and use contactless bank cards for fast tap-and-go in Beijing, Shanghai, Guangzhou, Shenzhen, and Chengdu.
+- **Pitfalls / warnings**:
+  - 切勿假设在北上广深能拍外卡就意味着杭州、西安也能拍外卡——在杭州闸机硬刷外卡会造成通道拥堵。
+  - 深圳地铁 11 号线商务车厢核验机同样支持外卡拍卡，误拍普通乘客会被收取 3 倍商务票价。
+- **Sources**:
+  - [S1] Belt and Road Portal (Official Chinese Government Portal): https://eng.yidaiyilu.gov.cn/p/0Q46DE42.html
+  - [S2] NewsGD (Guangdong Official English Portal): https://info.newsgd.com/node_73b7112307/57e7d5affe.shtml
+  - [S2] NewsGD (Guangdong Official English Portal): https://info.newsgd.com/node_73b7112307/50b2fd916b.shtml
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city/detail.php?id=LTUYajDuW21ctOUj8U&city_id=vqfCSR2glJ3NcmheQS
+  - [S2] ChinaJob (Official Expat Information Portal): https://www.chinajob.com/city/detail.php?id=zkk4BKmn6CYlef7c4j&city_id=l5ywPe0ZhmTuy9cMGn&cata2=city_in_focus
+
+### Shanghai Metro Network-Wide Foreign Card Tap-to-Ride (Incl. Maglev & Airport Link; ODA Required) & SHANGHAI PASS (上海地铁全网外卡“拍卡过闸”（含磁悬浮与市域机场线，须具备 ODA 功能）与 SHANGHAI PASS)
+- **ID**: `transport.metro.shanghai.foreign-card-tap-and-shanghai-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: shanghai
+- **Summary (EN)**: Per Shanghai Municipal Government official updates, all 21 Shanghai Metro lines—including the Maglev and Airport Link Line—support direct contactless tap-to-ride with Visa, Mastercard, American Express, JCB, and UnionPay chip cards (plus linked mobile wallets like Apple Pay). Technical prerequisites: the card must support contactless tap, ODA (Offline Data Authentication), and small-amount password-free payment. If a card lacks ODA, fall back smoothly to Alipay/WeChat Shanghai Metro QR, station service-center foreign card POS (also accepts Discover/Diners Club), or SHANGHAI PASS.
+- **Summary (ZH)**: 上海市政府官方发布：上海轨道交通全网 21 条线路（含磁悬浮线与市域机场线）已全面支持境外非接触式芯片银行卡直接“拍卡过闸”，涵盖 Visa、Mastercard、American Express、JCB 及银联（及绑定上述卡片的 Apple Pay 等手机 NFC 钱包）。关键前提：银行卡须同时支持非接触感应、ODA（脱机数据认证）及小额免密支付功能。若个别外卡不支持 ODA，可无缝回退支付宝/微信上海地铁乘车码、站点服务中心外卡 POS 购票或 SHANGHAI PASS。
+- **Actionable steps**:
+  - At any Shanghai Metro, Maglev, or Airport Link Line gate, tap your contactless Visa, Mastercard, AmEx, or JCB card (or Apple Pay) directly on the reader to enter and exit using the same card/device.
+  - If a card is declined at the gate (often because the issuer does not support ODA or password-free small amounts), switch to Alipay's Shanghai Metro QR or buy a ticket at the Station Service Center POS (which accepts Visa, Mastercard, AmEx, JCB, Discover, and Diners Club).
+  - Optionally pick up a prepaid SHANGHAI PASS for subways, buses, ferries, and participating attractions.
+- **Pitfalls / warnings**:
+  - 注意磁悬浮凭当日机票享 40 元优惠（原价 50 元）需出示登机牌/机票凭证，直接拍卡可能按标准票价扣费，想省 10 元建议柜台购票或核实折扣规则。
+  - 与北京相同，不可实体卡进站、手机 Apple Pay 出站。
+- **Sources**:
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250627/d8f21f2e7d3b45a5b03757e35039b806.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240417/0444aa1c2f114f7eb66a0341b603bbbc.html
+
+### DiDi Ride-Hailing via Alipay & WeChat Mini-Programs: Full English UI, Auto-Translated Chat & Foreign Card Billing (滴滴英文版 / 支付宝与微信小程序叫车实操：全英文界面、自动翻译聊天与外卡自动扣款)
+- **ID**: `transport.ridehailing.didi.alipay-wechat-english-workflow` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **Cities**: nationwide, beijing, shanghai, guangzhou, shenzhen, chengdu, hangzhou, xian
+- **Summary (EN)**: The most reliable way for foreigners to hail DiDi in China is through the built-in 'DiDi Travel' mini-program inside Alipay or WeChat—no standalone app or Chinese bank account required. It offers a native English interface, lets you type destinations in English (auto-translated to Chinese for the driver), provides automatic in-app chat translation, and charges your linked Visa/Mastercard/AmEx/JCB card transparently on completion.
+- **Summary (ZH)**: 在华外籍旅客使用滴滴（DiDi）最便捷、稳定的方式不是单独折腾海外版 App，而是直接在已绑定外卡的支付宝或微信内搜索打开“DiDi Travel”官方小程序。该小程序提供原生英文界面：可用英文或拼音输入目的地，系统自动翻译为中文推送给司机；内置中英文实时互译聊天框；行程结束直接从绑定的 Visa/Mastercard/AmEx/JCB 卡自动扣费，无需现金找零或担心绕路议价。
+- **Actionable steps**:
+  - Open Alipay or WeChat, search 'DiDi', launch the official 'DiDi Travel' mini-program (English UI), and grant location permissions.
+  - Confirm your blue pickup pin sits on a drivable curb (not inside a pedestrian zone or plaza); type your destination in English or paste the exact Chinese address for best accuracy.
+  - Choose a tier: Express for standard value, 6-Seater for 3+ large suitcases, or Premier for higher-comfort vehicles; confirm upfront estimated fare.
+  - Match the vehicle color and license plate before entering; use the in-app auto-translated chat if the driver messages you.
+  - Exit on arrival—the fare deducts automatically from your linked foreign bank card.
+- **Pitfalls / warnings**:
+  - 若使用单独下载的海外 DiDi App，部分国际账号可能出现外卡支付失败或不支持中国大陆区域切换，优先用支付宝内嵌 DiDi 小程序。
+  - 不要选择“Taxi（出租车）”选项除非必要——部分传统出租车走计价器叠加平台服务费，快车（Express）一口价/预估价更透明。
+- **Sources**:
+  - [S1] Beijing Municipal Government Official English Portal: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/transportation/202408/t20240830_3785706.html
+  - [S1] Shanghai Municipal Government Official English Portal: https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/index.html
+
+### [Essential Code] Why DiDi Drivers Ask for the 'Last 4 Digits' (手机尾号四位) & How Foreigners Handle It (【必知暗号】滴滴上车司机问“手机尾号四位（后四位）”是什么意思？外籍手机号亮屏攻略)
+- **ID**: `transport.ridehailing.didi.last-4-digits-verification-protocol` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **Cities**: nationwide
+- **Summary (EN)**: Almost every foreign traveler gets startled when a DiDi driver asks 'Shǒujī wěihào?' or 'Hòusìwèi?' upon boarding. This is NOT a PIN or SMS OTP—it is DiDi's standard anti-wrong-passenger safety check requiring the **last 4 digits of the phone number linked to your booking account** (your overseas Alipay phone number if booked via Alipay, or WeChat number if booked via WeChat) so the driver can start the trip. Easiest hack: save those 4 digits in giant font on your phone's Notes/lock screen and flash it to the driver, or type them directly into the driver's app popup.
+- **Summary (ZH)**: 几乎每一位外国旅客在中国第一次坐滴滴都会被司机上车问一句“手机尾号？（Shǒujī wěihào?）”或“后四位？（Hòusìwèi?）”。这不是短信验证码、不是付款密码、也不是安全风险，而是滴滴平台强制的防接错客核验暗号：司机需要你在车内口报或输入下单账号所绑定手机号的最后 4 位数字（用支付宝叫车即支付宝注册的海外手机号后四位；用微信叫车即微信绑定手机号后四位）才能滑动开始行程！最省心方法：提前把这 4 位数字大字号截屏存手机相册，上车直接给司机看。
+- **Actionable steps**:
+  - Before your first ride, check your Alipay or WeChat account profile to confirm the exact phone number linked to it (including international numbers) and memorize its last 4 digits.
+  - Type those 4 digits in giant font in your Notes app and screenshot it for instant display.
+  - After matching the license plate and getting in, when the driver asks a question or points to a 4-box input on their mounted phone, flash your 4-digit screenshot or type the 4 digits into their prompt to start the ride.
+- **Pitfalls / warnings**:
+  - 千万不要误以为司机在索要银行卡密码或短信验证码而拒绝配合——不输入正确尾号，司机端无法点击“接到乘客”开始计费和导航！
+  - 若你用海外手机号注册支付宝、来华后手机插了一张新的中国本地 SIM 卡：司机要的依然是**支付宝账号绑定的那个海外手机号后四位**，而不是新插本地 SIM 卡的号码！
+- **Sources**:
+  - [S3] Reddit r/chinalife: https://www.reddit.com/r/chinalife/comments/1f644k7/newbie_question_what_number_is_the_didi_driver/
+  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1vfyc9v/didi_help/
+
+---
+*Attribution: Go2China Open Datasets ([go2china.space/datasets](https://go2china.space/datasets)) — CC-BY-4.0. [Interactive tools](https://go2china.space/tools) · [City guides](https://go2china.space/cities) · [Ticket cards](https://go2china.space/tickets).*

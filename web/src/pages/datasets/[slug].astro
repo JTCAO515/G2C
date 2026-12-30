@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { canonicalUrl } from '../../data/seo';
+import {
+  CORPUS_SHA256,
+  DATASET_ATTRIBUTION_URL,
+  DATASET_LICENSE_ID,
+  DATASET_LICENSE_URL,
+  buildFlagshipDatasetJsonLd,
+  getAllFlagshipDatasets,
+} from '../../lib/datasets';
+
+export function getStaticPaths() {
+  return getAllFlagshipDatasets().map((dataset) => ({
+    params: { slug: dataset.slug },
+    props: { dataset },
+  }));
+}
+
+const { dataset } = Astro.props;
+const siteCopy = COPY.en;
+const canonical = canonicalUrl(`/datasets/${dataset.slug}`);
+const jsonLd = buildFlagshipDatasetJsonLd(dataset);
+const otherDatasets = getAllFlagshipDatasets().filter((d) => d.slug !== dataset.slug);
+---
+<BaseLayout
+  locale="en"
+  title={dataset.seoTitle}
+  description={dataset.seoDescription}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <a href="/datasets">Open Datasets</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{dataset.title}</span>
+    </nav>
+
+    <article class="doc-card">
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{dataset.category} · {DATASET_LICENSE_ID}</span>
+        <span class="verified-chip">Last verified: <time datetime={dataset.dateModified}>{dataset.dateModified}</time></span>
+      </div>
+
+      <h1>{dataset.title}</h1>
+      <p class="doc-lede">{dataset.answerFirst}</p>
+
+      <div class="guide-cta-actions" style="margin:16px 0;">
+        <a class="btn btn-primary" href={`/datasets/${dataset.slug}.json`}>Download JSON (.json) →</a>
+        <a class="btn btn-glass" href={`/datasets/${dataset.slug}.md`}>View Markdown (.md) →</a>
+        {dataset.relatedLinks.slice(0, 1).map((link) => (
+          <a class="btn btn-glass" href={link.href}>{link.label} →</a>
+        ))}
+      </div>
+
+      <aside class="verified-summary" aria-labelledby="dataset-meta-heading">
+        <h2 id="dataset-meta-heading">Dataset Metadata &amp; Attribution</h2>
+        <p>
+          <strong>License:</strong>{' '}
+          <a href={DATASET_LICENSE_URL} rel="noopener noreferrer" target="_blank">{DATASET_LICENSE_ID}</a> ·{' '}
+          <strong>Records:</strong> {dataset.recordCount} {dataset.recordUnit} ·{' '}
+          <strong>Evidence:</strong> {dataset.evidenceCounts.official_fact} <code>official_fact</code>, {dataset.evidenceCounts.community_experience} <code>community_experience</code> ·{' '}
+          <strong>Corpus SHA-256:</strong> <code>{CORPUS_SHA256.slice(0, 16)}…</code>
+        </p>
+        {dataset.scopeNotice && (
+          <p style="margin-top:8px;"><strong>Scope &amp; compliance notice:</strong> {dataset.scopeNotice}</p>
+        )}
+        <p class="result-meta" style="margin-top:8px;">
+          Canonical attribution: Go2China Open Datasets (<a href="/datasets">{DATASET_ATTRIBUTION_URL}</a>) · Zero third-party trackers, zero unverified leads, zero proprietary map coordinates.
+        </p>
+      </aside>
+
+      {dataset.tables.map((tbl) => (
+        <section class="doc-section">
+          <h2>{tbl.heading}</h2>
+          <div class="method-table-wrap">
+            <table class="method-table">
+              <thead>
+                <tr>
+                  {tbl.headers.map((h) => <th>{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {tbl.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+
+      <section class="doc-section">
+        <h2>Official primary sources ({dataset.officialSources.length})</h2>
+        <ul class="doc-list">
+          {dataset.officialSources.slice(0, 25).map((url) => (
+            <li><a href={url} rel="noopener noreferrer" target="_blank">{url}</a></li>
+          ))}
+        </ul>
+        {dataset.officialSources.length > 25 && (
+          <p class="result-meta">
+            Showing first 25 official HTTPS URLs — download <a href={`/datasets/${dataset.slug}.json`}>the JSON file</a> for all {dataset.officialSources.length} verified primary sources.
+          </p>
+        )}
+      </section>
+
+      <section class="doc-section">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          {dataset.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>Interactive tools &amp; companion open datasets</h2>
+        <div class="guide-cta-actions">
+          {dataset.relatedLinks.map((link) => (
+            <a class={link.primary ? 'btn btn-primary btn-sm' : 'btn btn-glass btn-sm'} href={link.href}>
+              {link.label} →
+            </a>
+          ))}
+          <a class="btn btn-glass btn-sm" href="/datasets">All Open Datasets →</a>
+        </div>
+        <ul class="doc-list" style="margin-top:10px;">
+          {otherDatasets.map((other) => (
+            <li>
+              <a href={`/datasets/${other.slug}`}>{other.title}</a>
+              {' ('}<a href={`/datasets/${other.slug}.json`}>JSON</a>{' · '}<a href={`/datasets/${other.slug}.md`}>MD</a>{')'}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </article>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

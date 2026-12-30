@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COPY } from '../../data/locales';
+import { canonicalUrl } from '../../data/seo';
+import {
+  ATTRACTIONS_OFFICIAL_ONLY_COUNT,
+  ATTRACTIONS_TOTAL_RULES,
+  CITIES_CC0_COORDS_COUNT,
+  CITIES_COUNT,
+  CITIES_TOTAL_PLACES,
+} from '../../lib/city-data';
+import {
+  CORPUS_SHA256,
+  DATASET_LICENSE_ID,
+  DATASET_LICENSE_URL,
+  OPEN_DOMAINS_INDEX,
+  buildDataCatalogJsonLd,
+  getAllFlagshipDatasets,
+  getAllOpenDomainSummaries,
+} from '../../lib/datasets';
+
+const siteCopy = COPY.en;
+const flagships = getAllFlagshipDatasets();
+const domains = getAllOpenDomainSummaries();
+const latestDate = [...flagships.map((f) => f.dateModified), ...domains.map((d) => d.latest_checked_on)]
+  .sort()
+  .at(-1) || '2026-12-30';
+
+const title = 'China Travel Open Datasets (CC-BY-4.0 · 16 Domains, 49 Attractions, 100 Cities) — Go2China';
+const description =
+  `Free machine-readable China travel datasets in HTML, JSON and Markdown (CC-BY-4.0): ${OPEN_DOMAINS_INDEX.total_domains} domains (${OPEN_DOMAINS_INDEX.total_entries} bilingual entries), ${ATTRACTIONS_TOTAL_RULES} attraction booking rules (${ATTRACTIONS_OFFICIAL_ONLY_COUNT} official-only zero-commission) and ${CITIES_COUNT} cities (${CITIES_TOTAL_PLACES} official places).`;
+const canonical = canonicalUrl('/datasets');
+const jsonLd = buildDataCatalogJsonLd({
+  title,
+  description,
+  dateModified: latestDate,
+});
+---
+<BaseLayout locale="en" title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Header copy={siteCopy} homeHref="/" />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Go2China</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Open Datasets</span>
+    </nav>
+
+    <section class="index-hero">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{DATASET_LICENSE_ID} · Verified public data catalog · updated {latestDate}</span>
+      <h1>Go2China Open Travel Datasets</h1>
+      <p class="doc-lede">
+        Free, whitelist-sanitized, read-only China travel datasets published in HTML, JSON and Markdown under <a href={DATASET_LICENSE_URL} rel="noopener noreferrer" target="_blank">{DATASET_LICENSE_ID}</a>: <strong>{OPEN_DOMAINS_INDEX.total_domains} vertical domains</strong> ({OPEN_DOMAINS_INDEX.total_packs} packs, {OPEN_DOMAINS_INDEX.total_entries} bilingual entries), <strong>{ATTRACTIONS_TOTAL_RULES} attraction passport booking rules</strong> ({ATTRACTIONS_OFFICIAL_ONLY_COUNT} official-only zero-commission under ADR-0018), and <strong>{CITIES_COUNT} cities</strong> ({CITIES_TOTAL_PLACES} curated bilingual places with {CITIES_CC0_COORDS_COUNT} Wikidata CC0-1.0 reference coordinates).
+      </p>
+      <div class="stat-strip" style="margin-top:16px;">
+        <div class="stat-tile"><strong>{OPEN_DOMAINS_INDEX.total_entries}</strong><span>Domain entries (16 domains)</span></div>
+        <div class="stat-tile"><strong>{ATTRACTIONS_TOTAL_RULES}</strong><span>Attraction booking rules</span></div>
+        <div class="stat-tile"><strong>{CITIES_COUNT}</strong><span>China cities ({CITIES_TOTAL_PLACES} places)</span></div>
+        <div class="stat-tile"><strong>{ATTRACTIONS_OFFICIAL_ONLY_COUNT}</strong><span>Official-only (0% commission)</span></div>
+      </div>
+      <div class="guide-cta-actions" style="margin-top:14px;">
+        <a class="btn btn-primary btn-sm" href="/tools">Open Free Interactive Tools →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">49 Attraction Booking Cards →</a>
+        <a class="btn btn-glass btn-sm" href="/cities">100 China City Guides →</a>
+        <a class="btn btn-glass btn-sm" href="/start">Starter Pack &amp; Trip Passes →</a>
+      </div>
+    </section>
+
+    <aside class="verified-summary" aria-labelledby="datasets-provenance-heading">
+      <h2 id="datasets-provenance-heading">Provenance, License &amp; Sanitization Guarantees</h2>
+      <p>
+        Every endpoint below is built deterministically from Go2China’s verified snapshots (corpus SHA-256: <code>{CORPUS_SHA256.slice(0, 16)}…</code>; {OPEN_DOMAINS_INDEX.evidence_counts.official_fact} <code>official_fact</code> S1/S2 records + {OPEN_DOMAINS_INDEX.evidence_counts.community_experience} clearly labeled <code>community_experience</code> S3 records). Internal review notes, proprietary third-party map coordinates, share-alike ODbL coordinates, unverified leads, search-engine URLs and unverified ticket prices are stripped before publication.
+      </p>
+    </aside>
+
+    <section class="doc-section">
+      <h2>6 Flagship Thematic Open Datasets (HTML + JSON + Markdown)</h2>
+      <div class="guide-grid" aria-label="Flagship thematic open datasets">
+        {flagships.map((ds) => (
+          <article class="guide-card">
+            <div class="guide-card-top">
+              <span class="guide-cat">{ds.category}</span>
+              <span class="guide-card-date">{ds.dateModified}</span>
+            </div>
+            <h3><a href={`/datasets/${ds.slug}`}>{ds.title}</a></h3>
+            <p>{ds.answerFirst}</p>
+            <p class="result-meta" style="margin-top:8px;">
+              {ds.recordCount} {ds.recordUnit} · {DATASET_LICENSE_ID}
+            </p>
+            <div class="guide-cta-actions" style="margin-top:10px;">
+              <a class="btn btn-primary btn-sm" href={`/datasets/${ds.slug}`}>HTML overview →</a>
+              <a class="btn btn-glass btn-sm" href={`/datasets/${ds.slug}.json`}>JSON</a>
+              <a class="btn btn-glass btn-sm" href={`/datasets/${ds.slug}.md`}>Markdown</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>16 Vertical Domain Read-Only Streams (JSON + Markdown)</h2>
+      <p class="result-meta" style="margin-bottom:12px;">
+        Direct machine-readable feeds for AI agents, researchers and travel engineers. Each stream includes <code>corpus_sha256</code>, <code>domain_sha256</code>, <code>evidence_counts</code>, <code>license: &quot;{DATASET_LICENSE_ID}&quot;</code> and <code>canonical_attribution</code>.
+      </p>
+      <div class="method-table-wrap">
+        <table class="method-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Packs</th>
+              <th>Entries</th>
+              <th>Official (S1/S2)</th>
+              <th>Community (S3)</th>
+              <th>Checked</th>
+              <th>Downloads</th>
+            </tr>
+          </thead>
+          <tbody>
+            {domains.map((dom) => (
+              <tr>
+                <td>
+                  <strong>{dom.title_en}</strong>
+                  <div class="result-meta" lang="zh-CN">{dom.title_zh} · <code>{dom.domain_dir}</code></div>
+                </td>
+                <td>{dom.pack_count}</td>
+                <td>{dom.entry_count}</td>
+                <td>{dom.evidence_counts.official_fact}</td>
+                <td>{dom.evidence_counts.community_experience}</td>
+                <td>{dom.latest_checked_on}</td>
+                <td>
+                  <a href={`/datasets/domains/${dom.domain_dir}.json`}>JSON</a>
+                  {' · '}
+                  <a href={`/datasets/domains/${dom.domain_dir}.md`}>MD</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="tool-callout">
+      <h2>Use these facts directly in Go2China tools &amp; guides</h2>
+      <p>Prefer interactive calculators or offline cards instead of raw JSON? Every open dataset powers our free zero-tracker tools and verified guides.</p>
+      <div class="guide-cta-actions">
+        <a class="btn btn-primary btn-sm" href="/tools">Free Interactive Tools →</a>
+        <a class="btn btn-glass btn-sm" href="/llms.txt">llms.txt Index →</a>
+        <a class="btn btn-glass btn-sm" href="/methodology">Verification Methodology →</a>
+        <a class="btn btn-glass btn-sm" href="/start">Starter Pack &amp; Trip Passes →</a>
+      </div>
+    </aside>
+  </main>
+  <Footer copy={siteCopy} />
+</BaseLayout>

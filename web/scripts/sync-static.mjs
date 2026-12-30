@@ -66,9 +66,21 @@ const citiesSnapshot = JSON.parse(
 const attractionsSnapshot = JSON.parse(
   fs.readFileSync(path.join(WEB, 'src/data/facts/attraction_booking_rules.snapshot.json'), 'utf8'),
 );
+const openDomainsIndex = JSON.parse(
+  fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
+);
 
 const CITY_SLUGS = citiesSnapshot.cities.map((c) => c.slug);
 const ATTRACTION_SLUGS = attractionsSnapshot.rules.map((r) => r.id.replace(/\./g, '-'));
+const DATASET_FLAGSHIP_SLUGS = [
+  'china-visa-free-240h-65-ports-2026',
+  'china-top-49-attractions-foreign-passport-booking',
+  'china-foreign-card-payment-tax-refund-2026',
+  'china-caac-3c-powerbank-rail-12306-security-2026',
+  'china-public-holidays-24h-registration-2026-2027',
+  'china-100-cities-bilingual-places-directory',
+];
+const DATASET_DOMAIN_SLUGS = openDomainsIndex.domains.map((d) => d.domain_dir);
 
 const MIRRORED_FILES = [
   'index.html',
@@ -106,6 +118,16 @@ const MIRRORED_FILES = [
   ...ATTRACTION_SLUGS.map((s) => `tickets/${s}/index.html`),
   'compare/index.html',
   ...COMPARE_SLUGS.map((s) => `compare/${s}/index.html`),
+  'datasets/index.html',
+  ...DATASET_FLAGSHIP_SLUGS.flatMap((s) => [
+    `datasets/${s}/index.html`,
+    `datasets/${s}.json`,
+    `datasets/${s}.md`,
+  ]),
+  ...DATASET_DOMAIN_SLUGS.flatMap((d) => [
+    `datasets/domains/${d}.json`,
+    `datasets/domains/${d}.md`,
+  ]),
   'sitemap.xml',
   'robots.txt',
   'llms.txt',
