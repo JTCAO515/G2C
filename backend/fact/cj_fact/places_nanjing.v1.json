@@ -735,7 +735,18 @@
       "intro_long_en": "Nanjing's famed riverside promenade along the Qinhuai River, free to stroll day and night. Individual sites like the Imperial Examination Museum and Dacheng Hall ticket separately.",
       "visit_minutes": 120,
       "best_time_zh": "傍晚至夜间赏秦淮河灯影，春节灯会期间人流极大须注意管控",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.0205,
+          "lng": 118.789
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q835494",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -926,7 +937,18 @@
           "https://m.jinlingnanjing.cn/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.044167,
+          "lng": 118.776944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6202610",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -338,7 +338,18 @@
       "intro_long_en": "Set inside the UNESCO-listed Three Parallel Rivers of Yunnan Protected Areas, Pudacuo preserves subalpine wetlands, old-growth conifers draped in lichen, and glassy Shudu Lake. Level wooden boardwalks and park eco-shuttles make high-elevation nature accessible across all four seasons.",
       "visit_minutes": 240,
       "best_time_zh": "5-6月高山杜鹃花海与9月下旬-10月秋色狼毒花、彩林最惊艳；气温偏低须带防风保暖外套。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.825,
+          "lng": 99.995278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1010677",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -514,7 +525,18 @@
       "intro_long_en": "Carved by the roaring Jinsha (Upper Yangtze) River between 5,596m Jade Dragon Snow Mountain and 5,396m Haba Snow Mountain, Tiger Leaping Gorge is an essential stop between Lijiang and Shangri-La. Day-trippers can admire the raging Upper Gorge from paved overlooks, while hikers tackle the world-famous 1–2 day High Trail (always verify current trail safety notices before setting out).",
       "visit_minutes": 180,
       "best_time_zh": "4-6月及9-11月天晴少雨最安全舒适；7-8月水量最磅礴但须严防雨季落石。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.23,
+          "lng": 100.14
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1460797",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

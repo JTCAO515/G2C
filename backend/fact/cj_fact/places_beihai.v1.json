@@ -171,7 +171,18 @@
       "services_zh": "往返涠洲岛西角码头的唯一正规客运港口，航程约70-110分钟，大风恶劣天气可能临时停航",
       "needs_passport": true,
       "english_support": false,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.42191,
+          "lng": 109.12539
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q142394836",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -353,7 +364,18 @@
       "intro_long_en": "Lying 39 km offshore in the Gulf of Tonkin, Weizhou Island spans about 25 sq km of dramatic basalt cliffs, turquoise coves, and sleepy fishing villages—and its surrounding waters are a vital habitat for Bryde's whales. Renting an electric scooter is the quintessential way to tour its volcanic viewpoints, sunset beaches, and historic church.",
       "visit_minutes": 960,
       "best_time_zh": "4至6月与9至11月海况较稳且避开暑期台风高峰；建议至少在岛上住1至2晚",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.05,
+          "lng": 109.116667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q749662",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

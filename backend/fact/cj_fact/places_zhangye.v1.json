@@ -117,7 +117,18 @@
       "intro_long_en": "About 40 km west of downtown Zhangye in Linze County, this 50 sq km UNESCO Global Geopark showcases surreal layered red, ochre, yellow, and grey-green mineral ridges. Walking directly on the fragile hills is strictly forbidden; instead, mandatory park shuttle buses loop between elevated wooden boardwalk viewpoints.",
       "visit_minutes": 210,
       "best_time_zh": "下午15:30后入园至日落时段光线最柔和饱和，雨后初晴色彩更艳丽；春秋季风大需备防风外套",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.9156,
+          "lng": 100.133
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17638329",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

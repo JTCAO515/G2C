@@ -49,13 +49,225 @@
       "intro_long_en": "Rising directly behind Dali Old Town, Cangshan offers three cableways: Gantong reaches Qingbi Stream and the easy panoramic Jade Belt Cloud Trail; Zhonghe runs open chairlifts to Zhonghe Temple; Ximatan climbs to ~3,900 m glacial pools (frequently affected by high winds—check daily operations and pack warm layers).",
       "visit_minutes": 240,
       "best_time_zh": "上午09:00-11:30山间风力较小且视野通透，下午常起云雾或大风停运",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.648889,
+          "lng": 100.098056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q844493",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_dali_aegean_mall",
+      "city": "dali",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "大理爱琴海购物公园",
+      "name_en": "Dali Aegean Shopping Park",
+      "aliases_zh": [
+        "大理下关爱琴海购物公园"
+      ],
+      "aliases_en": [
+        "Aegean Place Dali"
+      ],
+      "address_zh": "云南省大理白族自治州大理市",
+      "address_en": "Dali City (Xiaguan urban area), Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sft.yn.gov.cn/pf/yunnan/ShuiZhiFaShuiPuFaJiaoLiuBengSi/2025124154.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "具体门牌与营业时间请以商场现场公告为准。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大理下关城区现代综合购物公园，适合日常补给",
+      "intro_short_en": "Modern indoor shopping mall in Xiaguan for everyday retail and dining",
+      "intro_long_zh": "位于大理市主城区（下关片区）的大型现代商业综合体，集综合零售、餐饮、休闲与城市公共文化活动空间于一体，常作为当地大型夜间主题活动场地。相较大理古城以文旅手信为主的业态，此处更适合旅客补充日用品、衣物及雨天室内消费。",
+      "intro_long_en": "A modern multi-story shopping complex in Dali's Xiaguan urban center combining retail stores, restaurants, and indoor civic event plazas. While Dali Ancient City focuses on souvenirs and craft boutiques, this mall provides practical everyday shopping, apparel, and rainy-day indoor dining.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_aegean_mall); 依据云南省司法厅官网2025年12月活动报道核验场馆存在与活跃运营状态，未核门牌与营业时间留空。; 官方政务页面仅确认位于大理市，门牌与营业时间未在官方源核实"
+      }
+    },
+    {
+      "id": "pl_dl_dali_erhai_cruise",
+      "city": "dali",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大理洱海大型豪华游船",
+      "name_en": "Erhai Lake Official Sightseeing Cruise",
+      "aliases_zh": [
+        "洱海游船",
+        "大理港洱海游船"
+      ],
+      "aliases_en": [
+        "Dali Erhai Lake Cruise"
+      ],
+      "address_zh": "云南省大理市下关城区大理港码头 / 喜洲桃源码头",
+      "address_en": "Dali Port Pier (Xiaguan) & Taoyuan Pier (Xizhou), Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dalitravel.cn/content/read/166.html",
+      "sources": [
+        "https://www.dalitravel.cn/content/read/166.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体登船码头与当日航班时间受季节和湖面风力影响，请以大理旅游集团当日排班为准。",
+      "subcategory": "boat_tour",
+      "hours_zh": "大理港码头参考班次09:40；桃源码头参考班次12:00、13:00-14:30（以当日官方公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "大理旅游集团官方洱海游轮，含白族三道茶演艺",
+      "intro_short_en": "Official Erhai Lake sightseeing cruise with Bai Three-Course Tea show",
+      "intro_long_zh": "由大理旅游集团洱海游船分公司运营，配备“洱海一号”“洱海二号”“杜鹃号”“苍山号”等多艘大型豪华游船，从下关大理港码头或喜洲桃源码头出发，按航线串联小普陀、南诏风情岛等湖上景观。航程中常态上演白族“三道茶”歌舞表演，可从湖面全景仰望苍山十九峰，与岸上骑行视角互补。",
+      "intro_long_en": "Operated by Dali Tourism Group, large sightseeing vessels depart from Dali Port Pier (Xiaguan) and Taoyuan Pier (Xizhou) across Erhai Lake, linking sights such as Xiaoputuo and Nanzhao Folk Island. Voyages feature traditional Bai Three-Course Tea folk music and dance performances with panoramic Cangshan views.",
+      "booking": "recommended",
+      "booking_channel_zh": "大理旅游集团官网或官方售票渠道（咨询400-900-1558）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_erhai_cruise); 直接核验自大理旅游集团官网（dalitravel.cn）官方产品页，含码头、参考班次与热线。"
+      }
+    },
+    {
+      "id": "pl_dl_dali_heqing_silver_town",
+      "city": "dali",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "鹤庆新华银器小镇（新华村）",
+      "name_en": "Heqing Xinhua Silverware Craft Town",
+      "aliases_zh": [
+        "鹤庆新华村",
+        "银都水乡新华村"
+      ],
+      "aliases_en": [
+        "Xinhua Silver Village",
+        "Heqing Silver Craft Village"
+      ],
+      "address_zh": "云南省大理白族自治州鹤庆县草海镇新华村",
+      "address_en": "Xinhua Village, Caohai Town, Heqing County, Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "鹤庆县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14338.html",
+        "https://paper.people.com.cn/rmrb/pc/content/202506/05/content_30077281.html",
+        "https://www3.xinhuanet.com/fashion/20240716/9e8a19630fc442059c6e9198db6ed7c3/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距大理古城有一定车程，常与大理—丽江跨城路线顺路串联；购买银器建议核对成色标称与正规发票。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗鹤庆银器锻制技艺核心手工作坊村落",
+      "intro_short_en": "Bai craft village renowned for National ICH hand-forged silverware",
+      "intro_long_zh": "坐落于大理州鹤庆县草海镇新华村，其“银饰锻制技艺（鹤庆银器锻制技艺）”已列入第四批国家级非物质文化遗产代表性项目名录。村落保留“前店后厂”传统手工作坊格局，随处可闻小锤錾刻之声，汇聚银壶、茶具、手镯与银雕等白族手工银器，适合近距离观摩非遗锻制并选购原产地银器。",
+      "intro_long_en": "Located in Xinhua Village, Caohai Town, Heqing County in northern Dali Prefecture, this craft town is the heart of Heqing Silverware Forging, a National Intangible Cultural Heritage craft. Traditional front-shop, back-workshop studios line the village, offering live hammering demonstrations and hand-chased silver teapots, bracelets, and ornaments.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_heqing_silver_town); 依据中国非遗网、人民日报及新华网报道交叉核验。"
+      }
+    },
+    {
+      "id": "pl_dl_dali_peoples_hospital",
+      "city": "dali",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大理白族自治州人民医院",
+      "name_en": "People's Hospital of Dali Bai Autonomous Prefecture",
+      "aliases_zh": [
+        "大理州人民医院"
+      ],
+      "aliases_en": [
+        "Dali Prefecture People's Hospital"
+      ],
+      "address_zh": "云南省大理白族自治州大理市下关人民南路35号",
+      "address_en": "35 Renmin South Road, Xiaguan, Dali City, Yunnan",
+      "address_source": "official",
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00985"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严格遵循非诊疗红线，仅提供公开地址、医院等级、急救电话120及挂号证件提示。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊与120急救中心24小时运行；普通门诊时段以医院现场挂号公告为准",
+      "hours_source": null,
+      "intro_short_zh": "大理三级甲等公立综合医院与120急救导航点",
+      "intro_short_en": "Grade-3A public general hospital and 120 emergency hub in Dali",
+      "intro_long_zh": "始建于1941年的国家三级甲等公立综合医院，位于大理市下关人民南路35号，院内设120急救中心与多学科临床医技科室，官方联系电话0872-2136001。外籍旅客前往门诊挂号请携带护照原件，突发紧急状况请立即拨打120急救电话并由医护人员安排转运与救治。",
+      "intro_long_en": "A Grade-3A public general hospital founded in 1941 at 35 Renmin South Road, Xiaguan, Dali, equipped with a 120 emergency center (public line: 0872-2136001). Foreign visitors should bring their original passport for outpatient registration. For urgent medical emergencies, dial 120 immediately. Navigation info only; no clinical advice.",
+      "services_zh": "公立三级甲等综合医院导航、门急诊挂号指引、120急救中心（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_peoples_hospital); 依据国家人口健康科学数据中心（国家卫健委相关专家委指导）官方单位档案核验三级甲等、地址及电话。"
       }
     },
     {
@@ -132,6 +344,267 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_dali_south_gate_visitor_center",
+      "city": "dali",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大理古城南门游客中心（大理旅游集散中心）",
+      "name_en": "Dali Ancient City South Gate Visitor Center",
+      "aliases_zh": [
+        "大理旅游集散中心南门服务点",
+        "大理古城游客服务中心"
+      ],
+      "aliases_en": [
+        "Dali Tourism Distribution Center (South Gate)"
+      ],
+      "address_zh": "云南省大理白族自治州大理市大理古城南城门东侧",
+      "address_en": "East side of South Gate, Dali Ancient City, Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://pc.dllyjszx.com/mobile/article/detail/574",
+      "sources": [
+        "https://pc.dllyjszx.com/mobile/article/detail/574",
+        "https://www.dalitravel.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购票乘车及景区实名入园建议随身携带护照原件。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大理古城南门官方游客中心，提供机场高铁直通车",
+      "intro_short_en": "Official South Gate visitor hub with airport and rail shuttle tickets",
+      "intro_long_zh": "位于大理古城南城门东侧，系大理旅游集散中心(集团)有限公司下属官方服务网点。现场提供旅游咨询、大理古城往返大理凤仪机场快线直通车票、大理古城往返大理火车站快线直通车票、苍洱景区直通车与官方景区门票咨询销售及新能源汽车租赁服务，客服咨询热线400-872-8177。",
+      "intro_long_en": "Located on the east side of Dali Ancient City's South Gate and operated by Dali Tourism Distribution Center Group. Offers tourist inquiries, direct express shuttle tickets connecting the Ancient City with Dali Airport and Dali Railway Station, scenic-area shuttle passes, and service hotline support (400-872-8177).",
+      "services_zh": "旅游咨询、古城—机场快线及古城—火车站快线直通车购票、景区直通车与票务咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_south_gate_visitor_center); 直接核验自大理旅游集散中心(集团)有限公司官网服务网点页。"
+      }
+    },
+    {
+      "id": "pl_dl_dali_station_luggage_service",
+      "city": "dali",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大理站“轻装行”行李搬运与旅客服务",
+      "name_en": "Dali Railway Station 'Light Travel' Luggage Service",
+      "aliases_zh": [
+        "大理站行李托运服务",
+        "中铁快运大理站轻装行"
+      ],
+      "aliases_en": [
+        "Dali Station China Railway Luggage Delivery"
+      ],
+      "address_zh": "云南省大理白族自治州大理市大理站站内行李服务柜（服务台）",
+      "address_en": "Luggage Service Counter & Lockers inside Dali Railway Station, Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10331972.html",
+        "https://app.xinhuanet.com/news/article.html?articleId=f9ea7d1aab719d786ad69cf04536c480"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与大理站交通枢纽条目区隔，专注铁路官方行李搬运与站内存取服务；贵重物品及违禁品须遵守铁路托运规定。",
+      "subcategory": "luggage",
+      "hours_zh": "出发“门到站”需开车前48至4小时预约；到达“站到门”需到站前24至1小时预约",
+      "hours_source": null,
+      "intro_short_zh": "铁路官方试点“轻装行”站内寄存与35公里同城送取",
+      "intro_short_en": "Official China Railway door-to-station luggage service at Dali Station",
+      "intro_long_zh": "大理站入选中国铁路全国首批19座“轻装行”试点车站，由中铁快运在同城距车站35公里内提供“门到站”与“站到门”行李搬运及站内行李服务柜（服务台）存取服务。已购车票旅客可通过铁路12306 App或微信小程序预约，出发可送至服务柜或站台，到达取件后5小时内送达酒店等指定地点。",
+      "intro_long_en": "Dali Railway Station is among China Railway's first 19 pilot stations for 'Light Travel' (Qingzhuangxing) luggage transport within 35 km of the station. Ticketed passengers book via the Railway 12306 app or WeChat mini-program for door-to-station pickup (deposited in station lockers or delivered to the platform) and station-to-door delivery within 5 hours.",
+      "services_zh": "铁路官方“门到站”“站到门”同城35公里行李搬运、站内行李服务柜与服务台存取（12306预约）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_station_luggage_service); 依据广州市人民政府网（转引全国19座首批试点含大理站公告）及新华网中铁快运“轻装行”报道核验。"
+      }
+    },
+    {
+      "id": "pl_dl_dali_tianlongbabu_film_city",
+      "city": "dali",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "大理天龙八部影视城",
+      "name_en": "Dali Tianlong Babu Film and TV City",
+      "aliases_zh": [
+        "天龙八部影视城"
+      ],
+      "aliases_en": [
+        "Demi-Gods and Semi-Devils Film City"
+      ],
+      "address_zh": "云南省大理市大理古城三月街会场以西1公里",
+      "address_en": "1 km west of Sanyuejie Fairground, Dali Ancient City, Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dalitravel.cn/content/read/165.html",
+      "sources": [
+        "https://www.dalitravel.cn/content/read/165.html",
+        "https://www.mct.gov.cn/whzx/whyw/201111/t20111130_698091.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方页未公示实时票价数值，票价与套票以大理旅游集团当日公示为准。",
+      "subcategory": "interactive",
+      "hours_zh": "08:00-18:00（以大理旅游集团当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "苍山脚下宋代大理国风貌影视基地与武侠主题景区",
+      "intro_short_en": "Song-era wuxia film studio theme park at the foot of Cangshan",
+      "intro_long_zh": "由大理旅游集团运营的国家3A级景区，坐落于大理古城西侧苍山脚下，占地700余亩，始建于2002年，为电视剧《天龙八部》量身打造。园区依“大理特点、宋代特色”复原大理皇宫、王府、大理街与西夏城等古风建筑群，亦曾取景《西游记》《倩女幽魂》等剧作，可与周边苍山行程灵活搭配。",
+      "intro_long_en": "Built in 2002 for the martial-arts drama 'Demi-Gods and Semi-Devils' and operated by Dali Tourism Group, this 3A-rated film studio park sits at the foothills of Cangshan just west of Dali Ancient City. Covering over 700 mu, it recreates Song-era Nanzhao/Dali palaces, royal mansions, and historic streets for film sightseeing.",
+      "booking": "none",
+      "booking_channel_zh": "大理旅游集团官网或景区现场购票（咨询400-900-1558）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_tianlongbabu_film_city); 直接核验自大理旅游集团官网（dalitravel.cn）及文化和旅游部官网。"
+      }
+    },
+    {
+      "id": "pl_dl_dali_xiaguan_tuocha_museum",
+      "city": "dali",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "下关沱茶博物馆",
+      "name_en": "Xiaguan Tuocha Tea Museum",
+      "aliases_zh": [
+        "下关沱茶非遗体验馆",
+        "下关茶厂博物馆"
+      ],
+      "aliases_en": [
+        "Dali Xiaguan Tuocha Museum"
+      ],
+      "address_zh": "云南省大理白族自治州大理市",
+      "address_en": "Dali City, Dali Bai Autonomous Prefecture, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14626.html",
+        "https://zwgk.mct.gov.cn/zfxxgkml/fwzwhyc/202012/t20201206_916812.html",
+        "https://www.yn.chinanews.com.cn/news/2024/0819/77571.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体参观开放时间、地址门牌及品茶体验安排以馆方最新公告为准。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百年中华老字号下关沱茶非遗展馆与茶品体验",
+      "intro_short_en": "Heritage tea museum showcasing Dali's 1902 Xiaguan Tuocha craftsmanship",
+      "intro_long_zh": "下关沱茶始创于1902年茶马古道重镇大理下关，2011年入选第三批国家级非物质文化遗产名录并获商务部认定为“中华老字号”。博物馆通过历史茶品、传统制茶机具与图文史料展现百年紧压茶工艺及外销欧亚历程，旅客可在此品鉴松鹤沱茶、销法沱等代表茶品并选购官方出品茶叶。",
+      "intro_long_en": "Founded in 1902 at the Tea Horse Road hub of Xiaguan, Xiaguan Tuocha is a China Time-Honored Brand whose compressed tea-making craft is listed as National Intangible Cultural Heritage. The museum displays historic tea presses, vintage cakes, and export history to Europe and Southeast Asia, with tea tasting and official tea retail on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_xiaguan_tuocha_museum); 依据中国非物质文化遗产网、文旅部第三批国家级非遗名录及中新网云南报道核验，未核实门牌号与开放时间留空。"
+      }
+    },
+    {
+      "id": "pl_dl_dali_yangliping_theater",
+      "city": "dali",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大理杨丽萍大剧院",
+      "name_en": "Yang Liping Grand Theater (Performing Arts Center)",
+      "aliases_zh": [
+        "杨丽萍表演艺术中心"
+      ],
+      "aliases_en": [
+        "Yang Liping Performing Arts Center"
+      ],
+      "address_zh": "云南省大理白族自治州大理市大理镇",
+      "address_en": "Dali Town, Dali City, Dali Bai Autonomous Prefecture, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202009/02/WS5f4f0cd4a310084978422b1a.html",
+        "https://yn.chinadaily.com.cn/a/202009/01/WS5f4da35ca3100849784225d0.html",
+        "https://www.dalidaily.com/wl/wldt/2026/0610/72686.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体演出排期与票价随剧目档期变动，行前须以官方最新场次为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "朱锫设计的苍洱艺术地标，上演大理主题驻场剧目",
+      "intro_short_en": "Landmark arts theater by Zhu Pei staging Dali ethnic live shows",
+      "intro_long_zh": "位于大理古城附近苍山洱海之间，由建筑师朱锫以“水印苍山”为理念设计，建筑面积8155平方米，兼设室内外剧场空间，2020年9月揭幕启用。剧院先后推出融合白族三弦、白族调与婚俗非遗的民族音乐剧《阿鹏找金花》及沉浸式演出《回到大理》，是大理代表性夜间演艺与当代建筑地标。",
+      "intro_long_en": "Designed by architect Zhu Pei with a roof echoing Cangshan reflected in Erhai Lake, this 8,155-square-meter indoor-outdoor theater opened in September 2020 near Dali Ancient City. It hosts resident Dali productions blending Bai folk music, dance, and intangible heritage, including 'Apeng Looking for Jinhua' and the immersive show 'Return to Dali'.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧院官方售票渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_yangliping_theater); 依据中国日报网及今日大理（大理州融媒体中心）报道核验建筑与演出信息。"
       }
     },
     {
@@ -387,7 +860,18 @@
           "https://zh.linden-centre.com/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.85848,
+          "lng": 100.13511
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q25112806",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -511,7 +995,18 @@
       "intro_long_en": "Dali's unmistakable emblem, anchored by the 9th-century Qianxun Pagoda built under the Nanzhao Kingdom and flanked by two Song-era pagodas, with the grand terraced halls of Chongsheng Temple climbing behind toward Cangshan. Only 1.5 km north of Dali Old Town; electric shuttle carts inside are optional.",
       "visit_minutes": 150,
       "best_time_zh": "上午08:00-10:30顺光拍摄白塔与苍山背景，避开正午强晒",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.70849,
+          "lng": 100.14594
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1257126",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

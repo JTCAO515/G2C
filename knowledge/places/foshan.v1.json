@@ -73,6 +73,482 @@
       }
     },
     {
+      "id": "pl_fs_foshan_first_hospital",
+      "city": "foshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "佛山市第一人民医院",
+      "name_en": "The First People's Hospital of Foshan",
+      "aliases_zh": [
+        "佛山市一医院"
+      ],
+      "aliases_en": [
+        "Foshan First People's Hospital"
+      ],
+      "address_zh": "广东省佛山市禅城区岭南大道北81号",
+      "address_en": "81 Lingnan Avenue North, Chancheng District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hcv.gov.hk/sc/hcv_gba_pilot_scheme/fphfs.html",
+        "https://csp.ncmi.cn/WebManage/StrokeRecognition/ZFSBUUDetailWeb?uuCode=00423_3_19"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供地址导航、官方挂号渠道、公开查询电话与120急救提示，严格不涉及任何医疗诊断或药品推荐。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "佛山禅城公立三级甲等综合医院就诊与挂号导航",
+      "intro_short_en": "Navigation reference for a Grade-3A public general hospital in central Foshan.",
+      "intro_long_zh": "佛山市第一人民医院始建于1881年，是佛山市大型公立三级甲等综合医院，位于禅城区岭南大道北81号。医院1号楼门诊大堂设一站式服务中心（含香港长者医疗券大湾区试点服务点），支持官方微信小程序预约挂号，查询电话0757-83163168；急救请拨打120。",
+      "intro_long_en": "Founded in 1881, The First People's Hospital of Foshan is a major public Grade-3A general hospital at 81 Lingnan Avenue North in Chancheng District. Its Building 1 outpatient lobby features a one-stop service center (including a Hong Kong Elderly Health Care Voucher desk) and WeChat mini-program appointment booking; call +86-757-83163168 for inquiries or 120 for emergencies.",
+      "services_zh": "公立三级甲等医院导航、1号楼一站式服务中心、官方小程序挂号（0757-83163168）及120急救提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_first_hospital); 香港特区政府长者医疗券官网与国家卫健委脑防委平台核实三级甲等、岭南大道北81号与0757-83163168；严格非诊疗"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_florentia_village",
+      "city": "foshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "佛罗伦萨小镇（广佛名品奥特莱斯）",
+      "name_en": "Florentia Village Guangzhou-Foshan",
+      "aliases_zh": [
+        "广佛佛罗伦萨小镇",
+        "佛山佛罗伦萨小镇"
+      ],
+      "aliases_en": [
+        "Florentia Village Guangfo"
+      ],
+      "address_zh": "广东省佛山市南海区桂城街道疏港路28号",
+      "address_en": "28 Shugang Road, Guicheng Subdistrict, Nanhai District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "南海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.florentiavillage.com/guangfo/services",
+          "https://guangdong.chinatax.gov.cn/gdsw/fssw_tpxw/2025-06/20/content_abf21d78d7ac46d4a751b461767247a2.shtml"
+        ]
+      },
+      "official_url": "https://www.florentiavillage.com/guangfo",
+      "sources": [
+        "https://www.florentiavillage.com/guangfo",
+        "https://www.florentiavillage.com/guangfo/services",
+        "https://guangdong.chinatax.gov.cn/gdsw/fssw_tpxw/2025-06/20/content_abf21d78d7ac46d4a751b461767247a2.shtml",
+        "https://guangdong.chinatax.gov.cn/gdsw/tpxw/2025-08/11/content_52c170783158417288499780d865a446.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "境外旅客须在退税物品购买后90天内离境并携未拆封商品及退税单经口岸海关验核。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": "周一至周四 10:00-21:30，周五至周日及法定节假日 10:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "佛山首个离境退税“即买即退”名品奥莱，近广州南站",
+      "intro_short_en": "Foshan's first instant tax-refund Italian-style luxury outlet near Guangzhou South.",
+      "intro_long_zh": "佛罗伦萨小镇（广佛名品奥特莱斯）位于南海区桂城街道疏港路28号，距广州南站约15分钟车程，汇聚逾200家国际名品折扣店。作为佛山市首个离境退税“即买即退”试点商场，境外旅客消费满200元即可持有效护照于航海家广场客服中心申办退税，客服中心同时提供行李寄存服务（电话0757-81251288）。",
+      "intro_long_en": "Situated at 28 Shugang Road in Nanhai District about 15 minutes by car from Guangzhou South Railway Station, Florentia Village hosts over 200 luxury and lifestyle outlet stores. As Foshan's first instant tax-refund pilot mall, overseas shoppers spending 200 RMB+ can apply at the Navigator Square Customer Center, which also offers luggage storage (+86-757-8125-1288).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_florentia_village); 佛罗伦萨小镇官网与广东省税务局交叉核实疏港路28号、营业时间、满200元即买即退及行李寄存服务"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_folk_art_society",
+      "city": "foshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "佛山市民间艺术研究社",
+      "name_en": "Foshan Folk Art Research Society",
+      "aliases_zh": [
+        "佛山民间艺术研究社"
+      ],
+      "aliases_en": [
+        "Foshan Folk Art Studio"
+      ],
+      "address_zh": "广东省佛山市禅城区佛山市民间艺术研究社",
+      "address_en": "Foshan Folk Art Research Society, Chancheng District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "禅城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14069.html",
+        "https://pc.nfnews.com/40/2603441.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方来源未以静态文本载明最新门牌与展销营业时间，访问前建议提前确认接待时段。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "1956年创办的佛山彩灯与铜凿剪纸国家级非遗机构",
+      "intro_short_en": "Historic 1956 heritage institute safeguarding Foshan lanterns and copper paper-cuts.",
+      "intro_long_zh": "佛山市民间艺术研究社创办于1956年，是国家级非物质文化遗产“灯彩（佛山彩灯）”的官方保护单位，同时深耕佛山剪纸（含独具特色的铜凿剪纸）与岭南民间传统工艺的保护、创作与文创开发，是探访与收藏地道佛山传统手工艺的权威机构。",
+      "intro_long_en": "Founded in 1956 in Foshan, the Foshan Folk Art Research Society is the designated national intangible cultural heritage protection institution for Foshan Lanterns and a leading workshop for Foshan paper-cutting—especially its distinctive hammered copper-foil paper-cuts—offering authentic Lingnan craft heritage and cultural creations.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_folk_art_society); 中国非遗网核实佛山彩灯保护单位资质，南方+核实1956年建社历史与铜凿剪纸传承"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_guangdong_romance_park",
+      "city": "foshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广东千古情景区",
+      "name_en": "Guangdong Romance Park",
+      "aliases_zh": [
+        "佛山广东千古情",
+        "宋城广东千古情"
+      ],
+      "aliases_en": [
+        "Guangdong Songcheng Show Park"
+      ],
+      "address_zh": "广东省佛山市南海区西樵镇广东千古情景区",
+      "address_en": "Guangdong Romance Park, Xiqiao Town, Nanhai District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "南海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.songcn.com/park/4",
+      "sources": [
+        "https://www.songcn.com/park/4",
+        "https://www.songcn.com/show/4",
+        "https://pc.nfnews.com/2631/8584496.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开园时间、每日演出场次及票价随淡旺季与节假日调整，出行前请于宋城演艺官网核对当日排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宋城演艺西樵山麓演艺公园，60分钟大秀演绎岭南史诗",
+      "intro_short_en": "Songcheng theatrical park near Xiqiao featuring a 60-minute Lingnan stage spectacle.",
+      "intro_long_zh": "广东千古情景区由宋城演艺倾力打造，于2024年2月在南海区西樵镇盛大开园。园区融汇市井街、穿越街、武术街等开放式演艺街区及实景体验剧《大地震》《南海一号》，核心60分钟大型歌舞《广东千古情》以高科技舞美演绎从西樵山文明到华侨下南洋的珠三角历史传奇。",
+      "intro_long_en": "Opened in February 2024 in Xiqiao Town by Songcheng Performance, Guangdong Romance Park blends themed streets and interactive mini-shows with its 60-minute flagship stage epic 'Guangdong Eternal Love.' Using 3D stagecraft and large-scale water effects, the spectacle traces 6,000 years of Pearl River Delta heritage from prehistoric Xiqiao to overseas Chinese voyages.",
+      "booking": "recommended",
+      "booking_channel_zh": "宋城演艺官网及广东千古情景区官方渠道按演出场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_guangdong_romance_park); 宋城演艺官网与南方+核实开园时间、60分钟核心剧目及主题街区内容；未核门牌与票价留空"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_metro_luggage",
+      "city": "foshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "佛山地铁重点枢纽站智能行李寄存服务",
+      "name_en": "Foshan Metro Key Hub Smart Luggage Lockers",
+      "aliases_zh": [
+        "佛山地铁智能行李寄存柜",
+        "佛山地铁东平站行李寄存"
+      ],
+      "aliases_en": [
+        "Foshan Metro Luggage Storage"
+      ],
+      "address_zh": "广东省佛山市顺德区佛山地铁3号线东平站及2号线、3号线等11个重点车站安检区内",
+      "address_en": "Inside Security Check Zones at Dongping Station (Line 3) & 10 Other Foshan Metro Stations",
+      "address_source": null,
+      "district_zh": "顺德区",
+      "nearest_metro": {
+        "station_zh": "东平站",
+        "station_en": "Dongping Station",
+        "line": "Foshan Metro Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://m.gmw.cn/2024-07/17/content_1303793627.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "寄存高峰多集中在09:00-12:00；请勿存放大额现金、珠宝、电脑等贵重物品及易腐生鲜，最新余位与费率以现场扫码界面为准。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "佛山地铁2/3号线等11座枢纽站安检区内智能寄存柜",
+      "intro_short_en": "Self-service smart luggage lockers inside security zones at 11 Foshan Metro hubs.",
+      "intro_long_zh": "佛山地铁已在2号线、3号线及广州7号线西延顺德段共11个景区、换乘与商圈重点车站（含佛山新城3号线东平站）引入大中小三种规格智能行李寄存柜，大柜可容29寸行李箱。微信扫码自助存取，官方报道参考价为小柜3元/小时（24小时15元封顶）、中柜5元/小时（25元封顶）、大柜6元/小时（30元封顶）。",
+      "intro_long_en": "Foshan Metro operates self-service smart luggage lockers across 11 key hub, scenic, and commercial stations on Lines 2, 3, and Guangzhou Line 7 West Extension (including Dongping Station in Foshan New City). Located past security screening, lockers fit up to 29-inch suitcases via WeChat scan at reference rates of 3/5/6 RMB per hour (15/25/30 RMB 24-hour caps).",
+      "services_zh": "佛山地铁11座重点站安检区内大中小智能行李寄存柜（最大可存29寸箱，扫码自助存取）",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_metro_luggage); 光明网核实佛山地铁11个重点站（含3号线东平站）安检后寄存规则、大柜29寸容量及参考计费封顶"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_qionghua_theatre",
+      "city": "foshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "佛山市演艺中心（琼花大剧院）",
+      "name_en": "Foshan Performing Arts Center (Qionghua Grand Theatre)",
+      "aliases_zh": [
+        "琼花大剧院",
+        "佛山琼花大剧院"
+      ],
+      "aliases_en": [
+        "Qionghua Grand Theatre",
+        "Foshan Qionghua Theatre"
+      ],
+      "address_zh": "广东省佛山市禅城区祖庙片区",
+      "address_en": "Zumiao Area, Chancheng District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "禅城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gd/202109/t20210913_927709.html",
+        "https://culture.southcn.com/node_388e13a503/96da1ee0e1.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与位于顺德乐从的佛山大剧院分属不同场馆，购票及导航时请核对票面场馆名称。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "禅城核心城市老牌剧场，常年上演艺术季与岭南戏曲",
+      "intro_short_en": "Historic Chancheng theatre hosting Foshan Arts Season, concerts, and Cantonese opera.",
+      "intro_long_zh": "佛山市演艺中心（琼花大剧院）位于禅城中心片区，是佛山城市艺术季的核心主办场馆之一，常年呈现交响音乐会、话剧、舞剧及粤剧等舞台演出，与祖庙及岭南天地商圈交通衔接便利。",
+      "intro_long_en": "Located in central Chancheng District near Zumiao and Lingnan Tiandi, Foshan Performing Arts Center (Qionghua Grand Theatre) is a cornerstone municipal venue hosting the Foshan City Arts Season, symphony concerts, plays, and Cantonese opera.",
+      "booking": "recommended",
+      "booking_channel_zh": "佛山市演艺中心官方微信公众号/剧场售票窗口按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_qionghua_theatre); 文化和旅游部官网 S1 与南方网 S2 报道交叉核实；未在引证官页确认精确门牌号故仅列片区"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_sanlongwan_cruise",
+      "city": "foshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "佛山三龙湾游船（东平河夜游）",
+      "name_en": "Foshan Sanlongwan Cruise (Dongping River Night Tour)",
+      "aliases_zh": [
+        "三龙湾游船",
+        "东平河夜游"
+      ],
+      "aliases_en": [
+        "Sanlongwan Night Cruise Foshan"
+      ],
+      "address_zh": "广东省佛山市顺德区佛山新城龙舟广场码头（东平河畔）",
+      "address_en": "Dragon Boat Square Pier, Dongping Riverfront, Foshan New City, Shunde, Foshan",
+      "address_source": null,
+      "district_zh": "顺德区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://economy.southcn.com/node_07c7517b53/29e3a9b793.shtml",
+        "https://www.gdhmo.gov.cn/fmzyhsjsfjd/content/post_74548.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可与相邻的佛山大剧院或佛山地铁3号线东平站行程组合；具体晚间开航班次受天气与水位影响，请提前核实。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "佛山新城龙舟广场起航的东平河夜间景观与水上餐饮游船",
+      "intro_short_en": "Evening sightseeing and dining cruise along Dongping River from Dragon Boat Pier.",
+      "intro_long_zh": "佛山三龙湾游船是佛山重点打造的东平河与潭洲水道夜间水上文旅项目，以佛山新城龙舟广场码头为核心起航点。游客登船可沿水轴欣赏佛山大剧院、世纪莲体育中心及一河两岸现代滨水灯光夜景，并可体验水上融合餐厅等特色夜游业态。",
+      "intro_long_en": "Departing from Dragon Boat Square Pier in Foshan New City, the Sanlongwan Cruise highlights Foshan's signature Dongping River and Tanzhou Waterway night-economy corridor. Passengers take in illuminated waterfront landmarks including Foshan Grand Theatre and Century Lotus Stadium, with onboard dining options available on select sailings.",
+      "booking": "recommended",
+      "booking_channel_zh": "龙舟广场码头售票厅及三龙湾游船官方购票渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_sanlongwan_cruise); 南方网与广东省港澳办核实龙舟广场码头、东平河/潭洲水道三龙湾夜游及水上餐厅特色"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_shadi_airport_service",
+      "city": "foshan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "佛山沙堤机场新航站楼旅客服务",
+      "name_en": "Foshan Shadi Airport New Terminal Passenger Services",
+      "aliases_zh": [
+        "佛山机场新航站楼",
+        "沙堤机场旅客服务"
+      ],
+      "aliases_en": [
+        "FUO Airport Passenger Services"
+      ],
+      "address_zh": "广东省佛山市南海区佛山沙堤机场新航站楼",
+      "address_en": "New Terminal, Foshan Shadi Airport, Nanhai District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "南海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cnbayarea.org.cn/news/focus/content/post_1268051.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "该机场新航站楼规划使用至广州新机场投运前；国际/离境退税出境建议优先确认广州白云机场或大湾区其他国际口岸安排。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "佛山沙堤机场模块化新航站楼值机与行李提取旅客服务",
+      "intro_short_en": "Streamlined check-in, baggage claim, and boarding services at Foshan Shadi Airport.",
+      "intro_long_zh": "佛山沙堤机场新建模块化航站楼总面积约1.1万平方米，配备6个登机口与2个行李转盘，主打简约流线与简化值机流程，远机位摆渡车接驳占比约90%，大幅提升经佛山本地空港抵离旅客的值机、托运与候机服务体验。",
+      "intro_long_en": "Spanning over 11,000 square meters in Nanhai District, Foshan Shadi Airport's modular new terminal features six boarding gates, two baggage claim carousels, streamlined check-in procedures, and shuttle-bus boarding support, upgrading arrival and departure services for travelers flying directly into Foshan.",
+      "services_zh": "佛山沙堤机场新航站楼简化值机、行李提取转盘、登机摆渡接驳及航站楼旅客问询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_shadi_airport_service); 广东省粤港澳大湾区门户网核实佛山沙堤机场1.1万㎡模块化新航站楼设施与简化值机旅客服务"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_wangfujing_ziweigang",
+      "city": "foshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "佛山王府井紫薇港",
+      "name_en": "Wangfujing Ziweigang Mall Foshan",
+      "aliases_zh": [
+        "王府井紫薇港",
+        "佛山王府井紫薇港购物中心"
+      ],
+      "aliases_en": [
+        "Foshan Wangfujing Ziweigang"
+      ],
+      "address_zh": "广东省佛山市禅城区王府井紫薇港购物中心",
+      "address_en": "Wangfujing Ziweigang Mall, Chancheng District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "禅城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://epaper.nfnews.com/m/ipaper/nfrb/html/202509/29/content_10149068.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/fssw_jcdt/2025-06/09/content_8062caf2810a4e71a608e482a01f1c34.shtml",
+        "https://epaper.nfnews.com/m/ipaper/nfrb/html/202509/29/content_10149068.html",
+        "https://economy.southcn.com/node_07c7517b53/29e3a9b793.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方报道未载明精确门牌与营业时间，退税办理前请确认参与商户范围及当期营业时段。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "禅城核心高端购物中心，落地禅城首单离境退税即买即退",
+      "intro_short_en": "Chancheng flagship shopping mall featuring instant departure tax-refund counters.",
+      "intro_long_zh": "佛山王府井紫薇港位于禅城区核心商业带，引进众多国际高端品牌佛山首店，是禅城代表性现代商业综合体。该商场已落实境外旅客购物离境退税政策，并设有离境退税专柜落地禅城区首单“即买即退”业务，支持符合条件的境外旅客当场申领退税款。",
+      "intro_long_en": "Anchoring central Chancheng District with major international debut boutiques, Wangfujing Ziweigang Mall is a leading contemporary shopping destination in downtown Foshan. Registered for departure tax refunds, its dedicated on-site tax-refund counter launched Chancheng's first instant refund-upon-purchase service for overseas visitors.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_foshan_wangfujing_ziweigang); 广东省税务局、南方日报与南方网核实禅城首店定位及离境退税“即买即退”落地；未核门牌与营业时间留空"
+      }
+    },
+    {
       "id": "pl_fs_foshan_west_station",
       "city": "foshan",
       "category": "hub",
@@ -211,7 +687,18 @@
       "intro_long_en": "Adjacent to Foshan Ancestral Temple, Lingnan Tiandi revitalizes historic Qing-dynasty grey-brick mansions and wok-ear gabled lanes into a walkable quarter of Cantonese eateries, craft cafes, heritage sites like the Wedding House, and evening bars.",
       "visit_minutes": 120,
       "best_time_zh": "下午游完祖庙后无缝步入，留至傍晚亮灯享用晚餐与糖水",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.033056,
+          "lng": 113.113333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10869685",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -840,7 +1327,18 @@
         "Guangzhou and Foshan metros share one seamless ticketing system—use Alipay/WeChat transit QR or Yang Cheng Tong across the city border without exiting.",
         "From Guangzhou South Station, ride Foshan Line 2 for Chancheng/Zumiao or Guangzhou Line 7 West for Shunde directly."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.02963,
+          "lng": 113.10667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5945339",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

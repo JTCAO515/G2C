@@ -2712,7 +2712,18 @@
       "halal": false,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.116611,
+          "lng": 113.240636
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11062214",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4694,7 +4705,18 @@
           "https://www.shangri-la.com/tc/guangzhou/shangrila/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.1025,
+          "lng": 113.370278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10284352",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

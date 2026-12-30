@@ -479,7 +479,18 @@
       "intro_long_en": "Rising east of downtown near Metro Line 2's Gushan Station, Drum Mountain pairs free pine-shaded stone hiking trails and historic cliff carvings with Yongquan Temple, founded in 783 CE and famed for its Northern Song Thousand-Buddha ceramic pagodas and ancient printing blocks. Ride the official cableway (50 CNY one-way, 70 CNY round-trip) or hike up for panoramic views over Fuzhou and the Min River.",
       "visit_minutes": 210,
       "best_time_zh": "晴朗上午08:00-11:30登山或乘缆车俯瞰城市全景，避开夏季午间酷暑",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.072778,
+          "lng": 119.4025
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q282982",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -610,7 +621,18 @@
       "intro_long_en": "Steps south of Sanfang Qixiang near Nanmendou Metro, this tranquil red-walled complex pairs the 1905 Lin Wenzhong Ancestral Hall gardens with galleries chronicling Lin Zexu, the Fuzhou-born Qing statesman behind the 1839 Humen opium destruction. Completely free with no reservation required—and unusually open on Mondays (until 17:00), making it an ideal Monday cultural stop.",
       "visit_minutes": 60,
       "best_time_zh": "与三坊七巷同日串联游览，或安排在多数博物馆闭馆的周一前往",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.084765,
+          "lng": 119.304086
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11105559",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -976,7 +998,18 @@
       "intro_long_en": "Overlooking the Min River from Cangshan, Yantai Mountain once hosted 17 foreign consulates and 33 Western trading houses, leaving behind 191 historic brick villas, churches (such as St. John's Stone Church), and leafy hillside lanes. Revitalized into a national night-culture district packed with indie cafés, galleries, and rooftop dining, it is Fuzhou's most atmospheric walkable neighborhood.",
       "visit_minutes": 150,
       "best_time_zh": "晴朗午后15:30从上藤站步入拍老洋房光影，留至傍晚看闽江日落与街区夜色",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.048544,
+          "lng": 119.311264
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q123511054",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

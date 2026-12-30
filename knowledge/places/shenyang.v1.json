@@ -212,7 +212,18 @@
           "https://www.hilton.com/en/hotels/sheyaci-conrad-shenyang/hotel-location/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.799444,
+          "lng": 123.4275
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1135738",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -447,6 +458,215 @@
       }
     },
     {
+      "id": "pl_she_shenyang_1905_creative_park",
+      "city": "shenyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "沈阳1905文化创意园",
+      "name_en": "Shenyang 1905 Re-Creative Space",
+      "aliases_zh": [
+        "1905文化创意园",
+        "1905文创园"
+      ],
+      "aliases_en": [
+        "1905 Creative Cultural Park"
+      ],
+      "address_zh": "辽宁省沈阳市铁西区兴华北街（原沈阳重型机器厂第二金工车间）",
+      "address_en": "Xinghua North Street (Former Shenyang Heavy Machinery Plant Workshop), Tiexi District, Shenyang",
+      "address_source": null,
+      "district_zh": "铁西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://paper.people.com.cn/rmrbhwb/html/2024-11/18/content_26091257.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "老重型机器厂改造的工业风文创园，聚集独立手作市集与艺展空间",
+      "intro_short_en": "Industrial-heritage creative park in a former factory with craft markets and galleries.",
+      "intro_long_zh": "由原沈阳重型机器厂第二金工车间改造而成的工业遗产文化地标，完整保留锯齿形屋顶、黑色钢梁与十余吨天车吊钩等工业构件。园内汇集文创手作市集、独立设计店铺、画展与小剧场演出，是挑选沈阳本土创意伴手礼的独特去处。",
+      "intro_long_en": "Converted from Workshop No. 2 of the historic Shenyang Heavy Machinery Plant in Tiexi District, 1905 Re-Creative Space preserves sawtooth roofs, steel trusses, and overhead cranes while hosting indie design shops, craft markets, art galleries, and live performances.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_1905_creative_park); 人民日报海外版专题报道核实铁西区兴华北街原沈阳重型机器厂老厂房背景与文创市集业态"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_cmu_first_hospital",
+      "city": "shenyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国医科大学附属第一医院（和平院区就医与急诊导引）",
+      "name_en": "First Hospital of China Medical University (Heping Campus Navigation)",
+      "aliases_zh": [
+        "中国医大一院",
+        "医大一院和平院区"
+      ],
+      "aliases_en": [
+        "CMU First Hospital Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市和平区南京北街155号",
+      "address_en": "155 Nanjing North Street, Heping District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wsjk.ln.gov.cn/wsjk/ztzl/ygjxs/E0744FC387B3431587BAD186E406CB75/index.shtml",
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00162",
+        "https://www.ln.chinanews.com.cn/news/2025/0415/349846.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非诊疗导引条目：紧急医疗情况请直接拨打 120，挂号渠道与分院科室设置以院方当日公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沈阳市中心三甲综合医院和平院区院址与120急救导引",
+      "intro_short_en": "Major Grade-3A public hospital in central Heping District with emergency 120 info.",
+      "intro_long_zh": "中国医科大学附属第一医院为大型综合性三级甲等公立医院及国家区域医疗中心，和平院区（本部）位于沈阳市和平区南京北街155号，另设有浑南院区。本条目仅提供公开地址导航与紧急情况拨打120的实用指引，就诊请携带护照原件办理登记。",
+      "intro_long_en": "A leading Grade-3A public hospital and regional medical center in Northeast China, with its central Heping campus at 155 Nanjing North Street (plus a Hunnan branch). Navigation and access info only: dial 120 for medical emergencies and bring your passport for hospital registration.",
+      "services_zh": "三级甲等综合医院和平院区院址导引、区域急诊急救指引与120急救电话提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_cmu_first_hospital); 辽宁省卫健委、国家人口健康科学数据中心及中新网核实三甲资质、和平区南京北街155号院址与急诊体系，严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_laobeishi_night_show",
+      "city": "shenyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "沈阳老北市景区夜游演艺",
+      "name_en": "Shenyang Laobeishi Cultural Night-Show District",
+      "aliases_zh": [
+        "沈阳老北市",
+        "老北市皇寺文化街区"
+      ],
+      "aliases_en": [
+        "Laobeishi Cultural District"
+      ],
+      "address_zh": "辽宁省沈阳市和平区皇寺路206号",
+      "address_en": "206 Huangsi Road, Heping District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.chinanews.com.cn/news/2024/0204/340984.html",
+        "https://www.ln.gov.cn/web/ywdt/zymtkln/2025060309465664823/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "皇寺旁国家级夜间文旅集聚区，主打关东民俗与实景夜游演艺",
+      "intro_short_en": "Historic Huangsi night-tourism quarter featuring folk performances and lantern shows.",
+      "intro_long_zh": "坐落于和平区皇寺路206号（近皇寺庙门前）的国家级夜间文化和旅游消费集聚区，集传统皇寺庙会民俗、非遗市集、老字号美食与现代科技光影演艺于一体。入夜后常设特色实景演艺与巡游活动，氛围热烈，适合体验沈阳夜经济。",
+      "intro_long_en": "Located at 206 Huangsi Road in Heping District, Laobeishi is a national-level night-tourism district blending historic temple-fair heritage, intangible cultural craft stalls, local snacks, and evening live spectacles. Open public streets are free to roam; some indoor shows require tickets.",
+      "booking": "none",
+      "booking_channel_zh": "街区公共区域免费游览，室内剧场或专项演艺以现场购票公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_laobeishi_night_show); 中新网辽宁频道及辽宁省政府网核实皇寺路206号地址与文旅融合夜游演艺定位"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_liulaogen_grand_stage",
+      "city": "shenyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "刘老根大舞台（沈阳中街旗舰剧场）",
+      "name_en": "Liu Laogen Grand Stage (Shenyang Zhongjie Flagship)",
+      "aliases_zh": [
+        "沈阳刘老根大舞台",
+        "中街刘老根大舞台"
+      ],
+      "aliases_en": [
+        "Liu Laogen Grand Stage Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区中街商圈",
+      "address_en": "Zhongjie Commercial Area, Shenhe District, Shenyang, Liaoning",
+      "address_source": null,
+      "district_zh": "沈河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shenyang.gov.cn/zmhd/zxft/202601/t20260109_4967182.html",
+        "https://whly.ln.gov.cn/whly/articleFileDir/2024-07/24/c6057ec24a5a47f991860b79cce5edd0.xlsx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "演出以中文及东北方言互动为主，歌舞与绝活部分对非中文旅客亦有较强观赏性。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中街知名东北二人转旗舰剧场，感受地道关东喜剧与民俗综艺",
+      "intro_short_en": "Flagship Zhongjie theatre staging lively Northeast Chinese Errenzhuan folk comedy.",
+      "intro_long_zh": "位于沈河区中街商圈的东北二人转代表性驻场剧场，被沈阳市政府官方旅游攻略列为必体验民俗演艺去处。节目以东北二人转为核心，融合歌舞、绝活与互动喜剧，充满热烈欢快的关东烟火气，适合夜间安排观演。",
+      "intro_long_en": "Situated in Shenyang's Zhongjie area and highlighted in official municipal tourism guides, Liu Laogen Grand Stage is the flagship venue for Errenzhuan—Northeast China's energetic folk comedy blending song, dance, acrobatics, and banter (performed in Mandarin/northeastern dialect).",
+      "booking": "recommended",
+      "booking_channel_zh": "晚场演艺热门，请通过剧场官方售票处或正规票务渠道提前查询购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_liulaogen_grand_stage); 沈阳市政府网2026年官方旅游攻略及辽宁省文旅厅公开名录核实剧场位置与二人转演艺定位"
+      }
+    },
+    {
       "id": "pl_she_shenyang_marriott",
       "city": "shenyang",
       "category": "hotel",
@@ -510,6 +730,57 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_mixc",
+      "city": "shenyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "沈阳万象城",
+      "name_en": "The MixC Shenyang",
+      "aliases_zh": [
+        "青年大街万象城"
+      ],
+      "aliases_en": [
+        "MixC Mall Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市和平区青年大街万象城商圈",
+      "address_en": "Qingnian Street (The MixC Commercial Area), Heping District, Shenyang, Liaoning",
+      "address_source": null,
+      "district_zh": "和平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/ywdt/tjdt/2025091509283617835/index.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/ywdt/tjdt/2025091509283617835/index.shtml",
+        "https://epaper.lnd.com.cn/lswbepaper/pad/con/202508/19/content_296346.html",
+        "https://www.shenyang.gov.cn/zwgk/zwdt/bmdt/202511/t20251117_4936607.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青年大街高端重奢商场，设沈阳首批离境退税“即买即退”集中点",
+      "intro_short_en": "Flagship luxury mall on Qingnian Street with an in-mall instant tax-refund hub.",
+      "intro_long_zh": "坐落于沈阳金廊青年大街核心的高端大型购物中心，被辽宁省列为重点离境退税示范商圈，并设立全市首批离境退税“即买即退”集中服务点。商圈配套多语种退税指引标识，接入支付宝、微信及VISA、Mastercard等支付方式，方便境外旅客购物退税。",
+      "intro_long_en": "Anchor luxury mall along Shenyang's Qingnian Street corridor, designated a provincial tax-refund showcase district with one of Shenyang's first centralized instant tax-refund service hubs, multilingual signage, and Visa/Mastercard/Alipay/WeChat acceptance.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_mixc); 辽宁省政府网、沈阳市政府网及辽沈晚报核实万象城离境退税示范商圈、即买即退集中点与外卡/多语种配套"
       }
     },
     {
@@ -591,6 +862,117 @@
       }
     },
     {
+      "id": "pl_she_shenyang_north_station_service",
+      "city": "shenyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "沈阳北站铁路12306旅客服务与便民托运",
+      "name_en": "Shenyang North Railway Station 12306 Passenger & Baggage Services",
+      "aliases_zh": [
+        "沈阳北站12306服务台",
+        "沈阳北站旅客服务中心"
+      ],
+      "aliases_en": [
+        "Shenyang North Station 12306 Desk"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区沈阳北站候车大厅及12306服务台",
+      "address_en": "12306 Service Desk & Waiting Hall, Shenyang North Railway Station, Shenhe District, Shenyang",
+      "address_source": null,
+      "district_zh": "沈河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.12306.cn/index/view/station/hand.html",
+      "sources": [
+        "https://www.12306.cn/index/view/station/hand.html",
+        "https://www.12306.cn/mormhweb/czyd_2143/ln_yd/sy/201001/t20100122_1631.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沈阳北站12306综合服务台，提供旅客问询、重点帮扶与便民托运",
+      "intro_short_en": "Shenyang North Station 12306 desk for passenger help, lost-and-found, and baggage.",
+      "intro_long_zh": "沈阳北站候车大厅内设有铁路12306客户服务台，为进出站及中转旅客提供列车时刻问询、遗失物品登记查找、老幼病残孕重点旅客预约协助以及高铁便民托运指引。建议提前通过铁路12306 App查询相关站车便民功能。",
+      "intro_long_en": "Inside Shenyang North Railway Station's waiting hall, the 12306 Customer Service Desk handles train inquiries, lost-and-found claims, accessibility assistance, and baggage shipping guidance. Check the official 12306 app for current on-site service availability.",
+      "services_zh": "铁路12306服务台问询、重点旅客预约帮扶、遗失物品查找与便民行李托运指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_north_station_service); 中国铁路12306官网核实沈阳北站客运与便民托运服务体系"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_shengjing_grand_theatre",
+      "city": "shenyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "沈阳盛京大剧院",
+      "name_en": "Shenyang Shengjing Grand Theatre",
+      "aliases_zh": [
+        "盛京大剧院",
+        "沈阳大钻石"
+      ],
+      "aliases_en": [
+        "Shengjing Grand Theatre"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区沈水路518号",
+      "address_en": "518 Shenshui Road, Shenhe District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "五里河站",
+        "station_en": "Wulihe",
+        "line": "Line 2",
+        "exit": "D"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/cg/qswhg/2025101315295075879/index.shtml",
+        "https://whly.ln.gov.cn/whly/wlzt/lnsdssjysj/jcxx/2026083110515826461/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "浑河畔“大钻石”地标大剧院，设歌剧厅音乐厅与小剧场",
+      "intro_short_en": "Diamond-shaped waterfront theatre on the Hunhe River for opera and concerts.",
+      "intro_long_zh": "坐落于沈河区沈水路518号浑河北岸的沈阳标志性现代文化设施，因建筑外形宛如璀璨钻石而俗称“大钻石”。馆内设1626座大剧场、1222座音乐厅与405座多功能小剧场，常年上演交响乐、歌剧、舞剧及国内外精品剧目。",
+      "intro_long_en": "Set along the Hunhe River at 518 Shenshui Road near Wulihe Metro Station (Line 2, Exit D), Shenyang's iconic diamond-shaped Grand Theatre houses a 1,626-seat opera hall, 1,222-seat concert hall, and 405-seat studio theatre for classical concerts, dance, and touring dramas.",
+      "booking": "recommended",
+      "booking_channel_zh": "演出剧目及实名购票请以盛京大剧院官方公告与售票渠道为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_shengjing_grand_theatre); 辽宁省政府网与辽宁省文旅厅官网核实沈水路518号地址、三厅座席规模及地铁2号线五里河站D口"
+      }
+    },
+    {
       "id": "pl_she_shenyang_station",
       "city": "shenyang",
       "category": "hub",
@@ -665,6 +1047,110 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_taoxian_airport_service",
+      "city": "shenyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "沈阳桃仙国际机场离境退税口岸与中转服务",
+      "name_en": "Shenyang Taoxian International Airport Departure Tax Refund & Transit Services",
+      "aliases_zh": [
+        "桃仙机场离境退税",
+        "沈阳机场退税验核"
+      ],
+      "aliases_en": [
+        "SHE Airport Departure Tax Refund"
+      ],
+      "address_zh": "辽宁省沈阳市浑南区沈阳桃仙国际机场国际出发大厅",
+      "address_en": "International Departure Hall, Shenyang Taoxian International Airport, Hunnan District, Shenyang",
+      "address_source": null,
+      "district_zh": "浑南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/ywdt/jrln/wzxx2018/2025122007522790137/index.shtml",
+        "https://www.ln.gov.cn/web/ywdt/tjdt/2025091509283617835/index.shtml",
+        "https://www.ln.chinanews.com.cn/news/2025/0808/351583.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沈阳唯一航空离境退税口岸，承接退税与“即买即退”海关核验",
+      "intro_short_en": "Shenyang's designated airport tax-refund port for customs verification and refunds.",
+      "intro_long_zh": "沈阳桃仙国际机场为沈阳市境外旅客购物离境退税指定口岸，国际出发大厅设有海关验核与退税办理通道。旅客在沈阳中街、万象城、中兴大厦等300余家退税商店消费后，离境时持未启封商品、单据与护照于此完成海关验核及退税闭环。",
+      "intro_long_en": "Shenyang Taoxian International Airport is the designated departure port for VAT refunds on purchases from Shenyang's 300+ tax-free and instant-refund stores. Present unopened goods, tax-refund forms, receipts, and your passport at International Departures before check-in.",
+      "services_zh": "沈阳离境退税口岸海关验核与代理退税、即买即退核销及中转旅客综合服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_taoxian_airport_service); 辽宁省政府网与中新网辽宁频道核实沈阳桃仙国际机场离境退税口岸地位与即买即退核验流程"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_zhongxing_building",
+      "city": "shenyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中兴沈阳商业大厦",
+      "name_en": "Zhongxing Shenyang Commercial Building",
+      "aliases_zh": [
+        "沈阳中兴大厦",
+        "太原街中兴商业大厦"
+      ],
+      "aliases_en": [
+        "Zhongxing Commercial Building"
+      ],
+      "address_zh": "辽宁省沈阳市和平区太原街商圈中兴沈阳商业大厦",
+      "address_en": "Zhongxing Commercial Building, Taiyuan Street Area, Heping District, Shenyang, Liaoning",
+      "address_source": null,
+      "district_zh": "和平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/ywdt/tjdt/2026122808460644114/index.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/ywdt/tjdt/2026122808460644114/index.shtml",
+        "https://www.ln.chinanews.com.cn/news/2025/0808/351583.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "太原街老牌地标百货，设离境退税“即买即退”集中退付点",
+      "intro_short_en": "Landmark Taiyuan Street department store with an in-store instant tax-refund hub.",
+      "intro_long_zh": "沈阳太原街核心商圈的老牌大型百货大楼，临近沈阳站，品类覆盖国际服饰、美妆、珠宝及本地精品。大厦内已启用离境退税“即买即退”集中退付点，境外旅客签署知情同意书并办妥信用卡预授权后，通常10分钟内即可现场拿到退税款。",
+      "intro_long_en": "A longstanding flagship department store on Shenyang's Taiyuan Street near Shenyang Railway Station. Its centralized instant tax-refund service desk lets foreign shoppers with a passport and credit card pre-authorization receive cash VAT refunds on site in roughly 10 minutes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_shenyang_zhongxing_building); 辽宁省政府网2026年12月最新报道及中新网核实中兴沈阳商业大厦即买即退集中退付点启用情况"
       }
     },
     {
@@ -812,7 +1298,18 @@
       "intro_long_en": "At 46 Shaoshuaifu Lane just a 10-minute walk from the Imperial Palace, this sprawling mansion blends traditional Chinese courtyards with Romanesque brick villas (Daqinglou), illuminating modern Northeast China's pivotal Republican history.",
       "visit_minutes": 120,
       "best_time_zh": "与沈阳故宫、中街安排同日步行连游，避开周一",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.7926,
+          "lng": 123.45187
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11138922",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -879,7 +1376,18 @@
       "intro_long_en": "Reached straight via Metro Line 2 at 12 Taishan Road, Beiling Park surrounds the UNESCO-listed Zhaoling Tomb of Qing founder Hong Taiji—pairing solemn stone spirit-way sculptures and Ming-Qing palaces with centuries-old pine groves and local park life.",
       "visit_minutes": 150,
       "best_time_zh": "清晨体验公园烟火气后入清昭陵；夏季荷花、秋叶与冬雪景致各异",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.85038,
+          "lng": 123.4213
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8189796",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

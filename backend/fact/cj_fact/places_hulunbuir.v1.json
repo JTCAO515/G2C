@@ -358,7 +358,18 @@
       "intro_long_en": "Originating on the western slopes of the Greater Khingan Range, the Morigele River loops dramatically across the flat Hulunbuir prairie. High hill viewpoints overlook sweeping bends, traditional yurts, and nomadic herds; summer brings lush grass while winter hosts snow festivals.",
       "visit_minutes": 180,
       "best_time_zh": "6月下旬至8月中旬草色最绿、野花盛开；9月秋意渐浓；建议从海拉尔包车或自驾顺环线游览。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 49.233333,
+          "lng": 119.3
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q29989509",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -159,7 +159,18 @@
       "intro_long_en": "Standing at the heart of downtown Zhengzhou, the twin-bodied pagoda honors the historic 1923 Beijing–Hankou Railway Workers' Strike and symbolizes the city's rail-born rise. Exterior square views and nearby century-old Dehua Pedestrian Street are free 24/7; climbing inside the tower museum is free with official WeChat reservation (closed Mondays; no large luggage storage).",
       "visit_minutes": 90,
       "best_time_zh": "傍晚亮灯后拍塔身夜景并逛德化步行街；若需登塔参观请周二至周日16:00前到场",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.752,
+          "lng": 113.666
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4353771",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -587,7 +598,18 @@
       "intro_long_en": "Built directly inside Zhengzhou Shang Capital National Archaeological Site Park, this modern free museum showcases the 3,600-year-old early Shang Dynasty capital—from royal bronze casting and palace foundations to city planning. Step straight outside to walk along authentic Bronze Age rammed-earth ramparts still slicing through downtown.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午与相邻商代城墙遗址公园及郑州文庙串联半日游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.745278,
+          "lng": 113.683056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q203132",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -654,7 +676,18 @@
       "intro_long_en": "A centerpiece of UNESCO World Heritage site #1305 ('Historic Monuments of Dengfeng'), Shaolin Temple in Dengfeng (~1.5 hrs from downtown Zhengzhou; no metro) is the birthplace of Chan Buddhism and Shaolin Kung Fu. Explore the main monastery complex, China's largest ancient Pagoda Forest, scheduled wushu demonstrations, and dramatic cliffside trails at Sanhuangzhai (cable cars extra).",
       "visit_minutes": 300,
       "best_time_zh": "早08:00前抵达避开旅行团，上午游常住院、塔林与演武，下午乘索道探访三皇寨绝壁栈道",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.50709,
+          "lng": 112.93569
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q232771",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -779,7 +812,18 @@
       "intro_long_en": "Marking the geological transition where the Yellow River exits the Loess Plateau onto the North China Plain as an elevated 'suspended river,' this 4A park sits ~25 km northwest of central Zhengzhou. Highlights include the towering 106-meter stone-carved statues of mythical Emperors Yan and Huang and panoramic bluff overlooks (taxi/Didi recommended; boat & cable car extra).",
       "visit_minutes": 180,
       "best_time_zh": "春秋晴朗上午或傍晚前往，河岸风大注意添衣，可远眺日落大河",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.950911,
+          "lng": 113.519703
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15905062",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -850,7 +894,18 @@
       "intro_long_en": "Master-planned by Kisho Kurokawa, Zhengdong's circular CBD wraps around tranquil Ruyi Lake. Its skyline trio unites the 280m Millennium Plaza ('Big Corn', echoing ancient Songyue Pagoda), the five golden ovoid shells of Henan Art Center, and Zhengzhou International Convention Center. Completely free to stroll and spectacularly illuminated after sunset, just off Metro Line 1.",
       "visit_minutes": 90,
       "best_time_zh": "傍晚18:30-21:30环湖漫步拍摄千玺广场亮灯与如意湖倒影，顺道在湖畔用餐",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.77349,
+          "lng": 113.7204
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7333631",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -53,13 +53,500 @@
       "intro_long_en": "Built during the Ming and Qing dynasties and immortalized in writer Shen Congwen's works, Fenghuang Ancient Town hugs the emerald Tuojiang River with tiers of cantilevered wooden Diaojiaolou stilt houses. Walking its cobblestone lanes and crossing its river bridges is completely free, just ~1 hour by bullet train from Zhangjiajie.",
       "visit_minutes": 300,
       "best_time_zh": "强烈建议住一晚：06:00-08:00赏沱江晨雾无喧嚣，19:30-22:30赏两岸灯火夜景。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.9525,
+          "lng": 109.6
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q132776323",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_batik_ich",
+      "city": "fenghuang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "凤凰扎染与蜡染非遗手工作坊",
+      "name_en": "Fenghuang Tie-Dye & Indigo Batik Heritage Studios",
+      "aliases_zh": [
+        "凤凰扎染非遗门店",
+        "凤凰蓝印花布与蜡染工坊"
+      ],
+      "aliases_en": [
+        "Fenghuang Indigo Dyeing Workshops"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县凤凰古城内",
+      "address_en": "Inside Fenghuang Ancient Town, Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/news/mtjj/202010/t20201029_13945577.html",
+        "https://www.fhxww.cn/content/646940/57/15039942.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "古城不同门店营业时间各异，手工染制品建议按店员提示冷水轻柔手洗。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "湖南省级非遗凤凰扎染与蜡染蓝白手作服饰工坊",
+      "intro_short_en": "Provincial ICH studios selling handcrafted indigo tie-dye & batik",
+      "intro_long_zh": "“凤凰扎染技艺”被列入湖南省级非物质文化遗产名录，以传统手工针扎、画稿与靛蓝印染闻名。在省级代表性传承人向云芳等艺人的带动下，凤凰古城内涌现出一批扎染与蜡染展示销售门店及工作室，出品蓝白相间的服饰、门帘、方巾与包袋，兼具湘西民族美学与日常实用性，便于国际旅客随行携带。",
+      "intro_long_en": "Listed as Hunan Provincial Intangible Cultural Heritage, Fenghuang tie-dye and wax-resist batik are renowned for crisp indigo-and-white folk motifs. Led by provincial inheritors such as Xiang Yunfang, studios inside Fenghuang Ancient Town showcase and sell handmade scarves, garments, and textiles that pack easily as authentic souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_batik_ich); 依据湖南省文旅厅《向云芳：守住古城里那一抹凤凰的蓝》及凤凰新闻网中非经贸博览会报道核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_ginger_candy",
+      "city": "fenghuang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "凤凰姜糖地理标志传统手工坊",
+      "name_en": "Fenghuang Geographical-Indication Ginger Candy Workshops",
+      "aliases_zh": [
+        "凤凰古城手工姜糖作坊",
+        "凤凰传统姜糖老字号"
+      ],
+      "aliases_en": [
+        "Fenghuang Handmade Ginger Candy Shops"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县凤凰古城核心区",
+      "address_en": "Core historic district, Fenghuang Ancient Town, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/wlyw/201909/t20190910_5477228.html",
+        "https://www.xiangxi.jcy.gov.cn/jcwh/mtlx/202607/2079120237684326401.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "当地检察及监管部门持续规范地理标志保护，建议选购标明厂名、日期与正规授权的预包装姜糖。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "获国家地理标志保护的凤凰百年手工拉制姜糖坊",
+      "intro_short_en": "Traditional hand-pulled ginger candy workshops with GI protection",
+      "intro_long_zh": "凤凰姜糖自清乾隆年间流传至今，2012年获评国家地理标志证明商标，是凤凰古城极具代表性的传统手工小吃与伴手礼产业。古城街巷多家传统手工作坊现场演示熬糖与挂钩拉糖工序，成品辛香微辣、酥脆暖胃。选购建议认准正规包装与地理标志授权商户，避免无标识散装产品。",
+      "intro_long_en": "Crafted in Fenghuang since the Qing Qianlong era and granted China Geographical Indication trademark protection in 2012, handmade ginger candy is the town's signature edible souvenir. Streetfront workshops demonstrate live sugar-boiling and hook-pulling before cutting crisp, mildly spicy squares. Look for sealed, properly labeled packages.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_ginger_candy); 依据湖南省文旅厅及湘西州人民检察院2026年7月地理标志保护报道核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_miao_silver_ich",
+      "city": "fenghuang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "凤凰苗族银饰锻制技艺非遗传承工坊",
+      "name_en": "Fenghuang Miao Silverware Heritage Craft Workshops",
+      "aliases_zh": [
+        "凤凰苗族银饰非遗基地",
+        "凤凰苗乡银饰工坊"
+      ],
+      "aliases_en": [
+        "Fenghuang Miao Silver Forging Workshops"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县（凤凰古城及腊尔山台地苗乡）",
+      "address_en": "Fenghuang Ancient Town & La'ershan Miao villages, Fenghuang, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14330.html",
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202308/t20230814_29458463.html",
+        "https://www.fhxww.cn/content/646940/57/15039942.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "古城内银饰门店众多且品质不一，建议优先选择标注非遗传承人/正规资质门店并保留购物发票。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗苗族银饰锻制技艺核心传承与展销地",
+      "intro_short_en": "Heritage craft workshops preserving National ICH Miao silver forging",
+      "intro_long_zh": "凤凰县是国家级非物质文化遗产“苗族银饰锻制技艺”代表性保护地区。当地沿用“传承馆+基地+手工作坊”模式，银匠以熔银、吹烧、锤打、拉丝、錾刻与焊接等数十道手工工序打造银凤冠、银花帽、手镯与颈饰。旅客可在古城非遗展销点及苗乡传习基地观赏锻银工艺并选购手工艺品。",
+      "intro_long_en": "Fenghuang County is a designated home of Miao Silverware Forging, a National Intangible Cultural Heritage craft. Through heritage halls, training bases, and family workshops, silversmiths melt, hammer, draw wire, and chase intricate silver crowns, bracelets, and collars by hand. Visitors should verify purity certificates and receipts when purchasing.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_miao_silver_ich); 依据中国非物质文化遗产网、湖南省文旅厅及凤凰新闻网报道核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_nanhuali_visitor_center",
+      "city": "fenghuang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "凤凰古城南华里游客服务中心（含铜仁凤凰机场城市候机楼）",
+      "name_en": "Fenghuang Nanhuali Visitor Center & Airport City Terminal",
+      "aliases_zh": [
+        "南华里游客服务中心",
+        "铜仁凤凰机场凤凰古城城市候机楼"
+      ],
+      "aliases_en": [
+        "Nanhuali Tourist Service Center",
+        "Tongren Fenghuang Airport City Terminal"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县南华里景区核心地段",
+      "address_en": "Nanhuali Scenic Area, Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hunan.gov.cn/topic/qdgj/nxkl/gzjxs/sz/202510/t20251015_33826148.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.tongren.gov.cn/2025/0104/329780.shtml",
+        "https://www.hunan.gov.cn/topic/qdgj/nxkl/gzjxs/sz/202510/t20251015_33826148.html",
+        "https://www.hxw.gov.cn/content/2022/11/03/14007211.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "据湖南省政府网报道，凤凰古城景区内另设有5家外币代兑点及200余家支持刷卡商户。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "凤凰古城多语种游客中心，内设铜仁机场城市候机楼",
+      "intro_short_en": "Multilingual visitor hub housing Tongren Fenghuang Airport terminal",
+      "intro_long_zh": "位于凤凰县南华里核心地段，是进出凤凰古城的关键集散与综合游客服务中心。2025年1月正式投用“铜仁凤凰机场凤凰古城城市候机楼”，提供值机办理、航空问询、航班动态大屏、候机休息及直达铜仁机场专线班车。景区同步配备中英韩三语标识，游客服务中心支持英、韩、日等多语种导游预约并免费发放多语种手册。",
+      "intro_long_en": "Situated in Nanhuali at the gateway to Fenghuang Ancient Town, this major visitor center houses the Tongren Fenghuang Airport City Terminal (opened January 2025), offering check-in, live flight displays, lounge seating, and direct airport shuttles. It also provides English/Korean/Japanese guide booking and free multilingual brochures.",
+      "services_zh": "多语种导游预约（英/韩/日）、免费多语种讲解手册、铜仁凤凰机场城市候机楼值机与直达专线班车、古城交通接驳换乘",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_nanhuali_visitor_center); 依据铜仁市人民政府网2025年1月投用报道及湖南省人民政府网2025年入境游服务报道双重核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_panda_park",
+      "city": "fenghuang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "凤凰中华大熊猫苑",
+      "name_en": "Fenghuang China Giant Panda Park",
+      "aliases_zh": [
+        "凤凰熊猫主题乐园",
+        "凤凰大熊猫苑"
+      ],
+      "aliases_en": [
+        "Fenghuang Giant Panda Sanctuary"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县（凤凰古城以西7公里处）",
+      "address_en": "7 km west of Fenghuang Ancient Town, Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/news/mtjj/202007/t20200706_12598117.html",
+        "https://wl.rednet.cn/content/646940/51/15049024.html",
+        "https://hn.rednet.cn/content/646845/52/13455911.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方政务页面未刊登实时票价与淡旺季闭园时刻，出行前请核对景区当日公告。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "湘西4A级大熊猫生态主题乐园，亲子观猫优选",
+      "intro_short_en": "4A giant panda ecological park set in karst hills near Fenghuang",
+      "intro_long_zh": "位于凤凰古城以西7公里处的国家4A级旅游景区，2020年7月正式开园，总占地约406.95亩，是湘西首座大熊猫主题生态保护与科普观光基地。园区按国家规范建有四组仿生态室内外熊猫馆舍、科普馆及小熊猫、绿孔雀等伴生动物展区，在竹林山水间近距离观赏大熊猫，深受亲子与家庭旅客喜爱。",
+      "intro_long_en": "Opened in July 2020 just 7 km west of Fenghuang Ancient Town, this 4A-rated giant panda park spans over 406 mu amidst bamboo hills and karst scenery. Built to national sanctuary standards with four indoor-outdoor panda habitats, an education hall, and companion species like red pandas, it is a top family-friendly excursion.",
+      "booking": "none",
+      "booking_channel_zh": "景区官方售票窗口或官方线上渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_panda_park); 依据湖南省文旅厅开园通稿及红网4A景区名录报道核验位置、规模与场馆配置。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_peoples_hospital",
+      "city": "fenghuang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "凤凰县人民医院",
+      "name_en": "Fenghuang County People's Hospital",
+      "aliases_zh": [
+        "凤凰人民医院",
+        "凤凰县人民医院新院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Fenghuang County"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县虹桥西路（凤凰县人民医院新院）",
+      "address_en": "Hongqiao West Road (New Campus), Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sthjt.hunan.gov.cn/xxgk/xzgs/fsxm/hfshp/spyjgk_1/202110/t20211014_20760445.html",
+        "https://www.hxw.gov.cn/content/2025/08/25/14791846.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "诚实标注为县级公立综合医院，不夸大等级；严格遵守医疗非诊疗红线。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "凤凰县公立综合医院导航与120紧急医疗求助点",
+      "intro_short_en": "Fenghuang's main county public general hospital & 120 emergency hub",
+      "intro_long_zh": "位于湘西州凤凰县虹桥西路的县级公立综合医院（非三甲），承担凤凰全县及古城旅客的基础医疗与急诊接诊任务。外籍旅客前往挂号请务必携带护照原件，现场语言沟通建议提前准备翻译软件；如遇突发危重状况请立即拨打中国急救电话120。",
+      "intro_long_en": "Fenghuang County's main public general hospital (county-level general hospital, not Grade-3A) located on Hongqiao West Road. Foreign visitors should bring their original passport for outpatient registration and keep a translation app ready. For medical emergencies, dial 120 immediately. Navigation info only; no clinical advice.",
+      "services_zh": "县级公立综合医院位置导航、门急诊挂号证件提示、120紧急医疗救助（非诊疗）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_peoples_hospital); 依据湖南省生态环境厅环评公示（核验虹桥西路新院地址）及湖南省委组织部红星网2025年8月报道核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_qiliang_cave",
+      "city": "fenghuang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "凤凰奇梁洞景区",
+      "name_en": "Fenghuang Qiliang Cave Scenic Park",
+      "aliases_zh": [
+        "奇梁洞",
+        "凤凰奇梁洞"
+      ],
+      "aliases_en": [
+        "Qiliang Karst Cave"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县奇梁桥乡（吉凤公路左侧）",
+      "address_en": "Qiliangqiao Township (west of Jifeng Road), Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hn.rednet.cn/content/646845/52/13455911.html",
+        "https://hn.rednet.cn/c/2018/09/07/823481.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "实时门票价格与开闭园时间未在官方源确认，请以景区当日公告为准。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "凤凰古城北4A级喀斯特大溶洞，集地下河瀑布奇观",
+      "intro_short_en": "4A karst cavern north of Fenghuang with underground river & cascades",
+      "intro_long_zh": "位于凤凰古城以北奇梁桥乡的国家4A级旅游景区，为湘西典型的大型碳酸盐岩溶洞，集地下河、峡谷、飞瀑与钟乳石厅于一洞，素以“奇、秀、幽、峻”著称。内部划分为五大主题游览片区，可体验步游与地下河光影观景，是凤凰雨天或盛夏避暑的室内型地质观光娱乐去处。",
+      "intro_long_en": "A 4A-rated karst cavern in Qiliangqiao Township just north of Fenghuang Ancient Town. Celebrated for its towering entrance, subterranean river, cascades, and sculpted stalactite chambers spanning five themed zones, Qiliang Cave stays cool year-round and makes an easy rainy-day or summer excursion.",
+      "booking": "none",
+      "booking_channel_zh": "景区官方售票处或官方线上渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_qiliang_cave); 依据红网湘西国家等级景区4A名录及景区专题报道核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_station_shuttle_luggage_service",
+      "city": "fenghuang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "凤凰古城站高铁接驳专线与古城志愿行李暂存服务",
+      "name_en": "Fenghuang Station Shuttle Transfer & Volunteer Luggage Assistance",
+      "aliases_zh": [
+        "凤凰古城高铁接驳专线",
+        "凤凰古城文旅志愿服务点行李暂存"
+      ],
+      "aliases_en": [
+        "Fenghuang High-Speed Rail Shuttle & Luggage Help"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县凤凰古城站出站接驳区及奇峰广场/南华里服务点",
+      "address_en": "Fenghuanggucheng Station shuttle area & Qifeng Square/Nanhuali desks, Fenghuang",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.fhxww.cn/content/646054/90/16348074.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fhxww.cn/content/646948/63/14916493.html",
+        "https://www.fhxww.cn/content/646054/90/16348074.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn_9778/202112/t20211207_929617.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非节假日携大件行李游览青石板古城，建议优先寄存于预订的古城周边酒店客栈或核实游客中心当日寄存政策。",
+      "subcategory": "luggage",
+      "hours_zh": "高铁散客接驳参考运行07:30-22:00（以高铁列车时刻与当日现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "凤凰高铁站官方接驳专线与假期志愿行李暂存服务",
+      "intro_short_en": "Official rail-to-town shuttle buses & holiday volunteer luggage help",
+      "intro_long_zh": "与高铁站本体及磁浮快线互补，凤凰县开通高铁散客接驳1号线（凤凰古城站往返奇峰广场游客中心）与2号线（往返旅游集散中心、汽车客运总站及南华里游客中心），参考票价7元/人次。节假日期间，南华里、奇峰广场、南华桥头等文旅志愿服务点还提供免费行李暂存、导览图及英/韩/泰语涉外协助。",
+      "intro_long_en": "Complementing the station and maglev line, official rail shuttle buses run from Fenghuanggucheng High-Speed Rail Station to Qifeng Square (Line 1) and Nanhuali Visitor Center (Line 2) at 7 CNY per ride (reference 07:30-22:00). During major holidays, county volunteer desks at Qifeng Square and Nanhuali also provide free temporary luggage storage and English/Korean/Thai assistance.",
+      "services_zh": "高铁散客接驳1/2号线（至奇峰广场/南华里，参考7元/人次）、高峰假日文旅志愿服务点免费行李暂存与英/韩/泰语咨询引导",
+      "needs_passport": null,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_station_shuttle_luggage_service); 依据凤凰新闻网2025年接驳服务指南（7:30-22:00及7元票价）与2026年10月志愿服务报道（免费行李暂存与英韩泰服务）核验。"
+      }
+    },
+    {
+      "id": "pl_fh_fenghuang_yangzi_village",
+      "city": "fenghuang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "凤凰样子文化村（《凤凰样子》民俗演出）",
+      "name_en": "Fenghuang Yangzi Cultural Village & Folk Show",
+      "aliases_zh": [
+        "《凤凰样子》演出",
+        "凤凰样子"
+      ],
+      "aliases_en": [
+        "Fenghuang Yangzi Live Performance"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县城东（凤凰古城沱江风光带下游）",
+      "address_en": "East side of Fenghuang Town (lower Tuojiang scenic belt), Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gbdsj.hunan.gov.cn/gbdsj/xxgk/gzdt/hyxx/202307/t20230721_29407583.html",
+        "https://hunan.voc.com.cn/news/202308/22695547.html",
+        "https://www.fhxww.cn/content/2021/05/02/9257227.html",
+        "https://moment.rednet.cn/content/2021/04/15/9188713.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已收录的《边城》森林实景演出及《湘见·沱江》船游演艺区隔；具体场次受淡旺季排期影响。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "湘西苗族土家族沉浸式室内实景演艺与篝火文化村",
+      "intro_short_en": "Xiangxi folk cultural village staging 'Fenghuang Yangzi' & bonfires",
+      "intro_long_zh": "坐落于凤凰古城城东片区，曾承办第二届湘西州旅游发展大会开幕式文艺演出。核心剧目《凤凰样子》集苗族鼓舞、土家族“茅古斯”舞、哭嫁、打溜子等湘西非遗民俗于室内沉浸舞台，室外配套篝火狂欢与民俗绝技展演，为希望一站式体验神秘湘西民族歌舞的旅客提供夜间观演选择。",
+      "intro_long_en": "Situated on the east side of Fenghuang Town, this cultural village hosted the opening gala of the 2nd Xiangxi Tourism Development Conference. Its signature interactive show 'Fenghuang Yangzi' stages Miao drum dances, Tujia Maogusi rituals, and folk wedding customs indoors, paired with outdoor evening bonfires and heritage stunts.",
+      "booking": "recommended",
+      "booking_channel_zh": "凤凰样子文化村官方售票渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_fenghuang_yangzi_village); 依据湖南省广播电视局、华声在线、红网及凤凰新闻网报道核验，未核实当前标准票价与开演时刻留空。"
       }
     },
     {

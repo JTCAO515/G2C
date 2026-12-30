@@ -59,7 +59,18 @@
           "https://www.hilton.com/en/hotels/urccici-conrad-urumqi/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.81998,
+          "lng": 87.58638
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q115004659",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -327,7 +338,18 @@
         "Always direct taxis to 'North Terminal' (北航站楼), not the closed legacy T1/T2/T3 buildings.",
         "Security screening in Xinjiang is thorough; arrive 2.5-3 hours before departure with your original passport handy."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.907222,
+          "lng": 87.474167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q765650",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -388,13 +410,184 @@
       "intro_long_en": "Ninety minutes northeast of Urumqi beneath 5,445m Bogda Peak, UNESCO-listed Heavenly Lake pairs glacial turquoise waters with spruce forests and panoramic cableways up Maya Mountain. Mandatory online real-name booking plus shuttle bus; check weather before winter trips.",
       "visit_minutes": 300,
       "best_time_zh": "晴朗上午出发（下午山顶云雾易起遮挡雪峰），全年备防风保暖外套",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.885833,
+          "lng": 88.1325
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q965252",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_cultural_center_theatre",
+      "city": "urumqi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "乌鲁木齐文化中心大剧院",
+      "name_en": "Urumqi Cultural Center Grand Theatre",
+      "aliases_zh": [
+        "乌鲁木齐大剧院",
+        "六馆一心大剧院"
+      ],
+      "aliases_en": [
+        "Urumqi Grand Theatre"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市水磨沟区乌鲁木齐文化中心东侧",
+      "address_en": "East Wing, Urumqi Cultural Center, Shuimogou District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "水磨沟区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202611/fa75fcb32ae2401a8f5b3de9998bf0f4.shtml",
+        "https://www.wlmq.gov.cn/wlmqs/c119290/202506/de5794d869d741d997780d3802909a58.shtml",
+        "https://www.xj.chinanews.com.cn/dizhou/2023-07-18/detail-ihcrktpr8025400.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乌鲁木齐“六馆一心”旗舰大剧院，设1675座主厅承办舞蹈节与音乐季",
+      "intro_short_en": "Flagship 1,675-seat theatre in Urumqi Cultural Center for dance festivals and concerts.",
+      "intro_long_zh": "坐落于水磨沟区乌鲁木齐文化中心（“六馆一心”）建筑群东侧，毗邻音乐厅与文化馆，是当地规模领先的现代综合专业剧院。主舞台设1675席并配350余席多功能演艺厅，常年承办新疆国际民族舞蹈节、丝绸之路音乐季及大型精品舞剧歌剧。",
+      "intro_long_en": "Anchoring the east wing of Urumqi Cultural Center in Shuimogou District, this modern flagship theatre features a 1,675-seat main auditorium and a 350-seat flexible hall. It regularly hosts major concerts, operas, the Silk Road Music Season, and Xinjiang International Dance Festival productions.",
+      "booking": "recommended",
+      "booking_channel_zh": "演出排期及实名购票请以乌鲁木齐文化中心当期官方公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_cultural_center_theatre); 乌鲁木齐市政府网、中新网新疆及人民网核实1675座主厅规模与大型艺术节庆演艺定位"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_huijia_times_beijing_rd",
+      "city": "urumqi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "汇嘉时代乌鲁木齐北京路购物中心",
+      "name_en": "Huijia Times Shopping Center (Beijing Rd, Urumqi)",
+      "aliases_zh": [
+        "汇嘉时代北京路店",
+        "乌鲁木齐汇嘉时代"
+      ],
+      "aliases_en": [
+        "Huijia Times Beijing Road Mall"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市新市区北京路商圈汇嘉时代购物中心",
+      "address_en": "Huijia Times Shopping Center, Beijing Road Commercial District, Xinshi District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "新市区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.stcn.com/article/detail/1853727.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119055/202510/ab9996a7e17a4c17b60bfd00655f9e70.shtml",
+        "https://www.stcn.com/article/detail/1853727.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北京路商圈核心综合商场，落地新疆首单离境退税“即买即退”",
+      "intro_short_en": "Beijing Road shopping center that launched Xinjiang's first instant VAT tax refund.",
+      "intro_long_zh": "位于乌鲁木齐新市区北京路商圈的本土龙头大型综合购物中心，2025年完成离境退税商店备案并成功落地新疆首笔离境退税业务。境外旅客持护照及信用卡办理预授权即可现场申领退税款，起退点低至200元，覆盖服饰、电子产品及手信。",
+      "intro_long_en": "A major department and lifestyle mall in Urumqi's Beijing Road commercial district, Huijia Times became the first store in Xinjiang to issue an instant departure VAT refund. Foreign shoppers spending RMB 200+ on the same day can claim refunds on site with passport and credit card pre-authorization.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_huijia_times_beijing_rd); 乌鲁木齐市政府网及证券时报核实汇嘉时代北京路购物中心新疆首单离境退税与200元起退点政策"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_muqam_art_theatre",
+      "city": "urumqi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "新疆艺术剧院木卡姆艺术团剧场",
+      "name_en": "Xinjiang Art Theatre Muqam Ensemble Theatre",
+      "aliases_zh": [
+        "新疆木卡姆艺术团",
+        "新疆艺术剧院剧场"
+      ],
+      "aliases_en": [
+        "Xinjiang Muqam Art Troupe Theatre"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市天山区延安路793号新疆艺术剧院",
+      "address_en": "Xinjiang Art Theatre, 793 Yan'an Road, Tianshan District, Urumqi, Xinjiang",
+      "address_source": "official",
+      "district_zh": "天山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/d373154470384c25913ef3657dbac0c6.shtml",
+      "sources": [
+        "https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/d373154470384c25913ef3657dbac0c6.shtml",
+        "https://www.news.cn/culture/20220429/c1854d943dc14d2e9f219b25ae1e52e3/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新疆艺术剧院官方剧场，欣赏正宗非遗十二木卡姆与专业民族舞剧",
+      "intro_short_en": "Official Xinjiang Art Theatre venue presenting authentic Muqam and ethnic dance.",
+      "intro_long_zh": "位于天山区延安路793号新疆艺术剧院内，是自治区级专业演艺机构新疆艺术剧院木卡姆艺术团的驻地与演出场馆。承担国家级及世界非遗“新疆维吾尔木卡姆艺术”与大型民族歌舞剧目的创作演艺，音乐舞蹈感染力强、无明显语言障碍。",
+      "intro_long_en": "Located at Xinjiang Art Theatre (793 Yan'an Road, Tianshan District), this official state performing-arts venue is home to the Xinjiang Muqam Art Troupe. It stages authentic Uyghur Muqam musical heritage and large-scale ethnic dance dramas that are highly accessible to international visitors.",
+      "booking": "recommended",
+      "booking_channel_zh": "十二木卡姆及歌舞剧目排期与购票请以新疆艺术剧院官方公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_muqam_art_theatre); 新疆文旅厅官网核实天山区延安路793号新疆艺术剧院地址及木卡姆艺术团职能定位"
       }
     },
     {
@@ -528,13 +721,336 @@
         "Take Metro Line 2 from here and change at Nanmen for Line 1 (Line 1 itself does not pass Urumqi Station).",
         "Allow 45-60 minutes before train departure for thorough security screening and staffed passport checks."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.839392,
+          "lng": 87.526333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17015452",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_station_visitor_center",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "乌鲁木齐站北广场旅游集散中心与铁路12306服务",
+      "name_en": "Urumqi Railway Station North Square Tourist Hub & 12306 Services",
+      "aliases_zh": [
+        "乌鲁木齐旅游集散中心",
+        "乌鲁木齐站12306旅客服务"
+      ],
+      "aliases_en": [
+        "Urumqi Tourist Distribution Center"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市经济技术开发区（头屯河区）乌鲁木齐站北广场",
+      "address_en": "North Square, Urumqi Railway Station, Toutunhe District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "头屯河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.12306.cn/mormhweb/czyd_2143/xj/wlmq/202008/t20200812_598109.html",
+      "sources": [
+        "https://wlt.xinjiang.gov.cn/wlt/wltyw/201812/f5911c1b61274abbafee7edc9d531181.shtml",
+        "https://www.12306.cn/mormhweb/czyd_2143/xj/wlmq/202008/t20200812_598109.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乌鲁木齐站北广场旅游公共服务集散区与铁路12306接驳指引",
+      "intro_short_en": "Tourist distribution hub and 12306 rail passenger services at Urumqi Station.",
+      "intro_long_zh": "位于乌鲁木齐站北广场的综合旅游集散与公共服务区域，整合游客集散咨询、新疆文旅展示及铁路12306站车服务衔接。站房连接市区公交与客运换乘，便于初抵新疆的旅客衔接前往市区及全疆各地的行程。",
+      "intro_long_en": "Situated on the North Square of Urumqi Railway Station, this public tourist service and transport interchange combines visitor information, Xinjiang tourism showcases, city bus links, and 12306 rail passenger services for travelers arriving in or departing across Xinjiang.",
+      "services_zh": "乌鲁木齐站北广场旅游公共服务与集散换乘、新疆文旅展示及铁路12306旅客服务指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_station_visitor_center); 新疆文旅厅官网与12306乌鲁木齐站指南核实北广场旅游集散中心定位与接驳服务"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_tianshan_airport_service",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "乌鲁木齐天山国际机场北航站区离境退税与行李服务",
+      "name_en": "Urumqi Tianshan Airport North Terminal Tax Refund & Luggage Services",
+      "aliases_zh": [
+        "乌鲁木齐机场北航站区离境退税",
+        "天山国际机场联营服务中心行李寄存"
+      ],
+      "aliases_en": [
+        "URC North Terminal Tax Refund & Luggage"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市乌鲁木齐天山国际机场北航站楼出境281号登机口对面及联营服务中心",
+      "address_en": "Opposite Departure Gate 281 & Joint Service Center, North Terminal, Urumqi Tianshan International Airport",
+      "address_source": null,
+      "district_zh": "新市区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119051/202506/6822521c43364d8daed1a483718853cd.shtml",
+        "https://www.btzx.com.cn/web/2025/4/18/ARTI1744944604727620.html",
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202504/6084f71c1f174031a4f735f5aeb099d0.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "2025年4月北航站区启用后原T1/T2/T3航站楼已停用，离境退税与行李寄存请统一前往北航站楼办理。",
+      "subcategory": "tax_refund",
+      "hours_zh": "离境退税代理点提供24小时服务（人工柜台+自助终端）",
+      "hours_source": null,
+      "intro_short_zh": "北航站楼24小时离境退税网点（281号登机口对面）及扫码行李寄存",
+      "intro_short_en": "24-hour tax-refund desk (opp. Gate 281) and QR luggage storage in North Terminal.",
+      "intro_long_zh": "乌鲁木齐天山国际机场北航站楼出境281号登机口对面天山农商银行内设有24小时离境退税代理点，配备人工柜台与自助终端，约5分钟即可办结退税。航站区联营服务中心同步提供“行李寄存（扫码自助）—物品寄递—失物招领—智慧打包”全链路服务。",
+      "intro_long_en": "In Urumqi Tianshan Airport's North Terminal, Tianshan Rural Commercial Bank opposite International Departure Gate 281 runs a 24-hour VAT tax-refund desk with staffed counters and a self-service kiosk (~5 minutes). The terminal's Joint Service Center also provides QR-code luggage storage, parcel shipping, lost-and-found, and smart wrapping.",
+      "services_zh": "北航站楼281号登机口对面24小时离境退税（人工+自助）及联营中心扫码行李寄存寄递",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_tianshan_airport_service); 乌鲁木齐市政府网及兵团在线核实北航站楼281号登机口对面24小时退税代理点与联营服务中心行李寄存寄递"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_tianshan_department_store",
+      "city": "urumqi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "乌鲁木齐天山百货大楼",
+      "name_en": "Urumqi Tianshan Department Store",
+      "aliases_zh": [
+        "天山百货",
+        "天百"
+      ],
+      "aliases_en": [
+        "Tianshan Department Store"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市天山区大小西门商圈天山百货大楼",
+      "address_en": "Tianshan Department Store, Daximen Commercial Area, Tianshan District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "天山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119055/202510/ab9996a7e17a4c17b60bfd00655f9e70.shtml",
+        "https://wjw.xinjiang.gov.cn/hfpc/fkxxfyfkdt/202212/dc6acd106ca94ec4b75fe3827de1b801.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大小西门传统核心老牌百货，位于乌鲁木齐离境退税重点商圈",
+      "intro_short_en": "Historic central department store in Urumqi's Daximen tax-refund shopping district.",
+      "intro_long_zh": "坐落于天山区大小西门核心商圈的乌鲁木齐老牌标志性百货大楼，距市中心历史街区与国际大巴扎交通便捷。所在大小西门商圈为乌鲁木齐市离境退税商店集中区域，境外旅客在备案退税专柜同日消费满200元起即可按规办理退税。",
+      "intro_long_en": "A longstanding flagship department store in Tianshan District's central Daximen commercial area, conveniently connected to downtown Urumqi and the Grand Bazaar. Part of a designated Urumqi tax-refund shopping zone with a RMB 200 minimum threshold at participating stores.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_tianshan_department_store); 乌鲁木齐市政府网及新疆政务公开信息核实大小西门离境退税商圈与天山百货大楼核心商贸地标地位"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_tianshan_mingyuecheng",
+      "city": "urumqi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "乌鲁木齐天山明月城·丝路有戏",
+      "name_en": "Tianshan Mingyuecheng & Silk Road Theatre District",
+      "aliases_zh": [
+        "天山明月城",
+        "丝路有戏演艺街区"
+      ],
+      "aliases_en": [
+        "Tianshan Bright Moon City",
+        "Silk Road Shows Urumqi"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市水磨沟区天山明月城·丝路有戏街区",
+      "address_en": "Tianshan Mingyuecheng & Silk Road Theatre District, Shuimogou District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "水磨沟区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119290/202506/de5794d869d741d997780d3802909a58.shtml",
+        "https://www.chinanews.com.cn/sh/2026/08-27/10685069.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "水磨沟区汉唐风情夜游地标，融合3.16万㎡“丝路有戏”沉浸演艺",
+      "intro_short_en": "Tang-style night entertainment quarter featuring immersive Silk Road indoor theatre.",
+      "intro_long_zh": "位于乌鲁木齐水磨沟区的综合夜间文旅演艺地标，将汉唐风情街区与旧厂房改造而成的3.16万平方米“丝路有戏”室内全景体验空间融为一体。通过声光电与真人演绎重现班超戍边、解忧公主和亲、玄奘西行等丝路史诗，配套美食与非遗文创。",
+      "intro_long_en": "A vibrant evening cultural complex in Shuimogou District pairing Tang-inspired lantern streets with the 31,600-square-meter 'Silk Road Theatre' repurposed from industrial workshops. Live actors and multimedia staging bring historic Silk Road legends to life alongside dining and craft stalls.",
+      "booking": "recommended",
+      "booking_channel_zh": "室内沉浸式剧场演艺票务及夜游开放时段以景区官方公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_tianshan_mingyuecheng); 乌鲁木齐市政府A级景区名录 S1 与中新网 S2 交叉核实；剔除证书域名不匹配链接"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_xjmu_first_hospital",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "新疆医科大学第一附属医院（就医与急诊导引）",
+      "name_en": "First Affiliated Hospital of Xinjiang Medical University (Navigation)",
+      "aliases_zh": [
+        "新医大一附院",
+        "新疆医大一院"
+      ],
+      "aliases_en": [
+        "XJMU First Affiliated Hospital"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市新市区鲤鱼山片区",
+      "address_en": "Liyushan Area, Xinshi District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "新市区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xydyfy.com/",
+      "sources": [
+        "https://www.xydyfy.com/",
+        "https://www.xjmu.edu.cn/fsyy1.htm",
+        "https://wjw.xinjiang.gov.cn/hfpc/yljggl/202301/645e2b37a3cf4e7da7ad6797a30ae4a2.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非诊疗导引条目：紧急医疗情况请直接拨打 120，具体门急诊楼宇与挂号流程以医院官网公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乌鲁木齐大型三甲综合医院官方门户、院区导航与120急救导引",
+      "intro_short_en": "Major Grade-3A public hospital in Urumqi with official portal and 120 emergency info.",
+      "intro_long_zh": "始建于1956年的大型综合性三级甲等公立医院，面向疆内外及中亚方向提供医疗服务，院区坐落于乌鲁木齐市新市区鲤鱼山片区（含主院区及北院区）。本条目仅提供公开导航、官网挂号入口与紧急情况拨打120的实用指引，就诊请携带护照原件。",
+      "intro_long_en": "Founded in 1956 in Urumqi's Liyushan area (Xinshi District), this flagship Grade-3A public general hospital serves Xinjiang and Central Asian patients. Navigation and public access info only: check the official hospital portal for registration, or dial 120 in medical emergencies. Bring your passport.",
+      "services_zh": "三级甲等综合医院官方门户挂号导引、涉外与中亚方向医疗机构导航及120急救提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_xjmu_first_hospital); 新疆医科大学官网、医院官网及新疆卫健委核实三甲资质与鲤鱼山片区院区信息，严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_youhao_meimei_mall",
+      "city": "urumqi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "乌鲁木齐美美友好购物中心（友好商圈）",
+      "name_en": "Urumqi Maison Mode Youhao Shopping Center",
+      "aliases_zh": [
+        "美美购物中心",
+        "美美友好百货"
+      ],
+      "aliases_en": [
+        "MM Shopping Center Urumqi",
+        "Youhao Shopping District"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市沙依巴克区友好商圈美美购物中心",
+      "address_en": "Maison Mode Shopping Center, Youhao Commercial Area, Saybag District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "沙依巴克区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119055/202510/ab9996a7e17a4c17b60bfd00655f9e70.shtml",
+        "https://wjw.xinjiang.gov.cn/hfpc/fkxxfyfkdt/202212/dc6acd106ca94ec4b75fe3827de1b801.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "友好商圈高端时尚购物中心，紧邻新疆博物馆与退税重点街区",
+      "intro_short_en": "Upscale fashion mall in Urumqi's Youhao tax-refund district near Xinjiang Museum.",
+      "intro_long_zh": "位于沙依巴克区友好核心商圈的高端时尚购物中心，周边衔接友好商场与新疆维吾尔自治区博物馆。友好商圈是乌鲁木齐市离境退税与“即买即退”商店的核心集聚区之一，适合游览博物馆后一站式选购品牌服饰与精品。",
+      "intro_long_en": "Located in Saybag District's flagship Youhao commercial area close to the Xinjiang Museum, Maison Mode Youhao Shopping Center offers upscale fashion and lifestyle retail inside one of Urumqi's primary departure tax-refund shopping districts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_urumqi_youhao_meimei_mall); 乌鲁木齐市政府网及新疆政务公开信息核实友好离境退税核心商圈及美美购物中心定位"
       }
     },
     {

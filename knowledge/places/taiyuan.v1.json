@@ -126,7 +126,18 @@
       "intro_long_en": "China's earliest surviving royal ancestral temple garden showcases the Song-dynasty Hall of the Holy Mother (with 43 lifelike clay maiden statues), the unique cross-shaped Flying Bridge over Fish Pond, a 3,000-year-old Zhou cypress, and Jin-dynasty timber craftsmanship. Open year-round.",
       "visit_minutes": 180,
       "best_time_zh": "上午08:30入园，先逛免费外围晋祠公园再进晋祠博物馆核心区，下午顺游太原古县城",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.708318,
+          "lng": 112.43579
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1413164",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -112,7 +112,18 @@
       "intro_long_en": "Rising abruptly above the Wei River plain in Huayin, Mount Huashan comprises five soaring granite summits—North, East, South (highest), West, and Central. While the main stone staircases are solidly equipped with handrails and chains, the vertical climb is physically demanding; most visitors combine the West Peak and North Peak cable cars for an unforgettable one-day ridge traverse.",
       "visit_minutes": 480,
       "best_time_zh": "4至10月气候晴朗少结冰；建议工作日错峰并优先选择“西上北下”经典不走回头路环线",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.483333,
+          "lng": 110.083333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q112568",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -161,7 +161,18 @@
       "intro_long_en": "Designated a UNESCO Biosphere Reserve in 2000, the Gaoligong Mountains pack extraordinary vertical biodiversity into dramatic forested ridges—sheltering Skywalker hoolock gibbons, hundreds of bird species, and ancient rhododendrons. Hire a licensed local eco-guide for permitted buffer/outer-zone day hikes and respect fire-season closures.",
       "visit_minutes": 360,
       "best_time_zh": "10月至次年4月干季少蚂蟥且观鸟佳（避开突发森林防火封山令）；3-4月看高山野生杜鹃。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.32,
+          "lng": 98.42
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15221385",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -292,7 +303,18 @@
       "intro_long_en": "Built along a volcanic hillside 4 km from downtown Tengchong, Heshun prospered along the Southern Silk Road into Myanmar. Returning merchants infused traditional courtyard homes and clan halls with subtle Southeast Asian and European flourishes, framing serene rice paddies, lotus ponds, and waterside washing pavilions.",
       "visit_minutes": 270,
       "best_time_zh": "全年温和如春（海拔约1,600米）；11月-次年3月晴日干爽温暖，清晨与傍晚野鸭湖光影绝佳。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.02128,
+          "lng": 98.44734
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1615604",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -473,7 +495,18 @@
       "intro_long_en": "Uniting a modern museum with the 1945 hillside cemetery of over 3,000 Chinese Expeditionary Force soldiers—plus a memorial honoring Allied personnel who fell in the 1944 Tengchong campaign—this solemn site illuminates the Burma Road, Flying Tigers, and Hump airlift chapter of World War II.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午参观，避开周一闭馆；建议预留充足时间静心阅读史料。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.029509,
+          "lng": 98.481157
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10926122",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

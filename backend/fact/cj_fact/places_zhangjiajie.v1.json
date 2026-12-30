@@ -274,7 +274,18 @@
       "intro_long_en": "Located in Cili County about 30–40 min from Wulingyuan, the park pairs the famous Yuntiandu Glass Bridge with a scenic gorge walk below. Book Route B (Bridge + Canyon) online with your passport in advance; large bags and heavy cameras must be stored before stepping onto the glass deck.",
       "visit_minutes": 210,
       "best_time_zh": "上午09:00前抵达避开旅游团与午后强逆光，雨雾天易遮挡峡谷视野",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.3987,
+          "lng": 110.6982
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q27925184",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -660,7 +671,18 @@
       "intro_long_en": "Rising directly above downtown Zhangjiajie (separate ticket from Wulingyuan), Tianmen Mountain enforces timed-entry route tickets: Line A rides the iconic long cableway up from town and returns via the fast cableway (classic, longer morning queues); Line B reverses it to beat crowds; Line C uses the fast cableway both ways. Bring your physical passport.",
       "visit_minutes": 300,
       "best_time_zh": "建议预留半天至大半天，选早08:00-09:00时段避人潮；雨雾天山顶能见度低",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.0528,
+          "lng": 110.483
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3861073",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -856,7 +878,18 @@
       "intro_long_en": "Inscribed as a UNESCO World Heritage Site in 1992, Wulingyuan features over 3,000 towering quartz sandstone pillars across Yuanjiajie (Avatar Hallelujah Mountain), Tianzi Mountain, Yangjiajie, Huangshizhai, and Golden Whip Stream. The standard ticket plus eco-bus is valid for 4 consecutive days; Bailong Elevator and cable cars cost extra. Carry your passport and book timed entry slots for each re-entry.",
       "visit_minutes": 480,
       "best_time_zh": "4-5月及9-11月晴朗少雾，避开五一/国庆；安排2-3天并早07:30前入园",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.3274,
+          "lng": 110.416
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3895620",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -287,7 +287,18 @@
         "Long-haul arrivals typically fly into Shanghai (PVG/SHA) or Nanjing (NKG) and take a 1-hour HSR straight into Changzhou.",
         "Check czjc.changzhou.gov.cn for official flight and shuttle updates."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.919276,
+          "lng": 119.77603
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1837451",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -419,7 +430,18 @@
       "intro_long_en": "Part of 5A Tianmu Lake Resort in Liyang (accessible via Liyang HSR Station), Nanshan Bamboo Sea blankets rolling mountains in 35,000 mu of emerald bamboo. Admission is ~CNY 90; optional mini-train, cliff funicular, and cable car reach Jiming village, the Giant Panda House, and tri-province summit views.",
       "visit_minutes": 240,
       "best_time_zh": "4-10月避暑吸氧最佳；冬季山脚常配御水温泉体验竹林泡汤",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.175556,
+          "lng": 119.527778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30947204",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -544,7 +566,18 @@
       "intro_long_en": "A flagship 5A Yangtze Delta lake resort in Liyang (~15 min from Liyang HSR), Tianmu Lake Shanshui Garden pairs scenic boat cruises to Longxing and Tea islands (~CNY 180 incl. boat) with the region's legendary slow-simmered milky-white claypot fish-head soup.",
       "visit_minutes": 240,
       "best_time_zh": "春秋晴日游湖赏茶岛最惬意，常与南山竹海组成2天1晚溧阳慢游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.2896,
+          "lng": 119.42
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7800232",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -605,7 +638,18 @@
       "intro_long_en": "Centered on China's best-preserved 2,700-year-old Spring-and-Autumn triple-walled, triple-moated earthen city, 5A Yancheng combines archaeological ruins with historical performances, themed rides, and an adjacent safari park in Wujin District.",
       "visit_minutes": 240,
       "best_time_zh": "春秋晴朗周末或节假日夜场观看沉浸式历史实景演艺",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.705464,
+          "lng": 119.91946
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11153640",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

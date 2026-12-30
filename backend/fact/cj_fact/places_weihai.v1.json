@@ -454,7 +454,18 @@
       "services_zh": "综合公立三级甲等医院公开院址与预约咨询电话（急诊24小时；中国医疗急救电话120）",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.502264,
+          "lng": 122.11525
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30270641",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

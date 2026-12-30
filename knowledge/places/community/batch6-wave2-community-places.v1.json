@@ -1,0 +1,270 @@
+{
+  "schema": "g2c-community-places-archive.1",
+  "evidence_layer": "isolated_wave2_enrichment_non_library",
+  "ingested_on": "2026-12-30",
+  "note": "Strictly isolated entries from Wave-2 20-city places enrichment (places-enrichment-w2/*.w2.v1.json) that fail official library standards (1 cross-city physical duplicate of guilin/pl_gl_exp_gl_songcheng_guilin + 1 sole-source mct.gov.cn/gtb/index.jsp redirect wrapper + 2 airport service entries whose primary facts or street door number depend on forbidden csair.com airline guides). NEVER merged into official placelib *.v1.json, backend/fact/cj_fact/places_*.v1.json, LioPlaces.v1.json, or Docker production context.",
+  "count": 4,
+  "places": [
+    {
+      "source_file": "places-enrichment-w2/kashgar.w2.v1.json",
+      "isolation_reason": "primary_source_and_door_number_depend_on_forbidden_airline_guide_csair",
+      "raw_draft_id": "pl_w2_kashgar_laining_airport_services",
+      "id": "pl_khg_kashgar_laining_airport_services",
+      "city": "kashgar",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "喀什徕宁国际机场旅客服务、行李问询与城市候机楼指引",
+      "name_en": "Kashgar Laining International Airport Passenger & Luggage Services",
+      "aliases_zh": [
+        "喀什机场旅客服务中心",
+        "喀什徕宁机场城市候机楼"
+      ],
+      "aliases_en": [
+        "KHG Airport Passenger Services",
+        "Kashgar Airport Luggage Service"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市机场路473号（喀什徕宁国际机场航站楼内）",
+      "address_en": "473 Airport Road (inside Kashgar Laining International Airport Terminals), Kashgar, Xinjiang",
+      "address_source": "official",
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.csair.com/au/zh/tourguide/airport_service/airports_info/domestic/1cnodjr4me7j.shtml",
+      "sources": [
+        "https://www.csair.com/au/zh/tourguide/airport_service/airports_info/domestic/1cnodjr4me7j.shtml",
+        "https://www.chinanews.com/cj/2023/11-01/10104210.shtml"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "quarterly",
+      "confidence": "high",
+      "applicability": "喀什徕宁国际机场航站楼内值机、行李问询寄存咨询、机场大巴衔接及喀什城市候机楼一站式值机指引；安检较严请提前到场",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": null,
+      "intro_short_zh": "喀什机场航站楼值机、行李问询与市区城市候机楼一站式服务指引。",
+      "intro_short_en": "Terminal check-in, luggage help, airport buses, and city terminal services at KHG.",
+      "intro_long_zh": "位于喀什市城北约10公里机场路473号的喀什徕宁国际机场设有航站楼值机问询、行李查询寄存指引及往返大十字与市区的机场大巴（公交热线0998-2985008）；市内亦布局喀什地区首个“一站式”城市候机楼方便前置值机与托运。外籍旅客请携带护照原件提前抵达，预留人工护照查验与严格安检时间。",
+      "intro_long_en": "At 473 Airport Road (~10 km north of downtown), Kashgar Laining International Airport offers terminal check-in assistance, luggage inquiries/storage guidance, and frequent airport buses to central Kashgar (bus hotline: 0998-2985008), complemented by Kashgar's downtown city terminal. Foreign travelers should arrive early for manual passport checks and thorough security screening.",
+      "services_zh": "航站楼值机问询、行李查询与寄存指引、机场巴士衔接及城市候机楼一站式服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "lio_pick": false,
+      "official_only": true,
+      "partner_links": false,
+      "notes": "不同航司截载时间通常为起飞前30-40分钟（以购票航司与现场为准）；临时大件行李寄存点位与资费请抵达后向航站楼问询台确认。",
+      "review": {
+        "status": "candidate_verified",
+        "reviewer": "kb-factory-w2-neon-xhigh",
+        "reviewed_on": "2026-12-30",
+        "note": "南航官网S1核实机场路473号门牌、值机截载与0998-2985008巴士热线，中新网S2核实喀什首个城市候机楼一站式服务"
+      }
+    },
+    {
+      "source_file": "places-enrichment-w2/tianjin.w2.v1.json",
+      "isolation_reason": "sole_source_is_mct_gtb_redirect_wrapper",
+      "raw_draft_id": "pl_w2_tianjin_grand_theatre",
+      "id": "pl_tj_tianjin_grand_theatre",
+      "city": "tianjin",
+      "category": "entertainment",
+      "tier": "main",
+      "name_zh": "天津大剧院",
+      "name_en": "Tianjin Grand Theatre",
+      "aliases_zh": [
+        "文化中心大剧院"
+      ],
+      "aliases_en": [
+        "Tianjin Cultural Center Grand Theatre"
+      ],
+      "address_zh": "天津市河西区天津文化中心（南起平江道、北至乐园道区域）",
+      "address_en": "Tianjin Cultural Center (between Pingjiang Rd and Leyuan Rd), Hexi District, Tianjin",
+      "address_source": null,
+      "district_zh": "河西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/gtb/index.jsp?url=http%3A%2F%2Fwww.mct.gov.cn%2Fwhzx%2Fqgwhxxlb%2Ftj%2F201209%2Ft20120904_778670.htm"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "confidence": "medium",
+      "applicability": "天津文化中心核心高雅艺术演艺地标，毗邻天津博物馆与美术馆，可安排白天逛馆、晚间观演；演出排期与票务须以场馆当期公告为准",
+      "subcategory": "theatre",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": "演出剧目及实名购票以天津大剧院当期官方公告与售票渠道为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "天津文化中心旗舰演艺殿堂，常年上演交响乐歌剧与舞剧",
+      "intro_short_en": "Flagship performing arts venue in Tianjin Cultural Center for symphony and opera.",
+      "intro_long_zh": "天津文化中心四大标志性公共文化场馆之一，于2012年开幕，常年承接国内外交响乐、歌剧、舞剧、话剧及音乐节等高水准演出。紧邻天津博物馆、美术馆与图书馆，适合串联成完整的城市文化日游与夜演行程。",
+      "intro_long_en": "Opened in 2012 as a centerpiece of the Tianjin Cultural Center alongside Tianjin Museum and Art Museum, Tianjin Grand Theatre hosts major domestic and international symphonies, operas, dance dramas, and stage productions year-round.",
+      "location": null,
+      "lio_pick": true,
+      "official_only": true,
+      "partner_links": false,
+      "notes": null,
+      "review": {
+        "status": "candidate_verified",
+        "reviewer": "kb-factory-w2-neon-xhigh",
+        "reviewed_on": "2026-12-30",
+        "note": "文化和旅游部官网天津文化中心落成报道核实场馆定位与区位，未核实具体票价与日常开放时段均留 null"
+      }
+    },
+    {
+      "source_file": "places-enrichment-w2/yangshuo.w2.v1.json",
+      "isolation_reason": "physical_duplicate_of_guilin_pl_gl_exp_gl_songcheng_guilin",
+      "raw_draft_id": "pl_w2_yangshuo_guilin_romance_park",
+      "id": "pl_ys_yangshuo_guilin_romance_park",
+      "city": "yangshuo",
+      "category": "entertainment",
+      "tier": "main",
+      "name_zh": "桂林千古情景区",
+      "name_en": "Guilin Romance Park (Songcheng Show Park)",
+      "aliases_zh": [
+        "桂林千古情",
+        "宋城桂林千古情景区"
+      ],
+      "aliases_en": [
+        "Guilin Songcheng Show Park",
+        "The Romantic Show of Guilin"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县阳朔镇",
+      "address_en": "Yangshuo Town, Yangshuo County, Guilin, Guangxi",
+      "address_source": "official",
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.songcn.com/park/8",
+      "sources": [
+        "https://www.songcn.com/park/8",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202401/t20240109_950733.html",
+        "https://paper.people.com.cn/rmrbhwb/html/2019-08/16/content_1941710.htm"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "confidence": "high",
+      "applicability": "全室内剧场演出晴雨皆宜，日间与晚间多场次轮演，开园时间、演出场次及票价请以宋城官网当日公告为准。",
+      "subcategory": "live_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "宋城演艺官网或景区官方售票渠道",
+        "booking_url": "https://www.songcn.com/park/8"
+      },
+      "intro_short_zh": "晴雨皆宜的大型室内歌舞秀与八桂主题演艺公园",
+      "intro_short_en": "All-weather theme park featuring the epic 'Guilin Romance' indoor show",
+      "intro_long_zh": "由宋城演艺与桂林旅股联合打造的“主题公园+文化演艺”景区，与室外实景演出《印象·刘三姐》互补且晴雨皆宜。主秀《桂林千古情》分《远古的呼唤》《大地飞歌》《米粉传情》《靖江王府》《刘三姐》五幕，融合水陆空舞台机械与声光电；园区另设阳朔古村、室内空调综合体及《大地震》等互动演艺。",
+      "intro_long_en": "Jointly built by Songcheng Performance and Guilin Tourism, this all-weather cultural theme park complements outdoor shows with indoor air-conditioned theaters. Its signature five-act stage spectacle 'The Romantic Show of Guilin' uses large-scale mechanical effects to tell Guilin's history and ethnic legends, alongside street performances and folk village alleys.",
+      "location": null,
+      "lio_pick": true,
+      "official_only": false,
+      "partner_links": false,
+      "notes": "具体每日演出场次、开园时间与座位票价随旺淡季调整，请行前通过宋城官网核对。",
+      "review": {
+        "status": "candidate_verified",
+        "reviewer": "kb-factory-w2-neon-xhigh",
+        "reviewed_on": "2026-12-30",
+        "note": "直接核验自宋城演艺官网（songcn.com/park/8）、文化和旅游部官网及人民日报海外版。"
+      }
+    },
+    {
+      "source_file": "places-enrichment-w2/yangzhou.w2.v1.json",
+      "isolation_reason": "primary_baggage_service_facts_depend_on_forbidden_airline_guide_csair",
+      "raw_draft_id": "pl_w2_yangzhou_airport_service",
+      "id": "pl_yz_yangzhou_airport_service",
+      "city": "yangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "扬州泰州国际机场行李与旅客服务中心",
+      "name_en": "Yangzhou Taizhou Airport Baggage & Passenger Service",
+      "aliases_zh": [
+        "扬泰机场行李服务室",
+        "扬泰机场旅客服务"
+      ],
+      "aliases_en": [
+        "YTY Airport Baggage Service Desk"
+      ],
+      "address_zh": "江苏省扬州市江都区丁沟镇扬州泰州国际机场航站楼",
+      "address_en": "Terminal Building, Yangzhou Taizhou Int'l Airport, Dinggou, Jiangdu District, Yangzhou",
+      "address_source": "official",
+      "district_zh": "江都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.csair.com/au/zh/tourguide/airport_service/airports_info/domestic/19ntajd3p75v1.shtml",
+        "https://cxyz.yangzhou.gov.cn/641/13035.html"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "quarterly",
+      "confidence": "high",
+      "applicability": "适用于经扬州泰州国际机场抵离需查询托运行李异常、值机截载时间及口岸退税政策的旅客；国内航班值机通常于起飞前30分钟截止，国际航班请留足联检时间",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": null,
+      "intro_short_zh": "扬泰机场航站楼行李服务室、值机指引与口岸退税提示",
+      "intro_short_en": "Terminal baggage assistance desk, check-in cutoff info, and tax-refund guidance at YTY.",
+      "intro_long_zh": "扬州泰州国际机场航站楼内设有行李服务室（位于行李传送带北侧），受理行李遗失、晚到及破损查询，服务热线0514-86100303；航站楼西侧配建24小时停车场。境外旅客如携带扬州退税商店开具的单据离境，出行前应向出境口岸海关及退税窗口确认当日受理安排。",
+      "intro_long_en": "Inside Yangzhou Taizhou International Airport's terminal in Dinggou, Jiangdu District, the Baggage Service Office north of the baggage carousels handles delayed, lost, or damaged luggage via +86-514-86100303, alongside a 24-hour west-side car park. Overseas travelers carrying Yangzhou tax-refund forms should confirm departure-port verification procedures before check-in.",
+      "services_zh": "航站楼行李服务室与异常处理（0514-86100303）、值机柜台指引及离境退税政策衔接",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "lio_pick": false,
+      "official_only": true,
+      "partner_links": false,
+      "notes": "与机场交通枢纽条目区分，聚焦航站楼行李服务室与退税手续提示；如需航站楼临时寄存柜位请现场向问询台确认。",
+      "review": {
+        "status": "candidate_verified",
+        "reviewer": "kb-factory-w2-neon-xhigh",
+        "reviewed_on": "2026-12-30",
+        "note": "南航官方机场指南与信用扬州政务网核实丁沟镇机场位置、行李服务室热线0514-86100303及退税无纸化政策"
+      }
+    }
+  ]
+}

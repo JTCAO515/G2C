@@ -311,6 +311,324 @@
       }
     },
     {
+      "id": "pl_khg_kashgar_craft_bazaars",
+      "city": "kashgar",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "喀什古城非遗手工艺巴扎群（坎土曼巴扎·花盆巴扎·花帽巴扎）",
+      "name_en": "Kashgar Old City ICH Craft Bazaars (Blacksmith, Pottery & Hat Bazaars)",
+      "aliases_zh": [
+        "坎土曼巴扎",
+        "花盆巴扎",
+        "花帽巴扎",
+        "喀什古城非遗巴扎"
+      ],
+      "aliases_en": [
+        "Kashgar Blacksmith Bazaar",
+        "Kashgar Hat & Pottery Bazaars"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市喀什古城阿热亚路及东门南侧手工艺街区",
+      "address_en": "Areya Road & South-of-East-Gate Artisan Streets, Kashgar Old City, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.kashi.gov.cn/ksdqxzgs/c106706/202307/0214ae0bd8a24a32b43af8eb0ea32233.shtml",
+      "sources": [
+        "https://www.kashi.gov.cn/ksdqxzgs/c106706/202307/0214ae0bd8a24a32b43af8eb0ea32233.shtml",
+        "https://www.xjks.gov.cn/kss/c109222/202503/38f89cec028a4236afa3b59eef7af6b4.shtml",
+        "https://cpc.people.com.cn/n1/2023/1123/c64387-40124196.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "安全合规提醒：喀什传统手工艺刀具属管制类安检敏感物品，绝对不可随身或违规夹带乘坐航班、高铁及普速列车；选购前请核实能否走合规实名快递。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新疆授牌非遗巴扎群，汇聚土陶、铁器、花帽与乐器活态手作工坊。",
+      "intro_short_en": "Official ICH artisan bazaar streets featuring Uyghur pottery, smithing, and hat makers.",
+      "intro_long_zh": "喀什古城是新疆首批授牌的“非遗巴扎”之一，城内分布数十家活态非遗手工艺店铺，其中花盆巴扎传承国家级非遗维吾尔族模制法土陶技艺，坎土曼巴扎延续百年铁器锻造，花帽巴扎与木器街专营刺绣朵帕花帽、手雕木碗与都塔尔乐器。选购传统工艺刀具切记严禁随身携带乘机或乘火车，须遵循当地安检与合规寄递规则。",
+      "intro_long_en": "Designated among Xinjiang's first official Intangible Cultural Heritage Bazaars, Kashgar Old City's artisan lanes cluster dozens of living workshops: pottery makers at the Pottery Bazaar, traditional forging at Kantuman Blacksmith Bazaar, embroidered doppa caps at the Hat Bazaar, and hand-carved musical instruments. Warning: craft knives are strictly prohibited on flights and trains—verify lawful shipping rules before purchasing.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_craft_bazaars); 喀什地区行政公署S1、喀什市政府2025-03 S1及人民网S2核实非遗巴扎授牌及47家非遗店铺/土陶技艺；添加刀具乘机乘车安全警示"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_first_peoples_hospital",
+      "city": "kashgar",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "喀什地区第一人民医院（三甲公立医院急诊与就医导航）",
+      "name_en": "First People's Hospital of Kashgar (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "中山大学附属喀什医院",
+        "喀地一院"
+      ],
+      "aliases_en": [
+        "Kashgar Prefecture First People's Hospital"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市迎宾大道（吐曼河北岸总院区）",
+      "address_en": "Yingbin Avenue (North Bank of Tuman River Main Campus), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00459",
+        "https://www.kashi.gov.cn/ksdqxzgs/c117777/202302/680994284219487791dfc7a26fe77352.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严守非诊疗红线：仅提供公开地址、官方预约渠道与120急救指引，零诊断、零药品/非处方药/保健品建议；NCMI原文同时出现迎宾大道66号与120号门牌，故保守仅留迎宾大道主干道表述。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊及发热门诊24小时接诊；常规门诊按新疆工作时间分段运行（以官方公众号与现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "南疆核心三级甲等综合公立医院，提供24小时急诊地址与120导航。",
+      "intro_short_en": "Southern Xinjiang's flagship Grade-3A public hospital with 24h emergency (dial 120).",
+      "intro_long_zh": "喀什地区第一人民医院（中山大学附属喀什医院）坐落于吐曼河北岸迎宾大道，经国家权威机构核实为全疆首家按新标准评审通过的三级甲等综合公立医院。医院急诊与发热门诊24小时接诊，公开电话0998-2970222，工作时间门诊电话预约0998-2961396，急危重症请拨120；挂号须持护照原件。",
+      "intro_long_en": "Situated on Yingbin Avenue along the north bank of the Tuman River, the First People's Hospital of Kashgar is southern Xinjiang's flagship Grade-3A public hospital. Emergency and fever clinics operate 24/7 (main line: 0998-2970222; outpatient booking: 0998-2961396; emergency: 120). Navigation and official registration info only; bring your original passport.",
+      "services_zh": "南疆三级甲等综合公立医院24小时急诊地址与120急救导航（不含诊疗或用药建议）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_first_peoples_hospital); NCMI S1与喀什地区行政公署S1核实三级甲等资质、24小时急诊、0998-2970222与0998-2961396电话；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_gulis_home",
+      "city": "kashgar",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "喀什古城“古丽的家”旅游家访点（民族歌舞与院落茶叙）",
+      "name_en": "Guli's Home Cultural Courtyard (Uyghur Music & Hospitality)",
+      "aliases_zh": [
+        "古丽的家",
+        "喀什古城古丽的家民宿家访点"
+      ],
+      "aliases_en": [
+        "Guli's Home Kashgar Old City"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市喀什古城阿热亚路片区",
+      "address_en": "Areya Road area, Kashgar Old City, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20261127/e3f0a0113eb848a2aae31627144cbc93/c.html",
+        "https://cn.chinadaily.com.cn/a/202108/16/WS611a1983a3101e7ce975edc9.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "旺季客流密集时建议错峰或提前确认当日歌舞时段；拍摄庭院内家庭成员请礼貌征询同意。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "喀什古城代表性维吾尔庭院家访点，品果茶赏民族歌舞互动体验。",
+      "intro_short_en": "Iconic Uyghur courtyard in Kashgar Old City hosting tea, dried fruit, and folk dances.",
+      "intro_long_zh": "“古丽的家”位于喀什古城内，是古城极具代表性的维吾尔族传统院落旅游家访点，院内保留精美木雕栏杆、艾德莱斯绸装饰与浓荫无花果树。游客可入坐传统院落品尝特色茶点干果、观赏欢快的民族乐舞并受邀共舞，以贴近居民日常的方式感受南疆热情待客之道。",
+      "intro_long_en": "Tucked inside Kashgar Old City, Guli's Home is a celebrated Uyghur family courtyard featuring carved wooden balconies, colorful Atlas silk accents, and shaded fruit trees. Visitors gather over traditional tea and dried fruits while enjoying lively folk music and dance performances that showcase southern Xinjiang hospitality.",
+      "booking": "recommended",
+      "booking_channel_zh": "现场按茶叙/歌舞体验套餐消费或提前联系确认场次",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_gulis_home); 新华网新疆2026-11与中国日报S2报道核实“古丽的家”古城旅游家访定位与歌舞茶叙特色；未核门牌与固定收费故留null"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_kunlun_tower",
+      "city": "kashgar",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "喀什昆仑塔（丝路观光塔与古城高空夜景）",
+      "name_en": "Kashgar Kunlun Tower (Observation Tower & Night Views)",
+      "aliases_zh": [
+        "昆仑塔",
+        "丝路之塔"
+      ],
+      "aliases_en": [
+        "Kunlun Tower Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市吐曼河畔（毗邻喀什古城）",
+      "address_en": "Tuman Riverfront (adjacent to Kashgar Old City), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.bt.chinanews.com.cn/shipin/2023-04-14/doc-ihcnmpmz2510738.shtml",
+        "https://www.chinanews.com.cn/cj/2023/09-14/10077618.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "喀什日落较晚（夏季多在21:30后），如计划登塔看黄昏与亮灯夜景请留意新疆本地作息时间。",
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻喀什古城的169米地标观光塔，登高俯瞰古城全景与璀璨夜景。",
+      "intro_short_en": "169m observation tower beside Kashgar Old City for sunset and illuminated night views.",
+      "intro_long_zh": "高169米的喀什昆仑塔于2023年4月正式全面开放，毗邻吐曼河与喀什古城，集城市高空观光、餐饮轻食与夜间休闲于一体。登塔可一览生土建筑密布的千年古城与现代新城交相辉映的全景，入夜后塔身灯光绚丽，是喀什夜游与城市摄影的热门高空视角。",
+      "intro_long_en": "Standing 169 meters tall beside the Tuman River and Kashgar Old City, Kunlun Tower opened in April 2023 as a panoramic observation, dining, and leisure landmark. From its upper levels, visitors look straight across the earthen rooftops of the ancient oasis town against the modern skyline—especially photogenic when illuminated at night.",
+      "booking": "none",
+      "booking_channel_zh": "观光塔现场售票窗口购票（具体登塔票价以现场公示为准）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_kunlun_tower); 中新网及中新网兵团S2核实169米高度、2023年4月开放运营及俯瞰古城全景/夜景地标属性；未核门牌与票价留null"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_meet_kashgar_show",
+      "city": "kashgar",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《遇见喀什》大型室内沉浸式演艺（遇见喀什国际演艺中心）",
+      "name_en": "Meet Kashgar Immersive Live Show (International Performing Arts Center)",
+      "aliases_zh": [
+        "遇见喀什国际演艺中心",
+        "遇见喀什沉浸式演艺"
+      ],
+      "aliases_en": [
+        "Meet Kashgar Show",
+        "Encounter Kashgar Theatre"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市喀什古城东门核心区（遇见喀什国际演艺中心）",
+      "address_en": "East Gate Core Area of Kashgar Old City (Meet Kashgar International Performing Arts Center), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xj.news.cn/20260330/f8bd05235e3c4524acecaf74a1dad0b3/c.html",
+        "https://www.xjks.gov.cn/kss/c125660/202509/ab5cb693f5744b4fb2a5abc4d9738ce3.shtml",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106707/202603/bbc70b685aa148ee851c8b49a173404c.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "喀什夏季约22:00方天黑，夜场演出多安排在晚间，建议行前确认当日具体场次时间。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "古城东门室内沉浸式非遗大秀，以“十二木卡姆”为主线获UNESCO示范案例。",
+      "intro_short_en": "UNESCO-cited indoor immersive show celebrating Twelve Muqam at Old City East Gate.",
+      "intro_long_zh": "位于喀什古城东门遇见喀什国际演艺中心的《遇见喀什》以人类非遗“十二木卡姆”的保护传承为主线，融合木雕、土陶、艾德莱斯绸等新疆非遗元素，采用“行进式+坐定式”复合观演模式与数字光影舞台，入选联合国教科文组织国际创意与可持续发展中心2025年示范案例，是喀什夜游演艺标杆。",
+      "intro_long_en": "Staged at the Meet Kashgar International Performing Arts Center by the Old City East Gate, this indoor show blends walk-through sets and seated theatre around the UNESCO-listed Twelve Muqam musical heritage, weaving Uyghur crafts and digital staging into a UNESCO-recognized 2025 cultural innovation showcase.",
+      "booking": "recommended",
+      "booking_channel_zh": "遇见喀什官方售票渠道或剧场窗口按场次实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_meet_kashgar_show); 新华网2026-03、喀什市政府2025-09及喀什地区行政公署2026-03 S1/S2核实UNESCO示范案例及常演状态；未核门牌与票价故留null"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_meilingou_bonded_center",
+      "city": "kashgar",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "喀什“美林购”跨境保税购物中心（高台民居入口店）",
+      "name_en": "Kashgar Meilingou Cross-Border Bonded Shopping Center",
+      "aliases_zh": [
+        "美林购全球购免关税店",
+        "喀什跨境保税购物中心"
+      ],
+      "aliases_en": [
+        "Meilingou Bonded Shopping Center Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市高台民居景区入口处",
+      "address_en": "Entrance of Gaotai Ancient Homes Scenic Area, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c107445/202509/fd7428f233e64b42bd818129b46f8e99.shtml",
+      "sources": [
+        "https://www.xjks.gov.cn/kss/c107445/202509/fd7428f233e64b42bd818129b46f8e99.shtml",
+        "https://www.wlmq.gov.cn/wlmqs/c119055/202510/ab9996a7e17a4c17b60bfd00655f9e70.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "跨境电商保税下单通常须符合中国海关跨境零售实名清关政策，短期外籍游客建议选购完税现提商品。",
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高台民居入口处喀什首家跨境保税购物中心，汇聚多国进口商品。",
+      "intro_short_en": "Kashgar's first cross-border bonded retail center at the entrance to Gaotai Homes.",
+      "intro_long_zh": "位于高台民居景区入口处的“美林购”跨境保税购物中心是喀什市首家融合跨境电商保税展示与完税零售的国际商品体验空间。完税商品可现场即买即提，保税进口商品经喀什综保区直发。另据新疆税务部门2025年公示，喀什地区亦已布局多家具备离境退税及“即买即退”资质的商店（起退点200元），购物前可向门店确认标识。",
+      "intro_long_en": "Located at the entrance to Gaotai Ancient Homes, Meilingou is Kashgar's first cross-border bonded shopping hub combining tax-paid take-away imports with bonded e-commerce displays shipped from the Kashgar Comprehensive Bonded Zone. Foreign visitors seeking VAT refunds in Kashgar should also look for registered Tax-Free store signage (CNY 200 threshold).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_meilingou_bonded_center); 喀什市政府2025-09 S1核实美林购高台民居入口开业与保税+完税模式，乌鲁木齐市政府2025-10 S1核实全疆离境退税200元起退点"
+      }
+    },
+    {
       "id": "pl_khg_kashgar_museum",
       "city": "kashgar",
       "category": "attraction",
@@ -369,6 +687,58 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_old_city_visitor_center",
+      "city": "kashgar",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "喀什古城景区游客服务中心（官方咨询与智慧导览点）",
+      "name_en": "Kashgar Old City Official Visitor Service Center",
+      "aliases_zh": [
+        "喀什古城东门游客服务中心",
+        "喀什古城咨询中心"
+      ],
+      "aliases_en": [
+        "Kashgar Ancient City Tourist Center"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市喀什古城景区东门等主要出入口游客服务点",
+      "address_en": "East Gate & Main Entrances, Kashgar Old City Scenic Area, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c109220/202202/cf5c58abf182416ab062b61d17151980.shtml",
+      "sources": [
+        "https://www.xjks.gov.cn/kss/c109220/202202/cf5c58abf182416ab062b61d17151980.shtml",
+        "https://www.xjks.gov.cn/kss/c109228/202303/f2fd0215b1604b3ea2d6559d060a3165.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前往帕米尔高原（白沙湖、喀拉库勒湖、塔什库尔干）所需的边境通行手续请查阅专门的“喀什帕米尔边境通行证办理指引”条目，不在此游客点办理。",
+      "subcategory": "visitor_center",
+      "hours_zh": "景区全天 00:00-24:00 开放；开城仪式常规每日 10:30、18:00（服务中心人工窗口以现场时段为准）",
+      "hours_source": null,
+      "intro_short_zh": "5A级喀什古城官方游客咨询与智慧扫码导览服务，热线0998-2831196。",
+      "intro_short_en": "Official 5A Kashgar Old City visitor center with QR audio guides (0998-2831196).",
+      "intro_long_zh": "喀什古城景区东门等主出入口设有官方游客服务点，提供景区路线咨询、每日两场开城仪式（10:30、18:00）时间指引及官方投诉协助，咨询热线0998-2831196。城内核心街巷与景点并布设二维码扫码讲解与“一机逛古城”电子导览；因古城属开放式步行街区，大件行李建议优先寄存于入住酒店或火车站。",
+      "intro_long_en": "Positioned at the East Gate and primary entrances of 5A-rated Kashgar Old City, official visitor counters offer itinerary help, opening ceremony schedules (10:30 & 18:00), and hotline support (0998-2831196), complemented by QR-code audio guides throughout the lanes. Because the Old City is an open-air pedestrian maze, store large suitcases at your hotel or rail station.",
+      "services_zh": "5A景区官方旅游咨询（0998-2831196）、扫码电子语音导览与开城仪式时间指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_old_city_visitor_center); 喀什市政府S1景区介绍与文旅提质公告核实0998-2831196咨询热线、全天开放、开城仪式时段及扫码讲解/一机逛古城导览"
       }
     },
     {
@@ -444,6 +814,54 @@
       }
     },
     {
+      "id": "pl_khg_kashgar_wanda_plaza",
+      "city": "kashgar",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "喀什万达广场（东城商业综合体）",
+      "name_en": "Kashgar Wanda Plaza",
+      "aliases_zh": [
+        "喀什东城万达广场"
+      ],
+      "aliases_en": [
+        "Wanda Plaza Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市东城片区（喀什万达广场）",
+      "address_en": "Dongcheng District (Kashgar Wanda Plaza), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xj.chinadaily.com.cn/a/202304/20/WS6440ff3ca310537989370c3a.html",
+        "https://www.xj.chinanews.com.cn/jingji/2023-04-20/detail-ihcnrtzv5402840.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "新疆商业常规作息较北京时间延后约1-2小时，具体营业时段以商场现场公告为准。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南疆首座大型万达商业综合体，喀什东城现代零售与高原物资补给站。",
+      "intro_short_en": "Southern Xinjiang's first Wanda Plaza for modern shopping, dining, and trip supplies.",
+      "intro_long_zh": "于2023年4月开业的喀什万达广场坐落于喀什东城商业片区，是南疆首座万达广场，汇聚全国连锁零售品牌、大型超市、影院与多元餐饮。相较以民俗手工艺为主的喀什古城巴扎，这里是国际旅客出发前往帕米尔高原前补给保暖服饰、日用品与标准商超物资的可靠选择。",
+      "intro_long_en": "Opened in April 2023 in Kashgar's East City commercial zone, southern Xinjiang's first Wanda Plaza brings chain fashion, supermarkets, cinema, and varied dining under one roof—a practical modern stop for stocking up on warm layers and travel supplies before heading to the Pamir Plateau.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_kashgar_wanda_plaza); 中国日报新疆与中新网新疆S2核实2023年4月20日开业及南疆首座万达广场定位；未核门牌与营业时间故留null"
+      }
+    },
+    {
       "id": "pl_khg_old_city",
       "city": "kashgar",
       "category": "attraction",
@@ -498,7 +916,18 @@
       "intro_long_en": "Spanning 3.6 sq km of sun-baked earthen lanes, carved wooden balconies, and living neighborhoods, 5A-rated Kashgar Old City splits into East and West Zones packed with coppersmiths, instrument makers, hat bazaars, teahouses, and vibrant daily opening ceremonies at the East Gate. Free 24/7.",
       "visit_minutes": 300,
       "best_time_zh": "清晨10:30看东门开城仪式或傍晚18:00后逛古城看金黄日落光影（夏季22:00方入夜）",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.470369,
+          "lng": 75.989136
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85877720",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -679,7 +1108,18 @@
       "intro_long_en": "Five kilometers northeast of Kashgar, 4A-rated Xiangfei Garden centers on the 17th-century Abakh Hoja Mausoleum—a dazzling masterpiece of emerald and cobalt glazed tiles beneath a grand central dome—paired with Uyghur courtyard exhibits and cultural performances.",
       "visit_minutes": 120,
       "best_time_zh": "上午或傍晚光线柔和时段拍摄琉璃砖外立面色彩最纯净",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.490765,
+          "lng": 76.02295
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q617328",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
