@@ -1252,7 +1252,10 @@ object LioBlocks1Parser {
             while (left > 0 && norm[left - 1] !in CLAUSE_BREAKS) left--
             var right = b
             while (right < norm.length && norm[right] !in CLAUSE_BREAKS) right++
-            val windows = listOf(minOf(left, maxOf(a - 12, 0)) to a, b to maxOf(right, b + 12))
+            val windows = listOf(
+                minOf(left, maxOf(a - 12, 0)) to a,
+                b to minOf(norm.length, maxOf(right, b + 12)),
+            )
             return windows.any { (start, end) ->
                 val slice = norm.substring(start, end)
                 PHONE_CUES_ZH.any { it in slice } || enCueWords.any { w -> w.first >= start && (w.last + 1) <= end }

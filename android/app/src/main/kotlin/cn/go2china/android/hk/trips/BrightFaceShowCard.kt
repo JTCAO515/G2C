@@ -161,7 +161,7 @@ data class BrightFaceShowCard(
             Regex("(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\\s+name|guest|passenger|legal\\s*name|full\\s*name|name)\\s*[:：]"),
             Regex("(?i)(?<![A-Za-z])(?:(?:personal|private)\\s+notes?|notes?|secret|remarks?)\\s*[:：]"),
             Regex("(?:旅客姓名|真实姓名|姓名|住客|预订人|入住人|私密备注|私人备注|备注)\\s*[:：]|私密备注"),
-            Regex("微信(?:号)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}|(?i)(?<![A-Za-z])wx\\s*[:#：]\\s*[A-Za-z0-9_-]{4,}|(?i)(?<![A-Za-z])wechat\\s*(?:id|no\\.?|number|#)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}"),
+            Regex("(?i)微信(?:号)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}|(?<![A-Za-z])wx\\s*[:#：]\\s*[A-Za-z0-9_-]{4,}|(?<![A-Za-z])wechat\\s*(?:id|no\\.?|number|#)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}"),
             Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"),
         )
 
@@ -470,8 +470,9 @@ data class BrightFaceShowCard(
             allergenNamesZh: List<String> = emptyList(),
             dietRequestsZh: List<String> = emptyList(),
         ): BrightFaceShowCard? {
-            val dishLines = dishesZh.lines().mapNotNull(::cleanAllergyOrDietItem)
-            if (dishLines.isEmpty()) return null
+            val rawDishLines = dishesZh.lines().map { it.trim() }.filter { it.isNotEmpty() }
+            if (rawDishLines.isEmpty()) return null
+            val dishLines = rawDishLines.map { cleanAllergyOrDietItem(it) ?: return null }
             val cleanAllergens = allergenNamesZh.mapNotNull(::cleanAllergyOrDietItem).distinct()
             val cleanDiet = dietRequestsZh.mapNotNull(::cleanAllergyOrDietItem).distinct()
             val details = buildList {

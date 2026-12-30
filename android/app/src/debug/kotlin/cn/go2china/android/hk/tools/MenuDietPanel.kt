@@ -21,6 +21,8 @@ import cn.go2china.android.hk.lio.NonClinicalDisclaimerBanner
 import cn.go2china.android.hk.me.Food
 import cn.go2china.android.hk.me.MenuDietCards
 import cn.go2china.android.hk.trips.BrightFaceShowCard
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 
 private fun Food.label(zh: Boolean): String {
     val text = if (zh) this.zh else en
@@ -178,12 +180,15 @@ private fun Toolkit.ChooseDietCard(onCancel: () -> Unit,use: (Set<Food>) -> Unit
 @Composable
 internal fun Toolkit.MenuDietStaff(diet: MenuDiet,order: MenuOrder) {
     val choices = diet.choices
+    val locale = G2CLocale.normalize(language)
     var review by remember(order,choices) { mutableStateOf<MenuReview?>(null) }
     var face by remember(order,choices) { mutableStateOf<StaffMenu?>(null) }
+    var allergyOnlyBrightFace by remember(order,choices) { mutableStateOf(false) }
     fun cancel() {
         diet.cancel()
         review = null
         face = null
+        allergyOnlyBrightFace = false
     }
     if (!diet.current(client)) return
     Note(t("先核对菜名、数量与价格，再请店员确认酱料、高汤、共用锅具和油。不能确认时请另选。",
@@ -212,24 +217,60 @@ internal fun Toolkit.MenuDietStaff(diet: MenuDiet,order: MenuOrder) {
             choices.foods.mapNotNull { it.request } +
                 MenuNote.entries.filter { it in choices.notes }.map { it.zh }
         }
-        val brightFace = remember(shown, order, allergenNames, dietRequests) {
+        val menuBrightFace = remember(shown, order, allergenNames, dietRequests) {
             BrightFaceShowCard.forMenuOrder(
                 dishesZh = order.chinese,
                 allergenNamesZh = allergenNames,
                 dietRequestsZh = dietRequests,
-            ) ?: BrightFaceShowCard.forAllergy(
+            )
+        }
+        val allergyBrightFace = remember(allergenNames, dietRequests) {
+            BrightFaceShowCard.forAllergy(
                 allergenNamesZh = allergenNames,
                 dietRequestsZh = dietRequests,
             )
         }
-        if (brightFace != null) {
-            BrightFaceFullscreenDialog(
-                card = brightFace,
-                language = language,
-                onDismiss = ::cancel,
-            )
-        } else {
-            cancel()
+        when {
+            menuBrightFace != null -> {
+                BrightFaceFullscreenDialog(
+                    card = menuBrightFace,
+                    language = language,
+                    onDismiss = ::cancel,
+                )
+            }
+            allergyOnlyBrightFace && allergyBrightFace != null -> {
+                BrightFaceFullscreenDialog(
+                    card = allergyBrightFace,
+                    language = language,
+                    onDismiss = ::cancel,
+                )
+            }
+            else -> {
+                AlertDialog(
+                    onDismissRequest = ::cancel,
+                    title = { Text(t("无法生成纯中文完整点菜卡", "Cannot build pure-Chinese full order card")) },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(G2CCopy.brightFaceNonChineseNotice(locale))
+                            Text(
+                                t("为避免遗漏菜品，未自动删减含外文字符的菜名；您仍可单独出示已确认的纯中文过敏/忌口卡。",
+                                    "No dish was dropped automatically; you can still show your confirmed pure-Chinese allergy/diet card."),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    },
+                    confirmButton = {
+                        if (allergyBrightFace != null) {
+                            TextButton(onClick = { allergyOnlyBrightFace = true }) {
+                                Text(G2CCopy.brightFaceFullscreenButton(locale))
+                            }
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = ::cancel) { Text(G2CCopy.closeButton(locale)) }
+                    },
+                )
+            }
         }
     }
 }

@@ -153,7 +153,7 @@ class LioBlocks1AndMvpComplianceTest {
             // P0-1: excessively percent-encoded URL in source card rejected fail-closed at parse time
             """{"type":"legacy_card","card":{"kind":"source","title":"Ticket Page","url":"https://example.org/%2525252525252525252561","observed_at":"2026-12-28","publisher":"Example","published_on":"2026-01-01"}}""",
         )
-        for raw in rejectedBlocks {
+        for (raw in rejectedBlocks) {
             val parsed = LioBlocks1Parser.parseBlock(JsonParser.parseString(raw).asJsonObject)
             assertNull("Expected blocks.1 rejection for: $raw", parsed)
         }
@@ -204,7 +204,7 @@ class LioBlocks1AndMvpComplianceTest {
             """{"type":"legacy_card","card":{"kind":"steps","steps":["Ref op-abcdef","Walk 5 min"]}}""",
             """{"type":"legacy_card","card":{"kind":"steps","destination_zh":"故宫 ¥60","steps":["步骤一","步骤二"]}}""",
         )
-        for raw in forbiddenSteps {
+        for (raw in forbiddenSteps) {
             assertNull("Expected steps rejection for: $raw", LioBlocks1Parser.parseBlock(JsonParser.parseString(raw).asJsonObject))
         }
 
@@ -221,11 +221,16 @@ class LioBlocks1AndMvpComplianceTest {
             "Call me at 138 0013 8000",
             "Phone: 一三八零零一三八零零零",
             "电话：138·0013·8000",
+            "138·0013·8000 电话",
         )
-        for rawOrig in unmaskedAsks {
+        for (rawOrig in unmaskedAsks) {
             val rawCard = """{"type":"legacy_card","card":{"kind":"ask","zh":"请问地铁站在哪里？","gloss":"Ask","original":${com.google.gson.Gson().toJson(rawOrig)}}}"""
             assertNull("Expected unmasked ask.original rejection for: $rawOrig", LioBlocks1Parser.parseBlock(JsonParser.parseString(rawCard).asJsonObject))
         }
+        // P0-R2-2: End-of-string split digits without phone cue must NOT throw StringIndexOutOfBoundsException.
+        val uncuedSplitDigits = """{"type":"legacy_card","card":{"kind":"ask","zh":"请问地铁站在哪里？","gloss":"Ask","original":"编号 138,0013,8000"}}"""
+        val parsedUncued = LioBlocks1Parser.parseBlock(JsonParser.parseString(uncuedSplitDigits).asJsonObject) as LioBlocks1Block.LegacyCard
+        assertEquals("编号 138,0013,8000", (parsedUncued.card as Blocks1LegacyCard.Ask).original)
     }
 
     @Test
@@ -295,6 +300,15 @@ class LioBlocks1AndMvpComplianceTest {
             verifyBrightFace(card!!, "place:$nameZh")
         }
 
+        // P0-R2-1: Restaurant name containing "花生" (e.g. Xiamen landmark 黄则和花生汤) passes, while peanut allergy leak is blocked!
+        val xiamenPeanutSoup = BrightFaceShowCard.forDriver("黄则和花生汤（中山路总店）")
+        assertNotNull("Xiamen landmark 黄则和花生汤（中山路总店） must pass BrightFace", xiamenPeanutSoup)
+        verifyBrightFace(xiamenPeanutSoup!!, "xiamenPeanutSoup")
+        assertFalse(PublicShowCardSanitizer.containsPrivateLeak("黄则和花生汤（中山路总店）"))
+        assertTrue(PublicShowCardSanitizer.containsPrivateLeak("对花生过敏"))
+        assertTrue(PublicShowCardSanitizer.containsPrivateLeak("忌花生"))
+        assertNull(BrightFaceShowCard.forDriver("对花生过敏"))
+
         // P0-4: Real mainland China terminal/mall/subway exit codes pass cleanly.
         for (landmark in listOf("北京首都国际机场T3航站楼", "成都国贸IFS", "上海K11购物艺术中心", "北京SKP", "望京SOHO", "北京国贸CBD", "王府井站A口", "国贸站B出口")) {
             val card = BrightFaceShowCard.forDriver(landmark)
@@ -338,6 +352,13 @@ class LioBlocks1AndMvpComplianceTest {
         )
         verifyBrightFace(menuCard, "menuOrder")
         assertTrue(menuCard.renderedText.contains("宫保鸡丁"))
+        // P1-R2-1: Mixed-script dish line fails closed (returns null) instead of silently dropping a dish.
+        assertNull(
+            BrightFaceShowCard.forMenuOrder(
+                dishesZh = "宫保鸡丁 ×1\nCoca-Cola ×1",
+                allergenNamesZh = listOf("花生"),
+            ),
+        )
 
         // P0-4: Hardened PII blocks on allergy & driver/sanitizer (NA phone, colonless order, 备注, 802号房, 8楼 802, WeChat, zero-width).
         val piiSamples = listOf(

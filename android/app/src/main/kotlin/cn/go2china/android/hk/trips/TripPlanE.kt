@@ -297,11 +297,11 @@ object PublicShowCardSanitizer {
         Regex("(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\\s+name|guest|passenger|legal\\s*name|full\\s*name|name)\\s*[:：]"),
         Regex("(?i)(?<![A-Za-z])(?:(?:personal|private)\\s+notes?|notes?|secret|remarks?)\\s*[:：]"),
         Regex("(?:旅客姓名|真实姓名|姓名|住客|预订人|入住人|私密备注|私人备注|备注)\\s*[:：]|私密备注"),
-        Regex("微信(?:号)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}|(?i)(?<![A-Za-z])wx\\s*[:#：]\\s*[A-Za-z0-9_-]{4,}|(?i)(?<![A-Za-z])wechat\\s*(?:id|no\\.?|number|#)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}"),
+        Regex("(?i)微信(?:号)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}|(?<![A-Za-z])wx\\s*[:#：]\\s*[A-Za-z0-9_-]{4,}|(?<![A-Za-z])wechat\\s*(?:id|no\\.?|number|#)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}"),
         Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"),
         // Medical & allergy raw personal prose
         Regex("(?i)(?<![A-Za-z])(?:allerg(?:y|ic|ies)|anaphylaxis|peanut|penicillin|insulin|diabet(?:es|ic)|asthma|blood\\s*type|epipen|medication|prescription|medical)(?![A-Za-z])"),
-        Regex("(?:过敏|哮喘|糖尿病|青霉素|花生|胰岛素|血型|用药|病史|急救药)"),
+        Regex("(?:过敏|哮喘|糖尿病|青霉素|对花生|花生过敏|忌花生|不吃花生|不能吃花生|胰岛素|血型|用药|病史|急救药)"),
     )
 
     private val BRACKET_PATTERNS: List<Regex> = listOf(

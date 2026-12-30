@@ -220,7 +220,7 @@ object OfflineArtifactCleaner {
             val travelBooks = File(noBackupDir, "travel-books")
             if (travelBooks.isDirectory && !Files.isSymbolicLink(travelBooks.toPath())) {
                 val travelCanonical = runCatching { travelBooks.canonicalFile.toPath() }.getOrNull()
-                if (travelCanonical != null && (noBackupCanonical == null || travelCanonical.parent == noBackupCanonical)) {
+                if (noBackupCanonical != null && travelCanonical != null && travelCanonical.parent == noBackupCanonical) {
                     travelBooks.listFiles()?.forEach { child ->
                         if (isAccountOwnedTravelBookFile(child.name, accountScope)) {
                             deleteSafely(child, travelCanonical)
@@ -235,7 +235,7 @@ object OfflineArtifactCleaner {
             val postcards = File(cacheDir, "tf105-postcards")
             if (postcards.isDirectory && !Files.isSymbolicLink(postcards.toPath())) {
                 val postcardsCanonical = runCatching { postcards.canonicalFile.toPath() }.getOrNull()
-                if (postcardsCanonical != null && (cacheCanonical == null || postcardsCanonical.parent == cacheCanonical)) {
+                if (cacheCanonical != null && postcardsCanonical != null && postcardsCanonical.parent == cacheCanonical) {
                     postcards.listFiles()?.forEach { child ->
                         if (isAccountOwnedPostcardFile(child.name, accountScope)) {
                             deleteSafely(child, postcardsCanonical)
