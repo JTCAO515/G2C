@@ -1,0 +1,3579 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb35-hotels-southwest",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "hotel_ops.kunming.crowne-plaza-city-centre",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "昆明中心皇冠假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Crowne Plaza Kunming City Centre — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：入住 14:00、退房 12:00（延迟退房视房态）、最低入住年龄 18 岁；不提供长水机场及区域班车，住客享免费自助停车；支持 Visa、MasterCard、American Express 及银联；设无障碍客房、可申请连通房及皇冠假日行政酒廊，标准房价不含早，禁携宠物。押金预授权、免费行李寄存及加床收费未在官网公开，须行前致电前台核实。",
+      "summary_en": "Official IHG pages confirm 14:00 check-in, 12:00 check-out (late check-out subject to availability), minimum check-in age 18, no airport or local area shuttle (approx. 26 km from KMG), complimentary daily self-parking, Visa/MasterCard/Amex/UnionPay acceptance, accessible rooms, connecting rooms on request, Executive Lounge, non-complimentary standard breakfast (Atrium Café 2F), and no pets. Deposit/pre-authorization, free luggage storage, and extra-bed fees are not published on S1 and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离昆明长水国际机场（约 26 公里）须自行安排网约车、出租车或地铁衔接，酒店不设机场班车。",
+        "办理入住时（14:00 起，须满 18 岁）出示护照原件并使用 Visa/MasterCard/Amex 或银联卡结算；到店前确认押金预授权标准。",
+        "如需连通房或无障碍房型，预订后尽早致电 +86-871-63158888 备注房态。",
+        "核对确认单是否含 2 楼 Atrium Café 自助早餐或行政酒廊礼遇，纯房价不含免费早餐。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi, ride-hailing, or metro from Kunming Changshui International Airport (~26 km), as no airport or local shuttle is operated by the hotel.",
+        "Present your original passport at check-in from 14:00 (minimum age 18) with Visa, MasterCard, Amex, or China UnionPay; confirm incidentals deposit rules directly.",
+        "Call +86-871-63158888 ahead of arrival to request connecting rooms or confirm accessible room availability.",
+        "Verify whether your rate includes buffet breakfast at Atrium Café (2F) or Executive Lounge access, as standard rates do not include complimentary breakfast."
+      ],
+      "pitfalls_or_warnings": [
+        "IHG 官网明确标注不提供机场班车及区域班车，请勿按“机场接驳酒店”安排红眼航班衔接。",
+        "标准房型房价默认不含早餐，须在预订确认单中核对是否含早或行政酒廊礼遇。",
+        "宠物不允许入内；押金金额、免费行李寄存与加床收费标准未在官网公开，须行前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_km_crowne_plaza_city_centre",
+        "hotel_name_zh": "昆明中心皇冠假日酒店",
+        "hotel_name_en": "Crowne Plaza Kunming City Centre",
+        "brand_group": "IHG (Crowne Plaza)",
+        "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail",
+        "address_zh": "昆明市盘龙区青年路399号",
+        "address_en": "399 Qingnian Road, Panlong District, Kunming, Yunnan 650011",
+        "phone": "+86-871-63158888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "昆明长水国际机场（KMG，约26公里）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供机场班车（Airport Shuttle: Not available）及区域接驳班车（Local Area Shuttle: Not available）"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确列出接受 American Express、Visa、MasterCard 及 China UnionPay"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "IHG官网明确注明标准房价不含免费早餐（须预订含早套餐或凭会员/行政礼遇）；自助早餐主要于2楼 Atrium Café 供应。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房",
+            "电梯通达所有楼层",
+            "符合ADA标准的无障碍电梯"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Crowne Plaza Kunming Executive Lounge",
+          "access_notes": "套房及行政楼层房型含行政酒廊使用礼遇，具体开放时段及儿童政策须到店前向酒店确认"
+        },
+        "parking_policy": "住客享免费每日场内自助停车（Complimentary daily self-parking）。",
+        "pet_policy": "不允许携带宠物（Pets are not allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "26 km from Kunming Changshui International Airport (KMG); complimentary daily self-parking; pets not allowed; breakfast not complimentary on standard rates; Crowne Plaza Kunming Executive Lounge."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 2:00 PM, check-out 12:00 PM (late check-out subject to availability), minimum check-in age 18; accepts Amex, Visa, MasterCard, China UnionPay; connecting rooms on request; accessible rooms & ADA-compliant elevators; phone +86-871-63158888."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Airport Shuttle: Not available; Local Area Shuttle: Not available."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Buffet breakfast served at Atrium Café on the 2nd floor."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.lijiang.amandayan",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江大研安缦酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Amandayan — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "安缦官网确认：所有入住均含每日早餐（于 The Lounge 供应）以及丽江三义机场（LJG，约 30 公里/50 分钟）或丽江火车站单程免费接送，连住两晚及以上含往返接送；提供 24/7 多语种礼宾与预订服务（电话 +86 888 533 9999，电邮 amandayan.res@aman.com）。官网未公开入离时间、接受外卡清单、押金、行李寄存、加床收费、无障碍、连通房、停车及宠物政策，须预订时向礼宾部直核。",
+      "summary_en": "Official Aman pages confirm all stays include daily breakfast (at The Lounge) and one-way transfer to/from Lijiang Sanyi Airport (LJG, ~30 km / 50 min) or Lijiang train station, with round-trip transfers included for stays of two or more consecutive nights, plus 24/7 multilingual concierge/reservations (+86 888 533 9999, amandayan.res@aman.com). Check-in/out times, accepted card networks, deposits, luggage storage, extra-bed fees, accessibility, connecting rooms, parking, and pet policies are not published on aman.com and must be confirmed directly.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认行程后尽早致信 amandayan.res@aman.com 或致电 +86 888 533 9999，提交航班/车次号以预约包含在房价内的丽江机场或火车站接送车。",
+        "若计划连住两晚及以上，向礼宾部同步确认去程与返程双向免费接送安排。",
+        "通过礼宾部一并核实具体入离时间、押金/外卡支付方式、儿童加床政策及停车或无障碍需求。",
+        "每日早餐已包含在所有入住中，抵达后可向礼宾确认 The Lounge 供应时段及当日免费文化活动排期。"
+      ],
+      "actionable_steps_en": [
+        "Email amandayan.res@aman.com or call +86 888 533 9999 with flight or rail details to schedule the included Lijiang Airport (LJG) or train station transfer.",
+        "For stays of two or more consecutive nights, confirm both arrival and departure legs of your complimentary round-trip transfer.",
+        "Confirm check-in/out times, accepted foreign credit cards, deposit requirements, extra-bed fees, parking, and any mobility needs directly with the Aman concierge.",
+        "Daily breakfast is included with all stays; verify The Lounge breakfast hours and scheduled daily cultural activities upon arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店位于狮子山顶并紧邻大研古城，距丽江三义机场约 30 公里（约 50 分钟车程），强烈建议提前预约酒店礼宾车以免自行拖行李进古城坡道。",
+        "安缦官网不公开具体入离时间、外卡卡组织列表、押金、加床费及宠物/无障碍细则，切勿按第三方平台猜测，务必邮件向礼宾部书面确认。",
+        "单晚入住仅含单程机场/车站接送，连住两晚及以上方含往返接送。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lj_amandayan",
+        "hotel_name_zh": "丽江大研安缦酒店",
+        "hotel_name_en": "Amandayan",
+        "brand_group": "Aman",
+        "official_url": "https://www.aman.com/resorts/amandayan",
+        "address_zh": "云南省丽江市古城区狮山路29号",
+        "address_en": "29 Shishan Road, Gucheng District, Lijiang Shi, Yunnan 674199, China",
+        "phone": "+86 888 533 9999",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "complimentary_shuttle",
+          "hubs_and_terminals": "丽江三义国际机场（LJG，约30公里/50分钟车程）及丽江火车站",
+          "advance_booking_notice": "须提前联系酒店礼宾部（amandayan.res@aman.com / +86 888 533 9999）预约",
+          "fee_summary": "官网明确标注所有入住含单程机场/火车站接送；连住2晚及以上含往返接送",
+          "notes": "礼宾部亦可按需安排区域内私人轿车/礼宾车接送（前往玉龙雪山、虎跳峡、白沙/束河古镇等）"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "官网确认所有入住均包含每日早餐（Daily breakfast），于大堂 The Lounge 供应云南本地特色与西式经典早餐。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.aman.com/resorts/amandayan",
+          "publisher": "Aman",
+          "tier": "S1",
+          "excerpt": "JSON-LD confirms address 29 Shishan Road, Gucheng District, Lijiang Shi, Yunnan 674199, phone +86 888 533 9999, email amandayan.res@aman.com, availableLanguage en and zh-hans."
+        },
+        {
+          "url": "https://www.aman.com/resorts/amandayan/accommodation/suites",
+          "publisher": "Aman",
+          "tier": "S1",
+          "excerpt": "All stays include one-way transportation to/from Lijiang Airport (LJG) / train station, daily breakfast, welcome fruit, in-room non-alcoholic refreshments, daily cultural activities, and round-trip airport/train station transfers for stays of two or more consecutive nights."
+        },
+        {
+          "url": "https://www.aman.com/resorts/amandayan/getting-here-amandayan",
+          "publisher": "Aman",
+          "tier": "S1",
+          "excerpt": "Amandayan is a 30 km scenic drive (~50 minutes) from Lijiang Sanyi International Airport (LJG); concierge arranges private transfers and regional limousine transfers on request."
+        },
+        {
+          "url": "https://www.aman.com/resorts/amandayan/dining",
+          "publisher": "Aman",
+          "tier": "S1",
+          "excerpt": "The Lounge serves daily breakfast of local specialties and Western classics; Man Yi Xuan and Tea House serve lunch/dinner."
+        },
+        {
+          "url": "https://www.aman.com/resorts/amandayan/contact-us",
+          "publisher": "Aman",
+          "tier": "S1",
+          "excerpt": "24/7 multilingual Aman Concierge & Central Reservations; China toll-free 4001 202612, international direct dials, and resort email amandayan.res@aman.com."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "parking_policy",
+        "pet_policy",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.lijiang.banyan-tree",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江悦榕庄｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Banyan Tree Lijiang — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "悦榕庄官网确认：入住 15:00、退房 12:00；位于束河龙泉路 34 号（距丽江三义机场 36 公里、距丽江火车站约 30 分钟车程）；提供场内住客停车且无限高/尺寸限制；明月餐厅每日供应国际及云南特色早餐（平日 07:00–10:30，周末 07:00–11:00）。官网未公开机场接送收费政策、接受外卡、押金、行李寄存、加床、无障碍、连通房及宠物政策，须提前致电 +86 888 533 1111 或致信 lijiang@banyantree.com 确认。",
+      "summary_en": "Official Banyan Tree pages confirm 15:00 check-in, 12:00 check-out, address No. 34 Longquan Road, Shuhe (36 km from Lijiang Sanyi Airport LJG; ~30 min drive from Lijiang Railway Station), on-site guest parking with no height/size restrictions, and breakfast at Ming Yue Restaurant (Mon–Fri 07:00–10:30, Sat–Sun 07:00–11:00). Airport transfer rules/fees, foreign cards, deposit, luggage storage, extra beds, accessibility, connecting rooms, and pet policies are not published on S1 and require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住时间 15:00、退房时间 12:00；如早抵丽江机场（36 公里）或丽江站（约 30 分钟车程），请提前邮件 lijiang@banyantree.com 确认接机报价及行李寄存安排。",
+        "打车或导航请核对官网登记地址“束河龙泉路34号”（与部分资料中的“束河悦榕路1号”指向同一片区），避免误导至大研古城入口。",
+        "如需在明月餐厅用早餐，留意平日 07:00–10:30、周末 07:00–11:00 的开放时段，并核实预订房价是否含早。",
+        "自驾宾客可直接使用场内停车场（官网 FAQ 确认无车高/尺寸限制），但是否收费及外卡刷卡/押金政策须到店前确认。"
+      ],
+      "actionable_steps_en": [
+        "Plan around 15:00 check-in and 12:00 check-out; email lijiang@banyantree.com or call +86 888 533 1111 in advance to verify airport transfer options (36 km from LJG) and luggage storage.",
+        "Give drivers the official street address 'No. 34 Longquan Road, Shuhe' (束河龙泉路34号) so you are not dropped off at Dayan Old Town.",
+        "Note Ming Yue Restaurant breakfast hours (07:00–10:30 weekdays; 07:00–11:00 weekends) and verify whether breakfast is included in your rate.",
+        "Self-driving guests have on-site parking with no height/size restrictions; confirm parking fee status, accepted foreign cards, and deposit terms directly."
+      ],
+      "pitfalls_or_warnings": [
+        "官网内部存在距离描述差异：首页 FAQ 称距丽江火车站 4 公里（约 30 分钟），而 /location 页写为 18 公里（约 30 分钟），请以约 30 分钟车程预留抵离缓冲。",
+        "官网仅列出停车可用但未标明免费与否，也未公开外卡卡组织、押金、加床及宠物条款，请勿轻信 OTA 二手规则。",
+        "官网交通页提示前往玉龙雪山（车程约 20 分钟）与虎跳峡需至少提前 1 天预约门票/行程。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lj_banyan_tree",
+        "hotel_name_zh": "丽江悦榕庄",
+        "hotel_name_en": "Banyan Tree Lijiang",
+        "brand_group": "Banyan Group (Banyan Tree)",
+        "official_url": "https://www.banyantree.com/china/lijiang",
+        "address_zh": "云南省丽江市古城区束河龙泉路34号（束河悦榕路）",
+        "address_en": "No.34 Longquan Road, Shuhe, Gucheng District, Lijiang, Yunnan 674100, China",
+        "phone": "+86 888 533 1111",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "丽江三义机场（LJG，36公里）；丽江火车站（约30分钟车程）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "官网列出距机场36公里及距火车站约30分钟车程，并提及可用酒店专车前往大研古城与玉龙雪山，但未公开机场/高铁接驳班车政策与收费"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "明月餐厅（Ming Yue Restaurant）供应国际与云南特色早午餐，开放时段周一至周五 07:00–10:30、周六及周日 07:00–11:00；是否含早及加购价须以预订房型条款为准。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "官网FAQ确认提供场内住客停车设施，且停车场无车辆高度或尺寸限制（是否免费未标明，须核实）。",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/lijiang",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "JSON-LD and FAQ: address No.34 Longquan Road, Shuhe, Gucheng District, Lijiang 674100; tel +86 888 533 1111; email lijiang@banyantree.com; check-in 15:00, check-out 12:00; on-site guest parking with no height/size restrictions; 36 km from Lijiang Sanyi Airport."
+        },
+        {
+          "url": "https://www.banyantree.com/china/lijiang/location",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Lijiang Train Station 18 km (approx. 30-minute drive); Dayan Old Town and Jade Dragon Snow Mountain 20 minutes by hotel car."
+        },
+        {
+          "url": "https://www.banyantree.com/china/lijiang/dining",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Ming Yue Restaurant serves international and Yunnan fare: 07:00–10:30 weekdays (07:00–11:00 Sat/Sun) and 11:00–14:00."
+        }
+      ],
+      "conflicts": [
+        "地址表述微差：主库地址列为“束河悦榕路1号（束河龙泉路34号） / Yuerong Road”，而官网 JSON-LD 与页眉标准地址为 No.34 Longquan Road, Shuhe, Gucheng District, Lijiang, Yunnan 674100。",
+        "官网内部里程冲突：首页 FAQ 称距丽江火车站 4 km（约 30 分钟车程），而 /location 页标注 18 km（约 30 分钟车程）；实际请以 30 分钟车程为准。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "pet_policy",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.lijiang.hotel-indigo",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江古城英迪格酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hotel Indigo Lijiang Ancient Town — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供丽江三义机场班车及区域班车；支持 Visa、MasterCard、American Express 与银联；1 楼 Charm 餐厅供应超长时段中西式自助早餐（06:30–13:30）；设 1 间无障碍客房及无障碍设施；住客可在毗邻丽江和府洲际酒店 G/LG 层免费停车。押金、行李寄存、加床、连通房、行政酒廊及宠物政策未在官网直页确认，须行前核实。",
+      "summary_en": "Official IHG pages confirm 15:00 check-in, 12:00 check-out, minimum age 18, no airport shuttle (LJG) or local area shuttle, Visa/MasterCard/Amex/UnionPay acceptance, Chinese & Western breakfast buffet at Charm Restaurant (1F) from 06:30–13:30, 1 accessible guest room plus accessible facilities, and complimentary self-parking on floors G and LG of the adjacent InterContinental Lijiang Ancient Town Resort. Deposit, luggage storage, extra beds, connecting rooms, executive lounge, and pet policies require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设机场班车，抵离丽江三义机场须自行打车或预约包车；如自驾抵达，直接驶入毗邻的丽江和府洲际度假酒店停车场 G 层或 LG 层即可免费自助停车。",
+        "入住时间 15:00 起（须满 18 岁），携带护照及 Visa/MasterCard/Amex 或银联卡办理登记，提前致电 +86-0888-5599111 确认古城入口接驳或行李协助。",
+        "1 楼大堂 Charm 餐厅早餐时段长达 06:30–13:30，适合高原首日慢节奏休整，入住前请核对确认单是否含早。",
+        "全酒店仅设 1 间无障碍客房，有行动无障碍需求者务必提前致电酒店锁定房型。"
+      ],
+      "actionable_steps_en": [
+        "Arrange private transport or taxi from Lijiang Sanyi Airport (no hotel shuttle). Self-driving guests park free on floors G and LG of the adjacent InterContinental Lijiang Ancient Town Resort.",
+        "Check in from 15:00 (min age 18) with passport and Visa/MasterCard/Amex or UnionPay; call +86-0888-5599111 ahead regarding Old Town drop-off and luggage assistance.",
+        "Take advantage of extended breakfast buffet hours (06:30–13:30) at Charm Restaurant (1F lobby), verifying whether breakfast is included in your rate.",
+        "Only 1 accessible guest room is listed on IHG.com; contact the hotel well in advance to reserve it if required."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店地处丽江古城南门片区且停车场与毗邻的和府洲际共用（G/LG 层），出租车/自驾请先确认落客点以免在古城石板路长距离拖箱。",
+        "官网明确不提供机场班车与区域班车，请勿依赖酒店免费接机。",
+        "无障碍客房仅 1 间；押金、行李寄存、加床、连通房与宠物政策均未在官网公开，须直接向酒店核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lj_hotel_indigo",
+        "hotel_name_zh": "丽江古城英迪格酒店",
+        "hotel_name_en": "Hotel Indigo Lijiang Ancient Town",
+        "brand_group": "IHG (Hotel Indigo)",
+        "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail",
+        "address_zh": "云南省丽江市古城区七一街兴文巷111号",
+        "address_en": "No. 111 Xingwen Lane, Qiyi Street, Gucheng District, Lijiang, Yunnan",
+        "phone": "+86-0888-5599111",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "丽江三义国际机场（LJG）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供丽江三义机场班车（Airport shuttle not available）及区域班车（No local area shuttle）"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确列出接受 American Express、Visa、MasterCard 及 China UnionPay"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "酒店1楼大堂 Charm 餐厅每日 06:30–13:30 供应中西式自助早餐（具体是否含早以预订确认单为准）。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房（共1间）",
+            "轮椅借用",
+            "无障碍登记前台",
+            "无障碍公共设施及指定无障碍自助停车位"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "住客可免费使用毗邻丽江和府洲际度假酒店停车场 G 层及 LG 层自助停车，另设指定无障碍自助停车位。",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, check-out 12:00 PM, minimum check-in age 18; accepts Amex, Visa, MasterCard, China UnionPay; no airport shuttle (LJG) and no local area shuttle; free self-parking at adjacent InterContinental G and LG floors; 1 accessible room & accessible features; front desk +86-0888-5599111."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Chinese and Western breakfast buffet served at Charm Restaurant (1st floor lobby) from 6:30 AM to 1:30 PM."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "pet_policy",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.lijiang.intercontinental",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江和府洲际度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "InterContinental Lijiang Ancient Town Resort — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网（现行有效酒店代码 ljgac）确认：入住 15:00、退房 12:00（延迟退房视房态）、最低入住年龄 18 岁；不提供丽江三义机场班车；支持 Visa、MasterCard、American Express 与银联；设 1 楼洲际行政俱乐部（10:00–23:00，含私密入离、每日早餐、下午茶及晚间鸡尾酒）；提供免费 G/LG 层约 150 个自助车位及 ADA 无障碍客房与设施。押金、行李寄存、加床、连通房及宠物政策未在官网公开，须致电 +86-0888-5588888 核实。",
+      "summary_en": "Official IHG pages (live property code ljgac) confirm 15:00 check-in, 12:00 check-out (late check-out subject to availability), min check-in age 18, no airport shuttle (LJG), Visa/MasterCard/Amex/UnionPay acceptance, Club InterContinental lounge on 1F (10:00–23:00 with private check-in/out, breakfast, afternoon tea, evening cocktails), complimentary self-parking (~150 controlled-access spaces on G/LG floors), and ADA-compliant accessible rooms/routes. Deposit, luggage storage, extra beds, connecting rooms, and pet policies are not published on S1.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不提供丽江三义机场班车，抵离请安排出租车或专车；自驾宾客可免费停放于 G 层及 LG 层受控停车场（约 150 个车位）。",
+        "如预订洲际行政房或套房，可前往 1 楼 Club InterContinental（10:00–23:00）享受专属私密入离办理、每日早餐、下午茶及晚间鸡尾酒。",
+        "入住时间 15:00 起（须满 18 岁），携带护照及 Visa/MasterCard/Amex 或银联卡，行前致电 +86-0888-5588888 确认押金与行李寄存细则。",
+        "如需无障碍客房（含宽敞卫浴回转空间、扶手与手持花洒），请预订时同步注明需求。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi or private car from Lijiang Sanyi Airport as no hotel airport shuttle is offered; in-house guests get complimentary daily self-parking (~150 spaces on G/LG floors).",
+        "Guests booked in Club InterContinental rooms/suites may use the 1F Club Lounge (10:00–23:00) for private check-in/out, daily breakfast, afternoon tea, and evening cocktails.",
+        "Check in from 15:00 (min age 18) with passport and Visa/MasterCard/Amex or UnionPay; call +86-0888-5588888 to confirm incidental deposit and luggage storage policies.",
+        "Request ADA-compliant accessible rooms (with bathroom grab bars, turning space, and handheld shower) directly upon booking."
+      ],
+      "pitfalls_or_warnings": [
+        "官方网址路径冲突提醒：主库旧链接使用酒店代码 ljgxy，IHG 官网现行有效代码为 ljgac（.../lijiang/ljgac/hoteldetail），请认准 ljgac 核对实时条款。",
+        "酒店不设机场班车，晚间航班抵达丽江三义机场请提前预留地面交通。",
+        "押金标准、免费行李寄存、加床收费、连通房及宠物政策未在 IHG 官网公开，须直接向酒店核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lj_intercontinental",
+        "hotel_name_zh": "丽江和府洲际度假酒店",
+        "hotel_name_en": "InterContinental Lijiang Ancient Town Resort",
+        "brand_group": "IHG (InterContinental)",
+        "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgac/hoteldetail",
+        "address_zh": "云南省丽江市古城区祥和路276号",
+        "address_en": "276 Xianghe Road, Gucheng District, Lijiang, Yunnan",
+        "phone": "+86-0888-5588888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "丽江三义国际机场（LJG）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供丽江三义机场班车（Airport shuttle not available）"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确列出接受 American Express、Visa、MasterCard 及 China UnionPay"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "酒店内设餐厅提供每日早餐，洲际行政房及套房权益含 Club InterContinental 每日早餐；普通房型是否含早视所订房价套餐。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "轮椅友好/无障碍客房",
+            "符合ADA标准的客房与无障碍通道",
+            "卫浴宽敞回转空间、手持花洒及安全扶手",
+            "无障碍停车位"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club InterContinental（洲际行政俱乐部）",
+          "access_notes": "位于1楼，每日 10:00–23:00 开放；预订洲际行政房/套房宾客享专属私密入离办理、每日早餐、下午茶及晚间鸡尾酒"
+        },
+        "parking_policy": "住客享免费每日自助停车，位于 G 层与 LG 层约150个车位，设受控门禁及无障碍车位。",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgac/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, check-out 12:00 PM (late check-out subject to availability), minimum check-in age 18; accepts Amex, Visa, MasterCard, China UnionPay; phone +86-0888-5588888; Club InterContinental privileges (private check-in/out, daily breakfast, afternoon tea, evening cocktails)."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgac/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "No airport shuttle to/from Lijiang Sanyi Airport (LJG); complimentary daily self-parking on G and LG floors (~150 controlled-access spaces with accessible parking)."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgac/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Club InterContinental lounge located on 1st floor open daily 10:00 AM to 11:00 PM; on-site restaurants including Basil Leaf, Tea Lounge, and Lobby Lounge."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/tw/zh/lijiang/ljgac/hoteldetail/accessibility",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Wheelchair-accessible ADA-compliant guest rooms and routes, bathroom clear turning space, handheld shower with hose, and bathroom grab bars/handrails."
+        }
+      ],
+      "conflicts": [
+        "官网酒店代码/URL差异：主库 targets 记录为 .../lijiang/ljgxy/hoteldetail，而 IHG 官网当前实际有效路径代码为 ljgac（https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgac/hoteldetail）。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.dali.hilton-resort",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "dali"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大理实力希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Dali Resort & Spa — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "希尔顿官网确认：入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供大理机场班车；免费自助停车并配电动车充电桩；官网支付列表明示接受 American Express、MasterCard、China UnionPay 与 Diners Club（未明列 Visa，须行前复核）；设行政酒廊、无障碍客房、婴儿床，但不提供可确约连通房；1 号楼 3 层 Spices 餐厅供应每日早餐（平日 06:30–10:30，周末 06:30–11:00）；允许携带 10 kg 以内小型宠物（不可退费用 ¥350）。押金、行李寄存与成人加床收费未在官网公开。",
+      "summary_en": "Official Hilton pages confirm 15:00 check-in, 12:00 check-out, min age 18, no Dali Airport shuttle, complimentary self-parking with EV charging, accepted cards listed as American Express, MasterCard, China UnionPay, and Diners Club (Visa not explicitly listed on that page — recheck), Executive Lounge, accessible rooms, cribs available, no confirmed connecting rooms, breakfast at Spices (Bldg 1, 3F; 06:30–10:30 weekdays / 06:30–11:00 weekends), and pet-friendly small dogs up to 10 kg (¥350 non-refundable fee). Deposit, luggage storage, and adult extra-bed fees require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不提供大理机场（DLU）班车，抵离机场或大理高铁站请提前安排出租车或网约车；自驾享免费自助停车及电动车充电桩。",
+        "办理入住时间为 15:00（须满 18 岁），如仅持 Visa 卡结账，建议行前致电 +86 872 668 8888 复核 Visa POS 机受理情况并准备 MasterCard/Amex/移动支付备用。",
+        "多口家庭出行注意：官网明确标注不提供可确约连通房（Confirmed connecting rooms: Not available），如需相邻房或婴儿床请尽早致电协调。",
+        "1 号楼 3 层 Spices 餐厅平日早餐 06:30–10:30、周末延至 11:00，不含早房型可在餐厅前台现付；携小型宠物（≤10 kg）须预留 ¥350 不可退清洁费。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi or ride-hailing from Dali Airport (DLU) or Dali Railway Station since no airport shuttle is offered; self-parking and EV charging are complimentary on-site.",
+        "Check in from 15:00 (min age 18). Because Hilton's payment list explicitly cites Amex, MasterCard, UnionPay, and Diners Club without listing Visa, confirm Visa acceptance via +86 872 668 8888 or carry a backup card.",
+        "Families should note confirmed connecting rooms are not available; request adjacent rooms or cribs in advance.",
+        "Breakfast is served at Spices (Building 1, 3F; 06:30–10:30 weekdays, 06:30–11:00 weekends) with walk-in payment available if excluded from rate; pets up to 10 kg incur a ¥350 non-refundable fee."
+      ],
+      "pitfalls_or_warnings": [
+        "希尔顿官网支付卡种列表中列明 Amex/MasterCard/UnionPay/Diners Club，未明文列出 Visa，持 Visa 外宾务必提前核实或备选卡种。",
+        "不提供可确约连通房（Confirmed connecting rooms: Not available），家庭结伴订多间房须提前向酒店沟通同层邻近房。",
+        "不提供大理机场班车；酒店位于苍山感通寺山麓片区，进出古城及车站需预留车程。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_dl_hilton_resort",
+        "hotel_name_zh": "大理实力希尔顿酒店",
+        "hotel_name_en": "Hilton Dali Resort & Spa",
+        "brand_group": "Hilton",
+        "official_url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/",
+        "address_zh": "云南省大理白族自治州大理市七里桥感通路以南（近感通寺与苍山风景区）",
+        "address_en": "South of Gantong Road, Qili Bridge (near Gantong Temple & Cangshan), Dali, Yunnan",
+        "phone": "+86 872 668 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "大理机场（DLU）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "希尔顿官网明确标注不提供大理机场班车（Dali Airport shuttle: Not available）"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club"
+          ],
+          "notes": "希尔顿官网酒店信息页明示接受 American Express、MasterCard、China UnionPay 及 Diners Club；未在该列表明文列出 Visa，须到店前复核"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "官网明确提供婴儿床（Cribs available）、儿童看护及儿童菜单；成人加床收费与上限未公开，须提前确认。",
+        "breakfast_policy": "每日早餐于1号楼3层 Spices 餐厅供应，工作日 06:30–10:30、周末 06:30–11:00；若所订房价不含早，可于餐厅前台现付购买。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房",
+            "无障碍通行通道及公共设施"
+          ]
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge（行政酒廊）",
+          "access_notes": "官网确认设有行政酒廊，适用于行政房型及合规希尔顿荣誉客会钻卡会员，具体时段须到店核实"
+        },
+        "parking_policy": "免费自助停车（Complimentary self-parking），配备电动车充电桩。",
+        "pet_policy": "允许携带小型宠物犬（体重上限 10 kg），需缴纳不可退宠物费 ¥350.00。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Phone +86 872 668 8888; check-in 15:00, check-out 12:00; Executive Lounge available; Dali Airport shuttle not available; confirmed connecting rooms not available; complimentary self-parking with EV charging; cribs available; pets allowed up to 10 kg (¥350 non-refundable fee)."
+        },
+        {
+          "url": "https://www.hilton.com/ja/hotels/dlugthi-hilton-dali-resort-and-spa/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Minimum age to check-in 18; accepted credit cards listed as American Express, China Union Pay, Diner's Club, and MasterCard; accessible rooms available."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/dining/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Daily breakfast at Spices (Building 1, 3F): 06:30–10:30 weekdays, 06:30–11:00 weekends; payable at restaurant front desk if not included in rate."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "foreign_cards_accepted.visa"
+      ]
+    },
+    {
+      "id": "hotel_ops.dali.hotel-indigo-erhai",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "dali"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大理洱海天域英迪格酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hotel Indigo Dali Erhai — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：入住 15:00、退房 12:00（支持延迟退房申请）、最低入住年龄 18 岁；不提供机场班车；支持 Visa、MasterCard、American Express 与银联；提供免费每日自助停车及无障碍车位；设 2 间无障碍客房及坡道入口；受当地规定限制不允许携带宠物；邻里餐厅营业 06:30–22:30。押金、免费行李寄存、加床、连通房与行政酒廊未在官网公开，须致电 +86-872-2222222 核实。",
+      "summary_en": "Official IHG pages confirm 15:00 check-in, 12:00 check-out (late check-out available), min age 18, no airport shuttle, Visa/MasterCard/Amex/UnionPay acceptance, complimentary daily self-parking with accessible spaces, 2 accessible guest rooms with ramp access, no pets allowed per local regulations, and on-site Neighborhood Cafe open 06:30–22:30. Deposit, luggage storage, extra beds, connecting rooms, and executive lounge are not published on S1 and require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店位于下关洱海滨海大道 15 号且不设机场班车，从大理站或大理机场抵达请打车/网约车前往；自驾住客享免费每日自助停车。",
+        "15:00 起凭护照办理入住（须满 18 岁），可直接刷 Visa/MasterCard/Amex 或银联卡，行前致电 +86-872-2222222 核实押金及行李寄存安排。",
+        "酒店为减塑环保物业（Single-use plastic-free）且标注有限客房清洁（Limited housekeeping），如有每日清扫或特定洗漱用品需求请于前台说明。",
+        "全酒店仅设 2 间无障碍客房，有需求者须提前致电锁定；宠物不可入内。"
+      ],
+      "actionable_steps_en": [
+        "Take a taxi or ride-hailing car from Dali Railway Station or Dali Airport (no hotel airport shuttle); complimentary daily self-parking is available on-site.",
+        "Check in from 15:00 (min age 18) with passport and Visa/MasterCard/Amex or UnionPay; call +86-872-2222222 to confirm deposit and luggage storage terms.",
+        "Note that IHG lists this property as single-use plastic-free with limited housekeeping; request preferred housekeeping schedule at check-in.",
+        "Reserve early if needing one of the 2 accessible guest rooms; pets are not permitted."
+      ],
+      "pitfalls_or_warnings": [
+        "官网明确标注“有限客房清洁（Limited housekeeping）”与“无一次性塑料（Single-use plastic-free）”，建议自备习惯的个人护理用品并按需向前台预约清洁。",
+        "受当地法规限制不允许携带宠物；不提供机场班车。",
+        "押金预授权、免费行李寄存、加床收费及连通房情况未在官网公开，须提前确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_dl_hotel_indigo_erhai",
+        "hotel_name_zh": "大理洱海天域英迪格酒店",
+        "hotel_name_en": "Hotel Indigo Dali Erhai",
+        "brand_group": "IHG (Hotel Indigo)",
+        "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail",
+        "address_zh": "云南省大理白族自治州大理市下关镇滨海大道015号",
+        "address_en": "No. 15 Binhai Avenue, Xiaguan Town, Dali, Yunnan",
+        "phone": "+86-872-2222222",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "大理机场（DLU）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供机场班车（does not offer an airport shuttle service）"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确列出接受 American Express、China UnionPay、MasterCard 及 Visa"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "酒店内设邻里餐厅（Neighborhood Cafe）每日 06:30–22:30 营业，供应国际及本地菜品；早餐是否含在房价内及单买价格须视房型条款核实。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房（2间）",
+            "坡道入口",
+            "无障碍餐厅座席",
+            "无障碍自助停车位"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费每日场内自助停车（Complimentary daily self-parking），含无障碍车位与坡道入口。",
+        "pet_policy": "不允许携带宠物（IHG官网明确注明受当地法规限制禁止宠物入内）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, check-out 12:00 PM (late check-out available), min age 18; front desk +86-872-2222222; accepts Amex, China UnionPay, MasterCard, Visa; 2 accessible rooms with ramp access & accessible restaurant seating; complimentary daily self-parking; pets not allowed due to local regulations."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Neighborhood Cafe serves international cuisine daily from 6:30 AM to 10:30 PM."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Single-use plastic-free hotel; limited housekeeping; complimentary daily self-parking; indoor pool & fitness center."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.dali.linden-centre-xizhou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "dali"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "喜林苑（喜洲古镇杨品相宅）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The Linden Centre (Xizhou Heritage Courtyard Hotel) — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "喜林苑中英文官网直采确认：旗舰院落杨品相宅位于喜洲镇城北村 5 号（1948 年建全国重点文保白族院落，16 间客房），电话 +86 872 2452988 / +86 199 8727 8131、电邮 reservations@linden-centre.com；入住免费包含双人早餐、自行车租赁、喜洲早市游览及杨品相宅讲解；提供付费接送服务；明确公示加床费（加床垫 260 元/晚、3 周岁以下婴儿床 160 元/晚，前台收取）；田园双卧奢享套房为联通大床+双床格局（可住 4 人）。入离时间、接受外卡、押金、行李寄存、无障碍、停车及宠物政策未在官网公开，须邮件确认。",
+      "summary_en": "Directly verified on The Linden Centre's official English and Chinese websites: flagship Yang Pinxiang House (built 1948, 16 rooms) sits at #5 Cheng Bei Village, Xizhou Town, Dali (+86 872 2452988 / +86 199 8727 8131, reservations@linden-centre.com). Official room terms confirm complimentary breakfast for two, bicycle rental, Xizhou morning market tour, and heritage mansion tour; paid transfer service; published extra-bed fees (extra mattress RMB 260/night; crib under age 3 RMB 160/night, paid at front desk); and a connecting two-bedroom Family Suite (King + Twin, sleeps 4). Check-in/out times, foreign card acceptance, deposit, luggage storage, accessibility, parking, and pet policies are not published on S1 and require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "喜洲距大理古城约 20 公里、距下关城区约 35 公里，建议提前通过 reservations@linden-centre.com 或 +86 872 2452988 预约酒店付费接送车并核实车费与接车点。",
+        "务必向酒店书面确认您预订的是喜洲“杨品相宅（城北村5号）”，避免与同在喜洲的宝成府院（富春里3号）、杨卓然院（染衣巷73号）或大理古城银苍小院混淆。",
+        "入住前同步核实具体入离时间、是否受理外卡（Visa/Mastercard/Amex）及押金政策；如需加床垫（260 元/晚）或婴儿床（160 元/晚，限 3 岁以下），提前确认对应房型是否支持。",
+        "善用房费内含的免费项目：双人早餐、自行车租赁、每日喜洲早市导览及杨品相宅建筑讲解。"
+      ],
+      "actionable_steps_en": [
+        "Xizhou is ~20 km north of Dali Old Town and ~35 km from Xiaguan; email reservations@linden-centre.com or call +86 872 2452988 in advance to arrange the hotel's paid transfer service.",
+        "Confirm your reservation is specifically for Yang's House (#5 Cheng Bei Village) rather than sister properties The Linden Commons (#3 FuChunLi), Yang Zhuo Ran (#73 Ranyi Lane), or Dali Old Town.",
+        "Verify check-in/out times, foreign credit card acceptance, deposit rules, and parking/stair accessibility directly; request extra mattress (RMB 260/night) or crib under age 3 (RMB 160/night) in advance.",
+        "Enjoy complimentary stay inclusions listed on the official site: breakfast for two, bicycle rental, Xizhou morning market tour, and guided tour of Yang's House."
+      ],
+      "pitfalls_or_warnings": [
+        "喜林苑在大理喜洲及古城共有多处分院，杨品相宅（城北村5号）与宝成府院（The Linden Commons）步行约 10 分钟距离且设施清单不同（宝成府院列出停车场，杨品相宅未列），抵店前务必核对院落名称与地址。",
+        "官网中英文取消条款存在细微表述差异：英文页写提前 7 天外免费、3–7 天收 50%、3 天内或未到收 100%；中文房型页写距入住 7 天（含）以内不退款。下单请以书面确认单条款为准。",
+        "杨品相宅为 1948 年历史木构白族合院，官网未披露电梯或无障碍设施，行动不便或携大件行李宾客务必行前确认楼层与搬运协助；此外第一进院落一楼每日 13:00–17:00 对非住客免费开放参观。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_dl_linden_centre_xizhou",
+        "hotel_name_zh": "喜林苑（喜洲古镇杨品相宅）",
+        "hotel_name_en": "The Linden Centre (Xizhou Heritage Courtyard Hotel)",
+        "brand_group": "The Linden Centre (喜林苑)",
+        "official_url": "https://www.linden-centre.com/",
+        "address_zh": "云南省大理白族自治州大理市喜洲镇城北村5号",
+        "address_en": "#5 Cheng Bei Village, Xizhou Town, Dali City, Yunnan Province, China",
+        "phone": "+86 872 2452988",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "大理机场 / 大理站方向（喜洲距大理古城约20公里、距下关城区约35公里）",
+          "advance_booking_notice": "须提前通过 reservations@linden-centre.com 或 +86 872 2452988 预约",
+          "fee_summary": "中文官网房型页明确列为“付费服务：接送服务”，具体价格须预订时向酒店询价",
+          "notes": "同时提供付费定制旅行、票务及洗衣服务"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "中文官网房型条款明示：加床垫 260 元/晚；加婴儿床（3周岁以下）160 元/晚；加床服务视具体房型而定，费用在前台直接收取。",
+        "breakfast_policy": "中文官网房型页明确将“双人早餐 / 早餐”列为免费服务，另含免费自行车租赁、喜洲早市游览及杨品相宅讲解。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.linden-centre.com/index.php?m=content&c=index&a=lists&catid=21",
+          "publisher": "The Linden Centre",
+          "tier": "S1",
+          "excerpt": "Yang's House (original Linden Centre, opened 2008): room categories including Family Suite; bar, library, tea room, dining rooms, children's room, complimentary daily tour; cancellation policy (7 days free, 3–7 days 50%, <=3 days/no-show 100%)."
+        },
+        {
+          "url": "https://www.linden-centre.com/index.php?m=content&c=index&a=lists&catid=62",
+          "publisher": "The Linden Centre",
+          "tier": "S1",
+          "excerpt": "Contact details: The Linden Centre #5 Cheng Bei village, Xizhou Town, Dali City, Yunnan; +86 872 2452988 / +86 199 8727 8131; reservations@linden-centre.com."
+        },
+        {
+          "url": "https://zh.linden-centre.com/index.php?m=content&c=index&a=lists&catid=78",
+          "publisher": "The Linden Centre (喜林苑中文官网)",
+          "tier": "S1",
+          "excerpt": "杨品相宅（1948年建，一进三院落16间客房）；第一院落一楼每日13:00–17:00免费对非住客开放参观。"
+        },
+        {
+          "url": "https://zh.linden-centre.com/index.php?m=content&c=index&a=show&catid=78&id=10",
+          "publisher": "The Linden Centre (喜林苑中文官网)",
+          "tier": "S1",
+          "excerpt": "免费服务含双人早餐、叫早、自行车租赁、喜洲早市游览、杨品相宅讲解；付费服务含接送服务；加床垫260元/晚，3周岁以下婴儿床160元/晚，前台直接收取。"
+        },
+        {
+          "url": "https://zh.linden-centre.com/index.php?m=content&c=index&a=show&catid=78&id=16",
+          "publisher": "The Linden Centre (喜林苑中文官网)",
+          "tier": "S1",
+          "excerpt": "田园双卧奢享套房（二层约40㎡）：联通的大床房+双床房（共用一个卫生间），入住人数4人。"
+        }
+      ],
+      "conflicts": [
+        "中英文官网取消政策口径略有差异：英文杨品相宅页载明距入住3–7天取消收50%、3天内收100%；中文房型详情页载明距入住7天（含）以内不退款。请以实际预订确认单为准。"
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "parking_policy",
+        "pet_policy",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.jiuzhaigou.banyan-tree",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九寨沟悦榕庄｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Banyan Tree Jiuzhaigou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "悦榕庄官网直采确认：入住 15:00、退房 12:00；位于保华乡保海公路 1 号（距九寨黄龙机场 147 公里/约 3 小时车程，距九寨沟景区 60 公里/约 70 分钟车程）；与本地专职交通服务商合作提供付费机场/车站接送及代驾专车（须向前台预约）；明月餐厅每日 07:00–09:30 供应中西式早餐，官网部分套餐含双人早。官网设施页特别公告：水疗中心与泳池目前因维护暂停开放。外卡、押金、行李寄存、加床、无障碍、连通房、停车及宠物政策未在官网公开，须致电 +86 837 889 8888 核实。",
+      "summary_en": "Directly verified on Banyan Tree's official website: 15:00 check-in, 12:00 check-out; located at No. 1 Baohai Road, Baohua Town (147 km / ~3h drive from Jiuzhai Huanglong Airport JZH; 60 km / ~70 min drive from Jiuzhaigou National Park); paid airport/train station transfers and chauffeur services available via partnered local transport by contacting the front desk (+86 837 889 8888, jiuzhaigou@banyantree.com); breakfast at Ming Yue Restaurant 07:00–09:30 (included in select official offers). Official facilities page warns Banyan Tree Spa and Swimming Pool are closed for maintenance until further notice. Foreign cards, deposit, luggage storage, extra beds, accessibility, connecting rooms, parking, and pet policies require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店位于保华乡山顶而非漳扎镇景区沟口，距九寨黄龙机场约 3 小时车程、距九寨沟景区约 70 分钟车程，抵离务必提前联系前台（+86 837 889 8888 / jiuzhaigou@banyantree.com）预约付费专车。",
+        "入住时间 15:00 后、退房时间 12:00 前；预约接送车时一并核实外卡刷卡（Visa/Mastercard/Amex）、押金、加床及免费停车细则。",
+        "留意明月餐厅早餐时间较早（07:00–09:30），若计划清晨赴九寨沟景区游览（单程约 70 分钟），建议提前向礼宾确认早班车与早餐衔接。",
+        "行前复核官网公告的“水疗中心与泳池维护停业”最新恢复状态，避免影响度假预期。"
+      ],
+      "actionable_steps_en": [
+        "Because the resort sits in Baohua Town (~3h / 147 km from JZH Airport and ~70 min / 60 km from Jiuzhaigou National Park), contact +86 837 889 8888 or jiuzhaigou@banyantree.com well ahead to reserve the partnered paid transfer/chauffeur service.",
+        "Plan for 15:00 check-in and 12:00 check-out; confirm accepted foreign credit cards, deposit, extra-bed fees, and parking directly when booking transfers.",
+        "Note the early Ming Yue breakfast window (07:00–09:30) and factor in the ~70-minute mountain drive to Jiuzhaigou Valley entrance.",
+        "Re-confirm the current reopening status of Banyan Tree Spa and the swimming pool, which the official facilities page lists as closed for maintenance until further notice."
+      ],
+      "pitfalls_or_warnings": [
+        "官网 /facilities 页明确提示：Banyan Tree Spa 与泳池目前因维护暂停开放直至另行通知（closed for maintenance until further notice）。",
+        "地理位置提醒：酒店距九寨沟国家公园约 60 公里（约 70 分钟山路车程）、距九寨黄龙机场约 147 公里（约 3 小时车程），远于漳扎镇中查沟片区酒店。",
+        "官网未公开接受外卡清单、押金、行李寄存、加床、停车与宠物政策，务必提前书面核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jzg_banyan_tree",
+        "hotel_name_zh": "九寨沟悦榕庄",
+        "hotel_name_en": "Banyan Tree Jiuzhaigou",
+        "brand_group": "Banyan Group (Banyan Tree)",
+        "official_url": "https://www.banyantree.com/china/jiuzhaigou",
+        "address_zh": "四川省阿坝藏族羌族自治州九寨沟县保华乡保海公路1号",
+        "address_en": "No. 1 Baohai Road, Baohua Town, Jiuzhaigou County, Aba, Sichuan 623400, China",
+        "phone": "+86 837 889 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "九寨黄龙机场（JZH，147公里/约3小时车程）、附近火车站及九寨沟汽车站（18公里/30分钟车程）",
+          "advance_booking_notice": "须提前联系酒店前台（+86 837 889 8888 / jiuzhaigou@banyantree.com）预订",
+          "fee_summary": "官网FAQ注明与专职本地交通服务商合作提供付费机场/车站接送及专车代驾服务（for a fee），具体报价须向前台询价",
+          "notes": "距九寨沟国家公园约60公里（约70分钟车程）"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "明月餐厅（Ming Yue）每日 07:00–09:30 供应中西式早餐；官网部分直订套餐（如 Advance Purchase / BAR 含早价）含双人每日早餐，亦提供不含早房价。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/jiuzhaigou",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "JSON-LD & FAQ: address No. 1 Baohai Road, Baohua Town, Jiuzhaigou 623400; phone +86 837 889 8888; email jiuzhaigou@banyantree.com; check-in after 3:00 PM, check-out before 12:00 PM; partnered local transport for paid airport/train transfers via front desk."
+        },
+        {
+          "url": "https://www.banyantree.com/china/banyan-tree-jiuzhaigou/location",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Jiuzhai Huanglong Airport (JZH) 147 km / 3h drive; Jiuzhaigou Coach Station 18 km / 30 min drive; Jiuzhaigou National Park 60 km / 70 min."
+        },
+        {
+          "url": "https://www.banyantree.com/china/banyan-tree-jiuzhaigou/dining",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Ming Yue serves Chinese and international breakfast 7:00 am – 9:30 am."
+        },
+        {
+          "url": "https://www.banyantree.com/china/banyan-tree-jiuzhaigou/facilities",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Closure notice: Banyan Tree Spa and Swimming pool are closed for maintenance until further notice."
+        },
+        {
+          "url": "https://www.banyantree.com/china/jiuzhaigou/offers",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Select official packages (Advance Purchase / Best Available Rate with breakfast) include daily breakfast for two adults; room-only rates also available."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "parking_policy",
+        "pet_policy",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.jiuzhaigou.conrad-jiuzhaigou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九寨沟康莱德酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Conrad Jiuzhaigou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "希尔顿官网确认：入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供九寨黄龙机场（约 75.6 公里）班车，但可联系礼宾部协助安排交通；支持 Visa、MasterCard、American Express、Diners Club 及银联；提供免费场内自助停车（距主楼约 500 米，带遮蔽/安保/电动车充电桩，无代客泊车）；设无障碍设施、连通房、婴儿床，Basin 餐厅每日供应自助早餐；允许携 1 只 ≤10 kg 且肩高 <35 cm 的犬/猫入住（不可退费 ¥600，须提前 24 小时预约）。押金、免费行李寄存与行政酒廊未在官网明示。",
+      "summary_en": "Official Hilton pages confirm 15:00 check-in, 12:00 check-out, min check-in age 18, no airport shuttle from Jiuzhai Huanglong Airport (~75.6 km; concierge can assist with transportation), Visa/MasterCard/Amex/Diners Club/UnionPay acceptance, complimentary covered/secured self-parking (~500 m from hotel, in/out privileges, EV charging, no valet), accessible amenities, connecting rooms, cribs, daily breakfast buffet at Basin, and pet-friendly policy (1 dog or cat <=10 kg and <35 cm height, ¥600 non-refundable fee, 24h advance booking required). Deposit, free luggage storage, and executive lounge require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不提供机场班车，从九寨黄龙机场（约 75.6 公里）或黄龙九寨高铁站抵离请提前致电 +86 837 819 8000 请礼宾部协助安排车辆。",
+        "自驾宾客注意：免费自助停车场位于距酒店约 500 米处（带遮蔽与安保、配充电桩），酒店不提供代客泊车，可先在主楼落客卸行李再停放。",
+        "办理入住 15:00 起（须满 18 岁），支持 Visa/MasterCard/Amex/Diners/银联；如需连通房或婴儿床，预订时提前备注。",
+        "携宠出行须至少提前 24 小时预约，严格遵守单房限 1 只犬/猫、体重 ≤10 kg、肩高 <35 cm 及 ¥600 不可退收费规定。"
+      ],
+      "actionable_steps_en": [
+        "No airport shuttle is provided from Jiuzhai Huanglong Airport (~75.6 km); contact the concierge at +86 837 819 8000 to organize airport or rail transfers.",
+        "Self-driving guests should drop luggage at the entrance first: complimentary covered self-parking (with EV chargers) is located ~500 meters away and valet parking is unavailable.",
+        "Check in from 15:00 (min age 18) with Visa, MasterCard, Amex, Diners Club, or UnionPay; request connecting rooms or cribs when booking.",
+        "Pet travelers must book at least 24 hours in advance (max 1 dog or cat <=10 kg and <35 cm height; ¥600 non-refundable fee)."
+      ],
+      "pitfalls_or_warnings": [
+        "免费自助停车场距酒店主体约 500 米且无代客泊车，雨雪天气或携大件行李请先在入口卸客。",
+        "不提供机场班车，距九寨黄龙机场约 75.6 公里，切勿临近抵达才寻找交通。",
+        "宠物政策严格（限重 10 kg、限高 35 cm、限 1 只且须提前 24 小时预约，收费 ¥600 不可退）；押金与免费行李寄存细则须行前向酒店确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jzg_conrad_jiuzhaigou",
+        "hotel_name_zh": "九寨沟康莱德酒店",
+        "hotel_name_en": "Conrad Jiuzhaigou",
+        "brand_group": "Hilton (Conrad)",
+        "official_url": "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/",
+        "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查沟入口处",
+        "address_en": "Zhongcha Valley Entrance, Zhangzha Town, Jiuzhaigou, Sichuan 623402, China",
+        "phone": "+86 837 819 8000",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "九寨黄龙机场（JZH，约75.6公里）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "希尔顿官网明确标注不提供机场班车（Airport shuttle: Not available），但可联系礼宾部协助安排交通"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club"
+          ],
+          "notes": "希尔顿官网确认接受 American Express、China UnionPay、Diners Club、MasterCard 及 Visa"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "官网设施页确认提供婴儿床（Cribs）；成人加床收费与规则未公开，须提前核实。",
+        "breakfast_policy": "Basin 餐厅每日供应自助早餐（everyday breakfast buffet），具体是否含早视所订房价套餐。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍设施与服务（Accessible amenities）"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内自助停车（距酒店约500米，设遮蔽与安保并支持多次进出，配备电动车充电桩）；不提供代客泊车。",
+        "pet_policy": "允许携宠入住：每房限1只犬或猫，体重上限 10 kg、身高不超过 35 cm，不可退宠物费 ¥600.00，须至少提前24小时预订，设宠物菜单与专属遛宠区。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, check-out 12:00 PM; phone +86 837 819 8000; Zhangzha Town, Jiuzhaigou 623402; ~11 km to Jiuzhai Valley National Park."
+        },
+        {
+          "url": "https://www.hilton.com/en-gb/hotels/jzhcici-conrad-jiuzhaigou/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Airport shuttle not available (Jiuzhai Huanglong Airport ~75.6 km; concierge can arrange transport); complimentary self-parking ~500 m from hotel (covered, secured, in/out privileges; valet unavailable)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/amenities/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Pets allowed (¥600 non-refundable fee, 10 kg max, <35 cm height, 1 dog or cat, 24h advance booking, pet menu & walking area); connecting rooms, accessible amenities, cribs, EV charging, digital key, concierge."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/dining/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Basin restaurant serves an everyday breakfast buffet."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.jiuzhaigou.hilton-resort",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九寨绿发希尔顿度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Jiuzhaigou Resort — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "希尔顿官网确认：入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供九寨黄龙机场（约 75.9 公里/90 分钟）班车；支持 Visa、MasterCard、American Express、Diners Club 与银联；提供免费场内自助停车及电动车充电桩；支持可确约连通房（Confirmed Connecting Rooms）、无障碍客房与婴儿床；OPEN 全日餐厅每日 06:30–10:30 供应自助早餐（不含早房型另收费）；宠物友好（限重 10 kg 以内小型宠物，不可退费 ¥350，设专属遛宠区）。押金、免费行李寄存及行政酒廊未在官网确认。",
+      "summary_en": "Official Hilton pages confirm 15:00 check-in, 12:00 check-out, min age 18, no shuttle to Jiuzhai Huanglong Airport (~75.9 km / 90 min), Visa/MasterCard/Amex/Diners Club/UnionPay acceptance, complimentary on-site self-parking with EV chargers, Confirmed Connecting Rooms, accessible rooms, cribs, buffet breakfast at OPEN all-day dining (06:30–10:30, fee applies if excluded from rate), and pet-friendly rooms (small pets <=10 kg, ¥350 non-refundable fee, dedicated walking area). Deposit, free luggage storage, and executive lounge require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店距九寨沟国家公园约 10–12 公里、距九寨黄龙机场约 75.9 公里，且不提供机场班车，请提前自行安排机场/高铁站专车接驳。",
+        "多口家庭可直接在希尔顿官网或通过客服锁定“可确约连通房（Confirmed Connecting Rooms）”，并按需预约婴儿床。",
+        "入住时间 15:00 起（须满 18 岁），支持主流外卡（Visa/MasterCard/Amex/Diners）及银联；行前可联系 +86 837 779 9999 或 Jiuzhaigou.info@hilton.com 核实押金与行李寄存。",
+        "计划清晨入沟的旅客可于 OPEN 全日餐厅 06:30 开餐即用早餐；携小型宠物（≤10 kg）须预订宠物房并准备 ¥350 不可退费用。"
+      ],
+      "actionable_steps_en": [
+        "Arrange private transport from Jiuzhai Huanglong Airport (~75.9 km / 90 min) or HSR station, as no airport shuttle is operated by the resort.",
+        "Families can book Confirmed Connecting Rooms directly through Hilton channels and request cribs in advance.",
+        "Check in from 15:00 (min age 18) with Visa, MasterCard, Amex, Diners Club, or UnionPay; contact +86 837 779 9999 or Jiuzhaigou.info@hilton.com to verify deposit and luggage storage.",
+        "OPEN restaurant serves breakfast buffet 06:30–10:30 (ideal before early Jiuzhaigou park entry); pets <=10 kg are welcome in pet-friendly rooms for a ¥350 non-refundable fee."
+      ],
+      "pitfalls_or_warnings": [
+        "官网明确不提供九寨黄龙机场班车（Not available），高原山路夜间车少，请务必提前安排接驳。",
+        "标准房型如不含早，OPEN 餐厅自助早餐需另行付费；大堂“JIU”为大堂吧/酒廊而非专属行政酒廊，请勿混淆钻卡酒廊礼遇。",
+        "携宠仅限 10 kg 以内小型宠物并收取 ¥350 不可退费用；押金与免费行李寄存细则须行前确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jzg_hilton_resort",
+        "hotel_name_zh": "九寨绿发希尔顿度假酒店",
+        "hotel_name_en": "Hilton Jiuzhaigou Resort",
+        "brand_group": "Hilton",
+        "official_url": "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/",
+        "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查村",
+        "address_en": "Zhongcha Village, Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan",
+        "phone": "+86 837 779 9999",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "九寨黄龙机场（JZH，约75.9公里/90分钟车程）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "希尔顿官网明确标注不提供九寨黄龙机场班车（Jiuzhai Huanglong Airport: Not available）"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club"
+          ],
+          "notes": "希尔顿官网酒店信息页明确接受 American Express、MasterCard、Visa、Diners Club 及 China UnionPay"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "官网明确提供婴儿床（Cribs available）；成人加床规则与费用未公开，须提前确认。",
+        "breakfast_policy": "OPEN 全日餐厅每日 06:30–10:30 供应自助早餐，如所订房价不含早则另行收费。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房（Accessible rooms）"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内自助停车及电动车充电桩（EV charging stations）。",
+        "pet_policy": "允许携宠入住（Pet-friendly rooms）：小型宠物限重 10 kg 以内，不可退宠物费 ¥350.00，设专属遛宠区。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, check-out 12:00 PM; phone +86 837 779 9999; email Jiuzhaigou.info@hilton.com; pet-friendly rooms, connecting rooms, accessible rooms, cribs, digital key, EV charging."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Min age 18; accepts Amex, MasterCard, Visa, Diners Club, China UnionPay; Confirmed Connecting Rooms available; Jiuzhai Huanglong Airport shuttle not available (~75.9 km); complimentary self-parking; pets <=10 kg with ¥350 non-refundable fee & walking area."
+        },
+        {
+          "url": "https://www.hilton.com/en-gb/hotels/jzhjihi-hilton-jiuzhaigou-resort/dining/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "OPEN all-day dining restaurant serves buffet breakfast 06:30–10:30 (surcharge if not included in rate)."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.jiuzhaigou.hotel-indigo",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九寨英迪格酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hotel Indigo Jiuzhai — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：入住 15:00（支持延迟退房申请，标准退房时间未在官网直页确认）、最低入住年龄 18 岁；不提供九寨黄龙机场及区域班车；支持 Visa、MasterCard、American Express 与银联；提供免费每日场内自助停车（支持多次进出、配大巴/房车位及电动车充电桩）；提供连通房及无障碍客房/ADA 电梯/坡道车位；1 楼邻里餐厅每日 06:30–10:30 供应含酥油茶等藏羌特色早餐。退房截止时间、押金、行李寄存、加床、行政酒廊及宠物政策须致电 +86-0837-7777700 或致信 res@lnljh.com 确认。",
+      "summary_en": "Official IHG pages confirm 15:00 check-in (late check-out subject to availability; standard check-out time not confirmed directly on S1), min age 18, no airport or local shuttle from JZH, Visa/MasterCard/Amex/UnionPay acceptance, complimentary daily self-parking (in/out privileges, bus/RV spaces, EV charging), connecting rooms, accessible rooms/ADA elevators/curb-ramp accessible parking, and breakfast at Neighbourhood Cafe (1F, 06:30–10:30 featuring Tibetan butter tea and local items). Standard check-out time, deposit, luggage storage, extra beds, executive lounge, and pet policy require confirmation via +86-0837-7777700 or res@lnljh.com.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设机场班车及区域班车，请提前自行安排九寨黄龙机场或黄龙九寨高铁站接驳，或致信 res@lnljh.com 咨询专车衔接。",
+        "入住时间 15:00 起（须满 18 岁），支持 Visa/MasterCard/Amex 及银联；办理时向前台核实标准退房时间、押金预授权及行李寄存安排。",
+        "家庭或同行旅客可提前申请连通房；自驾或包车旅客享免费每日自助停车（含 EV 充电桩与多次进出权限）。",
+        "1 楼邻里餐厅早餐时间为 06:30–10:30，适合早起入沟前用餐，请确认所订房价是否含早。"
+      ],
+      "actionable_steps_en": [
+        "Arrange private transfer from Jiuzhai Huanglong Airport or HSR station (no hotel airport or local area shuttle); email res@lnljh.com for local car options.",
+        "Check in from 15:00 (min age 18) with Visa, MasterCard, Amex, or UnionPay; verify standard check-out time, incidental deposit, and luggage storage at front desk.",
+        "Request connecting rooms or designated accessible rooms in advance; self-driving guests enjoy free on-site parking with in/out privileges and EV charging.",
+        "Neighbourhood Cafe (1F) serves breakfast daily 06:30–10:30; confirm whether breakfast is included in your rate."
+      ],
+      "pitfalls_or_warnings": [
+        "官网明确标注不提供机场班车与区域班车，且 IHG 官网要求就宠物政策直接向单体酒店核实。",
+        "酒店为减塑环保物业（Single-use plastic-free），且标准退房时间、押金及加床政策未在 IHG 官网直页明示，须直接致电 +86-0837-7777700 核实。",
+        "酒店位于漳扎镇鲁能胜地/郎寨村片区，预订接驳车时建议同时提供中英文酒店全称与电话。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jzg_hotel_indigo",
+        "hotel_name_zh": "九寨英迪格酒店",
+        "hotel_name_en": "Hotel Indigo Jiuzhai",
+        "brand_group": "IHG (Hotel Indigo)",
+        "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail",
+        "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇鲁能胜地美丽汇",
+        "address_en": "Luneng Gorgeous Town, Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan 623402, China",
+        "phone": "+86-0837-7777700",
+        "check_in_time": "15:00",
+        "check_out_time": null,
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "四川九寨黄龙机场（JZH）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供机场班车及区域班车，需另行安排专车或公共交通"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确接受 American Express、China UnionPay、MasterCard 及 Visa"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "酒店1楼邻里餐厅（Neighbourhood Cafe）每日 06:30–10:30 供应自助早餐及酥油茶等藏羌特色餐点，具体是否含早视房型条款。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "指定无障碍客房",
+            "符合ADA标准的无障碍电梯",
+            "带坡道的无障碍自助停车位",
+            "轮椅无障碍街边停车位"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "免费每日场内自助停车（支持多次进出），配大巴/货车/房车车位及电动车充电桩。",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/gb/en/jiuzhaigou/lnljh/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, late check-out subject to availability, min age 18; front desk +86-0837-7777700, res@lnljh.com; accepts Amex, China UnionPay, MasterCard, Visa; connecting rooms; ADA elevators, accessible rooms & parking; free daily self-parking with in/out privileges & EV charging; no airport or local shuttle."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/gb/en/jiuzhaigou/lnljh/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Neighbourhood Cafe (Floor 1) serves daily breakfast 6:30 AM – 10:30 AM featuring butter tea, steamed buns, and regional/buffet options."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check_out_time",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "pet_policy",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.jiuzhaigou.rissai-valley",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "日赛谷丽思卡尔顿隐世酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Rissai Valley, a Ritz-Carlton Reserve — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "丽思卡尔顿官网直采（JSON-LD 与 FAQ）确认：全独栋别墅（87 栋），入住 15:00、退房 12:00；不提供免费机场班车，但提供场内私人专车及礼宾车/商务车服务（距九寨黄龙机场 78 公里，临近黄龙九寨及松潘高铁站）；接受现金、信用卡及非接触式移动支付（具体外卡卡组织未逐一列明）；明确提供行李寄存与 24 小时礼宾；波日村餐厅供应单点及半自助早餐；免费场内自助停车、长时停车、免费代客泊车及电动车充电桩；全酒店禁烟且禁携宠物（免费接待服务犬）；配备完善的无障碍别墅与动线；员工通晓中/英/德/荷语。",
+      "summary_en": "Directly verified via live ritzcarlton.com JSON-LD and page text: 87 stand-alone villas; 15:00 check-in, 12:00 check-out; no complimentary airport shuttle (JZH 78 km; near Huanglong Jiuzhai & Songpan railway stations), but on-property Private Car and Limousine/Van services are available; accepts cash, credit cards (specific foreign card networks not enumerated — recheck), and contactless mobile payments; Luggage Storage and 24-hour concierge confirmed; à la carte/semi-buffet breakfast at Bo Ri Village; complimentary self, long-term, and valet parking plus EV charging; smoke-free, no pets (service animals welcome without fee/documentation); comprehensive mobility-accessible villas/routes; staff speak Chinese, English, German, and Dutch.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设免费班车，抵离九寨黄龙机场（78 公里）或黄龙九寨高铁站须提前致电 +86 0837-8199999 联系 24 小时礼宾部预约场内私人专车或礼宾车并确认费用。",
+        "入住时间 15:00、退房时间 12:00；酒店明确提供行李寄存服务，早到或退房后可交由礼宾寄存。",
+        "虽然官网标注接受现金与信用卡，但未逐一列明外卡卡组织及押金标准，境外旅客请行前核实 Visa/Mastercard/Amex 受理与预授权规则。",
+        "如需无障碍独栋别墅（含无障碍淋浴间、扶手及全公共区域无障碍动线），预订时请致电 +86 0837-8199999 锁定。"
+      ],
+      "actionable_steps_en": [
+        "No free airport shuttle is offered (JZH is 78 km; Huanglong Jiuzhai & Songpan train stations are nearby); contact the 24-hour concierge at +86 0837-8199999 to arrange Private Car or Limousine/Van transfers and confirm pricing.",
+        "Plan for 15:00 check-in and 12:00 check-out; on-site Luggage Storage is explicitly confirmed for early arrivals or late departures.",
+        "Confirm specific foreign credit card networks (Visa/MasterCard/Amex) and incidental deposit terms ahead of arrival, as the site only states 'Cash, Credit Cards, Contactless mobile payments'.",
+        "Call +86 0837-8199999 to reserve mobility-accessible villas (roll-in shower, grab rails, accessible routes across pool/spa/fitness/dining)."
+      ],
+      "pitfalls_or_warnings": [
+        "官网数据异常提醒：丽思卡尔顿官网页面字面印有“Minimum Age to Check In: 6”，疑似儿童入住年龄字段误填；按中国境内旅馆登记法规，独立办理入住仍须年满 18 周岁，请务必行前与酒店核实。",
+        "全酒店 87 栋均为独栋别墅且完全禁烟、禁止宠物（服务犬除外）；不设传统行政酒廊（仅有大堂酒廊 Lobby Lounge）。",
+        "具体外卡卡组织、押金预授权与加床政策未在官网细化，须在预订后向礼宾部书面确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jzg_rissai_valley",
+        "hotel_name_zh": "日赛谷丽思卡尔顿隐世酒店",
+        "hotel_name_en": "Rissai Valley, a Ritz-Carlton Reserve",
+        "brand_group": "Marriott (Ritz-Carlton Reserve)",
+        "official_url": "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/",
+        "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查沟",
+        "address_en": "Zhongcha Valley, Zhangzha Town, Jiuzhaigou, Sichuan 623402, China",
+        "phone": "+86 0837-8199999",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "九寨黄龙机场（JZH，78.0公里）、成都双流（410公里）/天府机场（466公里）；附近高铁站为黄龙九寨站及松潘站",
+          "advance_booking_notice": "须提前联系24小时礼宾部（+86 0837-8199999）预约",
+          "fee_summary": "官网注明各机场均不提供免费班车，但场内提供 Private Car Service 及 Limousine/Van Service，费用须向礼宾部询价",
+          "notes": "官网三大机场栏目均明确标注 This hotel does not provide shuttle service"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [
+            "Credit Cards (unspecified networks)",
+            "Contactless mobile payments",
+            "Cash"
+          ],
+          "notes": "官网注明接受现金、信用卡及非接触式移动支付，未逐一列明外卡卡组织，须提前复核"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": true,
+        "luggage_storage_notes": "丽思卡尔顿官网 JSON-LD 设施清单明确确认提供行李寄存（Luggage Storage: true）及24小时礼宾服务。",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "波日村餐厅（Bo Ri Village）供应单点及半自助早餐（兼营午晚餐，主打川味面食与本地风味）；具体是否含早视所订房价套餐。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍行动友好客房（Mobility accessible rooms）",
+            "无障碍淋浴间（Roll-in Shower）与浴缸/卫浴防滑扶手",
+            "无障碍洗手台与自闭门锁",
+            "电梯及主入口至泳池/健身中心/水疗/餐厅/会议区的全无障碍通行路线",
+            "免费接待服务犬（无需费用或额外证明）"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内自助停车、长时停车、免费代客泊车及电动车充电桩（视车位情况）。",
+        "pet_policy": "不允许携带宠物（Pets Not Allowed）；服务犬免收费且无需证明文件即可同行。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/",
+          "publisher": "The Ritz-Carlton / Marriott International",
+          "tier": "S1",
+          "excerpt": "Directly fetched JSON-LD & page text: Zhongcha Valley, Zhangzha Town, Jiuzhaigou 623402; +86 0837-8199999; check-in 15:00, check-out 12:00; no shuttle from JZH (78 km)/CTU/TFU, on-property Private Car & Limousine/Van service; Cash/Credit Cards/Contactless mobile payments; Luggage Storage; free self/long-term/valet parking + EV chargers; smoke-free, pets not allowed (service animals welcome); detailed mobility-accessible villas & routes; staff speak Chinese, English, German, Dutch; Bo Ri Village breakfast."
+        }
+      ],
+      "conflicts": [
+        "官网字段异常：ritzcarlton.com 实时页面显示 'Minimum Age to Check In: 6'，明显不符合常规成人独立登记规范，已将 min_check_in_age 设为 null 并列入待复核清单。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "foreign_cards_accepted",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.xishuangbanna.anantara-xishuangbanna",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳安纳塔拉度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Anantara Xishuangbanna Resort — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "安纳塔拉官网及官方 Fact Sheet PDF 确认：入住 15:00、退房 12:00；位于勐腊县勐仑镇罗梭江畔（距景洪/嘎洒机场及高铁站约 60 公里/1 小时车程），可应要求安排礼宾车接送；曼飞龙餐厅每日 06:30–10:30 供应亚式与西式自助早餐（官网多款直订优惠含双人早）；所有客房及泳池别墅均支持加床，皇家三卧泳池别墅由一卧与两卧别墅通过私密通道连通；提供场内停车及电动车充电桩。外卡受理、押金、行李寄存、无障碍客房、行政酒廊及宠物政策未在西双版纳分店官网明示，须行前核实。",
+      "summary_en": "Verified via official Anantara web pages and the resort's official Fact Sheet PDF: 15:00 check-in, 12:00 check-out; located in Menglun Town, Mengla County (~60 km / 1h scenic drive from Xishuangbanna Gasa/Jinghong Airport and HSR station) with limousine transfers available on request; daily Asian & Western breakfast buffet at Manfeilong (06:30–10:30, included in select direct offers); extra beds permitted across all room/villa types; Royal Three-Bedroom Pool Villa links a 1BR and 2BR villa via private pathway; on-site parking with EV charging stations. Property-specific foreign card networks, deposit, luggage storage, accessible rooms, executive lounge, and pet policy require direct verification via +86 691 893 6666 or xishuangbanna@anantara.com.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店位于勐腊县勐仑镇（紧邻中科院热带植物园），距西双版纳机场及高铁站约 1 小时车程（约 60 公里），建议提前致电 +86 691 893 6666 或致信 xishuangbanna@anantara.com 预约礼宾车接送并确认车费。",
+        "入住时间 15:00、退房时间 12:00；预订时同步核实前台外卡（Visa/Mastercard/Amex）刷卡政策、押金标准及行李寄存安排。",
+        "家庭或多人结伴可优先核实官方 Fact Sheet 确认的加床规则（基础房上限 2 成人+1 儿童或 3 成人，安纳塔拉泳池别墅上限 2 成人+2 儿童或 3 成人）及私密通道相连的皇家三卧泳池别墅。",
+        "曼飞龙餐厅早餐时段 06:30–10:30，预订时请核对优惠方案是否已含双人自助早餐。"
+      ],
+      "actionable_steps_en": [
+        "Because the resort lies in Menglun Town (~60 km / 1h drive from Xishuangbanna Airport and HSR station), contact +86 691 893 6666 or xishuangbanna@anantara.com in advance to book limousine pick-up and confirm rates.",
+        "Plan for 15:00 check-in and 12:00 check-out; verify accepted foreign card networks, incidental deposit, and luggage storage directly with the resort.",
+        "Review family capacity from the official Fact Sheet: extra beds are available in all room/villa categories (up to 2A+1C or 3A in standard rooms/2BR villas; 2A+2C or 3A in Anantara Pool Villas), and Royal Pool Villa connects a 1BR and 2BR villa via private pathway.",
+        "Manfeilong serves breakfast buffet daily 06:30–10:30; confirm whether your direct rate includes breakfast for two."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店不在景洪市区而在勐腊县勐仑镇，往返机场、高铁站及星光夜市单程约 1 小时，请预留充足接驳时间。",
+        "官网资料册中的货币与信用卡提示仅系中国旅游通用说明，未逐一列明本酒店前台受理外卡清单；此外安纳塔拉其他分店（如贵阳）的宠物条款并不适用于西双版纳店，携宠或外卡使用须直接向本店确认。",
+        "官方 URL 差异：主库使用旧路径 /en/china/xishuangbanna，现行官方规范路径为 https://www.anantara.com/en/xishuangbanna。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xsbn_anantara_xishuangbanna",
+        "hotel_name_zh": "西双版纳安纳塔拉度假酒店",
+        "hotel_name_en": "Anantara Xishuangbanna Resort",
+        "brand_group": "Minor Hotels (Anantara)",
+        "official_url": "https://www.anantara.com/en/xishuangbanna",
+        "address_zh": "云南省西双版纳傣族自治州勐腊县勐仑镇罗梭江畔（紧邻中科院热带植物园）",
+        "address_en": "Menglun Town, Mengla County, Xishuangbanna, Yunnan Province 666303, P.R. China",
+        "phone": "+86 691 893 6666",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "西双版纳嘎洒/景洪国际机场（JHG）及高铁站（距酒店约60公里/1小时车程）",
+          "advance_booking_notice": "须提前联系酒店礼宾/预订部（xishuangbanna@anantara.com / +86 691 893 6666）预约",
+          "fee_summary": "官网联络页注明可按需安排礼宾车接送（limousine pick-up/transfer upon request），具体车费须提前询价",
+          "notes": "官网同时提及可使用本地分时租车合作渠道，详情须向酒店咨询"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "官方 Fact Sheet 仅提及中国主要城市中高端酒店普遍支持 Visa/MasterCard/Amex，未单独列明本店前台受理清单，须行前核实"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "官方 Fact Sheet（第5页）确认全部客房及别墅均支持加床（Extra Bed: Yes）：基础客房及两卧别墅上限 2成人+1儿童或3成人，安纳塔拉泳池别墅上限 2成人+2儿童或3成人；具体加床收费须向酒店确认。",
+        "breakfast_policy": "曼飞龙餐厅（Manfeilong）每日 06:30–10:30 供应亚式及西式自助早餐；官网多款直订优惠（如 Advance Purchase / Stay Longer）包含双人每日自助早餐。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供场内停车及电动车充电桩（EV Charging Stations）；是否收费未标明，建议核实。",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.anantara.com/en/xishuangbanna",
+          "publisher": "Anantara Hotels, Resorts & Spas",
+          "tier": "S1",
+          "excerpt": "Check-in 15:00, check-out 12:00; ~1-hour drive from Xishuangbanna Jinghong International Airport and HSR station; on-site parking and EV charging stations."
+        },
+        {
+          "url": "https://www.anantara.com/en/xishuangbanna/contact",
+          "publisher": "Anantara Hotels, Resorts & Spas",
+          "tier": "S1",
+          "excerpt": "Phone +86 691 893 6666, email xishuangbanna@anantara.com; ~60 km / 1h drive from airport; limousine pick-up/transfer can be arranged upon request."
+        },
+        {
+          "url": "https://www.anantara.com/en/xishuangbanna/offers",
+          "publisher": "Anantara Hotels, Resorts & Spas",
+          "tier": "S1",
+          "excerpt": "Direct booking offers (e.g., Advance Purchase / Stay Longer) include daily buffet breakfast for two persons."
+        },
+        {
+          "url": "https://www.anantara.com/uploads/minor/anantara/documents/anantara-xishuangbanna-resort/hotel-info/anantara_xishuangbanna_factsheet.pdf",
+          "publisher": "Anantara Hotels, Resorts & Spas",
+          "tier": "S1",
+          "excerpt": "Official Fact Sheet PDF: address Menglun Town, Mengla County, Xishuangbanna 666303; Extra Bed: Yes across all room/villa types with occupancy table; Royal Pool Villa links 1BR + 2BR pool villas via private pathway; Manfeilong breakfast buffet 06:30–10:30."
+        }
+      ],
+      "conflicts": [
+        "官方 URL 路径更新：主库 targets 记录为 https://www.anantara.com/en/china/xishuangbanna，现行官方规范页面为 https://www.anantara.com/en/xishuangbanna。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "pet_policy",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.xishuangbanna.crowne-plaza-parkview",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳融创皇冠假日度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Crowne Plaza Resort Xishuangbanna Parkview — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：位于景洪市融创国际旅游度假区迎宾路 88 号，电话 +86-691-8996000；入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供西双版纳嘎洒机场班车及区域班车；支持 Visa、MasterCard、American Express 与银联；提供免费每日场内自助停车（132 个车位，含无障碍车位）；设 3 间无障碍客房及 ADA 无障碍公区，提供连通房；集全日餐厅供应 06:30–10:30 早餐；不允许携带宠物。押金、行李寄存、加床与行政酒廊未在官网公开，须行前核实。",
+      "summary_en": "Official IHG pages confirm address No. 88 Yingbin Road, Sunac International Tourism Resort, Jinghong (phone +86-691-8996000); 15:00 check-in, 12:00 check-out, min age 18; no airport shuttle from JHG and no local area shuttle; Visa/MasterCard/Amex/UnionPay accepted; complimentary daily self-parking (132 spaces including accessible spaces); 3 accessible guest rooms & ADA-compliant common areas; connecting rooms available; breakfast at Ji All Day Dining (06:30–10:30); no pets allowed. Deposit, luggage storage, extra beds, and executive lounge require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不提供西双版纳嘎洒机场（JHG）班车及区域接驳班车，抵离请打车或网约车前往融创国际旅游度假区迎宾路 88 号。",
+        "入住时间 15:00 起（须满 18 岁），凭护照及 Visa/MasterCard/Amex 或银联卡办理；行前致电 +86-691-8996000 核实押金与行李寄存政策。",
+        "家庭旅客可提前申请连通房，或预订 3 间无障碍客房之一；自驾享 132 个免费自助停车位。",
+        "集全日餐厅（Ji All Day Dining）早餐时间为 06:30–10:30，请核对预订确认单是否含早；禁携宠物入内。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi or ride-hailing from Xishuangbanna Gasa Airport (JHG) or HSR station to No. 88 Yingbin Road, Sunac Resort, as no airport or local shuttle is offered.",
+        "Check in from 15:00 (min age 18) with passport and Visa/MasterCard/Amex or UnionPay; call +86-691-8996000 to verify incidental deposit and luggage storage.",
+        "Request connecting rooms or one of the 3 accessible guest rooms when booking; complimentary on-site self-parking (132 spaces) is provided.",
+        "Breakfast is served at Ji All Day Dining Restaurant (06:30–10:30); verify rate inclusion and note pets are not allowed."
+      ],
+      "pitfalls_or_warnings": [
+        "IHG 官网明确标注不提供机场班车及区域班车，往返景洪市区景点与机场须自行叫车。",
+        "宠物不允许入内；押金标准、免费行李寄存、加床收费与是否设有行政酒廊未在官网公开，须行前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xsbn_crowne_plaza_parkview",
+        "hotel_name_zh": "西双版纳融创皇冠假日度假酒店",
+        "hotel_name_en": "Crowne Plaza Resort Xishuangbanna Parkview",
+        "brand_group": "IHG (Crowne Plaza)",
+        "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail",
+        "address_zh": "云南省西双版纳傣族自治州景洪市融创国际旅游度假区迎宾路88号",
+        "address_en": "No. 88 Yingbin Road, Sunac International Tourism Resort, Jinghong, Xishuangbanna, Yunnan 666100",
+        "phone": "+86-691-8996000",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "西双版纳嘎洒国际机场（JHG）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供西双版纳嘎洒国际机场班车及区域班车"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确列出接受 American Express、China UnionPay、MasterCard 及 Visa"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "集全日餐厅（Ji All Day Dining / JI Café）供应每日早餐（06:30–10:30），具体是否含早视所订房价。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房（3间）",
+            "坡道入口与全楼层无障碍电梯",
+            "无障碍登记前台与无障碍卫生间",
+            "指定无障碍停车位"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费每日场内自助停车（共132个车位，含指定无障碍停车位）。",
+        "pet_policy": "不允许携带宠物（Pets are not allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Address No. 88 Yingbin Road, Sunac International Tourism Resort, Jinghong 666100; front desk +86-691-8996000; check-in 3:00 PM, check-out 12:00 PM; pets not allowed."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/tw/zh/jinghong/jhgxb/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Min age 18; accepts Amex, UnionPay, MasterCard, Visa; 3 accessible rooms, connecting rooms, ADA ramp/elevators/restrooms/registration desk; complimentary self-parking (132 spaces incl. accessible)."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/gb/en/jinghong/jhgxb/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "No airport shuttle from Xishuangbanna Gasa International Airport (JHG); no local area shuttle."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "JI Café / Ji All Day Dining Restaurant serves daily breakfast (6:30 AM – 10:30 AM), plus Xiang Chinese Restaurant and Lobby Lounge."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.xishuangbanna.intercontinental-xishuangbanna",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳洲际度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "InterContinental Xishuangbanna Resort — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：位于景洪市曼弄枫片区景帕杭路 8 号，电话 +86-0691-2728888、电邮 reservation@icbanna.com；入住 14:00、退房 12:00、最低入住年龄 18 岁；不提供酒店机场班车及区域班车（可选私人礼宾车或高铁站公交衔接）；提供免费每日露天自助停车（约 150 车位，支持多次进出，含 2 个无障碍车位及 2 个电动车充电桩）；设洲际行政俱乐部及完善的 ADA 无障碍客房与卫浴设施；Noo Sam 全日餐厅供应三餐；仅允许导盲犬免费入内，禁止其他宠物。接受外卡卡组织清单、押金、行李寄存、加床与连通房未在官网公开，须行前核实。",
+      "summary_en": "Official IHG pages confirm address No. 8 Jingpahang Road, Mannongfeng District, Jinghong (+86-0691-2728888, reservation@icbanna.com); 14:00 check-in, 12:00 check-out, min age 18; no airport or local shuttle (private limousines or public transit via Xishuangbanna Railway Station available); complimentary daily outdoor self-parking (~150 spaces, in/out privileges, 2 accessible spaces, 2 EV chargers); Club InterContinental lounge; ADA-compliant accessible rooms and bathroom fixtures; Noo Sam All Day Dining; guide dogs welcome free of charge, no other pets permitted. Specific foreign card networks, deposit, luggage storage, extra beds, and connecting rooms require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设免费机场或区域班车，抵离西双版纳嘎洒机场或西双版纳高铁站可提前致电 +86-0691-2728888 / 致信 reservation@icbanna.com 预约私人礼宾车或自行打车。",
+        "入住时间 14:00 起（须满 18 岁），到店前请核实前台受理外卡（Visa/Mastercard/Amex）清单、押金预授权与免费行李寄存细则。",
+        "预订洲际行政房或持相关会员礼遇者，抵达前请核实 Club InterContinental 的开放时段及早餐安排（常规餐饮位于 Noo Sam 全日餐厅）。",
+        "如需无障碍客房（含内置淋浴座椅、扶手、加高坐便器及平坦无障碍车位）或携导盲犬同行，预订后及时通知酒店备妥。"
+      ],
+      "actionable_steps_en": [
+        "No airport or local shuttle is operated; arrange taxi or contact +86-0691-2728888 / reservation@icbanna.com for private limousine transfers from JHG Airport or Xishuangbanna Railway Station.",
+        "Check in from 14:00 (min age 18); confirm accepted foreign credit cards, deposit requirements, and luggage storage directly with the resort.",
+        "Verify Club InterContinental operating hours and breakfast inclusion (Noo Sam All Day Dining) before arrival.",
+        "Notify the hotel in advance if reserving an ADA-compliant accessible room (with built-in shower transfer seat, grab bars, tall toilet) or traveling with a guide dog."
+      ],
+      "pitfalls_or_warnings": [
+        "IHG 官网明确不提供酒店运营的机场班车和区域班车，请勿把私人礼宾车误以为免费班车。",
+        "除视障宾客随行导盲犬外，禁止携带任何其他宠物入园。",
+        "外卡卡组织列表、押金金额、免费行李寄存、加床收费及连通房政策未在 IHG 官网直页公开，须提前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xsbn_intercontinental_xishuangbanna",
+        "hotel_name_zh": "西双版纳洲际度假酒店",
+        "hotel_name_en": "InterContinental Xishuangbanna Resort",
+        "brand_group": "IHG (InterContinental)",
+        "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail",
+        "address_zh": "云南省西双版纳傣族自治州景洪市旅游度假区曼弄枫片区景帕杭路8号",
+        "address_en": "No. 8 Jingpahang Road, Mannongfeng District, Xishuangbanna, Yunnan 666100, China",
+        "phone": "+86-0691-2728888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "西双版纳嘎洒国际机场（JHG）及西双版纳高铁站",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网交通页明确标注不提供机场班车与区域班车；可另行安排私人礼宾车（Private limousines）或搭乘公共交通衔接西双版纳站"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "酒店内设 Noo Sam 全日餐厅供应每日早中晚餐，是否含早及加购价视预订房型或行政礼遇。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍/轮椅友好客房及ADA合规动线",
+            "卫浴扶手、加高坐便器、宽敞回转空间、手持花洒及内置淋浴座椅",
+            "2个无障碍停车位（平坦地面及坡道直达入口）"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club InterContinental（洲际行政俱乐部）",
+          "access_notes": "IHG官网餐饮/设施页确认设有专属洲际行政俱乐部，具体开放时段及准入礼遇须以确认单为准"
+        },
+        "parking_policy": "提供免费每日露天自助停车（约150个车位，支持多次进出，含大巴/房车位、2个无障碍车位及2个电动车充电桩）。",
+        "pet_policy": "仅允许视障宾客携带导盲犬免费入内，禁止其他宠物进入酒店区域。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 2:00 PM, check-out 12:00 PM, min age 18; front desk +86-0691-2728888, reservation@icbanna.com; no airport shuttle (JHG) and no local shuttle (private limousines & Xishuangbanna Railway Station transit available); free daily self-parking (~150 spaces, in/out privileges, 2 EV chargers, 2 accessible spaces)."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Guide dogs accompanying sight-impaired guests permitted at no extra charge; no other pets allowed on premises."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Noo Sam All Day Dining serves breakfast, lunch, and dinner; Club InterContinental exclusive lounge/dining featured on-site."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/rooms",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "ADA-compliant wheelchair-accessible rooms with grab bars, tall toilets, clear turning spaces, handheld shower hoses, and built-in transfer shower seats."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "foreign_cards_accepted"
+      ]
+    },
+    {
+      "id": "hotel_ops.xishuangbanna.sheraton-grand-xishuangbanna",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳喜来登大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Sheraton Grand Xishuangbanna Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "万豪官网确认：位于景洪市嘎洒镇（距嘎洒机场约 6 公里，邻近西双版纳站及客运站），电话 +86 691-8991111；入住 15:00、退房 12:00、最低入住年龄 18 岁；场内提供收费区域班车（Local Shuttle，¥100.00）及私人专车/礼宾车服务；接受现金、信用卡及非接触式移动支付（具体外卡卡组织未逐一列明）；免费场内停车配电动车充电桩；全酒店禁烟且禁携宠物；设行政酒廊（Club Lounge，适用行政房/套房）及无障碍客房（可选浴缸或无障碍淋浴间）；盛宴标帜餐厅（Feast）供应餐饮，部分万豪套餐含早。外卡卡组织、押金、行李寄存、加床与连通房须行前核实。",
+      "summary_en": "Official Marriott pages confirm Gasa Town, Jinghong location (~6 km from Gasa Airport, near Xishuangbanna Station & Bus Terminal; phone +86 691-8991111); 15:00 check-in, 12:00 check-out, min age 18; paid on-property Local Shuttle (¥100.00) plus private car/limousine/van services; accepts cash, credit cards (specific foreign card networks not enumerated — recheck), and contactless mobile payments; complimentary on-site parking with EV charging; smoke-free, no pets; Club Lounge access on applicable club rooms/suites; mobility-accessible rooms (tub or roll-in shower); Feast Restaurant on-site with breakfast-inclusive packages available. Card networks, deposit, luggage storage, extra beds, and connecting rooms require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店位于嘎洒镇温泉旅游片区，距嘎洒机场仅约 6 公里；如需使用场内收费班车（官网标注 Local Shuttle ¥100.00）或预约礼宾专车，请提前致电 +86 691-8991111 确认起终点与班次。",
+        "办理入住 15:00 起（须满 18 岁），到店前请核实前台受理外卡（Visa/Mastercard/Amex）清单及押金预授权标准。",
+        "预订行政房或行政套房（Club Suite）及合规万豪旅享家精英会员可享 Club Lounge 行政酒廊礼遇，请确认酒廊开放时间及盛宴餐厅（Feast）早餐权益。",
+        "如需无障碍客房（可选无障碍淋浴间或浴缸），预订时直接勾选或致电备注；全酒店禁烟且禁止宠物入内。"
+      ],
+      "actionable_steps_en": [
+        "Located ~6 km from Gasa Airport; call +86 691-8991111 in advance to verify routes and schedules for the paid Local Shuttle (listed at ¥100.00) or arrange private car/limousine transfers.",
+        "Check in from 15:00 (min age 18) and confirm specific foreign credit card acceptance and incidental deposit policy before arrival.",
+        "Guests in Club-level rooms/suites or eligible Marriott Bonvoy elite members receive Club Lounge access; verify lounge hours and whether breakfast at Feast Restaurant is included.",
+        "Select mobility-accessible rooms (roll-in shower or tub) at booking; note the entire property is smoke-free and does not allow pets."
+      ],
+      "pitfalls_or_warnings": [
+        "万豪官网标明的 Local Shuttle 收费 ¥100.00，并非免费机场班车，且未说明按人或按车计费，务必提前致电确认。",
+        "全酒店禁烟、禁携宠物；具体外卡卡组织（Visa/Mastercard/Amex）、押金、免费行李寄存、加床与连通房政策未在官网细化，须行前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xsbn_sheraton_grand_xishuangbanna",
+        "hotel_name_zh": "西双版纳喜来登大酒店",
+        "hotel_name_en": "Sheraton Grand Xishuangbanna Hotel",
+        "brand_group": "Marriott (Sheraton)",
+        "official_url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/",
+        "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒旅游小镇（距嘎洒机场及高铁站约15分钟）",
+        "address_en": "Gasa Town, Jinghong, Xishuangbanna, Yunnan 666109, China",
+        "phone": "+86 691-8991111",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "西双版纳嘎洒国际机场（JHG，约6公里）、西双版纳高铁站及西双版纳客运站",
+          "advance_booking_notice": "须提前致电 +86 691-8991111 向酒店礼宾部确认班次与预订",
+          "fee_summary": "万豪官网标注提供场内区域班车（Local Shuttle，¥100.00）及私人专车/礼宾车/商务车服务",
+          "notes": "具体接送覆盖站点及单程/往返计费方式须行前向酒店核实"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [
+            "Credit Cards (unspecified networks)",
+            "Contactless mobile payments",
+            "Cash"
+          ],
+          "notes": "万豪官网注明接受现金、信用卡及非接触式移动支付，未逐一列明外卡卡组织，须提前复核"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "酒店内设盛宴标帜餐厅（Feast Restaurant）供应亚洲及国际餐食，部分万豪旅享家直订房价包含每日早餐；不含早房型加购标准须核实。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍行动友好客房（可选配浴缸或无障碍淋浴间 Roll-in Shower）"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club Lounge（喜来登行政酒廊）",
+          "access_notes": "预订行政房/行政套房（如 Club Suite）及合规万豪旅享家精英会员享行政酒廊准入礼遇"
+        },
+        "parking_policy": "提供免费场内停车（Complimentary On-Site Parking）及电动车充电桩；全酒店禁烟。",
+        "pet_policy": "不允许携带宠物（Pets Not Allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Address Gasa Town, Jinghong, Yunnan 666109; phone +86 691-8991111; check-in 3:00 PM, check-out 12:00 PM, min age 18; smoke-free, pets not allowed; complimentary on-site parking & EV chargers; paid Local Shuttle (¥100.00) & private car/limousine/van services; Cash, Credit Cards & contactless mobile payments; Feast Restaurant & breakfast packages."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Club Lounge access on Club Suites/applicable club rooms; mobility-accessible rooms with tubs or roll-in showers."
+        }
+      ],
+      "conflicts": [
+        "跨库互补说明：同库分店专项卡 cdx_h6.living_and_expat_ops.xsbn-sheraton-grand-xishuangbanna-transfer-options 指出万豪页面同时列出单程 100 元/往返 200 元机场班车与免费替代用车栏目（均须预约），行前须向礼宾确认适用条件。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "foreign_cards_accepted"
+      ]
+    },
+    {
+      "id": "hotel_ops.shangrila.banyan-tree-ringha",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香格里拉仁安悦榕庄｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Banyan Tree Ringha — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "悦榕庄官网直采确认：海拔约 3,300 米，客房（如 Ringha Lodge JSON-LD）配备一次性氧气罐（Disposable Oxygen Tank）；入住 15:00、退房 12:00；位于建塘镇红坡村仁安河谷（距迪庆香格里拉机场 23 公里/约 32 分钟，距香格里拉高铁站 26 公里/约 40 分钟）；官网 FAQ 明确公示加床政策——每房最多加 1 张床，费用 488 元/晚（含 1 份额外早餐），须提前致电 +86 887 8288822 或致信 ringha@banyantree.com 预约；乐苑餐厅每日 07:00–10:30 供应藏式及西式早餐。机场接送、外卡、押金、行李寄存、无障碍、连通房、停车及宠物政策未在官网公开，须行前确认。",
+      "summary_en": "Directly verified on Banyan Tree's official website: sits at ~3,300 m elevation with Disposable Oxygen Tanks listed in guest lodge JSON-LD; 15:00 check-in, 12:00 check-out; located in Hong Po Village, Ringha Valley (23 km / 32 min drive from Diqing Shangri-La Airport DIG; 26 km / 40 min from Shangri-La HSR Station); official FAQ specifies max 1 extra bed per room at CNY 488/night including 1 additional breakfast (book in advance via +86 887 8288822 or ringha@banyantree.com); Llamo Restaurant serves Tibetan & Western breakfast daily 07:00–10:30. Airport transfers, foreign cards, deposit, luggage storage, accessibility, connecting rooms, parking, and pet policies are not published on S1 and require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店位于海拔 3,300 米的仁安河谷，距迪庆香格里拉机场约 32 分钟、距香格里拉高铁站约 40 分钟车程，请提前联系 +86 887 8288822 或 ringha@banyantree.com 核实接送安排与车费。",
+        "入住时间 15:00、退房时间 12:00；高反敏感旅客到店后可立即确认房内配备的一次性氧气罐（Disposable Oxygen Tank）及夜间补氧支持。",
+        "家庭如需加床，务必提前预约：官网明确每房最多加 1 张床，收费 488 元人民币/晚（含 1 份额外早餐，视房态）。",
+        "行前同步确认前台外卡受理、押金预授权、停车政策以及乐苑餐厅（07:00–10:30）所订房型是否含早。"
+      ],
+      "actionable_steps_en": [
+        "Located in secluded Ringha Valley at ~3,300 m (32 min from DIG Airport; 40 min from Shangri-La HSR Station); contact +86 887 8288822 or ringha@banyantree.com ahead to confirm airport/station transfers and pricing.",
+        "Plan around 15:00 check-in and 12:00 check-out; verify your lodge's in-room Disposable Oxygen Tank and any additional altitude support upon arrival.",
+        "Book extra beds in advance: official FAQ states max 1 extra bed per room at CNY 488/night including one extra breakfast (subject to availability).",
+        "Confirm accepted foreign cards, incidental deposit, parking policy, and whether your rate includes breakfast at Llamo Restaurant (07:00–10:30)."
+      ],
+      "pitfalls_or_warnings": [
+        "高原实操提示：酒店海拔约 3,300 米且由传统藏式农舍改建（多为双层木构建筑），虽配一次性氧气罐，但官网未披露集中弥散供氧或无障碍设施，高反敏感或行动不便宾客务必行前确认。",
+        "酒店距香格里拉独克宗古城约 19 公里（30 分钟车程），晚间外出打车不便，建议提前由酒店安排车辆。",
+        "官网未公开机场接送费用、接受外卡清单、押金、停车与宠物条款，切勿按 OTA 信息假设。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xg_banyan_tree_ringha",
+        "hotel_name_zh": "香格里拉仁安悦榕庄",
+        "hotel_name_en": "Banyan Tree Ringha",
+        "brand_group": "Banyan Group (Banyan Tree)",
+        "official_url": "https://www.banyantree.com/china/ringha",
+        "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇红坡村（仁安河谷）",
+        "address_en": "Hong Po Village, Jian Tang Town, Shangri-La City, Diqing Tibetan Autonomous Prefecture, Yunnan 674400, China",
+        "phone": "+86 887 8288822",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "迪庆香格里拉机场（DIG，23公里/32分钟车程）；香格里拉高铁站（26公里/40分钟车程）；客运站（18公里/30分钟）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "官网交通页仅标注可驾车或乘车抵达及各枢纽车程，未公开酒店自营接驳班车或专车收费标准"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "官网FAQ明示：每房最多加1张床，费用 488 元人民币/晚（含1份额外早餐，视房态供应）；须提前致电 +86 887 8288822 或致信 ringha@banyantree.com 预约。",
+        "breakfast_policy": "乐苑餐厅（Llamo Restaurant）每日 07:00–10:30 供应藏式及西式早餐；标准房价是否含早以确认单为准，加床费已含1份额外早餐。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/ringha",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "JSON-LD & FAQ: Hong Po Village, Jian Tang Town, Shangri-La 674400; +86 887 8288822; ringha@banyantree.com; check-in 15:00, check-out 12:00; extra bed up to 1 per room at CNY 488/night including 1 additional breakfast (advance booking required)."
+        },
+        {
+          "url": "https://www.banyantree.com/china/ringha/location",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Shangri-La Diqing Airport (DIG) 23 km / 32 min drive; Shangri-La High-speed Railway Station 26 km / 40 min drive; Shangri-La Old Town 19 km / 30 min."
+        },
+        {
+          "url": "https://www.banyantree.com/china/ringha/dining",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Llamo Restaurant serves Tibetan and Western cuisine 07:00–10:30 and 12:00–22:00."
+        },
+        {
+          "url": "https://www.banyantree.com/china/ringha/facilities",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Alpine setting at 3,300 metres above sea level."
+        },
+        {
+          "url": "https://www.banyantree.com/china/ringha/accommodation/ringha-lodge",
+          "publisher": "Banyan Tree Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "JSON-LD HotelRoom amenityFeature explicitly lists 'Disposable Oxygen Tank: true'."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "connecting_rooms",
+        "parking_policy",
+        "pet_policy",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.shangrila.hotel-indigo",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "迪庆月光城英迪格酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hotel Indigo Diqing Moonlight City — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：位于独克宗古城制高点东环廊 1000 号，电话 +86-0887-3086666；入住 14:00、退房 12:00（支持延迟退房申请）、最低入住年龄 18 岁；客房配备高原供氧设备以助适应高原环境；支持 Visa、MasterCard、American Express 与银联；IHG 官网标注不提供酒店机场及区域班车；免费场内自助停车配电动车充电桩及无障碍车位；1 楼 Bonfire 全日餐厅每日 07:00–10:30 供应中西自助及手工酥油茶、青稞糌粑等藏式早餐；可付费按需申请婴儿床与折叠加床；设 1 间无障碍客房及完善卫浴扶手/坡道设施；禁携宠物。押金、行李寄存、连通房及行政酒廊未公开，须行前核实。",
+      "summary_en": "Official IHG pages confirm location atop Dukezong Ancient Town (No. 1000 East Corridor, +86-0887-3086666); 14:00 check-in, 12:00 check-out (late check-out options), min age 18; in-room oxygen equipment/supplies for high-altitude comfort; Visa/MasterCard/Amex/UnionPay accepted; no hotel-operated airport or local shuttle per IHG policy; complimentary on-site self-parking with EV chargers & accessible space; Bonfire All-Day-Dining (1F) serves Chinese/Western buffet & Tibetan breakfast 07:00–10:30; cribs and rollaway beds available on request for a fee; 1 accessible room with grab bars/ramp access; no pets allowed. Deposit, luggage storage, connecting rooms, and executive lounge require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店位于独克宗古城山顶，IHG 官网注明不提供酒店运营机场班车，从迪庆香格里拉机场或高铁站请乘出租车/网约车直达东环廊 1000 号（自驾享免费停车及 EV 充电）。",
+        "入住时间 14:00 起（须满 18 岁），支持 Visa/MasterCard/Amex 与银联；初抵香格里拉后可立即确认客房供氧设备操作方法。",
+        "如需付费婴儿床、折叠加床或全酒店仅有的 1 间无障碍客房，预订后请尽早致电 +86-0887-3086666 预约并核实收费及押金标准。",
+        "1 楼 Bonfire 餐厅每日 07:00–10:30 供应中西式自助及手工酥油茶、青稞糌粑，入住前请核对订单是否含早。"
+      ],
+      "actionable_steps_en": [
+        "Take a taxi or ride-hailing car from Diqing Shangri-La Airport or HSR station directly to No. 1000 East Corridor (no hotel-operated airport shuttle per IHG policy; free on-site parking and EV charging available).",
+        "Check in from 14:00 (min age 18) with Visa, MasterCard, Amex, or UnionPay; confirm in-room oxygen system instructions right after check-in.",
+        "Call +86-0887-3086666 in advance to request paid cribs/rollaway beds or the hotel's single accessible room, and confirm deposit/luggage storage rules.",
+        "Bonfire All-Day-Dining (1F) serves buffet breakfast plus Tibetan butter tea and tsampa daily 07:00–10:30; verify rate inclusion."
+      ],
+      "pitfalls_or_warnings": [
+        "高海拔提醒：酒店位于香格里拉高海拔山坡，官网确认客房配备供氧设备，但初抵当晚仍建议放缓行动、提前了解供氧启停方式。",
+        "全酒店仅设 1 间无障碍客房；加床与婴儿床均须另行收费；宠物禁止入内。",
+        "请注意甄别第三方仿冒站点（如 indigodiqing.cn），务必以 IHG 官网信息及前台电话 +86-0887-3086666 为准。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xg_hotel_indigo",
+        "hotel_name_zh": "迪庆月光城英迪格酒店",
+        "hotel_name_en": "Hotel Indigo Diqing Moonlight City",
+        "brand_group": "IHG (Hotel Indigo)",
+        "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/diqing/digdq/hoteldetail",
+        "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇金龙社区东环廊1000号（独克宗古城制高点）",
+        "address_en": "No. 1000 East Corridor, Jinlong Community, Jiantang Town, Diqing, Yunnan",
+        "phone": "+86-0887-3086666",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "迪庆香格里拉机场（DIG）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网政策标注不提供酒店运营机场班车或区域班车"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG官网设施页明确列出接受 American Express、China UnionPay、MasterCard 及 Visa"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "IHG官网房型页注明可按需申请婴儿床（Cribs）及折叠加床（Rollaway Beds），均需另行收费；具体收费标准须向酒店确认。",
+        "breakfast_policy": "1楼大堂 Bonfire 全日餐厅每日 07:00–10:30 供应中西式自助早餐及手工酥油茶、青稞糌粑等藏式特色早餐；是否含早以预订确认单为准。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房（1间）",
+            "卫浴扶手、加高坐便器、宽敞回转空间、淋浴安全杠及无障碍卫浴控制装置",
+            "酒店入口、酒吧酒廊及餐厅坡道无障碍通道",
+            "轮椅无障碍停车位（平坦地面直达入口）"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "住客享免费场内自助停车，配备电动车充电桩及轮椅无障碍车位。",
+        "pet_policy": "不允许携带宠物（No pets allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/diqing/digdq/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 2:00 PM, check-out 12:00 PM, min age 18; accepts Amex, China UnionPay, MasterCard, Visa; high-altitude in-room oxygen equipment; free self-parking with EV chargers & accessible parking; no local or hotel airport shuttle; 1 accessible room & ramp access; no pets allowed."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/diqing/digdq/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Bonfire All-Day-Dining Restaurant (Lobby 1F) serves Chinese/Western buffet and Tibetan breakfast (handcrafted yak butter tea, highland barley tsampa) daily 7:00 AM – 10:30 AM; phone +86-0887-3086666."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/diqing/digdq/hoteldetail/rooms",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Cribs and rollaway beds available by request for a fee; accessible bathroom features including grab bars, tall toilets, clear turning space, shower safety bars, and accessible controls."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "connecting_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.shangrila.songtsam-linka",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香格里拉松赞林卡酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Songtsam Linka Retreat Shangri-La — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "松赞官网确认：位于海拔 3,280 米的小街子村、紧邻松赞林寺，酒店直拨电话 +86 0887-8285555、集团国际预订专线 +86 400 0000 830 / info@songtsam.com；共设 92 间藏式石木客房与套房（含约 115㎡ 家庭套房，配壁炉），内设供应藏/中/西式菜肴的餐厅及铜浴缸水疗中心。官网公开页面未披露入离时间、机场接送政策、外卡受理、押金、行李寄存、加床、早餐含否与时段、无障碍、连通房、停车、宠物及房内供氧规格，所有到店实操条款均须提前致电或发邮件直接向松赞预订中心核实。",
+      "summary_en": "Verified on Songtsam's official website: situated in Xiaojiezi Village next to Songzanlin Monastery at 3,280 m elevation (direct tel +86 0887-8285555; group reservations +86 400 0000 830 / info@songtsam.com), offering 92 Kham-style Tibetan rooms and suites (including ~115 sqm Family Suites with fireplaces), an on-site Tibetan/Chinese/Western restaurant, and a spa. Official S1 pages do not publish check-in/out times, airport transfers, foreign credit card acceptance, deposit, luggage storage, extra beds, breakfast inclusion/hours, accessibility, connecting rooms, parking, pet rules, or oxygen-supply specs — all must be confirmed directly before arrival.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "松赞官网未公开具体到店条款，预订后请务必致信 info@songtsam.com 或致电 +86 0887-8285555，一次性书面确认入离时间、机场/高铁站接送安排、是否含早餐及早餐时段。",
+        "务必向酒店核实外卡刷卡（Visa/Mastercard/Amex）、押金预授权、免费行李寄存及加床/儿童政策。",
+        "酒店海拔达 3,280 米且官网未明示房内供氧装置规格，高反敏感旅客行前须直接确认是否配备弥散供氧或制氧机。",
+        "注意核对酒店名称：松赞在松赞林寺旁设有“松赞林卡酒店（Songtsam Linka Retreat Shangri-La，+86 0887-8285555，小街子村）”与“松赞绿谷山居（Songtsam Lodge Shangri-La，+86 0887-8288886，克纳村）”，打车及导航切勿混淆。"
+      ],
+      "actionable_steps_en": [
+        "Because Songtsam's official pages omit operational policies, email info@songtsam.com or call +86 0887-8285555 right after booking to confirm check-in/out times, airport/rail transfers, and breakfast inclusion/hours in writing.",
+        "Confirm foreign credit card acceptance (Visa/MasterCard/Amex), deposit/pre-authorization, luggage storage, parking, and extra-bed rules directly.",
+        "At 3,280 m elevation, directly confirm whether your room category includes oxygen concentrators or diffused oxygen supply.",
+        "Do not confuse the two Songtsam properties near Songzanlin Monastery: Songtsam Linka Retreat Shangri-La (+86 0887-8285555, Xiaojiezi Village) vs. Songtsam Lodge Shangri-La (+86 0887-8288886, Kna/Kena Village)."
+      ],
+      "pitfalls_or_warnings": [
+        "地址村名混淆高风险：主库将松赞林卡标为“克纳村”，但松赞官网联络页显示克纳村（Kna Village）对应的是姐妹物业 Songtsam Lodge Shangri-La（+86 0887-8288886），而本酒店 Songtsam Linka Retreat Shangri-La（+86 0887-8285555）位于小街子村（Xiaojiezi Village），叫车时务必核对全称与电话。",
+        "海拔 3,280 米高反风险高，而官网公开页未明文承诺供氧配置，请务必行前致电确认。",
+        "几乎全部实操政策（入离时间、接驳、刷卡、押金、行李、早餐、无障碍、加床、宠物）在官网均未公开，切勿照搬第三方平台口径。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xg_songtsam_linka",
+        "hotel_name_zh": "香格里拉松赞林卡酒店",
+        "hotel_name_en": "Songtsam Linka Retreat Shangri-La",
+        "brand_group": "Songtsam (松赞)",
+        "official_url": "https://www.songtsam.com/en/",
+        "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇松赞林寺旁（小街子村）",
+        "address_en": "Next to Songzanlin Monastery (Xiaojiezi Village), Shangri-La, Diqing Tibetan Autonomous Prefecture, Yunnan Province, China",
+        "phone": "+86 0887-8285555",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": null
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.songtsam.com/en/contact",
+          "publisher": "Songtsam Resort Group",
+          "tier": "S1",
+          "excerpt": "Songtsam Linka Retreat Shangri-La: Tel +86 0887-8285555, Address Next to Songzanlin Monastery, Shangri-La, Diqing Tibetan Autonomous Prefecture, Yunnan; Group Reservations info@songtsam.com / +86 400 0000 830. (Note: Songtsam Lodge Shangri-La is listed separately at Kna Village, +86 0887-8288886.)"
+        },
+        {
+          "url": "https://m.songtsam.com/en/hotel/info/1",
+          "publisher": "Songtsam Resort Group",
+          "tier": "S1",
+          "excerpt": "Nestled in Xiaojiezi Village at 3,280 meters above sea level facing Songzanlin Monastery; 92 rooms including Family Suites (~115 sqm) with wooden floors and fireplaces; restaurant serving Chinese, Western, and authentic Tibetan cuisine; spa with bronze bathtubs."
+        }
+      ],
+      "conflicts": [
+        "村落地址差异：主库 targets 写作“松赞林寺旁（克纳村）”，但松赞官网联络页显示克纳村（Kna Village）为姐妹酒店 Songtsam Lodge Shangri-La（+86 0887-8288886），而 Songtsam Linka Retreat Shangri-La 位于小街子村（Xiaojiezi Village，+86 0887-8285555）。"
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms",
+        "parking_policy",
+        "pet_policy",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.dujiangyan.crowne-plaza",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "都江堰皇冠假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Crowne Plaza Dujiangyan — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "IHG 官网确认：位于都江堰大道 388 号，电话 +86-28-87266666；入住 15:00、退房 12:00（支持延迟退房）、最低入住年龄 18 岁；不提供成都双流国际机场及免费区域班车；支持 Visa、MasterCard、American Express、Diners Club、JCB、Carte Blanche 与银联；提供免费每日自助停车（多次进出）及电动车充电桩；2 楼设 ADD 全日餐厅（周末早餐 06:30–10:30）及皇冠假日行政酒廊（14:00–22:00，欢乐时光 17:00–19:00，行政房含专属早餐区）；设无障碍客房及公区无障碍设施；禁携宠物。押金、行李寄存、加床及连通房未在官网公开，须行前确认。",
+      "summary_en": "Official IHG pages confirm address No. 388 Dujiangyan Avenue (phone +86-28-87266666); 15:00 check-in, 12:00 check-out (late check-out available), min age 18; no complimentary airport shuttle from CTU or local area shuttle; accepts Visa, MasterCard, Amex, Diners Club, JCB, Carte Blanche, and China UnionPay; complimentary daily self-parking (in/out privileges) with EV chargers; ADD Restaurant (2F) daily buffet breakfast (06:30–10:30 weekends) and Crowne Plaza Club Lounge (2F, 14:00–22:00, Happy Hour 17:00–19:00, separate breakfast area for executive rooms/suites); accessible rooms & facilities; no pets allowed. Deposit, luggage storage, extra beds, and connecting rooms require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设成都机场班车，推荐乘成灌城际铁路至都江堰站/离堆公园站后打车前往都江堰大道 388 号；自驾享免费自助停车及电动车充电桩。",
+        "入住时间 15:00 起（须满 18 岁），酒店外卡支持全面（Visa/MasterCard/Amex/JCB/Diners/Carte Blanche/银联），到店前可致电 +86-28-87266666 确认押金与行李寄存。",
+        "预订行政楼层或行政套房者可享 2 楼皇冠假日行政酒廊（14:00–22:00，欢乐时光 17:00–19:00）及独立早餐区。",
+        "如计划体验森林温泉汤池，行前请复核官网提示的季节性/定期维护开放状态；宠物不可入内。"
+      ],
+      "actionable_steps_en": [
+        "No airport shuttle from CTU is provided; take the Chengdu–Dujiangyan intercity train plus a short taxi to No. 388 Dujiangyan Avenue (free self-parking and EV chargers available for drivers).",
+        "Check in from 15:00 (min age 18) with broad foreign card support (Visa, MasterCard, Amex, JCB, Diners Club, Carte Blanche, UnionPay); confirm deposit and luggage storage via +86-28-87266666.",
+        "Executive floor/suite guests enjoy 2F Crowne Plaza Club Lounge access (14:00–22:00, Happy Hour 17:00–19:00) and a separate breakfast area.",
+        "Check seasonal maintenance schedules for the outdoor forest hot spring pools before arrival; pets are not allowed."
+      ],
+      "pitfalls_or_warnings": [
+        "IHG 官网明确不提供成都双流国际机场班车及免费区域班车，请勿依赖酒店机场接送。",
+        "官网提及室外森林温泉池存在定期维护或季节性安排，如专程冲着温泉预订请提前致电确认开放情况。",
+        "押金标准、免费行李寄存、加床收费及连通房未在 IHG 官网公开，须行前核实；禁止携带宠物。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_djy_crowne_plaza",
+        "hotel_name_zh": "都江堰皇冠假日酒店",
+        "hotel_name_en": "Crowne Plaza Dujiangyan",
+        "brand_group": "IHG (Crowne Plaza)",
+        "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan-chengdu/ctudu/hoteldetail",
+        "address_zh": "四川省成都市都江堰市都江堰大道388号",
+        "address_en": "No. 388 Dujiangyan Avenue, Dujiangyan, Sichuan 611830, China",
+        "phone": "+86-28-87266666",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "成都双流国际机场（CTU）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG官网明确标注不提供成都双流国际机场班车及免费区域班车"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club",
+            "JCB",
+            "Carte Blanche"
+          ],
+          "notes": "IHG官网设施页明确列出接受 Amex、Carte Blanche、China UnionPay、Diners Club、JCB、MasterCard 及 Visa"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "2楼 ADD 全日餐厅供应每日中西式自助早餐（官网注明周末早餐 06:30–10:30），2楼行政酒廊另设专属早餐区；是否含早视房型条款。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍客房选项",
+            "无障碍登记前台",
+            "轮椅借用",
+            "无障碍公共卫生间与洗手间隔间",
+            "无障碍餐厅座席"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Crowne Plaza Club Lounge（皇冠假日行政酒廊）",
+          "access_notes": "位于2楼，开放时间 14:00–22:00，欢乐时光 17:00–19:00；行政楼层与行政套房宾客享免费准入及独立早餐区"
+        },
+        "parking_policy": "提供免费每日自助停车（支持多次进出），配备电动车充电桩。",
+        "pet_policy": "不允许携带宠物（Pets are not allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan-chengdu/ctudu/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in 3:00 PM, check-out 12:00 PM (late check-out available), min age 18; front desk +86-28-87266666; accepts Amex, Carte Blanche, UnionPay, Diners Club, JCB, MasterCard, Visa; free daily self-parking (in/out) & EV chargers; accessible rooms/desk/restrooms/restaurant seating; no CTU airport shuttle or local shuttle."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan-chengdu/ctudu/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "No. 388 Dujiangyan Avenue, Dujiangyan 611830; weekend breakfast 6:30 AM – 10:30 AM; pets not allowed."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/gb/en/dujiangyan,-chengdu/ctudu/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Crowne Plaza Club Lounge (2F, 14:00–22:00, Happy Hour 17:00–19:00, separate breakfast area for executive floor/suites); ADD Restaurant (2F) daily buffet breakfast."
+        }
+      ],
+      "conflicts": [
+        "精确门牌补齐：主库 targets 仅记为“都江堰大道片区”，IHG 官网明确精确门牌为 No. 388 Dujiangyan Avenue, Dujiangyan 611830（都江堰大道388号）。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.dujiangyan.hampton-dujiangyan",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "成都都江堰希尔顿欢朋酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hampton by Hilton Chengdu Dujiangyan — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "希尔顿官网确认：位于都江堰彩虹大道北段 112 号（距都江堰高铁站约 6 公里、距都江堰景区约 4.5 公里），电话 +86 28 6217 6777、电邮 CTUDG_hampton@hilton.com；入住 14:00（支持希尔顿 App 电子办理入住）、退房 12:00；不提供成都双流机场班车；入住包含免费热自助早餐；免费场内自助停车（无代客泊车、无充电桩、无遮蔽/安保及多次进出权限）；提供婴儿床，但不提供可确约连通房；禁携宠物；设吸烟房，非吸烟房违规吸烟最高罚款 500 元。外卡受理、最低入住年龄、押金、行李寄存、无障碍客房数量与行政酒廊未在本店官网明示，须行前核实。",
+      "summary_en": "Official Hilton pages confirm address No. 112 North Section of Caihong Avenue, Dujiangyan (~6 km from Dujiangyan HSR Station, ~4.5 km from Dujiangyan Scenic Area; tel +86 28 6217 6777, CTUDG_hampton@hilton.com); 14:00 check-in (Digital Check-In available), 12:00 check-out; no CTU airport shuttle; complimentary hot buffet breakfast included with stay; free on-site self-parking (no valet, EV charging, covered/secured spaces, or in/out privileges); cribs available, no confirmed connecting rooms; no pets; smoking rooms exist (up to RMB 500 fee for smoking in non-smoking rooms). Accepted foreign credit cards, min age, deposit, luggage storage, accessible guest room availability, and lounge require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设成都机场班车，推荐乘成灌城际高铁至都江堰站（距酒店约 6 公里）后打车前往彩虹大道北段 112 号。",
+        "入住时间 14:00 起（退房 12:00），所有住客均享免费热自助早餐；行前请致电 +86 28 6217 6777 或邮件 CTUDG_hampton@hilton.com 核实外卡刷卡、押金及最低入住年龄。",
+        "酒店同时设有吸烟房与非吸烟房，对烟味敏感者务必在预订时锁死无烟房型，并遵守非吸烟房违规吸烟最高罚 500 元规定。",
+        "自驾宾客注意：虽提供免费自助停车，但官网注明无 EV 充电桩且不提供多次进出权限；家庭出行亦不提供可确约连通房。"
+      ],
+      "actionable_steps_en": [
+        "No airport shuttle from CTU is available; take the intercity train to Dujiangyan Station (~6 km away) and taxi to No. 112 North Section of Caihong Avenue.",
+        "Check in from 14:00 (check-out 12:00) with complimentary hot buffet breakfast included; contact +86 28 6217 6777 or CTUDG_hampton@hilton.com to verify foreign card acceptance, deposit, and min check-in age.",
+        "Specify a non-smoking room when booking if sensitive to smoke, as smoking rooms exist on-site (up to RMB 500 cleaning fee for smoking in non-smoking rooms).",
+        "Note free self-parking excludes EV charging and in/out privileges; confirmed connecting rooms are not available."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未公布本店具体受理的国际信用卡卡种，且中国区欢朋酒店多由本土合作运营，外宾务必行前电话或邮件确认是否支持 Visa/MasterCard/Amex 实体卡。",
+        "免费停车场不带 EV 充电桩、遮蔽及多次进出权限；无障碍功能仅列明健身中心，未明确无障碍客房情况。",
+        "不提供可确约连通房与机场班车；不允许携带宠物。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_djy_hampton_dujiangyan",
+        "hotel_name_zh": "成都都江堰希尔顿欢朋酒店",
+        "hotel_name_en": "Hampton by Hilton Chengdu Dujiangyan",
+        "brand_group": "Hilton (Hampton by Hilton)",
+        "official_url": "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/",
+        "address_zh": "四川省成都市都江堰市彩虹大道北段112号",
+        "address_en": "No. 112 North Section of Caihong Avenue, Dujiangyan, Chengdu, Sichuan",
+        "phone": "+86 28 6217 6777",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "成都双流国际机场（CTU）；距都江堰高铁站约6公里",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "希尔顿官网明确标注不提供成都双流国际机场班车"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "本店希尔顿官网页面未明列可受理外卡卡种，官网建议直接致电 +86 28 6217 6777 或致信 CTUDG_hampton@hilton.com 确认"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "希尔顿官网确认可按需提供婴儿床（Cribs available），不提供儿童看护服务及儿童菜单；成人加床政策未公开。",
+        "breakfast_policy": "入住包含免费热自助早餐（Complimentary hot buffet breakfast included with stay）。",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "无障碍健身中心（官网仅将健身中心列为无障碍设施，未明示无障碍客房配置，须行前核实）"
+          ]
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内自助停车；官网注明不提供代客泊车、电动车充电桩、遮蔽/安保车位及多次进出权限。",
+        "pet_policy": "不允许携带宠物（Pets are not allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "No. 112 North Section of Caihong Avenue, Dujiangyan; +86 28 6217 6777; CTUDG_hampton@hilton.com; check-in 2:00 PM, check-out 12:00 PM; CTU airport shuttle not available; free hot buffet breakfast; free self-parking (no valet/EV/covered/in-out); pets not allowed; cribs available; confirmed connecting rooms unavailable; smoking rooms available (up to 500 RMB fee in non-smoking rooms)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "~6 km from Dujiangyan HSR Station and ~4.5 km from Dujiangyan Scenic Area; Digital Check-In, free Wi-Fi, complimentary hot breakfast, fitness center, business center."
+        }
+      ],
+      "conflicts": [
+        "精确门牌补齐：主库 targets 仅记为“都江堰市主城片区”，希尔顿官网明确精确门牌为 No. 112 North Section of Caihong Avenue, Dujiangyan（彩虹大道北段112号）。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.dujiangyan.six-senses-qingcheng",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "青城山六善酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Six Senses Qing Cheng Mountain — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "六善及 IHG 官网确认：位于都江堰青城山镇东软大道 2 号（青城山前山门户，距成都双流机场约 60 分钟车程、天府机场约 100 分钟车程、成都市区/城际铁路约 60 分钟），电话 +86 28 8712 6666 / +86 17708150605、电邮 reservations-qingcheng@sixsenses.com；官网无通用免费机场班车，但特定多晚套房套餐（如 Carefree Premium Journey）含免费成都机场接或送机；Farm 2 Fork 餐厅供应每日健康早餐（多项官网直订套餐含早）；IHG 官网青城山列表将其标为宠物友好（Pet-friendly）。入离时间、接受外卡、押金、行李寄存、加床、无障碍、连通房、停车及宠物细则未在六善/IHG 官网公开，须行前书面确认。",
+      "summary_en": "Verified on Six Senses and IHG official pages: located at No. 2 Dong Ruan Road, gateway to Mount Qingcheng (~60 min drive from Chengdu Shuangliu Airport CTU, ~100 min from Tianfu Airport TFU, ~60 min by car/rail from Chengdu city; tel +86 28 8712 6666 / +86 17708150605, reservations-qingcheng@sixsenses.com). No universal free shuttle, though eligible multi-night suite offers (e.g., Carefree Premium Journey) include a complimentary Chengdu airport pick-up or drop-off. Daily healthy breakfast is served at Farm 2 Fork (included in select direct offers). IHG's Mount Qingcheng listing marks the resort as pet-friendly. Check-in/out times, foreign cards, deposit, luggage storage, extra beds, accessibility, connecting rooms, parking, and pet fees are not confirmed on S1 and require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "距双流机场约 60 分钟、距天府机场约 100 分钟车程；预订后请立即致信 reservations-qingcheng@sixsenses.com 或致电 +86 28 8712 6666，核实所订套房套餐是否包含成都机场接送或预约付费专车。",
+        "预订时一次性书面确认入离时间、接受外卡（Visa/Mastercard/Amex）清单、押金预授权、免费行李寄存及免费停车细则。",
+        "核对确认单是否包含 Farm 2 Fork 餐厅每日健康早餐；如携宠物入住，务必提前确认适用别墅房型、体重限制与清洁费。",
+        "酒店以合院套房与多卧别墅为主，如需无障碍或连通房布局，请行前向预订部核实具体院落台阶与动线。"
+      ],
+      "actionable_steps_en": [
+        "Allow ~60 min from CTU Airport or ~100 min from TFU Airport; email reservations-qingcheng@sixsenses.com or call +86 28 8712 6666 after booking to confirm whether your package includes airport transfer or to book a paid car.",
+        "Obtain written confirmation of check-in/out times, accepted foreign credit cards, deposit terms, luggage storage, and parking before arrival.",
+        "Verify whether your rate includes daily healthy breakfast at Farm 2 Fork; if bringing a pet, confirm eligible villa types, weight limits, and fees directly.",
+        "Because accommodations consist of courtyard suites and villas, check step-free access or adjoining layouts directly with reservations."
+      ],
+      "pitfalls_or_warnings": [
+        "距成都天府国际机场（TFU）车程达约 100 分钟，切勿低估成都双机场间路程时间。",
+        "请注意甄别第三方仿冒中文站（如 sixsenseshotel.cn），所有条款及预约请认准 sixsenses.com 与 reservations-qingcheng@sixsenses.com。",
+        "入离时间、外卡受理、押金、加床、停车与无障碍详情均未在六善官网公开，切勿轻信 OTA 二手规则。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_djy_six_senses_qingcheng",
+        "hotel_name_zh": "青城山六善酒店",
+        "hotel_name_en": "Six Senses Qing Cheng Mountain",
+        "brand_group": "IHG (Six Senses)",
+        "official_url": "https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/",
+        "address_zh": "四川省成都市都江堰市青城山镇东软大道2号（毗邻青城山前山山门）",
+        "address_en": "No. 2 Dong Ruan Road, Qingchengshan Town, Dujiangyan, Chengdu, Sichuan, China",
+        "phone": "+86 28 8712 6666",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "成都双流国际机场（CTU，约60分钟车程）、成都天府国际机场（TFU，约100分钟车程）、成都市区/城际铁路（约60分钟）",
+          "advance_booking_notice": "须提前通过 reservations-qingcheng@sixsenses.com 或 +86 28 8712 6666 预约",
+          "fee_summary": "官网无通用免费班车；预订指定多晚套房套餐（如 Carefree Premium Journey）可含免费成都机场接或送机，常规单订房价的专车费用须向酒店询价",
+          "notes": "距熊猫谷约20分钟车程"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "官网注明 Farm 2 Fork 餐厅供应每日健康早餐，多项直订优惠套餐（如 Early Booking / Carefree Premium Journey）包含每日早餐；纯房价是否含早须核实订单。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": "IHG官网青城山酒店列表将本店标注为宠物友好（Pet-friendly），具体体重上限、适用房型及清洁费须直接向酒店确认。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/",
+          "publisher": "Six Senses / IHG",
+          "tier": "S1",
+          "excerpt": "Contact phone +86 28 8712 6666 / +86 17708150605, email reservations-qingcheng@sixsenses.com; suites and courtyard villas; Farm 2 Fork, Zi Qi Yuan, Sala Thai, Moon Bar; ~20 min to Panda Valley."
+        },
+        {
+          "url": "https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/destination/how-to-get-there/",
+          "publisher": "Six Senses / IHG",
+          "tier": "S1",
+          "excerpt": "Approx. 60-minute drive from Chengdu Shuangliu International Airport (CTU), 100-minute drive from Chengdu Tianfu International Airport (TFU), and 60 minutes by car or rail from Chengdu city."
+        },
+        {
+          "url": "https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/offers/carefree-premium-journey/",
+          "publisher": "Six Senses / IHG",
+          "tier": "S1",
+          "excerpt": "Carefree Premium Journey and direct offers include daily healthy breakfast at Farm 2 Fork and complimentary Chengdu airport pick-up or drop-off on eligible multi-night suite stays."
+        },
+        {
+          "url": "https://www.ihg.com/chengdu-mainland-china/hotels-near-mount-qingcheng",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Address No. 2 Dong Ruan Road, Dujiangyan, Chengdu, Sichuan; listed as pet-friendly."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "parking_policy",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.leshan.hampton-emeishan",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "峨眉山景区希尔顿欢朋酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hampton by Hilton Emeishan Scenic Area — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "希尔顿官网确认：位于峨眉山市黄湾乡观秀路 177 号 36 幢 101 号（山脚近报国寺与峨秀湖），电话 +86 833 553 8999；入住 14:00（支持电子钥匙 Digital Key）、退房 12:00、最低入住年龄 18 岁；不提供成都双流国际机场（约 211 公里）班车；支持 Visa、MasterCard、American Express、China UnionPay、Diners Club 及 JCB；入住含免费热早餐与免费场内停车；提供婴儿床与完善无障碍设施（32 英寸以上宽门、卫浴扶手、无障碍电梯与低位按键）；不提供可确约连通房；禁携宠物。押金、行李寄存与成人加床规则未在官网公开。",
+      "summary_en": "Official Hilton pages confirm address No. 101 of Building 36, No. 177 Guanxiu Rd, Huangwanxiang, Emeishan (tel +86 833 553 8999); 14:00 check-in (Digital Key available), 12:00 check-out, min age 18; no airport shuttle (CTU ~211 km); accepts Visa, MasterCard, Amex, China UnionPay, Diners Club, and JCB; free hot breakfast and free on-site parking included; cribs available; accessible rooms/features (32\"+ doors, bathroom grab bars, accessible elevators with lowered buttons); no confirmed connecting rooms; no pets allowed. Deposit, luggage storage, and adult extra-bed rules require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设成都机场班车（距双流机场约 211 公里），强烈推荐从成都东/南站乘高铁至峨眉山站后再打车至黄湾乡观秀路 177 号 36 幢 101 号。",
+        "入住时间 14:00 起（须满 18 岁，支持希尔顿 App 电子钥匙），外卡支持齐全（Visa/MasterCard/Amex/Diners/JCB/银联），行前确认押金与行李寄存（尤其计划轻装登峨眉山过夜寄存大箱时）。",
+        "所有住客均享免费热早餐与免费场内停车；有轮椅/行动无障碍需求者可提前申请宽门及扶手配置房型。",
+        "酒店不提供可确约连通房且禁携宠物；家庭如需婴儿床请提前备注。"
+      ],
+      "actionable_steps_en": [
+        "No airport shuttle is offered (CTU is ~211 km); take the high-speed train from Chengdu to Emeishan HSR Station and a short taxi to Bldg 36, No. 177 Guanxiu Rd.",
+        "Check in from 14:00 (min age 18; Digital Key available) using Visa, MasterCard, Amex, Diners Club, JCB, or UnionPay; verify deposit and multi-day luggage storage if hiking Mount Emei overnight.",
+        "Free hot breakfast and free on-site parking are included; request accessible rooms (32\"+ wide doors, bathroom grab bars, accessible elevators) in advance if needed.",
+        "Confirmed connecting rooms are not available and pets are not allowed; request cribs ahead of arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "部分外宾计划轻装登峨眉山金顶过夜，但官网未公开是否免费过夜寄存大件行李，务必在到店前致电 +86 833 553 8999 核实。",
+        "希尔顿英文页将乐山区号 0833 显示为 (833) 553-8999，境外拨打须加中国区号 +86 833 553 8999。",
+        "不提供可确约连通房与机场班车；不允许携带宠物。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lsh_hampton_emeishan",
+        "hotel_name_zh": "峨眉山景区希尔顿欢朋酒店",
+        "hotel_name_en": "Hampton by Hilton Emeishan Scenic Area",
+        "brand_group": "Hilton (Hampton by Hilton)",
+        "official_url": "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/",
+        "address_zh": "四川省乐山市峨眉山市黄湾乡观秀路177号36幢101号",
+        "address_en": "No.101 of Building 36, No.177 Guanxiu Rd, Huangwanxiang, Emeishan, Sichuan 614200, China",
+        "phone": "+86 833 553 8999",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "成都双流国际机场（CTU，约211公里）",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "希尔顿官网明确标注不提供机场班车（Airport shuttle: Not available）"
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club",
+            "JCB"
+          ],
+          "notes": "希尔顿官网酒店信息页明确列出接受 American Express、MasterCard、Visa、China UnionPay、Diners Club 及 JCB"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "希尔顿官网确认可按需提供婴儿床（Cribs available）；成人加床政策未公开，须提前核实。",
+        "breakfast_policy": "入住包含免费热早餐（Free hot breakfast included with stay）。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍电梯与低位电梯按键",
+            "无障碍健身设施",
+            "卫浴安全扶手",
+            "至少32英寸宽的卧室及卫生间房门",
+            "低位紧急疏散指引牌"
+          ]
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内停车（Free on-site parking）。",
+        "pet_policy": "不允许携带宠物（Pets are not allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Check-in 2:00 PM, check-out 12:00 PM; Digital Key; free hot breakfast; free parking; pets not allowed; accessible elevators, exercise facility, bathroom grab bars, 32\"+ doors, lowered buttons/evacuation instructions; local number (833) 553-8999."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Address No.101 of Building 36, No.177 Guanxiu Rd, Huangwanxiang, Emeishan 614200; airport shuttle not available (Chengdu Shuangliu Airport ~211 km)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Min age 18; accepts Amex, MasterCard, Visa, China UnionPay, Diners Club, JCB; cribs available; confirmed connecting rooms not available."
+        }
+      ],
+      "conflicts": [
+        "精确门牌补齐与号码格式提示：主库 targets 仅记为“峨眉山市景区片区”，希尔顿官网明确门牌为 No.101 of Building 36, No.177 Guanxiu Rd, Huangwanxiang, Emeishan 614200；英文页电话显示 (833) 553-8999，实际为四川乐山中国区号 +86 833 553 8999。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.leshan.hampton-leshan",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "乐山市中区希尔顿欢朋酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hampton by Hilton Leshan Shizhong District — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "希尔顿中英文官网确认：位于乐山市市中区文星后街 259 号（紧邻万达广场，近乐山高铁站）；入住 14:00、退房 12:00；不提供成都双流机场（约 150 公里）班车；入住包含免费热早餐与免费场内自助停车；提供婴儿床，但不提供可确约连通房；不允许携带宠物；设有可吸烟客房，非吸烟房内吸烟最高收取 500 元清洁费。酒店直拨电话、外卡卡种、最低入住年龄、押金、行李寄存、无障碍客房及行政酒廊未在官网公开，须通过希尔顿官方预订渠道核实。",
+      "summary_en": "Official Hilton English and Chinese pages confirm address 259 Wenxing Back Street, Shizhong District, Leshan (adjacent to Wanda Plaza, close to Leshan HSR Station); 14:00 check-in, 12:00 check-out; no airport shuttle (CTU ~150 km); free hot breakfast and complimentary on-site self-parking included; cribs available, no confirmed connecting rooms; pets not allowed; designated smoking rooms available (up to RMB 500 penalty for smoking in non-smoking rooms). Direct phone number, accepted foreign cards, min age, deposit, luggage storage, accessible rooms, and lounge are not published on S1 and require verification via Hilton channels.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不设机场班车（距成都双流机场约 150 公里），建议乘成贵高铁至乐山站后短途打车前往文星后街 259 号（万达广场旁）。",
+        "入住时间 14:00、退房时间 12:00，房费已含免费热早餐及免费场内自助停车。",
+        "预订时务必在希尔顿官方 App/客服核实外卡刷卡受理、押金、行李寄存及是否需要无烟房（酒店同时提供可吸烟客房，非吸烟房吸烟罚最高 500 元）。",
+        "家庭同行请提前备注婴儿床需求；官网确认不提供可确约连通房且禁携宠物。"
+      ],
+      "actionable_steps_en": [
+        "No airport shuttle is provided (CTU is ~150 km); take the high-speed train to Leshan HSR Station and taxi to 259 Wenxing Back Street (next to Wanda Plaza).",
+        "Plan around 14:00 check-in and 12:00 check-out, with free hot breakfast and complimentary on-site self-parking included.",
+        "Confirm foreign credit card acceptance, incidental deposit, luggage storage, and direct hotel phone via Hilton Honors channels, and explicitly choose a non-smoking room if needed (smoking rooms exist; RMB 500 fee in non-smoking rooms).",
+        "Request cribs in advance; confirmed connecting rooms are not available and pets are prohibited."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未公开本店具体受理的国际信用卡卡种及酒店直拨电话，外宾行前请通过希尔顿官方客服确认 Visa/MasterCard/Amex 受理情况并备好移动支付。",
+        "酒店提供可吸烟客房，不吸烟旅客请务必预订无烟房型；不提供可确约连通房与机场班车；禁携宠物。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lsh_hampton_leshan",
+        "hotel_name_zh": "乐山市中区希尔顿欢朋酒店",
+        "hotel_name_en": "Hampton by Hilton Leshan Shizhong District",
+        "brand_group": "Hilton (Hampton by Hilton)",
+        "official_url": "https://www.hilton.com/en/hotels/ctulwhx-hampton-leshan-shizhong-district/",
+        "address_zh": "四川省乐山市市中区文星后街259号（紧邻万达广场）",
+        "address_en": "259 Wenxing Back Street, Shizhong District, Leshan, Sichuan 614000, China",
+        "phone": null,
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "成都双流国际机场（CTU，约150公里）；近乐山高铁站",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "希尔顿官网明确标注不提供机场班车（Airport shuttle: Not provided）"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "希尔顿中文官网确认提供婴儿床（婴儿床：可用）；成人加床政策未公开，须提前核实。",
+        "breakfast_policy": "入住包含免费热早餐（Free hot breakfast）。",
+        "accessible_rooms": {
+          "available": null,
+          "features": null
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内自助停车（Complimentary on-site self-parking）。",
+        "pet_policy": "不允许携带宠物（宠物不得入内 / Pets are not allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/ctulwhx-hampton-leshan-shizhong-district/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Check-in 2:00 PM, check-out 12:00 PM; confirmed connecting rooms not available; free hot breakfast; complimentary on-site self-parking."
+        },
+        {
+          "url": "https://www.hilton.com/zh-hans/hotels/ctulwhx-hampton-leshan-shizhong-district/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "宠物不得入内；提供婴儿床（可用）；提供可吸烟客房，非吸烟房内吸烟最高收取500元费用。"
+        },
+        {
+          "url": "https://www.hilton.com/zh-hant/hotels/ctulwhx-hampton-leshan-shizhong-district/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Address 259 Wenxing Back Street, Shizhong District, Leshan 614000 (adjacent to Wanda Plaza, near Leshan HSR Station); airport shuttle not provided (Chengdu Shuangliu Airport ~150 km)."
+        }
+      ],
+      "conflicts": [
+        "精确门牌补齐：主库 targets 仅记为“乐山市市中区主城片区”，希尔顿官网明确精确门牌为 259 Wenxing Back Street, Shizhong District, Leshan 614000（文星后街259号）。"
+      ],
+      "needs_recheck_fields": [
+        "phone",
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.leshan.le-meridien-emei",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "峨眉山恒邦艾美度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Le Méridien Emei Mountain Resort — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "万豪官网确认：位于峨眉山市名山路南段 555 号（临近峨眉山高铁站与天下名山公交站），电话 +86 833 532 8888；入住 15:00、退房 12:00、最低入住年龄 18 岁；场内提供私人专车及礼宾车/商务车服务；接受主流信用卡及非接触式移动支付（具体外卡卡组织未逐一列明）；免费场内自助停车配电动车充电桩；主餐厅供应每日早餐，部分房型允许加设折叠床；设完善的行动及听力无障碍客房与泳池升降/坡道设施；宠物友好（每房限 1 只犬、≤18 kg，另收宠物房清洁费）。外卡卡组织、押金、行李寄存、连通房及行政酒廊未公开，须行前确认。",
+      "summary_en": "Official Marriott pages confirm address No. 555 Mingshan Road South, Emeishan (near Emeishan Railway Station & Tianxia Mingshan Bus Stop; phone +86 833 532 8888); 15:00 check-in, 12:00 check-out, min age 18; on-property Private Car and Limousine/Van services; accepts credit cards (specific foreign card networks not enumerated — recheck) and contactless mobile payments; complimentary on-site self-parking with EV chargers; breakfast served at the main restaurant; rollaway beds permitted in select rooms; comprehensive mobility and hearing-accessible rooms & pool lift/sloped entry; pet-friendly for 1 dog up to 18.0 kg per room (extra cleaning fee applies). Foreign card networks, deposit, luggage storage, connecting rooms, and lounge require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店紧邻峨眉山高铁站与景区门户，抵离可打车或提前致电 +86 833 532 8888 预约酒店礼宾专车；自驾住客享免费场内自助停车及 EV 充电。",
+        "入住时间 15:00 起（须满 18 岁），到店前请核实前台受理外卡（Visa/Mastercard/Amex）清单、押金标准及登峨眉山期间的行李寄存安排。",
+        "如需在房内加设折叠床（Rollaway bed），预订时请确认所选房型是否支持及对应收费；酒店亦设丰富行动/听力无障碍房型可提前锁定。",
+        "携犬入住须遵守每房限 1 只、体重上限 18.0 kg 规定，并提前向酒店确认宠物房清洁费标准。"
+      ],
+      "actionable_steps_en": [
+        "Conveniently situated near Emeishan HSR Station; take a quick taxi or call +86 833 532 8888 to reserve the resort's private car/limousine service (free self-parking and EV chargers for drivers).",
+        "Check in from 15:00 (min age 18); confirm accepted foreign card networks, incidental deposit, and luggage storage (especially for Mount Emei overnight hikes).",
+        "Confirm rollaway bed eligibility/fees for your room type at booking; mobility-accessible (roll-in shower/tub) and hearing-accessible rooms/kits can be reserved directly.",
+        "Dog owners may bring 1 dog <=18.0 kg per room; confirm the pet room extra cleaning fee ahead of arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "电话格式异常提醒：万豪英文官网将乐山本地号码误显示为 '+1 833-532-8888'（将 0833 误标为北美区号 +1），正确中国境内拨号应为 +86 833 532 8888。",
+        "宠物友好仅限犬类（每房 1 只、≤18 kg）且另收宠物房清洁费；并非全部房型均支持折叠加床，须按房型核实。",
+        "具体外卡卡组织、押金预授权、免费行李寄存、连通房及是否设有行政酒廊未在官网公开，须行前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_lsh_le_meridien_emei",
+        "hotel_name_zh": "峨眉山恒邦艾美度假酒店",
+        "hotel_name_en": "Le Méridien Emei Mountain Resort",
+        "brand_group": "Marriott (Le Méridien)",
+        "official_url": "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/overview/",
+        "address_zh": "四川省乐山市峨眉山市名山路南段555号",
+        "address_en": "No. 555 Mingshan Road South, Emeishan, Leshan, Sichuan 614200, China",
+        "phone": "+86 833 532 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "峨眉山高铁站（近酒店）及天下名山公交站",
+          "advance_booking_notice": "须提前致电酒店礼宾部预约",
+          "fee_summary": "万豪官网标注场内提供私人专车及礼宾车/商务车服务（Private car & limousine/van services），具体车费须向酒店询价",
+          "notes": "是否提供免费接站班车未明示，建议提前确认"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [
+            "Credit Cards (unspecified networks)",
+            "Contactless mobile payments"
+          ],
+          "notes": "万豪官网注明接受信用卡及非接触式移动支付，未逐一列明外卡卡组织，须提前复核"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "万豪官网房型页注明部分指定房型允许加设折叠床（Rollaway beds permitted in select rooms），具体收费与房型限制须预订时确认。",
+        "breakfast_policy": "酒店主餐厅供应每日早间早餐（本地与国际风味），具体是否含早视所订房价套餐。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍行动友好客房（可选无障碍淋浴间 Roll-in Shower 或浴缸）",
+            "无障碍洗手台、可调高度手持花洒、低位插座/门锁/猫眼",
+            "听力无障碍辅助设备（Hearing-accessible kits）",
+            "电梯及主入口至会议区、健身中心、泳池（带升降机或坡道入水）的无障碍路线"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内自助停车（Complimentary on-site self-parking）及电动车充电桩。",
+        "pet_policy": "宠物友好：允许携带犬类入住，每房限1只、体重上限 18.0 kg，宠物房须另付额外清洁费。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "No. 555 Mingshan Road South, Emeishan 614200; check-in 3:00 PM, check-out 12:00 PM, min age 18; complimentary on-site self-parking & EV charging; pets welcome (1 dog <=18 kg, extra cleaning fee); credit cards & contactless mobile payments; on-property private car & limousine/van service; near Emeishan Railway Station; accessible routes & pool lift/sloped entry."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Rollaway beds permitted in select rooms; mobility-accessible rooms (roll-in showers/tubs), adjustable shower wands, lowered outlets/viewports, and hearing-accessible features/kits."
+        }
+      ],
+      "conflicts": [
+        "官网电话国家码误标：万豪英文页将四川乐山电话显示为 '+1 833-532-8888'（误把乐山区号 0833 标作北美 +1），正确号码为 +86 833 532 8888。",
+        "精确门牌与主链接补齐：主库 targets 指向 /rooms/ 子页且未列门牌号，万豪官网概览页为 /overview/ 且精确门牌为 No. 555 Mingshan Road South。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "connecting_rooms",
+        "foreign_cards_accepted",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.lhasa.shangrila",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "拉萨香格里拉大酒店（配备高原氧吧设施）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Lhasa — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "香格里拉官网确认：位于海拔 3,650 米的拉萨罗布林卡路 19 号（距拉萨火车站约 4.34 公里/10 分钟，距拉萨贡嘎机场 50–60 公里/约 40 分钟、出租车约 200 元），电话 +86 891 655 8888；全部客房均配制氧机，1 楼设 24 小时弥散式氧吧及驻店医生诊室；入住 14:00（支持快速入离）、退房 12:00（豪华阁延退至 16:00）；豪华阁含每日早餐、下午茶、晚间轻食自助及抵店熨烫；3 楼海拔餐厅 06:30–10:30 供应藏式及国际自助早餐，明确公示儿童餐优惠（6 岁以下最多 2 名免费，6–12 岁 5 折）；提供连通房、无障碍设施及场内停车（3 楼停车区可眺望布达拉宫）；接受现金与信用卡（具体外卡卡组织未逐一列明）。押金、行李寄存、成人加床、停车是否免费及宠物政策须行前核实。",
+      "summary_en": "Official Shangri-La pages confirm location at No. 19 Norbulingka Road (3,650 m elevation; ~4.34 km / 10 min from Lhasa Railway Station; 50–60 km / ~40 min from Lhasa Gonggar Airport, taxi ~CNY 200; tel +86 891 655 8888). Every guest room has an oxygen concentrator, plus a 24-hour diffuse Oxygen Lounge and on-site medical clinic with house doctor on call (1F). Check-in 14:00 (express check-in/out available), check-out 12:00 (Horizon Club late check-out until 16:00); Horizon Club offers breakfast, afternoon tea, evening light dinner buffet, and arrival suit pressing; Altitude (3F) serves breakfast buffet 06:30–10:30 with published Children's Meal Plan (up to 2 kids under 6 free, ages 6–12 50% off); inter-connecting rooms, accessibility facilities, and on-site parking available; taxi/limousine services listed though map page notes hotel limousine pick-up may be temporarily suspended. Foreign card networks, min age, deposit, luggage storage, adult extra beds, and pet policy require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离拉萨贡嘎机场（约 40 分钟，出租车参考约 ¥200）或拉萨火车站（约 10 分钟）前，务必致电 +86 891 655 8888 向宾客服务中心核实酒店礼宾接机是否恢复及私人管家接送方案。",
+        "初抵海拔 3,650 米的拉萨后（14:00 起办理入住），建议优先使用房内标配制氧机或前往 1 楼 24 小时弥散式氧吧休整；如有高原反应可直接联系 1 楼驻店医生诊室。",
+        "家庭或同行旅客可直接预订“两间豪华连通房（Two Deluxe Rooms Inter-Connecting）”；带 12 岁以下儿童用餐可凭住店/香格里拉会身份享 3 楼海拔餐厅（06:30–10:30）儿童餐优惠。",
+        "境外旅客须提前备妥入藏函（Tibet Travel Permit）并与酒店核实外卡刷卡卡种（Visa/Mastercard/Amex）、押金及行李寄存细则。"
+      ],
+      "actionable_steps_en": [
+        "Before arriving at Lhasa Gonggar Airport (~40 min, taxi ~CNY 200) or Lhasa Railway Station (~10 min), call +86 891 655 8888 to verify whether hotel-operated limousine pick-up is currently running or arrange transport.",
+        "Upon check-in (from 14:00 at 3,650 m elevation), utilize your room's oxygen concentrator or the 1F 24-hour diffuse Oxygen Lounge, and note the on-site medical clinic with a house doctor on call.",
+        "Families can book Inter-Connecting Deluxe Rooms and use the published Children's Meal Plan at Altitude (3F, breakfast 06:30–10:30: up to 2 children under 6 free, ages 6–12 50% off).",
+        "Ensure all Tibet travel permits are ready and confirm accepted foreign credit card networks, deposit, and luggage storage directly with the hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "官网交通页特别提醒：酒店自营礼宾接机服务可能暂停（may be temporarily unavailable），务必行前向宾客服务中心核实，切勿默认抵港即有酒店礼宾车。",
+        "拉萨海拔 3,650 米且涉外宾入藏政策，抵达前除核对证件外，建议首日避免剧烈运动并善用酒店氧吧与驻店医疗资源。",
+        "官网未逐一列明外卡卡组织（Visa/Mastercard/Amex），且最低入住年龄、押金、行李寄存、成人加床费及宠物政策未公开，须提前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_ls_shangrila",
+        "hotel_name_zh": "拉萨香格里拉大酒店（配备高原氧吧设施）",
+        "hotel_name_en": "Shangri-La Lhasa",
+        "brand_group": "Shangri-La",
+        "official_url": "https://www.shangri-la.com/lhasa/shangrila/",
+        "address_zh": "西藏自治区拉萨市城关区罗布林卡路19号",
+        "address_en": "No. 19 Norbulingka Road, Chengguan District, Lhasa, Tibet Autonomous Region, China",
+        "phone": "+86 891 655 8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "拉萨贡嘎国际机场（LXA，约50–60公里/40分钟车程，出租车约200元）；拉萨火车站（约4.34公里/10分钟车程）",
+          "advance_booking_notice": "须提前致电 +86 891 655 8888 向宾客服务中心核实服务状态并预约",
+          "fee_summary": "服务页列有出租车、礼宾车及租车服务（部分套餐含私人管家接送机），但交通页注明酒店自营礼宾接机可能暂停，须行前确认报价与可用性",
+          "notes": "距布达拉宫约2公里、距罗布林卡约1.5公里"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [
+            "Credit Cards (unspecified networks)",
+            "Cash"
+          ],
+          "notes": "官网确认预付房价及场内消费支持信用卡与现金，但未逐一列明外卡卡组织（Visa/Mastercard/Amex），须提前复核"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "官网明确儿童餐计划：住店宾客/香格里拉会会员每房最多2名6岁以下儿童在付费成人陪同下免费享全日餐厅自助餐（超额5折），6–12岁儿童享5折；豪华阁礼遇适用于2成人+1名6岁以下儿童；成人加床/婴儿床费用未公开须核实。",
+        "breakfast_policy": "3楼海拔餐厅（Altitude）每日 06:30–10:30 供应藏式及国际自助早餐；豪华阁宾客另享每日自助早餐、下午茶及晚间轻食自助。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "配备面向行动不便宾客的无障碍设施（Accessibility facilities）"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Horizon Club（豪华阁）",
+          "access_notes": "含每日自助早餐、下午茶、晚间轻食自助、延迟退房至 16:00、抵达当日免费西服熨烫与擦鞋服务及每日免费会议室使用（视房态）"
+        },
+        "parking_policy": "提供场内停车设施（含自驾宾客专属车位，3楼停车区可远眺布达拉宫）；是否免费未标明，建议核实。",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Check-in from 2:00 PM, check-out until 12:00 Noon; Horizon Club guests enjoy late check-out until 4:00 PM."
+        },
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Altitude 3,650 m: all guest rooms equipped with an oxygen concentrator; 24-hour diffuse Oxygen Lounge and medical clinic with house doctor on call on 1F; express check-in/out; accessibility facilities; taxi, limousine & car rental; on-site parking (3F parking views Potala Palace)."
+        },
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/about/map-directions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "No. 19 Norbulingka Road; phone (86 891) 655 8888; Lhasa Gonggar Airport 50–60 km (~40 min, taxi ~CNY 200; note hotel-operated limousine pick-up may be temporarily unavailable); Lhasa Railway Station 4.34 km (~10 min)."
+        },
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/dining/restaurants/altitude/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Altitude (Level 3) breakfast 6:30 AM – 10:30 AM; Children's Meal Plan: up to 2 children under 6 dine free with paying adult (50% off additional), ages 6–12 get 50% off."
+        },
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/offer-detail/rooms-suites/find-your-shangri-la",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Horizon Club privileges (daily buffet breakfast, afternoon tea, evening light dinner buffet, 4 PM late check-out, arrival suit pressing, shoe-shine) and private butler airport transfer packages."
+        },
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/offer-detail/rooms-suites/shangri%E2%80%93La-circle-exclusive-member-rate-with-breakfast/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Inter-Connecting Rooms (Two Deluxe Rooms Inter-Connecting) offered on official site."
+        }
+      ],
+      "conflicts": [
+        "跨库时效说明：同库分店专项卡 cdx_h6.living_and_expat_ops.ls-shangrila-pickup-suspension（复核期至 2027-01-29）提示官网交通页同时存在常规接机介绍与“接机暂时关闭”公告，行前须致电 +86 891 655 8888 核实是否恢复。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "pet_policy",
+        "foreign_cards_accepted"
+      ]
+    },
+    {
+      "id": "hotel_ops.lhasa.st-regis",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "拉萨瑞吉度假酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The St. Regis Lhasa Resort — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "万豪官网确认：位于拉萨市城关区江苏路 22 号，电话 +86 891-6808888；入住 15:00、退房 12:00、最低入住年龄 18 岁；全房配备供氧系统/制氧机、加湿器及地暖，酒店内设高原医疗室/医务室提供抗高反医疗支持；提供标志性瑞吉管家服务与 24 小时礼宾；场内提供私人专车及礼宾车/商务车接送（临近拉萨火车站）；接受现金与信用卡（具体外卡卡组织未逐一列明）并设场内货币兑换；免费场内停车、长时停车及免费代客泊车（含轮椅改装车代客泊车）；配备全面无障碍客房与动线；不允许携带宠物；员工通晓中、英、尼泊尔及印地语；可提供本地藏式早餐及早出外带早餐。外卡卡组织、押金、行李寄存、连通房及加床收费须行前核实。",
+      "summary_en": "Official Marriott pages confirm address No. 22 Jiangsu Road, Chengguan District, Lhasa (tel +86 891-6808888); 15:00 check-in, 12:00 check-out, min age 18; rooms equipped with oxygen supply systems/concentrators, humidifiers, and floor heating, plus an on-site medical clinic/infirmary for altitude support; signature St. Regis Butler Service & 24-hour concierge; on-property Private Car and Limousine/Van services (near Lhasa Railway Station); accepts cash and credit cards (specific foreign card networks not enumerated — recheck) plus on-site currency exchange; complimentary self, long-term, and valet parking (including wheelchair-driver valet); comprehensive mobility-accessible rooms (roll-in showers, grab rails, lowered outlets, lever handles); no pets allowed; staff speak Chinese, English, Nepali, and Hindi; breakfast includes Tibetan specialties and early to-go options. Foreign card networks, deposit, luggage storage, connecting rooms, and rollaway fees require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离拉萨贡嘎机场或拉萨火车站前，请致电 +86 891-6808888 联系 24 小时礼宾部或瑞吉管家预约场内私人专车/礼宾车并确认费用。",
+        "入住时间 15:00 起（须满 18 岁），抵达后立即通过瑞吉管家开启并熟悉房内制氧机、加湿器与地暖设置；若感高原不适可第一时间求助酒店内设医疗室。",
+        "若行程需清晨出发（如前往羊卓雍措或赶早班火车），可提前向瑞吉管家预订早间早餐或定制外带早餐包。",
+        "虽然酒店设场内货币兑换并接受现金与信用卡，但官网未逐一列明外卡卡组织与押金规则，行前务必确认 Visa/Mastercard/Amex 受理情况并备齐入藏证件。"
+      ],
+      "actionable_steps_en": [
+        "Call +86 891-6808888 ahead of arrival to arrange the resort's on-property Private Car or Limousine/Van transfer from Lhasa Gonggar Airport or Lhasa Railway Station and verify pricing.",
+        "Check in from 15:00 (min age 18) and ask your St. Regis Butler to configure the in-room oxygen system/concentrator, humidifier, and floor heating; an on-site medical clinic is available for altitude support.",
+        "For early-morning excursions, request early breakfast or customizable to-go breakfast boxes via St. Regis Butler Service the evening before.",
+        "Confirm specific foreign card networks (Visa/MasterCard/Amex), incidental deposit, luggage storage, and rollaway bed fees directly before arrival (on-site currency exchange is also available)."
+      ],
+      "pitfalls_or_warnings": [
+        "高海拔与入藏证件提醒：拉萨高反风险高，虽全房配供氧/加湿/地暖及驻店医务室，抵店首日仍请遵医嘱放缓节奏；境外旅客务必提前备妥入藏函。",
+        "官网仅注明接受信用卡及现金，未逐一列明 Visa/Mastercard/Amex 卡组织，亦未公开押金、免费行李寄存与加床收费标准，须行前致电核实。",
+        "全酒店禁止携带宠物；酒店以瑞吉管家服务为核心，不设标准万豪行政酒廊。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_ls_st_regis",
+        "hotel_name_zh": "拉萨瑞吉度假酒店",
+        "hotel_name_en": "The St. Regis Lhasa Resort",
+        "brand_group": "Marriott (St. Regis)",
+        "official_url": "https://www.marriott.com/en-us/hotels/lxaxr-the-st-regis-lhasa-resort/overview/",
+        "address_zh": "西藏自治区拉萨市城关区江苏路22号",
+        "address_en": "No. 22 Jiangsu Road, Chengguan District, Lhasa, Xizang 850000, China",
+        "phone": "+86 891-6808888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "拉萨贡嘎国际机场（LXA）及附近拉萨火车站",
+          "advance_booking_notice": "须提前致电 +86 891-6808888 联系24小时礼宾部或瑞吉管家预约",
+          "fee_summary": "万豪官网标注场内提供私人专车（Private Car Service）及礼宾车/商务车服务（Limousine/Van Service），具体报价须行前询价",
+          "notes": "不设固定免费班车"
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [
+            "Credit Cards (unspecified networks)",
+            "Cash"
+          ],
+          "notes": "万豪官网注明接受现金与信用卡并设场内货币兑换（Currency exchange），未逐一列明外卡卡组织，须提前复核"
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "万豪官网注明折叠加床（rollaway beds）及最大入住人数因具体房型/套房而异，具体收费与适用房型须预订前向酒店确认。",
+        "breakfast_policy": "酒店内设秀餐厅（Social）等餐饮场所，早餐供应藏式本地特色与传统菜品，并可为早出行程宾客安排早班或定制外带早餐；是否含早视所订房价。",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "无障碍行动友好客房（Mobility accessible rooms）",
+            "无障碍淋浴间（Roll-in showers）与浴缸/卫浴防滑扶手",
+            "低位电源插座、杠杆式房门把手、自动闭门器与电子门锁",
+            "闹钟电话振铃提示及安全锁窗",
+            "无障碍及厢式车停车位、轮椅改装车代客泊车、电梯及无障碍主入口/餐厅/会议区"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "提供免费场内停车、长时停车及免费代客泊车（含无障碍车位及轮椅改装车代客泊车）。",
+        "pet_policy": "不允许携带宠物（Pets Not Allowed）。",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/lxaxr-the-st-regis-lhasa-resort/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "No. 22 Jiangsu Road, Lhasa 850000; +86 891-6808888; check-in 3:00 PM, check-out 12:00 PM, min age 18; pets not allowed; free self/long-term/valet parking; on-property private car & limousine/van service; Cash & Credit Cards, currency exchange; rooms with oxygen concentrators, humidifiers & floor heating + on-site medical clinic; St. Regis Butler Service; Tibetan & early to-go breakfast; staff speak Chinese, English, Nepali, Hindi; detailed mobility-accessible rooms & parking."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "connecting_rooms",
+        "foreign_cards_accepted",
+        "executive_lounge"
+      ]
+    }
+  ]
+}

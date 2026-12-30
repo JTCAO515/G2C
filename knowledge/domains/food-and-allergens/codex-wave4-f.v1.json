@@ -1,0 +1,1174 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave4-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f5.food_and_allergens.kinder-wafer-swap",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_snack",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "健达缤纷乐换成轻脆怡，能避开榛子或大豆吗？",
+      "title_en": "Does switching from Kinder Bueno to Tronky avoid hazelnuts or soy?",
+      "summary_zh": "健达中国给这两款都标了乳制品、麸质、榛子和大豆。轻脆怡虽然介绍的是奶酱和巧克力夹心，配料表仍有榛子。",
+      "summary_en": "Kinder China declares dairy, gluten, hazelnuts and soy for both products. Tronky’s description highlights milk cream and chocolate, but its ingredient list also names hazelnuts.",
+      "applicability": {
+        "who": "在便利店替换巧克力威化的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "健达中国 · 健达缤纷乐与轻脆怡注心饼干",
+          "中国大陆，限所引产品或标签说明"
+        ],
+        "limitations": [
+          "仅限这两款中国站配方，不外推到其他健达零食或海外版本。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照包装上的中文品名和过敏原栏。若避开这四项中的任一项，另选产品再核对。",
+        "可向店员或厂商询问：“这两种威化都标了榛子和大豆吗？能让我看一下其他款的完整包装吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the mainland China version. Match the Chinese product name and allergen panel. If avoiding any of the four, check a different product.",
+        "Ask “Do both wafers list hazelnuts and soy? May I see the full packaging for a different product?”",
+        "Show staff in Chinese: \"这两种威化都标了榛子和大豆吗？能让我看一下其他款的完整包装吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限这两款中国站配方，不外推到其他健达零食或海外版本。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "健达中国",
+        "venue_or_area_en": "Kinder China",
+        "source_scope": "manufacturer_ingredients",
+        "item_zh": "健达缤纷乐与轻脆怡注心饼干",
+        "item_en": "Kinder Bueno and Kinder Tronky",
+        "documented_components_zh": [
+          "两款均声明乳制品、麸质、榛子和大豆"
+        ],
+        "confirm_before_order_zh": [
+          "商品全名",
+          "销售地区",
+          "当批过敏原栏"
+        ],
+        "show_staff_zh": "这两种威化都标了榛子和大豆吗？能让我看一下其他款的完整包装吗？",
+        "staff_question_en": "Do both wafers list hazelnuts and soy? May I see the full packaging for a different product?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false,
+        "declared_allergens_en": [
+          "milk",
+          "gluten",
+          "hazelnuts",
+          "soy"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.kinder.com/cn/zh/kinder-bueno",
+          "publisher": "健达中国",
+          "tier": "S1",
+          "excerpt": "缤纷乐配料列小麦粉和榛子，过敏原栏列乳制品、麸质、榛子、大豆。"
+        },
+        {
+          "url": "https://www.kinder.com/cn/zh/kinder-tronky",
+          "publisher": "健达中国",
+          "tier": "S1",
+          "excerpt": "轻脆怡注心饼干过敏原栏列麸质、大豆、乳制品、榛子。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "structured_facts.declared_allergens_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.ambrosial-mango-oats",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_drink",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "安慕希“甜郁芒果”也加了燕麦吗？",
+      "title_en": "Why check the grain ingredients in Ambrosial mango yogurt?",
+      "summary_zh": "伊利产品页在“甜郁芒果酸奶”下写明添加燕麦芒果酱。燕麦就在果酱里，不能只看口味名称或找独立谷物包。",
+      "summary_en": "Yili lists an oat and mango fruit preparation for 甜郁芒果酸奶. The oats are in the fruit mixture, so looking for a separate cereal packet can miss them.",
+      "applicability": {
+        "who": "需要避开燕麦的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "伊利安慕希 · 甜郁芒果酸奶",
+          "中国大陆，限所引产品或标签说明"
+        ],
+        "limitations": [
+          "不是所有芒果味酸奶都采用同一果酱，不能推断其他产品的燕麦或麸质情况。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找“甜郁芒果”，再看配料表里果酱括号下的原料。",
+        "可向店员或厂商询问：“请帮我看一下，这瓶芒果酸奶的果酱里加了燕麦吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the mainland China version. Match 甜郁芒果, then read the ingredients in parentheses after the fruit preparation.",
+        "Ask “Could you check whether this mango yogurt has oats in the fruit preparation?”",
+        "Show staff in Chinese: \"请帮我看一下，这瓶芒果酸奶的果酱里加了燕麦吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不是所有芒果味酸奶都采用同一果酱，不能推断其他产品的燕麦或麸质情况。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "伊利安慕希",
+        "venue_or_area_en": "Yili Ambrosial",
+        "source_scope": "brand_product_description",
+        "item_zh": "甜郁芒果酸奶",
+        "item_en": "Sweet mango yogurt (甜郁芒果)",
+        "documented_components_zh": [
+          "燕麦芒果酱含燕麦"
+        ],
+        "confirm_before_order_zh": [
+          "具体芒果口味",
+          "复合果酱配料"
+        ],
+        "show_staff_zh": "请帮我看一下，这瓶芒果酸奶的果酱里加了燕麦吗？",
+        "staff_question_en": "Could you check whether this mango yogurt has oats in the fruit preparation?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yili.com/product/1122",
+          "publisher": "伊利",
+          "tier": "S1",
+          "excerpt": "安慕希甜郁芒果酸奶条目写明每包添加20克燕麦芒果酱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.shuhua-skim-milk",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_drink",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "舒化“0乳糖、0脂肪”是植物饮料吗？",
+      "title_en": "Is SHUHUA zero-lactose skim milk a plant drink?",
+      "summary_zh": "伊利列明这款脱脂无乳糖牛奶以生牛乳为奶源。包装上的“0乳糖”和“0脂肪”描述的是乳糖和脂肪，产品仍是牛奶。",
+      "summary_en": "Yili identifies cow’s milk as the source of this skimmed lactose-free milk. The two zero claims concern lactose and fat. The drink is still dairy.",
+      "applicability": {
+        "who": "需要避开乳制品或选择纯素饮品的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "伊利舒化 · 舒化脱脂无乳糖牛奶",
+          "中国大陆，限所引产品或标签说明"
+        ],
+        "limitations": [
+          "仅针对舒化脱脂无乳糖牛奶，不据此判断个人耐受性。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看品名最后的“牛奶”，再核对配料。需要无乳制品时换产品核对。",
+        "可向店员或厂商询问：“我需要避开所有乳制品。能帮我确认这款的原料是不是生牛乳吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the mainland China version. Look for 牛奶 in the name and verify the ingredients. For a dairy-free choice, check another drink.",
+        "Ask “I avoid all dairy. Could you confirm whether this is made from cow’s milk?”",
+        "Show staff in Chinese: \"我需要避开所有乳制品。能帮我确认这款的原料是不是生牛乳吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅针对舒化脱脂无乳糖牛奶，不据此判断个人耐受性。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "伊利舒化",
+        "venue_or_area_en": "Yili SHUHUA",
+        "source_scope": "brand_product_description",
+        "item_zh": "舒化脱脂无乳糖牛奶",
+        "item_en": "SHUHUA skimmed lactose-free milk",
+        "documented_components_zh": [
+          "奶源为生牛乳",
+          "产品标注0乳糖和0脂肪"
+        ],
+        "confirm_before_order_zh": [
+          "中文完整品名",
+          "当盒奶源"
+        ],
+        "show_staff_zh": "我需要避开所有乳制品。能帮我确认这款的原料是不是生牛乳吗？",
+        "staff_question_en": "I avoid all dairy. Could you confirm whether this is made from cow’s milk?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yili.com/en/product/1833",
+          "publisher": "伊利",
+          "tier": "S1",
+          "excerpt": "舒化产品页“脱脂无乳糖牛奶”一栏列明0乳糖、0脂肪，奶源为生牛乳。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.minute-maid-fruit-milk",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_drink",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "美汁源“果粒奶优”的水果口味也有奶吗？",
+      "title_en": "Is Minute Maid 果粒奶优 a fruit juice or a milk drink?",
+      "summary_zh": "中国站将“果粒奶优”归为水果牛奶饮料，列出的口味包括芒果、草莓、菠萝等。“果粒橙”另列为橙汁饮料。两者都写“果粒”，饮料类别不同。",
+      "summary_en": "Minute Maid China describes 果粒奶优 as a fruit milk drink, including mango, strawberry and pineapple flavors. It lists 果粒橙 separately as an orange juice drink. The shared words 果粒 refer to pulp.",
+      "applicability": {
+        "who": "在冷柜寻找非乳饮品的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "可口可乐中国美汁源 · 果粒奶优与果粒橙",
+          "中国大陆，限所引产品或标签说明"
+        ],
+        "limitations": [
+          "厂商产品分类没有给出两款全部配方，不能据此保证另一瓶无乳。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看“水果牛奶饮料”或“橙汁饮料”的类别，再逐瓶核对乳成分。",
+        "可向店员或厂商询问：“这瓶写的是水果牛奶饮料还是橙汁饮料？可以看一下有没有奶粉或乳清吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the mainland China version. Read the beverage category first, then check each bottle for dairy ingredients.",
+        "Ask “Does this say fruit milk drink or orange juice drink? Could we check for milk powder or whey?”",
+        "Show staff in Chinese: \"这瓶写的是水果牛奶饮料还是橙汁饮料？可以看一下有没有奶粉或乳清吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "厂商产品分类没有给出两款全部配方，不能据此保证另一瓶无乳。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "可口可乐中国美汁源",
+        "venue_or_area_en": "Minute Maid China",
+        "source_scope": "brand_product_description",
+        "item_zh": "果粒奶优与果粒橙",
+        "item_en": "Fruit milk drink and orange juice drink",
+        "documented_components_zh": [
+          "果粒奶优为水果牛奶饮料",
+          "果粒橙为橙汁饮料"
+        ],
+        "confirm_before_order_zh": [
+          "具体口味",
+          "乳类配料",
+          "生产提示"
+        ],
+        "show_staff_zh": "这瓶写的是水果牛奶饮料还是橙汁饮料？可以看一下有没有奶粉或乳清吗？",
+        "staff_question_en": "Does this say fruit milk drink or orange juice drink? Could we check for milk powder or whey?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.coca-cola.com/cn/zh/brands/minute-maid",
+          "publisher": "可口可乐中国",
+          "tier": "S1",
+          "excerpt": "品牌页分别列果粒橙橙汁饮料及果粒奶优水果牛奶饮料，后者介绍奶源与多种水果口味。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.hk-honey-aroma-tea",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_drink",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港淳茶舍的“蜜香紅茶”是加了蜂蜜吗？",
+      "title_en": "Does 蜜香 on this Hong Kong black tea mean added honey?",
+      "summary_zh": "香港站这款500毫升冷萃茶的配料列蜜香红茶叶、红茶叶、水和两种添加剂，未单列蜂蜜。“蜜香”在这里也出现在茶叶名称中。",
+      "summary_en": "The Hong Kong ingredient list for this 500 ml bottle names honey-aroma black tea leaves, other black tea leaves, water and two additives. Honey is not listed separately. 蜜香 is part of the tea leaf name.",
+      "applicability": {
+        "who": "避开蜂蜜或在找无加糖茶饮的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "香港可口可乐淳茶舍 · 冷萃台灣蜜香紅茶 500毫升",
+          "仅限香港市场所述版本"
+        ],
+        "limitations": [
+          "仅限香港站该规格；未单列蜂蜜不能作纯素认证。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照瓶身容量和“冷萃台灣蜜香紅茶”，再看实物是否另列蜂蜜。",
+        "可向店员或厂商询问：“這瓶的「蜜香」是茶葉名稱嗎？配料表有另外列蜂蜜嗎？”"
+      ],
+      "actionable_steps_en": [
+        "Check the Hong Kong version. Match the volume and full Chinese name. Check the bottle for a separate 蜂蜜 entry.",
+        "Ask “Is “honey aroma” part of the tea leaf name? Does the ingredient list separately mention honey?”",
+        "Show staff in Chinese: \"這瓶的「蜜香」是茶葉名稱嗎？配料表有另外列蜂蜜嗎？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限香港站该规格；未单列蜂蜜不能作纯素认证。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港可口可乐淳茶舍",
+        "venue_or_area_en": "Authentic Tea House, Hong Kong",
+        "source_scope": "brand_product_description",
+        "item_zh": "冷萃台灣蜜香紅茶 500毫升",
+        "item_en": "Cold-brew Taiwan honey-aroma black tea, 500 ml",
+        "documented_components_zh": [
+          "蜜香红茶叶",
+          "红茶叶",
+          "水",
+          "抗氧化剂301",
+          "酸度调节剂500(ii)"
+        ],
+        "confirm_before_order_zh": [
+          "容量和版本",
+          "当瓶是否另列蜂蜜"
+        ],
+        "show_staff_zh": "這瓶的「蜜香」是茶葉名稱嗎？配料表有另外列蜂蜜嗎？",
+        "staff_question_en": "Is “honey aroma” part of the tea leaf name? Does the ingredient list separately mention honey?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false,
+        "volume_ml": 500
+      },
+      "sources": [
+        {
+          "url": "https://www.coca-cola.com/hk/zh/brands/authentic-tea-house",
+          "publisher": "香港可口可乐",
+          "tier": "S1",
+          "excerpt": "冷萃台灣蜜香紅茶500毫升成分表列蜜香红茶叶与红茶叶，未独列蜂蜜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "structured_facts.volume_ml",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.hk-palmiers-factory",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_snack",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "糖不甩蝴蝶酥里实际用了什么？“厂房也处理”又是什么意思？",
+      "title_en": "Hong Kong palmiers · Which ingredients are in the pastry and which are factory warnings?",
+      "summary_zh": "这款10件装明确用了炒花生粒、椰丝、白芝麻和黄糖粉。品牌问答另提示产品可能含甲壳类、鱼类等，厂房也处理这些食物。不能据此认定这款酥主动添加了甲壳类或鱼类，也不能确定是否共线。",
+      "summary_en": "The product page lists toasted peanuts, coconut, white sesame and brown sugar for the 10-piece box. The brand FAQ warns that products may contain crustaceans and fish, among other allergens. The facility also handles these foods. Neither statement establishes a shared line or deliberate use of fish or crustaceans in this pastry.",
+      "applicability": {
+        "who": "买香港独立包装蝴蝶酥礼盒的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "香港 THE 24 . ST 餅禮專門店 · 經典糖不甩蝴蝶酥禮盒（10件裝）",
+          "仅限香港市场所述版本"
+        ],
+        "limitations": [
+          "同厂不证明共线，也不证明存在独立生产线。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把礼盒配料与品牌厂房提示分开看，分装分享时保留外盒和批号。",
+        "可向店员或厂商询问：“請問這批糖不甩蝴蝶酥和含甲殼類的食品是同廠，還是也共用生產線？”"
+      ],
+      "actionable_steps_en": [
+        "Check the Hong Kong version. Read the pastry ingredients and facility warning separately. Keep the box and batch code when sharing pieces.",
+        "Ask “Is this batch made in the same factory as foods with crustaceans, and is the production line shared too?”",
+        "Show staff in Chinese: \"請問這批糖不甩蝴蝶酥和含甲殼類的食品是同廠，還是也共用生產線？\""
+      ],
+      "pitfalls_or_warnings": [
+        "同厂不证明共线，也不证明存在独立生产线。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 THE 24 . ST 餅禮專門店",
+        "venue_or_area_en": "THE 24 . ST, Hong Kong",
+        "source_scope": "manufacturer_ingredients",
+        "item_zh": "經典糖不甩蝴蝶酥禮盒（10件裝）",
+        "item_en": "Glutinous Rice Balls with Peanuts Palmiers, 10-piece box",
+        "documented_components_zh": [
+          "商品页列花生粒、椰丝、白芝麻、黄糖粉",
+          "品牌层面另有可能含甲壳类、鱼类等和同厂处理的双重提示，具体共线未核实"
+        ],
+        "confirm_before_order_zh": [
+          "当盒配料",
+          "厂房与具体产线",
+          "批号"
+        ],
+        "show_staff_zh": "請問這批糖不甩蝴蝶酥和含甲殼類的食品是同廠，還是也共用生產線？",
+        "staff_question_en": "Is this batch made in the same factory as foods with crustaceans, and is the production line shared too?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false,
+        "facility_notice_scope": "brand_wide",
+        "pack_pieces": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.24st.com.hk/products/%E7%B6%93%E5%85%B8%E7%B3%96%E4%B8%8D%E7%94%A9%E8%9D%B4%E8%9D%B6%E9%85%A5%E7%A6%AE%E7%9B%9210%E4%BB%B6%E8%A3%9DGlutinousRiceBallswithPeanutsPalmiersGiftBox10pcs-691bf1a06800f5da.html",
+          "publisher": "THE 24 . ST 餅禮專門店",
+          "tier": "S1",
+          "excerpt": "经典糖不甩10件装介绍花生粒、椰丝、白芝麻与黄糖粉，单件独立包装。"
+        },
+        {
+          "url": "https://www.24st.com.hk/pages/faq",
+          "publisher": "THE 24 . ST 餅禮專門店",
+          "tier": "S1",
+          "excerpt": "品牌问答提示产品可能含甲壳类、鱼类等致敏原，并说明厂房也处理相关食品，未明确共线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "structured_facts.facility_notice_scope",
+        "structured_facts.pack_pieces",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.hk-nissin-tonkotsu",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_snack",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港出前一丁豬骨濃湯杯麵，拿掉香油包能避开猪肉或海鲜吗？",
+      "title_en": "Can I avoid pork or seafood by skipping the oil in this Hong Kong noodle cup?",
+      "summary_zh": "日清香港这款74克杯面的豚骨香油列有猪油。主配料另列脱水猪肉，调味料还列猪肉、虾、蛤和鱼。只去掉香油包无法去掉这些原料。",
+      "summary_en": "In this 74 g Hong Kong cup, the aromatic oil contains lard. The main mix also includes dehydrated pork, and the seasoning names pork, shrimp, clam and fish. Leaving out the oil does not remove those ingredients.",
+      "applicability": {
+        "who": "需要避开猪肉、甲壳类或鱼的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "日清食品香港 · 出前一丁杯麵 豬骨濃湯味 74克",
+          "仅限香港市场所述版本"
+        ],
+        "limitations": [
+          "不能外推到出前一丁袋面、其他规格或内地版。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对杯装、口味和条码，再看“成分”及“過敏成分”两栏。",
+        "可向店员或厂商询问：“請問除了豚骨香油，麵杯裡的調味料是不是也含豬肉、蝦、蛤和魚？”"
+      ],
+      "actionable_steps_en": [
+        "Check the Hong Kong version. Match the cup format, flavor and barcode. Read both 成分 and 過敏成分.",
+        "Ask “Apart from the pork oil, does the seasoning in this cup contain pork, shrimp, clam and fish?”",
+        "Show staff in Chinese: \"請問除了豚骨香油，麵杯裡的調味料是不是也含豬肉、蝦、蛤和魚？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能外推到出前一丁袋面、其他规格或内地版。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "日清食品香港",
+        "venue_or_area_en": "Nissin Foods Hong Kong",
+        "source_scope": "manufacturer_ingredients",
+        "item_zh": "出前一丁杯麵 豬骨濃湯味 74克",
+        "item_en": "Demae Iccho tonkotsu cup noodles, 74 g",
+        "documented_components_zh": [
+          "香油含猪油",
+          "另有脱水猪肉",
+          "调味料列猪肉、虾、蛤、鱼"
+        ],
+        "confirm_before_order_zh": [
+          "条码和净重",
+          "主配料及香油包"
+        ],
+        "show_staff_zh": "請問除了豚骨香油，麵杯裡的調味料是不是也含豬肉、蝦、蛤和魚？",
+        "staff_question_en": "Apart from the pork oil, does the seasoning in this cup contain pork, shrimp, clam and fish?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false,
+        "barcode": "4897878150021",
+        "net_weight_g": 74,
+        "declared_allergens_en": [
+          "crustaceans",
+          "eggs",
+          "fish",
+          "soy",
+          "milk",
+          "cereals containing gluten"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nissinfoods.com.hk/tch/products/demae-iccho/demae-cup-tonkotsu-flavour",
+          "publisher": "香港日清食品",
+          "tier": "S1",
+          "excerpt": "港版74克杯面分别列主配料与豚骨香油，过敏成分另列甲壳类、蛋、鱼、大豆、奶及含麸质谷物。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "structured_facts.barcode",
+        "structured_facts.net_weight_g",
+        "structured_facts.declared_allergens_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.hk-nissin-beef",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_snack",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港出前一丁韓式牛骨湯碗麵的蛋和奶分别藏在哪？",
+      "title_en": "Where are the milk and egg in this Korean beef noodle bowl?",
+      "summary_zh": "香港版105克碗面把汤粉和配料分开列。汤粉里的植脂末含牛奶蛋白，配料中的脱水蛋含全蛋粉。即使不加蛋块，汤粉里的奶仍在。",
+      "summary_en": "For this 105 g Hong Kong bowl, the creamer in the soup powder contains milk protein. The dried egg in the toppings contains whole egg powder. Skipping the egg topping leaves the milk in the soup powder.",
+      "applicability": {
+        "who": "需要分别核对乳、蛋的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "日清食品香港 · 出前一丁碗麵 韓式牛骨湯味 105克",
+          "仅限香港市场所述版本"
+        ],
+        "limitations": [
+          "同一官网页面的检索快照与直读版本有配比差异，具体以手中包装为准。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按净重和条码确认商品，再看“湯粉”下的植脂末及“配料”下的脱水蛋。",
+        "可向店员或厂商询问：“能幫我看一下這碗的植脂末有沒有牛奶蛋白、配料有沒有全蛋粉嗎？”"
+      ],
+      "actionable_steps_en": [
+        "Check the Hong Kong version. Match the weight and barcode, then look under 湯粉 for creamer and 配料 for dried egg.",
+        "Ask “Could you check for milk protein in this bowl’s creamer and whole egg powder in the toppings?”",
+        "Show staff in Chinese: \"能幫我看一下這碗的植脂末有沒有牛奶蛋白、配料有沒有全蛋粉嗎？\""
+      ],
+      "pitfalls_or_warnings": [
+        "同一官网页面的检索快照与直读版本有配比差异，具体以手中包装为准。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "日清食品香港",
+        "venue_or_area_en": "Nissin Foods Hong Kong",
+        "source_scope": "manufacturer_ingredients",
+        "item_zh": "出前一丁碗麵 韓式牛骨湯味 105克",
+        "item_en": "Demae Iccho Korean beef soup bowl, 105 g",
+        "documented_components_zh": [
+          "汤粉的植脂末含牛奶蛋白",
+          "脱水蛋含全蛋粉",
+          "过敏成分另列大豆和含麸质谷物"
+        ],
+        "confirm_before_order_zh": [
+          "当碗标签",
+          "汤粉与配料包"
+        ],
+        "show_staff_zh": "能幫我看一下這碗的植脂末有沒有牛奶蛋白、配料有沒有全蛋粉嗎？",
+        "staff_question_en": "Could you check for milk protein in this bowl’s creamer and whole egg powder in the toppings?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false,
+        "barcode": "4897878120116",
+        "net_weight_g": 105,
+        "declared_allergens_en": [
+          "eggs",
+          "soy",
+          "milk",
+          "cereals containing gluten"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nissinfoods.com.hk/tch/products/demae-iccho/bowl-korean-beef-flavour",
+          "publisher": "香港日清食品",
+          "tier": "S1",
+          "excerpt": "日清105克碗面页面列出汤粉和脱水蛋的复合配料，过敏成分列蛋、大豆、奶和含麸质谷物。"
+        }
+      ],
+      "conflicts": [
+        "同一日清官网的较早网页快照和当前直读页面配料占比及部分添加剂写法不同。仅采用两版一致的蛋、奶等成分信息。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "structured_facts.barcode",
+        "structured_facts.net_weight_g",
+        "structured_facts.declared_allergens_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.mainland-shared-line-wording",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "“含有花生”“可能含有花生”“本生产线也加工花生”怎么区分？",
+      "title_en": "What do the three peanut statements on a Chinese label mean?",
+      "summary_zh": "国家卫健委的标签问答把“含有”列为明确的成分提示。“可能含有”提示生产时可能带入。“本生产线也加工……”说明共线，不能据此认定本品配方主动加了该原料。",
+      "summary_en": "In the official labeling Q&A, 含有 means “contains.” 可能含有 means “may contain.” 本生产线也加工 describes a shared line. The last two statements alone do not establish that the ingredient was deliberately added.",
+      "applicability": {
+        "who": "需要读懂中文过敏提示的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "中国大陆预包装食品标签 · 配料、可能含有与共线加工",
+          "中国大陆，限所引产品或标签说明"
+        ],
+        "limitations": [
+          "这里只解释问答第38、39项中的用语，不据此判断新旧标签是否合规。未标共线不等于独立生产。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别找配料表、含有提示及共线提示。没有共线字样时，保留产品全名和批号向厂商查询。",
+        "可向店员或厂商询问：“这批产品是配方里用了花生，还是只提示可能带入？和花生产品共用设备吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the ingredient list, the contains statement and any shared-line notice. If the line is unclear, retain the product name and batch code for the manufacturer.",
+        "Ask “Is peanut an ingredient in this batch or a possible carryover? Is equipment shared with peanut products?”",
+        "Show staff in Chinese: \"这批产品是配方里用了花生，还是只提示可能带入？和花生产品共用设备吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "这里只解释问答第38、39项中的用语，不据此判断新旧标签是否合规。未标共线不等于独立生产。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国大陆预包装食品标签",
+        "venue_or_area_en": "Mainland China packaged food labels",
+        "source_scope": "official_label_guidance",
+        "item_zh": "配料、可能含有与共线加工",
+        "item_en": "Ingredients, precautionary wording and shared lines",
+        "documented_components_zh": [
+          "配料使用与生产带入分列",
+          "可能含有为预防性提示",
+          "生产设备或生产线也加工为另一类提示"
+        ],
+        "confirm_before_order_zh": [
+          "实物标签全文",
+          "生产企业",
+          "批号及设备"
+        ],
+        "show_staff_zh": "这批产品是配方里用了花生，还是只提示可能带入？和花生产品共用设备吗？",
+        "staff_question_en": "Is peanut an ingredient in this batch or a possible carryover? Is equipment shared with peanut products?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false,
+        "reference_sections": [
+          38,
+          39
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wjw.ordos.gov.cn/hdjl/zcwdk/wsjkzc/202602/t20260228_1286500.html",
+          "publisher": "鄂尔多斯市卫生健康委员会（国家卫生健康委问答）",
+          "tier": "S1",
+          "excerpt": "GB 7718—2025问答第38、39项区分直接使用和生产中可能带入，列举“可能含有”和设备、生产线共用等提示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "structured_facts.reference_sections",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.guifaxiang-mahua",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_souvenir",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "天津十八街麻花表面有芝麻，里面还要查花生吗？",
+      "title_en": "Tianjin mahua · What else is in the sesame twists?",
+      "summary_zh": "桂发祥十八街麻花传统工艺除了面粉、植物油和白糖，还列芝麻仁、花生仁等小料。只看外面裹的芝麻，容易漏掉配方中的花生。",
+      "summary_en": "The Guifaxiang archive names both sesame seeds and peanut kernels alongside flour, vegetable oil and sugar. Looking only at the visible sesame can miss the peanuts in the recipe.",
+      "applicability": {
+        "who": "在车站或特产店购买麻花的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "天津桂发祥十八街 · 十八街麻花",
+          "当地品牌档案所述工艺，未核实在售批次和门店"
+        ],
+        "limitations": [
+          "传统工艺覆盖的原料不代表该品牌每一种麻花都含花生。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "混装袋先分清每根口味，再逐袋查小料和生产提示。",
+        "可向店员或厂商询问：“这袋麻花里哪些口味用了花生仁？没有整粒花生的款也加了花生吗？”"
+      ],
+      "actionable_steps_en": [
+        "This is a traditional recipe. Check the actual pack. Identify each flavor in an assortment and check its ingredient and production statements.",
+        "Ask “Which flavors use peanuts? Do any of the twists without visible kernels contain peanuts too?”",
+        "Show staff in Chinese: \"这袋麻花里哪些口味用了花生仁？没有整粒花生的款也加了花生吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "传统工艺覆盖的原料不代表该品牌每一种麻花都含花生。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "天津桂发祥十八街",
+        "venue_or_area_en": "Guifaxiang 18th Street, Tianjin",
+        "source_scope": "brand_archive",
+        "item_zh": "十八街麻花",
+        "item_en": "Tianjin twisted dough snack (mahua)",
+        "documented_components_zh": [
+          "传统小料有芝麻仁和花生仁",
+          "主料列面粉、植物油和白糖"
+        ],
+        "confirm_before_order_zh": [
+          "内袋口味",
+          "花生配料",
+          "共线提示"
+        ],
+        "show_staff_zh": "这袋麻花里哪些口味用了花生仁？没有整粒花生的款也加了花生吗？",
+        "staff_question_en": "Which flavors use peanuts? Do any of the twists without visible kernels contain peanuts too?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/2fefb39d3dbd4c7ebabf3394fe1611b5",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "桂发祥十八街制作工艺列主料及桂花、芝麻仁、闽姜、花生仁等小料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.lianxianglou-egg-glaze",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_souvenir",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广州莲香楼月饼没有整颗蛋黄，饼面也要查蛋吗？",
+      "title_en": "Guangzhou · Could a lotus mooncake without a yolk center still use egg?",
+      "summary_zh": "莲香楼的广式月饼工艺记载，第一轮烘烤后，饼面刷蛋黄两次再烤。检查有没有咸蛋黄馅，不能代替检查表面的蛋液。",
+      "summary_en": "Lian Xiang Lou’s archived method brushes egg yolk on the surface twice between bakes. Checking only for a salted yolk in the filling misses the glaze.",
+      "applicability": {
+        "who": "需要避开蛋制品的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "广州莲香楼 · 广式莲蓉月饼",
+          "当地品牌档案所述工艺，未核实在售批次和门店"
+        ],
+        "limitations": [
+          "工艺说明没有覆盖所有在售莲蓉款，也不能确定所用蛋的种类。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在配料表里同时找蛋黄、蛋液和蛋制品，问清刷面用料。",
+        "可向店员或厂商询问：“这款纯莲蓉月饼的饼皮或刷面用蛋了吗？能看单个包装的配料表吗？”"
+      ],
+      "actionable_steps_en": [
+        "This is a traditional recipe. Check the actual pack. Look for 蛋黄, 蛋液 and 蛋制品 on the wrapper. Check the glaze separately.",
+        "Ask “Does this plain lotus paste mooncake use egg in the crust or glaze? May I see the individual wrapper?”",
+        "Show staff in Chinese: \"这款纯莲蓉月饼的饼皮或刷面用蛋了吗？能看单个包装的配料表吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "工艺说明没有覆盖所有在售莲蓉款，也不能确定所用蛋的种类。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州莲香楼",
+        "venue_or_area_en": "Lian Xiang Lou, Guangzhou",
+        "source_scope": "brand_archive",
+        "item_zh": "广式莲蓉月饼",
+        "item_en": "Cantonese lotus paste mooncake",
+        "documented_components_zh": [
+          "传统工艺在两次烘烤之间刷蛋黄"
+        ],
+        "confirm_before_order_zh": [
+          "馅料用蛋",
+          "饼面蛋液",
+          "批次标签"
+        ],
+        "show_staff_zh": "这款纯莲蓉月饼的饼皮或刷面用蛋了吗？能看单个包装的配料表吗？",
+        "staff_question_en": "Does this plain lotus paste mooncake use egg in the crust or glaze? May I see the individual wrapper?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/d7d04cc2803b4e00a59f765446d93624",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "莲香楼广式月饼工艺记录首次烘烤后两次刷蛋黄，再进行第二次烘烤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.yeshouhe-mooncake-fat",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_souvenir",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州叶受和的甜月饼一定用植物油起酥吗？",
+      "title_en": "Suzhou · Does a sweet Ye Shou He mooncake always use vegetable oil?",
+      "summary_zh": "叶受和档案按甜、咸等区分口味，另按荤素区分饼皮油脂。荤皮用熟猪油，素皮用植物油。甜味品种里也有带“猪油”字样的名称。",
+      "summary_en": "The Ye Shou He profile separates flavor from pastry fat. It lists rendered lard for the nonvegetarian crust and vegetable oil for the vegetarian crust. Even the sweet selection includes a variety named for lard.",
+      "applicability": {
+        "who": "避开猪油或为素食者购买苏式月饼的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "苏州叶受和 · 苏式月饼",
+          "当地品牌档案所述工艺，未核实在售批次和门店"
+        ],
+        "limitations": [
+          "档案区分饼皮用油，不构成任何具体包装的纯素证明。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "别只问甜咸，分别核对酥皮和馅料。",
+        "可向店员或厂商询问：“这款甜月饼用的是素酥皮还是猪油酥皮？馅里另外加了猪油吗？”"
+      ],
+      "actionable_steps_en": [
+        "This is a traditional recipe. Check the actual pack. Check the pastry and filling independently of the sweet or savory label.",
+        "Ask “Does this sweet mooncake have a vegetable-oil or lard crust? Is there also lard in the filling?”",
+        "Show staff in Chinese: \"这款甜月饼用的是素酥皮还是猪油酥皮？馅里另外加了猪油吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "档案区分饼皮用油，不构成任何具体包装的纯素证明。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "苏州叶受和",
+        "venue_or_area_en": "Ye Shou He, Suzhou",
+        "source_scope": "brand_archive",
+        "item_zh": "苏式月饼",
+        "item_en": "Suzhou-style mooncakes",
+        "documented_components_zh": [
+          "荤皮用熟猪油",
+          "素皮用植物油",
+          "饼皮用小麦粉"
+        ],
+        "confirm_before_order_zh": [
+          "饼皮油脂",
+          "馅心油脂"
+        ],
+        "show_staff_zh": "这款甜月饼用的是素酥皮还是猪油酥皮？馅里另外加了猪油吗？",
+        "staff_question_en": "Does this sweet mooncake have a vegetable-oil or lard crust? Is there also lard in the filling?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/0176bde994b049658d8abfc3f0456f27",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "商务部“和合”条目所属企业为苏州叶受和，工艺中甜咸分类与荤素用油分开记述。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.taigu-cake-brand-recipes",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_souvenir",
+      "cities": [
+        "jinzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "同叫太谷饼，为何换个牌子又要问蜂蜜和鸡蛋？",
+      "title_en": "Taigu cakes · Why recheck honey and egg when switching brands?",
+      "summary_zh": "鑫炳记传统配料列蜂蜜。荣欣堂传承资料提到一位传承人以食油、鸡蛋蛋清和面。两个档案都写了芝麻和小麦，不能把一家的描述当作另一家的配方。",
+      "summary_en": "Xinbingji’s traditional ingredients include honey. Rongxintang’s account describes a past maker using oil and egg white in the dough. Both archives mention sesame and wheat. Check each recipe independently.",
+      "applicability": {
+        "who": "在山西挑选纯素点心的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "山西太谷鑫炳记与荣欣堂 · 太谷饼",
+          "当地品牌档案所述工艺，未核实在售批次和门店"
+        ],
+        "limitations": [
+          "不同传承配方不能代表当前批次；一方没提到的原料也不能反推不存在。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对品牌和口味，再查当袋是否用蜂蜜、蛋清及其他动物原料。",
+        "可向店员或厂商询问：“这袋太谷饼是哪家做的？和面时加蛋清了吗？配料里有蜂蜜吗？”"
+      ],
+      "actionable_steps_en": [
+        "This is a traditional recipe. Check the actual pack. Check the brand and flavor, then the current pack for honey, egg white and other animal ingredients.",
+        "Ask “Who made this pack of Taigu cakes? Is egg white used in the dough? Is honey listed?”",
+        "Show staff in Chinese: \"这袋太谷饼是哪家做的？和面时加蛋清了吗？配料里有蜂蜜吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不同传承配方不能代表当前批次；一方没提到的原料也不能反推不存在。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "山西太谷鑫炳记与荣欣堂",
+        "venue_or_area_en": "Xinbingji and Rongxintang, Taigu, Shanxi",
+        "source_scope": "brand_archive",
+        "item_zh": "太谷饼",
+        "item_en": "Taigu cakes",
+        "documented_components_zh": [
+          "鑫炳记传统原料列蜂蜜",
+          "荣欣堂历史和面做法提到鸡蛋蛋清",
+          "两档案均列芝麻和小麦"
+        ],
+        "confirm_before_order_zh": [
+          "生产商",
+          "当前口味",
+          "蛋清及蜂蜜"
+        ],
+        "show_staff_zh": "这袋太谷饼是哪家做的？和面时加蛋清了吗？配料里有蜂蜜吗？",
+        "staff_question_en": "Who made this pack of Taigu cakes? Is egg white used in the dough? Is honey listed?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/1ab0b6a63c9f4bb9b0cd48f52512b3a2",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "鑫炳记制作工艺列小麦面粉、蜂蜜等，制饼环节沾芝麻。"
+        },
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/43a122fdcb9f4bd58b65d4c0e03e31a8",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "荣欣堂工艺列小麦与芝麻，传承人资料另记食油和鸡蛋蛋清和面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f5.food_and_allergens.chengde-yida-hawthorn",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_souvenir",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "承德的山楂果丹皮只是水果压成片吗？",
+      "title_en": "Chengde · Are hawthorn rolls made from fruit alone?",
+      "summary_zh": "怡达档案将果丹皮等山楂食品归入旧称“果子单”。历史原料提到蜂蜜，传统工艺还记载糖浆熬煮。山楂片状外观不能说明只用了水果。",
+      "summary_en": "Yida’s history groups hawthorn fruit rolls under the older name 果子单. It mentions honey in the historical recipe and cooking fruit in syrup in the traditional process. The thin fruit sheet alone does not tell you what was added.",
+      "applicability": {
+        "who": "选购山楂零食并想避开蜂蜜或添加糖的旅客",
+        "when": "选购、试吃或拆包分享前",
+        "conditions": [
+          "承德怡达 · 传统山楂果子单与果丹皮",
+          "当地品牌档案所述工艺，未核实在售批次和门店"
+        ],
+        "limitations": [
+          "历史配方不能证明现售产品一定含蜂蜜或一定加糖。",
+          "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按具体口味查包装，看是否列蜂蜜、白砂糖或糖浆。",
+        "可向店员或厂商询问：“这袋果丹皮现在用蜂蜜还是糖浆？有只用山楂的款吗？”"
+      ],
+      "actionable_steps_en": [
+        "This is a traditional recipe. Check the actual pack. Check the chosen flavor for honey, sugar or syrup on the ingredient panel.",
+        "Ask “Does this pack use honey or syrup? Is there a version made only from hawthorn?”",
+        "Show staff in Chinese: \"这袋果丹皮现在用蜂蜜还是糖浆？有只用山楂的款吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "历史配方不能证明现售产品一定含蜂蜜或一定加糖。",
+        "未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。",
+        "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "承德怡达",
+        "venue_or_area_en": "Yida, Chengde",
+        "source_scope": "brand_archive",
+        "item_zh": "传统山楂果子单与果丹皮",
+        "item_en": "Traditional hawthorn fruit sheets",
+        "documented_components_zh": [
+          "历史原料列山楂和蜂蜜",
+          "传统工艺列糖浆熬煮"
+        ],
+        "confirm_before_order_zh": [
+          "是否加蜂蜜",
+          "糖浆或其他糖类"
+        ],
+        "show_staff_zh": "这袋果丹皮现在用蜂蜜还是糖浆？有只用山楂的款吗？",
+        "staff_question_en": "Does this pack use honey or syrup? Is there a version made only from hawthorn?",
+        "shared_line_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ddd1718ef85f4271a802c68d3589f701",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "怡达品牌历史说明果子单涵盖果丹皮等食品并提及蜂蜜，“金楂六法”工艺描述糖浆熬煮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "structured_facts.shared_line_status",
+        "sources"
+      ]
+    }
+  ]
+}

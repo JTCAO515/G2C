@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave4-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a5.experiences_nightlife_family.huaqing-seat-proof",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_exchange",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "《长恨歌》电子座位凭证能直接过闸吗？",
+      "title_en": "Is a seat slip enough at Huaqing Palace?",
+      "summary_zh": "华清宫经典版指引要求先换纸票或电子座位凭证，入园还要核对人、证和票。护照游客到津阳门（东门）售票处换票。",
+      "summary_en": "For The Song of Everlasting Sorrow, the classic production guide requires a paper ticket or electronic seat slip before the identity check. Passport holders exchange tickets at Jinyang Gate (East Gate). Confirm the current procedure for your edition.",
+      "applicability": {
+        "who": "经典版观众",
+        "when": "订单仍采用经典版换票流程时",
+        "conditions": [
+          "经典版《长恨歌》演出核验"
+        ],
+        "limitations": [
+          "2024年指引不证明本季排期，冰火版另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对版本、当晚场次和当期换票说明。",
+        "带购票护照到津阳门售票处，换票后保留原件供核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the edition, session and current instructions.",
+        "Bring your booking passport to 津阳门售票处. Keep the original for checks."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年指引不证明本季排期，冰火版另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "华清宫《长恨歌》",
+        "venue_en": "Huaqing Palace, The Song of Everlasting Sorrow",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "经典版《长恨歌》演出核验",
+        "notice_date": "2024-03-25",
+        "source_dates": [
+          {
+            "notice_date": "2024-03-25",
+            "page_date": "2024-03-25"
+          }
+        ],
+        "edition": "经典版",
+        "seat_slip_alone_sufficient": false,
+        "passport_exchange": "津阳门（东门）售票处",
+        "current_run": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hqc.cn/news/Scenic/897.html",
+          "publisher": "华清宫景区",
+          "tier": "S1",
+          "excerpt": "演出票或电子座位凭证不作为入园凭证"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_exchange_process"
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.xian-debao-gate",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "meeting_point",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安千古情会合写得宝门，别只写“长安门”",
+      "title_en": "Meet at Debao Gate for Xi’an Romance Park",
+      "summary_zh": "官网列出的到达点是浐灞国际港世博园得宝门。长安门、宋城门列在园内景观中。",
+      "summary_en": "The operator lists Debao Gate at Expo Park as the arrival point. Chang’an Gate and Songcheng Gate are landmarks inside.",
+      "applicability": {
+        "who": "分头到场的观众",
+        "when": "当晚有演出，尚未入园时",
+        "conditions": [
+          "西安千古情景区会合点"
+        ],
+        "limitations": [
+          "得宝门是景区地址标志，不代表主秀检票口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给同行人发“西安千古情景区，浐灞国际港世博园得宝门”。",
+        "入园后再看地图和主秀场次，按票面指引去剧场。"
+      ],
+      "actionable_steps_en": [
+        "Share the meeting point with your group (in Chinese): \"西安千古情景区，浐灞国际港世博园得宝门\".",
+        "Once inside, match the main show on your ticket to the park map and schedule."
+      ],
+      "pitfalls_or_warnings": [
+        "得宝门是景区地址标志，不代表主秀检票口。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西安千古情景区",
+        "venue_en": "Xi’an Romance Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西安千古情景区会合点",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "arrival_marker": "世博园得宝门",
+        "inside_landmarks": [
+          "长安门",
+          "宋城门"
+        ],
+        "auditorium_checkpoint": null
+      },
+      "sources": [
+        {
+          "url": "https://www.songcn.com/park/3",
+          "publisher": "宋城演艺",
+          "tier": "S1",
+          "excerpt": "西安千古情景区地址：浐灞国际港世博园得宝门"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.yangshuo-secondary-show",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "seat_availability",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "看《桂林千古情》，《大地震》也保证有座吗？",
+      "title_en": "Does a Guilin Romance booking guarantee a seat at the earthquake show?",
+      "summary_zh": "主秀是《桂林千古情》。园内《大地震》等附加剧院演出不对票入座，先到先得，座满即止，可能因天气或现场情况调整或取消。",
+      "summary_en": "Guilin Romance is the main production. Additional theatre shows like 大地震 seat visitors in arrival order until full. Weather or local conditions can change or cancel a performance.",
+      "applicability": {
+        "who": "计划同晚看多个节目的游客",
+        "when": "目标日有场次时",
+        "conditions": [
+          "阳朔千古情大道景区内《大地震》等附加节目"
+        ],
+        "limitations": [
+          "此座位规则不适用于主秀，也不证明附加节目每晚演出。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核准主秀场次，再看当日节目单有没有《大地震》。",
+        "到场看公告，若已满座就按主秀时间另排活动。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the main performance first, then check today’s programme for 大地震.",
+        "Check notices on arrival. If full, leave time for the main show."
+      ],
+      "pitfalls_or_warnings": [
+        "此座位规则不适用于主秀，也不证明附加节目每晚演出。"
+      ],
+      "structured_facts": {
+        "venue_zh": "桂林千古情景区",
+        "venue_en": "Guilin Romance Park, Yangshuo",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "阳朔千古情大道景区内《大地震》等附加节目",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "address": "阳朔县千古情大道",
+        "main_show": "桂林千古情",
+        "secondary_show": "大地震",
+        "reserved_seating_secondary": false,
+        "seating_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://songcn.com/park/8",
+          "publisher": "宋城演艺",
+          "tier": "S1",
+          "excerpt": "演出不对票入座，先到先得，座满即止"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.nets-garden-last-entry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "night_admission",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州网师夜花园周日和周五最晚入园时间相同吗？",
+      "title_en": "Sunday versus Friday last entry at the Master of the Nets Garden",
+      "summary_zh": "文旅局列出的演出季为3月中旬至11月中旬。常规周日至周四20:55停入，周五、周六及法定节假日21:35停入。",
+      "summary_en": "The city lists a mid-March to mid-November season. Last entry is 20:55 Sunday–Thursday and 21:35 on Fridays, Saturdays and statutory holidays. December is outside that published season.",
+      "applicability": {
+        "who": "想听昆曲、评弹或古琴的散客",
+        "when": "夜花园演出季按当年票历",
+        "conditions": [
+          "网师园古典夜花园分时夜游"
+        ],
+        "limitations": [
+          "12月不在指南所列演出季，不能把参考时刻当作今晚有场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“苏州园林旅游”官微查目标日是否可订及所选时段。",
+        "按预约时间去阔家头巷11号。周日先核对是否遇法定节假日。"
+      ],
+      "actionable_steps_en": [
+        "Check 苏州园林旅游 on WeChat for an actual date and slot before travelling.",
+        "Go to 阔家头巷11号 for your slot. On Sundays check whether holiday hours apply."
+      ],
+      "pitfalls_or_warnings": [
+        "12月不在指南所列演出季，不能把参考时刻当作今晚有场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "网师夜花园",
+        "venue_en": "Master of the Nets Garden night programme",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "网师园古典夜花园分时夜游",
+        "notice_date": "2026-09-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-20",
+            "page_date": "2026-09-20"
+          }
+        ],
+        "season_zh": "3月中旬至11月中旬",
+        "sun_thu_nonholiday_last_entry": "20:55",
+        "fri_sat_or_statutory_holiday_last_entry": "21:35",
+        "address": "阔家头巷11号",
+        "confirmed_today": null
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/bb1e13819c024053b378d426455752d2.shtml",
+          "publisher": "苏州市文化广电和旅游局（苏州市旅游咨询中心）",
+          "tier": "S1",
+          "excerpt": "周日至周四（不含法定节假日）18:25至21:40(20:55停止入园，21:40闭园)"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "annual_calendar"
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.humble-garden-night-pass",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "night_admission",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "拙政问雅能用园林年卡吗？几点停检？",
+      "title_en": "Does a garden annual pass cover the Humble Administrator’s Garden night visit?",
+      "summary_zh": "园林年卡不可用于“拙政问雅”。夜游通常21:00停止检票，22:00结束。周一除国家法定节假日外闭园。",
+      "summary_en": "The annual pass excludes 拙政问雅. Regular checks end at 21:00 and the programme ends at 22:00. Closed Mondays except statutory holidays.",
+      "applicability": {
+        "who": "年卡持有人及夜游散客",
+        "when": "常规夜游开放日",
+        "conditions": [
+          "拙政问雅夜游票"
+        ],
+        "limitations": [
+          "现场不保证余票，必须按预约时段入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“拙政问雅服务号”确认实名票和时段，已到场可向夜游拙政园服务厅售票处咨询。",
+        "按票面时段提前到东北街201号，预留检票时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm a named booking via 拙政问雅服务号. On site ask the night visitor hall ticket counter.",
+        "Reach 东北街201号 in time for your slot and checks."
+      ],
+      "pitfalls_or_warnings": [
+        "现场不保证余票，必须按预约时段入场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "拙政问雅",
+        "venue_en": "Humble Administrator’s Garden night programme",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "拙政问雅夜游票",
+        "notice_date": "2026-09-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-20",
+            "page_date": "2026-09-20"
+          },
+          {
+            "notice_date": "2025-01-09",
+            "page_date": "2025-01-09"
+          }
+        ],
+        "annual_pass_valid": false,
+        "last_check": "21:00",
+        "end": "22:00",
+        "closed_monday_except_statutory_holidays": true,
+        "counter": "夜游拙政园服务厅售票处"
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml",
+          "publisher": "苏州市文化广电和旅游局（苏州市旅游咨询中心）",
+          "tier": "S1",
+          "excerpt": "园林年卡不可用"
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+          "publisher": "苏州市园林和绿化管理局",
+          "tier": "S1",
+          "excerpt": "停止检票时间：21:00"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.silk-road-two-schedules",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "programme_change",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛《丝路千古情》和《电音派对》看哪张节目单？",
+      "title_en": "Which Qingdao schedule covers the Silk Road show and the electronic music party?",
+      "summary_zh": "歌舞《丝路千古情》是主秀。《电音派对》《丝路快闪》列在园区活动中。官网分别列出千古情场次和园区节目单，天气或现场情况可能导致调整或取消。",
+      "summary_en": "Silk Road Romance is the main production. The electronic music party and Silk Road flash mob are park activities. Check the two schedules separately. Weather and site conditions can lead to changes or cancellations.",
+      "applicability": {
+        "who": "想在同一晚看主秀和园区活动的游客",
+        "when": "出发前及入园后",
+        "conditions": [
+          "青岛上合示范区丝路千古情景区"
+        ],
+        "limitations": [
+          "节目介绍不能证明当天有场、主秀票包含全部项目或取消后自动退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去和谐大道1号前，在景区官网扫码分别查“千古情场次”和“园区节目单”。",
+        "到场再核对临时公告，别用开园时间倒推派对开场。"
+      ],
+      "actionable_steps_en": [
+        "Before travelling to 和谐大道1号, use the official page’s QR code to check 千古情场次 and 园区节目单.",
+        "Check notices on arrival. Park hours do not establish a party start time."
+      ],
+      "pitfalls_or_warnings": [
+        "节目介绍不能证明当天有场、主秀票包含全部项目或取消后自动退款。"
+      ],
+      "structured_facts": {
+        "venue_zh": "丝路千古情景区",
+        "venue_en": "Silk Road Romance Park, Qingdao",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛上合示范区丝路千古情景区",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "main_show": "丝路千古情",
+        "park_events": [
+          "电音派对",
+          "丝路快闪"
+        ],
+        "same_day_notice_required": true,
+        "party_time": null,
+        "refund_if_cancelled": null
+      },
+      "sources": [
+        {
+          "url": "https://www.songcn.com/park/27",
+          "publisher": "宋城演艺",
+          "tier": "S1",
+          "excerpt": "开园时间、千古情场次、园区节目单、地图"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "daily_programme"
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.chongqing-drone-jan-2027",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "event_calendar",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "重庆2027年1月无人机秀安排在哪几晚？",
+      "title_en": "Which January 2027 nights are listed for Chongqing’s drone show?",
+      "summary_zh": "重庆海事局通告列出1月1、2、3、9、16、23、30日20:30至20:50，活动水域为朝天门水道南岸侧夫归石。两江游船另有特别管控措施。",
+      "summary_en": "Chongqing’s maritime notice lists 20:30–20:50 on 1, 2, 3, 9, 16, 23 and 30 January 2027, over the waters by Fuguishi on the south bank of the Chaotianmen channel. Sightseeing boats have separate controls.",
+      "applicability": {
+        "who": "计划看灯光秀或同晚乘船的旅客",
+        "when": "仅2027年1月通告所列日期",
+        "conditions": [
+          "新韵重庆无人机灯光秀计划时段"
+        ],
+        "limitations": [
+          "水域不是观众集合点。通告不保证实际起飞、游船正常运行或船上视野。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对日期，再查当晚主办方变更及现场分流指引。",
+        "如已订两江游，另向船方确认班次和登船点。"
+      ],
+      "actionable_steps_en": [
+        "Match your date and check for same-day changes and crowd directions.",
+        "Confirm cruise timing and boarding location separately with the operator. The notice does not guarantee a show or a view."
+      ],
+      "pitfalls_or_warnings": [
+        "水域不是观众集合点。通告不保证实际起飞、游船正常运行或船上视野。"
+      ],
+      "structured_facts": {
+        "venue_zh": "新韵重庆无人机灯光秀",
+        "venue_en": "New Charm of Chongqing drone show",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "新韵重庆无人机灯光秀计划时段",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "notice_number": "渝航通〔2026〕0227号",
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30"
+        ],
+        "start_local": "20:30",
+        "end_local": "20:50",
+        "water_area": "朝天门水道南岸侧夫归石水域",
+        "spectator_meeting_point": null,
+        "operation_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202612/t20261228_3640456_slhxq.shtml",
+          "publisher": "重庆海事局（长江海事局官网）",
+          "tier": "S1",
+          "excerpt": "2027年1月1日、2日、3日、9日、16日、23日、30日"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "day_of_performance",
+        "cruise_operations"
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.houhu-dialect",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "language_access",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长沙后湖·戏码头的方言字幕是英文吗？",
+      "title_en": "Does the Houhu immersive play have English captions?",
+      "summary_zh": "湖南省文旅厅介绍的后湖·戏码头创业题材演出用长沙话，配方言字幕。该介绍没有确认英文字幕，也未给出常驻演出日历。",
+      "summary_en": "Hunan’s tourism department describes a Houhu play about three graduates using Changsha dialect with dialect captions. It confirms neither English surtitles nor a standing schedule.",
+      "applicability": {
+        "who": "依赖英语或普通话理解剧情的旅客",
+        "when": "选定具体演出版本前",
+        "conditions": [
+          "文旅厅2026年12月介绍的后湖·戏码头创业题材演出"
+        ],
+        "limitations": [
+          "不能把演出报道推成当前营业、英语场或所有剧目均有字幕。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对订单是否为后湖·戏码头这一版本。",
+        "购票前向剧场出示“这场说长沙话吗？有英文字幕吗？”"
+      ],
+      "actionable_steps_en": [
+        "Verify the title and production at 后湖·戏码头.",
+        "Before booking, ask the venue (show staff in Chinese): \"这场说长沙话吗？有英文字幕吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能把演出报道推成当前营业、英语场或所有剧目均有字幕。"
+      ],
+      "structured_facts": {
+        "venue_zh": "后湖·戏码头",
+        "venue_en": "Houhu theatre district",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "文旅厅2026年12月介绍的后湖·戏码头创业题材演出",
+        "notice_date": "2026-12-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-04",
+            "page_date": "2026-12-04"
+          }
+        ],
+        "reported_language": "长沙话",
+        "reported_captions": "方言字幕",
+        "english_surtitles": null,
+        "current_schedule": null,
+        "evidence_scope": "报道所述版本"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202612/t20261204_34118454.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "说的是长沙话，配的是方言字幕"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "english_surtitles",
+        "current_schedule"
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.changsha-january-venues",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "meeting_point",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-10",
+      "update_cadence": "event_driven",
+      "title_zh": "长沙交响乐团1月8日和9日演出在同一地点吗？",
+      "title_en": "Are the two January Changsha Symphony concerts at the same venue?",
+      "summary_zh": "湖南省文旅厅预告，2027年1月8日晚“谭盾与法国印象派”在长沙音乐厅，1月9日郎朗新年音乐会在长沙七彩盒子F剧场。两场都有长沙交响乐团。",
+      "summary_en": "The provincial listings put Tan Dun’s French Impressionism concert on 8 January 2027 at Changsha Concert Hall and Lang Lang’s New Year Concert on 9 January at Qicai Hezi Theatre F. Both feature the Changsha Symphony Orchestra.",
+      "applicability": {
+        "who": "持上述音乐会订单的观众",
+        "when": "2027-01-08或2027-01-09",
+        "conditions": [
+          "两场预告中的长沙交响乐团合作演出"
+        ],
+        "limitations": [
+          "预告不能确认场次不变、余票或检票入口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对票面日期和领衔音乐家，不要只发乐团名称。",
+        "把对应场馆全名发给同行者，入场口和到场时间以最新场次通知为准。"
+      ],
+      "actionable_steps_en": [
+        "Check the date and featured artist on your ticket before sharing the venue.",
+        "Send the exact venue name to your group. Verify entry doors and arrival time in the event notice."
+      ],
+      "pitfalls_or_warnings": [
+        "预告不能确认场次不变、余票或检票入口。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长沙音乐厅及七彩盒子F剧场",
+        "venue_en": "Changsha Concert Hall and Qicai Hezi Theatre F",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "两场预告中的长沙交响乐团合作演出",
+        "notice_date": "2026-12-10",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-10",
+            "page_date": "2026-12-10"
+          },
+          {
+            "notice_date": "2026-10-29",
+            "page_date": "2026-10-29"
+          }
+        ],
+        "planned_venues": {
+          "2027-01-08": "长沙音乐厅",
+          "2027-01-09": "长沙七彩盒子F剧场"
+        },
+        "entrance": null,
+        "ticket_availability": null
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202612/t20261210_34122915.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2027年1月8日晚，谭盾将执棒长沙交响乐团，在长沙音乐厅奏响"
+        },
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202610/t20261029_34090629.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2027年1月9日在长沙七彩盒子F剧场举行"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue_change"
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-zhao-surtitles",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "language_access",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节《赵氏孤儿》听不懂粤语怎么选座？",
+      "title_en": "Can I follow The Orphan of Zhao without Cantonese?",
+      "summary_zh": "第55届香港艺术节这版《赵氏孤儿》用粤语演出，配中英文字幕。艺术节提示部分座位可能看不全字幕。",
+      "summary_en": "This 55th Hong Kong Arts Festival production is in Cantonese with Chinese and English surtitles. Some seats may have an obstructed view of the text.",
+      "applicability": {
+        "who": "依赖字幕的观众",
+        "when": "第55届艺术节选座时",
+        "conditions": [
+          "2027年香港艺术节粤剧《赵氏孤儿》"
+        ],
+        "limitations": [
+          "不能把字幕理解为英语对白，也不能承诺任何票价都能看清。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对节目页的语言说明，先确认是该届粤剧。",
+        "选座时查遮挡提示，必要时问票房该座能否看清字幕。"
+      ],
+      "actionable_steps_en": [
+        "Check the programme and edition for the Cantonese opera.",
+        "Look for restricted-view warnings and ask the box office about the surtitle sightline."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把字幕理解为英语对白，也不能承诺任何票价都能看清。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "2027年香港艺术节粤剧《赵氏孤儿》",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2026-10-06",
+            "page_date": "2026-10-06"
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "spoken_language": "Cantonese",
+        "surtitles": [
+          "Chinese",
+          "English"
+        ],
+        "unobstructed_surtitles_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/programme/The-Orphan-of-Zhao",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Performed in Cantonese with Chinese and English surtitles"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "obstructed view of surtitles"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/press/press-release/press-release-20261006.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "55th HKAF in 2027"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-family-suitability",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节木偶戏与《长夜漫漫路迢迢》适合多大孩子？",
+      "title_en": "How do the festival’s puppet shows compare with Long Day’s Journey into Night for a teenager?",
+      "summary_zh": "加比奥泽木偶剧场建议12岁以上（含12），格鲁吉亚语对白，《Ramona》有烟雾效果。《长夜漫漫路迢迢》建议16岁以上（含16），罗马尼亚语，含成人内容和暴力场面。两者均配中英文字幕。",
+      "summary_en": "Gabriadze Theatre recommends ages 12+ for its Georgian-language puppet programme. Ramona uses smoke effects. Long Day’s Journey into Night is in Romanian, recommended for 16+, with adult content and violence. Both offer Chinese and English surtitles.",
+      "applicability": {
+        "who": "带青少年观演的家庭",
+        "when": "第55届香港艺术节选场前",
+        "conditions": [
+          "加比奥泽木偶剧场与罗马尼亚语版《长夜漫漫路迢迢》"
+        ],
+        "limitations": [
+          "12岁和16岁是选场建议。艺术节一般不接待未满6岁者，节目另有说明除外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按语言和内容提示选场，再查具体节目入场条款。",
+        "不要把推荐年龄当作强制门槛。除非另有说明，未满6岁不能入场。"
+      ],
+      "actionable_steps_en": [
+        "Use language and content notes to shortlist shows, then check admission terms.",
+        "The age recommendations are advisory. Under-sixes are not admitted unless otherwise stated."
+      ],
+      "pitfalls_or_warnings": [
+        "12岁和16岁是选场建议。艺术节一般不接待未满6岁者，节目另有说明除外。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "加比奥泽木偶剧场与罗马尼亚语版《长夜漫漫路迢迢》",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "default_min_age_unless_stated": 6,
+        "recommended_age_min": {
+          "gabriadze": 12,
+          "long_days_journey": 16
+        },
+        "smoke_effects": "Ramona"
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/programme/Gabriadze-Theatre/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Recommended for ages 12 and above"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/programme/Long-Days-Journey-into-Night",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Recommended for ages 16 and above"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Patrons below the age of six will not be admitted unless stated otherwise."
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/tc/programme/Gabriadze-Theatre/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "格魯吉亞語對白，附中、英文字幕"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/tc/programme/Long-Days-Journey-into-Night/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "羅馬尼亞錫比烏國家劇院《長夜漫漫路迢迢》"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-late-reentry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "late_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节中场出去后迟回，还能入座吗？",
+      "title_en": "What if I return late after the Hong Kong Arts Festival interval?",
+      "summary_zh": "开演后迟到或中场后迟回都可能被拒入。获准者也只能在指定节点入场。因迟到被拒不退换；若场外有电视转播，字幕也不保证可见。",
+      "summary_en": "Late arrival or a late return after the interval can mean refusal. If admitted, wait for a designated break. Refusal due to lateness does not qualify for a refund or exchange. Even an available lobby relay may lack readable surtitles.",
+      "applicability": {
+        "who": "可能中途离席或晚到的持票人",
+        "when": "第55届香港艺术节现场演出期间",
+        "conditions": [
+          "艺术节场内演出迟到及再次入场"
+        ],
+        "limitations": [
+          "不保证中场能补入，也不能承诺一定提供转播。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离席前向引座员确认回场限制。",
+        "若已迟到，在指定处等待工作人员安排，依赖字幕时先问有无字幕转播。"
+      ],
+      "actionable_steps_en": [
+        "Ask an usher about re-entry before leaving.",
+        "If late, wait where directed and ask whether any relay carries captions."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证中场能补入，也不能承诺一定提供转播。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "艺术节场内演出迟到及再次入场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "late_entry_guaranteed": false,
+        "late_refusal_refund": false,
+        "relay_captions_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "designated latecomer points"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-urbtix-pickup",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节临近开演才买票，能等邮寄吗？",
+      "title_en": "Can I wait for Hong Kong Arts Festival tickets by post in the final week?",
+      "summary_zh": "通过城市售票网网站或电话信用卡订购的艺术节实体票，演出前7天内预订仅可到售票点或自助取票机领取。取票须带购票所用信用卡。",
+      "summary_en": "For physical tickets ordered online or by phone through URBTIX with a credit card within seven days of the performance, collect at a URBTIX outlet or dispensing machine. Bring the card used to book.",
+      "applicability": {
+        "who": "需领取实体票的信用卡购票人",
+        "when": "第55届香港艺术节演出前7天内订票",
+        "conditions": [
+          "城市售票网网站或电话信用卡订单"
+        ],
+        "limitations": [
+          "不套用到其他售票系统或电子票，不能保证剧场门口有取票机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查订单系统与票种，提前确定可用取票点。",
+        "携原购票信用卡取票，离柜前核对演出日期、场次和座位。"
+      ],
+      "actionable_steps_en": [
+        "Check the ticket system and format and locate a collection point before travelling.",
+        "Present the original payment card and check the date, session and seats before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用到其他售票系统或电子票，不能保证剧场门口有取票机。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "城市售票网网站或电话信用卡订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "channel": "URBTIX",
+        "within_days": 7,
+        "postal_available_in_window": false,
+        "pickup": [
+          "售票点",
+          "自助取票机"
+        ],
+        "original_payment_card_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Tickets booked within 7 days"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

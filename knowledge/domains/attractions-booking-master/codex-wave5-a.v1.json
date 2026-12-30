@@ -1,0 +1,971 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave5-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a6.booking_rules.xian-north-gate",
+      "domain": "booking_rules",
+      "subtopic": "passport_entry",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西北大学博物馆收到预约申请回执就能去吗？",
+      "title_en": "Is a submitted request enough for Northwest University Museum?",
+      "summary_zh": "普通散客至少提前一天用实名手机号申请，审核成功后才可参观。带护照原件和成功信息，在预约时段从北门过安检。",
+      "summary_en": "Apply at least a day ahead with a real-name registered mobile number. Wait for approval. Bring your original passport and confirmation to the north gate during your slot.",
+      "applicability": {
+        "who": "持护照的普通散客",
+        "when": "正常开放日",
+        "conditions": [
+          "西安西北大学博物馆常规预约"
+        ],
+        "limitations": [
+          "未获批准不能入馆。境外手机号能否注册未明确。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“西北大学博物馆”微信公众号申请，到个人中心确认结果。",
+        "按时到北门，错过时段须重新预约。"
+      ],
+      "actionable_steps_en": [
+        "Apply via 西北大学博物馆 on WeChat and check your account for approval.",
+        "Go to 北门 on time. Rebook if you miss the slot."
+      ],
+      "pitfalls_or_warnings": [
+        "未获批准不能入馆。境外手机号能否注册未明确。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西北大学博物馆",
+        "venue_en": "Northwest University Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西安西北大学博物馆常规预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "minimum_days_ahead": 1,
+        "approval_required": true,
+        "gate": "北门",
+        "missed_slot": "重新预约",
+        "overseas_mobile": null
+      },
+      "sources": [
+        {
+          "url": "https://bwg.nwu.edu.cn/zn/zxyy.htm",
+          "publisher": "西北大学博物馆",
+          "tier": "S1",
+          "excerpt": "严格按预约时段从北门过安检入馆参观"
+        },
+        {
+          "url": "https://bwg.nwu.edu.cn/zn/rgxz.htm",
+          "publisher": "西北大学博物馆",
+          "tier": "S1",
+          "excerpt": "如过预约时段，请重新预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "overseas_mobile"
+      ]
+    },
+    {
+      "id": "cdx_a6.booking_rules.xian-campus-break",
+      "domain": "booking_rules",
+      "subtopic": "closure_calendar",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西北大学博物馆周六带孩子去，要看校历吗？",
+      "title_en": "Saturday with children at Northwest University Museum: check the university calendar",
+      "summary_zh": "常规周二至周六09:00至17:00，16:15停止入馆。法定节假日及学校寒暑假闭馆。未成年人由法定监护人预约并一起入馆。",
+      "summary_en": "Regular opening is Tuesday–Saturday, 09:00–17:00, with entry ending at 16:15. The museum closes on statutory holidays and during university winter and summer breaks. A legal guardian books and enters with minors.",
+      "applicability": {
+        "who": "带未成年人的家庭",
+        "when": "核定参观日期时",
+        "conditions": [
+          "西北大学博物馆家庭参观"
+        ],
+        "limitations": [
+          "不能用游客自己的学校假期推算该校闭馆日期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查该校假期和馆方公告，再由监护人申请。",
+        "带预约成功信息和预约证件原件，在时段内一起入馆。"
+      ],
+      "actionable_steps_en": [
+        "Check the host university calendar and museum notices before the guardian applies.",
+        "Enter together in your slot with confirmation and original booking documents."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用游客自己的学校假期推算该校闭馆日期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西北大学博物馆",
+        "venue_en": "Northwest University Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西北大学博物馆家庭参观",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "closed_during_university_breaks": true,
+        "closed_statutory_holidays": true,
+        "last_entry": "16:15",
+        "legal_guardian_required": true,
+        "school_break_dates": null
+      },
+      "sources": [
+        {
+          "url": "https://bwg.nwu.edu.cn/zn/rgxz.htm",
+          "publisher": "西北大学博物馆",
+          "tier": "S1",
+          "excerpt": "法定节假日及学校寒暑假期间闭馆"
+        },
+        {
+          "url": "https://bwg.nwu.edu.cn/zn/kfsj.htm",
+          "publisher": "西北大学博物馆",
+          "tier": "S1",
+          "excerpt": "16:15停止入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "school_break_dates"
+      ]
+    },
+    {
+      "id": "cdx_a6.booking_rules.hit-campus-pass",
+      "domain": "booking_rules",
+      "subtopic": "campus_access",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈工大航天馆免单独预约，为什么还要约入校？",
+      "title_en": "Why book campus access for the HIT Aerospace Museum?",
+      "summary_zh": "航天馆在哈工大科学园内。学校实行预约参观时，个人须先取得入校资格。外籍人士可选护照预约入校，入校后凭有效证件走航天馆个人通道。",
+      "summary_en": "The Aerospace Museum is inside HIT Science Park. When campus reservations apply, book campus access first using the passport option. Once admitted, individual visitors use valid ID at the museum’s individual lane.",
+      "applicability": {
+        "who": "外籍个人游客",
+        "when": "校方确认开馆且实行入校预约的日期",
+        "conditions": [
+          "哈工大科学园内航天馆"
+        ],
+        "limitations": [
+          "入校成功不能证明航天馆当天开放，寒暑假尤其须核对。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从“哈尔滨工业大学”官微的校园参观预约进入入校预约，选择护照。",
+        "核对开馆公告，获准入校后找“个人通道”，无需另约个人馆票。"
+      ],
+      "actionable_steps_en": [
+        "Use the campus booking menu in 哈尔滨工业大学 on WeChat and select 护照.",
+        "Check opening notices and use 个人通道 after campus entry. No separate individual museum booking is required."
+      ],
+      "pitfalls_or_warnings": [
+        "入校成功不能证明航天馆当天开放，寒暑假尤其须核对。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈工大航天馆",
+        "venue_en": "Harbin Institute of Technology Aerospace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈工大科学园内航天馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "site": "哈工大科学园内",
+        "passport_for_campus": true,
+        "individual_museum_booking": false,
+        "holiday_opening": null
+      },
+      "sources": [
+        {
+          "url": "https://museum.hit.edu.cn/cjwtjd/main.psp",
+          "publisher": "哈尔滨工业大学博物馆",
+          "tier": "S1",
+          "excerpt": "参观航天馆须先取得入校资格"
+        },
+        {
+          "url": "https://spacemuseum.hit.edu.cn/htg/pages/visitservice.html?page=3",
+          "publisher": "哈尔滨工业大学航天馆",
+          "tier": "S1",
+          "excerpt": "法定节假日及寒暑假"
+        }
+      ],
+      "conflicts": [
+        "联合问答与航天馆单独页面对假期开放说法不一，只使用入校及个人通道信息。"
+      ],
+      "needs_recheck_fields": [
+        "holiday_opening"
+      ]
+    },
+    {
+      "id": "cdx_a6.booking_rules.hit-off-campus",
+      "domain": "booking_rules",
+      "subtopic": "branch_choice",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈工大博物馆和航天馆，哪一个在校外？",
+      "title_en": "Which HIT museum is outside the campus gates?",
+      "summary_zh": "博物馆在南岗区公司街59号，航天馆在校内。校外博物馆免费，普通个人凭有效身份证件登记，未成年人须成人陪同，16:30停止入馆。",
+      "summary_en": "The university museum at 59 Gongsi Street is outside campus. The Aerospace Museum is inside. The off-campus museum is free with valid ID registration. Minors need an adult. Entry ends at 16:30.",
+      "applicability": {
+        "who": "前往公司街馆址的个人游客",
+        "when": "常规学期开放日，不含预约特殊期",
+        "conditions": [
+          "哈工大博物馆校外馆址"
+        ],
+        "limitations": [
+          "馆方未在校外馆指引列明护照核验方式；假期和集中考试周先核对预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对“公司街59号”，不要把航天馆入校码当作该馆门票。",
+        "提前确认护照登记方式。带孩子时注意婴儿车不能入馆。"
+      ],
+      "actionable_steps_en": [
+        "Confirm 公司街59号. A campus code for the Aerospace Museum is not a ticket here.",
+        "Confirm passport registration before travelling. Strollers cannot be taken inside."
+      ],
+      "pitfalls_or_warnings": [
+        "馆方未在校外馆指引列明护照核验方式；假期和集中考试周先核对预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈工大博物馆",
+        "venue_en": "Harbin Institute of Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈工大博物馆校外馆址",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "address": "南岗区公司街59号",
+        "inside_campus": false,
+        "valid_id_registration": true,
+        "passport_method": null,
+        "stroller_allowed": false,
+        "last_entry": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://museum.hit.edu.cn/jgsz/main.psp",
+          "publisher": "哈尔滨工业大学博物馆",
+          "tier": "S1",
+          "excerpt": "个人参观：请持有效身份证件登记入馆参观"
+        },
+        {
+          "url": "https://museum.hit.edu.cn/cjwtjd/main.psp",
+          "publisher": "哈尔滨工业大学博物馆",
+          "tier": "S1",
+          "excerpt": "博物馆位于校外（南岗区公司街59号）"
+        }
+      ],
+      "conflicts": [
+        "问答写个人免约，参观指南列寒暑假、劳动节假期、国庆节假期和集中考试周实行预约，不承诺特殊期免约。"
+      ],
+      "needs_recheck_fields": [
+        "passport_method",
+        "special_period_booking"
+      ]
+    },
+    {
+      "id": "cdx_a6.booking_rules.yuelu-child",
+      "domain": "booking_rules",
+      "subtopic": "free_reservation",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "岳麓书院外籍未成年人能直接免票入院吗？",
+      "title_en": "Can a foreign child enter Yuelu Academy free without booking?",
+      "summary_zh": "未满18岁这项免票条件明确限中国公民。非内地游客可用护照预约，享受优惠或免票的散客也要预约。",
+      "summary_en": "The under-18 waiver specifically covers Chinese citizens. Visitors from outside mainland China can reserve with a passport. Individual concession and free-ticket visitors still need reservations.",
+      "applicability": {
+        "who": "持外国护照的家庭",
+        "when": "选票种时",
+        "conditions": [
+          "长沙岳麓书院普通散客票"
+        ],
+        "limitations": [
+          "其他优惠须另核资格，不由年龄推断外籍儿童票价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“岳麓书院”官微按真实证件为每人预约。",
+        "有其他优惠凭证时请馆方确认，勿把特殊窗口当作免约入口。"
+      ],
+      "actionable_steps_en": [
+        "Reserve for each visitor through 岳麓书院 on WeChat with the correct document.",
+        "Ask the academy to check other proof of eligibility. Special counter assistance does not guarantee walk-in entry."
+      ],
+      "pitfalls_or_warnings": [
+        "其他优惠须另核资格，不由年龄推断外籍儿童票价。"
+      ],
+      "structured_facts": {
+        "venue_zh": "岳麓书院",
+        "venue_en": "Yuelu Academy",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长沙岳麓书院普通散客票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "under_18_waiver_citizenship": "中国公民",
+        "free_ticket_booking_required": true,
+        "passport_booking": true,
+        "foreign_minor_price": null
+      },
+      "sources": [
+        {
+          "url": "https://ylsy.hnu.edu.cn/wbly/cgdn/zxdp.htm",
+          "publisher": "湖南大学岳麓书院",
+          "tier": "S1",
+          "excerpt": "18周岁（不含18周岁）以下中国公民"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_minor_price"
+      ]
+    },
+    {
+      "id": "cdx_a6.booking_rules.yuelu-season-cutoff",
+      "domain": "booking_rules",
+      "subtopic": "counter_hours",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "岳麓书院人工购票要赶停售还是闭馆？",
+      "title_en": "Which deadline matters at the Yuelu Academy counter?",
+      "summary_zh": "11月至次年4月17:00停售、17:10停止入院、17:30闭馆。5月至10月三个时间依次为17:30、17:40、18:00。",
+      "summary_en": "From November through April sales end at 17:00, entry at 17:10 and visits at 17:30. From May through October the cutoffs are 17:30, 17:40 and 18:00 respectively.",
+      "applicability": {
+        "who": "需咨询特殊情况人工购票的散客",
+        "when": "正常开放日临近停售时",
+        "conditions": [
+          "岳麓书院现场票务"
+        ],
+        "limitations": [
+          "官网仅称特殊情况可在人工窗口办理，不能承诺无预约者当场有票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对当月时刻并提前实名预约，护照可作非内地游客预约证件。",
+        "确需人工协助时携有效证件在停售前到窗口询问。"
+      ],
+      "actionable_steps_en": [
+        "Check the month and book ahead. Non-mainland visitors can book with a passport.",
+        "For exceptional assistance take valid ID to the counter before sales end."
+      ],
+      "pitfalls_or_warnings": [
+        "官网仅称特殊情况可在人工窗口办理，不能承诺无预约者当场有票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "岳麓书院",
+        "venue_en": "Yuelu Academy",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "岳麓书院现场票务",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "nov_apr": {
+          "sales": "17:00",
+          "entry": "17:10",
+          "close": "17:30"
+        },
+        "may_oct": {
+          "sales": "17:30",
+          "entry": "17:40",
+          "close": "18:00"
+        },
+        "counter_condition": "特殊情况"
+      },
+      "sources": [
+        {
+          "url": "https://ylsy.hnu.edu.cn/wbly/cgdn/zxdp.htm",
+          "publisher": "湖南大学岳麓书院",
+          "tier": "S1",
+          "excerpt": "17:00停止售票，17:10停止入院，17:30闭馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a6.booking_rules.jnu-panyu-reader",
+      "domain": "booking_rules",
+      "subtopic": "passport_entry",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "暨南大学番禺校区，护照游客怎么过门岗？",
+      "title_en": "How do passport visitors check in at Jinan University’s Panyu campus?",
+      "summary_zh": "校外访客自行预约限双休日和法定节假日步行进校，须提前1至7天。持护照行人到东门或南门由门岗手持机核验。",
+      "summary_en": "Self-booked pedestrians may request weekends or statutory holidays one to seven days ahead. For passports, staff use a handheld reader at the east or south gate.",
+      "applicability": {
+        "who": "已获准步行进校的持护照访客",
+        "when": "预约开放日的确认时段",
+        "conditions": [
+          "广州暨南大学番禺校区个人访客"
+        ],
+        "limitations": [
+          "不适用于其他校区、车辆或师生邀请流程，不承诺所有境外手机号可注册。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“暨南大学番禺校区”官微申请并确认结果。",
+        "到东门或南门向门岗出示预约护照，找手持核验。"
+      ],
+      "actionable_steps_en": [
+        "Apply via 暨南大学番禺校区 on WeChat and confirm approval.",
+        "Show your booking passport to staff at 东门 or 南门 for handheld verification."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于其他校区、车辆或师生邀请流程，不承诺所有境外手机号可注册。"
+      ],
+      "structured_facts": {
+        "venue_zh": "暨南大学番禺校区",
+        "venue_en": "Jinan University Panyu Campus",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州暨南大学番禺校区个人访客",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "gates": [
+          "东门",
+          "南门"
+        ],
+        "manual_reader": true,
+        "advance_days": [
+          1,
+          7
+        ],
+        "walk_only": true
+      },
+      "sources": [
+        {
+          "url": "https://panyu.jnu.edu.cn/2743/list.htm",
+          "publisher": "暨南大学番禺校区",
+          "tier": "S1",
+          "excerpt": "持护照或其他证件的行人需通过门岗手持机核验入校"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a6.booking_rules.low-carbon-individual",
+      "domain": "booking_rules",
+      "subtopic": "walk_in",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州低碳科技馆散客带护照能免预约吗？",
+      "title_en": "Do individual visitors need an online booking at Hangzhou’s low-carbon museum?",
+      "summary_zh": "个人无需网上预约，带护照或有效身份证件入馆。团队仍须预约。在馆人数达3000人时可能需在入口等候。",
+      "summary_en": "Individuals can enter with a passport or valid ID without online booking. Groups must reserve. At 3,000 visitors inside, new arrivals may have to wait.",
+      "applicability": {
+        "who": "持护照散客",
+        "when": "常规开放日",
+        "conditions": [
+          "中国杭州低碳科技馆个人入馆"
+        ],
+        "limitations": [
+          "3000是同时在馆人数提示；普通周一、周二闭馆，国家节假日另行通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开常规周一、周二闭馆日，节假日查单独公告。",
+        "带护照到入口，遇限流按现场次序等候。"
+      ],
+      "actionable_steps_en": [
+        "The regular closure days are Monday and Tuesday. Check holiday notices separately.",
+        "Bring your passport and follow the queue if entry is metered."
+      ],
+      "pitfalls_or_warnings": [
+        "3000是同时在馆人数提示；普通周一、周二闭馆，国家节假日另行通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国杭州低碳科技馆",
+        "venue_en": "Low Carbon Science and Technology Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国杭州低碳科技馆个人入馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "individual_online_booking": false,
+        "group_booking": true,
+        "capacity_queue_trigger": 3000,
+        "regular_closed_days": [
+          "Monday",
+          "Tuesday"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dtkjg.org.cn/en/gryuyue.html",
+          "publisher": "中国杭州低碳科技馆",
+          "tier": "S1",
+          "excerpt": "Bring your passport or a valid ID document for entry."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a6.booking_rules.shenzhen-library-campus",
+      "domain": "booking_rules",
+      "subtopic": "campus_access",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳大学城图书馆免预约，还要登记入城吗？",
+      "title_en": "Why register for University Town if the Shenzhen library needs no reservation?",
+      "summary_zh": "图书馆免预约，但进大学城要实名登记。未在线登记的读者可带护照等有效证件现场办理。未满14岁不能入馆。",
+      "summary_en": "The library requires no booking, but University Town requires real-name entry registration. Walk-in readers can register with a passport. Children under 14 cannot enter the library.",
+      "applicability": {
+        "who": "未网上登记的外籍步行读者",
+        "when": "图书馆开放且校门开放时",
+        "conditions": [
+          "深圳大学城图书馆社会读者入城"
+        ],
+        "limitations": [
+          "不适用驾车入城，入城登记不能免除图书馆年龄限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请走对社会读者开放的校门，避开大沙河入口和东部清华深圳国际研究生院一期入口。",
+        "持有效护照现场登记并配合校门查验。"
+      ],
+      "actionable_steps_en": [
+        "Use a gate open to public readers. Exclude Dashahe River Entry and the Phase I entry of Tsinghua Shenzhen International Graduate School.",
+        "Register on site with a valid passport and present it for the campus check."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用驾车入城，入城登记不能免除图书馆年龄限制。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳大学城图书馆",
+        "venue_en": "University Town Library of Shenzhen",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳大学城图书馆社会读者入城",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "library_booking": false,
+        "campus_registration": true,
+        "onsite_passport": true,
+        "library_min_age": 14
+      },
+      "sources": [
+        {
+          "url": "https://www.utszlib.edu.cn/page/id-885.html",
+          "publisher": "深圳大学城图书馆",
+          "tier": "S1",
+          "excerpt": "register on-site with valid identification documents"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a6.booking_rules.norbulingka-group",
+      "domain": "booking_rules",
+      "subtopic": "seasonal_exchange",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "罗布林卡冬游免票，外国旅游团仍需换票吗？",
+      "title_en": "Do foreign tour groups need ticket exchange during Norbulingka’s winter waiver?",
+      "summary_zh": "2026年10月15日至2027年3月15日免票。外国旅游团须在售票窗口提供护照及相关证件复印件换票，16:30停止票务审核，17:00停止入园。",
+      "summary_en": "From 15 October 2026 through 15 March 2027 admission is free. Foreign tour groups must exchange tickets at the sales window with copies of passports and related documents. Checks end at 16:30 and entry at 17:00.",
+      "applicability": {
+        "who": "已按规定安排行程的外国旅游团队",
+        "when": "2026-10-15至2027-03-15",
+        "conditions": [
+          "罗布林卡第九轮冬游西藏活动"
+        ],
+        "limitations": [
+          "仅说明团队现场票务手续，不推定个人入藏资格、证件清单或免带原件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "由团队负责人核实所需证件，按公告准备复印件。",
+        "预留窗口审核时间，先办换票再安检，勿按18:00闭园倒推。"
+      ],
+      "actionable_steps_en": [
+        "Have the group organizer confirm the document list and prepare copies. This concerns venue admission only.",
+        "Allow time for exchange before security. The 18:00 closing time is too late for checks."
+      ],
+      "pitfalls_or_warnings": [
+        "仅说明团队现场票务手续，不推定个人入藏资格、证件清单或免带原件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "罗布林卡",
+        "venue_en": "Norbulingka",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "罗布林卡第九轮冬游西藏活动",
+        "notice_date": "2026-10-12",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-12",
+            "page_date": "2026-10-13"
+          }
+        ],
+        "from": "2026-10-15",
+        "through": "2027-03-15",
+        "foreign_group_exchange": "售票窗口",
+        "review_end": "16:30",
+        "entry_end": "17:00",
+        "close": "18:00"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261013_562429.html",
+          "publisher": "罗布林卡管理处（西藏自治区文化和旅游厅）",
+          "tier": "S1",
+          "excerpt": "外国旅游团队需提供护照及相关证件（复印件）到售票窗口换票免费入园"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a6.booking_rules.zhuhai-front-desk",
+      "domain": "booking_rules",
+      "subtopic": "passport_registration",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海博物馆护照无法走身份证流程怎么办？",
+      "title_en": "Where should passport holders go at Zhuhai Museum?",
+      "summary_zh": "馆方票务指引列明，外籍人士可持本人护照等有效证件在前台实名登记。馆方后来公告取消个人预约，不能只凭旧预约页判断当天是否必须先约。",
+      "summary_en": "The museum directs foreign visitors with valid passports to real-name registration at the front desk. A later notice removed individual reservations. Check current instructions instead of relying on the old booking screen.",
+      "applicability": {
+        "who": "使用本人护照的外籍个人观众",
+        "when": "参观前与到馆时",
+        "conditions": [
+          "珠海博物馆个人前台登记"
+        ],
+        "limitations": [
+          "实名登记不保证当场放行，团队及特别展览另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核对目标日个人参观公告。",
+        "到前台出示本人有效护照，按现场要求登记。"
+      ],
+      "actionable_steps_en": [
+        "Check the latest individual visitor notice for your date.",
+        "Present your own valid passport at the front desk and follow registration instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "实名登记不保证当场放行，团队及特别展览另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "珠海博物馆",
+        "venue_en": "Zhuhai Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "珠海博物馆个人前台登记",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2024-07-25",
+            "page_date": "2024-07-25"
+          }
+        ],
+        "passport_desk": "前台",
+        "registration": "本人实名",
+        "current_advance_booking_requirement": null
+      },
+      "sources": [
+        {
+          "url": "https://mobile.zhmuseum.org.cn/zhuhaiyeyue/xuan_timeNew.html?Guan_id=6",
+          "publisher": "珠海博物馆",
+          "tier": "S1",
+          "excerpt": "外籍人士持本人护照等有效证件在前台处现场办理实名登记"
+        },
+        {
+          "url": "https://www.zhmuseum.org.cn/home/xinxixinwenInfo?id=626",
+          "publisher": "珠海博物馆",
+          "tier": "S1",
+          "excerpt": "取消个人预约制"
+        }
+      ],
+      "conflicts": [
+        "馆方预约系统保留分时预约文字，后续公告确认取消个人预约。只确认护照登记位置。"
+      ],
+      "needs_recheck_fields": [
+        "current_advance_booking_requirement"
+      ]
+    },
+    {
+      "id": "cdx_a6.booking_rules.tsinghua-dedicated-entry",
+      "domain": "booking_rules",
+      "subtopic": "passport_counter",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "清华艺博持护照到哪里买票，能顺便逛校园吗？",
+      "title_en": "Does a passport ticket for Tsinghua Art Museum include campus access?",
+      "summary_zh": "持护照的观众到票台线下购票，携有效身份证件走东四门艺博专用通道。艺博票不能用作校园参观凭证。",
+      "summary_en": "Passport holders buy at the ticket counter and use the dedicated museum passage at East Gate 4 with valid ID. The ticket does not grant a campus visit.",
+      "applicability": {
+        "who": "持护照的校外散客",
+        "when": "普通开放日",
+        "conditions": [
+          "清华大学艺术博物馆线下购票"
+        ],
+        "limitations": [
+          "馆票当日一次有效，校园另查校方要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找“东四门（艺博专用通道）”，按指引持护照在票台购票。",
+        "参观结束从专用出口离校。另游校园须先核实学校安排。"
+      ],
+      "actionable_steps_en": [
+        "Look for 东四门（艺博专用通道） and follow signs to the counter with your passport.",
+        "Leave through the dedicated exit. Check campus access separately."
+      ],
+      "pitfalls_or_warnings": [
+        "馆票当日一次有效，校园另查校方要求。"
+      ],
+      "structured_facts": {
+        "venue_zh": "清华大学艺术博物馆",
+        "venue_en": "Tsinghua University Art Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "清华大学艺术博物馆线下购票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "passport_purchase": "票台线下",
+        "passage": "东四门艺博专用通道",
+        "campus_access_included": false,
+        "uses_per_ticket": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.artmuseum.tsinghua.edu.cn/cgfw/wsgp/",
+          "publisher": "清华大学艺术博物馆",
+          "tier": "S1",
+          "excerpt": "持有护照、港澳台居民居住证的观众请到票台进行线下购票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a6.booking_rules.chongqing-sports",
+      "domain": "booking_rules",
+      "subtopic": "trial_vs_regular",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆体育博物馆旧攻略要求预约，护照散客该看哪段？",
+      "title_en": "Which Chongqing Sports Museum instructions apply after the trial period?",
+      "summary_zh": "市政府指引把2025年7月17日至31日列作线上预约试营业，8月1日起列为凭有效证件免预约。其个人预约证件清单也列有护照。",
+      "summary_en": "The city guide limited the online reservation trial to 17–31 July 2025 and listed walk-in admission with valid ID from 1 August. Passports are listed for individual reservations.",
+      "applicability": {
+        "who": "拟持护照参观的个人游客",
+        "when": "2025年8月1日起，须复核目标日通知",
+        "conditions": [
+          "重庆体育博物馆常规参观"
+        ],
+        "limitations": [
+          "预约系统支持护照不代表护照能自动过闸，未确认专用通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查馆方最新通知，核对两路口体育村34号跳伞塔旁馆址。",
+        "携有效护照请工作人员核验。已有预约可出示预约二维码或预约证件原件。"
+      ],
+      "actionable_steps_en": [
+        "Check current notices for the site by the parachute tower at 两路口体育村34号.",
+        "Bring a valid passport for staff to check. If booked, present the reservation QR code or original booking ID."
+      ],
+      "pitfalls_or_warnings": [
+        "预约系统支持护照不代表护照能自动过闸，未确认专用通道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "重庆体育博物馆",
+        "venue_en": "Chongqing Sports Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "重庆体育博物馆常规参观",
+        "notice_date": "2025-07-14",
+        "source_dates": [
+          {
+            "notice_date": "2025-07-14",
+            "page_date": "2025-07-14"
+          }
+        ],
+        "trial_end": "2025-07-31",
+        "walk_in_from": "2025-08-01",
+        "passport_listed_for_booking": true,
+        "passport_automatic_gate": null
+      },
+      "sources": [
+        {
+          "url": "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/wh/zxdt/202507/t20250714_14813861.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "8月1日起正式开放，观众可凭有效身份证件免预约入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_admission_notice"
+      ]
+    }
+  ]
+}

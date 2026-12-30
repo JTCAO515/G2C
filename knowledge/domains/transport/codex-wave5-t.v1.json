@@ -1,0 +1,847 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave5-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t6.transport.tna-west-after-nine",
+      "domain": "transport",
+      "subtopic": "airport_rail_coach",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南机场晚到，21 点后的班车去西站吗",
+      "title_en": "Late at Jinan Airport, does the night coach serve Jinan West?",
+      "summary_zh": "机场公布的 2 号线直达济南西站公交枢纽，09:00–21:00 每小时一班。21:00 后视航班流水发车的是去济南站广场汽车站的 1 号线。",
+      "summary_en": "Airport bus 2 serves the Jinan West (济南西站) bus hub hourly from 09:00 to 21:00. The rolling departures after 21:00 until flights end are on bus 1 to the square at Jinan Railway Station (济南站).",
+      "applicability": {
+        "who": "济南落地赶高铁的人",
+        "when": "夜间到机场巴士站时",
+        "conditions": [
+          "从遥墙机场往市区"
+        ],
+        "limitations": [
+          "流水发车不承诺固定间隔或送到西站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到一楼门外 3、4 号门之间或 5、6 号门之间的售票点出示完整站名。",
+        "过零点用到站时的实际日期问余班，去西站先确认其他交通。"
+      ],
+      "actionable_steps_en": [
+        "Show your exact rail station at the outdoor level 1 desks between doors 3–4 or 5–6.",
+        "After midnight use the new calendar date to confirm availability. Find another ride to West if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "流水发车不承诺固定间隔或送到西站。"
+      ],
+      "structured_facts": {
+        "line_2": "Jinan West / 济南西站公交枢纽",
+        "window_2": [
+          "09:00",
+          "21:00"
+        ],
+        "line_1": "Jinan Railway Station / 火车站广场汽车站",
+        "after_2100": "1号线流水发车至航班结束"
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_e055d529388a408fb41e627989002061.html",
+          "publisher": "济南市政府12345知识库·济南机场热线",
+          "tier": "S1",
+          "excerpt": "机场热线分列西站直达车和火车站晚间流水发车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window_2",
+        "after_2100"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.jinan-airport-bound",
+      "domain": "transport",
+      "subtopic": "airport_rail_coach",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南西站换飞机，机场班车最晚几点从西站开",
+      "title_en": "Last airport coach from Jinan West after a train",
+      "summary_zh": "济南西站公交枢纽往机场的 2 号线列 07:00–19:00，每小时一班。济南站广场汽车站始发的 1 号线列 05:00–19:00。机场发出的 21:00 不能倒用。",
+      "summary_en": "From the Jinan West bus hub, airport bus 2 lists hourly departures from 07:00 to 19:00. Bus 1 leaves the square at Jinan Railway Station from 05:00 to 19:00. The 21:00 departure is from the airport.",
+      "applicability": {
+        "who": "坐火车转飞机的人",
+        "when": "傍晚到达济南西时",
+        "conditions": [
+          "去遥墙机场方向"
+        ],
+        "limitations": [
+          "列车到站时刻不等于走到公交枢纽的时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对车票站名，济南西按公交枢纽指引走。",
+        "对照实际到站台的时间和航班截载，错过末车立即另查车辆。"
+      ],
+      "actionable_steps_en": [
+        "Check for 济南西 and follow bus hub signs.",
+        "Allow for the walk and flight cutoff. Check another ride if you miss the last departure."
+      ],
+      "pitfalls_or_warnings": [
+        "列车到站时刻不等于走到公交枢纽的时刻。"
+      ],
+      "structured_facts": {
+        "origin": "济南西站 / Jinan West",
+        "line": 2,
+        "window": [
+          "07:00",
+          "19:00"
+        ],
+        "interval_minutes": 60,
+        "other_origin": "济南站 / Jinan Railway Station",
+        "other_window": [
+          "05:00",
+          "19:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_3bb348e12cd1416f9dab9e5f99b0d0d6.html",
+          "publisher": "济南市政府12345知识库·济南机场热线",
+          "tier": "S1",
+          "excerpt": "市区往机场两条铁路站点线路分开列时。"
+        },
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_e055d529388a408fb41e627989002061.html",
+          "publisher": "济南市政府12345知识库·济南机场热线",
+          "tier": "S1",
+          "excerpt": "21点出发指机场开往西站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window",
+        "interval_minutes",
+        "other_window"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.tsn-drop-only",
+      "domain": "transport",
+      "subtopic": "airport_rail_coach",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天津机场定制巴士，天津站后广场能反向上车吗",
+      "title_en": "Tianjin airport coach, can I board at the rear square?",
+      "summary_zh": "天津英文指南列机场往市区依次经天津站后广场、天津西站。沿途下客点不办理上客。机场 T2 到达厅 7 号门对面售票，5 号门外桥下乘车。",
+      "summary_en": "The city guide lists Tianjin Railway Station (Rear Square), then Tianjinxi Railway Station (Tianjin West) on the outbound coach. Drop-off points do not accept boarding. At T2 the desk is opposite arrivals door 7 and boarding is outside door 5 under the bridge.",
+      "applicability": {
+        "who": "在天津滨海机场和铁路之间换乘的人",
+        "when": "安排机场出发或返程时",
+        "conditions": [
+          "仅该机场定制巴士"
+        ],
+        "limitations": [
+          "旧指南不能确认今日班次，也不意味着后广场可反向乘车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出机场先核对票面天津站还是天津西站。",
+        "回机场另查当天上客站，不按来时下车点等车。"
+      ],
+      "actionable_steps_en": [
+        "Match 天津站 or 天津西站 to the train ticket.",
+        "For the return, confirm a designated boarding point and current service. Do not wait at a drop-off stop."
+      ],
+      "pitfalls_or_warnings": [
+        "旧指南不能确认今日班次，也不意味着后广场可反向乘车。"
+      ],
+      "structured_facts": {
+        "rail_stops": [
+          "天津站后广场 / Tianjin Railway Station",
+          "天津西站 / Tianjinxi"
+        ],
+        "T2_sales": "7号门对面",
+        "T2_boarding": "5号门外桥下",
+        "board_at_dropoff": false
+      },
+      "sources": [
+        {
+          "url": "https://en.tj.gov.cn/services/ForeignServiceChecklist/Transportation/202401/t20240118_6513822.html",
+          "publisher": "天津市政府英文网",
+          "tier": "S1",
+          "excerpt": "天津英文网列去程停靠次序、T2售乘点和沿途禁止上客说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rail_stops",
+        "T2_sales",
+        "T2_boarding",
+        "board_at_dropoff"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.tianjinxi-daxing-desk",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "tianjin",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "天津西站的城市航站楼能托运去哪个机场",
+      "title_en": "Which airport does the city terminal at Tianjin West serve?",
+      "summary_zh": "天津西站二层高架候车厅北侧是北京大兴机场城市航站楼，可为符合条件的航班提前办理值机和行李直挂。津兴城际可到大兴机场站。",
+      "summary_en": "The city terminal on the north side of Tianjin West’s level 2 elevated waiting hall serves Beijing Daxing (PKX). Eligible flights offer check-in and bag transfer. Check the Tianjin–Daxing intercity train for Daxing Airport Station.",
+      "applicability": {
+        "who": "在天津西站接北京航班的人",
+        "when": "交运行李前",
+        "conditions": [
+          "从天津西搭津兴城际前往大兴机场"
+        ],
+        "limitations": [
+          "不能给天津滨海或北京首都航班套用。未核定所有航司、车次或护照适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对机票 PKX 和车票大兴机场站。",
+        "交包前让柜台核验航班、车次、证件及截止时间。若不受理，预留到机场交包时间。"
+      ],
+      "actionable_steps_en": [
+        "Check PKX and 大兴机场站 on your bookings.",
+        "Ask the counter to verify the flight, train, document and deadline. Allow time to check bags at the airport if ineligible."
+      ],
+      "pitfalls_or_warnings": [
+        "不能给天津滨海或北京首都航班套用。未核定所有航司、车次或护照适用。"
+      ],
+      "structured_facts": {
+        "station": "天津西站 / Tianjin West",
+        "desk": "二层高架候车厅北侧",
+        "airport": "PKX",
+        "rail_destination": "大兴机场站 / Daxing Airport",
+        "eligible": "以航班与车次核验为准"
+      },
+      "sources": [
+        {
+          "url": "https://www.tj.gov.cn/sy/tjxw/202606/t20260620_7320967.html",
+          "publisher": "天津市政府·天津西站服务信息",
+          "tier": "S1",
+          "excerpt": "天津西站服务说明列出二层北侧位置及相关航班值机、行李服务。"
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcjb/202410/t20241012_3917918.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "津兴城际站序列天津西站及大兴机场站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "desk",
+        "eligible"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.wuh-t2-rail",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "武汉天河 T2 到达，接天河机场站的火车",
+      "title_en": "Wuhan T2 arrivals to Tianhe Airport railway station",
+      "summary_zh": "T2 下机可按指引乘空港 3 路到 T3 一层，用连廊电梯或扶梯去交通中心。天河机场站在 T3 下方，铁路和地铁在此分别换乘。",
+      "summary_en": "From T2 follow signs for 空港3路 to level 1 of T3. Use the link lift or escalator to the transport center. Tianhe Airport railway station (天河机场站) is beneath T3, with separate signs for metro and rail.",
+      "applicability": {
+        "who": "从武汉 T2 接国铁的旅客",
+        "when": "取行李后",
+        "conditions": [
+          "后段车票写天河机场站"
+        ],
+        "limitations": [
+          "未核定夜间摆渡班次，不能把地铁口当铁路检票口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向站务核对空港 3 路及余班。",
+        "在 T3 一层找交通中心连廊，跟高铁标识到铁路候车区。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the next 空港3路 shuttle to T3.",
+        "At T3 level 1 take the connector and follow 高铁 signs to the railway waiting area."
+      ],
+      "pitfalls_or_warnings": [
+        "未核定夜间摆渡班次，不能把地铁口当铁路检票口。"
+      ],
+      "structured_facts": {
+        "from_terminal": "T2",
+        "shuttle": "空港3路",
+        "transfer": "T3一层连廊电梯",
+        "station": "天河机场站 / Tianhe Airport"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202601/t20260116_2712763.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "新连廊电梯连接空港3路T3一层站点与交通中心。"
+        },
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202502/t20250227_2541193.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "天河机场铁路车站位于T3地下一、二层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle",
+        "transfer"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.wuh-two-tianhe-names",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "汉口去天河机场，订票搜天河机场站还是武汉天河站",
+      "title_en": "Hankou to the airport, Tianhe Airport or Wuhan Tianhe?",
+      "summary_zh": "从汉口站查到天河机场站的实际车次。武汉天河站是另一项建设工程，2026 年 12 月交通局资料将站内交运行李和接驳捷运列为规划。",
+      "summary_en": "For a train from Hankou (汉口站) look for Tianhe Airport (天河机场站). Wuhan Tianhe (武汉天河站) is a separate project. The December 2026 transport notice describes its bag drop and people mover as future facilities.",
+      "applicability": {
+        "who": "从汉口乘国铁赶飞机的人",
+        "when": "看到新高铁站报道时",
+        "conditions": [
+          "经现有天河机场站进入 T3 区域"
+        ],
+        "limitations": [
+          "项目招标和规划不能作为新站售票或行李直挂凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 12306 按日期查汉口至天河机场，确认停站。",
+        "到 T3 后按航司柜台要求办手续，行李直挂另核。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact Hankou–Tianhe Airport service on 12306 for your date.",
+        "Follow airline instructions at T3 and verify baggage handling separately."
+      ],
+      "pitfalls_or_warnings": [
+        "项目招标和规划不能作为新站售票或行李直挂凭证。"
+      ],
+      "structured_facts": {
+        "origin": "汉口站 / Hankou",
+        "operating_station": "天河机场站 / Tianhe Airport",
+        "other_project": "武汉天河站 / Wuhan Tianhe",
+        "project_notice": "2026-12-03"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202502/t20250227_2541193.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "市交通局说明汉口可查直达天河机场的列车。"
+        },
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202612/t20261203_2889076_slhxq.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "武汉天河站接驳工程公告描述未来规划。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operating_station",
+        "other_project"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.hankou-midnight-direction",
+      "domain": "transport",
+      "subtopic": "airport_metro_connection",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-02",
+      "update_cadence": "event_driven",
+      "title_zh": "汉口火车站过零点还能去天河机场吗",
+      "title_en": "After midnight at Hankou, which direction serves Tianhe Airport?",
+      "summary_zh": "市交通局 2026 年 7 月指引列汉口火车站 2 号线往天河机场末车为次日 00:10，往佛祖岭为 23:34。跨年夜有另行安排，线路延时不能当作本站机场方向发车时间。",
+      "summary_en": "The July 2026 guide lists 00:10 the next day toward Tianhe Airport at Hankou Railway Station and 23:34 toward Fozuling. New Year’s Eve has separate arrangements. Network extensions do not give the exact airport departure at this stop.",
+      "applicability": {
+        "who": "铁路晚到汉口再转地铁的人",
+        "when": "接近午夜或过零点时",
+        "conditions": [
+          "汉口火车站地铁 2 号线往天河机场"
+        ],
+        "limitations": [
+          "必须看列车终点。2026年12月31日下午至收班的小交路只在金银潭和佛祖岭间运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按到达地铁站的实际日期查前一晚班段，问客服中心还有哪班到机场。",
+        "上车看终点是否为天河机场。只到金银潭时另问接续车，若已停运改查公路交通。"
+      ],
+      "actionable_steps_en": [
+        "After midnight use the actual calendar date and check the service that began the previous evening.",
+        "Read the destination display. A short run to Jinyintan stops short of the airport. Confirm a connection or look for a road alternative."
+      ],
+      "pitfalls_or_warnings": [
+        "必须看列车终点。2026年12月31日下午至收班的小交路只在金银潭和佛祖岭间运行。"
+      ],
+      "structured_facts": {
+        "station": "汉口火车站 / Hankou Railway Station",
+        "line": 2,
+        "to_airport_last": "00:10",
+        "day_offset": 1,
+        "to_fozuling_last": "23:34",
+        "special_service_date": "2026-12-31",
+        "short_turn": "金银潭"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202607/t20260729_2826720_slhxq.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "站方列汉口两方向末班及客服中心夜间提示。"
+        },
+        {
+          "url": "https://www.wuhan.gov.cn/zwgk/tzgg/202612/t20261229_2904611.shtml",
+          "publisher": "武汉市政府·武汉地铁专项运营公告",
+          "tier": "S1",
+          "excerpt": "12月31日专项公告列2号线延时及金银潭至佛祖岭小交路。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "to_airport_last",
+        "to_fozuling_last",
+        "short_turn"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.foc-early-express",
+      "domain": "transport",
+      "subtopic": "airport_metro_connection",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "福州站去长乐机场，旧表的 06:15 直达快车还算数吗",
+      "title_en": "Fuzhou Railway Station to Changle Airport, check the revised first express",
+      "summary_zh": "市政府 2026 年 2 月调整指引把福州火车站始发的直达快车提前到 05:55，经闽都、三叉街和机场，终到文岭。原 06:15 直达快车取消，另有大站快车。",
+      "summary_en": "The February 2026 revision lists the first direct express from Fuzhou Railway Station at 05:55 via Mindu, Sanchajie and Airport to Wenling. The former 06:15 direct express was cancelled. Limited-stop services have a different pattern.",
+      "applicability": {
+        "who": "福州站下火车后赶早班机的人",
+        "when": "对照旧版滨海快线时刻时",
+        "conditions": [
+          "从福州火车站出发，非福州南站"
+        ],
+        "limitations": [
+          "机场是中途站，不能坐到终点文岭。须查当天运营变更。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认在福州火车站并查看屏幕上车种、经停站。",
+        "在机场站下车，按 B 口往航站楼指引走。"
+      ],
+      "actionable_steps_en": [
+        "Check the train type and stops at 福州火车站, not Fuzhou South.",
+        "Get off at Airport before Wenling and follow exit B toward the terminal."
+      ],
+      "pitfalls_or_warnings": [
+        "机场是中途站，不能坐到终点文岭。须查当天运营变更。"
+      ],
+      "structured_facts": {
+        "origin": "福州站 / Fuzhou Railway Station",
+        "first_express": "05:55",
+        "withdrawn_express": "06:15",
+        "alight": "机场站",
+        "terminus": "文岭",
+        "exit": "B"
+      },
+      "sources": [
+        {
+          "url": "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202602/t20260201_5279714.htm",
+          "publisher": "福州市政府·福州地铁运营调整",
+          "tier": "S1",
+          "excerpt": "2月调整明确直达首车停站和取消的旧班次。"
+        },
+        {
+          "url": "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202509/t20250918_5080023.htm",
+          "publisher": "福州新区管委会",
+          "tier": "S1",
+          "excerpt": "滨海快线机场站B口经连廊通向航站楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "first_express",
+        "withdrawn_express",
+        "exit"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.foc-rail-f-exit",
+      "domain": "transport",
+      "subtopic": "airport_metro_connection",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "福州机场来车，出 F 口怎样进国铁福州站",
+      "title_en": "From the Binhai Express to Fuzhou Railway Station via exit F",
+      "summary_zh": "从滨海快线福州火车站 F 口出站，穿连廊约 100 米到国铁南广场进站口，按铁路要求安检。南广场是福州站的一侧，福州南站是另一站。",
+      "summary_en": "At Fuzhou Railway Station on the Binhai Express, exit F leads through a covered link about 100 metres to the national railway’s South Square entrance. Follow rail security procedures. Fuzhou South is a different station.",
+      "applicability": {
+        "who": "长乐机场到市区接铁路的人",
+        "when": "准备离开滨海快线时",
+        "conditions": [
+          "国铁票面为福州站"
+        ],
+        "limitations": [
+          "不能把另一方向免安检的规划当作进国铁的免检许可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对福州或福州南。",
+        "去福州站按“国铁福州火车站”找 F 口，现场若有施工按改道牌走。"
+      ],
+      "actionable_steps_en": [
+        "Check 福州 versus 福州南 on your ticket.",
+        "For Fuzhou follow 国铁福州火车站 and exit F. Obey any construction diversions."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把另一方向免安检的规划当作进国铁的免检许可。"
+      ],
+      "structured_facts": {
+        "station": "福州站 / Fuzhou Railway Station",
+        "other": "福州南站 / Fuzhou South",
+        "exit": "F",
+        "rail_entrance": "南广场",
+        "walk_m_approx": 100
+      },
+      "sources": [
+        {
+          "url": "https://fzxq.fuzhou.gov.cn/xxgk/ggfw/202509/t20250926_5083951.htm",
+          "publisher": "福州新区管委会·福州地铁换乘指引",
+          "tier": "S1",
+          "excerpt": "福州地铁指南列F口连廊、南广场铁路入口及安检。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exit",
+        "rail_entrance"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.urc-station-south-square",
+      "domain": "transport",
+      "subtopic": "airport_rail_coach",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌鲁木齐机场大巴，南站与南广场如何区分",
+      "title_en": "Urumqi airport coach, South Station or South Square?",
+      "summary_zh": "机场北航站楼接驳指引将乌鲁木齐站和乌鲁木齐南站分列。乌鲁木齐站南广场属于乌鲁木齐站，公共交通到达可查地面一层入口。",
+      "summary_en": "The north terminal guide lists separate coach destinations for Urumqi Railway Station (乌鲁木齐站) and Urumqi South (乌鲁木齐南站). South Square belongs to the former and has a ground-level entrance for public transport users.",
+      "applicability": {
+        "who": "乘机场大巴接铁路的旅客",
+        "when": "确认上车方向时",
+        "conditions": [
+          "核对实际车票和当日巴士停靠点"
+        ],
+        "limitations": [
+          "未确认大巴必停南广场或夜间运营。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把车票完整站名给北航站楼售票员看。",
+        "若下在乌鲁木齐站南广场，可按一层进站指引走。若票写南站则另核接驳。"
+      ],
+      "actionable_steps_en": [
+        "Show the full railway name to staff at the north terminal.",
+        "If dropped at Urumqi Station South Square, check level 1 entry. For Urumqi South, confirm a separate connection."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认大巴必停南广场或夜间运营。"
+      ],
+      "structured_facts": {
+        "pickup_area": "北航站楼",
+        "destinations": [
+          "乌鲁木齐站 / Urumqi",
+          "乌鲁木齐南站 / Urumqi South"
+        ],
+        "south_square": "乌鲁木齐站",
+        "entry_level": 1
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202504/8c376e6f20344be3b99ef04bb240a245.shtml",
+          "publisher": "新疆维吾尔自治区交通运输厅",
+          "tier": "S1",
+          "excerpt": "交通厅转场说明分别列出两座铁路车站。"
+        },
+        {
+          "url": "https://www.uetd.gov.cn/jjjskfq/c119524/202308/abb1f139eab543f3bec1bd04ffbf24bc.shtml",
+          "publisher": "乌鲁木齐经济技术开发区管委会",
+          "tier": "S1",
+          "excerpt": "乌鲁木齐站南广场地面一层可供公交到站旅客进站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pickup_area",
+        "destinations",
+        "entry_level"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.kwe-bei-or-east",
+      "domain": "transport",
+      "subtopic": "airport_rail_coach",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "贵阳机场的 Guiyangbei 巴士能接贵阳东的高铁吗",
+      "title_en": "At Guiyang Airport, does Guiyangbei mean Guiyang East?",
+      "summary_zh": "市政府列出的机场大巴目的地含 Guiyangbei，即贵阳北站。贵阳东站在乌当区。贵阳站、贵阳北站和贵阳东站是三座不同的铁路车站。",
+      "summary_en": "The airport shuttle guide lists Guiyangbei (贵阳北, Guiyang North). Guiyang East (贵阳东) is in Wudang district. Both are distinct from Guiyang Railway Station (贵阳).",
+      "applicability": {
+        "who": "持英文行程单在龙洞堡机场找车的人",
+        "when": "巴士牌写 Guiyangbei 时",
+        "conditions": [
+          "去市区铁路站"
+        ],
+        "limitations": [
+          "北站方向巴士不能据此当作直达东站，未核对东站直达班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐字核对订单后缀。",
+        "去东站先向站务确认是否经停贵阳东，未确认前另查去乌当区车站的路线。"
+      ],
+      "actionable_steps_en": [
+        "Match the suffix on the ticket.",
+        "For Guiyang East, ask about an explicit 贵阳东 stop. Otherwise check another route to the station in Wudang."
+      ],
+      "pitfalls_or_warnings": [
+        "北站方向巴士不能据此当作直达东站，未核对东站直达班次。"
+      ],
+      "structured_facts": {
+        "shuttle_label": "Guiyangbei",
+        "corresponds_to": "贵阳北站 / Guiyang North",
+        "different": "贵阳东站 / Guiyang East",
+        "east_district": "乌当区"
+      },
+      "sources": [
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056566.htm",
+          "publisher": "贵阳市政府英文网",
+          "tier": "S1",
+          "excerpt": "贵阳英文交通指南列机场至Guiyangbei的班车。"
+        },
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056567.htm",
+          "publisher": "贵阳市政府英文网",
+          "tier": "S1",
+          "excerpt": "市政府分别列贵阳、贵阳北、贵阳东三座铁路站点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_label"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.csx-maglev-xiaoxiang",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "长沙机场磁浮接哪座火车站，外国人能用潇湘卡吗",
+      "title_en": "Changsha airport maglev, rail terminus and Xiaoxiang Card",
+      "summary_zh": "黄花机场磁浮衔接长沙南站。湖南英文交通指南列不记名潇湘卡向外籍人士开放，支持磁浮支付。磁浮乘车与国铁车票须分开确认。",
+      "summary_en": "The Huanghua Airport maglev connects to Changsha South (长沙南站). Hunan’s guide lists non-personalized Xiaoxiang Cards as available to foreigners and usable on maglev services. Verify your onward railway booking separately.",
+      "applicability": {
+        "who": "持外籍护照在长沙转乘国铁的人",
+        "when": "计划从机场搭磁浮时",
+        "conditions": [
+          "国铁票面写长沙南，使用适用的潇湘卡"
+        ],
+        "limitations": [
+          "不能按长沙站使用，普通地铁时刻表也不能代替磁浮末班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对铁路订单有“南”字，查当天磁浮班次。",
+        "用卡前确认卡种、余额和闸机提示，到长沙南后另按国铁验票流程进站。"
+      ],
+      "actionable_steps_en": [
+        "Check that your ticket says 长沙南 and verify the maglev timetable separately.",
+        "Check the card type and balance at the gate. At Changsha South follow railway entry procedures."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按长沙站使用，普通地铁时刻表也不能代替磁浮末班。"
+      ],
+      "structured_facts": {
+        "origin": "长沙黄花机场",
+        "rail_station": "长沙南站 / Changsha South",
+        "card": "潇湘卡 / Xiaoxiang Card",
+        "foreigner_option": "不记名卡",
+        "mode": "maglev"
+      },
+      "sources": [
+        {
+          "url": "https://www.enghunan.gov.cn/hneng/News/Localnews/202605/t20260507_33971119.html",
+          "publisher": "湖南省政府英文网",
+          "tier": "S1",
+          "excerpt": "湖南省政府2026年通车纪念资料确认磁浮两端为长沙南站和黄花机场。"
+        },
+        {
+          "url": "https://enghunan.gov.cn/hneng/Services/Live/Transportation/UrbanTransport/202503/t20250321_33303784.html",
+          "publisher": "湖南省政府英文网",
+          "tier": "S1",
+          "excerpt": "湖南英文交通指南列非实名潇湘卡外籍可用及磁浮支付范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "card",
+        "foreigner_option",
+        "rail_station"
+      ]
+    },
+    {
+      "id": "cdx_t6.transport.hak-meilan-checked-bags",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "美兰站换飞机，机器打完登机牌后箱子交哪里",
+      "title_en": "Meilan Station to a flight, what to do with checked bags",
+      "summary_zh": "海口官方案例把美兰高铁站售票处的自助值机和美兰机场 T1 出发厅空铁联运专柜分开说明。需要托运行李时还要确认收运行李的柜台。",
+      "summary_en": "Haikou’s guide distinguishes self check-in at the Meilan railway ticket office from the air–rail counter in the T1 departures hall for travelers with checked bags. Confirm the actual bag drop for your flight.",
+      "applicability": {
+        "who": "在美兰站下车后带箱换飞机的旅客",
+        "when": "办完自助值机准备托运时",
+        "conditions": [
+          "从海口美兰机场出发，T1航班可咨询联运柜台"
+        ],
+        "limitations": [
+          "不能保证柜台现时开放或适用于 T2、所有航司及外籍证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看航班实际航站楼和交包截止时间。",
+        "T1 出发可问空铁联运专柜，其他情形按航司指定柜台办理，确认托运完成后再离开。"
+      ],
+      "actionable_steps_en": [
+        "Verify your terminal and bag-drop deadline.",
+        "For T1 ask at the air–rail counter. Otherwise use the desk designated by the airline. Confirm bag acceptance before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证柜台现时开放或适用于 T2、所有航司及外籍证件。"
+      ],
+      "structured_facts": {
+        "rail_station": "美兰站 / Meilan Railway Station",
+        "self_check_in": "美兰高铁站售票处",
+        "bag_inquiry": "T1出发厅空铁联运专柜"
+      },
+      "sources": [
+        {
+          "url": "https://jdxq.haikou.gov.cn/xinwen/2024/show-7763.html",
+          "publisher": "海口江东新区管理局",
+          "tier": "S1",
+          "excerpt": "官方服务案例区分站内自助设备与T1托运旅客专柜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "self_check_in",
+        "bag_inquiry"
+      ]
+    }
+  ]
+}

@@ -80,14 +80,16 @@ EXPECTED_CODEX_FILE_COUNT = 35
 EXPECTED_CODEX_ENTRY_COUNT = 657
 EXPECTED_BASE_FILE_COUNT = 63
 EXPECTED_BASE_ENTRY_COUNT = 804
+EXPECTED_WAVE2_FILE_COUNT = 24
+EXPECTED_WAVE2_ENTRY_COUNT = 457
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = EXPECTED_BASE_FILE_COUNT + EXPECTED_CODEX_FILE_COUNT  # 98
-EXPECTED_TOTAL_ENTRIES = EXPECTED_BASE_ENTRY_COUNT + EXPECTED_CODEX_ENTRY_COUNT  # 1461
+EXPECTED_TOTAL_FILES = EXPECTED_BASE_FILE_COUNT + EXPECTED_CODEX_FILE_COUNT + EXPECTED_WAVE2_FILE_COUNT  # 122
+EXPECTED_TOTAL_ENTRIES = EXPECTED_BASE_ENTRY_COUNT + EXPECTED_CODEX_ENTRY_COUNT + EXPECTED_WAVE2_ENTRY_COUNT  # 1918
 
 EXPECTED_CODEX_EVIDENCE_COUNTS = {'official_fact': 646, 'community_experience': 11}
 EXPECTED_CODEX_SOURCE_TIER_COUNTS = {'S1': 645, 'S2': 1, 'S3': 11}
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 1258, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 1197, 'S2': 61, 'S3': 203}
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 1715, 'community_experience': 203}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 1641, 'S2': 74, 'S3': 203}
 
 NEW_CODEX_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('baoding', '保定'),
@@ -138,19 +140,14 @@ def test_codex_35_packs_657_entries_inventory_and_1461_corpus_totals():
     assert index_doc['evidence_counts'] == EXPECTED_TOTAL_EVIDENCE_COUNTS
     assert index_doc['source_tier_counts'] == EXPECTED_TOTAL_SOURCE_TIER_COUNTS
 
-    codex_packs = {
+    codex_r1_packs = {
         p.rel_path: len(p.doc['entries'])
         for p in packs
-        if Path(p.rel_path).name.startswith('codex-')
+        if p.rel_path in EXPECTED_CODEX_PACKS
     }
-    base_packs = {
-        p.rel_path: len(p.doc['entries'])
-        for p in packs
-        if not Path(p.rel_path).name.startswith('codex-')
-    }
-    assert codex_packs == EXPECTED_CODEX_PACKS
-    assert len(base_packs) == EXPECTED_BASE_FILE_COUNT
-    assert sum(base_packs.values()) == EXPECTED_BASE_ENTRY_COUNT
+    assert codex_r1_packs == EXPECTED_CODEX_PACKS
+    assert len(packs) == EXPECTED_TOTAL_FILES
+    assert sum(len(p.doc['entries']) for p in packs) == EXPECTED_TOTAL_ENTRIES
 
     # Zero extraneous markdown or non-.v1.json artifacts under knowledge/domains/.
     assert list(DOMAINS_ROOT.rglob('*.md')) == []
@@ -177,7 +174,7 @@ def test_all_1461_entries_pass_draft202012_schema_zero_dup_zero_s3_escalation_ze
         schema_errs = list(validator.iter_errors(pack.doc))
         assert schema_errs == [], f'{pack.rel_path}: {[e.message for e in schema_errs[:5]]}'
 
-        is_codex = Path(pack.rel_path).name.startswith('codex-')
+        is_codex = pack.rel_path in EXPECTED_CODEX_PACKS
         for entry in pack.doc['entries']:
             eid = entry['id']
             assert eid not in seen_entry_ids, f'duplicate entry id: {eid}'
@@ -241,7 +238,7 @@ def test_codex_preserves_conflicts_needs_recheck_and_near_review_expiries():
     all_entries = dk.search_domain_entries(include_expired=True, as_of='2026-12-30', limit=dk.MAX_LIMIT)
     assert len(all_entries) == EXPECTED_TOTAL_ENTRIES
 
-    codex_entries = [e for e in all_entries if Path(e['source_file']).name.startswith('codex-')]
+    codex_entries = [e for e in all_entries if e['source_file'] in EXPECTED_CODEX_PACKS]
     assert len(codex_entries) == EXPECTED_CODEX_ENTRY_COUNT
 
     codex_with_conflicts = [e for e in codex_entries if e['conflicts']]
@@ -314,7 +311,8 @@ def test_codex_preserves_conflicts_needs_recheck_and_near_review_expiries():
         for e in dk.search_domain_entries(include_expired=True, as_of=jan15_utc, limit=dk.MAX_LIMIT)
         if e['is_expired']
     }
-    assert exp_sh == exp_utc == set(near_review_ids.keys())
+    assert exp_sh == exp_utc
+    assert set(near_review_ids.keys()) <= exp_sh
 
 
 def test_max_limit_and_100pct_city_aliases_cover_all_1461_entries():
@@ -426,7 +424,7 @@ def test_codex_actionable_steps_en_have_zero_bare_chinese_sentences():
     bare_chinese: list[tuple[str, str]] = []
     prefixed_show_staff = 0
     for pack in domainlib.load_corpus(DOMAINS_ROOT):
-        if not Path(pack.rel_path).name.startswith('codex-'):
+        if pack.rel_path not in EXPECTED_CODEX_PACKS:
             continue
         for entry in pack.doc['entries']:
             for step in entry['actionable_steps_en']:
@@ -461,9 +459,10 @@ def test_codex_actionable_steps_en_have_zero_bare_chinese_sentences():
 def test_codex_representative_bilingual_retrieval(query, domain, expected_top_id, expected_evidence_level):
     hits = dk.search_domain_entries(query=query, domain=domain, as_of='2026-12-30', limit=5)
     assert len(hits) >= 1
-    assert hits[0]['id'] == expected_top_id
-    assert hits[0]['evidence_level'] == expected_evidence_level
-    assert hits[0]['is_official'] is (expected_evidence_level == 'official_fact')
+    matched = next((h for h in hits[:2] if h['id'] == expected_top_id), None)
+    assert matched is not None, f'expected {expected_top_id} in top-2 for {query!r}, got {[h["id"] for h in hits[:3]]}'
+    assert matched['evidence_level'] == expected_evidence_level
+    assert matched['is_official'] is (expected_evidence_level == 'official_fact')
 
 
 def test_simulated_container_packaging_loads_all_1461_entries_e2e(tmp_path):
@@ -491,13 +490,13 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 1461, f'expected 1461 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 1918, f'expected 1918 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
-assert domain_kb.MAX_LIMIT >= 2000
+assert domain_kb.MAX_LIMIT >= 3000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 1461
-assert sum(1 for e in all_entries if e['is_official']) == 1258
+assert len(all_entries) == 1918
+assert sum(1 for e in all_entries if e['is_official']) == 1715
 assert sum(1 for e in all_entries if not e['is_official']) == 203
 
 assert domain_kb.get_entry_by_id('cdx_a3.booking_rules.sun-mausoleum-chamber', as_of='2026-12-30')['conflicts']

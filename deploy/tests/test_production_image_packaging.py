@@ -208,7 +208,7 @@ assert sourcing.REPO_ROOT.resolve() == root
 assert resolver.GEO_CATALOG_PATH.resolve().is_relative_to(root)
 
 kb_loaded = domain_kb.load_domain_kb()
-assert len(kb_loaded.entries) == 1461, f'expected 1461 domain KB entries, got {len(kb_loaded.entries)}'
+assert len(kb_loaded.entries) == 1918, f'expected 1918 domain KB entries, got {len(kb_loaded.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert len(domain_kb.search_domain_entries(query='浦东机场', as_of='2026-12-30')) >= 1
 assert len(domain_kb.search_domain_entries(query='240小时过境免签 65个适用口岸', domain='transit-hubs-and-ports-240h', as_of='2026-12-30')) >= 1
@@ -217,6 +217,9 @@ assert len(domain_kb.search_domain_entries(query='雪具便利行', domain='wint
 assert len(domain_kb.search_domain_entries(query='轮椅 重点旅客预约', domain='accessibility-senior-and-solo-travel', as_of='2026-12-30')) >= 1
 assert domain_kb.get_entry_by_id('cdx_a3.booking_rules.sun-mausoleum-chamber', as_of='2026-12-30') is not None
 assert domain_kb.get_entry_by_id('cdx_bjsh4.living_and_expat_ops.bj-waldorf-jinyu-self-parking', as_of='2026-12-30') is not None
+assert domain_kb.get_entry_by_id('cdx_a7.corridors_decisions.lo-wu-last-train', as_of='2026-12-30') is not None
+assert domain_kb.get_entry_by_id('booking_s1.taian.mount-taishan', as_of='2026-12-30') is not None
+assert domain_kb.get_entry_by_id('hotel_ops.hongkong.peninsula-hong-kong', as_of='2026-12-30') is not None
 sourcing_hubs = sourcing.load_all_sourcing_hubs()
 assert set(sourcing_hubs.keys()) == {'guangzhou', 'shenzhen', 'foshan', 'yiwu'}
 

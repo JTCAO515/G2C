@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave5-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h6.living_and_expat_ops.ls-shangrila-pickup-suspension",
+      "domain": "living_and_expat_ops",
+      "subtopic": "pickup_suspension",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "拉萨香格里拉大酒店｜交通页写了接机，能直接等车吗",
+      "title_en": "Shangri-La Lhasa — Checking a suspended airport pickup",
+      "summary_zh": "交通页的一般说明提到礼宾车，但同页通知明确写着接机暂时关闭。宾客服务中心电话为 +86 891 655 8888，酒店地址为罗布林卡路 19 号。",
+      "summary_en": "The directions page mentions a limousine but also carries a temporary suspension notice for pickups. Contact Guest Services at +86 891 655 8888. The hotel is at 19 Norbulingka Road.",
+      "applicability": {
+        "who": "从拉萨贡嘎机场抵达的住客",
+        "when": "出发前及航班变化后",
+        "conditions": [
+          "只对应本店交通页的暂停提示。"
+        ],
+        "limitations": [
+          "未给出恢复日期，不能据一般描述认为有车等候。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系宾客服务中心确认是否恢复及有无具体预约。",
+        "没有确认时另行安排车辆，给司机看门牌。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether pickups have resumed and verify your own booking.",
+        "Without confirmation arrange other transport and show the driver the street address."
+      ],
+      "pitfalls_or_warnings": [
+        "未给出恢复日期，不能据一般描述认为有车等候。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ls_shangrila",
+        "name_zh": "拉萨香格里拉大酒店（配备高原氧吧设施）",
+        "name_en": "Shangri-La Lhasa",
+        "scope": "property",
+        "airport": "LXA",
+        "notice": "limousine pickup temporarily suspended",
+        "guest_services": "+86 891 655 8888",
+        "destination_zh": "罗布林卡路19号"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/lhasa/shangrila/about/map-directions/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "接机介绍旁附暂停通知与宾客服务号码，地址栏为罗布林卡路19号。"
+        }
+      ],
+      "conflicts": [
+        "页面同时有一般接机说明和临时暂停通知，按暂停提示处理，恢复须由分店确认。"
+      ],
+      "needs_recheck_fields": [
+        "airport",
+        "notice",
+        "guest_services",
+        "destination_zh"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.xsbn-sheraton-grand-xishuangbanna-transfer-options",
+      "domain": "living_and_expat_ops",
+      "subtopic": "transfer_options",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳喜来登大酒店｜嘎洒机场接送两种报价怎么选",
+      "title_en": "Sheraton Grand Xishuangbanna Hotel — Two pickup listings at Gasa Airport",
+      "summary_zh": "机场班车栏标单程 100 元、往返 200 元。另一个机场交通栏目列出免费替代用车。两栏都注明须预约。",
+      "summary_en": "The airport shuttle is listed at CNY 100 one way or CNY 200 return. An alternate airport transport listing is marked complimentary. Both require a reservation.",
+      "applicability": {
+        "who": "比较嘎洒机场接机方式的住客",
+        "when": "订车前",
+        "conditions": [
+          "限本店机场交通页两个不同栏目。"
+        ],
+        "limitations": [
+          "免费替代车辆的适用房价、人数与库存未明确，不能把班车按免费计算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报航班、人数及预订房价，问清符合哪一种。",
+        "索取车型、计价单位、总价及会合点的确认。"
+      ],
+      "actionable_steps_en": [
+        "Provide flight, group size and room rate and ask which option applies.",
+        "Confirm vehicle, pricing unit, total cost and meeting point before travel."
+      ],
+      "pitfalls_or_warnings": [
+        "免费替代车辆的适用房价、人数与库存未明确，不能把班车按免费计算。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xsbn_sheraton_grand_xishuangbanna",
+        "name_zh": "西双版纳喜来登大酒店",
+        "name_en": "Sheraton Grand Xishuangbanna Hotel",
+        "scope": "property",
+        "airport": "JHG",
+        "shuttle_one_way_cny": 100,
+        "shuttle_round_trip_cny": 200,
+        "alternate_marked_complimentary": true,
+        "both_require_reservation": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "机场班车与替代交通分栏列价，两者均要求预约，免费项未写明资格。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "shuttle_one_way_cny",
+        "shuttle_round_trip_cny",
+        "alternate_marked_complimentary",
+        "both_require_reservation"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.xsbn-intercontinental-xishuangbanna-family-transport",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_transport",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳洲际度假酒店｜有儿童俱乐部，机场到店怎么走",
+      "title_en": "InterContinental Xishuangbanna Resort — Getting to the kids’ club resort from the airport",
+      "summary_zh": "分店没有嘎洒机场班车或本地班车。店内儿童俱乐部列有乐高、蹦床和沙池。停车下客点紧邻入口。",
+      "summary_en": "The resort lists neither a Gasa Airport shuttle nor a local shuttle. Its kids’ club lists Lego, a trampoline and a sand pool. The parking drop-off point is beside the entrance.",
+      "applicability": {
+        "who": "带幼儿和行李抵达的家庭",
+        "when": "决定是否自行订车时",
+        "conditions": [
+          "限西双版纳洲际度假酒店。"
+        ],
+        "limitations": [
+          "儿童活动不代表免费托管，未列家长能否离开。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自行安排机场交通，请司机向酒店核对入口旁的下客点。",
+        "向俱乐部核实孩子年龄、陪同要求和当天时段。"
+      ],
+      "actionable_steps_en": [
+        "Arrange airport transport and confirm the entrance drop-off point.",
+        "Check age limits, supervision requirements and opening hours with the club."
+      ],
+      "pitfalls_or_warnings": [
+        "儿童活动不代表免费托管，未列家长能否离开。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xsbn_intercontinental_xishuangbanna",
+        "name_zh": "西双版纳洲际度假酒店",
+        "name_en": "InterContinental Xishuangbanna Resort",
+        "scope": "property",
+        "airport_shuttle_JHG": false,
+        "local_shuttle": false,
+        "drop_off": "beside entrance",
+        "kids_club_examples": [
+          "Lego",
+          "trampoline",
+          "sand pool"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "机场和本地班车栏均为无，另列入口旁下客点与儿童俱乐部项目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle_JHG",
+        "local_shuttle",
+        "drop_off",
+        "kids_club_examples"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.dh-jangala-dunhuang-car-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "car_arrival",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "敦煌碧玥酒店｜从机场抵达与自驾分别要准备什么",
+      "title_en": "Jangala Dunhuang (SLH / Hilton) — Airport arrival versus driving",
+      "summary_zh": "酒店列明敦煌机场无酒店班车，自助停车和代客停车免费，未提供充电设施。正常 14:00 入住、12:00 退房。",
+      "summary_en": "No hotel shuttle is listed for Dunhuang Airport. Self-parking and valet parking are complimentary, with no EV charging. Check-in is at 2 pm and checkout at noon.",
+      "applicability": {
+        "who": "飞抵敦煌或租车到店的住客",
+        "when": "规划车辆和到店时间时",
+        "conditions": [
+          "限敦煌碧玥酒店。"
+        ],
+        "limitations": [
+          "免费停车不代表保留车位，未核实早到进房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无车时另订机场交通。",
+        "自驾电车先规划充电，抵店前核对停车入口及余位。"
+      ],
+      "actionable_steps_en": [
+        "Arrange your own transfer from the airport.",
+        "If driving an EV, plan a charging stop and check parking access and availability."
+      ],
+      "pitfalls_or_warnings": [
+        "免费停车不代表保留车位，未核实早到进房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_dh_jangala_dunhuang",
+        "name_zh": "敦煌碧玥酒店",
+        "name_en": "Jangala Dunhuang (SLH / Hilton)",
+        "scope": "property",
+        "airport_shuttle": false,
+        "self_parking_free": true,
+        "valet_parking_free": true,
+        "ev_charging": false,
+        "check_in": "14:00",
+        "check_out": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/dnhjdlx-jangala-dunhuang/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "敦煌分店设施页列机场无班车，免费自停及代泊，无充电，下午两点入住、中午退房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle",
+        "self_parking_free",
+        "valet_parking_free",
+        "ev_charging",
+        "check_in",
+        "check_out"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.urc-hilton-urumqi-child-rooms",
+      "domain": "living_and_expat_ops",
+      "subtopic": "child_rooms",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "乌鲁木齐希尔顿酒店｜带婴儿订两间房能锁定连通吗",
+      "title_en": "Hilton Urumqi — Can two rooms be confirmed as connecting",
+      "summary_zh": "酒店列有婴儿床和儿童菜单，儿童看护及预先确认连通房服务均列为不可用。自助早餐另收费。",
+      "summary_en": "The hotel lists cribs and a kids’ menu. Childcare and confirmed connecting rooms are listed as unavailable. Buffet breakfast carries a fee.",
+      "applicability": {
+        "who": "带婴幼儿且考虑订两间房的家庭",
+        "when": "决定房间分配前",
+        "conditions": [
+          "限乌鲁木齐希尔顿酒店家庭服务。"
+        ],
+        "limitations": [
+          "无确认连通房服务不能据以断定建筑没有连通房。婴儿床库存另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订前问婴儿床是否可安排，按两间房不相通准备。",
+        "核对早餐份数并自行安排看护。"
+      ],
+      "actionable_steps_en": [
+        "Request a crib and plan for rooms that may be separate.",
+        "Check included breakfasts and arrange supervision independently."
+      ],
+      "pitfalls_or_warnings": [
+        "无确认连通房服务不能据以断定建筑没有连通房。婴儿床库存另核。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_urc_hilton_urumqi",
+        "name_zh": "乌鲁木齐希尔顿酒店",
+        "name_en": "Hilton Urumqi",
+        "scope": "property",
+        "cribs_listed": true,
+        "kids_menu": true,
+        "childcare": false,
+        "confirmed_connecting_rooms": false,
+        "buffet_breakfast_for_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/urchhhi-hilton-urumqi/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "分店儿童服务栏列婴儿床及儿童菜单，不提供看护或确认连通房；自助早餐收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cribs_listed",
+        "kids_menu",
+        "childcare",
+        "confirmed_connecting_rooms",
+        "buffet_breakfast_for_fee"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.urc-conrad-urumqi-room-floor",
+      "domain": "living_and_expat_ops",
+      "subtopic": "room_floor",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "乌鲁木齐康莱德酒店｜家庭想避开吸烟楼层，怎样选房",
+      "title_en": "Conrad Urumqi — Choosing a non-smoking floor for a family",
+      "summary_zh": "酒店指定 19、20、28、29、32、33 层为吸烟楼层。17、18、21 至 26、30、31、35 至 37 层列为禁烟楼层。行政酒廊早餐权益需订有相应使用权的行政房。",
+      "summary_en": "Smoking floors are 19, 20, 28, 29, 32 and 33. Non-smoking floors are 17, 18, 21–26, 30, 31 and 35–37. Executive lounge breakfast is listed for executive rooms with lounge access.",
+      "applicability": {
+        "who": "需要禁烟楼层或比较行政房的住客",
+        "when": "选房及领卡时",
+        "conditions": [
+          "限乌鲁木齐康莱德酒店公布的楼层。"
+        ],
+        "limitations": [
+          "不能按高低楼层判断是否禁烟，也未确认孩子自动有酒廊权益。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在订单注明禁烟楼层，领卡时对照楼层复核。",
+        "确认行政房涵盖人数和儿童早餐安排。"
+      ],
+      "actionable_steps_en": [
+        "Request a non-smoking floor and verify it when collecting the key.",
+        "Check how many guests have lounge access and whether children are covered."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按高低楼层判断是否禁烟，也未确认孩子自动有酒廊权益。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_urc_conrad_urumqi",
+        "name_zh": "乌鲁木齐康莱德酒店",
+        "name_en": "Conrad Urumqi",
+        "scope": "property",
+        "smoking_floors": [
+          19,
+          20,
+          28,
+          29,
+          32,
+          33
+        ],
+        "non_smoking_floors": [
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          30,
+          31,
+          35,
+          36,
+          37
+        ],
+        "lounge_breakfast": "executive room with lounge access"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/urccici-conrad-urumqi/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "酒店列出吸烟和禁烟楼层，行政酒廊免费早餐与行政房使用资格相关。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "smoking_floors",
+        "non_smoking_floors",
+        "lounge_breakfast"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.lj-hotel-indigo-old-town-dropoff",
+      "domain": "living_and_expat_ops",
+      "subtopic": "old_town_dropoff",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江古城英迪格酒店｜带大箱进古城在哪下车",
+      "title_en": "Hotel Indigo Lijiang Ancient Town — Where to unload bags near the old town",
+      "summary_zh": "停车区与入口之间地势平坦，入口旁列有下客点，停车设施在场外。酒店没有三义机场或本地班车。",
+      "summary_en": "The parking-to-entrance route is described as level, with a drop-off point by the entrance and off-site parking. The hotel lists no Sanyi Airport or local shuttle.",
+      "applicability": {
+        "who": "带大件行李或轮椅抵达丽江古城的住客",
+        "when": "安排机场车辆时",
+        "conditions": [
+          "限丽江古城英迪格酒店停车区到入口一段。"
+        ],
+        "limitations": [
+          "不代表古城全程平坦或任意车辆都能开到门口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店索要司机可用的下客点文字和通行条件。",
+        "自行安排接机，核对从下客点到前台的行李协助。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel for drop-off directions and vehicle access rules.",
+        "Arrange your own transfer and verify baggage assistance from the drop-off point."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表古城全程平坦或任意车辆都能开到门口。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lj_hotel_indigo",
+        "name_zh": "丽江古城英迪格酒店",
+        "name_en": "Hotel Indigo Lijiang Ancient Town",
+        "scope": "property",
+        "parking": "off site",
+        "parking_to_entrance": "level",
+        "drop_off": "adjacent to entrance",
+        "airport_shuttle_LJG": false,
+        "local_shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "停车设施列场外、入口旁下客及两者间平坦路段，机场和本地均无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking",
+        "parking_to_entrance",
+        "drop_off",
+        "airport_shuttle_LJG",
+        "local_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.hs-crowne-plaza-yucheng-connecting-accessible",
+      "domain": "living_and_expat_ops",
+      "subtopic": "connecting_accessible",
+      "cities": [
+        "huangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "黄山昱城皇冠假日酒店｜无障碍房和连通房能同时订到吗",
+      "title_en": "Crowne Plaza Huangshan Yucheng — Combining accessible and connecting rooms",
+      "summary_zh": "酒店列 4 间无障碍客房，并分别列出可用轮椅和连通房。正常 14:00 起入住，屯溪机场无酒店班车。",
+      "summary_en": "The hotel lists four accessible rooms, wheelchairs and connecting rooms as separate features. Standard check-in starts at 2 pm. No hotel shuttle serves Tunxi Airport.",
+      "applicability": {
+        "who": "同行家人需照护且分房入住",
+        "when": "锁定房型和机场交通前",
+        "conditions": [
+          "黄山昱城皇冠假日酒店的客房总数信息。"
+        ],
+        "limitations": [
+          "四间是无障碍房总量，不保证当天有余房或与另一房间相通。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认无障碍房和连通安排能否同时满足，并单独预约轮椅。",
+        "自行安排机场交通，早到时确认客房准备情况。"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether the accessible room can connect to your other room. Request a wheelchair separately.",
+        "Plan airport transport and check room readiness for early arrivals."
+      ],
+      "pitfalls_or_warnings": [
+        "四间是无障碍房总量，不保证当天有余房或与另一房间相通。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hs_crowne_plaza_yucheng",
+        "name_zh": "黄山昱城皇冠假日酒店",
+        "name_en": "Crowne Plaza Huangshan Yucheng",
+        "scope": "property",
+        "accessible_room_count": 4,
+        "wheelchair_listed": true,
+        "connecting_rooms_listed": true,
+        "standard_check_in": "14:00",
+        "airport_shuttle_TXN": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/gb/en/huangshan/txncp/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "分店列四间无障碍房、轮椅、连通房、入住时刻及屯溪机场无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_room_count",
+        "wheelchair_listed",
+        "connecting_rooms_listed",
+        "standard_check_in",
+        "airport_shuttle_TXN"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.cs-niccolo-arrival-and-hold",
+      "domain": "living_and_expat_ops",
+      "subtopic": "arrival_and_hold",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长沙尼依格罗酒店｜早到能否让同伴代办，押金何时解除",
+      "title_en": "Niccolo Changsha — Proxy check-in and card hold timing",
+      "summary_zh": "分店不接受他人代办。入住人须到场出示本人有效证件，主要登记人至少 18 岁。15:00 前房间未备好可寄存行李。入住收押金，押金或预授权通常退房当天释放，国际卡可能因发卡行处理更久。",
+      "summary_en": "All guests must attend with their own valid ID. No proxy check-in is allowed and the primary guest must be at least 18. Bags can be stored before 3 pm if the room is not ready. A deposit is collected at check-in. Release is usually on checkout day, but international cards may take longer depending on the issuer.",
+      "applicability": {
+        "who": "分批抵达的同行住客",
+        "when": "入住及核对信用卡额度时",
+        "conditions": [
+          "限长沙尼依格罗酒店。"
+        ],
+        "limitations": [
+          "未承诺提前进房或国际卡即时恢复额度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分批到店先问登记安排，本人带好证件，房间未好先存包。",
+        "退房保留解除记录，若仍占额度再联系发卡行。"
+      ],
+      "actionable_steps_en": [
+        "Ask about staggered arrivals and bring your own ID. Store bags while waiting.",
+        "Keep the release record and check with the issuer if the hold remains."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺提前进房或国际卡即时恢复额度。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cs_niccolo",
+        "name_zh": "长沙尼依格罗酒店",
+        "name_en": "Niccolo Changsha",
+        "scope": "property",
+        "proxy_check_in": false,
+        "primary_guest_min_age": 18,
+        "standard_check_in": "15:00",
+        "early_storage_if_room_unready": true,
+        "deposit_due": "check-in",
+        "typical_release": "checkout day",
+        "international_cards": "issuer delays possible"
+      },
+      "sources": [
+        {
+          "url": "https://www.niccolohotels.com/en/niccolo-changsha/faqs/check-in-and-check-out",
+          "publisher": "Niccolo Hotels",
+          "tier": "S1",
+          "excerpt": "登记人须年满十八岁，入住者到场核证，不接受代办。早到未备房可存包。"
+        },
+        {
+          "url": "https://www.niccolohotels.com/en/niccolo-changsha/faqs/pricing-and-payment",
+          "publisher": "Niccolo Hotels",
+          "tier": "S1",
+          "excerpt": "到店收取押金。预授权或押金通常退房当日解除，国际卡处理时间可能更长。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "proxy_check_in",
+        "primary_guest_min_age",
+        "standard_check_in",
+        "early_storage_if_room_unready",
+        "deposit_due",
+        "typical_release",
+        "international_cards"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.gl-sheraton-private-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "private_transfer",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林喜来登饭店｜机场没有班车，还能预订哪种车",
+      "title_en": "Sheraton Guilin Hotel — Booking a private car instead of a shuttle",
+      "summary_zh": "桂林两江机场无本店班车。酒店另列须预约的私人用车，单程标价 300 元，往返 600 元。",
+      "summary_en": "There is no hotel shuttle from Guilin Liangjiang Airport. The listed private car requires a reservation and is quoted at CNY 300 one way or CNY 600 return.",
+      "applicability": {
+        "who": "携行李从两江机场抵达的住客",
+        "when": "订接机前",
+        "conditions": [
+          "仅指本店机场私人用车。"
+        ],
+        "limitations": [
+          "标价不代表车辆已落实或包含所有附加费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店报航班、人数和箱数，确认总价及车型。",
+        "确认机场会合点及回程用车时间。"
+      ],
+      "actionable_steps_en": [
+        "Provide flight, passenger and bag counts. Confirm vehicle and total fare.",
+        "Verify the airport meeting point and any return pickup time."
+      ],
+      "pitfalls_or_warnings": [
+        "标价不代表车辆已落实或包含所有附加费用。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gl_sheraton",
+        "name_zh": "桂林喜来登饭店",
+        "name_en": "Sheraton Guilin Hotel",
+        "scope": "property",
+        "airport_shuttle_KWL": false,
+        "private_car_reservation": true,
+        "one_way_cny": 300,
+        "return_cny": 600
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "两江机场不设班车，替代私人用车须预约，单程三百元、往返六百元。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle_KWL",
+        "private_car_reservation",
+        "one_way_cny",
+        "return_cny"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.qd-intercontinental-family-supervision",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_supervision",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "青岛海尔洲际酒店｜需要看护和相通客房，分别问什么",
+      "title_en": "InterContinental Qingdao — Arranging babysitting and connecting rooms",
+      "summary_zh": "分店列出儿童看护、店外儿童活动以及连通客房。酒店提供轮椅，车辆下客点在入口旁。",
+      "summary_en": "The property lists babysitting, off-site children’s activities and connecting rooms. Wheelchairs are listed and the vehicle drop-off is beside the entrance.",
+      "applicability": {
+        "who": "带孩子与长者同行的家庭",
+        "when": "安排客房及看护前",
+        "conditions": [
+          "青岛海尔洲际酒店单店设施。"
+        ],
+        "limitations": [
+          "店外活动不是已预约的看护，未列年龄、时段、费率或同行交通。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别确认房间内部连通、孩子年龄及看护费用。",
+        "请酒店核实入口旁下客位置和轮椅是否可备。"
+      ],
+      "actionable_steps_en": [
+        "Confirm connecting rooms separately from babysitting ages and fees.",
+        "Ask for the drop-off location and wheelchair availability on arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "店外活动不是已预约的看护，未列年龄、时段、费率或同行交通。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qd_intercontinental",
+        "name_zh": "青岛海尔洲际酒店",
+        "name_en": "InterContinental Qingdao",
+        "scope": "property",
+        "babysitting": true,
+        "children_activities": "off site",
+        "connecting_rooms_listed": true,
+        "wheelchair_listed": true,
+        "drop_off": "beside entrance"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "儿童服务分列看护和店外活动，另列连通房、轮椅与靠近入口的下客点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "babysitting",
+        "children_activities",
+        "connecting_rooms_listed",
+        "wheelchair_listed",
+        "drop_off"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.su-w-suzhou-two-airports",
+      "domain": "living_and_expat_ops",
+      "subtopic": "two_airports",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州W酒店｜虹桥和硕放接送报价是否不同",
+      "title_en": "W Suzhou — Comparing Hongqiao and Shuofang transfers",
+      "summary_zh": "苏州 W 对上海虹桥和苏南硕放两个机场分别列出接驳服务，均需预约，两处标价同为单程 1,400 元、往返 2,800 元。",
+      "summary_en": "W Suzhou lists transfers from both Shanghai Hongqiao and Sunan Shuofang. Each requires a reservation and is quoted at CNY 1,400 one way or CNY 2,800 return.",
+      "applicability": {
+        "who": "比较上海和无锡机场抵达的住客",
+        "when": "航班确定后",
+        "conditions": [
+          "仅限所列 SHA 与 WUX。"
+        ],
+        "limitations": [
+          "不能套用于浦东机场，也不能推断可任意跨机场组合往返。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看机票机场代码，向分店报航班。",
+        "跨机场返程须另问是否按往返计价，确认计价单位及接送点。"
+      ],
+      "actionable_steps_en": [
+        "Check the airport code and provide flight details.",
+        "For a different return airport, confirm eligibility for return pricing, fare basis and pickup points."
+      ],
+      "pitfalls_or_warnings": [
+        "不能套用于浦东机场，也不能推断可任意跨机场组合往返。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_su_w_suzhou",
+        "name_zh": "苏州W酒店",
+        "name_en": "W Suzhou",
+        "scope": "property",
+        "airports": [
+          "SHA",
+          "WUX"
+        ],
+        "reservation_required": true,
+        "one_way_cny": 1400,
+        "return_cny": 2800
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "虹桥与硕放两栏均注明预约及相同单程和往返价。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airports",
+        "reservation_required",
+        "one_way_cny",
+        "return_cny"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.bh-shangri-la-beihai-advance-pickup",
+      "domain": "living_and_expat_ops",
+      "subtopic": "advance_pickup",
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北海香格里拉｜北海机场接机最晚何时约",
+      "title_en": "Shangri-La Beihai — When to reserve an airport pickup in Beihai",
+      "summary_zh": "酒店礼宾车须至少提前一天预订。可在网上预订时填航班及预计抵达时间，或联系 +86 779 206 2288。交通页另列普通出租车估价约 100 元含路费。",
+      "summary_en": "Reserve the hotel limousine at least one day ahead, entering your flight and estimated arrival time online or calling +86 779 206 2288. A separate taxi estimate is about CNY 100 including tolls.",
+      "applicability": {
+        "who": "选择机场到店交通的住客",
+        "when": "至少提前一天",
+        "conditions": [
+          "限北海香格里拉，出租车估价与礼宾车分列。"
+        ],
+        "limitations": [
+          "出租车金额不是酒店用车报价或固定费率。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店报航班及预计到达时间，索取专车报价。",
+        "问清见面点，如未落实用车再比较出租车。"
+      ],
+      "actionable_steps_en": [
+        "Give the hotel your flight and ETA and request a limousine quote.",
+        "Confirm the meeting point and compare taxi options if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "出租车金额不是酒店用车报价或固定费率。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bh_shangri_la_beihai",
+        "name_zh": "北海香格里拉",
+        "name_en": "Shangri-La Beihai",
+        "scope": "property",
+        "limousine_notice_days_min": 1,
+        "phone": "+86 779 206 2288",
+        "taxi_estimate_cny": 100,
+        "taxi_includes_tolls": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/beihai/shangrila/about/map-directions/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "礼宾车须至少提前一天预订，官网列电话和航班资料要求；含路费的百元估价在出租车栏目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "limousine_notice_days_min",
+        "phone",
+        "taxi_estimate_cny",
+        "taxi_includes_tolls"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.cc-hyatt-regency-post-midnight",
+      "domain": "living_and_expat_ops",
+      "subtopic": "post_midnight",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长春凯悦酒店｜夜班机到店能登记吗",
+      "title_en": "Hyatt Regency Changchun — Checking in after a late flight",
+      "summary_zh": "酒店确认前台全天值守，过午夜仍可为已订房晚办理入住。常规入住从 14:00 开始，退房截至 12:00。入住前后均可寄存行李，无机场班车。",
+      "summary_en": "The 24-hour desk confirms check-in after midnight for the booked night. Regular check-in starts at 2 pm and checkout is by noon. Bags can be stored before and after the stay. There is no airport shuttle.",
+      "applicability": {
+        "who": "晚班机抵达长春的住客",
+        "when": "安排跨日抵达时",
+        "conditions": [
+          "仅适用于预订覆盖的房晚。"
+        ],
+        "limitations": [
+          "全天值守不能让当天下午的订单自动提前至凌晨，未确认夜班语言。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报当地到店日期和时间，确认房晚有效并安排交通。",
+        "若是早到，先问寄存和进房时间。"
+      ],
+      "actionable_steps_en": [
+        "Send your local arrival date and time. Verify the booked night and arrange transport.",
+        "If arriving early, ask about storage and room availability."
+      ],
+      "pitfalls_or_warnings": [
+        "全天值守不能让当天下午的订单自动提前至凌晨，未确认夜班语言。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cc_hyatt_regency",
+        "name_zh": "长春凯悦酒店",
+        "name_en": "Hyatt Regency Changchun",
+        "scope": "property",
+        "front_desk_24h": true,
+        "post_midnight_check_in": true,
+        "standard_check_in": "14:00",
+        "standard_check_out": "12:00",
+        "storage_before_after": true,
+        "airport_shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/cgqhr-hyatt-regency-changchun/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店确认午夜后可登记，列正常入住退房时刻、早到晚走寄存及无机场班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "front_desk_24h",
+        "post_midnight_check_in",
+        "standard_check_in",
+        "standard_check_out",
+        "storage_before_after",
+        "airport_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h6.living_and_expat_ops.jzg-banyan-tree-resort-distance",
+      "domain": "living_and_expat_ops",
+      "subtopic": "resort_distance",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九寨沟悦榕庄｜住九寨沟悦榕庄能步行赶景区开门吗",
+      "title_en": "Banyan Tree Jiuzhaigou — Allowing travel time from the resort to Jiuzhaigou Valley",
+      "summary_zh": "酒店把九寨沟景区列入约 60–90 分钟车程的周边景点。可联系前台预约合作方提供的收费接机或司机服务。",
+      "summary_en": "The hotel places Jiuzhaigou Valley among attractions about 60–90 minutes away by car. The front desk can reserve paid airport transfers or chauffeur services with a local provider.",
+      "applicability": {
+        "who": "要按预约时间进景区的住客",
+        "when": "选择住宿与首日入园时段前",
+        "conditions": [
+          "车程是分店对周边景点的概略说明。"
+        ],
+        "limitations": [
+          "该区间不是机场或火车站固定车程，也未承诺免费往返景区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认实际入园口，请前台按当天路线估时和报价。",
+        "从预约时段倒推接车时间，提前确认返程。"
+      ],
+      "actionable_steps_en": [
+        "Check the correct park entrance and ask the desk for route-specific times and prices.",
+        "Work back from the entry slot and confirm the return pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "该区间不是机场或火车站固定车程，也未承诺免费往返景区。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jzg_banyan_tree",
+        "name_zh": "九寨沟悦榕庄",
+        "name_en": "Banyan Tree Jiuzhaigou",
+        "scope": "property",
+        "attraction_estimate_minutes": [
+          60,
+          90
+        ],
+        "includes_attraction": "Jiuzhaigou Valley",
+        "transfer_provider": "local partner via front desk",
+        "airport_and_chauffeur_service": "paid reservation"
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/jiuzhaigou",
+          "publisher": "Banyan Tree",
+          "tier": "S1",
+          "excerpt": "周边车程区间包括九寨沟景区，接机或司机服务由前台联系当地合作方收费预订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "attraction_estimate_minutes",
+        "includes_attraction",
+        "transfer_provider",
+        "airport_and_chauffeur_service"
+      ]
+    }
+  ]
+}

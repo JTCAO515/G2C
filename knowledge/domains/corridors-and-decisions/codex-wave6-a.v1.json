@@ -1,0 +1,1153 @@
+{
+  "version": 1,
+  "domain": "corridors_decisions",
+  "pack_id": "codex-wave6-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a7.corridors_decisions.lo-wu-last-train",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_cross_boundary_rail",
+      "cities": [
+        "hongkong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-02",
+      "update_cadence": "event_driven",
+      "title_zh": "香港跨年后，金钟还能通宵坐到罗湖吗？",
+      "title_en": "Does the overnight MTR reach Lo Wu after the countdown?",
+      "summary_zh": "2027年1月1日凌晨，金钟往罗湖尾班车01:56开，罗湖旅客通关延至03:00。03:30是罗湖往金钟的反向尾班车。",
+      "summary_en": "On 1 January 2027 the last Lo Wu train leaves Admiralty at 01:56. Passenger clearance at Lo Wu runs until 03:00. The 03:30 departure runs the opposite way, from Lo Wu to Admiralty.",
+      "applicability": {
+        "who": "跨年后从香港前往深圳的旅客",
+        "when": "2026-12-31 至 2027-01-01",
+        "conditions": [
+          "12月31日晚至1月1日凌晨东铁线"
+        ],
+        "limitations": [
+          "上水至罗湖及落马洲段不属通宵范围，末班发车不保证赶上通关。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按金钟发车时间提前到站并预留通关时间。",
+        "如错过罗湖末班，查上水转NB73往皇岗的临时安排。"
+      ],
+      "actionable_steps_en": [
+        "Reach Admiralty early and allow time for clearance.",
+        "If you miss the train, check the special NB73 connection from Sheung Shui to Huanggang."
+      ],
+      "pitfalls_or_warnings": [
+        "上水至罗湖及落马洲段不属通宵范围，末班发车不保证赶上通关。"
+      ],
+      "structured_facts": {
+        "venue_zh": "港铁及跨境接驳",
+        "venue_en": "Hong Kong MTR and cross-boundary connections",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "12月31日晚至1月1日凌晨东铁线",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          },
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "effective_from": "2026-12-31",
+        "effective_through": "2027-01-01",
+        "local_time_zone": "Asia/Hong_Kong",
+        "review_by": "2026-12-31",
+        "admiralty_to_lo_wu": "2027-01-01T01:56+08:00",
+        "clearance_until": "03:00",
+        "reverse_last": "03:30",
+        "lo_wu_overnight": false
+      },
+      "sources": [
+        {
+          "url": "https://www.info.gov.hk/gia/general/202612/28/P2026122700428.htm",
+          "publisher": "香港特区政府",
+          "tier": "S1",
+          "excerpt": "往羅湖站的尾班車延至元旦日凌晨一時五十六分由金鐘站開出"
+        },
+        {
+          "url": "https://www.info.gov.hk/gia/general/202612/28/P2026122800521.htm",
+          "publisher": "香港特区政府",
+          "tier": "S1",
+          "excerpt": "東鐵線上水至落馬洲／羅湖段除外"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.border-night-buses",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_cross_boundary_bus",
+      "cities": [
+        "hongkong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-02",
+      "update_cadence": "event_driven",
+      "title_zh": "元旦凌晨从港铁换车，深圳湾和皇岗各走哪站？",
+      "title_en": "Which MTR interchange for Shenzhen Bay or Huanggang early on New Year’s Day?",
+      "summary_zh": "仅2027年1月1日凌晨特别安排，深圳湾方向在元朗或天水围转NB2，屯门转NB3。罗湖关闭后可在上水转NB73短程车去皇岗。",
+      "summary_en": "Early on 1 January 2027 only, change at Yuen Long or Tin Shui Wai for NB2 to Shenzhen Bay, or Tuen Mun for NB3. After Lo Wu closes, the special NB73 runs from Sheung Shui to Huanggang.",
+      "applicability": {
+        "who": "跨年夜选择接驳巴士的旅客",
+        "when": "2027-01-01",
+        "conditions": [
+          "元旦凌晨口岸接驳巴士"
+        ],
+        "limitations": [
+          "不延伸至1月1日晚或其他日期，班距和余位待现场核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认所选口岸及对应换乘站。",
+        "按现场广播确认站位及发车情况，预留排队时间。"
+      ],
+      "actionable_steps_en": [
+        "Match your crossing to its transfer station.",
+        "Check stop locations and departures with staff and allow for queues."
+      ],
+      "pitfalls_or_warnings": [
+        "不延伸至1月1日晚或其他日期，班距和余位待现场核实。"
+      ],
+      "structured_facts": {
+        "venue_zh": "港铁及跨境接驳",
+        "venue_en": "Hong Kong MTR and cross-boundary connections",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "元旦凌晨口岸接驳巴士",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-01",
+        "local_time_zone": "Asia/Hong_Kong",
+        "review_by": "2027-01-01",
+        "period": "元旦凌晨",
+        "shenzhen_bay": {
+          "NB2": [
+            "元朗",
+            "天水围"
+          ],
+          "NB3": [
+            "屯门"
+          ]
+        },
+        "huanggang": {
+          "NB73": [
+            "上水"
+          ]
+        },
+        "headway_minutes": null
+      },
+      "sources": [
+        {
+          "url": "https://www.info.gov.hk/gia/general/202612/28/P2026122700428.htm",
+          "publisher": "香港特区政府",
+          "tier": "S1",
+          "excerpt": "元旦日凌晨增設第NB2號線"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.jinshan-shuttle",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_shuttle",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-01",
+      "update_cadence": "event_driven",
+      "title_zh": "金山沙滩嘉年华，免费短驳哪晚有？",
+      "title_en": "Which Jinshan carnival night has free shuttles?",
+      "summary_zh": "活动持续至2027年1月2日，但免费短驳仅2026年12月31日晚。进场18:00至19:30，返程20:30至21:30。",
+      "summary_en": "The carnival runs through 2 January 2027. Free shuttles are listed only for 31 December 2026, inbound 18:00–19:30 and outbound 20:30–21:30.",
+      "applicability": {
+        "who": "跨年夜往返活动场地的游客",
+        "when": "2026-12-31",
+        "conditions": [
+          "金山城市沙滩迎新活动免费短驳"
+        ],
+        "limitations": [
+          "首辆返程车20:15到上客点，不代表该时刻已开行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从隆安东路与同凯路口西侧公交站上车，沪杭公路蒙山路或戚家墩路口下。",
+        "返程按现场指引从上述两个路口乘车，回到隆安东路与同凯路口西侧。"
+      ],
+      "actionable_steps_en": [
+        "Board at the west bus stop at 隆安东路/同凯路. Get off on 沪杭公路 at 蒙山路 or 戚家墩路.",
+        "Use the marked return stops at those two junctions for the original west-side stop."
+      ],
+      "pitfalls_or_warnings": [
+        "首辆返程车20:15到上客点，不代表该时刻已开行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "金山城市沙滩迎新嘉年华",
+        "venue_en": "Jinshan City Beach New Year Carnival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "金山城市沙滩迎新活动免费短驳",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "effective_from": "2026-12-31",
+        "effective_through": "2026-12-31",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2026-12-31",
+        "inbound": [
+          "18:00",
+          "19:30"
+        ],
+        "outbound": [
+          "20:30",
+          "21:30"
+        ],
+        "first_bus_arrival_at_return_stop": "20:15",
+        "event_end": "2027-01-02"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261228/0639c31a2768496984e0774955ad1c81.html",
+          "publisher": "上海市金山区人民政府",
+          "tier": "S1",
+          "excerpt": "仅限12月31日晚活动"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.suzhou-park-ride",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_park_and_ride",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "苏州元旦自驾去苏博，停车场和回程站怎么配？",
+      "title_en": "Where to park and rejoin the Suzhou Museum holiday shuttle?",
+      "summary_zh": "2027年1月1日至3日，东北片区先开东汇公园换乘停车场，满后依次启用苏大附一院北停车场东西区、苏站路停车场。返程在齐门路拙政园苏博公交站，运行08:30至20:00。",
+      "summary_en": "On 1–3 January 2027 Donghui Park opens first, followed as lots fill by the hospital north lots and then Suzhan Road. Return shuttles run 08:30–20:00 from the garden and museum stop on Qimen Road.",
+      "applicability": {
+        "who": "自驾到苏博本馆及拙政园一带的旅客",
+        "when": "2027-01-01 至 2027-01-03",
+        "conditions": [
+          "苏州东北片区假日换乘"
+        ],
+        "limitations": [
+          "不适用苏博西馆；晚间演出后不能默认仍有返程车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到实际启用的停车场。东汇公园去程乘古韵园林1号线，07:30至19:00。",
+        "记下停车场名，返程找“齐门路（拙政园苏博公交站）”。"
+      ],
+      "actionable_steps_en": [
+        "Check which lot is open. From Donghui Park use 古韵园林1号线 outbound, 07:30–19:00.",
+        "Keep the lot name and return to 齐门路（拙政园苏博公交站）."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用苏博西馆；晚间演出后不能默认仍有返程车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "拙政园及苏州博物馆换乘线",
+        "venue_en": "Humble Administrator’s Garden and Suzhou Museum shuttle",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州东北片区假日换乘",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-01",
+        "first_lot": "东汇公园",
+        "outbound_line": "古韵园林1号线",
+        "return_stop": "齐门路（拙政园苏博公交站）",
+        "return_end": "20:00"
+      },
+      "sources": [
+        {
+          "url": "https://gonganju.suzhou.gov.cn/gaj/ghjh/202612/186c05b0345c461f82321ad14086cbb8.shtml",
+          "publisher": "苏州市公安局",
+          "tier": "S1",
+          "excerpt": "率先启用东汇公园换乘停车场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.jinji-crowd",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_weather_change",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "元旦金鸡湖音乐喷泉会加场吗？",
+      "title_en": "Is there a second New Year fountain show at Jinji Lake?",
+      "summary_zh": "2027年1月1日至3日每晚仅公布一场，计划19:30开始、30分钟。广场客流预警可能微调开场，雷雨、大风、冰冻等会暂停开放。",
+      "summary_en": "Only one show per evening is listed for 1–3 January 2027, scheduled for 19:30 for 30 minutes. Crowd alerts can shift the start. Thunderstorms, strong wind or freezing conditions can suspend the show.",
+      "applicability": {
+        "who": "专程前往城市广场的观众",
+        "when": "2027-01-01 至 2027-01-03",
+        "conditions": [
+          "金鸡湖音乐喷泉元旦场"
+        ],
+        "limitations": [
+          "不保证准点、加场或停演后补演。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到城市广场先看现场公告。",
+        "散场公共交通可能紧张，预留时间错峰离开。"
+      ],
+      "actionable_steps_en": [
+        "Check the notice at City Square before waiting.",
+        "Allow extra time for busy public transport after the show."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证准点、加场或停演后补演。"
+      ],
+      "structured_facts": {
+        "venue_zh": "金鸡湖音乐喷泉",
+        "venue_en": "Jinji Lake Musical Fountain",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "金鸡湖音乐喷泉元旦场",
+        "notice_date": "2026-12-16",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-16",
+            "page_date": "2026-12-16"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-01",
+        "shows_per_evening": 1,
+        "planned_start": "19:30",
+        "minutes": 30,
+        "notice_point": "城市广场",
+        "replacement_show": null
+      },
+      "sources": [
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-4764.html",
+          "publisher": "苏州工业园区综合行政执法局（金鸡湖景区）",
+          "tier": "S1",
+          "excerpt": "音乐喷泉启动时间可能会因广场客流预警情况进行微调"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.forest-gate",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_access_check",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-03",
+      "update_cadence": "event_driven",
+      "title_zh": "哈尔滨森林博物馆跨年预约码能直接进校吗？",
+      "title_en": "Will the Harbin Forest Museum QR code get me through campus security?",
+      "summary_zh": "本次免费预约开放为2026年12月31日至2027年1月2日。预约成功后仅从文昌街辅路7号门刷本人身份证原件步行进出，入馆还须按时段核验原件和预约二维码。",
+      "summary_en": "The holiday opening covers 31 December 2026–2 January 2027. After booking, use the original resident ID card at Gate 7 on the Wenchang Street service road. Enter and exit on foot. The museum checks the card and QR code in the booked slot.",
+      "applicability": {
+        "who": "持公告所列身份证件的社会观众",
+        "when": "2026-12-31 至 2027-01-02",
+        "conditions": [
+          "东北林业大学森林博物馆元旦入校及入馆"
+        ],
+        "limitations": [
+          "未公布护照替代路径，不能凭预约码单独入校，不能外推至1月3日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“东北林业大学博物馆预约”微信小程序确认成功，只有护照须先向馆方核实。",
+        "预留校门和馆门两次核验时间。15:30停止入馆，出馆不能再进。"
+      ],
+      "actionable_steps_en": [
+        "Confirm success in 东北林业大学博物馆预约. Passport-only entry is unconfirmed.",
+        "Allow time for both checks. Entry stops at 15:30 and there is no re-entry."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布护照替代路径，不能凭预约码单独入校，不能外推至1月3日。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国（哈尔滨）森林博物馆",
+        "venue_en": "China (Harbin) Forest Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东北林业大学森林博物馆元旦入校及入馆",
+        "notice_date": "2026-12-26",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-26",
+            "page_date": "2026-12-26"
+          }
+        ],
+        "effective_from": "2026-12-31",
+        "effective_through": "2027-01-02",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2026-12-31",
+        "gate": "7号门",
+        "walk_only": true,
+        "museum_checks": [
+          "身份证原件",
+          "预约二维码"
+        ],
+        "reentry": false,
+        "passport_alternative": null,
+        "last_entry": "15:30"
+      },
+      "sources": [
+        {
+          "url": "https://cfm.nefu.edu.cn/info/1011/4985.htm",
+          "publisher": "东北林业大学中国（哈尔滨）森林博物馆",
+          "tier": "S1",
+          "excerpt": "参观者只能从校园7号门"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport_alternative"
+      ]
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.forest-code",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_booking_recovery",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-03",
+      "update_cadence": "event_driven",
+      "title_zh": "森林博物馆预约成功却看不到二维码，先查哪里？",
+      "title_en": "Where is my Harbin Forest Museum code after booking?",
+      "summary_zh": "元旦场按时段验码。馆方常规指南说明，二维码在“个人中心”于参观当日动态显示。不能赴约须提前取消，同一身份证累计两次未到且未取消，限制预约60天。",
+      "summary_en": "For 31 December 2026–2 January 2027 the museum checks timed bookings. Its standing guide says the QR code displays dynamically on the visit day in Personal Center. Two uncancelled no-shows on one ID trigger a 60-day booking restriction.",
+      "applicability": {
+        "who": "已在小程序成功预约的个人",
+        "when": "2026-12-31 至 2027-01-02",
+        "conditions": [
+          "森林博物馆元旦预约码与常规取消规则"
+        ],
+        "limitations": [
+          "假期公告没有另给取消截止钟点，不能以截图代替动态码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先到“个人中心”确认订单，参观当天再打开二维码。",
+        "若无法到馆，提前在预约端取消并核对状态。"
+      ],
+      "actionable_steps_en": [
+        "Check the order in 个人中心 and reopen it on the visit date.",
+        "If unable to attend, cancel in advance and check the resulting status."
+      ],
+      "pitfalls_or_warnings": [
+        "假期公告没有另给取消截止钟点，不能以截图代替动态码。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国（哈尔滨）森林博物馆",
+        "venue_en": "China (Harbin) Forest Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "森林博物馆元旦预约码与常规取消规则",
+        "notice_date": "2026-12-26",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-26",
+            "page_date": "2026-12-26"
+          },
+          {
+            "notice_date": "2025-10-11",
+            "page_date": "2025-10-11"
+          }
+        ],
+        "effective_from": "2026-12-31",
+        "effective_through": "2027-01-02",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2026-12-31",
+        "qr_display": "个人中心，参观当日动态显示",
+        "uncancelled_absences": 2,
+        "restriction_days": 60,
+        "cancel_cutoff": null,
+        "rule_scope": "常规指南补充节日验码"
+      },
+      "sources": [
+        {
+          "url": "https://cfm.nefu.edu.cn/info/1011/4985.htm",
+          "publisher": "东北林业大学中国（哈尔滨）森林博物馆",
+          "tier": "S1",
+          "excerpt": "预约二维码核验入馆"
+        },
+        {
+          "url": "https://cfm.nefu.edu.cn/info/1011/4735.htm",
+          "publisher": "东北林业大学中国（哈尔滨）森林博物馆",
+          "tier": "S1",
+          "excerpt": "预约成功后二维码会自动生成并在参观当日动态显示"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cancel_cutoff"
+      ]
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.shaanxi-new-year-branches",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_branch_choice",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "元旦傍晚到陕历博，本馆和秦汉馆几点停检？",
+      "title_en": "Which Shaanxi History Museum branch still checks tickets late in the afternoon?",
+      "summary_zh": "2027年1月1日至3日小寨本馆08:00至19:00，18:00停检，每日预约量14000人次。秦汉馆09:00至17:30，16:30停检，持有效身份证件免预约。",
+      "summary_en": "On 1–3 January 2027 the Xiaozhai main site opens 08:00–19:00, with checks ending at 18:00 and 14,000 reservations per day. Qinhan opens 09:00–17:30 with checks ending at 16:30 and walk-in admission with valid ID.",
+      "applicability": {
+        "who": "临时改行程的散客",
+        "when": "2027-01-01 至 2027-01-03",
+        "conditions": [
+          "陕西历史博物馆两馆元旦入场"
+        ],
+        "limitations": [
+          "秦汉馆免预约不适用于本馆，闭馆时间不能当停检时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对小寨东路91号本馆订单，确认入馆时段。",
+        "若改去兰池三路东段秦汉馆，先算能否在16:30前抵达。"
+      ],
+      "actionable_steps_en": [
+        "Check your main-site order and slot for 小寨东路91号.",
+        "For Qinhan on 兰池三路东段 allow travel time to arrive before 16:30."
+      ],
+      "pitfalls_or_warnings": [
+        "秦汉馆免预约不适用于本馆，闭馆时间不能当停检时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "陕西历史博物馆",
+        "venue_en": "Shaanxi History Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "陕西历史博物馆两馆元旦入场",
+        "notice_date": "2026-12-23",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-23",
+            "page_date": "2026-12-23"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-01",
+        "main": {
+          "last_check": "18:00",
+          "daily_quota": 14000
+        },
+        "qinhan": {
+          "last_check": "16:30",
+          "valid_id_walk_in": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/guide/visit/detail/3018636.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "18:00停止检票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.shaanxi-mural-choices",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_exhibit_scope",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "元旦想看唐墓壁画展，秦汉馆的VR是同一张票吗？",
+      "title_en": "Which Shaanxi museum ticket covers the Han Xiu tomb mural exhibition?",
+      "summary_zh": "2027年元旦三天，本馆东展厅负一层的收费“唐代壁画珍品展”购票可看西展厅负一层韩休墓壁画展。秦汉馆“壁画那边是唐朝”是另列的收费VR展。",
+      "summary_en": "On 1–3 January 2027 a paid Tang mural ticket at the main site’s east B1 gallery also admits you to the Han Xiu tomb mural exhibition in west B1. Qinhan lists a separate paid VR experience.",
+      "applicability": {
+        "who": "希望看文物展或数字体验的游客",
+        "when": "2027-01-01 至 2027-01-03",
+        "conditions": [
+          "陕历博两馆壁画相关展览"
+        ],
+        "limitations": [
+          "不能把秦汉馆免预约理解为VR免费，也不保证本馆特展票替代入馆预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "想看韩休墓壁画先确认小寨本馆入馆和收费展安排。",
+        "想体验VR，核对秦汉馆一区一层项目。"
+      ],
+      "actionable_steps_en": [
+        "For Han Xiu check main-site entry and the paid exhibition.",
+        "For VR look for Qinhan Area 1, first floor."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把秦汉馆免预约理解为VR免费，也不保证本馆特展票替代入馆预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "陕西历史博物馆",
+        "venue_en": "Shaanxi History Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "陕历博两馆壁画相关展览",
+        "notice_date": "2026-12-23",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-23",
+            "page_date": "2026-12-23"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-01",
+        "paid_mural_ticket_includes": "唐韩休墓壁画考古发掘与保护展",
+        "main_galleries": [
+          "东展厅负一层",
+          "西展厅负一层"
+        ],
+        "qinhan_vr": "一区一层",
+        "qinhan_vr_paid": true
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/guide/visit/detail/3018636.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "购票可参观“壁上丹青"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.prince-kung-deadlines",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_cancellation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "恭王府元旦赶不上，几点退票才能不算爽约？",
+      "title_en": "Which Prince Kung’s Palace deadline avoids a holiday no-show?",
+      "summary_zh": "2027年1月1日至3日16:10停检、17:00闭馆。常规购票须知要求当天16:00前退票才不计爽约。未使用预售票当天22:00前可在原平台申请退款，16:00后退仍计爽约。",
+      "summary_en": "On 1–3 January 2027 checks end at 16:10 and the museum closes at 17:00. Under standing rules cancel before 16:00 to avoid a no-show. Unused presales can be submitted for refund before 22:00 that day. Cancelling after 16:00 still counts as a no-show.",
+      "applicability": {
+        "who": "有未使用预售票的观众",
+        "when": "2027-01-01 至 2027-01-03",
+        "conditions": [
+          "恭王府元旦停检与常规未使用票退票"
+        ],
+        "limitations": [
+          "已检票不退，不承诺退款即时到账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确定赶不上时在原平台尽量于16:00前完成退票。",
+        "过了16:00仍可在未用票退款期限内申请，保存处理结果。"
+      ],
+      "actionable_steps_en": [
+        "If you cannot make it, cancel through the original platform before 16:00.",
+        "If later, check the unused-ticket refund window and retain the result."
+      ],
+      "pitfalls_or_warnings": [
+        "已检票不退，不承诺退款即时到账。"
+      ],
+      "structured_facts": {
+        "venue_zh": "恭王府博物馆",
+        "venue_en": "Prince Kung’s Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "恭王府元旦停检与常规未使用票退票",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          },
+          {
+            "notice_date": "2023-07-24",
+            "page_date": "2023-07-24"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-01",
+        "check_end": "16:10",
+        "close": "17:00",
+        "no_show_avoidance_before": "16:00",
+        "unused_refund_before": "22:00",
+        "used_ticket_refundable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.pgm.org.cn/pgm/zxgg/202612/0099bbe3fb154b3ebf1921d9b6a0a402.shtml",
+          "publisher": "文化和旅游部恭王府博物馆",
+          "tier": "S1",
+          "excerpt": "停止检票时间为16:10"
+        },
+        {
+          "url": "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml",
+          "publisher": "文化和旅游部恭王府博物馆",
+          "tier": "S1",
+          "excerpt": "16点后退票，该观众（证件号）计爽约一次"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.film-museum-floors",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_evening_zones",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "元旦中国电影博物馆晚间能上四楼看展吗？",
+      "title_en": "Can I see the upper galleries at China National Film Museum in the evening?",
+      "summary_zh": "2027年1月1日至3日，二至四层展区17:00结束，一层中央圆厅和展厅至20:00，19:00停止入馆。影厅按排片开放至最后一场结束。",
+      "summary_en": "On 1–3 January 2027 floors 2–4 close at 17:00. The ground-floor rotunda and galleries stay open until 20:00, with entry ending at 19:00. Cinemas follow the last screening.",
+      "applicability": {
+        "who": "下午或晚间看展观众",
+        "when": "2027-01-01 至 2027-01-03",
+        "conditions": [
+          "电影博物馆展区与影厅分区"
+        ],
+        "limitations": [
+          "末场电影不延长楼上展览或一般入馆时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把二至四层排在17:00前，之后看一层。",
+        "另查电影场次及入场要求。"
+      ],
+      "actionable_steps_en": [
+        "Visit floors 2–4 before 17:00 and leave the ground floor for later.",
+        "Check the screening and cinema entry instructions separately."
+      ],
+      "pitfalls_or_warnings": [
+        "末场电影不延长楼上展览或一般入馆时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国电影博物馆",
+        "venue_en": "China National Film Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "电影博物馆展区与影厅分区",
+        "notice_date": "2026-12-29",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-29",
+            "page_date": "2026-12-29"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-01",
+        "upper_end": "17:00",
+        "ground_end": "20:00",
+        "last_entry": "19:00",
+        "last_film_time": null
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261229_5025408.html",
+          "publisher": "中国电影博物馆（北京市政府门户网站）",
+          "tier": "S1",
+          "excerpt": "二层至四层展览区域开放至17:00"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.zhihua-new-year-eve",
+      "domain": "corridors_decisions",
+      "subtopic": "new_year_special_session",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "智化寺跨年夜音乐专场元旦还延续吗？",
+      "title_en": "Does the Zhihua Temple evening concert repeat on New Year’s Day?",
+      "summary_zh": "仅2026年12月31日公告列18:30智化殿京音乐专场，20:30停入、21:00闭馆。2027年1月1日至3日恢复09:00至17:00，16:30停止入馆。",
+      "summary_en": "The 18:30 Jing Music performance in Zhihua Hall is listed only for 31 December 2026. Last entry is 20:30 and closing 21:00. On 1–3 January 2027 hours revert to 09:00–17:00 with last entry at 16:30.",
+      "applicability": {
+        "who": "计划听京音乐的观众",
+        "when": "2026-12-31 至 2027-01-03",
+        "conditions": [
+          "智化寺迎新延时开放"
+        ],
+        "limitations": [
+          "延时活动不另收费仍按日常票务入馆，不能承诺跨年连续四晚有演出。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "12月31日免提前预约，按常规购票并在18:30前到智化殿。",
+        "1月1日至3日按日间时间安排。"
+      ],
+      "actionable_steps_en": [
+        "On 31 December use normal admission without advance booking. Reach 智化殿 before 18:30.",
+        "Plan a daytime visit on 1–3 January."
+      ],
+      "pitfalls_or_warnings": [
+        "延时活动不另收费仍按日常票务入馆，不能承诺跨年连续四晚有演出。"
+      ],
+      "structured_facts": {
+        "venue_zh": "智化寺",
+        "venue_en": "Zhihua Temple",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "智化寺迎新延时开放",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "effective_from": "2026-12-31",
+        "effective_through": "2027-01-03",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2026-12-31",
+        "special_date": "2026-12-31",
+        "special_location": "智化殿",
+        "performance": "18:30",
+        "jan_last_entry": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261228_5022949.html",
+          "publisher": "北京文博交流馆（北京市政府门户网站）",
+          "tier": "S1",
+          "excerpt": "当晚18:30在智化殿进行京音乐专场展演"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.science-spring-festival",
+      "domain": "corridors_decisions",
+      "subtopic": "spring_festival_reopening",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-14",
+      "update_cadence": "event_driven",
+      "title_zh": "中国科技馆春节初三周一能看特效电影吗？",
+      "title_en": "Are China Science and Technology Museum cinemas open on Lunar New Year Monday?",
+      "summary_zh": "2027年2月5日至7日闭馆，2月8日初三虽是周一，展厅和特效影院均列入2月8日至13日的正常开放范围。",
+      "summary_en": "The museum closes 5–7 February 2027. Exhibition halls and special-effects cinemas are listed as open 8–13 February, including Monday the 8th.",
+      "applicability": {
+        "who": "春节亲子家庭",
+        "when": "2027-02-05 至 2027-02-13",
+        "conditions": [
+          "中国科学技术馆展厅和特效影院"
+        ],
+        "limitations": [
+          "开馆日通知没有电影场次、放票时刻或票种互通信息。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开2月5日至7日，按2月8日至13日的开放安排查票。",
+        "另查影片排期及入场票，不用周一惯例判断。"
+      ],
+      "actionable_steps_en": [
+        "Check dates from 8 to 13 February after the closure.",
+        "Confirm screening times and admission separately. Do not assume a Monday closure."
+      ],
+      "pitfalls_or_warnings": [
+        "开馆日通知没有电影场次、放票时刻或票种互通信息。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国科学技术馆",
+        "venue_en": "China Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国科学技术馆展厅和特效影院",
+        "notice_date": "2026-12-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-24",
+            "page_date": "2026-12-24"
+          }
+        ],
+        "effective_from": "2027-02-05",
+        "effective_through": "2027-02-13",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-02-05",
+        "closed": [
+          "2027-02-05",
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "reopens": "2027-02-08",
+        "screening_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://www.cstm.org.cn/ykfw/tzgg/art/2024/art_655f33f33c96489a8813dd472ae4f338.html",
+          "publisher": "中国科学技术馆",
+          "tier": "S1",
+          "excerpt": "2月8日（初三，周一）至2月13日（初八，周六）展厅、特效影院节日期间照常开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.civil-defense-spring",
+      "domain": "corridors_decisions",
+      "subtopic": "spring_festival_walk_in",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-15",
+      "update_cadence": "event_driven",
+      "title_zh": "上海民防科普教育馆春节没约上，哪天能登记？",
+      "title_en": "When can I register at Shanghai’s civil defense education center during Spring Festival?",
+      "summary_zh": "2027年2月5日至8日闭馆，2月9日至14日正常开放。馆方允许未预约观众在前台登记后参观。",
+      "summary_en": "Closed 5–8 February 2027. The centre opens normally 9–14 February and allows visitors without bookings to register at reception.",
+      "applicability": {
+        "who": "未提前预约的散客",
+        "when": "2027-02-05 至 2027-02-14",
+        "conditions": [
+          "上海民防科普教育馆春节假期"
+        ],
+        "limitations": [
+          "现场登记仅限开放日，公告未明确证件种类、每日钟点或容量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2月8日仍闭馆，调整到9日至14日。",
+        "先确认当日营业时间和所需证件，再到前台登记。"
+      ],
+      "actionable_steps_en": [
+        "Move an 8 February visit to 9–14 February.",
+        "Confirm hours and required ID before using the reception desk."
+      ],
+      "pitfalls_or_warnings": [
+        "现场登记仅限开放日，公告未明确证件种类、每日钟点或容量。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海民防科普教育馆",
+        "venue_en": "Shanghai Civil Defense Science Education Center",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上海民防科普教育馆春节假期",
+        "notice_date": "2026-12-18",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-18",
+            "page_date": "2026-12-22"
+          }
+        ],
+        "effective_from": "2027-02-05",
+        "effective_through": "2027-02-14",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-02-05",
+        "closed_through": "2027-02-08",
+        "walk_in_from": "2027-02-09",
+        "walk_in_location": "前台",
+        "opening_hour": null,
+        "passport_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://gfdy.sh.gov.cn/zhxx/gsgg/20261222/7397cbb0379c42e79498b6b328702f82.html",
+          "publisher": "上海民防科普教育馆（上海市国防动员办公室）",
+          "tier": "S1",
+          "excerpt": "未预约的参观者也可在前台登记后入馆参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a7.corridors_decisions.shenzhen-winter-seats",
+      "domain": "corridors_decisions",
+      "subtopic": "winter_break_zones",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-18",
+      "update_cadence": "event_driven",
+      "title_zh": "深圳大学城图书馆寒假晚上还有哪个区域开放？",
+      "title_en": "Which part of Shenzhen University Town Library stays open in the evening during winter break?",
+      "summary_zh": "2027年1月21日至2月4日及2月9日至17日，主馆舍09:30至17:30，一楼We-Space 07:30至22:00。2月5日至8日闭馆，网上和24小时自助图书馆正常服务。",
+      "summary_en": "On 21 January–4 February and 9–17 February 2027 the main library opens 09:30–17:30 and first-floor We-Space 07:30–22:00. Both close 5–8 February. Online and 24-hour self-service library services continue.",
+      "applicability": {
+        "who": "寒假期间到访的成年读者",
+        "when": "2027-01-21 至 2027-02-17",
+        "conditions": [
+          "深圳大学城图书馆主馆舍与一楼We-Space"
+        ],
+        "limitations": [
+          "自助服务不等于主馆座位通宵开放，校门仍需实名登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先排除2月5日至8日的闭馆期。",
+        "其余寒假日期晚间选We-Space，入城可在线或现场实名登记。"
+      ],
+      "actionable_steps_en": [
+        "Exclude 5–8 February for indoor seating.",
+        "For other break evenings choose We-Space. Register for campus entry online or on site."
+      ],
+      "pitfalls_or_warnings": [
+        "自助服务不等于主馆座位通宵开放，校门仍需实名登记。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳大学城图书馆",
+        "venue_en": "University Town Library of Shenzhen",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳大学城图书馆主馆舍与一楼We-Space",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "effective_from": "2027-01-21",
+        "effective_through": "2027-02-17",
+        "local_time_zone": "Asia/Shanghai",
+        "review_by": "2027-01-21",
+        "closed_from": "2027-02-05",
+        "closed_through": "2027-02-08",
+        "main": [
+          "09:30",
+          "17:30"
+        ],
+        "we_space": [
+          "07:30",
+          "22:00"
+        ],
+        "campus_registration": true
+      },
+      "sources": [
+        {
+          "url": "https://www.utszlib.edu.cn/article/view/id-22202.html?locale=zh_CN",
+          "publisher": "深圳大学城图书馆",
+          "tier": "S1",
+          "excerpt": "2027年1月21日至2月17日"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}
