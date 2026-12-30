@@ -1,0 +1,74 @@
+[
+  {
+    "family": "cdx-audit-changsha-stage",
+    "expected": "change",
+    "why": "同一乐团换日期和节目要换场地。",
+    "case_ids": [
+      "cdx-audit-changsha-stage-a",
+      "cdx-audit-changsha-stage-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-assistance-age",
+    "expected": "change",
+    "why": "区分放宽年龄与通常适用年龄。",
+    "case_ids": [
+      "cdx-audit-assistance-age-a",
+      "cdx-audit-assistance-age-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-sailing-type",
+    "expected": "change",
+    "why": "只改普通周末与法定节假日，按具体航线符号变更结论。",
+    "case_ids": [
+      "cdx-audit-sailing-type-a",
+      "cdx-audit-sailing-type-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-clinic-campus",
+    "expected": "change",
+    "why": "两个答案都是不能去九楼，但目的楼栋与楼层必须变化。",
+    "case_ids": [
+      "cdx-audit-clinic-campus-a",
+      "cdx-audit-clinic-campus-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-personal-collection",
+    "expected": "hold",
+    "why": "关系改变不能改写同一商家的领取条件。",
+    "case_ids": [
+      "cdx-audit-personal-collection-a",
+      "cdx-audit-personal-collection-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-milk-not-plant",
+    "expected": "hold",
+    "why": "包装强调点变化不改变奶源。",
+    "case_ids": [
+      "cdx-audit-milk-not-plant-a",
+      "cdx-audit-milk-not-plant-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-label-meaning",
+    "expected": "change",
+    "why": "分清配方与生产环境。",
+    "case_ids": [
+      "cdx-audit-label-meaning-a",
+      "cdx-audit-label-meaning-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-temporary-timetable",
+    "expected": "hold",
+    "why": "航向变化在该特定生效日不改变末班计划。",
+    "case_ids": [
+      "cdx-audit-temporary-timetable-a",
+      "cdx-audit-temporary-timetable-b"
+    ]
+  }
+]

@@ -348,6 +348,46 @@ def test_local_postgres_pg_profile_tuning_args_opt_in_and_fail_closed(monkeypatc
         resource_profiles.active_pg_tuning_args()
 
 
+def test_jt_workbench_mem_limit_512m_and_cohosted_host_budget(tmp_path):
+    """Audit #10 / §5.2-5.3: jt-workbench mem_limit >= 512m and co-hosted 2C8G/4C16G budgets stay <= 80% RAM."""
+    wb_compose = resource_profiles.HK_DIR / 'jt-workbench' / 'compose.yaml'
+    assert resource_profiles.parse_jt_workbench_mem_mb(wb_compose) == 512
+
+    report_2c = resource_profiles.validate_profile_overlay('2c8g')
+    assert report_2c['jt_workbench_mem_mb'] == 512
+    assert report_2c['total_cohosted_mem_mb'] == 4288 + 512 == 4800
+    assert report_2c['total_cohosted_mem_mb'] <= int(8192 * 0.80)
+    assert report_2c['ram_headroom_mb'] == 8192 - 4800
+
+    report_4c = resource_profiles.validate_profile_overlay('4c16g')
+    assert report_4c['jt_workbench_mem_mb'] == 512
+    assert report_4c['total_cohosted_mem_mb'] == 8448 + 512 == 8960
+    assert report_4c['total_cohosted_mem_mb'] <= int(16384 * 0.80)
+    assert report_4c['ram_headroom_mb'] == 16384 - 8960
+
+    # Fail-closed guard: regressing jt-workbench back to 256m is rejected.
+    hk_low = tmp_path / 'hk_low'
+    (hk_low / 'jt-workbench').mkdir(parents=True)
+    (hk_low / 'compose.profile-2c8g.yaml').write_text(
+        (resource_profiles.HK_DIR / 'compose.profile-2c8g.yaml').read_text(encoding='utf-8'),
+        encoding='utf-8',
+    )
+    (hk_low / 'jt-workbench' / 'compose.yaml').write_text(
+        wb_compose.read_text(encoding='utf-8').replace('mem_limit: 512m', 'mem_limit: 256m'),
+        encoding='utf-8',
+    )
+    with pytest.raises(ValueError, match='jt_workbench_mem_below_oom_floor'):
+        resource_profiles.validate_profile_overlay('2c8g', hk_dir=hk_low)
+
+    # Fail-closed guard: excessive jt-workbench allocation pushing 2C8G over 80% host RAM is rejected.
+    (hk_low / 'jt-workbench' / 'compose.yaml').write_text(
+        wb_compose.read_text(encoding='utf-8').replace('mem_limit: 512m', 'mem_limit: 4096m'),
+        encoding='utf-8',
+    )
+    with pytest.raises(ValueError, match='cohosted_container_ram_exceeds_80pct_host_budget'):
+        resource_profiles.validate_profile_overlay('2c8g', hk_dir=hk_low)
+
+
 def _safe_roster_env(profile_name='2c8g'):
     p = resource_profiles.get_profile(profile_name)
     return {

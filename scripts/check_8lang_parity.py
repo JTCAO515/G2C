@@ -102,7 +102,56 @@ SWEPT_CORE_IOS_FILES = (
     "ios/Modules/CJShell/Sources/CJLioUser/Living/LioLivingModels.swift",
     "ios/Modules/CJShell/Sources/CJLioUser/Living/LioLivingData.swift",
     "ios/Modules/CJShell/Sources/CJLioUser/Living/LioLivingView.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/LioMeView.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/WalletKit/LioRouteReelExporter.swift",
+    "ios/Modules/CJShell/Sources/CJShell/AccountDeletionView.swift",
+    "ios/Modules/CJShell/Sources/CJShell/AccountCleanupContainerHost.swift",
+    "ios/Modules/CJShell/Sources/CJShell/LioMemoryDeletionView.swift",
+    "ios/Modules/CJShell/Sources/CJShell/LioPublicNotice.swift",
+    "ios/Modules/CJShell/Sources/CJShell/LioRecordedTripMap.swift",
+    "ios/Modules/CJShell/Sources/CJShell/LioSavedMemoryView.swift",
 )
+
+# Frozen allowlist of legacy M1-M4 foundation/dev probe views under `ios/Modules/CJShell/Sources/CJShell/`.
+# Every production Account/Privacy/Lio surface and every newly added file in `CJShell/` MUST have zero `.text(en, zh)`.
+CJSHELL_LEGACY_FOUNDATION_ALLOWLIST = frozenset({
+    "AccountView.swift",
+    "AssistantShell.swift",
+    "DemoV2ConversationView.swift",
+    "DevelopmentAccountView.swift",
+    "FeasibilityHostView.swift",
+    "FeedbackContainerView.swift",
+    "HelpView.swift",
+    "LocalRecoveryList.swift",
+    "ManualPreviewContainerView.swift",
+    "ManualTripForm.swift",
+    "MemoryCandidateContainerView.swift",
+    "MemoryCandidateConversationBubble.swift",
+    "MemoryContainerViews.swift",
+    "MemoryHistoryContainerView.swift",
+    "MemoryManagementHostViews.swift",
+    "MemoryShell.swift",
+    "MessageRecoveryStatus.swift",
+    "NeedsContainerView.swift",
+    "NeedsPlanningView.swift",
+    "OfflineTripView.swift",
+    "OriginalUsageContainerView.swift",
+    "PluginPlaceholder.swift",
+    "RunContainerView.swift",
+    "ScopedCandidateView.swift",
+    "ScopedDisplayView.swift",
+    "ScopedMessageChoiceView.swift",
+    "ServerHistoryView.swift",
+    "ShellView.swift",
+    "StructuredTripViews.swift",
+    "TravelSelectionView.swift",
+    "TripDiscussionChoiceView.swift",
+    "TripPlaceMapView.swift",
+    "TripShell.swift",
+    "TripTimelineView.swift",
+    "TypedMemoryCollectionView.swift",
+    "UsageContainerView.swift",
+})
 
 BINARY_TEXT_CALL_RE = re.compile(r"\b(?:language|lang|appLanguage|uiLanguage|l)\.text\s*\(")
 ESIM_FORBIDDEN_RE = re.compile(
@@ -348,6 +397,28 @@ def check_ios(root: Path) -> list[str]:
         leaks = scan_binary_text_leaks(path.read_text(encoding="utf-8"))
         for line_no, snippet in leaks:
             errors.append(f"Binary .text(en, zh) regression in {rel}:{line_no}: {snippet}")
+
+    # 5b. Directory-wide CJShell gate: every file in `ios/Modules/CJShell/Sources/CJShell/` outside
+    # the frozen legacy M1-M4 dev probe allowlist must have zero binary `.text(en, zh)` calls.
+    cjshell_dir = root / "ios/Modules/CJShell/Sources/CJShell"
+    if not cjshell_dir.is_dir():
+        errors.append("Missing ios/Modules/CJShell/Sources/CJShell directory")
+    else:
+        for swift_file in sorted(cjshell_dir.rglob("*.swift")):
+            rel_in_cjshell = swift_file.relative_to(cjshell_dir).as_posix()
+            if rel_in_cjshell in CJSHELL_LEGACY_FOUNDATION_ALLOWLIST:
+                continue
+            rel = swift_file.relative_to(root).as_posix()
+            if rel in SWEPT_CORE_IOS_FILES:
+                continue
+            leaks = scan_binary_text_leaks(swift_file.read_text(encoding="utf-8"))
+            for line_no, snippet in leaks:
+                errors.append(f"Binary .text(en, zh) leak in CJShell {rel}:{line_no}: {snippet}")
+
+    # 5c. Route Reel exporter must localize the Zero-PII badge (no hardcoded English `Text(verbatim: "Zero PII")`).
+    reel_path = root / "ios/Modules/CJShell/Sources/CJLioUser/WalletKit/LioRouteReelExporter.swift"
+    if reel_path.exists() and 'Text(verbatim: "Zero PII")' in reel_path.read_text(encoding="utf-8"):
+        errors.append('LioRouteReelExporter.swift still contains hardcoded English `Text(verbatim: "Zero PII")`')
 
     # 6. Zero forbidden eSIM / VPN / GFW / Data routing region terms across all Commerce/*.swift
     commerce_dir = root / "ios/Modules/CJShell/Sources/CJLioUser/Commerce"

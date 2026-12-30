@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import cn.go2china.android.hk.commerce.CustomTabsL1Router
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.tools.picks.LioPicksSection
 import cn.go2china.android.hk.trips.ReminderRouteRejection
@@ -145,6 +146,42 @@ internal fun HkToolsScreen(
         kit.path.clear()
         kit.open(page)
         nav.consumeTool()
+    }
+    LaunchedEffect(kit, nav.appLinkToolSlug) {
+        val slug = nav.appLinkToolSlug ?: return@LaunchedEffect
+        nav.consumeAppLinkToolSlug()
+        val targetPage = when (slug.trim().lowercase()) {
+            "esim", "connectivity" -> Page.Esim
+            "sim", "china-sim", "chinasim" -> Page.ChinaSim
+            "metro", "metro-guide" -> Page.Metro
+            "currency", "fx" -> Page.Currency
+            "payment", "payment-guide", "alipay", "wechat" -> Page.Payment
+            "menu", "menu-order" -> Page.Menu
+            "sights", "tickets", "attraction-booking" -> Page.Sights
+            "cards", "show-cards" -> Page.Cards
+            "translate", "translation" -> Page.Translate
+            "face", "face-to-face" -> Page.Face
+            "taxi", "ride" -> Page.Ride
+            "transport", "rail", "flights" -> Page.Transport
+            "nearby" -> Page.Nearby
+            "scan" -> Page.Scan
+            "reminders", "visa-free-checker", "visa" -> Page.Reminders
+            "help", "emergency", "local-support" -> Page.Help
+            else -> null
+        }
+        if (targetPage != null) {
+            kit.path.clear()
+            kit.open(targetPage)
+        }
+    }
+    LaunchedEffect(kit, nav.appLinkVenueSlug) {
+        val venueSlug = nav.appLinkVenueSlug ?: return@LaunchedEffect
+        nav.consumeAppLinkVenueSlug()
+        val matched = runCatching {
+            CustomTabsL1Router.matchOfficialExclusive(venueId = venueSlug, venueName = venueSlug)
+        }.getOrNull()
+        kit.path.clear()
+        kit.path.add(Route(Page.Sights, sightId = matched?.venueId))
     }
     LaunchedEffect(kit, pendingReminderDeepLink) {
         val raw = pendingReminderDeepLink ?: return@LaunchedEffect

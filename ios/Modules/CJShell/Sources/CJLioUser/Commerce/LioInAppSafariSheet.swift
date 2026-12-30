@@ -268,6 +268,8 @@ struct LioInAppSafariPresentation: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .allowsTightening(true)
                 if let note = destination.disclosureNote {
                     Text(note)
                         .font(.caption2)

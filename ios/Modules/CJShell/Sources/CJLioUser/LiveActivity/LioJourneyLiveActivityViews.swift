@@ -349,6 +349,8 @@ public struct LioJourneyLockScreenBannerView: View {
                         .monospacedDigit()
                         .foregroundStyle(accent)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .allowsTightening(true)
                 }
 
                 Spacer(minLength: LioLiveActivityLayout.Spacing.xs)
@@ -693,6 +695,8 @@ public struct LioJourneyLiveActivityWidget: Widget {
                                 .monospacedDigit()
                                 .foregroundStyle(context.state.statusAccentColor(for: .dark))
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                                .allowsTightening(true)
                         } else {
                             Text(LioLiveActivityCopy.kindLabel(context.state.kind, language: context.state.language))
                                 .font(.caption2.weight(.semibold))

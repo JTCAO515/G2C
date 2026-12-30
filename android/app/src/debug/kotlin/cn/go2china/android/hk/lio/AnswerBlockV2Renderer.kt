@@ -15,6 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -175,7 +178,7 @@ internal fun EmergencyHighContrastCard(
             ) {
                 Text(
                     text = G2CCopy.emergencyTitle(locale),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
@@ -198,7 +201,9 @@ internal fun EmergencyHighContrastCard(
                         shape = RoundedCornerShape(14.dp),
                         color = if (isMedical120) EmergencyRed else Color(0xFF3E1519),
                         border = BorderStroke(1.dp, if (isMedical120) Color.White.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.18f)),
-                        modifier = Modifier.fillMaxWidth().then(
+                        modifier = Modifier.fillMaxWidth().semantics {
+                            contentDescription = "${entry.number} · ${entry.title} · ${entry.note}"
+                        }.then(
                             if (onSelectNumber != null) {
                                 Modifier.clickable(role = Role.Button) { onSelectNumber(entry.title, entry.number) }
                             } else {
@@ -393,12 +398,12 @@ internal fun V4FocusBar(
                 )
             }
             if (frame != null && !frame.basis.isEmpty) {
-                TextButton(onClick = { showBasis = true }) {
+                TextButton(onClick = { showBasis = true }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(G2CCopy.focusBasisButton(locale))
                 }
             }
             if (frame != null && (frame.mode != LioV4FocusMode.PREVIEW || frame.legs.isNotEmpty())) {
-                TextButton(onClick = onStripFocus) {
+                TextButton(onClick = onStripFocus, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(G2CCopy.focusStrip(locale))
                 }
             }

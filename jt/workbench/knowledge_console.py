@@ -22,6 +22,7 @@ Security & reliability invariants:
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import json
 import math
@@ -187,8 +188,12 @@ ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,191}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 _CACHE_LOCK = Lock()
+# Serializes snapshot rebuilds (always acquired OUTSIDE _CACHE_LOCK) so midnight rollovers
+# or concurrent cache misses coalesce into a single build instead of spawning parallel copies.
+_BUILD_LOCK = Lock()
 # Keyed by (knowledge_root, fact_dir) -> (today_iso, fingerprint, snapshot).
-# Overwrites in-place on day rollover or file change so a 256MB container holds at most 1 snapshot.
+# Evicts stale entry + collects garbage BEFORE rebuilding so a 512MB container never holds
+# two full KnowledgeSnapshot graphs simultaneously across day rollover or corpus refresh.
 _SNAPSHOT_CACHE: dict[tuple[str, str], tuple[str, str, "KnowledgeSnapshot"]] = {}
 _CACHE_MAX = 8
 
@@ -1311,11 +1316,59 @@ def _load_visitor_entries(
     return entries, file_count, True
 
 
+def _get_cached_snapshot(
+    cache_key: tuple[str, str],
+    today_iso: str,
+    fp: str,
+) -> KnowledgeSnapshot | None:
+    """Fast-path cache lookup; drops any stale tuple ref immediately upon returning None."""
+    with _CACHE_LOCK:
+        cached = _SNAPSHOT_CACHE.get(cache_key)
+        if cached is not None and cached[0] == today_iso and cached[1] == fp:
+            return cached[2]
+    return None
+
+
+def _evict_stale_or_get_cached(
+    cache_key: tuple[str, str],
+    today_iso: str,
+    fp: str,
+    *,
+    force_refresh: bool = False,
+) -> tuple[KnowledgeSnapshot | None, bool]:
+    """Double-check cache under _BUILD_LOCK; evict stale snapshot before rebuilding to avoid 2x RSS peak."""
+    with _CACHE_LOCK:
+        if not force_refresh:
+            cached = _SNAPSHOT_CACHE.get(cache_key)
+            if cached is not None and cached[0] == today_iso and cached[1] == fp:
+                return cached[2], False
+        evicted = False
+        if cache_key in _SNAPSHOT_CACHE:
+            _SNAPSHOT_CACHE.pop(cache_key, None)
+            evicted = True
+        elif len(_SNAPSHOT_CACHE) >= _CACHE_MAX:
+            _SNAPSHOT_CACHE.clear()
+            evicted = True
+        return None, evicted
+
+
+def clear_snapshot_cache() -> int:
+    """Explicitly evict all cached snapshots and trigger GC to reclaim memory immediately."""
+    with _BUILD_LOCK:
+        with _CACHE_LOCK:
+            removed = len(_SNAPSHOT_CACHE)
+            _SNAPSHOT_CACHE.clear()
+        if removed:
+            gc.collect()
+        return removed
+
+
 def load_knowledge_snapshot(
     today: date,
     *,
     knowledge_root: Path | None = None,
     fact_dir: Path | None = None,
+    force_refresh: bool = False,
 ) -> KnowledgeSnapshot:
     """Read-only, fail-safe dynamic loader for all Go2China knowledge base corpora."""
     root = resolve_knowledge_root(knowledge_root)
@@ -1323,11 +1376,43 @@ def load_knowledge_snapshot(
     today_iso = today.isoformat()
     fp = _dir_fingerprint(root, resolved_fact)
     cache_key = (str(root), str(resolved_fact or ""))
-    with _CACHE_LOCK:
-        cached = _SNAPSHOT_CACHE.get(cache_key)
-        if cached is not None and cached[0] == today_iso and cached[1] == fp:
-            return cached[2]
 
+    if not force_refresh:
+        hit = _get_cached_snapshot(cache_key, today_iso, fp)
+        if hit is not None:
+            return hit
+
+    with _BUILD_LOCK:
+        hit, evicted = _evict_stale_or_get_cached(
+            cache_key,
+            today_iso,
+            fp,
+            force_refresh=force_refresh,
+        )
+        if hit is not None:
+            return hit
+        if evicted:
+            gc.collect()
+
+        snapshot = _build_knowledge_snapshot(
+            today,
+            root=root,
+            resolved_fact=resolved_fact,
+        )
+        with _CACHE_LOCK:
+            if cache_key not in _SNAPSHOT_CACHE and len(_SNAPSHOT_CACHE) >= _CACHE_MAX:
+                _SNAPSHOT_CACHE.clear()
+            _SNAPSHOT_CACHE[cache_key] = (today_iso, fp, snapshot)
+        return snapshot
+
+
+def _build_knowledge_snapshot(
+    today: date,
+    *,
+    root: Path,
+    resolved_fact: Path | None,
+) -> KnowledgeSnapshot:
+    """Construct a fresh read-only KnowledgeSnapshot from disk."""
     warnings: list[str] = []
 
     # 1. Booking rules (loaded first so ADR-0018 official-only venues cross-link to places)
@@ -1503,6 +1588,8 @@ def load_knowledge_snapshot(
                     community_entries_count += 1
 
     community_places.sort(key=lambda p: (p.city, p.name_zh, p.place_id))
+    # Drop large intermediate place-loading maps before parsing vertical domain packs.
+    del i18n_by_place, editorial_picks, official_booking_lookup, seen_place_keys, seen_comm_keys
 
     # 6. Vertical domain knowledge: domains/ + sourcing/ + visitor/entries/
     domain_pack_entries, domains_index, domain_file_counts, domains_dir_present = _load_domains_packs(
@@ -1511,11 +1598,15 @@ def load_knowledge_snapshot(
     sourcing_entries, sourcing_files, sourcing_dir_present = _load_sourcing_entries(root, today, warnings)
     visitor_entries, visitor_files, visitor_dir_present = _load_visitor_entries(root, today, warnings)
 
+    domain_pack_count = len(domain_pack_entries)
+    sourcing_count = len(sourcing_entries)
+    visitor_count = len(visitor_entries)
     all_domain_entries: list[DomainEntryRecord] = [
         *domain_pack_entries,
         *sourcing_entries,
         *visitor_entries,
     ]
+    del domain_pack_entries, sourcing_entries, visitor_entries
     state_rank = {"expired": 0, "expiring": 1, "fresh": 2, "unknown": 3}
     all_domain_entries.sort(
         key=lambda e: (
@@ -1624,10 +1715,10 @@ def load_knowledge_snapshot(
         "bookings": len(bookings),
         "official_only_bookings": sum(1 for r in bookings if r.official_only),
         "domains_count": len(domain_file_counts),
-        "domains_entries": len(domain_pack_entries),
+        "domains_entries": domain_pack_count,
         "vertical_domains_total": len(domain_summaries),
-        "sourcing_entries": len(sourcing_entries),
-        "visitor_entries": len(visitor_entries),
+        "sourcing_entries": sourcing_count,
+        "visitor_entries": visitor_count,
         "all_domain_entries": len(all_domain_entries),
         "official_fact_entries": official_fact_total,
         "community_experience_entries": community_exp_total,
@@ -1658,10 +1749,6 @@ def load_knowledge_snapshot(
         sourcing_dir_present=sourcing_dir_present,
         visitor_dir_present=visitor_dir_present,
     )
-    with _CACHE_LOCK:
-        if cache_key not in _SNAPSHOT_CACHE and len(_SNAPSHOT_CACHE) >= _CACHE_MAX:
-            _SNAPSHOT_CACHE.clear()
-        _SNAPSHOT_CACHE[cache_key] = (today_iso, fp, snapshot)
     return snapshot
 
 

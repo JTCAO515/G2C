@@ -48,6 +48,8 @@ APPSTORE_FORBIDDEN_FLAGS = frozenset({
     'G2C_COMMERCE_PREVIEW_MODE_ENABLED',
     'G2C_CHAT_REVIEW_CONSENT_ENABLED',
     'G2C_COMMERCE_ESIM_ENABLED',
+    'G2C_COMMERCE_HOTEL_ENABLED',
+    'G2C_TRIP_PASS_STORE_ENABLED',
 })
 REQUIRED_USAGE_KEYS = (
     'NSMicrophoneUsageDescription',
@@ -55,6 +57,7 @@ REQUIRED_USAGE_KEYS = (
     'NSLocationWhenInUseUsageDescription',
     'NSPhotoLibraryUsageDescription',
     'NSPhotoLibraryAddUsageDescription',
+    'NSAlarmKitUsageDescription',
 )
 # RS-1 (#2161): Info.plist's UILaunchScreen reads its image from this build setting. A build that turns
 # the launch flag on also names the seal, so the system launch screen and the first SwiftUI frame match.
@@ -460,7 +463,8 @@ def verify(kind, record):
               'camera_usage': bool(info.get('NSCameraUsageDescription')),
               'location_usage': bool(info.get('NSLocationWhenInUseUsageDescription')),
               'photo_usage': bool(info.get('NSPhotoLibraryUsageDescription')),
-              'photo_add_usage': bool(info.get('NSPhotoLibraryAddUsageDescription'))})
+              'photo_add_usage': bool(info.get('NSPhotoLibraryAddUsageDescription')),
+              'alarmkit_usage': bool(info.get('NSAlarmKitUsageDescription'))})
     require(r['bundle_id'] == BUNDLE_ID and r['version'] == release['marketing_version']
             and r['build'] == str(release['build']), f"identity is {r['bundle_id']} {r['version']} ({r['build']})")
     r['extensions'] = inspect_embedded_extensions(
@@ -490,7 +494,7 @@ def verify(kind, record):
     require(r['team'] == TEAM and r['minimum_os'] == '17.0', f"team {r['team']}, minimum iOS {r['minimum_os']}")
     require(r['amap_linkage'] == 0 and r['amap_symbols'] == 0 and r['mapkit_linked'], 'map linkage changed')
     require(r['nonexempt_encryption'] is False and r['mic_usage'] and r['camera_usage']
-            and r['location_usage'] and r['photo_usage'] and r['photo_add_usage'],
+            and r['location_usage'] and r['photo_usage'] and r['photo_add_usage'] and r['alarmkit_usage'],
             'export compliance or a usage description is missing')
     notes = list(app.rglob(Path(NOTES).name))
     require(len(notes) == 1, f'expected one {Path(NOTES).name} in the App, found {len(notes)}')

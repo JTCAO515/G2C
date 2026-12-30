@@ -113,16 +113,42 @@ struct LioDeviceDefaultsCleanupTests {
 
         let tmpRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent("p0-fix-5-export-test-\(UUID().uuidString)", isDirectory: true)
+        let cachesRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("p0-fix-5-caches-test-\(UUID().uuidString)", isDirectory: true)
         let roadbookTmp = tmpRoot.appendingPathComponent("LioRoadbookExport", isDirectory: true)
         let dataTmp = tmpRoot.appendingPathComponent("go2china-export", isDirectory: true)
+        let routeReelTmp = tmpRoot.appendingPathComponent("go2china-route-reel-deadbeef.mp4")
+        let expenseDirTmp = tmpRoot.appendingPathComponent("go2china-expense-pack-2026", isDirectory: true)
+        let expenseNamedTmp = tmpRoot.appendingPathComponent("LioExpensePackExport", isDirectory: true)
+        let unrelatedTmp = tmpRoot.appendingPathComponent("unrelated-keep.txt")
+        let audioCacheDirect = cachesRoot.appendingPathComponent("LioAudioGuide", isDirectory: true)
+        let audioCacheNested = cachesRoot.appendingPathComponent("Go2China/AudioGuideCache", isDirectory: true)
+        let audioCachePrefixed = cachesRoot.appendingPathComponent("go2china-audio-guide-beijing", isDirectory: true)
+        let unrelatedCache = cachesRoot.appendingPathComponent("unrelated-cache.dat")
         try FileManager.default.createDirectory(at: roadbookTmp, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: dataTmp, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: expenseDirTmp, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: expenseNamedTmp, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: audioCacheDirect, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: audioCacheNested, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: audioCachePrefixed, withIntermediateDirectories: true)
         try Data("pdf".utf8).write(to: roadbookTmp.appendingPathComponent("trip.pdf"))
         try Data("{}".utf8).write(to: dataTmp.appendingPathComponent("Go2China-my-data.json"))
-        defer { try? FileManager.default.removeItem(at: tmpRoot) }
+        try Data("ftyp".utf8).write(to: routeReelTmp)
+        try Data("csv".utf8).write(to: expenseDirTmp.appendingPathComponent("receipts.csv"))
+        try Data("pdf".utf8).write(to: expenseNamedTmp.appendingPathComponent("pack.pdf"))
+        try Data("keep".utf8).write(to: unrelatedTmp)
+        try Data("mp3".utf8).write(to: audioCacheDirect.appendingPathComponent("stop-1.m4a"))
+        try Data("mp3".utf8).write(to: audioCacheNested.appendingPathComponent("stop-2.m4a"))
+        try Data("mp3".utf8).write(to: audioCachePrefixed.appendingPathComponent("stop-3.m4a"))
+        try Data("keep".utf8).write(to: unrelatedCache)
+        defer {
+            try? FileManager.default.removeItem(at: tmpRoot)
+            try? FileManager.default.removeItem(at: cachesRoot)
+        }
 
         LioDeviceDefaultsCleanup.eraseForSignOut(in: defaults)
-        LioDeviceDefaultsCleanup.removeTemporaryExports(temporaryDirectory: tmpRoot)
+        LioDeviceDefaultsCleanup.removeTemporaryExports(temporaryDirectory: tmpRoot, cachesDirectory: cachesRoot)
 
         for key in LioDeviceDefaultsCleanup.signOutKeys {
             #expect(defaults.object(forKey: key) == nil, "sign-out leaked UserDefaults key \(key)")
@@ -131,5 +157,50 @@ struct LioDeviceDefaultsCleanupTests {
         #expect(defaults.string(forKey: "cj.ui.language.v1") == "en")
         #expect(!FileManager.default.fileExists(atPath: roadbookTmp.path))
         #expect(!FileManager.default.fileExists(atPath: dataTmp.path))
+        #expect(!FileManager.default.fileExists(atPath: routeReelTmp.path))
+        #expect(!FileManager.default.fileExists(atPath: expenseDirTmp.path))
+        #expect(!FileManager.default.fileExists(atPath: expenseNamedTmp.path))
+        #expect(!FileManager.default.fileExists(atPath: audioCacheDirect.path))
+        #expect(!FileManager.default.fileExists(atPath: audioCacheNested.path))
+        #expect(!FileManager.default.fileExists(atPath: audioCachePrefixed.path))
+        #expect(FileManager.default.fileExists(atPath: unrelatedTmp.path))
+        #expect(FileManager.default.fileExists(atPath: unrelatedCache.path))
+    }
+
+    @Test func appGroupDefaultsEraseClearsSharedWidgetAndAccountKeysAndVerifiesAbsence() throws {
+        let (defaults, suite) = try isolated()
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        for key in LioDeviceDefaultsCleanup.appGroupKeys {
+            defaults.set(Data("state".utf8), forKey: key)
+        }
+        defaults.set("stale", forKey: "g2c.widget.extra.v1")
+        #expect(throws: LioDeviceDefaultsCleanup.Failure.stillPresent) {
+            try LioDeviceDefaultsCleanup.requireAppGroupAbsent(suiteName: suite, defaults: defaults)
+        }
+
+        LioDeviceDefaultsCleanup.eraseAppGroupDefaults(suiteName: suite, defaults: defaults)
+        try LioDeviceDefaultsCleanup.requireAppGroupAbsent(suiteName: suite, defaults: defaults)
+        for key in LioDeviceDefaultsCleanup.appGroupKeys {
+            #expect(defaults.object(forKey: key) == nil)
+        }
+        #expect(defaults.object(forKey: "g2c.widget.extra.v1") == nil)
+    }
+
+    @Test func developmentTripHostWiresOfflineVaultSourcingVaultAndAppGroupCleanup() throws {
+        let hostURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("App/DevelopmentTripHost.swift")
+        let host = try String(contentsOf: hostURL, encoding: .utf8)
+        #expect(host.contains("try LioOfflineVaultCleanup.eraseAll()"))
+        #expect(host.contains("try LioOfflineVaultCleanup.requireAbsent()"))
+        #expect(host.contains("LioSourcingVault(applicationIdentifier: applicationID)"))
+        #expect(host.contains("LioAppIntentRouteBridge.clearSharedSurfaces()"))
+        #expect(host.contains("LioDeviceDefaultsCleanup.eraseAppGroupDefaults()"))
+        #expect(host.contains("try LioDeviceDefaultsCleanup.requireAppGroupAbsent()"))
     }
 }

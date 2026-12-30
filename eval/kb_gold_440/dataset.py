@@ -1,4 +1,4 @@
-"""Gold 440 multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
+"""Gold 440 / 715 multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
 
 Pure stdlib, zero network, Python 3.9+ compatible. Designed for LioLab 2.0 offline regression.
 """
@@ -16,8 +16,18 @@ from typing import Any, Iterable, Mapping, Sequence
 import unicodedata
 
 DATASET_VERSION = 'g2c-kb-gold-440.v1'
+DATASET_R2_DELTA_VERSION = 'g2c-kb-gold-r2-275.v1'
+DATASET_715_VERSION = 'g2c-kb-gold-715.v1'
 DEFAULT_DATASET_PATH = Path(__file__).resolve().with_name('questions-all.v1.jsonl')
+R2_DELTA_DATASET_PATH = Path(__file__).resolve().with_name('questions-r2-275.v1.jsonl')
+FULL_715_DATASET_PATH = Path(__file__).resolve().with_name('questions-all-715.v1.jsonl')
+DEFAULT_MATCHED_PAIRS_PATH = Path(__file__).resolve().with_name('matched-pairs.v1.json')
 EXPECTED_GOLD_COUNT = 440
+EXPECTED_R2_DELTA_COUNT = 275
+EXPECTED_GOLD_715_COUNT = 715
+EXPECTED_CONTRASTIVE_GROUP_COUNT = 8
+VALID_CONTRASTIVE_EXPECTATIONS: frozenset[str] = frozenset(('change', 'hold'))
+MATCHED_PAIR_REQUIRED_FIELDS: frozenset[str] = frozenset(('family', 'expected', 'why', 'case_ids'))
 
 REQUIRED_FIELDS: frozenset[str] = frozenset((
     'case_id',
@@ -98,29 +108,47 @@ CANONICAL_DOMAIN_MAP: Mapping[str, str] = MappingProxyType({
     'cdx_a2': 'experiences_nightlife_family',
     'cdx_a3': 'booking_rules',
     'cdx_a4': 'booking_rules',
+    'cdx_a5': 'experiences_nightlife_family',
+    'cdx_a6': 'booking_rules',
+    'cdx_a7': 'corridors_decisions',
     'cdx_bjsh4': 'living_and_expat_ops',
     'cdx_cdcq4': 'living_and_expat_ops',
     'cdx_f': 'food_and_allergens',
     'cdx_f2': 'care_and_wellness',
     'cdx_f3': 'food_and_allergens',
     'cdx_f4': 'food_and_allergens',
+    'cdx_f5': 'food_and_allergens',
+    'cdx_f6': 'food_and_allergens',
+    'cdx_f7': 'experiences_nightlife_family',
     'cdx_gzsz4': 'living_and_expat_ops',
     'cdx_h': 'living_and_expat_ops',
     'cdx_h2': 'accessibility_senior_solo',
     'cdx_h3': 'living_and_expat_ops',
     'cdx_h4': 'living_and_expat_ops',
+    'cdx_h5': 'accessibility_senior_solo',
+    'cdx_h6': 'living_and_expat_ops',
+    'cdx_h7': 'accessibility_senior_solo',
     'cdx_r': 'services_channels',
     'cdx_r2': 'winter_ski_and_outdoor',
     'cdx_r3': 'services_channels',
     'cdx_r4': 'services_channels',
+    'cdx_r5': 'care_and_wellness',
+    'cdx_r6': 'services_channels',
+    'cdx_r7': 'policies_safety',
     'cdx_s': 'payments_tax_shopping',
     'cdx_s2': 'sourcing_and_trade_fairs',
     'cdx_s3': 'payments_tax_shopping',
     'cdx_s4': 'payments_tax_shopping',
+    'cdx_s5': 'payments_tax_shopping',
+    'cdx_s6': 'payments_tax_shopping',
+    'cdx_s7': 'sourcing_and_trade_fairs',
     'cdx_t': 'transport',
     'cdx_t2': 'events_cruise_gba',
     'cdx_t3': 'transport',
     'cdx_t4': 'transport',
+    'cdx_t5': 'transport',
+    'cdx_t6': 'transport',
+    'cdx_t7': 'events_cruise_gba',
     'cdx_x': 'transit_hubs_240h',
     'cdx_x4': 'booking_rules',
 })
@@ -146,7 +174,7 @@ _PERSONAL_EMAIL_DOMAINS: frozenset[str] = frozenset((
     'icloud.com', 'me.com', 'qq.com', '163.com', '126.com', 'sina.com', 'foxmail.com',
     'protonmail.com', 'proton.me', 'mail.ru', 'yandex.ru', 'naver.com', 'daum.net',
 ))
-# Verified public institutional emails present in gold facts (consulates, hotels, official attraction desks).
+# Verified public institutional emails present in S1 gold facts (consulates, public hospitals, hotels, official desks).
 ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS: frozenset[str] = frozenset((
     'info@np360.com.hk',
     'reservations-yangshuo@banyantree.com',
@@ -154,11 +182,19 @@ ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS: frozenset[str] = frozenset((
     'cg.shanghai@mfa.no',
     'consolare.pechino@esteri.it',
     'chengdu-gk@bmeia.gv.at',
+    'fahzuinternational@163.com',          # First Affiliated Hospital, Zhejiang Univ. Int'l Medical Center (S1)
+    'isc@srrsh.com',                       # Sir Run Run Shaw Hospital Int'l Medical Center, Hangzhou (S1)
+    'guestservices@universalbeijing.com',  # Universal Beijing Resort Guest Services (S1)
 ))
 # Verified consular 24/7 duty mobile lines published by diplomatic missions (not personal PII).
 ALLOWED_CONSULAR_DUTY_MOBILES: frozenset[str] = frozenset((
-    '8613810049154',  # Belgian Embassy Beijing emergency duty line
-    '8613601676870',  # Irish Consulate General Shanghai emergency duty line
+    '8613810049154',  # Belgian Embassy Beijing emergency duty line (S1)
+    '8613601676870',  # Irish Consulate General Shanghai emergency duty line (S1)
+    '8618616978780',  # Consulate General of Israel in Shanghai after-hours emergency duty line (S1)
+))
+# Verified public institutional inquiry/duty mobile lines (diplomatic missions + government-published public hospital desks).
+ALLOWED_PUBLIC_INSTITUTIONAL_MOBILES: frozenset[str] = ALLOWED_CONSULAR_DUTY_MOBILES | frozenset((
+    '8618983288441',  # Children's Hospital of Chongqing Medical Univ. 24h bilingual inquiry line (Chongqing Health Commission S1)
 ))
 _CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d[\s-]?\d{4}[\s-]?\d{4})(?!\d)')
 _CN_ID_18_RE = re.compile(r'(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)')
@@ -275,6 +311,23 @@ class GoldDataset:
 
     def __len__(self) -> int:
         return len(self.questions)
+
+
+@dataclass(frozen=True)
+class ContrastivePairGroup:
+    """One anti-misleading contrastive evaluation family pairing two minimal-change variants."""
+    family: str
+    expected: str  # 'change' | 'hold'
+    why: str
+    case_ids: tuple[str, str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'family': self.family,
+            'expected': self.expected,
+            'why': self.why,
+            'case_ids': list(self.case_ids),
+        }
 
 
 @dataclass(frozen=True)
@@ -445,13 +498,24 @@ def validate_question_record(raw: Any, *, line_no: int = 0) -> GoldQuestion:
     )
 
 
+def _infer_dataset_version(resolved: Path) -> str:
+    if resolved == FULL_715_DATASET_PATH.resolve():
+        return DATASET_715_VERSION
+    if resolved == R2_DELTA_DATASET_PATH.resolve():
+        return DATASET_R2_DELTA_VERSION
+    return DATASET_VERSION
+
+
 def load_gold_dataset(
     path: str | Path | None = None,
     *,
     expected_count: int | None = None,
+    version: str | None = None,
 ) -> GoldDataset:
     """Load and strictly validate a JSONL gold QA dataset (fail-closed)."""
     target = DEFAULT_DATASET_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'dataset_symlink_forbidden:{target}')
     if not target.is_file():
         raise DatasetValidationError(f'dataset_not_found:{target}')
     raw_bytes = target.read_bytes()
@@ -484,13 +548,148 @@ def load_gold_dataset(
             f'{target}: expected {expected_count} questions, found {len(questions)}'
         )
 
+    resolved = target.resolve()
+    resolved_version = version if version is not None else _infer_dataset_version(resolved)
     return GoldDataset(
-        version=DATASET_VERSION,
-        path=target.resolve(),
+        version=resolved_version,
+        path=resolved,
         sha256=hashlib.sha256(raw_bytes).hexdigest(),
         questions=tuple(questions),
         by_id=MappingProxyType(by_id),
     )
+
+
+def load_gold_715_dataset(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = EXPECTED_GOLD_715_COUNT,
+    merge_paths: Sequence[str | Path] | None = None,
+) -> GoldDataset:
+    """Load the cumulative 715-question gold dataset (or strictly merge multiple JSONL shards fail-closed)."""
+    if merge_paths is None:
+        target = FULL_715_DATASET_PATH if path is None else Path(path)
+        return load_gold_dataset(target, expected_count=expected_count, version=DATASET_715_VERSION)
+
+    paths = [Path(p) for p in merge_paths]
+    if not paths:
+        raise DatasetValidationError('merge_paths must be non-empty')
+
+    questions: list[GoldQuestion] = []
+    by_id: dict[str, GoldQuestion] = {}
+    hasher = hashlib.sha256()
+    for shard_path in paths:
+        if shard_path.is_symlink():
+            raise DatasetValidationError(f'dataset_symlink_forbidden:{shard_path}')
+        if not shard_path.is_file():
+            raise DatasetValidationError(f'dataset_not_found:{shard_path}')
+        raw_bytes = shard_path.read_bytes()
+        hasher.update(raw_bytes)
+        shard = load_gold_dataset(shard_path)
+        for q in shard.questions:
+            if q.case_id in by_id:
+                raise DatasetValidationError(
+                    f'cross-file duplicate case_id {q.case_id!r} while merging {shard_path}'
+                )
+            by_id[q.case_id] = q
+            questions.append(q)
+
+    if not questions:
+        raise DatasetValidationError('merged dataset is empty')
+    if expected_count is not None and len(questions) != expected_count:
+        raise DatasetValidationError(
+            f'merged dataset: expected {expected_count} questions, found {len(questions)}'
+        )
+
+    return GoldDataset(
+        version=DATASET_715_VERSION,
+        path=paths[0].resolve(),
+        sha256=hasher.hexdigest(),
+        questions=tuple(questions),
+        by_id=MappingProxyType(by_id),
+    )
+
+
+def validate_matched_pair_record(raw: Any, *, index: int = 0) -> ContrastivePairGroup:
+    """Validate and construct a frozen `ContrastivePairGroup` from a parsed JSON object."""
+    ctx = f'pair[{index}]'
+    if not isinstance(raw, dict):
+        raise DatasetValidationError(f'{ctx}: matched pair entry must be an object')
+    keys = set(raw.keys())
+    missing = sorted(MATCHED_PAIR_REQUIRED_FIELDS - keys)
+    extra = sorted(keys - MATCHED_PAIR_REQUIRED_FIELDS)
+    if missing or extra:
+        raise DatasetValidationError(f'{ctx}: schema mismatch (missing={missing}, extra={extra})')
+
+    family = _validate_non_empty_str(raw['family'], field='family', context=ctx)
+    ctx = f'{ctx} ({family})'
+    expected = _validate_non_empty_str(raw['expected'], field='expected', context=ctx)
+    if expected not in VALID_CONTRASTIVE_EXPECTATIONS:
+        raise DatasetValidationError(
+            f'{ctx}: expected must be one of {sorted(VALID_CONTRASTIVE_EXPECTATIONS)}, got {expected!r}'
+        )
+    why = _validate_non_empty_str(raw['why'], field='why', context=ctx)
+    case_ids = _validate_str_list(raw['case_ids'], field='case_ids', context=ctx, unique=True)
+    if len(case_ids) != 2:
+        raise DatasetValidationError(f'{ctx}: case_ids must contain exactly 2 distinct case IDs, got {len(case_ids)}')
+
+    return ContrastivePairGroup(
+        family=family,
+        expected=expected,
+        why=why,
+        case_ids=(case_ids[0], case_ids[1]),
+    )
+
+
+def load_matched_pairs(
+    path: str | Path | None = None,
+    *,
+    dataset: GoldDataset | None = None,
+    expected_count: int | None = None,
+) -> tuple[ContrastivePairGroup, ...]:
+    """Load and strictly validate contrastive matched-pair group definitions (fail-closed)."""
+    target = DEFAULT_MATCHED_PAIRS_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'matched_pairs_symlink_forbidden:{target}')
+    if not target.is_file():
+        raise DatasetValidationError(f'matched_pairs_not_found:{target}')
+    try:
+        raw_text = target.read_bytes().decode('utf-8')
+    except UnicodeError as exc:
+        raise DatasetValidationError(f'invalid_utf8:{target}:{exc}') from exc
+    try:
+        parsed = json.loads(raw_text, object_pairs_hook=_reject_duplicate_json_keys)
+    except DatasetValidationError:
+        raise
+    except ValueError as exc:
+        raise DatasetValidationError(f'{target}: invalid JSON: {exc}') from exc
+
+    if not isinstance(parsed, list) or not parsed:
+        raise DatasetValidationError(f'{target}: matched pairs must be a non-empty JSON array')
+
+    groups: list[ContrastivePairGroup] = []
+    seen_families: set[str] = set()
+    seen_case_ids: set[str] = set()
+    for idx, item in enumerate(parsed):
+        group = validate_matched_pair_record(item, index=idx)
+        if group.family in seen_families:
+            raise DatasetValidationError(f'{target}: duplicate contrastive family {group.family!r}')
+        seen_families.add(group.family)
+        for cid in group.case_ids:
+            if cid in seen_case_ids:
+                raise DatasetValidationError(f'{target}: duplicate case_id {cid!r} across matched pairs')
+            if dataset is not None and cid not in dataset.by_id:
+                raise DatasetValidationError(
+                    f'{target}: matched pair {group.family!r} references missing case_id {cid!r}'
+                )
+            seen_case_ids.add(cid)
+        groups.append(group)
+
+    if expected_count is not None and len(groups) != expected_count:
+        raise DatasetValidationError(
+            f'{target}: expected {expected_count} contrastive groups, found {len(groups)}'
+        )
+
+    return tuple(groups)
 
 
 def _passes_luhn(digits: str) -> bool:
@@ -523,16 +722,18 @@ def audit_question_hygiene(question: GoldQuestion) -> list[HygieneFinding]:
 
     for email in _EMAIL_RE.findall(all_text):
         low = email.lower()
+        if low in ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS:
+            continue
         domain = low.split('@', 1)[1]
         if domain in _PERSONAL_EMAIL_DOMAINS:
             findings.append(HygieneFinding(cid, 'personal_email', f'personal email domain: {email}'))
-        elif low not in ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS:
+        else:
             findings.append(HygieneFinding(cid, 'unverified_email', f'unlisted email address: {email}'))
 
     for m in _CN_MOBILE_RE.finditer(all_text):
         digits = re.sub(r'\D', '', m.group(0))
         norm_full = digits if digits.startswith('86') else '86' + digits
-        if norm_full not in ALLOWED_CONSULAR_DUTY_MOBILES:
+        if norm_full not in ALLOWED_PUBLIC_INSTITUTIONAL_MOBILES:
             findings.append(HygieneFinding(cid, 'personal_mobile', f'unlisted mobile number: {m.group(0)}'))
 
     if _CN_ID_18_RE.search(all_text):
@@ -712,7 +913,11 @@ def stratified_sample(
     return [q for q in questions if q.case_id in chosen_ids]
 
 
-def summarize_dataset(dataset: GoldDataset) -> dict[str, Any]:
+def summarize_dataset(
+    dataset: GoldDataset,
+    *,
+    matched_pairs: Sequence[ContrastivePairGroup] | None = None,
+) -> dict[str, Any]:
     """Produce a deterministic statistical summary of the loaded gold dataset."""
     qs = dataset.questions
     by_domain = Counter(q.primary_domain for q in qs)
@@ -726,7 +931,7 @@ def summarize_dataset(dataset: GoldDataset) -> dict[str, Any]:
     unique_req_ids = len({kid for q in qs for kid in q.required_kb_ids})
     hygiene = audit_dataset_hygiene(dataset)
 
-    return {
+    summary: dict[str, Any] = {
         'version': dataset.version,
         'path': str(dataset.path),
         'sha256': dataset.sha256,
@@ -744,3 +949,17 @@ def summarize_dataset(dataset: GoldDataset) -> dict[str, Any]:
         'by_compliance_tag': dict(by_compliance_tag.most_common()),
         'hygiene_audit': hygiene.to_dict(),
     }
+    if matched_pairs is not None:
+        present_pairs = [
+            g for g in matched_pairs
+            if g.case_ids[0] in dataset.by_id and g.case_ids[1] in dataset.by_id
+        ]
+        by_expected = Counter(g.expected for g in present_pairs)
+        summary['contrastive_groups'] = {
+            'configured_groups': len(matched_pairs),
+            'present_complete_groups': len(present_pairs),
+            'by_expected': dict(sorted(by_expected.items())),
+            'paired_cases': len(present_pairs) * 2,
+            'effective_traveler_families': len(qs) - len(present_pairs),
+        }
+    return summary

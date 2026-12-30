@@ -102,8 +102,11 @@ internal fun PrivacyPanel(
             if (notice) AlertDialog(onDismissRequest = { notice = false },title = { Text(name) },
                 text = { Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(privacyNotice(kind,language))
-                    if (kind == ConsentKind.MEMORY) Text(t("This Android build supports pausing. Permanent deletion is unavailable here.",
-                        "此 Android 版本可暂停使用，尚未开放永久删除。"))
+                    if (kind == ConsentKind.MEMORY) Text(
+                        cn.go2china.android.i18n.G2CCopy.privacyPermanentDeletionNote(
+                            cn.go2china.android.i18n.G2CLocale.normalize(language),
+                        ),
+                    )
                 } },dismissButton = { TextButton(onClick = { notice = false }) { Text(t("Not now","暂不开启")) } },
                 confirmButton = { Button(onClick = {
                     notice = false

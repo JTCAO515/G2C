@@ -1,16 +1,15 @@
 package cn.go2china.android
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.util.AtomicFile
-import androidx.compose.animation.core.*
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -137,28 +136,25 @@ internal fun TravelTheme(preferences: DisplayPreferences, content: @Composable (
 @Composable
 internal fun TravelCanvas() {
     val night = MaterialTheme.colorScheme.background == dark.background
-    val motion = rememberInfiniteTransition(label = "Travel canvas")
-    val enabled = ValueAnimator.areAnimatorsEnabled()
-    @Composable fun drift(halfCycle: Int): State<Float> =
-        if (!enabled) remember { mutableFloatStateOf(.5f) } else motion.animateFloat(
-            0f, 1f, infiniteRepeatable(tween(halfCycle, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-            label = "Edge tint",
-        )
-    val red = drift(4500)
-    val violet = drift(5500)
-    Canvas(Modifier.fillMaxSize()) {
-        drawRect(if (night) dark.background else Color(0xFFFFFCFC))
-        fun glow(x: Float, y: Float, alpha: Float, tint: Color, zoom: Float) {
-            val center = Offset(size.width * x, size.height * y)
-            val radius = size.width * .49f
-            scale(zoom, zoom * size.height * .45f / (size.width * .7f), center) {
-                drawCircle(Brush.radialGradient(listOf(tint.copy(alpha = alpha), Color.Transparent), center, radius),
-                    radius, center)
+    val baseColor = if (night) dark.background else Color(0xFFFFFCFC)
+    // Cached static ambient glow (eliminates continuous 60/120fps full-screen radial gradient overdraw).
+    Box(
+        Modifier.fillMaxSize().drawWithCache {
+            val radius = (size.width * .49f).coerceAtLeast(1f)
+            val redCenter = Offset(size.width * .05f, size.height * .31f)
+            val violetCenter = Offset(size.width * .95f, size.height * .68f)
+            val redBrush = Brush.radialGradient(listOf(Color(0xFFE0505E).copy(alpha = .09f), Color.Transparent), redCenter, radius)
+            val violetBrush = Brush.radialGradient(listOf(Color(0xFF9466D6).copy(alpha = .10f), Color.Transparent), violetCenter, radius)
+            val aspectScaleY = (size.height * .45f / (size.width * .7f).coerceAtLeast(1f)).coerceAtLeast(0.5f)
+            onDrawBehind {
+                drawRect(baseColor)
+                scale(1.05f, 1.05f * aspectScaleY, redCenter) {
+                    drawCircle(redBrush, radius, redCenter)
+                }
+                scale(1.05f, 1.05f * aspectScaleY, violetCenter) {
+                    drawCircle(violetBrush, radius, violetCenter)
+                }
             }
-        }
-        val a = red.value
-        val b = violet.value
-        glow(-.05f + .20f * a, .61f - .60f * a, .15f * (1f - .82f * a), Color(0xFFE0505E), .9f + .3f * a)
-        glow(1.05f - .20f * b, .38f + .61f * b, .17f * (.15f + .85f * b), Color(0xFF9466D6), 1.2f - .3f * b)
-    }
+        },
+    )
 }

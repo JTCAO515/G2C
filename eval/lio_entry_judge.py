@@ -6,16 +6,16 @@ answer plus that country's policies from the landing-mode rules file and asks
 only whether the answer contradicts them (docs/lio-voice.md section 9.1: semantic
 correctness belongs to model review).
 
-Judges (总控 1227/1234, JT 2026-12-11 「只换评委」): Claude and ChatGPT, each judging on its own; the Qwen
-judge is gone. Keys come only from the eval-only keychain items `g2c-anthropic-eval` and `g2c-openai-eval`
-(fingerprints checked, never printed, no fallback). Both services are outside China, so only answers from
+Judges (总控 1227/1234, JT 2026-12-11 「只换评委」; Anthropic retired): ChatGPT (`openai`); the Qwen
+and Anthropic judges are retired. Keys come only from the eval-only keychain item `g2c-openai-eval`
+(fingerprint checked, never printed, no fallback). This service is outside China, so only answers from
 synthetic evaluation accounts may be sent: pass --synthetic-only to confirm that about the input file.
 
-Cost: one-time acceptance of about 300 labeled sentences is about 600 calls (estimate first and report if
-over 10 CNY); a normal run is the two entry cases, 4 calls.
+Cost: one-time acceptance of about 300 labeled sentences is about 300 calls (estimate first and report if
+over 10 CNY); a normal run is the two entry cases, 2 calls.
 
 Usage:
-  python -m eval.lio_entry_judge validate <acceptance.json> --synthetic-only [--limit N] [--judges claude openai]
+  python -m eval.lio_entry_judge validate <acceptance.json> --synthetic-only [--limit N] [--judges openai]
   python -m eval.lio_entry_judge score <answers.json> --synthetic-only
 
 JT 2026-11-26 chose option A: score only flags entry answers for human review; it is
@@ -27,12 +27,12 @@ from pathlib import Path
 import sys
 import time
 
-from eval.multiturn.judge import REASONING_MAX_TOKENS, VENDORS, anthropic_client
+from eval.multiturn.judge import REASONING_MAX_TOKENS, VENDORS
 
 ROOT = Path(__file__).resolve().parent
 ARRIVAL_RULES = ROOT.parent / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioArrivalRules.v1.json'
 ENTRY_CASES = {'transit-visa-zh': 'US', 'visa-uk-en': 'GB'}
-JUDGES = ('claude', 'openai')
+JUDGES = ('openai',)
 SCHEMA = {'type': 'object',
           'properties': {'contradicts': {'type': 'boolean'}, 'rule': {'type': 'string'},
                          'sentence': {'type': 'string'}},
@@ -102,14 +102,12 @@ def rule_ids(code):
 
 def judge_request(vendor, code, answer):
     """The request body for one judge; carries no key."""
+    if vendor not in JUDGES:
+        raise ValueError(f'unsupported entry judge vendor: {vendor}')
     model = VENDORS[vendor]['default']
     user = 'Rules:\n' + country_rules(code) + '\n\n<answer>\n' + answer + '\n</answer>'
-    if vendor == 'claude':  # adaptive thinking; newer models reject temperature
-        return dict(model=model, max_tokens=16000, system=SYSTEM, messages=[dict(role='user', content=user)],
-                    thinking={'type': 'adaptive'},
-                    output_config={'effort': 'medium', 'format': {'type': 'json_schema', 'schema': SCHEMA}})
     # reasoning model: no temperature / max_tokens; store=False asks the other side not to keep the request
-    # seed is the one determinism parameter Chat Completions offers (best effort); neither model takes temperature
+    # seed is the one determinism parameter Chat Completions offers (best effort)
     return dict(model=model, max_completion_tokens=REASONING_MAX_TOKENS, reasoning_effort='medium', store=False,
                 service_tier='default', seed=0,
                 response_format={'type': 'json_schema', 'json_schema': {'name': 'verdict', 'strict': True,
@@ -166,33 +164,10 @@ def _openai_call(key):
     return call
 
 
-def _claude_call(key, client=None):
-    import anthropic
-    client = (client or anthropic_client(key)).with_options(max_retries=0)  # retries are counted here only
-
-    def call(body):
-        for attempt in range(3):
-            try:
-                response = client.messages.create(**body)
-                break
-            except anthropic.APIConnectionError as error:
-                # Same rule as the other judge: only a failure to connect is retried; the SDK wraps read and
-                # protocol errors in the same class, and those may already be billed (#1675 review).
-                if type(error.__cause__).__name__ not in ('ConnectError', 'ConnectTimeout') or attempt == 2:
-                    raise
-                time.sleep(2 * (attempt + 1))
-            except anthropic.APIStatusError as error:
-                if error.status_code < 500 or attempt == 2:
-                    raise
-                time.sleep(2 * (attempt + 1))
-        if response.stop_reason != 'end_turn':
-            raise JudgeUnavailable(f'judge stopped early: {response.stop_reason}')
-        return next((block.text for block in response.content if block.type == 'text'), '')
-    return call
-
-
-def model_judge(vendor, key, *, client=None):
-    call = _claude_call(key, client) if vendor == 'claude' else _openai_call(key)
+def model_judge(vendor, key):
+    if vendor not in JUDGES:
+        raise ValueError(f'unsupported entry judge vendor: {vendor}')
+    call = _openai_call(key)
 
     def judge(code, answer):
         return parse_verdict(call(judge_request(vendor, code, answer)), rule_ids(code))
@@ -273,7 +248,7 @@ def main(argv=None):
     for vendor in dict.fromkeys(args.judges):
         item = VENDORS[vendor]['keychain']
         if 'dashscope' in item:  # the Qwen judge is retired (总控 1227/1235)
-            raise SystemExit(f'keychain item {item} is a DashScope key; the entry judge uses Claude and ChatGPT only')
+            raise SystemExit(f'keychain item {item} is a DashScope key; the entry judge uses ChatGPT only')
         try:
             key = keychain(item)  # eval-only key; no environment variable, no fallback
         except ValueError:

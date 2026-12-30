@@ -113,8 +113,9 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
         fromStory = false
         if (reply) nav.open(AppDestination.Lio)
     }
-    LaunchedEffect(nav.feedbackMessageId,nav.privacyRequested) {
+    LaunchedEffect(nav.feedbackMessageId, nav.privacyRequested, nav.appLinkWalletSection) {
         val message = nav.feedbackMessageId
+        val walletSection = nav.appLinkWalletSection
         if (message != null) {
             mid = message
             open(Page.FEEDBACK)
@@ -122,6 +123,11 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
         } else if (nav.privacyRequested) {
             open(Page.PRIVACY)
             nav.consumePrivacy()
+        } else if (walletSection != null) {
+            if (walletSection == "cards" || walletSection == "orders") {
+                open(Page.CARDS)
+            }
+            nav.consumeAppLinkWalletSection()
         }
     }
     LaunchedEffect(store) { cardCount = localWallet { store.read() }?.cards?.size }
@@ -165,6 +171,7 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
         when (page) {
             Page.HOME -> Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp,vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                val meLocale = G2CLocale.normalize(language)
                 Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically) {
                     val portrait = portraits[avatar]
                     Box(Modifier.size(64.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface)
@@ -175,29 +182,29 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                     }
                     Row(Modifier.weight(1f).clickable { open(Page.PROFILE) }.padding(start = 10.dp),
                         verticalAlignment = Alignment.CenterVertically) {
-                        Text(profile?.name ?: t("Me","我的"),Modifier.weight(1f,fill = false),
+                        Text(profile?.name ?: G2CCopy.tabMe(meLocale),Modifier.weight(1f,fill = false),
                             style = MaterialTheme.typography.titleLarge,fontWeight = FontWeight.ExtraBold,
                             maxLines = 2,overflow = TextOverflow.Ellipsis)
-                        Icon(Icons.Default.Edit,t("Profile","个人资料"),Modifier.padding(10.dp).size(19.dp))
+                        Icon(Icons.Default.Edit,G2CCopy.settingsMyProfile(meLocale),Modifier.padding(10.dp).size(19.dp))
                     }
-                    IconButton(onClick = { nav.open(AppDestination.Settings) }) {
-                        Icon(Icons.Default.Settings,t("Settings","设置"))
+                    IconButton(onClick = { nav.open(AppDestination.Settings) }, modifier = Modifier.size(48.dp)) {
+                        Icon(Icons.Default.Settings,G2CCopy.settingsTitle(meLocale))
                     }
                 }
                 MeSurface(onClick = { open(Page.UNDERSTANDING) }) {
                     StoryText(profile,profileError,story,language,preview = true)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(t("Read more","阅读全文"),fontWeight = FontWeight.Bold,color = MaterialTheme.colorScheme.tertiary)
+                        Text(G2CCopy.meReadMore(meLocale),fontWeight = FontWeight.Bold,color = MaterialTheme.colorScheme.tertiary)
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight,null,tint = MaterialTheme.colorScheme.tertiary)
                     }
                 }
-                MeRow(t("My Cards","我的卡片"),Icons.Default.Person,cardCount?.let {
+                MeRow(G2CCopy.meMyCards(meLocale),Icons.Default.Person,cardCount?.let {
                     if (zh) "$it 张" else if (it == 1) "1 card" else "$it cards"
                 }) { open(Page.CARDS) }
                 MeSurface(onClick = { open(Page.INVITE) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(t("Invitation","邀请"),fontSize = 22.sp,fontWeight = FontWeight.ExtraBold)
+                            Text(G2CCopy.meInvitation(meLocale),fontSize = 22.sp,fontWeight = FontWeight.ExtraBold)
                             Text(t("Share a postcard  ›","分享明信片  ›"),style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -208,9 +215,8 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                         }
                     }
                 }
-                MeRow(t("Privacy & memory","隐私与记忆"),Icons.Default.Lock) { open(Page.PRIVACY) }
-                MeRow(t("Feedback","反馈"),Icons.Default.Email) { open(Page.FEEDBACK) }
-                val meLocale = G2CLocale.normalize(language)
+                MeRow(G2CCopy.mePrivacyMemory(meLocale),Icons.Default.Lock) { open(Page.PRIVACY) }
+                MeRow(G2CCopy.meFeedback(meLocale),Icons.Default.Email) { open(Page.FEEDBACK) }
                 if (!TripPassComplianceGate.canShowExternalWebCheckoutForDigitalPass()) {
                     MeSurface {
                         Text(G2CCopy.tripPassTitle(meLocale), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -218,8 +224,8 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                         Text(G2CCopy.tripPassPolicyNotice(meLocale), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                TextButton(onClick = { open(Page.USAGE) }) { Text(t("Check usage","查询用量")) }
-                TextButton(onClick = onSignedOut) { Text(t("Sign out on this device","退出本机登录")) }
+                TextButton(onClick = { open(Page.USAGE) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(G2CCopy.meCheckUsage(meLocale)) }
+                TextButton(onClick = onSignedOut, modifier = Modifier.heightIn(min = 48.dp)) { Text(G2CCopy.meSignOut(meLocale)) }
             }
             Page.CARDS -> WalletPage(api,language,store,{ cardCount = it },::back)
             Page.INVITE -> MeDetail(t("Invitation","邀请"),language,::back) { key(nickname) { InvitationPage(api,language,nickname,picker) } }
@@ -288,8 +294,8 @@ internal fun MeDetail(title: String,language: String,back: () -> Unit,content: @
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically) {
-            FilledTonalIconButton(onClick = back) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack,if (language == "zh") "返回" else "Back")
+            FilledTonalIconButton(onClick = back, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack,G2CCopy.backButton(G2CLocale.normalize(language)))
             }
             Text(title,Modifier.padding(start = 12.dp),style = MaterialTheme.typography.headlineMedium,fontWeight = FontWeight.Bold)
         }

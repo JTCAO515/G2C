@@ -198,12 +198,16 @@ private struct LioQuickLaunchWidgetView: View {
                 Text(verbatim: snap.cityLabel)
                     .font(.caption2.weight(.semibold))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .allowsTightening(true)
                 Spacer(minLength: 4)
                 if !snap.countdownLabel.isEmpty {
                     Text(verbatim: snap.countdownLabel)
                         .font(.caption2.weight(.bold))
                         .monospacedDigit()
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .allowsTightening(true)
                 } else if snap.remainingStayDays > 0 {
                     Text(verbatim: "\(snap.remainingStayDays)d")
                         .font(.caption2.weight(.bold))
@@ -263,6 +267,8 @@ private struct LioQuickLaunchWidgetView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(inkSecondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .allowsTightening(true)
                 Spacer(minLength: 2)
             }
 
@@ -327,6 +333,8 @@ private struct LioQuickLaunchWidgetView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(inkSecondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .allowsTightening(true)
                 }
 
                 Text(snap.headline)
@@ -351,12 +359,16 @@ private struct LioQuickLaunchWidgetView: View {
                         .monospacedDigit()
                         .foregroundStyle(accent)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .allowsTightening(true)
                 } else if snap.remainingStayDays > 0 {
                     Text(LioLiveActivityCopy.stayDaysRemaining(snap.remainingStayDays, language: snap.language))
                         .font(.caption2.weight(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(inkSecondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .allowsTightening(true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
