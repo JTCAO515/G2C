@@ -113,7 +113,18 @@
           "https://www.banyantree.com/china/yangshuo"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.779115,
+          "lng": 110.558472
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405506",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

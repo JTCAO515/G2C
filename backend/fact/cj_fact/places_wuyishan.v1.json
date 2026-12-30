@@ -233,7 +233,18 @@
       "intro_long_en": "Inscribed by UNESCO in 1999, Mount Wuyi protects one of the most intact subtropical forest ecosystems at its latitude alongside dramatic Danxia cliffs and the historical cradle of Zhu Xi's Neo-Confucianism. Private vehicles are banned inside the core scenic area; visitors ride mandatory eco-shuttle buses linking Tianyou Peak, Nine-Bend River, Wuyi Palace, and the Da Hong Pao tea cliffs.",
       "visit_minutes": 480,
       "best_time_zh": "春秋两季（4-5月采茶季、10-11月秋高气爽）体验最佳；建议安排2至3天慢游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.65,
+          "lng": 117.95
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11123986",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

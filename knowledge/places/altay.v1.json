@@ -56,7 +56,18 @@
       "intro_long_en": "Set inside a wide valley ringed by birch and larch forests, Hemu preserves hundreds of traditional pitched-roof log cabins inhabited by Tuvan herders. Climb Hadeng Viewpoint at sunrise to watch chimney smoke drift through valley mist in September, or visit from December to February for deep-snow fairytales and horse-drawn sled rides. No border permit is needed for Hemu.",
       "visit_minutes": 480,
       "best_time_zh": "9月下旬秋色巅峰与12-2月深冬雪国体验最佳，强烈建议在村内原木民宿住1至2晚",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 48.5695,
+          "lng": 87.434361
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q14162264",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -171,7 +182,18 @@
       "intro_long_en": "Carved by glaciers below Friendship Peak in northern Altay, Kanas Lake shifts from milky jade to deep cobalt across the seasons, bordered by dense larch and Siberian pine forests and traditional Tuvan timber villages. Private vehicles park outside at Jiadengyu during peak season, with official shuttle buses connecting the lakefront, villages, and riverside bays.",
       "visit_minutes": 480,
       "best_time_zh": "9月中旬至10月上旬金秋白桦红松层林尽染最震撼；6-8月避暑绿野；12-2月静谧极寒雪景（气温常至-20℃至-30℃）",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 48.815,
+          "lng": 87.04
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1723644",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

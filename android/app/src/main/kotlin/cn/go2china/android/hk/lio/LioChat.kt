@@ -1,6 +1,7 @@
 package cn.go2china.android.hk.lio
 
 import cn.go2china.android.hk.core.*
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
 import java.io.File
@@ -86,10 +87,10 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
     private var previous: Probe? = null
     private var olderCheck: Pair<String, String>? = null
 
-    fun page(conversation: String? = null, before: String? = null, version: Int = 4): LioPage {
+    fun page(conversation: String? = null, before: String? = null, version: Int = 4, locale: G2CLocale = G2CLocale.EN): LioPage {
         val reply = client.call(LioWire.timeline(conversation, before, version))
         if (reply.status != 200) throw HkFailure(reply.status)
-        return LioWire.decodeTimeline(reply.body, conversation, before, version, client)
+        return LioWire.decodeTimeline(reply.body, conversation, before, version, client, locale = locale)
     }
 
     fun probe(conversation: String?): Probe? {
@@ -109,24 +110,24 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
         return Probe(mid(v.text("message_id")), v.numberAt("position", 1), v.numberAt("revision"), v.flag("settled"))
     }
 
-    fun progress(page: LioPage): View {
+    fun progress(page: LioPage, locale: G2CLocale = G2CLocale.EN): View {
         require(page.session === client)
         val latest = requireNotNull(probe(page.conversationId))
         val observed = page.messages.firstOrNull { it.pending }
-        if (observed != null && latest.messageId != observed.messageId) return continueReading(page)
+        if (observed != null && latest.messageId != observed.messageId) return continueReading(page, locale)
         val old = previous
         if (old != null && latest.messageId == old.messageId) {
             require(latest.position == old.position && latest.revision >= old.revision)
             if (!latest.settled && latest.revision == old.revision) return View(Notice.Ready, page)
         }
-        val refreshed = continueReading(page)
+        val refreshed = continueReading(page, locale)
         previous = latest
         return refreshed
     }
 
-    fun continueReading(page: LioPage): View {
+    fun continueReading(page: LioPage, locale: G2CLocale = G2CLocale.EN): View {
         require(page.session === client)
-        val refreshed = refresh()
+        val refreshed = refresh(locale)
         val current = refreshed.page ?: return refreshed
         require(current.conversationId == page.conversationId)
         for (turn in page.messages.filter { it.pending }) {
@@ -162,15 +163,15 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
     enum class Notice { Ready, Unknown, Conflict, Quota, Refused, Accepted, Offline, Invalid, InvalidInput, Expired, Disabled }
     class View(val notice: Notice, val page: LioPage? = null)
 
-    private fun settled(pending: Pending, chat: String): View {
+    private fun settled(pending: Pending, chat: String, locale: G2CLocale = G2CLocale.EN): View {
         require(pending.conversation == null || pending.conversation == chat)
-        val snapshot = page() // check against the default, never switch chats on the strength of a receipt
+        val snapshot = page(locale = locale) // check against the default, never switch chats on the strength of a receipt
         require(snapshot.conversationId == chat)
         if (snapshot.messages.none { it.messageId == pending.key.messageId }) {
             // A long absence may have moved the accepted message off the first page.
             // Advance one page per explicit check, without issuing another write.
             val cursor = olderCheck?.takeIf { it.first == pending.key.messageId }?.second ?: snapshot.nextBefore
-            val older = cursor?.let { page(chat, it) }
+            val older = cursor?.let { page(chat, it, locale = locale) }
             if (older == null || older.messages.none { it.messageId == pending.key.messageId }) {
                 olderCheck = older?.nextBefore?.let { pending.key.messageId to it }
                 return View(Notice.Accepted, snapshot)
@@ -181,19 +182,20 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
         return View(Notice.Ready, snapshot)
     }
 
-    fun refresh(): View {
-        val pending = recovery.load() ?: return View(Notice.Ready, page())
+    fun refresh(locale: G2CLocale = G2CLocale.EN): View {
+        val pending = recovery.load() ?: return View(Notice.Ready, page(locale = locale))
         val reply = client.call(pending.key.lookup())
         if (reply.status == 409) return View(Notice.Conflict)
         if (reply.status != 200) return View(Notice.Unknown)
         val chat = pending.key.confirmLookup(reply.body) ?: return View(Notice.Unknown)
-        return settled(pending, chat)
+        return settled(pending, chat, locale)
     }
 
     fun send(text: String, language: String, current: LioPage): View {
         require(current.session === client)
         if (recovery.load() != null || current.messages.any { it.pending }) return View(Notice.Unknown)
-        val wireLanguage = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
+        val locale = G2CLocale.normalize(language)
+        val wireLanguage = locale.toLegacyBilingualWire()
         val q = try {
             LioSend.create(UUID.randomUUID().toString(), text, wireLanguage)
         } catch (_: IllegalArgumentException) {
@@ -204,7 +206,7 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
         recovery.begin(pending)
         val reply = client.call(q.post())
         return when (reply.status) {
-            200 -> settled(pending, q.confirm(reply.body))
+            200 -> settled(pending, q.confirm(reply.body), locale)
             409 -> View(Notice.Conflict)
             400, 403, 413, 415, 429 -> {
                 val quota = reply.status == 429

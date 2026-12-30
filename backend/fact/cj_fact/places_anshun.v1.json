@@ -112,7 +112,18 @@
       "intro_long_en": "Soaring 370 meters above a dramatic karst gorge in Guanling County just minutes from Huangguoshu, Baling River Bridge showcases Guizhou's world-renowned mountain bridge engineering—and uniquely invites visitors right inside its structure. Start at the Guizhou Baling River Bridge Museum to learn how engineers conquered the canyon.",
       "visit_minutes": 120,
       "best_time_zh": "晴朗上午或下午14:00-16:30峡谷能见度高，摄影与体验高空项目均更理想",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.961389,
+          "lng": 105.630278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q804983",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

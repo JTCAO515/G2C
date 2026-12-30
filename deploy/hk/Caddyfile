@@ -28,6 +28,34 @@ api-beta.go2china.space {
 	}
 }
 
+api.go2china.space {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+		}
+	}
+	request_body {
+		max_size 10MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	reverse_proxy api:8765 {
+		flush_interval -1
+		header_up X-Forwarded-Proto https
+		header_up X-Real-IP {remote_host}
+		header_up -Forwarded
+		transport http {
+			dial_timeout 10s
+			response_header_timeout 300s
+		}
+	}
+}
+
 jtadmin.go2china.space {
 	tls {
 		issuer acme {

@@ -343,7 +343,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.5075,
+          "lng": 103.619444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3234734",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

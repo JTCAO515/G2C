@@ -369,7 +369,18 @@
       "intro_long_en": "Set in Xinyuan County ~3.5 hours east of Yining near the Duku Highway junction, 5A-rated Nalati spans Sky Grassland, River Valley, and Panlong trails framed by snow peaks and Kazakh yurts. Peak admission (~CNY 95, valid 48 hours) must be booked online via Zhiyou Nalati; shuttle buses per route are extra.",
       "visit_minutes": 480,
       "best_time_zh": "6-9月绿草如茵、山花烂漫且独库公路通车；4-5月可赏顶冰花与野杏花",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.29,
+          "lng": 84.22
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q18663297",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -430,7 +441,18 @@
         "Summer overnight sleepers from Urumqi sell out immediately when 12306 opens 15 days ahead.",
         "Ignore unlicensed touts outside arrivals; use metered taxis, ride-hailing, or vetted drivers."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.966745,
+          "lng": 81.275449
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q24835940",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

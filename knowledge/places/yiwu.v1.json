@@ -835,7 +835,18 @@
       "services_zh": "三级甲等综合医院、国际门诊与国际医疗部、24小时急诊（紧急拨120）",
       "needs_passport": true,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.33488,
+          "lng": 120.12178
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q20062742",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

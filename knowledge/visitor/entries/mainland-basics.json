@@ -193,13 +193,14 @@
       "chongqing",
       "shenzhen"
     ],
-    "text_zh": "护照丢失请立即向当地派出所报案。在车站售票窗口、代售点或车上购买火车票时，可使用护照报失证明，或本国驻华使领馆签发并附有效签证或停留证件的临时旅行证件。",
-    "text_en": "If you lose your passport, report it to the local police station immediately. For rail tickets at station ticket offices, agents or on trains, a passport loss report certificate, or a temporary travel document from your embassy or consulate in China with a valid visa or stay certificate, can be used.",
+    "text_zh": "护照丢失请立即向当地派出所报案并保留报案及报失记录。换持新护照、紧急护照或旅行证等证件出境时，须区分入境依据，不能一概要求所有人都补办签证，也不能承诺无需核验即可直接放行：持单方面免签入境者，中国边检机关将依法核实身份信息、入境记录或报失证明以及驻华使领馆出具的证明材料，经核实无误且未超过免签期限停留、无其他违法情形的，可依法办理出境手续；如存在超期停留或其他违法情形，须依法依规接受边检或公安机关出入境管理等主管部门处理后凭证明材料出境。持签证、停留或居留证件入境者，须按规定向当地公安机关出入境管理部门核实补办相应手续。出发前请向当地出入境管理部门（或拨 12367）、本国驻华使领馆及承运航司核实。在车站售票窗口、代售点或车上购买火车票时，可使用护照报失证明，或本国驻华使领馆签发并附有效签证或停留证件的临时旅行证件。",
+    "text_en": "If you lose your passport, report it to the local police station immediately and keep all police and loss records. Exit procedures with a replacement passport, emergency passport or travel document depend on how you entered China: do not assume everyone must apply for an exit visa, and do not assume automatic exit without verification. For unilateral visa-free entrants, Chinese border inspection verifies your identity, entry record or loss report, and supporting documents from your embassy or consulate in China; if verified valid with no overstay or other unlawful act, you may exit according to law (overstays or other violations must first be resolved with border inspection or the public security exit-entry administration/competent authorities before exiting with resolution proof). Holders of visas, stay permits or residence permits follow separate exit-entry administration procedures. Confirm requirements with local exit-entry authorities (hotline 12367), your embassy or consulate, and your carrier before travelling. For rail tickets at station ticket offices, agents or on trains, a passport loss report certificate, or an embassy/consulate temporary travel document with a valid visa or stay certificate, can be used.",
     "source_urls": [
-      "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+      "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+      "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html"
     ],
-    "checked_on": "2026-12-23",
-    "expires_on": "2027-01-22"
+    "checked_on": "2026-12-30",
+    "expires_on": "2027-01-29"
   },
   {
     "id": "visitor.mainland.mobile-data",
@@ -242,5 +243,26 @@
     ],
     "checked_on": "2026-12-16",
     "expires_on": "2027-01-15"
+  },
+  {
+    "id": "visitor.mainland.accommodation-registration",
+    "topic": "emergency",
+    "cities": [
+      "beijing",
+      "chengdu",
+      "xian",
+      "shanghai",
+      "hangzhou",
+      "chongqing",
+      "shenzhen"
+    ],
+    "text_zh": "外国人在中国境内旅馆住宿的，由旅馆依法办理住宿登记；在旅馆以外的其他住所（如亲友家、租赁公寓或非旅馆类民宿）居住或住宿的，须在入住后 24 小时内由本人或留宿人向居住地公安机关办理住宿登记。自 2026 年 9 月 21 日起，国家移民管理局在全国推广网上办理旅馆以外住宿登记，可通过国家移民管理局政务服务网站、“移民局12367”App 或微信/支付宝小程序办理（网上与现场办理具有同等效力，首次登记原则上由留宿人协助；办理后可在线查询登记记录，但不保证所有地区均提供可下载电子凭证）。如在线认证或填报遇阻，请直接前往居住地公安派出所或出入境服务窗口线下办理，或拨打 12367 咨询。",
+    "text_en": "Hotels in China register foreign guests at check-in. If you stay outside a hotel (such as at a friend's or relative's home, rented apartment or non-hotel lodging), you or your host must register with local police within 24 hours of arrival. Since 21 September 2026, the National Immigration Administration has rolled out nationwide online registration for non-hotel stays via the NIA Government Service Platform, the NIA 12367 app, and the 12367 WeChat/Alipay mini-programs (legally equivalent to in-person registration; first-time registration at an address is assisted by the host, and you can look up your record online, though downloadable certificates are not guaranteed everywhere). Online registration may not succeed for every account; offline registration at the local police station or exit-entry service counter remains available, and you can call 12367 for help.",
+    "source_urls": [
+      "https://www.nia.gov.cn/n897453/c1806111/content.html",
+      "https://www.nia.gov.cn/n741440/n741577/c1806139/content.html"
+    ],
+    "checked_on": "2026-12-30",
+    "expires_on": "2027-01-29"
   }
 ]

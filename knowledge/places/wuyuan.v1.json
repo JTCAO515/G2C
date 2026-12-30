@@ -118,7 +118,18 @@
       "intro_long_en": "Founded over a thousand years ago along Wuyuan's East Route, Jiangwan operates like an open-air museum of Huizhou lineage culture. Visitors explore grand ancestral halls such as Xiaojiang Ancestral Hall, traditional opera stages, and refined Ming-Qing courtyards.",
       "visit_minutes": 120,
       "best_time_zh": "四季皆宜；位于东线交通节点，可与篁岭、汪口顺路串联。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.370833,
+          "lng": 118.048611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11134743",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

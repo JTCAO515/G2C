@@ -54,7 +54,18 @@
       "intro_long_en": "Housed in a sculptural bronze-toned pavilion in Yudong New District, Datong Museum traces Datong's role as Northern Wei capital and Liao-Jin western capital. Highlights include Northern Wei painted lacquer screens, terracotta figurines, and Liao murals. Free with real-name booking; closed Mondays.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午开馆入场，或作为云冈石窟之后的下午室内避暑/避寒站",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.089167,
+          "lng": 113.357778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10934165",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -127,6 +127,16 @@
             "comment": "Keep localized China Care Bridge subpaths in browser"
           },
           {
+            "/": "/datasets",
+            "exclude": true,
+            "comment": "Keep Open Datasets catalog readable in browser for search and AI citations"
+          },
+          {
+            "/": "/datasets/*",
+            "exclude": true,
+            "comment": "Keep Open Datasets HTML/JSON/Markdown endpoints strictly in browser"
+          },
+          {
             "/": "/t/*",
             "comment": "Shared interactive trip links (Universal Link clone to app)"
           },
@@ -140,7 +150,7 @@
           },
           {
             "/": "/r/*",
-            "comment": "Referral landing links"
+            "comment": "Referral & tool-to-app Universal Link bridge (/r/open, /r/sim, /r/sync)"
           },
           {
             "/": "/h/*",

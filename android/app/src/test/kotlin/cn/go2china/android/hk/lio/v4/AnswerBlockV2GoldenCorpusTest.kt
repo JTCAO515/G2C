@@ -258,4 +258,47 @@ class AnswerBlockV2GoldenCorpusTest {
         assertEquals(listOf("pl_bj_gugong", "pl_bj_commercial"), order1)
         assertEquals(order1, order2)
     }
+
+    @Test
+    fun r11DelegatesToUnified30VenueGuardIncluding8LangAndZeroWidthBypasses() {
+        val neutralRef = "00000000-0000-0000-0000-000000000999"
+        for (rule in cn.go2china.android.hk.commerce.CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES) {
+            assertTrue(
+                "Expected R11 block by venue targetRef for ${rule.venueId}",
+                AnswerBlockV2Identity.isOfficialExclusiveTarget(
+                    AnswerBlockV2Identity.officialVenueTargetRef(rule.venueId),
+                    "Generic Partner",
+                    "Partner MoR",
+                ),
+            )
+            assertTrue(
+                "Expected R11 block by English name for ${rule.venueId}",
+                AnswerBlockV2Identity.isOfficialExclusiveTarget(neutralRef, rule.nameEn, "Partner MoR"),
+            )
+            assertTrue(
+                "Expected R11 block by Chinese name for ${rule.venueId}",
+                AnswerBlockV2Identity.isOfficialExclusiveTarget(neutralRef, "Generic Partner", rule.nameZh),
+            )
+        }
+        // Zero-width format char & 8-language alias bypasses must all be blocked.
+        for (bypass in listOf("故\u200B宫", "Palace\u200BMuseum", "Cité\u200B Interdite", "삼성퇴박물관", "ポタラ宮", "XMU", "X\u00ADMU")) {
+            assertTrue(
+                "Expected R11 block for bypass '$bypass'",
+                AnswerBlockV2Identity.isOfficialExclusiveTarget(neutralRef, bypass, "Klook"),
+            )
+        }
+        // Distinct non-official venues must NOT be falsely blocked.
+        for (allowed in listOf(
+            "Shanghai Museum (People's Square)",
+            "Suzhou Museum, West Branch",
+            "Nanjing Museum of Paleontology",
+            "Guangdong Museum of Art",
+            "京兆尹（雍和宫店）",
+        )) {
+            assertFalse(
+                "Expected non-official '$allowed' to remain allowed",
+                AnswerBlockV2Identity.isOfficialExclusiveTarget(neutralRef, allowed, "Klook"),
+            )
+        }
+    }
 }

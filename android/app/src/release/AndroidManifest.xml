@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.telephony.euicc" android:required="false" />
     <queries>
@@ -15,6 +16,7 @@
     <application
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:icon="@mipmap/tf105_icon"
         android:theme="@style/TfLaunch"
         android:label="@string/app_name"
@@ -58,6 +60,8 @@
                 <data android:scheme="https" android:host="www.go2china.space" android:pathPrefix="/tickets/" />
                 <data android:scheme="https" android:host="go2china.space" android:pathPrefix="/tools/" />
                 <data android:scheme="https" android:host="www.go2china.space" android:pathPrefix="/tools/" />
+                <data android:scheme="https" android:host="go2china.space" android:path="/sim" />
+                <data android:scheme="https" android:host="www.go2china.space" android:path="/sim" />
             </intent-filter>
         </activity>
     </application>

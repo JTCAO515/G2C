@@ -250,7 +250,18 @@
       "intro_long_en": "Only 5 km south of downtown Dunhuang, golden singing dunes encircle the crescent-shaped oasis spring. Tickets remain valid for three days from first entry—ideal for entering late afternoon to dodge desert heat, ride camels, and watch sunset illuminate the pavilion.",
       "visit_minutes": 180,
       "best_time_zh": "4-10月强烈建议 17:00 后入园（西北日落晚至20:30-21:00）；或清晨刚开园进沙山",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.086667,
+          "lng": 94.669444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1428520",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

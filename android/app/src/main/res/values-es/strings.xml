@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">Sincronización de cuenta · Sin compra digital en la app en MVP Android</string>
     <string name="trip_pass_policy_notice">El acceso gratuito incluye siempre tarjetas de emergencia 110/120/12367, guía sin conexión y reglas oficiales sin comisión. Los derechos Trip Pass (uso razonable) se sincronizan con tu cuenta.</string>
     <string name="esim_real_world_exemption_note">La conectividad eSIM/SIM es un servicio real de telecomunicaciones, separado del Trip Pass digital. La verificación de compatibilidad y la guía de SIM en aeropuerto son gratuitas sin conexión.</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_privacy_permissions">Privacidad y permisos</string>
+    <string name="settings_ai_processing">Procesamiento IA</string>
+    <string name="settings_select_language">Seleccionar idioma (8 idiomas)</string>
+    <string name="account_delete_web_cta">Abrir página de eliminación</string>
+    <string name="account_delete_summary">Retira el consentimiento en Yo o solicita la eliminación permanente de cuenta y datos (CLEANUP-API@1) en go2china.space/account-deletion.</string>
+    <string name="lio_ask_placeholder">Pregunta a Lio…</string>
+    <string name="lio_send_button">Enviar</string>
+    <string name="lio_offline_notice">Sin conexión o no disponible. Vuelve a intentarlo más tarde; las tarjetas de emergencia y guías sin conexión siguen listas.</string>
+    <string name="lio_answer_cards">Tarjetas de respuesta</string>
+    <string name="lio_reply_status">Estado de respuesta</string>
+    <string name="nav_back">Atrás</string>
+    <string name="nav_local_support">Ayuda local</string>
+    <string name="action_skip">Omitir</string>
 </resources>

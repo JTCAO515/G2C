@@ -14,7 +14,7 @@ import cn.go2china.android.i18n.G2CLocale
  * 3. Cross-platform verified entitlements sync read-only from the authenticated account.
  * 4. Physical / real-world travel services (eSIM connectivity, airport SIM guidance, hotels, transfers) stay
  *    strictly separated from digital membership ledgers (real-world goods exemption).
- * 5. P0 life-safety emergency cards (110/120/119/122/12308/12367) and L0 trust infrastructure (10 official-
+ * 5. P0 life-safety emergency cards (110/120/119/122/12308/12367) and L0 trust infrastructure (30 official-
  *    exclusive zero-commission venue rules, offline roadbook) are permanently FREE across all tiers and NEVER
  *    paywalled or upsold in an emergency.
  * 6. Copy strictly uses "High limit (fair use)" / "高额度（合理使用）" — NEVER "unlimited" / "无限".
@@ -39,7 +39,7 @@ enum class CommerceFulfillmentChannel {
     ACCOUNT_ENTITLEMENT_SYNC_ONLY,
     /** Physical / real-world travel services (eSIM, hotels, rail, transfers) — Google Play real-world exemption. */
     REAL_WORLD_SERVICE_EXEMPTION,
-    /** ADR-0018 R11 10 official-exclusive venues — zero-commission official channel only. */
+    /** ADR-0018 R11 30 official-exclusive venues — zero-commission official channel only. */
     OFFICIAL_ZERO_COMMISSION_ONLY,
 }
 

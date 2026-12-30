@@ -176,7 +176,18 @@
       "intro_long_en": "Occupying a historic oxbow channel of the Han River on the northwest edge of Chaozhou Old Town, Chaozhou West Lake blends placid water, arched bridges, Hanbi Pavilion, and centuries-old cliff calligraphy carved into neighboring Hulu Hill. Far quieter than Paifang Street, it is where locals practice tai chi, sing Teochew opera tunes, and brew tea by the water—and sits directly across from famous Chaozhen Laowei Beef Offal.",
       "visit_minutes": 60,
       "best_time_zh": "清晨07:30-09:30或傍晚日落前后漫步湖畔，清凉惬意且最具本地生活气息",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.672778,
+          "lng": 116.638611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16935769",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -632,7 +643,18 @@
       "intro_long_en": "Founded in 738 AD during Emperor Xuanzong's reign, Kaiyuan Temple is one of China's four surviving Tang-era Kaiyuan monasteries and a National Key Cultural Relic. Its symmetrical courtyard layout layers Tang foundations with Song, Yuan, Ming, and Qing artistry, crowned by colorful Chaoshan inlaid-porcelain (qianci) roof ridges and housing relics including a Song bronze bell, a Yuan stone censer, and a Ming gilded wooden pagoda.",
       "visit_minutes": 60,
       "best_time_zh": "上午08:30-10:30香客与团客相对较少，光影打在红墙与屋脊嵌瓷上极佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.6658,
+          "lng": 116.644
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2546519",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

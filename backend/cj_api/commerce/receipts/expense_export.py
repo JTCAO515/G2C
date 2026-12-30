@@ -33,7 +33,13 @@ from typing import Any, Literal, Mapping, Sequence
 import unicodedata
 
 from ..currency import ZERO_DECIMAL_CURRENCIES as _ZERO_DECIMAL_CURRENCIES, format_iso4217_minor
-from ..orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id, is_dob_key, redact_for_log
+from ..orders.pii_guard import (
+    SensitiveDataError,
+    assert_no_sensitive_data,
+    generate_safe_opaque_id,
+    is_dob_key,
+    redact_for_log,
+)
 from ..orders.repository import CommerceOrder
 from ..orders.state_machine import OrderStatus, PaymentStatus, RefundStatus
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
@@ -97,15 +103,151 @@ def _require_strict_int(value: object, field_name: str, *, min_value: int = 0) -
     return value
 
 
-def _assert_receipt_safe(value: Any, *, context: str, allow_medical_banner: bool = False) -> None:
-    assert_no_sensitive_data(value, context=context)
+_DASH_TRANSLATION = str.maketrans({
+    '\u2010': '-',
+    '\u2011': '-',
+    '\u2012': '-',
+    '\u2013': '-',
+    '\u2014': '-',
+    '\u2015': '-',
+    '\u2212': '-',
+    '\ufe58': '-',
+    '\ufe63': '-',
+    '\uff0d': '-',
+})
+_NMPA_APPROVAL_RE = re.compile(r'(?:国药准字[A-Za-z]{1,2}\s*[0-9]{7,8}|国食健注[A-Za-z]\s*[0-9]{8})')
+_EAN13_CANDIDATE_RE = re.compile(r'(?<!\d)(69[0-9]{11})(?!\d)')
+_SPACED_CN_ID_RE = re.compile(
+    r'(?<![0-9])[1-9]\d{5}[\s.\-]?(?:19|20)\d{2}[\s.\-]?(?:0[1-9]|1[0-2])[\s.\-]?(?:0[1-9]|[12]\d|3[01])[\s.\-]?\d{3}[\dXx](?![0-9])'
+)
+_LABELED_ID_RE = re.compile(
+    r'(?i)(?:身份证(?:号|号码)?|居民身份证|national\s*id(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*[0-9][0-9\s.\-]{13,21}[0-9Xx]?'
+)
+_SPACED_PASSPORT_LABEL_RE = re.compile(
+    r'(?i)(?:\b(?:passport|passeport|pasaporte|reisepass)\b|护照(?:号|号码)?|パスポート|여권|паспорт)'
+    r'\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*[:：#=\-]?\s*'
+    r'(?:[A-Z]{1,2}[\s\-]?[0-9](?:[\s\-]?[0-9]){5,8}|[0-9](?:[\s\-]?[0-9]){7,8})(?![A-Za-z0-9])'
+)
+_SPACED_PASSPORT_TOKEN_RE = re.compile(
+    r'(?i)(?<![A-Za-z0-9])(?:[EGDPKSW][\s\-]?[0-9]{4}[\s\-]?[0-9]{4}|[A-Z]{2}[\s\-]?[0-9]{3}[\s\-]?[0-9]{4})(?![A-Za-z0-9])'
+)
+_UNIONPAY_BIN_RE = re.compile(r'(?<!\d)62(?:[\s\-]?\d){14,17}(?!\d)')
+_LABELED_BANK_CARD_RE = re.compile(
+    r'(?i)(?:银行卡(?:号|号码)?|储蓄卡号?|借记卡号?|信用卡号?|bank\s*(?:card|account)(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*(?:\d[\s\-]?){12,19}'
+)
+_CN_PHONE_RE = re.compile(r'(?<![0-9])(?:\+?86[\s.\-]?)?1[3-9]\d[\s.\-]?\d{4}[\s.\-]?\d{4}(?![0-9])')
+_US_PHONE_RE = re.compile(r'(?<![0-9])(?:\+?1[\s.\-]?)?(?:\([2-9]\d{2}\)\s*|[2-9]\d{2}[\-.])[2-9]\d{2}[\-.]\d{4}(?![0-9])')
+_INTL_PHONE_RE = re.compile(r'(?<![0-9A-Za-z])\+[1-9]\d{0,2}[\s.\-]?\(?\d{1,4}\)?(?:[\s.\-]?\d{2,4}){2,4}(?![0-9])')
+_LABELED_PHONE_RE = re.compile(r'(?i)(?:\b(?:tel|phone|mobile)\b|手机(?:号|号码)?|电话(?:号|号码)?|联系电话)\s*[:：#=\-]?\s*\+?\(?\d[\d\s().\-]{6,}')
+_EMAIL_RE = re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z0-9._%+-])')
+_WECHAT_ID_RE = re.compile(
+    r'(?i)(?:'
+    r'(?:微信号|微信\s*ID|wechat\s*(?:id|account|no\.?))\s*[:：#=\-]?\s*[A-Za-z0-9_-]{4,32}|'
+    r'(?:\bwechat\b|(?<![A-Za-z0-9])(?:vx|wx))\s*(?:[:：=]|id\s*[:：=]?|号\s*[:：=]?)\s*[A-Za-z0-9_-]{4,32}|'
+    r'(?<![A-Za-z0-9_])wxid_[A-Za-z0-9_-]{4,32}(?![A-Za-z0-9_])'
+    r')'
+)
+_HOTEL_ROOM_RE = re.compile(
+    r'(?i)(?:'
+    r'(?:\b(?:room|rm|suite|ste|apt|apartment|chambre|habitaci[oó]n|zimmer)\b|房间(?:号|号码)?|房号|客房号?|客室(?:番号)?|号室|객실\s*(?:번호)?|комната)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?|'
+    r'(?<![A-Za-z0-9])(?:B?[0-9]{1,2})\s*(?:(?:楼|层)\s*[-#]?\s*[0-9]{2,5}|F(?:\s*[-#]\s*|\s+)[0-9]{2,5})(?:[A-Z]?(?:\s*(?:室|房|号房|号室))?)?(?![A-Za-z0-9])|'
+    r'(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:室|号室|号房|房(?:间)?|호실?)(?![0-9A-Za-z])'
+    r')'
+)
+_STREET_NUMBER_RE = re.compile(r'[\u4e00-\u9fff0-9]{1,16}(?:路|街|道|巷|弄|胡同|大道)\s*[0-9]{1,6}号(?!房|室)')
+
+
+def normalize_for_security_scan(text: str) -> str:
+    """NFKC-fold, strip Unicode Cf/zero-width characters, and unify dash glyphs."""
+    nfkc = unicodedata.normalize('NFKC', text)
+    no_cf = ''.join(ch for ch in nfkc if unicodedata.category(ch) != 'Cf')
+    return no_cf.translate(_DASH_TRANSLATION)
+
+
+def _is_valid_ean13(digits: str) -> bool:
+    if len(digits) != 13 or not digits.isdigit():
+        return False
+    total = sum(int(ch) * (1 if idx % 2 == 0 else 3) for idx, ch in enumerate(digits[:12]))
+    return ((10 - (total % 10)) % 10) == int(digits[12])
+
+
+def _strip_exempt_tokens(text: str, *, allow_nmpa_and_ean13: bool) -> str:
+    cleaned = _STREET_NUMBER_RE.sub(' ', text)
+    if allow_nmpa_and_ean13:
+        cleaned = _NMPA_APPROVAL_RE.sub(' ', cleaned)
+        cleaned = _EAN13_CANDIDATE_RE.sub(
+            lambda m: ' ' if _is_valid_ean13(m.group(1)) else m.group(0),
+            cleaned,
+        )
+    return cleaned
+
+
+def find_extended_pii_reason(
+    text: str,
+    *,
+    forbid_room_number: bool = True,
+    allow_nmpa_and_ean13: bool = False,
+) -> str | None:
+    """Detect normalized personal PII (PRC ID, passport, bank card/BIN, phone, email, WeChat ID, room)."""
+    if not isinstance(text, str) or not text:
+        return None
+    norm = normalize_for_security_scan(text)
+    if _LABELED_BANK_CARD_RE.search(norm):
+        return 'bank_card_detected'
+    if _LABELED_ID_RE.search(norm):
+        return 'cn_id_detected'
+    if _SPACED_PASSPORT_LABEL_RE.search(norm):
+        return 'passport_detected'
+    if _EMAIL_RE.search(norm):
+        return 'email_detected'
+    if _WECHAT_ID_RE.search(norm):
+        return 'wechat_id_detected'
+
+    scrubbed = _strip_exempt_tokens(norm, allow_nmpa_and_ean13=allow_nmpa_and_ean13)
+    if _SPACED_CN_ID_RE.search(scrubbed):
+        return 'cn_id_detected'
+    if _UNIONPAY_BIN_RE.search(scrubbed):
+        return 'bank_card_detected'
+    if _SPACED_PASSPORT_TOKEN_RE.search(scrubbed):
+        return 'passport_detected'
+    if _CN_PHONE_RE.search(scrubbed) or _US_PHONE_RE.search(scrubbed) or _INTL_PHONE_RE.search(scrubbed) or _LABELED_PHONE_RE.search(scrubbed):
+        return 'phone_detected'
+    if forbid_room_number and _HOTEL_ROOM_RE.search(scrubbed):
+        return 'room_number_detected'
+    return None
+
+
+def _assert_receipt_safe(
+    value: Any,
+    *,
+    context: str,
+    allow_medical_banner: bool = False,
+    forbid_room_number: bool = False,
+) -> None:
     if isinstance(value, str):
+        norm = normalize_for_security_scan(value)
+        reason = find_extended_pii_reason(norm, forbid_room_number=forbid_room_number)
+        if reason is not None:
+            raise SensitiveDataError(f'sensitive data forbidden in {context}: {reason}')
+        pii_target = _strip_exempt_tokens(norm, allow_nmpa_and_ean13=False)
+        assert_no_sensitive_data(pii_target, context=context)
         if allow_medical_banner:
             escaped_banner = html.escape(MEDICAL_FEE_DISCLOSURE_EN, quote=True)
-            sanitized = value.replace(MEDICAL_FEE_DISCLOSURE_EN, ' ').replace(escaped_banner, ' ')
+            norm_banner = normalize_for_security_scan(MEDICAL_FEE_DISCLOSURE_EN)
+            escaped_norm_banner = html.escape(norm_banner, quote=True)
+            sanitized = (
+                norm
+                .replace(MEDICAL_FEE_DISCLOSURE_EN, ' ')
+                .replace(escaped_banner, ' ')
+                .replace(norm_banner, ' ')
+                .replace(escaped_norm_banner, ' ')
+            )
         else:
-            sanitized = value
-        assert_no_medical_redline(sanitized, context=context)
+            sanitized = norm
+        assert_no_medical_redline(
+            _strip_exempt_tokens(sanitized, allow_nmpa_and_ean13=False),
+            context=context,
+        )
         return
     if isinstance(value, Mapping):
         for key, item in value.items():
@@ -113,6 +255,7 @@ def _assert_receipt_safe(value: Any, *, context: str, allow_medical_banner: bool
             key_lower = raw_key.lower()
             if is_dob_key(raw_key):
                 raise ExpenseReceiptError(f'date_of_birth key forbidden in {context}: {key_lower}')
+            assert_no_sensitive_data({key: None}, context=context)
             assert_no_medical_redline({key: None}, context=context)
             if allow_medical_banner and key_lower == 'fee_disclosure' and item == MEDICAL_FEE_DISCLOSURE_EN:
                 continue
@@ -120,12 +263,19 @@ def _assert_receipt_safe(value: Any, *, context: str, allow_medical_banner: bool
                 item,
                 context=f'{context}.{key_lower}',
                 allow_medical_banner=allow_medical_banner,
+                forbid_room_number=forbid_room_number,
             )
         return
     if isinstance(value, (list, tuple, set, frozenset)):
         for item in value:
-            _assert_receipt_safe(item, context=context, allow_medical_banner=allow_medical_banner)
+            _assert_receipt_safe(
+                item,
+                context=context,
+                allow_medical_banner=allow_medical_banner,
+                forbid_room_number=forbid_room_number,
+            )
         return
+    assert_no_sensitive_data(value, context=context)
     assert_no_medical_redline(value, context=context)
 
 
@@ -809,6 +959,7 @@ FOREIGN_CARD_FEE_THRESHOLD_CNY_MINOR = 20000  # CNY 200.00
 FOREIGN_CARD_FEE_RATE = Decimal('0.03')
 
 WalletPaymentChannel = Literal['alipay', 'wechat_pay', 'g2c_order', 'card', 'cash']
+InvoiceCategory = Literal['e_fapiao', 'regular_fapiao', 'special_fapiao', 'non_tax_summary']
 ExpenseCategory = Literal[
     'dining',
     'transport',
@@ -821,6 +972,18 @@ ExpenseCategory = Literal[
 ]
 
 _WALLET_PAYMENT_CHANNELS: frozenset[str] = frozenset(('alipay', 'wechat_pay', 'g2c_order', 'card', 'cash'))
+INVOICE_CATEGORIES: frozenset[str] = frozenset((
+    'e_fapiao',
+    'regular_fapiao',
+    'special_fapiao',
+    'non_tax_summary',
+))
+_INVOICE_CATEGORY_LABELS: Mapping[str, str] = {
+    'e_fapiao': 'Digital E-Fapiao (数电票)',
+    'regular_fapiao': 'General VAT Fapiao (普通发票)',
+    'special_fapiao': 'Special VAT Fapiao (增值税专用发票)',
+    'non_tax_summary': 'Non-Tax Expense Summary (非税务报销凭证)',
+}
 _EXPENSE_CATEGORIES: frozenset[str] = frozenset((
     'dining',
     'transport',
@@ -881,16 +1044,30 @@ def is_expense_pack_enabled(
 def _neutralize_csv_cell(value: str) -> str:
     """Neutralize spreadsheet formula injection (OWASP CSV injection defense).
 
-    Strips Unicode Cf format/zero-width characters first, then guards both raw leading
-    control prefixes (\t, \r, \n) and the first non-whitespace character after any
-    ASCII/Unicode whitespace so ' =CMD|...', '\r=1+1', '\u200b=1+1', and '\u3000+1'
+    Strips ALL Unicode Cf format/zero-width characters AND non-whitespace Cc control
+    characters (\\x00..\\x08, \\x0b, \\x0c, \\x0e..\\x1f, \\x7f..\\x9f) first, flattens
+    \\r\\n, \\n, \\r, \\t, \\u2028, and \\u2029 to spaces, and guards both raw leading
+    control/formula prefixes and the first non-whitespace character after any Unicode
+    whitespace so '\\x00=CMD|...', '\\x01+1', '\\u2028=1', '\\u200b=1', and '\\u3000+1'
     cannot bypass neutralization.
     """
-    stripped_cf = ''.join(ch for ch in value if unicodedata.category(ch) != 'Cf')
-    starts_with_control_or_formula = bool(stripped_cf) and stripped_cf[0] in (*_CSV_FORMULA_PREFIXES, '\n')
-    cleaned = stripped_cf.replace('\r\n', ' ').replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+    stripped = ''.join(
+        ch for ch in value
+        if unicodedata.category(ch) != 'Cf'
+        and not (unicodedata.category(ch) == 'Cc' and ch not in ('\t', '\r', '\n'))
+    )
+    starts_with_control_or_formula = bool(stripped) and stripped[0] in (*_CSV_FORMULA_PREFIXES, '\n', '\u2028', '\u2029')
+    cleaned = (
+        stripped
+        .replace('\r\n', ' ')
+        .replace('\n', ' ')
+        .replace('\r', ' ')
+        .replace('\t', ' ')
+        .replace('\u2028', ' ')
+        .replace('\u2029', ' ')
+    )
     first_non_ws = cleaned.lstrip()
-    starts_with_formula_after_ws = bool(first_non_ws) and first_non_ws[0] in _CSV_FORMULA_PREFIXES
+    starts_with_formula_after_ws = bool(first_non_ws) and first_non_ws[0] in ('=', '+', '-', '@')
     if starts_with_control_or_formula or starts_with_formula_after_ws:
         return "'" + cleaned
     return cleaned
@@ -929,6 +1106,8 @@ class WalletExpenseEntry:
     original_currency: str = 'CNY'
     original_amount_minor: int | None = None
     exact_target_amount_minor: int | None = None
+    invoice_category: InvoiceCategory = 'non_tax_summary'
+    fx_reference_note: str = ''
 
     def __post_init__(self) -> None:
         if not isinstance(self.entry_date, str) or not _ISO_DATE_RE.fullmatch(self.entry_date.strip()):
@@ -941,10 +1120,14 @@ class WalletExpenseEntry:
             raise ExpenseReceiptError(f'unsupported payment_channel: {self.payment_channel!r}')
         if self.category not in _EXPENSE_CATEGORIES:
             raise ExpenseReceiptError(f'unsupported expense category: {self.category!r}')
+        if self.invoice_category not in INVOICE_CATEGORIES:
+            raise ExpenseReceiptError(f'unsupported invoice_category: {self.invoice_category!r}')
         if not isinstance(self.merchant_en, str) or not self.merchant_en.strip():
             raise ExpenseReceiptError('merchant_en is required')
         if not isinstance(self.merchant_zh, str):
             raise ExpenseReceiptError('merchant_zh must be a string')
+        if not isinstance(self.fx_reference_note, str):
+            raise ExpenseReceiptError('fx_reference_note must be a string')
         _require_strict_int(self.amount_cny_minor, 'amount_cny_minor', min_value=0)
         orig_currency = validate_currency(self.original_currency)
         if self.original_amount_minor is not None:
@@ -960,10 +1143,15 @@ class WalletExpenseEntry:
             raise ExpenseReceiptError('fx_rate_cny_to_target must be > 0')
         if len(self.merchant_en.strip()) > 160 or len(self.merchant_zh.strip()) > 160:
             raise ExpenseReceiptError('merchant name exceeds 160 chars')
-        if len(self.city.strip()) > 80 or len(self.memo.strip()) > 240 or len(self.receipt_ref.strip()) > 64:
+        if (
+            len(self.city.strip()) > 80
+            or len(self.memo.strip()) > 240
+            or len(self.receipt_ref.strip()) > 64
+            or len(self.fx_reference_note.strip()) > 160
+        ):
             raise ExpenseReceiptError('entry metadata exceeds length limits')
 
-        # Hard zero-PII & medical redline gate across all text fields.
+        # Hard zero-PII & medical redline gate across all text fields (forbidding room numbers too).
         _assert_receipt_safe(
             {
                 'entry_date': self.entry_date,
@@ -972,8 +1160,10 @@ class WalletExpenseEntry:
                 'city': self.city,
                 'memo': self.memo,
                 'receipt_ref': self.receipt_ref,
+                'fx_reference_note': self.fx_reference_note,
             },
             context='expense_pack.entry',
+            forbid_room_number=True,
         )
         object.__setattr__(self, 'entry_date', self.entry_date.strip())
         object.__setattr__(self, 'merchant_zh', self.merchant_zh.strip())
@@ -984,6 +1174,7 @@ class WalletExpenseEntry:
         object.__setattr__(self, 'city', self.city.strip())
         object.__setattr__(self, 'memo', self.memo.strip())
         object.__setattr__(self, 'receipt_ref', self.receipt_ref.strip())
+        object.__setattr__(self, 'fx_reference_note', self.fx_reference_note.strip())
 
     @property
     def foreign_card_fee_cny_minor(self) -> int:
@@ -1058,6 +1249,9 @@ class WalletExpenseEntry:
             'converted_amount_numeric': _format_decimal_amount(converted, self.target_currency),
             'memo': self.memo,
             'receipt_ref': self.receipt_ref,
+            'invoice_category': self.invoice_category,
+            'invoice_category_label': _INVOICE_CATEGORY_LABELS[self.invoice_category],
+            'fx_reference_note': self.fx_reference_note,
         }
 
 
@@ -1126,12 +1320,18 @@ def _build_concur_csv(entries: Sequence[WalletExpenseEntry]) -> str:
         'Foreign Card Fee (CNY)',
         'Comment',
         'Receipt Ref',
+        'Invoice Category',
+        'FX Reference Note',
     ])
     for item in entries:
         vendor = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
         comment_parts = [part for part in (item.memo, 'Non-Tax-Invoice Summary') if part]
         orig_major = _decimal_from_minor(item.original_total_minor, item.original_currency)
         fx_display = '1' if item.original_currency == item.target_currency else str(item.fx_rate_cny_to_target)
+        fx_note = item.fx_reference_note or (
+            f'Orig {item.original_currency} {_format_decimal_amount(orig_major, item.original_currency)} '
+            f'@ ref FX {fx_display} -> {item.target_currency}'
+        )
         writer.writerow([
             _neutralize_csv_cell(item.entry_date),
             _neutralize_csv_cell(_CONCUR_EXPENSE_TYPE_MAP[item.category]),
@@ -1146,6 +1346,8 @@ def _build_concur_csv(entries: Sequence[WalletExpenseEntry]) -> str:
             f'{_decimal_from_minor(item.foreign_card_fee_cny_minor, "CNY"):.2f}',
             _neutralize_csv_cell(' | '.join(comment_parts)),
             _neutralize_csv_cell(item.receipt_ref),
+            _neutralize_csv_cell(_INVOICE_CATEGORY_LABELS[item.invoice_category]),
+            _neutralize_csv_cell(fx_note),
         ])
     return buf.getvalue()
 
@@ -1162,11 +1364,17 @@ def _build_expensify_csv(entries: Sequence[WalletExpenseEntry], trip_tag: str) -
         'Comment',
         'Tag',
         'Reimbursable',
+        'Invoice Category',
+        'FX Reference Note',
     ])
     for item in entries:
         merchant = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
         orig_major = _decimal_from_minor(item.original_total_minor, item.original_currency)
         orig_fmt = f'{item.original_currency} {_format_decimal_amount(orig_major, item.original_currency)}'
+        fx_display = '1' if item.original_currency == item.target_currency else str(item.fx_rate_cny_to_target)
+        fx_note = item.fx_reference_note or (
+            f'Orig {orig_fmt} @ ref FX {fx_display} -> {item.target_currency}'
+        )
         comment_parts = [
             f'Paid via {_PAYMENT_CHANNEL_LABELS[item.payment_channel]}',
             orig_fmt if item.original_currency == item.target_currency else f'{orig_fmt} @ {item.fx_rate_cny_to_target}',
@@ -1186,6 +1394,8 @@ def _build_expensify_csv(entries: Sequence[WalletExpenseEntry], trip_tag: str) -
             _neutralize_csv_cell('; '.join(comment_parts)),
             _neutralize_csv_cell(trip_tag),
             'Yes',
+            _neutralize_csv_cell(_INVOICE_CATEGORY_LABELS[item.invoice_category]),
+            _neutralize_csv_cell(fx_note),
         ])
     return buf.getvalue()
 
@@ -1266,7 +1476,7 @@ def generate_business_expense_pack(
     clean_title = str(trip_title or '').strip()
     if not clean_title or len(clean_title) > 120:
         raise ExpenseReceiptError('trip_title must be 1..120 characters')
-    _assert_receipt_safe(clean_title, context='expense_pack.trip_title')
+    _assert_receipt_safe(clean_title, context='expense_pack.trip_title', forbid_room_number=True)
     clean_currency = validate_currency(target_currency)
 
     try:

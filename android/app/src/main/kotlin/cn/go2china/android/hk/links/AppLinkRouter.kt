@@ -19,6 +19,7 @@ sealed interface AppLinkDestination {
     data class PlanHandoff(val cityKey: String?) : AppLinkDestination
     data class WalletHandoff(val section: String, val orderRef: String?) : AppLinkDestination
     data object ChinaReadyStart : AppLinkDestination
+    data object ChinaSim : AppLinkDestination
     data class OfficialTicketGuide(val venueSlug: String) : AppLinkDestination
     data class ToolHandoff(val toolSlug: String) : AppLinkDestination
 }
@@ -36,13 +37,14 @@ object AppLinkRouter {
         "plan" to setOf("city"),
         "wallet" to emptySet(),
         "start" to emptySet(),
+        "sim" to emptySet(),
         "tickets" to emptySet(),
         "tools" to emptySet(),
     )
 
     fun parse(rawUri: String?): AppLinkDestination? {
         if (rawUri.isNullOrBlank() || rawUri.length > 512) return null
-        if (rawUri.any { it.isISOControl() || it.isWhitespace() }) return null
+        if (rawUri.any { it.code !in 0x21..0x7E }) return null
         val uri = try {
             URI(rawUri)
         } catch (_: URISyntaxException) {
@@ -50,6 +52,7 @@ object AppLinkRouter {
         }
         if (!uri.scheme.equals("https", ignoreCase = true)) return null
         if (uri.rawUserInfo != null || uri.userInfo != null) return null
+        if (uri.rawFragment != null) return null
         if (uri.port !in setOf(-1, 443)) return null
         val host = uri.host?.lowercase() ?: return null
         if (host !in ALLOWED_HOSTS) return null
@@ -90,6 +93,10 @@ object AppLinkRouter {
             "start" -> {
                 if (segments.size != 1) return null
                 AppLinkDestination.ChinaReadyStart
+            }
+            "sim" -> {
+                if (segments.size != 1) return null
+                AppLinkDestination.ChinaSim
             }
             "tickets" -> {
                 if (segments.size != 2) return null

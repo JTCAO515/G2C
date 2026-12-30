@@ -35,7 +35,7 @@ object AnswerBlockV2Identity {
     const val MAX_PAYLOAD_UTF8_BYTES = 262_144
     const val MAX_BLOCKS_PER_BATCH = 24
     const val EXPECTED_PLACE_THUMB_COUNT = 474
-    const val EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 10
+    const val EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 30
 
     private val PLACE_REF_NAMESPACE = UUID.fromString("5e3d4c2b-1a0f-4e7d-8c6b-0f1e2d3c4b5a")
     private val PLACE_THUMB_ASSET_NAMESPACE = UUID.fromString("6f4e5d3c-2b1a-4f8e-9d7c-1a2b3c4d5e6f")
@@ -43,21 +43,41 @@ object AnswerBlockV2Identity {
     private val OFFICIAL_VENUE_TARGET_NAMESPACE = UUID.fromString("8b6c7d5e-4f3a-4b0c-9d7e-3c4d5e6f7a8b")
     private val DEGRADED_BLOCK_NAMESPACE = UUID.fromString("9c7d8e6f-5a4b-4c1d-8e9f-4d5e6f7a8b9c")
 
-    /** Exact 10 official-exclusive venue IDs aligned 1:1 with `OFFICIAL_ONLY_RULES` & ADR-0018 R11. */
+    /** Exact 30 official-exclusive venue IDs aligned 1:1 with `booking-rules.v1.json` & ADR-0018 R11. */
     val OFFICIAL_EXCLUSIVE_VENUE_IDS: List<String> = listOf(
         "beijing.palace-museum",
         "beijing.national-museum",
         "beijing.mao-mausoleum",
         "beijing.tiananmen-rostrum",
         "beijing.tiananmen-square",
-        "xian.shaanxi-history-museum",
         "beijing.prince-gong-mansion",
+        "xian.shaanxi-history-museum",
         "xian.beilin-museum",
         "chengdu.museum",
         "shanghai.museum-east",
+        "suzhou.suzhou-museum-main",
+        "deyang.sanxingdui-museum",
+        "nanjing.nanjing-museum",
+        "nanjing.sun-yat-sen-mausoleum",
+        "nanjing.nanjing-massacre-memorial",
+        "xiamen.gulangyu-ferry",
+        "xiamen.xiamen-university",
+        "hangzhou.lingyin-feilaifeng",
+        "hangzhou.liangzhu-archaeological-ruins",
+        "hangzhou.zhejiang-provincial-museum",
+        "wuhan.hubei-provincial-museum",
+        "changsha.hunan-museum",
+        "dunhuang.mogao-caves",
+        "lhasa.potala-palace",
+        "beijing.lama-temple",
+        "shanghai.astronomy-museum",
+        "guangzhou.guangdong-museum",
+        "zhengzhou.henan-museum",
+        "lijiang.jade-dragon-snow-mountain-cableway",
+        "chongqing.three-gorges-museum",
     )
 
-    /** Canonical place IDs corresponding to the 10 official-exclusive attractions in `LioPlaces.v1.json`. */
+    /** Canonical place IDs corresponding to the 30 official-exclusive attractions. */
     val OFFICIAL_EXCLUSIVE_PLACE_IDS: List<String> = listOf(
         "pl_bj_gugong",
         "pl_bj_guojia_bowuguan",
@@ -69,25 +89,26 @@ object AnswerBlockV2Identity {
         "pl_xa_beilin",
         "pl_cd_chengdu_bowuguan",
         "pl_sh_shangbo_dongguan",
-    )
-
-    private val OFFICIAL_EXCLUSIVE_SELLER_TOKENS: List<String> = listOf(
-        "故宫博物院", "故宫", "紫禁城", "the palace museum", "palace museum", "palacemuseum",
-        "forbidden city", "forbiddencity",
-        "中国国家博物馆", "国家博物馆", "国博", "national museum of china", "national museum",
-        "毛主席纪念堂", "chairman mao memorial hall", "chairman mao memorial",
-        "chairman mao mausoleum", "mao mausoleum", "mausoleum of mao zedong",
-        "天安门城楼", "天安门广场", "天安门",
-        "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
-        "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen",
-        "陕西历史博物馆本馆", "陕西历史博物馆", "陕历博", "shaanxi history museum",
-        "恭王府博物馆", "恭王府",
-        "prince kung's palace museum", "prince kung's mansion",
-        "prince gong's mansion museum", "prince gong's mansion", "prince gong mansion",
-        "西安碑林博物馆", "西安碑林", "碑林博物馆", "碑林",
-        "xi'an beilin museum", "beilin museum", "forest of stone steles", "forest of steles",
-        "成都博物馆", "成博", "chengdu museum",
-        "上海博物馆东馆", "上博东馆", "shanghai museum east",
+        "pl_su_suzhou_bowuguan",
+        "pl_dy_sanxingdui",
+        "pl_nj_nanjing_bowuyuan",
+        "pl_nj_zhongshanling",
+        "pl_nj_yunan_tongbao_jinianguan",
+        "pl_xm_gulangyu_ferry",
+        "pl_xm_xiamen_daxue",
+        "pl_hz_lingyin_feilaifeng",
+        "pl_hz_liangzhu_yizhi",
+        "pl_hz_zhejiang_bowuguan",
+        "pl_wh_hubei_bowuguan",
+        "pl_cs_hunan_bowuyuan",
+        "pl_dh_mogaoku",
+        "pl_ls_budalagong",
+        "pl_bj_yonghegong",
+        "pl_sh_tianwenguan",
+        "pl_gz_guangdong_bowuguan",
+        "pl_zz_henan_bowuyuan",
+        "pl_lj_yulong_xueshan_suodao",
+        "pl_cq_sanxia_bowuguan",
     )
 
     val OFFICIAL_EXCLUSIVE_TARGET_REFS: Set<String> = buildSet {
@@ -132,23 +153,26 @@ object AnswerBlockV2Identity {
     internal fun degradedBlockId(originalId: String, index: Int): String =
         uuidV5(DEGRADED_BLOCK_NAMESPACE, "expired:$originalId:$index")
 
-    private fun normalizeOfficialText(text: String): String {
-        val nfkc = Normalizer.normalize(text, Normalizer.Form.NFKC)
-        val folded = buildString(nfkc.length) {
-            for (ch in nfkc) {
-                when (ch) {
-                    '\u2018', '\u2019', '\u02BC', '\uFF07', '`' -> append('\'')
-                    else -> append(ch)
-                }
-            }
-        }
-        return folded.trim().replace(Regex("\\s+"), " ").lowercase()
-    }
-
+    /**
+     * Unified ADR-0018 R11 check delegating directly to [cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive]
+     * across `targetRef`, `seller`, `mor`, and combined `"$seller $mor"` so all 30 official-exclusive venues,
+     * 8-language aliases, exact short-word guards, and zero-width format-char stripping stay 100% single-sourced.
+     */
     fun isOfficialExclusiveTarget(targetRef: String, seller: String, mor: String): Boolean {
         if (targetRef in OFFICIAL_EXCLUSIVE_TARGET_REFS) return true
-        val haystack = normalizeOfficialText("$seller $mor")
-        return OFFICIAL_EXCLUSIVE_SELLER_TOKENS.any { it in haystack }
+        val combined = "$seller $mor"
+        return runCatching {
+            cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                targetRef = targetRef,
+                venueName = seller,
+            ) != null ||
+                cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                    venueName = mor,
+                ) != null ||
+                cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                    venueName = combined,
+                ) != null
+        }.getOrDefault(false)
     }
 }
 
@@ -1188,7 +1212,7 @@ object AnswerBlockV2Validator {
         val seller = requireSafeString(blk.get("seller"), 96, "$path.seller")
         val mor = requireSafeString(blk.get("mor"), 96, "$path.mor")
         val (expStr, expInstant) = requireRfc3339(blk.get("expires_at"), "$path.expires_at")
-        // ADR-0018 R11: 10 official-exclusive attractions strictly forbid commerce_action_card even when expired.
+        // ADR-0018 R11: 30 official-exclusive attractions strictly forbid commerce_action_card even when expired.
         if (AnswerBlockV2Identity.isOfficialExclusiveTarget(targetRef, seller, mor)) {
             throw AnswerBlockV2ValidationException(
                 AnswerBlockV2ErrorCode.OFFICIAL_EXCLUSIVE_COMMERCE_FORBIDDEN,

@@ -384,7 +384,18 @@
       "intro_long_en": "Crowning Longyan Mountain ~20 km northwest of downtown Zunyi, this UNESCO World Heritage site (2015) was the Yang Tusi chieftains' mountain stronghold from 1257 until its fall in 1600. Explore 6 km of stone walls, nine cliffside gates (including the steep 36-step Feihu Pass), and palace ruins. Public transit is scarce—take a ~40-min taxi or hired car, wear hiking shoes, bring your passport, and confirm afternoon entry cutoff locally.",
       "visit_minutes": 210,
       "best_time_zh": "春秋晴朗上午09:00-10:00抵游客中心从容登囤，避开夏季暴晒与雨雾湿滑石阶",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.8119,
+          "lng": 106.817
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11151508",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -643,7 +654,18 @@
       "intro_long_en": "In Suiyang County ~1.5–2 hrs northeast of Zunyi, Shuanghe Cave is Asia's longest and the world's third-longest cave network—439.7 km mapped with 115 entrances after the Oct 2025 Sino-French expedition—and joined UNESCO's Tentative List in 2025 (with 52 giant panda fossil finds). General visitors tour Shuanghe Valley and the Underground Rift; bring grippy shoes, a jacket, and your passport, and verify pricing locally.",
       "visit_minutes": 240,
       "best_time_zh": "全年皆宜且夏季绝佳避暑，建议上午出发预留大半日游览地下裂缝与双河谷",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.242358,
+          "lng": 107.276173
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q39045351",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

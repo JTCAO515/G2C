@@ -58,7 +58,18 @@
           "https://www.visitsanya.com/accommodation/atlantis-sanya-resort"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.357686,
+          "lng": 109.738761
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q97351905",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -465,7 +476,18 @@
       "intro_long_en": "Set along Yazhou Bay 40 km west of downtown, Nanshan Cultural Tourism Zone is anchored by the towering 108-meter seaside Guanyin statue, Nanshan Temple, tropical gardens, and vegetarian dining halls. Plan half a day and consider the park shuttle.",
       "visit_minutes": 240,
       "best_time_zh": "上午 08:30-11:30 顺光拍摄海上观音且避开午后极端暴晒",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.292222,
+          "lng": 109.208331
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2976528",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1033,7 +1055,18 @@
       "intro_long_en": "A 20-minute ferry ride off Haitang Bay, 5A-rated Wuzhizhou Island boasts Sanya's clearest waters for diving, snorkeling, and scenic buggy loops around dramatic cliff overlooks. Book ferry-plus-entry tickets ahead and take an early morning boat.",
       "visit_minutes": 300,
       "best_time_zh": "无风晴天搭乘 08:00-09:00 早班渡轮上岛，避开午间登岛排队与大浪",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.3115,
+          "lng": 109.762
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8039419",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

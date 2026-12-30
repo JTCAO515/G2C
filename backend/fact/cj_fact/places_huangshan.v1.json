@@ -255,7 +255,18 @@
       "intro_long_en": "Inscribed on the UNESCO World Heritage list alongside Xidi in 2000, Hongcun features an ingenious ox-shaped canal system feeding South Lake and the mirror-like Moon Pond. Visit at dawn or late afternoon to avoid midday tour groups.",
       "visit_minutes": 180,
       "best_time_zh": "清晨 06:30-08:30 或傍晚 16:30 后游览月沼与南湖，避开中午旅行团高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.003611,
+          "lng": 117.981667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4008",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -392,7 +403,18 @@
       "intro_long_en": "A UNESCO Mixed World Heritage site famed for granite spires, twisted pines, and dramatic seas of clouds. Visitors must reserve timed real-name tickets online via the official Huangshan Tourism platform and board mandatory park shuttle buses at Tangkou South Gate before riding the Yungu or Yuping cableways.",
       "visit_minutes": 480,
       "best_time_zh": "春秋季观云海（避开五一/国庆）；冬季赏雾凇雪景但须留意西海大峡谷与部分峰顶轮休封闭",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.125,
+          "lng": 118.166667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q36034",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -510,7 +532,18 @@
       "intro_long_en": "Inscribed on the UNESCO World Heritage list alongside Hongcun, Xidi is celebrated for the Ming-dynasty Hu Wenguang Memorial Archway and dozens of intact merchant residences showcasing masterwork Huizhou stone, brick, and wood carvings.",
       "visit_minutes": 150,
       "best_time_zh": "上午 08:30-11:00 或下午 15:00 后，光线斜照牌坊与马头墙层次最佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.904444,
+          "lng": 117.9875
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4010",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

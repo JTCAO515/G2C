@@ -54,7 +54,18 @@
       "intro_long_en": "With over 2,300 years of history nestled inside a horseshoe bend of the Jialing River, Langzhong Ancient City preserves a Tang–Song chessboard grid and more than a hundred Ming–Qing timber courtyard compounds where locals still live and run teahouses.",
       "visit_minutes": 360,
       "best_time_zh": "春秋两季气候最宜人；清晨07:30-09:00巷弄静谧适合扫街，傍晚红灯笼亮起后沿嘉陵江漫步尤佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.57877,
+          "lng": 105.96415
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21018339",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -289,7 +300,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.502056,
+          "lng": 106.034484
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q60763704",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -543,7 +565,18 @@
       "intro_long_en": "Set amid nine encircling hills roughly 20–25 km southwest of Langzhong Ancient City in Tiangong Town, Tiangongyuan is a 4A scenic area and National Key Cultural Heritage Site dedicated to Tang Dynasty astronomers and traditional geomancy scholars Yuan Tiangang and Li Chunfeng, who retired here.",
       "visit_minutes": 120,
       "best_time_zh": "春秋晴日安排半日包车游览，避开雨天山路湿滑",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.45795,
+          "lng": 105.85942
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21017436",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -1,0 +1,151 @@
+{
+  "schema": "G2C-Android-Play-Data-Safety.v1",
+  "application_id": "space.go2china.app",
+  "target_sdk": 36,
+  "min_sdk": 26,
+  "encrypted_in_transit": true,
+  "cleartext_traffic_permitted": false,
+  "allow_backup": false,
+  "supports_account_deletion": true,
+  "in_app_deletion_path": "Settings -> Delete account & data (CLEANUP-API@1)",
+  "account_deletion_url": "https://go2china.space/account-deletion",
+  "privacy_policy_url": "https://go2china.space/privacy",
+  "sells_user_data": false,
+  "uses_advertising_id": false,
+  "ad_id_permission_removed": true,
+  "zero_ad_sdk": true,
+  "play_billing_digital_skus": [],
+  "external_web_checkout_for_digital_pass": false,
+  "allowed_release_permissions": [
+    "android.permission.INTERNET",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "forbidden_permissions": [
+    "android.permission.ACCESS_BACKGROUND_LOCATION",
+    "android.permission.READ_MEDIA_IMAGES",
+    "android.permission.READ_MEDIA_VIDEO",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.CAMERA",
+    "android.permission.READ_CONTACTS",
+    "android.permission.READ_SMS",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.QUERY_ALL_PACKAGES",
+    "com.google.android.gms.permission.AD_ID"
+  ],
+  "data_types": [
+    {
+      "category": "Personal info",
+      "data_type": "Email address",
+      "collected": true,
+      "shared": false,
+      "ephemeral": false,
+      "required": true,
+      "purposes": ["Account management", "Fraud prevention, security, and compliance"],
+      "permissions": ["android.permission.INTERNET"],
+      "storage_note": "Credentials encrypted via Android Keystore AES-256-GCM in noBackupFilesDir; erased on sign-out and CLEANUP-API@1 deletion."
+    },
+    {
+      "category": "Personal info",
+      "data_type": "User IDs",
+      "collected": true,
+      "shared": false,
+      "ephemeral": false,
+      "required": true,
+      "purposes": ["Account management", "App functionality"],
+      "permissions": ["android.permission.INTERNET"],
+      "storage_note": "Opaque account subject ID; irreversibly retired via CLEANUP-API@1."
+    },
+    {
+      "category": "Personal info",
+      "data_type": "Name",
+      "collected": true,
+      "shared": false,
+      "ephemeral": false,
+      "required": false,
+      "purposes": ["Personalization"],
+      "permissions": ["android.permission.INTERNET"],
+      "storage_note": "Optional traveler nickname & birth month-year only (no birth day); editable and erasable."
+    },
+    {
+      "category": "Messages",
+      "data_type": "Other in-app messages",
+      "collected": true,
+      "shared": false,
+      "ephemeral": false,
+      "required": false,
+      "purposes": ["App functionality", "Personalization"],
+      "permissions": ["android.permission.INTERNET"],
+      "storage_note": "Gated by explicit opt-in AI processing toggle (default false); zero third-party model training (ADR-0020)."
+    },
+    {
+      "category": "Location",
+      "data_type": "Approximate location",
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "required": false,
+      "purposes": ["App functionality"],
+      "permissions": ["android.permission.ACCESS_COARSE_LOCATION"],
+      "storage_note": "Foreground on-demand only after explicit consent dialog; rounded to ~100m for nearby search; never persisted as tracks."
+    },
+    {
+      "category": "Location",
+      "data_type": "Precise location",
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "required": false,
+      "purposes": ["App functionality"],
+      "permissions": ["android.permission.ACCESS_FINE_LOCATION"],
+      "storage_note": "Foreground on-demand only for user-triggered map/taxi handoff; zero background location permission."
+    },
+    {
+      "category": "Audio",
+      "data_type": "Voice or sound recordings",
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "required": false,
+      "purposes": ["App functionality"],
+      "permissions": ["android.permission.RECORD_AUDIO"],
+      "storage_note": "Recorded only during explicit hold-to-talk translation; never recorded in background."
+    },
+    {
+      "category": "Photos and videos",
+      "data_type": "Photos",
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "required": false,
+      "purposes": ["App functionality"],
+      "permissions": ["android.permission.INTERNET"],
+      "storage_note": "Selected via system Photo Picker (zero storage permission); EXIF metadata stripped before upload."
+    },
+    {
+      "category": "Device or other IDs",
+      "data_type": "Push registration token",
+      "collected": true,
+      "shared": false,
+      "ephemeral": false,
+      "required": false,
+      "purposes": ["App functionality"],
+      "permissions": ["android.permission.POST_NOTIFICATIONS"],
+      "storage_note": "Zero-PII lock-screen push router; unbound on sign-out and account deletion."
+    },
+    {
+      "category": "App info and performance",
+      "data_type": "Diagnostics",
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "required": false,
+      "purposes": ["Analytics", "App functionality"],
+      "permissions": ["android.permission.INTERNET"],
+      "storage_note": "Minimal zero-PII latency/error codes; release R8 strips android.util.Log v/d/i."
+    }
+  ]
+}

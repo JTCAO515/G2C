@@ -4,10 +4,13 @@ import cn.go2china.android.hk.core.HkRequest
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.lio.v4.AnswerBlockV2Batch
 import cn.go2china.android.hk.lio.v4.LioBlocks1Payload
+import cn.go2china.android.hk.lio.v4.LioV4WireBlockExtractor
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
 import java.net.URLEncoder
 import java.security.MessageDigest
+import java.time.Instant
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
@@ -136,17 +139,18 @@ internal object LioWire {
 
     fun decodeTimeline(
         body: ByteArray, expectedConversationId: String? = null, before: String? = null, version: Int = 4,
-        session: HkClient? = null,
-    ): LioPage = decodePage(response(body), expectedConversationId, before, version, session)
+        session: HkClient? = null, locale: G2CLocale = G2CLocale.EN, now: Instant = Instant.now(),
+    ): LioPage = decodePage(response(body), expectedConversationId, before, version, session, locale, now)
 
     internal fun decodePage(
         root: JsonObject, expectedConversationId: String?, before: String?, version: Int, session: HkClient?,
+        locale: G2CLocale = G2CLocale.EN, now: Instant = Instant.now(),
     ): LioPage {
         val r = root.only("version conversation_id messages next_before")
         require(version in 1..4 && r.text("version") == "LIO-timeline.$version")
         val chat = r.optional("conversation_id")?.let(::cid)
         require(expectedConversationId == null || chat == expectedConversationId)
-        val messages = r.rows("messages", 20).map { message(it, version) }
+        val messages = r.rows("messages", 20).map { message(it, version, locale, now) }
         val ids = messages.map { it.messageId }
         val cursor = r.optional("next_before")
         require(ids.distinct().size == ids.size && ids.none { it == before })
@@ -155,10 +159,24 @@ internal object LioWire {
         return LioPage(chat, messages, cursor, session)
     }
 
+    private val v4OptionalStructuredFields = setOf(
+        "blocks",
+        "lio_blocks",
+        "answer_blocks_v2",
+        "answer_block_v2",
+        "effects",
+    )
+
     // Validate the plain answer against every ordered v4 section before projecting it.
-    private fun message(r: JsonObject, version: Int): LioMessage {
+    private fun message(r: JsonObject, version: Int, locale: G2CLocale, now: Instant): LioMessage {
         val common = "message_id text answer status failure activity sources trip memory"
-        r.only(if (version == 4) "$common segments question_groups profile notices exits progress" else common)
+        if (version == 4) {
+            val requiredKeys = "$common segments question_groups profile notices exits progress".split(' ').toSet()
+            val actualKeys = r.keySet()
+            require(requiredKeys.all { it in actualKeys } && actualKeys.all { it in requiredKeys || it in v4OptionalStructuredFields })
+        } else {
+            r.only(common)
+        }
         val status = r.text("status")
         val failure = r.optional("failure")
         require(when (status) {
@@ -187,9 +205,15 @@ internal object LioWire {
                 it.text("text")
             }
         } else null
+        val (blocks1, answerBlocksV2) = if (version == 4 && status == "completed") {
+            LioV4WireBlockExtractor.extractFromMessageObject(r, locale = locale, now = now)
+        } else {
+            null to null
+        }
         return LioMessage(mid(r.text("message_id")), bounded(r.text("text"), 12000), answer,
             status, failure, progress, citations.map { it.title }, sections, activity,
-            if (version == 4) r.field("trip").takeUnless { it.isJsonNull }?.obj()?.chatItinerary() else null, citations)
+            if (version == 4) r.field("trip").takeUnless { it.isJsonNull }?.obj()?.chatItinerary() else null,
+            citations, blocks1, answerBlocksV2)
     }
 
     private fun presentation(r: JsonObject, answer: String): List<ReplySection> {

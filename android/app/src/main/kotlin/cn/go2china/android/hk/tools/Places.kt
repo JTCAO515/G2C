@@ -138,6 +138,20 @@ internal fun Form.taxi(): Spec {
     }
 }
 
+private val allowedHotelApiHost = Regex("^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\\.go2china\\.space$")
+private val hotelOutToken = Regex("^[a-zA-Z0-9_-]{22}$")
+
+internal fun isValidHotelOutUrl(
+    url: String,
+    apiHost: String = cn.go2china.android.BuildConfig.G2C_API_HOST,
+): Boolean {
+    val normalizedHost = apiHost.trim().lowercase()
+    if (normalizedHost.isEmpty() || !allowedHotelApiHost.matches(normalizedHost)) return false
+    val prefix = "https://$normalizedHost/v1/tools/hotel/out/"
+    if (!url.startsWith(prefix)) return false
+    return hotelOutToken.matches(url.removePrefix(prefix))
+}
+
 internal fun Form.hotel(): Spec {
     val start = date(Day)
     val end = date(Checkout)
@@ -156,7 +170,7 @@ internal fun Form.hotel(): Spec {
             row.text("address_zh")
             row.expect("foreign_guests", "unknown")
             val url = row.text("booking_url")
-            require(url.matches(Regex("""https://api-beta\.go2china\.space/v1/tools/hotel/out/[a-zA-Z0-9_-]{22}""")))
+            require(isValidHotelOutUrl(url))
             val price = if (row.has("price_cny") || row.has("price_kind")) {
                 row.expect("price_kind", "reference")
                 val amount = row.block("price_cny")

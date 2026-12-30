@@ -65,6 +65,68 @@ def test_caddyfile_overwrites_x_real_ip_and_strips_spoofable_forwarded_headers()
     assert "header_up -Forwarded" in block
 
 
+def test_caddyfile_production_api_go2china_space_site_block():
+    """Audit #1 / §1.1: production api.go2china.space block with TLS, security headers, body limit, and timeouts."""
+    repo_root = Path(__file__).resolve().parents[3]
+    caddyfile = (repo_root / "deploy" / "hk" / "Caddyfile").read_text(encoding="utf-8")
+
+    # Balanced braces across the whole Caddyfile.
+    depth = 0
+    for ch in caddyfile:
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            assert depth >= 0, "unmatched closing brace in Caddyfile"
+    assert depth == 0, "unclosed brace in Caddyfile"
+
+    # Ordering: api-beta -> api -> jtadmin (keeps jtadmin final for install.sh append-only contract).
+    idx_beta = caddyfile.index("\napi-beta.go2china.space {\n")
+    idx_prod = caddyfile.index("\napi.go2china.space {\n")
+    idx_admin = caddyfile.index("\njtadmin.go2china.space {\n")
+    assert idx_beta < idx_prod < idx_admin
+
+    # Simulate deploy/hk/jt-workbench/install.sh append-only check against CJ-only prefix.
+    raw = caddyfile.encode("utf-8")
+    admin_header = b"\njtadmin.go2china.space {\n"
+    cj_only_prefix = raw[: raw.index(admin_header)] + b"\n"
+    assert admin_header not in cj_only_prefix
+    assert raw.startswith(cj_only_prefix.rstrip(b"\n") + b"\n" + admin_header)
+    assert raw.count(admin_header) == 1
+
+    match = re.search(r"\napi\.go2china\.space\s*\{(.*?)\n\}", caddyfile, flags=re.DOTALL)
+    assert match is not None, "api.go2china.space block missing in Caddyfile"
+    block = match.group(1)
+
+    # TLS ACME Let's Encrypt parity with api-beta / jtadmin.
+    assert "issuer acme" in block
+    assert "https://acme-v02.api.letsencrypt.org/directory" in block
+
+    # Request body limit, response security headers, and server fingerprint removal.
+    assert re.search(r"request_body\s*\{\s*max_size\s+10MB\s*\}", block), block
+    assert 'Strict-Transport-Security "max-age=31536000"' in block
+    assert 'X-Content-Type-Options "nosniff"' in block
+    assert 'X-Frame-Options "DENY"' in block
+    assert 'Referrer-Policy "no-referrer"' in block
+    assert "\n\t\t-Server\n" in block
+
+    # Upstream proxy to actual HK API listener api:8765 with SSE flush and bounded transport timeouts.
+    assert "reverse_proxy api:8765 {" in block
+    assert "api:8000" not in block
+    assert "flush_interval -1" in block
+    assert "header_up X-Forwarded-Proto https" in block
+    assert re.search(r"header_up\s+X-Real-IP\s+\{(?:remote_host|http\.request\.remote\.host)\}", block), block
+    assert "header_up -Forwarded" in block
+    assert "dial_timeout 10s" in block
+    assert "response_header_timeout 300s" in block
+
+    # Preserve Caddy single-hop X-Forwarded-For for login_throttle / extract_client_ip; keep beta content103 isolated.
+    assert "trusted_proxies" not in block
+    assert "-X-Forwarded-For" not in block
+    assert "internal-103" not in block
+    assert "content103" not in block
+
+
 def test_redeem_rate_limiter_never_evicts_active_buckets_and_isolates_unknown_merchants():
     clock = {"t": 100.0}
     limiter = RedeemRateLimiter(

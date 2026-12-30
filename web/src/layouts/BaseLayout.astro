@@ -1,13 +1,19 @@
 ---
 import '../styles/v2.css';
 import { SITE_URL, PAGE_LOCALES, type PageLocaleCode } from '../data/seo';
-import { buildSmartAppBannerContent } from '../lib/aasa';
+import {
+  assertAppleIdsConfigured,
+  buildSmartAppBannerContent,
+  mergeAasaEnv,
+  resolveAppStoreId,
+} from '../lib/aasa';
 
 interface Props {
   locale: PageLocaleCode;
   title: string;
   description: string;
   canonical: string;
+  robots?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogType?: 'website' | 'article';
@@ -22,6 +28,7 @@ const {
   title,
   description,
   canonical,
+  robots,
   ogTitle = title,
   ogDescription = description,
   ogType = 'website',
@@ -40,11 +47,11 @@ const fontPreload = isRtl
     ? '/assets/fonts/onest-cyrillic-700-normal.woff2'
     : '/assets/fonts/onest-latin-700-normal.woff2';
 
-const appStoreId =
-  import.meta.env.PUBLIC_APP_STORE_ID ??
-  (typeof process !== 'undefined' ? process.env.PUBLIC_APP_STORE_ID ?? process.env.APPLE_APP_STORE_ID : undefined);
+const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined;
+const aasaEnv = mergeAasaEnv(import.meta.env, runtimeEnv);
+assertAppleIdsConfigured(aasaEnv);
 const smartAppBanner = buildSmartAppBannerContent({
-  appStoreId,
+  appStoreId: resolveAppStoreId(aasaEnv),
   canonicalUrl: canonical,
 });
 ---
@@ -55,6 +62,7 @@ const smartAppBanner = buildSmartAppBannerContent({
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <meta name="theme-color" content="#FAF7F5" />
     {smartAppBanner && <meta name="apple-itunes-app" content={smartAppBanner} />}
     <link rel="canonical" href={canonical} />

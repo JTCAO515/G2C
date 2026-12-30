@@ -226,7 +226,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.811352,
+          "lng": 108.395064
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405884",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -287,7 +298,18 @@
       "intro_long_en": "Rising beside the Yong River across 18 forested hills, Qingxiu Mountain embodies Nanning's reputation as China's 'Green City.' Highlights include the Ming-era Longxiang Pagoda, lush tropical botanical gardens, and sweeping river views.",
       "visit_minutes": 210,
       "best_time_zh": "清晨或秋冬季清爽晴日入园，夏季注意防晒防蚊",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.79,
+          "lng": 108.39
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q24837771",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

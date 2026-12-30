@@ -610,11 +610,17 @@ struct LioCommerceC2Tests {
 
     @Test func all30OfficialOnlyURLsAndRedirectWrapsBlockedWhileGenericHostsAndIndependentMuseumsStayUnblocked() throws {
         let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
-        let exclusiveRules = LioAttractionBookingRule.all.filter { !$0.partnerLinks }
+        let exclusiveRules = LioAttractionBookingRule.all.filter { $0.officialOnly || !$0.partnerLinks }
         #expect(exclusiveRules.count == 30)
+        #expect(exclusiveRules.allSatisfy { $0.officialOnly && !$0.partnerLinks })
 
-        // P0-2: Every single one of the 30 official-exclusive venues MUST be blocked by URL-only AND Trip.com/Klook redirect wraps.
+        // P0-2 / ADR-0018: Every single one of the 30 official-exclusive venues MUST be blocked by rule, URL-only, AND Trip.com/Klook redirect wraps.
+        let samplePartnerLink = LioAttractionPartner.Link(partner: .tripCom, url: try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=sight")))
         for rule in exclusiveRules {
+            #expect(
+                LioAffiliateLinkBuilder.buildAttractionLink(for: rule, link: samplePartnerLink, config: config) == nil,
+                "Rule-level officialOnly bypass for \(rule.id)"
+            )
             let directURL = rule.officialChannel.url
             #expect(
                 LioAffiliateLinkBuilder.build(baseURL: directURL, partner: .tripCom, config: config) == nil,
@@ -645,7 +651,7 @@ struct LioCommerceC2Tests {
             "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
             "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html",
             "https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html",
-            "https://www.lijiang.cn/article/133126.html",
+            "https://www.lijiang.cn/news/travel/article/180993.html",
         ]
         for raw in fiveSharedHostURLs {
             let u = try #require(URL(string: raw))
@@ -663,6 +669,9 @@ struct LioCommerceC2Tests {
             "https://www.ctnews.com.cn/dongtai/unrelated.html",
             "https://cq.cnr.cn/news/unrelated.shtml",
             "https://m.tibetcti.com/unrelated",
+            "https://wlt.xizang.gov.cn/unrelated.html",
+            "https://www.cq.gov.cn/unrelated.html",
+            "https://news.xmnn.cn/unrelated.html",
         ]
         for raw in unrelatedSharedHostURLs {
             let u = try #require(URL(string: raw))

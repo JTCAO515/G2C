@@ -100,6 +100,22 @@
     <fields>;
     <init>(...);
 }
+-keep class cn.go2china.android.hk.me.PlayDataSafety* {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.lio.v4.LioV4Cursor* {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.lio.v4.LioV4Snapshot* {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.lio.v4.LioV4Turn* {
+    <fields>;
+    <init>(...);
+}
 -keep class cn.go2china.android.hk.push.PushNotificationMessage {
     <fields>;
     <init>(...);
@@ -115,8 +131,9 @@
     public <init>(...);
 }
 
-# Strip verbose/debug Android log calls in release builds (prevents accidental runtime PII/token log leakage).
+# Strip verbose/debug/info Android log calls in release builds (prevents accidental runtime PII/token log leakage).
 -assumenosideeffects class android.util.Log {
     public static int v(...);
     public static int d(...);
+    public static int i(...);
 }

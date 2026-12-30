@@ -20,9 +20,12 @@ internal fun interface HkTransport {
 
 private const val HOST = "api-beta.go2china.space"
 private const val LIMIT = 16 * 1024 * 1024
+private val REPEATABLE_SAFE_RESPONSE_HEADERS = setOf("vary", "via", "link", "cache-control", "warning")
 
 internal fun activeHkApiHost(): String =
-    cn.go2china.android.BuildConfig.G2C_API_HOST.ifBlank { HOST }
+    cn.go2china.android.BuildConfig.G2C_API_HOST.trim().ifEmpty {
+        if (cn.go2china.android.BuildConfig.DEBUG) HOST else "api.go2china.space"
+    }
 
 private fun accepted(ok: Boolean) {
     if (!ok) throw IOException("Unsupported HK exchange")
@@ -50,7 +53,7 @@ internal fun HkRequest.validate() {
         accepted(value.length in 1..512 && value.all { it in ' '..'~' })
         accepted(when (key.lowercase()) {
             "accept" -> true
-            "last-event-id" -> value.matches(Regex("[0-9]{1,19}"))
+            "last-event-id" -> value.matches(Regex("(?:seq:)?[0-9]{1,19}"))
             "x-cj-trip-content" -> value == "provenance.1"
             else -> false
         })
@@ -159,8 +162,15 @@ internal object HkHttps : HkTransport {
             val name = header.substringBefore(':').lowercase()
             accepted(':' in header && name.matches(Regex("[a-z0-9-]+")))
             if (name == "set-cookie") continue
-            accepted(name !in headers)
-            headers[name] = header.substringAfter(':').trim()
+            val value = header.substringAfter(':').trim()
+            if (name in headers) {
+                accepted(name in REPEATABLE_SAFE_RESPONSE_HEADERS)
+                val combined = headers.getValue(name) + ", " + value
+                accepted(combined.length <= 4096)
+                headers[name] = combined
+            } else {
+                headers[name] = value
+            }
         }
         accepted(headers["content-encoding"]?.lowercase() in setOf(null, "identity"))
         val size = headers["content-length"]

@@ -246,7 +246,18 @@
           "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 33.307003,
+          "lng": 103.813033
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404634",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -373,7 +384,18 @@
         "Do NOT book your hotel right next to the HSR station unless transiting—stay near Jiuzhaigou Park Entrance / Zhangzha Town.",
         "HSR tickets sell out fast in peak autumn; book on 12306 as soon as the 15-day window opens. Step off slowly at ~2,977 m elevation."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.747683,
+          "lng": 103.613244
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q133450192",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -435,7 +457,18 @@
       "intro_long_en": "Inscribed alongside Jiuzhaigou in 1992, Huanglong showcases luminous terraced travertine pools ~35–40 min from Huanglongjiuzhai HSR Station. Peak admission (Jun 1–Dec 15) is 170 CNY and off-peak (Dec 16–May 31) is 60 CNY; cableway (80 CNY up / 40 CNY down) and upper shuttle bus are extra. Because altitude reaches 3,576–3,900 m, ride the cable car up and walk slowly downhill.",
       "visit_minutes": 240,
       "best_time_zh": "7-10月水量最丰、彩池最艳；如对高反敏感，可先游低海拔九寨沟适应1晚后再来黄龙",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.740756,
+          "lng": 103.831077
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4107",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -497,7 +530,18 @@
         "You step out at 3,448 m—take it easy handling luggage and descend to lower-elevation Zhangzha Town (~2,000 m) to rest.",
         "Keep a backup Chengdu HSR plan in winter/storm seasons, and never pack pressurized oxygen cans for flights."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.854167,
+          "lng": 103.685278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2875838",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

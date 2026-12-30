@@ -1,6 +1,10 @@
 package cn.go2china.android.hk.lio
 
 import cn.go2china.android.hk.core.*
+import cn.go2china.android.hk.lio.v4.AnswerBlockV2Batch
+import cn.go2china.android.hk.lio.v4.AnswerBlockV2Identity
+import cn.go2china.android.hk.lio.v4.LioBlocks1Payload
+import cn.go2china.android.hk.lio.v4.LioV4WireBlockExtractor
 import cn.go2china.android.hk.me.ConsentKind
 import cn.go2china.android.hk.me.Food
 import cn.go2china.android.hk.me.MeApi
@@ -11,11 +15,13 @@ import cn.go2china.android.hk.trips.GuideStop
 import cn.go2china.android.hk.trips.Trips
 import cn.go2china.android.hk.trips.containsHan
 import cn.go2china.android.hk.trips.guideFrom
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
 import java.net.URI
 import java.net.URISyntaxException
 import java.text.Normalizer
+import java.time.Instant
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
@@ -162,6 +168,8 @@ internal class AnswerEvidence(
     val preferences: List<UsedPreference>,
     val memoryPrompt: Boolean,
     val hiddenMemory: Boolean = false,
+    val blocks1: LioBlocks1Payload? = null,
+    val answerBlocksV2: AnswerBlockV2Batch? = null,
 )
 
 /** Explicit action eligibility for every tool & catalogue card; prevents invalid routes or fake details. */
@@ -659,8 +667,20 @@ private fun JsonObject.preferences(): List<UsedPreference> {
     return used
 }
 
-internal fun decodeEvidence(rich: JsonObject, answer: String): AnswerEvidence {
-    require(rich.text("version") == "LIO-answer-rich.2" && rich.toString().toByteArray().size <= 16384)
+internal fun decodeEvidence(
+    rich: JsonObject,
+    answer: String,
+    locale: G2CLocale = G2CLocale.EN,
+    now: Instant = Instant.now(),
+): AnswerEvidence {
+    val version = rich.text("version")
+    require(version == "LIO-answer-rich.2" || version == AnswerBlockV2Identity.SCHEMA_VERSION)
+    val maxBytes = if (version == AnswerBlockV2Identity.SCHEMA_VERSION) {
+        AnswerBlockV2Identity.MAX_PAYLOAD_UTF8_BYTES
+    } else {
+        16384
+    }
+    require(rich.toString().toByteArray().size <= maxBytes)
     val show = rich.get("show")?.takeIf { it.isJsonObject }?.asJsonObject
     val cards = rich.validCards("cards", "type") { it.tool() } +
         if (show != null && show.keySet() == setOf("version", "cards") && optionalCard { show.text("version") } == "cards.1") {
@@ -668,7 +688,24 @@ internal fun decodeEvidence(rich: JsonObject, answer: String): AnswerEvidence {
         } else emptyList()
     val memory = rich.get("memory")?.takeIf { it.isJsonObject }?.asJsonObject
     val preferences = memory?.let { optionalCard { it.preferences() } }.orEmpty()
-    return AnswerEvidence(rich.spans(answer), cards, preferences, memory != null && optionalCard { memory.text("prompt") } == "consent")
+    val blocks1 = LioV4WireBlockExtractor.extractBlocks1(rich.get("blocks") ?: rich.get("lio_blocks"))
+    val answerBlocksV2 = if (version == AnswerBlockV2Identity.SCHEMA_VERSION) {
+        LioV4WireBlockExtractor.extractAnswerBlockV2(
+            rich.get("answer_block_v2") ?: rich.get("answer_blocks_v2"),
+            locale = locale,
+            now = now,
+        )
+    } else {
+        null
+    }
+    return AnswerEvidence(
+        places = rich.spans(answer),
+        cards = cards,
+        preferences = preferences,
+        memoryPrompt = memory != null && optionalCard { memory.text("prompt") } == "consent",
+        blocks1 = blocks1,
+        answerBlocksV2 = answerBlocksV2,
+    )
 }
 
 internal class ReplyOrigin(private val client: HkClient, page: LioPage, private val message: LioMessage) {
@@ -681,11 +718,34 @@ internal class ReplyOrigin(private val client: HkClient, page: LioPage, private 
     }
 
     // A compatible original may also be projected on v4. No automatic fallback or change of send version.
-    fun cards(): AnswerEvidence? {
+    fun cards(): AnswerEvidence? = readCards(preferAnswerBlockV2 = false, locale = G2CLocale.EN, now = Instant.now())
+
+    /**
+     * Reads `AnswerBlock.v2` rich evidence on `/v2/lio/timeline` (falling back cleanly to
+     * `LIO-answer-rich.2` if the server or offline probe rejects `accepts=AnswerBlock.v2` with 400/404).
+     */
+    fun cardsV2(locale: G2CLocale = G2CLocale.EN, now: Instant = Instant.now()): AnswerEvidence? {
+        if (message.itinerary != null) return readCards(preferAnswerBlockV2 = false, locale = locale, now = now)
+        return try {
+            readCards(preferAnswerBlockV2 = true, locale = locale, now = now)
+        } catch (failure: HkFailure) {
+            if (failure.status == 400 || failure.status == 404) {
+                readCards(preferAnswerBlockV2 = false, locale = locale, now = now)
+            } else {
+                throw failure
+            }
+        }
+    }
+
+    private fun readCards(preferAnswerBlockV2: Boolean, locale: G2CLocale, now: Instant): AnswerEvidence? {
         val plan = message.itinerary
         val version = if (plan == null) 2 else 3
         require(if (plan == null) message.answer.isNotBlank() else plan.contentVersion != "structured.4")
-        val accepts = if (plan == null) "LIO-answer-rich.2" else "LIO-answer-rich.1"
+        val accepts = when {
+            plan != null -> "LIO-answer-rich.1"
+            preferAnswerBlockV2 -> AnswerBlockV2Identity.SCHEMA_VERSION
+            else -> "LIO-answer-rich.2"
+        }
         val path = query("/v$version/lio/timeline", "conversation_id" to conversation, "before" to before,
             "accepts" to accepts)
         val reply = client.call(HkRequest("GET", path, maxResponseBytes = 2_000_000))
@@ -707,11 +767,11 @@ internal class ReplyOrigin(private val client: HkClient, page: LioPage, private 
                 rich = value.asJsonObject
             }
         }
-        val match = LioWire.decodePage(root, conversation, before, version, client).messages
+        val match = LioWire.decodePage(root, conversation, before, version, client, locale, now).messages
             .singleOrNull { it.messageId == message.messageId } ?: return null
         require(match.answer == message.answer && match.text == message.text && match.status == "completed")
         val parts = rich ?: return null
-        val evidence = if (plan == null) decodeEvidence(parts, message.answer) else {
+        val evidence = if (plan == null) decodeEvidence(parts, message.answer, locale = locale, now = now) else {
             require(parts.only("version memory").text("version") == accepts && parts.toString().toByteArray().size <= 16384)
             val memory = parts.field("memory").obj().only("used used_total")
             AnswerEvidence(emptyList(), emptyList(), memory.preferences(), false)
@@ -729,7 +789,15 @@ internal class ReplyOrigin(private val client: HkClient, page: LioPage, private 
         }
         client.current()
         if (authorized) return evidence
-        return AnswerEvidence(evidence.places, evidence.cards, emptyList(), false, hiddenMemory = true)
+        return AnswerEvidence(
+            places = evidence.places,
+            cards = evidence.cards,
+            preferences = emptyList(),
+            memoryPrompt = false,
+            hiddenMemory = true,
+            blocks1 = evidence.blocks1,
+            answerBlocksV2 = evidence.answerBlocksV2,
+        )
     }
 
     fun trip(): Map<String, GuideStop>? {

@@ -28,7 +28,7 @@
 |---|---|---|
 | **Data Used to Track You（用于追踪你的数据）** | **None（无 / 不勾选任何项）** | `ios/App/PrivacyInfo.xcprivacy`：`NSPrivacyTracking = false`、`NSPrivacyTrackingDomains = []`；隐私政策 2.0 §3、§5「我们不接入第三方广告、跨应用追踪或商业统计 SDK，不出售你的个人信息」 |
 | **Do you collect data from this app?** | **Yes**（共 15 项数据类型，全部 `Linked = Yes`、`Tracking = No`） | 见 §1.2a 正向矩阵与 §1.2b 反向矩阵 |
-| **Required Reason APIs（`NSPrivacyAccessedAPITypes`）** | `NSPrivacyAccessedAPICategoryFileTimestamp`（`C617.1`）、`NSPrivacyAccessedAPICategorySystemBootTime`（`35F9.1`）、`NSPrivacyAccessedAPICategoryUserDefaults`（`CA92.1`） | `ios/App/PrivacyInfo.xcprivacy`（3 类全部申报理由码，与自动化门禁双向校验） |
+| **Required Reason APIs（`NSPrivacyAccessedAPITypes`）** | `NSPrivacyAccessedAPICategoryFileTimestamp`（`C617.1`）、`NSPrivacyAccessedAPICategorySystemBootTime`（`35F9.1`）、`NSPrivacyAccessedAPICategoryUserDefaults`（`CA92.1`、`1C8F.1`） | `ios/App/PrivacyInfo.xcprivacy` 与 `ios/Widgets/PrivacyInfo.xcprivacy`（App Group `group.g2c.offline` 补齐 `1C8F.1`，与自动化门禁双向校验） |
 | **Privacy Policy URL** | `https://go2china.space/privacy` | `ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift`；与 `docs/privacy/privacy-policy.md` → `web/privacy.html` SHA-256 字节级同源 |
 | **Support URL / Email** | `admin@go2china.space`（支持页 `https://go2china.space/support`，条款页 `https://go2china.space/terms`） | 隐私政策 2.0 §1、§3、§5、§8；`backend/auth/cj_auth/verification_email_templates.py` |
 
@@ -37,8 +37,8 @@
 > `ios/CJProbeApp.xcodeproj/project.pbxproj` 中 `CJProbeApp` 的 `Production` 与 `AppStore` 配置均已与提审要求完全对齐：
 > 1. `EXCLUDED_SOURCE_FILE_NAMES = "AppIcon*.png";`（不再排除 `ios/App/PrivacyInfo.xcprivacy` 与 `BetaAssets.xcassets`，并设置 `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;`）；
 > 2. `Production` 保持兼容设置 `INFOPLIST_PREPROCESSOR_DEFINITIONS = "$(inherited) G2C_DEMO_BETA_PLIST=1"`、`G2C_GOOGLE_IOS_CLIENT`、`MARKETING_VERSION = 0.1.0`、`CURRENT_PROJECT_VERSION = 2` 与 `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Beta.entitlements`；
-> 3. 新增独立 `G2CAppStore` Scheme 与 `AppStore` 配置（`ios/App/AppStore.xcconfig`，`MARKETING_VERSION = 1.0.0`、`G2C_APP_STORE_RELEASE`、`G2C_APP_STORE_PLIST=1`、`G2CStorefrontPolicy = overseas_excluding_mainland_china`，零 `G2C_DEMO_BETA`，彻底关闭 `G2C_COMMERCE_PREVIEW_MODE_ENABLED`、`G2C_CHAT_REVIEW_CONSENT_ENABLED` 与 `G2C_COMMERCE_ESIM_ENABLED`）；
-> 4. `ios/App/Info.plist` 将全部 5 项系统权限描述（含 `NSPhotoLibraryAddUsageDescription`）移出 `#if G2C_DEMO_BETA_PLIST` 条件宏并附 8 语 `.lproj/InfoPlist.strings`，`G2CWidgets` 的 `Production` / `AppStore` 配置同步对齐 entitlements（`group.g2c.offline`）。
+> 3. 新增独立 `G2CAppStore` Scheme 与 `AppStore` 配置（`ios/App/AppStore.xcconfig`，`MARKETING_VERSION = 1.0.0`、`G2C_APP_STORE_RELEASE`、`G2C_APP_STORE_PLIST=1`、`G2CStorefrontPolicy = overseas_excluding_mainland_china`，零 `G2C_DEMO_BETA`，彻底关闭 `G2C_COMMERCE_PREVIEW_MODE_ENABLED`、`G2C_CHAT_REVIEW_CONSENT_ENABLED`、`G2C_COMMERCE_ESIM_ENABLED`、`G2C_COMMERCE_HOTEL_ENABLED` 与 `G2C_TRIP_PASS_STORE_ENABLED`）；
+> 4. `ios/App/Info.plist` 将全部 6 项系统权限描述（含 `NSPhotoLibraryAddUsageDescription` 与 `NSAlarmKitUsageDescription`）及 `UIBackgroundModes: ["audio"]` 移出 `#if G2C_DEMO_BETA_PLIST` 条件宏并附 8 语 `.lproj/InfoPlist.strings`，`G2CWidgets` 同步打包独立 `ios/Widgets/PrivacyInfo.xcprivacy`（声明 `1C8F.1`）并对齐 entitlements（`group.g2c.offline`）。
 
 ---
 
@@ -105,7 +105,7 @@
 > **三层 AI 模型供应商边界（严格按代码事实分层，绝不混淆生产与离线评测）**：
 > 1. **第一层 · 生产 App 线上实时 LLM API（仅 2 家）**：**阿里云百炼 DashScope（北京）** 与 **DeepSeek（中国大陆）**（`backend/agent/cj_agent/provider.py`、`backend/cj_api/real_services.py`、`deploy/hk/configuration.py`）。我方不用于训练，不授权第三方用于训练，按企业 API 条款执行（提审前归档厂商 API 条款/DPA 凭证）。
 > 2. **第二层 · 内部离线评测平台 LioLab 5 家活跃白名单（`five-provider-no-anthropic-v1`，与生产及真实用户请求完全隔离）**：`lab/lib/providers.ts` 锁定 `ACTIVE_PROVIDERS = ['openai', 'google', 'dashscope', 'deepseek', 'hunyuan']`，涵盖 **DeepSeek、阿里云百炼 DashScope（千问/Qwen）、OpenAI（ChatGPT）、Google（Gemini）、腾讯混元 Hunyuan（TokenHub）** 共 5 家活跃供应商，仅用于离线合成题/质量基准盲评，**不接入香港生产 API/worker 实时用户对话**。
-> 3. **第三层 · Anthropic, PBC（Claude）已停用状态 + `G2CAppStore` 彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`**：Anthropic 已在 PR `#3615` 从 LioLab 白名单移除运行时依赖，**无任何生产实时 LLM API 出站流量**。`G2CAppStore` 正式发版配置（`tooling/release/app_flags.json` `appstore` 节与 `ios/App/AppStore.xcconfig`）已彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`、`G2C_COMMERCE_PREVIEW_MODE_ENABLED` 与 `G2C_COMMERCE_ESIM_ENABLED`（且 `LioChatReviewConsentFeature` 在 App Store Release 模式下硬编码 fail-closed 返回 `false`），首屏与设置页不再出现任何 Anthropic 错误分析弹窗；仅 TestFlight `release` 节暂保留用于内部测试核验。
+> 3. **第三层 · Anthropic, PBC（Claude）已停用状态 + 全渠道彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`**：Anthropic 已在 PR `#3615` 从 LioLab 白名单移除运行时依赖，**无任何生产实时 LLM API 出站流量**，且 iOS 客户端已清除全部 Anthropic/Claude 跨境文案。`tooling/release/app_flags.json`（`appstore` 与 TestFlight `release` 节）与 `ios/App/AppStore.xcconfig` 已彻底关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`、`G2C_COMMERCE_PREVIEW_MODE_ENABLED`、`G2C_COMMERCE_ESIM_ENABLED`、`G2C_COMMERCE_HOTEL_ENABLED` 与 `G2C_TRIP_PASS_STORE_ENABLED`（且 `LioChatReviewConsentFeature` 在 App Store Release 模式下硬编码 fail-closed 返回 `false`），首屏与设置页不再出现任何 Anthropic 错误分析弹窗。
 
 | 服务 / SDK 名称 | 提供方与所在地 | 接入方式 / 层级 | 收集或传输字段 | 用途 | 是否用于追踪 | ASC Third-Party Data / 撤回控制 |
 |---|---|---|---|---|---|---|
@@ -129,7 +129,7 @@
 
 > **关键合规提示（提交前核对）**：
 > - `docs/privacy/consent-screens.md`（2026-12-15）：首次启动独立 AI 同意页已移除，首次进入主页 AI 处理默认开启，登录页展示《服务条款》与《隐私政策》链接。提审前需确保 Guideline 5.1.2(i) 对第三方 AI 的显式告知与撤回路径（`Ask Lio → Settings → Privacy and data`）清晰可查；
-> - `tooling/release/app_flags.json` 当前开启 `G2C_CHAT_REVIEW_CONSENT_ENABLED`，正式提审前必须完成 §6.2 对应 P0 决策门禁，避免 App UI 展示与未启动抽样流程或法律意见 B-8 / Nutrition Labels 不一致。
+> - `tooling/release/app_flags.json` 已在 `appstore` 与 `release` 全渠道关闭 `G2C_CHAT_REVIEW_CONSENT_ENABLED`，且客户端代码零 Anthropic 残留（详见 §6.2）。
 
 ---
 
@@ -467,7 +467,7 @@ dig +short MX go2china.space
 |---|---|---|---|---|
 | 1 | `project.pbxproj` 新增独立 `G2CAppStore` / `AppStore`（`1.0.0`、海外不含 `CHN`）配置，`Info.plist` 无条件声明全部 5 项权限（含 `NSPhotoLibraryAddUsageDescription`）+ 8 语 `InfoPlist.strings`，Sign in with Apple 使用官方 `ASAuthorizationAppleIDButton` | iOS / 发布线 | **P0 阻断** | `[已修（#3649 C1 & P0-FIX-6）]` |
 | 2 | `ios/App/PrivacyInfo.xcprivacy`、ASC 15 项 Nutrition Labels、隐私政策 2.0（含 `web/privacy.html`）与服务条款 2.0、`storage-registry.json` v1.33.0 双向对齐且通过 `scripts/check_app_store_compliance.py` | 合规 / 法务 | **P0 阻断** | `[已自动门禁校验]` |
-| 3 | **`G2C_CHAT_REVIEW_CONSENT_ENABLED` / `G2C_COMMERCE_PREVIEW_MODE_ENABLED` / `G2C_COMMERCE_ESIM_ENABLED` 在 `G2CAppStore` 正式发版中已彻底关闭**：`app_flags.json` `appstore` 节与 `ios/App/AppStore.xcconfig` 已全关且运行时 fail-closed（仅 TestFlight `release` 节保留内部测试配置） | iOS / 发布线 | **P0 阻断** | `[已修（G2CAppStore v1.0.0 已清零）]` |
+| 3 | **`G2C_CHAT_REVIEW_CONSENT_ENABLED` / `G2C_COMMERCE_PREVIEW_MODE_ENABLED` / `G2C_COMMERCE_ESIM_ENABLED` / `G2C_COMMERCE_HOTEL_ENABLED` / `G2C_TRIP_PASS_STORE_ENABLED` 已关闭**：`app_flags.json` `appstore` 节与 `ios/App/AppStore.xcconfig` 已全关且运行时 fail-closed；`G2C_CHAT_REVIEW_CONSENT_ENABLED` 亦已从 TestFlight `release.on` 移除且 iOS 客户端零 Anthropic 残留 | iOS / 发布线 | **P0 阻断** | `[已修（v1.0.0 全关 + 客户端零 Anthropic 残留）]` |
 | 4 | 确认生产 LLM 供应商（阿里云百炼 DashScope、DeepSeek）企业 API 不用于训练条款/DPA 归档凭证；`G2CAIDisclosureEnabled=YES` 与 `G2CAnswerFeedbackEnabled=YES` 已在 `app_flags.json` 启用；Build 109 纯净 ShowCard 与离线紧急卡已合入；`CJ_LIO_SAFETY_FIRST=1` 确认上线（Wave U2 `LioAIContentReportSheet` 及 `FileAIContentReportPersistence` 挂载后另行同步政策 §12 与 Review Notes） | JT / 后端 / 运维 | **P0 阻断** | `[基础披露/反馈已上线，DPA 归档与 CJ_LIO_SAFETY_FIRST 待核实]` |
 | 5 | 完成 §3 账号 A/B/C（含 Sign in with Apple 撤销、`0081 cj_account` 不可逆 `erased` 墓碑与 Build 109 v4 7 表核验）L3 一键注销实测并归档前后对照表至私有仓 `JTCAO515/g2c-compliance` | JT / 运维 | **P0 阻断** | `[待实测]` |
 | 6 | 确认法律意见 #2664 / B-8 对 AI 处理默认开启与跨境依据的最终结论（与 `docs/privacy/consent-screens.md` 一致） | JT / 法务 | **P0 阻断** | `[待确认]` |

@@ -20,10 +20,11 @@ struct LioAttractionBookingTests {
         for rule in rules {
             #expect(!rule.sources.isEmpty, "\(rule.id) needs a source")
             for source in rule.sources {
-                #expect(source.scheme == "https" || source.scheme == "http", "\(rule.id): \(source)")
+                #expect(source.scheme == "https", "\(rule.id): \(source)")
                 #expect(source.host?.isEmpty == false)
             }
-            #expect(rule.officialChannel.url.scheme?.hasPrefix("http") == true)
+            #expect(rule.officialChannel.url.scheme == "https", "\(rule.id): \(rule.officialChannel.url)")
+            #expect(rule.officialOnly == !rule.partnerLinks, "\(rule.id): officialOnly must equal !partnerLinks")
             let checked = try #require(LioAttractionBookingRule.day(rule.checkedOn), "\(rule.id) check date")
             #expect(checked >= LioAttractionBookingRule.day("2026-11-01")!, "\(rule.id): checks start with this table")
             for language in [LioLanguage.english, .chinese] {
@@ -115,9 +116,53 @@ struct LioAttractionBookingTests {
 
     @Test func partnerLinksAreOnlyMarkedWhereTheVenueAllowsThirdParties() {
         // Third-party ticket links wait for JT's approval; the data only records where they could go.
-        #expect(!rule("beijing.palace-museum").partnerLinks)
+        #expect(!rule("beijing.palace-museum").partnerLinks && rule("beijing.palace-museum").officialOnly)
         #expect(!rule("beijing.mao-mausoleum").partnerLinks && !rule("beijing.tiananmen-rostrum").partnerLinks)
-        #expect(rule("shanghai.museum-peoples-square").partnerLinks, "the museum names Trip.com for international visitors")
+        #expect(rule("shanghai.museum-peoples-square").partnerLinks && !rule("shanghai.museum-peoples-square").officialOnly, "the museum names Trip.com for international visitors")
+        #expect(rules.filter(\.officialOnly).count == 30)
+        // ADR-0018: officialOnly must gate both LioAttractionPartner and LioAffiliateLinkBuilder for every exclusive rule
+        // as well as any dynamically constructed official-only venue not listed in static ID sets.
+        let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
+        let fallbackLink = LioAttractionPartner.Link(partner: .tripCom, url: URL(string: "https://www.trip.com/things-to-do/list?keyword=test")!)
+        for exclusive in rules where exclusive.officialOnly {
+            #expect(LioAttractionPartner.links(for: exclusive).isEmpty, "\(exclusive.id) must not emit partner links")
+            #expect(LioAttractionPartner.affiliateLinks(for: exclusive, config: config).isEmpty, "\(exclusive.id) must not emit affiliate links")
+            #expect(LioAffiliateLinkBuilder.buildAttractionLink(for: exclusive, link: fallbackLink, config: config) == nil, "\(exclusive.id) must fail closed")
+        }
+        let syntheticOfficialOnly = LioAttractionBookingRule(
+            id: "synthetic.official-only-test",
+            nameEN: "Synthetic Official Venue",
+            nameZH: "测试官方独占馆",
+            cityEN: "Beijing",
+            cityZH: "北京",
+            aliases: [],
+            requirement: .required,
+            windowDays: 7,
+            releaseTime: nil,
+            passport: .accepted,
+            closedWeekdays: [2],
+            openOnPublicHolidays: true,
+            limitsEN: ["Official channel only"],
+            limitsZH: ["仅官方渠道"],
+            notesEN: ["Official channel only"],
+            notesZH: ["仅官方渠道"],
+            officialChannel: .init(nameEN: "Official", nameZH: "官方", url: URL(string: "https://example.gov.cn/tickets")!),
+            partnerLinks: false,
+            officialOnly: true,
+            sources: [URL(string: "https://example.gov.cn/tickets")!],
+            checkedOn: "2026-12-30"
+        )
+        #expect(syntheticOfficialOnly.officialOnly && !syntheticOfficialOnly.partnerLinks)
+        #expect(LioAttractionPartner.links(for: syntheticOfficialOnly).isEmpty)
+        #expect(LioAttractionPartner.affiliateLinks(for: syntheticOfficialOnly, config: config).isEmpty)
+        #expect(LioAffiliateLinkBuilder.buildAttractionLink(for: syntheticOfficialOnly, link: fallbackLink, config: config) == nil)
+        // Spot-check #2740 audited fixes reflected in the generated Swift table.
+        #expect(rule("hangzhou.zhejiang-provincial-museum").requirement == .notRequired)
+        #expect(rule("lhasa.potala-palace").closedWeekdays == [2] && rule("lhasa.potala-palace").openOnPublicHolidays)
+        #expect(rule("beijing.summer-palace").requirement == .bookingOrOnSite && rule("beijing.summer-palace").windowDays == nil)
+        #expect(rule("qingdao.laoshan-scenic-area").requirement == .required && rule("qingdao.laoshan-scenic-area").windowDays == 7)
+        #expect(rule("chongqing.dazu-rock-carvings").requirement == .bookingOrOnSite && rule("chongqing.dazu-rock-carvings").windowDays == nil)
+        #expect(rule("chengdu.dujiangyan-irrigation-system").requirement == .bookingOrOnSite && rule("chengdu.dujiangyan-irrigation-system").windowDays == nil)
     }
 
     private func rule(_ id: String) -> LioAttractionBookingRule {

@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">Cross-device sync · No in-app digital checkout in Android MVP</string>
     <string name="trip_pass_policy_notice">Free access permanently includes 110/120/12367 emergency cards, offline roadbooks, and official zero-commission booking rules. High-limit (fair use) Trip Pass entitlements sync via your account.</string>
     <string name="esim_real_world_exemption_note">Travel SIM/eSIM connectivity is a real-world telecom service, separate from digital Trip Pass membership. Compatibility checks and airport SIM guides are free offline.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_privacy_permissions">Privacy and permissions</string>
+    <string name="settings_ai_processing">AI processing</string>
+    <string name="settings_select_language">Select language (8 languages)</string>
+    <string name="account_delete_web_cta">Open account deletion page</string>
+    <string name="account_delete_summary">Withdraw consent in Me or request permanent account and data deletion (CLEANUP-API@1) via go2china.space/account-deletion.</string>
+    <string name="lio_ask_placeholder">Ask Lio…</string>
+    <string name="lio_send_button">Send</string>
+    <string name="lio_offline_notice">Offline or unavailable. Check again later; offline emergency cards and roadbooks remain ready.</string>
+    <string name="lio_answer_cards">Answer cards</string>
+    <string name="lio_reply_status">Reply status</string>
+    <string name="nav_back">Back</string>
+    <string name="nav_local_support">Local support</string>
+    <string name="action_skip">Skip</string>
 </resources>

@@ -940,13 +940,17 @@ _SHARED_OR_GENERIC_HOSTS: frozenset[str] = frozenset({
     'szmuseum.com',
     'hzzx.gov.cn',
     'xizang.gov.cn',
+    'wlt.xizang.gov.cn',
     'lijiang.cn',
     'gz.gov.cn',
+    'cq.gov.cn',
     'zschina.nanjing.gov.cn',
     'xinhuanet.com',
     'xhby.net',
     'hznews.hangzhou.com.cn',
     'ctnews.com.cn',
+    'news.xmnn.cn',
+    'xmnn.cn',
     'cq.cnr.cn',
     'cnr.cn',
     'm.tibetcti.com',
@@ -1266,6 +1270,21 @@ class OfficialExclusiveNeutralityGate:
         rules = raw.get('rules') or []
         doc_review_days = int(raw.get('review_days', 30))
 
+        # Pass 0: ADR-0018 fail-closed invariant — every rule must declare bool partner_links and official_only == (not partner_links).
+        for idx, rule in enumerate(rules):
+            rid = str(rule.get('id', f'rules[{idx}]')).strip()
+            partner_links = rule.get('partner_links')
+            official_only = rule.get('official_only')
+            if (
+                type(partner_links) is not bool
+                or type(official_only) is not bool
+                or official_only is not (not partner_links)
+            ):
+                raise ValueError(
+                    f'ADR-0018 invariant violated for {rid}: '
+                    f'official_only={official_only!r} must be bool equal to not partner_links={partner_links!r}'
+                )
+
         # Pass 1: identify hosts shared across >1 booking rule (including partner_links=true rules!).
         host_rule_owners: dict[str, set[str]] = {}
         for rule in rules:
@@ -1284,7 +1303,7 @@ class OfficialExclusiveNeutralityGate:
         )
         venues: list[OfficialExclusiveVenue] = []
         for rule in rules:
-            if rule.get('partner_links', True) is not False:
+            if not (rule['official_only'] is True and rule['partner_links'] is False):
                 continue
             rule_id = str(rule['id']).strip()
             name_zh = str(rule['name']['zh']).strip()

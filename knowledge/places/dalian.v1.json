@@ -66,6 +66,217 @@
       }
     },
     {
+      "id": "pl_dlc_dalian_dashang_mall",
+      "city": "dalian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "大连商场（大商集团离境退税商店）",
+      "name_en": "Dalian Shopping Mall (Dashang Group Tax-Refund Store)",
+      "aliases_zh": [
+        "大商集团大连商场",
+        "大商青泥洼桥"
+      ],
+      "aliases_en": [
+        "Dashang Mall Dalian"
+      ],
+      "address_zh": "辽宁省大连市中山区青泥洼桥商圈大连商场",
+      "address_en": "Dalian Shopping Mall, Qingniwaqiao Commercial Area, Zhongshan District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "中山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/qmzx/lnsqmzxxtpsnxd/lnzxd/df/2025070310050442299/index.shtml"
+        ]
+      },
+      "official_url": "https://www.dsjt.com/news/jituan/1836.html",
+      "sources": [
+        "https://www.dsjt.com/news/jituan/1836.html",
+        "https://www.ln.gov.cn/web/qmzx/lnsqmzxxtpsnxd/lnzxd/df/2025070310050442299/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青泥洼桥老牌综合百货，大连首批离境退税“即买即退”运营单位",
+      "intro_short_en": "Flagship Dashang department store in Qingniwaqiao offering instant VAT tax refunds.",
+      "intro_long_zh": "隶属大商集团的大连核心老牌综合性商场，自2025年7月大连实施离境退税新政以来获批成为首批运营单位并上线“即买即退”业务。同日购物满200元起符合条件即可办理退税，适合在青泥洼桥核心商圈采购服饰百货与地方特色商品。",
+      "intro_long_en": "Flagship department store of Dashang Group in Dalian's Qingniwaqiao hub, designated among Dalian's first departure tax-refund and instant-refund operators since July 2025. Eligible same-day purchases from RMB 200 qualify with UnionPay or Visa pre-authorization for departure via Dalian Airport within 25 days.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_dashang_mall); 辽宁省政府网与大商集团官网核实大连商场首批离境退税与即买即退资质"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_discoveryland",
+      "city": "dalian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大连海昌发现王国主题公园",
+      "name_en": "Dalian Haichang Discoveryland Theme Park",
+      "aliases_zh": [
+        "大连发现王国",
+        "发现王国主题乐园"
+      ],
+      "aliases_en": [
+        "Dalian Discovery Kingdom"
+      ],
+      "address_zh": "辽宁省大连市金州区金石滩国家旅游度假区金石路",
+      "address_en": "Jinshi Road, Jinshitan National Tourist Resort, Jinzhou District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "金州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/fortune/20260730/48a0612bf6134d16806d21ea233ead28/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开闭园日期与当日夜场演艺安排请行前核对园区官方公告。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金石滩滨海大型主题公园，拥有108米“大连之眼”海景摩天轮与暑期夜游",
+      "intro_short_en": "Jinshitan coastal theme park with the 108m Eye of Dalian Ferris wheel and night tours.",
+      "intro_long_zh": "位于大连金普新区金石滩国家旅游度假区的滨海大型主题公园，园内高108米的“大连之眼”摩天轮可360度俯瞰金石滩蔚蓝海景与连绵群山；暑期联动金普新区沙滩文化节推出主题乐园夜游与多层次文旅体验，具体开闭园日期与演艺场次以园区官方公告为准。",
+      "intro_long_en": "Located in Jinshitan National Tourist Resort in Dalian Jinpu New Area, Dalian Haichang Discoveryland features the 108-meter Eye of Dalian Ferris wheel offering 360-degree views of the coastline and surrounding hills, alongside summer night-tour programming linked with Jinpu beach cultural events. Check official park announcements for current opening dates and schedules.",
+      "booking": "recommended",
+      "booking_channel_zh": "园区官方售票渠道或现场窗口购票，季节开园时间与票价以官方公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_discoveryland); 新华网2026年7月报道核实大连海昌发现王国位于金石滩、高108米“大连之眼”摩天轮360度海景与暑期主题乐园夜游，已移除原航空攻略副链及正文未载的分区/快轨/季节休园表述"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_dmu_first_hospital",
+      "city": "dalian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大连医科大学附属第一医院（长春路院区就医与急诊导引）",
+      "name_en": "First Affiliated Hospital of Dalian Medical University (Changchun Rd Navigation)",
+      "aliases_zh": [
+        "大医一院",
+        "大医一院长春路院区"
+      ],
+      "aliases_en": [
+        "DMU First Affiliated Hospital"
+      ],
+      "address_zh": "辽宁省大连市西岗区中山路222号",
+      "address_en": "222 Zhongshan Road, Xigang District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "西岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=02118",
+        "https://ypjg.ln.gov.cn/ypjg/ztzl/ypyfcxxxfw/ywlcsyzq/snjgqk/2026080616075684997/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非诊疗导引条目：该院另设联合路、金普等院区，市区急诊与常规就诊请认准长春路院区（中山路222号），紧急情况直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西岗区三甲综合医院长春路院区院址、总机与120急救导引",
+      "intro_short_en": "Grade-3A public hospital in Xigang with verified address, hotline & 120 info.",
+      "intro_long_zh": "大连医科大学附属第一医院为综合性三级甲等公立医院，长春路院区位于西岗区中山路222号。本条目仅提供公开地址导航、总机（0411-83635963）与120急救电话指引，不含任何诊疗或处方建议，就诊请携带护照原件。",
+      "intro_long_en": "The Changchun Road campus of this Grade-3A public general hospital sits at 222 Zhongshan Road, Xigang District. Navigation and access reference only (zero clinical advice): call 0411-83635963 for inquiries or dial 120 for emergencies. Bring your passport.",
+      "services_zh": "三级甲等综合医院长春路院区地址导引、官方门户挂号入口与120急救电话提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_dmu_first_hospital); 国家人口健康科学数据中心/脑血管病大数据平台 S1 与辽宁省药监局 S1 核实三甲资质、中山路222号及总机0411-83635963，严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_icc_grand_theatre",
+      "city": "dalian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大连国际会议中心大剧院",
+      "name_en": "Dalian International Conference Center Grand Theatre",
+      "aliases_zh": [
+        "大连大剧院",
+        "东港国际会议中心大剧院"
+      ],
+      "aliases_en": [
+        "Dalian Grand Theatre",
+        "Dalian ICC Theatre"
+      ],
+      "address_zh": "辽宁省大连市中山区东港商务区大连国际会议中心内",
+      "address_en": "Inside Dalian International Conference Center, Donggang Business District, Zhongshan District, Dalian",
+      "address_source": null,
+      "district_zh": "中山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/ywdt/zymtkln/2024062808561546138/",
+        "https://paper.people.com.cn/rmrbhwb/html/2013-12/18/content_1363647.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东港滨海地标建筑内的专业大剧院，夏季达沃斯主会场所在",
+      "intro_short_en": "Iconic waterfront theatre inside Dalian's Summer Davos landmark in Donggang.",
+      "intro_long_zh": "位于东港商务区滨海核心的大连国际会议中心内，2013年投入使用，是夏季达沃斯论坛主会场所在地。该建筑以未来感金属结构与专业剧院声学减震设计著称，大剧院常年承接交响乐、歌剧、芭蕾舞剧与音乐剧等大型高雅演出。",
+      "intro_long_en": "Housed inside the futuristic waterfront landmark of Dalian International Conference Center in Donggang—regular host of the Summer Davos Forum since 2013—the Grand Theatre stages symphony concerts, operas, ballets, and touring stage productions with acclaimed acoustic engineering.",
+      "booking": "recommended",
+      "booking_channel_zh": "具体演出排期与购票以大剧院官方公告及授权票务渠道为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_icc_grand_theatre); 辽宁省政府网与人民日报海外版核实建筑区位、投入使用年份与专业大剧院定位"
+      }
+    },
+    {
       "id": "pl_dlc_dalian_north_station",
       "city": "dalian",
       "category": "hub",
@@ -141,6 +352,111 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_north_station_hub_service",
+      "city": "dalian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大连北站综合交通枢纽旅客服务与换乘中心",
+      "name_en": "Dalian North Station Integrated Hub Passenger & Transfer Center",
+      "aliases_zh": [
+        "大连北站旅客服务中心",
+        "大连北站综合交通枢纽"
+      ],
+      "aliases_en": [
+        "Dalian North Railway Station Transfer Hub"
+      ],
+      "address_zh": "辽宁省大连市甘井子区大连北站综合交通枢纽",
+      "address_en": "Dalian North Railway Station Integrated Transport Hub, Ganjingzi District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "甘井子区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/railwayServiceMobile.html",
+      "sources": [
+        "https://dalian.runsky.com/2023-05/04/content_6223453.html",
+        "https://www.dltransgrp.com/subway/subwayShow.do?newsId=e6b4c6a7239549739357d70b9bcf09fa",
+        "https://kyfw.12306.cn/otn/gonggao/railwayServiceMobile.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东北大型综合交通枢纽，提供高铁地铁换乘、旅游大巴与12306服务",
+      "intro_short_en": "Integrated rail-metro-coach passenger hub with tourist buses and 12306 services.",
+      "intro_long_zh": "位于大连北站的现代化综合交通枢纽，集高铁、地铁、长途客运、城市公交、出租车、网约车、旅游大巴、港口联运及机场值机等出行配套于一体。候车大厅内设12306旅客服务台，可办理重点旅客预约帮扶与出行问询。",
+      "intro_long_en": "One of Northeast China's most comprehensive multi-modal hubs, Dalian North Station's integrated complex links high-speed rail, metro, long-distance coaches, tour buses, port connections, and airport check-in counters alongside 12306 passenger assistance.",
+      "services_zh": "高铁地铁公交长途客运及旅游大巴一体换乘、铁路12306旅客服务与机场值机配套",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_north_station_hub_service); 天健网大连新闻、大连交通集团官网及12306官网核实大连北站综合交通枢纽客运换乘与服务功能"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_olympia66",
+      "city": "dalian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "大连恒隆广场",
+      "name_en": "Olympia 66 Dalian",
+      "aliases_zh": [
+        "恒隆广场大连",
+        "西岗恒隆广场"
+      ],
+      "aliases_en": [
+        "Hang Lung Olympia 66"
+      ],
+      "address_zh": "辽宁省大连市西岗区五四路66号",
+      "address_en": "66 Wusi Road, Xigang District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "西岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ln.gov.cn/web/qmzx/lnsqmzxxtpsnxd/lnzxd/df/2025070310050442299/index.shtml"
+        ]
+      },
+      "official_url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/dalian/olympia-66",
+      "sources": [
+        "https://www.hanglung.com/zh-cn/properties/mainland-properties/dalian/olympia-66",
+        "https://www.ln.gov.cn/web/qmzx/lnsqmzxxtpsnxd/lnzxd/df/2025070310050442299/index.shtml",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS6863db51a3106af2b3c71f98.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大连首批离境退税“即买即退”标杆商场，配多语种指引与外语服务",
+      "intro_short_en": "Dalian's premier instant tax-refund luxury mall with multilingual support and Visa.",
+      "intro_long_zh": "位于西岗区五四路66号的高端商业综合体，汇聚国际奢华服饰、珠宝腕表、环球餐饮、溜冰场及百丽宫影城。2025年7月起成为大连首批离境退税及“即买即退”试点商场（首批34家商户授牌），配备多语种政策指引与外语服务保障。",
+      "intro_long_en": "At 66 Wusi Road in Xigang District, Olympia 66 combines international luxury boutiques, dining, an ice rink, and Palace Cinema. Launching Dalian's instant tax-refund pilot in July 2025 with 34 inaugural tax-free stores, the mall provides multilingual refund guides, foreign-language staff, and Visa/UnionPay pre-authorization.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_olympia66); 恒隆地产官网、辽宁省政府网及中国日报网核实五四路66号地址、34家首批退税商户及多语种外语服务保障"
       }
     },
     {
@@ -220,6 +536,166 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_sunasia_ocean_world",
+      "city": "dalian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大连圣亚海洋世界",
+      "name_en": "Dalian Sunasia Ocean World",
+      "aliases_zh": [
+        "圣亚海洋世界",
+        "大连圣亚极地世界"
+      ],
+      "aliases_en": [
+        "Sunasia Ocean World"
+      ],
+      "address_zh": "辽宁省大连市沙河口区星海公园内",
+      "address_en": "Inside Xinghai Park, Shahekou District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "沙河口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026030215381779282/index.shtml",
+        "https://www.news.cn/photo/20260416/66ac81e25b4445e58bd461c7d6b364d5/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "星海公园内四大海洋极地场馆，拥有118米海底通道与南极企鹅基地",
+      "intro_short_en": "Indoor ocean and polar park in Xinghai Park with a 118m underwater tunnel.",
+      "intro_long_zh": "坐落于星海广场西侧星海公园内的国家4A级景区，包含海洋世界、极地世界、珊瑚世界和银河星海四大场馆。拥有118米海底通道、国家级南极企鹅种源繁育基地与大型斑海豹湾，并常年上演海豚、白鲸、海狮等海洋动物演艺。",
+      "intro_long_en": "Located inside Xinghai Park west of Xinghai Square, this 4A indoor attraction spans four pavilions—Ocean World, Polar World, Coral World, and Galaxy—featuring a 118-meter underwater tunnel, Antarctic penguin breeding base, spotted seal bay, and daily marine animal shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "景区官方售票窗口或线上官方渠道购票，演出场次以当日公示为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_sunasia_ocean_world); 辽宁省文旅厅官网及新华网核实四大场馆构成、118米海底通道与斑海豹保护繁育特色"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_times_square",
+      "city": "dalian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "大连时代广场",
+      "name_en": "Dalian Times Square",
+      "aliases_zh": [
+        "人民路时代广场"
+      ],
+      "aliases_en": [
+        "Times Square Dalian"
+      ],
+      "address_zh": "辽宁省大连市中山区人民路50号",
+      "address_en": "50 Renmin Road, Zhongshan District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "中山区",
+      "nearest_metro": {
+        "station_zh": "中山广场站",
+        "station_en": "Zhongshan Square",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.daliantimessquare.com/zh-cn",
+      "sources": [
+        "https://www.daliantimessquare.com/zh-cn"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方客服热线：(86) 411-39857999。",
+      "subcategory": "shopping_mall",
+      "hours_zh": "周一至周日 10:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "中山广场旁高端奢侈品购物中心，地铁2号线步行5分钟直达",
+      "intro_short_en": "Upscale luxury shopping center on Renmin Road, 5 minutes from Zhongshan Square Metro.",
+      "intro_long_zh": "位于中山区人民路50号的高端精品商场，距地铁2号线中山广场站步行约5分钟，由大连站车程约10分钟。场内汇聚国际一线时尚与珠宝腕表品牌，适合游览中山广场与东港沿线时安排高端购物。",
+      "intro_long_en": "Situated at 50 Renmin Road, a five-minute walk east of Zhongshan Square Metro Station (Line 2), Dalian Times Square is a compact luxury retail landmark housing flagship international fashion and timepiece boutiques open daily 10:00-21:00.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_times_square); 大连时代广场官网直接核实人民路50号地址、10:00-21:00营业时间、地铁2号线及客服热线"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_zhoushuizi_airport_service",
+      "city": "dalian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大连周水子国际机场离境退税与行李寄存服务",
+      "name_en": "Dalian Zhoushuizi International Airport Tax Refund & Luggage Services",
+      "aliases_zh": [
+        "大连机场离境退税",
+        "周水子机场行李寄存"
+      ],
+      "aliases_en": [
+        "DLC Airport Tax Refund & Luggage Storage"
+      ],
+      "address_zh": "辽宁省大连市甘井子区大连周水子国际机场航站楼及出境隔离区",
+      "address_en": "Terminal & International Departure Area, Dalian Zhoushuizi International Airport, Ganjingzi District, Dalian",
+      "address_source": null,
+      "district_zh": "甘井子区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/qmzx/lnsqmzxxtpsnxd/lnzxd/df/2025070310050442299/index.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/qmzx/lnsqmzxxtpsnxd/lnzxd/df/2025070310050442299/index.shtml",
+        "https://www.ln.gov.cn/web/ywdt/msrd/2026052514381227754/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "需托运退税物品时，请务必先办理海关验核后再交运托运行李。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大连空港离境退税海关验核与代理网点，配套航站楼行李寄存",
+      "intro_short_en": "Dalian Airport departure tax-refund verification port and terminal luggage storage.",
+      "intro_long_zh": "境外旅客在大连离境退税或“即买即退”商店购物后，须于大连周水子国际机场口岸向海关申报验核未启封商品，并向出境隔离区内退税代理机构提交审核（“即买即退”需自开单起25天内离境）。航站楼同时提供行李寄存等旅客服务。",
+      "intro_long_en": "Dalian's designated departure port for VAT tax refunds: present unopened goods and forms to Customs, then complete verification at the airside tax-refund agency counter (within 25 days for instant-refund purchases). Terminal luggage storage services are also available on site.",
+      "services_zh": "离境退税海关验核与隔离区代理审核、即买即退25天内口岸核销及航站楼行李寄存",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_zhoushuizi_airport_service); 辽宁省政府网两篇官方发布核实周水子机场25天即买即退口岸核销与航站楼行李寄存服务"
       }
     },
     {
@@ -417,7 +893,18 @@
       "intro_long_en": "Set at 42 Liening Street in Lushun's leafy Taiyanggou historic district, Lushun Museum occupies a 1917 heritage building housing remarkable Silk Road artifacts, bronzes, and ceramics. Free entry with advance booking or passport registration; closed Mondays.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午参观，秋季10月下旬至11月初太阳沟银杏红枫尤美",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.8083,
+          "lng": 121.234
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5944378",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -479,7 +966,18 @@
       "intro_long_en": "Located at 139 Xiangyang Street in Lushun, this preserved prison complex built by Imperial Russia and expanded by Japan offers sobering historical context on early-20th-century Manchuria and East Asia. Free with real-name booking; closed Mondays.",
       "visit_minutes": 100,
       "best_time_zh": "与旅顺博物馆同日安排旅顺半日/一日历史线，避开周一闭馆日",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.824024,
+          "lng": 121.261173
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1445125",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
