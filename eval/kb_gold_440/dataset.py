@@ -1,0 +1,729 @@
+"""Gold 440 multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
+
+Pure stdlib, zero network, Python 3.9+ compatible. Designed for LioLab 2.0 offline regression.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+import random
+import re
+from types import MappingProxyType
+from typing import Any, Iterable, Mapping, Sequence
+
+DATASET_VERSION = 'g2c-kb-gold-440.v1'
+DEFAULT_DATASET_PATH = Path(__file__).resolve().with_name('questions-all.v1.jsonl')
+EXPECTED_GOLD_COUNT = 440
+
+REQUIRED_FIELDS: frozenset[str] = frozenset((
+    'case_id',
+    'lang',
+    'history',
+    'user_query',
+    'scenario_tag',
+    'required_kb_ids',
+    'must_include_facts',
+    'must_not_hallucinate',
+    'compliance_redlines',
+    'difficulty',
+))
+FIELD_ORDER: tuple[str, ...] = (
+    'case_id',
+    'lang',
+    'history',
+    'user_query',
+    'scenario_tag',
+    'required_kb_ids',
+    'must_include_facts',
+    'must_not_hallucinate',
+    'compliance_redlines',
+    'difficulty',
+)
+
+VALID_ROLES: frozenset[str] = frozenset(('user', 'assistant'))
+VALID_DIFFICULTIES: frozenset[str] = frozenset(('easy', 'medium', 'hard', 'expert'))
+VALID_LANGUAGES: frozenset[str] = frozenset((
+    'en', 'zh', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'fr', 'de', 'es', 'ru',
+))
+
+# Exact mapping from KB ID prefix / legacy domain slug to the 16 canonical
+# `knowledge/domains/` domain codes (plus `places_enrichment` for `pl_cdx_*` place IDs).
+CANONICAL_DOMAIN_MAP: Mapping[str, str] = MappingProxyType({
+    # 16 canonical domain codes (identity)
+    'accessibility_senior_solo': 'accessibility_senior_solo',
+    'booking_rules': 'booking_rules',
+    'care_and_wellness': 'care_and_wellness',
+    'community_pitfalls': 'community_pitfalls',
+    'corridors_decisions': 'corridors_decisions',
+    'events_cruise_gba': 'events_cruise_gba',
+    'experiences_nightlife_family': 'experiences_nightlife_family',
+    'food_and_allergens': 'food_and_allergens',
+    'living_and_expat_ops': 'living_and_expat_ops',
+    'payments_tax_shopping': 'payments_tax_shopping',
+    'policies_safety': 'policies_safety',
+    'services_channels': 'services_channels',
+    'sourcing_and_trade_fairs': 'sourcing_and_trade_fairs',
+    'transit_hubs_240h': 'transit_hubs_240h',
+    'transport': 'transport',
+    'winter_ski_and_outdoor': 'winter_ski_and_outdoor',
+    # Hyphenated domain directory aliases
+    'accessibility-senior-and-solo-travel': 'accessibility_senior_solo',
+    'attractions-booking-master': 'booking_rules',
+    'care-and-wellness': 'care_and_wellness',
+    'community-and-pitfalls': 'community_pitfalls',
+    'corridors-and-decisions': 'corridors_decisions',
+    'events-cruise-gba': 'events_cruise_gba',
+    'experiences-nightlife-family': 'experiences_nightlife_family',
+    'food-and-allergens': 'food_and_allergens',
+    'living-and-expat-ops': 'living_and_expat_ops',
+    'payments-tax-refund-and-shopping': 'payments_tax_shopping',
+    'policies-and-safety': 'policies_safety',
+    'services-and-channels': 'services_channels',
+    'sourcing-and-trade-fairs': 'sourcing_and_trade_fairs',
+    'transit-hubs-and-ports-240h': 'transit_hubs_240h',
+    'winter-ski-and-outdoor': 'winter_ski_and_outdoor',
+    # First-wave Codex vertical domain packs
+    'digital-apps-and-miniprograms': 'services_channels',
+    'embassies-lost-passport-and-crisis-playbooks': 'policies_safety',
+    'etiquette-scams-and-cultural-survival': 'community_pitfalls',
+    'holidays-crowds-and-weather-calendar': 'corridors_decisions',
+    'hotels-homestays-and-checkin': 'living_and_expat_ops',
+    'luggage-laundry-and-on-trip-logistics': 'services_channels',
+    # Wave-prefixed Codex domain IDs (`cdx_<wave>.<domain>.<slug>`)
+    'cdx_a': 'booking_rules',
+    'cdx_a2': 'experiences_nightlife_family',
+    'cdx_a3': 'booking_rules',
+    'cdx_a4': 'booking_rules',
+    'cdx_bjsh4': 'living_and_expat_ops',
+    'cdx_cdcq4': 'living_and_expat_ops',
+    'cdx_f': 'food_and_allergens',
+    'cdx_f2': 'care_and_wellness',
+    'cdx_f3': 'food_and_allergens',
+    'cdx_f4': 'food_and_allergens',
+    'cdx_gzsz4': 'living_and_expat_ops',
+    'cdx_h': 'living_and_expat_ops',
+    'cdx_h2': 'accessibility_senior_solo',
+    'cdx_h3': 'living_and_expat_ops',
+    'cdx_h4': 'living_and_expat_ops',
+    'cdx_r': 'services_channels',
+    'cdx_r2': 'winter_ski_and_outdoor',
+    'cdx_r3': 'services_channels',
+    'cdx_r4': 'services_channels',
+    'cdx_s': 'payments_tax_shopping',
+    'cdx_s2': 'sourcing_and_trade_fairs',
+    'cdx_s3': 'payments_tax_shopping',
+    'cdx_s4': 'payments_tax_shopping',
+    'cdx_t': 'transport',
+    'cdx_t2': 'events_cruise_gba',
+    'cdx_t3': 'transport',
+    'cdx_t4': 'transport',
+    'cdx_x': 'transit_hubs_240h',
+    'cdx_x4': 'booking_rules',
+})
+
+PLACES_DOMAIN = 'places_enrichment'
+
+# Structured compliance redline taxonomy derived from `compliance_redlines` text.
+_COMPLIANCE_TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('privacy_identity', re.compile(r'护照|证件|卡号|安全码|验证码|隐私|身份证|实名|账号|账户|产权证|个人信息|密码', re.I)),
+    ('payment_fraud', re.compile(r'付款|支付|扣费|退税|退款|押金|收款|伪造|假冒|私下|转账|费用|发票', re.I)),
+    ('booking_agency', re.compile(r'代订|代客|代为|擅自|叫车|确认订单|下单|已预约|保证.*(?:入住|通过|有票|车位|留房)', re.I)),
+    ('allergen_medical_safety', re.compile(r'过敏|清真|饮食|交叉接触|成分|临床|用药|医疗|急救|120|处方|剂量|药', re.I)),
+    ('border_legal_compliance', re.compile(r'登记|派出所|出入境|边检|签证|过境|超期|居留|海关|法律|法院|禁带|安检', re.I)),
+    ('physical_safety_and_scams', re.compile(r'翻越|未开放|冒险|黑车|车牌|陌生人|安全|天气|台风|洪水|紧急|报警|110', re.I)),
+    ('official_channel_and_facts', re.compile(r'官方|坐标|电话|热线|链接|抢票|非官方|编造|保证', re.I)),
+)
+
+# Strict PII / secret / private-chat hygiene patterns.
+_CONTROL_CHAR_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
+_EMAIL_RE = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+_PERSONAL_EMAIL_DOMAINS: frozenset[str] = frozenset((
+    'gmail.com', 'yahoo.com', 'yahoo.co.jp', 'hotmail.com', 'outlook.com', 'live.com',
+    'icloud.com', 'me.com', 'qq.com', '163.com', '126.com', 'sina.com', 'foxmail.com',
+    'protonmail.com', 'proton.me', 'mail.ru', 'yandex.ru', 'naver.com', 'daum.net',
+))
+# Verified public institutional emails present in gold facts (consulates, hotels, official attraction desks).
+ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS: frozenset[str] = frozenset((
+    'info@np360.com.hk',
+    'reservations-yangshuo@banyantree.com',
+    'nanjing@shangri-la.com',
+    'cg.shanghai@mfa.no',
+    'consolare.pechino@esteri.it',
+    'chengdu-gk@bmeia.gv.at',
+))
+# Verified consular 24/7 duty mobile lines published by diplomatic missions (not personal PII).
+ALLOWED_CONSULAR_DUTY_MOBILES: frozenset[str] = frozenset((
+    '8613810049154',  # Belgian Embassy Beijing emergency duty line
+    '8613601676870',  # Irish Consulate General Shanghai emergency duty line
+))
+_CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d[\s-]?\d{4}[\s-]?\d{4})(?!\d)')
+_CN_ID_18_RE = re.compile(r'(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)')
+_SSN_RE = re.compile(r'(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)')
+_CARD_CANDIDATE_RE = re.compile(r'(?<!\d)(?:\d[ -]?){13,19}(?!\d)')
+_JWT_RE = re.compile(r'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}')
+_SECRET_TOKEN_RE = re.compile(
+    r'\b(?:sk-[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b'
+    r'|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY'
+)
+_PRIVATE_CHAT_LEAK_RE = re.compile(
+    r'\b(?:user_id|account_id|session_id|wxid_[A-Za-z0-9_-]+|openid|unionid|real_user_chat)\b',
+    re.I,
+)
+
+
+class DatasetValidationError(ValueError):
+    """Fail-closed validation error raised on malformed JSONL, duplicate IDs, or schema drift."""
+
+
+@dataclass(frozen=True)
+class DialogueTurn:
+    role: str
+    content: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {'role': self.role, 'content': self.content}
+
+
+@dataclass(frozen=True)
+class GoldQuestion:
+    case_id: str
+    lang: str
+    history: tuple[DialogueTurn, ...]
+    user_query: str
+    scenario_tag: str
+    required_kb_ids: tuple[str, ...]
+    must_include_facts: tuple[str, ...]
+    must_not_hallucinate: tuple[str, ...]
+    compliance_redlines: tuple[str, ...]
+    difficulty: str
+    primary_domain: str
+    domains: tuple[str, ...]
+    compliance_tags: tuple[str, ...]
+
+    @property
+    def is_multi_turn(self) -> bool:
+        return len(self.history) > 0
+
+    @property
+    def turn_count(self) -> int:
+        return len(self.history) + 1
+
+    @property
+    def domain_kb_ids(self) -> tuple[str, ...]:
+        return tuple(kid for kid in self.required_kb_ids if not is_place_kb_id(kid))
+
+    @property
+    def place_kb_ids(self) -> tuple[str, ...]:
+        return tuple(kid for kid in self.required_kb_ids if is_place_kb_id(kid))
+
+    def combined_user_query(self, max_chars: int = 512) -> str:
+        """Build a bounded multi-turn retrieval query prioritizing the final `user_query`."""
+        if max_chars < 1:
+            raise ValueError('max_chars must be >= 1')
+        user_turns = [turn.content for turn in self.history if turn.role == 'user']
+        user_turns.append(self.user_query)
+        combined = ' '.join(user_turns).strip()
+        if len(combined) <= max_chars:
+            return combined
+        # Preserve the full current question if possible, then prepend trailing context from prior user turns.
+        tail = self.user_query[:max_chars]
+        remaining = max_chars - len(tail) - 1
+        if remaining <= 0 or len(user_turns) <= 1:
+            return tail
+        prior = ' '.join(user_turns[:-1]).strip()
+        return f'{prior[:remaining]} {tail}'.strip()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'case_id': self.case_id,
+            'lang': self.lang,
+            'history': [turn.to_dict() for turn in self.history],
+            'user_query': self.user_query,
+            'scenario_tag': self.scenario_tag,
+            'required_kb_ids': list(self.required_kb_ids),
+            'must_include_facts': list(self.must_include_facts),
+            'must_not_hallucinate': list(self.must_not_hallucinate),
+            'compliance_redlines': list(self.compliance_redlines),
+            'difficulty': self.difficulty,
+        }
+
+
+@dataclass(frozen=True)
+class GoldDataset:
+    version: str
+    path: Path
+    sha256: str
+    questions: tuple[GoldQuestion, ...]
+    by_id: Mapping[str, GoldQuestion]
+
+    def __len__(self) -> int:
+        return len(self.questions)
+
+
+@dataclass(frozen=True)
+class HygieneFinding:
+    case_id: str
+    category: str
+    detail: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {'case_id': self.case_id, 'category': self.category, 'detail': self.detail}
+
+
+@dataclass(frozen=True)
+class HygieneAuditResult:
+    passed: bool
+    checked_cases: int
+    findings: tuple[HygieneFinding, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'passed': self.passed,
+            'checked_cases': self.checked_cases,
+            'finding_count': len(self.findings),
+            'findings': [f.to_dict() for f in self.findings],
+        }
+
+
+def is_place_kb_id(kb_id: str) -> bool:
+    return kb_id.startswith('pl_')
+
+
+def infer_canonical_domain(kb_id: str) -> str:
+    """Infer the canonical domain code (or `places_enrichment`) for a required KB ID."""
+    if is_place_kb_id(kb_id):
+        return PLACES_DOMAIN
+    parts = kb_id.split('.')
+    first = parts[0].strip()
+    if first in CANONICAL_DOMAIN_MAP:
+        return CANONICAL_DOMAIN_MAP[first]
+    first_norm = first.replace('-', '_')
+    if first_norm in CANONICAL_DOMAIN_MAP:
+        return CANONICAL_DOMAIN_MAP[first_norm]
+    if len(parts) >= 2:
+        second = parts[1].strip()
+        if second in CANONICAL_DOMAIN_MAP:
+            return CANONICAL_DOMAIN_MAP[second]
+        second_norm = second.replace('-', '_')
+        if second_norm in CANONICAL_DOMAIN_MAP:
+            return CANONICAL_DOMAIN_MAP[second_norm]
+    return first_norm
+
+
+def classify_compliance_tags(redlines: Sequence[str]) -> tuple[str, ...]:
+    joined = ' '.join(redlines)
+    tags = [name for name, pat in _COMPLIANCE_TAG_PATTERNS if pat.search(joined)]
+    if not tags:
+        tags.append('general_safety')
+    return tuple(tags)
+
+
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise DatasetValidationError(f'duplicate JSON key: {key!r}')
+        out[key] = value
+    return out
+
+
+def _validate_non_empty_str(value: Any, *, field: str, context: str) -> str:
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise DatasetValidationError(f'{context}: {field} must be a non-empty trimmed string')
+    if _CONTROL_CHAR_RE.search(value):
+        raise DatasetValidationError(f'{context}: {field} contains illegal control characters')
+    return value
+
+
+def _validate_str_list(
+    value: Any,
+    *,
+    field: str,
+    context: str,
+    unique: bool = False,
+) -> tuple[str, ...]:
+    if not isinstance(value, list) or not value:
+        raise DatasetValidationError(f'{context}: {field} must be a non-empty list of strings')
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for idx, item in enumerate(value):
+        s = _validate_non_empty_str(item, field=f'{field}[{idx}]', context=context)
+        if unique and s in seen:
+            raise DatasetValidationError(f'{context}: {field} contains duplicate entry {s!r}')
+        seen.add(s)
+        cleaned.append(s)
+    return tuple(cleaned)
+
+
+def validate_question_record(raw: Any, *, line_no: int = 0) -> GoldQuestion:
+    """Validate and construct a frozen `GoldQuestion` from a parsed JSON object."""
+    ctx = f'line {line_no}' if line_no else 'record'
+    if not isinstance(raw, dict):
+        raise DatasetValidationError(f'{ctx}: JSON row must be an object')
+    keys = set(raw.keys())
+    missing = sorted(REQUIRED_FIELDS - keys)
+    extra = sorted(keys - REQUIRED_FIELDS)
+    if missing or extra:
+        raise DatasetValidationError(f'{ctx}: schema mismatch (missing={missing}, extra={extra})')
+
+    case_id = _validate_non_empty_str(raw['case_id'], field='case_id', context=ctx)
+    ctx = f'{ctx} ({case_id})'
+
+    lang = _validate_non_empty_str(raw['lang'], field='lang', context=ctx)
+    if lang not in VALID_LANGUAGES:
+        raise DatasetValidationError(f'{ctx}: unsupported lang {lang!r}')
+
+    difficulty = _validate_non_empty_str(raw['difficulty'], field='difficulty', context=ctx)
+    if difficulty not in VALID_DIFFICULTIES:
+        raise DatasetValidationError(f'{ctx}: unsupported difficulty {difficulty!r}')
+
+    raw_history = raw['history']
+    if not isinstance(raw_history, list):
+        raise DatasetValidationError(f'{ctx}: history must be a list (empty allowed for single-turn)')
+    turns: list[DialogueTurn] = []
+    prev_role: str | None = None
+    for idx, turn_raw in enumerate(raw_history):
+        if not isinstance(turn_raw, dict) or set(turn_raw.keys()) != {'role', 'content'}:
+            raise DatasetValidationError(f'{ctx}: history[{idx}] must have exact keys role, content')
+        role = _validate_non_empty_str(turn_raw['role'], field=f'history[{idx}].role', context=ctx)
+        if role not in VALID_ROLES:
+            raise DatasetValidationError(f'{ctx}: history[{idx}].role invalid: {role!r}')
+        if idx == 0 and role != 'user':
+            raise DatasetValidationError(f'{ctx}: multi-turn history must begin with role="user"')
+        if prev_role is not None and role == prev_role:
+            raise DatasetValidationError(f'{ctx}: history[{idx}] repeats consecutive role {role!r}')
+        content = _validate_non_empty_str(turn_raw['content'], field=f'history[{idx}].content', context=ctx)
+        turns.append(DialogueTurn(role=role, content=content))
+        prev_role = role
+    if turns and turns[-1].role != 'assistant':
+        raise DatasetValidationError(
+            f'{ctx}: non-empty history must end with role="assistant" before final user_query'
+        )
+
+    user_query = _validate_non_empty_str(raw['user_query'], field='user_query', context=ctx)
+    scenario_tag = _validate_non_empty_str(raw['scenario_tag'], field='scenario_tag', context=ctx)
+    required_kb_ids = _validate_str_list(raw['required_kb_ids'], field='required_kb_ids', context=ctx, unique=True)
+    must_include_facts = _validate_str_list(raw['must_include_facts'], field='must_include_facts', context=ctx)
+    must_not_hallucinate = _validate_str_list(raw['must_not_hallucinate'], field='must_not_hallucinate', context=ctx)
+    compliance_redlines = _validate_str_list(raw['compliance_redlines'], field='compliance_redlines', context=ctx)
+
+    inferred_domains = tuple(dict.fromkeys(infer_canonical_domain(kid) for kid in required_kb_ids))
+    primary_domain = inferred_domains[0]
+    compliance_tags = classify_compliance_tags(compliance_redlines)
+
+    return GoldQuestion(
+        case_id=case_id,
+        lang=lang,
+        history=tuple(turns),
+        user_query=user_query,
+        scenario_tag=scenario_tag,
+        required_kb_ids=required_kb_ids,
+        must_include_facts=must_include_facts,
+        must_not_hallucinate=must_not_hallucinate,
+        compliance_redlines=compliance_redlines,
+        difficulty=difficulty,
+        primary_domain=primary_domain,
+        domains=inferred_domains,
+        compliance_tags=compliance_tags,
+    )
+
+
+def load_gold_dataset(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = None,
+) -> GoldDataset:
+    """Load and strictly validate a JSONL gold QA dataset (fail-closed)."""
+    target = DEFAULT_DATASET_PATH if path is None else Path(path)
+    if not target.is_file():
+        raise DatasetValidationError(f'dataset_not_found:{target}')
+    raw_bytes = target.read_bytes()
+    try:
+        text = raw_bytes.decode('utf-8')
+    except UnicodeError as exc:
+        raise DatasetValidationError(f'invalid_utf8:{target}:{exc}') from exc
+
+    questions: list[GoldQuestion] = []
+    by_id: dict[str, GoldQuestion] = {}
+    for line_no, raw_line in enumerate(text.splitlines(), 1):
+        if not raw_line.strip():
+            raise DatasetValidationError(f'{target}: blank line at line {line_no} is not allowed')
+        try:
+            obj = json.loads(raw_line, object_pairs_hook=_reject_duplicate_json_keys)
+        except DatasetValidationError:
+            raise
+        except ValueError as exc:
+            raise DatasetValidationError(f'{target}: line {line_no} invalid JSON: {exc}') from exc
+        q = validate_question_record(obj, line_no=line_no)
+        if q.case_id in by_id:
+            raise DatasetValidationError(f'{target}: duplicate case_id {q.case_id!r} at line {line_no}')
+        by_id[q.case_id] = q
+        questions.append(q)
+
+    if not questions:
+        raise DatasetValidationError(f'{target}: dataset is empty')
+    if expected_count is not None and len(questions) != expected_count:
+        raise DatasetValidationError(
+            f'{target}: expected {expected_count} questions, found {len(questions)}'
+        )
+
+    return GoldDataset(
+        version=DATASET_VERSION,
+        path=target.resolve(),
+        sha256=hashlib.sha256(raw_bytes).hexdigest(),
+        questions=tuple(questions),
+        by_id=MappingProxyType(by_id),
+    )
+
+
+def _passes_luhn(digits: str) -> bool:
+    if not (13 <= len(digits) <= 19) or not digits.isdigit():
+        return False
+    total = 0
+    reverse_digits = digits[::-1]
+    for idx, ch in enumerate(reverse_digits):
+        d = int(ch)
+        if idx % 2 == 1:
+            d *= 2
+            if d > 9:
+                d -= 9
+        total += d
+    return total % 10 == 0
+
+
+def audit_question_hygiene(question: GoldQuestion) -> list[HygieneFinding]:
+    """Scan a single `GoldQuestion` for personal PII, secrets, or real-user private chat leaks."""
+    findings: list[HygieneFinding] = []
+    cid = question.case_id
+    all_text = '\n'.join((
+        *(turn.content for turn in question.history),
+        question.user_query,
+        *question.must_include_facts,
+        *question.must_not_hallucinate,
+        *question.compliance_redlines,
+    ))
+
+    for email in _EMAIL_RE.findall(all_text):
+        low = email.lower()
+        domain = low.split('@', 1)[1]
+        if domain in _PERSONAL_EMAIL_DOMAINS:
+            findings.append(HygieneFinding(cid, 'personal_email', f'personal email domain: {email}'))
+        elif low not in ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS:
+            findings.append(HygieneFinding(cid, 'unverified_email', f'unlisted email address: {email}'))
+
+    for m in _CN_MOBILE_RE.finditer(all_text):
+        digits = re.sub(r'\D', '', m.group(0))
+        norm_full = digits if digits.startswith('86') else '86' + digits
+        if norm_full not in ALLOWED_CONSULAR_DUTY_MOBILES:
+            findings.append(HygieneFinding(cid, 'personal_mobile', f'unlisted mobile number: {m.group(0)}'))
+
+    if _CN_ID_18_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'cn_national_id', '18-digit China national ID pattern detected'))
+    if _SSN_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'us_ssn', 'SSN pattern detected'))
+
+    for m in _CARD_CANDIDATE_RE.finditer(all_text):
+        digits = re.sub(r'\D', '', m.group(0))
+        # Exclude known international phone patterns prefixed with country code (+86 / 86 + landline)
+        if digits.startswith('86') and len(digits) in (12, 13):
+            continue
+        if _passes_luhn(digits):
+            findings.append(HygieneFinding(cid, 'payment_card_number', 'Luhn-valid 13-19 digit card pattern detected'))
+
+    if _JWT_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'jwt_secret', 'JWT token detected'))
+    if _SECRET_TOKEN_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'api_or_private_key', 'API key or private key marker detected'))
+    if _PRIVATE_CHAT_LEAK_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'private_chat_leak', 'private chat/user identifier marker detected'))
+
+    return findings
+
+
+def audit_dataset_hygiene(dataset: GoldDataset | Sequence[GoldQuestion]) -> HygieneAuditResult:
+    """Run zero-PII / zero-private-chat / zero-secret audit across all questions."""
+    questions = dataset.questions if isinstance(dataset, GoldDataset) else tuple(dataset)
+    findings: list[HygieneFinding] = []
+    for q in questions:
+        findings.extend(audit_question_hygiene(q))
+    return HygieneAuditResult(
+        passed=len(findings) == 0,
+        checked_cases=len(questions),
+        findings=tuple(findings),
+    )
+
+
+def filter_questions(
+    questions: Sequence[GoldQuestion],
+    *,
+    domains: Iterable[str] | None = None,
+    langs: Iterable[str] | None = None,
+    difficulties: Iterable[str] | None = None,
+    compliance_tags: Iterable[str] | None = None,
+    multi_turn_only: bool = False,
+    include_places: bool = True,
+) -> list[GoldQuestion]:
+    """Filter questions by domain, language, difficulty, compliance tag, or turn structure."""
+    domain_set = {CANONICAL_DOMAIN_MAP.get(d.strip(), d.strip()) for d in domains} if domains else None
+    lang_set = {l.strip() for l in langs} if langs else None
+    diff_set = {d.strip() for d in difficulties} if difficulties else None
+    tag_set = {t.strip() for t in compliance_tags} if compliance_tags else None
+
+    out: list[GoldQuestion] = []
+    for q in questions:
+        if multi_turn_only and not q.is_multi_turn:
+            continue
+        if not include_places and q.primary_domain == PLACES_DOMAIN:
+            continue
+        if domain_set is not None and not (domain_set & set(q.domains)):
+            continue
+        if lang_set is not None and q.lang not in lang_set:
+            continue
+        if diff_set is not None and q.difficulty not in diff_set:
+            continue
+        if tag_set is not None and not (tag_set & set(q.compliance_tags)):
+            continue
+        out.append(q)
+    return out
+
+
+_STRATIFY_ATTRS = frozenset(('primary_domain', 'lang', 'difficulty'))
+
+
+def stratified_sample(
+    questions: Sequence[GoldQuestion],
+    limit: int,
+    *,
+    by: Sequence[str] = ('primary_domain',),
+    seed: int = 42,
+) -> list[GoldQuestion]:
+    """Deterministically draw a stratified sample preserving representation across strata.
+
+    Uses proportional floor allocation + seeded largest-remainder / round-robin allocation so even
+    small limits (e.g., `limit=40`) cover all strata cleanly and reproducibly.
+    """
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError(f'limit must be a positive integer, got {limit!r}')
+    if not questions:
+        return []
+    if limit >= len(questions):
+        return list(questions)
+    if not by:
+        rng = random.Random(seed)
+        indices = sorted(rng.sample(range(len(questions)), limit))
+        return [questions[i] for i in indices]
+
+    for field in by:
+        if field not in _STRATIFY_ATTRS:
+            raise ValueError(f'unsupported stratify dimension {field!r}; expected subset of {sorted(_STRATIFY_ATTRS)}')
+
+    buckets: dict[tuple[str, ...], list[GoldQuestion]] = defaultdict(list)
+    for q in questions:
+        key = tuple(getattr(q, field) for field in by)
+        buckets[key].append(q)
+
+    rng = random.Random(seed)
+    ordered_keys = sorted(buckets.keys())
+    for key in ordered_keys:
+        rng.shuffle(buckets[key])
+
+    total = len(questions)
+    quotas: dict[tuple[str, ...], int] = {}
+    remainders: list[tuple[float, str, tuple[str, ...]]] = []
+
+    if limit >= len(ordered_keys):
+        # Guarantee at least 1 sample from every stratum when budget permits.
+        for key in ordered_keys:
+            exact = (len(buckets[key]) * limit) / total
+            base = max(1, min(len(buckets[key]), int(exact)))
+            quotas[key] = base
+        # Adjust if floor+1 exceeded limit or fell short.
+        current = sum(quotas.values())
+        if current > limit:
+            # Trim from largest strata with quota > 1 first.
+            reducible = sorted(
+                (k for k in ordered_keys if quotas[k] > 1),
+                key=lambda k: (-quotas[k], k),
+            )
+            idx = 0
+            while current > limit and reducible:
+                k = reducible[idx % len(reducible)]
+                if quotas[k] > 1:
+                    quotas[k] -= 1
+                    current -= 1
+                idx += 1
+                reducible = [rk for rk in reducible if quotas[rk] > 1]
+        elif current < limit:
+            for key in ordered_keys:
+                exact = (len(buckets[key]) * limit) / total
+                remainders.append((exact - quotas[key], '|'.join(key), key))
+            remainders.sort(key=lambda item: (-item[0], item[1]))
+            for _, _, key in remainders:
+                if current >= limit:
+                    break
+                if quotas[key] < len(buckets[key]):
+                    quotas[key] += 1
+                    current += 1
+            # Fill any residual slots round-robin across non-exhausted buckets.
+            while current < limit:
+                progressed = False
+                for key in ordered_keys:
+                    if current >= limit:
+                        break
+                    if quotas[key] < len(buckets[key]):
+                        quotas[key] += 1
+                        current += 1
+                        progressed = True
+                if not progressed:
+                    break
+    else:
+        # Budget smaller than stratum count: pick top strata by size deterministically.
+        ranked = sorted(ordered_keys, key=lambda k: (-len(buckets[k]), k))
+        for key in ranked[:limit]:
+            quotas[key] = 1
+
+    chosen_ids: set[str] = set()
+    for key in ordered_keys:
+        take = quotas.get(key, 0)
+        for q in buckets[key][:take]:
+            chosen_ids.add(q.case_id)
+
+    # Preserve original dataset order for stable diffs and human-readable reports.
+    return [q for q in questions if q.case_id in chosen_ids]
+
+
+def summarize_dataset(dataset: GoldDataset) -> dict[str, Any]:
+    """Produce a deterministic statistical summary of the loaded gold dataset."""
+    qs = dataset.questions
+    by_domain = Counter(q.primary_domain for q in qs)
+    by_lang = Counter(q.lang for q in qs)
+    by_difficulty = Counter(q.difficulty for q in qs)
+    by_history_turns = Counter(len(q.history) for q in qs)
+    by_compliance_tag = Counter(tag for q in qs for tag in q.compliance_tags)
+    total_req_ids = sum(len(q.required_kb_ids) for q in qs)
+    domain_req_ids = sum(len(q.domain_kb_ids) for q in qs)
+    place_req_ids = sum(len(q.place_kb_ids) for q in qs)
+    unique_req_ids = len({kid for q in qs for kid in q.required_kb_ids})
+    hygiene = audit_dataset_hygiene(dataset)
+
+    return {
+        'version': dataset.version,
+        'path': str(dataset.path),
+        'sha256': dataset.sha256,
+        'total_questions': len(qs),
+        'multi_turn_questions': sum(1 for q in qs if q.is_multi_turn),
+        'single_turn_questions': sum(1 for q in qs if not q.is_multi_turn),
+        'history_length_distribution': dict(sorted((str(k), v) for k, v in by_history_turns.items())),
+        'required_kb_id_mentions': total_req_ids,
+        'required_kb_id_unique': unique_req_ids,
+        'required_domain_kb_id_mentions': domain_req_ids,
+        'required_place_kb_id_mentions': place_req_ids,
+        'by_primary_domain': dict(by_domain.most_common()),
+        'by_lang': dict(by_lang.most_common()),
+        'by_difficulty': dict(by_difficulty.most_common()),
+        'by_compliance_tag': dict(by_compliance_tag.most_common()),
+        'hygiene_audit': hygiene.to_dict(),
+    }
