@@ -123,7 +123,18 @@
         "Tell drivers 大连北站 explicitly so you are not dropped at downtown Dalian Station.",
         "Bring the exact passport used on 12306 and head to the staffed lane if needed."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.015911,
+          "lng": 121.602461
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5210931",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -191,7 +202,18 @@
         "Verify whether your ticket says Dalian Station (大连站) or Dalian North (大连北站) before departing.",
         "Keep your booking passport handy and use the staffed inspection gate if e-gates do not scan it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.921501,
+          "lng": 121.627702
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q986905",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -322,7 +344,18 @@
       "intro_long_en": "An hour northeast of central Dalian at the end of Metro Line 3, Jinshitan pairs dramatic ancient sea-eroded coastal geology with a long sandy beach, museums, and resorts. Entry to the resort zone and main beach is free, with optional tickets for sub-parks.",
       "visit_minutes": 300,
       "best_time_zh": "6-10月晴日安排一日游，避开大风降温天气",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.08117,
+          "lng": 122.00167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q51606427",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -512,7 +545,18 @@
           "https://www.shangri-la.com/jp/dalian/shangrila/about/map-directions/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.924329,
+          "lng": 121.648619
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405845",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -578,7 +622,18 @@
       "intro_long_en": "Set in a rocky cove at 9 Binhai Middle Road and served by Metro Line 5, Tiger Beach Ocean Park is Dalian's classic 5A marine complex featuring polar exhibits, a coral pavilion, and coastal trails linking straight to Fisherman's Wharf.",
       "visit_minutes": 240,
       "best_time_zh": "上午09:00入园错开旅行团高峰，下午顺游渔人码头",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.87301,
+          "lng": 121.67313
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11610664",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -653,7 +708,18 @@
         "Metro Line 2 connects the airport, Dalian North HSR, and central hotels—often faster than rush-hour traffic.",
         "Allow at least 2.5 hours before international departures, especially on busy Japan/Korea waves."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.965556,
+          "lng": 121.538333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q965083",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

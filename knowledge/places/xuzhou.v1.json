@@ -71,7 +71,18 @@
         "The shuttle between the terminal and Guanyin Airport Railway Station runs on train-matched intervals rather than continuously—build at least 45–60 minutes of buffer.",
         "For travel from Beijing, Shanghai, Nanjing, Zhengzhou, or Xi'an, direct HSR trains to Xuzhou East are usually faster door-to-door than flying into XUZ."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.059056,
+          "lng": 117.555278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1934556",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -132,7 +143,18 @@
       "intro_long_en": "Carved deep inside Guishan Hill for Western Han King Liu Zhu (r. 128–116 BCE) and his consort, this 15-chamber subterranean palace stuns visitors with two 56-meter parallel stone corridors cut to uncanny geometric precision, massive interlocking sealing blocks, and optical rock-wall phenomena. Combo tickets typically also include the neighboring Dianshi Stone Carving Garden and Imperial Edict Museum.",
       "visit_minutes": 120,
       "best_time_zh": "上午 09:00-11:30 错峰进入墓道，夏季墓室内清凉宜人",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.308479,
+          "lng": 117.131429
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11182016",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -601,7 +623,18 @@
       "intro_long_en": "Founded in 1959 next to a former Qing imperial traveling palace at the foot of Yunlong Mountain, Xuzhou Museum is the premier gateway to Han Dynasty civilization. Its seven permanent galleries showcase the extraordinary Western Han gold-threaded jade burial suit from Lion Mountain, exquisite imperial jades, graceful S-curved terracotta dancers, and Han weaponry.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周五上午 09:00 开馆首批入场，先看「天工汉玉」金缕玉衣展厅再逛行宫旧址",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.25235,
+          "lng": 117.18093
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11070558",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

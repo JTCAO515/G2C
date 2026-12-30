@@ -327,9 +327,48 @@ def terminals(value, where):
 
 LOCATION_BASE_KEYS = ('gcj02', 'amap_id', 'amap_name', 'method', 'geocoded_on')
 LOCATION_PROVENANCE_KEYS = ('coord_source', 'verified_at')
+LOCATION_WGS84_KEYS = ('wgs84', 'method', 'coord_source', 'license', 'wikidata_qid', 'geocoded_on', 'verified_at')
+CHINA_WGS84_BOX = (18.0, 54.0, 73.0, 135.5)  # south, north, west, east
+WIKIDATA_QID_RE = re.compile(r'Q[1-9][0-9]*')
 
 
 def location(value, where, city):
+    if type(value) is dict and 'wgs84' in value:
+        _object(value, LOCATION_WGS84_KEYS, where)
+        point = value['wgs84']
+        _object(point, ('lat', 'lng'), f'{where}.wgs84')
+        for key in ('lat', 'lng'):
+            _require(
+                type(point[key]) in (int, float)
+                and not isinstance(point[key], bool)
+                and math.isfinite(point[key]),
+                f'{where}.wgs84.{key}: a finite number',
+            )
+        c_south, c_north, c_west, c_east = CHINA_WGS84_BOX
+        _require(
+            c_south <= point['lat'] <= c_north and c_west <= point['lng'] <= c_east,
+            f'{where}.wgs84: ({point["lat"]}, {point["lng"]}) is outside China bounds',
+        )
+        if city in CITY_BOXES:
+            south, north, west, east = CITY_BOXES[city]
+            _require(
+                south <= point['lat'] <= north and west <= point['lng'] <= east,
+                f'{where}.wgs84: ({point["lat"]}, {point["lng"]}) is outside the {city} box',
+            )
+        _require(
+            round(point['lat'], 6) == point['lat'] and round(point['lng'], 6) == point['lng'],
+            f'{where}.wgs84: at most 6 decimals',
+        )
+        _require(value['method'] == 'wikidata-cc0', f'{where}.method: wgs84 reference points must use wikidata-cc0')
+        _require(value['coord_source'] == 'wikidata_cc0', f'{where}.coord_source: must be wikidata_cc0')
+        _require(value['license'] == 'CC0-1.0', f'{where}.license: must be CC0-1.0')
+        _require(
+            type(value['wikidata_qid']) is str and WIKIDATA_QID_RE.fullmatch(value['wikidata_qid']) is not None,
+            f'{where}.wikidata_qid: valid Wikidata QID required',
+        )
+        day(value['geocoded_on'], f'{where}.geocoded_on')
+        day(value['verified_at'], f'{where}.verified_at')
+        return
     has_provenance = type(value) is dict and any(k in value for k in LOCATION_PROVENANCE_KEYS)
     keys = (*LOCATION_BASE_KEYS, *LOCATION_PROVENANCE_KEYS) if has_provenance else LOCATION_BASE_KEYS
     _object(value, keys, where)
@@ -356,6 +395,23 @@ def location(value, where, city):
     if has_provenance:
         text(value['coord_source'], f'{where}.coord_source')
         day(value['verified_at'], f'{where}.verified_at')
+
+
+def has_wgs84_reference_coords(entry):
+    """True iff the entry carries a finite CC0 Wikidata WGS-84 entity reference point."""
+    loc = entry.get('location') if isinstance(entry, dict) else None
+    point = loc.get('wgs84') if isinstance(loc, dict) else None
+    return (
+        isinstance(point, dict)
+        and type(point.get('lat')) in (int, float)
+        and not isinstance(point.get('lat'), bool)
+        and math.isfinite(point['lat'])
+        and type(point.get('lng')) in (int, float)
+        and not isinstance(point.get('lng'), bool)
+        and math.isfinite(point['lng'])
+        and loc.get('coord_source') == 'wikidata_cc0'
+        and loc.get('license') == 'CC0-1.0'
+    )
 
 
 def coord_status(entry):

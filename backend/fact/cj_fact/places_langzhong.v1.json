@@ -113,7 +113,18 @@
       "intro_long_en": "Tucked against the southern slope of Panlong Mountain just northeast of Langzhong Ancient City, Baba Mosque dates to the Kangxi reign of the Qing Dynasty and serves as a major shrine (gonbad) of China's Qadiriyya Sufi Hui Muslim tradition. Honoring the 17th-century missionary Abd Allah, the serene tiered hillside complex fuses Sichuanese wooden pavilions, upturned eaves, and gardens.",
       "visit_minutes": 60,
       "best_time_zh": "上午09:00-11:30清幽静谧，避开周五主麻礼拜高峰时段参观更从容",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.59002,
+          "lng": 105.97451
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21017544",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -340,7 +351,18 @@
       "intro_long_en": "Located on Xuedao Street in southern Langzhong Ancient City, the Qing-era Sichuan Imperial Examination Hall (officially Chuanbei Dao Gongyuan, a National Key Cultural Heritage Site) is one of China's rarest intact civil service exam compounds. Passing through the symbolic Dragon Gate, visitors can step inside rows of narrow wooden exam cubicles where candidates ate, slept, and wrote essays under strict proctoring.",
       "visit_minutes": 60,
       "best_time_zh": "上午09:00-11:00或午后15:00-17:00，偶有科举情景展演可顺路观摩",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.58051,
+          "lng": 105.96576
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21017530",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -450,7 +472,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.559966,
+          "lng": 105.953575
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q24837696",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -570,7 +603,18 @@
       "intro_long_en": "Located on West Street inside Langzhong Ancient City, Han Huanhou Temple honors General Zhang Fei of the Shu Han Kingdom, who defended and administered Langzhong for seven years before his death in 221 CE. Protected as a National Key Cultural Heritage Site, the serene Ming–Qing complex leads through ceremonial gates, Diwan Pavilion, main halls, ancient cypress courtyards, and steles.",
       "visit_minutes": 75,
       "best_time_zh": "上午08:30-10:30避开旅行团高峰，光线斜照古柏与木构殿宇拍照极佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.57964,
+          "lng": 105.96252
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q197142",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

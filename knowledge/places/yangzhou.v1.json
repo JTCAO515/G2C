@@ -118,7 +118,18 @@
       "intro_long_en": "Shaped like a giant ship beside a nine-story Tang-style pagoda in Sanwan Park, the China Grand Canal Museum (operated by Nanjing Museum) is one of China's finest modern museums. Board full-scale Ming-Qing canal boats, roam recreated streets, and explore 2,500 years of engineering. Permanent galleries are strictly FREE but sell out fast—book 7 days ahead via official WeChat using your passport (closed Mondays).",
       "visit_minutes": 180,
       "best_time_zh": "提前7天准点抢约周二至周五上午09:00首批场次；可乘9/56/57/82路公交或打车直达",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.3642,
+          "lng": 119.423
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q136731819",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -240,7 +251,18 @@
           "https://www.ihg.com/crowneplaza/hotels/us/en/yangzhou/nkgcp/hoteldetail/directions"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.396294,
+          "lng": 119.479961
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405654",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -431,7 +453,18 @@
       "intro_long_en": "Built in 1818 by a wealthy Qing salt merchant who named it after the bamboo-leaf shape of the character 'Ge' (个), Ge Garden is both a UNESCO Grand Canal heritage component and one of China's Four Great Classical Gardens. Its masterpiece is the 'Four Seasons Rockeries'—four distinct stone landscapes evoking spring, summer, autumn, and winter—paired with grand residential courtyards. Enter from the North Gate and exit directly onto Dongguan Street.",
       "visit_minutes": 90,
       "best_time_zh": "上午08:00-10:00避开旅游团，竹影与假山光影极美，出南门无缝接东关街",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.402015,
+          "lng": 119.438148
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3277018",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -494,7 +527,18 @@
       "intro_long_en": "Praised as the pinnacle of late-Qing garden design, He Garden (Jixiao Mountain Villa) pairs Jiangnan elegance with 19th-century European touches—French ironwork and louvered shutters in Yuxiu Mansion, a 1,500-meter two-story covered corridor linking pavilions, a water-bound opera stage, and painter Shitao's rare 'Pianshi Mountain' rockery. Its sheltered galleries make it ideal even on rainy days.",
       "visit_minutes": 90,
       "best_time_zh": "晴朗午后在二层复道回廊俯拍水心亭与花窗光影，或细雨天感受诗意江南园林",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.388188,
+          "lng": 119.44332
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10886081",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -620,7 +664,18 @@
           "https://www.shangri-la.com/yangzhou/shangrila/about/map-directions/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.39259,
+          "lng": 119.36328
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405632",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -689,7 +744,18 @@
       "intro_long_en": "Yangzhou's quintessential 5A scenic jewel and a UNESCO Grand Canal component, Slender West Lake winds like a classical scroll lined with willows, arched bridges, and Qing pavilions. Walk south-to-north past Long Causeway, Xuyuan Garden, iconic Five-Pavilion Bridge, White Pagoda, and Twenty-Four Bridge, exiting the North Gate minutes from Daming Temple. Day entry: 100 CNY peak / 60 CNY off-peak (boats & night show separate).",
       "visit_minutes": 240,
       "best_time_zh": "3月底至4月“烟花三月”琼花、垂柳与桃花最盛；建议07:30前自南门入园避团客，北门出接大明寺",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.404051,
+          "lng": 119.420786
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3215751",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -755,7 +821,18 @@
         "Because Yangzhou has no subway, set up DiDi inside Alipay/WeChat beforehand and follow signs to the designated ride-hailing pickup zone.",
         "Yangzhou East (扬州东) and western Yangzhou Station (扬州) are 20+ km apart—double-check your 12306 ticket and carry your physical passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.40708,
+          "lng": 119.522674
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28414009",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -896,7 +973,18 @@
         "Eligible travelers from 57 countries holding confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at YTY immigration.",
         "For broader international flight frequency, travelers also commonly fly into Nanjing (NKG) or Shanghai (SHA/PVG) and ride high-speed rail directly into Yangzhou East."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.561667,
+          "lng": 119.715
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4503750",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

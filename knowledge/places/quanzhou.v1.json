@@ -116,7 +116,18 @@
       "intro_long_en": "Just steps east of 11th-century Qingjing Mosque on Tumen Street, Fujian's largest martial temple honors heroes Guan Yu and Yue Fei beneath dazzling Minnan cut-porcelain roof dragons and historic Song–Ming calligraphy plaques. Constantly alive with incense clouds and clattering wooden divination blocks, it showcases Quanzhou's famed religious coexistence.",
       "visit_minutes": 45,
       "best_time_zh": "清晨或傍晚亮灯时屋脊剪瓷雕在灯影与香烟中极具视觉冲击力，顺步串联清净寺与府文庙",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.904722,
+          "lng": 118.588333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15934119",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -317,7 +328,18 @@
         "Eligible travelers from 57 nations with confirmed onward international tickets within 240 hours can enter visa-free at JJN and travel across Fujian and approved provinces.",
         "Quanzhou has no metro—take a taxi/Didi to the old-town rim (Bell Tower or Xinhua Rd) and hop onto a 2 CNY 'Xiao Bailong' electric shuttle inside narrow alleys."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.798889,
+          "lng": 118.589444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2232118",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -572,7 +594,18 @@
       "intro_long_en": "Built in 1009 CE during the Northern Song dynasty using green diabase and granite after Damascus models, Qingjing (Ashab) Mosque is China's oldest surviving Arab-style mosque and a flagship UNESCO #1561 monument. Its towering vaulted portal and open-air stone prayer hall etched with Quranic calligraphy evoke Zayton's cosmopolitan medieval port. Dress modestly and avoid Fridays (closed to tourists for prayers).",
       "visit_minutes": 45,
       "best_time_zh": "避开每周五（宗教礼拜不对外开放），选择晴朗上午拍摄辉绿岩石拱门与奉天坛蓝天光影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.905556,
+          "lng": 118.586944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2121628",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -706,7 +739,18 @@
       "intro_long_en": "Essential context for understanding UNESCO Quanzhou's medieval global port ('Zayton'). Free to enter (official channels only; closed Mondays), the sail-shaped Donghu Street main building houses an astonishing Religious Stone Carvings Hall featuring Song–Yuan Arabic tombstones, Nestorian Christian angel reliefs, and Hindu carvings, plus historic ship models. Its separate Song Shipwreck annex sits inside Kaiyuan Temple.",
       "visit_minutes": 120,
       "best_time_zh": "安排在游览泉州古城世遗点之前首站打卡，建立宋元海上丝绸之路完整历史框架",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.912928,
+          "lng": 118.606942
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17163836",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -773,7 +817,18 @@
         "Quanzhou has three HSR stations (Quanzhou, Quanzhou South, Quanzhou East)—pick 'Quanzhou' for old town; budget 45+ extra minutes if arriving at Quanzhou South.",
         "Carry your original booking passport for ticket gates and allow buffer time for taxis."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.740041,
+          "lng": 118.580378
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q122927393",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -843,7 +898,18 @@
         "Always search for 'Quanzhou' (泉州) rather than Quanzhou South/East when booking trains from Xiamen or Fuzhou to save ~30 min of road transfer.",
         "In the old town, flag any 'Xiao Bailong' (小白) mini electric shuttle, show the Chinese landmark name, and pay 2 CNY via Alipay/WeChat QR or cash."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.976667,
+          "lng": 118.563056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7269119",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -348,7 +348,18 @@
         "Eligible travelers with confirmed onward tickets to a third country/region can apply for 240-hour visa-free transit at DYG; verify current NIA eligibility.",
         "If landing late and staying in Wulingyuan (~45 min away), pre-arrange hotel pickup or book Didi via Alipay."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.103056,
+          "lng": 110.443333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1134280",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -713,7 +724,18 @@
         "Always select Zhangjiajie West (张家界西) for high-speed trains—do not confuse it with the older downtown Zhangjiajie Station.",
         "Bring your physical booking passport to scan at automated passport gates or staffed lanes."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.17086,
+          "lng": 110.45699
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q81060013",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -888,6 +910,268 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_zhangjiajie_brocade",
+      "city": "zhangjiajie",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "张家界乖幺妹土家织锦",
+      "name_en": "Guai Yaomei Tujia Brocade",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武陵源区军地坪街道吴家峪居委会白鹭路",
+      "address_en": "Bailu Road, Wujiayu, Jundiping, Wulingyuan",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/Shopping_12/202603/t20260309_33929579.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：乖幺妹。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可比较土家织锦的材质与制作方式，按本店票据核对退税资格。",
+      "intro_short_en": "Ask how the brocade was made and confirm the issuing retailer before claiming a refund.",
+      "intro_long_zh": "可比较土家织锦的材质与制作方式，按本店票据核对退税资格。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "Ask how the brocade was made and confirm the issuing retailer before claiming a refund. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_zhangjiajie_brocade); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_zjj_zhangjiajie_dyg",
+      "city": "zhangjiajie",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "张家界荷花机场境外来宾支付服务中心",
+      "name_en": "Zhangjiajie Hehua Airport Visitor Payment Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "张家界荷花机场内",
+      "address_en": "Inside Zhangjiajie Hehua Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wqb.hunan.gov.cn/xxgk/gzdt/zhyw/202501/t20250113_33562967.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：张家界荷花机场。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。",
+      "intro_short_en": "Ask for help with international cards and mobile payments. Follow current airport signage.",
+      "intro_long_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask for help with international cards and mobile payments. Follow current airport signage. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_zhangjiajie_dyg); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_zjj_zhangjiajie_hehuastore",
+      "city": "zhangjiajie",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "张家界荷花机场农投离境退税商店",
+      "name_en": "Hehua Airport Agricultural Investment Tax Refund Shop",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "张家界荷花国际机场T2航站楼出发厅2号门",
+      "address_en": "Gate 2, T2 departures hall, Zhangjiajie Hehua Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/Shopping_12/202603/t20260309_33929579.html",
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202402/t20240203_32642202.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：农业投资有限公司。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "购物门店与离境退税受理窗口用途不同，先确认能否进入出发区。",
+      "intro_short_en": "This is a retailer. Confirm access to departures and locate the refund counter separately.",
+      "intro_long_zh": "购物门店与离境退税受理窗口用途不同，先确认能否进入出发区。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "This is a retailer. Confirm access to departures and locate the refund counter separately. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_zhangjiajie_hehuastore); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_zjj_zhangjiajie_lvdian",
+      "city": "zhangjiajie",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "张家界旅典文化（土家织锦文创园）",
+      "name_en": "Lvdian Culture, Tujia Brocade Creative Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "永定区沙堤大道土家织锦文创园",
+      "address_en": "Tujia Brocade Creative Park, Shadi Avenue, Yongding",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/Shopping_12/202603/t20260309_33929579.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：旅典文化。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在永定区挑选织锦文创时可对照这家店，不要与武陵源门店混淆。",
+      "intro_short_en": "A Yongding shopping lead for craft gifts, separate from the Wulingyuan stores.",
+      "intro_long_zh": "在永定区挑选织锦文创时可对照这家店，不要与武陵源门店混淆。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "A Yongding shopping lead for craft gifts, separate from the Wulingyuan stores. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_zhangjiajie_lvdian); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_zjj_zhangjiajie_meini",
+      "city": "zhangjiajie",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "梅尼超市张家界天子街店",
+      "name_en": "Meini Supermarket, Tianzi Street",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武陵源区天子街民族旅行商城",
+      "address_en": "Minzu Travel Mall, Tianzi Street, Wulingyuan",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/Shopping_12/202603/t20260309_33929579.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：梅尼超市。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在民族旅行商城补给时核对天子街分店，勿混用其他分店票据。",
+      "intro_short_en": "For supplies at Minzu Travel Mall, check the Tianzi Street branch on the receipt.",
+      "intro_long_zh": "在民族旅行商城补给时核对天子街分店，勿混用其他分店票据。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "For supplies at Minzu Travel Mall, check the Tianzi Street branch on the receipt. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_zhangjiajie_meini); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_zjj_zhangjiajie_royaldye",
+      "city": "zhangjiajie",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "张家界御缬坊家纺",
+      "name_en": "Zhangjiajie Royal Dyeing Workshop Home Textiles",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武陵源区索溪峪镇喻家嘴张清公路旁",
+      "address_en": "By Zhangqing Road, Yujiazui, Suoxiyu, Wulingyuan",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/Shopping_12/202603/t20260309_33929579.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：御缬坊。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "家纺类伴手礼可先问尺寸和包装体积，确认是否便于携带。",
+      "intro_short_en": "Check packed size and dimensions before buying home textiles for the journey.",
+      "intro_long_zh": "家纺类伴手礼可先问尺寸和包装体积，确认是否便于携带。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "Check packed size and dimensions before buying home textiles for the journey. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_zhangjiajie_royaldye); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
       }
     },
     {

@@ -234,7 +234,18 @@
       "intro_long_en": "Right in central Ganzhou District, this sprawling 900-year-old Western Xia Dynasty royal monastery is Zhangye's most important urban heritage monument. Inside its soaring timber Great Buddha Hall lies a gold-gilded, 34.5-meter clay-on-wood reclining Buddha depicting Shakyamuni entering Nirvana—the largest indoor reclining Buddha in Asia.",
       "visit_minutes": 90,
       "best_time_zh": "上午08:30-10:00旅游团抵达前入寺，古刹清幽且殿内观瞻从容",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.93,
+          "lng": 100.454167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1563554",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -349,7 +360,18 @@
       "intro_long_en": "Set 65 km south of Zhangye in Sunan Yugur Autonomous County against alpine pine slopes and Qilian snowpeaks, Mati Temple (Horse Hoof Temple) is a 1,600-year-old Buddhist grotto complex begun during the Northern Liang era. Spanning seven cave groups with over 70 niches, its showstopper is the Thirty-Three Heavens Grottoes—a seven-story labyrinth carved vertically inside a sheer red sandstone cliff, climbed via tight rock-cut tunnels.",
       "visit_minutes": 180,
       "best_time_zh": "上午09:00-12:00顺光拍摄绝壁石窟与祁连雪山背景，夏季气候凉爽宜人",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.4843,
+          "lng": 100.4173
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1495655",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -637,7 +659,18 @@
       "intro_long_en": "Just north of urban Zhangye along the Heihe River, this vast oasis wetland—part of the internationally recognized Zhangye Heihe Ramsar wetland network—creates a startling green contrast against the surrounding Hexi Corridor desert. Wooden boardwalks weave through reed marshes, ponds, and poplar groves that shelter black storks, swans, and migrating waterfowl, with the Qilian Mountains rising on clear days.",
       "visit_minutes": 120,
       "best_time_zh": "6-9月荷花芦苇最盛，春秋季清晨与黄昏适合观鸟与拍雪山倒影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.97194,
+          "lng": 100.44094
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q29638753",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

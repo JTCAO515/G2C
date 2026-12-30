@@ -178,7 +178,18 @@
           "https://www.banyantree.com/china/lijiang"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.928893,
+          "lng": 100.212935
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404845",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -232,7 +243,18 @@
       "intro_long_en": "Just north of Dayan Old Town's waterwheel, Black Dragon Pool frames the classic postcard reflection of Moon-Embracing Pavilion and Jade Dragon Snow Mountain, and houses the Dongba Culture Museum. Park admission is free, though the 50 CNY (365-day) Lijiang Old Town maintenance fee has traditionally been checked at the gate.",
       "visit_minutes": 90,
       "best_time_zh": "晴朗清晨07:30-09:00风平浪静且雪山无云，最易拍出镜面倒影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.887608,
+          "lng": 100.233275
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4920688",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -351,7 +373,18 @@
       "intro_long_en": "Inscribed by UNESCO in 1997 for its intricate canal network and Naxi wooden architecture, Dayan Old Town has no perimeter wall and stays open 24/7. Under the 2025 municipal regulation, the Lijiang heritage maintenance fee is 50 CNY valid for 365 days (checked mainly on tour groups and specific sites like Black Dragon Pool). Walk the alleys before 09:00 to enjoy quiet cobblestone charm before commercial crowds arrive.",
       "visit_minutes": 210,
       "best_time_zh": "清晨07:00-09:00拍无人石板街，傍晚登狮子山或逛灯火夜景；白日可转去白沙/束河避人流",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.8667,
+          "lng": 100.2333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q65964838",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -461,7 +494,18 @@
           "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.869334,
+          "lng": 100.237646
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650399",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -572,7 +616,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgxy/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.86961,
+          "lng": 100.236312
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650401",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -645,6 +700,52 @@
       }
     },
     {
+      "id": "pl_lj_lijiang_ljg",
+      "city": "lijiang",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "丽江三义国际机场境外来宾综合服务中心",
+      "name_en": "Lijiang Sanyi Airport International Visitor Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "丽江三义国际机场国际航班到达厅",
+      "address_en": "International arrivals hall, Lijiang Sanyi Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://lijiang.yunnan.cn/system/2026/05/25/034021923.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：国际航班到达厅。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在国际到达大厅咨询通信及支付，办理条件以柜台核验为准。",
+      "intro_short_en": "Ask in international arrivals about connectivity, payments and eligibility.",
+      "intro_long_zh": "在国际到达大厅咨询通信及支付，办理条件以柜台核验为准。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask in international arrivals about connectivity, payments and eligibility. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "在国际到达大厅咨询通信及支付，办理条件以柜台核验为准。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_lijiang_ljg); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
       "id": "pl_lj_lijiang_railway",
       "city": "lijiang",
       "category": "hub",
@@ -699,7 +800,18 @@
         "Carry your physical booking passport for station entry/exit gates.",
         "If visiting Tiger Leaping Gorge between Lijiang and Shangri-La, take a road shuttle or private driver instead of the direct train."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.8143,
+          "lng": 100.25118
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10877547",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -752,7 +864,18 @@
       "intro_long_en": "Reconstructed after the 1996 earthquake along Ming-Qing lines, Mu's Residence was the political heart of the Naxi chieftains for centuries, blending imperial Chinese halls with Naxi and Bai craftsmanship. Climb to the rear pavilions on Lion Hill's lower slope for sweeping views over Old Town rooftops.",
       "visit_minutes": 90,
       "best_time_zh": "上午09:30-11:00光线斜照飞檐屋顶，且团队客流相对平稳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.87267,
+          "lng": 100.23293
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11092976",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -815,7 +938,18 @@
         "Eligible travelers with onward tickets to a third country/region can apply for 240-hour visa-free transit at LJG.",
         "Cars cannot enter central Old Town alleys—coordinate drop-off gate (South Gate / Waterwheel) and luggage pickup with your inn."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.679167,
+          "lng": 100.245833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1431877",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -874,7 +1008,18 @@
       "intro_long_en": "About 6 km northwest of Dayan, Shuhe is a historic Tea Horse Road market town and part of Lijiang's UNESCO site. Anchored by Qinglong Stone Bridge, Nine-Tripod Dragon Pond, and the Tea Horse Road Museum, it offers a calmer balance between Dayan's buzz and Baisha's village simplicity.",
       "visit_minutes": 150,
       "best_time_zh": "上午或午后漫步青龙桥与九鼎龙潭，可与白沙古镇同日串联",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.92294,
+          "lng": 100.20357
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15922612",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

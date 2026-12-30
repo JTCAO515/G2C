@@ -112,7 +112,18 @@
       "intro_short_en": "Massive Haitang Bay offshore duty-free complex open to passport holders departing Hainan.",
       "intro_long_zh": "位于海棠北路118号的cdf三亚国际免税城是海南离岛免税核心地标，汇集国际美妆、腕表、奢品与酒水。国内外年满18岁旅客凭有效护照/身份证与离岛机票或船票即可按年10万元额度选购，支持机场/车站/码头自提或合规即购即提。",
       "intro_long_en": "At 118 Haitang North Road, China Duty Free's flagship complex lets domestic and foreign travelers aged 18+ departing Hainan by air, rail, or ferry shop up to CNY 100,000 per year duty-free using a passport and confirmed departure ticket.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.373719,
+          "lng": 109.746489
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q67933085",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -231,7 +242,18 @@
       "intro_long_en": "Framing downtown Sanya next to Luhuitou Peninsula, Dadonghai is a free public crescent beach packed with cafes, restaurants, and walkable city conveniences—ideal for travelers who prefer lively neighborhood access over secluded resorts.",
       "visit_minutes": 150,
       "best_time_zh": "上午 09:00-11:00 或傍晚 16:30 后，随后顺路登鹿回头看日落",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.222279,
+          "lng": 109.519433
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q9857467",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -292,7 +314,18 @@
       "intro_long_en": "Sanya's modern luxury hotel corridor stretches along open oceanfront near cdf Sanya Duty Free, Atlantis Sanya, and the Wuzhizhou Island pier. Because strong surf and rip currents make sea swimming unsafe, visitors enjoy hotel pools and beach walks instead.",
       "visit_minutes": 180,
       "best_time_zh": "11月至次年4月避寒度假；清晨散步海滩观东向海上日出",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.309225,
+          "lng": 109.73608
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5639669",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -356,7 +389,18 @@
       "intro_long_en": "Named after a Li ethnic folktale that gave Sanya the nickname 'Deer City,' this peninsular hilltop park now offers free admission (shuttle bus optional, ~CNY 28 round-trip) with sweeping views of Sanya Bay, Phoenix Island, and glowing evening city lights.",
       "visit_minutes": 120,
       "best_time_zh": "日落前1小时（约17:30）上山，一次收获金黄日落与华灯初上的三亚湾夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.22714,
+          "lng": 109.498415
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10567079",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -554,6 +598,136 @@
       }
     },
     {
+      "id": "pl_sy_sanya_guomian",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "国免三亚离岛免税店",
+      "name_en": "Guomian Sanya Offshore Duty-Free Store",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "解放路一路16号",
+      "address_en": "16 Jiefang Road Section One",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.sanya.gov.cn/swjsite/tzgg/202612/d4a77f9368e844cc95d25f1fa16bdd8b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：国免三亚离岛免税店。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "按解放路地址找门店，岛内居民专属商品不作为游客权益推荐。",
+      "intro_short_en": "Use the Jiefang Road address. Eligibility for resident-only goods is separate.",
+      "intro_long_zh": "按解放路地址找门店，岛内居民专属商品不作为游客权益推荐。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "Use the Jiefang Road address. Eligibility for resident-only goods is separate. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_sanya_guomian); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_sy_sanya_htdf",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "三亚海旅免税城",
+      "name_en": "Sanya HTDF",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吉阳区迎宾路303号",
+      "address_en": "303 Yingbin Road, Jiyang",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.hainan.gov.cn/japanesesite/DutyFree/202511/bf912f0da22c409a9e3877a9b547e352.shtml?ddtab=true",
+        "https://lwj.sanya.gov.cn/wljsite/gzdt/202612/0c88ed14dca44814a8ef632138206fe0.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：三亜海旅免税城。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在迎宾路购物前先核对离岛资格、提货方式及时间。",
+      "intro_short_en": "Verify offshore duty-free eligibility and collection arrangements before buying.",
+      "intro_long_zh": "在迎宾路购物前先核对离岛资格、提货方式及时间。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "Verify offshore duty-free eligibility and collection arrangements before buying. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_sanya_htdf); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_sy_sanya_phoenix",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "三亚凤凰国际机场免税店",
+      "name_en": "Sanya Phoenix International Airport Duty-Free Shop",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "三亚凤凰国际机场航站楼",
+      "address_en": "Sanya Phoenix International Airport terminal",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hnftp.gov.cn/lxzmg/gzhn/202412/t20241223_3791641.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：凤凰国际机场免税店。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "先确认出发航站楼、购物资格及提货截止时间。",
+      "intro_short_en": "Check the departure terminal, purchase eligibility and collection deadline first.",
+      "intro_long_zh": "先确认出发航站楼、购物资格及提货截止时间。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "Check the departure terminal, purchase eligibility and collection deadline first. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_sanya_phoenix); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
       "id": "pl_sy_sanya_station",
       "city": "sanya",
       "category": "hub",
@@ -607,13 +781,114 @@
         "Check station names carefully: Sanya Station serves central Sanya, while Yalong Bay or Lingshui stations are closer to Haitang Bay.",
         "Bring your original booking passport and use staffed lanes if e-gates cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.298611,
+          "lng": 109.488611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7420781",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_sanya_summer",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "三亚夏日百货",
+      "name_en": "Sanya Summer Mall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吉阳区海韵路1号",
+      "address_en": "1 Haiyun Road, Jiyang",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://lwj.sanya.gov.cn/wljsite/gzdt/202612/0c88ed14dca44814a8ef632138206fe0.shtml",
+        "https://swj.sanya.gov.cn/swjsite/tzgg/202612/d4a77f9368e844cc95d25f1fa16bdd8b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：夏日百货。英文名供检索或对照中文使用。",
+      "subcategory": "retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大东海一带的百货商场。一般购物与居民专属优惠分开确认。",
+      "intro_short_en": "A department store in Dadonghai. Do not assume resident-only offers apply.",
+      "intro_long_zh": "大东海一带的百货商场。一般购物与居民专属优惠分开确认。到店前请核实营业时间、支付方式、优惠或离境退税资质及库存情况。",
+      "intro_long_en": "A department store in Dadonghai. Do not assume resident-only offers apply. Confirm current opening hours, accepted payment methods, stock, and any tax-refund or duty-free eligibility on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_sanya_summer); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
+      "id": "pl_sy_sanya_syx",
+      "city": "sanya",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "三亚凤凰国际机场国际航站楼一站式综合服务中心",
+      "name_en": "Sanya Phoenix Airport International Terminal One-Stop Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "三亚凤凰国际机场国际航站楼",
+      "address_en": "International terminal, Sanya Phoenix International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sanya.gov.cn/sanyasite/ysztzc/202606/c81fa36cfbb344538d2a11dac25e6754.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：国际航站楼内一站式综合服务中心。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可咨询电话卡、交通卡和移动支付，具体业务看现场柜台。",
+      "intro_short_en": "Ask about SIMs, local transport cards and mobile payments at the terminal.",
+      "intro_long_zh": "可咨询电话卡、交通卡和移动支付，具体业务看现场柜台。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask about SIMs, local transport cards and mobile payments at the terminal. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "可咨询电话卡、交通卡和移动支付，具体业务看现场柜台。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_sanya_syx); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
       }
     },
     {
@@ -685,7 +960,18 @@
         "Terminal 3 opened in February 2026—double-check your airline's terminal assignment before heading back.",
         "If collecting cdf Duty Free orders at the airport, arrive early enough to clear security and queue at the pickup desk with your passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.302897,
+          "lng": 109.412272
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q684964",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -808,7 +1094,18 @@
       "intro_long_en": "Known as China's premier swimming bay, Yalong Bay curves for 7 km of fine white sand and calm clear water backed by luxury beachfront resorts and rainforest hills. Beach access is free via public walkways or resort grounds.",
       "visit_minutes": 240,
       "best_time_zh": "11月至次年4月干季阳光充沛、海水能见度佳，上午下海最凉爽清透",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.210833,
+          "lng": 109.654444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8047513",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

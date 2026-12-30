@@ -402,6 +402,286 @@
       }
     },
     {
+      "id": "pl_bj_beijing_beijing_gifts_fun",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "北京礼物（北京坊店）",
+      "name_en": "Beijing Gifts at Beijing Fun",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西城区廊房头条15号",
+      "address_en": "15 Langfang Toutiao, Xicheng District",
+      "address_source": "official",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/travellinginbeijing/beijinggifts/202603/t20260322_4563232.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "gift_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可挑选北京文创伴手礼，付款前向店员确认即买即退条件。",
+      "intro_short_en": "Browse local design gifts and ask about instant tax refunds before paying.",
+      "intro_long_zh": "可挑选北京文创伴手礼，付款前向店员确认即买即退条件。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Browse local design gifts and ask about instant tax refunds before paying. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_beijing_gifts_fun); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_changhongqiao_refund",
+      "city": "beijing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行北京长虹桥支行即买即退点",
+      "name_en": "Bank of China Changhongqiao Instant Refund Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "三里屯商圈中国银行北京长虹桥支行",
+      "address_en": "Bank of China Changhongqiao Branch, Sanlitun shopping area",
+      "address_source": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://open.beijing.gov.cn/html/chaoyang/gzdt/2025/8/1756376323434.html",
+        "https://english.beijing.gov.cn/consuminginbeijing/wheretobuy/taxrefunddutyfreestore/updatesoftaxrefunddutyfreestore/202510/t20251014_4222359.html",
+        "https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260325_4566178.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在三里屯附近，可向长虹桥支行咨询离境退税预付金。",
+      "intro_short_en": "Ask about instant tax refunds at the Changhongqiao branch near Sanlitun.",
+      "intro_long_zh": "在三里屯附近，可向长虹桥支行咨询离境退税预付金。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask about instant tax refunds at the Changhongqiao branch near Sanlitun. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "在三里屯附近，可向长虹桥支行咨询离境退税预付金。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_changhongqiao_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_pek_beijing_service",
+      "city": "beijing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "首都机场T3北京服务柜台",
+      "name_en": "Beijing Service Counter at Capital Airport T3",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "首都机场T3二层国际到达B出口对面公共区",
+      "address_en": "Public area opposite International Arrivals Exit B, 2F, Capital Airport T3",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957891.html",
+        "https://english.beijing.gov.cn/livinginbeijing/transportation/airport/202501/t20250108_3984022.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际到达后可在公共区咨询交通、支付和通信。",
+      "intro_short_en": "Get transport, payment and mobile help in the public arrivals area.",
+      "intro_long_zh": "国际到达后可在公共区咨询交通、支付和通信。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Get transport, payment and mobile help in the public arrivals area. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "国际到达后可在公共区咨询交通、支付和通信。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_pek_beijing_service); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_peoples_art_theatre",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "北京人民艺术剧院",
+      "name_en": "Beijing People's Art Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "东城区王府井大街22号",
+      "address_en": "22 Wangfujing Street, Dongcheng District",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/thecityofperformingarts/list/202401/t20240116_3536821.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "想看北京人艺话剧，先分清首都剧场、曹禺剧场等具体场地。",
+      "intro_short_en": "For spoken drama, check whether the ticket names Capital Theatre, Cao Yu or another hall.",
+      "intro_long_zh": "想看北京人艺话剧，先分清首都剧场、曹禺剧场等具体场地。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "For spoken drama, check whether the ticket names Capital Theatre, Cao Yu or another hall. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_peoples_art_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_pkx_beijing_service",
+      "city": "beijing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大兴机场北京服务柜台",
+      "name_en": "Beijing Service Counter at Daxing Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京大兴国际机场国际到达出口",
+      "address_en": "International Arrivals Exit, Beijing Daxing International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/livinginbeijing/transportation/airport/202501/t20250108_3984022.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在大兴机场落地，可到国际到达出口咨询交通卡及旅游路线。",
+      "intro_short_en": "Ask about transit cards and sightseeing routes at international arrivals.",
+      "intro_long_zh": "在大兴机场落地，可到国际到达出口咨询交通卡及旅游路线。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about transit cards and sightseeing routes at international arrivals. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "在大兴机场落地，可到国际到达出口咨询交通卡及旅游路线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_pkx_beijing_service); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_poly_theatre",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "北京保利剧院",
+      "name_en": "Beijing Poly Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "东城区东直门南大街14号",
+      "address_en": "14 Dongzhimen South Street, Dongcheng District",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/thecityofperformingarts/list/202401/t20240116_3536834.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北京国际音乐节演出场地之一，可按音乐节节目单查场次。",
+      "intro_short_en": "Check the Beijing Music Festival programme for performances at this theatre.",
+      "intro_long_zh": "北京国际音乐节演出场地之一，可按音乐节节目单查场次。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Check the Beijing Music Festival programme for performances at this theatre. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_poly_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_bj_beijing_qiche",
       "city": "beijing",
       "category": "attraction",
@@ -513,13 +793,126 @@
       "intro_short_en": "Beijing's premier luxury department store offering instant in-store tax refunds.",
       "intro_long_zh": "坐落于朝阳区大望路商圈的亚洲顶级奢侈品百货，马路对面即艺术潮流空间 SKP-S，支持境外旅客场内离境退税“即买即退”服务。",
       "intro_long_en": "One of Asia's highest-grossing luxury malls alongside futuristic sister complex SKP-S, Beijing SKP features instant tax-refund counters and broad international card acceptance.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.90879,
+          "lng": 116.47283
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111569782",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_tianqiao_arts",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "北京天桥艺术中心",
+      "name_en": "Beijing Tianqiao Performing Arts Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西城区天桥南大街9号",
+      "address_en": "9 Tianqiao South Street, Xicheng District",
+      "address_source": "official",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/thecityofperformingarts/list/202401/t20240116_3536851.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "主打音乐剧，也有舞剧和音乐会，按票面确认具体剧场。",
+      "intro_short_en": "Choose from musicals, dance and concerts. Check which of the four halls is on your ticket.",
+      "intro_long_zh": "主打音乐剧，也有舞剧和音乐会，按票面确认具体剧场。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Choose from musicals, dance and concerts. Check which of the four halls is on your ticket. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.88057,
+          "lng": 116.39164
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30942677",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_tianqiao_arts); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_wangfujing_pek",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "王府井免税首都机场店",
+      "name_en": "Wangfujing Duty Free at Capital Airport T2",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "首都机场T2航站楼国际进出境隔离区",
+      "address_en": "International arrivals and departures restricted areas, Capital Airport T2",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260212_4510367.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际进出境旅客可在T2隔离区选购免税美妆、食品和数码产品。",
+      "intro_short_en": "Shop for cosmetics, food and electronics in the restricted international area at T2.",
+      "intro_long_zh": "国际进出境旅客可在T2隔离区选购免税美妆、食品和数码产品。购物前确认离境行程、购买资格及提货方式。",
+      "intro_long_en": "Shop for cosmetics, food and electronics in the restricted international area at T2. Confirm eligibility, itinerary requirements and collection arrangements before buying.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_beijing_wangfujing_pek); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -3297,7 +3690,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/beijing/bjsha/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.931364,
+          "lng": 116.44886
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404872",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3828,7 +4232,18 @@
           "https://www.mandarinoriental.com/en/beijing/wangfujing"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.911181,
+          "lng": 116.403853
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650454",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4217,7 +4632,18 @@
           "https://www.peninsula.com/en/newsroom/beijing"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.913613,
+          "lng": 116.410166
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30593754",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5502,7 +5928,18 @@
       "intro_long_en": "Accessible directly on Metro Lines 1-Batong and 7, Universal Beijing Resort features seven immersive lands including Kung Fu Panda Land of Awesomeness and full English visitor support.",
       "visit_minutes": 480,
       "best_time_zh": "避开周末与寒暑假高峰，提前在官方App录入护照信息",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.854,
+          "lng": 116.6752
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q65064627",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5557,7 +5994,18 @@
       "intro_short_en": "Hongkong Land luxury hub on Wangfujing Street with centralized instant tax refunds.",
       "intro_long_zh": "置地集团打造的王府井旗舰高端商业，保留四合院贝子府历史庭院，设有北京市集中式离境退税“即买即退”服务点，游完故宫可顺路逛街餐饮。",
       "intro_long_en": "Set on Wangfujing Street with a restored Qing courtyard, WF CENTRAL pairs luxury retail and international dining with Beijing's centralized instant tax-refund desk.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.91122,
+          "lng": 116.40386
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q107022167",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5842,7 +6290,18 @@
       "intro_long_en": "Once Emperor Yongzheng's palace, the Lama Temple houses a 26-meter sandalwood Maitreya Buddha. No on-site ticket window operates—book online in advance and pair with nearby Wudaoying Hutong.",
       "visit_minutes": 90,
       "best_time_zh": "工作日上午09:00刚开园时入寺避开香客高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.947086,
+          "lng": 116.410917
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q692723",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

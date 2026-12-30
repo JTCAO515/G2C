@@ -130,3 +130,12 @@ def test_exact_taxi_destination_blocks_unverified_coords_and_preserves_provenanc
         corrupt = {'id': 'pl_bj_corrupt', 'location': {'gcj02': {'lat': bad_lat, 'lng': bad_lng}}}
         assert places.coord_status(corrupt) == 'unverified'
         assert places.exact_taxi_destination(corrupt) is None
+
+    # Wikidata CC0 WGS-84 entity reference points must NOT impersonate GCJ-02 or build an exact taxi destination.
+    yufosi = places.by_id(shanghai, 'pl_sh_yufosi_temple')
+    assert yufosi is not None
+    assert yufosi['location']['coord_source'] == 'wikidata_cc0'
+    assert yufosi['location']['license'] == 'CC0-1.0'
+    assert 'wgs84' in yufosi['location'] and 'gcj02' not in yufosi['location']
+    assert places.coord_status(yufosi) == 'unverified'
+    assert places.exact_taxi_destination(yufosi) is None

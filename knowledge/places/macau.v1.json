@@ -61,7 +61,18 @@
       "intro_long_en": "Dating to 1488 and part of the UNESCO Historic Centre of Macao, A-Ma Temple honors Mazu, protector of seafarers, and gave Macau its Western name. Terraced pavilions climb a boulder-strewn hillside right beside the LRT Taipa Line terminus at Barra Station—an ideal starting point for walking north into Old Macau.",
       "visit_minutes": 60,
       "best_time_zh": "清晨08:00-09:30游人少且香火晨光极佳，可避开旅行团大巴",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.186111,
+          "lng": 113.531139
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2149114",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -306,7 +317,18 @@
           "https://www.grandlisboapalace.com/en/location-and-directions"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.14419,
+          "lng": 113.57406
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q61056117",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -556,6 +578,393 @@
       }
     },
     {
+      "id": "pl_mo_macau_cultural_centre",
+      "city": "macau",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "澳门文化中心",
+      "name_en": "Macao Cultural Centre",
+      "aliases_zh": [
+        "澳門文化中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "澳门新口岸填海区冼星海大马路",
+      "address_en": "Avenida Xian Xing Hai, NAPE, Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.icm.gov.mo/fam/28/cn/content/venues"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "历史艺术节场地资料用于核实地址，不代表当前演出排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "文化中心有综合剧院和小剧院，取票入场前看清场地名称。",
+      "intro_short_en": "Check whether your performance is in the Grand Auditorium or the Small Auditorium.",
+      "intro_long_zh": "文化中心有综合剧院和小剧院，取票入场前看清场地名称。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Check whether your performance is in the Grand Auditorium or the Small Auditorium. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_cultural_centre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_dom_pedro",
+      "city": "macau",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "岗顶剧院",
+      "name_en": "Dom Pedro V Theatre",
+      "aliases_zh": [
+        "崗頂劇院"
+      ],
+      "aliases_en": [],
+      "address_zh": "澳门岗顶前地",
+      "address_en": "Largo de Santo Agostinho, Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.icm.gov.mo/fam/28/cn/content/venues"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "历史艺术节场地资料用于核实地址，不代表当前演出排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "岗顶前地的历史剧院，始建于1860年，可按节目单安排到访。",
+      "intro_short_en": "A historic theatre dating to 1860. Check the programme before visiting.",
+      "intro_long_zh": "岗顶前地的历史剧院，始建于1860年，可按节目单安排到访。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "A historic theatre dating to 1860. Check the programme before visiting. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.19195,
+          "lng": 113.53816
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3182054",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_dom_pedro); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_m8",
+      "city": "macau",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "澳门M8",
+      "name_en": "M8 Macao",
+      "aliases_zh": [
+        "澳門M8"
+      ],
+      "aliases_en": [],
+      "address_zh": "澳门议事亭前地附近",
+      "address_en": "Near Senado Square, Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.macaotourism.gov.mo/zh-hant/shopping/shopping-malls"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "议事亭前地附近的旧宿舍改造商场，可看美妆、腕表与文创。",
+      "intro_short_en": "Browse watches, beauty and design shops in former staff quarters near Senado Square.",
+      "intro_long_zh": "议事亭前地附近的旧宿舍改造商场，可看美妆、腕表与文创。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Browse watches, beauty and design shops in former staff quarters near Senado Square. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_m8); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_new_yaohan",
+      "city": "macau",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "新八佰伴百货公司",
+      "name_en": "New Yaohan",
+      "aliases_zh": [
+        "新八佰伴百貨公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "澳门中区",
+      "address_en": "Central Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.macaotourism.gov.mo/zh-hant/shopping/shopping-malls"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市中心百货公司，适合选购童装、婴儿用品、化妆品或家居用品。",
+      "intro_short_en": "A central department store for children's clothes, baby supplies, cosmetics and homeware.",
+      "intro_long_zh": "市中心百货公司，适合选购童装、婴儿用品、化妆品或家居用品。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "A central department store for children's clothes, baby supplies, cosmetics and homeware. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_new_yaohan); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_one_central",
+      "city": "macau",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "澳门壹号广场",
+      "name_en": "One Central Macau",
+      "aliases_zh": [
+        "澳門壹號廣塲"
+      ],
+      "aliases_en": [],
+      "address_zh": "澳门市中心",
+      "address_en": "Central Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.macaotourism.gov.mo/zh-hant/shopping/shopping-malls"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市区三层购物中心，以设计师品牌和精品旗舰店为主。",
+      "intro_short_en": "Browse three levels of designer boutiques and flagship stores in central Macao.",
+      "intro_long_zh": "市区三层购物中心，以设计师品牌和精品旗舰店为主。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Browse three levels of designer boutiques and flagship stores in central Macao. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_one_central); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_outer_harbour_info",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "外港客运码头旅客询问处",
+      "name_en": "Outer Harbour Ferry Terminal Tourist Information",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澳门外港客运码头",
+      "address_en": "Outer Harbour Ferry Terminal, Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+      "sources": [
+        "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+        "https://www.macaotourism.gov.mo/en/travelessential/useful-info/tourist-information"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方咨询电话：+853 2833 3000。",
+      "subcategory": "visitor_center",
+      "hours_zh": "09:00–20:00",
+      "hours_source": "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+      "intro_short_zh": "从外港码头抵达澳门，可到旅游局询问处索取旅行资料。",
+      "intro_short_en": "Pick up visitor information after arriving at the Outer Harbour ferry terminal.",
+      "intro_long_zh": "从外港码头抵达澳门，可到旅游局询问处索取旅行资料。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Pick up visitor information after arriving at the Outer Harbour ferry terminal. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "从外港码头抵达澳门，可到旅游局询问处索取旅行资料。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_outer_harbour_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_qingmao_info",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青茂口岸澳门边检大楼旅客询问处",
+      "name_en": "Qingmao Port Tourist Information",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青茂口岸澳门边检大楼",
+      "address_en": "Macao border checkpoint building, Qingmao Port",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+      "sources": [
+        "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+        "https://www.macaotourism.gov.mo/en/travelessential/useful-info/tourist-information"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方咨询电话：+853 2833 3000。",
+      "subcategory": "visitor_center",
+      "hours_zh": "09:00–20:00",
+      "hours_source": "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+      "intro_short_zh": "经青茂口岸入境，可在澳门一侧边检大楼咨询旅游路线。",
+      "intro_short_en": "Ask about sightseeing routes in the checkpoint building on the Macao side of Qingmao.",
+      "intro_long_zh": "经青茂口岸入境，可在澳门一侧边检大楼咨询旅游路线。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about sightseeing routes in the checkpoint building on the Macao side of Qingmao. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "经青茂口岸入境，可在澳门一侧边检大楼咨询旅游路线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_qingmao_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_mo_macau_taipa_info",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "氹仔客运码头旅客询问处",
+      "name_en": "Taipa Ferry Terminal Tourist Information",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澳门氹仔客运码头",
+      "address_en": "Taipa Ferry Terminal, Macao",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+      "sources": [
+        "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+        "https://www.macaotourism.gov.mo/en/travelessential/useful-info/tourist-information"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方咨询电话：+853 2833 3000。",
+      "subcategory": "visitor_center",
+      "hours_zh": "09:00–20:00",
+      "hours_source": "https://www.dst.gov.mo/zh-hans/about-us/ps-1657/ps-1657-introduction.html",
+      "intro_short_zh": "从氹仔码头下船，可在本码头咨询澳门游览信息。",
+      "intro_short_en": "For tips on exploring Macao, use the information desk at the Taipa ferry terminal.",
+      "intro_long_zh": "从氹仔码头下船，可在本码头咨询澳门游览信息。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "For tips on exploring Macao, use the information desk at the Taipa ferry terminal. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "从氹仔码头下船，可在本码头咨询澳门游览信息。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_macau_taipa_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_mo_macau_tower",
       "city": "macau",
       "category": "attraction",
@@ -607,7 +1016,18 @@
       "intro_long_en": "Standing 338 meters tall on Macau's southern waterfront, Macau Tower features 58th- and 61st-floor observation decks (standard adult ~MOP 208) with panoramic views over Macau, Taipa bridges, and Zhuhai, plus 360° revolving dining and adrenaline Skypark experiences including the famous 233m bungy jump and Skywalk.",
       "visit_minutes": 120,
       "best_time_zh": "日落前1小时登塔，同赏夕阳、跨海大桥华灯与珠澳夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.179722,
+          "lng": 113.536667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1568304",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -750,7 +1170,18 @@
         "Macau taxis add an airport surcharge and luggage fee and strongly prefer MOP/HKD cash over foreign cards.",
         "Same-day flyers arriving via HZMB Macao Port can use the airport check-in/Express Link service (10:00–18:00)."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.149445,
+          "lng": 113.591388
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q525486",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -813,7 +1244,18 @@
       "intro_long_en": "The dramatic granite façade of the 17th-century Church of Mater Dei, surviving an 1835 fire, stands as the signature emblem of UNESCO's Historic Centre of Macao—fusing Baroque sculpture with Chinese motifs. The façade is accessible free 24/7; the free Museum of Sacred Art and Crypt behind it opens 09:00–18:00 (closed Tuesdays from 14:00).",
       "visit_minutes": 60,
       "best_time_zh": "清晨07:30-08:30或20:30亮灯后拍摄空镜，避开11:00-16:30极度拥挤的人流管制高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.197468,
+          "lng": 113.54086
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1551411",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

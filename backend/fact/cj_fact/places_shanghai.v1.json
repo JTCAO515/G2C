@@ -50,7 +50,18 @@
       "intro_short_en": "South Bund lifestyle hub beside Fosun Foundation with an instant tax-refund counter.",
       "intro_long_zh": "地处外滩南端与豫园之间，毗邻复星艺术中心，汇集设计师零售、江景露台餐厅及周末市集，且在2号楼5层提供离境退税“即买即退”集中办理。",
       "intro_long_en": "Bridging the southern Bund and Yu Garden next to the Fosun Foundation, BFC blends lifestyle retail, rooftop skyline views, and a dedicated instant tax-refund counter in Building 2 (5F).",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.228867,
+          "lng": 121.493511
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q42955896",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2155,7 +2166,18 @@
       "intro_short_en": "Late-night luxury and dining mall on Middle Huaihai Road with departure tax-refund shops.",
       "intro_long_zh": "坐落于淮海中路999号、直连地铁1/10/12号线陕西南路站，主打延长至深夜的购物餐饮体验，并支持多家国际品牌门店离境退税。",
       "intro_long_en": "Directly above South Shaanxi Road Station (Lines 1/10/12), iapm Mall pairs late-night shopping and international dining with participating departure tax-refund stores.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.217428,
+          "lng": 121.452867
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q25112758",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2221,7 +2243,18 @@
           "https://www.marriott.com/ja/hotels/shajw-jw-marriott-hotel-shanghai-at-tomorrow-square/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.232367,
+          "lng": 121.465093
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3792147",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2903,7 +2936,18 @@
       "intro_short_en": "Flagship West Nanjing Road luxury mall offering departure and instant tax refunds.",
       "intro_long_zh": "恒隆地产旗下南京西路核心高端商场，云集一线国际奢侈品牌旗舰店，配备英文礼宾服务与完善的离境退税支持。",
       "intro_long_en": "Managed by Hang Lung on West Nanjing Road, Plaza 66 anchors Shanghai's luxury retail corridor with international flagship boutiques, English concierge support, and tax-refund services.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.229917,
+          "lng": 121.449306
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q543353",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3388,7 +3432,18 @@
           "https://www.ritzcarlton.com/en/hotels/shasz-the-ritz-carlton-shanghai-pudong/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.238591,
+          "lng": 121.496815
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404371",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4378,6 +4433,144 @@
       }
     },
     {
+      "id": "pl_sh_shanghai_bicester",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "比斯特上海购物村",
+      "name_en": "Bicester Village Shanghai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浦东新区申迪东路88号",
+      "address_en": "88 East Shendi Road, Pudong New Area",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "浦东购物村设商圈退税点，先向目标店铺确认是否参与。",
+      "intro_short_en": "Check which shops at this Pudong shopping village use the local refund desk.",
+      "intro_long_zh": "浦东购物村设商圈退税点，先向目标店铺确认是否参与。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Check which shops at this Pudong shopping village use the local refund desk. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_bicester); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_central_refund",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "外滩中央集中退付点",
+      "name_en": "The Central Shopping Mall Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "黄浦区南京东路139号美伦大楼一楼服务台",
+      "address_en": "1F service desk, Meilun Building, 139 East Nanjing Road, Huangpu District",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html",
+        "https://www.shanghai.gov.cn/nw31406/20250702/6667e2e3c7fe4b61bd975c421d12630f.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在外滩附近，可到美伦大楼一层咨询全市参与商店的即买即退。",
+      "intro_short_en": "Ask at the ground-floor desk about refunds for eligible purchases made across Shanghai.",
+      "intro_long_zh": "在外滩附近，可到美伦大楼一层咨询全市参与商店的即买即退。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask at the ground-floor desk about refunds for eligible purchases made across Shanghai. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "在外滩附近，可到美伦大楼一层咨询全市参与商店的即买即退。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_central_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_city_theatre",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "上海城市剧院",
+      "name_en": "Shanghai City Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "闵行区莘庄地铁站南广场都市路4889号",
+      "address_en": "4889 Dushi Road, South Square of Xinzhuang Station, Minhang District",
+      "address_source": "official",
+      "district_zh": "闵行区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shanghai.gov.cn/minhang/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "莘庄站南广场的剧院，可查芭蕾、音乐剧或儿童剧演出。",
+      "intro_short_en": "Look for ballet, musicals or children's shows by the south square of Xinzhuang Station.",
+      "intro_long_zh": "莘庄站南广场的剧院，可查芭蕾、音乐剧或儿童剧演出。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Look for ballet, musicals or children's shows by the south square of Xinzhuang Station. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_city_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_sh_shanghai_disneyland",
       "city": "shanghai",
       "category": "attraction",
@@ -4493,7 +4686,18 @@
       "duration_minutes": 150,
       "language_support": true,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.232,
+          "lng": 121.467
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1325611",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4697,6 +4901,60 @@
       }
     },
     {
+      "id": "pl_sh_shanghai_kerry_jingan",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "静安嘉里中心",
+      "name_en": "Jing An Kerry Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "静安区南京西路1515号",
+      "address_en": "1515 West Nanjing Road, Jing'an District",
+      "address_source": "official",
+      "district_zh": "静安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南京西路购物去处，商场内可咨询参与商户的退税手续。",
+      "intro_short_en": "Ask which retailers on site are covered by the mall's tax refund counter.",
+      "intro_long_zh": "南京西路购物去处，商场内可咨询参与商户的退税手续。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Ask which retailers on site are covered by the mall's tax refund counter. Check accepted payment methods and return terms with the individual shop.",
+      "location": {
+        "wgs84": {
+          "lat": 31.226438,
+          "lng": 121.445529
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21659128",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_kerry_jingan); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_sh_shanghai_lishi",
       "city": "shanghai",
       "category": "attraction",
@@ -4828,6 +5086,200 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间见 hours_source 并已核对；票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_symphony_hall",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "上海交响音乐厅",
+      "name_en": "Shanghai Symphony Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "徐汇区复兴中路1380号",
+      "address_en": "1380 Middle Fuxing Road, Xuhui District",
+      "address_source": "official",
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Theaters/20231207/8ad4b1623f6b4db3bec4e941cffbcf28.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "上海交响乐团驻地，订票时区分主厅与室内乐厅。",
+      "intro_short_en": "Home of the Shanghai Symphony Orchestra. Check your ticket for the right hall.",
+      "intro_long_zh": "上海交响乐团驻地，订票时区分主厅与室内乐厅。演出日期和入场要求以当场公告为准。",
+      "intro_long_en": "Home of the Shanghai Symphony Orchestra. Check your ticket for the right hall. Check the date and entry rules for the specific performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_symphony_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_thousand_trees",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "天安千树",
+      "name_en": "Tian An 1000 Trees",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "普陀区莫干山路600号",
+      "address_en": "600 Moganshan Road, Putuo District",
+      "address_source": "official",
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛莫干山路时，可在这里询问本商场的即买即退服务。",
+      "intro_short_en": "Stop on Moganshan Road to ask about instant refunds for eligible shops in the mall.",
+      "intro_long_zh": "逛莫干山路时，可在这里询问本商场的即买即退服务。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Stop on Moganshan Road to ask about instant refunds for eligible shops in the mall. Check accepted payment methods and return terms with the individual shop.",
+      "location": {
+        "wgs84": {
+          "lat": 31.25093,
+          "lng": 121.44077
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q116985598",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_thousand_trees); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_yaohan_refund",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "第一八佰伴集中退付点",
+      "name_en": "Shanghai No 1 Yaohan Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浦东新区张杨路501号",
+      "address_en": "501 Zhangyang Road, Pudong New Area",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在浦东张杨路可向第一八佰伴询问跨商场退税申请。",
+      "intro_short_en": "Ask at Yaohan in Pudong about claims from other participating stores in the city.",
+      "intro_long_zh": "在浦东张杨路可向第一八佰伴询问跨商场退税申请。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask at Yaohan in Pudong about claims from other participating stores in the city. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "在浦东张杨路可向第一八佰伴询问跨商场退税申请。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_yaohan_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_yuyuan_refund",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行豫园支行集中退付点",
+      "name_en": "Bank of China Yuyuan Garden Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "黄浦区河南南路358至360号",
+      "address_en": "358–360 South Henan Road, Huangpu District",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛豫园前后可到河南南路的银行网点咨询全市即买即退。",
+      "intro_short_en": "Ask this branch near Yuyuan about citywide instant refunds for qualifying purchases.",
+      "intro_long_zh": "逛豫园前后可到河南南路的银行网点咨询全市即买即退。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask this branch near Yuyuan about citywide instant refunds for qualifying purchases. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "逛豫园前后可到河南南路的银行网点咨询全市即买即退。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shanghai_yuyuan_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -5256,7 +5708,18 @@
           "https://www.marriott.com/en-us/hotels/shaeb-the-shanghai-edition/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.239527,
+          "lng": 121.481411
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404360",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5532,7 +5995,18 @@
           "https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.235621,
+          "lng": 121.485275
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q25112766",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -5902,7 +6376,18 @@
       "intro_long_en": "Founded in 1882, Jade Buddha Temple houses revered Burmese white jade Buddha statues and an acclaimed on-site vegetarian hall serving classic Shanghainese mushroom noodles.",
       "visit_minutes": 90,
       "best_time_zh": "上午参访并顺路品尝寺内素面",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.243333,
+          "lng": 121.440278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q967601",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

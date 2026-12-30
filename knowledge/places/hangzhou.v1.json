@@ -555,7 +555,18 @@
           "https://www.fourseasons.com/hangzhou/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.253645,
+          "lng": 120.123663
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406154",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -749,6 +760,389 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "政府采购公告确认杭州博物馆粮道山18号，市府外语馆介列常设收藏，高德 exact 指杭州博物馆。 杭州网场馆指引及馆方2026年7月恢复开放通知均列周二闭馆，通常09:00–16:30，16:00停止入馆。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_dahua_storytelling",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "大华书场",
+      "name_en": "Dahua Story-telling House",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上城区青年路48号",
+      "address_en": "48 Qingnian Road, Shangcheng District",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ehangzhou.gov.cn/2022-02/25/c_279673.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "想听苏州方言说唱的评弹，可查青年路大华书场的节目单。",
+      "intro_short_en": "Check for pingtan, a blend of storytelling and song performed in the Suzhou dialect.",
+      "intro_long_zh": "想听苏州方言说唱的评弹，可查青年路大华书场的节目单。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Check for pingtan, a blend of storytelling and song performed in the Suzhou dialect. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_dahua_storytelling); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_hangzhou_theatre",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "杭州剧院",
+      "name_en": "Hangzhou Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州武林广场29号",
+      "address_en": "29 Wulin Square, Hangzhou",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hzxcw.gov.cn/content_22545.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武林广场的剧院，往季剧目涵盖芭蕾、音乐剧和话剧。",
+      "intro_short_en": "Past seasons at this Wulin Square theatre have included ballet, musicals and plays.",
+      "intro_long_zh": "武林广场的剧院，往季剧目涵盖芭蕾、音乐剧和话剧。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Past seasons at this Wulin Square theatre have included ballet, musicals and plays. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_hangzhou_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_hgh_t3_luggage",
+      "city": "hangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "杭州萧山机场T3行李寄存点",
+      "name_en": "Hangzhou Airport T3 Left Luggage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州萧山国际机场T3出发大厅F值机岛背后",
+      "address_en": "Behind check-in island F, Terminal 3 departures, Hangzhou Xiaoshan International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hzairport.com/ride/service.html",
+      "sources": [
+        "https://www.hzairport.com/ride/service.html",
+        "https://www.hzairport.com/media/detail/id/6115.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方咨询电话：0571-83837005。",
+      "subcategory": "luggage",
+      "hours_zh": "06:30–23:00",
+      "hours_source": "https://www.hzairport.com/ride/service.html",
+      "intro_short_zh": "在T3寄包，走到出发大厅F值机岛末端，靠国内安检通道右侧。",
+      "intro_short_en": "Find bag storage behind check-in island F, to the right of domestic security in T3.",
+      "intro_long_zh": "在T3寄包，走到出发大厅F值机岛末端，靠国内安检通道右侧。交存前先核对尺寸、收费和最晚取件时间。",
+      "intro_long_en": "Find bag storage behind check-in island F, to the right of domestic security in T3. Ask about size limits, charges and the last collection time before leaving bags.",
+      "services_zh": "在T3寄包，走到出发大厅F值机岛末端，靠国内安检通道右侧。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_hgh_t3_luggage); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_hgh_t3_transport",
+      "city": "hangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "杭州萧山机场T3交通服务中心",
+      "name_en": "Hangzhou Airport T3 Transport Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州萧山国际机场T3到达大厅",
+      "address_en": "Terminal 3 arrivals hall, Hangzhou Xiaoshan International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hzairport.com/ride/service.html",
+      "sources": [
+        "https://www.hzairport.com/ride/service.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在T3到达大厅，可查询公共交通路线和购票方式。",
+      "intro_short_en": "Ask about public transport routes and ticket purchases in the T3 arrivals hall.",
+      "intro_long_zh": "在T3到达大厅，可查询公共交通路线和购票方式。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about public transport routes and ticket purchases in the T3 arrivals hall. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "在T3到达大厅，可查询公共交通路线和购票方式。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_hgh_t3_transport); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_hgh_t4_duty_free",
+      "city": "hangzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "杭州萧山机场T4国际出发CDF免税店（474登机口）",
+      "name_en": "CDF Duty Free at Hangzhou Airport Gate 474",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州萧山国际机场4号航站楼国际出发安检后474登机口区域",
+      "address_en": "Near Gate 474 after security, international departures, Terminal 4, Hangzhou Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hzairport.com/shopping/index/p/17.html",
+      "sources": [
+        "https://www.hzairport.com/shopping/index/p/17.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际出发安检后，474登机口附近有中免门店。",
+      "intro_short_en": "Find this duty-free shop near Gate 474 after international departures security.",
+      "intro_long_zh": "国际出发安检后，474登机口附近有中免门店。购物前确认离境行程、购买资格及提货方式。",
+      "intro_long_en": "Find this duty-free shop near Gate 474 after international departures security. Confirm eligibility, itinerary requirements and collection arrangements before buying.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_hgh_t4_duty_free); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_hgh_t4_luggage",
+      "city": "hangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "杭州萧山机场T4行李寄存点",
+      "name_en": "Hangzhou Airport T4 Left Luggage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州萧山国际机场T4出发大厅Q值机岛岛尾后方",
+      "address_en": "Behind check-in island Q, Terminal 4 departures, Hangzhou Xiaoshan International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hzairport.com/ride/service.html",
+      "sources": [
+        "https://www.hzairport.com/ride/service.html",
+        "https://www.hzairport.com/media/detail/id/6115.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方咨询电话：0571-83837005。",
+      "subcategory": "luggage",
+      "hours_zh": "06:30–23:00",
+      "hours_source": "https://www.hzairport.com/ride/service.html",
+      "intro_short_zh": "T4有独立行李寄存柜台，认准出发大厅Q值机岛尾部。",
+      "intro_short_en": "Use the dedicated luggage desk at the far end of check-in island Q in T4 departures.",
+      "intro_long_zh": "T4有独立行李寄存柜台，认准出发大厅Q值机岛尾部。交存前先核对尺寸、收费和最晚取件时间。",
+      "intro_long_en": "Use the dedicated luggage desk at the far end of check-in island Q in T4 departures. Ask about size limits, charges and the last collection time before leaving bags.",
+      "services_zh": "T4有独立行李寄存柜台，认准出发大厅Q值机岛尾部。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_hgh_t4_luggage); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_jinsha_lake",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "金沙湖大剧院",
+      "name_en": "Jinsha Lake Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市钱塘区金沙湖大剧院",
+      "address_en": "Jinsha Lake Grand Theatre, Qiantang District, Hangzhou",
+      "address_source": null,
+      "district_zh": "钱塘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hzzx.gov.cn/zxyw/content/2026-10/30/content_9360713.htm",
+        "https://www.ehangzhou.gov.cn/2026-12/18/c_300041.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "钱塘区的综合剧院，曾安排法国音乐剧，南侧一层另有书房。",
+      "intro_short_en": "This Qiantang theatre has listed French musicals. Look for the reading room on level one.",
+      "intro_long_zh": "钱塘区的综合剧院，曾安排法国音乐剧，南侧一层另有书房。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "This Qiantang theatre has listed French musicals. Look for the reading room on level one. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_jinsha_lake); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_westlake_66",
+      "city": "hangzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "杭州恒隆广场",
+      "name_en": "Westlake 66",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "拱墅区体育场路321号",
+      "address_en": "321 Tiyuchang Road, Gongshu District",
+      "address_source": "official",
+      "district_zh": "拱墅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/hangzhou/westlake-66",
+      "sources": [
+        "https://www.hanglung.com/zh-cn/properties/mainland-properties/hangzhou/westlake-66",
+        "https://www.ehangzhou.gov.cn/2026-05/20/c_297697.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武林商圈内，可逛潮玩、运动及户外品牌。",
+      "intro_short_en": "Browse collectible toys, sportswear and outdoor brands in the Wulin shopping area.",
+      "intro_long_zh": "武林商圈内，可逛潮玩、运动及户外品牌。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Browse collectible toys, sportswear and outdoor brands in the Wulin shopping area. Check accepted payment methods and return terms with the individual shop.",
+      "location": {
+        "wgs84": {
+          "lat": 30.271389,
+          "lng": 120.160278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q97654537",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hangzhou_westlake_66); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -1741,7 +2135,18 @@
           "https://www.hyatt.com/park-hyatt/en-US/hanph-park-hyatt-hangzhou/dining"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.25624,
+          "lng": 120.210484
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406221",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
