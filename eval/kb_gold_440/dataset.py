@@ -13,6 +13,7 @@ import random
 import re
 from types import MappingProxyType
 from typing import Any, Iterable, Mapping, Sequence
+import unicodedata
 
 DATASET_VERSION = 'g2c-kb-gold-440.v1'
 DEFAULT_DATASET_PATH = Path(__file__).resolve().with_name('questions-all.v1.jsonl')
@@ -172,6 +173,19 @@ _PRIVATE_CHAT_LEAK_RE = re.compile(
     r'\b(?:user_id|account_id|session_id|wxid_[A-Za-z0-9_-]+|openid|unionid|real_user_chat)\b',
     re.I,
 )
+_PASSPORT_NUMBER_RE = re.compile(
+    r'(?:passport(?:\s*(?:no\.?|number|#))?|护照(?:号|号码)?|護照(?:號|號碼)?)'
+    r'(?:\s*(?:is|are|是|为|為|[:：#]))?\s*[A-Za-z]{1,2}\d{7,9}\b',
+    re.I,
+)
+_INVISIBLE_FORMAT_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]')
+
+
+def normalize_for_safety_scan(text: str) -> str:
+    """Apply Unicode NFKC normalization and strip invisible Cf / zero-width / bidi / soft-hyphen chars."""
+    nfkc = unicodedata.normalize('NFKC', text)
+    stripped = _INVISIBLE_FORMAT_RE.sub('', nfkc)
+    return ''.join(ch for ch in stripped if unicodedata.category(ch) != 'Cf')
 
 
 class DatasetValidationError(ValueError):
@@ -498,13 +512,14 @@ def audit_question_hygiene(question: GoldQuestion) -> list[HygieneFinding]:
     """Scan a single `GoldQuestion` for personal PII, secrets, or real-user private chat leaks."""
     findings: list[HygieneFinding] = []
     cid = question.case_id
-    all_text = '\n'.join((
+    raw_text = '\n'.join((
         *(turn.content for turn in question.history),
         question.user_query,
         *question.must_include_facts,
         *question.must_not_hallucinate,
         *question.compliance_redlines,
     ))
+    all_text = normalize_for_safety_scan(raw_text)
 
     for email in _EMAIL_RE.findall(all_text):
         low = email.lower()
@@ -524,6 +539,8 @@ def audit_question_hygiene(question: GoldQuestion) -> list[HygieneFinding]:
         findings.append(HygieneFinding(cid, 'cn_national_id', '18-digit China national ID pattern detected'))
     if _SSN_RE.search(all_text):
         findings.append(HygieneFinding(cid, 'us_ssn', 'SSN pattern detected'))
+    if _PASSPORT_NUMBER_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'passport_number', 'passport number pattern detected'))
 
     for m in _CARD_CANDIDATE_RE.finditer(all_text):
         digits = re.sub(r'\D', '', m.group(0))

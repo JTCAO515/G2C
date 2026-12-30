@@ -6,7 +6,7 @@ Offline-first, zero-cost regression evaluation suite integrating the 440 multi-t
 
 - `questions-all.v1.jsonl` — Validated, canonical UTF-8 JSONL containing 440 multi-turn synthetic travel QA cases across 8 languages (`en`, `zh-Hant`, `fr`, `ko`, `ja`, `es`, `de`, `ru`), 2 difficulty tiers (`hard`, `expert`), 16 canonical vertical domains + places enrichment (`pl_cdx_*`). Verified 0 personal PII, 0 real user private chats, 0 duplicate IDs.
 - `dataset.py` — Fail-closed strict JSONL loader (rejecting duplicate keys and schema drift), single-turn & multi-turn validation, zero-PII hygiene audit, canonical domain & compliance-tag classification, deterministic stratified sampling, and summary statistics.
-- `evaluator.py` — Offline zero-cost grounding regression evaluator backed directly by `backend/cj_api/domain_knowledge.py`, plus an optional active-5-provider online adapter (`deepseek`, `dashscope`, `openai`, `google`, `hunyuan`) that fails closed by skipping cleanly on missing keys, billing/quota errors, or transport failures.
+- `evaluator.py` — Offline zero-cost grounding regression evaluator backed directly by `backend/cj_api/domain_knowledge.py`, plus an optional active-5-provider online adapter (`deepseek`, `dashscope`, `openai`, `google`, `hunyuan`) with strict HTTPS + official-host anti-SSRF validation (no cross-host redirects), DashScope daily ¥30 budget hard cap (`eval/dashscope_budget.py`), circuit breaker on `401/402/403`/consecutive `429`, `--max-online-calls`, and fail-closed skips on missing keys or transport failures.
 
 ## Evaluation Pillars
 

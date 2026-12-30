@@ -23,6 +23,7 @@ from eval.kb_gold_440.dataset import (
     infer_canonical_domain,
     is_place_kb_id,
     load_gold_dataset,
+    normalize_for_safety_scan,
     stratified_sample,
     summarize_dataset,
     validate_question_record,
@@ -34,6 +35,7 @@ _EVALUATOR_EXPORTS: frozenset[str] = frozenset((
     'AdapterCallResult',
     'ComplianceCheckResult',
     'ComplianceViolation',
+    'DEFAULT_MAX_ONLINE_CALLS',
     'DryRunOfflineAdapter',
     'EVALUATOR_VERSION',
     'EvidenceFidelityResult',
@@ -53,6 +55,7 @@ _EVALUATOR_EXPORTS: frozenset[str] = frozenset((
     'load_recorded_answers',
     'render_markdown_report',
     'synthesize_dry_run_grounded_answer',
+    'validate_provider_base_url',
 ))
 
 
@@ -83,6 +86,7 @@ __all__ = [
     'infer_canonical_domain',
     'is_place_kb_id',
     'load_gold_dataset',
+    'normalize_for_safety_scan',
     'stratified_sample',
     'summarize_dataset',
     'validate_question_record',
