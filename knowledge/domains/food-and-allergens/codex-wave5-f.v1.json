@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave5-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f6.food_and_allergens.dalian-vg-millet",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_room_service",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连四季的小米粥标 VG，为什么还有咸鸭蛋？",
+      "title_en": "Four Seasons Dalian · Does VG mean vegan?",
+      "summary_zh": "这份客房单点早餐菜单把 VG 解释为素食。标 VG、GF 的小米粥搭配咸鸭蛋。GF 指无麸质，两个标记都没有排除蛋。",
+      "summary_en": "The in-room breakfast key defines VG as vegetarian and GF as gluten-free. The millet congee carries both marks and comes with salted duck egg. Neither mark excludes egg.",
+      "applicability": {
+        "who": "吃纯素或避蛋的客房早餐顾客",
+        "when": "点餐前",
+        "conditions": [
+          "大连四季酒店客房送餐 · 小米粥配咸鸭蛋",
+          "限客房早餐菜单，不能当作自助台菜品表"
+        ],
+        "limitations": [
+          "菜单没有写粥底或是否能另做。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我不吃蛋，咸鸭蛋是另放的吗？小米粥用水还是肉汤煮的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the duck egg separate? Is the millet cooked in water or meat broth?”",
+        "Show staff in Chinese: \"我不吃蛋，咸鸭蛋是另放的吗？小米粥用水还是肉汤煮的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "菜单没有写粥底或是否能另做。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连四季酒店客房送餐",
+        "venue_or_area_en": "Four Seasons Dalian",
+        "source_scope": "room_service",
+        "item_zh": "小米粥配咸鸭蛋",
+        "item_en": "Millet Congee",
+        "documented_components_zh": [
+          "VG是素食",
+          "GF是无麸质",
+          "配咸鸭蛋"
+        ],
+        "show_staff_zh": "我不吃蛋，咸鸭蛋是另放的吗？小米粥用水还是肉汤煮的？",
+        "staff_question_en": "Is the duck egg separate? Is the millet cooked in water or meat broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我不吃蛋，咸鸭蛋是另放的吗",
+          "小米粥用水还是肉汤煮的"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/dalian/dining/in-room_dining/in-room_dining/a-la-carte-breakfast/",
+          "tier": "S1",
+          "publisher": "大连四季酒店客房送餐",
+          "excerpt": "小米粥列咸鸭蛋，页尾图例分别解释 VG 和 GF。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.dalian-cereal-sides",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_room_service",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连四季选米脆片还要问核桃吗？",
+      "title_en": "Four Seasons Dalian · What comes with Rice Crispies?",
+      "summary_zh": "客房早餐把米脆片等列作谷物选项，整栏的搭配包括蜂蜜、核桃、干果以及全脂或脱脂奶。选择谷物种类并没有选定上桌方式。",
+      "summary_en": "Rice Crispies are one cereal choice on the room-service menu. The section lists honey, walnuts, dried fruit and whole or skim milk as accompaniments. It does not say whether they are pre-mixed.",
+      "applicability": {
+        "who": "避开核桃或乳制品的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "大连四季酒店客房送餐 · 谷物早餐",
+          "限客房早餐菜单，不能当作自助台菜品表"
+        ],
+        "limitations": [
+          "搭配说明不能证明原厂麦片含核桃或独立包装。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“核桃已经拌进谷物了吗？能看原包装，并确认分装时有没有共用勺吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are walnuts mixed in already? May I see the original pack and check whether serving spoons are shared?”",
+        "Show staff in Chinese: \"核桃已经拌进谷物了吗？能看原包装，并确认分装时有没有共用勺吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "搭配说明不能证明原厂麦片含核桃或独立包装。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连四季酒店客房送餐",
+        "venue_or_area_en": "Four Seasons Dalian",
+        "source_scope": "room_service",
+        "item_zh": "谷物早餐",
+        "item_en": "Cereal",
+        "documented_components_zh": [
+          "米脆片在谷物栏",
+          "配核桃、蜂蜜、干果",
+          "全脂或脱脂奶"
+        ],
+        "show_staff_zh": "核桃已经拌进谷物了吗？能看原包装，并确认分装时有没有共用勺吗？",
+        "staff_question_en": "Are walnuts mixed in already? May I see the original pack and check whether serving spoons are shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "核桃已经拌进谷物了吗",
+          "能看原包装，并确认分装时有没有共用勺吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/dalian/dining/in-room_dining/in-room_dining/a-la-carte-breakfast/",
+          "tier": "S1",
+          "publisher": "大连四季酒店客房送餐",
+          "excerpt": "谷物栏列 Rice Crispies，配食说明列核桃、蜂蜜、干果及全脂或脱脂奶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.shenzhen-pick-me-up",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_room_service",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳四季的绿色果蔬饮套餐有蛋奶吗？",
+      "title_en": "Four Seasons Shenzhen · Is the green smoothie breakfast plant-based?",
+      "summary_zh": "客房菜单的绿色饮品列菠菜、芹菜、苹果和姜。Pick-me-up 套餐另含蛋白煎蛋及配希腊酸奶的格兰诺拉麦片，还列海苔法棍。",
+      "summary_en": "The room-service smoothie lists spinach, celery, apple and ginger. The Pick-me-up set also includes an egg-white omelette, granola with Greek yogurt and a nori baguette. Check the set separately from the drink.",
+      "applicability": {
+        "who": "希望整套早餐不含蛋奶的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "深圳四季酒店客房送餐 · Pick-me-up 早餐套餐",
+          "限客房早餐菜单，不能当作自助台菜品表"
+        ],
+        "limitations": [
+          "饮品介绍不是全配方，单点或替换未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以单点绿饮吗？请确认里面还加不加奶，海苔法棍里有没有蛋奶？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I order the smoothie alone? Is any milk added, and does the nori baguette contain egg or dairy?”",
+        "Show staff in Chinese: \"可以单点绿饮吗？请确认里面还加不加奶，海苔法棍里有没有蛋奶？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "饮品介绍不是全配方，单点或替换未确认。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳四季酒店客房送餐",
+        "venue_or_area_en": "Four Seasons Shenzhen",
+        "source_scope": "room_service",
+        "item_zh": "Pick-me-up 早餐套餐",
+        "item_en": "Pick-me-up breakfast",
+        "documented_components_zh": [
+          "果蔬饮列菠菜、芹菜、苹果和姜",
+          "套餐另列蛋白煎蛋及希腊酸奶"
+        ],
+        "show_staff_zh": "可以单点绿饮吗？请确认里面还加不加奶，海苔法棍里有没有蛋奶？",
+        "staff_question_en": "Can I order the smoothie alone? Is any milk added, and does the nori baguette contain egg or dairy?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以单点绿饮吗",
+          "请确认里面还加不加奶，海苔法棍里有没有蛋奶"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/shenzhen/dining/menus/in-room-dining-breakfast/",
+          "tier": "S1",
+          "publisher": "深圳四季酒店客房送餐",
+          "excerpt": "深圳客房早餐 Pick-me-up 栏分别列果蔬饮、蛋白煎蛋、法棍及酸奶麦片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.hangzhou-florentine",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_room_service",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州西子湖四季的菠菜水波蛋有火腿吗？",
+      "title_en": "Hangzhou at West Lake · What does the P beside Eggs Florentine mean?",
+      "summary_zh": "这家酒店的客房早餐把火腿和菠菜同时列在 Eggs Florentine 下，P 的图例是猪肉。鸡蛋栏还列猪肉肠、鸡肉肠、火腿或培根作配菜。",
+      "summary_en": "The in-room menu lists ham with the spinach and poached egg. Its P symbol means pork. Egg dishes also list a choice of sides including pork sausage, chicken sausage, ham or bacon.",
+      "applicability": {
+        "who": "不吃猪肉的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "杭州西子湖四季酒店客房送餐 · 佛罗伦萨蛋",
+          "限客房早餐菜单，不能当作自助台菜品表"
+        ],
+        "limitations": [
+          "换配菜不代表能换主菜配料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“换成鸡肉肠以后，麦芬上还有火腿吗？主菜能不能也不放猪肉？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “If I choose chicken sausage, will the muffin still have ham? Can the main dish also be prepared without pork?”",
+        "Show staff in Chinese: \"换成鸡肉肠以后，麦芬上还有火腿吗？主菜能不能也不放猪肉？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "换配菜不代表能换主菜配料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "杭州西子湖四季酒店客房送餐",
+        "venue_or_area_en": "Four Seasons Hangzhou at West Lake",
+        "source_scope": "room_service",
+        "item_zh": "佛罗伦萨蛋",
+        "item_en": "Eggs Florentine",
+        "documented_components_zh": [
+          "本品列火腿和菠菜",
+          "P指猪肉",
+          "另有早餐肉类配菜"
+        ],
+        "show_staff_zh": "换成鸡肉肠以后，麦芬上还有火腿吗？主菜能不能也不放猪肉？",
+        "staff_question_en": "If I choose chicken sausage, will the muffin still have ham? Can the main dish also be prepared without pork?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "换成鸡肉肠以后，麦芬上还有火腿吗",
+          "主菜能不能也不放猪肉"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-breakfast-menu/",
+          "tier": "S1",
+          "publisher": "杭州西子湖四季酒店客房送餐",
+          "excerpt": "客房菜单 Free-Range Eggs 栏列配菜，Florentine 项列火腿，图例注明 P 为猪肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.guangzhou-wonton-size",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_room_service",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季客房菜单的迷你云吞面会换馅吗？",
+      "title_en": "Guangzhou Four Seasons · Do mini wonton noodles have a different filling?",
+      "summary_zh": "客房早餐同一云吞汤面条目下列了迷你和常规两种份量，说明为猪肉虾云吞。菜单没有另列迷你份的不同馅料。",
+      "summary_en": "The room-service breakfast lists Mini and Regular under the same pork and prawn wonton noodle soup. The menu gives no separate filling for the smaller portion.",
+      "applicability": {
+        "who": "需要避开虾或猪肉的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "广州四季酒店客房送餐 · 云吞汤面",
+          "限客房早餐菜单，不能当作自助台菜品表"
+        ],
+        "limitations": [
+          "汤底成分及可否替换未列明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“迷你份也用猪肉虾云吞吗？汤底另用了虾吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the mini portion also use pork and prawn wontons? Is shrimp used in the broth as well?”",
+        "Show staff in Chinese: \"迷你份也用猪肉虾云吞吗？汤底另用了虾吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "汤底成分及可否替换未列明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州四季酒店客房送餐",
+        "venue_or_area_en": "Four Seasons Guangzhou",
+        "source_scope": "room_service",
+        "item_zh": "云吞汤面",
+        "item_en": "Wonton noodle soup",
+        "documented_components_zh": [
+          "同一项目列迷你和常规份",
+          "云吞列猪肉和虾"
+        ],
+        "show_staff_zh": "迷你份也用猪肉虾云吞吗？汤底另用了虾吗？",
+        "staff_question_en": "Does the mini portion also use pork and prawn wontons? Is shrimp used in the broth as well?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "迷你份也用猪肉虾云吞吗",
+          "汤底另用了虾吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/in_room_dining/in_room_dining/in-room-dining-menu/",
+          "tier": "S1",
+          "publisher": "广州四季酒店客房送餐",
+          "excerpt": "客房早餐 Wonton noodle soup 下的猪肉虾云吞列有 Mini 与 Regular 两档。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.wuhan-cailinji-sauce",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "武汉蔡林记热干面，芝麻酱和卤水要分开问吗？",
+      "title_en": "Wuhan · What goes on Cai Lin Ji hot dry noodles?",
+      "summary_zh": "商务部品牌档案分别写了以芝麻制作的芝麻酱和用香料卤制的卤水，还提到萝卜丁。档案未说明当店调酱是否另加花生。",
+      "summary_en": "The brand archive lists sesame paste, a separately seasoned braising liquid and diced radish. It does not establish whether the shop adds peanuts to its sauce.",
+      "applicability": {
+        "who": "避芝麻或核对花生的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "武汉蔡林记 · 热干面",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅指档案做法，花生是待核项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“麻酱是纯芝麻磨的吗？另加花生酱或花生碎吗？卤水和酱共用勺吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the paste made only from sesame? Are peanut butter or crushed peanuts added? Are the ladles shared?”",
+        "Show staff in Chinese: \"麻酱是纯芝麻磨的吗？另加花生酱或花生碎吗？卤水和酱共用勺吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指档案做法，花生是待核项。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉蔡林记",
+        "venue_or_area_en": "Cai Lin Ji, Wuhan",
+        "source_scope": "heritage",
+        "item_zh": "热干面",
+        "item_en": "Hot dry noodles",
+        "documented_components_zh": [
+          "芝麻制作的酱",
+          "香料卤水",
+          "萝卜丁"
+        ],
+        "show_staff_zh": "麻酱是纯芝麻磨的吗？另加花生酱或花生碎吗？卤水和酱共用勺吗？",
+        "staff_question_en": "Is the paste made only from sesame? Are peanut butter or crushed peanuts added? Are the ladles shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "麻酱是纯芝麻磨的吗",
+          "另加花生酱或花生碎吗",
+          "卤水和酱共用勺吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c013fe50a3ad48ec9cd3e99ba02c47a7",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "热干面制作技艺分别描述芝麻酱、卤水和萝卜丁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.changsha-yangyuxing",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长沙杨裕兴不加肉码，面和汤能吃纯素吗？",
+      "title_en": "Changsha · What remains when the meat topping is removed?",
+      "summary_zh": "长沙饮食集团长沙杨裕兴的档案将鲜鸡蛋列入面条原料，汤底用筒子骨和鸡骨。点餐时要同时问面、汤和浇头。",
+      "summary_en": "The Changsha Catering Group archive for Yang Yuxing describes fresh egg in the noodles and marrow bones and chicken bones in the broth. Removing the topping leaves both issues unresolved.",
+      "applicability": {
+        "who": "寻找纯素面食的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "长沙饮食集团长沙杨裕兴 · 手工鸡蛋面",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅限所引企业和工艺，不能套给所有同名店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能换成不加蛋的面和单独熬的素汤吗？浇头能不用动物油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you use egg-free noodles and separately prepared vegetable broth, with no animal fat in the toppings?”",
+        "Show staff in Chinese: \"能换成不加蛋的面和单独熬的素汤吗？浇头能不用动物油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限所引企业和工艺，不能套给所有同名店。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长沙饮食集团长沙杨裕兴",
+        "venue_or_area_en": "Yang Yuxing, Changsha Catering Group",
+        "source_scope": "heritage",
+        "item_zh": "手工鸡蛋面",
+        "item_en": "Handmade egg noodles",
+        "documented_components_zh": [
+          "面条用鲜鸡蛋",
+          "汤底用筒子骨和鸡骨"
+        ],
+        "show_staff_zh": "能换成不加蛋的面和单独熬的素汤吗？浇头能不用动物油吗？",
+        "staff_question_en": "Can you use egg-free noodles and separately prepared vegetable broth, with no animal fat in the toppings?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能换成不加蛋的面和单独熬的素汤吗",
+          "浇头能不用动物油吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/63895bccc3d04e4e9354ae33b367c26e",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "该企业档案写明鸡蛋入面，汤料由筒子骨和鸡骨熬制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.xian-jiasan-broth",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西安贾三灌汤包只看馅名，能判断汤汁肉源吗？",
+      "title_en": "Xi’an · Does the filling tell you which stock is in the bun?",
+      "summary_zh": "贾三灌汤包档案把馅料和汤汁分开介绍，馅料举例包括牛肉、羊肉和时蔬海鲜，汤汁写的是牛羊骨髓原汤。具体口味的汤汁需逐款确认。",
+      "summary_en": "The Jia San profile describes fillings separately from a beef and mutton marrow stock. It does not identify the exact stock in every variety. Ask about the liquid inside the bun.",
+      "applicability": {
+        "who": "可吃羊肉但避牛肉的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "西安贾三灌汤包子馆 · 贾三灌汤包",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不判断门店实时配方或另作宗教认证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这笼羊肉包里面的汤汁只用羊骨吗？有没有牛骨或牛肉成分？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the broth inside these lamb buns made only with lamb bones? Does it use any beef or beef bones?”",
+        "Show staff in Chinese: \"这笼羊肉包里面的汤汁只用羊骨吗？有没有牛骨或牛肉成分？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不判断门店实时配方或另作宗教认证。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "西安贾三灌汤包子馆",
+        "venue_or_area_en": "Jia San, Xi’an",
+        "source_scope": "heritage",
+        "item_zh": "贾三灌汤包",
+        "item_en": "Jia San soup buns",
+        "documented_components_zh": [
+          "馅料分品种",
+          "汤汁描述含牛羊骨髓原汤"
+        ],
+        "show_staff_zh": "这笼羊肉包里面的汤汁只用羊骨吗？有没有牛骨或牛肉成分？",
+        "staff_question_en": "Is the broth inside these lamb buns made only with lamb bones? Does it use any beef or beef bones?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这笼羊肉包里面的汤汁只用羊骨吗",
+          "有没有牛骨或牛肉成分"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/b01b60b1b7ef49a1abacc7be55382916",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "贾三品牌页分别介绍馅料举例及牛羊骨髓原汤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.wuxi-wangxingji",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "无锡王兴记蟹粉小笼的汤汁只来自蟹吗？",
+      "title_en": "Wuxi · What makes the soup in Wang Xing Ji crab buns?",
+      "summary_zh": "档案的蟹粉小笼工序分别列出熬制皮冻和熬制蟹粉。鲜肉小笼的做法也有皮冻，但资料没有指明蟹粉款皮冻的动物来源。",
+      "summary_en": "The archived crab bun method lists preparing skin jelly separately from the crab mixture. The meat buns also use jelly. The profile does not identify the species used for the crab bun jelly.",
+      "applicability": {
+        "who": "希望只吃海鲜、需确认皮冻来源的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "无锡王兴记 · 蟹粉小笼",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不能凭皮冻二字确认猪肉，也不能凭蟹粉排除肉类。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问蟹粉小笼的皮冻是什么皮熬的？馅里还拌了其他肉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What skin is used to make the jelly in the crab buns? Is other meat mixed into the filling?”",
+        "Show staff in Chinese: \"请问蟹粉小笼的皮冻是什么皮熬的？馅里还拌了其他肉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭皮冻二字确认猪肉，也不能凭蟹粉排除肉类。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "无锡王兴记",
+        "venue_or_area_en": "Wang Xing Ji, Wuxi",
+        "source_scope": "heritage",
+        "item_zh": "蟹粉小笼",
+        "item_en": "Crab xiaolongbao",
+        "documented_components_zh": [
+          "蟹粉小笼工序有皮冻及蟹粉",
+          "皮冻来源未列"
+        ],
+        "show_staff_zh": "请问蟹粉小笼的皮冻是什么皮熬的？馅里还拌了其他肉吗？",
+        "staff_question_en": "What skin is used to make the jelly in the crab buns? Is other meat mixed into the filling?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问蟹粉小笼的皮冻是什么皮熬的",
+          "馅里还拌了其他肉吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/5cff3c4172d7480a8fc81c4dc885ee15",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "王兴记制作工艺对照鲜肉和蟹粉小笼，后者列熬制皮冻、熬制蟹粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.hk-pret-oat-latte",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_cafe",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 燕麦拿铁标无乳，吧台会共用设备吗？",
+      "title_en": "Pret Hong Kong · Does the oat latte have dedicated equipment?",
+      "summary_zh": "香港产品页写浓缩咖啡配蒸燕麦奶，称为无乳配方。品牌指南同时说明现制饮品使用共用设备，无法保证无过敏原。",
+      "summary_en": "The Hong Kong product page describes espresso with steamed oat milk as dairy-free. Pret’s guide warns that equipment is shared when making drinks and that allergens cannot be ruled out.",
+      "applicability": {
+        "who": "需要避开乳成分的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "Pret 香港 · Pret’s Oat Latte",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "未核实这家店哪件工具共用，不能推断燕麦奶工厂共线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我對牛奶過敏。這杯用哪款燕麥奶？奶缸和蒸汽棒跟牛奶共用嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I have a milk allergy. Which oat drink is used? Are the jug and steam wand shared with dairy milk?”",
+        "Show staff in Chinese: \"我對牛奶過敏。這杯用哪款燕麥奶？奶缸和蒸汽棒跟牛奶共用嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实这家店哪件工具共用，不能推断燕麦奶工厂共线。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "Pret 香港",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "cafe",
+        "item_zh": "Pret’s Oat Latte",
+        "item_en": "Pret’s Oat Latte",
+        "documented_components_zh": [
+          "配方列浓缩咖啡和燕麦奶",
+          "门店指南明确设备共用"
+        ],
+        "show_staff_zh": "我對牛奶過敏。這杯用哪款燕麥奶？奶缸和蒸汽棒跟牛奶共用嗎？",
+        "staff_question_en": "I have a milk allergy. Which oat drink is used? Are the jug and steam wand shared with dairy milk?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我對牛奶過敏。這杯用哪款燕麥奶",
+          "奶缸和蒸汽棒跟牛奶共用嗎"
+        ],
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://www.pret.hk/en-HK/products/HK002772/prets-oat-latte",
+          "tier": "S1",
+          "publisher": "Pret 香港",
+          "excerpt": "香港产品页列燕麦奶、浓缩咖啡及交叉污染声明。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret 香港",
+          "excerpt": "香港过敏指南入口说明咖啡柜台不能保证无过敏原。"
+        },
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "Pret 香港",
+          "excerpt": "香港指南第1至2页说明门店共用设备，适用范围为香港门店。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.hk-shake-mushroom",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Shake Shack 的蘑菇堡和叠堡都能点成素食吗？",
+      "title_en": "Shake Shack Hong Kong · Which mushroom burger is vegetarian?",
+      "summary_zh": "香港菜单把 Shroom Burger 标为素食，炸大蘑菇内填两种芝士。Shack Stack 是芝士汉堡再叠蘑菇堡。去掉表面的芝士也无法去掉菇内夹心。",
+      "summary_en": "The Hong Kong menu marks the Shroom Burger vegetarian and fills its fried mushroom with muenster and cheddar. Shack Stack puts it on a cheeseburger. Removing a slice on top would leave the cheese inside.",
+      "applicability": {
+        "who": "按蘑菇图选餐的素食旅客",
+        "when": "点餐前",
+        "conditions": [
+          "Shake Shack 香港 · Shroom Burger 与 Shack Stack",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "只限香港菜单，未确认改配或炸油分开。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我想點沒有肉餅的那款。蘑菇裡已經包了芝士嗎？炸油跟其他食物共用嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I want the one without a meat patty. Is cheese sealed inside the mushroom? Is the frying oil shared?”",
+        "Show staff in Chinese: \"我想點沒有肉餅的那款。蘑菇裡已經包了芝士嗎？炸油跟其他食物共用嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只限香港菜单，未确认改配或炸油分开。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "Shake Shack 香港",
+        "venue_or_area_en": "Shake Shack Hong Kong",
+        "source_scope": "restaurant",
+        "item_zh": "Shroom Burger 与 Shack Stack",
+        "item_en": "Shroom Burger and Shack Stack",
+        "documented_components_zh": [
+          "蘑菇内夹两种芝士",
+          "Shack Stack叠加芝士汉堡"
+        ],
+        "show_staff_zh": "我想點沒有肉餅的那款。蘑菇裡已經包了芝士嗎？炸油跟其他食物共用嗎？",
+        "staff_question_en": "I want the one without a meat patty. Is cheese sealed inside the mushroom? Is the frying oil shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我想點沒有肉餅的那款。蘑菇裡已經包了芝士嗎",
+          "炸油跟其他食物共用嗎"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shakeshack.com.hk/en-HK/menu/",
+          "tier": "S1",
+          "publisher": "Shake Shack 香港",
+          "excerpt": "香港菜单分别给出素食蘑菇堡的芝士馅及 Shack Stack 的汉堡组合。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.hk-pizza-symbols",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 PizzaExpress 的 V、N、C 各指什么？",
+      "title_en": "PizzaExpress Hong Kong · How do I read V, N and C?",
+      "summary_zh": "香港素食菜单的圈 V 指蛋奶素，圈 N 指含坚果或坚果油，圈 C 指含辣椒。即使看不到坚果颗粒也要核对油和酱。",
+      "summary_en": "On the Hong Kong vegetarian menu, circled V means lacto-ovo vegetarian, N indicates nuts or nut oils, and C means chilli. Look beyond visible toppings.",
+      "applicability": {
+        "who": "同时吃素和避坚果的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "PizzaExpress 香港 · 素食菜单图例",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "图例只适用于该页，缺少图标不能证明没有交叉接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“請問這道的堅果是在醬料裡還是用油裡？可以查一下有沒有蛋奶嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are nuts in the sauce or oil? Can you check for egg and dairy too?”",
+        "Show staff in Chinese: \"請問這道的堅果是在醬料裡還是用油裡？可以查一下有沒有蛋奶嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "图例只适用于该页，缺少图标不能证明没有交叉接触。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "PizzaExpress 香港",
+        "venue_or_area_en": "PizzaExpress Hong Kong",
+        "source_scope": "restaurant",
+        "item_zh": "素食菜单图例",
+        "item_en": "Vegetarian menu key",
+        "documented_components_zh": [
+          "Ⓥ蛋奶素",
+          "Ⓝ坚果或坚果油",
+          "Ⓒ辣椒"
+        ],
+        "show_staff_zh": "請問這道的堅果是在醬料裡還是用油裡？可以查一下有沒有蛋奶嗎？",
+        "staff_question_en": "Are nuts in the sauce or oil? Can you check for egg and dairy too?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "請問這道的堅果是在醬料裡還是用油裡",
+          "可以查一下有沒有蛋奶嗎"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.pizzaexpress.com.hk/main-menu-vegetarian",
+          "tier": "S1",
+          "publisher": "PizzaExpress 香港",
+          "excerpt": "香港素食页图例分别定义蛋奶素、坚果或坚果油、辣椒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f6.food_and_allergens.mainland-black-tea-latte",
+      "domain": "food_and_allergens",
+      "subtopic": "menu_cafe",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国红茶拿铁“不含咖啡”就没有奶吗？",
+      "title_en": "Starbucks China · What does coffee-free mean in the Black Tea Latte?",
+      "summary_zh": "中国站的红茶拿铁写明不含咖啡，标准描述仍有红茶、牛奶、奶泡及经典风味酱。该页没有给出零咖啡因承诺。",
+      "summary_en": "The mainland menu says the Black Tea Latte contains no coffee. It still lists black tea, milk, foam and a flavor sauce. The page does not establish zero caffeine.",
+      "applicability": {
+        "who": "希望避开咖啡、奶或咖啡因的游客",
+        "when": "点餐前",
+        "conditions": [
+          "星巴克中国 · 红茶拿铁（热/冷）",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未核实替换奶选择或咖啡因含量，不能套用海外配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款红茶拿铁用牛奶吗？能查茶底的咖啡因信息和风味酱配料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this tea latte use dairy milk? Can you check the tea’s caffeine information and the sauce ingredients?”",
+        "Show staff in Chinese: \"这款红茶拿铁用牛奶吗？能查茶底的咖啡因信息和风味酱配料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实替换奶选择或咖啡因含量，不能套用海外配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "cafe",
+        "item_zh": "红茶拿铁（热/冷）",
+        "item_en": "Black Tea Latte",
+        "documented_components_zh": [
+          "不含咖啡",
+          "标准描述有牛奶、奶泡和红茶",
+          "另有风味酱"
+        ],
+        "show_staff_zh": "这款红茶拿铁用牛奶吗？能查茶底的咖啡因信息和风味酱配料吗？",
+        "staff_question_en": "Does this tea latte use dairy milk? Can you check the tea’s caffeine information and the sauce ingredients?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款红茶拿铁用牛奶吗",
+          "能查茶底的咖啡因信息和风味酱配料吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/teavana/black-tea-latte/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "茶瓦纳红茶拿铁产品页列红茶、蒸奶、奶泡及经典风味酱，并注明不含咖啡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

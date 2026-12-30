@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "codex-wave6-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t7.events_cruise_gba.huanggang-escort",
+      "domain": "events_cruise_gba",
+      "subtopic": "land_border_documents",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "皇岗刷脸过关，同行送客人能进香港口岸区吗",
+      "title_en": "Huanggang, can someone who is not crossing come in with my bags?",
+      "summary_zh": "皇岗香港口岸区是禁区。过境旅客需携符合两地要求的有效旅行证件，刷脸也要带证件。不跨境的人进入禁区须持有效禁区许可证。",
+      "summary_en": "The Hong Kong Port Area at Huanggang is a Closed Area. Travelers need valid travel documents meeting both sides’ requirements even with face scanning. A non-crossing escort needs a valid Closed Area Permit to enter.",
+      "applicability": {
+        "who": "需要亲友帮提行李的跨境旅客",
+        "when": "安排送客和会合点时",
+        "conditions": [
+          "进入皇岗香港口岸区"
+        ],
+        "limitations": [
+          "亲友有护照或车票不等于有权作为送客人进入禁区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在可公开到达的地方交接行李，准备两地要求的证件。",
+        "如需协助，可向香港口岸区 L2、L4、L5 的服务大使求助。"
+      ],
+      "actionable_steps_en": [
+        "Arrange the handoff in a public area and carry the required travel documents.",
+        "For help inside, ask the ambassadors on L2, L4 or L5 of the Hong Kong Port Area."
+      ],
+      "pitfalls_or_warnings": [
+        "亲友有护照或车票不等于有权作为送客人进入禁区。"
+      ],
+      "structured_facts": {
+        "port": "皇岗香港口岸区",
+        "closed_area": true,
+        "non_crossing_requirement": "Closed Area Permit",
+        "face_scan_requires_documents": true,
+        "assistance_levels": [
+          "L2",
+          "L4",
+          "L5"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.sb.gov.hk/eng/hg/usage-tips.html",
+          "publisher": "香港保安局·皇岗口岸",
+          "tier": "S1",
+          "excerpt": "保安局提示分列跨境与非跨境人士要求，并列服务大使楼层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "non_crossing_requirement",
+        "assistance_levels"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.huanggang-nb73",
+      "domain": "events_cruise_gba",
+      "subtopic": "border_feeder_bus",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "皇岗过关后夜里去沙田，NB73 两头几点首发",
+      "title_en": "Huanggang to Sha Tin after dark, two start times for NB73",
+      "summary_zh": "九巴 NB73 从皇岗香港口岸区往沙田市中心列 23:30 至次日 05:30，经新田、上水站、大埔广福。反向从沙田往口岸列 00:00–05:30。",
+      "summary_en": "KMB NB73 from Huanggang’s Hong Kong side to Sha Tin Town Centre lists 23:30–05:30 next day via San Tin, Sheung Shui Station and Kwong Fuk in Tai Po. From Sha Tin to the port it lists 00:00–05:30.",
+      "applicability": {
+        "who": "过关后换香港本地夜巴的人",
+        "when": "深夜或次日凌晨",
+        "conditions": [
+          "在香港侧公共运输交汇处乘车，或从沙田反向出发"
+        ],
+        "limitations": [
+          "运营时段不是逐班时刻，经过车站也不保证还有港铁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按实际到站日期和方向查 NB73 余班。",
+        "往沙田先办妥通关，再到公共运输交汇处确认站位和下车站。"
+      ],
+      "actionable_steps_en": [
+        "Check NB73 for your actual stop date and direction.",
+        "For Sha Tin complete clearance first, then confirm the bay and stop at the interchange."
+      ],
+      "pitfalls_or_warnings": [
+        "运营时段不是逐班时刻，经过车站也不保证还有港铁。"
+      ],
+      "structured_facts": {
+        "route": "KMB NB73",
+        "port_to_sha_tin": [
+          "23:30",
+          "05:30"
+        ],
+        "port_end_day_offset": 1,
+        "sha_tin_to_port": [
+          "00:00",
+          "05:30"
+        ],
+        "via": [
+          "新田",
+          "上水站",
+          "广福"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/athp/index.html",
+          "publisher": "香港运输署·皇岗口岸",
+          "tier": "S1",
+          "excerpt": "运输署夜间路线表列两个方向起止时间及主要服务区域。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "port_to_sha_tin",
+        "sha_tin_to_port",
+        "via"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.huanggang-kai-tak-b14",
+      "domain": "events_cruise_gba",
+      "subtopic": "border_feeder_bus",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "从启德回皇岗，B14 的 23 点末班是哪边开",
+      "title_en": "Kai Tak to Huanggang, which end has the 23:00 B14?",
+      "summary_zh": "城巴 B14 从口岸往启德奥运大道列 08:00–23:00，从启德往口岸列 08:00–21:00。服务范围包括启德体育园和宋皇台站附近。",
+      "summary_en": "Citybus B14 lists 08:00–23:00 from the port to Kai Tak (Olympic Avenue) and 08:00–21:00 from Kai Tak to the port. It serves Kai Tak Sports Park and the Sung Wong Toi Station area.",
+      "applicability": {
+        "who": "活动结束后计划从启德过关的人",
+        "when": "晚间离场时",
+        "conditions": [
+          "启德往皇岗香港口岸区"
+        ],
+        "limitations": [
+          "口岸全天开放不等于 B14 通宵，起点时间不是沿途站时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按启德开出一栏确认站点与末班。",
+        "若错过，先查当晚其他交通，不要等口岸发出的反向车。"
+      ],
+      "actionable_steps_en": [
+        "Check the departure from Kai Tak and your actual stop.",
+        "If it has ended, check another route. The 23:00 departure runs the other way."
+      ],
+      "pitfalls_or_warnings": [
+        "口岸全天开放不等于 B14 通宵，起点时间不是沿途站时刻。"
+      ],
+      "structured_facts": {
+        "route": "Citybus B14",
+        "port_start": [
+          "08:00",
+          "23:00"
+        ],
+        "kai_tak_start": [
+          "08:00",
+          "21:00"
+        ],
+        "terminal": "Kai Tak Olympic Avenue"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/athp/index.html",
+          "publisher": "香港运输署·皇岗口岸",
+          "tier": "S1",
+          "excerpt": "运输署分列B14两端时段，启德始发较早收班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "port_start",
+        "kai_tak_start"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.heung-yuen-wai-b7-b8",
+      "domain": "events_cruise_gba",
+      "subtopic": "border_feeder_bus",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香园围 22:20 的 B7、B8 能用来赶过关吗",
+      "title_en": "Can I take a 22:20 bus to cross at Heung Yuen Wai?",
+      "summary_zh": "运输署列香园围管制站 07:00–22:00。22:20 是 B7、B8 从口岸离开的末班。往口岸，上水宝运路 B7 列至 21:00，大围站 B8 列至 20:30。",
+      "summary_en": "Heung Yuen Wai lists clearance hours of 07:00–22:00. The 22:20 B7 and B8 buses leave the crossing. Toward the port the last listed B7 from Sheung Shui (Po Wan Road) is 21:00 and B8 from Tai Wai Station is 20:30.",
+      "applicability": {
+        "who": "从香港经香园围往深圳莲塘的旅客",
+        "when": "晚上安排出发时",
+        "conditions": [
+          "香港本地巴士往香园围方向"
+        ],
+        "limitations": [
+          "不能从离开口岸的车次倒推延长通关，仍须留足两地查验时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从大围看 B8、从上水看 B7 的往口岸栏。",
+        "出发前核实实际班次和当日通关安排，时间不足就重新规划。"
+      ],
+      "actionable_steps_en": [
+        "Use the port-bound B8 column at Tai Wai or B7 at Sheung Shui.",
+        "Verify live service and clearance hours. Allow time for checks on both sides."
+      ],
+      "pitfalls_or_warnings": [
+        "不能从离开口岸的车次倒推延长通关，仍须留足两地查验时间。"
+      ],
+      "structured_facts": {
+        "port": "Heung Yuen Wai",
+        "hours": [
+          "07:00",
+          "22:00"
+        ],
+        "B7_from_sheung_shui_last": "21:00",
+        "B8_from_tai_wai_last": "20:30",
+        "B7_B8_from_port_last": "22:20"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/index.html",
+          "publisher": "香港运输署·香园围管制站",
+          "tier": "S1",
+          "excerpt": "香园围交通页分别列管制站时间及巴士往返时刻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hours",
+        "B7_from_sheung_shui_last",
+        "B8_from_tai_wai_last",
+        "B7_B8_from_port_last"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.heung-yuen-wai-b9a",
+      "domain": "events_cruise_gba",
+      "subtopic": "border_feeder_bus",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "元朗西去香园围，B9A 是每天双向全天车吗",
+      "title_en": "Yuen Long West to Heung Yuen Wai, B9A has limited days and directions",
+      "summary_zh": "九巴 B9A 只列周六、周日及公众假期。元朗西开 09:00–12:00，口岸开 17:00–22:00。B9 的常规总站是屯门站，元朗特别班次视需求。",
+      "summary_en": "KMB B9A is listed only on Saturdays, Sundays and public holidays. Yuen Long West departures run 09:00–12:00 and port departures 17:00–22:00. Regular B9 serves Tuen Mun Station. Extra Yuen Long trips depend on demand.",
+      "applicability": {
+        "who": "从元朗或屯门经香园围过关的人",
+        "when": "周末、平日及下午返程时",
+        "conditions": [
+          "按香港实际服务日期和乘车方向"
+        ],
+        "limitations": [
+          "不能把 B9 特别班当作每天从元朗始发的 B9A。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认日期属于周末或香港公众假期，再核对时段。",
+        "若时段不符，另查屯门站 B9 的当日方向和班次。"
+      ],
+      "actionable_steps_en": [
+        "Check the Hong Kong service date and direction first.",
+        "Outside the B9A window check the current B9 schedule from Tuen Mun Station separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把 B9 特别班当作每天从元朗始发的 B9A。"
+      ],
+      "structured_facts": {
+        "route": "KMB B9A",
+        "days": [
+          "Sat",
+          "Sun",
+          "HK public holidays"
+        ],
+        "from_yuen_long_west": [
+          "09:00",
+          "12:00"
+        ],
+        "from_port": [
+          "17:00",
+          "22:00"
+        ],
+        "regular_B9": "Tuen Mun Station"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/index.html",
+          "publisher": "香港运输署·香园围管制站",
+          "tier": "S1",
+          "excerpt": "B9A表列限定日和分方向时段，B9元朗特别班视客流开行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "days",
+        "from_yuen_long_west",
+        "from_port",
+        "regular_B9"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hk-smart-departure-child",
+      "domain": "events_cruise_gba",
+      "subtopic": "land_border_documents",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "带孩子从香港陆路离境，电子护照就能走自助吗",
+      "title_en": "Leaving Hong Kong by land, can a child use Smart Departure?",
+      "summary_zh": "香港访客免登记 Smart Departure 要同时年满 7 岁、至少 1.1 米高，并持入境处指定且符合 ICAO 要求的有效电子旅行证件。合资格者可在各管制站使用，仍可选人工柜台。",
+      "summary_en": "For Hong Kong’s enrolment-free Smart Departure, visitors must be at least 7 and at least 1.1 m tall, with a valid ICAO-compliant electronic document on the Immigration Department’s designated list. Eligible visitors may use it at all control points. Staffed counters remain available.",
+      "applicability": {
+        "who": "持电子旅行证件离港的访客家庭",
+        "when": "到香港离境查验区前",
+        "conditions": [
+          "只讨论香港访客免登记离境服务"
+        ],
+        "limitations": [
+          "不能用于推断访客入境香港、内地或澳门的资格，已登记用户按原安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐人核对年龄、身高和官方适用证件名单。",
+        "未达到条件或不确定时带原件走人工柜台。"
+      ],
+      "actionable_steps_en": [
+        "Check each person’s age, height and document against the official list.",
+        "Take the original document to a staffed counter if unsure or ineligible."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用于推断访客入境香港、内地或澳门的资格，已登记用户按原安排。"
+      ],
+      "structured_facts": {
+        "scope": "Hong Kong visitor departure",
+        "minimum_age": 7,
+        "minimum_height_m": 1.1,
+        "document": "指定名单内有效ICAO电子旅行证件",
+        "alternative": "人工柜台"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/echannel_visitors.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "入境处列明三项同时满足的免登记离境条件及人工选择。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "minimum_age",
+        "minimum_height_m",
+        "document"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hk-australian-enrolment",
+      "domain": "events_cruise_gba",
+      "subtopic": "land_border_documents",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳洲护照从陆路访港，首次登记 e-Channel 去哪里",
+      "title_en": "Australian passport holders, where to enrol for Hong Kong visitor e-Channel",
+      "summary_zh": "香港入境处列澳洲访客登记条件为年满 16 岁、澳洲护照有效期至少六个月及在港无不良记录。登记点列入境事务处总部、香港国际机场和港澳客轮码头。陆路管制站可用已登记服务，不等于设首次登记处。",
+      "summary_en": "Australian visitors can apply from age 16 with at least six months left on an Australian passport and no adverse record in Hong Kong. The listed offices are Immigration Headquarters, Hong Kong International Airport and Macau Ferry Terminal. Use at land crossings after enrolment is distinct from first registration.",
+      "applicability": {
+        "who": "以澳洲护照申请香港访客自助通道的人",
+        "when": "首次经陆路访港前",
+        "conditions": [
+          "仅限澳洲护照访客登记计划"
+        ],
+        "limitations": [
+          "这不是一般入境有效期要求，也不是 Smart Departure 免登记离境条件。符合条件不保证获批。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查入境处登记处地点和开放时间，未登记时预留人工查验时间。",
+        "换新护照后不要直接沿用旧常客登记，向入境处核实。"
+      ],
+      "actionable_steps_en": [
+        "Check the listed offices and hours. Allow time for staffed checks if not enrolled.",
+        "After passport renewal confirm enrolment with Immigration before relying on an earlier frequent visitor registration."
+      ],
+      "pitfalls_or_warnings": [
+        "这不是一般入境有效期要求，也不是 Smart Departure 免登记离境条件。符合条件不保证获批。"
+      ],
+      "structured_facts": {
+        "scheme": "Australian passport visitor e-Channel",
+        "minimum_age": 16,
+        "passport_months_min": 6,
+        "record": "在港无不良记录",
+        "offices": [
+          "Immigration Headquarters",
+          "Hong Kong International Airport",
+          "Macau Ferry Terminal"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/echannel_visitors.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "入境处澳洲护照访客计划列申请资格、登记地点及换证例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "minimum_age",
+        "passport_months_min",
+        "offices",
+        "record"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.macau-validity-anchor",
+      "domain": "events_cruise_gba",
+      "subtopic": "land_border_documents",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "坐跨境巴士到澳门，护照剩余有效期从哪天算",
+      "title_en": "By coach to Macao, which date anchors passport validity?",
+      "summary_zh": "澳门治安警察局英文答疑要求旅行证件在预计逗留期结束后至少仍有效 90 天。澳门政府中文服务页写“超过”逗留期加 90 天。若刚好卡在边界，出发前向治安警察局核实。",
+      "summary_en": "Macao’s police FAQ says the travel document must remain valid for at least 90 days beyond the intended stay. The Chinese government guide uses “exceed”. If exactly on that boundary, check with Public Security Police before traveling.",
+      "applicability": {
+        "who": "用外国普通护照陆路访澳的非居民",
+        "when": "订跨境车票或延长行程之前",
+        "conditions": [
+          "仅讨论一般访客护照有效期，不判断个人签证或入境许可"
+        ],
+        "limitations": [
+          "从入境日数满90天并不足以说明符合要求。买到车票不等于获准入境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从计划离澳日计算到证件到期日的余量。",
+        "另查签证、入境许可及其他要求。临界或不足时先联系澳门治安警察局。"
+      ],
+      "actionable_steps_en": [
+        "Count from your planned departure from Macao to passport expiry.",
+        "Check visa and other entry conditions separately. Ask Macao police if close to or below the threshold."
+      ],
+      "pitfalls_or_warnings": [
+        "从入境日数满90天并不足以说明符合要求。买到车票不等于获准入境。"
+      ],
+      "structured_facts": {
+        "scope": "Macao non-resident visitor",
+        "anchor": "planned departure from Macao",
+        "days_after_stay": 90,
+        "at_exact_threshold": "向澳门治安警察局确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.fsm.gov.mo/psp/eng/psp_top7_sm_11_2.html",
+          "publisher": "澳门治安警察局",
+          "tier": "S1",
+          "excerpt": "治安警察局英文答疑以预计逗留期结束后至少90日为准。"
+        },
+        {
+          "url": "https://www.gov.mo/zh-hant/services/ps-1474/ps-1474b/",
+          "publisher": "澳门特区政府·非居民出入境",
+          "tier": "S1",
+          "excerpt": "非居民入境条件列证件剩余有效期及其他许可要求。"
+        }
+      ],
+      "conflicts": [
+        "英文答疑为至少，中文政务页为超过，正好90天不作肯定判断。"
+      ],
+      "needs_recheck_fields": [
+        "days_after_stay",
+        "at_exact_threshold"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hengqin-lrt-side",
+      "domain": "events_cruise_gba",
+      "subtopic": "border_rail_transfer",
+      "cities": [
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "轻轨到横琴站，已经办完澳门离境了吗",
+      "title_en": "Does reaching Hengqin by Macao LRT complete border clearance?",
+      "summary_zh": "轻轨横琴站在横琴口岸澳门口岸区地下。从莲花站乘横琴线到站后，仍要乘电梯或扶梯上楼，步行到离境大堂。反向办妥手续进入澳门后可在莲花站换氹仔线。",
+      "summary_en": "Hengqin LRT station is underground in the Macao Port Area of Hengqin Port. From Lotus station take the Hengqin Line, go up by lift or escalator and walk to departures for clearance. After entering Macao in reverse, change at Lotus for the Taipa Line.",
+      "applicability": {
+        "who": "在路氹和珠海之间搭轻轨的旅客",
+        "when": "抵达横琴站或从内地进入澳门后",
+        "conditions": [
+          "使用澳门轻轨，须办妥相应出入境手续"
+        ],
+        "limitations": [
+          "车站名不代表已进入内地，旅检大厅时间也不等于轻轨运营时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从澳门出发先到莲花站转横琴线。",
+        "到横琴站跟离境标志走，拿好旅行证件。不确定自助资格可向人工查验通道工作人员询问。"
+      ],
+      "actionable_steps_en": [
+        "From Macao change to the Hengqin Line at Lotus.",
+        "At Hengqin follow departure signs with your travel documents. Ask staff at manual inspection if unsure of automated clearance eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "车站名不代表已进入内地，旅检大厅时间也不等于轻轨运营时间。"
+      ],
+      "structured_facts": {
+        "station": "Hengqin / 横琴",
+        "area": "横琴口岸澳门口岸区地下",
+        "interchange": "Lotus / 莲花",
+        "connection": "Taipa Line",
+        "manual_inspection": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mlm.com.mo/tc/station_locationDetail/article/kblxnr4t.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "轻轨横琴站介绍给出澳门口岸区位置和前往离境大堂的方向。"
+        },
+        {
+          "url": "https://www.mlm.com.mo/sc/news_detail/article/m43lfofp.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "横琴线两站，莲花站衔接氹仔线。"
+        },
+        {
+          "url": "https://www.fsm.gov.mo/psp/cht/psp_top7_sm_12_7.html",
+          "publisher": "澳门治安警察局",
+          "tier": "S1",
+          "excerpt": "治安警察局列明横琴旅检大厅有人工查验通道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "area",
+        "interchange",
+        "connection"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hengqin-night-transfer",
+      "domain": "events_cruise_gba",
+      "subtopic": "border_feeder_bus",
+      "cities": [
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门夜巴 N3 能直接送到横琴旅检楼吗",
+      "title_en": "Does Macao night bus N3 go directly to the Hengqin checkpoint?",
+      "summary_zh": "交通事务局换乘指引把 N3 列在莲花路转乘组，把 N6 列为直达澳门口岸区的夜线。日间 25 与 25B 也要分清，25 列作转乘，25B 列作直达。",
+      "summary_en": "The transport guide lists N3 as a feeder requiring a transfer at Avenida Flor de Lótus (莲花路), while N6 is listed as a direct night route to the Macao Port Area. By day the same distinction applies to feeder 25 and direct 25B.",
+      "applicability": {
+        "who": "搭澳门本地巴士去横琴的旅客",
+        "when": "核对直达还是需换车时",
+        "conditions": [
+          "以交通事务局2024年平台开放指引为依据，须复核当日路线"
+        ],
+        "limitations": [
+          "没有据此确认 N6 在具体站点的末班或全夜班次。莲花路不是口岸旅检大厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在站牌核对完整线路号和“横琴澳方口岸”方向。",
+        "坐 N3 先查莲花路下一段实际班次，接不上就改查其他可达交通。"
+      ],
+      "actionable_steps_en": [
+        "Check the full route number and destination for the Macao side of Hengqin Port.",
+        "Before taking N3, verify the onward service at Lotus Road. Check another option if it has ended."
+      ],
+      "pitfalls_or_warnings": [
+        "没有据此确认 N6 在具体站点的末班或全夜班次。莲花路不是口岸旅检大厅。"
+      ],
+      "structured_facts": {
+        "destination": "横琴口岸澳门口岸区",
+        "feeder": [
+          "N3",
+          "25"
+        ],
+        "change": "莲花路",
+        "direct_examples": [
+          "N6",
+          "25B"
+        ],
+        "guide_date": "2024-11-20"
+      },
+      "sources": [
+        {
+          "url": "https://www.dsat.gov.mo/bus/site/bus_news_detail.aspx?a_id=A22E2755A3E7CFA75A2300B75249F430",
+          "publisher": "澳门交通事务局及公共建设局",
+          "tier": "S1",
+          "excerpt": "交通事务局将莲花路接驳组和口岸直达组分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feeder",
+        "change",
+        "direct_examples"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hzmb-counter-zones",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_ticketing",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港口岸到达厅找不到金巴售票机，应该去哪层",
+      "title_en": "Where are the bridge shuttle ticket machines at Hong Kong Port?",
+      "summary_zh": "香港口岸旅检大楼地面为到达厅，一楼为离境厅。口岸穿梭巴士柜台和售票机设在离境厅限制区。反向从澳门口岸出发，边检大楼内也列有穿梭巴士售票处和自助机。",
+      "summary_en": "At Hong Kong Port the ground floor is arrivals. Bridge shuttle counters and machines are in the restricted part of the first-floor departure hall. In the reverse direction Macao lists counters and machines inside its border inspection building.",
+      "applicability": {
+        "who": "现场购买港珠澳大桥口岸穿梭车票的人",
+        "when": "找到达层或离境层售票处时",
+        "conditions": [
+          "仅限口岸穿梭巴士，按通关流程进入相应区域"
+        ],
+        "limitations": [
+          "不能让未过境的陪同人员自行进入限制区代买。市区直通车另找营办商。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从香港离境按 1F 离境指示办手续，再找穿梭巴士柜台。",
+        "确认车票终点是澳门口岸还是珠海口岸。若反向从澳门出发，在边检大楼内找售票点。"
+      ],
+      "actionable_steps_en": [
+        "For Hong Kong departures follow 1/F departure controls and look for the shuttle desks in the restricted area.",
+        "Check Macao Port versus Zhuhai Port. From Macao look inside the border inspection building."
+      ],
+      "pitfalls_or_warnings": [
+        "不能让未过境的陪同人员自行进入限制区代买。市区直通车另找营办商。"
+      ],
+      "structured_facts": {
+        "HK_arrivals": "G/F",
+        "HK_shuttle_sales": "1/F Departure Hall restricted area",
+        "Macao_sales": "边检大楼内",
+        "channels": [
+          "人工柜台",
+          "自助售票机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hzmb.gov.hk/en/about-terminal.html",
+          "publisher": "香港路政署·港珠澳大桥香港口岸",
+          "tier": "S1",
+          "excerpt": "香港口岸设施指引列售票柜台和机器在一楼离境厅限制区。"
+        },
+        {
+          "url": "https://www.dsat.gov.mo/hzmb/bus_mac_hk.aspx",
+          "publisher": "澳门交通事务局",
+          "tier": "S1",
+          "excerpt": "澳门交通事务局列桥巴两条线路以及边检大楼内售票点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "HK_shuttle_sales",
+        "Macao_sales",
+        "channels"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hzmb-stroller",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_baggage",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "金巴带婴儿车，折好后就算免费行李吗",
+      "title_en": "Bridge shuttle with a stroller, does folding guarantee carriage?",
+      "summary_zh": "口岸穿梭巴士正价或优惠票免费行李一件，上限 76×51×32 厘米、20 公斤。婴儿车等不规则物品购票前须经工作人员同意，且能折叠。超额是否接受取决于空间。",
+      "summary_en": "The bridge shuttle allows one free bag up to 76 × 51 × 32 cm and 20 kg per full or concession ticket. Ask staff before buying for irregular items such as a stroller. It must fold. Extra pieces depend on available space.",
+      "applicability": {
+        "who": "带箱子和婴儿车坐口岸穿梭巴士的家庭",
+        "when": "买票和装车前",
+        "conditions": [
+          "仅适用于港珠澳大桥穿梭巴士公司车辆"
+        ],
+        "limitations": [
+          "折叠或愿意付费都不保证加带一件。过海关要自己带行李。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "量好折叠车和箱子并报件数，先征得同意。",
+        "按要求买额外行李票，过关自己取齐物品。"
+      ],
+      "actionable_steps_en": [
+        "Measure the folded stroller and bag and request approval for both.",
+        "Buy any required baggage ticket and take all belongings through customs yourself."
+      ],
+      "pitfalls_or_warnings": [
+        "折叠或愿意付费都不保证加带一件。过海关要自己带行李。"
+      ],
+      "structured_facts": {
+        "product": "港珠澳大桥口岸穿梭巴士",
+        "free_pieces": 1,
+        "max_cm": [
+          76,
+          51,
+          32
+        ],
+        "max_kg": 20,
+        "stroller": "可折叠且购票前征得同意",
+        "approval_for_extra": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hzmbus.com/hk/ticket.html",
+          "publisher": "港珠澳大桥穿梭巴士营办方",
+          "tier": "S1",
+          "excerpt": "乘客守则9、10、13条列件数、尺寸、折叠物品及携行李过关要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "free_pieces",
+        "max_cm",
+        "max_kg",
+        "stroller"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.onebus-jordan-voucher",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_ticketing",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳一号佐敦取票和上车，广东道两个地址怎么用",
+      "title_en": "One Bus in Jordan, where to redeem the voucher and board",
+      "summary_zh": "港澳一号佐敦授权门市是广东道 513 号玉器交易广场地下 G 铺。路线页列上车点为广东道 505 号。官网网购兑换号或二维码须先换实体票，不能直接上车。",
+      "summary_en": "One Bus lists Shop G, G/F, The Jade Plaza, 513 Canton Road for Jordan ticketing and 505 Canton Road for boarding. Redeem the online voucher number or QR code for a paper ticket before boarding.",
+      "applicability": {
+        "who": "在佐敦持港澳一号官网兑换券的人",
+        "when": "香港往澳门出发前",
+        "conditions": [
+          "仅 One Bus 官网兑换券，未领取实体票"
+        ],
+        "limitations": [
+          "网上售票在班次出发前40分钟截止。这不是换票柜台关闭或检票时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查门市营业时间，在授权柜台换纸票。",
+        "再按实体票确认 505 号站点，预留两处间步行时间。"
+      ],
+      "actionable_steps_en": [
+        "Check opening hours and collect the paper ticket at an authorized counter.",
+        "Verify the stop at 505 on your ticket and allow walking time. Online sales close 40 minutes before departure, a separate cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "网上售票在班次出发前40分钟截止。这不是换票柜台关闭或检票时刻。"
+      ],
+      "structured_facts": {
+        "product": "One Bus",
+        "Jordan_sales": "513 Canton Road, Shop G",
+        "Jordan_stop": "505 Canton Road",
+        "paper_required": true,
+        "online_sales_cutoff_minutes": 40
+      },
+      "sources": [
+        {
+          "url": "https://www.onebus.hk/tc",
+          "publisher": "港澳一号 One Bus 中文站",
+          "tier": "S1",
+          "excerpt": "官网路线、授权门市和票务问答分别列出两个门牌及纸票要求。"
+        },
+        {
+          "url": "https://www.onebus.hk/en/",
+          "publisher": "港澳一号 One Bus",
+          "tier": "S1",
+          "excerpt": "英文售票说明也要求把网上兑换号或码换成纸票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "Jordan_sales",
+        "Jordan_stop",
+        "paper_required",
+        "online_sales_cutoff_minutes"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.hkmo-onebus-bag-split",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_baggage",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一只箱子，港澳快线和港澳一号的限额一样吗",
+      "title_en": "Comparing HKMO Express and One Bus with the same suitcase",
+      "summary_zh": "港澳快线免费大件一件，最大 64×41×23 厘米、10 公斤，放行李舱。另可带一件 37.5×25×15 厘米内手提行李。One Bus 列一件 56×36×22 厘米内的行李。",
+      "summary_en": "HKMO Express lists one free hold bag up to 64 × 41 × 23 cm and 10 kg, plus one hand item up to 37.5 × 25 × 15 cm. One Bus lists one piece up to 56 × 36 × 22 cm.",
+      "applicability": {
+        "who": "在港澳两家市区跨境巴士间选票的乘客",
+        "when": "带登机箱和小包订票前",
+        "conditions": [
+          "按所购运营商条款分别计算"
+        ],
+        "limitations": [
+          "港澳快线超规须先征得同意，可能收费或拒载。不能套用口岸穿梭巴士额度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看票面运营商，再按外廓和重量核对。",
+        "超规或件数不符时在购票前问相应公司，不假设能补钱上车。"
+      ],
+      "actionable_steps_en": [
+        "Check the named operator, outside dimensions and weight.",
+        "Ask that operator before booking if over the listed allowance. Extra payment does not guarantee carriage."
+      ],
+      "pitfalls_or_warnings": [
+        "港澳快线超规须先征得同意，可能收费或拒载。不能套用口岸穿梭巴士额度。"
+      ],
+      "structured_facts": {
+        "hkmo_hold_cm": [
+          64,
+          41,
+          23
+        ],
+        "hkmo_hold_kg": 10,
+        "hkmo_hand_cm": [
+          37.5,
+          25,
+          15
+        ],
+        "onebus_cm": [
+          56,
+          36,
+          22
+        ],
+        "onebus_pieces": 1
+      },
+      "sources": [
+        {
+          "url": "https://hkmoexpress.com/announcement/detail?newsId=2",
+          "publisher": "港澳快线 HKMO Express",
+          "tier": "S1",
+          "excerpt": "港澳快线第5条区分大件、手提和超规物品批准条件。"
+        },
+        {
+          "url": "https://www.onebus.hk/en/",
+          "publisher": "港澳一号 One Bus",
+          "tier": "S1",
+          "excerpt": "港澳一号行李规则列单件及56×36×22厘米限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hkmo_hold_cm",
+        "hkmo_hold_kg",
+        "hkmo_hand_cm",
+        "onebus_cm",
+        "onebus_pieces"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.onebus-weather-vs-change",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_ticketing",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳一号临时赶不上和官方天气取消，能改的方向相同吗",
+      "title_en": "One Bus, personal delays versus an official weather cancellation",
+      "summary_zh": "自愿改期需回原出票点，限一次，每张 HK$20。出发日申请只可改早，至少提前一天申请才可选早或晚，不能换路线。若公司正式因天气取消，受影响旅客可于事发后七天内按购票渠道申请退改。",
+      "summary_en": "One Bus allows one voluntary change at the original ticketing center for HK$20 per ticket. Same-day changes can only be earlier. Apply at least a day ahead for an earlier or later time on the same route. An official weather cancellation has a separate seven-day application process.",
+      "applicability": {
+        "who": "买了港澳一号普通票需变动的旅客",
+        "when": "出发前自行调整或收到官方天气取消时",
+        "conditions": [
+          "普通现金或网上购买的 One Bus 车票，不含积分或卡券兑换"
+        ],
+        "limitations": [
+          "预报下雨不代表正式取消。普通网上确认票不提供自愿退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自己误期先问原出票点，不要预设当天可顺延。",
+        "公司正式因天气取消，门市票回原门市，网购按官网邮箱申请，保存通知。"
+      ],
+      "actionable_steps_en": [
+        "Ask the original desk about a voluntary change without assuming same-day postponement.",
+        "For an official weather cancellation apply within seven days at the original shop or via the listed email for online purchases. Keep the notice."
+      ],
+      "pitfalls_or_warnings": [
+        "预报下雨不代表正式取消。普通网上确认票不提供自愿退款。"
+      ],
+      "structured_facts": {
+        "product": "One Bus",
+        "change_limit": 1,
+        "fee_hkd": 20,
+        "same_day": "earlier only",
+        "weather_cancellation_days": 7,
+        "online_weather_channel": "官方票务邮箱",
+        "store_weather_channel": "原购票处"
+      },
+      "sources": [
+        {
+          "url": "https://www.onebus.hk/en/",
+          "publisher": "港澳一号 One Bus",
+          "tier": "S1",
+          "excerpt": "港澳一号英文票务及天气问答区分个人改期和正式天气取消的申请期限、渠道。"
+        },
+        {
+          "url": "https://www.onebus.hk/tc",
+          "publisher": "港澳一号 One Bus 中文站",
+          "tier": "S1",
+          "excerpt": "中文问答列网上确认票不设普通退票，天气取消及积分票另有规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change_limit",
+        "fee_hkd",
+        "same_day",
+        "weather_cancellation_days",
+        "online_weather_channel",
+        "store_weather_channel"
+      ]
+    },
+    {
+      "id": "cdx_t7.events_cruise_gba.bridge-shuttle-issued-refund",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_ticketing",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "金巴网购票已扫码出票，能在公众号直接退吗",
+      "title_en": "Bridge shuttle, refund after collecting a printed ticket",
+      "summary_zh": "口岸穿梭巴士不设改票。公众号购买且未扫码出票可在购票公众号申请，扫码出票后须凭票去人工柜台。线下购票要回购票所属地人工柜台。普通退票以交易时间计。",
+      "summary_en": "The bridge shuttle does not offer changes. For official WeChat purchases use the buying account before ticket issuance. Once scanned to issue a ticket, bring it to a staffed counter. Offline tickets must go to a staffed counter in the original purchase locality.",
+      "applicability": {
+        "who": "持未使用且仍有效的口岸穿梭巴士票旅客",
+        "when": "主动取消行程时",
+        "conditions": [
+          "一般自愿退票，排除突发停运及已检票使用的票"
+        ],
+        "limitations": [
+          "售出后两小时内含两小时收10%，超过两小时收20%，另按运营方取整。过期票不退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分扫码出票与上车检票，若已检票先找职员核实。",
+        "按购票方式申请，核实交易时间及手续费后再确认。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish ticket issuance from boarding validation. Ask staff if already validated.",
+        "For a valid unused ticket check the fee from transaction time, 10% through two hours and 20% later, subject to operator rounding. Expired tickets are excluded."
+      ],
+      "pitfalls_or_warnings": [
+        "售出后两小时内含两小时收10%，超过两小时收20%，另按运营方取整。过期票不退。"
+      ],
+      "structured_facts": {
+        "product": "港珠澳大桥穿梭巴士",
+        "changes": false,
+        "issued": "人工柜台",
+        "wechat_unissued": "购票公众号",
+        "offline": "购票所属地人工柜台",
+        "fee_clock": "transaction",
+        "fee_pct": {
+          "up_to_two_hours": 10,
+          "later": 20
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.hzmbus.com/hk/ticket.html",
+          "publisher": "港珠澳大桥穿梭巴士营办方",
+          "tier": "S1",
+          "excerpt": "守则第4和6项区分出票与使用，列退票渠道、计费起点和分档费率。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "changes",
+        "issued",
+        "wechat_unissued",
+        "offline",
+        "fee_pct"
+      ]
+    }
+  ]
+}

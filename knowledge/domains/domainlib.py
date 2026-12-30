@@ -115,6 +115,9 @@ FORBIDDEN_WIKI_DOMAINS: tuple[str, ...] = (
 FORBIDDEN_OTA_DOMAINS: tuple[str, ...] = (
     'trip.com',
     'ctrip.com',
+    'c-ctrip.com',
+    'ctripcorp.com',
+    'tripcdn.com',
     'klook.com',
     'getyourguide.com',
     'viator.com',

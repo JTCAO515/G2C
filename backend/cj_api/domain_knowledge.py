@@ -42,7 +42,7 @@ SHANGHAI_TZ = ZoneInfo('Asia/Shanghai')
 VALID_EVIDENCE_LEVELS: frozenset[str] = frozenset(('official_fact', 'community_experience'))
 MAX_QUERY_CHARS = 512
 MAX_QUERY_TERMS = 64
-MAX_LIMIT = 2000
+MAX_LIMIT = 3000
 
 _TIER_RANK: dict[str, int] = {'S1': 3, 'S2': 2, 'S3': 1}
 _CONFIDENCE_RANK: dict[str, int] = {'high': 3, 'medium': 2, 'low': 1}
@@ -139,6 +139,7 @@ _CITY_ALIASES: dict[str, str] = {
     'baishan': 'baishan', '白山': 'baishan',
     'burqin': 'burqin', '布尔津': 'burqin',
     'cangzhou': 'cangzhou', '沧州': 'cangzhou',
+    'chaka': 'chaka', '茶卡': 'chaka', '茶卡盐湖': 'chaka',
     'changbaishan': 'changbaishan', '长白山': 'changbaishan',
     'chengde': 'chengde', '承德': 'chengde',
     'chongzuo': 'chongzuo', '崇左': 'chongzuo',
@@ -154,6 +155,7 @@ _CITY_ALIASES: dict[str, str] = {
     'ganzi': 'ganzi', 'garze': 'ganzi', '甘孜': 'ganzi',
     'guanghan': 'guanghan', '广汉': 'guanghan',
     'guazhou': 'guazhou', '瓜州': 'guazhou',
+    'haixi': 'haixi', '海西': 'haixi', '海西州': 'haixi',
     'handan': 'handan', '邯郸': 'handan',
     'hekou': 'hekou', '河口': 'hekou',
     'hohhot': 'hohhot', 'huhehaote': 'hohhot', '呼和浩特': 'hohhot',
@@ -164,12 +166,14 @@ _CITY_ALIASES: dict[str, str] = {
     'jingdezhen': 'jingdezhen', '景德镇': 'jingdezhen',
     'jining': 'jining', '济宁': 'jining',
     'jinzhong': 'jinzhong', '晋中': 'jinzhong',
+    'jiuquan': 'jiuquan', '酒泉': 'jiuquan',
     'kaifeng': 'kaifeng', '开封': 'kaifeng',
     'linfen': 'linfen', '临汾': 'linfen',
     'luoyang': 'luoyang', '洛阳': 'luoyang',
     'manzhouli': 'manzhouli', '满洲里': 'manzhouli',
     'mohan': 'mohan', '磨憨': 'mohan',
     'mudanjiang': 'mudanjiang', '牡丹江': 'mudanjiang',
+    'nanan': 'nanan', "nan'an": 'nanan', '南安': 'nanan',
     'nanchang': 'nanchang', '南昌': 'nanchang',
     'nanning': 'nanning', '南宁': 'nanning',
     'nanping': 'nanping', '南平': 'nanping',
@@ -186,14 +190,17 @@ _CITY_ALIASES: dict[str, str] = {
     'taiyuan': 'taiyuan', '太原': 'taiyuan',
     'tianshui': 'tianshui', '天水': 'tianshui',
     'tongxiang': 'tongxiang', '桐乡': 'tongxiang',
+    'turpan': 'turpan', '吐鲁番': 'turpan',
     'weinan': 'weinan', '渭南': 'weinan',
     'wuxi': 'wuxi', '无锡': 'wuxi',
     'wuyishan': 'wuyishan', '武夷山': 'wuyishan',
+    'wuzhen': 'wuzhen', '乌镇': 'wuzhen',
     'xianyang': 'xianyang', '咸阳': 'xianyang',
     'yanan': 'yanan', '延安': 'yanan',
     'yanbian': 'yanbian', '延边': 'yanbian',
     'yangzhou': 'yangzhou', '扬州': 'yangzhou',
     'yili': 'yili', 'ili': 'yili', '伊犁': 'yili',
+    'yining': 'yining', '伊宁': 'yining',
     'yixian': 'yixian', '黟县': 'yixian',
     'zhangjiakou': 'zhangjiakou', '张家口': 'zhangjiakou',
     'zhangzhou': 'zhangzhou', '漳州': 'zhangzhou',
@@ -230,13 +237,29 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
     '湖北': frozenset(('hubei', 'wuhan')),
     'yangtze_delta': frozenset((
         'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
-        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang',
+        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang', 'wuzhen',
         'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
     )),
     '长三角': frozenset((
         'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
-        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang',
+        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang', 'wuzhen',
         'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+    )),
+    'xinjiang': frozenset((
+        'urumqi', 'kashgar', 'altay', 'burqin', 'fukang',
+        'horgos', 'alashankou', 'yili', 'yining', 'turpan',
+    )),
+    '新疆': frozenset((
+        'urumqi', 'kashgar', 'altay', 'burqin', 'fukang',
+        'horgos', 'alashankou', 'yili', 'yining', 'turpan',
+    )),
+    'qinghai': frozenset(('xining', 'haixi', 'chaka')),
+    '青海': frozenset(('xining', 'haixi', 'chaka')),
+    'gansu': frozenset((
+        'lanzhou', 'dunhuang', 'jiayuguan', 'zhangye', 'guazhou', 'tianshui', 'jiuquan',
+    )),
+    '甘肃': frozenset((
+        'lanzhou', 'dunhuang', 'jiayuguan', 'zhangye', 'guazhou', 'tianshui', 'jiuquan',
     )),
 }
 
@@ -817,7 +840,7 @@ def search_domain_entries(
       - include_expired: when False, excludes entries with `as_of >= expires_on`.
       - as_of: optional reference date (`date`, timezone-aware `datetime`, or `YYYY-MM-DD`);
                defaults to Asia/Shanghai today. Naive `datetime` raises DomainKnowledgeError.
-      - limit: maximum results to return (integer 1..2000, default 20).
+      - limit: maximum results to return (integer 1..3000, default 20).
     """
     if evidence_level is not None:
         if not isinstance(evidence_level, str) or evidence_level not in VALID_EVIDENCE_LEVELS:

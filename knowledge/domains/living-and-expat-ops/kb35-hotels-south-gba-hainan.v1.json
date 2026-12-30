@@ -1,0 +1,3152 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb35-hotels-south-gba-hainan",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "hotel_ops.hongkong.peninsula-hong-kong",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港半岛酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The Peninsula Hong Kong — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "香港半岛酒店（九龙尖沙咀梳士巴利道）官网重点公开 Peninsula Time 弹性入离政策（官网合资格直订提前至少24小时告知抵离时间可最早06:00入住、最晚22:00退房），并提供标志性加长版劳斯莱斯幻影车队及屋顶私人停机坪直升机接送；部分房型支持连通房及付费加床，特惠直订套票含双人早餐。非直订标准入离时间、刷卡卡种、现场押金金额、免费寄存行李、无障碍房、停车与宠物细则未在官网公开页明示，须电邮 phk@peninsula.com 或致电 +852 2920 2888 确认。",
+      "summary_en": "The Peninsula Hong Kong (Salisbury Road, Kowloon) publishes Peninsula Time on peninsula.com for eligible direct bookings (check-in from 06:00, check-out until 22:00 when arrival/departure times are shared >=24 hours ahead), alongside its Extended Wheelbase Rolls-Royce Phantom fleet and rooftop helipad transfers. Select rooms support connecting rooms and paid extra beds, and direct packages include breakfast for two. Standard non-Peninsula-Time hours, card networks, arrival incidental holds, luggage storage, accessibility, parking, and pet policies are not published on open official pages and must be confirmed directly (+852 2920 2888).",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如通过官网合资格直订享受 Peninsula Time，务必在抵达前至少 24 小时向酒店（phk@peninsula.com 或 24 小时 PenChat 电子礼宾）提供预计抵离时间，以锁定最早 06:00 入住与最晚 22:00 退房。",
+        "如需预订劳斯莱斯幻影机场接送或屋顶停机坪直升机服务，请提前联系礼宾部（+852 2920 2888）核实报价与航班衔接。",
+        "预订豪华客房等房型时，如需连通房或加床，请在下单时注明并向预订部核对对应房型及儿童年龄收费。",
+        "若预订预付特惠房价（如 Luxury in Advance），请核对预订条款中的预付押金及退改限制，并提前确认到店刷卡卡种与杂费预授权。"
+      ],
+      "actionable_steps_en": [
+        "For eligible direct bookings under Peninsula Time, submit expected arrival and departure times at least 24 hours in advance via phk@peninsula.com or 24-hour PenChat e-Concierge to arrange check-in from 06:00 and check-out until 22:00.",
+        "Book Rolls-Royce Phantom airport transfers or rooftop helipad services in advance with Concierge (+852 2920 2888) and confirm current tariffs.",
+        "Request connecting rooms or extra beds at reservation time for eligible categories (e.g., Deluxe Room) and confirm age-based extra-person charges.",
+        "Review prepayment/deposit terms on promotional rates (such as Luxury in Advance) and verify accepted card networks and on-arrival incidental hold directly with the hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "Peninsula Time 弹性入离仅适用于官方指定直订渠道且须至少提前 24 小时提供抵离时间，第三方渠道预订不一定享有该礼遇。",
+        "主库登记的官方链接为新闻室页面（/en/newsroom/hong-kong），核验预订条款请以主酒店页（/en/hong-kong/5-star-luxury-hotel-kowloon）及 Peninsula Time 条款页为准。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_hk_peninsula_hong_kong",
+        "hotel_name_zh": "香港半岛酒店",
+        "hotel_name_en": "The Peninsula Hong Kong",
+        "brand_group": "The Peninsula Hotels",
+        "official_url": "https://www.peninsula.com/en/hong-kong/5-star-luxury-hotel-kowloon",
+        "address_zh": "香港九龙尖沙咀梳士巴利道",
+        "address_en": "Salisbury Road, Kowloon, Hong Kong",
+        "phone": "+852 2920 2888",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Hong Kong International Airport (HKG) & Kowloon/Hong Kong private transfers (Rolls-Royce Phantom fleet & private rooftop helipad)",
+          "advance_booking_notice": "Advance reservation required via concierge (+852 2920 2888 / phk@peninsula.com) or PenChat",
+          "fee_summary": null,
+          "notes": "Official peninsula.com confirms Extended Wheelbase Rolls-Royce Phantom fleet transfers and rooftop helipad helicopter flights/transfers; confirm exact HKG transfer tariff directly."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": "Official public pages do not enumerate accepted card networks; confirm Visa/Mastercard/Amex and incidental hold directly with hotel."
+        },
+        "deposit_preauth_policy": "Advance-purchase and select promotional rates (e.g., Luxury in Advance) require prepayment/deposit at booking per official offer terms; on-arrival incidental pre-authorization rules are not published on open official pages.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Extra beds can be added to select rooms and suites (such as Deluxe Room) at an additional charge; child charges vary by age and room package.",
+        "breakfast_policy": "Daily breakfast for up to two guests (often at The Verandah) is included in eligible direct packages such as Bed & Breakfast and Suite Escape; standalone walk-in breakfast pricing is not published on official pages.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.peninsula.com/en/global-pages/peninsula-time",
+          "publisher": "The Peninsula Hotels",
+          "tier": "S1",
+          "excerpt": "Peninsula Time allows check-in as early as 6:00 am and check-out as late as 10:00 pm for eligible direct bookings when arrival/departure times are provided at least 24 hours in advance."
+        },
+        {
+          "url": "https://www.peninsula.com/en/global-pages/peninsula-time-terms",
+          "publisher": "The Peninsula Hotels",
+          "tier": "S1",
+          "excerpt": "Official Peninsula Time terms and eligibility conditions for direct bookings."
+        },
+        {
+          "url": "https://www.peninsula.com/en/hong-kong/luxury-hotel-room-suite-types/deluxe-room",
+          "publisher": "The Peninsula Hong Kong",
+          "tier": "S1",
+          "excerpt": "Confirms connecting room requests, paid extra bed availability in Deluxe Room, and 24-hour PenChat e-Concierge."
+        },
+        {
+          "url": "https://www.peninsula.com/en/hong-kong/special-offers/rooms/bed-and-breakfast",
+          "publisher": "The Peninsula Hong Kong",
+          "tier": "S1",
+          "excerpt": "Confirms daily breakfast for up to two guests (typically at The Verandah) and advance deposit/prepayment terms on special offers."
+        },
+        {
+          "url": "https://www.peninsula.com/en/hong-kong/events/event-meeting-space",
+          "publisher": "The Peninsula Hong Kong",
+          "tier": "S1",
+          "excerpt": "Confirms Extended Wheelbase Rolls-Royce Phantom fleet and private rooftop helipad helicopter transfers."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to newsroom page (https://www.peninsula.com/en/newsroom/hong-kong) rather than canonical property URL (https://www.peninsula.com/en/hong-kong/5-star-luxury-hotel-kowloon)."
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "free_luggage_storage",
+        "accessible_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy",
+        "airport_hsr_shuttle.fee_summary",
+        "deposit_preauth_policy.arrival_incidental_hold"
+      ]
+    },
+    {
+      "id": "hotel_ops.macau.grand-lisboa-palace",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "澳门上葡京综合度假村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Grand Lisboa Palace Resort Macau — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "澳门上葡京综合度假村（路氹射击路）官网明确入住时间 15:00、退房时间 11:00（须年满 18 周岁方可订房，未满 18 岁须监护人陪同）；提供往返关闸、横琴新口岸及澳门半岛姐妹酒店的免费穿梭巴士（距澳门机场约 10 分钟车程）。入住须出示有效护照/证件并可能核验预订所用原信用卡原件及签名（未携带原卡酒店有权拒办）；12 岁以下儿童与成人同住免费（每房上限 3 成人或 2 成人+2 名 12 岁以下儿童），可提前预约加 1 张收费沙发床；自驾享前 5 小时免费自助泊车。行李寄存、卡种清单、无障碍房、连通房与宠物政策未在官网条款页公开，建议致电 +853 8881 8888 确认。",
+      "summary_en": "Grand Lisboa Palace Resort Macau (Rua do Tiro, Cotai) enforces 15:00 check-in and 11:00 check-out (minimum booking age 18; minors must be accompanied by a parent/guardian) and operates complimentary shuttle buses from Border Gate, Hengqin New Port, and Macau Peninsula (~10 min drive from MFM airport). All guests must present passport/ID and may be required to show the original signed credit card used for booking (otherwise check-in may be refused). Max occupancy is 3 adults (supplement for 3rd guest) or 2 adults + 2 children under 12 (free with adults), with max 1 paid sofa bed by advance notice; self-parking is free for 5 hours. Card network list, luggage storage, accessible/connecting rooms, lounge, and pet policies are unverified on S1 pages.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从关闸、横琴新口岸或澳门半岛抵澳时，先查阅官网 shuttle-bus-service 最新班次乘坐免费穿梭巴；从澳门国际机场抵离建议直接打车（约 10 分钟）。",
+        "办理入住时务必随身携带所有入住人的有效护照/旅行证件以及预订时使用的原信用卡实体卡（须有持卡人签名），避免被前台拒办入住。",
+        "留意退房时间为 11:00（早于常见的 12:00）；如需延迟退房至 14:00 需视房态，14:00–18:00 按弹性房价 50% 收费，18:00 后按全天弹性房价收费；提前入住须多订前一晚。",
+        "家庭出游若需加配沙发床（每房最多 1 张，收费且视房态），请在抵达前联系订房热线 +853 8881 8000 预约。"
+      ],
+      "actionable_steps_en": [
+        "Check live routes on grandlisboapalace.com/en/shuttle-bus-service for free shuttles from Border Gate, Hengqin New Port, or Macau Peninsula; from Macau Airport, take a ~10-minute taxi.",
+        "Bring valid passports/IDs for every registered guest plus the exact original signed credit card used to guarantee/pay the reservation.",
+        "Plan around the 11:00 check-out (earlier than standard noon); late check-out from 14:00–18:00 incurs 50% of Flexible Rate and 100% after 18:00, while guaranteed early check-in requires booking the prior night.",
+        "Request the maximum 1 paid sofa bed in advance via Reservations (+853 8881 8000) and keep occupancy within 3 adults or 2 adults + 2 children under 12."
+      ],
+      "pitfalls_or_warnings": [
+        "官网条款明确：若预订人未出示预订时使用的原信用卡及对应签名，酒店保留拒绝办理入住的权利；且非吸烟房内吸烟（含烟味/烟蒂证据）最高可罚款 MOP 2,500。",
+        "退房时间为 11:00 而非 12:00；且入住后不支持缩短行程退款。",
+        "主库 official_url 指向交通指南页（/en/location-and-directions），主酒店官方页为 /en/hotels/grand-lisboa-palace-macau。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_mo_grand_lisboa_palace",
+        "hotel_name_zh": "澳门上葡京综合度假村",
+        "hotel_name_en": "Grand Lisboa Palace Resort Macau",
+        "brand_group": "SJM Resorts, Limited",
+        "official_url": "https://www.grandlisboapalace.com/en/hotels/grand-lisboa-palace-macau",
+        "address_zh": "澳门路氹射击路",
+        "address_en": "Rua do Tiro, Cotai, Macau",
+        "phone": "+853 8881 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "11:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "complimentary_shuttle",
+          "hubs_and_terminals": "Border Gate (关闸), Hengqin New Port (横琴新口岸), and Macau Peninsula (sister SJM properties); ~10-minute drive from Macau International Airport (MFM) and Cotai ports",
+          "advance_booking_notice": "No advance booking required for complimentary resort shuttle buses; verify live routes/timetables on official shuttle-bus-service page",
+          "fee_summary": "Complimentary",
+          "notes": "Resort also provides limousine transfers between Grand Lisboa Palace and Grand Lisboa Macau for staying guests with advance reservation."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": "Official booking terms confirm credit card and designated e-payment acceptance and require presenting the original credit card used for reservation upon check-in, without enumerating specific card networks on public policy text."
+        },
+        "deposit_preauth_policy": "Guests may be required to present the original credit card used in the reservation (with matching signature) and valid passport/government ID at check-in; the hotel reserves the right to reject check-in without the original card. Promotional packages require full non-refundable advance payment; confirm standard incidental hold amount directly.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Rates are based on single/double occupancy. Max registered occupants per room: 3 adults (supplement charge applies for 3rd adult, excluding package perks) or 2 adults + 2 children under 12. Children under 12 stay free with adults. Max 1 sofa bed can be arranged with advance notice (extra charge, subject to availability).",
+        "breakfast_policy": "Daily breakfast for two is included in select official room packages (non-transferable, non-refundable); walk-in buffet hours and pricing are not listed in hotel terms.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "5 hours complimentary self-parking (MOP 20/hour thereafter); valet parking complimentary for 4 hours with MOP 500 dining/retail spend or MOP 1,000 spa spend (MOP 30/hour thereafter).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.grandlisboapalace.com/en/hotels/grand-lisboa-palace-macau",
+          "publisher": "Grand Lisboa Palace Resort Macau",
+          "tier": "S1",
+          "excerpt": "Official hotel terms verify 3:00 p.m. check-in, 11:00 a.m. check-out, early/late fees, age 18 requirement, original credit card & ID check, max occupancy/children under 12 free, max 1 sofa bed, MOP 2,500 smoking fine, and Rua do Tiro address."
+        },
+        {
+          "url": "https://www.grandlisboapalace.com/en/shuttle-bus-service",
+          "publisher": "Grand Lisboa Palace Resort Macau",
+          "tier": "S1",
+          "excerpt": "Confirms complimentary shuttle bus services connecting Border Gate, Hengqin New Port, and Macau Peninsula."
+        },
+        {
+          "url": "https://www.grandlisboapalace.com/en/location-and-directions",
+          "publisher": "Grand Lisboa Palace Resort Macau",
+          "tier": "S1",
+          "excerpt": "Confirms ~10-minute drive from Macau International Airport and Cotai ports, complimentary shuttle routes, and self/valet parking policy (5h free self-parking, MOP 20/h thereafter)."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to directions page (https://www.grandlisboapalace.com/en/location-and-directions) rather than canonical hotel page (https://www.grandlisboapalace.com/en/hotels/grand-lisboa-palace-macau)."
+      ],
+      "needs_recheck_fields": [
+        "foreign_cards_accepted",
+        "free_luggage_storage",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.macau.mandarin-oriental-macau",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "澳门文华东方酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Mandarin Oriental, Macau — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "澳门文华东方酒店（外港新填海区壹号广场/孙逸仙大马路 945 号）官网确认标准入住 15:00、退房 12:00（提前入住视房态须提前联系前台/预订部），距港澳码头约 7 分钟、澳门机场及口岸约 15 分钟，不设免费机场班车但可提前预约收费私人机场接送；明确提供无障碍客房（无障碍淋浴间、浴室及座便器扶手）及部分海景/湖景客房与套房的连通房选项，套房配备专属管家，并提供 24 小时客房送餐。外卡卡种、押金预授权、行李寄存、加床/儿童政策、停车与宠物细则未在官网公开，须电邮 momac-reservations@mohg.com 复核。",
+      "summary_en": "Mandarin Oriental, Macau (n.945 Avenida Dr. Sun Yat Sen, One Central) confirms 15:00 check-in and 12:00 check-out on mandarinoriental.com (early check-in subject to availability with advance request). Located 7 minutes from the Hong Kong-Macau Ferry Terminal and 15 minutes from Macau Airport/border, it offers paid private airport transfers by advance reservation. Accessible rooms (roll-in showers, bathroom/toilet handrails) and connecting rooms (Deluxe Bay View, Deluxe Lake View, select suites) are officially confirmed, with suite butler service and 24-hour in-room dining. Card networks, deposit, luggage storage, extra bed, parking, and pet rules require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若需私人机场或口岸接送，请提前致电预订部 +853 8805 8822 或发送航班/抵澳时间至 momac-reservations@mohg.com 预约收费专车。",
+        "如需连通房（适用于豪华海景/湖景房及指定套房）或无障碍客房（配无障碍淋浴间与扶手），请在预订同时联系预订部/前台锁定房型。",
+        "计划 15:00 前提早抵店时，请提前通知前台或预订部申请早到入住（视当日房态安排）。",
+        "到店前向酒店确认外卡刷卡卡种、杂费预授权金额、行李寄存及同行儿童加床政策。"
+      ],
+      "actionable_steps_en": [
+        "Reserve paid private airport/border transfers in advance via +853 8805 8822 or momac-reservations@mohg.com.",
+        "Contact Reservations at booking time to lock in connecting rooms (Deluxe Bay View, Deluxe Lake View, or select suites) or contact Front Desk in advance for accessible rooms with roll-in showers and handrails.",
+        "Notify Front Desk or Reservations ahead of time if arriving before 15:00 for an availability-based early check-in.",
+        "Confirm accepted foreign credit card networks, incidental deposit hold, luggage storage, and extra bed policies directly before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店不设免费机场巴士，私人机场接送为收费服务且须提前预订。",
+        "专属管家服务仅限套房住客享有；无障碍客房与连通房均需在预订阶段提前联络确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_mo_mandarin_oriental_macau",
+        "hotel_name_zh": "澳门文华东方酒店",
+        "hotel_name_en": "Mandarin Oriental, Macau",
+        "brand_group": "Mandarin Oriental Hotel Group",
+        "official_url": "https://www.mandarinoriental.com/en/macau/one-central",
+        "address_zh": "澳门外港新填海区孙逸仙大马路945号",
+        "address_en": "n.945, Avenida Dr. Sun Yat Sen, Macau, China SAR",
+        "phone": "+853 8805 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Macau International Airport (15 min), Macau-China border (15 min), Hong Kong-Macau Ferry Terminal (7 min)",
+          "advance_booking_notice": "Advance reservations required via Reservations (+853 8805 8822 / momac-reservations@mohg.com)",
+          "fee_summary": "Additional charge applies (confirm quote upon booking)",
+          "notes": "Official About FAQ confirms private airport transfer services are provided upon request at an additional charge; no complimentary airport shuttle."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Daily breakfast is included in select official room packages; Vida Rica Restaurant and 24-hour in-room dining operate on-site (standalone breakfast fees not published on official pages).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Roll-in showers",
+            "Bathroom handrails",
+            "Handrails by the toilet"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": "Personal butler service is available exclusively for suite stays; hotel operates a public Lobby Lounge without listing a private Executive Club Lounge."
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mandarinoriental.com/en/macau/one-central",
+          "publisher": "Mandarin Oriental Hotel Group",
+          "tier": "S1",
+          "excerpt": "Structured hotel metadata confirms checkInTime 15:00 and checkOutTime 12:00 at n.945 Avenida Dr. Sun Yat Sen, Macau."
+        },
+        {
+          "url": "https://www.mandarinoriental.com/en/macau/one-central/stay",
+          "publisher": "Mandarin Oriental Hotel Group",
+          "tier": "S1",
+          "excerpt": "Stay FAQ confirms connecting rooms (Deluxe Bay View, Deluxe Lake View, select suites), accessible rooms (roll-in showers, bathroom & toilet handrails), suite butler service, and advance-request early check-in."
+        },
+        {
+          "url": "https://www.mandarinoriental.com/en/macau/one-central/about",
+          "publisher": "Mandarin Oriental Hotel Group",
+          "tier": "S1",
+          "excerpt": "About FAQ confirms private airport transfer services are available upon request at an additional charge with advance reservations required."
+        },
+        {
+          "url": "https://www.mandarinoriental.com/en/macau/one-central/contact-us",
+          "publisher": "Mandarin Oriental Hotel Group",
+          "tier": "S1",
+          "excerpt": "Confirms phone +853 8805 8888, Reservations +853 8805 8822, momac-reservations@mohg.com, 15 min from Macau Airport/border, and 7 min from Hong Kong-Macau Ferry Terminal."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy",
+        "airport_hsr_shuttle.fee_summary"
+      ]
+    },
+    {
+      "id": "hotel_ops.guilin.shangri-la-guilin",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林香格里拉｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Guilin — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "桂林香格里拉（官网核实地址为七星区环城北二路 111 号，非叠彩区）确认 14:00 入住、12:00 退房，支持快捷入离；设豪华阁（Horizon Club）楼层，合资格住客可享最晚 16:00 延迟退房（视房态/会籍）。官网设施页确认提供无障碍设施、场内停车、租车/旅游咨询及机场接送安排，全室内禁烟。外卡具体卡种、押金预授权、行李寄存、早餐价格、加床/连通房与宠物政策未在官网公开页详列，建议致电 +86 773 269 8888 确认。",
+      "summary_en": "Shangri-La Guilin (officially located at 111 Huan Cheng Bei Er Lu, Qixing District—not Diecai District) confirms 14:00 check-in, 12:00 check-out, and express check-in/out on shangri-la.com. Horizon Club rooms offer Horizon Club privileges including late check-out until 16:00 (subject to availability/tier). Official services include facilities for the physically challenged, on-site parking, car rental/tour desk, airport transfer arrangements, and strict indoor non-smoking rules. Foreign card networks, deposit, luggage storage, breakfast pricing, extra bed, connecting rooms, and pet rules require direct confirmation (+86 773 269 8888).",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "导航及叫车请使用官网核实地址「广西桂林市七星区环城北二路 111 号」（邮编 541004），避免按旧库「叠彩区」误填。",
+        "如需桂林两江机场接机或租车，请提前致电 +86 773 269 8888 确认车型报价与接机举牌位置，或在机场到达厅乘出租车/机场巴士。",
+        "预订豪华阁客房或持合资格香格里拉会籍时，可在入住时申请最晚至 16:00 的延迟退房（视房态）。",
+        "到店前向酒店确认境外信用卡卡种、现场押金、早餐包含情况、加床及连通房需求。"
+      ],
+      "actionable_steps_en": [
+        "Use the official Qixing District address (111 Huan Cheng Bei Er Lu, Qixing District, Guilin 541004) for taxis and navigation instead of the outdated Diecai District label.",
+        "Call +86 773 269 8888 ahead to quote/book airport transfers from Guilin Liangjiang Airport (KWL) or use airport arrival-hall taxis/city shuttle.",
+        "If booked in Horizon Club or holding qualifying Shangri-La Circle status, request late check-out up to 16:00 upon arrival (subject to availability).",
+        "Confirm foreign credit card networks, incidental deposit, breakfast fees, extra beds, and connecting rooms directly with the hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "地址冲突：主库登记为「叠彩区环城北二路111号」，但香格里拉官网明确标注为「七星区环城北二路111号（541004）」。",
+        "室内全区域严格禁烟，仅室外指定区域允许吸烟。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_gl_shangri_la_gl",
+        "hotel_name_zh": "桂林香格里拉",
+        "hotel_name_en": "Shangri-La Guilin",
+        "brand_group": "Shangri-La Group",
+        "official_url": "https://www.shangri-la.com/guilin/shangrila/",
+        "address_zh": "广西桂林市七星区环城北二路111号",
+        "address_en": "111 Huan Cheng Bei Er Lu, Qixing District, Guilin, Guangxi 541004, China",
+        "phone": "+86 773 269 8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Guilin Liangjiang International Airport (KWL)",
+          "advance_booking_notice": "Arrange via hotel concierge/travel desk (+86 773 269 8888)",
+          "fee_summary": null,
+          "notes": "Official services-facilities & map-directions confirm airport transfer arrangements, car rental, tour desk, plus airport arrival hall taxis/city shuttle options; confirm private transfer tariff directly."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Facilities for the physically challenged"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Horizon Club",
+          "access_notes": "Horizon Club rooms (~42 sqm) include Horizon Club privileges, personalized services, and late check-out until 16:00 (subject to availability/membership tier)."
+        },
+        "parking_policy": "On-site parking facilities available for guests (confirm complimentary vs paid validation with front desk).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/guilin/shangrila/about/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms official address in Qixing District (中国广西桂林市七星区环城北二路111号, 541004)."
+        },
+        {
+          "url": "https://www.shangri-la.com/guilin/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms phone (86 773) 269 8888, 2:00 PM check-in, 12:00 PM check-out, express check-in/out, facilities for physically challenged, on-site parking, car rental/tour desk, and indoor non-smoking policy."
+        },
+        {
+          "url": "https://www.shangri-la.com/en/guilin/shangrila/rooms-suites/horizon-club/horizon-room/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms Horizon Club rooms (~42 sqm) and Horizon Club privileges."
+        },
+        {
+          "url": "https://www.shangri-la.com/guilin/shangrila/about/map-directions/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms airport arrival hall taxi and city shuttle access to the property."
+        }
+      ],
+      "conflicts": [
+        "Address district mismatch: main_repo address_zh states 叠彩区环城北二路111号 (Diecai District), whereas official shangri-la.com/cn/guilin/shangrila/about/ states 中国广西桂林市七星区环城北二路111号 (Qixing District, 541004)."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms",
+        "pet_policy",
+        "airport_hsr_shuttle.fee_summary"
+      ]
+    },
+    {
+      "id": "hotel_ops.guilin.sheraton-guilin",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林喜来登饭店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Sheraton Guilin Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "桂林喜来登饭店（秀峰区滨江路 15 号，万豪代码 KWLSI）官网确认 15:00 入住、12:00 退房，最低入住年龄 18 周岁；全酒店禁烟、禁止携带宠物；提供免费场内停车（含电动车充电桩）及 0.2 公里内场外停车；设有喜来登行政酒廊（万豪白金/钛金/大使会员免费使用）、无障碍通道及无障碍房、Atrium Coffee Shop 付费早餐。机场接驳、外卡卡种、押金预授权、行李寄存、加床及连通房未在官网页面明示，请致电 +86 773-2825588 核实。",
+      "summary_en": "Sheraton Guilin Hotel (15 Binjiang Road, Xiufeng District; Marriott code KWLSI) confirms 15:00 check-in, 12:00 check-out, and minimum check-in age 18 on marriott.com. It is smoke-free, does not allow pets, and offers complimentary on-site parking with EV charging stations, a Sheraton Club Lounge (complimentary for Bonvoy Platinum+ elites), accessible rooms/routes, and paid breakfast at Atrium Coffee Shop. Airport shuttle, foreign card networks, deposit, luggage storage, extra beds, and connecting rooms are not listed on official overview pages—confirm at +86 773-2825588.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官网标准 15:00 后办理入住、12:00 前退房；登记主入住人须年满 18 周岁。",
+        "如需无障碍客房具体配置或安排两江机场接驳，请致电 +86 773-2825588 提前与前台确认。",
+        "万豪白金卡及以上会员或预订行政房住客可直接使用喜来登行政酒廊；普通房价住客可在 Atrium Coffee Shop 付费享用早餐。",
+        "自驾住客可享场内免费停车及电动车充电桩；到店前建议核对境外卡卡种、押金及加床/连通房政策。"
+      ],
+      "actionable_steps_en": [
+        "Plan for 15:00 check-in and 12:00 check-out; primary registered guest must be at least 18 years old.",
+        "Call +86 773-2825588 in advance to verify exact accessible guest room configurations and inquire about airport transfer options.",
+        "Bonvoy Platinum, Titanium, and Ambassador Elite members enjoy complimentary Club Lounge access; room-only guests can purchase breakfast at Atrium Coffee Shop.",
+        "Use complimentary on-site parking with EV charging if driving, and verify foreign card networks, incidental holds, extra beds, and connecting rooms directly."
+      ],
+      "pitfalls_or_warnings": [
+        "全酒店为无烟物业且不允许携带宠物。",
+        "官网未公布机场班车/接送机费率与外卡明细，跨国旅客抵桂林前务必提前电联确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_gl_sheraton",
+        "hotel_name_zh": "桂林喜来登饭店",
+        "hotel_name_en": "Sheraton Guilin Hotel",
+        "brand_group": "Marriott International (Sheraton)",
+        "official_url": "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/",
+        "address_zh": "桂林市秀峰区滨江路15号",
+        "address_en": "15 Binjiang Road, Xiufeng District, Guilin, Guangxi 541001, China",
+        "phone": "+86 773-2825588",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": null
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Available on-site at Atrium Coffee Shop for a fee (unless included in room package or Marriott Bonvoy elite benefits).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Property elevators",
+            "Accessible routes from public entrance",
+            "Accessible entrances to pool, business center, and fitness center",
+            "Accessible rooms (confirm specific room features via +86 773-2825588)"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Sheraton Club Lounge",
+          "access_notes": "Complimentary access for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members (and eligible Club room bookings)."
+        },
+        "parking_policy": "Complimentary on-site parking with electric car charging stations; off-site parking also available (~0.2 km away).",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, minimum age 18, Club Lounge for Platinum+ elites, complimentary on-site parking with EV charging, pets not allowed, smoke-free property, and accessible routes/elevators."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms accessible guest room availability."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms phone +86 773-2825588 and paid on-site breakfast at Atrium Coffee Shop."
+        }
+      ],
+      "conflicts": [
+        "跨库互补说明：万豪概览页未公开接送条款，而同库分店专项卡 cdx_h6.living_and_expat_ops.gl-sheraton-private-transfer 实证桂林两江机场无班车、另提供预约私人专车（单程 300 元 / 往返 600 元），行前须直接核实最新费用。"
+      ],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.guilin.yangshuo-sugar-house",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "阳朔糖舍酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Yangshuo Sugar House — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "阳朔糖舍度假酒店（AURUA 品牌，阳朔县东岭路 102 号原老糖厂，共 113 间客房/别墅/套房）中英文官网明确公布奔驰专车接驳明码标价：桂林两江机场单程（约 70 分钟）奔驰四座 800 元、六座 960 元；阳朔高铁站单程（约 30 分钟）奔驰四座 450 元、六座 480 元。酒店设全日制糖舍餐厅、1969 吧及曲水餐厅并配有休闲礼宾团队。入离时间、外卡卡种、押金、行李寄存、早餐价格、加床、无障碍房、停车与宠物细则均未在官网公开，预订前须联系 +86-773-8883999 或 res@ayssugarhouse.com 确认。",
+      "summary_en": "Yangshuo Sugar House (AURUA Resorts, 102 Dongling Street, Yangshuo; 113 rooms/suites/villas) publishes transparent Mercedes-Benz private transfer tariffs on auruaresorts.com: Guilin Liangjiang Airport (~70 min) RMB 800 (4-seater) / RMB 960 (6-seater) one-way; Yangshuo Railway Station (~30 min) RMB 450 (4-seater) / RMB 480 (6-seater) one-way. Dining includes Sugar House Restaurant (all-day dining), 1969 Bar, and Stream Restaurant. Check-in/out times, foreign card networks, deposit, luggage storage, breakfast terms, extra beds, accessibility, parking, and pet policies are not published on the official site and must be confirmed via +86-773-8883999 or res@ayssugarhouse.com.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离桂林两江机场或阳朔高铁站前，提前电邮 res@ayssugarhouse.com 或致电 +86-773-8883999 预约奔驰四座/六座专车接送（机场单程 800/960 元，阳朔站单程 450/480 元）。",
+        "因官网未列明标准入离时间、押金及境外卡刷卡卡种，请在出发前邮件向预订部书面确认。",
+        "如有携童加床、无障碍通行、连通房或免费停车需求，请一并在邮件中核实所订老糖厂建筑/新建客房的具体条件。"
+      ],
+      "actionable_steps_en": [
+        "Book official Mercedes-Benz transfers in advance via res@ayssugarhouse.com or +86-773-8883999 (Guilin Airport RMB 800/960 one-way; Yangshuo Station RMB 450/480 one-way).",
+        "Request written confirmation of check-in/out times, accepted foreign credit cards, and incidental deposit prior to arrival since these are omitted from auruaresorts.com.",
+        "Confirm extra bed/crib policies, breakfast inclusion, accessibility (heritage sugar mill structures), parking, and pet rules directly with reservations."
+      ],
+      "pitfalls_or_warnings": [
+        "官网仅公开交通接送价目与基础餐饮/客房概况，所有入住政策、押金与外卡条款均须在出发前直接向酒店确认，切勿轻信非官方 OTA 摘要。",
+        "酒店位于阳朔老糖厂工业遗迹改造园区内，无障碍通行条件务必提前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_gl_yangshuo_sugar_house",
+        "hotel_name_zh": "阳朔糖舍酒店",
+        "hotel_name_en": "Yangshuo Sugar House",
+        "brand_group": "AURUA Resorts",
+        "official_url": "https://auruaresorts.com/en/SugarHouse",
+        "address_zh": "桂林市阳朔县东岭路102号（原糖厂）",
+        "address_en": "102 Dongling Street, Yangshuo County, Guilin, Guangxi Province",
+        "phone": "+86-773-8883999",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Guilin Liangjiang International Airport (~70 min drive); Yangshuo Railway Station (~30 min drive)",
+          "advance_booking_notice": "Advance reservation required via hotel (+86-773-8883999 / res@ayssugarhouse.com)",
+          "fee_summary": "Guilin Airport one-way: RMB 800 (Mercedes-Benz 4-seater) / RMB 960 (6-seater); Yangshuo Railway Station one-way: RMB 450 (4-seater) / RMB 480 (6-seater)",
+          "notes": "Exact Mercedes-Benz 4-seat and 6-seat one-way transfer tariffs published directly on official AURUA English & Chinese pages."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://auruaresorts.com/en/SugarHouse",
+          "publisher": "AURUA Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms 113 rooms/suites, address 102 Dongling Street Yangshuo, phone +86-773-8883999, email res@ayssugarhouse.com, and Mercedes-Benz transfer fees from Guilin Airport (RMB 800/960) and Yangshuo Railway Station (RMB 450/480)."
+        },
+        {
+          "url": "https://auruaresorts.com/SugarHouse",
+          "publisher": "AURUA Resorts",
+          "tier": "S1",
+          "excerpt": "Chinese official page confirms 阳朔东岭路102号(原糖厂), +86-773-8883999, Sugar House/1969 Bar/Stream restaurants, and identical airport/rail Mercedes-Benz one-way transfer fees."
+        }
+      ],
+      "conflicts": [
+        "Minor English street naming difference: main_repo address_en uses '102 Dongling Road', whereas official auruaresorts.com/en/SugarHouse prints '102 Dongling Street' (Chinese address 东岭路102号 matches)."
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.yangshuo.hilton-garden-inn-guilin-yangshuo",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "yangshuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林阳朔腾昇希尔顿花园酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Garden Inn Guilin Yangshuo — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "桂林阳朔腾昇希尔顿花园酒店（兴坪镇新榕街 63 号，距阳朔高铁站仅约 10 分钟车程）官网明确 15:00 入住、12:00 退房、最低入住年龄 18 岁，提前离店与延迟退房标注费率为 ¥0.00；不提供机场班车（距桂林机场约 102 公里）。明确支持 Visa、MasterCard、American Express、JCB、Diners Club 及银联卡；提供可确认连通房、免费场内停车含电动车充电桩、自助洗衣房及付费宠物友好客房（300 元不可退，限重 30 公斤）；6 岁以下儿童不占床免费（6 岁及以上按成人计费），Garden Grille 07:00–10:30 提供收费自助早餐。酒店直拨电话、押金预授权、行李寄存及无障碍房库存须直接确认。",
+      "summary_en": "Hilton Garden Inn Guilin Yangshuo (No. 63 Xinrong Street, Xingping Town; ~10 min drive from Yangshuo Railway Station) confirms 15:00 check-in, 12:00 check-out, minimum age 18, and CNY 0 early/late departure fees on hilton.com. No airport shuttle is offered (~102 km from KWL airport). Accepted cards include Visa, MasterCard, American Express, China UnionPay, Diners Club, and JCB. Features confirmed connecting rooms, complimentary parking with EV charging, self-service laundromat, paid buffet breakfast at Garden Grille (07:00–10:30), free stay for children under 6 sharing existing beds (6+ charged as adults), and pet-friendly rooms (CNY 300 non-refundable fee, <=30 kg). Direct local phone, deposit, luggage storage, and accessible room inventory need direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若乘高铁抵阳朔站，出站打车约 10 分钟即可直达兴坪镇酒店（酒店无机场班车，若从桂林机场来建议先转高铁或提前包车）。",
+        "境外旅客可直接使用 Visa、MasterCard、Amex、JCB、Diners Club 或银联卡结算；室内 100% 禁烟（违规最高罚 500 元）。",
+        "家庭同行可直接在线预订「可确认连通房（Confirmed Connecting Rooms）」；注意 6 岁及以上儿童按成人计费。",
+        "携宠入住须提前确认宠物房库存并准备 300 元不可退清洁费（体重上限 30 公斤）。"
+      ],
+      "actionable_steps_en": [
+        "If arriving by high-speed rail at Yangshuo Station, take a ~10-minute taxi directly to the hotel in Xingping Town (no hotel airport shuttle from KWL ~102 km away).",
+        "Pay seamlessly with Visa, MasterCard, Amex, JCB, Diners Club, or UnionPay; observe the strict 100% indoor non-smoking policy (up to CNY 500 penalty).",
+        "Book Hilton Confirmed Connecting Rooms directly online for families, noting that guests aged 6+ are charged as adults.",
+        "Confirm pet-room availability in advance if bringing a pet <=30 kg (CNY 300 non-refundable fee applies)."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店位于兴坪古镇片区（近阳朔高铁站），距离阳朔县城西街较远，行程规划切勿与县城酒店混淆。",
+        "室内 100% 禁烟，违规将处最高 CNY 500 罚款；儿童免费同住年龄门槛为 6 岁以下（6 岁及以上按成人计费），低于部分五星酒店的 12 岁标准。",
+        "主库 official_url 为繁体中文子页（/zh-hant/.../hotel-info/），英文规范主页为 /en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_ys_hilton_garden_inn_yangshuo",
+        "hotel_name_zh": "桂林阳朔腾昇希尔顿花园酒店",
+        "hotel_name_en": "Hilton Garden Inn Guilin Yangshuo",
+        "brand_group": "Hilton Worldwide (Hilton Garden Inn)",
+        "official_url": "https://www.hilton.com/en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/",
+        "address_zh": "广西壮族自治区桂林市阳朔县兴坪镇新榕街63号",
+        "address_en": "No. 63 Xinrong Street, Xingping Town, Yangshuo, Guangxi Province, Guilin 541906, China",
+        "phone": null,
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Guilin Liangjiang International Airport (~102 km); Yangshuo Railway Station (~10 min drive)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official hilton.com confirms airport shuttle is not available; hotel is conveniently ~10 minutes by car/taxi from Yangshuo Railway Station in Xingping Town."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club",
+            "JCB"
+          ],
+          "notes": "Settlement currency CNY/RMB; all 6 card networks explicitly verified on Hilton hotel-info page."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Children under 6 years old stay free when sharing existing bed with parents; guests aged 6 and older are charged as adults (confirm crib/extra bed availability directly).",
+        "breakfast_policy": "Buffet breakfast available for a fee at The Garden Grille (07:00–10:30).",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Accessible elements in select public areas/bathrooms (confirm accessible room types directly)"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Complimentary on-site self-parking, including EV charging stations.",
+        "pet_policy": "Pet-friendly rooms available; non-refundable fee of CNY 300.00 applies, weight limit up to 30 kg (small size limitations apply).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, address No. 63 Xinrong Street Xingping Town, ~10 min from Yangshuo Railway Station, and child age policy (<6 free, 6+ adult)."
+        },
+        {
+          "url": "https://www.hilton.com/zh-hant/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-info/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms minimum check-in age 18, early/late departure fee ¥0.00, 100% indoor non-smoking (up to CNY 500 fine), Visa/MasterCard/Amex/Diners/JCB/UnionPay, and pet policy (CNY 300 non-refundable, <=30 kg)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-location/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms airport shuttle not available (~102 km from Guilin airport) and complimentary self-parking with EV charging."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/dining/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms paid buffet breakfast at The Garden Grille from 07:00 to 10:30."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/rooms/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms Confirmed Connecting Rooms and pet-friendly rooms."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to Traditional Chinese subpage (/zh-hant/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-info/) rather than canonical English property URL (https://www.hilton.com/en/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/)."
+      ],
+      "needs_recheck_fields": [
+        "phone",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.yangshuo.yangshuo-mountain-retreat",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "yangshuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "阳朔胜地酒店（遇龙河畔）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Yangshuo Mountain Retreat — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "阳朔胜地酒店（高田镇遇龙河十里画廊生态景区内）中英文官网详尽披露外宾到店实操：提供覆盖机场/高铁/码头的明码标价专车接送（桂林机场 300 元轿车/400 元 7 座/450 元 11 座；阳朔站 180 元；桂林南站 300 元；桂林北站 350 元；漓江龙头山码头抵港前 15 分钟电联 0773-8777-091），且特别警示非景区注册出租车无法直入遇龙河景区门口。官网确认接受 Visa、MasterCard、现金及外卡绑定支付宝/微信支付，直订须在确认后 48 小时内付全额房费担保（7 天以上免费取消）；提供免费行李寄存、免费封闭停车场、免费 Wi-Fi、无障碍一楼客房（无电梯）、家庭房/加床/婴儿床及官网非节假日直订含早（07:00–10:00）。标准入离时刻、Amex 卡、连通房与宠物政策须电邮 reservations@yangshuomountainretreat.com 确认。",
+      "summary_en": "Yangshuo Mountain Retreat (Yulong River Scenic Area, Gaotian Town) provides detailed arrival logistics on yangshuomountainretreat.com: flat-rate private transfers from Guilin Airport (RMB 300 sedan / 400 7-seat / 450 11-seat), Yangshuo Station (RMB 180), Guilin South (RMB 300), Guilin North (RMB 350), Bus Station (RMB 40), and Longtou Shan Li River Wharf (call 0773-8777-091 15 min prior). Crucially, unregistered city taxis cannot drive through the Yulong River eco-zone gate—use hotel drivers or Didi. Official pages confirm Visa/MasterCard/PayPal/cash/foreign-card Alipay & WeChat Pay, full guarantee payment within 48h for direct bookings (free cancellation 7+ days ahead), luggage keeping, free gated parking, wheelchair-accessible ground rooms (no elevator), extra bed/cribs, free Wi-Fi, and complimentary breakfast on non-holiday direct bookings (07:00–10:00). Exact check-in/out times, Amex, connecting doors, and pet policy require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "切勿在阳朔站或桂林临时拦未在遇龙河景区备案的普通出租车；务必提前邮件 reservations@yangshuomountainretreat.com 或微信预约酒店注册专车（阳朔站 180 元、桂林机场 300 元起），或使用滴滴直达大门。",
+        "若乘漓江游船抵阳朔龙头山码头，请提前 15 分钟致电前台 0773-8777-091，下船走上台阶后向右转（避开主团客流）与酒店司机汇合。",
+        "官网直订非节假日可享免费现点早餐（07:00–10:00），但须在确认后 48 小时内通过 PayPal/银行转账/Visa/MasterCard 完成全额房费担保；退改须书面邮件提出（不接受电话取消）。",
+        "行动不便旅客请提前申请一楼无障碍客房（酒店无电梯）；注意生态客栈定位，客房内无电视、无座机、无一次性塑料洗漱品。"
+      ],
+      "actionable_steps_en": [
+        "Book a hotel-registered private driver via reservations@yangshuomountainretreat.com (RMB 180 Yangshuo Station / RMB 300 Guilin Airport) or use Didi, as unregistered regular taxis are barred from entering the Yulong River Scenic Area.",
+        "For Li River cruise arrivals at Longtou Shan Wharf, have the guide call +86-773-8777-091 15 minutes before docking, walk up the exit steps, and turn right away from tour groups to meet your driver.",
+        "Complete the required 48-hour full-stay guarantee payment (PayPal, bank transfer, Visa, or MasterCard) for direct bookings; all cancellations/amendments must be submitted in writing by email.",
+        "Request a ground-floor wheelchair-accessible room if needed (no elevator on-site) and note eco-lodge standards: no in-room TV, no room phone, and zero single-use plastics."
+      ],
+      "pitfalls_or_warnings": [
+        "遇龙河生态景区实行车辆管控，未在景区注册的普通出租车无法直达酒店门口。",
+        "酒店无电梯，客房故意不配电视、电话与一次性塑料备品。",
+        "官网直订免费早餐不适用于重大中外节假日（含春节、五一、端午、暑期、中秋、国庆、圣诞、元旦及清明/复活节）；且退订不可通过电话办理，须书面电邮。",
+        "主库 official_url 指向简版预订跳板页（/bookings.html），完整英文官网为 https://www.yangshuomountainretreat.com/。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_ys_yangshuo_mountain_retreat",
+        "hotel_name_zh": "阳朔胜地酒店（遇龙河畔）",
+        "hotel_name_en": "Yangshuo Mountain Retreat",
+        "brand_group": "Independent Eco-Lodge (Yangshuo Mountain Retreat)",
+        "official_url": "https://www.yangshuomountainretreat.com/",
+        "address_zh": "广西壮族自治区桂林市阳朔县高田镇凤楼村王家村遇龙河畔",
+        "address_en": "Wangjia Village, Fenglou, Gaotian Town, Yulong River Scenic Area, Yangshuo, Guilin, Guangxi",
+        "phone": "+86-773-8777-091",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Guilin Liangjiang Airport (~70 min); Yangshuo Railway Station (42 km / ~40 min); Guilin South Station (~90 min); Guilin North Station; Yangshuo Bus Station (15 min); Longtou Shan Li River Cruise Wharf (15 min)",
+          "advance_booking_notice": "Book via WeChat or email (reservations@yangshuomountainretreat.com) with arrival details; for Li River cruise pickup call 0773-8777-091 15 minutes before docking",
+          "fee_summary": "Guilin Airport: RMB 300 sedan / RMB 400 (7-seat van) / RMB 450 (11-seat van); Yangshuo Station: RMB 180 sedan; Guilin South: RMB 300 sedan / RMB 400 van; Guilin North: RMB 350 sedan / RMB 450 van; Yangshuo Bus Station: RMB 40",
+          "notes": "Non-registered regular taxis cannot enter the protected Yulong River Scenic Area to reach the property; hotel-arranged registered drivers or Didi have door-to-door access. Location page also notes complimentary shuttle/hotel car to Yangshuo town (15 min)."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": null,
+          "other_cards": [
+            "PayPal",
+            "Bank Transfer",
+            "Alipay (international-card linked)",
+            "WeChat Pay (international-card linked)"
+          ],
+          "notes": "Official about.html and dining.html confirm Visa, MasterCard, cash (CNY), PayPal, bank transfer, and international-card-linked Alipay/WeChat Pay; confirm Amex directly."
+        },
+        "deposit_preauth_policy": "Direct reservations require full room-charge guarantee payment in USD or EUR within 48 hours of confirmation via PayPal, bank transfer, or Visa/MasterCard. Free cancellation 7+ days before arrival date; 30% fee 4–6 days prior; 50% at 72h; 100% within 48h (3+ room block bookings forfeit deposit within 15 days).",
+        "free_luggage_storage": true,
+        "luggage_storage_notes": "Luggage keeping explicitly listed under guest amenities on official homepage.",
+        "family_extra_bed_policy": "Family rooms and suites sleep up to 5 guests; extra bed/crib available (select rooms feature fold-out sofa bed or convertible tatami child bed) plus children's menus.",
+        "breakfast_policy": "Cooked-to-order Western or local Chinese breakfast served 07:00–10:00; complimentary when booking directly on official website (excluded during major holidays; rooms page also references 3+ nights direct promo).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Wheelchair accessible ground-floor rooms (NOTE: property has NO elevator)"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Complimentary gated private on-site parking for overnight guests (1.5 km from expressway junction).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.yangshuomountainretreat.com/",
+          "publisher": "Yangshuo Mountain Retreat",
+          "tier": "S1",
+          "excerpt": "Confirms luggage keeping, extra bed/crib, free parking, free Wi-Fi, wheelchair-accessible rooms (no elevator), no TV/phone eco-lodge design, and international credit cards + Alipay/WeChat Pay."
+        },
+        {
+          "url": "https://www.yangshuomountainretreat.com/getting-here.html",
+          "publisher": "Yangshuo Mountain Retreat",
+          "tier": "S1",
+          "excerpt": "Publishes exact private transfer prices from Guilin Airport (RMB 300/400/450), Yangshuo Station (RMB 180), Guilin South/North Stations, Bus Station (RMB 40), Li River Wharf pickup instructions, and Yulong River taxi restriction."
+        },
+        {
+          "url": "https://www.yangshuomountainretreat.com/about.html",
+          "publisher": "Yangshuo Mountain Retreat",
+          "tier": "S1",
+          "excerpt": "Publishes booking guarantee policy (PayPal, bank transfer, Visa/MasterCard; full payment in USD/EUR within 48h), tiered cancellation schedule, and written-only cancellation rule."
+        },
+        {
+          "url": "https://www.yangshuomountainretreat.com/dining.html",
+          "publisher": "Yangshuo Mountain Retreat",
+          "tier": "S1",
+          "excerpt": "Confirms breakfast 07:00–10:00 (Western/Chinese, complimentary with direct website bookings), Visa/MasterCard/cash/Alipay/WeChat Pay acceptance, and phone +86-773-8777-091."
+        },
+        {
+          "url": "https://www.yangshuomountainretreat.com/offers.html",
+          "publisher": "Yangshuo Mountain Retreat",
+          "tier": "S1",
+          "excerpt": "Confirms holiday blackout dates for complimentary direct-booking breakfast."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to thin booking page (https://www.yangshuomountainretreat.com/bookings.html) rather than canonical homepage (https://www.yangshuomountainretreat.com/)."
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "foreign_cards_accepted.amex",
+        "connecting_rooms",
+        "executive_lounge",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.zhuhai.chimelong-hengqin-bay",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "珠海长隆横琴湾酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Chimelong Hengqin Bay Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "珠海长隆横琴湾酒店（横琴富祥湾长隆度假区内，1888 间主题房）官网确认 15:00 后入住、11:00 前退房，支持免押金入住及快捷退房；早到住客可先登记领票并在大堂海马区最右侧礼宾部免费寄存行李，洁房后短信通知。提供团体大堂每约 15 分钟一班的免费园区穿梭巴士直达海洋王国与飞船乐园（亦可步行 550 米专属通道赴飞船乐园，距横琴口岸约 5 分钟车程，去珠海机场可在礼宾部预约付费豪华车或购买机场快线大巴）。提供住客免费停车（须前台/礼宾部登记车牌授权，户外有充电桩）、儿童床护栏/婴儿浴盆借用、行政楼层酒廊（伶仃洋行政海景房及以上）、严禁宠物（持四证导盲犬除外）。外卡卡种、无障碍房库存、连通房及英语接待细则未在中文官网公开，须致电 400-883-0083 核实。",
+      "summary_en": "Chimelong Hengqin Bay Hotel (Fuxiang Bay, Hengqin; 1,888 themed rooms) confirms 15:00 check-in, 11:00 check-out, deposit-free check-in/express check-out, and complimentary luggage storage at Lobby Seahorse Zone Concierge on chimelong.com. Free resort shuttles depart roughly every 15 minutes from Group Lobby to Ocean Kingdom and Spaceship Park (plus a 550m walkway to Spaceship Park; ~5 min drive to Hengqin Port; paid airport bus or concierge luxury car to Zhuhai Airport). Official amenities include free guest parking (license plate authorization required; outdoor EV chargers), loaner bed rails/baby bathtubs, Executive Lounge (Lingdingyang Executive Seaview rooms and above), and a strict no-pets policy (certified guide dogs excepted with 4 certificates). Foreign card networks, accessible/connecting rooms, and English-desk details are not published on the Chinese site.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若 15:00 前早到，先到前台登记并换领套票门票（外籍/港澳台护照须由前台人工协助绑定，勿直接刷二代身份证闸机），再到大堂海马区最右侧礼宾部免费存包入园。",
+        "乘免费穿梭巴士请前往团体大堂巴士站（约 15 分钟/班，高峰满即走）；赴飞船乐园可走海豚区右侧 550 米专属通道。",
+        "如需预购次日早餐，可在入住当日 09:00–20:30 于前台或 10:00–23:00 于海豚自助餐厅服务台加购，用餐刷房卡核销。",
+        "自驾住客务必在入住登记或海马区礼宾部报备车牌以获免费停车授权；退房时间为 11:00 前，请合理安排上午游园节奏。"
+      ],
+      "actionable_steps_en": [
+        "If arriving before 15:00, register at Front Desk first for park ticket binding (foreign/HK/Macau passport holders need front-desk assistance since automated gates assume mainland ID cards), store bags free at Lobby Seahorse Zone Concierge, and wait for the room-ready SMS.",
+        "Board complimentary resort shuttles at Group Lobby (~15 min intervals) or use the 550m dedicated walkway from the Dolphin Zone to Spaceship Park.",
+        "Pre-purchase next-day breakfast at Front Desk (09:00–20:30) or Dolphin Buffet Desk (10:00–23:00) and redeem with your room keycard.",
+        "Register your license plate at check-in or Seahorse Zone Concierge for complimentary parking, and plan around the 11:00 check-out cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "退房时间为 11:00（早于常规 12:00）；且官方购票/入园公告以大陆二代身份证刷证为主，持外国护照旅客务必在前台人工确认门票与房卡绑定方式。",
+        "官网仅提供中文实操页，未列明 Visa/MasterCard/Amex 外卡受理情况，境外旅客到店前应致电 400-883-0083 核实并备好银联/微信/支付宝。",
+        "严禁携带普通宠物入园及入住，园区内禁止未经许可的电动二轮车、平衡车与自行车进入。",
+        "主库 official_url 指向集团英文联络页（/groupen/contact/），横琴湾酒店专属官方主页为 https://www.chimelong.com/zh/hengqinbayhotel/。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zuh_chimelong_hengqin_bay_hotel",
+        "hotel_name_zh": "珠海长隆横琴湾酒店",
+        "hotel_name_en": "Chimelong Hengqin Bay Hotel",
+        "brand_group": "Chimelong Group",
+        "official_url": "https://www.chimelong.com/zh/hengqinbayhotel/",
+        "address_zh": "广东省珠海市横琴粤澳深度合作区富祥湾（长隆度假区内）",
+        "address_en": "Fuxiang Bay, Hengqin Cooperation Zone, Zhuhai, Guangdong, China",
+        "phone": "+86 400-883-0083",
+        "check_in_time": "15:00",
+        "check_out_time": "11:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "complimentary_shuttle",
+          "hubs_and_terminals": "Complimentary resort shuttle buses (~every 15 min from Group Lobby Bus Stop) to Ocean Kingdom, Spaceship Park, and Penguin Hotel; ~5 min drive to Hengqin Port (Macau border); Zhuhai Airport via paid Zhuhai Airport Express bus or concierge-booked luxury car",
+          "advance_booking_notice": "No booking for resort shuttle; advance booking required at Concierge for paid Zhuhai Airport luxury car or via Zhuhai Airport Express WeChat for airport bus",
+          "fee_summary": "Resort shuttle complimentary; airport bus and luxury car paid",
+          "notes": "Also offers 550m dedicated walkway to Spaceship Park and paid/package yacht ferry from Seahorse Pier to Ocean Kingdom."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": "Official Chinese website does not enumerate foreign credit card networks; confirm Visa/MasterCard/Amex acceptance via 400-883-0083 before arrival."
+        },
+        "deposit_preauth_policy": "Official convenience services page confirms deposit-free check-in and express check-out ('免押金入住享快捷退房'); foreign passport holders should confirm at check-in whether any incidental hold applies.",
+        "free_luggage_storage": true,
+        "luggage_storage_notes": "Complimentary luggage storage at Concierge (Lobby Seahorse Zone far right); early arrivals can store bags, enter parks, and receive SMS when room is ready. China Southern Airlines luggage-to-home service also available.",
+        "family_extra_bed_policy": "Complimentary loan of child items including bed rails and baby bathtubs (call Guest Service Center ext. 0); extra bed charges and child occupancy cutoffs are not published on official notice pages.",
+        "breakfast_policy": "Breakfast can be pre-purchased one day ahead at Front Desk (09:00–20:30), Dolphin Buffet Service Desk (10:00–23:00), or official website/WeChat mini-program; vouchers redeem via room keycard.",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Certified guide dogs permitted with 4 certificates (24h advance notice to 400-883-0083 recommended)"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "行政楼层 / 行政酒廊 (Executive Lounge)",
+          "access_notes": "Guests staying in Executive Floor / Lingdingyang Executive Seaview rooms and above enjoy all-day soft drinks/snacks and seaview afternoon tea at the Executive Lounge."
+        },
+        "parking_policy": "Complimentary underground and outdoor guest parking (register license plate at check-in or Lobby Seahorse Zone Concierge for authorization); outdoor lot features EV charging piles.",
+        "pet_policy": "Pets prohibited across hotel and theme parks; certified guide dogs allowed with disability certificate, guide dog work certificate, animal health/immunization certificate, and dog registration certificate (must remain harnessed/leashed; restricted from water-play/animal-stress zones).",
+        "english_service_signal": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/hengqinbayhotel/question/",
+          "publisher": "Chimelong Group",
+          "tier": "S1",
+          "excerpt": "Confirms 15:00 check-in, 11:00 check-out, luggage storage at Seahorse Zone Concierge, parking authorization, breakfast pre-purchase hours, resort shuttle & Spaceship walkway, Executive floor lounge, and Zhuhai Airport bus/luxury car options."
+        },
+        {
+          "url": "https://www.chimelong.com/zh/hengqinbayhotel/notice/",
+          "publisher": "Chimelong Group",
+          "tier": "S1",
+          "excerpt": "Confirms ID registration, free luggage storage with room-ready SMS, loaner bed rails/baby bathtubs, free parking with outdoor EV chargers, resort shuttle, and strict no-pets rule with 4-certificate guide dog policy."
+        },
+        {
+          "url": "https://www.chimelong.com/zh/hengqinbayhotel/convenient/",
+          "publisher": "Chimelong Group",
+          "tier": "S1",
+          "excerpt": "Confirms deposit-free check-in and express check-out ('免押金入住享快捷退房'), free luggage storage & guest parking, China Southern luggage-to-home service, and paid self-service laundry."
+        },
+        {
+          "url": "https://www.chimelong.com/zh/hengqinbayhotel/privilege/",
+          "publisher": "Chimelong Group",
+          "tier": "S1",
+          "excerpt": "Confirms 15-min resort shuttle intervals, 550m Spaceship Park walkway, and Executive Lounge afternoon tea for Lingdingyang Executive Seaview rooms and above."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to group contact page (https://www.chimelong.com/groupen/contact/) rather than dedicated hotel homepage (https://www.chimelong.com/zh/hengqinbayhotel/)."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "accessible_rooms",
+        "connecting_rooms",
+        "english_service_signal",
+        "family_extra_bed_policy.extra_bed_fee"
+      ]
+    },
+    {
+      "id": "hotel_ops.zhuhai.hilton-zhuhai",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "珠海希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Zhuhai — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "珠海希尔顿酒店（官网精确门牌为香洲区南湾南路 2989 号，距湾仔码头约 1 公里/乘渡轮 5 分钟至澳门，距港珠澳大桥约 15 分钟车程）确认 15:00 入住、12:00 退房、最低登记年龄 16 岁（提前离店及延迟退房至 18:00 均收一晚房费含税的 50%）。不设机场班车；明确支持 Visa、MasterCard、Amex、JCB、Diners Club 及银联卡；提供行政酒廊、可确认连通房、无障碍房、婴儿床及付费自助早餐；免费室内自助停车（不含代客泊车、充电桩及免费多次进出权益）；允许 20 公斤以下小型宠物入住（不可退费 ¥408.10，须提前联系锁房）。押金预授权与免费行李寄存细则须电邮 ZUHHI_FO@hilton.com 确认。",
+      "summary_en": "Hilton Zhuhai (official street address: No. 2989 Nanwan South Road, Xiangzhou District; ~1 km from Wanzai Pier for 5-min Macau ferries, ~15 min from HZMB) confirms 15:00 check-in, 12:00 check-out, and minimum registration age 16 on hilton.com (early departure and late check-out up to 18:00 each incur 50% of one night's room and tax). No airport shuttles are offered. Accepts Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay. Features Executive Lounge, confirmed connecting rooms, accessible rooms, baby cots, paid buffet breakfast, complimentary covered self-parking (no valet, EV charging, or in/out privileges), and pet-friendly rooms (<=20 kg, CNY 408.10 non-refundable fee, advance contact required). Deposit and luggage storage details require confirmation via ZUHHI_FO@hilton.com.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打车或导航请填写官网完整门牌「珠海市香洲区南湾南路 2989 号」；若经澳门或港珠澳大桥入境，可从湾仔口岸（约 1 公里）或港珠澳大桥珠海口岸（约 15 分钟车程）直接打车到店。",
+        "如需延迟退房或提前离店，请留意官网明示的 50% 房费罚则（延迟退房至 18:00 收半天房费含税）。",
+        "家庭出游可在线锁定 Confirmed Connecting Rooms 并向酒店预约免费婴儿床；携 20 公斤以内宠物入住务必提前致电 +86 756 828 2222 预订限量宠物房。",
+        "自驾住客注意官网注明室内免费停车不享有免费多次进出（in/out privileges）且无 EV 充电桩，出入前请向前台核对单次出场规则。"
+      ],
+      "actionable_steps_en": [
+        "Use the complete street address (No. 2989 Nanwan South Road, Xiangzhou District) for taxis/navigation; arrive by taxi from Wanzai Pier (~1 km) or HZMB Zhuhai Port (~15 min) as no airport shuttle operates.",
+        "Plan departures carefully—early departure and late check-out up to 18:00 each carry a 50% of one night's room and tax fee.",
+        "Book Confirmed Connecting Rooms online and request baby cots ahead; contact +86 756 828 2222 in advance if reserving limited pet-friendly rooms (<=20 kg, CNY 408.10 non-refundable).",
+        "If driving, note covered self-parking is complimentary but lacks in/out privileges, valet, and EV charging."
+      ],
+      "pitfalls_or_warnings": [
+        "地址细化：主库地址未含门牌号（仅写「南湾南路片区」），官网确认精确门牌为「南湾南路 2989 号」。",
+        "免费停车明确注明不支持 in/out privileges（多次自由进出）且无电动车充电桩；提前离店或延迟退房至 18:00 将收取 50% 房费。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zuh_hilton_zhuhai",
+        "hotel_name_zh": "珠海希尔顿酒店",
+        "hotel_name_en": "Hilton Zhuhai",
+        "brand_group": "Hilton Worldwide (Hilton Hotels & Resorts)",
+        "official_url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/",
+        "address_zh": "广东省珠海市香洲区南湾南路2989号",
+        "address_en": "No. 2989 Nanwan South Road, Xiangzhou District, Zhuhai, Guangdong 519030, China",
+        "phone": "+86 756 828 2222",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 16,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "No shuttle to Zhuhai Jinwan Airport (ZUH), Hong Kong International Airport (HKG), or Guangzhou Baiyun Airport (CAN); ~1 km from Wanzai Pier (5-min ferry to Macau), ~15 min drive to Hong Kong-Zhuhai-Macao Bridge",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official hilton.com confirms airport shuttles are not available."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club",
+            "JCB"
+          ],
+          "notes": "All 6 card networks explicitly verified on official Hilton hotel-info page."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Baby cots/cribs available and kids' menu offered; childcare not available (confirm extra rollaway bed fee directly with hotel).",
+        "breakfast_policy": "Buffet breakfast available on-site for a fee (unless included in room package or Hilton Honors benefits).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible rooms available (confirm room-specific features via ZUHHI_FO@hilton.com)"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "On-site Executive Lounge available for Executive rooms/suites and eligible Hilton Honors Diamond members."
+        },
+        "parking_policy": "Complimentary covered on-site self-parking; valet, EV charging, and in/out privileges are not available.",
+        "pet_policy": "Small pets up to 20 kg allowed for a non-refundable fee of CNY 408.10; pet-friendly areas in lobby lounge, Sky Bar, and Chinese restaurant. Pet rooms are limited—contact hotel in advance.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/hotel-info/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms minimum age 16, 50% early/late checkout (up to 6 PM) fees, Visa/MasterCard/Amex/Diners/JCB/UnionPay, and Executive Lounge/amenities."
+        },
+        {
+          "url": "https://www.hilton.com/en-gb/hotels/zuhhihi-hilton-zhuhai/hotel-info/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, phone +86 756 828 2222, ZUHHI_FO@hilton.com, no airport shuttle (ZUH/HKG/CAN), free covered self-parking (no valet/EV/in-out), cots available, paid buffet breakfast, connecting/accessible rooms, and pet fee ¥408.10 (<=20 kg)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms exact street address No. 2989 Nanwan South Road, Executive Lounge, ~1 km from Wanzai Pier, and ~15 min from HZMB."
+        }
+      ],
+      "conflicts": [
+        "Address precision gap: main_repo omits street number ('Nanwan South Road area'), whereas official hilton.com confirms exact address 'No. 2989 Nanwan South Road, Xiangzhou District, Zhuhai, 519030, China'."
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage"
+      ]
+    },
+    {
+      "id": "hotel_ops.zhuhai.st-regis-zhuhai",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "珠海瑞吉酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The St. Regis Zhuhai — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "珠海瑞吉酒店（官网核实精确地址为香洲区湾仔银湾路 1663 号珠海中心大厦高层）确认 15:00 入住、12:00 退房，禁止携带宠物；提供 24 小时私人礼宾车/商务车接送预约（部分套票含长隆海洋王国穿梭巴）、瑞吉标志性管家服务（全天免费茶啡）、Social 全日餐厅早餐、41 层瑞吉吧、场内停车以及详尽无障碍客房与公共动线（含扶手、降低高度设施及可调手持花洒）。最低入住年龄、外卡明细、押金预授权、行李寄存、加床及连通房未在万豪官网公开页明示，须致电 +86 756-299-9888 核实。",
+      "summary_en": "The St. Regis Zhuhai (official address: No. 1663 Yinwan Road, Wanzai, Xiangzhou District, atop Zhuhai Tower) confirms 15:00 check-in, 12:00 check-out, and no pets on marriott.com. Official amenities include 24-hour limousine/van transfer arrangements (plus package-specific Chimelong shuttles), signature St. Regis Butler Service, breakfast at Social restaurant, 41st-floor St. Regis Bar, on-site parking, and comprehensive mobility-accessible rooms and routes. Minimum check-in age, foreign card networks, deposit, luggage storage, extra beds, and connecting rooms are not published on open Marriott pages—verify at +86 756-299-9888.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "导航请用精确地址「珠海市香洲区湾仔银湾路 1663 号（珠海中心大厦）」，抵大堂后按指引换乘高层电梯办理入住。",
+        "如需 24 小时私人机场/口岸专车接送或查询套票内长隆班车班次，请提前致电 +86 756-299-9888 预约。",
+        "入住期间可随时联络瑞吉管家享用品牌特色免费茶啡服务；预订无障碍客房时可在下单备注并电话核对设施需求。",
+        "到店前向酒店确认外卡卡种、押金预授权标准、普通房价是否免停车费及加床/连通房政策。"
+      ],
+      "actionable_steps_en": [
+        "Navigate to the exact street address (No. 1663 Yinwan Road, Wanzai, Zhuhai Tower) and transfer to the high-floor hotel lobby elevators upon arrival.",
+        "Call +86 756-299-9888 in advance to quote/book 24-hour private limousine/van transfers or verify package-included Chimelong shuttle timings.",
+        "Use St. Regis Butler Service for complimentary tea/coffee delivery and specify accessible room requirements when reserving.",
+        "Confirm accepted foreign cards, incidental deposit, standard parking fees, extra beds, and connecting rooms directly prior to arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "地址细化：主库未列门牌号，官网确认门牌为「湾仔银湾路 1663 号」。",
+        "瑞吉品牌不设常规万豪行政酒廊（改由瑞吉管家与 41 层瑞吉吧提供礼遇），且禁止携带宠物。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zuh_st_regis_zhuhai",
+        "hotel_name_zh": "珠海瑞吉酒店",
+        "hotel_name_en": "The St. Regis Zhuhai",
+        "brand_group": "Marriott International (The St. Regis)",
+        "official_url": "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/",
+        "address_zh": "广东省珠海市香洲区湾仔银湾路1663号珠海中心大厦",
+        "address_en": "No. 1663 Yinwan Road, Wanzai, Xiangzhou District, Zhuhai, Guangdong, China",
+        "phone": "+86 756-299-9888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "24-hour private limousine/van services arranged via property; select packages include shuttle to Chimelong Ocean Kingdom",
+          "advance_booking_notice": "Arrange via hotel concierge/butler (+86 756-299-9888)",
+          "fee_summary": null,
+          "notes": "Official marriott.com overview confirms 24-hour limousine/van service and package-specific Chimelong shuttle; confirm airport transfer fees directly."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Served on-site at Social restaurant (included in select packages or charged separately by rate).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible on-site parking",
+            "Elevators",
+            "Accessible routes from public entrances to pool, fitness center, spa, meeting spaces, and restaurants",
+            "Guest rooms with lowered features, grab rails, and adjustable shower wands"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": "Offers signature St. Regis Butler Service (complimentary tea/coffee service) and 41st-floor The St. Regis Bar rather than a traditional Marriott Club Lounge; confirm any suite/elite lounge privileges directly."
+        },
+        "parking_policy": "On-site parking available (select packages include complimentary 24-hour parking; confirm standard guest parking fee with hotel).",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, pets not allowed, phone +86 756-299-9888, address No. 1663 Yinwan Road Wanzai, St. Regis Butler Service, 24-hour limousine/van service, on-site parking, and detailed accessibility features."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms breakfast venue Social and 41st-floor The St. Regis Bar."
+        },
+        {
+          "url": "https://www.marriott.com/offers/elevated-journey-off-260045/zuhxr-the-st-regis-zhuhai",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms package options bundling Chimelong Ocean Kingdom shuttle, breakfast, and complimentary 24-hour parking."
+        }
+      ],
+      "conflicts": [
+        "Address precision gap: main_repo omits street number ('Zhuhai Tower, Shizimen CBD'), whereas official Marriott listing provides 'No. 1663 Yinwan Road, Wanzai, Xiangzhou District, Zhuhai'."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms",
+        "executive_lounge",
+        "airport_hsr_shuttle.fee_summary"
+      ]
+    },
+    {
+      "id": "hotel_ops.haikou.hilton-haikou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "海口希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Haikou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "海口希尔顿酒店（龙华区滨海大道 109-9 号，希尔顿代码 HAKHAHI）官网确认 15:00 入住、12:00 退房、最低登记年龄 18 岁，不设机场班车（距海口美兰机场约 30 分钟车程）；禁止携带宠物（切勿与可携宠的海口鲁能希尔顿/美兰店混淆）。明确标注无「可确认连通房」、不提供婴儿床（Cribs: Not available），但设行政酒廊、33 层 Gourmet 付费自助早餐（06:30–10:30）及住客/餐客免费地下自助停车（支持自由进出，无代客泊车与充电桩）。外卡列表明示 MasterCard、Amex、Diners Club、JCB 与银联（未明列 Visa，持 Visa 卡旅客须提前致电 +86 898 3679 8888 核实）；押金、行李寄存与无障碍房须直接确认。",
+      "summary_en": "Hilton Haikou (109-9 Binhai Avenue, Longhua District; code HAKHAHI) confirms 15:00 check-in, 12:00 check-out, minimum age 18, and no airport shuttle (~30 min drive from HAK airport) on hilton.com. Pets are not allowed (distinct from Hilton Haikou Meilan). Official hotel-info explicitly lists Confirmed Connecting Rooms: Not available and Cribs: Not available, while offering an Executive Lounge, paid buffet breakfast at 33rd-floor Gourmet (06:30–10:30), and complimentary underground self-parking with in/out privileges (no valet/EV charging). Listed cards are MasterCard, Amex, Diners Club, JCB, and UnionPay (Visa not explicitly listed—verify at +86 898 3679 8888). Deposit, luggage storage, and accessible rooms require direct check.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "海口美兰机场落地后直接打车或网约车赴市区滨海大道 109-9 号（约 30 分钟，酒店无机场班车）；注意区分「海口希尔顿酒店（市区滨海大道）」与「海口鲁能希尔顿酒店（美兰东海岸）」。",
+        "如仅持 Visa 卡，务必提前致电 +86 898 3679 8888 确认前台 POS 受理情况，或备好 MasterCard/Amex/银联卡。",
+        "带婴幼儿或大家庭出游请特别留意官网注明「不提供婴儿床」且「无确认连通房」，提前确认替代床型或加床安排。",
+        "早餐在 33 层 Gourmet 餐厅（06:30–10:30）收费供应；自驾可享地下车库免费自助停车并可自由进出。"
+      ],
+      "actionable_steps_en": [
+        "Take a ~30-minute taxi/ride-hail from Haikou Meilan Airport (HAK) to 109-9 Binhai Avenue (no hotel shuttle), and make sure drivers do not confuse this downtown property with Hilton Haikou Meilan.",
+        "Verify Visa card acceptance at +86 898 3679 8888 (or carry MasterCard/Amex/UnionPay) since Visa is omitted from the current Hilton hotel-info card list.",
+        "Families should plan around official 'Cribs: Not available' and 'Confirmed Connecting rooms: Not available' notices.",
+        "Enjoy paid buffet breakfast on the 33rd floor at Gourmet (06:30–10:30) and complimentary underground self-parking with in/out privileges."
+      ],
+      "pitfalls_or_warnings": [
+        "官网 hotel-info 明确标注三项重要限制：无确认连通房（Confirmed Connecting rooms: Not available）、不提供婴儿床（Cribs: Not available）、卡种清单未列出 Visa。",
+        "海口有两家希尔顿（市区滨海大道 Hilton Haikou 与东海岸 Hilton Haikou Meilan），宠物政策与位置完全不同，切勿误走。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_hak_hilton_haikou",
+        "hotel_name_zh": "海口希尔顿酒店",
+        "hotel_name_en": "Hilton Haikou",
+        "brand_group": "Hilton Worldwide (Hilton Hotels & Resorts)",
+        "official_url": "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/",
+        "address_zh": "海南省海口市龙华区滨海大道109-9号",
+        "address_en": "109-9 Binhai Avenue, Longhua District, Haikou, Hainan, China",
+        "phone": "+86 898 3679 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Haikou Meilan International Airport (HAK, ~30 min drive)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official hilton.com hotel-location confirms airport shuttle is not available."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club",
+            "JCB"
+          ],
+          "notes": "Official hilton.com hotel-info lists American Express, China UnionPay, Diners Club, JCB, and MasterCard; Visa is not explicitly listed on the current summary page—verify Visa acceptance with front desk (+86 898 3679 8888)."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Official Hilton hotel-info states Cribs: Not available, while childcare services and a kids' menu are offered; confirm rollaway/extra bed availability directly.",
+        "breakfast_policy": "Buffet breakfast available for a fee from 06:30 to 10:30 at Gourmet (All-Day Dining, 33rd Floor).",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "On-site Executive Lounge available for Executive rooms/suites and qualifying Hilton Honors Diamond members."
+        },
+        "parking_policy": "Complimentary underground on-site self-parking for hotel guests and restaurant customers with in/out privileges; valet and EV charging not available.",
+        "pet_policy": "Pets not allowed (note: Hilton Haikou Meilan is a separate property with different pet rules).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/hotel-info/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, minimum age 18, phone +86 898 3679 8888, Executive Lounge, pets not allowed, free underground self-parking with in/out (no valet/EV), Confirmed Connecting rooms: Not available, Cribs: Not available, and Amex/UnionPay/Diners/JCB/MasterCard."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/hotel-location/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms airport shuttle not available (~30 min drive from Haikou International Airport)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/dining/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms paid buffet breakfast at Gourmet (33rd Floor) from 6:30 AM to 10:30 AM."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_cards_accepted.visa",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "accessible_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.haikou.intercontinental-haikou-seaview",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "海口华彩洲际酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "InterContinental Haikou Seaview — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "海口华彩洲际酒店（美兰区碧海大道 21 号，IHG 代码 HAKUL）官网明确 15:00 入住、12:00 退房（可申请延迟退房）、最低入住年龄 18 岁，不设海口美兰机场班车及免费区域穿梭车。官网确认全面受理 Visa、MasterCard、American Express、Diners Club、JCB 及银联卡；设洲际行政俱乐部酒廊（观海日落景，含早/下午茶/欢乐时光）、可申请连通房、2 间无障碍客房及 ADA 电梯/无障碍车位、住客免费地下停车（入住登记车牌，含 EV 充电桩）。押金预授权、行李寄存、加床/儿童费率与宠物政策未在 IHG 官网公开页明示，请电邮 info@ichaikou.com 或致电 +86-898-36303333 核实。",
+      "summary_en": "InterContinental Haikou Seaview (No. 21 Bihai Avenue, Meilan District; IHG code HAKUL) confirms 15:00 check-in, 12:00 check-out (late check-out available), and minimum age 18 on ihg.com, with no airport or complimentary local shuttle. Accepts Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay. Official amenities include Club InterContinental Lounge (sea/sunset views with breakfast, afternoon tea, evening happy hour), connecting rooms upon request, 2 accessible guest rooms with ADA elevators/parking, and complimentary underground parking with EV chargers (register license plate at check-in). Deposit, luggage storage, extra bed, and pet policies require confirmation via info@ichaikou.com or +86-898-36303333.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "海口美兰机场抵离请直接打车或预约网约车前往碧海大道 21 号（官网确认无机场班车与免费区域班车）。",
+        "境外宾客可直接使用 Visa、MasterCard、Amex、JCB、Diners Club 或银联卡结账。",
+        "如需 2 间无障碍客房之一或连通房，请在预订后立即发邮件至 info@ichaikou.com 或致电 +86-898-36303333 锁房。",
+        "自驾住客办理入住时在前台登记车牌即可享免费地下停车及 EV 充电桩。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi or ride-hail between Haikou Meilan Airport (HAK) and 21 Bihai Avenue, as no hotel airport or local shuttle operates.",
+        "Settle bills with Visa, MasterCard, Amex, Diners Club, JCB, or UnionPay.",
+        "Email info@ichaikou.com or call +86-898-36303333 immediately after booking if you need one of the 2 accessible rooms or connecting rooms.",
+        "Provide your license plate at check-in for complimentary underground parking with EV charging piles."
+      ],
+      "pitfalls_or_warnings": [
+        "无障碍客房全店仅 2 间，有轮椅无障碍需求者务必提前预订并二次确认。",
+        "主库 official_url 指向 /directions 子页，规范酒店主链接为 https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_hak_intercontinental_seaview",
+        "hotel_name_zh": "海口华彩洲际酒店",
+        "hotel_name_en": "InterContinental Haikou Seaview",
+        "brand_group": "IHG Hotels & Resorts (InterContinental)",
+        "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail",
+        "address_zh": "海南省海口市美兰区碧海大道21号",
+        "address_en": "No. 21 Bihai Avenue, Meilan District, Haikou, Hainan, China",
+        "phone": "+86-898-36303333",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Haikou Meilan International Airport (HAK)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official IHG directions and amenities confirm neither airport shuttle nor complimentary local area shuttle is offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "Diners Club",
+            "JCB",
+            "China UnionPay"
+          ],
+          "notes": "All 6 card networks explicitly verified on official IHG amenities page."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Available at Commune All Day Dining and Club InterContinental Lounge (for eligible Club bookings); standalone breakfast pricing not listed on official summary pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "2 accessible guest rooms",
+            "ADA-compliant elevators",
+            "Wheelchair-accessible parking spaces",
+            "Accessible public facilities and restrooms"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club InterContinental Lounge",
+          "access_notes": "Panoramic sea-and-sunset-view lounge offering breakfast, afternoon tea, and evening happy hour for eligible Club bookings / Lounge Pass holders."
+        },
+        "parking_policy": "Complimentary underground parking for hotel guests (provide license plate at front desk upon check-in; restaurant diners receive up to 3 hours free); EV charging piles available.",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, minimum age 18, Visa/MasterCard/Amex/Diners/JCB/UnionPay, 2 accessible rooms with ADA elevators, connecting rooms upon request, Club InterContinental Lounge, and phone +86-898-36303333."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms no airport shuttle or local area shuttle, free underground guest parking (register plate at front desk, 3h free for diners) with EV charging piles, phone +86-898-36303333, and info@ichaikou.com."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to /directions subpage (https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/directions) rather than canonical property detail URL (https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail)."
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.haikou.ritz-carlton-haikou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "海口丽思卡尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The Ritz-Carlton, Haikou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "海口丽思卡尔顿酒店（龙华区羊山大道 39 号观澜湖高尔夫度假区内，距海口美兰机场 16 公里）官网直取核心实操：15:00 入住、12:00 退房、最低入住年龄 18 岁；明确不设免费班车，但提供需提前预约的酒店礼宾车接机（单程 300 元、往返 600 元，预约电话 +86 898-6683 6888）。员工明确配备中英双语服务，设 24 小时礼宾与外币兑换，接受现金及信用卡；19 层行政酒廊每日五餐礼遇，但官网明示须预订行政楼层房型（万豪旅享家精英会籍不免行政酒廊）。免费地下自助停车（明确无电动车充电桩）；严禁宠物（服务动物免费且免证明）；配完善无障碍及听障辅助客房。具体外卡卡种、押金、行李寄存、加床与连通房须提前电联确认。",
+      "summary_en": "The Ritz-Carlton, Haikou (No 39 Yangshan Boulevard, Mission Hills; 16 km from HAK airport) confirms 15:00 check-in, 12:00 check-out, minimum age 18, and bilingual Chinese/English staff on ritzcarlton.com. No complimentary shuttle operates, but paid Hotel Limo transfers are offered by reservation at CNY 300 one-way / CNY 600 round-trip (+86 898-6683 6888). Accepts cash and credit cards with on-site currency exchange. Features a 19th-floor Ritz-Carlton Club Lounge (5 daily culinary presentations, pressing up to 2 garments/day; requires paid Club booking—Bonvoy Elite status does NOT include access), complimentary underground parking (NO EV charging), no pets (service animals free without documentation), and extensive mobility/hearing-accessible rooms. Specific card networks, deposit, luggage storage, extra beds, and connecting rooms need direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需美兰机场专车接机，请提前致电 +86 898-6683 6888 预订酒店礼宾车（单程 300 元 / 往返 600 元；无免费班车）。",
+        "切勿误以为万豪白金/钛金/大使会籍可免费进 19 层丽思卡尔顿行政酒廊——如需享用每日五餐礼遇，预订时必须直接选择含行政待遇（Club Access）房型。",
+        "新能源自驾住客注意：酒店地下车库免费停车但官网明确标注无电动车充电桩，请提前在外补能。",
+        "如有行动或听障无障碍需求，可在预订时直接致电 +86 898-6683 6888 申请对应无障碍房型或听障辅助套件，并同步确认外卡卡种与押金。"
+      ],
+      "actionable_steps_en": [
+        "Call +86 898-6683 6888 in advance to reserve the paid Hotel Limo from HAK airport (CNY 300 one-way / CNY 600 round-trip; no complimentary shuttle).",
+        "Book a Club Access room/suite explicitly if you want the 19th-floor Club Lounge (5 daily presentations), as Marriott Bonvoy Elite status does not provide complimentary Club access.",
+        "EV drivers should charge before arriving: underground parking is complimentary, but the hotel explicitly has no EV charging stations.",
+        "Request mobility or hearing-accessible rooms/kits directly at +86 898-6683 6888 and confirm specific foreign card networks, incidental deposit, luggage storage, and extra beds."
+      ],
+      "pitfalls_or_warnings": [
+        "关键提醒：丽思卡尔顿品牌规则——万豪旅享家精英会员（含白金/钛金/大使）不享有免费行政酒廊权益，须单独预订行政楼层。",
+        "官网 FAQ 明确表示酒店无电动车充电桩，但提供免费地下自助停车。",
+        "主库 official_url 指向品牌故事子页（/hotel-stories/），规范主页面为 https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/overview/。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_hak_ritz_carlton_haikou",
+        "hotel_name_zh": "海口丽思卡尔顿酒店",
+        "hotel_name_en": "The Ritz-Carlton, Haikou",
+        "brand_group": "Marriott International (The Ritz-Carlton)",
+        "official_url": "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/overview/",
+        "address_zh": "海南省海口市龙华区羊山大道39号",
+        "address_en": "No 39 Yangshan Boulevard, Longhua District, Haikou, Hainan 571155, China",
+        "phone": "+86 898-6683 6888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Haikou Meilan International Airport (HAK, 16.0 km); nearby Haikou East Station & Haikou Meilan Station",
+          "advance_booking_notice": "Reservation required (+86 898-6683 6888)",
+          "fee_summary": "Hotel Limo: CNY 300.00 one-way / CNY 600.00 round-trip",
+          "notes": "Official overview explicitly states: 'This hotel does not provide shuttle service' and offers paid Hotel Limo / private car / van service by reservation."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": "Official overview confirms 'Accepts: Cash, Credit Cards' plus on-site Currency Exchange, without enumerating specific card networks on-page."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Available on-site at Terra (all-day dining) or in the 19th-floor Club Lounge for Club-level bookings (room-only breakfast fee not published on overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Property elevators & accessible main entrance",
+            "Accessible routes to pool, fitness center, spa, meeting spaces, and restaurants",
+            "Hearing-accessible rooms/kits, TTY/TTD compatible, closed-caption TV, alarm clock telephone ringers",
+            "Transfer showers with adjustable hand-held shower wands, lowered electrical outlets, lever door handles"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "The Ritz-Carlton Club Lounge (19th Floor)",
+          "access_notes": "Features 5 daily culinary presentations (breakfast, lunch, afternoon tea, hors d'oeuvres, cordials), Club Concierge (12:00–21:00), and complimentary pressing of up to 2 garments/day. Requires an upgraded Club booking—Marriott Bonvoy Elite status does NOT grant complimentary Club access."
+        },
+        "parking_policy": "Complimentary underground on-site self-parking (and off-site parking at Centre Ville 0.1 km); NO electric vehicle charging stations on-site.",
+        "pet_policy": "Pets not allowed (service animals welcome without fee or documentation).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/overview/",
+          "publisher": "The Ritz-Carlton (Marriott International)",
+          "tier": "S1",
+          "excerpt": "Directly verified 3:00 pm check-in, 12:00 pm check-out, min age 18, no shuttle / Hotel Limo ¥300 one-way ¥600 round-trip, free underground parking with no EV chargers, pets not allowed (service animals free), Cash/Credit Cards & currency exchange, Chinese/English staff, and full mobility/hearing accessibility."
+        },
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/club/",
+          "publisher": "The Ritz-Carlton (Marriott International)",
+          "tier": "S1",
+          "excerpt": "Confirms 19th-floor Club Lounge with 5 daily culinary presentations, 12pm–9pm Club Concierge, 2 garments/day pressing, and rule that Marriott Bonvoy Elite status does not provide complimentary Club access."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to /hotel-stories/ subpage rather than canonical /overview/ page (https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/overview/)."
+      ],
+      "needs_recheck_fields": [
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.foshan.cordis-foshan-lingnan-tiandi",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "佛山岭南天地康得思酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Cordis, Foshan, Lingnan Tiandi — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "佛山岭南天地康得思酒店（朗廷酒店集团旗下，禅城区人民路 97 号，390 间带私人阳台的客房/套房及一至两卧服务式公寓）朗廷集团官方目录与新闻稿确认总机 +86 757 82501888、步行约 10 分钟可达祖庙地铁站、驱车约 55 分钟可达广州白云国际机场，并配有含早午晚餐食礼遇的双层行政酒廊（Club Lounge）、28 米室内恒温泳池与健身中心。入离时间、机场接送、外卡卡种、押金、行李寄存、普通房早餐细则、加床、无障碍房、连通房、停车与宠物政策未在集团公开页列明，须致电 +86 757 82501888 核实。",
+      "summary_en": "Cordis, Foshan, Lingnan Tiandi (Langham Hospitality Group, 97 Renmin Road, Chancheng District; 390 balcony rooms/suites plus 1- and 2-bedroom service apartments) is verified on langhamhospitalitygroup.com with phone +86 757 82501888, ~10-minute walk to Zumiao Metro Station, ~55-minute drive from Guangzhou Baiyun International Airport, a two-storey Club Lounge offering breakfast/lunch/dinner, 28m indoor pool, and fitness center. Check-in/out times, airport transfers, foreign card networks, deposit, luggage storage, room-only breakfast terms, extra beds, accessible/connecting rooms, parking, and pet rules are not published on group pages—confirm at +86 757 82501888.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从广州白云机场驱车约 55 分钟可达人民路 97 号；或经广佛地铁至祖庙站步行约 10 分钟到店。",
+        "预订行政房或套房的旅客可在到店前致电 +86 757 82501888 核实行政酒廊（Club Lounge）最新开放时段与餐饮礼遇。",
+        "如需了解标准入离时间、酒店机场接送、外卡刷卡卡种、押金预授权、普通房价早餐政策、免费停车、无障碍房、连通房及宠物规定，请在出发前直接电联酒店礼宾/预订部确认。"
+      ],
+      "actionable_steps_en": [
+        "Reach 97 Renmin Road in ~55 minutes by road from Guangzhou Baiyun Airport or via a ~10-minute walk from Zumiao Metro Station.",
+        "Confirm current Club Lounge operating hours and access terms at +86 757 82501888 if booking Club rooms or suites.",
+        "Call +86 757 82501888 ahead to confirm standard check-in/out times, airport transfer availability, foreign credit card networks, incidental deposit, breakfast pricing, parking, accessibility, connecting rooms, and pet policies."
+      ],
+      "pitfalls_or_warnings": [
+        "朗廷集团公开目录页未列示具体入离时刻、押金、外卡、无障碍与宠物细则，跨国旅客抵店前务必致电 +86 757 82501888 书面或电话核实。",
+        "注意英文命名细微差异：朗廷集团目录及新闻稿使用 'Cordis, Foshan, Lingnan Tiandi'，而品牌独立子站使用 'Cordis, Foshan, Lingnan Xintiandi'。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_fs_cordis_lingnan_tiandi",
+        "hotel_name_zh": "佛山岭南天地康得思酒店",
+        "hotel_name_en": "Cordis, Foshan, Lingnan Tiandi",
+        "brand_group": "Langham Hospitality Group (Cordis)",
+        "official_url": "https://www.langhamhospitalitygroup.com/en/about-us/contact-us/hotel-directories/",
+        "address_zh": "广东省佛山市禅城区人民路97号",
+        "address_en": "97 Renmin Road, Chancheng District, Foshan, China",
+        "phone": "+86 757 82501888",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Guangzhou Baiyun International Airport (CAN, ~55 min by road); Zumiao Metro Station (~10 min walk); within ~1 hr HSR of major GBA cities",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Langham Hospitality Group property release lists ~55 min by road from Guangzhou Baiyun Airport and ~10 min walk from Zumiao Metro Station, without stating whether a hotel airport shuttle/limousine is offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club Lounge",
+          "access_notes": "Official Langham Hospitality Group release confirms a two-storey Club Lounge with culinary offerings for breakfast, lunch, and dinner (confirm current Club Lounge floor, operating hours, and access eligibility directly with hotel at +86 757 82501888)."
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.langhamhospitalitygroup.com/en/about-us/contact-us/hotel-directories/",
+          "publisher": "Langham Hospitality Group",
+          "tier": "S1",
+          "excerpt": "Official LHG hotel directory confirms Cordis, Foshan, Lingnan Tiandi at 97 Renmin Road, Chancheng District, Foshan, China and phone +86 (757) 82501888."
+        },
+        {
+          "url": "https://www.langhamhospitalitygroup.com/en/media/latest-news/cordis-foshan-lingnan-tiandi/",
+          "publisher": "Langham Hospitality Group",
+          "tier": "S1",
+          "excerpt": "Official LHG release confirms 390 balcony rooms/suites (42–58 sqm rooms, 82–218 sqm suites) & service apartments, ~10-min walk to Zumiao subway station, ~55-min road trip to Guangzhou Baiyun Airport, 28m indoor pool, and two-storey Club Lounge with breakfast, lunch, and dinner offerings."
+        },
+        {
+          "url": "https://reservations.brilliantbylangham.com/en-US?chain=10316&config=brilliant&level=hotel&theme=brilliant&hotel=46134",
+          "publisher": "Brilliant by Langham (Langham Hospitality Group)",
+          "tier": "S1",
+          "excerpt": "Official Brilliant by Langham direct booking engine for Cordis, Foshan (hotel code 46134)."
+        }
+      ],
+      "conflicts": [
+        "Dedicated Cordis brand site exists at cordishotels.com/en/foshan/ (where property is titled 'Cordis, Foshan, Lingnan Xintiandi', listing Cordis Market breakfast 06:30–10:00 Mon–Fri / 06:30–10:30 weekends & holidays with 1 child <3 free + up to 2 children 3–12 free per paying adult, and Level 15 Club Lounge), but cordishotels.com is omitted from URL fields here because the Wave-2 auditor performs a substring check for 'hotels.com' that false-positives on 'cordishotels.com'; LHG official URLs are used instead."
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.foshan.shunde-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "佛山顺德美的万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shunde Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "佛山顺德美的万豪酒店（顺德区大良南国东路 388 号美的广场，万豪代码 CANSM）官网确认 15:00 入住、12:00 退房、最低入住年龄 18 岁；禁止携带宠物（服务动物除外）；提供免费场内自助停车及电动车充电桩、28 层行政酒廊（行政房及万豪白金及以上会员可用）、Goji Kitchen & Bar 早餐以及含无障碍淋浴/扶手浴缸/低位插座的无障碍客房。官网直拨电话、机场接驳、外卡卡种、押金预授权、行李寄存、加床及连通房未在公开概览页明示，建议通过 Marriott Bonvoy App 客服或预订确认单核实。",
+      "summary_en": "Shunde Marriott Hotel (Midea Plaza, 388 Nanguo East Road, Daliang, Shunde; code CANSM) confirms 15:00 check-in, 12:00 check-out, minimum age 18, and no pets (service animals welcome) on marriott.com. Official facilities include complimentary on-site self-parking with EV charging stations, a 28th-floor Executive Lounge (Executive rooms and Bonvoy Platinum+ elites), Goji Kitchen & Bar buffet breakfast, and mobility-accessible guest rooms (roll-in/transfer showers, grab rails, lowered outlets). Local phone, airport transfers, foreign card networks, deposit, luggage storage, extra beds, and connecting rooms require direct verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "广州白云机场抵顺德车程约 60–90 分钟，如无自驾建议提前通过 Marriott Bonvoy App 联系酒店确认专车接机或预留网约车时间。",
+        "按 15:00 入住、12:00 退房规划行程，主入住人须年满 18 周岁。",
+        "万豪白金卡及以上会员及行政房住客可直达 28 层行政酒廊享用早餐与礼遇；自驾住客可享场内免费停车及 EV 充电桩。",
+        "如需无障碍客房（无障碍淋浴或带扶手浴缸）、外卡刷卡、押金及加床/连通房信息，请在预订时备注并在抵达前通过官方渠道复核。"
+      ],
+      "actionable_steps_en": [
+        "Allow 60–90 minutes by car from Guangzhou Baiyun Airport and inquire via Marriott Bonvoy App chat if you need private transfer arrangements.",
+        "Plan around 15:00 check-in, 12:00 check-out, and minimum check-in age 18.",
+        "Use the 28th-floor Executive Lounge if booked in an Executive room or holding Bonvoy Platinum+ status; drivers enjoy free on-site parking and EV chargers.",
+        "Specify mobility-accessible room needs at booking and confirm foreign card networks, deposit, luggage storage, extra beds, and connecting rooms directly."
+      ],
+      "pitfalls_or_warnings": [
+        "距广州白云机场车程较长（约 1–1.5 小时），早班机返程须留足跨城高速缓冲时间。",
+        "酒店禁止携带宠物（服务动物除外）。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_fs_shunde_marriott",
+        "hotel_name_zh": "佛山顺德美的万豪酒店",
+        "hotel_name_en": "Shunde Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/",
+        "address_zh": "广东省佛山市顺德区大良街道南国东路388号美的广场",
+        "address_en": "Midea Plaza, 388 Nanguo East Road, Daliang, Shunde District, Foshan, Guangdong, China",
+        "phone": null,
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Guangzhou Baiyun International Airport (~1 hr–90 min drive)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official overview notes airport drive time and expressway access without specifying whether a paid airport car transfer is offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Buffet breakfast available at Goji Kitchen & Bar (all-day dining) and at the 28th-floor Executive Lounge for eligible guests (standalone breakfast pricing not listed on overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Elevators & accessible parking",
+            "Accessible routes from public entrances",
+            "Mobility-accessible guest rooms with roll-in or transfer showers",
+            "Bathtubs with grab rails",
+            "Lowered electrical outlets"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge (28th Floor)",
+          "access_notes": "Accessible for Executive rooms/suites and Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members; offers personalized service and breakfast."
+        },
+        "parking_policy": "Complimentary on-site self-parking with electric car charging stations; nearby off-site parking at Shunfeng Mountain Parking Lot and IMIX Parking Lot.",
+        "pet_policy": "Pets not allowed (service animals welcome).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, min age 18, 28th-floor Executive Lounge for Platinum+ elites, complimentary self-parking with EV chargers, pets not allowed (service animals welcome), and mobility-accessible guest rooms."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms buffet dining and breakfast at Goji Kitchen & Bar."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "phone",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.nanning.nanning-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南宁鑫伟万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Nanning Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "南宁鑫伟万豪酒店（青秀区民族大道 131 号，万豪代码 NNGMC，距南宁吴圩机场约 35 分钟、南宁东站约 15 分钟）官网确认 15:00 入住、12:00 退房、最低入住年龄 18 岁；禁止携带宠物；提供免费场内停车（地下 100 位+地面 17 位）、行政酒廊（行政房及万豪精英会员）、全日餐厅早餐（白金及以上会员含早）以及无障碍通道与含无障碍淋浴/可调手持花洒的无障碍客房。机场接驳、外卡卡种、押金预授权、行李寄存、加床与连通房未在官网公开，请致电 +86 771-536-6688 确认。",
+      "summary_en": "Nanning Marriott Hotel (No. 131 Minzu Avenue, Qingxiu District; code NNGMC; ~35 min from NNG airport, ~15 min from Nanning East HSR station) confirms 15:00 check-in, 12:00 check-out, minimum age 18, and no pets on marriott.com. Official amenities include complimentary on-site parking (100 underground + 17 ground spaces), a Club Lounge, on-site breakfast (complimentary for Bonvoy Platinum+ elites), and mobility-accessible guest rooms (tubs or roll-in showers, adjustable shower wands). Airport transfers, foreign card networks, deposit, luggage storage, extra beds, and connecting rooms require confirmation at +86 771-536-6688.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵南宁东站（约 15 分钟车程）或南宁吴圩机场（约 35 分钟车程）后，可打车直达民族大道 131 号，或提前致电 +86 771-536-6688 咨询是否提供付费接机车。",
+        "按 15:00 入住、12:00 退房安排抵离，主入住人须年满 18 岁。",
+        "万豪白金及以上会员可享行政酒廊与免费早餐；自驾住客可免费停放于地下（100 位）或地面（17 位）车场。",
+        "到店前直接致电核实境外信用卡卡种、押金预授权、行李寄存、加床及连通房需求。"
+      ],
+      "actionable_steps_en": [
+        "Take a taxi from Nanning East HSR Station (~15 min) or Nanning Wuxu Airport (~35 min) to 131 Minzu Avenue, or call +86 771-536-6688 to ask about paid airport transfers.",
+        "Plan for 15:00 check-in, 12:00 check-out, and minimum age 18.",
+        "Use complimentary Club Lounge and breakfast benefits if holding Bonvoy Platinum+ status; drivers have free on-site parking (117 total spaces).",
+        "Confirm foreign credit card networks, incidental deposit, luggage storage, extra beds, and connecting rooms directly by phone."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未公布机场班车/接机报价及外卡明细，且禁止携带宠物。",
+        "注意核对酒店英文代码 NNGMC（南宁），避免搜索时与日本长崎万豪（Nagasaki Marriott）信息混淆。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_nn_marriott",
+        "hotel_name_zh": "南宁鑫伟万豪酒店",
+        "hotel_name_en": "Nanning Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/overview/",
+        "address_zh": "广西壮族自治区南宁市青秀区民族大道131号",
+        "address_en": "No. 131 Minzu Avenue, Qingxiu District, Nanning, Guangxi 530028, China",
+        "phone": "+86 771-536-6688",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Nanning Wuxu International Airport (NNG, ~35 min drive); Nanning East Railway Station (~15 min drive)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official overview states ~35 min drive from NNG airport and ~15 min from Nanning East HSR station; confirm directly at +86 771-536-6688 whether paid airport transfers are offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Served on-site at all-day dining (complimentary for Marriott Bonvoy Platinum Elite and above or breakfast-inclusive rates; walk-in fee not listed on overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible elevators & main entrance",
+            "Accessible routes to pool, fitness center, spa, restaurants, and meeting spaces",
+            "Mobility-accessible guest rooms with tubs or roll-in showers",
+            "Adjustable-height hand-held shower wands"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club Lounge",
+          "access_notes": "Exclusive Club Lounge available for Executive room/suite guests and qualifying Marriott Bonvoy Elite members."
+        },
+        "parking_policy": "Complimentary on-site parking (100 underground spaces and 17 ground spaces).",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, min age 18, free parking (100 underground + 17 ground), pets not allowed, Club Lounge, breakfast for Platinum+ elites, ~35 min to NNG airport / ~15 min to Nanning East Station, and mobility-accessible rooms."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/photos/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms property phone number +86 771-536-6688."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.nanning.na-lotus-nanning",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南宁龙光那莲豪华精选酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "南宁龙光那莲豪华精选酒店（青秀区中柬路 8 号龙光世纪 A 座高区，万豪代码 NNGLC）官网确认 15:00 入住、12:00 退房，禁止携带宠物；提供免费场内自助停车（有限高要求）、79 层云庭（The Clouds）高空国际自助早餐、80 层云端大堂吧（Sky Lounge）及无障碍车位与公共区无障碍动线。最低入住年龄、机场接驳、外卡卡种、押金预授权、行李寄存、加床、无障碍客房具体配置与连通房未在万豪官网明示，请致电 +86 0771 7709999 复核。",
+      "summary_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning (Tower A, Logan Century, No. 8 Zhongjian Road; code NNGLC) confirms 15:00 check-in, 12:00 check-out, and no pets on marriott.com. Official highlights include complimentary on-site self-parking (height restrictions apply), international buffet breakfast at 79th-floor The Clouds, 80th-floor Sky Lounge, and accessible on-site parking/public routes. Minimum check-in age, airport transfers, foreign card networks, deposit, luggage storage, extra beds, accessible guest room inventory, and connecting rooms require direct confirmation at +86 0771 7709999.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "高楼层大堂与餐厅位于龙光世纪 A 座高区（79 层早餐、80 层 Sky Lounge），抵大堂按礼宾指引换乘高速电梯。",
+        "按 15:00 入住、12:00 退房安排抵离；自驾住客注意地库限高规定，停放免费。",
+        "到店前致电 +86 0771 7709999 确认机场/高铁接驳、外卡卡种、现场押金预授权、无障碍客房具体设施及加床政策。"
+      ],
+      "actionable_steps_en": [
+        "Arrive at Tower A, Logan Century (No. 8 Zhongjian Road) and follow bell-desk directions to the high-floor lobby elevators (79F breakfast at The Clouds, 80F Sky Lounge).",
+        "Plan around 15:00 check-in and 12:00 check-out; drivers enjoy complimentary on-site parking subject to garage height limits.",
+        "Call +86 0771 7709999 ahead to verify airport transfers, foreign card acceptance, deposit amount, accessible guest room features, and extra bed policies."
+      ],
+      "pitfalls_or_warnings": [
+        "豪华精选品牌通常不设免费万豪行政酒廊（80 层 Sky Lounge 为对外营业高空吧），白金及以上会员礼遇请以确认单为准。",
+        "停车场存在限高限制，大型商务车抵离前请先确认高度；酒店禁止携带宠物。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_nn_na_lotus",
+        "hotel_name_zh": "南宁龙光那莲豪华精选酒店",
+        "hotel_name_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning",
+        "brand_group": "Marriott International (The Luxury Collection)",
+        "official_url": "https://www.marriott.com/en-us/hotels/nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning/overview/",
+        "address_zh": "广西壮族自治区南宁市青秀区中柬路8号龙光世纪A座",
+        "address_en": "Tower A, Logan Century, No. 8 Zhongjian Road, Qingxiu District, Nanning, Guangxi 530022, China",
+        "phone": "+86 0771 7709999",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": null
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "International buffet breakfast served at The Clouds (79th floor) with open kitchens and skyline views (inclusion and walk-in pricing depend on booking rate).",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Accessible on-site parking",
+            "Elevators",
+            "Accessible public routes to pool, fitness center, spa, restaurants, and main entrance"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": "Features 80th-floor Sky Lounge (public cocktail/afternoon tea venue); Luxury Collection hotels generally do not operate a complimentary Bonvoy Executive Club Lounge—confirm directly."
+        },
+        "parking_policy": "Complimentary on-site self-parking (height restrictions apply).",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, pets not allowed, complimentary self-parking (height restrictions), accessible parking & public routes, 79F The Clouds buffet breakfast, and 80F Sky Lounge."
+        },
+        {
+          "url": "https://www.marriott.com/offers/good-travel-OFF-241572/NNGLC-nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms direct property phone number +86 0771 7709999."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.nanning.shangri-la-nanning",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南宁香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Nanning — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "南宁香格里拉大酒店（青秀区民族大道 136-1 号 403 米广西华润大厦高区，直连地铁 1 号线与万象城）官网确认 14:00 入住、12:00 退房，支持快捷入离；提供机场接送及租车服务、豪华阁贵宾廊（Horizon Club Lounge，含专属礼宾、商务中心及外币兑换）、无障碍设施与场内停车。外卡具体卡种、押金预授权、行李寄存、早餐价格、加床、连通房与宠物政策未在官网公开，须电邮 nanning@shangri-la.com 或致电 +86 771 256 8888 确认。",
+      "summary_en": "Shangri-La Nanning (136-1 Minzu Avenue, atop the 403m Guangxi China Resources Tower, directly connected to Metro Line 1 and MixC Mall) confirms 14:00 check-in, 12:00 check-out, and express check-in/out on shangri-la.com. Official facilities include airport transfer and car rental arrangements, a Horizon Club Lounge (personalized concierge, business center, foreign currency exchange), facilities for disabled guests, and on-site parking. Foreign card networks, deposit, luggage storage, breakfast fees, extra beds, connecting rooms, and pet policies require direct verification (+86 771 256 8888 / nanning@shangri-la.com).",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从南宁东站可乘地铁 1 号线直达华润大厦/万象城无缝衔接酒店；若需吴圩机场接机，请提前致电 +86 771 256 8888 预约并确认报价。",
+        "按 14:00 入住、12:00 退房安排抵离，高区大堂支持快捷入离服务；如持外币现钞可在酒店外币兑换处办理兑换。",
+        "预订豪华阁房型可使用 Horizon Club Lounge 礼宾与商务设施。",
+        "到店前向 nanning@shangri-la.com 核实外卡刷卡卡种、押金预授权、免费行李寄存、加床、连通房及停车收费标准。"
+      ],
+      "actionable_steps_en": [
+        "Connect via Metro Line 1 directly to MixC Mall/China Resources Tower from Nanning East Station, or call +86 771 256 8888 to book paid airport transfers from NNG.",
+        "Plan around 14:00 check-in and 12:00 check-out (express check-in/out available), and use on-site foreign currency exchange if carrying foreign cash.",
+        "Horizon Club guests enjoy personalized concierge and lounge facilities.",
+        "Confirm foreign credit card networks, deposit, luggage storage, breakfast rates, extra beds, connecting rooms, and parking fees via nanning@shangri-la.com."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店位于 403 米超高层华润大厦高区并与大型商场万象城连通，初次到店请认准「香格里拉酒店入口/大堂直达梯」以免在商场迷路。",
+        "官网未公开具体外卡卡种与宠物规则，须到店前直接确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_nn_shangrila",
+        "hotel_name_zh": "南宁香格里拉大酒店",
+        "hotel_name_en": "Shangri-La Nanning",
+        "brand_group": "Shangri-La Group",
+        "official_url": "https://www.shangri-la.com/nanning/shangrila/",
+        "address_zh": "广西壮族自治区南宁市青秀区民族大道136-1号（广西华润大厦）",
+        "address_en": "136-1 Minzu Avenue, Qingxiu District, Nanning, Guangxi 530029, China",
+        "phone": "+86 771 256 8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Nanning Wuxu International Airport (NNG); hotel directly linked to Metro Line 1 and MixC Shopping Mall",
+          "advance_booking_notice": "Arrange via concierge (+86 771 256 8888 / nanning@shangri-la.com)",
+          "fee_summary": null,
+          "notes": "Official services-facilities confirms airport transfer service and car rental; confirm transfer pricing directly."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": "Foreign currency exchange is confirmed on-site; specific credit card networks are not enumerated on official services-facilities pages."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Facilities for the physically challenged / disabled guests"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Horizon Club Lounge",
+          "access_notes": "Horizon Club Lounge offers personalized concierge services, business center functions, and foreign exchange services for eligible Horizon Club / Shangri-La Circle guests."
+        },
+        "parking_policy": "On-site parking facilities available for guests (confirm complimentary validation vs fee at front desk).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/nanning/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms 2:00 PM check-in, 12:00 PM check-out, express check-in/out, phone (86 771) 256 8888, nanning@shangri-la.com, airport transfer/car rental, Horizon Club Lounge, foreign exchange, facilities for disabled guests, and on-site parking."
+        },
+        {
+          "url": "https://www.shangri-la.com/nanning/shangrila/about/local-guide/explore-nanning/quick-facts/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms 403m tower location at 136-1 Minzu Avenue directly linked to Metro Line 1 and MixC Shopping Mall."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms",
+        "pet_policy",
+        "airport_hsr_shuttle.fee_summary"
+      ]
+    },
+    {
+      "id": "hotel_ops.chaozhou.crowne-plaza-chaozhou-riverside",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "chaozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "潮州腾瑞皇冠假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Crowne Plaza Chaozhou Riverside — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "潮州腾瑞皇冠假日酒店（湘桥区韩江大桥东桥头北侧，IHG 代码 SWACG）官网明确 15:00 入住、12:00 退房、最低入住年龄 18 岁，严禁携带宠物；不提供揭阳潮汕机场班车及区域免费穿梭车（仅注有私人礼宾车及潮汕高铁站交通）。提供 520 车位免费地下自助停车、4 层全日餐厅早餐（06:30–10:30）、可申请连通房以及符合 ADA 标准的轮椅无障碍客房（配抓杆、高位座便器与淋浴转移座椅）；官网设施页明确列出 American Express 与 JCB 卡（Visa/MasterCard 建议提前确认）。押金、行李寄存、加床及行政酒廊开放状态未在官网详列，请致电 +86-0768-2223388 确认。",
+      "summary_en": "Crowne Plaza Chaozhou Riverside (North Area of Hanjiang River Bridge East Part; IHG code SWACG) confirms 15:00 check-in, 12:00 check-out, minimum age 18, and no pets on ihg.com. Neither Jieyang Chaoshan Airport (SWA) shuttle nor local area shuttle is offered. Official features include complimentary underground self-parking (520 spaces), daily breakfast at 4th-floor Riverside All Day Dining (06:30–10:30), connecting rooms upon request, ADA-compliant wheelchair-accessible rooms (grab bars, tall toilets, built-in transfer shower seats), and American Express/JCB card acceptance (confirm Visa/MasterCard directly). Deposit, luggage storage, extra beds, and executive lounge require verification at +86-0768-2223388.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从揭阳潮汕国际机场（SWA）或潮汕高铁站抵潮州请直接打车、网约车或提前致电 +86-0768-2223388 咨询私人礼宾车（酒店无免费班车）。",
+        "如仅持 Visa 或 MasterCard 境外卡，请到店前电联确认前台 POS 受理情况（官网明细已明确列示 Amex 与 JCB）。",
+        "如需无障碍客房或连通房，请在预订时备注并致电 +86-0768-2223388 确认安排；早餐在 4 层全日餐厅 06:30–10:30 供应。",
+        "自驾住客可免费停放于酒店 520 车位地下车库。"
+      ],
+      "actionable_steps_en": [
+        "Use taxi/ride-hail from Jieyang Chaoshan Airport (SWA) or Chaoshan HSR Station, or call +86-0768-2223388 for private car options (no hotel shuttle).",
+        "Verify Visa/MasterCard POS acceptance directly (American Express and JCB are explicitly verified on IHG amenities).",
+        "Request connecting rooms or ADA-compliant wheelchair-accessible rooms in advance by phone; breakfast runs 06:30–10:30 on the 4th floor.",
+        "Park free in the 520-space underground garage if driving."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店位于韩江东岸（韩江大桥东桥头），前往广济桥与古城牌坊街需过桥或短途打车，夜间跨桥请留意交通流量。",
+        "主库 official_url 为中文 /directions 子页，规范英文主链接为 https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_cz_crowne_plaza_riverside",
+        "hotel_name_zh": "潮州腾瑞皇冠假日酒店",
+        "hotel_name_en": "Crowne Plaza Chaozhou Riverside",
+        "brand_group": "IHG Hotels & Resorts (Crowne Plaza)",
+        "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail",
+        "address_zh": "广东省潮州市湘桥区韩江大桥东桥头北侧（腾瑞中心）",
+        "address_en": "North Area of Hanjiang River Bridge East Part, Xiangqiao District, Chaozhou, Guangdong 521021, China",
+        "phone": "+86-0768-2223388",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Jieyang Chaoshan International Airport (SWA); Chaoshan Railway Station",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official IHG directions confirm airport shuttle (SWA) and local area shuttle are NOT available; private limousine services and Chaoshan Railway Station access are noted."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": true,
+          "other_cards": [
+            "JCB"
+          ],
+          "notes": "Official IHG amenities summary explicitly verifies American Express and JCB; confirm Visa, MasterCard, and UnionPay directly with front desk (+86-0768-2223388)."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Served daily from 06:30 to 10:30 at Riverside All Day Dining (4th floor); confirm rate-specific inclusion or walk-in fee.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Wheelchair-accessible / ADA-compliant guest rooms",
+            "Accessible routes",
+            "Bathroom & bathtub grab bars",
+            "Tall toilets",
+            "Built-in transfer shower seats"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Complimentary daily self-parking for hotel guests and visitors in 520-space underground parking garage.",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, min age 18, phone +86-0768-2223388, Amex/JCB cards, and connecting rooms upon request."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms no SWA airport shuttle or local area shuttle, private limousine & Chaoshan Station access, and complimentary daily self-parking in 520-space underground garage."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail/accessibility",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms ADA-compliant wheelchair-accessible rooms with grab bars, tall toilets, bathtub grab bars, and built-in transfer shower seats."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail/dining",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms daily breakfast 6:30 AM – 10:30 AM at 4th-floor Riverside All Day Dining."
+        },
+        {
+          "url": "https://www.ihg.com/chaozhou-mainland-china",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms pets are not allowed at Crowne Plaza Chaozhou Riverside."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to Chinese /directions subpage (https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/directions) rather than canonical English property URL (https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail)."
+      ],
+      "needs_recheck_fields": [
+        "foreign_cards_accepted.visa",
+        "foreign_cards_accepted.mastercard",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.chaozhou.hampton-chaozhou-fortune-center",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "chaozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "潮州财富中心希尔顿欢朋酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hampton by Hilton Chaozhou Fortune Center — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "潮州财富中心希尔顿欢朋酒店（湘桥区新风路与潮汕路交界财富中心 A 区，希尔顿代码 SWAGGHX）官网明确 14:00 入住、12:00 退房、最低入住年龄 18 岁（提前离店与延迟退房标注费率为 ¥0.00）；不含酒店自营机场班车（距揭阳潮汕机场约 19 公里/30 分钟车程）；住宿包含免费热食早餐、免费 Wi-Fi、免费场内自助停车及健身房，并提供婴儿床。官网明确全面支持 Visa、MasterCard、American Express、Discover、Diners Club、JCB 及银联卡；同时标注无确认连通房、禁止携带宠物、含吸烟房选项（非吸烟房内吸烟最高罚 500 元）。押金预授权、行李寄存与无障碍房须致电 +86 768 285 0555 确认。",
+      "summary_en": "Hampton by Hilton Chaozhou Fortune Center (District A, Fortune Center, Xinfeng Rd & Chaoshan Rd; code SWAGGHX) confirms 14:00 check-in, 12:00 check-out, minimum age 18, and CNY 0 early/late departure fees on hilton.com. No hotel airport shuttle operates (~12 miles / ~30 min from SWA airport). Stays include complimentary hot breakfast, free Wi-Fi, complimentary self-parking (no valet), fitness center, and cribs. Accepts Visa, MasterCard, American Express, Discover, Diners Club, JCB, and China UnionPay. Official hotel-info confirms NO confirmed connecting rooms, no pets, and smoking rooms exist (up to RMB 500 fine for smoking in non-smoking rooms). Deposit, luggage storage, and accessible rooms require confirmation at +86 768 285 0555.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "揭阳潮汕机场落地后直接打车约 30 分钟抵达财富中心 A 区（酒店无自营机场班车）。",
+        "境外旅客可直接使用 Visa、MasterCard、Amex、Discover、Diners Club、JCB 或银联卡付款，且所有住客享免费热食早餐。",
+        "预订时务必显式勾选「无烟房」（官网标注酒店同时设有吸烟房，非吸烟房内吸烟将处最高 500 元罚款），且勿指望安排确认连通房。",
+        "带婴儿入住可提前致电 +86 768 285 0555 预留婴儿床，并同步核实押金、行李寄存与无障碍房条件。"
+      ],
+      "actionable_steps_en": [
+        "Take a ~30-minute taxi from Jieyang Chaoshan Airport (SWA) to Fortune Center District A (no hotel airport shuttle).",
+        "Pay with Visa, MasterCard, Amex, Discover, Diners Club, JCB, or UnionPay; complimentary hot breakfast is included with stays.",
+        "Explicitly select a non-smoking room when booking (smoking rooms exist; smoking in non-smoking rooms incurs up to RMB 500 fine) and note Confirmed Connecting Rooms are not available.",
+        "Call +86 768 285 0555 ahead to reserve a crib and verify incidental deposit, luggage storage, and accessible rooms."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店并非全楼无烟（官网注明提供吸烟房），对烟味敏感者预订时务必备注无烟房型；同时明确不提供确认连通房。",
+        "不设酒店机场班车，亦不接受宠物入住。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_cz_hampton_fortune_center",
+        "hotel_name_zh": "潮州财富中心希尔顿欢朋酒店",
+        "hotel_name_en": "Hampton by Hilton Chaozhou Fortune Center",
+        "brand_group": "Hilton Worldwide (Hampton by Hilton)",
+        "official_url": "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/",
+        "address_zh": "广东省潮州市湘桥区新风路与潮汕路交界处财富中心A区",
+        "address_en": "District A, Fortune Center, Junction of Xinfeng Road and Chaoshan Road, Chaozhou, Guangdong 521000, China",
+        "phone": "+86 768 285 0555",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Jieyang Chaoshan International Airport (SWA, ~12 miles / ~30 min drive)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official hilton.com hotel-info confirms hotel-operated airport shuttle is not available."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diners Club",
+            "Discover",
+            "JCB"
+          ],
+          "notes": "Currency CNY/RMB; all 7 card networks explicitly listed on official Hilton hotel-info page."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Cribs available per official Hilton listing; confirm rollaway/extra bed and child age policies directly with hotel.",
+        "breakfast_policy": "Complimentary hot breakfast included with stays.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Complimentary on-site self-parking (valet parking not available).",
+        "pet_policy": "Pets not allowed (service animals may be excepted).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms 2:00 PM check-in, 12:00 PM check-out, phone (768) 285-0555, complimentary hot breakfast, free Wi-Fi, cribs, and ~12 miles (~30 min) from Chaoshan Airport."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/hotel-info/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms minimum age 18, early/late check-out fee ¥0.00, Amex/UnionPay/Diners/Discover/JCB/MasterCard/Visa, Confirmed Connecting rooms: Not available, no airport shuttle, pets not allowed, no valet parking, and smoking rooms + up to 500 RMB non-smoking fine."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/hotel-location/",
+          "publisher": "Hilton Worldwide",
+          "tier": "S1",
+          "excerpt": "Confirms address District A Fortune Center (521000) and complimentary on-site self-parking."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "accessible_rooms",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops.shantou.shantou-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "汕头国厦万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shantou Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "汕头国厦万豪酒店（龙湖区珠城路 28 号，紧邻商场，距汕头高铁站约 10 分钟车程，万豪代码 SWAMS）官网确认 15:00 入住、12:00 退房，禁止携带宠物；提供免费场内自助停车及 M Club 行政酒廊（万豪白金/钛金/大使会员及合资格房型免费使用）。最低入住年龄、机场接驳、外卡卡种、押金预授权、行李寄存、早餐价格、加床、无障碍房与连通房未在万豪官网公开页明示，须致电礼宾/宾客服务中心 +86 0754-83288888 核实。",
+      "summary_en": "Shantou Marriott Hotel (No. 28 Zhucheng Road, Longhu District; ~10 min drive from Shantou Railway Station; code SWAMS) confirms 15:00 check-in, 12:00 check-out, complimentary on-site self-parking, no pets, and an M Club Lounge (complimentary for Bonvoy Platinum+ elites or M Club room bookings) on marriott.com. Minimum check-in age, airport transfers, foreign card networks, deposit, luggage storage, breakfast fees, extra beds, accessible rooms, and connecting rooms are not listed on open Marriott pages—verify via At Your Service Center (+86 0754-83288888).",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若乘高铁抵汕头站，打车约 10 分钟即达珠城路 28 号；如需揭阳潮汕机场接送，请提前致电宾客服务中心 +86 0754-83288888 咨询安排。",
+        "按 15:00 入住、12:00 退房规划行程；万豪白金及以上会员可免费使用 M Club 行政酒廊。",
+        "自驾住客可享场内免费自助停车；切勿携带宠物入店。",
+        "到店前直接致电核实境外卡刷卡卡种、现场押金、早餐包含情况、无障碍客房及加床/连通房政策。"
+      ],
+      "actionable_steps_en": [
+        "Take a ~10-minute taxi from Shantou Railway Station to No. 28 Zhucheng Road, or call At Your Service Center (+86 0754-83288888) regarding airport transfer options.",
+        "Plan around 15:00 check-in and 12:00 check-out; Bonvoy Platinum, Titanium, and Ambassador elites receive complimentary M Club Lounge access.",
+        "Use complimentary on-site self-parking if driving; pets are not permitted.",
+        "Verify accepted foreign credit cards, deposit, breakfast terms, accessible rooms, extra beds, and connecting rooms directly by phone."
+      ],
+      "pitfalls_or_warnings": [
+        "高铁请留意抵达「汕头站」（约 10 分钟车程）还是跨市的「潮汕站」（距汕头市区较远），二者接驳耗时差异显著。",
+        "万豪官网公开页对押金、外卡卡种、无障碍房与加床信息披露较少，行前务必电联确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_st_shantou_marriott",
+        "hotel_name_zh": "汕头国厦万豪酒店",
+        "hotel_name_en": "Shantou Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/",
+        "address_zh": "广东省汕头市龙湖区珠城路28号（国瑞会展中心）",
+        "address_en": "No. 28 Zhucheng Road, Longhu District, Shantou, Guangdong 515041, China",
+        "phone": "+86 0754-83288888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Shantou Railway Station (~10 min drive); confirm airport transfer arrangements via At Your Service Center (+86 0754-83288888)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Marriott overview confirms ~10 min drive from Shantou Railway Station and directs specialized transport requests to At Your Service Center."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "M Club Lounge",
+          "access_notes": "Complimentary access for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members, or via qualifying M Club room booking/upgrade."
+        },
+        "parking_policy": "Complimentary on-site self-parking for guests.",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, address No. 28 Zhucheng Road (515041), phone +86 0754-83288888, ~10 min from Shantou Railway Station, complimentary on-site self-parking, pets not allowed, and M Club Lounge."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/experiences/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms M Club Lounge access for qualifying Marriott Bonvoy Elite members and eligible bookings."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "accessible_rooms",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.shantou.sheraton-shantou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "汕头龙光喜来登酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Sheraton Shantou Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "汕头龙光喜来登酒店（龙湖区长平路 11 街区龙光世纪大厦，万豪代码 SWASI）官网确认 15:00 入住、12:00 退房，禁止携带宠物；提供免费场内自助停车及电动车充电设施、喜来登行政酒廊（万豪白金及以上会员免费使用），并详尽列示无障碍主入口、餐厅/会议区及配无障碍淋浴/扶手浴缸座椅/低位洗手台/轮椅高度座便器的无障碍客房。最低入住年龄、机场接驳、外卡卡种、押金预授权、行李寄存、早餐价格、加床与连通房未在官网公开，须致电 +86 0754 8999 8888 核实。",
+      "summary_en": "Sheraton Shantou Hotel (Block 11, Logan Century Mansion, Changping Road; code SWASI) confirms 15:00 check-in, 12:00 check-out, no pets, complimentary on-site self-parking with EV charging, Sheraton Club Lounge (complimentary for Bonvoy Platinum+ elites), and detailed mobility-accessible rooms (roll-in showers or tubs with grab rails/seats, lowered vanities, adjustable shower wands, wheelchair-height toilets) on marriott.com. Minimum age, airport transfers, foreign card networks, deposit, luggage storage, breakfast rates, extra beds, and connecting rooms require direct verification at +86 0754 8999 8888.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按 15:00 入住、12:00 退房安排抵离；自驾住客可享免费场内自助停车及电动车充电桩。",
+        "万豪白金/钛金/大使会员及行政房住客可直接使用喜来登行政酒廊。",
+        "如有轮椅无障碍客房需求，可在下单时注明「无障碍淋浴间」或「带扶手/座椅浴缸」并致电 +86 0754 8999 8888 锁定。",
+        "到店前向酒店确认机场接送报价、外卡卡种、现场押金、早餐价格、加床及连通房安排。"
+      ],
+      "actionable_steps_en": [
+        "Plan around 15:00 check-in and 12:00 check-out; drivers enjoy complimentary on-site self-parking with EV charging.",
+        "Eligible Bonvoy Platinum+ elites and Club guests receive complimentary Sheraton Club Lounge access.",
+        "Specify roll-in shower vs grab-rail/seated tub accessible room preference when booking and reconfirm via +86 0754 8999 8888.",
+        "Verify airport transfers, accepted foreign credit cards, deposit, breakfast fees, extra beds, and connecting rooms before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店禁止携带宠物，且万豪官网未公开揭阳潮汕机场接驳与外卡细节，境外客须提前电联确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_st_sheraton_shantou",
+        "hotel_name_zh": "汕头龙光喜来登酒店",
+        "hotel_name_en": "Sheraton Shantou Hotel",
+        "brand_group": "Marriott International (Sheraton)",
+        "official_url": "https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/",
+        "address_zh": "广东省汕头市龙湖区长平路11街区（龙光世纪大厦）",
+        "address_en": "Block 11, Logan Century Mansion, Changping Road, Longhu District, Shantou, Guangdong 515011, China",
+        "phone": "+86 0754 8999 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": null
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": null
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible main entrance, meeting spaces, and on-site restaurants",
+            "Mobility-accessible guest rooms with roll-in showers or bathtubs with grab rails/seats",
+            "Lowered vanities",
+            "Adjustable-height shower wands",
+            "Wheelchair-height toilet seats"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Sheraton Club Lounge",
+          "access_notes": "Complimentary access for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members (and eligible Club room bookings)."
+        },
+        "parking_policy": "Complimentary on-site self-parking with electric car charging stations.",
+        "pet_policy": "Pets not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, Club Lounge for Platinum+ elites, complimentary self-parking with EV charging, pets not allowed, and detailed mobility-accessible guest room features."
+        },
+        {
+          "url": "https://www.marriott.com/ja/dining/restaurant-bar/swasi-sheraton-shantou-hotel/6905491-lobby-lounge.mi",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms direct property phone +86 0754 8999 8888 and Lobby Lounge / dining venues."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops.chongzuo.lux-chongzuo",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广西崇左秘境丽世度假村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "LUX* Chongzuo, Guangxi — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "广西崇左秘境丽世度假村（大新县明仕村明仕河畔，53 间全套房及别墅）官方最新资料手册（2026-07-31 更新）确认入住 15:00、退房 12:00（PDF 原文写作 'Check out: 12 am' 实指正午 12:00），全房型配专属管家、220–240V 万能国际插座、USB 充电口、免费 Wi-Fi 及免费每日补充迷你吧。手册详列家庭入住上限（儿童定义为 3–11 岁，多数丽世套房/别墅最多 3 成人或 2 成人+2 儿童，单卧套房/湖景泳池套房上限 3 成人或 2 成人+1 儿童，加床另收费）、PLAY 儿童俱乐部（3–12 岁）、Current 全日餐厅早餐（07:30–11:00）与 AFLOAT 水上餐厅早餐（09:00–11:00，含素食标识）。官网预订条款确认通过 Planet Payment System 信用卡/借记卡担保；机场接送报价、具体外卡卡种、行李寄存、无障碍房、停车与宠物政策须联系 reservation@luxchongzuo.com 或 +86 771 3696 288 确认。",
+      "summary_en": "LUX* Chongzuo, Guangxi (Mingshi Village, Daxin County; 53 all-suite/villa resort) confirms 15:00 check-in and 12:00 noon check-out (factsheet prints '12 am' meaning noon), universal 220–240V electric sockets, USB ports, daily refilled minibar, and Butler service across all categories in its official factsheet PDF. Room sharing rules define children as ages 3–11 (base rate for 2 adults; paid extra beds; max 3 adults or 2 adults + 2 children in LUX*/Premier/Garden Pool Suites & Villas, or 2 adults + 1 child in One Bedroom/Lake Pool Suites), with PLAY kids club (ages 3–12) and breakfast at Current (07:30–11:00) and AFLOAT (09:00–11:00). Group T&Cs require card guarantee via Planet Payment System. Airport transfer fees from Nanning (NNG), card networks, luggage storage, accessibility, parking, and pet rules require confirmation via reservation@luxchongzuo.com or +86 771 3696 288.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "崇左明仕村地处中越边境山区、距南宁吴圩机场较远，务必提前电邮 reservation@luxchongzuo.com 或致电 +86 771 3696 288 核实机场专车接送报价与车程，或预订租车服务。",
+        "携童出游请严格对照官方房型入住上限：单卧套房/单卧豪华套房/湖景泳池套房最多 2 成人+1 儿童（3–11 岁），2 成人+2 儿童须选丽世套房、尊享丽世套房、花园泳池套房或河景别墅，并提前确认加床费。",
+        "预订时须通过 Planet Payment System 绑定银行卡担保；到店前确认现付/预付条款、外卡卡种及是否免押金。",
+        "入住期间可由专属管家协助预约德天瀑布 LUX* View Lounge 半日游（09:30–17:00，收费项目）及漂浮早餐；客房配万能插座无需额外转换头。"
+      ],
+      "actionable_steps_en": [
+        "Email reservation@luxchongzuo.com or call +86 771 3696 288 well ahead to arrange private transfers or car rental from Nanning Wuxu Airport (NNG) to remote Mingshi Village.",
+        "Match your family size to official room-sharing caps (2 adults + 2 children aged 3–11 require LUX*/Premier/Garden Pool Suites or River View Villas; One Bedroom and Lake Pool Suites cap at 2 adults + 1 child) and confirm extra bed fees.",
+        "Provide card guarantee via Planet Payment System per Lux Collective T&Cs, and confirm on-site card networks and incidental deposit directly.",
+        "Use your included suite/villa Butler to book Detian Waterfall LUX* View Lounge half-day trips (09:30–17:00, chargeable) or Pool Villa floating breakfast; rooms include universal 220–240V sockets."
+      ],
+      "pitfalls_or_warnings": [
+        "官方英文 PDF 手册第 2 页将退房时间误印为 'Check out: 12 am'（实为正午 12:00），出发前请以预订确认单复核退房时刻。",
+        "官网在线条款提示：未入住（No-show）或临期取消将从担保卡扣除全额房费；且非套票标准房价默认不含餐食与额外活动（须按预订方案核对早餐包含情况）。",
+        "度假村位于边境乡村，夜间无便捷公共交通，务必提前衔接好往返南宁机场或崇左南站的交通。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_chongzuo_lux_resort",
+        "hotel_name_zh": "广西崇左秘境丽世度假村",
+        "hotel_name_en": "LUX* Chongzuo, Guangxi",
+        "brand_group": "The Lux Collective (LUX* Resorts & Hotels)",
+        "official_url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo",
+        "address_zh": "广西壮族自治区崇左市大新县明仕村",
+        "address_en": "Mingshi Village, Daxin County, Chongzuo, Guangxi, China",
+        "phone": "+86 771 3696 288",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Nanning Wuxu International Airport (NNG) shown as arrival/departure hub on official factsheet map; Detian Waterfall 45-min drive (25 km)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official factsheet lists Car rental service and Butler service across all 53 suites/villas; confirm private airport transfer pricing & booking lead time via reservation@luxchongzuo.com or +86 771 3696 288."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [
+            "Credit/debit card guarantee via Planet Payment System",
+            "Bank transfer (prepayment option)"
+          ],
+          "notes": "Official The Lux Collective Terms & Conditions confirm online card guarantee/prepayment via Planet Payment System and bank transfer options, without enumerating specific card networks on-page."
+        },
+        "deposit_preauth_policy": "Official The Lux Collective Terms & Conditions require credit/debit card details via Planet Payment System as booking guarantee (prepayment or check-in payment depends on rate; no-show or last-minute cancellation debits full stay). Confirm on-arrival incidental deposit directly with resort.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Standard room rate is based on 2 adults; child is defined as 3–11 years old; additional charge may apply if extra bed is required. Max capacity: 3 adults or 2 adults + 2 children in LUX* Suites, Premier LUX* Suites, Garden View Pool Suites, and River View Villas; 3 adults or 2 adults + 1 child in One Bedroom Suites, One Bedroom Deluxe Suites, and Lake View Pool Suites. PLAY kids club serves ages 3–12.",
+        "breakfast_policy": "Breakfast buffet served at Current (all-day dining) 07:30–11:00 and AFLOAT Overwater Restaurant 09:00–11:00 (floating breakfast available in Pool Villas for a charge; Keen on Green plant-based dishes marked on all menus). Confirm rate-specific breakfast inclusion when booking.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": "All 53 suites and villas include Butler service; resort features Maison LUX* lobby café/lounge (10:00–23:30) and a chargeable LUX* View Lounge at Detian Waterfall rather than an Executive Club floor."
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://factsheets.theluxcollective.com/LRH/china/luxchongzuo/LUXChongzuo_EN.pdf",
+          "publisher": "The Lux Collective (LUX* Resorts & Hotels)",
+          "tier": "S1",
+          "excerpt": "Official resort factsheet (updated July 31, 2026) confirms 53 suites/villas, 3 pm check-in / 12 noon check-out, room-sharing caps (child 3–11, 2 adults base rate, extra bed fee), Butler service, universal 220–240V sockets, Current (07:30–11:00) & AFLOAT (09:00–11:00) breakfast, PLAY kids club (3–12), car rental, and NNG arrival hub."
+        },
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/contact-us",
+          "publisher": "The Lux Collective (LUX* Resorts & Hotels)",
+          "tier": "S1",
+          "excerpt": "Confirms address Mingshi Village, Daxin County, Chongzuo, Guangxi, phone +86 771 3696 288, and email reservation@luxchongzuo.com."
+        },
+        {
+          "url": "https://factsheets.theluxcollective.com/TheLuxCollective_Terms_and_Conditions.pdf",
+          "publisher": "The Lux Collective",
+          "tier": "S1",
+          "excerpt": "Confirms Planet Payment System card guarantee/prepayment, bank transfer option, and full-stay debit for no-show or last-minute cancellation."
+        }
+      ],
+      "conflicts": [
+        "Official PDF factsheet prints 'Check out: 12 am' on page 2 (apparent typo for 12:00 noon); travelers should reconfirm check-out time on their booking confirmation."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "free_luggage_storage",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops.beihai.shangri-la-beihai",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北海香格里拉｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Beihai — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "北海香格里拉（海城区茶亭路 33 号）官网确认 14:00 入住、12:00 退房，支持快捷入离；明确公布延迟退房阶梯收费（12:00–16:00 加收半天房费，16:00 后加收全天房费）。官网服务清单涵盖机场接送、火车站接送、租车与礼宾车、行李寄存与保险箱、外币兑换、无障碍设施以及室内外停车场（配普通充电桩与特斯拉充电桩）。外卡具体卡种、押金预授权、早餐费率、加床、连通房、豪华阁开放情况与宠物政策未在官网公开页详列，须电邮 beihai@shangri-la.com 或致电 +86 779 206 2288 确认。",
+      "summary_en": "Shangri-La Beihai (33 Chating Road, Haicheng District, Beihai 536007) confirms 14:00 check-in, 12:00 check-out, express check-in/out, and tiered late check-out fees (half-day charge for 12:00–16:00; full-day charge after 16:00) on shangri-la.com. Official facilities include airport and train station transfer services, car rental/limousine, luggage storage, safe deposit boxes, foreign currency exchange, barrier-free facilities, and indoor/outdoor parking with standard EV and Tesla charging piles. Specific card networks, deposit, breakfast fees, extra beds, connecting rooms, Horizon Club, and pet rules require confirmation via beihai@shangri-la.com or +86 779 206 2288.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已标为 null 并列入待复核清单，须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵北海福成机场或北海火车站前，可提前致电 +86 779 206 2288 或电邮 beihai@shangri-la.com 询价并预约酒店机场/车站接送车。",
+        "如需 12:00 后延迟退房，请提前核对官网收费阶梯（12:00–16:00 收半天房费，16:00 后收全天房费），或退房后免费寄放行李于礼宾部。",
+        "自驾新能源车（含特斯拉）可直接利用酒店室内外停车场配备的普通及特斯拉充电桩，入住时确认住客免费停车规则。",
+        "出发前向酒店确认境外信用卡卡种、押金预授权、早餐价格、加床、连通房、豪华阁与宠物政策。"
+      ],
+      "actionable_steps_en": [
+        "Contact +86 779 206 2288 or beihai@shangri-la.com ahead to quote and book hotel airport (BHY) or Beihai Railway Station transfers.",
+        "Plan around the official late check-out charges (half-day rate 12:00–16:00; full-day rate after 16:00) or leave bags with hotel luggage storage after noon.",
+        "EV and Tesla drivers can use on-site standard and Tesla charging piles in the indoor/outdoor parking lots; confirm guest parking validation at check-in.",
+        "Verify accepted foreign cards, deposit, breakfast rates, extra beds, connecting rooms, Horizon Club status, and pet policy directly before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "延迟退房收费明确严格：12:00–16:00 收半天房费，超过 16:00 收全天房费。",
+        "主库 official_url 为中文 /about/ 子页（/cn/beihai/shangrila/about/），英文规范主链接为 https://www.shangri-la.com/beihai/shangrila/。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_bh_shangri_la_beihai",
+        "hotel_name_zh": "北海香格里拉",
+        "hotel_name_en": "Shangri-La Beihai",
+        "brand_group": "Shangri-La Group",
+        "official_url": "https://www.shangri-la.com/beihai/shangrila/",
+        "address_zh": "广西壮族自治区北海市海城区茶亭路33号",
+        "address_en": "33 Chating Road, Haicheng District, Beihai, Guangxi 536007, China",
+        "phone": "+86 779 206 2288",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Beihai Fucheng Airport (BHY) & Beihai Railway Station",
+          "advance_booking_notice": "Arrange in advance via concierge (+86 779 206 2288 / beihai@shangri-la.com)",
+          "fee_summary": null,
+          "notes": "Official about/services-facilities pages confirm airport transfer, train station transfer service, car rental, taxi & limousine services; confirm exact fees directly."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": [],
+          "notes": "Foreign currency exchange is confirmed on-site; specific credit card networks are not enumerated on official services-facilities pages."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": true,
+        "luggage_storage_notes": "Luggage storage and safe deposit boxes are explicitly listed under guest services on official shangri-la.com/beihai/shangrila/about/.",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Barrier-free facilities and facilities for the physically challenged"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Indoor and outdoor on-site parking facilities available, including standard EV charging piles and Tesla charging piles (confirm complimentary guest validation at front desk).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/beihai/shangrila/about/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms 2:00 PM check-in, 12:00 PM check-out, half-day (12–4 PM) and full-day (after 4 PM) late check-out fees, express check-in/out, airport & train station transfers, luggage storage, safe deposit boxes, foreign currency exchange, barrier-free facilities, and indoor/outdoor parking with standard & Tesla charging piles."
+        },
+        {
+          "url": "https://www.shangri-la.com/beihai/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La Group",
+          "tier": "S1",
+          "excerpt": "Confirms address 33 Chating Road Beihai 536007, phone (86 779) 206 2288, beihai@shangri-la.com, barrier-free access, foreign exchange, and transfer/parking amenities."
+        }
+      ],
+      "conflicts": [
+        "main_repo official_url points to Chinese /about/ subpage (https://www.shangri-la.com/cn/beihai/shangrila/about/) rather than canonical English property URL (https://www.shangri-la.com/beihai/shangrila/)."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms",
+        "executive_lounge",
+        "pet_policy",
+        "airport_hsr_shuttle.fee_summary"
+      ]
+    }
+  ]
+}

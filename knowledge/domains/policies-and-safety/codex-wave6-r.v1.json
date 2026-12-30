@@ -1,0 +1,924 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave6-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r7.policies_safety.ar-shanghai-visitor-loss",
+      "domain": "policies_safety",
+      "subtopic": "consular_assistance",
+      "cities": [
+        "shanghai",
+        "nanjing",
+        "hangzhou",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阿根廷旅客在浙江丢护照，没带 DNI 原件怎么办",
+      "title_en": "Argentine visitor in Zhejiang without an original DNI after passport loss",
+      "summary_zh": "阿根廷驻上海总领馆负责上海、安徽、江苏、浙江。非本领区居民的普通护照遗失或被盗，先报警，持报案记录联系领馆。没有 DNI 原件时，馆方列出 DNI 或普通护照副本。",
+      "summary_en": "Argentina’s Shanghai post covers Shanghai, Anhui, Jiangsu and Zhejiang. Non-resident visitors who lose an ordinary passport or have it stolen should report to police and contact the consulate with the report. Without the original DNI, the guide lists a copy of the DNI or ordinary passport.",
+      "applicability": {
+        "who": "阿根廷普通护照持有人",
+        "when": "遗失或被盗且无DNI原件",
+        "conditions": [
+          "短期访客，非该领区居民"
+        ],
+        "limitations": [
+          "副本用于申请核验，不能替代登机证件。中国离境、转机许可须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按遗失地核对公安出入境报失要求。领事邮箱 cshan@mrecic.gov.ar，紧急值班手机 +86 18017937266。",
+        "「我不是该领区居民。只有护照副本和报警证明，能申请紧急护照吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the loss procedure with local Exit-Entry. Email cshan@mrecic.gov.ar or use the duty mobile +86 18017937266 for emergencies.",
+        "“I’m visiting this district. I have a passport copy and police report. Can I apply for an emergency passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "副本用于申请核验，不能替代登机证件。中国离境、转机许可须另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "AR",
+        "district": [
+          "Shanghai",
+          "Anhui",
+          "Jiangsu",
+          "Zhejiang"
+        ],
+        "nonresident": true,
+        "duty_phone": "+8618017937266",
+        "email": "cshan@mrecic.gov.ar"
+      },
+      "sources": [
+        {
+          "url": "https://cshan.cancilleria.gob.ar/es/contacto-sede",
+          "publisher": "阿根廷驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海总领馆联系页列上海市、安徽、江苏、浙江及值班手机。"
+        },
+        {
+          "url": "https://cshan.cancilleria.gob.ar/es/pasaporte-de-emergencia-no-residentes-por-robohurtoextrav%C3%ADofalta-de-hojas-%C3%BAtiles-de-pasaporte",
+          "publisher": "阿根廷驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "2026年9月非本领区居民紧急护照指引，列报案凭证、DNI或副本及普通护照副本选项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.cl-east-china-contact",
+      "domain": "policies_safety",
+      "subtopic": "consular_jurisdiction",
+      "cities": [
+        "shanghai",
+        "nanjing",
+        "hangzhou",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "智利公民在安徽遇事，别把别馆紧急电话当上海热线",
+      "title_en": "Chilean traveller in Anhui checking which consulate to call",
+      "summary_zh": "智利驻上海总领馆辖安徽、江苏、浙江和上海。该馆公布的一般电话为 +86 21 62360770，接待时间为周一至周五 09:00–16:00。驻华名录另列的成都紧急号码属于成都馆。",
+      "summary_en": "Chile’s Shanghai consulate covers Anhui, Jiangsu, Zhejiang and Shanghai. Its general number is +86 21 62360770, with published reception hours Monday to Friday, 09:00–16:00. The Chengdu emergency contact in the directory belongs to that post.",
+      "applicability": {
+        "who": "智利公民",
+        "when": "在安徽等地需确定领事求助窗口",
+        "conditions": [
+          "上海领区，日常接待安排"
+        ],
+        "limitations": [
+          "没有确认上海号码为全天值班。节假日和到场要求先核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明事发城市并确认是否需要到场。上海馆在延安西路2299号上海世贸商城办公楼2501室。",
+        "「我是智利公民，在安徽需要领事协助。请确认今天的受理安排和闭馆后的求助渠道。」"
+      ],
+      "actionable_steps_en": [
+        "Give the city of the incident and ask if attendance is required. The office is Suite 2501, Shanghaimart Office Tower, 2299 Yan An West Road.",
+        "“I’m a Chilean citizen in Anhui. Could you confirm today’s intake and the correct after-hours channel?”"
+      ],
+      "pitfalls_or_warnings": [
+        "没有确认上海号码为全天值班。节假日和到场要求先核实。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "CL",
+        "district": [
+          "Shanghai",
+          "Jiangsu",
+          "Zhejiang",
+          "Anhui"
+        ],
+        "general_phone": "+862162360770",
+        "reception": "Mon–Fri 09:00–16:00",
+        "emergency_availability_verified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chile.gob.cl/shanghai/sobre-el-consulado/donde-estamos/circunscripcion/circunscripcion",
+          "publisher": "智利驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "智利上海领区页列上海、江苏、浙江、安徽。"
+        },
+        {
+          "url": "https://www.chile.gob.cl/shanghai/sobre-el-consulado/donde-estamos/donde-estamos",
+          "publisher": "智利驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海馆联系页列工作日接待时间、总机和办公地点。"
+        },
+        {
+          "url": "https://www.chile.gob.cl/china/sobre-la-embajada/consulados-de-chile-en-china/consulados-de-chile-en-china",
+          "publisher": "智利驻华使馆",
+          "tier": "S1",
+          "excerpt": "驻华名录分列上海馆一般电话与成都馆紧急电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.il-jiangxi-after-hours",
+      "domain": "policies_safety",
+      "subtopic": "consular_assistance",
+      "cities": [
+        "shanghai",
+        "nanjing",
+        "hangzhou",
+        "hefei",
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "以色列旅客在江西损坏护照，夜间求助和预约怎么分",
+      "title_en": "Damaged Israeli passport in Jiangxi after office hours",
+      "summary_zh": "江西在以色列驻上海总领馆服务范围内。下班后确属紧急情况可拨 +86 18616978780。普通办证先预约，公布接待为周一至周五 09:00–12:00，当地及犹太节假日另查。",
+      "summary_en": "Jiangxi falls within Israel’s Shanghai district. The after-hours number +86 18616978780 is for emergencies only. Book routine visits in advance. Published hours are Monday to Friday, 09:00–12:00, subject to local and Jewish holiday closures.",
+      "applicability": {
+        "who": "成年以色列公民",
+        "when": "护照损坏，需确认领事接待",
+        "conditions": [
+          "上海、江苏、浙江、江西、安徽领区"
+        ],
+        "limitations": [
+          "值班电话不等于即时签发。证件类别由领事人员决定，出境手续另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "英语或希伯来语预约可写 consul-assistant2@shanghai.mfa.gov.il，按指引准备申请和损坏声明，本人到场。",
+        "「我在南昌，护照损坏，行程很紧。请确认是否需要紧急协助及到场材料。」"
+      ],
+      "actionable_steps_en": [
+        "For English or Hebrew, email consul-assistant2@shanghai.mfa.gov.il. Prepare the application and damage declaration and attend in person.",
+        "“I’m in Nanchang with a damaged passport and imminent travel. Can you assess urgency and confirm what to bring?”"
+      ],
+      "pitfalls_or_warnings": [
+        "值班电话不等于即时签发。证件类别由领事人员决定，出境手续另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "IL",
+        "district": [
+          "Shanghai",
+          "Jiangsu",
+          "Zhejiang",
+          "Jiangxi",
+          "Anhui"
+        ],
+        "after_hours_emergency": "+8618616978780",
+        "attendance": "in person",
+        "appointment_required": true
+      },
+      "sources": [
+        {
+          "url": "https://embassies.gov.il/shanghai/en/the-consulate/about",
+          "publisher": "以色列驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "以色列上海馆覆盖上海、江苏、浙江、江西、安徽。"
+        },
+        {
+          "url": "https://embassies.gov.il/shanghai/en/contacts",
+          "publisher": "以色列驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "联系方式注明下班后紧急专线、英语和希伯来语咨询邮箱、普通接待时间及假日限制。"
+        },
+        {
+          "url": "https://embassies.gov.il/shanghai/en/services/israeli-citizens/issuance-israeli-travel-document-passport-following-loss-theft-or-damage",
+          "publisher": "以色列驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "成人证件损毁需预约本人到场和签署表格，证件类别由领事人员决定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.hu-crisis-registration",
+      "domain": "policies_safety",
+      "subtopic": "consular_crisis_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "匈牙利旅客担心灾害中失联，怎样预先登记",
+      "title_en": "Hungarian travellers registering for crisis contact in China",
+      "summary_zh": "匈牙利驻华大使馆指向领事服务的 Konzinfo Ügysegéd 登记入口。提交的资料可帮助领事部门在自然灾害等紧急情形下寻找本人并联系家人。",
+      "summary_en": "Hungary’s Beijing embassy points travellers to the Konzinfo Ügysegéd consular registration service. The information can help consular staff locate you and contact relatives during a natural disaster or other serious incident.",
+      "applicability": {
+        "who": "在中国旅行的匈牙利公民",
+        "when": "出行前或在华需要建立危机联系方式",
+        "conditions": [
+          "使用匈牙利驻华使馆登记说明中的官方应用入口"
+        ],
+        "limitations": [
+          "登记不能替代即时报警，也不保证实时定位、救援或撤离。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从使馆页面进入登记服务，核对官方域名 konzinfougyseged.mfa.gov.hu。长期居留者另留活动通知联系方式属于另一事项。",
+        "「我想登记灾害时联系我和家人的方式，应该使用哪个领事服务入口？」"
+      ],
+      "actionable_steps_en": [
+        "Use the link on the embassy page and verify the domain konzinfougyseged.mfa.gov.hu. The long-stay community mailing list serves a different purpose.",
+        "“Which consular service should I use to register crisis contacts for myself and my family?”"
+      ],
+      "pitfalls_or_warnings": [
+        "登记不能替代即时报警，也不保证实时定位、救援或撤离。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "HU",
+        "entry_host": "konzinfougyseged.mfa.gov.hu",
+        "purpose": "consular crisis contact",
+        "emergency_dispatch": false
+      },
+      "sources": [
+        {
+          "url": "https://peking.mfa.gov.hu/hu/hogyan-lehet-konzuli-vedelemre-jelentkezni",
+          "publisher": "匈牙利驻华大使馆",
+          "tier": "S1",
+          "excerpt": "匈牙利驻北京大使馆列领保登记官方应用，说明危机中定位和联系本人及亲属的用途，并区分长期居留联系资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.za-stranded-nonfinancial",
+      "domain": "policies_safety",
+      "subtopic": "consular_assistance",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南非旅客因停运滞留，领馆能联系家人或付房费吗",
+      "title_en": "South African stranded by cancellations and unable to contact family",
+      "summary_zh": "南非领事部门在紧急情况下可协助联系南非亲友，提供非财务性质的人道协助。不能替旅客订住宿或支付酒店账单。北京使馆领事邮箱 beijingconsular@dirco.gov.za。",
+      "summary_en": "South African consular teams can help communicate with family or friends in South Africa in emergencies and offer non-financial assistance. They cannot arrange accommodation or pay hotel bills. The Beijing consular email is beijingconsular@dirco.gov.za.",
+      "applicability": {
+        "who": "陷入实际困难的南非公民",
+        "when": "交通中断且难以联系家人",
+        "conditions": [
+          "联系最近的南非驻华机构，北京和上海为联系示例"
+        ],
+        "limitations": [
+          "名录总机非经确认的24小时当地专线，不保证转接或资助。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京使馆总机 +86 10 8532 0000，上海总领馆 +86 21 5359 4977。说明所在地和联系困难，请转领事协助。",
+        "「我是南非公民，滞留在这里，联系不上家人。能否协助转达我现在的情况？」"
+      ],
+      "actionable_steps_en": [
+        "Call Beijing at +86 10 8532 0000 or Shanghai at +86 21 5359 4977. State your location and ask for consular assistance.",
+        "“I’m a South African citizen stranded here and can’t reach my family. Could you help pass on an update?”"
+      ],
+      "pitfalls_or_warnings": [
+        "名录总机非经确认的24小时当地专线，不保证转接或资助。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "ZA",
+        "beijing_general": "+861085320000",
+        "shanghai_general": "+862153594977",
+        "can_help_contact_family": true,
+        "hotel_payment": false
+      },
+      "sources": [
+        {
+          "url": "https://dirco.gov.za/south-african-representation-abroad-c/",
+          "publisher": "南非国际关系与合作部 DIRCO",
+          "tier": "S1",
+          "excerpt": "南非驻外名录列北京使馆领事邮箱、总机及上海总领馆电话。"
+        },
+        {
+          "url": "https://dirco.gov.za/consular-services/",
+          "publisher": "南非国际关系与合作部 DIRCO",
+          "tier": "S1",
+          "excerpt": "领事服务包括紧急时联系亲友、非财务人道协助，不支付酒店账单或代办住宿。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.za-document-tracking",
+      "domain": "policies_safety",
+      "subtopic": "consular_case_followup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南非护照补办已交件，换城市后找谁催进度",
+      "title_en": "Tracking a South African passport application after changing cities",
+      "summary_zh": "南非驻外机构代内政部协助补发。已递交后，凭受理编号向原递交馆或南非内政部查询。外交部门不能控制新护照的签发时间。",
+      "summary_en": "South African missions assist on behalf of Home Affairs. Use your application reference to follow up with the post where you submitted or with Home Affairs in South Africa. DIRCO cannot control issuance time.",
+      "applicability": {
+        "who": "已在驻华机构申请补照的南非公民",
+        "when": "从受理城市离开后仍在等证件",
+        "conditions": [
+          "已取得申请回执，按原受理机构查询"
+        ],
+        "limitations": [
+          "不得推定换城市后自动转案、可加急或持回执出境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找回原提交地点和编号。原交北京使馆的，可向 beijingconsular@dirco.gov.za 询问后续渠道。",
+        "「我的申请是在北京提交的，但我已到外地。能否按受理编号查询进度及领取安排？」"
+      ],
+      "actionable_steps_en": [
+        "Find the original post and reference. For a Beijing filing, ask beijingconsular@dirco.gov.za about follow-up.",
+        "“I filed in Beijing and have since moved. Can you check the status and collection arrangements using my reference?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不得推定换城市后自动转案、可加急或持回执出境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "ZA",
+        "follow_up": [
+          "original filing mission",
+          "South African Department of Home Affairs"
+        ],
+        "reference_needed": true,
+        "dirco_controls_issue_time": false
+      },
+      "sources": [
+        {
+          "url": "https://dirco.gov.za/consular-services/",
+          "publisher": "南非国际关系与合作部 DIRCO",
+          "tier": "S1",
+          "excerpt": "驻外机构代内政部协助补发，查询联系原受理馆或内政部并提供提交时的参考号，外交部不能控制时限。"
+        },
+        {
+          "url": "https://dirco.gov.za/south-african-representation-abroad-c/",
+          "publisher": "南非国际关系与合作部 DIRCO",
+          "tier": "S1",
+          "excerpt": "南非驻华机构名录区分使馆领事邮箱和旅游机构等其他部门。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.sh-putuo-official-shelters",
+      "domain": "policies_safety",
+      "subtopic": "emergency_shelter",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海普陀区，怎样在随申办找应急避难场所",
+      "title_en": "Find official emergency shelter locations in Putuo, Shanghai",
+      "summary_zh": "打开随申办，搜索「普陀旗舰店」，进入「应急避难场所」按距离排序。区政府指南说明场所门口有双语标志牌。",
+      "summary_en": "In Suishenban search 普陀旗舰店, open 应急避难场所 and sort by distance. The district guide describes bilingual signs at entrances.",
+      "applicability": {
+        "who": "在上海普陀的旅客",
+        "when": "需要查应急避难点位置",
+        "conditions": [
+          "仅限普陀区随申办入口"
+        ],
+        "limitations": [
+          "列表和标志说明点位，仍要核实是否启用、可通行路线和现场安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按区名核对地点，请现场人员核实本次开放情况。",
+        "「请问这个点今天启用了吗？当前开放的入口在哪里？」"
+      ],
+      "actionable_steps_en": [
+        "Check the district and ask staff which sites are active for this event.",
+        "“Is this site activated today? Which entrance is open?”"
+      ],
+      "pitfalls_or_warnings": [
+        "列表和标志说明点位，仍要核实是否启用、可通行路线和现场安排。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "district": "Putuo",
+        "app": "随申办",
+        "menu_zh": [
+          "普陀旗舰店",
+          "应急避难场所"
+        ],
+        "entrance_signs": "bilingual"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20260519/ab91734ca1e54a7f86c7d8ead6d49c71.html",
+          "publisher": "上海市人民政府·普陀区人民政府",
+          "tier": "S1",
+          "excerpt": "普陀区2026年5月指南列随申办区级入口、按距离排序及门口双语标志牌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.sh-yangpu-trapped-vs-information",
+      "domain": "policies_safety",
+      "subtopic": "emergency_shelter",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海杨浦风雨中，问避雨点和有人被困分别打什么电话",
+      "title_en": "Yangpu storm calls for shelter information versus people trapped",
+      "summary_zh": "在上海杨浦查临时避险驿站等公共信息可拨 12345。有人被困等紧急情况应立即拨 110 或 119。驿站开放时间和服务会调整。",
+      "summary_en": "In Yangpu, Shanghai, call 12345 for temporary refuge information. If someone is trapped, call 110 or 119 immediately. Site hours and services can change.",
+      "applicability": {
+        "who": "在上海杨浦的访客",
+        "when": "风雨中需要临时避险或报告有人被困",
+        "conditions": [
+          "依据杨浦区2026年8月发布的分流指引"
+        ],
+        "limitations": [
+          "咨询热线不替代紧急报警，不能假定每个点都有充电设施或能住宿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "有人被困先报位置和现场情况，不等普通咨询回复。",
+        "「这里有人被困，位置是……附近地标是……请告诉我还要提供什么信息。」"
+      ],
+      "actionable_steps_en": [
+        "When someone is trapped, report the location and situation without waiting for a general enquiry response.",
+        "“Someone is trapped here. The location is … The nearest landmark is … What else do you need?”"
+      ],
+      "pitfalls_or_warnings": [
+        "咨询热线不替代紧急报警，不能假定每个点都有充电设施或能住宿。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "district": "Yangpu",
+        "information": "12345",
+        "entrapment": [
+          "110",
+          "119"
+        ],
+        "opening": "dynamic"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20260810/2a8b1fc27b2348469c806cf11b288afe.html",
+          "publisher": "上海市人民政府·杨浦区人民政府",
+          "tier": "S1",
+          "excerpt": "杨浦区2026年8月公告，避险驿站信息咨询12345，人员被困等紧急情况拨110或119，点位动态调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.gz-shelter-activation",
+      "domain": "policies_safety",
+      "subtopic": "emergency_shelter",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州避难场所在名录里，能直接去住吗",
+      "title_en": "Does Guangzhou’s shelter directory mean a site is open",
+      "summary_zh": "广州市应急管理局的场所名录只用于查点。区政府按预警和实际需要决定启用、发布开放或关闭公告。确定启用开放的场所应对避护人员免费开放。",
+      "summary_en": "Guangzhou’s emergency management directory identifies sites. District governments decide activation according to warnings and need and announce openings and closures. Activated facilities are free for people receiving emergency shelter.",
+      "applicability": {
+        "who": "广州临时受灾或需转移的旅客",
+        "when": "找到官方名单，但不清楚是否已启用",
+        "conditions": [
+          "广州市行政区域，按区政府本次公告"
+        ],
+        "limitations": [
+          "不提供日常免费住宿保证。现场要按要求登记，开放及容量需确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按所在区查最新启闭公告，服从现场安置和登记安排。",
+        "「这处避护场所已经开放了吗？请问在哪里登记，还有可接收的名额吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the district’s latest notice and follow staff instructions on registration and placement.",
+        "“Has this shelter been activated? Where do I register and is space available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不提供日常免费住宿保证。现场要按要求登记，开放及容量需确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "authority": "district government",
+        "directory_date": "2026-08-28",
+        "activated_shelter_free": true,
+        "registration": true
+      },
+      "sources": [
+        {
+          "url": "https://yjglj.gz.gov.cn/zwgk/tzgg/content/post_10977895.html",
+          "publisher": "广州市应急管理局",
+          "tier": "S1",
+          "excerpt": "广州应急管理局2026年8月公布全市场所资料附件。"
+        },
+        {
+          "url": "https://yjglj.gz.gov.cn/gkmlpt/content/9/9127/post_9127741.html",
+          "publisher": "广州市应急管理局",
+          "tier": "S1",
+          "excerpt": "广州管理办法第22至26、29条，区政府决定并公告启闭，已开放场所无偿提供避护并实行登记。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.wujiang-water-distress",
+      "domain": "policies_safety",
+      "subtopic": "waterway_reporting",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州吴江航道遇险，协助船方报告时要说什么",
+      "title_en": "Reporting a waterway incident in Wujiang, Suzhou",
+      "summary_zh": "吴江区交通局对船方拨打 12395 的指引要求说明准确位置、船名船号、遇险人数和状况、已采取的措施。已有经纬度可报给接线员。",
+      "summary_en": "Wujiang’s transport authority lists the information boat operators should provide to 12395. Give the location, vessel name and number, people in distress, their situation and steps already taken. Supply coordinates if known.",
+      "applicability": {
+        "who": "在吴江航道协助船方沟通的旅客",
+        "when": "船方报告水上事故，需要转述现场信息",
+        "conditions": [
+          "仅按吴江区航道报险说明，不用于一般航班船票咨询"
+        ],
+        "limitations": [
+          "不猜测位置或人数，不承诺救援时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报已知位置和险情，保持通信畅通，听从接线人员指引。",
+        "「船名和船号是……位置在……有……人遇险，已经采取的措施是……」"
+      ],
+      "actionable_steps_en": [
+        "Report the known location and incident, keep the phone reachable and follow the operator’s instructions.",
+        "“Vessel name and number … Location … People in distress … Actions taken so far …”"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜测位置或人数，不承诺救援时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "district": "Wujiang",
+        "waterway_reporting": "12395",
+        "fields": [
+          "location",
+          "vessel name and number",
+          "people and conditions",
+          "actions taken"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wujiang.gov.cn/zgwj/rdwdjtcx/202512/dd006dd1ca944c4aa0763d33575b633f.shtml",
+          "publisher": "苏州市吴江区交通局",
+          "tier": "S1",
+          "excerpt": "吴江区交通局航道事故答疑列12395报险所需位置、船名船号、人数状况、已采取措施及保持联系。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.hk-shelter-activation-line",
+      "domain": "policies_safety",
+      "subtopic": "emergency_shelter",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港红雨时怎样确认临时庇护中心是否开放",
+      "title_en": "Check Hong Kong temporary shelters during a red rainstorm warning",
+      "summary_zh": "香港民政事务总署列明红雨、黑雨、山泥倾泻警告或八号及以上风球生效时会启动紧急协调中心。启动公告曾列查询电话 2572 8427，协调中心撤销后热线也会停止。",
+      "summary_en": "Hong Kong Home Affairs activates emergency coordination for red or black rainstorm warnings, landslip warnings or cyclone signal 8 and above. Activation notices list 2572 8427 for enquiries. The hotline stops when the center stands down.",
+      "applicability": {
+        "who": "在香港需要临时安置的旅客",
+        "when": "恶劣天气期间需要核对庇护地点",
+        "conditions": [
+          "以当前政府启动公告为准，具体场所按区内需求开放"
+        ],
+        "limitations": [
+          "不是常设全天热线。历史启动公告和庇护名单都不能证明今天有位置。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看香港政府新闻公报最新启用或解除通知，向已启用的协调中心核实地点。",
+        "「我在这个区需要临时安置。现在开放的是哪一个庇护中心？」"
+      ],
+      "actionable_steps_en": [
+        "Check the latest Hong Kong government activation or stand-down notice and confirm the site with the active center.",
+        "“I need temporary accommodation in this district. Which shelter is open now?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不是常设全天热线。历史启动公告和庇护名单都不能证明今天有位置。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "region": "Hong Kong",
+        "active_inquiry": "2572 8427",
+        "permanent_hotline": false,
+        "site_opening": "district discretion"
+      },
+      "sources": [
+        {
+          "url": "https://www.had.gov.hk/en/public_services/emergency_services/emergency.htm",
+          "publisher": "香港民政事务总署",
+          "tier": "S1",
+          "excerpt": "民政事务总署列八号或以上风球、山泥倾泻警告及红黑雨警告下的协调安排，庇护中心按需开放。"
+        },
+        {
+          "url": "https://www.info.gov.hk/gia/general/202607/20/P2026072000239p.htm",
+          "publisher": "香港特区政府新闻公报",
+          "tier": "S1",
+          "excerpt": "2026年7月20日启动公告列查询电话2572 8427。"
+        },
+        {
+          "url": "https://www.info.gov.hk/gia/general/202606/26/P2026062600612p.htm",
+          "publisher": "香港特区政府新闻公报",
+          "tier": "S1",
+          "excerpt": "2026年6月26日另一次解除公告确认热线随协调中心停止。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.hk-mtr-signal-upgrade",
+      "domain": "policies_safety",
+      "subtopic": "weather_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港八号风球升九号，港铁巴士还能等原定时间吗",
+      "title_en": "Hong Kong MTR Bus when signal 8 is upgraded to 9",
+      "summary_zh": "港铁指引列八号信号发出三小时后暂停港铁巴士。若先升至九号或以上，港铁巴士、轻铁及铁路露天段立即暂停。地下段也可能减班或随天气突变停运。",
+      "summary_en": "MTR lists suspension of MTR Bus three hours after signal 8. If signal 9 or above comes first, MTR Bus, Light Rail and open railway sections suspend immediately. Underground services may be limited or stop if conditions worsen.",
+      "applicability": {
+        "who": "香港港铁乘客",
+        "when": "风球升级时判断交通衔接",
+        "conditions": [
+          "只适用于港铁旗下对应服务"
+        ],
+        "limitations": [
+          "三小时并非保证服务窗口。身处安全且有遮蔽的地方应留在原处。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看 MTR Mobile、官网或车站广播，按工作人员安排等候。",
+        "「现在这段线路有露天区间吗？能否确认哪些接驳已经暂停？」"
+      ],
+      "actionable_steps_en": [
+        "Check MTR Mobile, the MTR website or station announcements and follow staff directions.",
+        "“Does this route include an open section? Which connections are suspended?”"
+      ],
+      "pitfalls_or_warnings": [
+        "三小时并非保证服务窗口。身处安全且有遮蔽的地方应留在原处。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "operator": "MTR",
+        "signal_8_bus_suspension_after_hours": 3,
+        "signal_9_plus_immediate": [
+          "MTR Bus",
+          "Light Rail",
+          "open rail sections"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/typhoon_readiness.html",
+          "publisher": "香港铁路有限公司",
+          "tier": "S1",
+          "excerpt": "港铁台风指引分别列八号信号巴士安排、九号及以上露天段及轻铁停运，恶劣情况下可无预告暂停。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.hk-mtr-downgrade",
+      "domain": "policies_safety",
+      "subtopic": "weather_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港风球从九号降为八号，为什么接驳还没恢复",
+      "title_en": "Why a Hong Kong connection may still be down after signal 9 drops to 8",
+      "summary_zh": "从九号或十号降为八号后，铁路露天段须视安全情况逐步恢复，初期班次有限。港铁巴士仍停，指引列降为三号后恢复。",
+      "summary_en": "After signal 9 or 10 drops to 8, open railway sections resume gradually when safe, initially at reduced frequency. MTR Bus remains suspended. MTR lists bus resumption when the signal drops to 3.",
+      "applicability": {
+        "who": "香港港铁换乘旅客",
+        "when": "警告降低时等待服务恢复",
+        "conditions": [
+          "须根据实际降级方向、线路及正常服务时段判断"
+        ],
+        "limitations": [
+          "不重算升八号时的三小时，也不保证首班车或开通时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查车站、MTR Mobile 或官网更新。非运营时段留意开车前消息。",
+        "「列车和接驳巴士都恢复了吗？哪个区间还在等检查？」"
+      ],
+      "actionable_steps_en": [
+        "Check station updates, MTR Mobile or the website. Outside operating hours look for notices before service starts.",
+        "“Have both trains and connecting buses resumed? Which section is still awaiting inspection?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不重算升八号时的三小时，也不保证首班车或开通时刻。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "transition": "9 or 10 down to 8",
+        "open_track": "gradual if safe",
+        "bus_at_downgraded_8": "suspended",
+        "bus_resumption_signal": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/typhoon_readiness.html",
+          "publisher": "香港铁路有限公司",
+          "tier": "S1",
+          "excerpt": "由九号或十号降为八号，露天段需安全确认后逐步恢复，港铁巴士仍停；降三号另列巴士恢复。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r7.policies_safety.hkia-after-storm-seats",
+      "domain": "policies_safety",
+      "subtopic": "weather_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场宣布逐步复航，改签后的座位还要确认吗",
+      "title_en": "Hong Kong airport recovery announcement but no confirmed seat",
+      "summary_zh": "香港机管局在 2026 年 7 月风暴后曾提醒，出发到机场前向航空公司确认最新航班时间和座位安排，另预留交通时间。机场整体复航消息不能确认个人行程。",
+      "summary_en": "In a July 2026 recovery notice, Hong Kong Airport Authority advised confirming both flight timing and seat arrangements with the airline before setting out. Allow extra travel time. General airport recovery news cannot confirm your booking.",
+      "applicability": {
+        "who": "航班受风暴影响的香港机场旅客",
+        "when": "看到复航消息而个人订单尚无确认",
+        "conditions": [
+          "历史恢复公告仅用于说明确认步骤，当前航班与交通看实时渠道"
+        ],
+        "limitations": [
+          "不推断今天航班运行、临时休息设施或港铁服务已恢复。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系承运人确认本人座位，再核对港铁官网或 MTR Mobile 的机场方向服务。",
+        "「机场开始复航了。请确认我的机票是否有确定座位、最新出发时间和报到安排。」"
+      ],
+      "actionable_steps_en": [
+        "Confirm your seat with the carrier, then check airport-bound services on MTR Mobile or the official site.",
+        "“I saw the airport recovery notice. Could you confirm my seat, revised departure time and check-in arrangements?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断今天航班运行、临时休息设施或港铁服务已恢复。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "reference_notice": "2026-07-26",
+        "carrier_checks": [
+          "flight schedule",
+          "seat arrangements"
+        ],
+        "current_operation_verified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/media-centre/press-release/2026/pr_1879",
+          "publisher": "香港机场管理局",
+          "tier": "S1",
+          "excerpt": "2026年7月26日机场管理局恢复公告要求先向航司确认航班时间及座位安排，再前往机场。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/typhoon_readiness.html",
+          "publisher": "香港铁路有限公司",
+          "tier": "S1",
+          "excerpt": "港铁恶劣天气服务更新通过车站、MTR Mobile和官网发布。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    }
+  ]
+}

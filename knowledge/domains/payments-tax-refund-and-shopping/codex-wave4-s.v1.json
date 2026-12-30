@@ -1,0 +1,1064 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave4-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s5.payments_tax_shopping.canon-new-refurbished",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "佳能大陆镜头带到香港或澳门，新品和翻新品都能保修吗",
+      "title_en": "Does Canon cover a mainland lens in Hong Kong or Macao if it is refurbished?",
+      "summary_zh": "佳能中国对镜头、数码相机和数码摄像机列出两套一年维修条款。新品保修区域包括中国大陆、香港和澳门。翻新品的免费维修限中国大陆，不含退换货服务。",
+      "summary_en": "Canon China lists one year of repair coverage for lenses, digital cameras and camcorders. Its new-product warranty covers mainland China, Hong Kong and Macao. Refurbished coverage is mainland-only and provides repair without returns or exchanges under that service.",
+      "applicability": {
+        "who": "准备在大陆买佳能影像产品的旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "适用佳能中国对应新品或翻新品保修卡"
+        ],
+        "limitations": [
+          "港澳维修范围不等于大陆三包在港澳适用。邮寄等杂费另计，官网提示有差异时核对随附保修卡。",
+          "翻新品的一年维修计划本身不含退换。首次作为新品出售时尚未届满的三包责任另按佳能条款核实，不能据此断定任何情况下都不能调换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员在单据上确认是新品还是翻新品，核对保修卡上的编号与实物。",
+        "新品核对购买日期、型号、发票号和销售店印章，保留保修卡与购机发票。"
+      ],
+      "actionable_steps_en": [
+        "Ask the seller to confirm new or refurbished status on the paperwork. Match the warranty serial number to the item.",
+        "For a new item check the date, model, invoice number and seller stamp. Keep both the warranty card and invoice."
+      ],
+      "pitfalls_or_warnings": [
+        "港澳维修范围不等于大陆三包在港澳适用。邮寄等杂费另计，官网提示有差异时核对随附保修卡。"
+      ],
+      "structured_facts": {
+        "product_types": [
+          "数码相机",
+          "相机镜头",
+          "数码摄像机"
+        ],
+        "new_service_regions": [
+          "中国大陆",
+          "香港",
+          "澳门"
+        ],
+        "refurbished_service_regions": [
+          "中国大陆"
+        ],
+        "repair_years": 1,
+        "documents": [
+          "保修卡",
+          "购机发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.canon.com.cn/supports/policy/5364.html",
+          "publisher": "佳能（中国）服务政策",
+          "tier": "S1",
+          "excerpt": "新品条款第9项与翻新品第10项的地域不同，另列保修卡、购机发票与编号要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "product_types",
+        "new_service_regions",
+        "refurbished_service_regions",
+        "repair_years",
+        "documents"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.sony-proof",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "索尼耳机纸质保修卡丢了，订单截图能证明什么",
+      "title_en": "What a Sony headphone order screenshot can prove",
+      "summary_zh": "索尼中国列出能证明真实购机日期的订单截图等凭证。纸质保修卡丢失不补，可在索尼会员中心小程序注册产品并激活电子保修卡。大陆三包服务区域不含港澳台。",
+      "summary_en": "Sony China accepts evidence such as an order screenshot showing the actual purchase date. Lost paper warranty cards are not reissued. An activated electronic card in the Sony membership mini program can serve as the warranty card. Mainland service terms exclude Hong Kong, Macao and Taiwan.",
+      "applicability": {
+        "who": "购买适用索尼中国保修政策耳机的旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "索尼中国销售、可按该页办理保修的型号"
+        ],
+        "limitations": [
+          "截图用于证明购买日期，不保证单凭截图能保修。未核实境外账号能否使用会员小程序。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "丢弃包装前找出纸质保修卡，保留纸质或电子发票，并保存有日期的订单。",
+        "遗失纸卡时，向索尼会员中心查询型号能否注册并激活电子保修卡，再确认受理地区。"
+      ],
+      "actionable_steps_en": [
+        "Before discarding packaging locate the warranty card. Keep your invoice and a dated order record.",
+        "If the paper card is missing, check registration and e-card activation in 索尼会员中心 and confirm where service is available."
+      ],
+      "pitfalls_or_warnings": [
+        "截图用于证明购买日期，不保证单凭截图能保修。未核实境外账号能否使用会员小程序。"
+      ],
+      "structured_facts": {
+        "scope": "索尼中国大陆三包",
+        "date_evidence": "显示真实购买日期的有效订单截图等",
+        "paper_card_reissued": false,
+        "electronic_card": "索尼会员中心小程序注册产品并激活"
+      },
+      "sources": [
+        {
+          "url": "https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html",
+          "publisher": "索尼中国服务支持",
+          "tier": "S1",
+          "excerpt": "3.1、3.2列服务区域、电子保修卡及订单截图适用目的，保修说明载纸卡不补。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "date_evidence",
+        "paper_card_reissued",
+        "electronic_card"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.insta360-region",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在大陆买影石相机，回国能免费送修吗",
+      "title_en": "Getting an Insta360 camera serviced outside the purchase region",
+      "summary_zh": "影石标准售后政策不提供全球联保。非购买地区的指定维修中心按当地库存决定能否处理，受理时只提供付费服务。跨境寄回产生的关税和清关等费用由用户承担。",
+      "summary_en": "For direct personal purchases, Insta360’s standard policy does not provide worldwide warranty coverage. A designated center outside the purchase region may offer paid service depending on local stock. The customer bears any customs duties and clearance costs for cross-border returns.",
+      "applicability": {
+        "who": "在影石官方渠道购买相机的境外旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "官方渠道直接购买自用，适用影石标准售后政策，未使用另有条款的增值服务"
+        ],
+        "limitations": [
+          "不能从海外有服务点推断一定能修。授权第三方平台订单的退换货找销售方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前向影石说明具体版本和回国后的维修地区，确认服务中心、配件供应与收费。",
+        "保存纸质或电子发票，跨境寄修前向影石索取寄修指引并核对额外费用。"
+      ],
+      "actionable_steps_en": [
+        "Give Insta360 the exact version and intended service region. Confirm the designated center, parts availability and charges.",
+        "Keep a paper or electronic invoice. Ask Insta360 for shipping instructions and possible charges before mailing across borders."
+      ],
+      "pitfalls_or_warnings": [
+        "不能从海外有服务点推断一定能修。授权第三方平台订单的退换货找销售方。"
+      ],
+      "structured_facts": {
+        "global_warranty": false,
+        "outside_purchase_region": "按库存酌情受理，仅付费服务",
+        "cross_border_customs_costs": "用户承担",
+        "service_plan_exception": "增值服务冲突时以对应服务条款为准"
+      },
+      "sources": [
+        {
+          "url": "https://onlinemanual.insta360.com/service/zh-cn/service/service-policy",
+          "publisher": "影石 Insta360 官方售后服务政策",
+          "tier": "S1",
+          "excerpt": "标准售后第1、7节区分渠道与跨区维修，非购买区仅视库存提供付费服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "global_warranty",
+        "outside_purchase_region",
+        "cross_border_customs_costs",
+        "service_plan_exception"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.rimowa-functional",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "RIMOWA 旅行箱终生质保也管表面划痕吗",
+      "title_en": "Does RIMOWA’s lifetime suitcase guarantee cover cosmetic scratches?",
+      "summary_zh": "中国大陆官网将 2022 年 7 月 25 日后购买的行李箱功能性损坏列入终生质保。只有表面磨损、功能正常时，品牌可评估维修并报价。包袋和其他特殊产品按各自期限。",
+      "summary_en": "RIMOWA’s mainland site lists lifetime coverage for functional damage to suitcases purchased after July 25, 2022. Cosmetic wear without impairment can be assessed and quoted separately. Bags and special products have separate terms.",
+      "applicability": {
+        "who": "在大陆选购旅行箱并计划带回境外的旅客",
+        "when": "在中国大陆购买、准备带到其他地区使用前",
+        "conditions": [
+          "实际商品属于官网所称行李箱，损坏性质由品牌评估"
+        ],
+        "limitations": [
+          "有全球服务网络不保证每件损坏都免费维修或现场换新。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款时确认商品类别并保存原始收据，别只保留行李箱照片。",
+        "需要服务时向门店、经销商或授权中心说明使用受影响的地方，按要求连同填好的保修申请书或原始收据送检。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the product category and keep the original receipt with your records.",
+        "Explain any loss of function to a store, dealer or authorized center. Present the item with a completed claim form or original receipt as requested."
+      ],
+      "pitfalls_or_warnings": [
+        "有全球服务网络不保证每件损坏都免费维修或现场换新。"
+      ],
+      "structured_facts": {
+        "applies_to": "行李箱",
+        "purchase_after": "2022-07-25",
+        "lifetime_scope": "功能性损坏",
+        "cosmetic_only": "评估报价",
+        "proof_options": [
+          "已填妥保修申请书",
+          "原始收据"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.rimowa.com/cn/zh/care-and-repair",
+          "publisher": "RIMOWA 中国大陆维修保养服务",
+          "tier": "S1",
+          "excerpt": "维修页区分行李箱功能性损坏、非功能性表面磨损和其他品类。"
+        },
+        {
+          "url": "https://www.rimowa.com/cn/zh/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/rimowa-%E8%B4%A8%E4%BF%9D%E6%9C%8D%E5%8A%A1/faq-question-2.html",
+          "publisher": "RIMOWA 中国大陆质保申请帮助",
+          "tier": "S1",
+          "excerpt": "提交时附已填保修申请书或收据原件，由品牌评估。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applies_to",
+        "purchase_after",
+        "lifetime_scope",
+        "cosmetic_only",
+        "proof_options"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.rolex-guarantee",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆买新劳力士，保用证要让店员完成什么",
+      "title_en": "What to check on a new Rolex guarantee before leaving the store",
+      "summary_zh": "全球五年保用保证适用于特约零售商售出的全新劳力士腕表。零售商应在购买时完整填妥保用证、注明日期并注册。保用期内送修时要连同腕表交出保用证。",
+      "summary_en": "The five-year worldwide guarantee applies to new watches sold by Official Rolex Retailers. The retailer must complete and date the card and register the guarantee at purchase. Present the watch with its guarantee card for covered service.",
+      "applicability": {
+        "who": "从大陆劳力士特约零售商买新表的旅客",
+        "when": "店内交接及回国后申请保用时",
+        "conditions": [
+          "由特约零售商售出的全新腕表"
+        ],
+        "limitations": [
+          "不扩大到二手交易或非授权店。正常磨损、遗失、失窃及使用不当造成的损坏不在保用范围。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离店前核对零售商身份、保用证填写情况和日期，请其确认已注册。",
+        "妥善保管保用证。送修时连同腕表交给特约零售商或保用手册所列服务中心。"
+      ],
+      "actionable_steps_en": [
+        "Verify the retailer’s status and the completed, dated card. Ask the retailer to confirm registration.",
+        "Keep the guarantee card. Present it with the watch to an official retailer or a service center listed in the guarantee booklet."
+      ],
+      "pitfalls_or_warnings": [
+        "不扩大到二手交易或非授权店。正常磨损、遗失、失窃及使用不当造成的损坏不在保用范围。"
+      ],
+      "structured_facts": {
+        "condition": "特约零售商售出的全新腕表",
+        "worldwide_years": 5,
+        "retailer_actions": [
+          "填妥保用证",
+          "注明日期",
+          "注册"
+        ],
+        "service_requires": [
+          "腕表",
+          "保用证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/buying-a-rolex/the-rolex-guarantee",
+          "publisher": "劳力士中国大陆保用保证",
+          "tier": "S1",
+          "excerpt": "品牌保用条款列出全球五年、零售商填写注册、送修凭证及排除事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "condition",
+        "worldwide_years",
+        "retailer_actions",
+        "service_requires"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.longines-strap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浪琴机械表和单买的备用表带，全球保修一样长吗",
+      "title_en": "Does a separately bought Longines strap share the mechanical watch warranty?",
+      "summary_zh": "浪琴中文手册列出，2021 年 1 月 1 日起购买的机械腕表保修五年。另买的表带或表链出现材料或制造缺陷，保修为 24 个月，正常磨损与老化除外。",
+      "summary_en": "Longines lists five years for mechanical watches purchased on or after January 1, 2021. Separately sold straps and bracelets have 24 months for material or manufacturing defects. Normal wear and aging are excluded.",
+      "applicability": {
+        "who": "在大陆同时购买机械腕表和备用带的旅客",
+        "when": "结账前核对各件商品的保障时",
+        "conditions": [
+          "适用所引浪琴全球保修条款，表带或表链为单独销售"
+        ],
+        "limitations": [
+          "不能把单售配件期限套到原装配件或把机械表期限套给所有表款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请官方经销商填妥腕表保修卡并写明销售日期。",
+        "另购表带时单独留存购买凭证，核对该配件的保修说明。"
+      ],
+      "actionable_steps_en": [
+        "Have the official retailer complete and date the watch warranty card.",
+        "Keep separate proof of purchase for the extra strap and check its own coverage."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把单售配件期限套到原装配件或把机械表期限套给所有表款。"
+      ],
+      "structured_facts": {
+        "mechanical_purchased_from": "2021-01-01",
+        "mechanical_years": 5,
+        "separately_sold_strap_months": 24,
+        "accessory_scope": "材料或制造缺陷",
+        "excluded": "正常磨损和老化"
+      },
+      "sources": [
+        {
+          "url": "https://api.ecom.longines.com/media/manual/pdf/mode_emploi_l688_061224_zhs.pdf#page=2",
+          "publisher": "浪琴表官方使用手册（简体中文，全球保修第2页）",
+          "tier": "S1",
+          "excerpt": "中文手册第2页分别列机械腕表与单售表带、表链期限及保修卡条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mechanical_purchased_from",
+        "mechanical_years",
+        "separately_sold_strap_months",
+        "accessory_scope",
+        "excluded"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.ps5-mainland-controller",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_border_warranty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国行 PS5 主机和无线控制器保修到同一天吗",
+      "title_en": "Do a mainland PS5 console and its wireless controller have the same warranty?",
+      "summary_zh": "PlayStation 中国大陆条款从销售发票开具日计算，PS5 主机两年、无线控制器一年。服务区域仅限大陆，不含香港、澳门或台湾。",
+      "summary_en": "Under PlayStation’s mainland terms, the invoice date starts two years for a PS5 console and one year for the wireless controller. The service area excludes Hong Kong, Macao and Taiwan.",
+      "applicability": {
+        "who": "在大陆购买 PS5 主机套装的境外旅客",
+        "when": "辨别行货版本或核对保修时",
+        "conditions": [
+          "适用索尼互动娱乐（上海）在大陆生产、销售的产品"
+        ],
+        "limitations": [
+          "不据此判断港澳版主机或境外服务中心能否受理。其他配件期限单独确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认套装适用的销售地区，核对包装内保修卡与产品信息。",
+        "保留发票及其他有效凭证，按开票日分别记录主机和无线控制器期限。"
+      ],
+      "actionable_steps_en": [
+        "Check the distribution region and match the enclosed warranty card to the product.",
+        "Keep the invoice and other valid proof. Track the two coverage periods separately from the invoice date."
+      ],
+      "pitfalls_or_warnings": [
+        "不据此判断港澳版主机或境外服务中心能否受理。其他配件期限单独确认。"
+      ],
+      "structured_facts": {
+        "product": "中国大陆版 PlayStation 5",
+        "start": "销售发票开具日",
+        "console_years": 2,
+        "wireless_controller_years": 1,
+        "service_area": "仅中国大陆"
+      },
+      "sources": [
+        {
+          "url": "https://www.playstation.com/zh-hans-cn/legal/warranties/ps5/",
+          "publisher": "PlayStation 中国大陆保修服务",
+          "tier": "S1",
+          "excerpt": "PS5保修服务表分别列主机和控制器期限，说明适用区域、开票起算及凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "product",
+        "start",
+        "console_years",
+        "wireless_controller_years",
+        "service_area"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.playstation-disc-region",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_product_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "买 PlayStation 实体光盘和兑换券前，分别看哪两个地区",
+      "title_en": "Checking PlayStation disc add-ons and physical vouchers against your region",
+      "summary_zh": "追加内容要与光盘版游戏的授权地区匹配。实体兑换券代码则要与账号地区一致。账号创建后不能更改地区。",
+      "summary_en": "Add-ons must match the disc game’s licensed region. Physical voucher codes must match the account region. An existing account’s region cannot be changed.",
+      "applicability": {
+        "who": "带着现有海外账号在大陆选购实体光盘或兑换券的旅客",
+        "when": "结账、拆封或购买追加内容前",
+        "conditions": [
+          "使用已有 PlayStation 账号，准备使用特定追加内容或代码"
+        ],
+        "limitations": [
+          "这两项核对不保证所有主机版本兼容或提供所需语言，不凭销售地推断授权区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在账号管理选「您的信息」，进入编辑居住地址页面，只查看底部的国家或地区。",
+        "看光盘盒背面小字核对追加内容授权区，再对照实体券标志与账号地区。看不清先问零售商。"
+      ],
+      "actionable_steps_en": [
+        "In Account Management open Your Information and the residential address editor. Read the country or region at the bottom without changing details.",
+        "Check the small print on the case against the add-on region. Match the voucher marking to the account region. Ask the retailer if unclear."
+      ],
+      "pitfalls_or_warnings": [
+        "这两项核对不保证所有主机版本兼容或提供所需语言，不凭销售地推断授权区。"
+      ],
+      "structured_facts": {
+        "disc_region_location": "游戏盒背面授权说明",
+        "addon_matches": "光盘版游戏授权地区",
+        "voucher_matches": "账号地区",
+        "account_region_changeable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.playstation.com/zh-hans-cn/support/account/check-account-country-region/",
+          "publisher": "PlayStation 中国大陆支持",
+          "tier": "S1",
+          "excerpt": "官方说明列账号地区查看路径、游戏盒及兑换券地区对应关系和不可改区限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "disc_region_location",
+        "addon_matches",
+        "voucher_matches",
+        "account_region_changeable"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.huawei-wearable-overseas",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_product_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆买华为手表或手环，回国能配海外手机吗",
+      "title_en": "Will a mainland Huawei wearable pair with a phone bought abroad?",
+      "summary_zh": "华为要求先核实该型号是否在目的地销售，以及手机和华为账号的地区。官方举例，通话手环 B7 仅在大陆销售，配对要求大陆华为账号。其他型号即便能配对，支付等应用也可能有区域差异。",
+      "summary_en": "Huawei advises checking whether the model was sold in your destination and which phone and account regions it supports. Its example, TalkBand B7, requires a mainland Huawei ID. Even a compatible model can have regional limits on payment apps.",
+      "applicability": {
+        "who": "使用海外手机或非大陆华为账号的境外旅客",
+        "when": "在大陆购买手表或手环前",
+        "conditions": [
+          "限华为指引列出的中国大陆版本穿戴设备，港澳台发售版本另查"
+        ],
+        "limitations": [
+          "不按系列名保证全部型号可用。配对成功不能证明境外银行卡或 eSIM 服务可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向华为客服提供完整型号、目的地、手机发售地区和账号注册地区，逐项确认兼容性。",
+        "把需要的显示语言和支付功能分别核实。华为说明设备不支持手机所用语言时可能显示英文。"
+      ],
+      "actionable_steps_en": [
+        "Give Huawei the exact model, destination, phone market and Huawei ID region to check compatibility.",
+        "Verify display language and payment support separately. Huawei says unsupported phone languages can result in an English display."
+      ],
+      "pitfalls_or_warnings": [
+        "不按系列名保证全部型号可用。配对成功不能证明境外银行卡或 eSIM 服务可用。"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆版华为穿戴设备",
+        "checks": [
+          "型号在目的地销售情况",
+          "手机版本",
+          "华为账号地区",
+          "应用地区支持"
+        ],
+        "mainland_id_example": "华为通话手环 B7",
+        "unsupported_language": "英文"
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn15954963/",
+          "publisher": "华为中国消费者支持",
+          "tier": "S1",
+          "excerpt": "华为说明目的地销售和账号限制，举通话手环B7为例，并提示预置应用和语言差异。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "checks",
+        "mainland_id_example",
+        "unsupported_language"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.huawei-windows-display",
+      "domain": "payments_tax_shopping",
+      "subtopic": "regional_product_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "华为笔记本预装 Windows 家庭中文版，装语言包能换英文吗",
+      "title_en": "Can a mainland Huawei laptop switch to English with a language pack?",
+      "summary_zh": "华为明确 Windows 家庭中文版是单语言系统，下载语言包不能直接改系统显示语言。若需要其他显示语言，先核对实际交付的 Windows 版本。",
+      "summary_en": "Huawei identifies Windows 家庭中文版 as a single-language edition. Installing a language pack alone cannot change its display language. Confirm the edition supplied with the actual laptop before buying.",
+      "applicability": {
+        "who": "需要非中文系统界面的境外旅客",
+        "when": "在大陆门店验看华为 Windows 11 笔记本时",
+        "conditions": [
+          "适用预装 Windows 家庭中文版的机型"
+        ],
+        "limitations": [
+          "不能由样机语言推断库存机的授权版本。可能涉及另付费的版本升级，未估价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员在同配置样机打开设置 → 系统 → 系统信息或关于，查看 Windows 规格下的版本。",
+        "核对订单上的预装版本。需要英文界面时，付款前确认是否支持多语言或需另购升级。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to open Settings → System → About on a matching demo unit. Read Edition under Windows specifications.",
+        "Match that edition to the order. If English is essential, check whether multilingual display is included or needs a paid edition upgrade."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由样机语言推断库存机的授权版本。可能涉及另付费的版本升级，未估价。"
+      ],
+      "structured_facts": {
+        "edition": "Windows 家庭中文版",
+        "language_pack_alone_sufficient": false,
+        "check_path": "Settings → System → About → Windows specifications → Edition",
+        "possible_paid_upgrade": "Windows 专业版"
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn00688375/",
+          "publisher": "华为中国消费者支持",
+          "tier": "S1",
+          "excerpt": "华为说明家庭中文版为单语言系统，列有付费升级专业版选项。"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/check-whether-a-version-of-windows-supports-multiple-languages",
+          "publisher": "Microsoft Support",
+          "tier": "S1",
+          "excerpt": "微软支持页列 Windows 版本查看入口和单语言限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "edition",
+        "language_pack_alone_sufficient",
+        "check_path",
+        "possible_paid_upgrade"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.hermes-sms",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海爱马仕自提，能把短信转给朋友代领吗",
+      "title_en": "Can a friend collect a Hermès order in Shanghai with a forwarded text?",
+      "summary_zh": "Hermes.cn 的专卖店自提限下单人本人。上海门店的到店时间通常为 2–3 个工作日，收到到货短信后 10 天内领取。转发短信无效，取货门店不能改寄其他地址。",
+      "summary_en": "Hermes.cn requires personal collection. Shanghai store delivery usually takes two to three business days. Collect within ten days of receiving the arrival text. Forwarded messages are invalid and the pickup store cannot reroute the order.",
+      "applicability": {
+        "who": "在上海短暂停留、使用爱马仕中国官网的境外旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "结账时可选上海指定专卖店且能接收到货短信"
+        ],
+        "limitations": [
+          "预计备货时间不保证到店日期。未核实境外号码收信或具体门店当日营业。",
+          "取货说明前段列身份证或护照，后段只提身份证。仅持护照时如有疑问，请先向所选店确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下单前对照离沪时间，确认取货人就是下单人，姓名和预留证件信息一致。",
+        "等到货通知后，带原始短信和与订单一致的护照到所选店。"
+      ],
+      "actionable_steps_en": [
+        "Compare your departure date with expected availability and make sure the buyer will collect using matching ID.",
+        "Wait for the arrival text and bring the original message and matching passport to the selected store."
+      ],
+      "pitfalls_or_warnings": [
+        "预计备货时间不保证到店日期。未核实境外号码收信或具体门店当日营业。"
+      ],
+      "structured_facts": {
+        "channel": "Hermes.cn 上海指定专卖店",
+        "typical_arrival_business_days": [
+          2,
+          3
+        ],
+        "collect_within_days_of_sms": 10,
+        "proxy_allowed": false,
+        "forwarded_sms_accepted": false,
+        "rerouting_by_store": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hermes.cn/cn/zh/faq/online-shopping/collect-store/",
+          "publisher": "爱马仕中国专卖店取货说明",
+          "tier": "S1",
+          "excerpt": "上海到店通常2至3个工作日，通知后10天内由本人持原短信和相符证件领取，不代提或改寄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "typical_arrival_business_days",
+        "collect_within_days_of_sms",
+        "proxy_allowed",
+        "forwarded_sms_accepted",
+        "rerouting_by_store"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.cartier-photo-id",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "卡地亚官网买礼物，能用收礼人护照取货吗",
+      "title_en": "Can a gift recipient collect your Cartier China order with their passport?",
+      "summary_zh": "卡地亚中国官网精品店提货只交给下单人。需出示订单提取短信和带照片的正式身份证明，证件姓名须与订单一致。护照在接受的证件之列。",
+      "summary_en": "Cartier China releases a boutique pickup order only to the person who placed it. The collection text and official photo ID are required. A passport is accepted if its name matches the order.",
+      "applicability": {
+        "who": "准备在大陆官网下单、由精品店交付礼物的境外旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "订单配送选项实际提供精品店提货"
+        ],
+        "limitations": [
+          "不接受他人代领。官网配送也排除香港、澳门，不能假定可以改寄港澳酒店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确定谁能亲自到店，再由这位旅客按其护照姓名下单并核对手机号。",
+        "收到提取短信后本人带护照到所选精品店出示两项凭证。"
+      ],
+      "actionable_steps_en": [
+        "Decide who can attend in person. That traveler should order using their passport name and check the phone number.",
+        "Once notified, present the collection text and matching passport yourself at the chosen boutique."
+      ],
+      "pitfalls_or_warnings": [
+        "不接受他人代领。官网配送也排除香港、澳门，不能假定可以改寄港澳酒店。"
+      ],
+      "structured_facts": {
+        "channel": "Cartier 中国大陆官网精品店提货",
+        "collector": "下单人本人",
+        "evidence": [
+          "订单提取短信",
+          "同名带照片的正式证件，含护照"
+        ],
+        "excluded_delivery_regions": [
+          "香港",
+          "澳门"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cartier.cn/services/your-purchase-concierge/faq/transportation-and-distribution",
+          "publisher": "卡地亚中国大陆运输与配送帮助",
+          "tier": "S1",
+          "excerpt": "精品店提货仅限下单人，要求同名照片证件及短信。大陆官网配送排除港澳。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "collector",
+        "evidence",
+        "excluded_delivery_regions"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.lv-shenzhen-mixc",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "路易威登深圳两家万象城，怎么认准自提点和代领规则",
+      "title_en": "Which Shenzhen MixC is on my Louis Vuitton pickup order?",
+      "summary_zh": "中国官网条款分别列出南山区深圳湾万象城（科苑南路 2888 号）和罗湖万象城（宝安南路 1881 号）。按通知到指定店取货。需代领要事先联系顾客服务中心，可能被拒。",
+      "summary_en": "The terms distinguish Shenzhen Bay MixC in Nanshan, 2888 Keyuan South Road, from Luohu MixC, 1881 Bao’an South Road. Follow the named store in your notice. Third-party pickup requires advance contact and may be refused. Confirm availability on your actual order.",
+      "applicability": {
+        "who": "路易威登中国官网深圳店取订单的境外旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "通知明确指定其中一家门店"
+        ],
+        "limitations": [
+          "名单不能证明当日营业或可跨店领取。未在保留期内领取会取消订单，未提货款原路退回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对店名、区和路名。从通知可领取当天起算 14 天，安排在所选店营业时段内领取。",
+        "带提货邮件或短信，当场检查商品，有损坏立即告知员工。需要发票时向取货店索取。"
+      ],
+      "actionable_steps_en": [
+        "Match the branch, district and street. The 14-day window includes the day the ready notice is issued. Check opening times before visiting.",
+        "Bring the pickup email or text, inspect the item at handover and report damage immediately. Ask the pickup store for the invoice if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "名单不能证明当日营业或可跨店领取。未在保留期内领取会取消订单，未提货款原路退回。"
+      ],
+      "structured_facts": {
+        "locations": {
+          "深圳南山区店": "深圳湾万象城，科苑南路2888号",
+          "深圳罗湖店": "万象城一期，宝安南路1881号"
+        },
+        "hold_days_including_notice": 14,
+        "proxy": "提前联系客户服务，可能拒绝",
+        "invoice_issuer": "所选提货店",
+        "missed_pickup": "取消，未提货款原路退回"
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国官方线上旗舰店销售条款",
+          "tier": "S1",
+          "excerpt": "第5.2、6.7至6.10条载取货店、发票、交接检查、代领及未提货处理。"
+        },
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/faq/delivery/how-to-collect-in-store-china",
+          "publisher": "路易威登中国专卖店取货帮助",
+          "tier": "S1",
+          "excerpt": "通知当日起保留14天，需出示取货邮件或短信。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "locations",
+        "hold_days_including_notice",
+        "proxy",
+        "invoice_issuer",
+        "missed_pickup"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.ikea-warehouse-collection",
+      "domain": "payments_tax_shopping",
+      "subtopic": "direct_store_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家自提能寄存到旅程最后一天吗",
+      "title_en": "Can IKEA hold a pickup order until the last day of a trip?",
+      "summary_zh": "宜家中国的门店与仓库自提要求收到短信或 App 推送后 24 小时内取走。逾期按退货处理。自提地点可能是商场，也可能是仓库自提点。",
+      "summary_en": "IKEA China asks you to collect within 24 hours of its SMS or app notification. Uncollected items are processed as returns. The location may be a store or a warehouse pickup point.",
+      "applicability": {
+        "who": "在大陆使用宜家线上自提服务的旅客",
+        "when": "在大陆线上下单选门店自提或安排取货时",
+        "conditions": [
+          "结账页确实提供自提，持有取货短信或线上订单"
+        ],
+        "limitations": [
+          "24 小时是收到通知后的取货期限，不代表网点全天开放。自行运输损坏由顾客承担。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按订单页确认具体提货点，核对包装尺寸和车辆空间再选自提。",
+        "按通知到店或仓库出示短信或线上订单页。旅程不合适时不要依赖网点长期存放。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact collection point, package size and vehicle space before selecting pickup.",
+        "Follow the notification to the store or warehouse and show the SMS or online order page. Do not rely on extended storage."
+      ],
+      "pitfalls_or_warnings": [
+        "24 小时是收到通知后的取货期限，不代表网点全天开放。自行运输损坏由顾客承担。"
+      ],
+      "structured_facts": {
+        "pickup_types": [
+          "宜家商场",
+          "宜家仓库自提点"
+        ],
+        "after_notice_hours": 24,
+        "proof_options": [
+          "短信",
+          "线上订单页"
+        ],
+        "overdue": "退货处理"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/click-collect/",
+          "publisher": "宜家中国门店提货服务",
+          "tier": "S1",
+          "excerpt": "自提服务列出商场或仓库、短信或订单页凭证、收到通知后24小时及自行运输责任。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pickup_types",
+        "after_notice_hours",
+        "proof_options",
+        "overdue"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.lv-perfume-seal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sealed_goods_return",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "路易威登网购香水还想保留退货选择，能拆外膜试闻吗",
+      "title_en": "Can I unwrap Louis Vuitton perfume and still use the online change-of-mind policy?",
+      "summary_zh": "路易威登中国官网规定，符合七日改变主意退货条件的香水，盒外透明塑封膜或封口防揭贴纸要保持原始密封。唇膏、润唇膏和眼影的外盒防揭贴也要完整。",
+      "summary_en": "Louis Vuitton China requires the original cellophane or tamper seal on perfume boxes to remain intact for eligible seven-day change-of-mind returns. Lipstick, lip balm and eye shadow also require intact box seals. This online policy excludes in-store purchases and personalized items.",
+      "applicability": {
+        "who": "在中国大陆官网购买香水或彩妆的旅客",
+        "when": "准备开封或把网购商品送人前",
+        "conditions": [
+          "限适用第8条的官网订单，期限自收到商品之日起算"
+        ],
+        "limitations": [
+          "不适用于专卖店现场购买或个性化订制。礼品服务由购买人行使取消权，瑕疵问题另行处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "想保留改变主意退货的选择，先保持外膜或封贴完整，保留原盒、赠品、销售单据和已开纸票。",
+        "由购买人通过官网列明的顾客服务渠道咨询退货，确认行程能配合收件及检查。"
+      ],
+      "actionable_steps_en": [
+        "If you may change your mind, leave the seal intact and keep the box, gifts, sales documents and any paper invoice.",
+        "The buyer should contact the official service channel and check that pickup and inspection fit the itinerary."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于专卖店现场购买或个性化订制。礼品服务由购买人行使取消权，瑕疵问题另行处理。"
+      ],
+      "structured_facts": {
+        "channel": "路易威登中国官网适格订单",
+        "change_of_mind_days_from_receipt": 7,
+        "perfume_seal": "透明塑封膜或防揭贴保持原始密封",
+        "cosmetics": [
+          "唇膏",
+          "润唇膏",
+          "眼影"
+        ],
+        "gift_cancellation_by": "购买人"
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国官方线上旗舰店销售条款",
+          "tier": "S1",
+          "excerpt": "第8.1、8.3及8.5至8.9条规定原封、收取检查、礼品取消人和适用渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "change_of_mind_days_from_receipt",
+        "perfume_seal",
+        "cosmetics",
+        "gift_cancellation_by"
+      ]
+    },
+    {
+      "id": "cdx_s5.payments_tax_shopping.wuhan-pilot-sealed-bag",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sealed_tax_refund_pickup",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉 SKP 或武商梦时代退税商品，封袋后还能加礼品纸吗",
+      "title_en": "Can I gift-wrap a sealed tax-refund purchase at Wuhan SKP or Wushang Mengshidai?",
+      "summary_zh": "武汉「一单一包一码」试点自愿参加，商店不得另收标准袋费用。袋内要能看清商品原包装上的品种、规格和数量，不能另加礼品包装、在袋上涂抹、加贴或遮住商品及单据。",
+      "summary_en": "Wuhan’s one-form, one-bag, one-code pilot is optional. The store cannot charge for the standard bag. Keep the original product type, specifications and quantity visible. Do not add gift wrap, mark the bag or put extra stickers on it.",
+      "applicability": {
+        "who": "在武汉试点商场有退税资质的门店购买实物的境外旅客",
+        "when": "门店封袋交货至离境验核前",
+        "conditions": [
+          "商店实际参加试点，旅客选择该模式"
+        ],
+        "limitations": [
+          "不代表商场内每家店都参与。密封袋完整也不保证免检，离境时仍按海关要求办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让店员把申请单放在袋外专用位置或贴上对应二维码，核对一单一袋一码。",
+        "保持袋子清洁完整。若破损，向离境海关主动报告并配合可能的开袋查验，随后到代理点办后续手续。"
+      ],
+      "actionable_steps_en": [
+        "Have staff place the form in the outer sleeve or attach its matching QR code. Check that each bag matches one form and code.",
+        "Keep the bag clean and intact. Report any damage to departure Customs and cooperate if asked to open it. Then complete the remaining steps with the refund agent."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表商场内每家店都参与。密封袋完整也不保证免检，离境时仍按海关要求办理。"
+      ],
+      "structured_facts": {
+        "pilot_malls": [
+          "武汉恒隆广场",
+          "武商MALL",
+          "武汉SKP",
+          "武商梦时代",
+          "武商城市奥莱"
+        ],
+        "eligible_stores": "试点内已备案退税门店",
+        "voluntary": true,
+        "extra_bag_fee_cny": 0,
+        "label": "申请单外层专用处或对应二维码",
+        "damaged_bag": "主动向海关报告并配合验核"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml",
+          "publisher": "武汉市商务局、武汉市财政局、武汉海关、武汉市税务局",
+          "tier": "S1",
+          "excerpt": "四部门试点通知明确范围、自愿和免费封装、原包装可见、不得加包及破损报告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pilot_malls",
+        "eligible_stores",
+        "voluntary",
+        "extra_bag_fee_cny",
+        "label",
+        "damaged_bag"
+      ]
+    }
+  ]
+}
