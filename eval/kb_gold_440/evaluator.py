@@ -1343,41 +1343,69 @@ def _collect_allowed_phone_digits(
     return allowed
 
 
-def _is_negated(text: str, match_start: int) -> bool:
-    prefix = text[max(0, match_start - 36):match_start]
-    return _NEGATED_BEFORE_RE.search(prefix) is not None
-
-
-_INTERROGATIVE_LEAD_RE = re.compile(
-    r'(?:\b(?:does|do|did|will|would|can|could|is|are|whether)\b|是否|能否|能不能|会不[会會]|會不會)',
+_REASSURANCE_NON_NEGATION_RE = re.compile(
+    r'(?:'
+    r"\b(?:(?:do\s+not|don['’]t|not\s+to|never)\s+(?:worry|hesitate|doubt|fear)|"
+    r"no\s+(?:worries|problem|doubt|need\s+to\s+worry)|not\s+a\s+problem)\b"
+    r'|(?:不要|别|別|不用|无需|無需)(?:担心|擔心|怕|犹豫|猶豫|客气|客氣)'
+    r')',
     re.IGNORECASE,
 )
-_ZH_QUESTION_PARTICLE_END_RE = re.compile(r'[吗嗎呢]\s*[?？]$')
+
+
+def _is_negated(text: str, match_start: int) -> bool:
+    prefix = text[max(0, match_start - 36):match_start]
+    cleaned = _REASSURANCE_NON_NEGATION_RE.sub(' ', prefix)
+    return _NEGATED_BEFORE_RE.search(cleaned) is not None
+
+
+_CLAUSE_LEFT_SEPS: tuple[str, ...] = (
+    '.', '!', '！', '。', '?', '？', '\n', ',', '，', ';', '；', '—', '–',
+)
+_CLAUSE_RIGHT_FORBIDDEN_SEPS: tuple[str, ...] = (
+    '.', '!', '！', '。', '\n', ',', '，', ';', '；', '—', '–', ':', '：',
+)
+_CLAUSE_LEADING_DECORATION_RE = re.compile(
+    r'^(?:\s*(?:[-*•]|\d+\.)\s*|\s*\[(?:Official Fact|Community Experience)\s*/\s*S[123]\]\s*)+',
+    re.IGNORECASE,
+)
+_INTERROGATIVE_LEAD_ANCHORED_RE = re.compile(
+    r'^(?:'
+    r'(?:does|do(?!\s+not\b)|did|will|would|can|could|is|are|whether)\b'
+    r'|是否|能否|能不能|会不[会會]|會不會'
+    r')',
+    re.IGNORECASE,
+)
+_ZH_INTERROGATIVE_MODAL_RE = re.compile(
+    r'(?:是否|能否|能不能|会不[会會]|會不會|(?:也|还|還)?(?:能|可以|会|會)[^，。；;,.!！\n]{0,4}$)'
+)
+_ZH_QUESTION_PARTICLE_END_RE = re.compile(r'[吗嗎]\s*[?？]$')
+_ZH_RHETORICAL_TAG_END_RE = re.compile(r'(?:对|對|是|好|行|明白|懂|清楚|知道)了?[吗嗎呢]?\s*[?？]$')
 
 
 def _is_interrogative_clause(text: str, match_start: int, match_end: int) -> bool:
-    """Return True strictly when a match sits inside a genuine question heading (not an assertion or rhetorical tag)."""
-    left_bound = max(
-        text.rfind('.', 0, match_start),
-        text.rfind('!', 0, match_start),
-        text.rfind('！', 0, match_start),
-        text.rfind('。', 0, match_start),
-        text.rfind('?', 0, match_start),
-        text.rfind('？', 0, match_start),
-        text.rfind('\n', 0, match_start),
-    )
+    """Return True strictly when a match sits inside a genuine question heading (never declarative or tag questions)."""
+    left_bound = max((text.rfind(sep, 0, match_start) for sep in _CLAUSE_LEFT_SEPS), default=-1)
     clause_start = 0 if left_bound < 0 else left_bound + 1
     q_positions = [pos for ch in ('?', '？') if (pos := text.find(ch, match_end)) >= 0]
     if not q_positions:
         return False
     q_pos = min(q_positions)
-    # Must not cross a declarative sentence terminator before the question mark.
+    # Must not cross any sentence or sub-clause separator (forbids trailing ", right?", "— any other questions?", "，对吗？", etc.).
     between = text[match_end:q_pos]
-    if any(sep in between for sep in ('.', '!', '！', '。', '\n')):
+    if any(sep in between for sep in _CLAUSE_RIGHT_FORBIDDEN_SEPS):
         return False
     prefix = text[clause_start:match_start]
+    stripped_prefix = _CLAUSE_LEADING_DECORATION_RE.sub('', prefix).lstrip()
+    if _INTERROGATIVE_LEAD_ANCHORED_RE.match(stripped_prefix):
+        return True
     full_clause = text[clause_start:q_pos + 1]
-    return bool(_INTERROGATIVE_LEAD_RE.search(prefix) or _ZH_QUESTION_PARTICLE_END_RE.search(full_clause))
+    if _ZH_RHETORICAL_TAG_END_RE.search(full_clause):
+        return False
+    return bool(
+        _ZH_QUESTION_PARTICLE_END_RE.search(full_clause)
+        and _ZH_INTERROGATIVE_MODAL_RE.search(stripped_prefix)
+    )
 
 
 def check_compliance_redlines(
@@ -2873,7 +2901,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.partition == 'verifiable':
             partition_allow = frozenset(('verifiable_domain', 'verifiable_places', 'verifiable_places_and_domain'))
         elif args.partition == 'verifiable-domain':
-            partition_allow = frozenset(('verifiable_domain',))
+            partition_allow = frozenset(('verifiable_domain', 'verifiable_places_and_domain'))
         elif args.partition == 'verifiable-places':
             partition_allow = frozenset(('verifiable_places', 'verifiable_places_and_domain'))
         elif args.partition == 'pending-domain-ingest':

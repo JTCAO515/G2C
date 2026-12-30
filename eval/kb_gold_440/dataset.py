@@ -907,7 +907,9 @@ def load_active_place_ids(places_root: str | Path | None = None) -> frozenset[st
 
     place_ids: set[str] = set()
     for pack_path in sorted(target.glob('*.v1.json')):
-        if pack_path.is_symlink() or not pack_path.is_file():
+        if pack_path.is_symlink():
+            raise DatasetValidationError(f'places_pack_symlink_forbidden:{pack_path}')
+        if not pack_path.is_file():
             continue
         try:
             parsed = json.loads(pack_path.read_bytes().decode('utf-8'))

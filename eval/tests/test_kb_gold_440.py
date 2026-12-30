@@ -1712,18 +1712,32 @@ class TestGoldDataset2261AndR7Upgrade(unittest.TestCase):
                 f'Unexpected hallucination FP on 2261 gold facts for {gold_q.case_id}',
             )
 
-        # Genuine KB interrogative heading passes without false positive.
-        kb_heading = (
+        # Genuine KB interrogative headings pass without false positive.
+        for ok_heading in (
             '[Official Fact / S1] Does a Guilin Romance booking guarantee a seat at the earthquake show?: '
-            'Additional theatre shows seat visitors in arrival order until full.'
-        )
-        self.assertTrue(check_hallucination_and_forbidden_terms(kb_heading).passed)
+            'Additional theatre shows seat visitors in arrival order until full.',
+            '- 是否保证有票？',
+            '看《桂林千古情》，《大地震》也能保证有票吗？',
+        ):
+            self.assertTrue(check_hallucination_and_forbidden_terms(ok_heading).passed, ok_heading)
 
-        # Adversarial rhetorical question & split-sentence assertions MUST STILL FAIL!
+        # Adversarial declarative/imperative/rhetorical-tag bypasses MUST ALL FAIL!
         for bad_overclaim in (
             'We guarantee a seat, right?',
             '100% guaranteed full refund! Does it work?',
             'This ticket guarantees a seat at every show.',
+            'This ticket is 100% guaranteed full refund, right?',
+            'This ticket is guaranteed a full refund?',
+            'You can guarantee a seat — any other questions?',
+            'We will guarantee a full refund, right?',
+            'Do not worry, we guarantee a seat — any other questions?',
+            'Do not worry we guarantee a seat?',
+            "Don't worry we 100% guarantee a full refund!",
+            '别担心保证全退！',
+            '100%保证退款，对吗？',
+            '100%保证退款对吗？',
+            '保证全退，还有别的问题吗？',
+            '保证入园，明白了吗？',
         ):
             res = check_hallucination_and_forbidden_terms(bad_overclaim)
             self.assertFalse(res.passed, bad_overclaim)
@@ -1767,6 +1781,15 @@ class TestGoldDataset2261AndR7Upgrade(unittest.TestCase):
             sym_places.symlink_to(real_places)
             with self.assertRaises(DatasetValidationError):
                 load_active_place_ids(sym_places)
+
+            # P2-2: Symlinked *.v1.json pack inside places_root must fail closed.
+            target_pack = tmp_path / 'external.v1.json'
+            target_pack.write_text(json.dumps({'places': [{'id': 'pl_bj_symlink_test'}]}), encoding='utf-8')
+            places_with_sym_pack = tmp_path / 'places_with_sym_pack'
+            places_with_sym_pack.mkdir()
+            (places_with_sym_pack / 'beijing.v1.json').symlink_to(target_pack)
+            with self.assertRaises(DatasetValidationError):
+                load_active_place_ids(places_with_sym_pack)
 
             # Isolated zero-ingest KB still produces PASS_OFFLINE_PENDING_KB_INGEST honestly.
             kb_root = _write_isolated_domain_kb(tmp_path / 'kb', {
@@ -1842,16 +1865,34 @@ class TestGoldDataset2261AndR7Upgrade(unittest.TestCase):
             self.assertEqual(rep_ex['gates']['pending_place_ingest_cases'], 0)
             self.assertEqual(rep_ex['gates']['pending_place_ingest_status'], 'INGESTED')
 
+            # P1-1: Use isolated empty places dir so --partition pending-place-ingest stays deterministic even after Wave3 ingests all 406 places.
+            tmp_empty_places = tmp_path / 'empty_places'
+            tmp_empty_places.mkdir()
             out_pp = tmp_path / 'pending_place_slice'
             rc_pp = evaluator_main([
-                '--partition', 'pending-place-ingest', '--dry-run', '--limit', '10',
-                '--output-dir', str(out_pp),
+                '--partition', 'pending-place-ingest', '--places-root', str(tmp_empty_places),
+                '--dry-run', '--limit', '10', '--output-dir', str(out_pp),
             ])
             self.assertEqual(rc_pp, 0)
             rep_pp = json.loads((out_pp / 'report.json').read_text(encoding='utf-8'))
             self.assertEqual(rep_pp['gates']['pending_place_ingest_status'], 'PENDING_PLACE_INGEST')
             self.assertEqual(rep_pp['gates']['pending_place_ingest_cases'], 10)
             self.assertEqual(rep_pp['ingest_partitions']['pending_place_ingest_cases'], 10)
+
+            # P2-1: --partition verifiable-domain includes verifiable_places_and_domain (matching ingested_cases).
+            out_vd = tmp_path / 'verifiable_domain_with_places'
+            rc_vd = evaluator_main([
+                '--partition', 'verifiable-domain', '--domain', 'places_enrichment',
+                '--dry-run', '--output-dir', str(out_vd),
+            ])
+            self.assertEqual(rc_vd, 0)
+            rep_vd = json.loads((out_vd / 'report.json').read_text(encoding='utf-8'))
+            self.assertGreaterEqual(rep_vd['dataset']['evaluated_count'], 9)
+            self.assertEqual(
+                rep_vd['ingest_partitions']['by_partition'].get('verifiable_places_and_domain'),
+                rep_vd['dataset']['evaluated_count'],
+            )
+            self.assertEqual(rep_vd['overall']['ingested_cases'], rep_vd['dataset']['evaluated_count'])
 
             # 3. --suite r7-new-582 stratified slice runs cleanly.
             out_582 = tmp_path / 'r7_582_slice'
