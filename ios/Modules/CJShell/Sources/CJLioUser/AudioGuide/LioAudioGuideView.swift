@@ -47,7 +47,7 @@ private struct LioAudioGuideOwnedHost: View {
 
     init(language: LioLanguage, entitlement: any LioAudioGuideEntitlementProviding) {
         self.language = language
-        _ownedEngine = State(initialValue: LioAudioGuideEngine(entitlement: entitlement, loadDeepToursSynchronously: false))
+        _ownedEngine = State(initialValue: LioAudioGuideEngine(loadDeepToursSynchronously: false, entitlement: entitlement))
     }
 
     var body: some View {
