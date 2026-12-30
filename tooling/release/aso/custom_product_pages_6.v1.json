@@ -390,11 +390,11 @@
         "zh-Hant",
         "zh-Hans"
       ],
-      "target_keywords": "Canton Fair,Guangzhou business,Yiwu market,China eSIM check,Pazhou metro,China trade fair",
-      "promotional_text": "Navigate Canton Fair, Guangzhou & Yiwu work trips with eSIM lock checks, offline Chinese venue taxi cards, face-to-face voice translation, and 11% tax-refund guides.",
-      "web_landing_url": "https://go2china.space/tools/china-esim-compatibility-checker",
+      "target_keywords": "Canton Fair,Guangzhou business,Yiwu market,Pazhou metro,China trade fair,China tax refund",
+      "promotional_text": "Navigate Canton Fair, Guangzhou & Yiwu work trips with offline Chinese venue taxi cards, pre-trip checklists, face-to-face voice translation, and 11% tax-refund guides.",
+      "web_landing_url": "https://go2china.space/tools/china-tax-refund-calculator",
       "secondary_web_landing_urls": [
-        "https://go2china.space/tools/china-tax-refund-calculator"
+        "https://go2china.space/tools/chinese-taxi-address-card"
       ],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-5-canton-fair-yiwu-business&scene=business",
       "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
@@ -415,10 +415,10 @@
         },
         {
           "screen_order": 2,
-          "ocr_headline": "Check iPhone eSIM Lock Before Flying",
-          "subtitle": "Avoid carrier-locked phone surprises—know if you need a local airport SIM",
-          "ui_storyboard_zh": "展示 eSIM 兼容性自检指引（锁网与国行双卡识别及机场实体卡方案）",
-          "compliance_guard_zh": "v1.0.0 不在 App 内售卖 eSIM，仅作行前兼容指引；严守零网络绕行违规词红线"
+          "ocr_headline": "Pre-Trip Entry & Payment Readiness",
+          "subtitle": "Prepare visa-free rules, payment checklists & offline airport tips first",
+          "ui_storyboard_zh": "展示 v1.0.0 行前准备清单（免签核验、支付外卡准备、机场接驳与离线应急卡片）",
+          "compliance_guard_zh": "100% 基于 v1.0.0 已开启实机界面，绝不展示未开启的通讯购卡页；严守零网络绕行违规词红线"
         },
         {
           "screen_order": 3,
@@ -449,7 +449,7 @@
           "compliance_guard_zh": "与 PrivacyInfo.xcprivacy 100% 一致"
         }
       ],
-      "compliance_notes": "Tightened from upstream spec: aligned copy strictly to shipped v1.0.0 free capabilities (removed paid human support promises), replaced browser-only external service page with zero-checkout eSIM checker tool, and gated the plan Universal Link behind iOS UL and web 3.1.1 isolation. Strictly obeys ADR-0010 boundaries and excludes all restricted network-tunneling terminology."
+      "compliance_notes": "Tightened from upstream spec: aligned copy strictly to shipped v1.0.0 free capabilities (removed paid human support promises and disabled eSIM screens per G2C_COMMERCE_ESIM_ENABLED=NO / Apple 2.3.1), replaced browser-only external service page with zero-checkout tax-refund and taxi-card tools, and gated the plan Universal Link behind iOS UL and web 3.1.1 isolation. Strictly obeys ADR-0010 boundaries and excludes all restricted network-tunneling terminology."
     },
     {
       "cpp_id": "cpp-6-offline-menu-translation",

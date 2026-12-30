@@ -95,6 +95,7 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
         viols, _ = validate_aso.validate_cpp_config(
             mutated,
             valid_locales=set(self.base_meta['locales'].keys()),
+            app_flags=self.app_flags,
             web_root=validate_aso.DEFAULT_WEB_ROOT,
         )
         return {v.check for v in viols}
@@ -221,6 +222,61 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
         c = copy.deepcopy(self.base_cpp)
         c['packs'][0]['web_landing_url'] = 'https://go2china.space/tools/does-not-exist-404'
         self.assertIn('web_route_missing', self._cpp_checks(c))
+
+    # --- Red-Team Audit #8 (Apple 2.3.1): eSIM forbidden in visible ASO/CPP copy while G2C_COMMERCE_ESIM_ENABLED=NO ---
+    def test_redteam_audit_8_blocks_esim_in_v1_titles_subtitles_and_cpps_when_flag_off(self):
+        # 1. app_name, subtitle, subtitle_trademark_free_fallback, promotional_text, whats_new
+        for field_name, val in (
+            ('app_name', 'Go2China: China Trip & eSIM'),
+            ('subtitle', '30d Visa-Free, Alipay & eSIM'),
+            ('subtitle', '30d Visa-Free, Alipay & ｅＳＩＭ'),
+            ('subtitle', '30d Visa-Free, Alipay & e\u00adSIM'),
+            ('subtitle_trademark_free_fallback', '30d Visa-Free, eSIM & Maps'),
+            ('promotional_text', 'Buy an eSIM and navigate mainland China offline.'),
+            ('whats_new', 'v1.0 launch with built-in China eSIM support.'),
+        ):
+            with self.subTest(field=field_name, val=val):
+                m = copy.deepcopy(self.base_meta)
+                m['locales']['en-GB'][field_name] = val
+                self.assertIn('esim_disabled_v1', self._meta_checks(m))
+
+        # 2. Korean 이심 in subtitle blocked
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['ko']['subtitle'] = '알리페이·무비자·이심·오프라인'
+        self.assertIn('esim_disabled_v1', self._meta_checks(m))
+
+        # 3. In-app eSIM purchase claim in description blocked
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-US']['description'] += '\n• Buy China eSIM plans directly in the app.'
+        self.assertIn('esim_disabled_v1', self._meta_checks(m))
+
+        # 4. CPP target_keywords, promotional_text, ocr_headline, and screen subtitle blocked
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][4]['target_keywords'] = c['packs'][4]['target_keywords'].replace('China tax refund', 'China eSIM check')
+        self.assertIn('esim_disabled_v1', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][4]['promotional_text'] = 'Navigate Canton Fair with built-in China eSIM lock checks and taxi cards.'
+        self.assertIn('esim_disabled_v1', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][4]['screenshots'][1]['ocr_headline'] = 'Check iPhone eSIM Lock Before Flying'
+        self.assertIn('esim_disabled_v1', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][4]['screenshots'][1]['subtitle'] = 'Install eSIM before flying to Guangzhou'
+        self.assertIn('esim_disabled_v1', self._cpp_checks(c))
+
+        # 5. Flipping G2C_COMMERCE_ESIM_ENABLED on (and removing from forbidden) lifts the v1.0 gate cleanly
+        flags_on = copy.deepcopy(self.app_flags)
+        flags_on['appstore']['forbidden'] = [
+            f for f in flags_on['appstore']['forbidden'] if f != 'G2C_COMMERCE_ESIM_ENABLED'
+        ]
+        flags_on['appstore']['on'].append('G2C_COMMERCE_ESIM_ENABLED')
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-GB']['app_name'] = 'Go2China: China Trip & eSIM'
+        viols, _ = validate_aso.validate_aso_metadata(m, app_flags=flags_on, web_root=validate_aso.DEFAULT_WEB_ROOT)
+        self.assertNotIn('esim_disabled_v1', {v.check for v in viols})
 
     # --- P1-1 & P1-2: CPP v1.0.0 scope guard + trademark-free fallbacks + non-affiliation notice ---
     def test_p1_1_and_p1_2_cpp_v1_scope_trademark_fallbacks_and_non_affiliation(self):

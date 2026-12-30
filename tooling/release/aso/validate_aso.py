@@ -353,6 +353,16 @@ CPP_V1_SCOPE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# 6c. Apple 2.3.1 v1.0 feature-flag lockstep guard: forbids eSIM in user-facing ASO/CPP titles,
+# subtitles, promo & release notes when G2C_COMMERCE_ESIM_ENABLED is off in app_flags.json.
+ESIM_TERM_RE = re.compile(r'(?:\be[\s-]*sim\b|이심)', re.IGNORECASE)
+ESIM_PURCHASE_CLAIM_RE = re.compile(
+    r'(?:\b(?:buy|purchase|order|activate|in-app)\s+(?:a\s+|an\s+|china\s+)?e[\s-]*sim\b'
+    r'|\be[\s-]*sim\s+(?:checkout|store|plans?|packages?|data\s+plans?)\b'
+    r'|(?:购买|購買|开通|開通|内置|內置)\s*e[\s-]*sim|e[\s-]*sim\s*(?:套餐|购卡|購卡))',
+    re.IGNORECASE,
+)
+
 # 7. Competitor trademarks (never allowed anywhere in ASO / CPP).
 COMPETITOR_TRADEMARK_RE = re.compile(
     r'(?:\bTripAdvisor\b|\bLonely\s+Planet\b|\bGoogle\s+Maps\b|\bGoogle\s+Translate\b'
@@ -902,6 +912,44 @@ def _walk_all_strings(obj: Any, prefix: str = '') -> list[tuple[str, str]]:
     return found
 
 
+def _esim_commerce_enabled(app_flags: dict[str, Any] | None) -> bool:
+    """Return True only when app_flags.json explicitly enables G2C_COMMERCE_ESIM_ENABLED in appstore.on."""
+    if not isinstance(app_flags, dict):
+        return False
+    appstore = app_flags.get('appstore')
+    if not isinstance(appstore, dict):
+        return False
+    on_set = set(appstore.get('on', [])) if isinstance(appstore.get('on'), list) else set()
+    forbidden_set = set(appstore.get('forbidden', [])) if isinstance(appstore.get('forbidden'), list) else set()
+    return 'G2C_COMMERCE_ESIM_ENABLED' in on_set and 'G2C_COMMERCE_ESIM_ENABLED' not in forbidden_set
+
+
+def _check_esim_flag_lockstep(text: str, loc: str, *, esim_enabled: bool, purchase_claim_only: bool = False) -> list[Violation]:
+    if esim_enabled:
+        return []
+    violations: list[Violation] = []
+    candidates = [text]
+    nfkc_clean = _strip_invisible_and_nfkc(text)
+    if nfkc_clean != text:
+        candidates.append(nfkc_clean)
+    pat = ESIM_PURCHASE_CLAIM_RE if purchase_claim_only else ESIM_TERM_RE
+    for sample in candidates:
+        for m in pat.finditer(sample):
+            if purchase_claim_only:
+                prefix = sample[max(0, m.start() - 32):m.start()]
+                if re.search(r'(?:no|zero|never|without|not|不|无|無|零)\b[^.!?\n]*$', prefix, re.IGNORECASE):
+                    continue
+            violations.append(
+                Violation(
+                    'esim_disabled_v1',
+                    loc,
+                    f'Apple 2.3.1 violation: {m.group(0)!r} forbidden while G2C_COMMERCE_ESIM_ENABLED is off in app_flags.json',
+                )
+            )
+            return violations
+    return violations
+
+
 def validate_aso_metadata(
     meta: dict[str, Any],
     *,
@@ -910,6 +958,7 @@ def validate_aso_metadata(
 ) -> tuple[list[Violation], dict[str, Any]]:
     violations: list[Violation] = []
     metrics: dict[str, Any] = {}
+    esim_enabled = _esim_commerce_enabled(app_flags)
 
     if meta.get('schema') != 'g2c-app-store-metadata-10lang.v1':
         violations.append(Violation('schema', 'metadata.schema', f'unexpected schema {meta.get("schema")!r}'))
@@ -1080,6 +1129,11 @@ def validate_aso_metadata(
             if field_name != 'keywords':
                 violations.extend(_check_locale_script(loc_code, field_name, val, floc))
 
+            if field_name in ('app_name', 'subtitle', 'promotional_text', 'whats_new'):
+                violations.extend(_check_esim_flag_lockstep(val, floc, esim_enabled=esim_enabled))
+            elif field_name == 'description':
+                violations.extend(_check_esim_flag_lockstep(val, floc, esim_enabled=esim_enabled, purchase_claim_only=True))
+
             # Anti-copy-paste checks against en-US
             if loc_code in NON_EN_LOCALES:
                 en_val = en_entry.get(field_name)
@@ -1159,6 +1213,9 @@ def validate_aso_metadata(
                 violations.append(
                     Violation('trademark_fallback', f'{base}.subtitle_trademark_free_fallback', 'trademark-free fallback must omit third-party marks')
                 )
+            violations.extend(
+                _check_esim_flag_lockstep(tm_sub, f'{base}.subtitle_trademark_free_fallback', esim_enabled=esim_enabled)
+            )
 
         if not isinstance(tm_kw, str) or not tm_kw.strip():
             violations.append(Violation('missing_field', f'{base}.keywords_trademark_free_fallback', 'missing keywords_trademark_free_fallback'))
@@ -1237,10 +1294,12 @@ def validate_cpp_config(
     cpp_doc: dict[str, Any],
     *,
     valid_locales: set[str] | None = None,
+    app_flags: dict[str, Any] | None = None,
     web_root: Path | None = DEFAULT_WEB_ROOT,
 ) -> tuple[list[Violation], dict[str, Any]]:
     violations: list[Violation] = []
     metrics: dict[str, Any] = {}
+    esim_enabled = _esim_commerce_enabled(app_flags)
 
     if cpp_doc.get('schema') != 'g2c-app-store-cpp-6.v1':
         violations.append(Violation('schema', 'cpp.schema', f'unexpected schema {cpp_doc.get("schema")!r}'))
@@ -1329,6 +1388,7 @@ def validate_cpp_config(
                     web_root=web_root,
                 )
             )
+            violations.extend(_check_esim_flag_lockstep(kws, f'{base}.target_keywords', esim_enabled=esim_enabled))
             for tok in toks:
                 if tok in global_keywords:
                     violations.append(
@@ -1360,6 +1420,7 @@ def validate_cpp_config(
                     web_root=web_root,
                 )
             )
+            violations.extend(_check_esim_flag_lockstep(promo, f'{base}.promotional_text', esim_enabled=esim_enabled))
 
         # Web landing URLs (must be HTTPS go2china.space, canonical, existing web/ route, NEVER excluded/checkout/layover)
         web_urls: list[tuple[str, Any]] = [(f'{base}.web_landing_url', pack.get('web_landing_url'))]
@@ -1445,6 +1506,7 @@ def validate_cpp_config(
                             web_root=web_root,
                         )
                     )
+                    violations.extend(_check_esim_flag_lockstep(head, f'{sloc}.ocr_headline', esim_enabled=esim_enabled))
                 for sfield in ('subtitle', 'ui_storyboard_zh', 'compliance_guard_zh'):
                     sval = scr.get(sfield, '')
                     if not isinstance(sval, str) or not sval.strip():
@@ -1459,6 +1521,8 @@ def validate_cpp_config(
                                 web_root=web_root,
                             )
                         )
+                        if sfield == 'subtitle':
+                            violations.extend(_check_esim_flag_lockstep(sval, f'{sloc}.subtitle', esim_enabled=esim_enabled))
 
         cnotes = pack.get('compliance_notes', '')
         if not isinstance(cnotes, str) or not cnotes.strip():
@@ -1554,7 +1618,7 @@ def run_validation(
         valid_locales = set(meta['locales'].keys()) if isinstance(meta.get('locales'), dict) else set()
 
     if cpp_doc is not None:
-        cv, cpp_metrics = validate_cpp_config(cpp_doc, valid_locales=valid_locales, web_root=web_root)
+        cv, cpp_metrics = validate_cpp_config(cpp_doc, valid_locales=valid_locales, app_flags=app_flags, web_root=web_root)
         violations.extend(cv)
 
     violations = _dedupe_violations(violations)
