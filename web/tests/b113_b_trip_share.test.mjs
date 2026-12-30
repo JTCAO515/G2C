@@ -1,0 +1,292 @@
+// Build 113-B (#2969): Comprehensive tests for Login-Free Interactive Trip Share H5 Engine,
+// Calendar View, Offline SVG Map Timeline, One-Click Clone Deep Link (`go2china://trip/clone?...`),
+// Pure-Chinese BrightFace Single-Ack Driver Cards, Zero-PII Validation & Zero Unsafe DOM Sinks.
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEB = path.resolve(__dirname, '..');
+
+const {
+  SUPPORTED_APP_LOCALES,
+  SUPPORTED_WEB_LOCALES,
+  TRIP_SHARE_H5_COPY,
+  addDaysToIsoDate,
+  assertTripShareH5ZeroPii,
+  buildInteractiveCalendarDays,
+  buildMapTimeline,
+  buildStopBrightFaceDriverCard,
+  buildTripCloneDeepLink,
+  classifyTimePeriod,
+  detectTripShareH5Pii,
+  filterCalendarDays,
+  sanitizeTripShareH5Trip,
+} = await import(pathToFileURL(path.join(WEB, 'src/lib/trip-share-h5.ts')).href);
+
+const SAMPLE_RAW_TRIP = {
+  title: 'Beijing & Shanghai 3-Day Classic',
+  locale: 'de-DE',
+  city_keys: ['CN_110000', 'CN_310000', 'INVALID_CITY'],
+  // Private fields MUST be silently stripped by allowlist sanitizer when strictRejectForbiddenKeys=false
+  room_number: '1208',
+  booking_ref: 'BK998877',
+  passport_no: 'E12345678',
+  days: [
+    {
+      day_index: 1,
+      city_label: 'Beijing',
+      theme: 'Imperial Axis',
+      stops: [
+        {
+          place_id: 'pl_bj_gugong',
+          name_en: 'Forbidden City',
+          name_zh: '故宫博物院',
+          area_label: 'Dongcheng District',
+          category: 'sight',
+          time_slot: '09:00 - 12:00',
+          public_address_zh: '北京市东城区景山前街4号',
+          official_only: true,
+          official_booking_rule: 'Reserve via official WeChat mini-program 7 days in advance.',
+          notes_public: 'Enter from Meridian Gate (Wumen).',
+          lat: 39.9163,
+          lng: 116.3972,
+          guest_name: 'Alice Smith', // stripped by positive allowlist
+        },
+        {
+          place_id: 'pl_bj_jingshan',
+          name_en: 'Jingshan Park',
+          name_zh: '景山公园',
+          area_label: 'Xicheng District',
+          category: 'park',
+          time_slot: '14:30 - 16:00',
+          public_address_zh: '北京市西城区景山西街44号',
+          official_only: false,
+          notes_public: 'Panoramic view over the palace rooftops.',
+          lat: 39.9254,
+          lng: 116.3967,
+        },
+      ],
+    },
+    {
+      day_index: 2,
+      city_label: 'Shanghai',
+      theme: 'Waterfront Night',
+      stops: [
+        {
+          place_id: 'pl_sh_bund',
+          name_en: 'The Bund',
+          name_zh: '外滩',
+          area_label: 'Huangpu District',
+          category: 'walk',
+          time_slot: '19:00 - 21:00',
+          public_address_zh: '上海市黄浦区中山东一路',
+          official_only: false,
+          lat: 31.2400,
+          lng: 121.4900,
+        },
+      ],
+    },
+  ],
+};
+
+test('Positive allowlist sanitizer strips private keys and enforces zero-PII NFKC + zero-width firewall', () => {
+  const clean = sanitizeTripShareH5Trip(SAMPLE_RAW_TRIP);
+  assert.equal(clean.schema, 'G2C-trip-share.1');
+  assert.equal(clean.locale, 'de');
+  assert.deepEqual(clean.city_keys, ['CN_110000', 'CN_310000']);
+  assert.equal(clean.days_count, 2);
+  assert.equal('room_number' in clean, false);
+  assert.equal('booking_ref' in clean, false);
+  assert.equal('passport_no' in clean, false);
+  assert.equal('guest_name' in clean.days[0].stops[0], false);
+  assertTripShareH5ZeroPii(clean);
+
+  // Strict mode rejects forbidden keys outright
+  assert.throws(
+    () => sanitizeTripShareH5Trip(SAMPLE_RAW_TRIP, { strictRejectForbiddenKeys: true }),
+    /trip_share_h5_forbidden_key/,
+  );
+
+  // Zero-PII value scanner catches NFKC fullwidth, zero-width, room, PNR, passport, phone, email, card, allergy
+  const vectors = [
+    'alice@example.com',
+    '110105199003071234',
+    '+86 138-0013-8000',
+    '138\u200b0013\u200c8000',
+    '(415) 555-0199',
+    'Room 1208',
+    'Ｒｏｏｍ　１２０８',
+    '房号：808',
+    '北京市朝阳区建国路88号1208室',
+    'Zimmer 305',
+    'Booking Ref: BK998877',
+    '订单号：ORD20261230',
+    'Passport No: E12345678',
+    '护照号：Ｅ１２３４５６７８',
+    'E1234\u200b5678',
+    'DE89370400440532013000',
+    '4532 0151 1283 0366',
+    'CVV: 742',
+    'Guest: John Smith',
+    '入住人：张三',
+    'Peanut allergy severe',
+  ];
+  for (const sample of vectors) {
+    assert.ok(detectTripShareH5Pii(sample) !== null, `Expected PII hit for: ${sample}`);
+    assert.throws(() => assertTripShareH5ZeroPii({ note: sample }), /trip_share_h5_pii_blocked/);
+  }
+
+  // Legitimate Chinese street address (号) MUST NOT false-positive as a room number
+  assert.equal(detectTripShareH5Pii('上海市静安区延安中路1218号'), null);
+  assert.equal(detectTripShareH5Pii('北京市东城区王府井东街8号'), null);
+
+  // Trailing PII past max_len (120 chars) MUST still be caught before truncation
+  const paddedLeak = `${'A'.repeat(130)} Room 1208`;
+  assert.throws(
+    () =>
+      sanitizeTripShareH5Trip({
+        title: paddedLeak,
+        days: [{ day_index: 1, stops: [{ name_en: 'Temple of Heaven' }] }],
+      }),
+    /trip_share_h5_pii_blocked/,
+  );
+});
+
+test('Interactive calendar view computes UTC ISO dates, leap-year safety, and time-period buckets', () => {
+  const clean = sanitizeTripShareH5Trip(SAMPLE_RAW_TRIP);
+  const days = buildInteractiveCalendarDays(clean, '2026-12-30');
+  assert.equal(days.length, 2);
+  assert.equal(days[0].isoDate, '2026-12-30');
+  assert.equal(days[1].isoDate, '2026-12-31');
+  assert.equal(days[0].stopCount, 2);
+  assert.equal(days[0].officialOnlyCount, 1);
+  assert.equal(days[0].taxiCardCount, 2);
+  assert.deepEqual(days[0].periodCounts, { morning: 1, afternoon: 1, evening: 0, flexible: 0 });
+  assert.deepEqual(days[1].periodCounts, { morning: 0, afternoon: 0, evening: 1, flexible: 0 });
+
+  assert.equal(filterCalendarDays(days, 'all').length, 2);
+  assert.equal(filterCalendarDays(days, 2).length, 1);
+  assert.equal(filterCalendarDays(days, 2)[0].cityLabel, 'Shanghai');
+
+  // Strict invalid date rejection (2026-02-30 does not roll over to March 2)
+  assert.deepEqual(addDaysToIsoDate('2026-02-30', 0), { isoDate: null, weekdayIndex: null });
+  assert.deepEqual(addDaysToIsoDate('2028-02-28', 1), { isoDate: '2028-02-29', weekdayIndex: 2 });
+
+  assert.equal(classifyTimePeriod('08:30'), 'morning');
+  assert.equal(classifyTimePeriod('14:00'), 'afternoon');
+  assert.equal(classifyTimePeriod('19:30'), 'evening');
+  assert.equal(classifyTimePeriod(null), 'flexible');
+});
+
+test('Map timeline supports both projected public POI coords and schematic offline order without fabricating GPS', () => {
+  const clean = sanitizeTripShareH5Trip(SAMPLE_RAW_TRIP);
+
+  // With verified public coordinates -> aspect-projected SVG points in [12..88]
+  const projected = buildMapTimeline(clean, 'all');
+  assert.equal(projected.coordinateMode, 'public_poi_projected');
+  assert.equal(projected.nodes.length, 3);
+  assert.equal(projected.legs.length, 2);
+  assert.equal(projected.legs[0].sameDay, true);
+  assert.equal(projected.legs[1].sameDay, false);
+  for (const node of projected.nodes) {
+    assert.ok(node.x >= 10 && node.x <= 90, `x out of bounds: ${node.x}`);
+    assert.ok(node.y >= 10 && node.y <= 90, `y out of bounds: ${node.y}`);
+    assert.ok(node.brightFaceDriverCard !== null);
+    assert.equal((node.brightFaceDriverCard.fullTextZh.match(/您好/g) || []).length, 1);
+    assert.equal((node.brightFaceDriverCard.fullTextZh.match(/谢谢/g) || []).length, 1);
+  }
+
+  // Without coordinates -> deterministic schematic order (never fabricates GPS coords)
+  const noCoords = sanitizeTripShareH5Trip({
+    title: 'Xi’an & Chengdu Highlights',
+    days: [
+      {
+        day_index: 1,
+        city_label: 'Xi’an',
+        stops: [
+          { name_en: 'Terracotta Warriors', name_zh: '秦始皇帝陵博物院' },
+          { name_en: 'Ancient City Wall', name_zh: '西安城墙' },
+        ],
+      },
+    ],
+  });
+  const schematic = buildMapTimeline(noCoords, 'all');
+  assert.equal(schematic.coordinateMode, 'schematic_order');
+  assert.equal(noCoords.days[0].stops[0].lat, null);
+  assert.equal(noCoords.days[0].stops[0].lng, null);
+  assert.equal(schematic.nodes.length, 2);
+  assert.equal(schematic.legs.length, 1);
+
+  // BrightFace stop driver card rejects non-Chinese script leakage & enforces single 您好/谢谢
+  assert.equal(buildStopBrightFaceDriverCard({ name_zh: 'Forbidden City', public_address_zh: null }), null);
+  const bf = buildStopBrightFaceDriverCard({
+    name_zh: '故宫博物院',
+    public_address_zh: '北京市东城区景山前街4号',
+  });
+  assert.ok(bf !== null);
+  assert.equal((bf.fullTextZh.match(/您好/g) || []).length, 1);
+  assert.equal((bf.fullTextZh.match(/谢谢/g) || []).length, 1);
+});
+
+test('One-click clone deep link (`go2china://trip/clone?...`) & Universal Link fallback enforce strict validation', () => {
+  const links = buildTripCloneDeepLink({
+    shortId: 'abc123def456',
+    refToken: '0123456789abcdef',
+    locale: 'ja-JP',
+    dayIndex: 2,
+  });
+  assert.equal(
+    links.appSchemeUrl,
+    'go2china://trip/clone?id=abc123def456&ref=0123456789abcdef&lang=ja&day=2',
+  );
+  assert.equal(
+    links.universalLinkUrl,
+    'https://go2china.space/t/abc123def456?action=clone&ref=0123456789abcdef',
+  );
+
+  // Invalid shortId / refToken / dayIndex fail closed
+  assert.throws(() => buildTripCloneDeepLink({ shortId: '../admin' }), /invalid_short_id/);
+  assert.throws(() => buildTripCloneDeepLink({ shortId: 'short' }), /invalid_short_id/);
+  assert.throws(
+    () => buildTripCloneDeepLink({ shortId: 'abc123def456', refToken: 'NOT_HEX!' }),
+    /invalid_ref_token/,
+  );
+  assert.throws(
+    () => buildTripCloneDeepLink({ shortId: 'abc123def456', dayIndex: 99 }),
+    /invalid_day_index/,
+  );
+});
+
+test('8-language (+ ar RTL) copy table completeness, Astro component structure & zero unsafe DOM sinks', () => {
+  assert.equal(SUPPORTED_APP_LOCALES.length, 8);
+  assert.equal(SUPPORTED_WEB_LOCALES.length, 9);
+  const forbiddenVpnRe = /翻墙|梯子|科学上网|bypass\s+gfw|\bvpn\b|data\s+routing\s+region/i;
+
+  for (const loc of SUPPORTED_WEB_LOCALES) {
+    const c = TRIP_SHARE_H5_COPY[loc];
+    assert.ok(c, `missing UI copy for ${loc}`);
+    assert.equal(c.dir, loc === 'ar' ? 'rtl' : 'ltr');
+    assert.ok(c.cloneAppCta.length > 4);
+    assert.ok(c.zeroPiiBadge.length > 4);
+    assert.doesNotMatch(JSON.stringify(c), forbiddenVpnRe);
+  }
+
+  // Verify Astro component and TypeScript module contain ZERO unsafe DOM sinks
+  const unsafeDomSinkRe = /\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval)\s*[=(]|\bnew\s+Function\s*\(/;
+  for (const rel of ['src/lib/trip-share-h5.ts', 'src/components/TripShareInteractive.astro']) {
+    const src = fs.readFileSync(path.join(WEB, rel), 'utf8');
+    assert.doesNotMatch(src, unsafeDomSinkRe, `unsafe DOM sink in ${rel}`);
+  }
+
+  const astroSrc = fs.readFileSync(path.join(WEB, 'src/components/TripShareInteractive.astro'), 'utf8');
+  assert.ok(astroSrc.includes('buildTripCloneDeepLink'));
+  assert.ok(astroSrc.includes('buildInteractiveCalendarDays'));
+  assert.ok(astroSrc.includes('buildMapTimeline'));
+  assert.ok(astroSrc.includes('data-tsh5-day-tab'));
+  assert.ok(astroSrc.includes('data-tsh5-clone-deep-link'));
+  assert.ok(astroSrc.includes('min-height: 44px'));
+});

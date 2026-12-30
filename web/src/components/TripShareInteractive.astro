@@ -1,0 +1,448 @@
+---
+// Build 113-B (#2969): Reusable Login-Free Interactive Trip Share H5 Component.
+// Renders interactive day calendar tabs, SVG map timeline, Pure-Chinese BrightFace driver modal,
+// and one-click `go2china://trip/clone?...` deep link with Universal Link fallback.
+// Zero login required, strict zero-PII fail-closed validation, zero unsafe DOM sinks.
+import {
+  TRIP_SHARE_H5_COPY,
+  buildInteractiveCalendarDays,
+  buildMapTimeline,
+  buildStopBrightFaceDriverCard,
+  buildTripCloneDeepLink,
+  normalizeWebLocale,
+  sanitizeTripShareH5Trip,
+  type TripShareH5Snapshot,
+  type TripShareWebLocale,
+} from '../lib/trip-share-h5';
+
+interface Props {
+  snapshot: TripShareH5Snapshot;
+  startDateIso?: string | null;
+  locale?: TripShareWebLocale | string;
+}
+
+const { snapshot, startDateIso = null, locale } = Astro.props;
+const safeTrip = sanitizeTripShareH5Trip(snapshot.trip);
+const activeLocale = normalizeWebLocale(locale ?? safeTrip.locale);
+const ui = TRIP_SHARE_H5_COPY[activeLocale];
+const calendarDays = buildInteractiveCalendarDays(safeTrip, startDateIso);
+const mapTimeline = buildMapTimeline(safeTrip, 'all');
+const cloneLinks = buildTripCloneDeepLink({
+  shortId: snapshot.short_id,
+  refToken: snapshot.sharer_ref_token ?? null,
+  locale: safeTrip.locale,
+});
+const votes = snapshot.votes ?? {};
+---
+
+<section
+  class="ts-h5-root"
+  dir={ui.dir}
+  lang={ui.htmlLang}
+  data-tsh5-root
+  data-share-id={snapshot.short_id}
+>
+  <header class="ts-h5-hero">
+    <span class="ts-h5-badge">{ui.zeroPiiBadge}</span>
+    <h1 class="ts-h5-title">{safeTrip.title}</h1>
+    <p class="ts-h5-note">{ui.loginFreeNote}</p>
+    <div class="ts-h5-cta-row">
+      <a
+        class="ts-h5-btn ts-h5-btn--primary"
+        href={cloneLinks.appSchemeUrl}
+        data-tsh5-clone-deep-link
+        data-universal-fallback={cloneLinks.universalLinkUrl}
+      >
+        {ui.cloneAppCta}
+      </a>
+      <a class="ts-h5-btn" href={cloneLinks.universalLinkUrl} data-tsh5-universal-link>
+        {ui.cloneWebFallbackCta}
+      </a>
+    </div>
+  </header>
+
+  <section class="ts-h5-panel" aria-labelledby="tsh5-cal-heading">
+    <h2 id="tsh5-cal-heading" class="ts-h5-heading">{ui.calendarHeading}</h2>
+    <div class="ts-h5-cal-strip" role="tablist" aria-label={ui.calendarHeading}>
+      <button
+        type="button"
+        role="tab"
+        class="ts-h5-pill ts-h5-pill--active"
+        data-tsh5-day-tab="all"
+        aria-selected="true"
+      >
+        <span>{ui.allDaysLabel}</span>
+        <span class="ts-h5-count">{calendarDays.reduce((acc, d) => acc + d.stopCount, 0)} {ui.stopsSuffix}</span>
+      </button>
+      {calendarDays.map((day) => (
+        <button
+          type="button"
+          role="tab"
+          class="ts-h5-pill"
+          data-tsh5-day-tab={String(day.dayIndex)}
+          aria-selected="false"
+        >
+          <span>
+            {activeLocale === 'zh' ? `${ui.dayPrefix}${day.dayIndex}天` : `${ui.dayPrefix} ${day.dayIndex}`}
+            {day.isoDate ? ` · ${day.isoDate}` : ''}
+          </span>
+          <span class="ts-h5-count">
+            {[day.cityLabel, `${day.stopCount} ${ui.stopsSuffix}`].filter(Boolean).join(' · ')}
+          </span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="ts-h5-panel" aria-labelledby="tsh5-map-heading">
+    <div class="ts-h5-panel-head">
+      <h2 id="tsh5-map-heading" class="ts-h5-heading">{ui.mapTimelineHeading}</h2>
+      <span class="ts-h5-meta">{ui.schematicMapNote}</span>
+    </div>
+    <div class="ts-h5-map-box">
+      <svg
+        class="ts-h5-map-svg"
+        viewBox="0 0 100 100"
+        role="img"
+        aria-label={ui.mapTimelineHeading}
+      >
+        {mapTimeline.polylinePoints && (
+          <polyline
+            fill="none"
+            stroke="#c0352b"
+            stroke-width="1.4"
+            stroke-dasharray="2.4 1.6"
+            points={mapTimeline.polylinePoints}
+          />
+        )}
+        {mapTimeline.nodes.map((node) => (
+          <g
+            class="ts-h5-pin"
+            data-tsh5-pin-day={String(node.dayIndex)}
+            data-tsh5-pin-slot={node.slotKey}
+          >
+            <circle cx={node.x} cy={node.y} r="3.4" fill="#c0352b" />
+            <text
+              x={node.x}
+              y={node.y + 1.1}
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="3.1"
+              font-weight="700"
+            >
+              {node.sequence}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  </section>
+
+  <div class="ts-h5-days" data-tsh5-days>
+    {calendarDays.map((day) => (
+      <section class="ts-h5-day-card" data-tsh5-day-section={String(day.dayIndex)}>
+        <div class="ts-h5-day-head">
+          <h3>
+            {activeLocale === 'zh' ? `${ui.dayPrefix}${day.dayIndex}天` : `${ui.dayPrefix} ${day.dayIndex}`}
+            {day.cityLabel ? ` · ${day.cityLabel}` : ''}
+            {day.theme ? ` · ${day.theme}` : ''}
+          </h3>
+          {day.isoDate && <span class="ts-h5-date-chip">{day.isoDate}</span>}
+        </div>
+        <ol class="ts-h5-stop-list">
+          {day.stops.map((stop) => {
+            const counts = votes[stop.slotKey] ?? { upvote: 0, swap: 0 };
+            const driverCard = buildStopBrightFaceDriverCard(stop);
+            return (
+              <li class="ts-h5-stop" data-tsh5-stop-slot={stop.slotKey}>
+                <div class="ts-h5-stop-top">
+                  <div>
+                    <h4 class="ts-h5-stop-title">{stop.name_en}</h4>
+                    {stop.name_zh && <p class="ts-h5-stop-zh" lang="zh-CN">{stop.name_zh}</p>}
+                  </div>
+                  <div class="ts-h5-chips">
+                    {stop.time_slot && <span class="ts-h5-chip">{stop.time_slot}</span>}
+                    {stop.official_only && <span class="ts-h5-chip ts-h5-chip--jade">{ui.officialOnlyLabel}</span>}
+                  </div>
+                </div>
+                {stop.area_label && <p class="ts-h5-stop-meta">{stop.area_label}</p>}
+                {stop.official_booking_rule && <p class="ts-h5-stop-meta">{stop.official_booking_rule}</p>}
+                {stop.notes_public && <p class="ts-h5-stop-meta">{stop.notes_public}</p>}
+                <div class="ts-h5-actions">
+                  <button
+                    type="button"
+                    class="ts-h5-btn"
+                    data-vote-btn
+                    data-day={String(day.dayIndex)}
+                    data-stop={String(stop.stop_index)}
+                    data-reaction="upvote"
+                  >
+                    {ui.voteKeepLabel} (<span data-vote-count={`${stop.slotKey}:upvote`}>{counts.upvote || 0}</span>)
+                  </button>
+                  <button
+                    type="button"
+                    class="ts-h5-btn"
+                    data-vote-btn
+                    data-day={String(day.dayIndex)}
+                    data-stop={String(stop.stop_index)}
+                    data-reaction="swap"
+                  >
+                    {ui.voteSwapLabel} (<span data-vote-count={`${stop.slotKey}:swap`}>{counts.swap || 0}</span>)
+                  </button>
+                  {driverCard && (
+                    <button
+                      type="button"
+                      class="ts-h5-btn ts-h5-btn--ghost"
+                      data-tsh5-driver-btn
+                      data-driver-text={driverCard.fullTextZh}
+                    >
+                      {ui.showDriverCardLabel}
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+
+  <div
+    class="ts-h5-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tsh5-driver-prompt"
+    data-tsh5-driver-modal
+  >
+    <div class="ts-h5-modal-card">
+      <p id="tsh5-driver-prompt" class="ts-h5-meta">{ui.driverModalPrompt}</p>
+      <pre class="ts-h5-driver-zh" lang="zh-CN" data-tsh5-driver-text></pre>
+      <button type="button" class="ts-h5-btn ts-h5-btn--primary" data-tsh5-driver-close>
+        {ui.closeLabel}
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ts-h5-root {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px;
+    color: #1f1a15;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  .ts-h5-hero,
+  .ts-h5-panel,
+  .ts-h5-day-card {
+    background: #ffffff;
+    border: 1px solid #e4dacb;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .ts-h5-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #145c42;
+    background: #eaf5f0;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .ts-h5-title {
+    margin: 10px 0 8px;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  .ts-h5-note,
+  .ts-h5-meta,
+  .ts-h5-stop-meta {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #564e47;
+  }
+  .ts-h5-cta-row,
+  .ts-h5-actions,
+  .ts-h5-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .ts-h5-btn,
+  .ts-h5-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #e4dacb;
+    background: #ffffff;
+    color: #1f1a15;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .ts-h5-btn--primary,
+  .ts-h5-pill--active {
+    background: #c0352b;
+    border-color: #c0352b;
+    color: #ffffff;
+  }
+  .ts-h5-btn--ghost {
+    background: #faf6ef;
+  }
+  .ts-h5-cal-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .ts-h5-count {
+    font-size: 11px;
+    opacity: 0.85;
+  }
+  .ts-h5-panel-head,
+  .ts-h5-day-head,
+  .ts-h5-stop-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ts-h5-heading {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+  .ts-h5-map-box {
+    background: #faf6ef;
+    border: 1px solid #e4dacb;
+    border-radius: 16px;
+    padding: 8px;
+  }
+  .ts-h5-map-svg {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+  }
+  .ts-h5-stop-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .ts-h5-stop {
+    border: 1px solid #e4dacb;
+    border-radius: 14px;
+    padding: 14px;
+    background: #faf6ef;
+  }
+  .ts-h5-stop-title {
+    margin: 0;
+    font-size: 16px;
+  }
+  .ts-h5-stop-zh {
+    margin: 2px 0 0;
+    font-size: 15px;
+    color: #564e47;
+  }
+  .ts-h5-chip,
+  .ts-h5-date-chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f1eadf;
+    color: #1f1a15;
+  }
+  .ts-h5-chip--jade {
+    background: #eaf5f0;
+    color: #145c42;
+  }
+  .ts-h5-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 19, 15, 0.72);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 60;
+  }
+  .ts-h5-modal[hidden] {
+    display: none;
+  }
+  .ts-h5-modal-card {
+    width: min(500px, 100%);
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    text-align: left;
+  }
+  .ts-h5-driver-zh {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #000000;
+    margin: 14px 0 18px;
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll('[data-tsh5-root]')) {
+    const tabs = Array.from(root.querySelectorAll('[data-tsh5-day-tab]'));
+    const sections = Array.from(root.querySelectorAll('[data-tsh5-day-section]'));
+    const pins = Array.from(root.querySelectorAll('[data-tsh5-pin-day]'));
+    const modal = root.querySelector('[data-tsh5-driver-modal]');
+    const modalText = root.querySelector('[data-tsh5-driver-text]');
+    const modalClose = root.querySelector('[data-tsh5-driver-close]');
+
+    const applyDayFilter = (dayValue) => {
+      for (const tab of tabs) {
+        const active = tab.getAttribute('data-tsh5-day-tab') === dayValue;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('ts-h5-pill--active', active);
+      }
+      for (const sec of sections) {
+        const match = dayValue === 'all' || sec.getAttribute('data-tsh5-day-section') === dayValue;
+        sec.hidden = !match;
+      }
+      for (const pin of pins) {
+        const match = dayValue === 'all' || pin.getAttribute('data-tsh5-pin-day') === dayValue;
+        pin.setAttribute('opacity', match ? '1' : '0.22');
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        applyDayFilter(tab.getAttribute('data-tsh5-day-tab') || 'all');
+      });
+    }
+
+    const closeModal = () => {
+      if (modal) modal.hidden = true;
+    };
+    modalClose?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    for (const btn of root.querySelectorAll('[data-tsh5-driver-btn]')) {
+      btn.addEventListener('click', () => {
+        if (!modal || !modalText) return;
+        modalText.textContent = btn.getAttribute('data-driver-text') || '';
+        modal.hidden = false;
+      });
+    }
+  }
+</script>
