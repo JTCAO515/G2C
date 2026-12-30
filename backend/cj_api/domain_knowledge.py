@@ -222,8 +222,10 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
         'hong_kong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
         'foshan', 'dongguan', 'zhongshan', 'huizhou', 'jiangmen', 'zhaoqing',
     )),
-    'yangtze_delta': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan')),
-    '长三角': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan')),
+    'hubei': frozenset(('hubei', 'wuhan')),
+    '湖北': frozenset(('hubei', 'wuhan')),
+    'yangtze_delta': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wuxi', 'wenzhou', 'zhoushan')),
+    '长三角': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wuxi', 'wenzhou', 'zhoushan')),
 }
 
 _APOSTROPHE_IN_WORD_RE = re.compile(r"(?<=[a-z0-9])['’](?=[a-z0-9])")

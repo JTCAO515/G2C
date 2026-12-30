@@ -119,7 +119,7 @@
       "actionable_steps_en": [
         "Give the new flight details and check each leg. Air China says a confirmed special meal replaces the regular meal.",
         "Ask “I changed flights. Do I need to rebook the meal, and is it confirmed on the new leg?”",
-        "我刚换了航班，原来的特餐需要重订吗？新航段已经确认了吗？"
+        "Show staff in Chinese: \"我刚换了航班，原来的特餐需要重订吗？新航段已经确认了吗？\""
       ],
       "pitfalls_or_warnings": [
         "首次申请的24小时含临界点，改餐条款用的是24小时以外。不可假定临界点仍能改。",
@@ -203,7 +203,7 @@
       "actionable_steps_en": [
         "Check each flight separately. For other eligible legs, apply at least 24 hours before expected departure and check the reply.",
         "Ask “Which meals are available on the domestic leg? Which types of seafood are in the international meal?”",
-        "国内这段能选什么餐？国际段的海鲜餐具体是哪几种海鲜？"
+        "Show staff in Chinese: \"国内这段能选什么餐？国际段的海鲜餐具体是哪几种海鲜？\""
       ],
       "pitfalls_or_warnings": [
         "海鲜餐不代表只有鱼，也不能据此排除虾蟹。",
@@ -289,7 +289,7 @@
       "actionable_steps_en": [
         "With more than eight hours left, use meal booking in the airline app, official WeChat account or mobile site to restore meal service. Ask separately about vegetarian options.",
         "Ask “Did I opt out of food? Can I restore meal service and check vegetarian options separately?”",
-        "我是不是选了不供餐？还能恢复普通供餐并另查素餐吗？"
+        "Show staff in Chinese: \"我是不是选了不供餐？还能恢复普通供餐并另查素餐吗？\""
       ],
       "pitfalls_or_warnings": [
         "恢复供餐不代表素餐已订成，客票或航班变化后要复核。",
@@ -368,7 +368,7 @@
       "actionable_steps_en": [
         "Check eligibility on the airline website or with 95530. After booking a special meal, use counter check-in.",
         "Ask “I am connecting in Shanghai. Can you check special meal availability on each flight?”",
-        "我在上海中转，能帮我逐段查一下哪些航班能安排特餐吗？"
+        "Show staff in Chinese: \"我在上海中转，能帮我逐段查一下哪些航班能安排特餐吗？\""
       ],
       "pitfalls_or_warnings": [
         "仅限该官网产品，不能据此断言其他渠道或航段一律无法申请。",
@@ -458,7 +458,7 @@
       "actionable_steps_en": [
         "In those three cabins, request a tree-nut-free snack before departure. For special accommodations related to severe allergies, contact Customer Care at least 72 hours ahead.",
         "Ask “I need to avoid peanuts and tree nuts. Can you check the snack label and meal ingredients separately?”",
-        "我需要避开花生和木本坚果，能分别查一下零食标签和正餐配料吗？"
+        "Show staff in Chinese: \"我需要避开花生和木本坚果，能分别查一下零食标签和正餐配料吗？\""
       ],
       "pitfalls_or_warnings": [
         "72小时指特殊安排联系时间，不能当作过敏原隔离承诺。",
@@ -545,7 +545,7 @@
       "actionable_steps_en": [
         "Ordinary special meal requests require at least 24 hours. Specify a milk allergy. Contact Customer Care at least 72 hours ahead for severe-allergy accommodations.",
         "Ask “I have a milk allergy. Can you check ingredient information and arrangements for this flight?”",
-        "我是牛奶过敏。能帮我查本航班的配料资料和能提供的安排吗？"
+        "Show staff in Chinese: \"我是牛奶过敏。能帮我查本航班的配料资料和能提供的安排吗？\""
       ],
       "pitfalls_or_warnings": [
         "该说明仅针对国泰产品。联系航司不代表能提供替代餐。",
@@ -632,7 +632,7 @@
       "actionable_steps_en": [
         "List restrictions by guest and repeat them on arrival. At a buffet, ask a chef or manager to walk through the items with you.",
         "Ask “Two of us have allergies, one to peanuts and one to eggs. Could the chef check the items with us?”",
-        "我們同行有兩位客人分別對花生和雞蛋過敏，可以請廚師逐項核對嗎？"
+        "Show staff in Chinese: \"我們同行有兩位客人分別對花生和雞蛋過敏，可以請廚師逐項核對嗎？\""
       ],
       "pitfalls_or_warnings": [
         "园方明确没有独立无过敏原厨房或独立用餐区，无法保证满足全部要求。",
@@ -717,7 +717,7 @@
       "actionable_steps_en": [
         "Tell a Cast Member on arrival. Ask about the actual sauce before changing toppings.",
         "Ask “I am allergic to peanuts. Do all three noodles use the same peanut sauce? Is another meal prepared separately?”",
-        "我对花生过敏。这三款面用的是同一种含花生的麻酱吗？有没有其他单独制作的餐食？"
+        "Show staff in Chinese: \"我对花生过敏。这三款面用的是同一种含花生的麻酱吗？有没有其他单独制作的餐食？\""
       ],
       "pitfalls_or_warnings": [
         "仅说明所引菜单，未核实去酱或替换服务。",
@@ -811,7 +811,7 @@
       "actionable_steps_en": [
         "Ask what goes into the braising liquid for a vegan order. If avoiding soy, check the bean curd ingredients too.",
         "Ask “What is this mock chicken made from? Is there meat stock, oyster sauce or lard in the braising liquid?”",
-        "这份素鸡是什么做的？烧笋用的汤汁里有没有肉汤、蚝油或猪油？"
+        "Show staff in Chinese: \"这份素鸡是什么做的？烧笋用的汤汁里有没有肉汤、蚝油或猪油？\""
       ],
       "pitfalls_or_warnings": [
         "现场问题中的肉汤、蚝油、猪油是待核项。菜单没有作纯素保证。",
@@ -898,7 +898,7 @@
       "actionable_steps_en": [
         "Show the full menu name and check the meats, cheese and sauce before asking for a separate preparation.",
         "Ask “Does this beef burger also have chicken or bacon? What meat is the bacon made from? Can you check the sauce for dairy?”",
-        "这款牛肉汉堡还夹鸡排或培根吗？培根是什么肉？能帮我查酱里有没有奶吗？"
+        "Show staff in Chinese: \"这款牛肉汉堡还夹鸡排或培根吗？培根是什么肉？能帮我查酱里有没有奶吗？\""
       ],
       "pitfalls_or_warnings": [
         "官网列出的是招牌菜名，未承诺能按要求删改配料。",
@@ -976,7 +976,7 @@
       "actionable_steps_en": [
         "Show the name 足料糯米雞 and check both the filling and the seasoning mixed into the rice.",
         "Ask “Does this batch contain pork and salted egg yolk? Is meat gravy mixed into the rice too?”",
-        "這批糯米雞裡面有豬肉和鹹蛋黃嗎？糯米也拌了肉汁嗎？"
+        "Show staff in Chinese: \"這批糯米雞裡面有豬肉和鹹蛋黃嗎？糯米也拌了肉汁嗎？\""
       ],
       "pitfalls_or_warnings": [
         "仅适用机场所列唐记商品，不外推到其他品牌。",
@@ -1068,7 +1068,7 @@
       "actionable_steps_en": [
         "Check each flavor’s crust and filling on the box or individual wrappers.",
         "Ask “Does the crust use both lard and vegetable oil? Which fillings have fatty meat, peanuts or sesame?”",
-        "这盒礼饼的饼皮同时用猪油和植物油吗？哪几款馅里有肥膘肉、花生或芝麻？"
+        "Show staff in Chinese: \"这盒礼饼的饼皮同时用猪油和植物油吗？哪几款馅里有肥膘肉、花生或芝麻？\""
       ],
       "pitfalls_or_warnings": [
         "仅为档案做法，不保证各柜台持续营业或所有礼盒采用相同配方。",
@@ -1149,7 +1149,7 @@
       "actionable_steps_en": [
         "Skip this cake if avoiding peanuts. For other samples, check the original pack and ask about shared knives.",
         "Ask “Does the item next to it also contain ground peanuts? Are the samples cut with the same knife as the peanut cake?”",
-        "请问旁边这款也加了花生粉吗？试吃品和花生糕共用切刀吗？"
+        "Show staff in Chinese: \"请问旁边这款也加了花生粉吗？试吃品和花生糕共用切刀吗？\""
       ],
       "pitfalls_or_warnings": [
         "销售地点来自品牌档案，非实时门店目录。相邻商品是否含花生尚未核实。",
@@ -1230,7 +1230,7 @@
       "actionable_steps_en": [
         "Read beyond the winter melon picture. Ask what bingrou is made from and check the allergen statement.",
         "Ask “What is the bingrou in this box made from? Is egg used in the crust? Are there peanuts and sesame inside?”",
-        "这盒老友饼的冰肉是什么做的？饼皮放鸡蛋吗？馅里有花生和芝麻吗？"
+        "Show staff in Chinese: \"这盒老友饼的冰肉是什么做的？饼皮放鸡蛋吗？馅里有花生和芝麻吗？\""
       ],
       "pitfalls_or_warnings": [
         "档案没有在该段指明冰肉的肉源，也未列每个交通枢纽的在售品种。",
@@ -1310,7 +1310,7 @@
       "actionable_steps_en": [
         "If avoiding alcohol, choose another product and ask about the mousse, filling and any soaking liquid.",
         "Ask “I avoid desserts made with alcohol. Could you check the mousse, filling and soaking liquid in the other cake for added alcohol?”",
-        "我不吃含酒的甜点。能帮我确认另一款的慕斯、夹层和浸泡液都没有加酒吗？"
+        "Show staff in Chinese: \"我不吃含酒的甜点。能帮我确认另一款的慕斯、夹层和浸泡液都没有加酒吗？\""
       ],
       "pitfalls_or_warnings": [
         "未核实可否改配方或去酒，不能推断加工后无酒精。",

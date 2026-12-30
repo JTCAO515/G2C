@@ -560,7 +560,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-01-19",
       "update_cadence": "monthly",
       "title_zh": "漳浦天福服务区预领后，从厦门坐飞机或坐船怎么选口岸",
       "title_en": "Flying or sailing from Xiamen after an advance in Zhangpu",
@@ -573,7 +573,8 @@
           "预付点已受理，航线实际经相应口岸离境且符合协议"
         ],
         "limitations": [
-          "五通码头的列名不适用于厦门所有码头，也不说明个人有资格乘该航线。服务区商户以当日受理为准。"
+          "五通码头的列名不适用于厦门所有码头，也不说明个人有资格乘该航线。服务区商户以当日受理为准。",
+          "重大转场警示：厦门高崎国际机场定于2027年1月21日00:00永久关闭并整体一夜转场至厦门翔安国际机场；2027年1月21日及之后经厦门航空离境者切勿沿用高崎机场口岸指引，须提前核验翔安国际机场离境退税验核衔接。"
         ]
       },
       "actionable_steps_zh": [
@@ -585,7 +586,9 @@
         "Bring the goods and documents to the actual exit, follow Customs prompts and confirm the advance with the agent."
       ],
       "pitfalls_or_warnings": [
-        "五通码头的列名不适用于厦门所有码头，也不说明个人有资格乘该航线。服务区商户以当日受理为准。"
+        "五通码头的列名不适用于厦门所有码头，也不说明个人有资格乘该航线。服务区商户以当日受理为准。",
+        "重大转场警示：厦门高崎国际机场定于2027年1月21日00:00永久关闭并整体一夜转场至厦门翔安国际机场；2027年1月21日及之后经厦门航空离境者切勿沿用高崎机场口岸指引，须提前核验翔安国际机场离境退税验核衔接。",
+        "Critical airport relocation alert: Xiamen Gaoqi International Airport permanently closes at 00:00 on 2027-01-21 with an overnight relocation to Xiamen Xiang’an International Airport; travelers flying out of Xiamen on or after 2027-01-21 must verify departure tax-refund port arrangements for Xiang’an International Airport rather than Gaoqi."
       ],
       "structured_facts": {
         "purchase_example": "漳浦天福服务区",
@@ -611,9 +614,17 @@
           "publisher": "国家税务总局",
           "tier": "S1",
           "excerpt": "需验核或免验依系统提示，代理机构审核可使用电子资料。"
+        },
+        {
+          "url": "https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm",
+          "publisher": "国务院台湾事务办公室新闻发布会",
+          "tier": "S1",
+          "excerpt": "2026年12月16日发布会确认厦门翔安国际机场计划2027年1月21日零时投运，高崎国际机场届时同步关闭。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "福建省2026年2月互认名单所列“厦门高崎国际机场”将随2027年1月21日00:00高崎机场永久关闭、整体转场至厦门翔安国际机场而失效（与 transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui 及 cdx_t3.transport.xmn-gaoqi-* 时效对齐）；2027-01-21后航空离境退税口岸须按翔安机场最新官方公告核实。"
+      ],
       "needs_recheck_fields": [
         "purchase_example",
         "exit_by_air",

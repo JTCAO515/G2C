@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 98,
   "total_entries": 1461,
-  "corpus_sha256": "78bbd9e6f6d22e45f3aa58c43bc45cb85ddb3d414b7734bd4af8501bed09db35",
+  "corpus_sha256": "6da2bd873587dd2299dc190bcb41e237bb82a9e8a7cfd2d223f72be1054e70cc",
   "evidence_counts": {
     "official_fact": 1258,
     "community_experience": 203
@@ -215,7 +215,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "0eea8e7987964b62e0a6a1b1a7ce920d02210a1c857966ff49cd47ecbcf913b6"
+          "sha256": "c77c3b8f50db9751b40302269b0659adb6be37ca8de12f1a971db4fb433cd69d"
         },
         {
           "path": "care-and-wellness/health-checkup-logistics-and-insurance.v1.json",
@@ -371,7 +371,7 @@
             "official_fact": 32,
             "community_experience": 0
           },
-          "sha256": "a935ead6b323965163cd444445d62edf769ae709ec3a8cc8d5f75dbd71f15f56"
+          "sha256": "6c64aeac874354436a4227379a09622c2a0b1d1b3ca94d913b625881b1f004fe"
         },
         {
           "path": "corridors-and-decisions/layover-flash-corridors-6-24h.v1.json",
@@ -563,7 +563,7 @@
             "official_fact": 24,
             "community_experience": 0
           },
-          "sha256": "fa08fcb7b1708ed0a488b3e0f5a4db709567e068f0a832f24a60cf1092c0b95a"
+          "sha256": "b531ff4e589d0667fa5755912f08e65dedc82c009796579d89c91b652b31b1f2"
         },
         {
           "path": "food-and-allergens/codex-wave2-f.v1.json",
@@ -587,7 +587,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "fb94a07b83aa97a92c86e5ce448907fe41144e4bd5c4b5db4c04169f40a36725"
+          "sha256": "cd6b43d09ac260fe90babb052ecff52758fa5d339b548ff3a18b1fdfaa035338"
         },
         {
           "path": "food-and-allergens/halal-and-muslim-dining-china.v1.json",
@@ -683,7 +683,7 @@
             "official_fact": 32,
             "community_experience": 0
           },
-          "sha256": "99adbb2a633daa110e50ea3372840a9266703d09bf92a1e58a23b7239bc327c8"
+          "sha256": "516ebd726718310ab5448f6b3da17ce242d0b2d974cb147c2bd0678d00d672c2"
         },
         {
           "path": "living-and-expat-ops/codex-wave2-h.v1.json",
@@ -827,7 +827,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "b5e740d55f17b9362bdbd4afaf29d0c24b65f484d0b6aa962936d847f0181694"
+          "sha256": "6ec296215810352af728776b78fb772b2d46d9320ab5a07823c0675d5115e4fa"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave3-s.v1.json",
@@ -899,7 +899,7 @@
             "official_fact": 33,
             "community_experience": 0
           },
-          "sha256": "1e1362eb65c7265edc3c3ab1d8b8ce5a8891445ecd06c9850fda3dc06b80b4f6"
+          "sha256": "b49084245d61a62e5b36ead8a3226916e73e1259f1223687a09d6cc69ef5806b"
         },
         {
           "path": "policies-and-safety/customs-tax-refund-and-caac.v1.json",
@@ -1007,7 +1007,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "f2ff7e515caaaec7ceabcfadd0789810d299a9fdb579b1d28da18f1085c7fba9"
+          "sha256": "465d2194660b2f4852e2b125088be86e14f35476f69a1eb515dcd9131b8e6229"
         },
         {
           "path": "services-and-channels/codex-wave3-r.v1.json",

@@ -1236,41 +1236,47 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "携程显示立即确认却仍在等待",
-      "title_en": "A Ctrip instant-confirmation room is pending",
-      "summary_zh": "适用携程住宿条款的订单需经酒店或供应商确认，结果看短信、邮件或应用通知。",
-      "summary_en": "Under Ctrip’s accommodation terms, the hotel or supplier must confirm the booking. Look for a text, email or in-app notification.",
+      "title_zh": "线上预订显示立即确认却仍在等待确认",
+      "title_en": "An online hotel booking still shows pending confirmation",
+      "summary_zh": "通过官网或正规预订平台下单后，应以酒店或授权渠道出具的最终确认状态为准；市场监管消费提示建议预订后及时核实确认并截图留存订单详情与凭证。",
+      "summary_en": "After booking online through a hotel website or licensed booking platform, rely on final booking confirmation rather than an initial badge. Consumer advisories recommend verifying confirmation with the property promptly and saving order screenshots.",
       "applicability": {
         "who": "来中国内地的境外旅客及协助人",
-        "when": "使用携程旅行网所引住宿条款",
+        "when": "线上预订中国内地酒店或民宿并等待确认",
         "conditions": [
-          "中国内地 · 使用携程旅行网所引住宿条款"
+          "中国内地 · 线上住宿预订确认环节"
         ],
         "limitations": [
-          "“立即确认”标签本身不是已确认凭证。"
+          "下单页面提示或“立即确认”字样不等于酒店已实际留房，须以最终确认凭证及酒店核实为准。"
         ]
       },
       "actionable_steps_zh": [
-        "保留准确联系方式，出发前查看确认状态，仍待确认时联系平台。"
+        "保留准确联系方式，保存下单页与支付凭证，出发前核对确认状态；仍待确认时直接联系酒店官方或预订渠道核实。"
       ],
       "actionable_steps_en": [
-        "Provide reachable contact details and check the booking status before leaving. Ask support about pending orders."
+        "Keep reachable contact details, save booking and payment screenshots, and verify final confirmation directly with the hotel or booking channel before departure."
       ],
       "pitfalls_or_warnings": [
-        "“立即确认”标签本身不是已确认凭证。"
+        "下单页面提示或“立即确认”字样不等于酒店已实际留房，须以最终确认凭证及酒店核实为准。"
       ],
       "structured_facts": {
         "applies_to": "来中国内地的境外旅客及协助人",
-        "when": "使用携程旅行网所引住宿条款",
-        "first_action_zh": "保留准确联系方式，出发前查看确认状态，仍待确认时联系平台。",
-        "first_action_en": "Provide reachable contact details and check the booking status before leaving. Ask support about pending orders."
+        "when": "线上预订中国内地酒店或民宿并等待确认",
+        "first_action_zh": "保留准确联系方式，保存下单页与支付凭证，出发前核对确认状态；仍待确认时直接联系酒店官方或预订渠道核实。",
+        "first_action_en": "Keep reachable contact details, save booking and payment screenshots, and verify final confirmation directly with the hotel or booking channel before departure."
       },
       "sources": [
         {
-          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
-          "publisher": "携程旅行网",
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
           "tier": "S1",
-          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+          "excerpt": "线上预订住宿消费提示涵盖正规渠道核实、逐项核对订单与服务承诺、看清退改与逾期未入住条款、留存凭证及12345/12315维权渠道。"
+        },
+        {
+          "url": "https://scjgj.jdz.gov.cn/zwzx/gggs/t1021587.shtml",
+          "publisher": "景德镇市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "旅游住宿消费提示提醒截图保存预订页面、退订说明与服务承诺，预订成功后及时向酒店或平台确认。"
         }
       ],
       "conflicts": [],
@@ -1289,41 +1295,47 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "朋友代订，订单写了付款人",
-      "title_en": "Someone else booked in their own name",
-      "summary_zh": "携程条款要求填写实际入住人姓名。姓名不符可能导致拒住或订单被取消。",
-      "summary_en": "Ctrip requires the actual guest’s name. A mismatch may lead to refusal or cancellation.",
+      "title_zh": "朋友代订酒店，订单写了付款人姓名",
+      "title_en": "Someone else booked a hotel room in their own name",
+      "summary_zh": "中国内地旅馆依法须查验实际入住人有效身份证件并如实登记报送；消费提示要求逐项核对订单入住人信息，姓名与实际入住证件不符可能导致前台无法核验或拒住。",
+      "summary_en": "Hotels in Mainland China must verify and register the valid ID of the actual guest. Consumer advisories instruct checking all booking fields carefully; a mismatch between the guest name and passport/ID can delay or block check-in.",
       "applicability": {
         "who": "来中国内地的境外旅客及协助人",
-        "when": "通过携程为他人预订",
+        "when": "由亲友或同事代为预订中国内地住宿",
         "conditions": [
-          "中国内地 · 通过携程为他人预订"
+          "中国内地 · 他人代订住宿与实名入住核验"
         ],
         "limitations": [
-          "代付款人未必是入住人，不能以支付截图代替身份核验。"
+          "代付款人未必是实际入住人，不能以支付截图代替本人有效护照/证件核验与入住登记。"
         ]
       },
       "actionable_steps_zh": [
-        "将入住人字段与本人证件核对，有误请平台确认更改。"
+        "将订单入住人姓名与本人护照/证件逐字核对，有误立即联系酒店官方或原预订渠道确认更正并留存记录。"
       ],
       "actionable_steps_en": [
-        "Check the guest field against your ID and obtain confirmation of corrections from the platform."
+        "Match the booking guest name letter-for-letter against your passport or ID, and contact the hotel or booking channel to correct and confirm any mismatch in writing."
       ],
       "pitfalls_or_warnings": [
-        "代付款人未必是入住人，不能以支付截图代替身份核验。"
+        "代付款人未必是实际入住人，不能以支付截图代替本人有效护照/证件核验与入住登记。"
       ],
       "structured_facts": {
         "applies_to": "来中国内地的境外旅客及协助人",
-        "when": "通过携程为他人预订",
-        "first_action_zh": "将入住人字段与本人证件核对，有误请平台确认更改。",
-        "first_action_en": "Check the guest field against your ID and obtain confirmation of corrections from the platform."
+        "when": "由亲友或同事代为预订中国内地住宿",
+        "first_action_zh": "将订单入住人姓名与本人护照/证件逐字核对，有误立即联系酒店官方或原预订渠道确认更正并留存记录。",
+        "first_action_en": "Match the booking guest name letter-for-letter against your passport or ID, and contact the hotel or booking channel to correct and confirm any mismatch in writing."
       },
       "sources": [
         {
-          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
-          "publisher": "携程旅行网",
+          "url": "https://caizhengju.hnhx.gov.cn/portal/zmhd/hygq/webinfo/2024/05/1718255213106456.htm",
+          "publisher": "滑县政府网站转载公安部等部门答复",
           "tier": "S1",
-          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+          "excerpt": "答复明确旅馆接待旅客住宿须查验实际入住人有效证件并按时报送住宿登记信息。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订住宿消费提示涵盖正规渠道核实、逐项核对订单与服务承诺、看清退改与逾期未入住条款、留存凭证及12345/12315维权渠道。"
         }
       ],
       "conflicts": [],
@@ -1342,41 +1354,47 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "带未成年人住店需提前问什么",
-      "title_en": "Checking in with a minor on a Ctrip booking",
-      "summary_zh": "按携程条款，酒店可要求提供监护人联系方式和同住关系等信息。",
-      "summary_en": "Under Ctrip’s terms, a hotel may ask how a minor is related to accompanying guests and how to reach a guardian.",
+      "title_zh": "带未成年人住店，酒店按“五必须”会核查什么",
+      "title_en": "Checking in with a minor under China’s hotel rules",
+      "summary_zh": "公安部对旅馆接待未成年人入住实行“五必须”要求：必须查验未成年人身份并如实登记、询问并记录父母或监护人联系方式、询问并记录同住人员身份关系，并加强安全巡查与可疑情况报告。",
+      "summary_en": "Under the Ministry of Public Security’s nationwide “Five Musts” rules, hotels hosting minors must verify and register the minor’s ID, record parent or guardian contact details, and verify and record the relationship with accompanying guests.",
       "applicability": {
         "who": "来中国内地的境外旅客及协助人",
-        "when": "携程订单包含未成年人",
+        "when": "携未成年人入住中国内地酒店或民宿",
         "conditions": [
-          "中国内地 · 携程订单包含未成年人"
+          "中国内地 · 旅馆接待未成年人入住“五必须”核验"
         ],
         "limitations": [
-          "不据此推断所有酒店对未成年人的独住年龄要求。"
+          "不同酒店对未成年人单独入住年龄及所需亲属关系/监护授权证明可能另有门店要求，须提前向酒店核实。"
         ]
       },
       "actionable_steps_zh": [
-        "提前联系酒店确认所需材料并备好监护人联系方式。"
+        "随身携带未成年人有效护照/身份证件，提前联系酒店确认所需关系说明，并备好父母或监护人可接通的联系方式。"
       ],
       "actionable_steps_en": [
-        "Ask the hotel what to bring and have guardian contact details available."
+        "Carry the minor’s valid passport or ID, ask the hotel in advance what documents are needed, and keep reachable parent or guardian contact details ready."
       ],
       "pitfalls_or_warnings": [
-        "不据此推断所有酒店对未成年人的独住年龄要求。"
+        "不同酒店对未成年人单独入住年龄及所需亲属关系/监护授权证明可能另有门店要求，须提前向酒店核实。"
       ],
       "structured_facts": {
         "applies_to": "来中国内地的境外旅客及协助人",
-        "when": "携程订单包含未成年人",
-        "first_action_zh": "提前联系酒店确认所需材料并备好监护人联系方式。",
-        "first_action_en": "Ask the hotel what to bring and have guardian contact details available."
+        "when": "携未成年人入住中国内地酒店或民宿",
+        "first_action_zh": "随身携带未成年人有效护照/身份证件，提前联系酒店确认所需关系说明，并备好父母或监护人可接通的联系方式。",
+        "first_action_en": "Carry the minor’s valid passport or ID, ask the hotel in advance what documents are needed, and keep reachable parent or guardian contact details ready."
       },
       "sources": [
         {
-          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
-          "publisher": "携程旅行网",
+          "url": "https://www.zhanjiang.gov.cn/zdlyxxgk/tjmxzzlhrydfwgk/content/post_1754998.html",
+          "publisher": "湛江市公安局（湛江市人民政府门户网站发布）",
           "tier": "S1",
-          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+          "excerpt": "公布公安部旅馆接待未成年人入住“五必须”要求：查验身份并登记、询问监护人联系方式、询问同住人员身份关系、加强巡查管理及报告可疑情况。"
+        },
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "住宿消费提示涵盖经营资质核验、房型设施与入住条件核对、退改规则、票据凭证留存及12315/12345维权。"
         }
       ],
       "conflicts": [],
@@ -1395,47 +1413,47 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "航班延误，凌晨才能到酒店",
-      "title_en": "A flight delay pushes arrival past midnight",
-      "summary_zh": "携程要求最晚抵达时间变动时及时联系客服。预订还可能有逾期未入住扣费规则。",
-      "summary_en": "Ctrip asks guests to contact support when their latest arrival changes. No-show charges may apply under the rate terms.",
+      "title_zh": "航班延误，凌晨才能到酒店怎么保房",
+      "title_en": "A flight delay pushes hotel arrival past midnight",
+      "summary_zh": "市场监管住宿消费提示提醒消费者看清入住时间、逾期未入住及违约扣费细则；预计晚到时应提前联系酒店及预订渠道确认是否保留房间，并留存沟通凭证。",
+      "summary_en": "Consumer advisories emphasize checking the booked check-in window, no-show clauses, and penalty terms carefully. If delayed, notify the hotel and booking channel early to confirm room retention and keep written records.",
       "applicability": {
         "who": "来中国内地的境外旅客及协助人",
-        "when": "携程订单预计超过最晚到达时间",
+        "when": "预计超过酒店最晚入住时间或次日凌晨抵店",
         "conditions": [
-          "中国内地 · 携程订单预计超过最晚到达时间"
+          "中国内地 · 延迟到店与留房确认"
         ],
         "limitations": [
-          "通知晚到不保证自动免除费用。"
+          "单方面通知晚到不保证自动免除逾期未入住扣费，应以酒店和订单条款书面确认为准。"
         ]
       },
       "actionable_steps_zh": [
-        "明确原订住宿夜和新的当地日期、时间，要求确认是否仍留房。"
+        "立即联系酒店前台（及原预订渠道），明确原订住宿夜与新的当地抵店日期、时间，索取确认留房记录并保存截图。"
       ],
       "actionable_steps_en": [
-        "State the booked night and revised local date and time and ask for confirmation that the room will be held."
+        "Contact the hotel front desk (and your booking channel) promptly with the booked night and revised local arrival date and time, and save written confirmation that the room is held."
       ],
       "pitfalls_or_warnings": [
-        "通知晚到不保证自动免除费用。"
+        "单方面通知晚到不保证自动免除逾期未入住扣费，应以酒店和订单条款书面确认为准。"
       ],
       "structured_facts": {
         "applies_to": "来中国内地的境外旅客及协助人",
-        "when": "携程订单预计超过最晚到达时间",
-        "first_action_zh": "明确原订住宿夜和新的当地日期、时间，要求确认是否仍留房。",
-        "first_action_en": "State the booked night and revised local date and time and ask for confirmation that the room will be held."
+        "when": "预计超过酒店最晚入住时间或次日凌晨抵店",
+        "first_action_zh": "立即联系酒店前台（及原预订渠道），明确原订住宿夜与新的当地抵店日期、时间，索取确认留房记录并保存截图。",
+        "first_action_en": "Contact the hotel front desk (and your booking channel) promptly with the booked night and revised local arrival date and time, and save written confirmation that the room is held."
       },
       "sources": [
-        {
-          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
-          "publisher": "携程旅行网",
-          "tier": "S1",
-          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
-        },
         {
           "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
           "publisher": "湛江市消委会（市场监督管理局发布）",
           "tier": "S1",
-          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+          "excerpt": "线上预订住宿消费提示涵盖正规渠道核实、逐项核对订单与服务承诺、看清退改与逾期未入住条款、留存凭证及12345/12315维权渠道。"
+        },
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "住宿消费提示涵盖经营资质核验、房型设施与入住条件核对、退改规则、票据凭证留存及12315/12345维权。"
         }
       ],
       "conflicts": [],
@@ -1454,41 +1472,47 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "备注要无烟房或相邻房算确认了吗",
-      "title_en": "Is a room preference guaranteed?",
-      "summary_zh": "携程条款把特殊需求与已确认房型区分开，酒店可能无法实现留言中的要求。",
-      "summary_en": "Ctrip treats special requests separately from the confirmed room type. A property may be unable to meet a preference in the notes.",
+      "title_zh": "订单备注要无烟房或相邻房算确认了吗",
+      "title_en": "Is a hotel room preference note guaranteed?",
+      "summary_zh": "市场监管住宿消费提示提醒消费者逐项核对房型配置、床位规格与服务承诺，对模糊或未写入确认条款的特殊需求应在预订前主动向酒店咨询确认并保留沟通记录。",
+      "summary_en": "Consumer advisories instruct verifying room configuration, bed specifications, and service commitments directly with the property before relying on them. Unconfirmed notes are not guaranteed unless explicitly confirmed in writing.",
       "applicability": {
         "who": "来中国内地的境外旅客及协助人",
-        "when": "携程订单附加特殊需求",
+        "when": "线上预订住宿时附加无烟房、相邻房或加床等备注需求",
         "conditions": [
-          "中国内地 · 携程订单附加特殊需求"
+          "中国内地 · 住宿特殊需求核实与确认"
         ],
         "limitations": [
-          "收到订单确认不等于每项备注被接受。"
+          "收到常规订单确认不等于每项留言备注都被酒店接受，必要条件须获酒店明确答复。"
         ]
       },
       "actionable_steps_zh": [
-        "若无烟或相邻房是必要条件，向酒店索取明确答复再决定。"
+        "若无烟房、相邻房或加床属于必要条件，下单前或到店前直接向酒店索取明确书面答复并截图留存。"
       ],
       "actionable_steps_en": [
-        "If a smoke-free room or adjoining rooms are essential, get a specific answer before relying on the booking."
+        "If a smoke-free room, adjoining rooms, or an extra bed is essential, obtain explicit confirmation from the hotel directly and save screenshots before relying on the booking."
       ],
       "pitfalls_or_warnings": [
-        "收到订单确认不等于每项备注被接受。"
+        "收到常规订单确认不等于每项留言备注都被酒店接受，必要条件须获酒店明确答复。"
       ],
       "structured_facts": {
         "applies_to": "来中国内地的境外旅客及协助人",
-        "when": "携程订单附加特殊需求",
-        "first_action_zh": "若无烟或相邻房是必要条件，向酒店索取明确答复再决定。",
-        "first_action_en": "If a smoke-free room or adjoining rooms are essential, get a specific answer before relying on the booking."
+        "when": "线上预订住宿时附加无烟房、相邻房或加床等备注需求",
+        "first_action_zh": "若无烟房、相邻房或加床属于必要条件，下单前或到店前直接向酒店索取明确书面答复并截图留存。",
+        "first_action_en": "If a smoke-free room, adjoining rooms, or an extra bed is essential, obtain explicit confirmation from the hotel directly and save screenshots before relying on the booking."
       },
       "sources": [
         {
-          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
-          "publisher": "携程旅行网",
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
           "tier": "S1",
-          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+          "excerpt": "线上预订住宿消费提示涵盖正规渠道核实、逐项核对订单与服务承诺、看清退改与逾期未入住条款、留存凭证及12345/12315维权渠道。"
+        },
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "住宿消费提示涵盖经营资质核验、房型设施与入住条件核对、退改规则、票据凭证留存及12315/12345维权。"
         }
       ],
       "conflicts": [],
@@ -1507,47 +1531,47 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "改期申请提交后原单还有效吗",
-      "title_en": "Did a date-change request go through?",
-      "summary_zh": "按携程条款，已生效订单的更改或取消需酒店或供应商确认，可能产生费用。",
-      "summary_en": "Under Ctrip’s terms, amendments and cancellations require confirmation from the property or supplier and may incur fees.",
+      "title_zh": "提交改期或退订申请后，原单还有效吗",
+      "title_en": "Did a hotel date-change or cancellation request go through?",
+      "summary_zh": "线上住宿订单的变更或取消需核对原退改规则并获得酒店或平台明确确认，可能按约定产生费用；遇不合理退改纠纷可留存凭证协商或通过12315/12345维权，司法案例亦综合考量退订时间与实际损失。",
+      "summary_en": "Changes or cancellations to a confirmed stay follow the booking’s modification rules and require explicit confirmation from the property or channel. Save original terms, request timestamps, and responses; unresolved unfair-penalty disputes can be escalated via 12315/12345, and court guidance weighs notice timing against actual loss.",
       "applicability": {
         "who": "来中国内地的境外旅客及协助人",
-        "when": "携程已确认订单需要改期",
+        "when": "已确认的中国内地住宿订单需要改期或退订",
         "conditions": [
-          "中国内地 · 携程已确认订单需要改期"
+          "中国内地 · 住宿订单改期与退订确认"
         ],
         "limitations": [
-          "待处理申请不能当作免费取消成功。"
+          "已提交但尚未获确认的改期/退订申请不能当作免费取消成功，须核对新订单状态与总价。"
         ]
       },
       "actionable_steps_zh": [
-        "保存原条款、申请时间和确认通知，核对新日期、总价与订单状态。"
+        "保存原退改条款截图、申请时间与沟通记录，核对确认后的新日期、总价及订单状态；遇不合理扣费协商无果可拨打12315或12345反映。"
       ],
       "actionable_steps_en": [
-        "Keep the original terms, request time and response. Verify the dates, price and status after the change."
+        "Save screenshots of the original terms, request timestamp, and confirmation response, and verify the updated dates, total price, and status; escalate unresolved unfair-fee disputes via 12315 or 12345."
       ],
       "pitfalls_or_warnings": [
-        "待处理申请不能当作免费取消成功。"
+        "已提交但尚未获确认的改期/退订申请不能当作免费取消成功，须核对新订单状态与总价。"
       ],
       "structured_facts": {
         "applies_to": "来中国内地的境外旅客及协助人",
-        "when": "携程已确认订单需要改期",
-        "first_action_zh": "保存原条款、申请时间和确认通知，核对新日期、总价与订单状态。",
-        "first_action_en": "Keep the original terms, request time and response. Verify the dates, price and status after the change."
+        "when": "已确认的中国内地住宿订单需要改期或退订",
+        "first_action_zh": "保存原退改条款截图、申请时间与沟通记录，核对确认后的新日期、总价及订单状态；遇不合理扣费协商无果可拨打12315或12345反映。",
+        "first_action_en": "Save screenshots of the original terms, request timestamp, and confirmation response, and verify the updated dates, total price, and status; escalate unresolved unfair-fee disputes via 12315 or 12345."
       },
       "sources": [
-        {
-          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
-          "publisher": "携程旅行网",
-          "tier": "S1",
-          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
-        },
         {
           "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
           "publisher": "湛江市消委会（市场监督管理局发布）",
           "tier": "S1",
-          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+          "excerpt": "线上预订住宿消费提示涵盖正规渠道核实、逐项核对订单与服务承诺、看清退改与逾期未入住条款、留存凭证及12345/12315维权渠道。"
+        },
+        {
+          "url": "https://www.court.gov.cn/zixun/xiangqing/494701.html",
+          "publisher": "最高人民法院",
+          "tier": "S1",
+          "excerpt": "消费者权益保护典型案例二明确住宿退改纠纷综合考量退订时间、实际损失与再销售机会。"
         }
       ],
       "conflicts": [],

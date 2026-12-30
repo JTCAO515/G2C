@@ -1484,7 +1484,8 @@
       "domain": "corridors_decisions",
       "subtopic": "weather",
       "cities": [
-        "hubei"
+        "hubei",
+        "wuhan"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",

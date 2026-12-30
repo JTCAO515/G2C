@@ -367,8 +367,8 @@
       "update_cadence": "monthly",
       "title_zh": "单方面免签入境后用紧急护照出境",
       "title_en": "Leaving on an emergency document after unilateral visa-free entry",
-      "summary_zh": "中方2026年12月问答说明，换持护照、紧急护照或旅行证后，边检核验身份、入境记录或报失证明及使领馆材料。在材料无误、未超期等条件下可依法办理出境。",
-      "summary_en": "China’s December 2026 FAQ allows exit after checks of identity, entry records or loss confirmation and consular evidence for a replacement passport, emergency passport or travel document. Records must be in order and there must be no overstay or other violation.",
+      "summary_zh": "中国驻美使馆原址更新的《单方面免签政策常见问题解答（2026年12月更新）》（原2024-12-24链接于2026-12-08更新）说明，单方面免签入境后换持护照、紧急护照或旅行证出境的，边检核验身份、入境记录或报失证明及使领馆证明材料；材料无误且未超免签期等无违法情形的，可依法办理出境手续。",
+      "summary_en": "China’s unilateral visa-free FAQ (updated December 2026 / 2026-12-08 in place at the 2024-12-24 embassy permalink) states that after unilateral visa-free entry, travelers departing on a replacement passport, emergency passport, or travel document undergo border checks of identity, entry records or loss confirmation, and consular evidence; if records are verified with no overstay or other violation, exit procedures may be processed according to law.",
       "applicability": {
         "who": "中国内地旅行者",
         "when": "单方面免签入境后用紧急护照出境",
@@ -399,7 +399,7 @@
           "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
           "publisher": "中国驻美国大使馆",
           "tier": "S1",
-          "excerpt": "单方面免签政策问答，证件遗失后换证出境的核查条件。"
+          "excerpt": "《单方面免签政策常见问题解答（2026年12月更新）》（2024-12-24原链接于2026-12-08原址更新）第14问：列明单方面免签入境遗失护照后换证出境的边结核查条件。"
         },
         {
           "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
@@ -408,7 +408,9 @@
           "excerpt": "12367移民咨询平台多语种服务。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "一般持签证入境护照遗失四步/三步指引（safety.consular.embassy-assistance-and-passport-loss、policies_safety.emergency.lost-passport-3-step-replacement-and-exit-visa）要求补领新证后一律先到公安出入境管理部门补办停留/出境签证；本条仅适用于单方面免签入境且未超期无违法情形，不可直接套用于持签证、240小时过境免签、双边互免或超期停留情形，出境前须先向12367及承运人核实。"
+      ],
       "needs_recheck_fields": []
     },
     {

@@ -38,7 +38,7 @@
       "actionable_steps_en": [
         "Look for 通柜, then check that your kiosk check-in went through.",
         "Ask “I collected my insurance ticket. Which kiosk should I use to check in?”",
-        "我办完商保取号了，请问在哪台机器报到？"
+        "Show staff in Chinese: \"我办完商保取号了，请问在哪台机器报到？\""
       ],
       "pitfalls_or_warnings": [
         "仅适用本次获确认的商保流程，持卡不保证全额赔付。",
@@ -109,7 +109,7 @@
       "actionable_steps_en": [
         "Confirm the clinic type and ask the cashier how the change affects this bill.",
         "Ask “Is this a billing-status change for the general clinic? Where do I reverify it for my next international visit?”",
-        "这是普通门诊的身份切换提示吗？下次回国际医疗部去哪里复核？"
+        "Show staff in Chinese: \"这是普通门诊的身份切换提示吗？下次回国际医疗部去哪里复核？\""
       ],
       "pitfalls_or_warnings": [
         "这里只涉及院内挂号身份，保险事后能否理赔要问保险公司。",
@@ -176,7 +176,7 @@
       "actionable_steps_en": [
         "Check how the insurer will submit the guarantee. Confirm which admissions desk to use, in the international outpatient area or on the first floor of the surgery building.",
         "Ask “Have you received the guarantee, and which admissions counter should I use?”",
-        "担保函收到了吗？我应该去哪个住院处窗口？"
+        "Show staff in Chinese: \"担保函收到了吗？我应该去哪个住院处窗口？\""
       ],
       "pitfalls_or_warnings": [
         "门诊直付不能证明住院已获授权，日期以医院通知为准。",
@@ -215,7 +215,9 @@
           "excerpt": "东单院区入院手续可在国际医疗部门诊住院处或外科楼一层住院处窗口办理。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "通用公立三甲国际医疗部指引（care.insurance.commercial-direct-billing-and-gop）提及大额检查或住院可由院方协助向保司申请担保函（GOP）；而北京协和医院东单国际医疗部公开住院流程页（ims.pumch.cn/detail/18679.html）明确要求商保患者本人主动向保险公司申请住院费用担保函。赴协和东单住院须按本院口径由患者本人提前向保司申请并向院方确认收函状态。"
+      ],
       "needs_recheck_fields": [
         "structured_facts.requested_by",
         "structured_facts.issuer",
@@ -257,7 +259,7 @@
       "actionable_steps_en": [
         "If the SMS is missing, verify with the IMC. To change a booking use phone, email, WeChat official account or mini program. Bring your passport and any applicable direct billing card.",
         "Ask “I have not received the SMS. Could you check my appointment date and status?”",
-        "我没收到预约短信，能帮我核对日期和预约状态吗？"
+        "Show staff in Chinese: \"我没收到预约短信，能帮我核对日期和预约状态吗？\""
       ],
       "pitfalls_or_warnings": [
         "不要把发出邮件当成预约成功。境外号码能否收信需核实。",
@@ -325,7 +327,7 @@
       "actionable_steps_en": [
         "Check the card network, the amount due and available alternatives with the cashier.",
         "Ask “Can you accept this foreign-currency credit card here? If it fails, can I pay cash?”",
-        "这里可以刷这张外币信用卡吗？如果刷不了，可以付现金吗？"
+        "Show staff in Chinese: \"这里可以刷这张外币信用卡吗？如果刷不了，可以付现金吗？\""
       ],
       "pitfalls_or_warnings": [
         "官网没有承诺所有境外卡、所有终端都能成功交易。",
@@ -392,7 +394,7 @@
       "actionable_steps_en": [
         "Confirm how you were registered and compare the documents from finance with the insurer’s checklist.",
         "Ask “I will claim later. May I have the inpatient invoice and itemized list?”",
-        "我是商保后理赔，能给我住院发票和费用清单吗？"
+        "Show staff in Chinese: \"我是商保后理赔，能给我住院发票和费用清单吗？\""
       ],
       "pitfalls_or_warnings": [
         "凭证因结算类型不同，英文版本及理赔结果需另核。",
@@ -462,7 +464,7 @@
       "actionable_steps_en": [
         "Bring your valid passport, complete verification and then ask how to register for a slot.",
         "Ask “I have a foreign passport. Where can I verify my identity and then book an appointment?”",
-        "我用外国护照，想先办实名。办好后在哪里挂号？"
+        "Show staff in Chinese: \"我用外国护照，想先办实名。办好后在哪里挂号？\""
       ],
       "pitfalls_or_warnings": [
         "实名完成后仍需挂号，不能保证当日有号。该位置限南沙院区。",
@@ -528,7 +530,7 @@
       "actionable_steps_en": [
         "Check the session on your registration slip. For in-person help, ask at outpatient cashier window 1 or 2 on the first floor of 临床诊疗中心.",
         "Ask “This is a same-day registration. Can I cancel it during this session?”",
-        "这是当日号，现在还在当班时间内，可以退号吗？"
+        "Show staff in Chinese: \"这是当日号，现在还在当班时间内，可以退号吗？\""
       ],
       "pitfalls_or_warnings": [
         "退号资格以院方审核为准，当班只覆盖相应出诊时段。",
@@ -599,7 +601,7 @@
       "actionable_steps_en": [
         "Check both documents against the insurer’s requirements. If the kiosk cannot locate your record, ask staff for assistance.",
         "Ask “I registered with a passport. How can I print an itemized outpatient bill and the electronic receipt?”",
-        "我是护照建档的，怎么打印门诊收费清单和电子票据？"
+        "Show staff in Chinese: \"我是护照建档的，怎么打印门诊收费清单和电子票据？\""
       ],
       "pitfalls_or_warnings": [
         "这里只核实打印地点，未确认可以用外国护照直接刷机或获得英文单据。",
@@ -666,7 +668,7 @@
       "actionable_steps_en": [
         "Choose the service first. Have your passport name, passport number, birth date, contact number and department ready when calling the hospital. Kiosks and counters are also listed for on-site booking.",
         "Ask “Can I book a general outpatient appointment in English with my passport?”",
-        "我想用护照约普通门诊，请问可以用英文办理吗？"
+        "Show staff in Chinese: \"我想用护照约普通门诊，请问可以用英文办理吗？\""
       ],
       "pitfalls_or_warnings": [
         "现场不保证当天有号，只在核实的医院渠道提供证件信息。",
@@ -744,7 +746,7 @@
       "actionable_steps_en": [
         "Locate the matching row and confirm the document and your share of the bill with the insurer for this visit.",
         "Ask “Can I use a direct billing card for this outpatient visit, or is a payment guarantee also needed?”",
-        "我的保单这次门诊能用直结卡吗？还需要担保函吗？"
+        "Show staff in Chinese: \"我的保单这次门诊能用直结卡吗？还需要担保函吗？\""
       ],
       "pitfalls_or_warnings": [
         "合作名单不等于个人保单已获批，不外推至普通门诊。",
@@ -819,7 +821,7 @@
       "actionable_steps_en": [
         "Ask the insurer which pages and how many copies it needs. Bring valid identification to the counter. Check authorization requirements before using a representative.",
         "Ask “I use a foreign passport and need inpatient records for a claim. Which documents should I bring?”",
-        "我用外国护照，想复印住院病历用于理赔。需要带哪些证明？"
+        "Show staff in Chinese: \"我用外国护照，想复印住院病历用于理赔。需要带哪些证明？\""
       ],
       "pitfalls_or_warnings": [
         "仅限出院后病历复印，不能由网上挂号成功推断可以微信复印。",

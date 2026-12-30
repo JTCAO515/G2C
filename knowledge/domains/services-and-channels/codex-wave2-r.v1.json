@@ -1083,8 +1083,8 @@
       "update_cadence": "monthly",
       "title_zh": "联通离境销户，为什么还有未出账费用",
       "title_en": "Closing a China Unicom line before the final bill is ready",
-      "summary_zh": "适用所引联通协议时，销户需有效身份证件原件并结清费用。后付费当月未出账，或预付余额可能不足时，联通可要求预存费用，次月按约结算后退还剩余部分。",
-      "summary_en": "Where this China Unicom agreement applies, bring original valid ID and settle charges. If a postpaid bill is pending or prepaid funds may fall short, Unicom may require an advance payment. Any remainder is returned after settlement the following month under the agreement.",
+      "summary_zh": "停用中国内地联通号码需凭开户时登记的有效身份证件原件经官方渠道或营业厅办理销户并结清费用。若当月尚有未出账话费、漫游费用或预付余额不足，营业厅可能要求按本人套餐协议预存并在次月出账后结算退余，办理前应先解绑银行与常用应用。",
+      "summary_en": "Closing a China Unicom line before departure requires your original valid registration ID at an official carrier branch (or eligible official closure portal) and settling outstanding charges. Where current-cycle or roaming charges are still unbilled or prepaid funds may fall short, the carrier may require an advance deposit with final settlement and refund of any remainder in the following billing cycle under your plan terms; unbind apps before closing.",
       "applicability": {
         "who": "准备销户且尚有未结费用的联通用户",
         "when": "离境前最后一个账期",
@@ -1092,7 +1092,7 @@
           "本人合同含所引结算条款且无其他约定，到联通营业厅核实"
         ],
         "limitations": [
-          "该官网入网协议含特定产品补充条款，不能推定所有套餐都要求预存或都能当场退款。"
+          "各省联通套餐及合约期退费/预存结算口径存在差异，不能推定所有套餐都可当场结清或即时退款，须以本人入网协议及联通自有营业厅/10010核实为准。"
         ]
       },
       "actionable_steps_zh": [
@@ -1104,30 +1104,43 @@
         "“I’ll be outside China next month. Can you accept the closure request today? How can I check the final settlement and any refund?”"
       ],
       "pitfalls_or_warnings": [
-        "该官网入网协议含特定产品补充条款，不能推定所有套餐都要求预存或都能当场退款。"
+        "各省联通套餐及合约期退费/预存结算口径存在差异，不能推定所有套餐都可当场结清或即时退款，须以本人入网协议及联通自有营业厅/10010核实为准。",
+        "号码销户后可能重新发放，办理前务必先解除银行卡、微信、支付宝及常用 App 的手机号绑定。"
       ],
       "structured_facts": {
         "operator": "China Unicom",
-        "channel": "carrier branch",
+        "channel": "official China Unicom branch or official closure portal",
         "document": "original valid ID",
         "advance_possible_when": [
           "unbilled postpaid charges",
           "potentially insufficient prepaid balance"
         ],
-        "settlement": "following month under cited agreement"
+        "settlement": "next billing cycle if unbilled charges exist; confirm per local plan terms"
       },
       "sources": [
-        {
-          "url": "https://akcard2.10010.com/active/ks/kuaishou/server.html",
-          "publisher": "中国联通",
-          "tier": "S1",
-          "excerpt": "联通客户入网协议第一条第七项、终止服务费用条款。持有效证件原件办理，未出账等情况可要求预存并在次月结算。"
-        },
         {
           "url": "https://en.nia.gov.cn/n147428/n147498/n147770/n147880/c158937/content.html",
           "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "国家移民管理局英文通信指引列明停用号码可到运营商营业厅办理销户。"
+          "excerpt": "国家移民管理局英文通信指引明确来华办理手机卡实行实名制，停用号码时须凭有效证件到运营商营业厅办理销户。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201311/t20131119_145359.html",
+          "publisher": "中华人民共和国司法部官网（工信部令第25号）",
+          "tier": "S1",
+          "excerpt": "《电话用户真实身份信息登记规定》第7条明确外国公民有效护照为法定电信入网实名证件，办理入网与变更销户须核验有效身份。"
+        },
+        {
+          "url": "https://rsj.weihai.gov.cn/art/2025/7/11/art_45707_5640985.html",
+          "publisher": "威海市人力资源和社会保障局",
+          "tier": "S1",
+          "excerpt": "官方政务提醒指出手机号销户后可能被重新发放，销户前应先解除原号码与银行及各类应用的绑定。"
+        },
+        {
+          "url": "https://upay.10010.com/upayWeb/home/closeAccount",
+          "publisher": "中国联通",
+          "tier": "S1",
+          "excerpt": "中国联通官方销户服务入口，受理号码销户资格核验与官方销户指引。"
         }
       ],
       "conflicts": [],

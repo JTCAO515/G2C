@@ -17,9 +17,11 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tomllib
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from jsonschema import Draft202012Validator
@@ -244,9 +246,9 @@ def test_codex_preserves_conflicts_needs_recheck_and_near_review_expiries():
 
     codex_with_conflicts = [e for e in codex_entries if e['conflicts']]
     codex_with_recheck = [e for e in codex_entries if e['needs_recheck_fields']]
-    assert len(codex_with_conflicts) == 45
+    assert len(codex_with_conflicts) == 48
     assert len(codex_with_recheck) == 337
-    assert sum(1 for e in all_entries if e['conflicts']) == 80
+    assert sum(1 for e in all_entries if e['conflicts']) == 83
     assert sum(1 for e in all_entries if e['needs_recheck_fields']) == 788
 
     # High-value official conflict & uncertainty entries must remain intact with non-empty flags.
@@ -257,11 +259,34 @@ def test_codex_preserves_conflicts_needs_recheck_and_near_review_expiries():
         'cdx_a3.booking_rules.potala-monday',
         'cdx_x4.booking_rules.three-gorges-last-admission',
         'cdx_x4.booking_rules.xmu-registration-not-entry',
+        'cdx_s3.payments_tax_shopping.zhangpu-xiamen-air-sea',
+        'cdx_f2.care_and_wellness.pumch-dongdan-gop',
+        'embassies-lost-passport-and-crisis-playbooks.passport.visa-free-replacement',
     ):
         entry = dk.get_entry_by_id(eid, as_of='2026-12-30')
         assert entry is not None, f'missing expected Codex entry: {eid}'
         assert entry['is_official'] is True
         assert entry['conflicts'], f'expected non-empty conflicts on {eid}'
+
+    # P1-1 specific alignment checks: Xiamen Gaoqi->Xiang'an expiry, PUMCH Dongdan GOP, unilateral visa-free FAQ.
+    xm_tax = dk.get_entry_by_id('cdx_s3.payments_tax_shopping.zhangpu-xiamen-air-sea', as_of='2026-12-30')
+    assert xm_tax is not None
+    assert xm_tax['expires_on'] == '2027-01-19'
+    assert any('翔安' in w and '2027年1月21日' in w for w in xm_tax['pitfalls_or_warnings'])
+    assert any('翔安' in c for c in xm_tax['conflicts'])
+    xm_tax_jan19 = dk.get_entry_by_id('cdx_s3.payments_tax_shopping.zhangpu-xiamen-air-sea', as_of='2027-01-19')
+    assert xm_tax_jan19 is not None and xm_tax_jan19['is_expired'] is True
+
+    pumch_gop = dk.get_entry_by_id('cdx_f2.care_and_wellness.pumch-dongdan-gop', as_of='2026-12-30')
+    assert pumch_gop is not None
+    assert any('care.insurance.commercial-direct-billing-and-gop' in c for c in pumch_gop['conflicts'])
+
+    vf_exit = dk.get_entry_by_id(
+        'embassies-lost-passport-and-crisis-playbooks.passport.visa-free-replacement', as_of='2026-12-30'
+    )
+    assert vf_exit is not None
+    assert any('safety.consular.embassy-assistance-and-passport-loss' in c for c in vf_exit['conflicts'])
+    assert '2026-12-08' in vf_exit['summary_en'] and '2024-12-24' in vf_exit['summary_en']
 
     # Verify the 5 near-review Codex entries transition accurately across Asia/Shanghai midnights.
     near_review_ids = {
@@ -322,6 +347,96 @@ def test_max_limit_and_100pct_city_aliases_cover_all_1461_entries():
         zh_hits = dk.search_domain_entries(city=zh_city, as_of='2026-12-30', limit=200)
         assert len(en_hits) >= 1, f'expected >=1 match for new city {en_city}/{zh_city}'
         assert [h['id'] for h in en_hits] == [h['id'] for h in zh_hits]
+
+    # P1-2: Hubei provincial region maps to hubei+wuhan; wuhan recalls Hubei rain-closure rule;
+    # yangtze_delta includes Wuxi.
+    hubei_en = dk.search_domain_entries(city='hubei', as_of='2026-12-30', limit=200)
+    hubei_zh = dk.search_domain_entries(city='湖北', as_of='2026-12-30', limit=200)
+    assert [h['id'] for h in hubei_en] == [h['id'] for h in hubei_zh]
+    assert len(hubei_en) >= 10, f'expected Hubei region to include Wuhan entries, got {len(hubei_en)}'
+    assert any(h['id'] == 'holidays-crowds-and-weather-calendar.weather.hubei-closure' for h in hubei_en)
+    assert any('wuhan' in h['cities'] and h['id'] != 'holidays-crowds-and-weather-calendar.weather.hubei-closure' for h in hubei_en)
+
+    wuhan_hits = dk.search_domain_entries(city='wuhan', as_of='2026-12-30', limit=200)
+    assert any(h['id'] == 'holidays-crowds-and-weather-calendar.weather.hubei-closure' for h in wuhan_hits)
+
+    yd_en = dk.search_domain_entries(city='yangtze_delta', as_of='2026-12-30', limit=500)
+    yd_zh = dk.search_domain_entries(city='长三角', as_of='2026-12-30', limit=500)
+    assert [h['id'] for h in yd_en] == [h['id'] for h in yd_zh]
+    assert any(h['id'] == 'embassies-lost-passport-and-crisis-playbooks.lost.wuxi-metro' for h in yd_en)
+
+
+def test_r1_adversarial_source_hygiene_zero_ctrip_zero_promo_and_first_party_dianping_only():
+    """Block Ctrip/Trip static & CDN hosts, carrier co-branded promo pages, and restrict Meituan to first-party privacy."""
+    blocked_ota_hosts = ('c-ctrip.com', 'ctripcorp.com', 'tripcdn.com', 'ctrip.com', 'trip.com')
+    blocked_promo_hosts = ('akcard2.10010.com', 'acard.10010.com')
+    # Whitelist reason: `https://rules-center.meituan.com/m/detail/guize/605` is Dianping's official first-party
+    # privacy policy documenting no-login browsing and location permissions (strictly NOT an OTA/shopping/affiliate link).
+    meituan_first_party_privacy_url = 'https://rules-center.meituan.com/m/detail/guize/605'
+    meituan_allowed_entry_ids = frozenset((
+        'digital-apps-and-miniprograms.food.dianping-no-login',
+        'digital-apps-and-miniprograms.food.dianping-location',
+    ))
+
+    packs = domainlib.load_corpus(DOMAINS_ROOT)
+    meituan_hits: set[str] = set()
+    for pack in packs:
+        for entry in pack.doc['entries']:
+            eid = entry['id']
+            for src in entry['sources']:
+                url = src['url']
+                host = (urlsplit(url).hostname or '').lower().rstrip('.')
+                for blocked in blocked_ota_hosts:
+                    assert host != blocked and not host.endswith('.' + blocked), (
+                        f'{eid}: forbidden OTA/static host {host!r} in {url!r}'
+                    )
+                for promo in blocked_promo_hosts:
+                    assert host != promo and not host.endswith('.' + promo), (
+                        f'{eid}: forbidden commercial/promo card host {host!r} in {url!r}'
+                    )
+                assert '/active/ks/' not in url.lower(), f'{eid}: forbidden promo path in {url!r}'
+                if host == 'meituan.com' or host.endswith('.meituan.com'):
+                    assert eid in meituan_allowed_entry_ids, f'unexpected meituan.com source on {eid}: {url!r}'
+                    assert url == meituan_first_party_privacy_url, f'non-privacy meituan.com URL on {eid}: {url!r}'
+                    sf = entry['structured_facts']
+                    assert sf.get('partner_links') in (None, False), f'{eid}: partner_links must be absent or False'
+                    meituan_hits.add(eid)
+
+    assert meituan_hits == meituan_allowed_entry_ids
+
+    # Verify the 6 neutral accommodation booking IDs remain intact and S1-backed without Ctrip.
+    for eid in (
+        'hotels-homestays-and-checkin.booking.confirmation',
+        'hotels-homestays-and-checkin.booking.actual-guest',
+        'hotels-homestays-and-checkin.booking.minor',
+        'hotels-homestays-and-checkin.booking.late-arrival',
+        'hotels-homestays-and-checkin.booking.special-request',
+        'hotels-homestays-and-checkin.booking.change-confirmation',
+    ):
+        entry = dk.get_entry_by_id(eid, as_of='2026-12-30')
+        assert entry is not None and entry['is_official'] is True and entry['source_tier'] == 'S1'
+        assert 'c-ctrip' not in json.dumps(entry, ensure_ascii=False).lower()
+
+
+def test_codex_actionable_steps_en_have_zero_bare_chinese_sentences():
+    """P2-1: Every English actionable step across all 35 Codex packs must include English framing."""
+    has_cjk = re.compile(r'[\u4e00-\u9fff]')
+    has_latin = re.compile(r'[A-Za-z]')
+
+    bare_chinese: list[tuple[str, str]] = []
+    prefixed_show_staff = 0
+    for pack in domainlib.load_corpus(DOMAINS_ROOT):
+        if not Path(pack.rel_path).name.startswith('codex-'):
+            continue
+        for entry in pack.doc['entries']:
+            for step in entry['actionable_steps_en']:
+                if has_cjk.search(step) and not has_latin.search(step):
+                    bare_chinese.append((entry['id'], step))
+                if step.startswith('Show staff in Chinese: "'):
+                    prefixed_show_staff += 1
+
+    assert bare_chinese == [], f'found bare Chinese steps in actionable_steps_en: {bare_chinese[:5]}'
+    assert prefixed_show_staff == 51
 
 
 @pytest.mark.parametrize(
