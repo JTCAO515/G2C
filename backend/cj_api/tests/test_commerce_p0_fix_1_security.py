@@ -954,7 +954,222 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
         self.assertTrue(self.EXPECTED_10.issubset(OFFICIAL_ONLY_IDS))
         self.assertEqual(len(OFFICIAL_ONLY_IDS), 30)
         static_ids = frozenset(r.venue_id for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES)
-        self.assertEqual(static_ids, self.EXPECTED_10)
+        self.assertEqual(len(static_ids), 30)
+        self.assertTrue(self.EXPECTED_10.issubset(static_ids))
+        self.assertEqual(static_ids, OFFICIAL_ONLY_IDS)
+
+    def test_prelaunch_p0_3_static_30_venues_8lang_degraded_ssot_and_drift_guard(self):
+        """Audit #5 / §4.2: Static fallback covers all 30/30 ADR-0018 venues x 8 languages with zero cj_fact drift."""
+        from pathlib import Path
+        from unittest import mock
+        from urllib.parse import quote
+
+        ssot_path = Path(__file__).resolve().parents[3] / 'knowledge' / 'attractions' / 'booking-rules.v1.json'
+        doc = json.loads(ssot_path.read_text(encoding='utf-8'))
+        ssot_exclusive = [
+            r for r in doc['rules']
+            if r.get('partner_links') is False or r.get('official_only') is True
+        ]
+        ssot_ids = frozenset(r['id'] for r in ssot_exclusive)
+        self.assertEqual(len(ssot_ids), 30)
+
+        # 1. Strict SSOT drift guard: static fallback IDs & official URLs must match booking-rules.v1.json 30/30.
+        static_by_id = {r.venue_id: r for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES}
+        self.assertEqual(len(affiliate_links._STATIC_OFFICIAL_ONLY_RULES), 30)
+        self.assertEqual(frozenset(static_by_id), ssot_ids)
+        for ssot_rule in ssot_exclusive:
+            vid = ssot_rule['id']
+            static_rule = static_by_id[vid]
+            expected_url = ssot_rule['official_channel']['url']
+            self.assertEqual(static_rule.official_url, expected_url, msg=f'URL drift for {vid}')
+            self.assertTrue(static_rule.official_url.startswith('https://'), msg=vid)
+            self.assertTrue(
+                static_rule.official_hosts.isdisjoint(affiliate_links._GENERIC_GOV_HOSTS),
+                msg=f'Generic host leaked in static rule {vid}: {static_rule.official_hosts & affiliate_links._GENERIC_GOV_HOSTS}',
+            )
+
+        # 2. Simulate complete cj_fact runtime unavailability -> degraded loader MUST still yield all 30/30 rules.
+        with mock.patch('cj_fact.attraction.load_rules', side_effect=ImportError('simulated cj_fact unavailable')):
+            degraded_rules = affiliate_links._load_official_only_rules()
+        self.assertEqual(len(degraded_rules), 30)
+        self.assertEqual(frozenset(r.venue_id for r in degraded_rules), ssot_ids)
+
+        # 3. Complete 30 venues x 8 languages (en/zh/fr/ja/ru/es/ko/de) matrix verified under degraded static mode.
+        matrix_30x8: dict[str, dict[str, str]] = {
+            'beijing.palace-museum': {
+                'en': 'The Palace Museum', 'zh': '故宫博物院', 'fr': 'Cité interdite', 'ja': '故宮博物院',
+                'ru': 'Запретный город', 'es': 'Ciudad Prohibida', 'ko': '자금성', 'de': 'Verbotene Stadt',
+            },
+            'beijing.national-museum': {
+                'en': 'National Museum of China', 'zh': '中国国家博物馆', 'fr': 'Musée national de Chine', 'ja': '中国国家博物館',
+                'ru': 'Национальный музей Китая', 'es': 'Museo Nacional de China', 'ko': '중국국가박물관', 'de': 'Chinesisches Nationalmuseum',
+            },
+            'beijing.mao-mausoleum': {
+                'en': 'Chairman Mao Memorial Hall', 'zh': '毛主席纪念堂', 'fr': 'Mausolée de Mao Zedong', 'ja': '毛主席記念堂',
+                'ru': 'Мавзолей Мао Цзэдуна', 'es': 'Mausoleo de Mao Zedong', 'ko': '마오쩌둥 기념당', 'de': 'Mausoleum Mao Zedongs',
+            },
+            'beijing.tiananmen-rostrum': {
+                'en': "Tian'anmen Rostrum", 'zh': '天安门城楼', 'fr': "Tribune de Tian'anmen", 'ja': '天安門城楼',
+                'ru': 'Трибуна Тяньаньмэнь', 'es': 'Tribuna de Tiananmen', 'ko': '천안문 성루', 'de': 'Tiananmen-Tor',
+            },
+            'beijing.tiananmen-square': {
+                'en': "Tian'anmen Square", 'zh': '天安门广场', 'fr': "Place Tian'anmen", 'ja': '天安門広場',
+                'ru': 'Площадь Тяньаньмэнь', 'es': 'Plaza de Tiananmen', 'ko': '천안문 광장', 'de': 'Platz des Himmlischen Friedens',
+            },
+            'beijing.prince-gong-mansion': {
+                'en': "Prince Gong's Mansion", 'zh': '恭王府博物馆', 'fr': 'Résidence du Prince Gong', 'ja': '恭王府博物館',
+                'ru': 'Дворец князя Гуна', 'es': 'Mansión del Príncipe Gong', 'ko': '공왕부 박물관', 'de': 'Residenz des Prinzen Gong',
+            },
+            'xian.shaanxi-history-museum': {
+                'en': 'Shaanxi History Museum', 'zh': '陕西历史博物馆', 'fr': "Musée d'histoire du Shaanxi", 'ja': '陝西歴史博物館',
+                'ru': 'Исторический музей Шэньси', 'es': 'Museo de Historia de Shaanxi', 'ko': '산시역사박물관', 'de': 'Geschichtsmuseum Shaanxi',
+            },
+            'xian.beilin-museum': {
+                'en': "Xi'an Beilin Museum", 'zh': '西安碑林博物馆', 'fr': 'Musée de la forêt de stèles', 'ja': '西安碑林博物館',
+                'ru': 'Музей Бэйлинь', 'es': 'Museo del Bosque de Estelas', 'ko': '시안 비림박물관', 'de': 'Stelenwald-Museum',
+            },
+            'chengdu.museum': {
+                'en': 'Chengdu Museum', 'zh': '成都博物馆', 'fr': 'Musée de Chengdu', 'ja': '成都博物館',
+                'ru': 'Музей Чэнду', 'es': 'Museo de Chengdu', 'ko': '청두박물관', 'de': 'Chengdu-Museum',
+            },
+            'shanghai.museum-east': {
+                'en': 'Shanghai Museum East', 'zh': '上海博物馆东馆', 'fr': 'Musée de Shanghai Est', 'ja': '上海博物館東館',
+                'ru': 'Шанхайский музей Восточный корпус', 'es': 'Museo de Shanghai Este', 'ko': '상하이박물관 동관', 'de': 'Shanghai-Museum Ost',
+            },
+            'suzhou.suzhou-museum-main': {
+                'en': 'Suzhou Museum (Main Branch)', 'zh': '苏州博物馆本馆', 'fr': 'Musée de Suzhou', 'ja': '蘇州博物館本館',
+                'ru': 'Музей Сучжоу', 'es': 'Museo de Suzhou', 'ko': '쑤저우박물관 본관', 'de': 'Suzhou-Museum Hauptgebäude',
+            },
+            'deyang.sanxingdui-museum': {
+                'en': 'Sanxingdui Museum', 'zh': '三星堆博物馆', 'fr': 'Musée de Sanxingdui', 'ja': '三星堆博物館',
+                'ru': 'Музей Саньсиндуй', 'es': 'Museo de Sanxingdui', 'ko': '삼성퇴박물관', 'de': 'Sanxingdui-Museum',
+            },
+            'nanjing.nanjing-museum': {
+                'en': 'Nanjing Museum', 'zh': '南京博物院', 'fr': 'Musée de Nanjing', 'ja': '南京博物院',
+                'ru': 'Нанкинский музей', 'es': 'Museo de Nanjing', 'ko': '난징박물원', 'de': 'Nanjing-Museum',
+            },
+            'nanjing.sun-yat-sen-mausoleum': {
+                'en': 'Sun Yat-sen Mausoleum', 'zh': '南京中山陵', 'fr': 'Mausolée de Sun Yat-sen', 'ja': '孫文陵',
+                'ru': 'Мавзолей Сунь Ятсена', 'es': 'Mausoleo de Sun Yat-sen', 'ko': '난징 중산릉', 'de': 'Sun-Yat-sen-Mausoleum',
+            },
+            'nanjing.nanjing-massacre-memorial': {
+                'en': 'Nanjing Massacre Memorial', 'zh': '侵华日军南京大屠杀遇难同胞纪念馆', 'fr': 'Mémorial du massacre de Nankin', 'ja': '南京大虐殺記念館',
+                'ru': 'Мемориал жертвам Нанкинской резни', 'es': 'Memorial de la Masacre de Nankín', 'ko': '난징대학살기념관', 'de': 'Gedenkstätte des Massakers von Nanjing',
+            },
+            'xiamen.gulangyu-ferry': {
+                'en': 'Gulangyu Ferry', 'zh': '鼓浪屿船票', 'fr': 'Ferry de Gulangyu', 'ja': 'コロンス島フェリー',
+                'ru': 'Паром на Гуланъюй', 'es': 'Ferry de Gulangyu', 'ko': '구랑위 페리', 'de': 'Gulangyu-Fähre',
+            },
+            'xiamen.xiamen-university': {
+                'en': 'Xiamen University (Siming Campus)', 'zh': '厦门大学思明校区', 'fr': 'Université de Xiamen', 'ja': 'アモイ大学',
+                'ru': 'Сямыньский университет', 'es': 'Universidad de Xiamen', 'ko': '샤먼대학교', 'de': 'Universität Xiamen',
+            },
+            'hangzhou.lingyin-feilaifeng': {
+                'en': 'Lingyin Temple', 'zh': '灵隐寺', 'fr': 'Temple Lingyin', 'ja': '霊隠寺',
+                'ru': 'Храм Линьинь', 'es': 'Templo Lingyin', 'ko': '영은사', 'de': 'Lingyin-Tempel',
+            },
+            'hangzhou.liangzhu-archaeological-ruins': {
+                'en': 'Liangzhu Ruins', 'zh': '良渚古城遗址公园', 'fr': 'Ruines archéologiques de Liangzhu', 'ja': '良渚古城遺跡公園',
+                'ru': 'Археологические руины Лянчжу', 'es': 'Ruinas arqueológicas de Liangzhu', 'ko': '량주 고성 유적 공원', 'de': 'Archäologische Ruinen von Liangzhu',
+            },
+            'hangzhou.zhejiang-provincial-museum': {
+                'en': 'Zhejiang Provincial Museum', 'zh': '浙江省博物馆之江馆区', 'fr': 'Musée provincial du Zhejiang', 'ja': '浙江省博物館',
+                'ru': 'Музей провинции Чжэцзян', 'es': 'Museo Provincial de Zhejiang', 'ko': '저장성박물관', 'de': 'Provinzmuseum Zhejiang',
+            },
+            'wuhan.hubei-provincial-museum': {
+                'en': 'Hubei Provincial Museum', 'zh': '湖北省博物馆', 'fr': 'Musée provincial du Hubei', 'ja': '湖北省博物館',
+                'ru': 'Музей провинции Хубэй', 'es': 'Museo Provincial de Hubei', 'ko': '후베이성박물관', 'de': 'Provinzmuseum Hubei',
+            },
+            'changsha.hunan-museum': {
+                'en': 'Hunan Museum', 'zh': '湖南博物院', 'fr': 'Musée du Hunan', 'ja': '湖南博物院',
+                'ru': 'Музей Хунань', 'es': 'Museo de Hunan', 'ko': '후난박물원', 'de': 'Hunan-Museum',
+            },
+            'dunhuang.mogao-caves': {
+                'en': 'Mogao Caves', 'zh': '敦煌莫高窟', 'fr': 'Grottes de Mogao', 'ja': '敦煌莫高窟',
+                'ru': 'Пещеры Могао', 'es': 'Cuevas de Mogao', 'ko': '막고굴', 'de': 'Mogao-Grotten',
+            },
+            'lhasa.potala-palace': {
+                'en': 'Potala Palace', 'zh': '拉萨布达拉宫', 'fr': 'Palais du Potala', 'ja': 'ポタラ宮',
+                'ru': 'Дворец Потала', 'es': 'Palacio de Potala', 'ko': '포탈라궁', 'de': 'Potala-Palast',
+            },
+            'beijing.lama-temple': {
+                'en': 'Lama Temple (Yonghegong)', 'zh': '北京雍和宫', 'fr': 'Temple des Lamas', 'ja': '雍和宮',
+                'ru': 'Храм Юнхэгун', 'es': 'Templo del Lama', 'ko': '용화궁', 'de': 'Lamatempel',
+            },
+            'shanghai.astronomy-museum': {
+                'en': 'Shanghai Astronomy Museum', 'zh': '上海天文馆', 'fr': "Musée d'astronomie de Shanghai", 'ja': '上海プラネタリウム',
+                'ru': 'Шанхайский музей астрономии', 'es': 'Museo de Astronomía de Shanghai', 'ko': '상하이천문관', 'de': 'Astronomiemuseum Shanghai',
+            },
+            'guangzhou.guangdong-museum': {
+                'en': 'Guangdong Museum', 'zh': '广东省博物馆', 'fr': 'Musée provincial du Guangdong', 'ja': '広東省博物館',
+                'ru': 'Музей провинции Гуандун', 'es': 'Museo Provincial de Guangdong', 'ko': '광둥성박물관', 'de': 'Provinzmuseum Guangdong',
+            },
+            'zhengzhou.henan-museum': {
+                'en': 'Henan Museum', 'zh': '河南博物院', 'fr': 'Musée du Henan', 'ja': '河南博物院',
+                'ru': 'Музей Хэнань', 'es': 'Museo de Henan', 'ko': '허난박물원', 'de': 'Henan-Museum',
+            },
+            'lijiang.jade-dragon-snow-mountain-cableway': {
+                'en': 'Yulong Snow Mountain Cableway', 'zh': '丽江玉龙雪山冰川公园大索道', 'fr': 'Téléphérique de la montagne enneigée du Dragon de Jade', 'ja': '玉龍雪山氷河公園ロープウェイ',
+                'ru': 'Канатная дорога Снежной горы Нефритового Дракона', 'es': 'Teleférico de la Montaña Nevada del Dragón de Jade', 'ko': '옥룡설산 빙하공원 케이블카', 'de': 'Seilbahn Jadedrachen-Schneeberg',
+            },
+            'chongqing.three-gorges-museum': {
+                'en': 'Three Gorges Museum', 'zh': '重庆中国三峡博物馆', 'fr': 'Musée des Trois Gorges', 'ja': '重慶中国三峡博物館',
+                'ru': 'Музей трёх ущелий', 'es': 'Museo de las Tres Gargantas', 'ko': '충칭 삼협박물관', 'de': 'Drei-Schluchten-Museum',
+            },
+        }
+        self.assertEqual(frozenset(matrix_30x8), ssot_ids)
+
+        env = _env_all_on()
+        with mock.patch.object(affiliate_links, 'OFFICIAL_ONLY_RULES', degraded_rules):
+            # 30 venues x 8 languages = 240 queries fail-closed under pure static fallback.
+            for vid, langs in matrix_30x8.items():
+                self.assertEqual(set(langs), {'en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de'}, msg=vid)
+                expected_url = static_by_id[vid].official_url
+                for lang, query_name in langs.items():
+                    with self.subTest(venue_id=vid, lang=lang, query_name=query_name):
+                        matched = match_official_only(venue_name=query_name)
+                        self.assertIsNotNone(matched, msg=f'Missed degraded 8-lang match: {vid}/{lang}={query_name!r}')
+                        self.assertEqual(matched.venue_id, vid, msg=f'Misrouted {vid}/{lang}={query_name!r} -> {matched.venue_id}')
+                        res = build_affiliate_link(
+                            partner_id='klook',
+                            product_type='attraction_ticket',
+                            venue_name=query_name,
+                            destination_url='https://www.klook.com/search/result/?query=china',
+                            env=env,
+                        )
+                        self.assertTrue(res.official_only)
+                        self.assertFalse(res.affiliate_active)
+                        self.assertEqual(res.partner_id, 'official')
+                        self.assertEqual(res.url, expected_url)
+                        self.assertNotIn('KLK-P0FIX1', res.url)
+
+                # Also verify URL-only and redirect-wrapped URL interception under pure static fallback.
+                with self.subTest(venue_id=vid, check='url_and_redirect'):
+                    self.assertIsNotNone(match_official_only(destination_url=expected_url), msg=vid)
+                    wrapped = f'https://www.trip.com/redirect?url={quote(expected_url, safe="")}'
+                    self.assertIsNotNone(match_official_only(destination_url=wrapped), msg=vid)
+
+            # 4. Zero false positives across ALL 19 partner_links=true venues in SSOT + independent branches.
+            ssot_non_exclusive = [r for r in doc['rules'] if r.get('partner_links') is True and r.get('official_only') is not True]
+            self.assertEqual(len(ssot_non_exclusive), 19)
+            for non_ex in ssot_non_exclusive:
+                non_url = (non_ex.get('official_channel') or {}).get('url')
+                for cand_name in (non_ex['name']['en'], non_ex['name']['zh'], *(non_ex.get('aliases') or ())):
+                    with self.subTest(non_exclusive=non_ex['id'], cand_name=cand_name):
+                        self.assertIsNone(
+                            match_official_only(venue_id=non_ex['id'], venue_name=cand_name, destination_url=non_url),
+                            msg=f'False positive on non-official venue {non_ex["id"]} ({cand_name!r})',
+                        )
+            for indep_zh, indep_en in (
+                ('苏州博物馆西馆', 'Suzhou Museum, West Branch'),
+                ('广东美术馆（白鹅潭馆区）', "Guangdong Museum of Art (Bai'etan)"),
+                ('南京古生物博物馆', 'Nanjing Museum of Paleontology'),
+                ('云南省博物馆', 'Yunnan Provincial Museum'),
+            ):
+                self.assertIsNone(match_official_only(venue_name=indep_zh), msg=indep_zh)
+                self.assertIsNone(match_official_only(venue_name=indep_en), msg=indep_en)
+            self.assertEqual(match_official_only(venue_name='南博').venue_id, 'nanjing.nanjing-museum')
+            self.assertEqual(match_official_only(venue_name='XMU').venue_id, 'xiamen.xiamen-university')
 
     def test_multilingual_traditional_zerowidth_parens_and_ssot_aliases_blocked(self):
         env = _env_all_on()

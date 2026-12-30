@@ -12,8 +12,9 @@ const {
   unseal,
 } = require("./_chat-session");
 
-const DEFAULT_HK = "https://api-beta.go2china.space";
-let upstreamBase = DEFAULT_HK;
+const { resolveHkUpstreamBase } = require("./_hk-upstream");
+
+let testUpstreamOverride = null;
 const SITE = "https://go2china.space";
 const SHORT_ID_RE = /^[a-z0-9]{10,16}$/;
 const REF_TOKEN_RE = /^[a-f0-9]{8,32}$/;
@@ -377,7 +378,17 @@ function requireAuthSession(req) {
   return session;
 }
 
+function getUpstreamBase() {
+  if (testUpstreamOverride !== null) return testUpstreamOverride;
+  try {
+    return resolveHkUpstreamBase();
+  } catch {
+    throw new Problem(503, "upstream_not_configured");
+  }
+}
+
 async function upstreamJson(path, { method = "GET", token = null, payload = null, extraHeaders = null, limit = MAX_UPSTREAM_SHARE_BYTES } = {}) {
+  const base = getUpstreamBase();
   const headers = { Accept: "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
   if (extraHeaders && typeof extraHeaders === "object") {
@@ -390,7 +401,7 @@ async function upstreamJson(path, { method = "GET", token = null, payload = null
     headers["Content-Type"] = "application/json";
     bodyBytes = Buffer.from(JSON.stringify(payload), "utf8");
   }
-  const resp = await fetch(upstreamBase + path, {
+  const resp = await fetch(base + path, {
     method,
     headers,
     body: bodyBytes,
@@ -582,11 +593,11 @@ module.exports = async function handler(req, res) {
 module.exports._internal = { detectPii, assertZeroPii, renderHtml, luhnValid, computeAnonymousVoterToken };
 module.exports._setUpstreamBaseForTests = function setUpstreamBaseForTests(url) {
   if (url === null || url === undefined) {
-    upstreamBase = DEFAULT_HK;
+    testUpstreamOverride = null;
     return;
   }
   if (typeof url !== "string" || !/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(url)) {
     throw new Error("test upstream override must be http://127.0.0.1:<port>");
   }
-  upstreamBase = url;
+  testUpstreamOverride = url;
 };

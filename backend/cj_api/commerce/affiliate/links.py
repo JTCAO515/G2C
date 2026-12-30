@@ -5,9 +5,9 @@ Design rules (ADR-0018 sections 2.5, 3, 4.1):
   - When commerce/affiliate switches are off OR a partner's affiliate ID is unset, return the
     plain public URL with zero tracking params and affiliate_active=False.
   - Every generated sub_id is an anonymous HMAC-SHA256 / SHA-256 hex digest with zero PII.
-  - Official-only venues (Palace Museum / Forbidden City, National Museum of China, Chairman
-    Mao Memorial Hall, Tian'anmen Rostrum & Square, Shaanxi History Museum) ALWAYS return their
-    official booking URL with official_only=True and affiliate_active=False.
+  - Official-only venues (all 30 ADR-0018 zero-commission venues aligned 1:1 with
+    `knowledge/attractions/booking-rules.v1.json`) ALWAYS return their official booking URL
+    with official_only=True and affiliate_active=False — even if runtime `cj_fact` loading degrades.
   - Destination URLs must use HTTPS on the partner's explicit host allowlist (no open redirect).
 """
 from dataclasses import dataclass
@@ -44,7 +44,11 @@ _TRAD_TO_SIMP_TABLE = str.maketrans({
     '廳': '厅', '專': '专', '會': '会', '長': '长', '進': '进', '運': '运', '這': '这', '個': '个',
     '為': '为', '與': '与', '來': '来', '從': '从', '後': '后', '裡': '里', '內': '内', '觀': '观',
     '覽': '览', '證': '证', '請': '请', '買': '买', '賣': '卖', '網': '网', '鐵': '铁', '務': '务',
-    '經': '经', '線': '线',
+    '經': '经', '線': '线', '蘇': '苏', '廈': '厦', '嶼': '屿', '輪': '轮', '靈': '灵', '霊': '灵',
+    '隱': '隐', '隠': '隐', '飛': '飞', '峯': '峰', '遺': '遗', '峽': '峡', '慶': '庆', '漢': '汉',
+    '馬': '马', '達': '达', '龍': '龙', '竜': '龙', '麗': '丽', '學': '学', '殺': '杀', '難': '难',
+    '軍': '军', '島': '岛', '薩': '萨', '粵': '粤', '臨': '临', '寢': '寝', '孫': '孙', '寶': '宝',
+    '仏': '佛', '氷': '冰', '纜': '缆', '遊': '游', '際': '际',
 })
 
 
@@ -148,8 +152,9 @@ class OfficialVenueRule:
     official_url_prefixes: tuple[tuple[str, str], ...] = ()
 
 
-# Complete 10/10 static official-only venue rules (aligned 1:1 with `cj_fact` `partner_links: false` SSOT
-# and `HardenedOfficialNeutralityGate`, including 8-locale + Traditional/Simplified + parenthetical aliases).
+# Complete 30/30 static official-only venue rules (aligned 1:1 with `knowledge/attractions/booking-rules.v1.json`
+# `official_only: true` / `partner_links: false` SSOT and `HardenedOfficialNeutralityGate`, including complete
+# 8-locale en/zh/fr/ja/ru/es/ko/de + Traditional/Shinjitai + parenthetical aliases so degraded mode stays 100% fail-closed).
 _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
     OfficialVenueRule(
         'beijing.palace-museum',
@@ -157,10 +162,12 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         '故宫博物院',
         'https://ticket.dpm.org.cn/',
         (
-            '故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city', 'palacemuseum', 'forbiddencity',
+            '故宫', '故宫博物院', '紫禁城', '北京故宫', 'フォビドゥンシティ',
+            'the palace museum', 'palace museum', 'forbidden city', 'palacemuseum', 'forbiddencity',
             'verbotene stadt', 'palastmuseum peking', 'palastmuseum',
-            'cite interdite', 'musee du palais', 'ciudad prohibida', 'museo del palacio',
-            'запретный город', 'дворец гугун', 'гугун',
+            'cite interdite', 'musee du palais', 'palais imperial de pekin',
+            'ciudad prohibida', 'museo del palacio',
+            'запретный город', 'дворец гугун', 'гугун', 'музей гугун',
             '자금성', '고궁박물원', '고궁',
         ),
         frozenset(('dpm.org.cn', 'ticket.dpm.org.cn', 'www.dpm.org.cn')),
@@ -186,13 +193,19 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         'https://cpc.people.com.cn/GB/143527/143528/index.html',
         (
             '毛主席纪念堂', '毛泽东纪念堂', '毛主席纪念馆', '毛泽东纪念馆',
+            '毛主席记念堂', '毛泽东记念堂',
             'chairman mao memorial hall', 'chairman mao memorial', 'chairman mao mausoleum',
             'mao mausoleum', 'mausoleum of mao zedong', 'mao zedong memorial hall',
-            'mausoleum mao zedongs', 'mausolee de mao zedong', 'mausoleo de mao zedong',
-            'мавзолей мао цзэдуна', '마오쩌둥 기념당', '모주석 기념당',
+            'mausoleum mao zedongs', 'mao-zedong-mausoleum', 'gedenkhalle des vorsitzenden mao',
+            'mausolee de mao zedong', 'memorial du president mao',
+            'mausoleo de mao zedong', 'salon conmemorativo del presidente mao',
+            'мавзолей мао цзэдуна', '마오쩌둥 기념당', '모주석 기념당', '마오쩌둥기념당',
         ),
         frozenset(),
-        official_url_prefixes=(('cpc.people.com.cn', '/gb/143527/143528'),),
+        official_url_prefixes=(
+            ('cpc.people.com.cn', '/gb/143527/143528'),
+            ('cpc.people.com.cn', '/n1/2023/1118/c143528-40121116.html'),
+        ),
     ),
     OfficialVenueRule(
         'beijing.tiananmen-rostrum',
@@ -200,12 +213,18 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         '天安门城楼',
         'https://www.tiananmenchenglou.com/',
         (
-            '天安门城楼', '天安门楼',
+            '天安门城楼', '天安门楼', '天安門の城楼',
             'tiananmen rostrum', "tian'anmen rostrum", 'tiananmen gate tower', "tian'anmen gate tower",
-            'tiananmen-tor', 'tribune am tiananmen', 'tribune de tiananmen', "tribune de tian'anmen",
-            'tribuna de tiananmen', 'трибуна тяньаньмэнь', '천안문 성루', '톈안먼 성루',
+            'tiananmen-tor', 'tribune am tiananmen', 'tor des himmlischen friedens',
+            'tribune de tiananmen', "tribune de tian'anmen", 'porte tiananmen',
+            'tribuna de tiananmen', 'puerta de tiananmen',
+            'трибуна тяньаньмэнь', 'ворота тяньаньмэнь',
+            '천안문 성루', '톈안먼 성루', '천안문성루',
         ),
         frozenset(('tiananmenchenglou.com', 'www.tiananmenchenglou.com')),
+        official_url_prefixes=(
+            ('english.beijing.gov.cn', '/latest/news/202509/t20250906_4192380.html'),
+        ),
     ),
     OfficialVenueRule(
         'beijing.tiananmen-square',
@@ -217,7 +236,7 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
             'tiananmen square', "tian'anmen square", 'tiananmen', "tian'anmen",
             'tiananmen-platz', 'platz des himmlischen friedens',
             'place tiananmen', "place tian'anmen", 'plaza de tiananmen',
-            'площадь тяньаньмэнь', '천안문 광장', '톈안먼 광장',
+            'площадь тяньаньмэнь', '천안문 광장', '톈안먼 광장', '천안문광장',
         ),
         frozenset(('tamgw.beijing.gov.cn',)),
         official_url_prefixes=(
@@ -233,10 +252,11 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
             '恭王府博物馆', '恭王府',
             "prince gong's mansion", 'prince gong mansion', "prince kung's mansion",
             "prince gong's mansion museum", "prince kung's palace museum", 'princegongmansion',
-            'residenz des prinzen gong', 'prinz-gong-palast',
-            'residence du prince gong', 'palais du prince gong',
-            'mansion del principe gong', 'дворец князя гуна',
-            '공왕부', '공왕부 박물관',
+            'residenz des prinzen gong', 'prinz-gong-palast', 'prinzenpalast gong',
+            'residence du prince gong', 'palais du prince gong', 'demeure du prince gong',
+            'mansion del principe gong', 'palacio del principe gong',
+            'дворец князя гуна', 'резиденция князя гуна',
+            '공왕부', '공왕부 박물관', '공왕부박물관',
         ),
         frozenset(('pgm.org.cn', 'www.pgm.org.cn')),
     ),
@@ -248,9 +268,10 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         (
             '陕西历史博物馆', '陕西历史博物馆本馆', '陕西历史博物馆小寨馆', '陕历博',
             'shaanxi history museum', 'shaanxihistorymuseum',
-            'shaanxi-geschichtsmuseum', 'geschichtsmuseum shaanxi',
-            "musee d'histoire du shaanxi", 'museo de historia de shaanxi',
-            'исторический музей шэньси', '산시역사박물관', '섬서역사박물관',
+            'shaanxi-geschichtsmuseum', 'geschichtsmuseum shaanxi', 'historisches museum shaanxi',
+            "musee d'histoire du shaanxi", 'musee historique du shaanxi',
+            'museo de historia de shaanxi',
+            'исторический музей шэньси', '산시역사박물관', '섬서역사박물관', '산시 역사박물관',
         ),
         frozenset(('sxhm.com', 'www.sxhm.com', 'en.sxhm.com')),
     ),
@@ -263,9 +284,11 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
             '西安碑林博物馆', '西安碑林', '碑林博物馆', '碑林',
             "xi'an beilin museum", 'xian beilin museum', 'beilin museum', 'beilinmuseum',
             'forest of stone steles', 'forest of steles',
-            'beilin-museum', 'stelenwald-museum',
-            'musee de la foret de steles', 'museo del bosque de estelas',
-            'музей бэйлинь', 'лес стел', '시안 비림박물관', '비림박물관',
+            'beilin-museum', 'stelenwald-museum', "stelenwald-museum xi'an",
+            'musee de la foret de steles', "musee beilin de xi'an", 'musee beilin',
+            'museo del bosque de estelas', "museo beilin de xi'an", 'museo beilin',
+            'музей бэйлинь', 'лес стел', 'сианьский музей бэйлинь',
+            '시안 비림박물관', '비림박물관', '서안 비림박물관',
         ),
         frozenset(('beilin-museum.com', 'www.beilin-museum.com', 'pcticket.xablbwg.cn', 'xablbwg.cn')),
     ),
@@ -276,9 +299,9 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         'https://www.cdmuseum.com/zhinan/',
         (
             '成都博物馆', '成都博物馆新馆', '成都市博物馆', '成博',
-            'chengdu museum', 'chengdumuseum', 'chengdu-museum',
+            'chengdu museum', 'chengdumuseum', 'chengdu-museum', 'museum chengdu',
             'musee de chengdu', 'museo de chengdu', 'музей чэнду',
-            '청두박물관', '청두 박물관',
+            '청두박물관', '청두 박물관', '성도박물관',
         ),
         frozenset(('cdmuseum.com', 'www.cdmuseum.com')),
     ),
@@ -289,9 +312,11 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         'https://reservation.shanghaimuseum.net/',
         (
             '上海博物馆东馆', '上博东馆', '上海博物馆(东馆)', '上海博物馆（东馆）', '上博(东馆)', '上博（东馆）',
+            '上海博物馆 东馆',
             'shanghai museum east', 'shanghai museum (east)', 'shanghai museum east wing',
-            'shanghaimuseumeast', 'shanghai-museum ost',
-            'musee de shanghai est', 'museo de shanghai este',
+            'shanghaimuseumeast', 'shanghai-museum ost', 'shanghai museum ost',
+            'musee de shanghai est', 'musee de shanghai (est)',
+            'museo de shanghai este', 'museo de shanghai (este)',
             'шанхайский музей восточный корпус', 'шанхайский музей (восточный корпус)',
             '상하이박물관 동관', '상하이 박물관 동관',
         ),
@@ -299,6 +324,417 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         official_url_prefixes=(
             ('shanghaimuseum.cn', '/mu/frontend/pg/service/visit-east'),
             ('www.shanghaimuseum.cn', '/mu/frontend/pg/service/visit-east'),
+        ),
+    ),
+    OfficialVenueRule(
+        'suzhou.suzhou-museum-main',
+        'Suzhou Museum (Main Branch)',
+        '苏州博物馆本馆',
+        'https://www.szmuseum.com/News/Index/OpenGuide',
+        (
+            '苏州博物馆本馆', '苏博本馆', '苏州博物馆 本馆',
+            'suzhou museum (main branch)', 'suzhou museum main', 'i.m. pei museum', 'im pei museum',
+            'musee de suzhou (site principal)', 'musee de suzhou principal', 'musee de suzhou batiment principal',
+            'музей сучжоу (главный корпус)', 'музей сучжоу главный корпус', 'главный корпус музея сучжоу',
+            'museo de suzhou (sede principal)', 'museo de suzhou sede principal',
+            '쑤저우박물관 본관', '쑤저우 박물관 본관', '소주박물관 본관',
+            'suzhou-museum hauptgebaude', 'suzhou museum hauptgebaude', 'suzhou-museum (hauptgebaude)',
+        ),
+        frozenset(),
+        exact_keywords=(
+            '苏州博物馆', 'suzhou museum', 'musee de suzhou', 'museo de suzhou',
+            'музей сучжоу', '쑤저우박물관', '쑤저우 박물관', '소주박물관',
+            'suzhou-museum', 'museum suzhou',
+        ),
+        official_url_prefixes=(
+            ('www.szmuseum.com', '/news/index/openguide'),
+            ('szmuseum.com', '/news/index/openguide'),
+            ('www.szmuseum.com', '/other/reservationtip'),
+            ('szmuseum.com', '/other/reservationtip'),
+            ('www.szmuseum.com', '/news/details/0aa7486c-1d6a-49d1-8fe5-9ac80a915623'),
+            ('szmuseum.com', '/news/details/0aa7486c-1d6a-49d1-8fe5-9ac80a915623'),
+        ),
+    ),
+    OfficialVenueRule(
+        'deyang.sanxingdui-museum',
+        'Sanxingdui Museum',
+        '三星堆博物馆',
+        'https://www.sxd.cn/SocialEducation?type=203',
+        (
+            '三星堆博物馆', '三星堆', '广汉三星堆博物馆',
+            'sanxingdui museum', 'sanxingdui', 'sanxingduimuseum',
+            'musee de sanxingdui', 'musee sanxingdui',
+            'музей саньсиндуй', 'саньсиндуй',
+            'museo de sanxingdui', 'museo sanxingdui',
+            '삼성퇴박물관', '삼성퇴 박물관', '싼싱두이 박물관', '싼싱두이박물관', '삼성퇴',
+            'sanxingdui-museum', 'museum sanxingdui',
+        ),
+        frozenset(('sxd.cn', 'www.sxd.cn')),
+    ),
+    OfficialVenueRule(
+        'nanjing.nanjing-museum',
+        'Nanjing Museum',
+        '南京博物院',
+        'https://www.njmuseum.com/',
+        (
+            '南京博物院',
+            'nanjing bowuyuan', 'nanjing museum (main)', 'nanjing museum zhongshan',
+            'musee provincial de nanjing', 'musee de nanjing (nanjing bowuyuan)',
+            'нанкинский исторический музей', 'нанкинский музей (наньбо)',
+            'museo provincial de nanjing', 'museo de nanjing (nanjing bowuyuan)',
+            '난징박물원', '난징 박물원', '남경박물원',
+            'provinzmuseum nanjing', 'nanjing-museum (nanjing bowuyuan)',
+        ),
+        frozenset(('njmuseum.com', 'www.njmuseum.com')),
+        exact_keywords=(
+            'nanjing museum', '南京博物馆', '南博',
+            'musee de nanjing', 'musee de nankin',
+            'museo de nanjing', 'museo de nankin',
+            'нанкинский музей', 'музей нанкина',
+            '난징박물관', '난징 박물관',
+            'nanjing-museum', 'museum nanjing',
+        ),
+        official_url_prefixes=(
+            ('www.xhby.net', '/content/s669868a9e4b03f2293aa7e38.html'),
+            ('xhby.net', '/content/s669868a9e4b03f2293aa7e38.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'nanjing.sun-yat-sen-mausoleum',
+        'Sun Yat-sen Mausoleum',
+        '南京中山陵',
+        'https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html',
+        (
+            '南京中山陵', '中山陵', '中山陵陵寝', '孙文陵',
+            'sun yat-sen mausoleum', 'sun yatsen mausoleum', 'zhongshan mausoleum', "dr. sun yat-sen's mausoleum",
+            'mausolee de sun yat-sen', 'mausolee sun yat-sen',
+            'мавзолей сунь ятсена', 'мавзолей чжуншань',
+            'mausoleo de sun yat-sen',
+            '중산릉', '난징 중산릉', '쑨원 능묘', '손문릉',
+            'sun-yat-sen-mausoleum', 'mausoleum von sun yat-sen',
+        ),
+        frozenset(),
+        official_url_prefixes=(
+            ('zschina.nanjing.gov.cn', '/zszx/dtxx/202506/t20250626_5593899.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'nanjing.nanjing-massacre-memorial',
+        'Memorial Hall of the Victims in Nanjing Massacre',
+        '侵华日军南京大屠杀遇难同胞纪念馆',
+        'https://www.19371213.com.cn/',
+        (
+            '侵华日军南京大屠杀遇难同胞纪念馆', '南京大屠杀遇难同胞纪念馆', '江东门纪念馆', '南京大屠杀纪念馆',
+            '南京大虐杀纪念馆', '侵华日军南京大虐杀遭难同胞纪念馆', '南京大虐杀记念馆', '江东门记念馆',
+            'memorial hall of the victims in nanjing massacre', 'nanjing massacre memorial',
+            'nanjing massacre memorial hall', 'nanking massacre memorial',
+            'memorial du massacre de nankin', 'memorial du massacre de nanjing',
+            'memorial des victimes du massacre de nankin',
+            'мемориал жертвам нанкинской резни', 'мемориальный зал жертв нанкинской резни',
+            'мемориал нанкинской резни',
+            'memorial de la masacre de nankin', 'memorial de la masacre de nanjing',
+            'salon conmemorativo de la masacre de nanjing',
+            '난징대학살기념관', '난징 대학살 기념관', '난징대학살 희생동포 기념관', '남경대학살기념관',
+            'gedenkstatte des massakers von nanjing', 'gedenkstatte des massakers von nanking',
+            'nanjing-massaker-gedenkstatte',
+        ),
+        frozenset(('19371213.com.cn', 'www.19371213.com.cn')),
+        official_url_prefixes=(
+            ('www.xinhuanet.com', '/politics/2020-03/19/c_1125735841.htm'),
+            ('xinhuanet.com', '/politics/2020-03/19/c_1125735841.htm'),
+        ),
+    ),
+    OfficialVenueRule(
+        'xiamen.gulangyu-ferry',
+        'Gulangyu Island Official Tourist Ferry (Xiamen Ferry)',
+        '鼓浪屿轮渡游客航线（厦门轮渡有限公司）',
+        'https://www.xmferry.com/wybm/wshlk/wlgpp/index.htm',
+        (
+            '鼓浪屿轮渡游客航线（厦门轮渡有限公司）', '鼓浪屿船票', '鼓浪屿轮渡', '厦门轮渡', '屿见厦门轮渡',
+            'コロンス岛フェリー', '鼓浪屿フェリー', '厦门フェリー', '鼓浪屿渡轮',
+            'gulangyu island official tourist ferry (xiamen ferry)', 'gulangyu island official tourist ferry',
+            'gulangyu ferry', 'kulangsu ferry', 'xiamen ferry', 'gulangyu ferry ticket',
+            'ferry de gulangyu', 'ferry pour gulangyu', 'ferry ile de gulangyu', 'traversee gulangyu',
+            'паром на гуланъюй', 'паром гуланъюй', 'сямыньский паром',
+            'ferri a gulangyu', 'ferry a la isla gulangyu', 'ferry de xiamen',
+            '구랑위 페리', '구랑위 여객선', '구랑위 배표', '샤먼 페리', '고랑서 페리',
+            'gulangyu-fahre', 'fahre nach gulangyu', 'xiamen-fahre',
+        ),
+        frozenset(('xmferry.com', 'www.xmferry.com', 'm.xmferry.com')),
+    ),
+    OfficialVenueRule(
+        'xiamen.xiamen-university',
+        'Xiamen University (Siming Campus)',
+        '厦门大学思明校区',
+        'https://baowei.xmu.edu.cn/info/1003/1005.htm',
+        (
+            '厦门大学思明校区', '厦门大学', '厦大', 'アモイ大学', '厦门大学思明キャンパス',
+            'xiamen university (siming campus)', 'xiamen university', 'xiamen university siming campus',
+            'universite de xiamen',
+            'сямыньский университет',
+            'universidad de xiamen',
+            '샤먼대학교', '샤먼 대학교', '샤먼대학', '하문대학교',
+            'universitat xiamen', 'xiamen-universitat',
+        ),
+        frozenset(('baowei.xmu.edu.cn',)),
+        exact_keywords=('xmu',),
+        official_url_prefixes=(
+            ('news.xmnn.cn', '/xmxw/202601/t20260118_389334.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'hangzhou.lingyin-feilaifeng',
+        'Lingyin Temple & Feilai Peak Scenic Area',
+        '杭州灵隐飞来峰景区（含灵隐寺）',
+        'https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm',
+        (
+            '杭州灵隐飞来峰景区（含灵隐寺）', '灵隐寺', '飞来峰', '灵隐飞来峰景区', '灵隐飞来峰',
+            'lingyin temple & feilai peak scenic area', 'lingyin temple', 'feilai peak', 'feilaifeng',
+            'temple lingyin', 'temple de lingyin', 'pic feilai',
+            'храм линьинь', 'храм линьиньсы', 'пик фэйлайфэн',
+            'templo lingyin', 'templo de lingyin', 'pico feilai',
+            '영은사', '링인사', '링인쓰', '비래봉', '항저우 영은사',
+            'lingyin-tempel', 'lingyin tempel', 'feilai-gipfel',
+        ),
+        frozenset(('lingyinsi.org', 'www.lingyinsi.org', 'en.lingyinsi.org')),
+        official_url_prefixes=(
+            ('www.hzzx.gov.cn', '/cshz/content/2025-11/20/content_9127903.htm'),
+            ('hzzx.gov.cn', '/cshz/content/2025-11/20/content_9127903.htm'),
+            ('www.hzzx.gov.cn', '/cshz/content/2025-11/24/content_9130285.htm'),
+            ('hzzx.gov.cn', '/cshz/content/2025-11/24/content_9130285.htm'),
+        ),
+    ),
+    OfficialVenueRule(
+        'hangzhou.liangzhu-archaeological-ruins',
+        'Archaeological Ruins of Liangzhu City',
+        '良渚古城遗址公园',
+        'https://www.liangzhusite.com/class/2/index.html',
+        (
+            '良渚古城遗址公园', '良渚遗址公园', '良渚古城', '良渚古城遗址',
+            '良渚古城遗迹公园', '良渚古城遗迹', '良渚遗迹',
+            'archaeological ruins of liangzhu city', 'liangzhu ruins',
+            'liangzhu archaeological ruins', 'liangzhu ancient city',
+            'ruines archeologiques de liangzhu', 'cite antique de liangzhu', 'ruines de liangzhu',
+            'археологические руины лянчжу', 'древний город лянчжу', 'руины лянчжу',
+            'ruinas arqueologicas de liangzhu', 'ciudad antigua de liangzhu', 'ruinas de liangzhu',
+            '량주 고성 유적 공원', '량주 고성 유적', '량주유적공원', '양저고성유적',
+            'archaologische ruinen von liangzhu', 'ruinenstadt liangzhu', 'liangzhu-ruinen',
+        ),
+        frozenset(('liangzhusite.com', 'www.liangzhusite.com')),
+    ),
+    OfficialVenueRule(
+        'hangzhou.zhejiang-provincial-museum',
+        'Zhejiang Provincial Museum (Zhijiang Branch)',
+        '浙江省博物馆之江馆区',
+        'https://www.zjmuseum.com.cn/cn/',
+        (
+            '浙江省博物馆之江馆区', '浙博之江馆', '浙江省博物馆', '浙博', '浙江省博物馆之江馆',
+            'zhejiang provincial museum (zhijiang branch)', 'zhejiang provincial museum', 'zhejiang museum',
+            'musee provincial du zhejiang', 'musee du zhejiang',
+            'музей провинции чжэцзян', 'чжэцзянский музей',
+            'museo provincial de zhejiang', 'museo de zhejiang',
+            '저장성박물관', '저장성 박물관', '절강성박물관', '저장박물관',
+            'provinzmuseum zhejiang', 'zhejiang-provinzmuseum', 'zhejiang-museum',
+        ),
+        frozenset(('zjmuseum.com.cn', 'www.zjmuseum.com.cn', 'zjpc.zjmuseum.com.cn')),
+    ),
+    OfficialVenueRule(
+        'wuhan.hubei-provincial-museum',
+        'Hubei Provincial Museum',
+        '湖北省博物馆',
+        'https://pcticket.hbww.org.cn/',
+        (
+            '湖北省博物馆', '鄂博', '湖北省博',
+            'hubei provincial museum', 'hubei museum',
+            'musee provincial du hubei', 'musee du hubei',
+            'музей провинции хубэй', 'хубэйский музей',
+            'museo provincial de hubei', 'museo de hubei',
+            '후베이성박물관', '후베이성 박물관', '호북성박물관', '후베이박물관',
+            'provinzmuseum hubei', 'hubei-provinzmuseum', 'hubei-museum',
+        ),
+        frozenset(('hbww.org.cn', 'www.hbww.org.cn', 'pcticket.hbww.org.cn')),
+    ),
+    OfficialVenueRule(
+        'changsha.hunan-museum',
+        'Hunan Museum',
+        '湖南博物院',
+        'https://yuyues.hnmuseum.com/w/home',
+        (
+            '湖南博物院', '湖南省博物馆', '湘博', '马王堆博物馆',
+            'hunan museum', 'hunan provincial museum', 'mawangdui museum',
+            'musee du hunan', 'musee provincial du hunan',
+            'музей хунань', 'музей провинции хунань', 'хунаньский музей',
+            'museo de hunan', 'museo provincial de hunan',
+            '후난박물원', '후난 박물원', '후난성박물관', '호남박물원', '호남성박물관',
+            'hunan-museum', 'provinzmuseum hunan', 'museum hunan',
+        ),
+        frozenset(('yuyues.hnmuseum.com', 'hnmuseum.com', 'www.hnmuseum.com')),
+    ),
+    OfficialVenueRule(
+        'dunhuang.mogao-caves',
+        'Mogao Caves (Dunhuang)',
+        '敦煌莫高窟',
+        'https://www.mgk.org.cn/',
+        (
+            '敦煌莫高窟', '莫高窟', '千佛洞',
+            'mogao caves (dunhuang)', 'mogao caves', 'mogao grottoes',
+            'caves of the thousand buddhas', 'dunhuang mogao',
+            'grottes de mogao', 'grottes de dunhuang',
+            'пещеры могао', 'гроты могао', 'могао',
+            'cuevas de mogao', 'grutas de mogao',
+            '막고굴', '둔황 막고굴', '모가오 석굴', '모가오 동굴',
+            'mogao-grotten', 'mogao-hohlen', 'mogao grotten',
+        ),
+        frozenset(('mgk.org.cn', 'www.mgk.org.cn', 'dha.ac.cn', 'www.dha.ac.cn')),
+    ),
+    OfficialVenueRule(
+        'lhasa.potala-palace',
+        'Potala Palace',
+        '拉萨布达拉宫',
+        'https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260907_557022.html',
+        (
+            '拉萨布达拉宫', '布达拉宫', 'ポタラ宫', 'ポタラきゅう',
+            'potala palace', 'potalapalace',
+            'palais du potala', 'palais de potala',
+            'дворец потала', 'потала',
+            'palacio de potala', 'palacio potala',
+            '포탈라궁', '포탈라 궁', '라싸 포탈라궁',
+            'potala-palast', 'potala palast',
+        ),
+        frozenset(),
+        official_url_prefixes=(
+            ('wlt.xizang.gov.cn', '/xccx/lytg/202609/t20260907_557022.html'),
+            ('wlt.xizang.gov.cn', '/xccx/lytg/202612/t20261211_572983.html'),
+            ('www.xizang.gov.cn', '/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html'),
+            ('xizang.gov.cn', '/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'beijing.lama-temple',
+        'Lama Temple (Yonghegong)',
+        '北京雍和宫',
+        'https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html',
+        (
+            '北京雍和宫', '雍和宫', 'ラマ教寺院雍和宫',
+            'lama temple (yonghegong)', 'lama temple', 'yonghe temple', 'yonghegong', 'yonghe palace',
+            'temple des lamas', 'temple yonghe', 'palais yonghe',
+            'храм юнхэгун', 'юнхэгун', 'ламаистский храм юнхэгун',
+            'templo del lama', 'templo de los lamas', 'templo yonghe',
+            '용화궁', '융허궁', '라마사원', '베이징 용화궁', '베이징 융허궁',
+            'lamatempel', 'lama-tempel', 'yonghe-tempel', 'yonghegong-tempel',
+        ),
+        frozenset(),
+        official_url_prefixes=(
+            ('english.beijing.gov.cn', '/latest/news/202201/t20220106_2584077.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'shanghai.astronomy-museum',
+        'Shanghai Astronomy Museum',
+        '上海天文馆',
+        'https://www.sstm-sam.org.cn/',
+        (
+            '上海天文馆', '上海科技馆分馆天文馆', '临港天文馆', '上海プラネタリウム',
+            'shanghai astronomy museum', 'shanghai planetarium',
+            "musee d'astronomie de shanghai", 'planetarium de shanghai',
+            'шанхайский музей астрономии', 'шанхайский планетарий',
+            'museo de astronomia de shanghai', 'planetario de shanghai',
+            '상하이천문관', '상하이 천문관',
+            'astronomie-museum shanghai', 'astronomiemuseum shanghai',
+            'shanghai-astronomiemuseum', 'planetarium shanghai',
+        ),
+        frozenset(('sstm-sam.org.cn', 'www.sstm-sam.org.cn')),
+    ),
+    OfficialVenueRule(
+        'guangzhou.guangdong-museum',
+        'Guangdong Museum',
+        '广东省博物馆',
+        'https://www.gdmuseum.com/col843/list',
+        (
+            '广东省博物馆', '粤博', '广东博物馆',
+            'guangdong provincial museum',
+            'musee provincial du guangdong',
+            'музей провинции гуандун', 'гуандунский провинциальный музей',
+            'museo provincial de guangdong',
+            '광둥성박물관', '광둥성 박물관', '광동성박물관',
+            'provinzmuseum guangdong', 'guangdong-provinzmuseum',
+        ),
+        frozenset(('gdmuseum.com', 'www.gdmuseum.com', 'gdmuseum.org.cn', 'www.gdmuseum.org.cn')),
+        exact_keywords=(
+            'guangdong museum', 'musee du guangdong', 'museo de guangdong',
+            'музей гуандуна', '광둥박물관', '광둥 박물관',
+            'guangdong-museum', 'museum guangdong',
+        ),
+        official_url_prefixes=(
+            ('www.gz.gov.cn', '/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html'),
+            ('gz.gov.cn', '/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'zhengzhou.henan-museum',
+        'Henan Museum',
+        '河南博物院',
+        'https://www.chnmus.net/ch/service/index.html',
+        (
+            '河南博物院', '豫博', '河南省博物馆',
+            'henan museum', 'henan provincial museum',
+            'musee du henan', 'musee provincial du henan',
+            'музей хэнань', 'музей провинции хэнань', 'хэнаньский музей',
+            'museo de henan', 'museo provincial de henan',
+            '허난박물원', '허난 박물원', '하남박물원', '허난성박물관',
+            'henan-museum', 'provinzmuseum henan', 'museum henan',
+        ),
+        frozenset(('chnmus.net', 'www.chnmus.net')),
+    ),
+    OfficialVenueRule(
+        'lijiang.jade-dragon-snow-mountain-cableway',
+        'Jade Dragon Snow Mountain Glacier Park Cableway',
+        '丽江玉龙雪山冰川公园大索道',
+        'https://www.lijiang.cn/news/travel/article/180993.html',
+        (
+            '丽江玉龙雪山冰川公园大索道', '玉龙雪山大索道', '玉龙雪山冰川公园索道', '冰川公园索道', '冰川公园大索道',
+            '玉龙雪山冰河公园ロープウェイ', '玉龙雪山大ロープウェイ', '玉龙雪山ロープウェイ', '冰河公园ロープウェイ',
+            'jade dragon snow mountain glacier park cableway', 'jade dragon snow mountain cableway',
+            'yulong snow mountain cableway', 'glacier park cableway', 'jade dragon cableway',
+            'telepherique de la montagne enneigee du dragon de jade', 'telepherique du parc glaciaire yulong',
+            'telepherique montagne du dragon de jade',
+            'канатная дорога снежной горы нефритового дракона', 'канатная дорога юйлун',
+            'канатная дорога ледникового парка',
+            'teleferico de la montana nevada del dragon de jade', 'teleferico del parque glaciar yulong',
+            'teleferico dragon de jade',
+            '옥룡설산 빙하공원 케이블카', '옥룡설산 대케이블카', '옥룡설산 케이블카', '위룽설산 케이블카',
+            'seilbahn jadedrachen-schneeberg', 'jadedrachen-schneeberg gletscherpark-seilbahn',
+            'yulong-schneeberg-seilbahn',
+        ),
+        frozenset(),
+        official_url_prefixes=(
+            ('www.lijiang.cn', '/news/travel/article/180993.html'),
+            ('lijiang.cn', '/news/travel/article/180993.html'),
+            ('www.ctnews.com.cn', '/dongtai/content/2025-06/25/content_175505.html'),
+            ('ctnews.com.cn', '/dongtai/content/2025-06/25/content_175505.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'chongqing.three-gorges-museum',
+        'Chongqing China Three Gorges Museum',
+        '重庆中国三峡博物馆',
+        'https://www.3gmuseum.cn/',
+        (
+            '重庆中国三峡博物馆', '中国三峡博物馆', '三峡博物馆', '重庆博物馆',
+            'chongqing china three gorges museum', 'china three gorges museum',
+            'three gorges museum', 'chongqing museum',
+            'musee des trois gorges', 'musee des trois gorges de chongqing', 'musee de chongqing',
+            'музей трех ущелий', 'музей трех ущелий чунцина', 'чунцинский музей трех ущелий',
+            'museo de las tres gargantas', 'museo de las tres gargantas de chongqing', 'museo de chongqing',
+            '충칭 중국삼협박물관', '충칭 삼협박물관', '삼협박물관', '중경삼협박물관',
+            'drei-schluchten-museum', 'drei-schluchten-museum chongqing', 'chinesisches drei-schluchten-museum',
+        ),
+        frozenset(('3gmuseum.cn', 'www.3gmuseum.cn')),
+        official_url_prefixes=(
+            ('www.cq.gov.cn', '/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202607/t20260722_15842998.html'),
+            ('cq.gov.cn', '/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202607/t20260722_15842998.html'),
+            ('www.cq.gov.cn', '/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html'),
+            ('cq.gov.cn', '/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html'),
         ),
     ),
 )
@@ -328,12 +764,14 @@ _EXACT_ONLY_ALIASES = frozenset((
     '苏州博物馆',
     'guangdong museum',
     'nanjing museum',
+    '南博',
+    'xmu',
 ))
 _audit = logging.getLogger('cj_usage.audit')
 
 
 def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
-    """Merge static 10/10 rules with all `partner_links: false` venues & aliases from `cj_fact` SSOT."""
+    """Merge static 30/30 rules with all `official_only: true` / `partner_links: false` venues from `cj_fact` SSOT."""
     by_id: dict[str, OfficialVenueRule] = {rule.venue_id: rule for rule in _STATIC_OFFICIAL_ONLY_RULES}
     order: list[str] = [rule.venue_id for rule in _STATIC_OFFICIAL_ONLY_RULES]
     try:
@@ -350,7 +788,9 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
     if not isinstance(rules, list):
         return _STATIC_OFFICIAL_ONLY_RULES
     for item in rules:
-        if not isinstance(item, dict) or item.get('partner_links', True) is not False:
+        if not isinstance(item, dict) or not (
+            item.get('partner_links', True) is False or item.get('official_only') is True
+        ):
             continue
         vid = str(item.get('id') or '').strip()
         if not vid:
@@ -541,7 +981,8 @@ def match_official_only(
                 return rule
         for exact_kw in rule.exact_keywords:
             norm_exact = _normalize_match_text(exact_kw)
-            if vname_forms and norm_exact in vname_forms:
+            folded_exact = _fold_separators(norm_exact)
+            if vname_forms and (norm_exact in vname_forms or folded_exact in vname_forms):
                 return rule
         for kw in rule.keywords:
             norm_kw = _normalize_match_text(kw)

@@ -11,8 +11,9 @@ const {
   unseal,
 } = require("./_chat-session");
 
-const DEFAULT_HK = "https://api-beta.go2china.space";
-let upstreamBase = DEFAULT_HK;
+const { resolveHkUpstreamBase } = require("./_hk-upstream");
+
+let testUpstreamOverride = null;
 const SITE = "https://go2china.space";
 
 const ALLOWED_SKUS = new Set([
@@ -122,7 +123,17 @@ async function readJsonBody(req, limit = 4096) {
   }
 }
 
+function getUpstreamBase() {
+  if (testUpstreamOverride !== null) return testUpstreamOverride;
+  try {
+    return resolveHkUpstreamBase();
+  } catch {
+    throw new Problem(503, "upstream_not_configured");
+  }
+}
+
 async function upstreamJson(path, { method = "GET", token = null, payload = null, limit = MAX_UPSTREAM_JSON_BYTES } = {}) {
+  const base = getUpstreamBase();
   const headers = { Accept: "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
   let body;
@@ -130,7 +141,7 @@ async function upstreamJson(path, { method = "GET", token = null, payload = null
     headers["Content-Type"] = "application/json";
     body = Buffer.from(JSON.stringify(payload), "utf8");
   }
-  const resp = await fetch(upstreamBase + path, {
+  const resp = await fetch(base + path, {
     method,
     headers,
     body,
@@ -375,11 +386,11 @@ module.exports = async function handler(req, res) {
 // Strictly loopback-only override for in-process cross-layer FastAPI contract tests.
 module.exports._setUpstreamBaseForTests = function setUpstreamBaseForTests(url) {
   if (url === null || url === undefined) {
-    upstreamBase = DEFAULT_HK;
+    testUpstreamOverride = null;
     return;
   }
   if (typeof url !== "string" || !/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(url)) {
     throw new Error("test upstream override must be http://127.0.0.1:<port>");
   }
-  upstreamBase = url;
+  testUpstreamOverride = url;
 };

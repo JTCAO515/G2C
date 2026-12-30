@@ -378,6 +378,7 @@ async function signInChatSession(mockFetchQueue, subject = 'm4-synthetic-demo-ab
 
 const origFetch = global.fetch;
 const origEnv = {
+  G2C_WEB_API_BASE: process.env.G2C_WEB_API_BASE,
   G2C_WEB_CHAT_ENABLED: process.env.G2C_WEB_CHAT_ENABLED,
   G2C_WEB_SESSION_KEY: process.env.G2C_WEB_SESSION_KEY,
   G2C_WEB_CHECKOUT_ENABLED: process.env.G2C_WEB_CHECKOUT_ENABLED,
@@ -388,6 +389,7 @@ let fetchQueue = [];
 let fetchCalls = [];
 
 beforeEach(() => {
+  delete process.env.G2C_WEB_API_BASE;
   process.env.G2C_WEB_CHAT_ENABLED = '1';
   process.env.G2C_WEB_SESSION_KEY = randomBytes(32).toString('base64url');
   delete process.env.G2C_WEB_CHECKOUT_ENABLED;
@@ -698,6 +700,15 @@ test('/start, /checkout, /r/sync align canonical pass_* SKUs, isolated CSP, zero
   const rSyncHtml = fs.readFileSync(path.join(WEB, 'r/sync/index.html'), 'utf8');
   assert.ok(rSyncHtml.includes('noindex, nofollow'));
   assert.doesNotMatch(rSyncHtml, /<script\b/i, '/r/sync must contain zero scripts and never echo ?ht= token');
+
+  // Audit §1.3: /checkout offshore acquiring footer must match HK / US_NM entities (never mainland CN entity or fake reg no.)
+  for (const rel of ['src/pages/checkout.astro', 'checkout/index.html']) {
+    const content = fs.readFileSync(path.join(WEB, rel), 'utf8');
+    assert.doesNotMatch(content, /Guangzhou Chuangjing/i, `${rel} must not display mainland China entity in offshore checkout footer`);
+    assert.ok(content.includes('Go2China Hong Kong Limited (HK — Airwallex HK / Stripe HK)'), `${rel} missing HK acquiring entity`);
+    assert.ok(content.includes('Go2China US LLC (US_NM — Stripe US)'), `${rel} missing US_NM acquiring entity`);
+    assert.doesNotMatch(content, /\b(CR No\.|BRN|EIN|Registration No\.)\b/i, `${rel} must not fabricate entity registration numbers`);
+  }
 });
 
 // ---------------------------------------------------------------------------

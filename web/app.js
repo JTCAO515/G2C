@@ -397,7 +397,7 @@
       note: String(fd.get("note") || "").trim(),
       // Required: the application goes to Jotform in the United States. Checked again by the server, not forwarded.
       consentAbroad: form.elements.consentAbroad.checked,
-      policyVersion: "1.8",
+      policyVersion: "2.0",
       website: String(fd.get("website") || ""),
       elapsedMs: Date.now() - startedAt,
       lang

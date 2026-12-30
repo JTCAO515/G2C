@@ -29,7 +29,7 @@
   const BOXES = ["readPolicy", ...CONSENTS.map((c) => c.name)];
   // Must match SERVICE in api/service-request.js, which rejects any other value.
   const SERVICE = "English–Chinese business companion";
-  const POLICY_VERSION = "1.8";
+  const POLICY_VERSION = "2.0";
   const MAX_LEN = { name: 100, email: 254, note: 1000 };
   const DAY_MS = 24 * 60 * 60 * 1000;
   const beijingDate = (ms) => new Date(ms + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);

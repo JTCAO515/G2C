@@ -18,12 +18,12 @@ const {
   fromGrant,
   status,
 } = require("./_chat-session");
-const HK = "https://api-beta.go2china.space";
+const {
+  ALLOWED_HK_UPSTREAM_ORIGINS,
+  resolveHkUpstreamBase,
+} = require("./_hk-upstream");
 const SITE = "https://go2china.space";
-const DIRECT_SSE_ORIGINS = new Set([
-  "https://api.go2china.space",
-  "https://api-beta.go2china.space",
-]);
+const DIRECT_SSE_ORIGINS = ALLOWED_HK_UPSTREAM_ORIGINS;
 const SSE_STREAM_TOKEN_RE = /^g2csse1\.[A-Za-z0-9_-]{16,1024}\.[A-Za-z0-9_-]{32,128}$/;
 const GET = new Set([
   "options",
@@ -156,15 +156,24 @@ function providerId(service) {
   return null;
 }
 
+function getUpstreamBase() {
+  try {
+    return resolveHkUpstreamBase();
+  } catch {
+    throw new Problem(503, "upstream_not_configured");
+  }
+}
+
 // Never forward arbitrary browser headers, cookies, origins or targets.
 async function upstream(path, { token, bytes, media = "application/json", authScheme = "Bearer" } = {}) {
+  const base = getUpstreamBase();
   const headers = { Accept: "application/json" };
   if (token) {
     if (authScheme !== "Bearer" && authScheme !== "Cleanup") throw new Problem(500, "invalid_auth_scheme");
     headers.Authorization = authScheme + " " + token;
   }
   if (bytes) headers["Content-Type"] = media;
-  const response = await fetch(HK + path, {
+  const response = await fetch(base + path, {
     headers,
     method: bytes ? "POST" : "GET",
     body: bytes,
@@ -540,7 +549,7 @@ async function handleStreamToken(req, res, session) {
     throw new Problem(502, "invalid_upstream_response");
   }
   const expectedPath = "/v2/turns/" + encodeURIComponent(turnId) + "/events";
-  let directUrl = HK + expectedPath;
+  let directUrl = getUpstreamBase() + expectedPath;
   if (d.direct_url !== undefined && d.direct_url !== null) {
     if (typeof d.direct_url !== "string") throw new Problem(502, "invalid_upstream_response");
     let parsed;
@@ -601,7 +610,7 @@ async function relayV2Events(req, res, session, url) {
       : clientAbort.signal;
 
   try {
-    const response = await fetch(HK + upstreamPath, {
+    const response = await fetch(getUpstreamBase() + upstreamPath, {
       method: "GET",
       headers,
       cache: "no-store",

@@ -62,17 +62,17 @@ test("accepts JSON with charset and forwards the validated form once with anonym
     assert.equal(options.body.get("submission[3]"), application.email);
     return Response.json({ responseCode: 200 });
   });
-  const body = Buffer.from(JSON.stringify({ ...application, policyVersion: "1.8" }));
+  const body = Buffer.from(JSON.stringify({ ...application, policyVersion: "2.0" }));
   const res = await submit({ body, headers: { "content-type": "application/json; charset=utf-8" } });
   assert.equal(res.status, 200);
   assert.equal(res.result.ok, true);
   assert.match(res.result.refId, /^G2C-EA-[0-9A-F]{12}$/);
-  assert.equal(res.result.policyVersion, "1.8");
+  assert.equal(res.result.policyVersion, "2.0");
   assert.equal(outbound.mock.callCount(), 1);
   assert.equal(infoLog.mock.callCount(), 1);
   const loggedPayload = JSON.parse(infoLog.mock.calls[0].arguments[1]);
   assert.equal(loggedPayload.refId, res.result.refId);
-  assert.equal(loggedPayload.policyVersion, "1.8");
+  assert.equal(loggedPayload.policyVersion, "2.0");
   assert.doesNotMatch(JSON.stringify(infoLog.mock.calls[0].arguments), /guest@example\.com|Test Guest/);
 });
 
@@ -130,13 +130,15 @@ test("requires the consent to processing outside mainland China and never forwar
   assert.equal(okRes.status, 200);
   assert.equal(okRes.result.ok, true);
   assert.match(okRes.result.refId, /^G2C-EA-[0-9A-F]{12}$/);
-  assert.equal(okRes.result.policyVersion, "1.8");
+  assert.equal(okRes.result.policyVersion, "2.0");
   assert.equal(outbound.mock.callCount(), 1);
-  // Mismatched privacy policy version is explicitly rejected with 400 (never silently accepted).
-  assert.deepEqual(await submit({ body: { ...application, policyVersion: "1.0" } }), {
-    status: 400,
-    result: { ok: false, error: "policy_version_mismatch", field: "policyVersion", expectedPolicyVersion: "1.8" }
-  });
+  // Mismatched or retired privacy policy versions (including retired 1.8) are explicitly rejected with 400.
+  for (const staleVersion of ["1.0", "1.8"]) {
+    assert.deepEqual(await submit({ body: { ...application, policyVersion: staleVersion } }), {
+      status: 400,
+      result: { ok: false, error: "policy_version_mismatch", field: "policyVersion", expectedPolicyVersion: "2.0" }
+    });
+  }
   assert.equal(outbound.mock.callCount(), 1);
   // The Jotform form has no question for the consent: only known question ids are sent.
   const sent = [...outbound.mock.calls[0].arguments[1].body.keys()];

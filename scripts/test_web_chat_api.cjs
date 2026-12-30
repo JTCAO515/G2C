@@ -4,20 +4,28 @@ const { afterEach, beforeEach, test } = require("node:test");
 const assert = require("node:assert/strict");
 const { createHash, randomBytes } = require("node:crypto");
 const handler = require("../web/api/chat");
+const checkoutHandler = require("../web/api/checkout");
+const tripShareHandler = require("../web/api/trip-share");
+const { resolveHkUpstreamBase, InvalidUpstreamConfigError } = require("../web/api/_hk-upstream");
 const originalFetch = global.fetch;
 const site = "https://go2china.space";
 const hk = "https://api-beta.go2china.space";
+const hkProd = "https://api.go2china.space";
 let pending, calls;
 const prior = Object.fromEntries(
   [
+    "G2C_WEB_API_BASE",
     "G2C_WEB_CHAT_ENABLED",
+    "G2C_WEB_CHECKOUT_ENABLED",
     "G2C_WEB_SESSION_KEY",
     "G2C_WEB_GOOGLE_CLIENT_ID",
     "G2C_WEB_APPLE_CLIENT_ID",
   ].map((k) => [k, process.env[k]]),
 );
 beforeEach(() => {
+  delete process.env.G2C_WEB_API_BASE;
   process.env.G2C_WEB_CHAT_ENABLED = "1";
+  delete process.env.G2C_WEB_CHECKOUT_ENABLED;
   process.env.G2C_WEB_SESSION_KEY = randomBytes(32).toString("base64url");
   process.env.G2C_WEB_GOOGLE_CLIENT_ID = "test.apps.googleusercontent.com";
   delete process.env.G2C_WEB_APPLE_CLIENT_ID;
@@ -449,4 +457,145 @@ test("CSRF fetch metadata, missing session header, upstream 401 cookie clearing 
   });
   assert.equal(hijack.statusCode, 403);
   assert.equal(hijack.json.error, "cleanup_account_mismatch");
+});
+
+test("G2C_WEB_API_BASE allows https://api.go2china.space and https://api-beta.go2china.space and blocks SSRF fail-closed across chat, checkout and trip-share", async () => {
+  // 1. Resolver allowlist & backward-compatible default
+  assert.equal(resolveHkUpstreamBase({}), hk);
+  assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "   " }), hk);
+  assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "https://api.go2china.space" }), hkProd);
+  assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: " https://API.GO2CHINA.SPACE/ " }), hkProd);
+  assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "https://api-beta.go2china.space/" }), hk);
+
+  const ssrfInputs = [
+    "http://api.go2china.space",
+    "https://evil.example",
+    "https://api.go2china.space.evil.example",
+    "https://evil@api.go2china.space",
+    "https://api.go2china.space:8443",
+    "https://api.go2china.space/prefix",
+    "https://api.go2china.space/?q=1",
+    "https://api.go2china.space/#frag",
+    "https://api.go2china.space//",
+    "http://169.254.169.254",
+    "https://127.0.0.1:8000",
+    "not-a-url",
+  ];
+  for (const bad of ssrfInputs) {
+    assert.throws(() => resolveHkUpstreamBase({ G2C_WEB_API_BASE: bad }), InvalidUpstreamConfigError, bad);
+  }
+
+  // 2. Production override routes chat.js (including stream-token direct_url), checkout.js, and trip-share.js to api.go2china.space
+  process.env.G2C_WEB_API_BASE = "https://api.go2china.space/";
+  process.env.G2C_WEB_CHECKOUT_ENABLED = "1";
+
+  options(["google", "email", "password"]);
+  const chatOpts = await request("options");
+  assert.equal(chatOpts.statusCode, 200);
+  assert.equal(calls.at(-1).url, hkProd + "/v2/account-signin-options");
+
+  const sess = await signIn();
+  assert.equal(calls.at(-1).url, hkProd + "/v2/account-sessions");
+  const tokenVal = "g2csse1." + "a".repeat(32) + "." + "b".repeat(48);
+  reply({
+    stream_token: tokenVal,
+    turn_id: "turn_prod_1",
+    expires_at: new Date(Date.now() + 60000).toISOString(),
+    ttl_seconds: 60,
+  });
+  const stRes = await request("stream-token", {
+    ...sess,
+    method: "POST",
+    value: { turn_id: "turn_prod_1" },
+  });
+  assert.equal(stRes.statusCode, 200);
+  assert.equal(calls.at(-1).url, hkProd + "/v2/turns/stream-tokens");
+  assert.equal(stRes.json.direct_url, hkProd + "/v2/turns/turn_prod_1/events");
+
+  const makeSimpleRes = () => ({
+    statusCode: 200,
+    headers: {},
+    setHeader(k, v) {
+      this.headers[k.toLowerCase()] = v;
+    },
+    end(raw) {
+      this.raw = raw;
+      try {
+        this.json = JSON.parse(raw);
+      } catch {
+        this.json = null;
+      }
+    },
+  });
+
+  reply({
+    checkout_enabled: true,
+    configured_rails: ["airwallex_hk"],
+    primary_rail: "airwallex_hk",
+    starter_pack_esim_ready: false,
+  });
+  const coRes = makeSimpleRes();
+  await checkoutHandler(
+    {
+      url: "/api/checkout?op=status",
+      method: "GET",
+      headers: { host: "go2china.space" },
+    },
+    coRes,
+  );
+  assert.equal(coRes.statusCode, 200);
+  assert.equal(coRes.json.checkout_enabled, true);
+  assert.equal(calls.at(-1).url, hkProd + "/v1/commerce/web-checkout/status");
+
+  reply({
+    short_id: "ab23cd45ef123",
+    noindex: true,
+    trip: { title: "Prod Beijing", locale: "en", days: [] },
+  });
+  const tsRes = makeSimpleRes();
+  await tripShareHandler(
+    {
+      url: "/api/trip-share?id=ab23cd45ef123&format=json",
+      method: "GET",
+      headers: { host: "go2china.space", accept: "application/json" },
+    },
+    tsRes,
+  );
+  assert.equal(tsRes.statusCode, 200);
+  assert.equal(calls.at(-1).url, hkProd + "/v1/trip-shares/ab23cd45ef123");
+
+  // 3. Invalid/SSRF G2C_WEB_API_BASE fails closed with 503 and makes ZERO outbound fetch calls across all three handlers
+  const callsBeforeSsrf = calls.length;
+  for (const bad of ["http://api.go2china.space", "https://evil.example", "https://api.go2china.space:8443"]) {
+    process.env.G2C_WEB_API_BASE = bad;
+
+    const badChat = await request("options");
+    assert.equal(badChat.statusCode, 503, bad);
+    assert.equal(badChat.json.error, "upstream_not_configured");
+
+    const badCo = makeSimpleRes();
+    await checkoutHandler(
+      {
+        url: "/api/checkout?op=status",
+        method: "GET",
+        headers: { host: "go2china.space" },
+      },
+      badCo,
+    );
+    assert.equal(badCo.statusCode, 503, bad);
+    assert.equal(badCo.json.error, "upstream_not_configured");
+
+    const badTs = makeSimpleRes();
+    await tripShareHandler(
+      {
+        url: "/api/trip-share?id=ab23cd45ef123&format=json",
+        method: "GET",
+        headers: { host: "go2china.space", accept: "application/json" },
+      },
+      badTs,
+    );
+    assert.equal(badTs.statusCode, 503, bad);
+    assert.equal(badTs.json.error, "upstream_not_configured");
+  }
+  assert.equal(calls.length, callsBeforeSsrf, "SSRF upstream config must never issue outbound fetch");
 });

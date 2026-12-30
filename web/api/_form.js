@@ -5,7 +5,7 @@ const crypto = require("node:crypto");
 const MAX_BODY_BYTES = 16 * 1024;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_FILL_MS = 2500;
-const POLICY_VERSION = "1.8";
+const POLICY_VERSION = "2.0";
 const POLICY_VERSION_RE = /^\d+\.\d+(?:\.\d+)?$/;
 const text = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max) : "");
 
