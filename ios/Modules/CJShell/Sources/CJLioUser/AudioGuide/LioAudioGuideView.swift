@@ -47,7 +47,7 @@ private struct LioAudioGuideOwnedHost: View {
 
     init(language: LioLanguage, entitlement: any LioAudioGuideEntitlementProviding) {
         self.language = language
-        _ownedEngine = State(initialValue: LioAudioGuideEngine(entitlement: entitlement))
+        _ownedEngine = State(initialValue: LioAudioGuideEngine(loadDeepToursSynchronously: false, entitlement: entitlement))
     }
 
     var body: some View {
@@ -65,6 +65,9 @@ private struct LioAudioGuideContentView: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 headerBanner
                 citySelector
+                if !engine.deepTourPacks.isEmpty {
+                    catalogModeSelector
+                }
                 packSelector
                 playerCard
                 chaptersCard
@@ -80,6 +83,9 @@ private struct LioAudioGuideContentView: View {
         .lioHidesTabBar()
         .onAppear {
             engine.updateLanguage(language)
+        }
+        .task {
+            await engine.loadBundledDeepToursIfNeeded()
         }
         .onChange(of: language) { _, next in
             engine.updateLanguage(next)
@@ -147,6 +153,54 @@ private struct LioAudioGuideContentView: View {
         }
     }
 
+    private var catalogModeSelector: some View {
+        HStack(spacing: LioTheme.Spacing.xs) {
+            catalogModeButton(
+                mode: .flagship,
+                title: LioAudioGuideData.flagshipSectionLabel.text(language),
+                identifier: "lio.audioguide.mode.flagship"
+            )
+            catalogModeButton(
+                mode: .deepTours,
+                title: LioAudioGuideData.deepToursSectionLabel.text(language),
+                identifier: "lio.audioguide.mode.deepTours"
+            )
+        }
+    }
+
+    private func catalogModeButton(
+        mode: LioAudioGuideEngine.CatalogMode,
+        title: String,
+        identifier: String
+    ) -> some View {
+        let isSelected = engine.catalogMode == mode
+        return Button {
+            engine.selectCatalogMode(mode)
+        } label: {
+            Text(verbatim: title)
+                .font(.footnote.weight(isSelected ? .semibold : .medium))
+                .foregroundStyle(isSelected ? LioTheme.onVermilion : LioTheme.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .padding(.vertical, LioTheme.Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(
+                    isSelected ? LioTheme.vermilion : LioTheme.surface,
+                    in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                )
+                .overlay {
+                    if !isSelected {
+                        RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                            .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(identifier)
+    }
+
     // MARK: - Landmark Pack Selector
 
     private var packSelector: some View {
@@ -181,6 +235,16 @@ private struct LioAudioGuideContentView: View {
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(isSelected ? LioTheme.vermilion : LioTheme.inkSecondary)
                                     .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        if pack.kind == .deepTour {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: LioTheme.Spacing.xs) {
+                                    deepTourMetadataLabels(for: pack)
+                                }
+                                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                                    deepTourMetadataLabels(for: pack)
+                                }
                             }
                         }
                         Text(verbatim: pack.subtitle.text(language))
@@ -242,6 +306,38 @@ private struct LioAudioGuideContentView: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
+            if stop.narrationLanguagePolicy == .bilingualMasterEnZh,
+               language != .english,
+               language != .chinese {
+                HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
+                    Image(systemName: "globe")
+                        .foregroundStyle(LioTheme.porcelain)
+                        .accessibilityHidden(true)
+                    Text(verbatim: LioAudioGuideData.bilingualScriptFallbackNotice.text(language))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(LioTheme.Spacing.xs)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+            }
+
+            if let cue = stop.walkingCue {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    Text(verbatim: LioAudioGuideData.walkingCueHeading.text(language))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioTheme.porcelain)
+                    Text(verbatim: cue.text(language))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(LioTheme.Spacing.sm)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+            }
+
             if let notice = engine.noticeCopy {
                 HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
                     Image(systemName: notice == LioAudioGuideData.locationPermissionDeniedNotice ? "location.slash.fill" : "lock.circle.fill")
@@ -285,12 +381,32 @@ private struct LioAudioGuideContentView: View {
 
             if accessible {
                 DisclosureGroup(isExpanded: $isScriptExpanded) {
-                    Text(verbatim: stop.script.text(language))
-                        .font(.body)
-                        .foregroundStyle(LioTheme.ink)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, LioTheme.Spacing.xs)
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                        Text(verbatim: stop.script.text(language))
+                            .font(.body)
+                            .foregroundStyle(LioTheme.ink)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let insider = stop.insiderStoryEN, !insider.isEmpty {
+                            curatorialNoteCard(
+                                heading: LioAudioGuideData.insiderStoryHeading.text(language),
+                                bodyText: insider
+                            )
+                        }
+                        if let family = stop.familyKidHookEN, !family.isEmpty {
+                            curatorialNoteCard(
+                                heading: LioAudioGuideData.familyHookHeading.text(language),
+                                bodyText: family
+                            )
+                        }
+                        if let photo = stop.photoSpotTipEN, !photo.isEmpty {
+                            curatorialNoteCard(
+                                heading: LioAudioGuideData.photoTipHeading.text(language),
+                                bodyText: photo
+                            )
+                        }
+                    }
+                    .padding(.top, LioTheme.Spacing.xs)
                 } label: {
                     Text(verbatim: LioAudioGuideData.transcriptHeading.text(language))
                         .font(.subheadline.weight(.semibold))
@@ -450,11 +566,59 @@ private struct LioAudioGuideContentView: View {
     }
 
     @ViewBuilder
+    private func deepTourMetadataLabels(for pack: LioAudioGuidePack) -> some View {
+        if pack.isOfficialOnlyVenue {
+            Text(verbatim: LioAudioGuideData.officialOnlyVenueBadge.text(language))
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(LioTheme.porcelain)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, LioTheme.Spacing.xs)
+                .padding(.vertical, LioTheme.Spacing.xxs)
+                .background(LioTheme.surfaceSunken, in: Capsule())
+        }
+        if let mode = pack.mobilityMode {
+            Text(verbatim: mode.label(language))
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(LioTheme.jade)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if let difficulty = pack.difficulty {
+            Text(verbatim: difficulty.label(language))
+                .font(.caption2)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func curatorialNoteCard(heading: String, bodyText: String) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+            Text(verbatim: heading)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioTheme.jade)
+            Text(verbatim: bodyText)
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(LioTheme.Spacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+    }
+
+    @ViewBuilder
     private func geofenceRadiusBadge(for stop: LioAudioGuideStop) -> some View {
         if stop.geofenceEnabled {
             Text(verbatim: LioAudioGuideData.geofenceRadiusLabel(meters: Int(stop.triggerRadiusMeters), language: language))
                 .font(.caption)
                 .foregroundStyle(LioTheme.porcelain)
+                .fixedSize(horizontal: false, vertical: true)
+                .minimumScaleFactor(0.85)
+        } else if engine.activePack.kind == .deepTour {
+            Text(verbatim: LioAudioGuideData.manualTapToPlayLabel.text(language))
+                .font(.caption)
+                .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .minimumScaleFactor(0.85)
         }

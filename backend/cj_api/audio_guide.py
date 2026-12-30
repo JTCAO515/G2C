@@ -26,9 +26,14 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from functools import lru_cache
+import hashlib
+import json
 import math
 import os
+from pathlib import Path
 import re
+import stat
 from types import MappingProxyType
 from typing import Any, Iterable, Literal, Mapping
 import unicodedata
@@ -274,6 +279,24 @@ _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
     'www.shanghaimuseum.cn',
     'www.bmy.com.cn',
     'www.sxhm.com',
+    'english.beijing.gov.cn',
+    'www.mutianyugreatwall.com',
+    'english.shanghai.gov.cn',
+    'www.yugarden.com.cn',
+    'www.meet-in-shanghai.net',
+    'en.xa.gov.cn',
+))
+
+_ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS: frozenset[str] = _ALLOWED_OFFICIAL_URL_HOSTS | frozenset((
+    'whc.unesco.org',
+    'www.dpm.org.cn',
+    'en.chnmuseum.cn',
+    'www.beijing.gov.cn',
+    'whlyj.beijing.gov.cn',
+    'whlyj.sh.gov.cn',
+    'wlj.xa.gov.cn',
+    'qjxq.xa.gov.cn',
+    'www.nature.com',
 ))
 
 
@@ -372,6 +395,8 @@ _SCHEMA_ALLOWED_KEYS: frozenset[str] = frozenset((
     'ticket_resale_or_proxy_booking',
     'ticket_commission_rate',
     'official_ticket_url',
+    'ticket_included',
+    'partner_links',
 ))
 
 
@@ -2290,3 +2315,1150 @@ def get_audio_guide_pack(
         raise AudioGuideError(f'unknown_audio_guide_pack: {pack_id!r}')
     loc = normalize_audio_guide_locale(locale)
     return _serialize_pack(pack, loc, is_unlocked=unlocked)
+
+
+# ---------------------------------------------------------------------------
+# 4. #KB33 Curated Museum-Grade Bilingual Corpus (11 Tours · 90 Waypoints)
+#    Read-only loader from `knowledge/audio-guides/` + offline bundle builder
+# ---------------------------------------------------------------------------
+
+KB33_AUDIO_GUIDE_SCHEMA_VERSION = 'audio-guide.v1'
+KB33_OFFLINE_PACK_SCHEMA_VERSION = 'g2c-audio-guide-offline-pack.1'
+DEFAULT_KB33_AUDIO_GUIDES_ROOT = Path(__file__).resolve().parents[2] / 'knowledge' / 'audio-guides'
+KB33_DEFAULT_EXIT_HYSTERESIS_METERS = 35.0
+
+_KB33_WIKIDATA_SOURCE_RE = re.compile(r'^wikidata:Q\d+$')
+_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa)_[a-z0-9_]+$')
+_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa)_[a-z0-9]+_[0-9]{2}$')
+
+_KB33_MANDATORY_OFFICIAL_ONLY_TOURS: frozenset[str] = frozenset((
+    'tour_bj_forbidden_city',
+    'tour_bj_national_museum',
+    'tour_xa_terracotta_warriors',
+))
+
+KB33_TOUR_OFFICIAL_PORTALS: Mapping[str, str] = MappingProxyType({
+    'tour_bj_forbidden_city': 'https://ticket.dpm.org.cn/',
+    'tour_bj_temple_of_heaven': 'https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/',
+    'tour_bj_summer_palace': 'https://www.bjgyol.com.cn/',
+    'tour_bj_mutianyu': 'https://www.mutianyugreatwall.com/',
+    'tour_bj_national_museum': 'https://www.chnmuseum.cn/',
+    'tour_sh_bund': 'https://english.shanghai.gov.cn/en-ScenicSpots/20231205/584672cc6d044eabb5f7f6fc9049a19f.html',
+    'tour_sh_yuyuan_old_city': 'https://www.yugarden.com.cn/',
+    'tour_sh_wukang_anfu': 'https://www.meet-in-shanghai.net/en/guide/roaming-and-savoring-the-leisurely-atmosphere-of-wukang-road-city-walk-974379/',
+    'tour_xa_terracotta_warriors': 'https://www.bmy.com.cn/guide.html',
+    'tour_xa_city_wall_cycling': 'https://en.xa.gov.cn/CultureTravel/Attractions/1.html',
+    'tour_xa_muslim_quarter_dayanta': 'https://en.xa.gov.cn/CultureTravel/Attractions/1.html',
+})
+
+_CITY_NAMES_BY_CITY: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'beijing': _CITY_NAMES_BEIJING,
+    'shanghai': _CITY_NAMES_SHANGHAI,
+    'xian': _CITY_NAMES_XIAN,
+})
+
+KB33_SCRIPT_FALLBACK_NOTICE_I18N: Mapping[str, str] = MappingProxyType({
+    'en': 'Curated museum-grade narration script in English (Chinese master edition also bundled).',
+    'zh': '博物馆级中文精选讲解母稿（同时内置英文原声讲解版本）。',
+    'fr': 'Interface en français · Narration muséale approfondie diffusée en anglais (version chinoise également incluse).',
+    'ja': '日本語インターフェース対応・博物館級の深掘り音声脚本は英語で再生されます（中国語原本も収録）。',
+    'ru': 'Интерфейс на русском · Подробный музейный аудиосценарий звучит на английском (китайская версия также включена).',
+    'es': 'Interfaz en español · La narración curatorial de museo se reproduce en inglés (versión china también incluida).',
+    'ko': '한국어 인터페이스 지원 · 박물관급 심화 음성 대본은 영어로 재생됩니다(중국어 마스터본 함께 수록).',
+    'de': 'Oberfläche auf Deutsch · Der kuratierte Museums-Audiotext wird auf Englisch gesprochen (chinesische Fassung ebenfalls enthalten).',
+})
+
+KB33_OFFICIAL_ONLY_BADGE_I18N: Mapping[str, str] = MappingProxyType({
+    'en': 'Official-Only Venue · 0% Commission',
+    'zh': '官方独家实名预约场馆 · 零返佣',
+    'fr': 'Site à réservation officielle exclusive · 0 % commission',
+    'ja': '公式窓口限定予約施設・手数料0%',
+    'ru': 'Только официальная бронь · 0% комиссии',
+    'es': 'Recinto de reserva oficial exclusiva · 0 % comisión',
+    'ko': '공식 채널 단독 예약 시설 · 수수료 0%',
+    'de': 'Nur offizielle Buchung · 0 % Provision',
+})
+
+KB33_TICKET_SEPARATE_BADGE_I18N: Mapping[str, str] = MappingProxyType({
+    'en': 'Independent Audio · Tickets Excluded',
+    'zh': '独立语音讲解 · 不含门票',
+    'fr': 'Audio indépendant · Billets non inclus',
+    'ja': '独立音声ガイド・入場券別',
+    'ru': 'Только аудиогид · Билеты отдельно',
+    'es': 'Solo audioguía · Entradas no incluidas',
+    'ko': '독립 음성 해설 · 입장권 별도',
+    'de': 'Nur Audioguide · Ohne Eintrittskarte',
+})
+
+KB33_MOBILITY_MODE_LABELS_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'walking': MappingProxyType({
+        'en': 'Walking Tour',
+        'zh': '步行深度游',
+        'fr': 'Parcours à pied',
+        'ja': '徒歩ツアー',
+        'ru': 'Пеший маршрут',
+        'es': 'Recorrido a pie',
+        'ko': '도보 투어',
+        'de': 'Rundgang zu Fuß',
+    }),
+    'cycling': MappingProxyType({
+        'en': 'Heritage Cycling',
+        'zh': '古城骑行线',
+        'fr': 'Circuit à vélo',
+        'ja': 'サイクリングコース',
+        'ru': 'Веломаршрут',
+        'es': 'Ruta en bicicleta',
+        'ko': '자전거 투어',
+        'de': 'Radtour',
+    }),
+    'walking_plus_metro': MappingProxyType({
+        'en': 'Walking + Metro',
+        'zh': '步行 + 地铁衔接',
+        'fr': 'Marche + métro',
+        'ja': '徒歩＋地下鉄',
+        'ru': 'Пешком + метро',
+        'es': 'A pie + metro',
+        'ko': '도보 + 지하철',
+        'de': 'Zu Fuß + U-Bahn',
+    }),
+})
+
+KB33_DIFFICULTY_LABELS_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'easy': MappingProxyType({
+        'en': 'Easy Pace',
+        'zh': '轻松漫步',
+        'fr': 'Facile',
+        'ja': 'ゆったり',
+        'ru': 'Лёгкий темп',
+        'es': 'Suave',
+        'ko': '여유 코스',
+        'de': 'Leicht',
+    }),
+    'moderate': MappingProxyType({
+        'en': 'Moderate Walk',
+        'zh': '适中步行',
+        'fr': 'Modéré',
+        'ja': '標準ペース',
+        'ru': 'Средний темп',
+        'es': 'Moderado',
+        'ko': '보통 난이도',
+        'de': 'Mittel',
+    }),
+    'challenging': MappingProxyType({
+        'en': 'Active Climb',
+        'zh': '登高进阶',
+        'fr': 'Soutenu',
+        'ja': '健脚向け',
+        'ru': 'Активный маршрут',
+        'es': 'Exigente',
+        'ko': '활동 코스',
+        'de': 'Anspruchsvoll',
+    }),
+})
+
+
+@dataclass(frozen=True)
+class KB33Coordinate:
+    """Verified CC0-1.0 WGS-84 coordinate from Wikidata with locally projected GCJ-02 geofence anchor."""
+    lat: float
+    lng: float
+    crs: Literal['WGS-84']
+    license: Literal['CC0-1.0']
+    source: str
+    gcj02_lat: float
+    gcj02_lng: float
+
+    def __post_init__(self) -> None:
+        lat_f, lng_f = validate_coordinate(self.lat, self.lng)
+        if not (18.0 <= lat_f <= 54.0 and 73.0 <= lng_f <= 136.0):
+            raise AudioGuideError('kb33_coordinate_out_of_china_bounds')
+        if self.crs != 'WGS-84':
+            raise AudioGuideComplianceError(f'kb33_coordinate_crs_must_be_wgs84: {self.crs!r}')
+        if self.license != 'CC0-1.0':
+            raise AudioGuideComplianceError(f'kb33_coordinate_license_must_be_cc0: {self.license!r}')
+        if not isinstance(self.source, str) or not _KB33_WIKIDATA_SOURCE_RE.fullmatch(self.source):
+            raise AudioGuideComplianceError(f'kb33_coordinate_source_must_be_wikidata_qid: {self.source!r}')
+        validate_coordinate(self.gcj02_lat, self.gcj02_lng)
+
+
+@dataclass(frozen=True)
+class KB33SourceRecord:
+    """Verified S1/S2 authoritative source entry."""
+    url: str
+    publisher: str
+    tier: str
+    excerpt: str
+
+    def __post_init__(self) -> None:
+        host = _extract_https_host(self.url)
+        if host not in _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS:
+            raise AudioGuideComplianceError(f'kb33_unverified_source_host: {host!r}')
+        if self.tier not in ('S1', 'S2'):
+            raise AudioGuideComplianceError(f'kb33_invalid_source_tier: {self.tier!r}')
+        if not isinstance(self.publisher, str) or not self.publisher.strip():
+            raise AudioGuideError('kb33_source_publisher_required')
+        if not isinstance(self.excerpt, str) or not self.excerpt.strip():
+            raise AudioGuideError('kb33_source_excerpt_required')
+
+
+@dataclass(frozen=True)
+class KB33Waypoint:
+    """Single museum-grade bilingual GPS waypoint from `#KB33`."""
+    entry_id: str
+    waypoint_id: str
+    tour_id: str
+    subtopic: str
+    city: AudioGuideCity
+    order: int
+    place_id: str | None
+    candidate_place_id: str | None
+    title_en: str
+    title_zh: str
+    summary_en: str
+    summary_zh: str
+    coordinates: KB33Coordinate | None
+    trigger_radius_m: int
+    estimated_listen_sec: int
+    walking_cue_en: str
+    walking_cue_zh: str
+    script_en: str
+    script_zh: str
+    insider_fact_or_story_en: str
+    family_kid_hook_en: str
+    photo_spot_tip_en: str
+    applicability: Mapping[str, Any]
+    official_sources: tuple[str, ...]
+    sources: tuple[KB33SourceRecord, ...]
+    evidence_type: Literal['official_fact']
+    source_tier: str
+    confidence: str
+    update_cadence: str
+    partner_links: Literal[False]
+    official_only: bool
+    ticket_included: Literal[False]
+    checked_on: str
+    expires_on: str
+
+    @property
+    def is_preview(self) -> bool:
+        return self.order == 1
+
+    @property
+    def geofence_enabled(self) -> bool:
+        return self.coordinates is not None
+
+    def to_geofence_stop(self) -> AudioGuideStop | None:
+        """Convert verified-coordinate waypoint into an `AudioGuideStop` for `evaluate_geofence_trigger`."""
+        if self.coordinates is None:
+            return None
+        titles = MappingProxyType({
+            loc: (self.title_zh if loc == 'zh' else self.title_en)
+            for loc in SUPPORTED_AUDIO_GUIDE_LOCALES
+        })
+        summaries = MappingProxyType({
+            loc: (self.summary_zh if loc == 'zh' else self.summary_en)
+            for loc in SUPPORTED_AUDIO_GUIDE_LOCALES
+        })
+        scripts = MappingProxyType({
+            loc: (self.script_zh if loc == 'zh' else self.script_en)
+            for loc in SUPPORTED_AUDIO_GUIDE_LOCALES
+        })
+        return AudioGuideStop(
+            stop_id=self.waypoint_id,
+            pack_id=self.tour_id,
+            place_id=self.place_id or self.candidate_place_id or self.waypoint_id,
+            order=self.order,
+            is_preview=self.is_preview,
+            geofence_enabled=True,
+            latitude=self.coordinates.gcj02_lat,
+            longitude=self.coordinates.gcj02_lng,
+            trigger_radius_meters=float(self.trigger_radius_m),
+            exit_hysteresis_meters=KB33_DEFAULT_EXIT_HYSTERESIS_METERS,
+            duration_seconds=self.estimated_listen_sec,
+            titles=titles,
+            summaries=summaries,
+            scripts=scripts,
+            coordinate_system='gcj02',
+        )
+
+
+@dataclass(frozen=True)
+class KB33Tour:
+    """One thematic walking/cycling deep audio tour from `#KB33`."""
+    tour_id: str
+    city: AudioGuideCity
+    city_adcode: str
+    title_en: str
+    title_zh: str
+    subtitle_en: str
+    subtitle_zh: str
+    primary_place_id: str | None
+    official_only_venue: bool
+    partner_links: Literal[False]
+    ticket_included: Literal[False]
+    ticket_notice_en: str
+    ticket_notice_zh: str
+    recommended_duration_min: int
+    walking_distance_km: float
+    mobility_mode: str
+    difficulty: str
+    waypoint_count: int
+    total_audio_sec: int
+    start_point_en: str
+    start_point_zh: str
+    end_point_en: str
+    end_point_zh: str
+    official_portal_url: str
+    official_sources: tuple[str, ...]
+    waypoints: tuple[KB33Waypoint, ...]
+
+    @property
+    def verified_coord_count(self) -> int:
+        return sum(1 for wp in self.waypoints if wp.coordinates is not None)
+
+
+@dataclass(frozen=True)
+class KB33CityPack:
+    """One validated city pack (`beijing`, `shanghai`, or `xian`) from `knowledge/audio-guides/`."""
+    pack_id: str
+    city: AudioGuideCity
+    city_adcode: str
+    city_en: str
+    city_zh: str
+    checked_on: str
+    expires_on: str
+    sha256: str
+    compliance: Mapping[str, Any]
+    tours: tuple[KB33Tour, ...]
+    waypoints: tuple[KB33Waypoint, ...]
+
+
+@dataclass(frozen=True)
+class KB33AudioGuideCorpus:
+    """Immutable, fail-closed process-cached `#KB33` audio guide corpus."""
+    root: Path
+    corpus_sha256: str
+    checked_on: str
+    expires_on: str
+    city_packs: Mapping[str, KB33CityPack]
+    tours: tuple[KB33Tour, ...]
+    tours_by_id: Mapping[str, KB33Tour]
+    waypoints_by_id: Mapping[str, KB33Waypoint]
+    geofence_stops: tuple[AudioGuideStop, ...]
+
+
+def _load_json_no_duplicates_bytes(raw_bytes: bytes, source_name: str) -> dict[str, Any]:
+    def _pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in pairs:
+            if k in out:
+                raise AudioGuideError(f'duplicate_json_key: {k!r} in {source_name}')
+            out[k] = v
+        return out
+
+    try:
+        raw_text = raw_bytes.decode('utf-8')
+        doc = json.loads(raw_text, object_pairs_hook=_pairs)
+    except AudioGuideError:
+        raise
+    except Exception as exc:
+        raise AudioGuideError(f'kb33_json_load_failed: {source_name}: {exc}') from exc
+    if not isinstance(doc, dict):
+        raise AudioGuideError(f'kb33_json_root_must_be_object: {source_name}')
+    return doc
+
+
+def _read_regular_kb33_file_bytes(root: Path, resolved_root: Path, filename: str) -> bytes:
+    """Read a regular file strictly inside `root` in a single atomic pass, rejecting symlinks & escapes."""
+    if '/' in filename or '\\' in filename or '..' in filename:
+        raise AudioGuideError(f'kb33_invalid_filename: {filename!r}')
+    candidate = root / filename
+    if candidate.is_symlink():
+        raise AudioGuideError(f'kb33_symlink_not_allowed: {filename}')
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(resolved_root):
+        raise AudioGuideError(f'kb33_path_traversal_blocked: {filename}')
+    if not candidate.exists():
+        raise AudioGuideError(f'kb33_missing_file: {filename}')
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
+    try:
+        fd = os.open(candidate, flags)
+    except OSError as exc:
+        raise AudioGuideError(f'kb33_file_open_rejected: {filename}: {exc}') from exc
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            raise AudioGuideError(f'kb33_non_regular_file_rejected: {filename}')
+        with os.fdopen(fd, 'rb', closefd=False) as fh:
+            return fh.read()
+    finally:
+        os.close(fd)
+
+
+def _validate_city_param(city: Any) -> AudioGuideCity:
+    if not isinstance(city, str) or not city.strip():
+        raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+    norm_city = city.strip().lower()
+    if norm_city not in AUDIO_GUIDE_CITY_ADCODES:
+        raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+    return norm_city  # type: ignore[return-value]
+
+
+def _validate_tour_id_param(tour_id: Any) -> str:
+    if not isinstance(tour_id, str) or not tour_id.strip():
+        raise AudioGuideError(f'unknown_kb33_audio_tour: {tour_id!r}')
+    return tour_id.strip()
+
+
+def _freeze_kb33_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        return MappingProxyType({k: _freeze_kb33_value(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze_kb33_value(v) for v in value)
+    return value
+
+
+def _thaw_kb33_value(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return {k: _thaw_kb33_value(v) for k, v in value.items()}
+    if isinstance(value, tuple):
+        return [_thaw_kb33_value(v) for v in value]
+    return value
+
+
+def _validate_kb33_text_compliance(obj: Any) -> None:
+    blobs: list[str] = []
+    _collect_strings_recursive(obj, blobs)
+    _check_text_blobs_for_adr_0018(blobs)
+    for blob in blobs:
+        assert_no_ios_audio_steering('ios_native', blob)
+
+
+def _parse_kb33_city_pack(raw_bytes: bytes, source_name: str, expected_city: AudioGuideCity) -> KB33CityPack:
+    sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    doc = _load_json_no_duplicates_bytes(raw_bytes, source_name)
+
+    if doc.get('version') != 1 or doc.get('schema_version') != KB33_AUDIO_GUIDE_SCHEMA_VERSION or doc.get('domain') != 'audio_guides':
+        raise AudioGuideError(f'kb33_invalid_pack_header: {source_name}')
+    if doc.get('city') != expected_city:
+        raise AudioGuideError(f'kb33_city_mismatch: {source_name}')
+
+    comp = doc.get('compliance')
+    if (
+        not isinstance(comp, Mapping)
+        or comp.get('adr_0018_compliant') is not True
+        or comp.get('partner_links') is not False
+        or comp.get('ticket_included') is not False
+        or comp.get('medical_claims') is not False
+    ):
+        raise AudioGuideComplianceError(f'kb33_compliance_block_violation: {source_name}')
+
+    _validate_kb33_text_compliance(doc)
+
+    raw_tours = doc.get('tours')
+    raw_entries = doc.get('entries')
+    if not isinstance(raw_tours, list) or not raw_tours or not isinstance(raw_entries, list) or not raw_entries:
+        raise AudioGuideError(f'kb33_missing_tours_or_entries: {source_name}')
+
+    waypoints_by_tour: dict[str, list[KB33Waypoint]] = {}
+    seen_wp_ids: set[str] = set()
+    all_waypoints: list[KB33Waypoint] = []
+
+    for entry in raw_entries:
+        if not isinstance(entry, Mapping):
+            raise AudioGuideError(f'kb33_invalid_waypoint_object: {source_name}')
+        wp_id = entry.get('waypoint_id')
+        tour_id = entry.get('tour_id')
+        if not isinstance(wp_id, str) or not _KB33_WAYPOINT_ID_RE.fullmatch(wp_id) or wp_id in seen_wp_ids:
+            raise AudioGuideError(f'kb33_invalid_or_duplicate_waypoint_id: {wp_id!r}')
+        seen_wp_ids.add(wp_id)
+        if not isinstance(tour_id, str) or not _KB33_TOUR_ID_RE.fullmatch(tour_id):
+            raise AudioGuideError(f'kb33_invalid_tour_id: {tour_id!r}')
+        if entry.get('city') != expected_city:
+            raise AudioGuideError(f'kb33_waypoint_city_mismatch: {wp_id}')
+        if entry.get('partner_links') is not False or entry.get('ticket_included') is not False:
+            raise AudioGuideComplianceError(f'kb33_waypoint_adr0018_violation: {wp_id}')
+        if entry.get('evidence_type') != 'official_fact':
+            raise AudioGuideComplianceError(f'kb33_waypoint_evidence_type_violation: {wp_id}')
+        order = entry.get('order')
+        radius = entry.get('trigger_radius_m')
+        listen_sec = entry.get('estimated_listen_sec')
+        if type(order) is not int or order < 1:
+            raise AudioGuideError(f'kb33_invalid_order: {wp_id}')
+        if type(radius) is not int or not (int(MIN_GEOFENCE_RADIUS_METERS) <= radius <= int(MAX_GEOFENCE_RADIUS_METERS)):
+            raise AudioGuideError(f'kb33_invalid_trigger_radius: {wp_id}')
+        if type(listen_sec) is not int or listen_sec <= 0:
+            raise AudioGuideError(f'kb33_invalid_listen_sec: {wp_id}')
+        official_only = _validate_bool_flag(entry.get('official_only'), f'{wp_id}.official_only')
+
+        raw_coords = entry.get('coordinates')
+        coord_obj: KB33Coordinate | None = None
+        if raw_coords is not None:
+            if not isinstance(raw_coords, Mapping):
+                raise AudioGuideError(f'kb33_invalid_coordinates: {wp_id}')
+            lat_f, lng_f = validate_coordinate(raw_coords.get('lat'), raw_coords.get('lng'))
+            gcj_lat, gcj_lng = wgs84_to_gcj02(lat_f, lng_f)
+            coord_obj = KB33Coordinate(
+                lat=lat_f,
+                lng=lng_f,
+                crs=raw_coords.get('crs'),  # type: ignore[arg-type]
+                license=raw_coords.get('license'),  # type: ignore[arg-type]
+                source=str(raw_coords.get('source', '')),
+                gcj02_lat=gcj_lat,
+                gcj02_lng=gcj_lng,
+            )
+
+        raw_off_srcs = entry.get('official_sources')
+        if not isinstance(raw_off_srcs, list) or not raw_off_srcs:
+            raise AudioGuideComplianceError(f'kb33_missing_official_sources: {wp_id}')
+        off_srcs: list[str] = []
+        for u in raw_off_srcs:
+            host = _extract_https_host(u)
+            if host not in _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS:
+                raise AudioGuideComplianceError(f'kb33_unverified_official_source_host: {host!r}')
+            off_srcs.append(u.strip())
+
+        raw_srcs = entry.get('sources')
+        if not isinstance(raw_srcs, list) or not raw_srcs:
+            raise AudioGuideComplianceError(f'kb33_missing_sources: {wp_id}')
+        src_records = tuple(
+            KB33SourceRecord(
+                url=str(s.get('url', '')).strip(),
+                publisher=str(s.get('publisher', '')).strip(),
+                tier=str(s.get('tier', '')).strip(),
+                excerpt=str(s.get('excerpt', '')).strip(),
+            )
+            for s in raw_srcs
+            if isinstance(s, Mapping)
+        )
+        if len(src_records) != len(raw_srcs) or set(off_srcs) != {s.url for s in src_records}:
+            raise AudioGuideComplianceError(f'kb33_sources_mismatch: {wp_id}')
+
+        wp = KB33Waypoint(
+            entry_id=str(entry.get('id', '')),
+            waypoint_id=wp_id,
+            tour_id=tour_id,
+            subtopic=str(entry.get('subtopic', '')),
+            city=expected_city,
+            order=order,
+            place_id=entry.get('place_id') if isinstance(entry.get('place_id'), str) else None,
+            candidate_place_id=(
+                entry.get('candidate_place_id') if isinstance(entry.get('candidate_place_id'), str) else None
+            ),
+            title_en=str(entry.get('title_en', '')).strip(),
+            title_zh=str(entry.get('title_zh', '')).strip(),
+            summary_en=str(entry.get('summary_en', '')).strip(),
+            summary_zh=str(entry.get('summary_zh', '')).strip(),
+            coordinates=coord_obj,
+            trigger_radius_m=radius,
+            estimated_listen_sec=listen_sec,
+            walking_cue_en=str(entry.get('walking_cue_en', '')).strip(),
+            walking_cue_zh=str(entry.get('walking_cue_zh', '')).strip(),
+            script_en=str(entry.get('script_en', '')).strip(),
+            script_zh=str(entry.get('script_zh', '')).strip(),
+            insider_fact_or_story_en=str(entry.get('insider_fact_or_story_en', '')).strip(),
+            family_kid_hook_en=str(entry.get('family_kid_hook_en', '')).strip(),
+            photo_spot_tip_en=str(entry.get('photo_spot_tip_en', '')).strip(),
+            applicability=_freeze_kb33_value(entry.get('applicability', {})),
+            official_sources=tuple(off_srcs),
+            sources=src_records,
+            evidence_type='official_fact',
+            source_tier=str(entry.get('source_tier', '')),
+            confidence=str(entry.get('confidence', '')),
+            update_cadence=str(entry.get('update_cadence', '')),
+            partner_links=False,
+            official_only=official_only,
+            ticket_included=False,
+            checked_on=str(entry.get('checked_on', '')),
+            expires_on=str(entry.get('expires_on', '')),
+        )
+        if not wp.title_en or not wp.title_zh or not wp.script_en or not wp.script_zh:
+            raise AudioGuideError(f'kb33_blank_bilingual_script: {wp_id}')
+        waypoints_by_tour.setdefault(tour_id, []).append(wp)
+        all_waypoints.append(wp)
+
+    parsed_tours: list[KB33Tour] = []
+    seen_tour_ids: set[str] = set()
+    for t in raw_tours:
+        if not isinstance(t, Mapping):
+            raise AudioGuideError(f'kb33_invalid_tour_object: {source_name}')
+        tid = t.get('tour_id')
+        if not isinstance(tid, str) or not _KB33_TOUR_ID_RE.fullmatch(tid) or tid in seen_tour_ids:
+            raise AudioGuideError(f'kb33_invalid_or_duplicate_tour_id: {tid!r}')
+        seen_tour_ids.add(tid)
+        if t.get('city') != expected_city:
+            raise AudioGuideError(f'kb33_tour_city_mismatch: {tid}')
+        if t.get('partner_links') is not False or t.get('ticket_included') is not False:
+            raise AudioGuideComplianceError(f'kb33_tour_adr0018_violation: {tid}')
+        official_only_venue = _validate_bool_flag(t.get('official_only_venue'), f'{tid}.official_only_venue')
+        if tid in _KB33_MANDATORY_OFFICIAL_ONLY_TOURS and not official_only_venue:
+            raise AudioGuideComplianceError(f'kb33_mandatory_official_only_venue_violation: {tid}')
+
+        raw_t_srcs = t.get('official_sources')
+        if not isinstance(raw_t_srcs, list) or not raw_t_srcs:
+            raise AudioGuideComplianceError(f'kb33_tour_missing_official_sources: {tid}')
+        t_srcs: list[str] = []
+        for u in raw_t_srcs:
+            host = _extract_https_host(u)
+            if host not in _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS:
+                raise AudioGuideComplianceError(f'kb33_tour_unverified_source_host: {host!r}')
+            t_srcs.append(u.strip())
+
+        portal_url = KB33_TOUR_OFFICIAL_PORTALS.get(tid, t_srcs[0])
+        portal_host = _extract_https_host(portal_url)
+        if portal_host not in _ALLOWED_OFFICIAL_URL_HOSTS:
+            raise AudioGuideComplianceError(f'kb33_tour_unverified_portal_host: {portal_host!r}')
+
+        tour_wps = sorted(waypoints_by_tour.get(tid, ()), key=lambda w: w.order)
+        if not tour_wps:
+            raise AudioGuideError(f'kb33_tour_has_no_waypoints: {tid}')
+        if [w.order for w in tour_wps] != list(range(1, len(tour_wps) + 1)):
+            raise AudioGuideError(f'kb33_tour_non_contiguous_orders: {tid}')
+        if any(w.official_only != official_only_venue for w in tour_wps):
+            raise AudioGuideComplianceError(f'kb33_tour_waypoint_official_only_mismatch: {tid}')
+        if t.get('waypoint_count') != len(tour_wps):
+            raise AudioGuideError(f'kb33_tour_waypoint_count_mismatch: {tid}')
+        actual_audio_sec = sum(w.estimated_listen_sec for w in tour_wps)
+        if t.get('total_audio_sec') != actual_audio_sec:
+            raise AudioGuideError(f'kb33_tour_audio_sec_mismatch: {tid}')
+
+        mobility = str(t.get('mobility_mode', ''))
+        difficulty = str(t.get('difficulty', ''))
+        if mobility not in KB33_MOBILITY_MODE_LABELS_I18N:
+            raise AudioGuideError(f'kb33_unsupported_mobility_mode: {mobility!r}')
+        if difficulty not in KB33_DIFFICULTY_LABELS_I18N:
+            raise AudioGuideError(f'kb33_unsupported_difficulty: {difficulty!r}')
+
+        rec_duration = t.get('recommended_duration_min')
+        if type(rec_duration) is not int or rec_duration <= 0:
+            raise AudioGuideError(f'kb33_invalid_recommended_duration_min: {tid}')
+        walk_km = _validate_finite_float(t.get('walking_distance_km'), f'{tid}.walking_distance_km')
+        if walk_km < 0.0:
+            raise AudioGuideError(f'kb33_negative_walking_distance_km: {tid}')
+
+        parsed_tours.append(KB33Tour(
+            tour_id=tid,
+            city=expected_city,
+            city_adcode=AUDIO_GUIDE_CITY_ADCODES[expected_city],
+            title_en=str(t.get('title_en', '')).strip(),
+            title_zh=str(t.get('title_zh', '')).strip(),
+            subtitle_en=str(t.get('subtitle_en', '')).strip(),
+            subtitle_zh=str(t.get('subtitle_zh', '')).strip(),
+            primary_place_id=t.get('primary_place_id') if isinstance(t.get('primary_place_id'), str) else None,
+            official_only_venue=official_only_venue,
+            partner_links=False,
+            ticket_included=False,
+            ticket_notice_en=str(t.get('ticket_notice_en', '')).strip(),
+            ticket_notice_zh=str(t.get('ticket_notice_zh', '')).strip(),
+            recommended_duration_min=rec_duration,
+            walking_distance_km=walk_km,
+            mobility_mode=mobility,
+            difficulty=difficulty,
+            waypoint_count=len(tour_wps),
+            total_audio_sec=actual_audio_sec,
+            start_point_en=str(t.get('start_point_en', '')).strip(),
+            start_point_zh=str(t.get('start_point_zh', '')).strip(),
+            end_point_en=str(t.get('end_point_en', '')).strip(),
+            end_point_zh=str(t.get('end_point_zh', '')).strip(),
+            official_portal_url=portal_url,
+            official_sources=tuple(t_srcs),
+            waypoints=tuple(tour_wps),
+        ))
+
+    if set(waypoints_by_tour.keys()) != seen_tour_ids:
+        raise AudioGuideError(f'kb33_orphan_waypoints_in_pack: {source_name}')
+
+    return KB33CityPack(
+        pack_id=str(doc.get('pack_id', '')),
+        city=expected_city,
+        city_adcode=AUDIO_GUIDE_CITY_ADCODES[expected_city],
+        city_en=str(doc.get('city_en', '')),
+        city_zh=str(doc.get('city_zh', '')),
+        checked_on=str(doc.get('checked_on', '')),
+        expires_on=str(doc.get('expires_on', '')),
+        sha256=sha256,
+        compliance=_freeze_kb33_value(comp),
+        tours=tuple(parsed_tours),
+        waypoints=tuple(all_waypoints),
+    )
+
+
+def _load_kb33_corpus_uncached(root: Path, *, require_index: bool = True) -> KB33AudioGuideCorpus:
+    if root.is_symlink():
+        raise AudioGuideError(f'kb33_symlink_not_allowed: {root}')
+    resolved_root = root.resolve()
+    if not resolved_root.is_dir():
+        raise AudioGuideError(f'kb33_audio_guides_root_not_found: {root}')
+
+    city_packs: dict[str, KB33CityPack] = {}
+    all_tours: list[KB33Tour] = []
+    tours_by_id: dict[str, KB33Tour] = {}
+    waypoints_by_id: dict[str, KB33Waypoint] = {}
+    geofence_stops: list[AudioGuideStop] = []
+
+    for city in AUDIO_GUIDE_CITIES:
+        filename = f'{city}-audio-guide.v1.json'
+        raw_bytes = _read_regular_kb33_file_bytes(root, resolved_root, filename)
+        pack = _parse_kb33_city_pack(raw_bytes, filename, city)
+        city_packs[city] = pack
+        for tour in pack.tours:
+            if tour.tour_id in tours_by_id:
+                raise AudioGuideError(f'kb33_duplicate_tour_id_across_cities: {tour.tour_id}')
+            tours_by_id[tour.tour_id] = tour
+            all_tours.append(tour)
+            for wp in tour.waypoints:
+                if wp.waypoint_id in waypoints_by_id:
+                    raise AudioGuideError(f'kb33_duplicate_waypoint_id_across_cities: {wp.waypoint_id}')
+                waypoints_by_id[wp.waypoint_id] = wp
+                stop = wp.to_geofence_stop()
+                if stop is not None:
+                    geofence_stops.append(stop)
+
+    corpus_sha256 = hashlib.sha256(
+        '\n'.join(
+            f'{city}-audio-guide.v1.json:{city_packs[city].sha256}'
+            for city in sorted(AUDIO_GUIDE_CITIES)
+        ).encode('utf-8')
+    ).hexdigest()
+
+    # Fail-closed integrity check against index.v1.json (mandatory by default; always validated if present).
+    index_candidate = root / 'index.v1.json'
+    if index_candidate.is_symlink():
+        raise AudioGuideError('kb33_symlink_not_allowed: index.v1.json')
+    if index_candidate.exists():
+        idx_bytes = _read_regular_kb33_file_bytes(root, resolved_root, 'index.v1.json')
+        idx_doc = _load_json_no_duplicates_bytes(idx_bytes, 'index.v1.json')
+        if idx_doc.get('corpus_sha256') != corpus_sha256:
+            raise AudioGuideError('kb33_index_corpus_sha256_mismatch')
+        if idx_doc.get('total_tours') != len(all_tours) or idx_doc.get('total_waypoints') != len(waypoints_by_id):
+            raise AudioGuideError('kb33_index_count_mismatch')
+        idx_cities = idx_doc.get('cities')
+        if not isinstance(idx_cities, list) or len(idx_cities) != len(AUDIO_GUIDE_CITIES):
+            raise AudioGuideError('kb33_index_cities_mismatch')
+        by_file = {c.get('file'): c for c in idx_cities if isinstance(c, Mapping)}
+        for city in AUDIO_GUIDE_CITIES:
+            rec = by_file.get(f'{city}-audio-guide.v1.json')
+            if (
+                not isinstance(rec, Mapping)
+                or rec.get('sha256') != city_packs[city].sha256
+                or rec.get('tours') != len(city_packs[city].tours)
+                or rec.get('waypoints') != len(city_packs[city].waypoints)
+            ):
+                raise AudioGuideError(f'kb33_index_city_entry_mismatch: {city}')
+    elif require_index:
+        raise AudioGuideError('kb33_missing_index_manifest')
+
+    return KB33AudioGuideCorpus(
+        root=resolved_root,
+        corpus_sha256=corpus_sha256,
+        checked_on=city_packs['beijing'].checked_on,
+        expires_on=city_packs['beijing'].expires_on,
+        city_packs=MappingProxyType(city_packs),
+        tours=tuple(all_tours),
+        tours_by_id=MappingProxyType(tours_by_id),
+        waypoints_by_id=MappingProxyType(waypoints_by_id),
+        geofence_stops=tuple(geofence_stops),
+    )
+
+
+@lru_cache(maxsize=1)
+def _load_default_kb33_corpus_cached() -> KB33AudioGuideCorpus:
+    """Process-level cache strictly scoped to the trusted default production corpus root."""
+    return _load_kb33_corpus_uncached(DEFAULT_KB33_AUDIO_GUIDES_ROOT, require_index=True)
+
+
+def load_kb33_audio_guide_corpus(
+    *,
+    root: Path | None = None,
+    require_index: bool = True,
+) -> KB33AudioGuideCorpus:
+    """Load and verify the frozen `#KB33` Beijing/Shanghai/Xi'an audio guide corpus (zero network, fail-closed).
+
+    Only the default trusted production root uses the process-level cache; any custom `root` bypasses
+    the global cache to prevent cache poisoning or eviction.
+    """
+    req_idx = _validate_bool_flag(require_index, 'require_index')
+    if root is None and req_idx:
+        return _load_default_kb33_corpus_cached()
+    target = DEFAULT_KB33_AUDIO_GUIDES_ROOT if root is None else Path(root)
+    if target.is_symlink():
+        raise AudioGuideError(f'kb33_symlink_not_allowed: {target}')
+    if req_idx and target.resolve() == DEFAULT_KB33_AUDIO_GUIDES_ROOT.resolve():
+        return _load_default_kb33_corpus_cached()
+    return _load_kb33_corpus_uncached(target, require_index=req_idx)
+
+
+def _resolve_kb33_script_locale(ui_locale: str) -> tuple[Literal['en', 'zh'], bool]:
+    if ui_locale == 'zh':
+        return 'zh', False
+    if ui_locale == 'en':
+        return 'en', False
+    return 'en', True
+
+
+def _serialize_kb33_waypoint(
+    wp: KB33Waypoint,
+    ui_locale: str,
+    *,
+    is_unlocked: bool,
+) -> dict[str, Any]:
+    script_locale, is_script_fallback = _resolve_kb33_script_locale(ui_locale)
+    accessible = wp.is_preview or is_unlocked
+    is_zh = script_locale == 'zh'
+    coord_payload: dict[str, Any] | None = None
+    if wp.coordinates is not None:
+        coord_payload = {
+            'wgs84': {
+                'latitude': wp.coordinates.lat,
+                'longitude': wp.coordinates.lng,
+                'crs': wp.coordinates.crs,
+                'license': wp.coordinates.license,
+                'source': wp.coordinates.source,
+            },
+            'gcj02': {
+                'latitude': wp.coordinates.gcj02_lat,
+                'longitude': wp.coordinates.gcj02_lng,
+                'system': 'gcj02',
+            },
+        }
+    return {
+        'entry_id': wp.entry_id,
+        'waypoint_id': wp.waypoint_id,
+        'tour_id': wp.tour_id,
+        'city': wp.city,
+        'order': wp.order,
+        'place_id': wp.place_id,
+        'candidate_place_id': wp.candidate_place_id,
+        'is_preview': wp.is_preview,
+        'locked': not accessible,
+        'geofence_enabled': wp.geofence_enabled,
+        'coordinates': coord_payload,
+        'trigger_radius_meters': float(wp.trigger_radius_m),
+        'exit_hysteresis_meters': KB33_DEFAULT_EXIT_HYSTERESIS_METERS,
+        'duration_seconds': wp.estimated_listen_sec,
+        'ui_locale': ui_locale,
+        'script_locale': script_locale,
+        'is_script_fallback': is_script_fallback,
+        'title': wp.title_zh if is_zh else wp.title_en,
+        'title_en': wp.title_en,
+        'title_zh': wp.title_zh,
+        'summary': wp.summary_zh if is_zh else wp.summary_en,
+        'summary_en': wp.summary_en,
+        'summary_zh': wp.summary_zh,
+        'walking_cue': wp.walking_cue_zh if is_zh else wp.walking_cue_en,
+        'walking_cue_en': wp.walking_cue_en,
+        'walking_cue_zh': wp.walking_cue_zh,
+        'script': (wp.script_zh if is_zh else wp.script_en) if accessible else None,
+        'bilingual_scripts': {'en': wp.script_en, 'zh': wp.script_zh} if accessible else None,
+        'insider_fact_or_story_en': wp.insider_fact_or_story_en if accessible else None,
+        'family_kid_hook_en': wp.family_kid_hook_en if accessible else None,
+        'photo_spot_tip_en': wp.photo_spot_tip_en if accessible else None,
+        'applicability': _thaw_kb33_value(wp.applicability),
+        'official_sources': list(wp.official_sources),
+        'sources': [
+            {
+                'url': s.url,
+                'publisher': s.publisher,
+                'tier': s.tier,
+                'excerpt': s.excerpt,
+            }
+            for s in wp.sources
+        ],
+        'evidence_type': wp.evidence_type,
+        'source_tier': wp.source_tier,
+        'confidence': wp.confidence,
+        'official_only': wp.official_only,
+        'partner_links': wp.partner_links,
+        'ticket_included': wp.ticket_included,
+        'checked_on': wp.checked_on,
+        'expires_on': wp.expires_on,
+    }
+
+
+def _serialize_kb33_tour(
+    tour: KB33Tour,
+    city_pack: KB33CityPack,
+    ui_locale: str,
+    *,
+    is_unlocked: bool,
+    include_waypoints: bool,
+) -> dict[str, Any]:
+    script_locale, is_script_fallback = _resolve_kb33_script_locale(ui_locale)
+    is_zh = script_locale == 'zh'
+    payload: dict[str, Any] = {
+        'schema': KB33_AUDIO_GUIDE_SCHEMA_VERSION,
+        'tour_id': tour.tour_id,
+        'pack_id': city_pack.pack_id,
+        'city': tour.city,
+        'city_adcode': tour.city_adcode,
+        'city_name': _CITY_NAMES_BY_CITY[tour.city][ui_locale],
+        'ui_locale': ui_locale,
+        'script_locale': script_locale,
+        'is_script_fallback': is_script_fallback,
+        'script_fallback_notice': KB33_SCRIPT_FALLBACK_NOTICE_I18N[ui_locale] if is_script_fallback else None,
+        'title': tour.title_zh if is_zh else tour.title_en,
+        'title_en': tour.title_en,
+        'title_zh': tour.title_zh,
+        'subtitle': tour.subtitle_zh if is_zh else tour.subtitle_en,
+        'subtitle_en': tour.subtitle_en,
+        'subtitle_zh': tour.subtitle_zh,
+        'primary_place_id': tour.primary_place_id,
+        'official_only_venue': tour.official_only_venue,
+        'official_only': True,
+        'partner_links': tour.partner_links,
+        'ticket_included': tour.ticket_included,
+        'includes_ticket': False,
+        'official_ticket_url': tour.official_portal_url,
+        'official_sources': list(tour.official_sources),
+        'ticket_notice': tour.ticket_notice_zh if is_zh else tour.ticket_notice_en,
+        'ticket_notice_en': tour.ticket_notice_en,
+        'ticket_notice_zh': tour.ticket_notice_zh,
+        'commercial_disclosure': (
+            city_pack.compliance['commercial_disclosure_zh']
+            if is_zh
+            else city_pack.compliance['commercial_disclosure_en']
+        ),
+        'independent_notice': INDEPENDENT_AUDIO_NOTICE_I18N[ui_locale],
+        'privacy_notice': PRIVACY_ON_DEVICE_NOTICE_I18N[ui_locale],
+        'preview_unlock_notice': PREVIEW_UNLOCK_NOTICE_I18N[ui_locale],
+        'official_only_badge': (
+            KB33_OFFICIAL_ONLY_BADGE_I18N[ui_locale]
+            if tour.official_only_venue
+            else KB33_TICKET_SEPARATE_BADGE_I18N[ui_locale]
+        ),
+        'recommended_duration_min': tour.recommended_duration_min,
+        'walking_distance_km': tour.walking_distance_km,
+        'mobility_mode': tour.mobility_mode,
+        'mobility_label': KB33_MOBILITY_MODE_LABELS_I18N[tour.mobility_mode][ui_locale],
+        'difficulty': tour.difficulty,
+        'difficulty_label': KB33_DIFFICULTY_LABELS_I18N[tour.difficulty][ui_locale],
+        'start_point': tour.start_point_zh if is_zh else tour.start_point_en,
+        'end_point': tour.end_point_zh if is_zh else tour.end_point_en,
+        'waypoint_count': tour.waypoint_count,
+        'preview_waypoint_count': sum(1 for wp in tour.waypoints if wp.is_preview),
+        'verified_coord_count': tour.verified_coord_count,
+        'total_audio_sec': tour.total_audio_sec,
+        'is_unlocked': is_unlocked,
+        'adr_0018_attestation': dict(ADR_0018_AUDIO_ATTESTATION),
+        'checked_on': city_pack.checked_on,
+        'expires_on': city_pack.expires_on,
+    }
+    if include_waypoints:
+        payload['waypoints'] = [
+            _serialize_kb33_waypoint(wp, ui_locale, is_unlocked=is_unlocked)
+            for wp in tour.waypoints
+        ]
+    _validate_kb33_text_compliance(payload)
+    return payload
+
+
+def list_kb33_audio_tours(
+    *,
+    city: str | None = None,
+    locale: str = 'en',
+    is_unlocked: bool = False,
+    include_waypoints: bool = False,
+    enforce_switch: bool = False,
+    env: Mapping[str, str] | None = None,
+    root: Path | None = None,
+) -> list[dict[str, Any]]:
+    """List curated `#KB33` deep tours (11 tours across Beijing/Shanghai/Xi'an). Fails closed when switch enforced."""
+    unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
+    with_waypoints = _validate_bool_flag(include_waypoints, 'include_waypoints')
+    if enforce_switch:
+        require_audio_guide_enabled(env)
+    corpus = load_kb33_audio_guide_corpus(root=root)
+    ui_loc = normalize_audio_guide_locale(locale)
+
+    if city is not None:
+        norm_city = _validate_city_param(city)
+        selected = corpus.city_packs[norm_city].tours
+    else:
+        selected = corpus.tours
+
+    return [
+        _serialize_kb33_tour(
+            tour,
+            corpus.city_packs[tour.city],
+            ui_loc,
+            is_unlocked=unlocked,
+            include_waypoints=with_waypoints,
+        )
+        for tour in selected
+    ]
+
+
+def get_kb33_audio_tour(
+    tour_id: str,
+    *,
+    locale: str = 'en',
+    is_unlocked: bool = False,
+    enforce_switch: bool = False,
+    env: Mapping[str, str] | None = None,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Return one curated `#KB33` deep tour with all waypoints by `tour_id`."""
+    unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
+    if enforce_switch:
+        require_audio_guide_enabled(env)
+    norm_tour_id = _validate_tour_id_param(tour_id)
+    corpus = load_kb33_audio_guide_corpus(root=root)
+    tour = corpus.tours_by_id.get(norm_tour_id)
+    if tour is None:
+        raise AudioGuideError(f'unknown_kb33_audio_tour: {tour_id!r}')
+    ui_loc = normalize_audio_guide_locale(locale)
+    return _serialize_kb33_tour(
+        tour,
+        corpus.city_packs[tour.city],
+        ui_loc,
+        is_unlocked=unlocked,
+        include_waypoints=True,
+    )
+
+
+def get_kb33_geofence_stops(
+    *,
+    city: str | None = None,
+    tour_id: str | None = None,
+    root: Path | None = None,
+) -> tuple[AudioGuideStop, ...]:
+    """Return immutable tuple of geofence-enabled `#KB33` waypoints projected to GCJ-02 (41 across BJ/SH/XA)."""
+    norm_city = _validate_city_param(city) if city is not None else None
+    norm_tour_id = _validate_tour_id_param(tour_id) if tour_id is not None else None
+    corpus = load_kb33_audio_guide_corpus(root=root)
+    if norm_tour_id is not None:
+        tour = corpus.tours_by_id.get(norm_tour_id)
+        if tour is None:
+            raise AudioGuideError(f'unknown_kb33_audio_tour: {tour_id!r}')
+        if norm_city is not None and tour.city != norm_city:
+            raise AudioGuideError(f'kb33_city_tour_conflict: city={norm_city!r} tour_id={tour.tour_id!r}')
+        return tuple(stop for wp in tour.waypoints if (stop := wp.to_geofence_stop()) is not None)
+    if norm_city is not None:
+        return tuple(
+            stop
+            for wp in corpus.city_packs[norm_city].waypoints
+            if (stop := wp.to_geofence_stop()) is not None
+        )
+    return corpus.geofence_stops
+
+
+def build_audio_guide_offline_pack(
+    city: str,
+    *,
+    locale: str = 'en',
+    is_unlocked: bool = False,
+    include_flagship_packs: bool = True,
+    enforce_switch: bool = False,
+    env: Mapping[str, str] | None = None,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Build a deterministic, checksummed offline city audio guide pack combining flagship 8-lang + `#KB33` tours."""
+    unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
+    with_flagship = _validate_bool_flag(include_flagship_packs, 'include_flagship_packs')
+    if enforce_switch:
+        require_audio_guide_enabled(env)
+    norm_city = _validate_city_param(city)
+
+    ui_loc = normalize_audio_guide_locale(locale)
+    script_loc, is_script_fallback = _resolve_kb33_script_locale(ui_loc)
+    corpus = load_kb33_audio_guide_corpus(root=root)
+    city_pack = corpus.city_packs[norm_city]
+
+    flagship = (
+        list_audio_guide_packs(city=norm_city, locale=ui_loc, is_unlocked=unlocked)
+        if with_flagship
+        else []
+    )
+    tours = [
+        _serialize_kb33_tour(
+            tour,
+            city_pack,
+            ui_loc,
+            is_unlocked=unlocked,
+            include_waypoints=True,
+        )
+        for tour in city_pack.tours
+    ]
+
+    geofence_anchors: list[dict[str, Any]] = []
+    if with_flagship:
+        for stop in get_all_geofence_stops(city=norm_city):
+            geofence_anchors.append({
+                'source': 'flagship',
+                'stop_id': stop.stop_id,
+                'pack_id': stop.pack_id,
+                'place_id': stop.place_id,
+                'is_preview': stop.is_preview,
+                'gcj02': {'latitude': stop.latitude, 'longitude': stop.longitude, 'system': 'gcj02'},
+                'wgs84': None,
+                'trigger_radius_meters': stop.trigger_radius_meters,
+                'exit_hysteresis_meters': stop.exit_hysteresis_meters,
+            })
+    for wp in city_pack.waypoints:
+        if wp.coordinates is not None:
+            geofence_anchors.append({
+                'source': 'kb33',
+                'stop_id': wp.waypoint_id,
+                'pack_id': wp.tour_id,
+                'place_id': wp.place_id,
+                'candidate_place_id': wp.candidate_place_id,
+                'is_preview': wp.is_preview,
+                'gcj02': {
+                    'latitude': wp.coordinates.gcj02_lat,
+                    'longitude': wp.coordinates.gcj02_lng,
+                    'system': 'gcj02',
+                },
+                'wgs84': {
+                    'latitude': wp.coordinates.lat,
+                    'longitude': wp.coordinates.lng,
+                    'crs': wp.coordinates.crs,
+                    'license': wp.coordinates.license,
+                    'source': wp.coordinates.source,
+                },
+                'trigger_radius_meters': float(wp.trigger_radius_m),
+                'exit_hysteresis_meters': KB33_DEFAULT_EXIT_HYSTERESIS_METERS,
+            })
+
+    bundle: dict[str, Any] = {
+        'schema': KB33_OFFLINE_PACK_SCHEMA_VERSION,
+        'city': norm_city,
+        'city_adcode': AUDIO_GUIDE_CITY_ADCODES[norm_city],
+        'city_name': _CITY_NAMES_BY_CITY[norm_city][ui_loc],
+        'ui_locale': ui_loc,
+        'script_locale': script_loc,
+        'is_script_fallback': is_script_fallback,
+        'is_unlocked': unlocked,
+        'corpus_sha256': corpus.corpus_sha256,
+        'city_pack_sha256': city_pack.sha256,
+        'checked_on': city_pack.checked_on,
+        'expires_on': city_pack.expires_on,
+        'compliance': _thaw_kb33_value(city_pack.compliance),
+        'adr_0018_attestation': {
+            **dict(ADR_0018_AUDIO_ATTESTATION),
+            'official_only_tours': [t.tour_id for t in city_pack.tours if t.official_only_venue],
+        },
+        'notices': {
+            'independent_notice': INDEPENDENT_AUDIO_NOTICE_I18N[ui_loc],
+            'privacy_notice': PRIVACY_ON_DEVICE_NOTICE_I18N[ui_loc],
+            'preview_unlock_notice': PREVIEW_UNLOCK_NOTICE_I18N[ui_loc],
+            'official_only_badge': KB33_OFFICIAL_ONLY_BADGE_I18N[ui_loc],
+            'ticket_separate_badge': KB33_TICKET_SEPARATE_BADGE_I18N[ui_loc],
+            'script_fallback_notice': KB33_SCRIPT_FALLBACK_NOTICE_I18N[ui_loc] if is_script_fallback else None,
+        },
+        'summary': {
+            'flagship_pack_count': len(flagship),
+            'tour_count': len(tours),
+            'waypoint_count': len(city_pack.waypoints),
+            'preview_waypoint_count': sum(1 for wp in city_pack.waypoints if wp.is_preview),
+            'kb33_geofence_waypoint_count': sum(1 for wp in city_pack.waypoints if wp.coordinates is not None),
+            'total_geofence_anchor_count': len(geofence_anchors),
+            'total_kb33_audio_sec': sum(wp.estimated_listen_sec for wp in city_pack.waypoints),
+        },
+        'flagship_packs': flagship,
+        'tours': tours,
+        'geofence_anchors': geofence_anchors,
+    }
+    _validate_kb33_text_compliance(bundle)
+    canonical = json.dumps(bundle, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    bundle['pack_sha256'] = hashlib.sha256(canonical).hexdigest()
+    return bundle
