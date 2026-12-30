@@ -82,6 +82,19 @@ class AuditAction(StrEnum):
     BILLING_REFUND_CREATE = "billing_refund_create"
     BILLING_REFUND_APPROVE = "billing_refund_approve"
     BILLING_REFUND_REJECT = "billing_refund_reject"
+    # jtadmin 3.0 (Refs #2969, migration 011): net margin cockpit, ADR-0018 A/B experiments, KB triage workflow.
+    MARGIN_SNAPSHOT_IMPORT = "margin_snapshot_import"
+    MARGIN_SCHEDULE_UPDATE = "margin_schedule_update"
+    EXPERIMENT_PROPOSE = "experiment_propose"
+    EXPERIMENT_GUARD_BLOCKED = "experiment_guard_blocked"
+    EXPERIMENT_APPROVE = "experiment_approve"
+    EXPERIMENT_REJECT = "experiment_reject"
+    EXPERIMENT_CANCEL = "experiment_cancel"
+    EXPERIMENT_ACTIVATE = "experiment_activate"
+    EXPERIMENT_KILL = "experiment_kill"
+    EXPERIMENT_METRICS_IMPORT = "experiment_metrics_import"
+    KB_TRIAGE_CREATE = "kb_triage_create"
+    KB_TRIAGE_TRANSITION = "kb_triage_transition"
 
 
 class AuditResult(StrEnum):
@@ -146,6 +159,12 @@ class AuditEvent:
     growth_ref: str | None = None
     billing_ref: str | None = None
     billing_reason: str | None = None
+    margin_ref: str | None = None
+    margin_reason: str | None = None
+    experiment_ref: str | None = None
+    experiment_reason: str | None = None
+    kb_triage_ref: str | None = None
+    kb_triage_reason: str | None = None
 
 
 @dataclass(frozen=True)

@@ -8,7 +8,7 @@ import sys
 import time
 from asyncio import run
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from multiprocessing import get_context
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -478,13 +478,13 @@ def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database)
         store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
-    # Steps count from the newest migration: 010, 009, 008, 007, 006 first, then 005. The batch runs in one transaction.
+    # Steps count from the newest migration: 011, 010, 009, 008, 007, 006 first, then 005. The batch runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
-        migrate(owner, down=True, steps=6)
+        migrate(owner, down=True, steps=7)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
-    migrate(owner, down=True, steps=6)
+    migrate(owner, down=True, steps=7)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -506,13 +506,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
-    # Steps count from the newest migration: 010, 009, 008, 007, 006, 005, then 004. They run in one transaction.
+    # Steps count from the newest migration: 011, 010, 009, 008, 007, 006, 005, then 004. They run in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=7)
+        migrate(owner, down=True, steps=8)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=7)
+    migrate(owner, down=True, steps=8)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -555,11 +555,11 @@ def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET signin_reason = 'changed'")
     with pytest.raises(psycopg.errors.RaiseException, match="formal sign-in"):
-        migrate(owner, down=True, steps=5)
+        migrate(owner, down=True, steps=6)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action LIKE 'signin\\_%'")
-    migrate(owner, down=True, steps=5)
+    migrate(owner, down=True, steps=6)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -701,7 +701,7 @@ def test_ow1_picks_and_rbac_migration_roundtrip_and_runtime_grants(database):
 
     # Rollback refuses while OW1 roles and Picks rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW1 role"):
-        migrate(owner, down=True, steps=4)
+        migrate(owner, down=True, steps=5)
 
 
 def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
@@ -774,8 +774,8 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
             PostgresStore(runtime).check_ready()
         db.execute("REVOKE UPDATE (author) ON jt_workbench.picks_change_requests FROM jt_workbench_runtime")
 
-    # Empty v10/v9/v8 rollback to v7 and idempotent reapply.
-    migrate(owner, down=True, steps=3)
+    # Empty v11/v10/v9/v8 rollback to v7 and idempotent reapply.
+    migrate(owner, down=True, steps=4)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -821,7 +821,7 @@ def test_ow2_migration_008_roundtrip_grants_and_early_access_privacy(database):
 
     # Rollback refuses while Early Access rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="Early Access"):
-        migrate(owner, down=True, steps=3)
+        migrate(owner, down=True, steps=4)
 
 
 def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
@@ -904,8 +904,8 @@ def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
                 PostgresStore(runtime).check_ready()
             db.execute(revoke)
 
-    # Empty v10/v9 rollback to v8 and idempotent reapply.
-    migrate(owner, down=True, steps=2)
+    # Empty v11/v10/v9 rollback to v8 and idempotent reapply.
+    migrate(owner, down=True, steps=3)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -1019,7 +1019,7 @@ def test_ow3_migration_009_roundtrip_grants_and_denial_audits_persist(database):
 
     # Rollback refuses while OW3 rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW3"):
-        migrate(owner, down=True, steps=2)
+        migrate(owner, down=True, steps=3)
 
 
 def test_ow2_early_access_denial_audits_persist_in_postgres(database):
@@ -1245,8 +1245,8 @@ def test_ow4_migration_010_roundtrip_grants_and_denial_audits_persist(database):
                 PostgresStore(runtime).check_ready()
             db.execute(revoke)
 
-    # Empty v10 rollback to v9 and idempotent reapply.
-    migrate(owner, down=True, steps=1)
+    # Empty v11/v10 rollback to v9 and idempotent reapply.
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     migrate(owner)
@@ -1355,4 +1355,349 @@ def test_ow4_migration_010_roundtrip_grants_and_denial_audits_persist(database):
 
     # Rollback refuses while OW4 rows exist.
     with pytest.raises(psycopg.errors.RaiseException, match="OW4"):
+        migrate(owner, down=True, steps=2)
+
+
+def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(database):
+    import json
+    from jt.workbench import experiments_console, knowledge_console, margin_console
+
+    store, runtime = prepare(database)
+    owner, _ = database
+    second_admin = "v3-admin-2"
+    ops_user = "v3-ops"
+    support_user = "v3-support"
+    with store.locked():
+        store.save_account(Account(second_admin, Role.ADMIN, PasswordHash.make(PASSWORD)))
+        store.save_account(Account(ops_user, Role.OPS, PasswordHash.make(PASSWORD)))
+        store.save_account(Account(support_user, Role.SUPPORT, PasswordHash.make(PASSWORD)))
+
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT version FROM jt_workbench.workbench_v3_ops_version").fetchall() == [(11,)]
+        # Strictly append-only v3 tables reject UPDATE / DELETE / TRUNCATE.
+        for stmt in (
+            "UPDATE jt_workbench.margin_cost_schedules SET fee_bps = 1",
+            "DELETE FROM jt_workbench.margin_cost_schedules",
+            "TRUNCATE jt_workbench.margin_cost_schedules",
+            "UPDATE jt_workbench.margin_audit SET outcome = 'denied'",
+            "DELETE FROM jt_workbench.margin_audit",
+            "TRUNCATE jt_workbench.margin_audit",
+            "UPDATE jt_workbench.experiment_audit SET outcome = 'denied'",
+            "DELETE FROM jt_workbench.experiment_audit",
+            "TRUNCATE jt_workbench.experiment_audit",
+            "UPDATE jt_workbench.kb_triage_audit SET outcome = 'denied'",
+            "DELETE FROM jt_workbench.kb_triage_audit",
+            "TRUNCATE jt_workbench.kb_triage_audit",
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(stmt)
+
+        # Column-scoped immutable grants on v3 tables.
+        for tbl, col in (
+            ("margin_reconciliation_snapshots", "legal_entity"),
+            ("margin_reconciliation_snapshots", "revenue_line"),
+            ("experiments", "config_json"),
+            ("experiments", "uses_commission_features"),
+            ("experiments", "author"),
+            ("experiment_metric_snapshots", "variant_key"),
+            ("kb_triage_tickets", "asset_id"),
+            ("kb_triage_tickets", "summary"),
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(f"UPDATE jt_workbench.{tbl} SET {col} = {col}")
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                db.execute(f"DELETE FROM jt_workbench.{tbl}")
+
+        # PostgreSQL engine-level ADR-0018 trigger blocks direct SQL bypasses with SQLSTATE 42501!
+        base_exp_sql = (
+            "INSERT INTO jt_workbench.experiments ("
+            "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+            "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+            "targets_official_only_affiliate, state, author, created_at"
+            ") VALUES (%s,%s,%s,%s,'ios_native','h','hmac_account_bucket',1000,'2027-01-05','2027-01-20',"
+            "%s::jsonb,%s,true,false,false,'pending_review',%s,1)"
+        )
+        # 1) Direct SQL injection of commission_bps inside config_json -> blocked by trigger (42501)!
+        with pytest.raises(psycopg.errors.InsufficientPrivilege, match="ADR-0018"):
+            db.execute(
+                base_exp_sql,
+                ("a" * 32, "exp_sql_comm", "bad", "neutral_ranking_tiebreak",
+                 '{"variants":[{"key":"treat","ranking_weights":{"commission_bps":50}}]}', "0" * 64, ADMIN),
+            )
+        # 2) Direct SQL injection with zero-width char bypass -> blocked by trigger (42501)!
+        with pytest.raises(psycopg.errors.InsufficientPrivilege, match="ADR-0018"):
+            db.execute(
+                base_exp_sql,
+                ("b" * 32, "exp_sql_zw", "bad", "neutral_ranking_tiebreak",
+                 '{"variants":[{"key":"treat","ranking_weights":{"comm\u200bission_rate":20}}]}', "0" * 64, ADMIN),
+            )
+        # 3) Direct SQL injection of Palace Museum + partner_links:true -> blocked by trigger (42501)!
+        with pytest.raises(psycopg.errors.InsufficientPrivilege, match="ADR-0018"):
+            db.execute(
+                base_exp_sql,
+                ("c" * 32, "exp_sql_palace", "bad", "trip_readiness_ux",
+                 '{"target_venues":["beijing.palace-museum"],"variants":[{"key":"t","params":{"partner_links":true}}]}',
+                 "0" * 64, ADMIN),
+            )
+        # 4) PostgreSQL CHECK four-eyes blocks reviewer == author (including case/whitespace) and unapproved running/paused!
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, reviewer, reviewed_at, review_note"
+                ") VALUES (%s,'exp_self_rev','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'approved',%s,1,%s,2,'self')",
+                ("d" * 32, "0" * 64, ADMIN, ADMIN),
+            )
+        # Running without reviewer OR without activated_by/activated_at -> CheckViolation!
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, activated_by, activated_at"
+                ") VALUES (%s,'exp_run_norev','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'running',%s,1,%s,2)",
+                ("e" * 32, "0" * 64, ops_user, second_admin),
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, reviewer, reviewed_at, review_note"
+                ") VALUES (%s,'exp_run_noact','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'running',%s,1,%s,2,'ok')",
+                ("f" * 32, "0" * 64, ops_user, second_admin),
+            )
+
+        # 5) R2 P0-4 PG trigger hardening: NFKC full-width, soft-hyphen, word-joiner, bidi, promoted/cpa/cpc/ecpm,
+        #    Traditional CJK + getyourguide, English official venue + kkday/booking.com -> ALL blocked (42501)!
+        for idx, cfg_str in enumerate((
+            '{"variants":[{"key":"t","ranking_weights":{"ｃｏｍｍｉｓｓｉｏｎ＿ｂｐｓ":50}}]}',
+            '{"variants":[{"key":"t","ranking_weights":{"comm\u00adission_bps":50}}]}',
+            '{"variants":[{"key":"t","ranking_weights":{"comm\u2060ission_bps":50}}]}',
+            '{"variants":[{"key":"t","ranking_weights":{"comm\u200eission_bps":50}}]}',
+            '{"variants":[{"key":"t","params":{"promoted":true}}]}',
+            '{"variants":[{"key":"t","params":{"cpa":50}}]}',
+            '{"variants":[{"key":"t","params":{"cpc":20}}]}',
+            '{"variants":[{"key":"t","params":{"ecpm":300}}]}',
+            '{"target_venues":["故宮博物院"],"variants":[{"key":"t","cta_urls":["https://www.getyourguide.com/x"]}]}',
+            '{"target_venues":["Jade Dragon Snow Mountain Cableway"],"variants":[{"key":"t","cta_urls":["https://www.kkday.com/x"]}]}',
+            '{"target_venues":["Tian\'anmen Square"],"variants":[{"key":"t","cta_urls":["https://www.booking.com/x"]}]}',
+        )):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege, match="ADR-0018"):
+                db.execute(
+                    base_exp_sql,
+                    (f"{idx:032x}", f"exp_pg_r2_{idx}", "bad", "trip_readiness_ux", cfg_str, "0" * 64, ADMIN),
+                )
+
+        # 6) R2 P2 #10: benign CSS/UI param value `card_margin_compact` MUST NOT false-positive trigger!
+        db.execute(
+            base_exp_sql,
+            ("1" * 32, "exp_pg_benign_margin_ui", "卡片排版测试", "audio_guide_preview",
+             '{"variants":[{"key":"control","params":{"map_card_style":"card_margin_compact"}}]}', "0" * 64, ADMIN),
+        )
+        # Clean up benign probe row via owner before empty rollback test below.
+    with psycopg.connect(owner, autocommit=True) as db:
+        db.execute("DELETE FROM jt_workbench.experiments WHERE exp_id = %s", ("1" * 32,))
+
+    # check_ready catches unsafe grants on all v3 tables!
+    with psycopg.connect(owner, autocommit=True) as db:
+        for grant, revoke, msg in (
+            ("GRANT UPDATE (fee_bps) ON jt_workbench.margin_cost_schedules TO jt_workbench_runtime",
+             "REVOKE UPDATE (fee_bps) ON jt_workbench.margin_cost_schedules FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (reason) ON jt_workbench.margin_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (reason) ON jt_workbench.margin_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (reason) ON jt_workbench.experiment_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (reason) ON jt_workbench.experiment_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (note) ON jt_workbench.kb_triage_audit TO jt_workbench_runtime",
+             "REVOKE UPDATE (note) ON jt_workbench.kb_triage_audit FROM jt_workbench_runtime",
+             "append-only grants"),
+            ("GRANT UPDATE (config_json) ON jt_workbench.experiments TO jt_workbench_runtime",
+             "REVOKE UPDATE (config_json) ON jt_workbench.experiments FROM jt_workbench_runtime",
+             "workflow column grants"),
+            ("GRANT UPDATE (legal_entity) ON jt_workbench.margin_reconciliation_snapshots TO jt_workbench_runtime",
+             "REVOKE UPDATE (legal_entity) ON jt_workbench.margin_reconciliation_snapshots FROM jt_workbench_runtime",
+             "workflow column grants"),
+            ("GRANT UPDATE (asset_id) ON jt_workbench.kb_triage_tickets TO jt_workbench_runtime",
+             "REVOKE UPDATE (asset_id) ON jt_workbench.kb_triage_tickets FROM jt_workbench_runtime",
+             "workflow column grants"),
+        ):
+            db.execute(grant)
+            with pytest.raises(RuntimeError, match=msg):
+                PostgresStore(runtime).check_ready()
+            db.execute(revoke)
+
+    # Empty v11 -> v10 clean rollback and idempotent reapply!
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()
+
+    # Real PG end-to-end persistence for MarginStore, ExperimentsStore, and KbTriageStore.
+    auth = account_auth(store, 1_799_900_000)
+    mg_store = margin_console.MarginStore(pg=store)
+    exp_store = experiments_console.ExperimentsStore(pg=store)
+    triage_store = knowledge_console.KbTriageStore(pg=store)
+
+    # Margin snapshot + schedule version persist cleanly; illegal entity/rail commits DENIED audit.
+    valid_mg = json.dumps({
+        "schema_version": "g2c-margin-snapshot.1",
+        "rows": [{
+            "period_day": "2026-12-30", "legal_entity": "HK", "revenue_line": "trip_pass",
+            "rail_code": "web_airwallex_hk", "mode": "L3", "currency": "USD",
+            "orders_count": 8, "gross_amount_minor": 12000, "refund_amount_minor": 0,
+            "indirect_tax_minor": 0, "channel_fee_minor": 588, "fulfillment_cogs_minor": 880,
+            "fx_bank_fee_minor": 0, "promo_subsidy_minor": 0, "non_withdrawable_credit_minor": 0,
+            "bank_net_received_minor": 11412, "reconciled_batches_count": 1,
+            "cost_basis": "actual", "reconciliation_state": "reconciled",
+            "source_label": "airwallex-hk-20261230",
+        }],
+    })
+    assert mg_store.import_snapshots(auth, ADMIN, Role.ADMIN, raw_payload=valid_mg, reason="daily close") == 1
+    # Re-importing same composite key with different mode raises MarginConflict (consistent across PG & memory)!
+    conflict_mg = json.dumps({
+        "schema_version": "g2c-margin-snapshot.1",
+        "rows": [{
+            "period_day": "2026-12-30", "legal_entity": "HK", "revenue_line": "trip_pass",
+            "rail_code": "web_airwallex_hk", "mode": "L2", "currency": "USD",
+            "orders_count": 8, "gross_amount_minor": 12000, "refund_amount_minor": 0,
+            "indirect_tax_minor": 0, "channel_fee_minor": 588, "fulfillment_cogs_minor": 880,
+            "fx_bank_fee_minor": 0, "promo_subsidy_minor": 0, "non_withdrawable_credit_minor": 0,
+            "bank_net_received_minor": 11412, "reconciled_batches_count": 1,
+            "cost_basis": "actual", "reconciliation_state": "reconciled",
+            "source_label": "airwallex-hk-20261230",
+        }],
+    })
+    with pytest.raises(margin_console.MarginConflict, match="mode_immutable_on_upsert"):
+        mg_store.import_snapshots(auth, ADMIN, Role.ADMIN, raw_payload=conflict_mg, reason="mode change attempt")
+
+    sched = mg_store.append_schedule_version(
+        auth, ADMIN, Role.ADMIN,
+        rail_code="web_airwallex_hk", legal_entity="HK", currency="USD",
+        fee_bps_raw="285", fixed_fee_minor_raw="30", fx_spread_bps_raw="0",
+        unit_cogs_minor_raw="105", effective_from_raw="2027-01-01", reason="tier v1",
+    )
+    assert sched.version_num == 1
+
+    # Experiments: ADR-0018 guard block commits audit; PG 42501 savepoint converts to 422 + commits audit;
+    # valid proposal + four-eyes approval persist in PG!
+    bad_exp = json.dumps({
+        "schema_version": "g2c-experiment-proposal.1", "experiment_key": "exp_pg_bad", "title": "bad",
+        "surface": "neutral_ranking_tiebreak", "platform": "ios_native", "hypothesis": "bad",
+        "bucket_unit": "hmac_account_bucket", "traffic_bps": 1000, "start_date": "2027-01-05", "end_date": "2027-01-20",
+        "compliance_declarations": {
+            "neutrality_invariant": "zero_commission_bias", "official_free_priority": True,
+            "p0_emergency_free": True, "partner_links_on_official_venues": False, "uses_commission_features": False,
+        },
+        "metrics": {"primary": "conv", "guardrails": ["official_free_channel_click_share"]},
+        "variants": [
+            {"key": "control", "weight_bps": 5000, "params": {}},
+            {"key": "treat", "weight_bps": 5000, "ranking_weights": {"commission_bps": 50}},
+        ],
+    })
+    with pytest.raises(experiments_console.ExperimentComplianceError):
+        exp_store.propose(auth, ADMIN, Role.ADMIN, raw_payload=bad_exp, reason="attempt")
+
+    # Simulate Python layer passing a config that PG trigger rejects with 42501 -> savepoint rolls back & commits audit!
+    orig_validate = experiments_console.validate_experiment_proposal
+    pg_trigger_hit = experiments_console.ValidatedProposal(
+        experiment_key="exp_pg_savepoint_42501",
+        title="PG Trigger Savepoint Probe",
+        surface="onboarding_copy",
+        platform="ios_native",
+        hypothesis="Probe PG 42501 savepoint handling",
+        bucket_unit="hmac_account_bucket",
+        traffic_bps=1000,
+        start_date=date(2027, 1, 5),
+        end_date=date(2027, 1, 20),
+        config_json={"variants": [{"key": "control", "params": {"promoted": True}}]},
+        config_sha256="2" * 64,
+        variant_keys=("control",),
+        target_venues=(),
+    )
+    experiments_console.validate_experiment_proposal = lambda *a, **kw: pg_trigger_hit
+    try:
+        with pytest.raises(experiments_console.ExperimentComplianceError) as sp_exc:
+            exp_store.propose(auth, ADMIN, Role.ADMIN, raw_payload="{}", reason="probe pg 42501")
+        assert sp_exc.value.rule_code == "pg_adr0018_trigger_blocked"
+    finally:
+        experiments_console.validate_experiment_proposal = orig_validate
+
+    # Case/whitespace-folded four-eyes CHECK in PostgreSQL evaluates before FK and rejects ' V3-OPS ' reviewing 'v3-ops'!
+    with psycopg.connect(runtime, autocommit=True) as db:
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, reviewer, reviewed_at, review_note"
+                ") VALUES (%s,'exp_case_4eyes','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'approved',%s,1,' V3-OPS ',2,'case')",
+                ("9" * 32, "0" * 64, ops_user),
+            )
+
+    good_exp = json.dumps({
+        "schema_version": "g2c-experiment-proposal.1", "experiment_key": "exp_pg_good", "title": "引导文案测试",
+        "surface": "onboarding_copy", "platform": "ios_native", "hypothesis": "提升引导完成率",
+        "bucket_unit": "hmac_account_bucket", "traffic_bps": 2000, "start_date": "2027-01-05", "end_date": "2027-01-20",
+        "compliance_declarations": {
+            "neutrality_invariant": "zero_commission_bias", "official_free_priority": True,
+            "p0_emergency_free": True, "partner_links_on_official_venues": False, "uses_commission_features": False,
+        },
+        "metrics": {"primary": "onboarding_completion_rate", "guardrails": ["official_free_channel_click_share"]},
+        "variants": [
+            {"key": "control", "weight_bps": 5000, "params": {"headline_key": "v1"}},
+            {"key": "treat", "weight_bps": 5000, "params": {"headline_key": "v2"}},
+        ],
+    })
+    rec = exp_store.propose(auth, ops_user, Role.OPS, raw_payload=good_exp, reason="q1 copy")
+    with pytest.raises(AccessDenied):
+        exp_store.decide(auth, ops_user, Role.OPS, rec.exp_id, "approve", "self try")
+    decided = exp_store.decide(auth, second_admin, Role.ADMIN, rec.exp_id, "approve", "lgtm")
+    assert decided.state == "approved"
+
+    # KB triage ticket workflow persists cleanly in PG.
+    tkt = triage_store.create_ticket(
+        auth, ops_user, Role.OPS,
+        asset_kind="domain_entry", asset_id="cdx_a7.corridors_decisions.jinshan-shuttle",
+        city_slug="beijing", triage_kind="conflict", severity="p1_conflict", summary="核实末班车",
+    )
+    claimed = triage_store.transition_ticket(auth, ADMIN, Role.ADMIN, tkt.ticket_id, "claim", "claimed")
+    assert claimed.state == "in_progress"
+    resolved = triage_store.transition_ticket(auth, ADMIN, Role.ADMIN, tkt.ticket_id, "resolve", "官方已核")
+    assert resolved.state == "resolved"
+
+    # Fresh connection confirms all records & denial audits committed!
+    reopened = PostgresStore(runtime)
+    with reopened.locked():
+        wb_audits = reopened.audit_events()
+        assert len(margin_console.MarginStore(pg=reopened).list_snapshots()) == 1
+        assert len(experiments_console.ExperimentsStore(pg=reopened).list_experiments()) == 1
+        assert knowledge_console.KbTriageStore(pg=reopened).list_tickets()[0].state == "resolved"
+    assert any(ev.action is AuditAction.EXPERIMENT_GUARD_BLOCKED and ev.result is AuditResult.DENIED for ev in wb_audits)
+    assert any(
+        ev.action is AuditAction.EXPERIMENT_GUARD_BLOCKED
+        and ev.experiment_reason is not None
+        and "pg_adr0018_trigger_blocked" in ev.experiment_reason
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action is AuditAction.MARGIN_SNAPSHOT_IMPORT
+        and ev.result is AuditResult.DENIED
+        and ev.margin_reason == "mode_immutable_on_upsert"
+        for ev in wb_audits
+    )
+    assert any(ev.action is AuditAction.EXPERIMENT_APPROVE and ev.result is AuditResult.DENIED for ev in wb_audits)
+    assert any(ev.action is AuditAction.KB_TRIAGE_TRANSITION and ev.result is AuditResult.SUCCESS for ev in wb_audits)
+
+    # Non-empty 011_down.sql refuses downgrade!
+    with pytest.raises(psycopg.errors.RaiseException, match="jtadmin 3.0"):
         migrate(owner, down=True, steps=1)

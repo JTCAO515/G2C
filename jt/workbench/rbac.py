@@ -44,6 +44,7 @@ PICKS_EXPORT_ROLES = frozenset({Role.ADMIN, Role.CONTENT, Role.AUDITOR})
 
 FACTS_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.AUDITOR})
 KNOWLEDGE_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR})
+KNOWLEDGE_TRIAGE_WRITE_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT})
 
 DASHBOARD_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR})
 
@@ -68,6 +69,18 @@ BILLING_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT, Role.AUDITOR
 BILLING_WRITE_ROLES = frozenset({Role.ADMIN, Role.OPS})
 BILLING_TICKET_CREATE_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.SUPPORT})
 BILLING_APPROVE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+
+# jtadmin 3.0 — Net Margin Cockpit (least privilege: SUPPORT & CONTENT excluded from P&L / bank settlement data).
+MARGIN_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.AUDITOR})
+MARGIN_WRITE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+MARGIN_SCHEDULE_ADMIN_ROLES = frozenset({Role.ADMIN})
+
+# jtadmin 3.0 — ADR-0018 Neutral A/B Experiments (four-eyes enforced in code & PostgreSQL CHECK).
+EXPERIMENT_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.AUDITOR})
+EXPERIMENT_PROPOSE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+EXPERIMENT_APPROVE_ROLES = frozenset({Role.ADMIN, Role.OPS})
+EXPERIMENT_RANKING_APPROVE_ROLES = frozenset({Role.ADMIN})
+EXPERIMENT_KILL_ROLES = frozenset({Role.ADMIN, Role.OPS})
 
 # Local synthetic rehearsal routes only (hidden in production mode).
 QUEUE_READ_ROLES = frozenset({Role.OPERATOR, Role.REVIEWER, Role.OPS, Role.SUPPORT})

@@ -1269,3 +1269,368 @@ def test_snapshot_cache_concurrent_rollover_single_flight_and_error_recovery(tmp
     recovered = knowledge_console.load_knowledge_snapshot(day3, knowledge_root=root)
     assert recovered.today == day3
     assert build_count == 3
+
+
+def test_knowledge_v2_triage_15_temp_notices_wgs84_hotel_cards_dual_verified_and_tickets(tmp_path):
+    """jtadmin 3.0 KB v2: 5-tab triage, 15 temporary notices, conflicts, recheck chips, WGS-84 CC0/ODbL,
+    hotel ops card dual-key dedup, forward-compat `dual_verified`, and triage ticket workflow."""
+    root = tmp_path / "kb-v2"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "domains" / "corridors-and-decisions").mkdir(parents=True)
+    (root / "domains" / "hotels-homestays-and-checkin").mkdir(parents=True)
+
+    # 1. Places: Beijing (2 hotels + 1 WGS-84 CC0 + 1 non-CC0 OSM alert + 1 place expiring in 5d) & Pingyao (0 hotels)
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-places.1",
+            "city": "beijing",
+            "places": [
+                {
+                    "id": "pl_bj_hotel_01",
+                    "city": "beijing",
+                    "category": "hotel",
+                    "name_zh": "北京王府井酒店",
+                    "name_en": "Wangfujing Hotel",
+                    "location": {"wgs84": {"lat": 39.91, "lng": 116.41}, "coord_source": "wikidata_cc0", "license": "CC0-1.0"},
+                    "dual_verified": True,
+                    "sources": ["https://www.beijing.gov.cn/"],
+                },
+                {
+                    "id": "pl_bj_hotel_02",
+                    "city": "beijing",
+                    "category": "hotel",
+                    "name_zh": "北京朝阳酒店",
+                    "name_en": "Chaoyang Hotel",
+                    "location": None,
+                    "dual_verified": False,
+                    "sources": ["https://www.beijing.gov.cn/"],
+                },
+                {
+                    "id": "pl_bj_osm_bad",
+                    "city": "beijing",
+                    "category": "attraction",
+                    "name_zh": "非CC0坐标样例点",
+                    "name_en": "OSM Alert Spot",
+                    "location": {"wgs84": {"lat": 39.92, "lng": 116.42}, "coord_source": "osm_nominatim", "license": "ODbL"},
+                    "expires_on": "2027-01-04",  # 5d remaining on 2026-12-30
+                    "sources": ["https://www.beijing.gov.cn/"],
+                },
+            ],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "places" / "pingyao.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-places.1",
+            "city": "pingyao",
+            "city_zh": "平遥",
+            "city_en": "Pingyao",
+            "places": [{
+                "id": "pl_py_gate",
+                "city": "pingyao",
+                "category": "attraction",
+                "name_zh": "平遥城墙",
+                "name_en": "Pingyao Wall",
+                "location": {"gcj02": {"lat": 37.20, "lng": 112.17}},
+                "sources": ["https://whc.unesco.org/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({"version": "attraction-booking-rules.1", "review_days": 30, "rules": []}),
+        encoding="utf-8",
+    )
+
+    # 2. 15 Codex R2 temporary notices expiring 2027-01-01..2027-01-10 (4 p0_72h + 11 p1_14d on 2026-12-30)
+    notice_specs = [
+        ("cdx_a7.corridors_decisions.jinshan-shuttle", "2027-01-01", "金山沙滩嘉年华，免费短驳哪晚有？", True),
+        ("cdx_t6.transport.hankou-midnight-direction", "2027-01-02", "汉口火车站过零点还能去天河机场吗", True),
+        ("cdx_a7.corridors_decisions.lo-wu-last-train", "2027-01-02", "香港跨年后，金钟还能通宵坐到罗湖吗？", None),
+        ("cdx_a7.corridors_decisions.border-night-buses", "2027-01-02", "元旦凌晨从港铁换车，深圳湾和皇岗各走哪站？", False),
+        ("cdx_a7.corridors_decisions.forest-gate", "2027-01-03", "哈尔滨森林博物馆跨年预约码能直接进校吗？", True),
+        ("cdx_a7.corridors_decisions.forest-code", "2027-01-03", "森林博物馆预约成功却看不到二维码，先查哪里？", None),
+        ("cdx_a7.corridors_decisions.suzhou-park-ride", "2027-01-04", "苏州元旦自驾去苏博，停车场和回程站怎么配？", None),
+        ("cdx_a7.corridors_decisions.jinji-crowd", "2027-01-04", "元旦金鸡湖音乐喷泉会加场吗？", None),
+        ("cdx_a7.corridors_decisions.shaanxi-new-year-branches", "2027-01-04", "元旦傍晚到陕历博，本馆和秦汉馆几点停检？", None),
+        ("cdx_a7.corridors_decisions.shaanxi-mural-choices", "2027-01-04", "元旦想看唐墓壁画展，秦汉馆的VR是同一张票吗？", None),
+        ("cdx_a7.corridors_decisions.prince-kung-deadlines", "2027-01-04", "恭王府元旦赶不上，几点退票才能不算爽约？", None),
+        ("cdx_a7.corridors_decisions.film-museum-floors", "2027-01-04", "元旦中国电影博物馆晚间能上四楼看展吗？", None),
+        ("cdx_a7.corridors_decisions.zhihua-new-year-eve", "2027-01-04", "智化寺跨年夜音乐专场元旦还延续吗？", None),
+        ("cdx_t5.transport.chongming-nanbao-solstice", "2027-01-07", "崇明南门到宝杨，冬至期间还能赶 16:30 吗", None),
+        ("cdx_a5.experiences_nightlife_family.changsha-january-venues", "2027-01-10", "长沙交响乐团1月8日和9日演出在同一地点吗？", None),
+    ]
+    corridor_entries = []
+    for idx, (eid, exp_iso, title, dv) in enumerate(notice_specs):
+        entry = {
+            "id": eid,
+            "cities": ["beijing"],
+            "evidence_type": "official_fact",
+            "source_tier": "S1",
+            "confidence": "high",
+            "update_cadence": "event_driven",
+            "checked_on": "2026-12-30",
+            "expires_on": exp_iso,
+            "title_zh": title,
+            "title_en": f"Notice {idx}",
+            "summary_zh": "元旦临时公告说明",
+            "summary_en": "Holiday temporary notice",
+            "applicability": {"limitations": ["仅限 2027 元旦假期有效"]},
+            "conflicts": ["两份公告末班车时间差 10 分钟"] if idx == 0 else [],
+            "needs_recheck_fields": ["release_time"] if idx < 2 else [],
+            "sources": [{"url": "https://www.beijing.gov.cn/", "publisher": "官网", "tier": "S1"}],
+        }
+        if dv is not None:
+            entry["dual_verified"] = dv
+        corridor_entries.append(entry)
+    (root / "domains" / "corridors-and-decisions" / "notices.v1.json").write_text(
+        json.dumps({"version": 1, "pack_id": "codex-r2-notices", "entries": corridor_entries}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # 3. Two hotel ops cards pointing to the SAME hotel (`pl_bj_hotel_01`) via BOTH `main_place_id` AND `place_id`
+    #    to verify strict deduplication (1/2 = 50.0%, NEVER 2/2 = 100%!).
+    (root / "domains" / "hotels-homestays-and-checkin" / "hotels.v1.json").write_text(
+        json.dumps({
+            "version": 1,
+            "pack_id": "hotels-dedup",
+            "entries": [
+                {
+                    "id": "kb35.hotel.bj_01",
+                    "cities": ["beijing"],
+                    "evidence_type": "official_fact",
+                    "checked_on": "2026-12-30",
+                    "expires_on": "2027-06-30",
+                    "title_zh": "王府井酒店操作卡 KB35",
+                    "structured_facts": {"main_place_id": "pl_bj_hotel_01"},
+                    "dual_verified": True,
+                    "sources": [{"url": "https://www.beijing.gov.cn/", "publisher": "官网", "tier": "S1"}],
+                },
+                {
+                    "id": "cdx_h.hotels-homestays-and-checkin.bj_01",
+                    "cities": ["beijing"],
+                    "evidence_type": "official_fact",
+                    "checked_on": "2026-12-30",
+                    "expires_on": "2027-06-30",
+                    "title_zh": "王府井酒店操作卡 Codex",
+                    "structured_facts": {"place_id": "pl_bj_hotel_01"},
+                    "sources": [{"url": "https://www.beijing.gov.cn/", "publisher": "官网", "tier": "S1"}],
+                },
+            ],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    now_dec30 = int(datetime(2026, 12, 30, 12, 0, tzinfo=ZoneInfo("Asia/Shanghai")).timestamp())
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: now_dec30, monotonic=lambda: now_dec30)
+    triage_store = knowledge_console.KbTriageStore()
+    app = create_app(auth, knowledge_desk=False, facts_desk=True)
+    knowledge_console.register_knowledge_console(
+        app, auth, knowledge_root=root, origin=ORIGIN, triage_store=triage_store,
+    )
+    clients = _make_clients(app, store, now=now_dec30)
+    try:
+        admin, csrf = clients[Role.ADMIN]
+        support, csrf_sup = clients[Role.SUPPORT]
+
+        # Summary JSON v1.2 checks
+        sj = admin.get(knowledge_console.SUMMARY_JSON_PATH).json()
+        assert sj["schema_revision"] == "1.2"
+        assert sj["counts"]["wgs84_cc0_places"] == 1
+        assert sj["counts"]["wgs84_non_cc0_places"] == 1
+        assert sj["counts"]["hotels_total"] == 2
+        assert sj["counts"]["hotels_with_ops_card"] == 1  # deduplicated!
+        assert sj["counts"]["expiring_72h"] == 4
+        assert sj["counts"]["temp_announcements_expiring_14d"] == 15
+        assert sj["counts"]["expiring_14d"] == 16  # 15 notices + 1 place (`pl_bj_osm_bad`)
+        assert sj["counts"]["dual_verified_entries"] == 4
+        assert sj["counts"]["dual_verified_places"] == 1
+        by_city = {c["slug"]: c for c in sj["cities"]}
+        assert by_city["beijing"]["hotel_cards_covered"] == 1
+        assert by_city["beijing"]["hotel_cards_pct"] == 50.0
+        assert by_city["pingyao"]["hotels"] == 0
+        assert by_city["pingyao"]["hotel_cards_pct"] is None
+
+        # Overview renders native <progress>, non-CC0 compliance banner, and NO nested <a> inside <a>!
+        ov = admin.get(knowledge_console.PATH)
+        assert ov.status_code == 200
+        _assert_strict_csp_and_no_leaks(ov)
+        assert '<progress class="kb-progress kb-progress-wgs84"' in ov.text
+        assert '<progress class="kb-progress kb-progress-hotel"' in ov.text
+        assert "非 CC0 / 疑似 ODbL 的 WGS-84 坐标" in ov.text
+        assert "本城暂无主库酒店（—）" in ov.text
+        assert re.search(r"<a\b[^>]*>(?:(?!</a>).)*<a\b", ov.text, re.DOTALL) is None
+
+        # Triage tab: expiring_14d shows all 15 notices + 1 place, with 临时公告 + limitations warning + 双源交叉核验!
+        tr_exp = admin.get(knowledge_console.PATH, params={"tab": "triage", "queue": "expiring_14d"})
+        assert tr_exp.status_code == 200
+        _assert_strict_csp_and_no_leaks(tr_exp)
+        assert "临时公告 · 严禁超期沿用" in tr_exp.text
+        assert "仅限 2027 元旦假期有效" in tr_exp.text
+        assert "公告本身过期时，即使复核日更晚也不能继续作当期承诺" in tr_exp.text
+        assert "双源交叉核验" in tr_exp.text
+        assert "pl_bj_osm_bad" in tr_exp.text
+        assert tr_exp.text.count("P0 72h 极急") >= 4
+
+        # Triage conflicts queue renders inline conflict box
+        tr_conf = admin.get(knowledge_console.PATH, params={"tab": "triage", "queue": "conflicts"})
+        assert tr_conf.status_code == 200
+        assert "kb-conflict-box" in tr_conf.text
+        assert "两份公告末班车时间差 10 分钟" in tr_conf.text
+
+        # Triage recheck queue + field filter chip
+        tr_rec = admin.get(knowledge_console.PATH, params={"tab": "triage", "queue": "recheck", "field": "release_time"})
+        assert tr_rec.status_code == 200
+        assert "cdx_a7.corridors_decisions.jinshan-shuttle" in tr_rec.text
+
+        # Triage missing_coords queue surfaces non-CC0 OSM alert first
+        tr_mc = admin.get(knowledge_console.PATH, params={"tab": "triage", "queue": "missing_coords"})
+        assert tr_mc.status_code == 200
+        assert tr_mc.text.index("pl_bj_osm_bad") < tr_mc.text.index("pl_bj_hotel_02")
+
+        # Places scopes: hotels_missing_card, hotels_with_card, wgs84_cc0 + dual_verified badge on detail
+        hm = admin.get(knowledge_console.PATH, params={"tab": "places", "scope": "hotels_missing_card"})
+        assert hm.status_code == 200 and "pl_bj_hotel_02" in hm.text and "pl_bj_hotel_01" not in hm.text
+        pdet = admin.get(f"{knowledge_console.PATH}/place/beijing/pl_bj_hotel_01")
+        assert pdet.status_code == 200 and "双源交叉核验" in pdet.text and "kb35.hotel.bj_01" in pdet.text
+        pdet2 = admin.get(f"{knowledge_console.PATH}/place/beijing/pl_bj_hotel_02")
+        assert pdet2.status_code == 200 and "单源待交叉核验" in pdet2.text
+
+        # Domains tab incremental triage=conflicts & triage=dual_verified filters
+        dm_dv = admin.get(knowledge_console.PATH, params={"tab": "domains", "triage": "dual_verified"})
+        assert dm_dv.status_code == 200 and "kb35.hotel.bj_01" in dm_dv.text and "cdx_a7.corridors_decisions.border-night-buses" not in dm_dv.text
+
+        # Invalid triage params -> 400; POST /admin/knowledge stays 405
+        assert admin.get(knowledge_console.PATH, params={"tab": "triage", "queue": "bogus"}).status_code == 400
+        assert admin.get(knowledge_console.PATH, params={"tab": "triage", "extra": "1"}).status_code == 400
+        assert admin.post(knowledge_console.PATH).status_code == 405
+
+        # KB triage ticket workflow: ADMIN creates -> claims -> resolves -> reopens; SUPPORT blocked 403!
+        assert support.post(
+            knowledge_console.TRIAGE_TICKETS_PATH,
+            headers={"Origin": ORIGIN},
+            data={
+                "asset_kind": "domain_entry", "asset_id": "cdx_a7.corridors_decisions.jinshan-shuttle",
+                "city_slug": "beijing", "triage_kind": "conflict", "severity": "p1_conflict",
+                "summary": "conflict test", "csrf": csrf_sup,
+            },
+        ).status_code == 403
+        res_create = admin.post(
+            knowledge_console.TRIAGE_TICKETS_PATH,
+            headers={"Origin": ORIGIN},
+            data={
+                "asset_kind": "domain_entry", "asset_id": "cdx_a7.corridors_decisions.jinshan-shuttle",
+                "city_slug": "beijing", "triage_kind": "conflict", "severity": "p1_conflict",
+                "summary": "核对末班车时间差异", "csrf": csrf,
+            },
+        )
+        assert res_create.status_code == 303
+        tkt = triage_store.list_tickets()[0]
+        assert tkt.state == "open"
+        assert admin.post(
+            f"{knowledge_console.TRIAGE_TICKETS_PATH}/{tkt.ticket_id}/transition",
+            headers={"Origin": ORIGIN},
+            data={"action": "claim", "note": "认领处理", "csrf": csrf},
+        ).status_code == 303
+        assert triage_store.list_tickets()[0].state == "in_progress"
+        assert admin.post(
+            f"{knowledge_console.TRIAGE_TICKETS_PATH}/{tkt.ticket_id}/transition",
+            headers={"Origin": ORIGIN},
+            data={"action": "resolve", "note": "已以最新官方公告 22:30 为准消歧", "csrf": csrf},
+        ).status_code == 303
+        assert triage_store.list_tickets()[0].state == "resolved"
+    finally:
+        for client, _ in clients.values():
+            client.close()
+
+
+def test_real_repo_snapshot_v2_counts_conflicts_recheck_wgs84_and_hotels():
+    snap = knowledge_console.load_knowledge_snapshot(date(2026, 12, 30))
+    assert snap.counts["conflicts_entries"] >= 36
+    assert snap.counts["recheck_entries"] >= 450
+    assert snap.counts["wgs84_cc0_places"] > 0
+    assert snap.counts["wgs84_non_cc0_places"] == 0
+    assert snap.counts["hotels_total"] >= 200
+    assert snap.counts["hotels_with_ops_card"] >= 200
+
+
+def test_r2_p2_summary_conflicts_includes_places_and_bookings_and_triage_audit_action(tmp_path):
+    root = tmp_path / "kb-r2"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "domains" / "rail").mkdir(parents=True)
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": 1, "city": "beijing",
+            "places": [{
+                "id": "pl_bj_conflict", "city": "beijing", "category": "attraction",
+                "name_zh": "冲突地点", "name_en": "Conflict Place",
+                "conflicts": ["地点营业时间与官方不一致"],
+                "sources": ["https://www.beijing.gov.cn/"], "checked_on": "2026-12-20",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({
+            "version": "attraction-booking-rules.1", "review_days": 30,
+            "rules": [{
+                "id": "beijing.conflict-booking",
+                "name": {"zh": "冲突景区", "en": "Conflict Booking"},
+                "city": {"zh": "北京", "en": "Beijing"},
+                "requirement": "required",
+                "conflicts": ["放票时间两来源差 1 小时"],
+                "sources": ["https://www.beijing.gov.cn/"], "checked_on": "2026-12-20",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "domains" / "rail" / "pack.v1.json").write_text(
+        json.dumps({
+            "version": 1, "domain": "rail", "pack_id": "rail-p1", "generated_on": "2026-12-29",
+            "entries": [{
+                "id": "rail.conflict.1", "domain": "rail", "subtopic": "tickets",
+                "cities": ["beijing"], "evidence_type": "official_fact", "source_tier": "S1",
+                "confidence": "high", "checked_on": "2026-12-20", "expires_on": "2027-03-20",
+                "title_zh": "冲突高铁", "title_en": "Conflict Rail",
+                "summary_zh": "摘要", "summary_en": "Summary",
+                "conflicts": ["预售天数存在差异"],
+                "sources": ["https://www.12306.cn/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    triage_store = knowledge_console.KbTriageStore()
+    app = create_app(auth, knowledge_desk=False, facts_desk=True)
+    knowledge_console.register_knowledge_console(
+        app, auth, knowledge_root=root, origin=ORIGIN, triage_store=triage_store,
+    )
+    clients = _make_clients(app, store)
+    try:
+        admin, _ = clients[Role.ADMIN]
+        support, csrf_sup = clients[Role.SUPPORT]
+        sj = admin.get(knowledge_console.SUMMARY_JSON_PATH).json()
+        assert sj["counts"]["conflicts_entries"] == 3
+        summary_conflicts = sj["triage_summary"]["conflicts"]
+        assert len(summary_conflicts) == 3
+        assert {item["kind"] for item in summary_conflicts} == {"domain_entry", "place", "booking"}
+
+        # Denied transitions record the ACTUAL requested action (resolve/dismiss/reopen), not hardcoded 'claim'!
+        for act in ("resolve", "dismiss", "reopen"):
+            res = support.post(
+                f"{knowledge_console.TRIAGE_TICKETS_PATH}/{'a' * 32}/transition",
+                headers={"Origin": ORIGIN},
+                data={"action": act, "note": "nope", "csrf": csrf_sup},
+            )
+            assert res.status_code == 403
+        audit_actions = [a.action for a in triage_store.recent_audit(limit=10)]
+        assert set(audit_actions) >= {"resolve", "dismiss", "reopen"}
+    finally:
+        for client, _ in clients.values():
+            client.close()
+
