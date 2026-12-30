@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 63,
   "total_entries": 804,
-  "corpus_sha256": "a70fb989e8c615f30122fb824de2ffd18b1e5320dcd43710a07e8208956487d3",
+  "corpus_sha256": "245e399613893cc123009303135e3e1ae97ec605effd50734d3cd3453200af14",
   "evidence_counts": {
     "official_fact": 612,
     "community_experience": 192
@@ -923,7 +923,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "b8d467324d52d4c79fe2e9e76f333d3282b9052ebac51f8949b65492cbcf5697"
+          "sha256": "426d7dea48a7af8b60aa5052aff7068699a3a5d2e19e5d35e2bde48beff1c8d1"
         },
         {
           "path": "winter-ski-and-outdoor/high-altitude-permits-and-outdoor-safety.v1.json",

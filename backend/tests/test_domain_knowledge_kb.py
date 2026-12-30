@@ -712,6 +712,10 @@ def test_domain_city_region_and_exact_tags_filtering():
     assert huashan is not None
     assert all(s['tier'] == 'S3' for s in huashan['sources'] if 'sina.cn' in s['url'])
     assert len([s for s in huashan['sources'] if s['tier'] == 'S1']) >= 2
+    # S1 official sources precede secondary S3 sina.cn, and price/closure status are tracked for recheck.
+    assert [s['tier'] for s in huashan['sources'][:2]] == ['S1', 'S1']
+    assert 'ticket_price_cny' in huashan['needs_recheck_fields']
+    assert 'changkong_and_yaozifanshen_status' in huashan['needs_recheck_fields']
 
     sh_only = dk.search_domain_entries(city='shanghai', domain='policies-and-safety', limit=200, as_of='2026-12-29')
     sh_plus_nat = dk.search_domain_entries(
