@@ -269,3 +269,54 @@ export function planAllergyCardCanvasLayout(
     footerText,
   };
 }
+
+export type CuisineRiskTier = 'very_high' | 'high' | 'moderate' | 'low';
+
+export interface RegionalCuisineRiskCard {
+  readonly id: string; // e.g. 'cantonese'
+  readonly cuisineEn: string;
+  readonly cuisineZh: string;
+  readonly peanut: CuisineRiskTier;
+  readonly sesame: CuisineRiskTier;
+  readonly soyWheat: CuisineRiskTier;
+  readonly shellfish: CuisineRiskTier;
+  readonly lardTallow: CuisineRiskTier;
+  readonly checkedOn: string;
+}
+
+function normalizeRiskTier(raw: unknown): CuisineRiskTier {
+  const s = String(raw || '').toLowerCase();
+  if (s.includes('very_high')) return 'very_high';
+  if (s.includes('high')) return 'high';
+  if (s.includes('moderate')) return 'moderate';
+  return 'low';
+}
+
+export function extractRegionalCuisineRiskMatrix(foodSnapshot: {
+  entries: ReadonlyArray<{
+    id: string;
+    subtopic: string;
+    checked_on?: string;
+    structured_facts?: Record<string, unknown>;
+  }>;
+}): RegionalCuisineRiskCard[] {
+  const out: RegionalCuisineRiskCard[] = [];
+  for (const e of foodSnapshot.entries) {
+    if (e.subtopic !== 'regional_cuisine_matrix') continue;
+    const sf = e.structured_facts || {};
+    const levels = (sf.allergen_risk_levels || {}) as Record<string, unknown>;
+    const slug = e.id.replace(/^food_allergens\.cuisine\./, '');
+    out.push({
+      id: slug,
+      cuisineEn: String(sf.cuisine_en || slug),
+      cuisineZh: String(sf.cuisine_zh || ''),
+      peanut: normalizeRiskTier(levels.peanut_and_peanut_oil),
+      sesame: normalizeRiskTier(levels.sesame_oil_and_paste),
+      soyWheat: normalizeRiskTier(levels.soy_and_wheat_gluten),
+      shellfish: normalizeRiskTier(levels.shellfish_oyster_sauce),
+      lardTallow: normalizeRiskTier(levels.lard_or_beef_tallow),
+      checkedOn: String(e.checked_on || '2026-12-28'),
+    });
+  }
+  return out;
+}

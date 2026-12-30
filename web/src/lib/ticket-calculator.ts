@@ -17,8 +17,57 @@ export interface AttractionRule {
   official_channel: { name: { en: string; zh: string }; url: string };
   official_only?: boolean;
   partner_links: boolean;
+  commercial_policy?: string;
   sources: string[];
   checked_on: string;
+}
+
+const FORMAT_LOCALE_MAP: Record<string, string> = {
+  en: 'en-US',
+  zh: 'zh-CN',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+  fr: 'fr-FR',
+  es: 'es-ES',
+  ru: 'ru-RU',
+  de: 'de-DE',
+  ar: 'ar',
+};
+
+export function resolveFormatLocale(toolLocale: string): string {
+  return FORMAT_LOCALE_MAP[toolLocale] || 'en-US';
+}
+
+export function isOfficialOnlyRule(
+  rule: Pick<AttractionRule, 'official_only' | 'partner_links' | 'commercial_policy'>,
+): boolean {
+  return Boolean(
+    rule.official_only === true ||
+      rule.partner_links === false ||
+      rule.commercial_policy === 'official_only_zero_commission',
+  );
+}
+
+export function filterAttractionRules(
+  rules: readonly AttractionRule[],
+  filter: { cityEn?: string; query?: string },
+): AttractionRule[] {
+  const cityTarget = (filter.cityEn || '').trim().toLowerCase();
+  const q = (filter.query || '').trim().toLowerCase();
+  return rules.filter((r) => {
+    if (cityTarget && r.city.en.toLowerCase() !== cityTarget) return false;
+    if (!q) return true;
+    const hay = [
+      r.name.en,
+      r.name.zh,
+      r.city.en,
+      r.city.zh,
+      ...(r.aliases || []),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return hay.includes(q);
+  });
 }
 
 export type ReleaseStatus = 'invalid_date' | 'upcoming' | 'open' | 'date_only' | 'no_fixed_window';

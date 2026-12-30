@@ -140,13 +140,13 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       ],
     },
     transit: {
-      seoTitle: 'China High-Speed Train vs Flight Door-to-Door Calculator (14 Cities) — Go2China',
+      seoTitle: 'China High-Speed Train vs Flight Time Estimator (35 Routes) — Go2China',
       seoDesc:
-        'Compare realistic door-to-door travel times between high-speed rail and flights across China’s 14 core cities plus Hong Kong West Kowloon, including airport/station buffers.',
+        'Compare realistic door-to-door travel times between high-speed rail and flights across 35 China corridors (22 cities + Hong Kong West Kowloon), including hub buffers.',
       eyebrow: 'Free route decision tool',
       heading: 'China high-speed train vs flight door-to-door estimator',
       answerFirst:
-        'Looking only at flight duration hides 2.5–3.5 hours of outer-airport transfers, check-in and security queues. Pick one of 15 major corridors connecting Go2China’s 14 core cities (plus Guangzhou ↔ Hong Kong West Kowloon) to compare typical door-to-door ranges and see Lio’s default recommendation — with zero fabricated ticket prices.',
+        'Looking only at flight duration hides 2.5–3.5 hours of outer-airport transfers, check-in and security queues. Pick one of 35 major corridors connecting 22 Chinese cities (plus Hong Kong West Kowloon) to compare typical door-to-door ranges and see Lio’s default recommendation — with zero fabricated ticket prices.',
       corridorLabel: 'Intercity corridor',
       directionLabel: 'Travel direction',
       swapBtn: 'Reverse direction',
@@ -166,7 +166,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       hkNote: 'Cross-border HK West Kowloon rule: both mainland and Hong Kong immigration happen at West Kowloon Station (co-location). Carry-on cap is 20 kg / 130 cm with no checked baggage (RMB 20/kg overweight).',
       reasonsLabel: 'Why this default pick',
       tradeoffLabel: 'Trade-off to watch',
-      tableHeading: 'All 15 corridors: typical door-to-door planning ranges',
+      tableHeading: 'All 35 corridors: typical door-to-door planning ranges',
       tableHeaders: ['Corridor', 'Rail door-to-door', 'Flight door-to-door', 'Default pick', 'Key hubs'],
       disclaimerBody:
         'All durations above are typical planning ranges — NOT live timetables. Real travel times vary by hotel neighborhood, rush-hour traffic, station choice (e.g. Hongqiao vs Pudong, Shuangliu vs Tianfu), weather and holiday crowds.',
@@ -253,13 +253,13 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       ],
     },
     transit: {
-      seoTitle: '中国14都市 高速鉄道 vs 飛行機 ドアツードア比較ツール — Go2China',
+      seoTitle: '中国35区間 高速鉄道 vs 飛行機 ドアツードア比較ツール — Go2China',
       seoDesc:
-        '空港・駅への移動と保安検査バッファを含めた現実的なドアツードア所要時間を比較。主要15区間（広州↔香港西九龍含む）で Lio の推奨手段を提示。',
+        '空港・駅への移動と保安検査バッファを含めた現実的なドアツードア所要時間を主要35区間（22都市＋香港西九龍）で比較し、Lioの基本推奨を提示。',
       eyebrow: '無料移動比較ツール',
       heading: '中国「高速鉄道 vs 飛行機」ドアツードア比較',
       answerFirst:
-        '飛行時間だけで比べると空港移動・保安検査の2.5〜3.5時間を見落とします。主要14都市＋広州↔香港西九龍の15区間で、典型的なドアツードア所要時間レンジと Lio の基本おすすめを比較できます（運賃の推測値は載せません）。',
+        '飛行時間だけで比べると空港移動・保安検査の2.5〜3.5時間を見落とします。主要22都市＋香港西九龍を結ぶ35区間で、典型的なドアツードア所要時間レンジと Lio の基本おすすめを比較できます（運賃の推測値は載せません）。',
       corridorLabel: '移動区間',
       directionLabel: '出発・到着方向',
       swapBtn: '逆方向に入れ替え',
@@ -279,7 +279,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       hkNote: '香港西九龍ルール：広深港高速鉄道の出入境手続きは西九龍駅でまとめて実施（一地両検）。無料手荷物は20kg / 130cmまで、預け荷物サービスなし（超過20元/kg）。',
       reasonsLabel: 'この選択の理由',
       tradeoffLabel: '注意点・トレードオフ',
-      tableHeading: '全15区間のドアツードア目安一覧',
+      tableHeading: '全35区間のドアツードア目安一覧',
       tableHeaders: ['区間', '高速鉄道（目安）', '飛行機（目安）', '基本推奨', '主な駅・空港'],
       disclaimerBody:
         'すべての時間は計画用の典型レンジであり、リアルタイム時刻表ではありません。宿泊地・渋滞・天候・連休混雑により変わります。',
@@ -366,13 +366,13 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       ],
     },
     transit: {
-      seoTitle: '중국 14개 도시 고속철도 vs 항공편 도어투도어 비교기 — Go2China',
+      seoTitle: '중국 35개 구간 고속철도 vs 항공편 도어투도어 비교기 — Go2China',
       seoDesc:
-        '공항·역 이동과 보안검색 대기시간까지 포함한 현실적 도어투도어 소요 시간을 주요 15개 구간(광저우↔홍콩 서구룡 포함)에서 비교합니다.',
+        '공항·역 이동과 보안검색 대기시간까지 포함한 현실적 도어투도어 소요 시간을 주요 35개 구간(22개 도시+홍콩 서구룡)에서 비교합니다.',
       eyebrow: '무료 이동 비교 도구',
       heading: '중국 고속철도 vs 항공편 도어투도어 비교',
       answerFirst:
-        '비행 시간만 보면 공항 이동과 체크인 2.5~3.5시간이 빠집니다. 14개 핵심 도시와 광저우↔홍콩 서구룡 15개 구간에서 대표적인 도어투도어 소요 시간과 Lio의 기본 추천을 비교해 보세요(추정 요금 미포함).',
+        '비행 시간만 보면 공항 이동과 체크인 2.5~3.5시간이 빠집니다. 22개 핵심 도시와 홍콩 서구룡을 잇는 35개 구간에서 대표적인 도어투도어 소요 시간과 Lio의 기본 추천을 비교해 보세요(추정 요금 미포함).',
       corridorLabel: '이동 구간',
       directionLabel: '방향',
       swapBtn: '방향 바꾸기',
@@ -392,7 +392,7 @@ export const TOOLS_W3_UI: Record<ToolLocale, { fee: FeeToolUi; transit: TransitT
       hkNote: '홍콩 서구룡 규칙: 본토·홍콩 출입경 심사를 모두 서구룡역에서 진행(일지양검). 기내 반입 20kg / 130cm 한도이며 위탁수하물 불가(초과 20위안/kg).',
       reasonsLabel: '추천 이유',
       tradeoffLabel: '주의할 점',
-      tableHeading: '전체 15개 구간 도어투도어 계획 범위',
+      tableHeading: '전체 35개 구간 도어투도어 계획 범위',
       tableHeaders: ['구간', '고속철도(범위)', '항공편(범위)', '기본 추천', '주요 허브'],
       disclaimerBody:
         '모든 시간은 계획용 대표 범위이며 실시간 시간표가 아닙니다. 숙소 위치, 교통 체증, 기상 및 성수기 혼잡에 따라 달라집니다.',

@@ -10,7 +10,10 @@ import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
 import { TOOL_HUB_CTA_LABELS } from '../data/tools-b110-i18n-labels';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
 import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
@@ -18,6 +21,7 @@ import {
   canonicalUrl,
   localizedSubpath,
   toolLangRoutesFor,
+  type GuideLocaleCode,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -31,8 +35,11 @@ const ui = TOOLS_UI[locale];
 const w3 = TOOLS_W3_UI[locale];
 const b110 = TOOLS_B110_UI[locale];
 const hubCtas = TOOL_HUB_CTA_LABELS[locale];
-const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
-const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const homeHref = PAGE_LOCALES[locale].path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
 const canonical = canonicalUrl(localizedSubpath(locale, '/tools'));
 const alternates = alternateLinksForSubpath('/tools', TOOL_LOCALES);
 const langRoutes = toolLangRoutesFor('/tools');
@@ -92,7 +99,7 @@ const jsonLd = buildToolsIndexJsonLd({
       {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
-          <a href="/tools">English tools</a>.
+          <a href="/tools">{shared.common.enToolsLinkLabel}</a>.
         </p>
       )}
     </section>

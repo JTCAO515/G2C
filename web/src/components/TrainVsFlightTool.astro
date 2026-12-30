@@ -2,15 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_UI } from '../data/tools-w3-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { TOOL_DATASET_REFS } from '../lib/tool-facts-extractors';
 import {
   INTERCITY_CORRIDORS,
   estimateDoorToDoor,
   formatMinutesRange,
 } from '../lib/train-vs-flight';
 import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
@@ -18,6 +23,7 @@ import {
   canonicalUrl,
   localizedSubpath,
   toolLangRoutesFor,
+  type GuideLocaleCode,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -26,17 +32,25 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
 const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const t = TOOLS_W3_UI[locale].transit;
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const str = shared.transit;
+
 const subpath = '/tools/china-train-vs-flight';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
-const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
-const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const homeHref = meta.path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
 const toolsIndexHref = localizedSubpath(locale, '/tools');
 const guideHref = localizedSubpath(guideLocale, '/guides/china-high-speed-train-12306');
 const langRoutes = toolLangRoutesFor(subpath);
+
+const localizeCity = (slug: string, fallback: string) => str.cityNames[slug] || fallback;
 
 const clientLabels = {
   pickRailBadge: t.pickRailBadge,
@@ -48,19 +62,37 @@ const clientLabels = {
   breakdownFromHub: t.breakdownFromHub,
   hkNote: t.hkNote,
   cityGuideLinkPrefix: t.cityGuideLinkPrefix,
+  cityNames: str.cityNames,
+  reasons: str.reasons,
+  tradeoffs: str.tradeoffs,
 };
+
+// Lean corridor payload (keeps client script tiny, avoids duplicating English strings)
+const clientCorridors = INTERCITY_CORRIDORS.map(
+  ({ reasons: _r, tradeoff: _tr, ...rest }) => rest,
+);
 
 const jsonLd = buildToolJsonLd({
   locale,
   slug: 'china-train-vs-flight',
   title: t.heading,
   description: t.seoDesc,
-  dateModified: '2026-12-23',
+  datePublished: '2026-12-23',
+  dateModified: TOOL_DATASET_REFS.transit.dateModified,
   toolsLabel: ui.toolsLabel,
+  featureList: [
+    '35 major China corridors across 22 mainland cities plus Hong Kong West Kowloon',
+    'Realistic door-to-door totals including outer-airport & station security buffers',
+    'Reverse direction & relaxed buffer (+20 min) toggles with zero fabricated ticket fares',
+    '20 kg / 130 cm HSR luggage & HK West Kowloon co-location immigration rules',
+  ],
+  dataset: TOOL_DATASET_REFS.transit,
   faqs: t.faqs,
 });
 
 const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
+const defaultOriginLocal = localizeCity(defaultEst.corridor.cityA, defaultEst.corridor.cityAName);
+const defaultDestLocal = localizeCity(defaultEst.corridor.cityB, defaultEst.corridor.cityBName);
 ---
 <BaseLayout
   locale={locale}
@@ -84,7 +116,7 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
     <article class="doc-card" data-transit-tool>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
-        <span class="verified-chip">15 corridors · 14 cities + HK</span>
+        <span class="verified-chip">{str.chipBadge}</span>
       </div>
       <h1>{t.heading}</h1>
       <p class="doc-lede">{t.answerFirst}</p>
@@ -92,7 +124,7 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
       {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
-          <a href={subpath}>English verified version</a>.
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
         </p>
       )}
 
@@ -102,7 +134,9 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
             <label for="transit-corridor">{t.corridorLabel}</label>
             <select id="transit-corridor" class="tool-input">
               {INTERCITY_CORRIDORS.map((c) => (
-                <option value={c.id}>{c.cityAName} ↔ {c.cityBName}</option>
+                <option value={c.id}>
+                  {localizeCity(c.cityA, c.cityAName)} ↔ {localizeCity(c.cityB, c.cityBName)}
+                </option>
               ))}
             </select>
           </div>
@@ -117,7 +151,9 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
 
         <div class="allergy-actions">
           <button type="button" class="btn btn-glass btn-sm" id="transit-swap-btn">⇄ {t.swapBtn}</button>
-          <span class="result-meta" id="transit-direction-label">{defaultEst.originName} → {defaultEst.destName}</span>
+          <span class="result-meta" id="transit-direction-label">
+            <bdi>{defaultOriginLocal}</bdi> <span class="dir-arrow" aria-hidden="true">→</span> <bdi>{defaultDestLocal}</bdi>
+          </span>
         </div>
 
         <div id="transit-result" class="tool-result" data-tone="ok" aria-live="polite">
@@ -125,14 +161,18 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
           <div class="ticket-times-grid">
             <div class="time-tile">
               <span class="time-tile-label">{t.railLabel}</span>
-              <strong id="transit-rail-total">{formatMinutesRange(defaultEst.railTotalMin)}</strong>
-              <span class="result-meta" id="transit-rail-hubs">{defaultEst.corridor.railStationsA} → {defaultEst.corridor.railStationsB}</span>
+              <strong id="transit-rail-total" dir="ltr">{formatMinutesRange(defaultEst.railTotalMin)}</strong>
+              <span class="result-meta" id="transit-rail-hubs">
+                <bdi>{defaultEst.corridor.railStationsA}</bdi> <span class="dir-arrow" aria-hidden="true">→</span> <bdi>{defaultEst.corridor.railStationsB}</bdi>
+              </span>
               <span class="result-meta" id="transit-rail-breakdown"></span>
             </div>
             <div class="time-tile">
               <span class="time-tile-label">{t.flightLabel}</span>
-              <strong id="transit-flight-total">{formatMinutesRange(defaultEst.flightTotalMin)}</strong>
-              <span class="result-meta" id="transit-flight-hubs">{defaultEst.corridor.airportsA} → {defaultEst.corridor.airportsB}</span>
+              <strong id="transit-flight-total" dir="ltr">{formatMinutesRange(defaultEst.flightTotalMin)}</strong>
+              <span class="result-meta" id="transit-flight-hubs">
+                <bdi>{defaultEst.corridor.airportsA}</bdi> <span class="dir-arrow" aria-hidden="true">→</span> <bdi>{defaultEst.corridor.airportsB}</bdi>
+              </span>
               <span class="result-meta" id="transit-flight-breakdown"></span>
             </div>
           </div>
@@ -141,14 +181,15 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
             <div>
               <h3>{t.reasonsLabel}</h3>
               <ul id="transit-reasons">
-                {defaultEst.corridor.reasons.map((r) => <li>{r}</li>)}
+                {defaultEst.corridor.reasonKeys.map((rk) => <li>{str.reasons[rk]}</li>)}
               </ul>
             </div>
             <div>
               <h3>{t.tradeoffLabel}</h3>
-              <p id="transit-tradeoff" style="margin:0;font-size:14px;">{defaultEst.corridor.tradeoff}</p>
+              <p id="transit-tradeoff" style="margin:0;font-size:14px;">{str.tradeoffs[defaultEst.corridor.tradeoffKey]}</p>
             </div>
           </div>
+          <p class="result-meta">{str.baggageNote}</p>
           <p class="result-meta">{t.faresNote}</p>
           <div class="guide-cta-actions" id="transit-city-links"></div>
         </div>
@@ -172,17 +213,17 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
                 const est = estimateDoorToDoor(c.id)!;
                 const pickText =
                   c.defaultPick === 'rail'
-                    ? 'High-speed rail'
+                    ? str.pickRailShort
                     : c.defaultPick === 'flight'
-                      ? 'Flight'
-                      : 'Either';
+                      ? str.pickFlightShort
+                      : str.pickEitherShort;
                 return (
                   <tr>
-                    <td><strong>{c.cityAName} ↔ {c.cityBName}</strong></td>
-                    <td>{formatMinutesRange(est.railTotalMin)}</td>
-                    <td>{formatMinutesRange(est.flightTotalMin)}</td>
+                    <td><strong>{localizeCity(c.cityA, c.cityAName)} ↔ {localizeCity(c.cityB, c.cityBName)}</strong></td>
+                    <td><bdi dir="ltr">{formatMinutesRange(est.railTotalMin)}</bdi></td>
+                    <td><bdi dir="ltr">{formatMinutesRange(est.flightTotalMin)}</bdi></td>
                     <td>{pickText}</td>
-                    <td>{c.railStationsA} / {c.railStationsB}</td>
+                    <td><bdi dir="ltr">{c.railStationsA} / {c.railStationsB}</bdi></td>
                   </tr>
                 );
               })}
@@ -191,14 +232,18 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
         </div>
       </section>
 
+      <ToolConversionCta locale={locale} toolId="train-flight" pair="shanghai-beijing" />
+
       <aside class="tool-callout">
         <h2>{t.relatedGuideLabel}</h2>
         <p>{t.relatedGuideDesc}</p>
-        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} →</a>
+        <a class="btn btn-glass btn-sm" href={guideHref}>
+          {t.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
       </aside>
 
       <section class="doc-section">
-        <h2>FAQ</h2>
+        <h2>{shared.common.faqHeading}</h2>
         <div class="faq-list">
           {t.faqs.map((item) => (
             <details class="faq-item" open>
@@ -211,8 +256,8 @@ const defaultEst = estimateDoorToDoor('shanghai-beijing')!;
     </article>
   </main>
 
-  <script is:inline id="transit-corridors-data" type="application/json" set:html={JSON.stringify(INTERCITY_CORRIDORS)} />
-  <script is:inline id="transit-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
-  <script src="../scripts/tools-and-cards.ts"></script>
+  <script is:inline id="transit-corridors-data" type="application/json" set:html={JSON.stringify(clientCorridors).replace(/</g, '\\u003c')} />
+  <script is:inline id="transit-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/china-train-vs-flight.client.ts"></script>
   <Footer copy={siteCopy} />
 </BaseLayout>

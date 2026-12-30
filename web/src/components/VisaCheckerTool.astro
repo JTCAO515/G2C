@@ -2,10 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
-import arrivalRules from '../data/facts/arrival_rules.snapshot.json';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
 import {
+  VISA_RESTRICTED_CITIES_I18N,
+  VISA_STOPOVER_LABELS_I18N,
+  type RestrictedProvinceKey,
+} from '../data/tools-w3-visa-ports-i18n';
+import arrivalRules from '../data/facts/arrival_rules.snapshot.json';
+import { TOOL_DATASET_REFS, TRANSIT_240H_SNAPSHOT_CHECKED_ON } from '../lib/tool-facts-extractors';
+import {
+  NON_240H_ENTRY_PORT_IDS,
+  TRANSIT_240H_PORTS_65,
+  TRANSIT_240H_PROVINCES_24,
+  TRANSIT_240H_STOPOVER_CHECKS,
+} from '../lib/visa-checker';
+import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
@@ -13,6 +29,7 @@ import {
   canonicalUrl,
   localizedSubpath,
   toolLangRoutesFor,
+  type GuideLocaleCode,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -21,21 +38,43 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
 const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const v = ui.visa;
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const sv = shared.visa;
+const rv = sv.routeValidator;
+const restrictedCitiesMap = VISA_RESTRICTED_CITIES_I18N[locale];
+const stopoverLabels = VISA_STOPOVER_LABELS_I18N[locale];
+
 const subpath = '/tools/visa-free-checker';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
-const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
-const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const homeHref = meta.path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
 const toolsIndexHref = localizedSubpath(locale, '/tools');
 const guideHref = localizedSubpath(guideLocale, '/guides/china-visa-free-240-hour-transit');
 const langRoutes = toolLangRoutesFor(subpath);
 
-const sortedCountries = [...arrivalRules.countries].sort((a, b) =>
-  a.name.en.localeCompare(b.name.en),
-);
+let regionDisplay: Intl.DisplayNames | null = null;
+try {
+  regionDisplay = new Intl.DisplayNames([meta.htmlLang], { type: 'region' });
+} catch {
+  regionDisplay = null;
+}
+
+const countryNamesMap: Record<string, string> = {};
+const sortedCountries = [...arrivalRules.countries]
+  .map((c) => {
+    const label = locale === 'zh' ? c.name.zh : regionDisplay?.of(c.code) || c.name.en;
+    countryNamesMap[c.code] = label;
+    return { code: c.code, label };
+  })
+  .sort((a, b) => a.label.localeCompare(b.label, meta.htmlLang));
+
 const unilateralCount = arrivalRules.countries.filter((c) =>
   c.policies.includes('unilateral-visa-free-2026'),
 ).length;
@@ -49,15 +88,65 @@ const transitCount = arrivalRules.countries.filter((c) =>
   c.policies.includes('transit-240h'),
 ).length;
 
+const portsByProvince = TRANSIT_240H_PROVINCES_24.map((prov) => ({
+  ...prov,
+  ports: TRANSIT_240H_PORTS_65.filter((p) => p.provinceKey === prov.provinceKey),
+}));
+
+const okStopovers = TRANSIT_240H_STOPOVER_CHECKS.filter((s) => s.allowed);
+const trapStopovers = TRANSIT_240H_STOPOVER_CHECKS.filter(
+  (s) => !s.allowed && s.reasonCode === 'outside_restricted_cities',
+);
+const excludedStopovers = TRANSIT_240H_STOPOVER_CHECKS.filter(
+  (s) => !s.allowed && s.reasonCode === 'excluded_province',
+);
+
+const regionOrder = ['US', 'GB', 'CA', 'EU', 'JP', 'KR', 'SG', 'AU', 'HK', 'MO', 'TW', 'TH'] as const;
+
+const clientLabels = {
+  locale,
+  metaMax: sv.metaMax,
+  metaFrom: sv.metaFrom,
+  metaUntil: sv.metaUntil,
+  metaChecked: sv.metaChecked,
+  daysUnit: sv.daysUnit,
+  otherPassportLabel: sv.otherPassportLabel,
+  countryNames: countryNamesMap,
+  sourceLabels: sv.officialFallbackLabels,
+  route: {
+    clockStartLabel: rv.clockStartLabel,
+    deadlineLabel: rv.deadlineLabel,
+    hkThirdRegionNote: rv.hkThirdRegionNote,
+    crossProvinceNote: rv.crossProvinceNote,
+    verdicts: rv.verdicts,
+  },
+};
+
 const jsonLd = buildToolJsonLd({
   locale,
   slug: 'visa-free-checker',
   title: v.heading,
   description: v.seoDesc,
-  dateModified: arrivalRules.checked_at,
+  datePublished: '2026-12-23',
+  dateModified: TRANSIT_240H_SNAPSHOT_CHECKED_ON,
   toolsLabel: ui.toolsLabel,
+  featureList: [
+    '57-country 240-hour visa-free transit & 50-country 30-day unilateral checker',
+    'A -> Mainland China -> B third-region routing validator (including HK/Macao/Taiwan rules)',
+    'All 65 official NIA open ports across 24 provinces (18 province-wide + 6 city-restricted + 7 excluded)',
+    'Browser-local 240-hour exit deadline .ics calendar export',
+  ],
+  dataset: TOOL_DATASET_REFS.visa,
   faqs: v.faqs,
 });
+
+function localizeFallbackPublisher(url: string, fallbackEn: string, fallbackZh: string): string {
+  if (sv.officialFallbackLabels[url]) return sv.officialFallbackLabels[url];
+  for (const [prefix, label] of Object.entries(sv.officialFallbackLabels)) {
+    if (url.startsWith(prefix)) return label;
+  }
+  return locale === 'zh' ? fallbackZh : fallbackEn;
+}
 ---
 <BaseLayout
   locale={locale}
@@ -81,7 +170,7 @@ const jsonLd = buildToolJsonLd({
     <article class="doc-card" data-visa-tool>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{v.eyebrow}</span>
-        <span class="verified-chip">{v.lastVerifiedLabel}: <time datetime={arrivalRules.checked_at}>{arrivalRules.checked_at}</time></span>
+        <span class="verified-chip">{v.lastVerifiedLabel}: <time datetime={arrivalRules.checked_at} dir="ltr">{arrivalRules.checked_at}</time></span>
       </div>
       <h1>{v.heading}</h1>
       <p class="doc-lede">{v.answerFirst}</p>
@@ -89,7 +178,7 @@ const jsonLd = buildToolJsonLd({
       {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
-          <a href={subpath}>English verified version</a>.
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
         </p>
       )}
 
@@ -99,7 +188,7 @@ const jsonLd = buildToolJsonLd({
           <select id="visa-country" class="tool-input">
             <option value="">{v.countryPlaceholder}</option>
             {sortedCountries.map((c) => (
-              <option value={c.code}>{c.name.en} ({c.code})</option>
+              <option value={c.code}>{c.label} ({c.code})</option>
             ))}
             <option value="OTHER">{v.otherOption}</option>
           </select>
@@ -108,7 +197,7 @@ const jsonLd = buildToolJsonLd({
         <div class="tool-step">
           <label for="visa-days">{v.step2}</label>
           <div class="tool-days-row">
-            <input id="visa-days" class="tool-input" type="number" min="1" max="365" value="7" inputmode="numeric" />
+            <input id="visa-days" class="tool-input" type="number" min="1" max="365" value="7" inputmode="numeric" dir="ltr" />
             <span>{v.daysLabel}</span>
           </div>
         </div>
@@ -140,13 +229,126 @@ const jsonLd = buildToolJsonLd({
         </div>
       </div>
 
+      <section class="doc-section">
+        <h2>{rv.heading}</h2>
+        <p>{rv.desc}</p>
+        <div class="tool-panel">
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="visa-route-origin">{rv.originLabel}</label>
+              <select id="visa-route-origin" class="tool-input">
+                {regionOrder.map((code) => (
+                  <option value={code} selected={code === 'US'}>{rv.regionLabels[code]}</option>
+                ))}
+              </select>
+            </div>
+            <div class="tool-step">
+              <label for="visa-route-dest">{rv.destLabel}</label>
+              <select id="visa-route-dest" class="tool-input">
+                {regionOrder.map((code) => (
+                  <option value={code} selected={code === 'HK'}>{rv.regionLabels[code]}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="visa-route-entry-port">{rv.entryPortLabel}</label>
+              <select id="visa-route-entry-port" class="tool-input">
+                {portsByProvince.map((prov) => (
+                  <optgroup label={locale === 'zh' ? prov.nameZh : `${prov.nameEn} (${prov.nameZh})`}>
+                    {prov.ports.map((p) => (
+                      <option value={p.id} selected={p.id === 'sh-pvg'}>
+                        {locale === 'zh'
+                          ? `${p.nameZh}${p.iata ? ` (${p.iata})` : ''}`
+                          : `${p.nameEn}${p.iata ? ` (${p.iata})` : ''}`}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+                <optgroup label={rv.non240hOptGroupLabel}>
+                  {NON_240H_ENTRY_PORT_IDS.map((pid) => (
+                    <option value={pid}>{rv.non240hPortNames[pid]}</option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="tool-step">
+              <label for="visa-route-exit-port">{rv.exitPortLabel}</label>
+              <select id="visa-route-exit-port" class="tool-input">
+                {portsByProvince.map((prov) => (
+                  <optgroup label={locale === 'zh' ? prov.nameZh : `${prov.nameEn} (${prov.nameZh})`}>
+                    {prov.ports.map((p) => (
+                      <option value={p.id} selected={p.id === 'gd-xwk'}>
+                        {locale === 'zh'
+                          ? `${p.nameZh}${p.iata ? ` (${p.iata})` : ''}`
+                          : `${p.nameEn}${p.iata ? ` (${p.iata})` : ''}`}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="visa-route-stopover">{rv.stopoverLabel}</label>
+              <select id="visa-route-stopover" class="tool-input">
+                <option value="">{rv.stopoverNoneOption}</option>
+                <optgroup label={rv.stopoverOkGroup}>
+                  {okStopovers.map((s) => (
+                    <option value={s.id}>{stopoverLabels[s.id] || (locale === 'zh' ? s.nameZh : s.nameEn)}</option>
+                  ))}
+                </optgroup>
+                <optgroup label={rv.stopoverTrapGroup}>
+                  {trapStopovers.map((s) => (
+                    <option value={s.id}>{stopoverLabels[s.id] || (locale === 'zh' ? s.nameZh : s.nameEn)}</option>
+                  ))}
+                </optgroup>
+                <optgroup label={rv.stopoverExcludedGroup}>
+                  {excludedStopovers.map((s) => (
+                    <option value={s.id}>{stopoverLabels[s.id] || (locale === 'zh' ? s.nameZh : s.nameEn)}</option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="tool-step">
+              <label for="visa-route-entry-date">{rv.entryDateLabel}</label>
+              <input id="visa-route-entry-date" class="tool-input" type="date" dir="ltr" />
+            </div>
+          </div>
+
+          <div class="allergy-actions">
+            <button type="button" class="btn btn-primary" id="visa-route-validate-btn">{rv.validateBtn}</button>
+            <button type="button" class="btn btn-glass" id="visa-route-ics-btn" disabled>{rv.exportIcsBtn}</button>
+          </div>
+          <p class="result-meta">{rv.icsHint}</p>
+
+          <div id="visa-route-result" class="tool-result" data-tone="ok" aria-live="polite">
+            <span class="result-badge" id="visa-route-badge">{rv.verdicts.ok.badge}</span>
+            <h3 id="visa-route-title">{rv.verdicts.ok.title}</h3>
+            <p id="visa-route-body">{rv.verdicts.ok.body}</p>
+            <p class="result-meta" id="visa-route-notes">{rv.hkThirdRegionNote}</p>
+            <p class="result-meta bidi-ltr" id="visa-route-deadline" dir="ltr" hidden></p>
+          </div>
+        </div>
+      </section>
+
       <aside class="verified-summary warn-box">
         <h2>{v.disclaimerHeading}</h2>
         <p>{v.disclaimerBody}</p>
         <div class="vs-sources">
           <ul>
             {arrivalRules.official_fallback.map((src) => (
-              <li><a href={src.url} rel="noopener noreferrer" target="_blank">{src.publisher.en}</a></li>
+              <li>
+                <a href={src.url} rel="noopener noreferrer" target="_blank">
+                  {localizeFallbackPublisher(src.url, src.publisher.en, src.publisher.zh)}
+                </a>
+              </li>
             ))}
           </ul>
         </div>
@@ -164,7 +366,7 @@ const jsonLd = buildToolJsonLd({
         <p>{v.arrivalCardBody}</p>
         <p>
           <a href={arrivalRules.arrival_card.sources[0].url} rel="noopener noreferrer" target="_blank">
-            {arrivalRules.arrival_card.sources[0].publisher.en}
+            {sv.arrivalCardSourceLabel}
           </a>
         </p>
       </section>
@@ -180,39 +382,85 @@ const jsonLd = buildToolJsonLd({
             </thead>
             <tbody>
               <tr>
-                <td>Unilateral visa-free (extended)</td>
-                <td>{unilateralCount + ukCaCount} countries ({unilateralCount} + UK/Canada)</td>
-                <td>30 days</td>
-                <td>2028-12-31</td>
-                <td>Ordinary passport; tourism, business, family, exchange, transit</td>
+                <td>{sv.summaryRows.unilateralName}</td>
+                <td>
+                  {sv.summaryRows.unilateralCount
+                    .replace('{total}', String(unilateralCount + ukCaCount))
+                    .replace('{base}', String(unilateralCount))}
+                </td>
+                <td>{sv.summaryRows.unilateralMax}</td>
+                <td><bdi dir="ltr">{sv.summaryRows.unilateralUntil}</bdi></td>
+                <td>{sv.summaryRows.unilateralCond}</td>
               </tr>
               <tr>
-                <td>Unilateral visa-free (Brunei)</td>
-                <td>{bruneiCount} country</td>
-                <td>30 days</td>
-                <td>No end date published</td>
-                <td>Check official NIA notice before travel</td>
+                <td>{sv.summaryRows.bruneiName}</td>
+                <td>{sv.summaryRows.bruneiCount.replace('{count}', String(bruneiCount))}</td>
+                <td>{sv.summaryRows.bruneiMax}</td>
+                <td>{sv.summaryRows.bruneiUntil}</td>
+                <td>{sv.summaryRows.bruneiCond}</td>
               </tr>
               <tr>
-                <td>240-hour visa-free transit</td>
-                <td>{transitCount} countries</td>
-                <td>10 days (240h)</td>
-                <td>No end date published</td>
-                <td>65 open ports in 24 provinces + confirmed ticket to third country/region</td>
+                <td>{sv.summaryRows.transitName}</td>
+                <td>{sv.summaryRows.transitCount.replace('{count}', String(transitCount))}</td>
+                <td>{sv.summaryRows.transitMax}</td>
+                <td>{sv.summaryRows.transitUntil}</td>
+                <td>{sv.summaryRows.transitCond}</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
+      <section class="doc-section">
+        <h2>{rv.portsTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {rv.portsTableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {portsByProvince.map((prov) => (
+                <tr>
+                  <td><strong>{locale === 'zh' ? prov.nameZh : `${prov.nameEn} (${prov.nameZh})`}</strong></td>
+                  <td>
+                    {prov.scope === 'province_wide'
+                      ? rv.scopeProvinceWide
+                      : `${rv.scopeCityRestricted}: ${restrictedCitiesMap[prov.provinceKey as RestrictedProvinceKey] || (prov.allowedCitiesEn || []).join(', ')}`}
+                  </td>
+                  <td>
+                    {prov.ports
+                      .map((p) =>
+                        locale === 'zh'
+                          ? `${p.nameZh}${p.iata ? ` (${p.iata})` : ''}`
+                          : `${p.nameEn}${p.iata ? ` (${p.iata})` : ''}`,
+                      )
+                      .join(' · ')}
+                  </td>
+                  <td><bdi dir="ltr">{prov.ports.length}</bdi></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="result-meta" style="margin-top:10px;">
+          <strong>{rv.excludedProvincesHeading}:</strong> {rv.excludedProvincesNote}
+        </p>
+      </section>
+
+      <ToolConversionCta locale={locale} toolId="visa-240h" />
+
       <aside class="tool-callout">
         <h2>{v.relatedGuideLabel}</h2>
         <p>{v.relatedGuideDesc}</p>
-        <a class="btn btn-glass btn-sm" href={guideHref}>{v.relatedGuideLabel} →</a>
+        <a class="btn btn-glass btn-sm" href={guideHref}>
+          {v.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
       </aside>
 
       <section class="doc-section">
-        <h2>FAQ</h2>
+        <h2>{shared.common.faqHeading}</h2>
         <div class="faq-list">
           {v.faqs.map((item) => (
             <details class="faq-item" open>
@@ -225,8 +473,9 @@ const jsonLd = buildToolJsonLd({
     </article>
   </main>
 
-  <script is:inline id="visa-rules-data" type="application/json" set:html={JSON.stringify(arrivalRules)} />
-  <script is:inline id="visa-outcomes-data" type="application/json" set:html={JSON.stringify(v.outcomes)} />
-  <script src="../scripts/tools-and-cards.ts"></script>
+  <script is:inline id="visa-rules-data" type="application/json" set:html={JSON.stringify(arrivalRules).replace(/</g, '\\u003c')} />
+  <script is:inline id="visa-outcomes-data" type="application/json" set:html={JSON.stringify(v.outcomes).replace(/</g, '\\u003c')} />
+  <script is:inline id="visa-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/visa-free-checker.client.ts"></script>
   <Footer copy={siteCopy} />
 </BaseLayout>

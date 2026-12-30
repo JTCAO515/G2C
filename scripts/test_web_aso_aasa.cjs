@@ -566,13 +566,11 @@ test("Arabic RTL tool pages and safety boundaries on all 9 languages of allergy/
 });
 
 test("G04 regressions: zero broken header #anchors, 8x4 hero prompt routing, localized hero tool links, and unified refund-policy 24h boundary", async () => {
-  // 1) English & German inner pages must point header nav to /#workbench and /#faq (not broken relative #workbench)
+  // 1a) English inner pages must point header nav to /#workbench and /#faq (not broken relative #workbench)
   for (const rel of [
     "concierge/index.html",
     "tools/index.html",
     "tools/visa-free-checker/index.html",
-    "de/tools/index.html",
-    "de/tools/chinese-taxi-address-card/index.html",
     "cities/beijing/index.html",
     "tickets/beijing-palace-museum/index.html",
     "compare/hangzhou-vs-suzhou/index.html",
@@ -583,6 +581,19 @@ test("G04 regressions: zero broken header #anchors, 8x4 hero prompt routing, loc
     const header = html.slice(html.indexOf('<header class="top">'), html.indexOf("</header>"));
     assert.ok(header.includes('href="/#workbench"'), `${rel} header missing /#workbench`);
     assert.ok(header.includes('href="/#faq"'), `${rel} header missing /#faq`);
+    assert.ok(!header.includes('href="#workbench"'), `${rel} header has broken relative #workbench`);
+    assert.ok(!header.includes('href="#faq"'), `${rel} header has broken relative #faq`);
+  }
+
+  // 1b) German (/de) tool pages must route header nav to /de#workbench and /de#faq (not kick back to English /)
+  for (const rel of [
+    "de/tools/index.html",
+    "de/tools/chinese-taxi-address-card/index.html",
+  ]) {
+    const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+    const header = html.slice(html.indexOf('<header class="top">'), html.indexOf("</header>"));
+    assert.ok(header.includes('href="/de#workbench"'), `${rel} header missing /de#workbench`);
+    assert.ok(header.includes('href="/de#faq"'), `${rel} header missing /de#faq`);
     assert.ok(!header.includes('href="#workbench"'), `${rel} header has broken relative #workbench`);
     assert.ok(!header.includes('href="#faq"'), `${rel} header has broken relative #faq`);
   }

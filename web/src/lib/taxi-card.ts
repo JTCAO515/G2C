@@ -213,7 +213,232 @@ export const TAXI_PHRASE_OPTIONS: TaxiPhraseOption[] = [
     pinyin: 'Máfán kāi yíxià kōngtiáo, xièxie.',
     en: 'Please turn on the air conditioning, thank you.',
   },
+  {
+    id: 'highway',
+    zh: '可以走高速/快速路，过路费我来付，谢谢。',
+    pinyin: 'Kěyǐ zǒu gāosù, guòlùfèi wǒ lái fù, xièxie.',
+    en: 'Highway / expressway is fine — I will pay the tolls, thank you.',
+  },
+  {
+    id: 'departures',
+    zh: '请送我去出发层（落客区），谢谢。',
+    pinyin: 'Qǐng sòng wǒ qù chūfācéng (luòkèqū), xièxie.',
+    en: 'Please drop me at the Departures level, thank you.',
+  },
 ];
+
+// Compact 100-city search index types & helpers (backed by cities_places.snapshot.json)
+export interface CompactTaxiPlace {
+  readonly n: string; // name_en
+  readonly z: string; // name_zh
+  readonly a: string; // address_zh
+  readonly c: 'h' | 'a' | 'l'; // hub | attraction | hotel/landmark
+}
+
+export interface CompactTaxiCityEntry {
+  readonly s: string; // slug
+  readonly e: string; // name_en
+  readonly z: string; // name_zh
+  readonly p: readonly CompactTaxiPlace[];
+}
+
+export function buildTaxiCityDirectory(
+  cities: ReadonlyArray<{
+    slug: string;
+    name_en: string;
+    name_zh: string;
+    places: ReadonlyArray<{
+      category: string;
+      name_en: string;
+      name_zh: string;
+      address_zh?: string;
+    }>;
+  }>,
+): CompactTaxiCityEntry[] {
+  return cities.map((city) => {
+    const hubs = city.places.filter((p) => p.category === 'hub' && p.name_zh);
+    const attrs = city.places.filter((p) => p.category === 'attraction' && p.name_zh);
+    const hotels = city.places.filter((p) => p.category === 'hotel' && p.name_zh);
+    const combined = [...hubs.slice(0, 3), ...attrs.slice(0, 3)];
+    const picks = (combined.length > 0 ? combined : hotels.slice(0, 3)).slice(0, 5);
+    return {
+      s: city.slug,
+      e: city.name_en,
+      z: city.name_zh,
+      p: picks.map((p) => ({
+        n: p.name_en,
+        z: p.name_zh,
+        a: p.address_zh || '',
+        c: p.category === 'hub' ? 'h' : p.category === 'attraction' ? 'a' : 'l',
+      })),
+    };
+  });
+}
+
+export interface TaxiCanvasBlock {
+  id: 'lead' | 'dest' | 'pinyin' | 'addr' | 'ref' | 'phrases';
+  font: string;
+  fillStyle: string;
+  lineHeight: number;
+  startY: number;
+  endY: number;
+  lines: Array<{ text: string; y: number }>;
+}
+
+export interface TaxiCardCanvasLayout {
+  canvasWidth: number;
+  canvasHeight: number;
+  headerHeight: number;
+  paddingX: number;
+  blocks: TaxiCanvasBlock[];
+  footerY: number;
+  footerFont: string;
+  footerText: string;
+}
+
+function wrapTaxiLines(
+  text: string,
+  maxWidth: number,
+  measureWidth: (sample: string) => number,
+): string[][] {
+  const out: string[][] = [];
+  for (const para of text.split('\n')) {
+    const lines: string[] = [];
+    let current = '';
+    for (const ch of Array.from(para)) {
+      const candidate = current + ch;
+      if (measureWidth(candidate) > maxWidth && current) {
+        lines.push(current);
+        current = ch;
+      } else {
+        current = candidate;
+      }
+    }
+    if (current) lines.push(current);
+    out.push(lines);
+  }
+  return out;
+}
+
+/**
+ * Pure monotonic layout planner for 1080x1350 local Canvas PNG taxi card export.
+ * Guarantees LTR Simplified Chinese layout with zero text overlap even on long addresses + 7 phrases.
+ */
+export function planTaxiCardCanvasLayout(
+  card: TaxiCardModel,
+  measureTextWidth: (text: string, font: string) => number,
+): TaxiCardCanvasLayout {
+  const canvasWidth = 1080;
+  const headerHeight = 132;
+  const paddingX = 64;
+  const maxWidth = canvasWidth - paddingX * 2;
+  const minHeight = 1350;
+  const sectionGap = 28;
+  const footerFont = '22px system-ui, -apple-system, sans-serif';
+  const footerText = 'go2china.space · 100% browser-local Chinese driver show-card';
+
+  const specs: Array<{
+    id: TaxiCanvasBlock['id'];
+    text: string;
+    font: string;
+    fillStyle: string;
+    lineHeight: number;
+  }> = [
+    {
+      id: 'lead',
+      text: card.leadZh,
+      font: 'bold 34px system-ui, -apple-system, sans-serif',
+      fillStyle: '#6B5C6E',
+      lineHeight: 48,
+    },
+    {
+      id: 'dest',
+      text: card.destinationZh,
+      font: 'bold 58px system-ui, -apple-system, sans-serif',
+      fillStyle: '#2C1F2F',
+      lineHeight: 76,
+    },
+  ];
+
+  if (card.pinyin) {
+    specs.push({
+      id: 'pinyin',
+      text: card.pinyin,
+      font: '28px system-ui, -apple-system, sans-serif',
+      fillStyle: '#6B5C6E',
+      lineHeight: 40,
+    });
+  }
+  if (card.addressZh) {
+    specs.push({
+      id: 'addr',
+      text: card.addressZh,
+      font: 'bold 38px system-ui, -apple-system, sans-serif',
+      fillStyle: '#463549',
+      lineHeight: 54,
+    });
+  }
+  if (card.referenceEn) {
+    specs.push({
+      id: 'ref',
+      text: card.referenceEn,
+      font: '26px system-ui, -apple-system, sans-serif',
+      fillStyle: '#6B5C6E',
+      lineHeight: 38,
+    });
+  }
+  if (card.selectedPhrases.length) {
+    specs.push({
+      id: 'phrases',
+      text: card.selectedPhrases.map((p) => `• ${p.zh}`).join('\n'),
+      font: 'bold 30px system-ui, -apple-system, sans-serif',
+      fillStyle: '#B83330',
+      lineHeight: 44,
+    });
+  }
+
+  let cursorY = headerHeight + 82;
+  const blocks: TaxiCanvasBlock[] = [];
+
+  for (const spec of specs) {
+    if (!spec.text.trim()) continue;
+    const paragraphs = wrapTaxiLines(spec.text, maxWidth, (s) => measureTextWidth(s, spec.font));
+    const startY = cursorY;
+    const lines: Array<{ text: string; y: number }> = [];
+    const paraGap = Math.round(spec.lineHeight * 0.3);
+    paragraphs.forEach((paraLines, idx) => {
+      for (const line of paraLines) {
+        lines.push({ text: line, y: cursorY });
+        cursorY += spec.lineHeight;
+      }
+      if (idx < paragraphs.length - 1) cursorY += paraGap;
+    });
+    blocks.push({
+      id: spec.id,
+      font: spec.font,
+      fillStyle: spec.fillStyle,
+      lineHeight: spec.lineHeight,
+      startY,
+      endY: cursorY,
+      lines,
+    });
+    cursorY += sectionGap;
+  }
+
+  const footerTopMargin = 48;
+  const footerBottomPadding = 46;
+  const canvasHeight = Math.max(minHeight, cursorY + footerTopMargin + footerBottomPadding);
+  return {
+    canvasWidth,
+    canvasHeight,
+    headerHeight,
+    paddingX,
+    blocks,
+    footerY: canvasHeight - footerBottomPadding,
+    footerFont,
+    footerText,
+  };
+}
 
 const ROOM_RE = /\b(?:room|rm|suite|apt|unit)\s*#?\s*\d{2,5}[a-z]?\b|\d{3,5}\s*(?:号房|房|室)/i;
 const PHONE_RE = /(?:\+?\d{1,3}[\s-]?)?(?:1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})/;
