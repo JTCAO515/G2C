@@ -167,9 +167,10 @@ public enum LioLiveLensPrivacyGate {
     private static let ean13ExemptRegex = compile(#"(?<![0-9])69[0-9]{11}(?![0-9])"#, caseInsensitive: false)
 
     // Gate 3a: Chinese License Plates — standard 7-char (blue/yellow/police/consulate) & 8-char NEV green plates
+    // Case-insensitive Latin letters and allows adjacent Chinese prefixes (e.g. `车牌京A12345`, `京a·12345`).
     private static let cnLicensePlateRegex = compile(
-        #"(?<![\u4e00-\u9fffA-Za-z0-9])[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼使领][A-HJ-NP-Z][·•\-\s]?(?:[DF][A-HJ-NP-Z0-9][0-9]{4}|[0-9]{5}[DF]|[A-HJ-NP-Z0-9]{4}[A-HJ-NP-Z0-9挂学警港澳])(?![A-Za-z0-9])"#,
-        caseInsensitive: false
+        #"(?<![A-Za-z0-9])[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼使领][A-HJ-NP-Z][·•\-\s]?(?:[DF][A-HJ-NP-Z0-9][0-9]{4}|[0-9]{5}[DF]|[A-HJ-NP-Z0-9]{4}[A-HJ-NP-Z0-9挂学警港澳])(?![A-Za-z0-9])"#,
+        caseInsensitive: true
     )
 
     // Gate 3b: ICAO 9303 Passport MRZ & labeled / standalone passport tokens
@@ -269,70 +270,126 @@ public enum LioLiveLensPrivacyGate {
         return nil
     }
 
-    /// Inspects JPEG APP1 segments to verify ZERO Exif / GPS / MakerApple / XMP metadata exists.
+    /// Fail-closed JPEG marker verifier: rejects APP1..APP15, COM (0xFE), or truncated inputs missing SOS/EOI.
+    /// Properly skips repeated 0xFF fill bytes and standalone TEM (0x01) / RSTn (0xD0..0xD7) markers.
     public static func containsForbiddenJPEGMetadata(_ data: Data) -> Bool {
         let bytes = [UInt8](data)
-        guard bytes.count >= 4, bytes[0] == 0xFF, bytes[1] == 0xD8 else {
+        let n = bytes.count
+        guard n >= 4, bytes[0] == 0xFF, bytes[1] == 0xD8 else {
             return true
         }
         var pos = 2
-        while pos + 4 <= bytes.count {
-            guard bytes[pos] == 0xFF else { break }
-            let marker = bytes[pos + 1]
-            if marker == 0xD9 || marker == 0xDA { break }
-            if marker == 0x00 || (0xD0...0xD7).contains(marker) {
-                pos += 2
+        var sawSOS = false
+        while pos < n {
+            guard bytes[pos] == 0xFF else { return true }
+            while pos < n && bytes[pos] == 0xFF {
+                pos += 1
+            }
+            guard pos < n else { return true }
+            let marker = bytes[pos]
+            pos += 1
+            if marker == 0xD9 {
+                return !sawSOS
+            }
+            if marker == 0xDA { // SOS: validate header & verify entropy scan terminates with EOI (0xFF 0xD9)
+                guard pos + 2 <= n else { return true }
+                let sosLen = (Int(bytes[pos]) << 8) | Int(bytes[pos + 1])
+                guard sosLen >= 2, pos + sosLen <= n else { return true }
+                sawSOS = true
+                var scanPos = pos + sosLen
+                while scanPos < n - 1 {
+                    if bytes[scanPos] == 0xFF {
+                        let nxt = bytes[scanPos + 1]
+                        if nxt == 0x00 || (0xD0...0xD7).contains(nxt) {
+                            scanPos += 2
+                            continue
+                        }
+                        if nxt == 0xD9 {
+                            return false
+                        }
+                        if nxt == 0xFF {
+                            scanPos += 1
+                            continue
+                        }
+                        return true
+                    }
+                    scanPos += 1
+                }
+                return true // Truncated: missing EOI
+            }
+            if marker == 0x00 || marker == 0x01 || (0xD0...0xD7).contains(marker) {
                 continue
             }
-            let segLen = (Int(bytes[pos + 2]) << 8) | Int(bytes[pos + 3])
-            guard segLen >= 2, pos + 2 + segLen <= bytes.count else { return true }
-            if marker == 0xE1 { // APP1
-                let payload = Data(bytes[(pos + 4)..<(pos + 2 + segLen)])
-                let text = String(decoding: payload, as: UTF8.self)
-                if text.hasPrefix("Exif") || text.contains("GPS") || text.contains("Apple") || text.contains("ns.adobe.com/xap") {
-                    return true
-                }
+            guard pos + 2 <= n else { return true }
+            let segLen = (Int(bytes[pos]) << 8) | Int(bytes[pos + 1])
+            guard segLen >= 2, pos + segLen <= n else { return true }
+            if (0xE1...0xEF).contains(marker) || marker == 0xFE {
+                return true
             }
-            pos += 2 + segLen
+            pos += segLen
         }
-        return false
+        return true
     }
 
     /// Strips ALL APP1..APP15 (Exif, GPS, XMP, TIFF, MakerApple, MPO) and COM metadata segments
-    /// directly at the JPEG marker level while preserving JFIF APP0 and all image scan data intact.
+    /// directly at the JPEG marker level. Returns `nil` on truncated or malformed JPEGs missing SOS/EOI.
     public static func stripJPEGMetadataSegments(_ data: Data) -> Data? {
         let bytes = [UInt8](data)
-        guard bytes.count >= 4, bytes[0] == 0xFF, bytes[1] == 0xD8 else {
+        let n = bytes.count
+        guard n >= 4, bytes[0] == 0xFF, bytes[1] == 0xD8 else {
             return nil
         }
         var out = Data([0xFF, 0xD8])
         var pos = 2
-        while pos < bytes.count {
+        while pos < n {
             guard bytes[pos] == 0xFF else { return nil }
-            // Skip fill 0xFF padding bytes
-            while pos < bytes.count && bytes[pos] == 0xFF {
+            while pos < n && bytes[pos] == 0xFF {
                 pos += 1
             }
-            guard pos < bytes.count else { break }
+            guard pos < n else { return nil }
             let marker = bytes[pos]
             pos += 1
-            if marker == 0xD9 { // EOI
-                out.append(contentsOf: [0xFF, 0xD9])
-                return out
+            if marker == 0xD9 {
+                // EOI without ever seeing SOS -> malformed empty JPEG
+                return nil
             }
-            if marker == 0xDA { // SOS: copy marker + remaining entropy-coded image data verbatim through EOI
+            if marker == 0xDA { // SOS: verify header + trailing EOI (0xFF 0xD9) before accepting
+                guard pos + 2 <= n else { return nil }
+                let sosLen = (Int(bytes[pos]) << 8) | Int(bytes[pos + 1])
+                guard sosLen >= 2, pos + sosLen <= n else { return nil }
+                var scanPos = pos + sosLen
+                var eoiEnd: Int? = nil
+                while scanPos < n - 1 {
+                    if bytes[scanPos] == 0xFF {
+                        let nxt = bytes[scanPos + 1]
+                        if nxt == 0x00 || (0xD0...0xD7).contains(nxt) {
+                            scanPos += 2
+                            continue
+                        }
+                        if nxt == 0xD9 {
+                            eoiEnd = scanPos + 2
+                            break
+                        }
+                        if nxt == 0xFF {
+                            scanPos += 1
+                            continue
+                        }
+                        return nil
+                    }
+                    scanPos += 1
+                }
+                guard let validEnd = eoiEnd else { return nil }
                 out.append(contentsOf: [0xFF, 0xDA])
-                out.append(contentsOf: bytes[pos..<bytes.count])
+                out.append(contentsOf: bytes[pos..<validEnd])
                 return out
             }
             if marker == 0x00 || marker == 0x01 || (0xD0...0xD7).contains(marker) {
                 out.append(contentsOf: [0xFF, marker])
                 continue
             }
-            guard pos + 2 <= bytes.count else { return nil }
+            guard pos + 2 <= n else { return nil }
             let segLen = (Int(bytes[pos]) << 8) | Int(bytes[pos + 1])
-            guard segLen >= 2, pos + segLen <= bytes.count else { return nil }
-            // Drop APP1..APP15 (0xE1..0xEF: Exif, GPS, XMP, ICC/MPO, IPTC, MakerNote) and COM (0xFE)
+            guard segLen >= 2, pos + segLen <= n else { return nil }
             let isForbiddenMetadata = (0xE1...0xEF).contains(marker) || marker == 0xFE
             if !isForbiddenMetadata {
                 out.append(contentsOf: [0xFF, marker])
@@ -340,7 +397,7 @@ public enum LioLiveLensPrivacyGate {
             }
             pos += segLen
         }
-        return out
+        return nil
     }
 
     #if canImport(CoreGraphics) && canImport(ImageIO)

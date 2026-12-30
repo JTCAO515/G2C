@@ -26,7 +26,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING
 import math
 import os
 import threading
@@ -97,6 +97,28 @@ def _ceil_div(numerator: int, denominator: int) -> int:
     return (numerator + denominator - 1) // denominator
 
 
+def _ceil_seconds_rate(seconds: float | int | Decimal, rate_micro_per_sec: int) -> int:
+    if type(seconds) is bool:
+        raise ValueError('seconds must not be a boolean')
+    if isinstance(seconds, float):
+        if not math.isfinite(seconds):
+            raise ValueError('seconds must be finite')
+        dec_sec = Decimal(str(seconds))
+    elif isinstance(seconds, int):
+        dec_sec = Decimal(seconds)
+    elif isinstance(seconds, Decimal):
+        if not seconds.is_finite():
+            raise ValueError('seconds must be finite')
+        dec_sec = seconds
+    else:
+        raise ValueError('seconds must be numeric')
+    if dec_sec < 0:
+        raise ValueError('seconds must be non-negative')
+    if dec_sec == 0:
+        return 0
+    return int((dec_sec * Decimal(rate_micro_per_sec)).to_integral_value(rounding=ROUND_CEILING))
+
+
 def compute_track1_qwen_micro_usd(
     *,
     audio_input_tokens: int = 0,
@@ -107,10 +129,11 @@ def compute_track1_qwen_micro_usd(
     text_only_mode: bool = False,
 ) -> int:
     """Compute exact micro-USD for Qwen Omni Realtime Singapore (ceiling rounded to avoid undercount)."""
+    for val in (audio_input_tokens, text_input_tokens, audio_output_tokens, text_output_tokens):
+        if type(val) is not int or val < 0:
+            raise ValueError('token counts must be non-negative integers')
     total_tokens = audio_input_tokens + text_input_tokens + audio_output_tokens + text_output_tokens
     if total_tokens > 0:
-        if min(audio_input_tokens, text_input_tokens, audio_output_tokens, text_output_tokens) < 0:
-            raise ValueError('token counts must be non-negative')
         scaled = (
             audio_input_tokens * QWEN_SG_AUDIO_IN_MICRO_PER_1M
             + text_input_tokens * QWEN_SG_TEXT_IN_MICRO_PER_1M
@@ -118,10 +141,8 @@ def compute_track1_qwen_micro_usd(
             + text_output_tokens * QWEN_SG_TEXT_OUT_MICRO_PER_1M
         )
         return _ceil_div(scaled, 1_000_000)
-    if fallback_seconds <= 0:
-        return 0
     rate = TRACK1_TEXT_ONLY_MICRO_USD_PER_SECOND if text_only_mode else TRACK1_FALLBACK_MICRO_USD_PER_SECOND
-    return int(math.ceil(fallback_seconds * rate))
+    return _ceil_seconds_rate(fallback_seconds, rate)
 
 
 def compute_track2_gemini_micro_usd(
@@ -130,13 +151,11 @@ def compute_track2_gemini_micro_usd(
     model: str = GEMINI_LIVE_BIDI_MODEL,
 ) -> int:
     """Compute exact conservative micro-USD for Track 2 Gemini Live."""
-    if seconds <= 0:
-        return 0
     if model == GEMINI_LIVE_CONTINUOUS_MODEL:
         rate = TRACK2_TRANSLATE_MICRO_USD_PER_SECOND
     else:
         rate = TRACK2_BIDI_MICRO_USD_PER_SECOND
-    return int(math.ceil(seconds * rate))
+    return _ceil_seconds_rate(seconds, rate)
 
 
 def compute_lens_enhance_micro_usd(*, path_mode: Literal['ocr_fast', 'roi_vlm'], cache_hit: bool = False) -> int:
@@ -165,9 +184,39 @@ class VoiceLensBudgetConfig:
     ticket_rpm_limit: int = TICKET_RPM_LIMIT
     lens_rpm_limit: int = LENS_RPM_LIMIT
 
+    def __post_init__(self) -> None:
+        int_fields = (
+            ('voice_daily_budget_micro_usd', self.voice_daily_budget_micro_usd),
+            ('lens_daily_budget_micro_usd', self.lens_daily_budget_micro_usd),
+            ('gemini_daily_sublimit_micro_usd', self.gemini_daily_sublimit_micro_usd),
+            ('per_session_cap_micro_usd', self.per_session_cap_micro_usd),
+            ('free_voice_daily_seconds', self.free_voice_daily_seconds),
+            ('paid_voice_daily_seconds', self.paid_voice_daily_seconds),
+            ('free_lens_daily_cloud_calls', self.free_lens_daily_cloud_calls),
+            ('free_lens_daily_image_calls', self.free_lens_daily_image_calls),
+            ('paid_lens_daily_cloud_calls', self.paid_lens_daily_cloud_calls),
+            ('paid_lens_daily_image_calls', self.paid_lens_daily_image_calls),
+            ('ticket_rpm_limit', self.ticket_rpm_limit),
+            ('lens_rpm_limit', self.lens_rpm_limit),
+        )
+        for name, val in int_fields:
+            if type(val) is not int or val < 0:
+                raise ValueError(f'{name} must be a non-negative integer')
+        if (
+            type(self.warn_ratio) is not Decimal
+            or not self.warn_ratio.is_finite()
+            or self.warn_ratio <= 0
+            or self.warn_ratio > 1
+        ):
+            raise ValueError('warn_ratio must be a finite Decimal in (0, 1]')
+
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> 'VoiceLensBudgetConfig':
-        """Parse budget switches fail-closed (missing or invalid -> 0 micro-USD)."""
+        """Parse budget switches fail-closed (missing or invalid -> 0 micro-USD).
+
+        Explicitly setting ``CJ_GEMINI_LIVE_DAILY_SUBLIMIT_USD`` to ``'0'`` or an invalid value
+        strictly fails closed to ``0`` (never falls back to the 25% share cap).
+        """
         source = os.environ if env is None else env
 
         def _parse_usd(name: str) -> int:
@@ -181,9 +230,21 @@ class VoiceLensBudgetConfig:
 
         voice_budget = _parse_usd(SWITCH_VOICE_DAILY_BUDGET_USD)
         lens_budget = _parse_usd(SWITCH_LENS_DAILY_BUDGET_USD)
-        raw_gemini = _parse_usd(SWITCH_GEMINI_LIVE_DAILY_SUBLIMIT_USD)
         share_cap = int((Decimal(voice_budget) * TRACK2_MAX_BUDGET_SHARE).to_integral_value())
-        gemini_sublimit = min(raw_gemini, share_cap) if raw_gemini > 0 else share_cap
+
+        if SWITCH_GEMINI_LIVE_DAILY_SUBLIMIT_USD not in source:
+            gemini_sublimit = share_cap
+        else:
+            raw_val = source.get(SWITCH_GEMINI_LIVE_DAILY_SUBLIMIT_USD)
+            if raw_val is None or not raw_val.strip():
+                gemini_sublimit = 0
+            else:
+                try:
+                    parsed_gemini = usd_to_micro_usd(raw_val)
+                except ValueError:
+                    parsed_gemini = 0
+                gemini_sublimit = min(parsed_gemini, share_cap) if parsed_gemini > 0 else 0
+
         return cls(
             voice_daily_budget_micro_usd=voice_budget,
             lens_daily_budget_micro_usd=lens_budget,
@@ -249,40 +310,52 @@ class VoiceLensBudgetGuard:
             current = current.replace(tzinfo=timezone.utc)
         return current.astimezone(timezone.utc).strftime('%Y-%m-%d')
 
-    def _scope_hash(self, scope: str) -> str:
+    def scope_hash(self, scope: str, *, is_hashed: bool = False) -> str:
+        """Canonicalize a scope identifier once (avoiding double-hashing pre-hashed WS claims)."""
+        if is_hashed:
+            if type(scope) is not str or not scope.strip():
+                raise ValueError('pre-hashed scope must be a non-empty string')
+            return scope.strip()
         return hash_identifier(scope, salt=self._hash_salt)
+
+    def _scope_hash(self, scope: str) -> str:
+        return self.scope_hash(scope, is_hashed=False)
 
     def _voice_limit_seconds(self, tier: UserTier) -> int:
         return self.config.paid_voice_daily_seconds if tier == 'paid' else self.config.free_voice_daily_seconds
 
-    def get_voice_seconds_used(self, scope: str) -> int:
+    def get_voice_seconds_used(self, scope: str, *, scope_is_hashed: bool = False) -> int:
         day = self._day_key()
-        sh = self._scope_hash(scope)
+        sh = self.scope_hash(scope, is_hashed=scope_is_hashed)
         with self._lock:
             return self._voice_seconds_by_day.get(day, {}).get(sh, 0)
 
-    def record_voice_seconds(self, scope: str, seconds: int) -> int:
-        if seconds <= 0:
-            return self.get_voice_seconds_used(scope)
+    def record_voice_seconds(self, scope: str, seconds: int, *, scope_is_hashed: bool = False) -> int:
+        if type(seconds) is not int or seconds < 0:
+            raise ValueError('seconds must be a non-negative integer')
+        if seconds == 0:
+            return self.get_voice_seconds_used(scope, scope_is_hashed=scope_is_hashed)
         day = self._day_key()
-        sh = self._scope_hash(scope)
+        sh = self.scope_hash(scope, is_hashed=scope_is_hashed)
         with self._lock:
             bucket = self._voice_seconds_by_day.setdefault(day, {})
-            new_total = bucket.get(sh, 0) + int(seconds)
+            new_total = bucket.get(sh, 0) + seconds
             bucket[sh] = new_total
-            # Prune old days to stay bounded
             if len(self._voice_seconds_by_day) > 4:
                 for old_day in list(self._voice_seconds_by_day.keys()):
                     if old_day != day:
                         self._voice_seconds_by_day.pop(old_day, None)
             return new_total
 
-    def check_voice_ticket_allowed(self, *, scope: str, tier: UserTier = 'free') -> BudgetGateDecision:
-        """Pre-flight check before issuing a short-lived realtime WS ticket."""
+    def check_voice_session_allowed(
+        self,
+        *,
+        scope: str,
+        tier: UserTier = 'free',
+        scope_is_hashed: bool = False,
+    ) -> BudgetGateDecision:
+        """Check L4 global budget and L2 daily voice seconds quota WITHOUT consuming ticket RPM."""
         day = self._day_key()
-        sh = self._scope_hash(scope)
-
-        # L4 Global voice daily budget breaker (fail-closed if budget == 0)
         budget = self.config.voice_daily_budget_micro_usd
         state = self._voice_ledger.get_state(day)
         if budget <= 0 or state.tripped or state.spent_micro_usd >= budget:
@@ -293,8 +366,42 @@ class VoiceLensBudgetGuard:
                 fallback_policy='track3_on_device',
                 track2_allowed=False,
             )
+        limit_sec = self._voice_limit_seconds(tier)
+        used_sec = self.get_voice_seconds_used(scope, scope_is_hashed=scope_is_hashed)
+        remaining_sec = max(0, limit_sec - used_sec)
+        if remaining_sec <= 0:
+            return BudgetGateDecision(
+                allowed=False,
+                status_code=429,
+                code='user_daily_voice_quota_exceeded',
+                fallback_policy='track3_on_device',
+                remaining_daily_seconds=0,
+            )
+        warn_threshold = int((Decimal(budget) * self.config.warn_ratio).to_integral_value())
+        in_warn = state.warn_emitted or (warn_threshold > 0 and state.spent_micro_usd >= warn_threshold)
+        track2_allowed = (not in_warn) and self.is_track2_budget_available()
+        return BudgetGateDecision(
+            allowed=True,
+            status_code=200,
+            code='ok',
+            fallback_policy='track3_on_device',
+            text_only_economy_mode=in_warn,
+            track2_allowed=track2_allowed,
+            remaining_daily_seconds=remaining_sec,
+        )
 
-        # L2 Sliding-window ticket RPM
+    def check_voice_ticket_allowed(
+        self,
+        *,
+        scope: str,
+        tier: UserTier = 'free',
+        scope_is_hashed: bool = False,
+    ) -> BudgetGateDecision:
+        """Pre-flight check before issuing a short-lived realtime WS ticket (includes RPM)."""
+        sh = self.scope_hash(scope, is_hashed=scope_is_hashed)
+        base = self.check_voice_session_allowed(scope=sh, tier=tier, scope_is_hashed=True)
+        if not base.allowed:
+            return base
         rpm = self._rpm.check_and_record(
             f'vl2:ticket:{sh}',
             float(self._mono()),
@@ -308,33 +415,7 @@ class VoiceLensBudgetGuard:
                 fallback_policy='track3_on_device',
                 retry_after_seconds=rpm.retry_after_seconds,
             )
-
-        # L2 Per-user daily voice seconds quota
-        limit_sec = self._voice_limit_seconds(tier)
-        used_sec = self.get_voice_seconds_used(scope)
-        remaining_sec = max(0, limit_sec - used_sec)
-        if remaining_sec <= 0:
-            return BudgetGateDecision(
-                allowed=False,
-                status_code=429,
-                code='user_daily_voice_quota_exceeded',
-                fallback_policy='track3_on_device',
-                remaining_daily_seconds=0,
-            )
-
-        warn_threshold = int((Decimal(budget) * self.config.warn_ratio).to_integral_value())
-        in_warn = state.warn_emitted or (warn_threshold > 0 and state.spent_micro_usd >= warn_threshold)
-        track2_allowed = (not in_warn) and self.is_track2_budget_available()
-
-        return BudgetGateDecision(
-            allowed=True,
-            status_code=200,
-            code='ok',
-            fallback_policy='track3_on_device',
-            text_only_economy_mode=in_warn,
-            track2_allowed=track2_allowed,
-            remaining_daily_seconds=remaining_sec,
-        )
+        return base
 
     def is_track2_budget_available(self) -> bool:
         """Return True only when Track 2 (Gemini) daily sublimit is positive and not yet exhausted."""
@@ -359,12 +440,17 @@ class VoiceLensBudgetGuard:
         track: Literal['track1_qwen', 'track2_gemini'],
         delta_micro_usd: int,
         billed_seconds: int = 0,
+        scope_is_hashed: bool = False,
     ) -> dict[str, object]:
         """Atomically charge micro-USD to voice ledger (+ Track 2 sublimit & global ledger)."""
+        if type(delta_micro_usd) is not int or delta_micro_usd < 0:
+            raise ValueError('delta_micro_usd must be a non-negative integer')
+        if type(billed_seconds) is not int or billed_seconds < 0:
+            raise ValueError('billed_seconds must be a non-negative integer')
         day = self._day_key()
         if billed_seconds > 0:
-            self.record_voice_seconds(scope, billed_seconds)
-        delta = max(0, int(delta_micro_usd))
+            self.record_voice_seconds(scope, billed_seconds, scope_is_hashed=scope_is_hashed)
+        delta = delta_micro_usd
         voice_update = self._voice_ledger.add_cost(
             day,
             delta,
@@ -426,34 +512,14 @@ class VoiceLensBudgetGuard:
         uses_image_vlm: bool = False,
         cache_hit: bool = False,
     ) -> BudgetGateDecision:
-        """Check L2 per-user quota + RPM and L4 daily Lens budget; charge micro-USD on allow."""
+        """Atomically check L2 per-user quota + RPM and L4 daily Lens budget (spent + cost <= budget)."""
         day = self._day_key()
         sh = self._scope_hash(scope)
-
         budget = self.config.lens_daily_budget_micro_usd
-        state = self._lens_ledger.get_state(day)
-        if budget <= 0 or state.tripped or state.spent_micro_usd >= budget:
-            return BudgetGateDecision(
-                allowed=False,
-                status_code=503,
-                code='service_budget_paused',
-                fallback_policy='track3_on_device',
-            )
-
-        rpm = self._rpm.check_and_record(
-            f'vl2:lens:{sh}',
-            float(self._mono()),
-            windows=((MINUTE_SECONDS, self.config.lens_rpm_limit),),
+        cost = compute_lens_enhance_micro_usd(
+            path_mode='roi_vlm' if uses_image_vlm else 'ocr_fast',
+            cache_hit=cache_hit,
         )
-        if not rpm.allowed:
-            return BudgetGateDecision(
-                allowed=False,
-                status_code=429,
-                code='lens_rpm_limit_exceeded',
-                fallback_policy='track3_on_device',
-                retry_after_seconds=rpm.retry_after_seconds,
-            )
-
         total_limit = (
             self.config.paid_lens_daily_cloud_calls if tier == 'paid' else self.config.free_lens_daily_cloud_calls
         )
@@ -461,46 +527,79 @@ class VoiceLensBudgetGuard:
             self.config.paid_lens_daily_image_calls if tier == 'paid' else self.config.free_lens_daily_image_calls
         )
 
-        # Pre-check image sub-quota first if image VLM is requested so we don't burn total count on failure
-        if uses_image_vlm:
-            img_ok, _ = self._daily_quota.check_and_increment(day, f'lens_img:{sh}', img_limit)
-            if not img_ok:
+        alert_payload: dict[str, object] | None = None
+        with self._lock:
+            state = self._lens_ledger.get_state(day)
+            if budget <= 0 or state.tripped or (state.spent_micro_usd + cost > budget):
+                return BudgetGateDecision(
+                    allowed=False,
+                    status_code=503,
+                    code='service_budget_paused',
+                    fallback_policy='track3_on_device',
+                )
+
+            rpm = self._rpm.check_and_record(
+                f'vl2:lens:{sh}',
+                float(self._mono()),
+                windows=((MINUTE_SECONDS, self.config.lens_rpm_limit),),
+            )
+            if not rpm.allowed:
                 return BudgetGateDecision(
                     allowed=False,
                     status_code=429,
-                    code='user_daily_lens_image_quota_exceeded',
+                    code='lens_rpm_limit_exceeded',
+                    fallback_policy='track3_on_device',
+                    retry_after_seconds=rpm.retry_after_seconds,
+                )
+
+            # Check total daily quota before charging image sub-quota when image call requested
+            if uses_image_vlm:
+                cur_total = self._daily_quota.get_count(day, f'lens_all:{sh}')
+                if cur_total >= total_limit:
+                    return BudgetGateDecision(
+                        allowed=False,
+                        status_code=429,
+                        code='user_daily_lens_quota_exceeded',
+                        fallback_policy='track3_on_device',
+                        remaining_daily_calls=0,
+                    )
+                img_ok, _ = self._daily_quota.check_and_increment(day, f'lens_img:{sh}', img_limit)
+                if not img_ok:
+                    return BudgetGateDecision(
+                        allowed=False,
+                        status_code=429,
+                        code='user_daily_lens_image_quota_exceeded',
+                        fallback_policy='track3_on_device',
+                        remaining_daily_calls=0,
+                    )
+
+            ok, count = self._daily_quota.check_and_increment(day, f'lens_all:{sh}', total_limit)
+            if not ok:
+                return BudgetGateDecision(
+                    allowed=False,
+                    status_code=429,
+                    code='user_daily_lens_quota_exceeded',
                     fallback_policy='track3_on_device',
                     remaining_daily_calls=0,
                 )
 
-        ok, count = self._daily_quota.check_and_increment(day, f'lens_all:{sh}', total_limit)
-        if not ok:
-            return BudgetGateDecision(
-                allowed=False,
-                status_code=429,
-                code='user_daily_lens_quota_exceeded',
-                fallback_policy='track3_on_device',
-                remaining_daily_calls=0,
+            update = self._lens_ledger.add_cost(
+                day,
+                cost,
+                budget_micro_usd=budget,
+                warn_ratio=self.config.warn_ratio,
             )
+            if update.trip_triggered and self._on_alert is not None:
+                alert_payload = {
+                    'event_type': 'budget_tripped',
+                    'domain': 'live_lens',
+                    'day_key': day,
+                    'spent_micro_usd': update.state.spent_micro_usd,
+                    'budget_micro_usd': budget,
+                }
 
-        cost = compute_lens_enhance_micro_usd(
-            path_mode='roi_vlm' if uses_image_vlm else 'ocr_fast',
-            cache_hit=cache_hit,
-        )
-        update = self._lens_ledger.add_cost(
-            day,
-            cost,
-            budget_micro_usd=budget,
-            warn_ratio=self.config.warn_ratio,
-        )
-        if update.trip_triggered and self._on_alert is not None:
-            self._on_alert({
-                'event_type': 'budget_tripped',
-                'domain': 'live_lens',
-                'day_key': day,
-                'spent_micro_usd': update.state.spent_micro_usd,
-                'budget_micro_usd': budget,
-            })
+        if alert_payload is not None and self._on_alert is not None:
+            self._on_alert(alert_payload)
         return BudgetGateDecision(
             allowed=True,
             status_code=200,

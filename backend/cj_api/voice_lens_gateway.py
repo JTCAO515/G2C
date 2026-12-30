@@ -112,15 +112,35 @@ class VoiceConcurrencyError(RuntimeError):
     """Raised when a scope already has an active realtime WS stream (limit = 1)."""
 
 
+_WEAK_SECRET_MARKERS = (
+    b'changeme',
+    b'placeholder',
+    b'example',
+    b'default',
+    b'password',
+    b'secret_key',
+    b'test_secret',
+)
+
+
+def _assert_strong_ticket_secret(secret: bytes) -> bytes:
+    if type(secret) is not bytes or len(secret) < MIN_TICKET_SECRET_BYTES:
+        raise VoiceTicketNotConfiguredError('voice ticket secret_key must be >= 32 bytes')
+    if len(set(secret)) < 8:
+        raise VoiceTicketNotConfiguredError('voice ticket secret_key has insufficient entropy')
+    lower = secret.lower()
+    if any(marker in lower for marker in _WEAK_SECRET_MARKERS):
+        raise VoiceTicketNotConfiguredError('voice ticket secret_key must not use placeholder text')
+    return secret
+
+
 def resolve_voice_ticket_secret(
     secret_key: bytes | None = None,
     *,
     env: Mapping[str, str] | None = None,
 ) -> bytes:
     if secret_key is not None:
-        if type(secret_key) is not bytes or len(secret_key) < MIN_TICKET_SECRET_BYTES:
-            raise VoiceTicketNotConfiguredError('voice ticket secret_key must be >= 32 bytes')
-        return secret_key
+        return _assert_strong_ticket_secret(secret_key)
     source = os.environ if env is None else env
     raw_b64 = (source.get(SWITCH_VOICE_TICKET_SECRET_B64) or '').strip()
     if not raw_b64:
@@ -129,9 +149,7 @@ def resolve_voice_ticket_secret(
         decoded = base64.b64decode(raw_b64, validate=True)
     except ValueError as exc:
         raise VoiceTicketNotConfiguredError('invalid base64 ticket secret') from exc
-    if len(decoded) < MIN_TICKET_SECRET_BYTES:
-        raise VoiceTicketNotConfiguredError('voice ticket secret must be >= 32 bytes')
-    return decoded
+    return _assert_strong_ticket_secret(decoded)
 
 
 def extract_ticket_from_subprotocols(subprotocols: Sequence[str]) -> tuple[str | None, str | None]:
@@ -188,6 +206,7 @@ class VerifiedVoiceTicketClaims:
     vad_mode: str
     assigned_track: AssignedTrack
     tier: UserTier
+    pool_region: PoolRegion = 'overseas'
 
 
 class VoiceRealtimeTicketService:
@@ -200,13 +219,15 @@ class VoiceRealtimeTicketService:
         env: Mapping[str, str] | None = None,
         ws_url: str = 'wss://api.go2china.space/v1/voice/realtime',
         max_concurrent_per_scope: int = 1,
+        max_tracked_jtis: int = MAX_TRACKED_JTIS,
         clock: Callable[[], float] = time.time,
-        hash_salt: str = 'voice-lens-ticket',
+        hash_salt: str = 'voice-lens-2',
     ) -> None:
         self._explicit_secret = secret_key
         self._env = env
         self._ws_url = ws_url
         self._max_concurrent = max(1, int(max_concurrent_per_scope))
+        self._max_tracked_jtis = max(1, int(max_tracked_jtis))
         self._clock = clock
         self._hash_salt = hash_salt
         self._lock = threading.Lock()
@@ -216,13 +237,11 @@ class VoiceRealtimeTicketService:
     def _secret(self) -> bytes:
         return resolve_voice_ticket_secret(self._explicit_secret, env=self._env)
 
-    def _evict_expired_jtis_locked(self, now_int: int) -> None:
-        if len(self._consumed_jtis) < MAX_TRACKED_JTIS:
+    def _prune_expired_jtis_locked(self, now_int: int) -> None:
+        if len(self._consumed_jtis) < self._max_tracked_jtis:
             return
         for jti in [k for k, exp in self._consumed_jtis.items() if exp <= now_int]:
             self._consumed_jtis.pop(jti, None)
-        while len(self._consumed_jtis) >= MAX_TRACKED_JTIS:
-            self._consumed_jtis.pop(next(iter(self._consumed_jtis)), None)
 
     def issue(
         self,
@@ -238,18 +257,22 @@ class VoiceRealtimeTicketService:
         session_cap_micro_usd: int,
         text_only_economy_mode: bool = False,
         ttl_seconds: int = WS_TICKET_TTL_SECONDS,
+        pool_region: PoolRegion = 'overseas',
+        scope_is_hashed: bool = False,
     ) -> IssuedVoiceTicket:
         secret = self._secret()
         if scene not in SUPPORTED_SCENES:
             raise ValueError('unsupported scene')
         if vad_mode not in SUPPORTED_VAD_MODES:
             raise ValueError('unsupported vad_mode')
+        if pool_region not in ('overseas', 'cn_mainland'):
+            raise ValueError('unsupported pool_region')
         if not (15 <= ttl_seconds <= 60):
             raise ValueError('ttl_seconds must be in [15, 60]')
 
         norm_me = normalize_voice_lens_locale(me_lang)
         norm_other = normalize_voice_lens_locale(other_lang)
-        scope_hash = hash_identifier(scope, salt=self._hash_salt)
+        scope_hash = scope.strip() if scope_is_hashed else hash_identifier(scope, salt=self._hash_salt)
         now_ts = int(self._clock())
         exp = now_ts + ttl_seconds
         jti = secrets.token_hex(12)
@@ -265,6 +288,7 @@ class VoiceRealtimeTicketService:
             'vm': vad_mode,
             'tr': assigned_track,
             'ti': tier,
+            'pr': pool_region,
         }
         payload_b64 = base64.urlsafe_b64encode(
             json.dumps(claims, separators=(',', ':'), sort_keys=True).encode('utf-8')
@@ -293,14 +317,19 @@ class VoiceRealtimeTicketService:
         if rest.count('.') != 1:
             raise VoiceTicketError('malformed ticket')
         payload_b64, sig_b64 = rest.split('.', 1)
-        expected = hmac.new(secret, payload_b64.encode('ascii'), hashlib.sha256).digest()
+        try:
+            payload_ascii = payload_b64.encode('ascii')
+            sig_b64.encode('ascii')
+        except UnicodeEncodeError as exc:
+            raise VoiceTicketError('non-ascii ticket rejected') from exc
+        expected = hmac.new(secret, payload_ascii, hashlib.sha256).digest()
         expected_b64 = base64.urlsafe_b64encode(expected).decode('ascii').rstrip('=')
         if not hmac.compare_digest(expected_b64, sig_b64):
             raise VoiceTicketError('ticket signature mismatch')
         padded = payload_b64 + '=' * (-len(payload_b64) % 4)
         try:
             claims = json.loads(base64.urlsafe_b64decode(padded.encode('ascii')).decode('utf-8'))
-        except (ValueError, UnicodeDecodeError) as exc:
+        except (ValueError, UnicodeDecodeError, UnicodeEncodeError) as exc:
             raise VoiceTicketError('ticket payload unreadable') from exc
         if type(claims) is not dict or claims.get('p') != 'voice_realtime_v1':
             raise VoiceTicketError('ticket purpose mismatch')
@@ -309,15 +338,19 @@ class VoiceRealtimeTicketService:
         exp = claims.get('e')
         jti = str(claims.get('j') or '')
         scope_hash = str(claims.get('sh') or '')
-        if not jti or not scope_hash or type(exp) is not int:
+        pool_region = claims.get('pr')
+        if not jti or not scope_hash or type(exp) is not int or pool_region not in ('overseas', 'cn_mainland'):
             raise VoiceTicketError('ticket claims incomplete')
         if now_int >= exp:
             raise VoiceTicketError('ticket expired')
 
         with self._lock:
-            self._evict_expired_jtis_locked(now_int)
+            self._prune_expired_jtis_locked(now_int)
             if jti in self._consumed_jtis:
                 raise VoiceTicketError('ticket jti replayed')
+            # Fail-closed: never evict unexpired JTIs when replay store is saturated
+            if len(self._consumed_jtis) >= self._max_tracked_jtis:
+                raise VoiceTicketError('ticket replay store capacity reached')
             self._consumed_jtis[jti] = exp
 
         return VerifiedVoiceTicketClaims(
@@ -330,6 +363,7 @@ class VoiceRealtimeTicketService:
             vad_mode=str(claims['vm']),
             assigned_track=claims['tr'],
             tier='paid' if claims.get('ti') == 'paid' else 'free',
+            pool_region=pool_region,
         )
 
     def acquire_stream_slot(self, scope_hash: str) -> None:
@@ -505,6 +539,7 @@ class ActiveVoiceSession:
     in_standby: bool = False
     session_spent_micro_usd: int = 0
     total_uplink_bytes: int = 0
+    unbilled_speech_bytes: int = 0
     closed: bool = False
     close_code: int | None = None
     rollover: SlidingWindowRollover = field(default_factory=SlidingWindowRollover)
@@ -643,8 +678,9 @@ class ThreeTrackVoiceScheduler:
         if self.tickets is None:
             raise VoiceTicketNotConfiguredError('ticket_service is required to issue WS tickets')
 
+        canonical_scope_hash = self.budget.scope_hash(scope)
         issued = self.tickets.issue(
-            scope=scope,
+            scope=canonical_scope_hash,
             me_lang=me_lang,
             other_lang=other_lang,
             scene=scene,
@@ -654,6 +690,8 @@ class ThreeTrackVoiceScheduler:
             remaining_daily_seconds=gate.remaining_daily_seconds,
             session_cap_micro_usd=self.budget.config.per_session_cap_micro_usd,
             text_only_economy_mode=gate.text_only_economy_mode,
+            pool_region=pool_region,
+            scope_is_hashed=True,
         )
         payload = issued.to_public_dict()
         payload['track_label'] = TRACK_LABELS_I18N[assigned][loc]
@@ -697,21 +735,38 @@ class ThreeTrackVoiceScheduler:
         *,
         scope: str,
         claims: VerifiedVoiceTicketClaims,
-        pool_region: PoolRegion = 'overseas',
+        pool_region: PoolRegion | None = None,
+        scope_is_hashed: bool = False,
     ) -> tuple[ActiveVoiceSession, dict[str, object]]:
-        """Open a live gateway session, acquiring a key lease (or falling back cleanly)."""
+        """Open a live gateway session, honoring signed pool_region & unified scope_hash without double RPM."""
         now = float(self._clock())
-        gate = self.budget.check_voice_ticket_allowed(scope=scope, tier=claims.tier)
+        effective_region: PoolRegion = claims.pool_region if pool_region is None else pool_region
+        if effective_region != claims.pool_region:
+            raise ValueError('session pool_region mismatch with signed ticket claims')
+        resolved_scope_hash = (
+            claims.scope_hash
+            if scope_is_hashed or scope == claims.scope_hash
+            else self.budget.scope_hash(scope)
+        )
+        if resolved_scope_hash != claims.scope_hash:
+            raise ValueError('session scope mismatch with signed ticket claims')
+        gate = self.budget.check_voice_session_allowed(
+            scope=resolved_scope_hash,
+            tier=claims.tier,
+            scope_is_hashed=True,
+        )
         track = claims.assigned_track
+        if effective_region == 'cn_mainland' and track == 'track2_gemini':
+            track = 'track3_on_device'
         lease: KeyLease | None = None
 
         if gate.allowed:
             try:
-                lease = self._acquire_for_track(track, pool_region=pool_region)
+                lease = self._acquire_for_track(track, pool_region=effective_region)
             except KeyPoolExhaustedError:
-                if track == 'track1_qwen' and pool_region == 'overseas' and gate.track2_allowed:
+                if track == 'track1_qwen' and effective_region == 'overseas' and gate.track2_allowed:
                     try:
-                        lease = self._acquire_for_track('track2_gemini', pool_region=pool_region)
+                        lease = self._acquire_for_track('track2_gemini', pool_region='overseas')
                         track = 'track2_gemini'
                     except KeyPoolExhaustedError:
                         track = 'track3_on_device'
@@ -722,14 +777,14 @@ class ThreeTrackVoiceScheduler:
 
         session = ActiveVoiceSession(
             session_id=f'vls_{secrets.token_hex(8)}',
-            scope=scope,
-            scope_hash=claims.scope_hash,
+            scope=resolved_scope_hash,
+            scope_hash=resolved_scope_hash,
             tier=claims.tier,
             me_lang=claims.me_lang,
             other_lang=claims.other_lang,
             scene=claims.scene,
             vad_mode=claims.vad_mode,
-            pool_region=pool_region,
+            pool_region=effective_region,
             active_track=track,
             key_lease=lease,
             text_only_economy_mode=gate.text_only_economy_mode,
@@ -741,13 +796,20 @@ class ThreeTrackVoiceScheduler:
         loc = normalize_voice_lens_locale(claims.me_lang)
         if track == 'track3_on_device':
             session.closed = True
-            session.close_code = WS_CLOSE_UPSTREAM_UNAVAILABLE_FALLBACK_TRACK3
+            session.close_code = (
+                WS_CLOSE_UPSTREAM_UNAVAILABLE_FALLBACK_TRACK3
+                if gate.allowed
+                else WS_CLOSE_BUDGET_FALLBACK_TRACK3
+            )
+            notice_key = 'cloud_capacity' if gate.allowed else (
+                gate.code if gate.code in FALLBACK_NOTICES_I18N else 'service_budget_paused'
+            )
             event: dict[str, object] = {
                 'type': 'fallback.offline',
                 'reason': 'cloud_capacity' if gate.allowed else gate.code,
                 'fallback': 'track3_on_device',
                 'close_code': session.close_code,
-                'notice': FALLBACK_NOTICES_I18N['cloud_capacity'][loc],
+                'notice': FALLBACK_NOTICES_I18N[notice_key][loc],
             }
             return session, event
 
@@ -755,6 +817,7 @@ class ThreeTrackVoiceScheduler:
             'type': 'session.ready',
             'session_id': session.session_id,
             'track': track,
+            'pool_region': effective_region,
             'track_label': TRACK_LABELS_I18N[track][loc],
             'key_alias': lease.alias if lease else None,
             'key_fingerprint': lease.fingerprint if lease else None,
@@ -860,8 +923,7 @@ class ThreeTrackVoiceScheduler:
 
         # Step 3: All cloud tracks exhausted -> seamless Track 3 ($0 on-device) takeover
         session.active_track = 'track3_on_device'
-        session.closed = True
-        session.close_code = WS_CLOSE_UPSTREAM_UNAVAILABLE_FALLBACK_TRACK3
+        self.close_session(session, close_code=WS_CLOSE_UPSTREAM_UNAVAILABLE_FALLBACK_TRACK3)
         return {
             'type': 'fallback.offline',
             'reason': 'cloud_capacity',
@@ -871,6 +933,105 @@ class ThreeTrackVoiceScheduler:
             'notice': FALLBACK_NOTICES_I18N['cloud_capacity'][loc],
         }
 
+    def _demote_track2_due_to_budget(
+        self,
+        session: ActiveVoiceSession,
+        *,
+        reason: str,
+    ) -> dict[str, object]:
+        """Leave Track 2 cleanly on sublimit/80%-warn WITHOUT falsely failing healthy Gemini keys."""
+        loc = normalize_voice_lens_locale(session.me_lang)
+        summary = session.rollover.build_seed_summary()
+        self._release_lease(session.key_lease)
+        session.key_lease = None
+        session.track2_started_at = None
+
+        t1_pool = self._pool_for_track1(session.pool_region)
+        if t1_pool is not None and t1_pool.has_available_slot():
+            try:
+                t1_lease = t1_pool.acquire()
+                session.active_track = 'track1_qwen'
+                session.key_lease = t1_lease
+                return {
+                    'type': 'track.switched',
+                    'track': 'track1_qwen',
+                    'track_label': TRACK_LABELS_I18N['track1_qwen'][loc],
+                    'key_alias': t1_lease.alias,
+                    'key_fingerprint': t1_lease.fingerprint,
+                    'text_only_economy_mode': session.text_only_economy_mode,
+                    'continuity_summary': summary,
+                    'reason': reason,
+                }
+            except KeyPoolExhaustedError:
+                pass
+
+        session.active_track = 'track3_on_device'
+        self.close_session(session, close_code=WS_CLOSE_BUDGET_FALLBACK_TRACK3)
+        return {
+            'type': 'fallback.offline',
+            'reason': reason,
+            'fallback': 'track3_on_device',
+            'close_code': WS_CLOSE_BUDGET_FALLBACK_TRACK3,
+            'continuity_summary': summary,
+            'notice': FALLBACK_NOTICES_I18N['service_budget_paused'][loc],
+        }
+
+    def _apply_budget_post_charge(
+        self,
+        session: ActiveVoiceSession,
+        charge_state: Mapping[str, object],
+        events: list[dict[str, object]],
+    ) -> None:
+        loc = normalize_voice_lens_locale(session.me_lang)
+        warn_active = bool(charge_state.get('warn_active'))
+        tripped = bool(charge_state.get('tripped'))
+        gemini_tripped = bool(charge_state.get('gemini_sublimit_tripped'))
+
+        # 80% global budget warning -> switch Track 1 to text-only AND immediately demote Track 2!
+        if warn_active and not session.text_only_economy_mode:
+            session.text_only_economy_mode = True
+            events.append({
+                'type': 'budget.notice',
+                'level': 'warning_80pct',
+                'text_only_economy_mode': True,
+                'notice': FALLBACK_NOTICES_I18N['budget_warn_text_only'][loc],
+            })
+
+        # Hard trip: global 100%, per-session $0.06 cap, or per-user daily seconds quota exhausted
+        session_cap = self.budget.config.per_session_cap_micro_usd
+        used_sec = self.budget.get_voice_seconds_used(session.scope_hash, scope_is_hashed=True)
+        sec_limit = (
+            self.budget.config.paid_voice_daily_seconds
+            if session.tier == 'paid'
+            else self.budget.config.free_voice_daily_seconds
+        )
+        quota_exhausted = used_sec >= sec_limit
+
+        if tripped or session.session_spent_micro_usd >= session_cap or quota_exhausted:
+            if tripped:
+                reason = 'service_budget_paused'
+            elif quota_exhausted:
+                reason = 'user_daily_voice_quota_exceeded'
+            else:
+                reason = 'session_budget_cap'
+            self.close_session(session, close_code=WS_CLOSE_BUDGET_FALLBACK_TRACK3)
+            events.append({
+                'type': 'fallback.offline',
+                'reason': reason,
+                'fallback': 'track3_on_device',
+                'close_code': WS_CLOSE_BUDGET_FALLBACK_TRACK3,
+                'notice': FALLBACK_NOTICES_I18N[reason][loc],
+            })
+            return
+
+        if session.active_track == 'track2_gemini' and (gemini_tripped or warn_active):
+            demote_reason = (
+                'track2_sublimit_return_to_track1'
+                if gemini_tripped
+                else 'budget_warn_demote_track2'
+            )
+            events.append(self._demote_track2_due_to_budget(session, reason=demote_reason))
+
     def ingest_audio_chunk(
         self,
         session: ActiveVoiceSession,
@@ -878,12 +1039,11 @@ class ThreeTrackVoiceScheduler:
         pcm_bytes: bytes,
         is_speech: bool,
     ) -> list[dict[str, object]]:
-        """Meter uplink PCM bytes, enforce 12s silence standby, and enforce per-session/global budget."""
+        """Meter uplink PCM bytes & seconds, enforce 12s silence standby and per-session/global budget."""
         if session.closed:
             return []
         now = float(self._clock())
         events: list[dict[str, object]] = []
-        loc = normalize_voice_lens_locale(session.me_lang)
 
         if not is_speech:
             idle = now - session.last_audio_at
@@ -906,6 +1066,9 @@ class ThreeTrackVoiceScheduler:
         session.in_standby = False
         session.last_audio_at = now
         session.total_uplink_bytes += len(pcm_bytes)
+        session.unbilled_speech_bytes += len(pcm_bytes)
+        whole_seconds = session.unbilled_speech_bytes // AUDIO_UPLINK_BYTES_PER_SECOND
+        session.unbilled_speech_bytes %= AUDIO_UPLINK_BYTES_PER_SECOND
         chunk_seconds = len(pcm_bytes) / float(AUDIO_UPLINK_BYTES_PER_SECOND)
 
         if session.active_track == 'track1_qwen':
@@ -914,31 +1077,25 @@ class ThreeTrackVoiceScheduler:
                 text_only_mode=session.text_only_economy_mode,
             )
             charge_state = self.budget.charge_voice_micro_usd(
-                scope=session.scope,
+                scope=session.scope_hash,
                 track='track1_qwen',
                 delta_micro_usd=delta_micro,
+                billed_seconds=whole_seconds,
+                scope_is_hashed=True,
             )
         elif session.active_track == 'track2_gemini':
             delta_micro = compute_track2_gemini_micro_usd(seconds=chunk_seconds)
             charge_state = self.budget.charge_voice_micro_usd(
-                scope=session.scope,
+                scope=session.scope_hash,
                 track='track2_gemini',
                 delta_micro_usd=delta_micro,
+                billed_seconds=whole_seconds,
+                scope_is_hashed=True,
             )
         else:
             return events
 
         session.session_spent_micro_usd += delta_micro
-
-        # Check 80% global budget warning -> switch Track 1 to text-only + disable Track 2
-        if charge_state['warn_active'] and not session.text_only_economy_mode:
-            session.text_only_economy_mode = True
-            events.append({
-                'type': 'budget.notice',
-                'level': 'warning_80pct',
-                'text_only_economy_mode': True,
-                'notice': FALLBACK_NOTICES_I18N['budget_warn_text_only'][loc],
-            })
 
         # Check Track 2 continuous 180s recovery probe back to Track 1
         if (
@@ -963,22 +1120,7 @@ class ThreeTrackVoiceScheduler:
                 except KeyPoolExhaustedError:
                     pass
 
-        # Check hard trip: global 100%, Track 2 sublimit (with no Track 1), or per-session $0.06 cap
-        session_cap = self.budget.config.per_session_cap_micro_usd
-        if charge_state['tripped'] or session.session_spent_micro_usd >= session_cap:
-            reason = 'service_budget_paused' if charge_state['tripped'] else 'session_budget_cap'
-            self.close_session(session, close_code=WS_CLOSE_BUDGET_FALLBACK_TRACK3)
-            events.append({
-                'type': 'fallback.offline',
-                'reason': reason,
-                'fallback': 'track3_on_device',
-                'close_code': WS_CLOSE_BUDGET_FALLBACK_TRACK3,
-                'notice': FALLBACK_NOTICES_I18N[reason][loc],
-            })
-        elif session.active_track == 'track2_gemini' and charge_state['gemini_sublimit_tripped']:
-            # Try returning to Track 1; otherwise fall back to Track 3
-            events.append(self.handle_upstream_failure(session, error_code='QuotaExceeded'))
-
+        self._apply_budget_post_charge(session, charge_state, events)
         return events
 
     def complete_turn(
@@ -995,9 +1137,13 @@ class ThreeTrackVoiceScheduler:
         ttfa_ms: float | None = None,
         billed_seconds: int = 0,
     ) -> list[dict[str, object]]:
-        """Finalize one interpreted turn, meter exact tokens, record SLOs, and rollover if needed."""
+        """Finalize one interpreted turn, meter exact tokens, enforce caps/warn/trip, and rollover."""
+        if session.closed:
+            return []
         now = float(self._clock())
         events: list[dict[str, object]] = []
+        charge_state: Mapping[str, object] | None = None
+
         if session.active_track == 'track1_qwen':
             if ttft_ms is not None:
                 self.latency.record('track1_ttft_ms', ttft_ms)
@@ -1010,18 +1156,27 @@ class ThreeTrackVoiceScheduler:
                 text_output_tokens=text_output_tokens,
             )
             if delta > 0 or billed_seconds > 0:
-                self.budget.charge_voice_micro_usd(
-                    scope=session.scope,
+                charge_state = self.budget.charge_voice_micro_usd(
+                    scope=session.scope_hash,
                     track='track1_qwen',
                     delta_micro_usd=delta,
                     billed_seconds=billed_seconds,
+                    scope_is_hashed=True,
                 )
                 session.session_spent_micro_usd += delta
         elif session.active_track == 'track2_gemini':
             if ttfa_ms is not None:
                 self.latency.record('track2_ttfa_ms', ttfa_ms)
-            if billed_seconds > 0:
-                self.budget.record_voice_seconds(session.scope, billed_seconds)
+            delta = compute_track2_gemini_micro_usd(seconds=float(billed_seconds)) if billed_seconds > 0 else 0
+            if delta > 0 or billed_seconds > 0:
+                charge_state = self.budget.charge_voice_micro_usd(
+                    scope=session.scope_hash,
+                    track='track2_gemini',
+                    delta_micro_usd=delta,
+                    billed_seconds=billed_seconds,
+                    scope_is_hashed=True,
+                )
+                session.session_spent_micro_usd += delta
 
         if session.key_lease is not None:
             pool = (
@@ -1042,6 +1197,11 @@ class ThreeTrackVoiceScheduler:
                 model=session.current_model(),
             ),
         })
+
+        if charge_state is not None:
+            self._apply_budget_post_charge(session, charge_state, events)
+            if session.closed:
+                return events
 
         # Execute 8-turn / 180s / 2800-token seamless rollover on Track 1 to eliminate O(N^2) cost
         ctx_delta = audio_input_tokens + text_input_tokens + audio_output_tokens + text_output_tokens
@@ -1068,6 +1228,9 @@ class ThreeTrackVoiceScheduler:
     def close_session(self, session: ActiveVoiceSession, *, close_code: int = 1000) -> None:
         if session.closed:
             return
+        if session.unbilled_speech_bytes > 0:
+            self.budget.record_voice_seconds(session.scope_hash, 1, scope_is_hashed=True)
+            session.unbilled_speech_bytes = 0
         session.closed = True
         session.close_code = close_code
         self._release_lease(session.key_lease)

@@ -51,6 +51,7 @@ from cj_api.voice_lens_budget import (
     VoiceLensBudgetGuard,
     VoiceLensLatencyTracker,
     compute_track1_qwen_micro_usd,
+    compute_track2_gemini_micro_usd,
 )
 from cj_api.voice_lens_config import (
     AIGC_CONTENT_PRODUCER,
@@ -62,6 +63,7 @@ from cj_api.voice_lens_config import (
     PROVIDER_DASHSCOPE_CN,
     PROVIDER_DASHSCOPE_SG,
     PROVIDER_GEMINI_LIVE,
+    PROVIDER_IOS_ON_DEVICE,
     QWEN_OMNI_REALTIME_MODEL,
     SWITCH_LIVE_LENS_ENHANCE_ENABLED,
     SWITCH_VOICE_LENS_2_ENABLED,
@@ -76,6 +78,7 @@ from cj_api.voice_lens_config import (
 )
 from cj_api.voice_lens_enhance import (
     LiveLensEnhanceEngine,
+    LiveLensPayloadError,
     LiveLensPrivacyViolationError,
     compute_china_tax_refund_estimate,
     detect_sensitive_privacy_reason,
@@ -88,6 +91,8 @@ from cj_api.voice_lens_gateway import (
     ThreeTrackVoiceScheduler,
     Track2GeminiPolicy,
     VoiceRealtimeTicketService,
+    VoiceTicketError,
+    VoiceTicketNotConfiguredError,
 )
 from cj_api.voice_lens_i18n import (
     ALLERGEN_CROSS_CONTAMINATION_I18N,
@@ -106,6 +111,10 @@ from cj_api.voice_lens_key_pool import (
     ProviderKeyPool,
 )
 from cj_api.voice_lens_routes import VoiceLensRuntimeService
+
+
+STRONG_TEST_SECRET = bytes(range(1, 33))
+STRONG_TEST_SECRET_ALT = bytes(range(33, 65))
 
 
 def _make_clean_jpeg_bytes() -> bytes:
@@ -321,7 +330,7 @@ class TestThreeTrackSchedulerBudgetAndSLO(unittest.TestCase):
             on_budget_alert=(alerts.append if alerts is not None else None),
         )
         tickets = VoiceRealtimeTicketService(
-            secret_key=b's' * 32,
+            secret_key=STRONG_TEST_SECRET,
             clock=lambda: clock_box[0],
         )
         return ThreeTrackVoiceScheduler(
@@ -767,7 +776,7 @@ class TestVoiceLensFastAPIRoutes(unittest.TestCase):
             pool_region='overseas',
             slots=[KeySlotConfig('sg-1', PROVIDER_DASHSCOPE_SG, 'sk-test-1', 'overseas', priority=1)],
         )
-        tickets = VoiceRealtimeTicketService(secret_key=b'k' * 32)
+        tickets = VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET_ALT)
         scheduler = ThreeTrackVoiceScheduler(
             track1_overseas_pool=t1,
             budget_guard=budget,
@@ -912,6 +921,562 @@ class TestVoiceLens8LangParity(unittest.TestCase):
 
         self.assertEqual(set(ALLERGEN_CROSS_CONTAMINATION_I18N.keys()), expected)
         self.assertEqual(set(OTC_NON_CLINICAL_WARNING_I18N.keys()), expected)
+
+
+class TestReviewPR3770AdversarialRegressions(unittest.TestCase):
+    """Adversarial regression suite locking down every P0/P1/P2 finding from PR #3770 review."""
+
+    def setUp(self) -> None:
+        self._env = patch.dict(os.environ, {'CJ_ENV': 'local'}, clear=False)
+        self._env.start()
+        self.addCleanup(self._env.stop)
+
+    def test_p0_1_cn_mainland_pool_region_signed_and_enforced_over_ws(self) -> None:
+        env = {SWITCH_VOICE_LENS_2_ENABLED: '1'}
+        budget = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(
+                voice_daily_budget_micro_usd=15_000_000,
+                lens_daily_budget_micro_usd=5_000_000,
+                gemini_daily_sublimit_micro_usd=3_500_000,
+            )
+        )
+        t1_sg = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_SG,
+            pool_region='overseas',
+            slots=[KeySlotConfig('sg-1', PROVIDER_DASHSCOPE_SG, 'sk-sg-1', 'overseas', priority=1)],
+        )
+        t1_cn = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_CN,
+            pool_region='cn_mainland',
+            slots=[KeySlotConfig('bj-1', PROVIDER_DASHSCOPE_CN, 'sk-bj-1', 'cn_mainland', priority=1, region='cn-beijing')],
+        )
+        t2_gm = ProviderKeyPool(
+            provider=PROVIDER_GEMINI_LIVE,
+            pool_region='overseas',
+            slots=[KeySlotConfig('gm-1', PROVIDER_GEMINI_LIVE, 'AIza-gm-1', 'overseas', priority=1)],
+        )
+        tickets = VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET)
+        scheduler = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1_sg,
+            track1_cn_pool=t1_cn,
+            track2_gemini_pool=t2_gm,
+            budget_guard=budget,
+            ticket_service=tickets,
+            env=env,
+        )
+        svc = VoiceLensRuntimeService(
+            scheduler=scheduler,
+            lens_engine=LiveLensEnhanceEngine(budget_guard=budget, env=env),
+            env=env,
+            auth_resolver=lambda req: ('acct:cn-u1', 'paid') if req.headers.get('authorization') == 'Bearer ok' else None,
+        )
+        app = create_app(_voice_lens_service=svc)
+
+        with TestClient(app) as client:
+            t_resp = client.post(
+                '/v1/voice/realtime/ticket',
+                headers={'Authorization': 'Bearer ok'},
+                json={'me_lang': 'en', 'other_lang': 'zh', 'pool_region': 'cn_mainland'},
+            )
+            self.assertEqual(t_resp.status_code, 200)
+            ticket = t_resp.json()['ticket']
+
+            with client.websocket_connect(
+                '/v1/voice/realtime',
+                subprotocols=['g2c.voice.v1', f'g2c-ticket.{ticket}'],
+            ) as ws:
+                ready = ws.receive_json()
+                self.assertEqual(ready['type'], 'session.ready')
+                self.assertEqual(ready['pool_region'], 'cn_mainland')
+                self.assertEqual(ready['key_alias'], 'bj-1')
+                self.assertEqual(t1_sg.health_snapshot()[0]['active_streams'], 0)
+                self.assertEqual(t2_gm.health_snapshot()[0]['active_streams'], 0)
+                self.assertEqual(t1_cn.health_snapshot()[0]['active_streams'], 1)
+                ws.send_json({'type': 'session.close'})
+
+        # Direct pool_region mismatch against signed ticket claims fails closed
+        res2 = scheduler.issue_ticket_or_fallback(scope='acct:cn-u2', me_lang='en', other_lang='zh', pool_region='cn_mainland')
+        claims2 = tickets.verify_and_consume(res2['data']['ticket'])  # type: ignore[index]
+        self.assertEqual(claims2.pool_region, 'cn_mainland')
+        with self.assertRaises(ValueError):
+            scheduler.open_session(scope='acct:cn-u2', claims=claims2, pool_region='overseas')
+
+        # Quarantining bj-1 causes cn_mainland to fall back directly to track3_on_device (NEVER sg-1 or gm-1!)
+        t1_cn.report_failure('bj-1', http_status=402, error_code='Arrearage')
+        res3 = scheduler.issue_ticket_or_fallback(scope='acct:cn-u2', me_lang='en', other_lang='zh', pool_region='cn_mainland')
+        self.assertFalse(res3['ok'])
+        self.assertEqual(res3['fallback'], 'track3_on_device')
+
+    def test_p0_2_lens_budget_and_quota_gate_blocks_before_vlm_call_and_key_lease(self) -> None:
+        vlm_calls = [0]
+
+        def _counting_vlm(_img: bytes, _sc: str) -> list[str]:
+            vlm_calls[0] += 1
+            return ['宫保鸡丁 ¥48']
+
+        clean_b64 = base64.b64encode(_make_clean_jpeg_bytes()).decode('ascii')
+        payload = {
+            'scene': 'menu',
+            'locale': 'en',
+            'ocr_lines': [],
+            'ocr_confidence': 0.45,
+            'roi_image_b64': clean_b64,
+            'client_privacy_gate': _valid_privacy_gate(),
+        }
+
+        # Case A: default 0 budget blocks before VLM and before acquiring key lease
+        v_pool = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_SG,
+            pool_region='overseas',
+            slots=[KeySlotConfig('sg-vl', PROVIDER_DASHSCOPE_SG, 'sk-vl', 'overseas', priority=1)],
+        )
+        engine_zero = LiveLensEnhanceEngine(
+            budget_guard=VoiceLensBudgetGuard(),
+            visual_key_pool=v_pool,
+            vlm_ocr_runner=_counting_vlm,
+            env={SWITCH_VOICE_LENS_2_ENABLED: '1'},
+        )
+        r_zero = engine_zero.enhance(payload, scope='acct:z1', tier='free')
+        self.assertFalse(r_zero['ok'])
+        self.assertEqual(r_zero['status_code'], 503)
+        self.assertEqual(vlm_calls[0], 0)
+        self.assertEqual(v_pool.health_snapshot()[0]['active_streams'], 0)
+
+        # Case B: budget smaller than single ROI VLM cost (500 < 550 micro-USD) blocks atomically with $0 spent
+        guard_small = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(lens_daily_budget_micro_usd=500, voice_daily_budget_micro_usd=0)
+        )
+        engine_small = LiveLensEnhanceEngine(
+            budget_guard=guard_small,
+            visual_key_pool=v_pool,
+            vlm_ocr_runner=_counting_vlm,
+            env={SWITCH_VOICE_LENS_2_ENABLED: '1'},
+        )
+        r_small = engine_small.enhance(payload, scope='acct:z2', tier='free')
+        self.assertFalse(r_small['ok'])
+        self.assertEqual(r_small['status_code'], 503)
+        self.assertEqual(vlm_calls[0], 0)
+        self.assertEqual(guard_small.snapshot()['live_lens']['spent_micro_usd'], 0)
+
+        # Case C: per-user daily image quota blocks 2nd call BEFORE invoking VLM
+        guard_q = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(lens_daily_budget_micro_usd=5_000_000, free_lens_daily_image_calls=1)
+        )
+        engine_q = LiveLensEnhanceEngine(
+            budget_guard=guard_q,
+            visual_key_pool=v_pool,
+            vlm_ocr_runner=_counting_vlm,
+            env={SWITCH_VOICE_LENS_2_ENABLED: '1'},
+        )
+        self.assertTrue(engine_q.enhance(payload, scope='acct:q1', tier='free')['ok'])
+        self.assertEqual(vlm_calls[0], 1)
+        r_q2 = engine_q.enhance(payload, scope='acct:q1', tier='free')
+        self.assertFalse(r_q2['ok'])
+        self.assertEqual(r_q2['status_code'], 429)
+        self.assertEqual(vlm_calls[0], 1)
+
+        # Case D: VLM exception reports failure & releases key pool slot cleanly
+        def _boom(_img: bytes, _sc: str) -> list[str]:
+            raise RuntimeError('upstream_vlm_502')
+
+        engine_err = LiveLensEnhanceEngine(
+            budget_guard=VoiceLensBudgetGuard(VoiceLensBudgetConfig(lens_daily_budget_micro_usd=5_000_000)),
+            visual_key_pool=v_pool,
+            vlm_ocr_runner=_boom,
+            env={SWITCH_VOICE_LENS_2_ENABLED: '1'},
+        )
+        for _ in range(3):
+            with self.assertRaises(RuntimeError):
+                engine_err.enhance(payload, scope='acct:err1', tier='paid')
+        self.assertEqual(v_pool.health_snapshot()[0]['active_streams'], 0)
+        self.assertEqual(v_pool.health_snapshot()[0]['state'], 'COOLDOWN_5XX')
+
+    def test_p0_3_unified_scope_hash_no_double_rpm_and_complete_turn_caps(self) -> None:
+        env = {SWITCH_VOICE_LENS_2_ENABLED: '1'}
+        budget = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(
+                voice_daily_budget_micro_usd=200_000,
+                lens_daily_budget_micro_usd=5_000_000,
+                gemini_daily_sublimit_micro_usd=50_000,
+                ticket_rpm_limit=1,
+                free_voice_daily_seconds=10,
+                per_session_cap_micro_usd=60_000,
+            )
+        )
+        t1 = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_SG,
+            pool_region='overseas',
+            slots=[KeySlotConfig('sg-1', PROVIDER_DASHSCOPE_SG, 'sk-sg-1', 'overseas', priority=1)],
+        )
+        tickets = VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET)
+        scheduler = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1,
+            budget_guard=budget,
+            ticket_service=tickets,
+            env=env,
+        )
+        svc = VoiceLensRuntimeService(
+            scheduler=scheduler,
+            lens_engine=LiveLensEnhanceEngine(budget_guard=budget, env=env),
+            env=env,
+            auth_resolver=lambda req: ('acct:hash-u1', 'free') if req.headers.get('authorization') == 'Bearer ok' else None,
+        )
+        app = create_app(_voice_lens_service=svc)
+
+        with TestClient(app) as client:
+            # ticket_rpm_limit == 1 -> HTTP ticket consumes 1/1; WS open_session MUST NOT double-consume RPM!
+            t_resp = client.post(
+                '/v1/voice/realtime/ticket',
+                headers={'Authorization': 'Bearer ok'},
+                json={'me_lang': 'en', 'other_lang': 'zh'},
+            )
+            self.assertEqual(t_resp.status_code, 200)
+            ticket = t_resp.json()['ticket']
+
+            with client.websocket_connect(
+                '/v1/voice/realtime',
+                subprotocols=['g2c.voice.v1', f'g2c-ticket.{ticket}'],
+            ) as ws:
+                ready = ws.receive_json()
+                self.assertEqual(ready['type'], 'session.ready')
+                # Stream 2.5 seconds of PCM (2 * 32000 + 16000 bytes) -> 2s during session + 1s rounded on close = 3s
+                ws.send_json({'type': 'audio.append', 'audio_b64': base64.b64encode(b'\x01' * 64_000).decode('ascii'), 'is_speech': True})
+                ws.send_json({'type': 'audio.append', 'audio_b64': base64.b64encode(b'\x01' * 16_000).decode('ascii'), 'is_speech': True})
+                ws.send_json({'type': 'session.close'})
+
+        # Unified scope_hash: raw scope lookup reflects exact 3s billed over WS!
+        self.assertEqual(budget.get_voice_seconds_used('acct:hash-u1'), 3)
+
+        # complete_turn enforces $0.06 session cap (4008) & global 80% warn / 100% trip!
+        budget2 = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(
+                voice_daily_budget_micro_usd=200_000,
+                per_session_cap_micro_usd=10_000,
+                paid_voice_daily_seconds=3600,
+            )
+        )
+        sched2 = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1,
+            budget_guard=budget2,
+            ticket_service=VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET),
+            env=env,
+        )
+        t_res = sched2.issue_ticket_or_fallback(scope='acct:cap-u1', me_lang='en', other_lang='zh', tier='paid')
+        c = sched2.tickets.verify_and_consume(t_res['data']['ticket'])  # type: ignore[index]
+        sess, _ = sched2.open_session(scope='acct:cap-u1', claims=c)
+        # 6_000 audio output tokens * 1_870_000 / 1_000_000 = 11_220 micro-USD >= 10_000 session cap -> trips 4008!
+        evs = sched2.complete_turn(sess, source_text='hi', translated_text='你好', audio_output_tokens=6_000, billed_seconds=5)
+        self.assertTrue(any(e['type'] == 'fallback.offline' and e['reason'] == 'session_budget_cap' and e['close_code'] == 4008 for e in evs))
+        self.assertTrue(sess.closed)
+
+        # Also verify complete_turn enforces global 80% warn + 100% trip
+        budget3 = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(
+                voice_daily_budget_micro_usd=10_000,
+                per_session_cap_micro_usd=60_000,
+                paid_voice_daily_seconds=3600,
+            )
+        )
+        sched3 = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1,
+            budget_guard=budget3,
+            ticket_service=VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET),
+            env=env,
+        )
+        t3_res = sched3.issue_ticket_or_fallback(scope='acct:g-u1', me_lang='en', other_lang='zh', tier='paid')
+        c3 = sched3.tickets.verify_and_consume(t3_res['data']['ticket'])  # type: ignore[index]
+        sess3, _ = sched3.open_session(scope='acct:g-u1', claims=c3)
+        # 4_500 audio output tokens = 8_415 micro-USD (>= 80% of 10_000) -> warn text-only!
+        evs_warn = sched3.complete_turn(sess3, source_text='a', translated_text='b', audio_output_tokens=4_500, billed_seconds=2)
+        self.assertTrue(any(e['type'] == 'budget.notice' and e['text_only_economy_mode'] for e in evs_warn))
+        self.assertFalse(sess3.closed)
+        # +1_000 audio output tokens = 10_285 micro-USD (>= 100%) -> trips service_budget_paused (4008)!
+        evs_trip = sched3.complete_turn(sess3, source_text='c', translated_text='d', audio_output_tokens=1_000, billed_seconds=2)
+        self.assertTrue(any(e['type'] == 'fallback.offline' and e['reason'] == 'service_budget_paused' and e['close_code'] == 4008 for e in evs_trip))
+        self.assertTrue(sess3.closed)
+
+    def test_p0_4_otc_full_text_redline_and_bounded_clause_negation(self) -> None:
+        now = datetime(2026, 12, 30, 8, 0, tzinfo=timezone.utc)
+
+        # All bounded negation phrasings (including inside `用法用量：...`) catch do_not_swallow & never classify oral
+        for sample in (
+            ['用法用量：外用涂抹，严禁口服，一次2片'],
+            ['外用 严禁儿童口服'],
+            ['严禁入眼及口服'],
+            ['切勿误服、口服'],
+            ['严禁口服，仅限外用'],
+        ):
+            card = evaluate_otc_medicine_card(sample, locale='en', now=now)
+            self.assertTrue(card['do_not_swallow_warning'], f'missing do_not_swallow for {sample}')
+            self.assertFalse(card['classified_as_oral'], f'misclassified oral for {sample}')
+            self.assertNotIn('oral_mark', card['route_marks'])
+            self.assertIn('do_not_swallow', card['route_marks'])
+
+        # Comma boundary: `严禁口服，仅限外用` MUST preserve `external_only` (not negated by `严禁` before comma!)
+        comma_card = evaluate_otc_medicine_card(['严禁口服，仅限外用'], locale='zh', now=now)
+        self.assertIn('external_only', comma_card['route_marks'])
+
+        # `非处方药 口服` MUST NOT false-trigger negation on `非`!
+        otc_oral = evaluate_otc_medicine_card(['乙类非处方药 口服'], locale='zh', now=now)
+        self.assertFalse(otc_oral['do_not_swallow_warning'])
+        self.assertTrue(otc_oral['classified_as_oral'])
+
+        # Redlines placed after `用法用量：` MUST be blocked (no greedy pre-stripper bypass!)
+        for smuggled in (
+            ['用法用量：建议剂量每次口服2片'],
+            ['用法用量：医院返佣10%'],
+            ['用法用量：诊断结果确诊为肺炎'],
+        ):
+            with self.assertRaises(MedicalRedlineError, msg=f'smuggled redline bypassed: {smuggled}'):
+                evaluate_otc_medicine_card(smuggled, locale='en', now=now)
+
+    def test_p1_1_half_open_release_clears_probe_and_single_5xx_reopens(self) -> None:
+        clock = [5000.0]
+        pool = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_SG,
+            pool_region='overseas',
+            slots=[KeySlotConfig('sg-1', PROVIDER_DASHSCOPE_SG, 'sk-sg-1', 'overseas', priority=1)],
+            clock=lambda: clock[0],
+        )
+        pool.report_failure('sg-1', http_status=402, error_code='Arrearage')
+        clock[0] += 1801.0  # Quarantine expires -> HALF_OPEN
+        lease1 = pool.acquire()
+        self.assertEqual(lease1.alias, 'sg-1')
+        # Releasing HALF_OPEN lease on exception MUST clear probe_in_flight (no deadlock!)
+        pool.release('sg-1')
+        lease2 = pool.acquire()
+        self.assertEqual(lease2.alias, 'sg-1')
+        # Single 5xx failure during HALF_OPEN immediately re-opens COOLDOWN_5XX!
+        pool.report_failure('sg-1', http_status=503)
+        pool.release('sg-1')
+        self.assertEqual(pool.health_snapshot()[0]['state'], 'COOLDOWN_5XX')
+
+    def test_p1_2_budget_config_zero_sublimit_and_invalid_input_guards(self) -> None:
+        # Explicit 0 or invalid sublimit fails closed to 0; absent key defaults to 25%
+        cfg_zero = VoiceLensBudgetConfig.from_env({
+            'CJ_VOICE_DAILY_BUDGET_USD': '10',
+            'CJ_GEMINI_LIVE_DAILY_SUBLIMIT_USD': '0',
+        })
+        self.assertEqual(cfg_zero.gemini_daily_sublimit_micro_usd, 0)
+
+        cfg_bad = VoiceLensBudgetConfig.from_env({
+            'CJ_VOICE_DAILY_BUDGET_USD': '10',
+            'CJ_GEMINI_LIVE_DAILY_SUBLIMIT_USD': 'garbage',
+        })
+        self.assertEqual(cfg_bad.gemini_daily_sublimit_micro_usd, 0)
+
+        cfg_default = VoiceLensBudgetConfig.from_env({'CJ_VOICE_DAILY_BUDGET_USD': '10'})
+        self.assertEqual(cfg_default.gemini_daily_sublimit_micro_usd, 2_500_000)
+
+        with self.assertRaises(ValueError):
+            VoiceLensBudgetConfig(voice_daily_budget_micro_usd=-1)
+        with self.assertRaises(ValueError):
+            VoiceLensBudgetConfig(warn_ratio=1.5)
+        with self.assertRaises(ValueError):
+            compute_track1_qwen_micro_usd(audio_input_tokens=-1)
+        with self.assertRaises(ValueError):
+            compute_track1_qwen_micro_usd(audio_input_tokens=True)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            compute_track1_qwen_micro_usd(fallback_seconds=float('nan'))
+        with self.assertRaises(ValueError):
+            compute_track2_gemini_micro_usd(seconds=float('inf'))
+        with self.assertRaises(ValueError):
+            compute_track2_gemini_micro_usd(seconds=-2.0)
+
+        guard = VoiceLensBudgetGuard(VoiceLensBudgetConfig(voice_daily_budget_micro_usd=10_000))
+        with self.assertRaises(ValueError):
+            guard.charge_voice_micro_usd(scope='u1', track='track1_qwen', delta_micro_usd=-5)
+        with self.assertRaises(ValueError):
+            guard.charge_voice_micro_usd(scope='u1', track='track1_qwen', delta_micro_usd=True)  # type: ignore[arg-type]
+
+    def test_p1_3_track2_budget_demotion_preserves_healthy_gemini_keys(self) -> None:
+        clock = [7000.0]
+        t1 = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_SG,
+            pool_region='overseas',
+            slots=[KeySlotConfig('sg-1', PROVIDER_DASHSCOPE_SG, 'sk-sg-1', 'overseas', priority=1)],
+            clock=lambda: clock[0],
+        )
+        t2 = ProviderKeyPool(
+            provider=PROVIDER_GEMINI_LIVE,
+            pool_region='overseas',
+            slots=[
+                KeySlotConfig('gm-1', PROVIDER_GEMINI_LIVE, 'AIza-gm-1', 'overseas', priority=1),
+                KeySlotConfig('gm-2', PROVIDER_GEMINI_LIVE, 'AIza-gm-2', 'overseas', priority=2),
+            ],
+            clock=lambda: clock[0],
+        )
+        budget = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(
+                voice_daily_budget_micro_usd=20_000,
+                gemini_daily_sublimit_micro_usd=2_500,
+            ),
+            mono_fn=lambda: clock[0],
+        )
+        sched = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1,
+            track2_gemini_pool=t2,
+            budget_guard=budget,
+            ticket_service=VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET, clock=lambda: clock[0]),
+            clock=lambda: clock[0],
+            env={SWITCH_VOICE_LENS_2_ENABLED: '1'},
+        )
+        res = sched.issue_ticket_or_fallback(
+            scope='acct:t2-u1', me_lang='en', other_lang='zh', client_track_hint='track2_gemini',
+        )
+        claims = sched.tickets.verify_and_consume(res['data']['ticket'])  # type: ignore[index]
+        sess, _ = sched.open_session(scope='acct:t2-u1', claims=claims)
+        self.assertEqual(sess.active_track, 'track2_gemini')
+        self.assertEqual(sess.key_lease.alias, 'gm-1')  # type: ignore[union-attr]
+
+        # Exceed Track 2 sublimit (8s * 384 = 3_072 >= 2_500 micro-USD) -> returns cleanly to Track 1 (sg-1) while gm-1 stays HEALTHY!
+        evs = sched.ingest_audio_chunk(sess, pcm_bytes=b'\x01' * (32_000 * 8), is_speech=True)
+        self.assertTrue(any(e['type'] == 'track.switched' and e['track'] == 'track1_qwen' and e['key_alias'] == 'sg-1' for e in evs))
+        self.assertEqual(sess.active_track, 'track1_qwen')
+        gm_states = {item['alias']: item['state'] for item in t2.health_snapshot()}
+        self.assertEqual(gm_states['gm-1'], 'HEALTHY')
+        self.assertEqual(gm_states['gm-2'], 'HEALTHY')
+
+        # Also verify pure 80% global warning while on Track 2 (sublimit NOT tripped) demotes cleanly without failing gm-1!
+        budget_w = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(
+                voice_daily_budget_micro_usd=5_000,
+                gemini_daily_sublimit_micro_usd=1_250,
+            ),
+            mono_fn=lambda: clock[0],
+        )
+        # Pre-spend 3_700 on Track 1 (74% of 5_000, 0% of Track 2 sublimit)
+        budget_w.charge_voice_micro_usd(scope='acct:other', track='track1_qwen', delta_micro_usd=3_700)
+        sched_w = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1,
+            track2_gemini_pool=t2,
+            budget_guard=budget_w,
+            ticket_service=VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET, clock=lambda: clock[0]),
+            clock=lambda: clock[0],
+            env={SWITCH_VOICE_LENS_2_ENABLED: '1'},
+        )
+        rw = sched_w.issue_ticket_or_fallback(scope='acct:t2-w', me_lang='en', other_lang='zh', client_track_hint='track2_gemini')
+        cw = sched_w.tickets.verify_and_consume(rw['data']['ticket'])  # type: ignore[index]
+        sw, _ = sched_w.open_session(scope='acct:t2-w', claims=cw)
+        # +1s on Track 2 = +384 -> total 4_084 >= 80% warn (Track 2 only 384/1_250!) -> budget_warn_demote_track2!
+        ev_w = sched_w.ingest_audio_chunk(sw, pcm_bytes=b'\x01' * 32_000, is_speech=True)
+        self.assertTrue(any(e['type'] == 'budget.notice' and e['text_only_economy_mode'] for e in ev_w))
+        self.assertTrue(any(e['type'] == 'track.switched' and e['track'] == 'track1_qwen' and e['reason'] == 'budget_warn_demote_track2' for e in ev_w))
+        self.assertEqual({item['alias']: item['state'] for item in t2.health_snapshot()}['gm-1'], 'HEALTHY')
+
+    def test_p1_4_secret_entropy_jti_saturation_ws_and_lens_validation(self) -> None:
+        # Weak secrets strictly rejected
+        for weak in (b'\x00' * 32, b'a' * 32, b'changeme' + bytes(range(24)), b'short-key'):
+            svc = VoiceRealtimeTicketService(secret_key=weak)
+            with self.assertRaises(VoiceTicketNotConfiguredError):
+                svc.issue(
+                    scope='u1', me_lang='en', other_lang='zh', scene='restaurant',
+                    vad_mode='semantic_vad', assigned_track='track1_qwen', tier='free',
+                    remaining_daily_seconds=300, session_cap_micro_usd=60_000,
+                )
+
+        # Non-ASCII ticket raises VoiceTicketError (not UnicodeEncodeError)
+        t_svc = VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET, max_tracked_jtis=2, clock=lambda: 1000.0)
+        with self.assertRaises(VoiceTicketError):
+            t_svc.verify_and_consume('g2cvrt1.你好.世界')
+
+        # Saturated JTI table with unexpired JTIs fails closed (never evicts unexpired JTI!)
+        tk1 = t_svc.issue(scope='u1', me_lang='en', other_lang='zh', scene='restaurant', vad_mode='semantic_vad', assigned_track='track1_qwen', tier='free', remaining_daily_seconds=300, session_cap_micro_usd=60_000).ticket
+        tk2 = t_svc.issue(scope='u2', me_lang='en', other_lang='zh', scene='restaurant', vad_mode='semantic_vad', assigned_track='track1_qwen', tier='free', remaining_daily_seconds=300, session_cap_micro_usd=60_000).ticket
+        tk3 = t_svc.issue(scope='u3', me_lang='en', other_lang='zh', scene='restaurant', vad_mode='semantic_vad', assigned_track='track1_qwen', tier='free', remaining_daily_seconds=300, session_cap_micro_usd=60_000).ticket
+        t_svc.verify_and_consume(tk1)
+        t_svc.verify_and_consume(tk2)
+        with self.assertRaises(VoiceTicketError):
+            t_svc.verify_and_consume(tk3)
+        with self.assertRaises(VoiceTicketError):
+            t_svc.verify_and_consume(tk1)
+
+        # WS mixed-case query param, malformed barge-in clear_queue_ms, oversized audio frame & Live Lens 422s
+        env = {SWITCH_VOICE_LENS_2_ENABLED: '1'}
+        budget = VoiceLensBudgetGuard(
+            VoiceLensBudgetConfig(voice_daily_budget_micro_usd=10_000_000, lens_daily_budget_micro_usd=5_000_000)
+        )
+        t1 = ProviderKeyPool(
+            provider=PROVIDER_DASHSCOPE_SG,
+            pool_region='overseas',
+            slots=[KeySlotConfig('sg-1', PROVIDER_DASHSCOPE_SG, 'sk-sg-1', 'overseas', priority=1)],
+        )
+        latency = VoiceLensLatencyTracker()
+        scheduler = ThreeTrackVoiceScheduler(
+            track1_overseas_pool=t1,
+            budget_guard=budget,
+            ticket_service=VoiceRealtimeTicketService(secret_key=STRONG_TEST_SECRET),
+            latency_tracker=latency,
+            env=env,
+        )
+        svc = VoiceLensRuntimeService(
+            scheduler=scheduler,
+            lens_engine=LiveLensEnhanceEngine(budget_guard=budget, latency_tracker=latency, env=env),
+            env=env,
+            auth_resolver=lambda req: ('acct:sec-u1', 'paid') if req.headers.get('authorization') == 'Bearer ok' else None,
+        )
+        app = create_app(_voice_lens_service=svc)
+
+        with TestClient(app) as client:
+            headers = {'Authorization': 'Bearer ok'}
+            tk = client.post('/v1/voice/realtime/ticket', headers=headers, json={'me_lang': 'en', 'other_lang': 'zh'}).json()['ticket']
+
+            # Mixed-case ?Ticket= rejected 4001
+            with self.assertRaises(WebSocketDisconnect) as q_exc:
+                with client.websocket_connect(f'/v1/voice/realtime?Ticket={tk}'):
+                    pass
+            self.assertEqual(q_exc.exception.code, 4001)
+
+            with client.websocket_connect('/v1/voice/realtime', subprotocols=['g2c.voice.v1', f'g2c-ticket.{tk}']) as ws:
+                self.assertEqual(ws.receive_json()['type'], 'session.ready')
+                for bad_ms in ('not-a-num', -1, 99999, True):
+                    ws.send_json({'type': 'playback.interrupted', 'clear_queue_ms': bad_ms})
+                    err = ws.receive_json()
+                    self.assertEqual(err['code'], 'invalid_clear_queue_ms')
+                # SLO barge_in_ms was NOT poisoned by invalid inputs
+                self.assertEqual(latency.summary('barge_in_ms')['count'], 0)
+
+                # Oversized audio frame rejected without killing session
+                ws.send_json({'type': 'audio.append', 'audio_b64': 'A' * 450_004, 'is_speech': True})
+                self.assertEqual(ws.receive_json()['code'], 'audio_frame_too_large')
+                ws.send_json({'type': 'session.close'})
+
+            # Live Lens invalid numeric fields & nested forbidden allergen keys return 422 (never 500)
+            for bad_body in (
+                {'scene': 'menu', 'ocr_lines': ['宫保鸡丁'], 'ocr_confidence': None, 'client_privacy_gate': _valid_privacy_gate()},
+                {'scene': 'menu', 'ocr_lines': ['宫保鸡丁'], 'ocr_confidence': True, 'client_privacy_gate': _valid_privacy_gate()},
+                {'scene': 'shop_qr', 'ocr_lines': ['商品 ¥300'], 'quoted_amount_cny': 'NaN', 'client_privacy_gate': _valid_privacy_gate()},
+                {'scene': 'shop_qr', 'ocr_lines': ['商品 ¥300'], 'quoted_amount_cny': -10, 'client_privacy_gate': _valid_privacy_gate()},
+                {'scene': 'menu', 'ocr_lines': ['宫保鸡丁'], 'meta': {'userAllergens': ['peanut']}, 'client_privacy_gate': _valid_privacy_gate()},
+            ):
+                resp = client.post('/v1/tools/lens/enhance', headers=headers, json=bad_body)
+                self.assertEqual(resp.status_code, 422, f'expected 422 for {bad_body}, got {resp.status_code}')
+
+    def test_p1_5_p1_6_p2_4_jpeg_hardening_pii_variants_and_key_slot_rules(self) -> None:
+        clean = _make_clean_jpeg_bytes()
+        # Repeated 0xFF fill bytes + COM (0xFE) rejected
+        com_seg = b'\xff\xff\xfe\x00\x06test'
+        self.assertTrue(jpeg_has_forbidden_exif_or_gps(clean[:2] + com_seg + clean[2:]))
+        # APP2 (0xE2) rejected
+        app2_seg = b'\xff\xe2\x00\x06ICC!'
+        self.assertTrue(jpeg_has_forbidden_exif_or_gps(clean[:2] + app2_seg + clean[2:]))
+        # Truncated JPEG without EOI (0xFF 0xD9) rejected fail-closed
+        self.assertTrue(jpeg_has_forbidden_exif_or_gps(clean[:-2]))
+        # Truncated JPEG without SOS rejected fail-closed
+        self.assertTrue(jpeg_has_forbidden_exif_or_gps(b'\xff\xd8\xff\xe0\x00\x04\x00\x00\xff\xd9'))
+
+        # Spaced/hyphenated CN ID + case-insensitive & Chinese-prefixed license plates
+        self.assertEqual(detect_sensitive_privacy_reason('110105-19491231-002X'), 'sensitive_document_detected')
+        self.assertEqual(detect_sensitive_privacy_reason('110105 19491231 002x'), 'sensitive_document_detected')
+        self.assertEqual(detect_sensitive_privacy_reason('车牌京A12345'), 'license_plate_detected')
+        self.assertEqual(detect_sensitive_privacy_reason('京a·12345'), 'license_plate_detected')
+        self.assertEqual(detect_sensitive_privacy_reason('新能源粤b·d12345'), 'license_plate_detected')
+
+        # KeySlotConfig rejects ios_on_device and non-ap-southeast-1 dashscope_sg
+        with self.assertRaises(VoiceLensComplianceError):
+            KeySlotConfig('dev-1', PROVIDER_IOS_ON_DEVICE, 'sk-dev', 'overseas')
+        with self.assertRaises(VoiceLensComplianceError):
+            KeySlotConfig('sg-bad-region', PROVIDER_DASHSCOPE_SG, 'sk-sg', 'overseas', region='us-east-1')
 
 
 if __name__ == '__main__':

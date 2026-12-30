@@ -507,6 +507,32 @@ public enum LioVoiceLensCopy {
         )
     }
 
+    public static func otcMedicalRedlineBlockedBanner(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Dosage, diagnosis, or prescription wording was blocked for safety. Show the box directly to a licensed pharmacist or doctor (China emergency: 120).",
+            zh: "出于安全保护，已拦截剂量、诊断或处方类内容；请直接出示药盒咨询执业药师或医生（中国急救：120）。",
+            fr: "Contenu de posologie, diagnostic ou ordonnance bloqué par sécurité. Montre la boîte à un pharmacien ou médecin (urgences : 120).",
+            ja: "安全のため用量・診断・処方表現を遮断しました。外箱を直接薬剤師または医師へご提示ください（救急：120）。",
+            ru: "Формулировки дозировки, диагноза или рецепта заблокированы ради безопасности. Покажи упаковку фармацевту или врачу (скорая: 120).",
+            es: "Se bloqueó texto de dosis, diagnóstico o receta por seguridad. Muestra la caja a un farmacéutico o médico (emergencias: 120).",
+            ko: "안전을 위해 복용량·진단·처방 문구를 차단했습니다. 약 상자를 약사 또는 의사에게 직접 보여주세요(응급: 120).",
+            de: "Dosierungs-, Diagnose- oder Rezeptangaben wurden aus Sicherheitsgründen blockiert. Bitte die Packung Apotheker oder Arzt zeigen (Notruf: 120)."
+        )
+    }
+
+    public static func otcPrivacyBlockedBanner(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Sensitive document or personal ID detected on frame — blocked to protect privacy.",
+            zh: "画面中检测到证件或个人敏感信息，为保护隐私已拦截显示。",
+            fr: "Document sensible détecté — bloqué pour protéger ta vie privée.",
+            ja: "個人情報・書類を検出したためプライバシー保護のため遮断しました。",
+            ru: "Обнаружены личные документы — заблокировано для защиты приватности.",
+            es: "Documento sensible detectado: bloqueado para proteger tu privacidad.",
+            ko: "민감한 신분·문서 정보가 감지되어 개인정보 보호를 위해 차단했습니다.",
+            de: "Sensible Ausweis- oder Personendaten erkannt – zum Datenschutz blockiert."
+        )
+    }
+
     public static let otcPharmacistShowCardZH =
         "您好，请帮我核对这盒药的通用名、主要成分、适用人群与注意事项，不要给我自行推荐处方药。谢谢！"
 }

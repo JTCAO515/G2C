@@ -16,6 +16,7 @@ from __future__ import annotations
 import base64
 from dataclasses import dataclass
 import json
+import math
 import os
 from typing import Any, Callable, Mapping
 
@@ -197,8 +198,8 @@ def register_voice_lens_routes(
             await websocket.close(code=WS_CLOSE_UPSTREAM_UNAVAILABLE_FALLBACK_TRACK3)
             return
 
-        # Security redline: NEVER accept credentials or tickets in URL query string!
-        if any(k in websocket.query_params for k in ('ticket', 'token', 'access_token', 'authorization')):
+        # Security redline: NEVER accept credentials or tickets in URL query string (case-insensitive)!
+        if any(k.lower() in ('ticket', 'token', 'access_token', 'authorization') for k in websocket.query_params.keys()):
             await websocket.close(code=WS_CLOSE_UNAUTHORIZED)
             return
 
@@ -228,6 +229,8 @@ def register_voice_lens_routes(
             session, init_event = runtime.scheduler.open_session(
                 scope=claims.scope_hash,
                 claims=claims,
+                pool_region=claims.pool_region,
+                scope_is_hashed=True,
             )
             await websocket.send_json(init_event)
             if session.closed:
@@ -250,12 +253,22 @@ def register_voice_lens_routes(
                     await websocket.close(code=WS_CLOSE_NORMAL)
                     return
                 if ev_type == 'audio.append':
-                    b64_pcm = str(msg.get('audio_b64') or '')
+                    raw_b64 = msg.get('audio_b64', '')
+                    if raw_b64 is not None and type(raw_b64) is not str:
+                        await websocket.send_json({'type': 'error', 'code': 'invalid_audio_b64'})
+                        continue
+                    b64_pcm = raw_b64 or ''
+                    if len(b64_pcm) > 450_000:
+                        await websocket.send_json({'type': 'error', 'code': 'audio_frame_too_large'})
+                        continue
                     is_speech = bool(msg.get('is_speech', True))
                     try:
                         pcm = base64.b64decode(b64_pcm, validate=True) if b64_pcm else b''
                     except ValueError:
                         await websocket.send_json({'type': 'error', 'code': 'invalid_audio_b64'})
+                        continue
+                    if len(pcm) > 320_000:
+                        await websocket.send_json({'type': 'error', 'code': 'audio_frame_too_large'})
                         continue
                     out_events = runtime.scheduler.ingest_audio_chunk(
                         session,
@@ -268,8 +281,16 @@ def register_voice_lens_routes(
                         await websocket.close(code=session.close_code or WS_CLOSE_NORMAL)
                         return
                 elif ev_type == 'playback.interrupted':
-                    clear_ms = float(msg.get('clear_queue_ms', 25.0))
-                    await websocket.send_json(runtime.scheduler.record_barge_in(clear_queue_ms=clear_ms))
+                    raw_ms = msg.get('clear_queue_ms', 25.0)
+                    if (
+                        type(raw_ms) is bool
+                        or not isinstance(raw_ms, (int, float))
+                        or not math.isfinite(float(raw_ms))
+                        or not (0.0 <= float(raw_ms) <= 5_000.0)
+                    ):
+                        await websocket.send_json({'type': 'error', 'code': 'invalid_clear_queue_ms'})
+                        continue
+                    await websocket.send_json(runtime.scheduler.record_barge_in(clear_queue_ms=float(raw_ms)))
                 elif ev_type == 'session.config':
                     new_scene = str(msg.get('scene') or session.scene)
                     if new_scene in ('restaurant', 'hotel', 'transport', 'street'):
@@ -332,7 +353,9 @@ def register_voice_lens_routes(
                 },
                 status_code=422,
             )
-        except (LiveLensPayloadError, VoiceLensComplianceError) as exc:
+        except LiveLensPayloadError as exc:
+            return _json_response({'ok': False, 'code': str(exc)}, status_code=422)
+        except VoiceLensComplianceError as exc:
             return _json_response({'ok': False, 'code': str(exc)}, status_code=400)
 
         return _json_response(

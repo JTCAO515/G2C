@@ -381,9 +381,9 @@ public enum LioVoiceLensOTCEvaluator {
     private static let expRegex = compile(#"有效期(?:至)?\s*[:：]?\s*(?:[0-9]{4}[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?|[0-9]{1,3}\s*(?:个月|月|年|天))"#, caseInsensitive: false)
     private static let lotRegex = compile(#"(?:产品|生产)?批号\s*[:：]?\s*[A-Za-z0-9._-]{2,24}"#, caseInsensitive: false)
 
-    // Strip printed dosage lines from raw packaging OCR so dosage numbers NEVER enter structured output
-    private static let dosageStripRegex = compile(
-        #"(?:(?:用法用量|用法与用量)\s*[:：]?[^\n;；。]*|一次\s*(?:\d+|[一二三四五六七八九十两半]+)\s*(?:片|粒|袋|包|颗|丸|滴|支|瓶|毫升|毫克|克|ml|mg|g)|一日\s*(?:\d+|[一二三四五六七八九十]+)\s*次)"#
+    // Isolated display-only dosage number stripper (NEVER strips `用法用量：...` clauses before redline/negation!)
+    private static let displayDosageStripRegex = compile(
+        #"(?:一次\s*(?:\d+|[一二三四五六七八九十两半]+)\s*(?:片|粒|袋|包|颗|丸|滴|支|瓶|毫升|毫克|克|ml|mg|g)|一日\s*(?:\d+|[一二三四五六七八九十]+)\s*次)"#
     )
 
     // Hard clinical/dosage/diagnosis/prescription/hospital-commission redline blocker (ADR-0018 §2.4)
@@ -391,25 +391,26 @@ public enum LioVoiceLensOTCEvaluator {
         #"\bdosage_advice\b|\bcure_claim\b|\bhospital_commission\b|\breferral_fee\b|\btake\s+(?:\d+|one|two|three|four|five)\s*(?:mg|ml|tablet|tablets|pill|pills|capsule|capsules)\b|\b(?:prescribe|prescription\s+advice|what\s+dose|how\s+many\s+(?:pills|tablets|capsules))\b|\bdiagnos(?:e|es|ed|ing|is)\s*(?:[:\-]|(?:you|with|your)\b)|\b(?:guaranteed?\s+cure|will\s+(?:cure|heal)|100%\s*(?:effective|cure))\b|\bhospital\s+(?:commission|kick[\s-]?backs?|rebates?)\b|剂量建议|建议剂量|用药剂量|用药指导|用药建议|每次(?:服用|口服|外用|服|吃|喝|用)?(?:\d+|[一二三四五六七八九十两半]+)(?:片|粒|袋|包|颗|丸|滴|支|瓶|毫升|毫克|克)|每日(?:\d+|[一二三四五六七八九十]+)次|一天(?:\d+|[一二三四五六七八九十]+)次|诊断结果|医疗诊断|临床诊断|确诊为|包治|根治|治愈率|治愈保证|疗效保证|药到病除|医院返佣|医院回扣|医院提成|转诊费|渠道返点|开处方|处方建议|帮我开药|吃几片|吃几粒|一次吃多少"#
     )
 
-    // CRITICAL SAFETY NEGATION REGEX: `严禁口服`, `禁止口服`, `不可口服`, `切勿吞服`, `Do NOT swallow`, etc.
-    // MUST suppress positive `口服` classification!
+    // CRITICAL SAFETY NEGATION REGEX (bounded <=16 chars inside clause, never crossing commas/sentences,
+    // never matching `非处方药`): catches `严禁口服`, `外用 严禁儿童口服`, `严禁入眼及口服`, `切勿误服、口服`, etc.
     private static let negatedOralZHRegex = compile(
-        #"(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])[\s:：、,/，]*(?:(?:用于|供|内服|吞服|食用|饮用|直接)[\s或及与、,/，]*)*(?:口服|内服|吞服)"#,
+        #"(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|切莫|严忌|不宜|勿|忌|禁|非供|非用于)[^\n。；;!！，,]{0,16}?(?:口服|内服|吞服)"#,
         caseInsensitive: false
     )
     private static let negatedOralENRegex = compile(
-        #"\b(?:do\s+not\s+(?:swallow|ingest|take\s+orally)|not\s+for\s+oral\s+use|external\s+use\s+only|never\s+swallow)\b"#
+        #"(?:\b(?:do\s+not|don't|never|not\s+for)\s+(?:[^\n.;!,]{0,30}?\b)?(?:swallow|ingest|oral|orally|internal\s+use)\b|\bexternal\s+use\s+only\b)"#
     )
     private static let negatedExternalZHRegex = compile(
-        #"(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])[\s:：、,/，]*(?:(?:用于|供|涂抹|外敷|直接)[\s或及与、,/，]*)*外用"#,
+        #"(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|切莫|严忌|不宜|勿|忌|禁|非供|非用于)[^\n。；;!！，,]{0,16}?外用"#,
         caseInsensitive: false
     )
 
     /// Evaluates OTC packaging OCR lines strictly under ADR-0018 §2.4:
-    ///   - Zero hardcoded bilingual drug/ingredient tables!
-    ///   - Fails closed on any clinical diagnosis, dosage advice, prescription, or hospital commission!
-    ///   - Guarantees `严禁口服` / `禁止口服` / `Do NOT swallow` NEVER misclassifies as `.oralMark`!
-    ///   - Performs local-only drug allergy token collision against `LocalMedicalCard[.drugAllergies]`.
+    ///   1) Runs `medicalRedlineRegex` FIRST on the FULL normalized text (never pre-strips clauses!).
+    ///   2) Parses safety negation phrases (`严禁口服`, `外用 严禁儿童口服`, `严禁入眼及口服`, `切勿误服、口服`,
+    ///      `Do NOT swallow`) FIRST on the FULL normalized text so negation warnings can never be erased!
+    ///   3) Strips only isolated dosage numbers before extracting physical packaging marks.
+    ///   4) Zero hardcoded bilingual drug/ingredient tables; local-only drug allergy collision.
     internal static func evaluate(
         ocrLines: [String],
         verifiedMedication: LioPharmacistVerifiedMedication? = nil,
@@ -423,12 +424,29 @@ public enum LioVoiceLensOTCEvaluator {
         let joined = ocrLines.map(LioLiveLensPrivacyGate.normalizeForPrivacyScan).joined(separator: "\n")
         let fullRange = NSRange(joined.startIndex..<joined.endIndex, in: joined)
 
-        // Strip printed dosage lines before redline check (matching backend behavior)
-        let nonDosage = dosageStripRegex.stringByReplacingMatches(in: joined, options: [], range: fullRange, withTemplate: " ")
-        let ndRange = NSRange(nonDosage.startIndex..<nonDosage.endIndex, in: nonDosage)
-        if medicalRedlineRegex.firstMatch(in: nonDosage, options: [], range: ndRange) != nil {
+        // Step 1: Hard redline check FIRST on FULL normalized text (zero greedy pre-stripping bypass!)
+        if medicalRedlineRegex.firstMatch(in: joined, options: [], range: fullRange) != nil {
             return makeBlockedCard(medicalRedline: true, privacyPII: false)
         }
+
+        // Step 2: Safety negation parsing FIRST on FULL normalized text BEFORE any dosage stripping!
+        let hasDoNotSwallow = negatedOralZHRegex.firstMatch(in: joined, options: [], range: fullRange) != nil
+            || negatedOralENRegex.firstMatch(in: joined, options: [], range: fullRange) != nil
+        let hasNegatedExternal = negatedExternalZHRegex.firstMatch(in: joined, options: [], range: fullRange) != nil
+
+        let scrubbedOral1 = negatedOralZHRegex.stringByReplacingMatches(in: joined, options: [], range: fullRange, withTemplate: " ")
+        let s1Range = NSRange(scrubbedOral1.startIndex..<scrubbedOral1.endIndex, in: scrubbedOral1)
+        let scrubbedOral = negatedOralENRegex.stringByReplacingMatches(in: scrubbedOral1, options: [], range: s1Range, withTemplate: " ")
+        let scrubbedExternal = negatedExternalZHRegex.stringByReplacingMatches(in: joined, options: [], range: fullRange, withTemplate: " ")
+
+        let hasPositiveOral = !hasDoNotSwallow && scrubbedOral.contains("口服")
+        let hasPositiveExternal = !hasNegatedExternal && (
+            scrubbedExternal.contains("外用")
+                || scrubbedExternal.range(of: #"\bexternal\s+use\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+        )
+
+        // Step 3: Strip isolated dosage numbers before extracting physical packaging marks
+        let nonDosage = displayDosageStripRegex.stringByReplacingMatches(in: joined, options: [], range: fullRange, withTemplate: " ")
 
         // Physical badges
         var badges: [LioOTCPhysicalBadge] = []
@@ -448,22 +466,6 @@ public enum LioVoiceLensOTCEvaluator {
         let batchMarks = uniqueMatches(mfgRegex, in: nonDosage)
             + uniqueMatches(lotRegex, in: nonDosage)
             + uniqueMatches(expRegex, in: nonDosage)
-
-        // Safety negation parsing for `严禁口服` / `禁止口服` / `Do NOT swallow`
-        let hasDoNotSwallow = negatedOralZHRegex.firstMatch(in: nonDosage, options: [], range: ndRange) != nil
-            || negatedOralENRegex.firstMatch(in: nonDosage, options: [], range: ndRange) != nil
-        let hasNegatedExternal = negatedExternalZHRegex.firstMatch(in: nonDosage, options: [], range: ndRange) != nil
-
-        let scrubbedOral1 = negatedOralZHRegex.stringByReplacingMatches(in: nonDosage, options: [], range: ndRange, withTemplate: " ")
-        let s1Range = NSRange(scrubbedOral1.startIndex..<scrubbedOral1.endIndex, in: scrubbedOral1)
-        let scrubbedOral = negatedOralENRegex.stringByReplacingMatches(in: scrubbedOral1, options: [], range: s1Range, withTemplate: " ")
-        let scrubbedExternal = negatedExternalZHRegex.stringByReplacingMatches(in: nonDosage, options: [], range: ndRange, withTemplate: " ")
-
-        let hasPositiveOral = !hasDoNotSwallow && scrubbedOral.contains("口服")
-        let hasPositiveExternal = !hasNegatedExternal && (
-            scrubbedExternal.contains("外用")
-                || scrubbedExternal.range(of: #"\bexternal\s+use\b"#, options: [.regularExpression, .caseInsensitive]) != nil
-        )
 
         var routeMarks: [LioOTCPhysicalRouteMark] = []
         if hasDoNotSwallow {

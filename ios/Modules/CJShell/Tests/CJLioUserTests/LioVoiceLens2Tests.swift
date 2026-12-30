@@ -45,6 +45,12 @@ struct LioVoiceLens2Tests {
         #expect(!LioVoiceLensFeature.isEnabled(infoValue: "0", envValue: nil, launchArguments: []))
         #expect(!LioVoiceLensFeature.isEnabled(infoValue: "NO", envValue: nil, launchArguments: []))
         #expect(!LioVoiceLensFeature.isEnabled(infoValue: "invalid", envValue: nil, launchArguments: []))
+        // P2-2: NSNumber integer-to-Bool bridging must NOT turn Int(1)/Int(42) into Bool true!
+        #expect(!LioVoiceLensFeature.parseFailClosedSwitch(NSNumber(value: 1)))
+        #expect(!LioVoiceLensFeature.parseFailClosedSwitch(NSNumber(value: 42)))
+        #expect(!LioVoiceLensFeature.parseFailClosedSwitch(NSNumber(value: 0)))
+        #expect(LioVoiceLensFeature.parseFailClosedSwitch(NSNumber(value: true)))
+        #expect(!LioVoiceLensFeature.parseFailClosedSwitch(NSNumber(value: false)))
         #expect(LioVoiceLensFeature.isEnabled(infoValue: "YES", envValue: nil, launchArguments: []))
         #expect(LioVoiceLensFeature.isEnabled(infoValue: nil, envValue: "1", launchArguments: []))
         #expect(LioVoiceLensFeature.isEnabled(infoValue: nil, envValue: "on", launchArguments: []))
@@ -244,9 +250,12 @@ struct LioVoiceLens2Tests {
     }
 
     @Test func privacyGateBlocksFacesPlatesPassportsIDsCardsMasksSmallFacesAndStripsEXIF() throws {
-        // Gate 3: License plates (7-char & 8-char NEV), ICAO MRZ, CN ID, Luhn PAN, CVV
+        // Gate 3: License plates (7-char & 8-char NEV, case-insensitive, Chinese-prefixed), ICAO MRZ, CN ID, Luhn PAN, CVV
         #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["出入口 京A·12345"]) == .licensePlate)
+        #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["车牌京A12345"]) == .licensePlate)
+        #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["京a·12345"]) == .licensePlate)
         #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["新能源绿牌 粤B·D12345"]) == .licensePlate)
+        #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["新能源粤b·d12345"]) == .licensePlate)
         #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["沪A12345D"]) == .licensePlate)
         #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["P<USASMITH<<JOHN<<<<<<<<<<<<<<<<<<<"]) == .passportMRZ)
         #expect(LioLiveLensPrivacyGate.detectSensitiveDocumentOrPlate(in: ["Passport No: E12345678"]) == .passportMRZ)
@@ -294,12 +303,35 @@ struct LioVoiceLens2Tests {
         #expect(attestation.userAllergensNeverUploaded)
         #expect(!LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata(jpegData))
 
-        // Verify injected Exif/GPS APP1 segment IS caught by binary detector
+        // Verify injected Exif/GPS APP1, repeated 0xFF + COM/APP2, and truncated JPEGs ARE caught fail-closed
         let exifSegment: [UInt8] = [0xFF, 0xE1, 0x00, 0x0E] + Array("Exif\0\0GPS\0\0\0".utf8)
         var dirtyJPEG = Data([0xFF, 0xD8])
         dirtyJPEG.append(contentsOf: exifSegment)
         dirtyJPEG.append(jpegData.dropFirst(2))
         #expect(LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata(dirtyJPEG))
+
+        let comWithFill: [UInt8] = [0xFF, 0xFF, 0xFE, 0x00, 0x06] + Array("test".utf8)
+        var comJPEG = Data([0xFF, 0xD8])
+        comJPEG.append(contentsOf: comWithFill)
+        comJPEG.append(jpegData.dropFirst(2))
+        #expect(LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata(comJPEG))
+        let strippedCom = LioLiveLensPrivacyGate.stripJPEGMetadataSegments(comJPEG)
+        #expect(strippedCom != nil)
+        #expect(strippedCom.map { !LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata($0) } == true)
+
+        let app2Seg: [UInt8] = [0xFF, 0xE2, 0x00, 0x06] + Array("ICC!".utf8)
+        var app2JPEG = Data([0xFF, 0xD8])
+        app2JPEG.append(contentsOf: app2Seg)
+        app2JPEG.append(jpegData.dropFirst(2))
+        #expect(LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata(app2JPEG))
+
+        // Truncated JPEG (missing EOI or missing SOS) fails closed
+        let truncatedNoEOI = Data(jpegData.dropLast(2))
+        #expect(LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata(truncatedNoEOI))
+        #expect(LioLiveLensPrivacyGate.stripJPEGMetadataSegments(truncatedNoEOI) == nil)
+        let missingSOS = Data([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0x00, 0x00, 0xFF, 0xD9])
+        #expect(LioLiveLensPrivacyGate.containsForbiddenJPEGMetadata(missingSOS))
+        #expect(LioLiveLensPrivacyGate.stripJPEGMetadataSegments(missingSOS) == nil)
 
         // Verify center pixel of masked small face is irreversibly black (R,G,B < 16 after JPEG compression)
         let src = try #require(CGImageSourceCreateWithData(jpegData as CFData, nil))
@@ -375,9 +407,14 @@ struct LioVoiceLens2Tests {
     @Test func otcEvaluatorEnforcesADR0018PharmacistGateAndDoNotSwallowNegationSafety() {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
 
-        // 1. External-use safety negation phrases MUST NEVER misclassify as oral!
+        // 1. External-use safety negation phrases (including bounded clause variants & `用法用量：...`) MUST NEVER misclassify as oral!
         for boxLines in [
             ["乙类非处方药", "国药准字Z20051234", "外用 严禁口服", "一次2片"],
+            ["用法用量：外用涂抹，严禁口服，一次2片"],
+            ["外用 严禁儿童口服"],
+            ["严禁入眼及口服"],
+            ["切勿误服、口服"],
+            ["严禁口服，仅限外用"],
             ["甲类非处方药", "禁止口服 切勿吞服"],
             ["OTC", "不可口服", "External use only - Do NOT swallow"],
             ["请勿口服", "不得内服"],
@@ -394,14 +431,23 @@ struct LioVoiceLens2Tests {
             #expect(card.pharmacistShowCardZH.components(separatedBy: "谢谢").count - 1 == 1)
         }
 
+        // Comma boundary preserves `.externalMark` on `严禁口服，仅限外用`; `非处方药 口服` does NOT false-negate!
+        let commaCard = LioVoiceLensOTCEvaluator.evaluate(ocrLines: ["严禁口服，仅限外用"], now: now)
+        #expect(commaCard.routeMarks.contains(.externalMark))
+        let positiveOralOTC = LioVoiceLensOTCEvaluator.evaluate(ocrLines: ["乙类非处方药 口服"], now: now)
+        #expect(!positiveOralOTC.doNotSwallowWarning)
+        #expect(positiveOralOTC.classifiedAsOral)
+
         // 2. Negated external (`不可外用`) suppresses `.externalMark`
         let oralOnly = LioVoiceLensOTCEvaluator.evaluate(ocrLines: ["乙类非处方药", "口服 不可外用"], now: now)
         #expect(oralOnly.classifiedAsOral)
         #expect(!oralOnly.routeMarks.contains(.externalMark))
 
-        // 3. Dosage advice, diagnosis, prescription, cure claims, hospital commission strictly blocked!
+        // 3. Dosage advice, diagnosis, prescription, cure claims, hospital commission strictly blocked (including inside `用法用量：...`)!
         for forbidden in [
             ["建议剂量：每次口服2片"],
+            ["用法用量：建议剂量每次口服2片"],
+            ["用法用量：医院返佣 10%"],
             ["Take 2 tablets every 6 hours"],
             ["诊断结果：确诊为肺炎，包治"],
             ["医院返佣 10% 转诊费"],
@@ -485,11 +531,15 @@ struct LioVoiceLens2Tests {
             #expect(!LioVoiceLensCopy.otcNonClinicalDisclaimer(lang).isEmpty)
             #expect(!LioVoiceLensCopy.otcDoNotSwallowWarning(lang).isEmpty)
             #expect(!LioVoiceLensCopy.localDrugAllergyConflictBanner(lang).isEmpty)
+            #expect(!LioVoiceLensCopy.otcMedicalRedlineBlockedBanner(lang).isEmpty)
+            #expect(!LioVoiceLensCopy.otcPrivacyBlockedBanner(lang).isEmpty)
         }
 
         // German translations are distinct from English
         #expect(LioVoiceLensCopy.trackBadge(.track1QwenOmni, .german) != LioVoiceLensCopy.trackBadge(.track1QwenOmni, .english))
         #expect(LioVoiceLensCopy.otcDoNotSwallowWarning(.german) != LioVoiceLensCopy.otcDoNotSwallowWarning(.english))
+        #expect(LioVoiceLensCopy.otcMedicalRedlineBlockedBanner(.german) != LioVoiceLensCopy.otcMedicalRedlineBlockedBanner(.english))
+        #expect(LioVoiceLensCopy.otcPrivacyBlockedBanner(.german) != LioVoiceLensCopy.otcPrivacyBlockedBanner(.english))
 
         // Static hygiene scan across all VoiceLens/*.swift source files
         let files = try FileManager.default.contentsOfDirectory(

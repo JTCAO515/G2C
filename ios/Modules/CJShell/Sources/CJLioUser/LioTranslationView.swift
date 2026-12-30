@@ -144,12 +144,17 @@ struct LioTextTranslationView: View {
         LioTranslationSurfaceGate.showsFaceToFace(
             flagEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
-            onPhoneOnly: onPhoneOnly
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
         )
     }
 
     private var showsScan: Bool {
-        scanBuilder != nil && !onPhoneOnly
+        LioVoiceLensSurfacePolicy.showsLiveLensScan(
+            hasScan: scanBuilder != nil,
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
+        )
     }
 
     private var availablePanes: [LioTranslationPane] {
@@ -157,7 +162,8 @@ struct LioTextTranslationView: View {
             faceToFaceEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
             onPhoneOnly: onPhoneOnly,
-            hasScan: scanBuilder != nil
+            hasScan: scanBuilder != nil,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
         )
     }
 
@@ -167,7 +173,8 @@ struct LioTextTranslationView: View {
             faceToFaceEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
             onPhoneOnly: onPhoneOnly,
-            hasScan: scanBuilder != nil
+            hasScan: scanBuilder != nil,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
         )
     }
 

@@ -240,10 +240,15 @@ public final class LioVoiceHardwareAudioSessionBridge {
     public func configureVoiceChatSession() -> LioVoiceHardwareAudioStatus {
         let session = AVAudioSession.sharedInstance()
         do {
+            #if compiler(>=6.2)
+            let categoryOptions: AVAudioSession.CategoryOptions = [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP]
+            #else
+            let categoryOptions: AVAudioSession.CategoryOptions = [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP]
+            #endif
             try session.setCategory(
                 .playAndRecord,
                 mode: .voiceChat,
-                options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP]
+                options: categoryOptions
             )
             try session.setPreferredSampleRate(Double(LioVoiceAcousticController.uplinkSampleRateHz))
             try session.setPreferredIOBufferDuration(0.02)
@@ -336,7 +341,7 @@ public struct LioOnDeviceSpeechTrack3: LioTrack3SpeechBackend, Sendable {
     }
 
     public static var runtimeIsIOS26OrLater: Bool {
-        #if os(iOS) && canImport(Speech)
+        #if os(iOS) && canImport(Speech) && compiler(>=6.2)
         if #available(iOS 26.0, *) {
             return true
         }
@@ -367,7 +372,7 @@ public struct LioOnDeviceSpeechTrack3: LioTrack3SpeechBackend, Sendable {
         return translated.first ?? trimmed
     }
 
-    #if os(iOS) && canImport(Speech)
+    #if os(iOS) && canImport(Speech) && compiler(>=6.2)
     @available(iOS 26.0, *)
     public func probeSpeechAnalyzerLocaleInstalled(_ locale: Locale) async -> Bool {
         // Uses Apple iOS 26 SpeechTranscriber progressive live transcription capability check (0 cloud bytes).

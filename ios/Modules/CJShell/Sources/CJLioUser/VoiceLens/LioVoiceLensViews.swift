@@ -70,21 +70,6 @@ public struct LioFaceToFace2View: View {
                     .minimumScaleFactor(0.75)
 
                 Spacer()
-
-                if onShowFullscreenCard != nil {
-                    Button {
-                        onShowFullscreenCard?()
-                    } label: {
-                        Label(LioVoiceLensCopy.showCardButton(language), systemImage: "rectangle.expand.vertical")
-                            .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                            .padding(.horizontal, 10)
-                            .frame(minHeight: 44)
-                    }
-                    .foregroundStyle(LioTheme.ink)
-                    .accessibilityIdentifier("lio.voicelens.f2f.showcard")
-                }
             }
 
             let latestZH = controller.turns.last.map { $0.speakerIsMe ? $0.translatedText : $0.sourceText } ?? "请开始说话"
@@ -167,6 +152,18 @@ public struct LioFaceToFace2View: View {
             }
             .foregroundStyle(LioTheme.ink)
             .accessibilityIdentifier("lio.voicelens.f2f.mute")
+
+            if onShowFullscreenCard != nil {
+                Button {
+                    onShowFullscreenCard?()
+                } label: {
+                    Image(systemName: "rectangle.expand.vertical")
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .foregroundStyle(LioTheme.ink)
+                .accessibilityLabel(LioVoiceLensCopy.showCardButton(language))
+                .accessibilityIdentifier("lio.voicelens.f2f.showcard")
+            }
         }
         .padding(.horizontal, LioTheme.Spacing.sm)
         .frame(minHeight: 48)
@@ -391,23 +388,39 @@ public struct LioVisualLiveLensView: View {
 
                         if let otcCard {
                             VStack(alignment: .leading, spacing: 6) {
-                                if !otcCard.localDrugAllergyHits.isEmpty {
-                                    Text(LioVoiceLensCopy.localDrugAllergyConflictBanner(language))
+                                if otcCard.blockedForMedicalRedline {
+                                    Text(LioVoiceLensCopy.otcMedicalRedlineBlockedBanner(language))
                                         .font(.footnote.weight(.bold))
                                         .foregroundStyle(LioTheme.onVermilion)
                                         .padding(LioTheme.Spacing.xs)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                                }
-                                if otcCard.doNotSwallowWarning {
-                                    Text(LioVoiceLensCopy.otcDoNotSwallowWarning(language))
+                                } else if otcCard.blockedForPrivacyPII {
+                                    Text(LioVoiceLensCopy.otcPrivacyBlockedBanner(language))
                                         .font(.footnote.weight(.bold))
-                                        .foregroundStyle(LioTheme.vermilion)
-                                }
-                                if let verified = otcCard.verifiedMedication {
-                                    Text("\(verified.genericNameEN) · \(verified.genericNameZH)")
-                                        .font(.subheadline.weight(.bold))
-                                        .foregroundStyle(LioTheme.ink)
+                                        .foregroundStyle(LioTheme.onVermilion)
+                                        .padding(LioTheme.Spacing.xs)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                                } else {
+                                    if !otcCard.localDrugAllergyHits.isEmpty {
+                                        Text(LioVoiceLensCopy.localDrugAllergyConflictBanner(language))
+                                            .font(.footnote.weight(.bold))
+                                            .foregroundStyle(LioTheme.onVermilion)
+                                            .padding(LioTheme.Spacing.xs)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                                    }
+                                    if otcCard.doNotSwallowWarning {
+                                        Text(LioVoiceLensCopy.otcDoNotSwallowWarning(language))
+                                            .font(.footnote.weight(.bold))
+                                            .foregroundStyle(LioTheme.vermilion)
+                                    }
+                                    if let verified = otcCard.verifiedMedication {
+                                        Text("\(verified.genericNameEN) · \(verified.genericNameZH)")
+                                            .font(.subheadline.weight(.bold))
+                                            .foregroundStyle(LioTheme.ink)
+                                    }
                                 }
                                 Text(otcCard.pharmacistShowCardZH)
                                     .font(.body.weight(.semibold))

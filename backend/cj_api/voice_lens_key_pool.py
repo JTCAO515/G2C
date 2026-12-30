@@ -29,6 +29,7 @@ from .voice_lens_config import (
     PROVIDER_DASHSCOPE_CN,
     PROVIDER_DASHSCOPE_SG,
     PROVIDER_GEMINI_LIVE,
+    PROVIDER_IOS_ON_DEVICE,
     VoiceLensComplianceError,
     assert_provider_allowed,
     build_qwen_realtime_ws_url,
@@ -113,12 +114,16 @@ class KeySlotConfig:
         if self.pool_region not in POOL_REGIONS:
             raise CrossRegionFallbackError('unsupported pool_region')
         assert_provider_allowed(self.provider)
+        if self.provider == PROVIDER_IOS_ON_DEVICE:
+            raise VoiceLensComplianceError('ios_on_device_cannot_hold_cloud_key')
         if self.pool_region == 'cn_mainland':
             if self.provider != PROVIDER_DASHSCOPE_CN or self.region != 'cn-beijing':
                 raise CrossRegionFallbackError('cn_mainland pool accepts only dashscope_cn in cn-beijing')
         else:
             if self.provider == PROVIDER_DASHSCOPE_CN or self.region == 'cn-beijing':
                 raise CrossRegionFallbackError('overseas pool cannot include cn-beijing dashscope_cn keys')
+            if self.provider == PROVIDER_DASHSCOPE_SG and self.region != 'ap-southeast-1':
+                raise VoiceLensComplianceError('dashscope_sg key slot must use region ap-southeast-1')
         if type(self.priority) is not int or self.priority < 1:
             raise ValueError('priority must be an int >= 1')
         if type(self.max_concurrent) is not int or self.max_concurrent < 1:
@@ -417,6 +422,8 @@ class ProviderKeyPool:
                 return
             if rt.active_streams > 0:
                 rt.active_streams -= 1
+            if rt.state is KeyHealthState.HALF_OPEN:
+                rt.probe_in_flight = False
 
     def report_success(self, alias: str) -> None:
         with self._lock:
@@ -470,8 +477,9 @@ class ProviderKeyPool:
                 rt.rate_limit_strikes += 1
                 rt.cooldown_until = now + self._rate_limit_backoff[idx]
             else:
+                was_half_open = rt.state is KeyHealthState.HALF_OPEN
                 rt.consecutive_5xx += 1
-                if rt.consecutive_5xx >= self._consecutive_5xx_to_open:
+                if was_half_open or rt.consecutive_5xx >= self._consecutive_5xx_to_open:
                     rt.state = KeyHealthState.COOLDOWN_5XX
                     rt.cooldown_until = now + self._open_5xx_seconds
                     rt.consecutive_5xx = 0

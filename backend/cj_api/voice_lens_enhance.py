@@ -36,13 +36,14 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
+import math
 import re
 import threading
 import time
 import unicodedata
 from typing import Any, Callable, Literal, Mapping, Sequence
 
-from .commerce.orders.pii_guard import SensitiveDataError, assert_no_sensitive_data
+from .commerce.orders.pii_guard import SensitiveDataError, assert_no_sensitive_data, normalize_key_snake
 from .commerce.pharmacy.bilingual_meds import (
     BilingualMedicationRepository,
     DISCLAIMER_EN,
@@ -93,13 +94,20 @@ FORBIDDEN_USER_ALLERGEN_KEYS: frozenset[str] = frozenset((
     'medical_card',
 ))
 
-# Privacy patterns (Chinese license plates 7-char standard + 8-char NEV, ICAO 9303 MRZ)
+# Privacy patterns (Chinese license plates 7-char standard + 8-char NEV, case-insensitive Latin letters,
+# allowing adjacent Chinese prefixes such as `车牌京A12345`, plus spaced/hyphenated 18-digit CN ID w/ GB 11643)
 _CN_PROVINCE_PREFIX = '京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼使领'
 _CN_LICENSE_PLATE_RE = re.compile(
-    rf'(?<![\u4e00-\u9fffA-Za-z0-9])[{_CN_PROVINCE_PREFIX}][A-HJ-NP-Z][·•\-\s]?'
+    rf'(?i)(?<![A-Za-z0-9])[{_CN_PROVINCE_PREFIX}][A-HJ-NP-Z][·•\-\s]?'
     r'(?:[DF][A-HJ-NP-Z0-9][0-9]{4}|[0-9]{5}[DF]|[A-HJ-NP-Z0-9]{4}[A-HJ-NP-Z0-9挂学警港澳])'
     r'(?![A-Za-z0-9])'
 )
+_SPACED_CN_ID_RE = re.compile(
+    r'(?<![0-9])([1-8][0-9]{5}[\s.\-]?(?:19|20)[0-9]{2}[\s.\-]?(?:0[1-9]|1[0-2])[\s.\-]?'
+    r'(?:0[1-9]|[12][0-9]|3[01])[\s.\-]?[0-9]{3}[0-9Xx])(?![0-9])'
+)
+_CN_ID_WEIGHTS = (7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
+_CN_ID_CHECK = '10X98765432'
 _ICAO_MRZ_RE = re.compile(r'(?i)(?:P<[A-Z]{3}[A-Z<]{10,}|[A-Z0-9<]{18,}<<[A-Z0-9<]{4,})')
 _NMPA_CODE_RE = re.compile(r'(?:国药准字[A-Za-z]{1,2}\s*[0-9]{7,8}|国食健注[A-Za-z]\s*[0-9]{8})')
 _EAN13_RE = re.compile(r'(?<![0-9])69[0-9]{11}(?![0-9])')
@@ -139,27 +147,27 @@ _MENU_INGREDIENT_HINTS: tuple[tuple[str, tuple[str, ...], str], ...] = (
 )
 
 # OTC physical packaging mark patterns & safety negation rules (ADR-0018 §2.4)
+# Bounded clause negation (<=16 non-clause-break chars, never crossing commas/sentences, never matching `非处方药`):
+# catches `严禁口服`, `外用 严禁儿童口服`, `严禁入眼及口服`, `切勿误服、口服`, `不可给儿童吞服`, etc.
 _OTC_NEGATED_ORAL_RE = re.compile(
-    r'(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])'
-    r'[\s:：、,/，]*'
-    r'(?:(?:用于|供|内服|吞服|食用|饮用|直接)[\s或及与、,/，]*)*'
+    r'(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|切莫|严忌|不宜|勿|忌|禁|非供|非用于)'
+    r'[^\n。；;!！，,]{0,16}?'
     r'(?:口服|内服|吞服)'
 )
 _OTC_EN_NEGATED_ORAL_RE = re.compile(
-    r'(?i)\b(?:do\s+not\s+(?:swallow|ingest|take\s+orally)|not\s+for\s+oral\s+use|external\s+use\s+only|never\s+swallow)\b'
+    r'(?i)(?:\b(?:do\s+not|don\'t|never|not\s+for)\s+(?:[^\n.;!,]{0,30}?\b)?(?:swallow|ingest|oral|orally|internal\s+use)\b|'
+    r'\bexternal\s+use\s+only\b)'
 )
 _OTC_NEGATED_EXTERNAL_RE = re.compile(
-    r'(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])'
-    r'[\s:：、,/，]*'
-    r'(?:(?:用于|供|涂抹|外敷|直接)[\s或及与、,/，]*)*'
+    r'(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|切莫|严忌|不宜|勿|忌|禁|非供|非用于)'
+    r'[^\n。；;!！，,]{0,16}?'
     r'外用'
 )
 _OTC_MFG_RE = re.compile(r'生产日期\s*[:：]?\s*[0-9]{4}(?:[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?)?')
 _OTC_EXP_RE = re.compile(r'有效期(?:至)?\s*[:：]?\s*(?:[0-9]{4}[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?|[0-9]{1,3}\s*(?:个月|月|年|天))')
 _OTC_LOT_RE = re.compile(r'(?:产品|生产)?批号\s*[:：]?\s*[A-Za-z0-9._-]{2,24}')
-_OTC_DOSAGE_STRIP_RE = re.compile(
-    r'(?i)(?:(?:用法用量|用法与用量)\s*[:：]?[^\n;；。]*|'
-    r'一次\s*(?:\d+|[一二三四五六七八九十两半]+)\s*(?:片|粒|袋|包|颗|丸|滴|支|瓶|毫升|毫克|克|ml|mg|g)|'
+_OTC_DISPLAY_DOSAGE_RE = re.compile(
+    r'(?i)(?:一次\s*(?:\d+|[一二三四五六七八九十两半]+)\s*(?:片|粒|袋|包|颗|丸|滴|支|瓶|毫升|毫克|克|ml|mg|g)|'
     r'一日\s*(?:\d+|[一二三四五六七八九十]+)\s*次)'
 )
 _OTC_PRESCRIPTION_REQUEST_RE = re.compile(
@@ -185,8 +193,16 @@ def _normalize_security_text(text: str) -> str:
     return unicodedata.normalize('NFKC', cleaned)
 
 
+def _is_valid_cn_id(raw: str) -> bool:
+    digits = ''.join(ch for ch in raw.upper() if ch.isdigit() or ch == 'X')
+    if len(digits) != 18 or not digits[:17].isdigit():
+        return False
+    total = sum(int(d) * w for d, w in zip(digits[:17], _CN_ID_WEIGHTS))
+    return _CN_ID_CHECK[total % 11] == digits[17]
+
+
 def detect_sensitive_privacy_reason(text: str) -> str | None:
-    """Detect license plates, ICAO passport MRZ, CN IDs, passports, PANs, or CVV (exempting NMPA/EAN-13)."""
+    """Detect license plates, ICAO passport MRZ, spaced/contiguous CN IDs, passports, PANs, or CVV."""
     norm = _normalize_security_text(text)
     if _CN_LICENSE_PLATE_RE.search(norm):
         return 'license_plate_detected'
@@ -194,6 +210,9 @@ def detect_sensitive_privacy_reason(text: str) -> str | None:
         return 'passport_mrz_detected'
     scrubbed = _NMPA_CODE_RE.sub(' ', norm)
     scrubbed = _EAN13_RE.sub(' ', scrubbed)
+    for match in _SPACED_CN_ID_RE.finditer(scrubbed):
+        if _is_valid_cn_id(match.group(1)):
+            return 'sensitive_document_detected'
     try:
         assert_no_sensitive_data(scrubbed, context='live_lens.ocr')
     except SensitiveDataError:
@@ -202,29 +221,74 @@ def detect_sensitive_privacy_reason(text: str) -> str | None:
 
 
 def jpeg_has_forbidden_exif_or_gps(raw_bytes: bytes) -> bool:
-    """Inspect JPEG markers to verify ZERO APP1 Exif / GPS / Apple MakerNote metadata remains."""
-    if len(raw_bytes) < 4 or not raw_bytes.startswith(b'\xff\xd8'):
-        return True  # Not a valid JPEG -> fail closed
-    pos = 2
+    """Fail-closed JPEG marker verifier: rejects APP1..APP15, COM (0xFE), or missing SOS/EOI.
+
+    Properly skips repeated 0xFF fill bytes and standalone TEM (0x01) / RSTn (0xD0..0xD7) markers.
+    """
     n = len(raw_bytes)
-    while pos + 4 <= n:
+    if n < 4 or raw_bytes[0] != 0xFF or raw_bytes[1] != 0xD8:
+        return True
+    pos = 2
+    saw_sos = False
+    while pos < n:
         if raw_bytes[pos] != 0xFF:
-            break
-        marker = raw_bytes[pos + 1]
-        if marker in (0xD9, 0xDA):  # EOI or SOS (entropy data follows)
-            break
-        if marker == 0x00 or (0xD0 <= marker <= 0xD7):
-            pos += 2
-            continue
-        seg_len = (raw_bytes[pos + 2] << 8) | raw_bytes[pos + 3]
-        if seg_len < 2 or pos + 2 + seg_len > n:
             return True
-        payload = raw_bytes[pos + 4: pos + 2 + seg_len]
-        if marker == 0xE1:  # APP1 (EXIF / XMP)
-            if payload.startswith(b'Exif\x00\x00') or b'GPS' in payload or b'Apple' in payload or b'http://ns.adobe.com/xap' in payload:
+        while pos < n and raw_bytes[pos] == 0xFF:
+            pos += 1
+        if pos >= n:
+            return True
+        marker = raw_bytes[pos]
+        pos += 1
+        if marker == 0xD9:  # EOI before SOS -> malformed empty image
+            return not saw_sos
+        if marker == 0xDA:  # SOS: require valid scan header + trailing EOI (0xFF 0xD9)
+            if pos + 2 > n:
                 return True
-        pos += 2 + seg_len
-    return False
+            sos_len = (raw_bytes[pos] << 8) | raw_bytes[pos + 1]
+            if sos_len < 2 or pos + sos_len > n:
+                return True
+            saw_sos = True
+            # Verify entropy-coded scan terminates with EOI (0xFF 0xD9)
+            scan_pos = pos + sos_len
+            while scan_pos < n - 1:
+                if raw_bytes[scan_pos] == 0xFF:
+                    nxt = raw_bytes[scan_pos + 1]
+                    if nxt == 0x00 or (0xD0 <= nxt <= 0xD7):
+                        scan_pos += 2
+                        continue
+                    if nxt == 0xD9:
+                        return False  # Clean JPEG with SOS + EOI and zero forbidden metadata!
+                    if nxt == 0xFF:
+                        scan_pos += 1
+                        continue
+                    return True  # Unexpected marker inside/after scan
+                scan_pos += 1
+            return True  # Truncated: missing EOI!
+        if marker == 0x00 or marker == 0x01 or (0xD0 <= marker <= 0xD7):
+            continue
+        if pos + 2 > n:
+            return True
+        seg_len = (raw_bytes[pos] << 8) | raw_bytes[pos + 1]
+        if seg_len < 2 or pos + seg_len > n:
+            return True
+        # Reject ALL APP1..APP15 (Exif, GPS, XMP, ICC/MPO, IPTC, MakerNote) and COM (0xFE)
+        if (0xE1 <= marker <= 0xEF) or marker == 0xFE:
+            return True
+        pos += seg_len
+    return True
+
+
+def _assert_no_forbidden_allergen_keys(obj: Any) -> None:
+    """Recursively reject user allergen/medical profile keys at any nesting depth (privacy split)."""
+    if isinstance(obj, Mapping):
+        for k, v in obj.items():
+            norm = normalize_key_snake(str(k))
+            if norm in FORBIDDEN_USER_ALLERGEN_KEYS:
+                raise LiveLensPrivacyViolationError('user_allergens_must_never_be_uploaded')
+            _assert_no_forbidden_allergen_keys(v)
+    elif isinstance(obj, (list, tuple)):
+        for item in obj:
+            _assert_no_forbidden_allergen_keys(item)
 
 
 def validate_client_privacy_gate(gate: Mapping[str, Any] | None) -> None:
@@ -325,18 +389,39 @@ def evaluate_otc_medicine_card(
     verified_record: MedicationRecord | VerifiedMedicationView | None = None,
     now: datetime | None = None,
 ) -> dict[str, object]:
-    """ADR-0018 §2.4 fail-closed OTC packaging card pipeline (ZERO hardcoded drug translations!)."""
+    """ADR-0018 §2.4 fail-closed OTC packaging card pipeline (ZERO hardcoded drug translations!).
+
+    Order of operations (P0-4 safety invariant):
+      1. Run `assert_no_medical_redline` + prescription-request check FIRST on the FULL normalized
+         text (never pre-strip clauses that could hide dosage advice / diagnosis / kickbacks!).
+      2. Parse safety negation phrases (`严禁口服`, `外用 严禁儿童口服`, `严禁入眼及口服`, `切勿误服、口服`,
+         `Do NOT swallow`) FIRST on the FULL normalized text so negation warnings are never erased.
+      3. Strip isolated printed dosage tokens only from non-clinical physical-mark extraction.
+    """
     loc = normalize_voice_lens_locale(locale)
     joined = '\n'.join(_normalize_security_text(line) for line in ocr_lines if isinstance(line, str))
 
-    # Reject explicit clinical diagnosis/prescription/dosage/hospital-commission requests fail-closed
+    # Step 1: Redline guard on FULL normalized OCR text (exempting ONLY NMPA codes & retail EAN-13)
     stripped_exempt = _EAN13_RE.sub(' ', _NMPA_CODE_RE.sub(' ', joined))
     if _OTC_PRESCRIPTION_REQUEST_RE.search(stripped_exempt):
         raise MedicalRedlineError('otc_prescription_or_dosage_prohibited')
+    assert_no_medical_redline(stripped_exempt, context='voice_lens.otc_in')
 
-    # Strip printed dosage lines from packaging OCR so dosage numbers never enter structured output
-    non_dosage_text = _OTC_DOSAGE_STRIP_RE.sub(' ', joined)
-    assert_no_medical_redline(_EAN13_RE.sub(' ', _NMPA_CODE_RE.sub(' ', non_dosage_text)), context='voice_lens.otc_in')
+    # Step 2: Safety negation parsing on FULL normalized text BEFORE any dosage display stripping!
+    has_do_not_swallow = bool(
+        _OTC_NEGATED_ORAL_RE.search(joined) or _OTC_EN_NEGATED_ORAL_RE.search(joined)
+    )
+    has_negated_external = bool(_OTC_NEGATED_EXTERNAL_RE.search(joined))
+    oral_scrubbed = _OTC_EN_NEGATED_ORAL_RE.sub(' ', _OTC_NEGATED_ORAL_RE.sub(' ', joined))
+    external_scrubbed = _OTC_NEGATED_EXTERNAL_RE.sub(' ', joined)
+
+    has_positive_oral = (not has_do_not_swallow) and ('口服' in oral_scrubbed)
+    has_positive_external = (not has_negated_external) and (
+        '外用' in external_scrubbed or bool(re.search(r'(?i)\bexternal\s+use\b', external_scrubbed))
+    )
+
+    # Step 3: Strip isolated printed dosage numbers before extracting physical packaging metadata
+    non_dosage_text = _OTC_DISPLAY_DOSAGE_RE.sub(' ', joined)
 
     # Extract physical packaging badges & codes ONLY
     otc_badges: list[str] = []
@@ -355,19 +440,6 @@ def evaluate_otc_medicine_card(
         *[m.group(0) for m in _OTC_LOT_RE.finditer(non_dosage_text)],
         *[m.group(0) for m in _OTC_EXP_RE.finditer(non_dosage_text)],
     ]))
-
-    # CRITICAL SAFETY NEGATION PARSING: `严禁口服` / `禁止口服` / `Do NOT swallow` MUST suppress `oral`!
-    has_do_not_swallow = bool(
-        _OTC_NEGATED_ORAL_RE.search(non_dosage_text) or _OTC_EN_NEGATED_ORAL_RE.search(non_dosage_text)
-    )
-    has_negated_external = bool(_OTC_NEGATED_EXTERNAL_RE.search(non_dosage_text))
-    oral_scrubbed = _OTC_EN_NEGATED_ORAL_RE.sub(' ', _OTC_NEGATED_ORAL_RE.sub(' ', non_dosage_text))
-    external_scrubbed = _OTC_NEGATED_EXTERNAL_RE.sub(' ', non_dosage_text)
-
-    has_positive_oral = (not has_do_not_swallow) and ('口服' in oral_scrubbed)
-    has_positive_external = (not has_negated_external) and (
-        '外用' in external_scrubbed or bool(re.search(r'(?i)\bexternal\s+use\b', external_scrubbed))
-    )
 
     route_marks: list[str] = []
     if has_do_not_swallow:
@@ -497,10 +569,8 @@ class LiveLensEnhanceEngine:
         if not isinstance(payload, Mapping):
             raise LiveLensPayloadError('payload must be a mapping')
 
-        # Strict privacy split: user allergens/medical profile must NEVER be uploaded
-        for key in payload.keys():
-            if str(key).strip().lower() in FORBIDDEN_USER_ALLERGEN_KEYS:
-                raise LiveLensPrivacyViolationError('user_allergens_must_never_be_uploaded')
+        # Strict privacy split: recursively reject user allergens/medical profile at any nesting depth
+        _assert_no_forbidden_allergen_keys(payload)
 
         scene = str(payload.get('scene') or '').strip()
         if scene not in SUPPORTED_LENS_SCENES:
@@ -513,14 +583,22 @@ class LiveLensEnhanceEngine:
         if not isinstance(raw_lines, list) or any(not isinstance(item, str) for item in raw_lines):
             raise LiveLensPayloadError('ocr_lines must be a list of strings')
 
-        ocr_confidence = float(payload.get('ocr_confidence', 1.0))
+        raw_conf = payload.get('ocr_confidence', 1.0)
+        if type(raw_conf) is bool or not isinstance(raw_conf, (int, float)) or not math.isfinite(float(raw_conf)):
+            raise LiveLensPayloadError('invalid_ocr_confidence')
+        ocr_confidence = float(raw_conf)
         if not (0.0 <= ocr_confidence <= 1.0):
             raise LiveLensPayloadError('ocr_confidence must be in [0.0, 1.0]')
+
+        if 'quoted_amount_cny' in payload and payload['quoted_amount_cny'] is not None:
+            raw_amt = payload['quoted_amount_cny']
+            if type(raw_amt) is bool or not isinstance(raw_amt, (int, float)) or not math.isfinite(float(raw_amt)) or float(raw_amt) < 0:
+                raise LiveLensPayloadError('invalid_quoted_amount_cny')
 
         roi_b64 = payload.get('roi_image_b64')
         uses_image_vlm = bool(roi_b64) and ocr_confidence < OCR_FIRST_CONFIDENCE_THRESHOLD
 
-        # Validate & sanitize image bytes (strict <= 1MB, ZERO EXIF/GPS!)
+        # Validate & sanitize image bytes (strict <= 1MB, ZERO EXIF/GPS/APP2..15/COM, valid SOS+EOI!)
         roi_bytes: bytes | None = None
         if roi_b64 is not None:
             if not isinstance(roi_b64, str) or not roi_b64.strip():
@@ -534,7 +612,7 @@ class LiveLensEnhanceEngine:
             if jpeg_has_forbidden_exif_or_gps(roi_bytes):
                 raise LiveLensPrivacyViolationError('exif_or_gps_metadata_detected')
 
-        # Server-side defense-in-depth PII / license-plate / MRZ / prompt-injection scrub
+        # Server-side defense-in-depth PII / license-plate / MRZ / prompt-injection scrub on OCR lines
         sanitized_lines: list[str] = []
         stripped_injections = 0
         for line in raw_lines:
@@ -553,7 +631,30 @@ class LiveLensEnhanceEngine:
             if cleaned.text.strip():
                 sanitized_lines.append(cleaned.text.strip())
 
-        # Optional ROI visual OCR fallback when confidence < 0.82
+        cache_sig = hashlib.sha256(
+            f'{scene}|{locale}|{"|".join(sanitized_lines)}'.encode('utf-8')
+        ).hexdigest()[:24]
+        cached = self._cache_get(cache_sig) if not uses_image_vlm and scene in ('menu', 'ingredient_label') else None
+        cache_hit = cached is not None
+
+        # P0-2: Atomic budget & quota gate MUST execute BEFORE any paid VLM call or key lease!
+        gate = self.budget_guard.check_and_consume_lens_call(
+            scope=scope,
+            tier=tier,
+            uses_image_vlm=uses_image_vlm,
+            cache_hit=cache_hit,
+        )
+        if not gate.allowed:
+            return {
+                'ok': False,
+                'status_code': gate.status_code,
+                'code': gate.code,
+                'fallback': 'track3_on_device',
+                'retry_after_seconds': gate.retry_after_seconds,
+                'training_ineligible': True,
+            }
+
+        # Optional ROI visual OCR fallback ONLY after budget/quota pre-reservation succeeded
         if uses_image_vlm and roi_bytes is not None:
             assert_provider_allowed(PROVIDER_DASHSCOPE_SG, model=QWEN_VL_OCR_MODEL)
             assert_provider_allowed(PROVIDER_DASHSCOPE_SG, model=QWEN_FLASH_MODEL)
@@ -574,6 +675,10 @@ class LiveLensEnhanceEngine:
                     extracted = self.vlm_ocr_runner(roi_bytes, scene)
                     if lease is not None and self.visual_key_pool is not None:
                         self.visual_key_pool.report_success(lease.alias)
+                except Exception:
+                    if lease is not None and self.visual_key_pool is not None:
+                        self.visual_key_pool.report_failure(lease.alias, http_status=502)
+                    raise
                 finally:
                     if lease is not None and self.visual_key_pool is not None:
                         self.visual_key_pool.release(lease.alias)
@@ -591,28 +696,6 @@ class LiveLensEnhanceEngine:
                     cleaned = sanitize_screen_ocr(line)
                     if cleaned.text.strip():
                         sanitized_lines.append(cleaned.text.strip())
-
-        cache_sig = hashlib.sha256(
-            f'{scene}|{locale}|{"|".join(sanitized_lines)}'.encode('utf-8')
-        ).hexdigest()[:24]
-        cached = self._cache_get(cache_sig) if not uses_image_vlm and scene in ('menu', 'ingredient_label') else None
-        cache_hit = cached is not None
-
-        gate = self.budget_guard.check_and_consume_lens_call(
-            scope=scope,
-            tier=tier,
-            uses_image_vlm=uses_image_vlm,
-            cache_hit=cache_hit,
-        )
-        if not gate.allowed:
-            return {
-                'ok': False,
-                'status_code': gate.status_code,
-                'code': gate.code,
-                'fallback': 'track3_on_device',
-                'retry_after_seconds': gate.retry_after_seconds,
-                'training_ineligible': True,
-            }
 
         path_mode = 'roi_vlm' if uses_image_vlm else 'ocr_fast'
         if cached is not None:

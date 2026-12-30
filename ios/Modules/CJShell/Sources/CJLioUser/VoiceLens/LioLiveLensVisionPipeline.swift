@@ -388,7 +388,12 @@ public final class LioLiveLensCameraSessionSkeleton: NSObject, @unchecked Sendab
         super.init()
     }
 
-    public func configureAndStart(delegate: AVCaptureVideoDataOutputSampleBufferDelegate?) {
+    private struct UncheckedSampleBufferDelegateBox: @unchecked Sendable {
+        weak var value: (any AVCaptureVideoDataOutputSampleBufferDelegate)?
+    }
+
+    public func configureAndStart(delegate: (any AVCaptureVideoDataOutputSampleBufferDelegate)?) {
+        let delegateBox = UncheckedSampleBufferDelegateBox(value: delegate)
         sessionQueue.async { [weak self] in
             guard let self else { return }
             self.session.beginConfiguration()
@@ -399,8 +404,8 @@ public final class LioLiveLensCameraSessionSkeleton: NSObject, @unchecked Sendab
             self.videoOutput.videoSettings = [
                 kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange,
             ]
-            if let delegate {
-                self.videoOutput.setSampleBufferDelegate(delegate, queue: self.sessionQueue)
+            if let activeDelegate = delegateBox.value {
+                self.videoOutput.setSampleBufferDelegate(activeDelegate, queue: self.sessionQueue)
             }
             if self.session.inputs.isEmpty,
                let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),

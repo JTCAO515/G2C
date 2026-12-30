@@ -1,3 +1,4 @@
+import CoreFoundation
 import Foundation
 
 /// Fail-closed feature switches and surface policy for Build 114-C Voice Lens 2.0 (#2969).
@@ -26,8 +27,13 @@ public enum LioVoiceLensFeature {
     }
 
     public static func parseFailClosedSwitch(_ value: Any?) -> Bool {
-        if let flag = value as? Bool {
-            return flag
+        guard let value else { return false }
+        // Guard against NSNumber integer-to-Bool bridging (e.g. Int(1) or Int(42) must NOT parse as Bool true).
+        if let number = value as? NSNumber {
+            guard CFGetTypeID(number) == CFBooleanGetTypeID() else {
+                return false
+            }
+            return number.boolValue
         }
         if let raw = value as? String {
             let norm = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
