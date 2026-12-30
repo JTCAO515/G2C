@@ -65,7 +65,7 @@ enum LioAttractionPartner: Sendable, Equatable {
     }
 
     static func links(for rule: LioAttractionBookingRule) -> [Link] {
-        guard rule.partnerLinks, !officialOnly.contains(rule.id) else { return [] }
+        guard rule.partnerLinks, !rule.officialOnly, !officialOnly.contains(rule.id) else { return [] }
         let term = searchTerms[rule.id] ?? rule.nameEN
         // Each partner's own public search page; the parameter name comes from the address itself.
         let searches: [(LioAttractionPartner, String)] = [
@@ -101,7 +101,7 @@ enum LioAttractionPartner: Sendable, Equatable {
         config: LioAffiliateConfig = .fromBundle(),
         subID: String? = nil
     ) -> [LioAffiliateLinkResult] {
-        guard rule.partnerLinks, !officialOnly.contains(rule.id) else { return [] }
+        guard rule.partnerLinks, !rule.officialOnly, !officialOnly.contains(rule.id) else { return [] }
         return links(for: rule).compactMap { link in
             LioAffiliateLinkBuilder.buildAttractionLink(for: rule, link: link, config: config, subID: subID)
         }

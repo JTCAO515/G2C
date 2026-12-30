@@ -54,6 +54,7 @@ def _broken(tmp_path, change):
     lambda r: r.update(closed_weekdays=['funday']),
     lambda r: r.update(aliases=['Shanghai Museum']),  # already another rule's alias
     lambda r: r['sources'].append('ftp://example.invalid/x'),
+    lambda r: r['sources'].append('http://example.invalid/x'),
     lambda r: r.update(official_only=r['partner_links']),
     lambda r: r.pop('official_only'),
     lambda r: r.update(extra=True),

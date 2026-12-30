@@ -65,8 +65,8 @@ def _lines(value, where):
 def _url(value, where):
     _text(value, where)
     parts = urlsplit(value)
-    _require(parts.scheme in ('https', 'http') and parts.hostname and not parts.username
-             and not parts.password and not parts.fragment, f'{where}: plain http(s) URL')
+    _require(parts.scheme == 'https' and parts.hostname and not parts.username
+             and not parts.password and not parts.fragment, f'{where}: plain https URL')
     return value
 
 

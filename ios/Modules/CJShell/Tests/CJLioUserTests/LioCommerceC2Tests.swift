@@ -610,11 +610,17 @@ struct LioCommerceC2Tests {
 
     @Test func all30OfficialOnlyURLsAndRedirectWrapsBlockedWhileGenericHostsAndIndependentMuseumsStayUnblocked() throws {
         let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
-        let exclusiveRules = LioAttractionBookingRule.all.filter { !$0.partnerLinks }
+        let exclusiveRules = LioAttractionBookingRule.all.filter { $0.officialOnly || !$0.partnerLinks }
         #expect(exclusiveRules.count == 30)
+        #expect(exclusiveRules.allSatisfy { $0.officialOnly && !$0.partnerLinks })
 
-        // P0-2: Every single one of the 30 official-exclusive venues MUST be blocked by URL-only AND Trip.com/Klook redirect wraps.
+        // P0-2 / ADR-0018: Every single one of the 30 official-exclusive venues MUST be blocked by rule, URL-only, AND Trip.com/Klook redirect wraps.
+        let samplePartnerLink = LioAttractionPartner.Link(partner: .tripCom, url: try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=sight")))
         for rule in exclusiveRules {
+            #expect(
+                LioAffiliateLinkBuilder.buildAttractionLink(for: rule, link: samplePartnerLink, config: config) == nil,
+                "Rule-level officialOnly bypass for \(rule.id)"
+            )
             let directURL = rule.officialChannel.url
             #expect(
                 LioAffiliateLinkBuilder.build(baseURL: directURL, partner: .tripCom, config: config) == nil,

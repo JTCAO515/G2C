@@ -105,8 +105,10 @@ struct LioAttractionBookingRule: Identifiable, Sendable {
         self.notesEN = notesEN
         self.notesZH = notesZH
         self.officialChannel = officialChannel
+        let resolvedOfficialOnly = officialOnly ?? !partnerLinks
+        precondition(resolvedOfficialOnly == !partnerLinks, "ADR-0018: officialOnly must equal !partnerLinks")
         self.partnerLinks = partnerLinks
-        self.officialOnly = officialOnly ?? !partnerLinks
+        self.officialOnly = resolvedOfficialOnly
         self.sources = sources
         self.checkedOn = checkedOn
     }

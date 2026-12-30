@@ -15,6 +15,7 @@ export interface AttractionRule {
   limits: { en: string[]; zh: string[] };
   notes: { en: string[]; zh: string[] };
   official_channel: { name: { en: string; zh: string }; url: string };
+  official_only?: boolean;
   partner_links: boolean;
   sources: string[];
   checked_on: string;

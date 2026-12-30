@@ -347,7 +347,7 @@ enum LioAffiliateLinkBuilder {
     private static let dynamicOfficialOnlyKeywords: [String] = {
         var out: [String] = []
         var seen = Set<String>()
-        for rule in LioAttractionBookingRule.all where !rule.partnerLinks {
+        for rule in LioAttractionBookingRule.all where rule.officialOnly || !rule.partnerLinks {
             for candidate in [rule.nameZH, rule.nameEN] + rule.aliases {
                 let norm = normalizeMatchText(candidate)
                 guard !norm.isEmpty, !officialOnlyExactKeywords.contains(norm), seen.insert(norm).inserted else {
@@ -383,7 +383,7 @@ enum LioAffiliateLinkBuilder {
     private static let allOfficialOnlySharedHostPrefixes: [(host: String, pathPrefix: String)] = {
         var out = officialOnlySharedHostPrefixes
         var seen = Set(out.map { "\($0.host)|\($0.pathPrefix)" })
-        for rule in LioAttractionBookingRule.all where !rule.partnerLinks {
+        for rule in LioAttractionBookingRule.all where rule.officialOnly || !rule.partnerLinks {
             for u in [rule.officialChannel.url] + rule.sources {
                 guard let raw = u.host?.lowercased(), !raw.isEmpty else { continue }
                 let bare = raw.hasPrefix("www.") ? String(raw.dropFirst(4)) : raw
@@ -405,7 +405,7 @@ enum LioAffiliateLinkBuilder {
 
     private static let allOfficialOnlyHosts: [String] = {
         var hosts = Set(officialOnlyHosts)
-        for rule in LioAttractionBookingRule.all where !rule.partnerLinks {
+        for rule in LioAttractionBookingRule.all where rule.officialOnly || !rule.partnerLinks {
             for u in [rule.officialChannel.url] + rule.sources {
                 guard let raw = u.host?.lowercased(), !raw.isEmpty else { continue }
                 let bare = raw.hasPrefix("www.") ? String(raw.dropFirst(4)) : raw
@@ -587,6 +587,7 @@ enum LioAffiliateLinkBuilder {
         subID: String? = nil
     ) -> LioAffiliateLinkResult? {
         guard rule.partnerLinks,
+              !rule.officialOnly,
               !isOfficialOnlyVenue(id: rule.id, nameZH: rule.nameZH, nameEN: rule.nameEN) else {
             return nil
         }

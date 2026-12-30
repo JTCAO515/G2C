@@ -274,6 +274,30 @@ class LioV4GeoProjectionTests(unittest.TestCase):
             assert matched is not None
             self.assertEqual(matched.rule_id, exact_rule_id)
 
+    def test_official_exclusive_gate_fails_closed_on_adr0018_official_only_mismatch(self) -> None:
+        import copy
+        import json
+        import tempfile
+        from pathlib import Path
+        from cj_api.lio_v4_geo import BOOKING_RULES_PATH
+
+        base = json.loads(BOOKING_RULES_PATH.read_text(encoding='utf-8'))
+        cases = [
+            ('both_true', lambda r: r.update(partner_links=True, official_only=True)),
+            ('both_false', lambda r: r.update(partner_links=False, official_only=False)),
+            ('missing_official_only', lambda r: r.pop('official_only', None)),
+            ('non_bool_official_only', lambda r: r.update(official_only='true')),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, mutate in cases:
+                with self.subTest(case=label):
+                    bad = copy.deepcopy(base)
+                    mutate(bad['rules'][0])
+                    p = Path(tmp) / f'{label}.json'
+                    p.write_text(json.dumps(bad, ensure_ascii=False), encoding='utf-8')
+                    with self.assertRaises(ValueError):
+                        OfficialExclusiveNeutralityGate.load_default(booking_rules_path=p)
+
     def test_tier2_amap_whitelist_hardening_coords_unboxed_collision_and_name_p1_1(self) -> None:
         # Legitimate boxed Tier 2 (Zhangjiajie) + unboxed Tier 2 (Wuhan & Foshan) succeed
         scoped = self.geo_registry.with_tier2_amap_pois([
