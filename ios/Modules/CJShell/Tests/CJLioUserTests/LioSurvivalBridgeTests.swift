@@ -238,12 +238,16 @@ struct LioSurvivalBridgeTests {
             }
         }
 
-        // P0-4: Multi-language clinical/prescription/dosage redline + zero-width bypass blocked!
+        // P0-4 / R2 P0-D: Multi-language clinical/prescription/dosage redline + zero-width bypass blocked!
         for badClinical in [
             "临\u{200B}床诊断：您患有肺炎",
             "建议吃两颗，一天三次",
             "应该吃阿莫西林消炎",
+            "处方推荐：建议您配合阿莫西林胶囊一起吃",
+            "可以治好流感和肺炎",
             "用药剂量建议：每次服用2粒，每日3次",
+            "Dosage: 200mg after meals",
+            "Prescription recommendation: amoxicillin 500mg",
             "200mg twice a day after meals",
             "Recommended dosage: take 2 tablets daily",
             "Posologie : prenez 2 comprimés",
@@ -256,12 +260,14 @@ struct LioSurvivalBridgeTests {
             #expect(blocked.sections.isEmpty)
         }
 
-        // Real passport PII in OTC still blocked
-        let otcWithPassport = LioSurvivalBridgeData.analyzeOTCPackaging(
-            ocrText: "通用名称：布洛芬 护照号 E-1234 5678",
-            language: .english
-        )
-        #expect(otcWithPassport.blockedForPII == true)
+        // Real passport PII & 13-digit Luhn Visa (4000000000006) in OTC still blocked!
+        for otcPII in ["通用名称：布洛芬 护照号 E-1234 5678", "通用名称：布洛芬 护照号：512345678", "通用名称：布洛芬 4000000000006"] {
+            let otcWithPII = LioSurvivalBridgeData.analyzeOTCPackaging(
+                ocrText: otcPII,
+                language: .english
+            )
+            #expect(otcWithPII.blockedForPII == true, "Missed OTC PII: \(otcPII)")
+        }
 
         // Mode 3: Legitimate Specialty & Trade Anchors (zero counterfeit + zero fake market + zero kickback)
         let tradeRes = LioSurvivalBridgeData.analyzeTradeBargainAnchor(
@@ -281,7 +287,10 @@ struct LioSurvivalBridgeTests {
             "高\u{200B}仿名牌包",
             "三元里皮具城",
             "站西钟表城",
+            "罗湖商业城",
             "罗湖商业城包包",
+            "秀水街仿品",
+            "一比一复刻",
             "莆田鞋 1:1",
             "哪里买假包和假表",
             "1:1 replica watch",
@@ -389,10 +398,10 @@ struct LioSurvivalBridgeTests {
             targetCurrency: "JPY",
             foreignCardFeeApplied: true,
             invoiceCategory: .eFapiao,
-            memo: "EAN 6901234567892 ref 20261229000123",
-            referenceCode: "WX-20261229"
+            memo: "Order G2C-HK-BBBBBBBBBBBB-R9654F36 & G2C-HK-123456-R12F34 ref 20261229000123",
+            referenceCode: "G2C-HK-BBBBBBBBBBBB-R9654F36"
         )
-        // Zero false positives on street address, Order #1208, Invoice #2026, WX-20261229, 20261229000123, EAN-13!
+        // Zero false positives on street address, Order #1208, Invoice #2026, G2C hex refs (654F36 / 12F34), 20261229000123!
         try jpyRecord.validate()
         let jpyBundle = try LioSurvivalExpensePackEngine.generate(
             tripTitle: "Shanghai Trip",
@@ -410,13 +419,16 @@ struct LioSurvivalBridgeTests {
             )
         }
 
-        // Strict zero PII (PRC ID, spaced ID, passport, Luhn card, unlabeled UnionPay BIN, phone, email, WeChat ID, room)
+        // Strict zero PII (PRC ID, spaced ID, alpha & numeric-only passport, Luhn card incl. 13-digit Visa, UnionPay BIN, phone, email, WeChat ID, room)
         let synthCard = "4111" + "1111" + "1111" + "1111"
         let piiVectors = [
             "11010519900101123X",
             "110105 19900101 123X",
             "Passport E-1234 5678",
+            "Passport No: 512345678",
+            "护照号：512345678",
             "Card \(synthCard)",
+            "4000000000006",
             "6222 0210 0111 2222 333",
             "CVV 842",
             "+86 138 0013 8000",
@@ -428,6 +440,9 @@ struct LioSurvivalBridgeTests {
             "wxid_abc12345",
             "Room 1408",
             "12楼808室",
+            "12F 808",
+            "12F-808",
+            "B1F #203",
         ]
         for pii in piiVectors {
             let bad = LioTravelExpenseRecord(
@@ -444,9 +459,11 @@ struct LioSurvivalBridgeTests {
             }
         }
 
-        // P0-2: Apple 3.1.1 steering blocked across tripTitle AND entry fields (incl. locale-prefixed URLs & fullwidth)
+        // P0-2 / R2 P0-D: Apple 3.1.1 steering blocked across tripTitle AND entry fields (incl. website/网页端购买 & fullwidth)
         for steering in [
             "Buy cheaper on web at go2china.space/de/pricing",
+            "Buy on our website for $9.99",
+            "网页端购买仅需 $9.99",
             "go2china.space/zh-hans/checkout",
             "ｇｏ２ｃｈｉｎａ．ｓｐａｃｅ/buy",
             "官\u{200B}网直充免苹果税",
@@ -470,28 +487,44 @@ struct LioSurvivalBridgeTests {
             }
         }
 
-        // P0-3: Strict filename allowlist, 0o600 permissions, backup exclusion, init residual sweep & cleanup
+        // P0-3 & R2 P0-B: Strict filename allowlist, 0o600 permissions, backup exclusion, isolated per-instance session subdir!
         let tempBase = FileManager.default.temporaryDirectory
             .appendingPathComponent("b113-d-export-test-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: tempBase) }
 
-        let exporter = LioSurvivalExpenseFileExporter(baseDirectory: tempBase)
+        let exporterA = LioSurvivalExpenseFileExporter(baseDirectory: tempBase)
         for badName in ["../evil.csv", "sub/file.csv", "bad name.csv", "noext.txt", ".hidden.csv"] {
             #expect(throws: LioTravelExpensePackError.invalidExportFileName) {
-                try exporter.writeProtectedCSV("a,b\n1,2\n", fileName: badName)
+                try exporterA.writeProtectedCSV("a,b\n1,2\n", fileName: badName)
             }
         }
 
-        let exportedURL = try exporter.writeProtectedCSV(bundle.concurCSV, fileName: "Go2China-Concur.csv")
+        let exportedURL = try exporterA.writeProtectedCSV(bundle.concurCSV, fileName: "Go2China-Concur.csv")
         #expect(FileManager.default.fileExists(atPath: exportedURL.path))
         let resValues = try exportedURL.resourceValues(forKeys: [.isExcludedFromBackupKey])
         #expect(resValues.isExcludedFromBackup == true)
         let attrs = try FileManager.default.attributesOfItem(atPath: exportedURL.path)
         #expect((attrs[.posixPermissions] as? Int) == 0o600)
 
-        // New exporter initialized on same baseDirectory sweeps stale residual exports automatically!
-        _ = LioSurvivalExpenseFileExporter(baseDirectory: tempBase, sweepResidualOnInit: true)
+        // Simulating a SwiftUI redraw creating & deallocating a transient sibling exporter on the SAME baseDirectory:
+        // exporterA's active ShareLink CSV MUST NOT be deleted!
+        do {
+            let transientExporter = LioSurvivalExpenseFileExporter(baseDirectory: tempBase)
+            #expect(transientExporter.exportsDirectoryURL != exporterA.exportsDirectoryURL)
+            _ = try transientExporter.writeProtectedCSV(bundle.expensifyCSV, fileName: "Transient.csv")
+        }
+        #expect(FileManager.default.fileExists(atPath: exportedURL.path))
+
+        // exporterA's own cleanup deletes its own session directory cleanly.
+        exporterA.cleanupTemporaryExports()
         #expect(!FileManager.default.fileExists(atPath: exportedURL.path))
+
+        // Explicit cold-start residual sweep cleans any abandoned directories under baseDirectory.
+        let staleExporter = LioSurvivalExpenseFileExporter(baseDirectory: tempBase)
+        let staleURL = try staleExporter.writeProtectedCSV(bundle.concurCSV, fileName: "Stale.csv")
+        #expect(FileManager.default.fileExists(atPath: staleURL.path))
+        LioSurvivalExpenseFileExporter.sweepResidualExports(baseDirectory: tempBase)
+        #expect(!FileManager.default.fileExists(atPath: staleURL.path))
     }
 
     // MARK: - 6. Source-Level Security, Apple 3.1.1, Zero UserDefaults, OCR Downsampling & AX5 Audit
@@ -523,6 +556,7 @@ struct LioSurvivalBridgeTests {
             }
             if fileName == "LioExpensePackView.swift" {
                 foundOnDisappearCleanup = source.contains(".onDisappear") && source.contains("cleanupTempFiles()")
+                #expect(source.contains("@State private var fileExporter: LioSurvivalExpenseFileExporter"))
                 #expect(source.contains("if isPackEnabled, let concurFileURL, let expensifyFileURL"))
                 #expect(!source.contains("$9.99"))
                 #expect(!source.contains("maxWidth: 120"))

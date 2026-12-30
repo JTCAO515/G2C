@@ -268,12 +268,16 @@ class TestB113DAILensTrioSafetyGuards(unittest.TestCase):
             if loc != 'en':
                 self.assertNotEqual(ibu['localized'], ibu['en_literal'], f'OTC glossary fallback in {loc}')
 
-        # P0-4: Clinical diagnosis, prescription, dosage (ZH/EN/FR/DE + zero-width) MUST fail closed!
+        # P0-4 / R2 P0-D: Clinical diagnosis, prescription, dosage (ZH/EN/FR/DE + zero-width) MUST fail closed!
         clinical_violations = (
             '临\u200b床诊断：您患有细菌性肺炎',
             '建议吃两颗，一天三次',
             '你应该吃阿莫西林消炎',
+            '处方推荐：建议您配合阿莫西林胶囊一起吃',
+            '可以治好流感和肺炎',
             '用药剂量建议：每次服用2粒，每日3次',
+            'Dosage: 200mg after meals',
+            'Prescription recommendation: amoxicillin 500mg',
             '200mg twice a day after meals',
             'Recommended dosage: take 2 tablets every 6 hours',
             'Diagnosis: you have flu and this will cure fever',
@@ -286,6 +290,10 @@ class TestB113DAILensTrioSafetyGuards(unittest.TestCase):
             with self.subTest(bad=bad):
                 with self.assertRaises(sb.SurvivalComplianceError):
                     sb.analyze_otc_packaging(bad, locale='zh')
+
+        # R2 P0-C: 13-digit Luhn Visa (4000000000006) MUST NOT bypass via EAN-13 exemption even in OTC OCR!
+        with self.assertRaises(SensitiveDataError):
+            sb.analyze_otc_packaging('通用名称：布洛芬 卡号 4000000000006', locale='zh')
 
     def test_mode3_trade_bargain_anchors_blocks_counterfeit_markets_and_guide_commissions(self):
         res = sb.analyze_ai_lens_trio('trade_bargain_anchor', '杭州桑蚕丝围巾 景德镇茶具', locale='ja')
@@ -304,7 +312,10 @@ class TestB113DAILensTrioSafetyGuards(unittest.TestCase):
             '超A复刻表价格锚点',
             '三元里皮具城拿货价',
             '站西钟表城推荐档口',
+            '罗湖商业城',
             '罗湖商业城包包砍价',
+            '秀水街仿品',
+            '一比一复刻',
             '莆田鞋 1:1 价格参考',
             '哪里买假包和假表',
             'Best 1:1 replica luxury watch price',
@@ -386,6 +397,8 @@ class TestB113DExpensePackSecurityAndApple311(unittest.TestCase):
         self.assertEqual(res['sku'], EXPENSE_PACK_SKU)
         self.assertNotIn('price_usd_minor', res)
         self.assertNotIn('price_usd_formatted', res)
+        self.assertNotIn('price_usd_minor', res['exports']['json'])
+        self.assertNotIn('price_usd_formatted', res['exports']['json'])
         self.assertTrue(res['apple_3_1_1_isolated'])
         self.assertIn('Digitales E-Fapiao', res['invoice_category_labels']['e_fapiao'])
 
@@ -414,8 +427,11 @@ class TestB113DExpensePackSecurityAndApple311(unittest.TestCase):
             f'身份证号：{SYNTH_PRC_ID}',
             SYNTH_SPACED_PRC_ID,
             'Passport E-1234 5678',
+            'Passport No: 512345678',
+            '护照号：512345678',
             '护\u200b照号 E12345678',
             f'Paid by card {SYNTH_LUHN_CARD}',
+            '4000000000006',  # 13-digit Luhn Visa MUST NOT slip through EAN-13 exemption
             SYNTH_UNIONPAY_BIN,  # Unlabeled UnionPay BIN 62...
             '银行卡号：6222 0210 0111 2222 333',
             'CVV: 942',
@@ -450,9 +466,9 @@ class TestB113DExpensePackSecurityAndApple311(unittest.TestCase):
                 with self.assertRaises(SensitiveDataError):
                     sb.analyze_trade_bargain_anchor(f'真丝围巾 {sample}')
 
-        # Hotel room number blocked in expense entries
-        for room_sample in ('Room 1408', '房号 808', '12楼808室'):
-            with self.assertRaises(SensitiveDataError):
+        # Hotel room number blocked in expense entries & generate_business_expense_pack trip_title
+        for room_sample in ('Room 1408', '房号 808', '12楼808室', '12F 808', '12F-808', 'B1F #203'):
+            with self.assertRaises(SensitiveDataError, msg=f'Missed room number: {room_sample}'):
                 WalletExpenseEntry(
                     entry_date='2026-12-28',
                     payment_channel='alipay',
@@ -464,7 +480,7 @@ class TestB113DExpensePackSecurityAndApple311(unittest.TestCase):
                     memo=room_sample,
                 )
 
-        # Zero false positives on legitimate street numbers, order/invoice refs, and barcodes!
+        # Zero false positives on legitimate street numbers, Go2China hex receipt numbers (654F36 / 12F34), and refs!
         safe_entry = WalletExpenseEntry(
             entry_date='2026-12-29',
             payment_channel='wechat_pay',
@@ -474,11 +490,15 @@ class TestB113DExpensePackSecurityAndApple311(unittest.TestCase):
             amount_cny_minor=88000,
             fx_rate_cny_to_target=Decimal('0.1389'),
             city='Shanghai',
-            memo='Order #1208 Invoice #2026 EAN 6901234567892 ref 20261229000123',
-            receipt_ref='WX-20261229',
+            memo='Order G2C-HK-BBBBBBBBBBBB-R9654F36 & G2C-HK-123456-R12F34 ref 20261229000123',
+            receipt_ref='G2C-HK-BBBBBBBBBBBB-R9654F36',
             invoice_category='e_fapiao',
         )
-        self.assertEqual(safe_entry.receipt_ref, 'WX-20261229')
+        self.assertEqual(safe_entry.receipt_ref, 'G2C-HK-BBBBBBBBBBBB-R9654F36')
+
+        # R2 P0-C: generate_business_expense_pack rejects hotel room numbers in trip_title directly!
+        with self.assertRaises(SensitiveDataError):
+            sb.generate_business_expense_pack([safe_entry], trip_title='Beijing Room 1408 Trip', now=NOW)
 
         with self.assertRaises(ExpenseReceiptError):
             WalletExpenseEntry(
@@ -497,19 +517,24 @@ class TestB113DExpensePackSecurityAndApple311(unittest.TestCase):
             'ios',
             'ｉｏｓ',
             'ios_native',
+            'iosnative',
             'ios-native',
             'ios_app',
+            'iosapp',
             'storekit',
             'app\u200b_store',
             'app-store',
             'appstore',
             'apple_iap',
+            'appleiap',
             'apple-iap',
             'iPadOS',
             '  App_Store  ',
         )
         steering_payloads = (
             'Buy cheaper on web at go2china.space/checkout',
+            'Buy on our website for $9.99',
+            '网页端购买仅需 $9.99',
             'Visit https://go2china.space/de/pricing for savings',
             'go2china.space/zh-hans/pay',
             'go2china.space/en/start',

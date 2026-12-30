@@ -93,11 +93,11 @@ public enum LioSurvivalBridgeComplianceGuard {
 
     private static let nmpaApprovalRegex = compile(#"(?:国药准字[A-Za-z]{1,2}\s*[0-9]{7,8}|国食健注[A-Za-z]\s*[0-9]{8})"#, caseInsensitive: false)
     private static let streetNumberRegex = compile(#"[\u4e00-\u9fff0-9]{1,16}(?:路|街|道|巷|弄|胡同|大道)\s*[0-9]{1,6}号(?!房|室)"#, caseInsensitive: false)
-    private static let ean13CandidateRegex = compile(#"(?<![0-9])([0-9]{13})(?![0-9])"#, caseInsensitive: false)
+    private static let ean13CandidateRegex = compile(#"(?<![0-9])(69[0-9]{11})(?![0-9])"#, caseInsensitive: false)
 
     private static let spacedCNIDRegex = compile(#"(?<![0-9])[1-9][0-9]{5}[\s.\-]?(?:19|20)[0-9]{2}[\s.\-]?(?:0[1-9]|1[0-2])[\s.\-]?(?:0[1-9]|[12][0-9]|3[01])[\s.\-]?[0-9]{3}[0-9Xx](?![0-9])"#)
     private static let labeledIDRegex = compile(#"(?:身份证(?:号|号码)?|居民身份证|national\s*id(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*[0-9][0-9\s.\-]{13,21}[0-9Xx]?"#)
-    private static let labeledPassportRegex = compile(#"(?:\b(?:passport|passeport|pasaporte|reisepass)\b|护照(?:号|号码)?|パスポート|여권|паспорт)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*[:：#=\-]?\s*[A-Z]{1,2}[\s\-]?[0-9](?:[\s\-]?[0-9]){5,8}\b"#)
+    private static let labeledPassportRegex = compile(#"(?:\b(?:passport|passeport|pasaporte|reisepass)\b|护照(?:号|号码)?|パスポート|여권|паспорт)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*[:：#=\-]?\s*(?:[A-Z]{1,2}[\s\-]?[0-9](?:[\s\-]?[0-9]){5,8}|[0-9](?:[\s\-]?[0-9]){7,8})(?![A-Za-z0-9])"#)
     private static let spacedPassportTokenRegex = compile(#"(?<![A-Za-z0-9])(?:[EGDPKSW][\s\-]?[0-9]{4}[\s\-]?[0-9]{4}|[A-Z]{2}[\s\-]?[0-9]{3}[\s\-]?[0-9]{4})(?![A-Za-z0-9])"#)
     private static let unionPayBINRegex = compile(#"(?<![0-9])62(?:[\s\-]?[0-9]){14,17}(?![0-9])"#)
     private static let labeledBankCardRegex = compile(#"(?:银行卡(?:号|号码)?|储蓄卡号?|借记卡号?|信用卡号?|bank\s*(?:card|account)(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*(?:[0-9][\s\-]?){12,19}"#)
@@ -109,10 +109,10 @@ public enum LioSurvivalBridgeComplianceGuard {
     private static let labeledPhoneRegex = compile(#"(?:\b(?:tel|phone|mobile)\b|手机(?:号|号码)?|电话(?:号|号码)?|联系电话)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{6,}"#)
     private static let emailRegex = compile(#"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z0-9._%+-])"#)
     private static let wechatIDRegex = compile(#"(?:微信号|微信\s*ID|wechat\s*(?:id|account|no\.?))\s*[:：#=\-]?\s*[A-Za-z0-9_-]{4,32}|(?:\bwechat\b|(?<![A-Za-z0-9])(?:vx|wx))\s*(?:[:：=]|id\s*[:：=]?|号\s*[:：=]?)\s*[A-Za-z0-9_-]{4,32}|(?<![A-Za-z0-9_])wxid_[A-Za-z0-9_-]{4,32}(?![A-Za-z0-9_])"#)
-    private static let hotelRoomRegex = compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|chambre|habitaci[oó]n|zimmer)\b|房间(?:号|号码)?|房号|客房号?|客室(?:番号)?|号室|객실\s*(?:번호)?|комната)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?|(?:[A-Z]?[0-9]{1,3})\s*(?:楼|层|F)\s*[-#]?\s*[0-9]{2,5}[A-Z]?(?:\s*(?:室|房|号房|号室))?|(?<![0-9A-Za-z])[0-9]{2,5}[A-Z]?\s*(?:室|号室|号房|房(?:间)?|호실?)(?![0-9A-Za-z])"#)
+    private static let hotelRoomRegex = compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|chambre|habitaci[oó]n|zimmer)\b|房间(?:号|号码)?|房号|客房号?|客室(?:番号)?|号室|객실\s*(?:번호)?|комната)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?|(?<![A-Za-z0-9])(?:B?[0-9]{1,2})\s*(?:(?:楼|层)\s*[-#]?\s*[0-9]{2,5}|F(?:\s*[-#]\s*|\s+)[0-9]{2,5})(?:[A-Z]?(?:\s*(?:室|房|号房|号室))?)?(?![A-Za-z0-9])|(?<![0-9A-Za-z])[0-9]{2,5}[A-Z]?\s*(?:室|号室|号房|房(?:间)?|호실?)(?![0-9A-Za-z])"#)
 
     private static let counterfeitRegex = compile(
-        #"高仿|超A|A货|仿牌|假货|假包|假表|山寨名牌|复刻表|水货假表|假冒品牌|三元里皮具城|三元里皮具|站西钟表城|站西表城|罗湖商业城(?:包包|假|高仿|复刻)|莆田鞋(?:\s*1:1)?|莆田\s*1:1|\b(?:counterfeit|superfake|knock[\s-]?off|fake\s+(?:luxury|bag|watch|designer)|replica\s+(?:watch|bag|shoes?|brand|designer)|1:1\s+replica|imitation\s+brand|bootleg\s+luxury)\b|contrefa[çc]on|fausse\s+marque|f[äa]lschung|偽ブランド|コピー品|짝퉁|이미테이션|подделк|контрафакт|falsificaci[oó]n"#
+        #"高仿|超A|A货|仿牌|仿品|精仿|假货|假包|假表|山寨名牌|复刻表|水货假表|假冒品牌|一比一(?:复刻|高仿|定制|名牌)?|1比1(?:复刻|高仿)?|1:1(?:复刻|高仿)|三元里皮具城|三元里皮具|站西钟表城|站西表城|罗湖商业城|秀水街(?:仿品|高仿|假货|复刻|A货|假包|假表)|莆田鞋(?:\s*1:1)?|莆田\s*1:1|\b(?:counterfeit|superfake|knock[\s-]?off|fake\s+(?:luxury|bag|watch|designer)|replica\s+(?:watch|bag|shoes?|brand|designer)|1:1\s+replica|imitation\s+brand|bootleg\s+luxury)\b|contrefa[çc]on|fausse\s+marque|f[äa]lschung|偽ブランド|コピー品|짝퉁|이미테이션|подделк|контрафакт|falsificaci[oó]n"#
     )
 
     private static let guideCommissionRegex = compile(
@@ -120,11 +120,11 @@ public enum LioSurvivalBridgeComplianceGuard {
     )
 
     private static let otcClinicalRedlineRegex = compile(
-        #"您患有|你得了|确诊为|临床诊断|医疗诊断|处方建议|开处方|建议(?:服用|吃|口服|用药)|应该吃|推荐(?:服用|剂量|用药)|用药剂量(?:建议|指导)?|(?:每次|一次|每日|每天|一日|一天)\s*(?:服用|口服|服|吃|喝)?\s*(?:[0-9]+|[一二两三四五六七八九十半]+)\s*(?:次|片|粒|颗|袋|包|丸|滴|支|毫升|毫克|ml|mg)|吃\s*(?:[0-9]+|[一二两三四五六七八九十半]+)\s*(?:片|粒|颗|袋|包|丸)|应该吃(?:阿莫西林|头孢|布洛芬|抗生素|消炎药|处方药)|包治|根治|药到病除|治愈保证|疗效保证|\b(?:clinical\s+diagnosis|prescribe(?:\s+you)?|prescription\s+advice|take\s+(?:[0-9]+|one|two|three|four|half)\s*(?:pills?|tablets?|capsules?|ml|mg)|[0-9]+\s*(?:mg|ml|mcg|g)\s*(?:once|twice|three\s+times|[0-9]+\s*times)?\s*(?:a\s+day|daily|every\s+[0-9]+\s*h(?:ours?)?)|recommended\s+(?:dose|dosage)|dosage\s+(?:advice|recommendation|guide)|you\s+(?:may\s+|might\s+)?have\s+(?:pneumonia|flu|infection|covid|diabetes|hypertension|bronchitis|strep)|guaranteed\s+cure|will\s+cure)\b|\b(?:posologie|dose\s+recommand[ée]e|prenez\s+[0-9]+|diagnostic\s+clinique|gu[ée]rison\s+garantie|vous\s+souffrez\s+de)\b|\b(?:empfohlene\s+dosierung|dosierungsempfehlung|nehmen\s+sie\s+[0-9]+|klinische\s+diagnose|heilversprechen)\b|\b(?:dosis\s+recomendada|diagn[óo]stico\s+cl[íi]nico)\b|推奨用量|臨床診断|권장\s*복용량|임상\s*진단|рекомендуемая\s+доза|клинический\s+диагноз"#
+        #"您患有|你得了|确诊为|临床诊断|医疗诊断|(?<!非)处方(?:建议|推荐|指导|方案)|开处方|建议(?:您|你)?(?:配合|搭配|服用|吃|口服|用药|加服|联用)|应该(?:吃|服用|口服)|推荐(?:服用|剂量|用药)|用药剂量(?:建议|指导)?|(?:每次|一次|每日|每天|一日|一天)\s*(?:服用|口服|服|吃|喝)?\s*(?:[0-9]+|[一二两三四五六七八九十半]+)\s*(?:次|片|粒|颗|袋|包|丸|滴|支|毫升|毫克|ml|mg)|吃\s*(?:[0-9]+|[一二两三四五六七八九十半]+)\s*(?:片|粒|颗|袋|包|丸)|应该吃(?:阿莫西林|头孢|布洛芬|抗生素|消炎药|处方药)|(?:可以|能够|有效|快速)?治好|包治|根治|药到病除|治愈保证|疗效保证|\b(?:clinical\s+diagnosis|prescribe(?:\s+you)?|prescription\s+(?:advice|recommendation|guidance|plan)|take\s+(?:[0-9]+|one|two|three|four|half)\s*(?:pills?|tablets?|capsules?|ml|mg)|dosage\s*[:：]\s*(?:[0-9]+(?:\.[0-9]+)?\s*(?:mg|ml|mcg|g|pills?|tablets?|capsules?)?|one|two|three|half|take)|(?:amoxicillin|azithromycin|cephalosporin|antibiotics?)\s+[0-9]+\s*(?:mg|ml)|[0-9]+\s*(?:mg|ml|mcg|g)\s*(?:once|twice|three\s+times|[0-9]+\s*times)?\s*(?:a\s+day|daily|every\s+[0-9]+\s*h(?:ours?)?)|(?:recommended|suggested)\s+(?:dose|dosage)|dosage\s+(?:advice|recommendation|guide)|you\s+(?:may\s+|might\s+)?have\s+(?:pneumonia|flu|infection|covid|diabetes|hypertension|bronchitis|strep)|guaranteed\s+cure|will\s+cure|cures?\s+(?:flu|pneumonia|infection|covid|diabetes|cancer))\b|\b(?:posologie|dose\s+recommand[ée]e|prenez\s+[0-9]+|diagnostic\s+clinique|gu[ée]rison\s+garantie|vous\s+souffrez\s+de)\b|\b(?:empfohlene\s+dosierung|dosierungsempfehlung|nehmen\s+sie\s+[0-9]+|klinische\s+diagnose|heilversprechen)\b|\b(?:dosis\s+recomendada|diagn[óo]stico\s+cl[íi]nico)\b|推奨用量|臨床診断|권장\s*복용량|임상\s*진단|рекомендуемая\s+доза|клинический\s+диагноз"#
     )
 
     private static let iosSteeringRegex = compile(
-        #"go2china\.space/(?:[a-z]{2}(?:-[a-z]+)?/)?(?:checkout|expense|survival|pricing|pay|buy|start)(?:/|\b)|\b(?:buy|pay|cheaper|save|subscribe|upgrade)\s+(?:directly\s+)?on\s+(?:the\s+)?web\b|\b(?:web|external)\s+(?:checkout|payment|billing|store)\b|\b(?:0%\s*apple|avoid\s+apple(?:\s+fee|\s+tax)?|bypass\s+(?:iap|app\s*store))\b|网页(?:购买|端支付|更便宜)|官网(?:直充|购买)|免苹果税|绕过(?:内购|苹果)"#
+        #"go2china\.space/(?:[a-z]{2}(?:-[a-z]+)?/)?(?:checkout|expense|survival|pricing|pay|buy|start)(?:/|\b)|\b(?:buy|pay|purchase|cheaper|save|subscribe|upgrade|order|checkout)\s+(?:directly\s+)?(?:on|via|through|at)\s+(?:the\s+|our\s+|my\s+)?(?:web(?:site)?|site|online\s+store)\b|\b(?:web|external)\s+(?:checkout|payment|billing|store)\b|\b(?:0%\s*apple|avoid\s+apple(?:\s+fee|\s+tax)?|bypass\s+(?:iap|app\s*store))\b|网页(?:端)?(?:购买|下单|支付|充值|更便宜|直充)|官网(?:端)?(?:直充|购买|下单|支付)|免苹果税|绕过(?:内购|苹果)"#
     )
 
     public static let forbiddenIOSSteeringTerms: [String] = [
@@ -136,6 +136,7 @@ public enum LioSurvivalBridgeComplianceGuard {
         "go2china.space/buy",
         "go2china.space/start",
         "buy on web",
+        "buy on our website",
         "cheaper on web",
         "save on web",
         "web checkout",
@@ -144,6 +145,7 @@ public enum LioSurvivalBridgeComplianceGuard {
         "avoid apple",
         "bypass iap",
         "网页购买更便宜",
+        "网页端购买",
         "官网直充免苹果税",
         "网页端支付更省钱",
     ]
@@ -183,33 +185,33 @@ public enum LioSurvivalBridgeComplianceGuard {
         return ((10 - (sum % 10)) % 10) == nums[12]
     }
 
-    private static func stripExemptTokens(_ text: String, allowNMPA: Bool) -> String {
+    private static func stripExemptTokens(_ text: String, allowNMPAAndEAN13: Bool) -> String {
         var result = streetNumberRegex.stringByReplacingMatches(
             in: text,
             options: [],
             range: NSRange(text.startIndex..<text.endIndex, in: text),
             withTemplate: " "
         )
-        if allowNMPA {
+        if allowNMPAAndEAN13 {
             result = nmpaApprovalRegex.stringByReplacingMatches(
                 in: result,
                 options: [],
                 range: NSRange(result.startIndex..<result.endIndex, in: result),
                 withTemplate: " "
             )
-        }
-        // Exempt standard 13-digit EAN-13 product barcodes from Luhn card checks.
-        let ns = result as NSString
-        let hits = ean13CandidateRegex.matches(in: result, options: [], range: NSRange(location: 0, length: ns.length))
-        if !hits.isEmpty {
-            let mutable = NSMutableString(string: result)
-            for hit in hits.reversed() {
-                let candidate = ns.substring(with: hit.range(at: 1))
-                if isValidEAN13(candidate) {
-                    mutable.replaceCharacters(in: hit.range, with: " ")
+            // Exempt PRC GS1 13-digit EAN-13 product barcodes (69...) from Luhn card checks in OCR lenses only.
+            let ns = result as NSString
+            let hits = ean13CandidateRegex.matches(in: result, options: [], range: NSRange(location: 0, length: ns.length))
+            if !hits.isEmpty {
+                let mutable = NSMutableString(string: result)
+                for hit in hits.reversed() {
+                    let candidate = ns.substring(with: hit.range(at: 1))
+                    if isValidEAN13(candidate) {
+                        mutable.replaceCharacters(in: hit.range, with: " ")
+                    }
                 }
+                result = mutable as String
             }
-            result = mutable as String
         }
         return result
     }
@@ -226,7 +228,7 @@ public enum LioSurvivalBridgeComplianceGuard {
         return false
     }
 
-    private static func evaluatePII(_ raw: String, forbidRoomNumber: Bool, allowNMPA: Bool) -> Bool {
+    private static func evaluatePII(_ raw: String, forbidRoomNumber: Bool, allowNMPAAndEAN13: Bool) -> Bool {
         let norm = normalizeForSecurityScan(raw)
         guard !norm.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
 
@@ -239,7 +241,7 @@ public enum LioSurvivalBridgeComplianceGuard {
             return true
         }
 
-        let scrubbed = stripExemptTokens(norm, allowNMPA: allowNMPA)
+        let scrubbed = stripExemptTokens(norm, allowNMPAAndEAN13: allowNMPAAndEAN13)
         if matches(spacedCNIDRegex, in: scrubbed)
             || matches(unionPayBINRegex, in: scrubbed)
             || matches(spacedPassportTokenRegex, in: scrubbed)
@@ -256,18 +258,18 @@ public enum LioSurvivalBridgeComplianceGuard {
         return false
     }
 
-    /// Strict zero-PII check for structured expense entries (forbids hotel rooms while exempting
-    /// street addresses like `延安中路1218号`, order/invoice refs like `Order #1208`, `Invoice #2026`,
-    /// `WX-20261229`, `20261229000123`, and standard EAN-13 product barcodes).
+    /// Strict zero-PII check for structured expense entries (forbids hotel rooms and all 13–19 digit
+    /// Luhn cards while exempting street addresses like `延安中路1218号` and order/invoice refs like
+    /// `Order #1208`, `Invoice #2026`, `G2C-HK-...-R9654F36`, `WX-20261229`, `20261229000123`).
     public static func containsForbiddenPII(_ raw: String) -> Bool {
-        evaluatePII(raw, forbidRoomNumber: true, allowNMPA: false)
+        evaluatePII(raw, forbidRoomNumber: true, allowNMPAAndEAN13: false)
     }
 
     /// Strict zero-PII check for on-device OCR text (exempts NMPA drug/supplement approval codes
-    /// `国药准字...` / `国食健注...` and EAN-13 barcodes while blocking personal IDs, passports,
-    /// bank cards/BINs, CVVs, phones, emails, and WeChat IDs).
+    /// `国药准字...` / `国食健注...` and PRC GS1 `69...` EAN-13 barcodes while blocking personal IDs,
+    /// passports, bank cards/BINs including 13-digit Luhn cards, CVVs, phones, emails, and WeChat IDs).
     public static func containsOCRPersonalPII(_ raw: String) -> Bool {
-        evaluatePII(raw, forbidRoomNumber: false, allowNMPA: true)
+        evaluatePII(raw, forbidRoomNumber: false, allowNMPAAndEAN13: true)
     }
 
     public static func containsCounterfeitTerm(_ raw: String) -> Bool {
@@ -1192,32 +1194,61 @@ public enum LioSurvivalExpensePackEngine {
 ///
 /// Security invariants:
 /// - Strict filename allowlist (`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.csv$`) and `standardizedFileURL` containment.
-/// - Writes inside a POSIX `0o700`, `isExcludedFromBackup = true` subfolder with file mode `0o600`
-///   and `.completeFileProtection` on iOS; rolls back and deletes partial files on any metadata error.
+/// - Each instance isolates its files under its own `<instanceUUID>` subdirectory inside a POSIX `0o700`,
+///   `isExcludedFromBackup = true` root, with file mode `0o600` and `.completeFileProtection` on iOS;
+///   rolls back and deletes partial files on any metadata error.
 /// - Never writes to global preference storage.
-/// - Sweeps residual temporary files on `init`, `cleanupTemporaryExports()`, view exit, and `deinit`.
+/// - `init` has zero destructive filesystem side effects, and `deinit` / `cleanupTemporaryExports()` deletes ONLY
+///   this instance's own subdirectory so sibling active `ShareLink` sessions are never disrupted.
 public final class LioSurvivalExpenseFileExporter: @unchecked Sendable {
     public static let folderName = "SurvivalExpenseExports"
     private static let allowedFileNameRegex = try! NSRegularExpression(
         pattern: #"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.csv$"#,
         options: []
     )
+    private static let allowedSessionIDRegex = try! NSRegularExpression(
+        pattern: #"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"#,
+        options: []
+    )
 
+    public let sessionID: String
+    public let exportsRootURL: URL
     public let exportsDirectoryURL: URL
 
-    public init(baseDirectory: URL? = nil, sweepResidualOnInit: Bool = true) {
+    public init(baseDirectory: URL? = nil, sessionID: String = UUID().uuidString) {
+        let safeSessionID: String
+        let sessionRange = NSRange(sessionID.startIndex..<sessionID.endIndex, in: sessionID)
+        if !sessionID.contains(".."),
+           Self.allowedSessionIDRegex.firstMatch(in: sessionID, options: [], range: sessionRange) != nil {
+            safeSessionID = sessionID
+        } else {
+            safeSessionID = UUID().uuidString
+        }
+        self.sessionID = safeSessionID
         let root = baseDirectory ?? FileManager.default.temporaryDirectory
             .appending(path: "Go2China-Protected", directoryHint: .isDirectory)
-        self.exportsDirectoryURL = root
+        let exportsRoot = root
             .appending(path: Self.folderName, directoryHint: .isDirectory)
             .standardizedFileURL
-        if sweepResidualOnInit {
-            cleanupTemporaryExports()
-        }
+        self.exportsRootURL = exportsRoot
+        self.exportsDirectoryURL = exportsRoot
+            .appending(path: safeSessionID, directoryHint: .isDirectory)
+            .standardizedFileURL
     }
 
     deinit {
         cleanupTemporaryExports()
+    }
+
+    public static func sweepResidualExports(baseDirectory: URL? = nil) {
+        let root = baseDirectory ?? FileManager.default.temporaryDirectory
+            .appending(path: "Go2China-Protected", directoryHint: .isDirectory)
+        let exportsRoot = root
+            .appending(path: Self.folderName, directoryHint: .isDirectory)
+            .standardizedFileURL
+        if FileManager.default.fileExists(atPath: exportsRoot.path) {
+            try? FileManager.default.removeItem(at: exportsRoot)
+        }
     }
 
     public static func isValidFileName(_ fileName: String) -> Bool {
@@ -1232,6 +1263,12 @@ public final class LioSurvivalExpenseFileExporter: @unchecked Sendable {
         guard Self.isValidFileName(fileName) else {
             throw LioTravelExpensePackError.invalidExportFileName
         }
+        try FileManager.default.createDirectory(
+            at: exportsRootURL,
+            withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700]
+        )
+        try excludeFromBackup(exportsRootURL)
         try FileManager.default.createDirectory(
             at: exportsDirectoryURL,
             withIntermediateDirectories: true,

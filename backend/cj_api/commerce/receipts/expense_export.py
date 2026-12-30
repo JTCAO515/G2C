@@ -116,7 +116,7 @@ _DASH_TRANSLATION = str.maketrans({
     '\uff0d': '-',
 })
 _NMPA_APPROVAL_RE = re.compile(r'(?:国药准字[A-Za-z]{1,2}\s*[0-9]{7,8}|国食健注[A-Za-z]\s*[0-9]{8})')
-_EAN13_CANDIDATE_RE = re.compile(r'(?<!\d)([0-9]{13})(?!\d)')
+_EAN13_CANDIDATE_RE = re.compile(r'(?<!\d)(69[0-9]{11})(?!\d)')
 _SPACED_CN_ID_RE = re.compile(
     r'(?<![0-9])[1-9]\d{5}[\s.\-]?(?:19|20)\d{2}[\s.\-]?(?:0[1-9]|1[0-2])[\s.\-]?(?:0[1-9]|[12]\d|3[01])[\s.\-]?\d{3}[\dXx](?![0-9])'
 )
@@ -124,7 +124,9 @@ _LABELED_ID_RE = re.compile(
     r'(?i)(?:身份证(?:号|号码)?|居民身份证|national\s*id(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*[0-9][0-9\s.\-]{13,21}[0-9Xx]?'
 )
 _SPACED_PASSPORT_LABEL_RE = re.compile(
-    r'(?i)(?:\bpassport(?:\s*(?:no\.?|number|#))?|护照(?:号|号码)?)\s*[:：#=\-]?\s*[A-Z]{1,2}[\s\-]?[0-9](?:[\s\-]?[0-9]){5,8}\b'
+    r'(?i)(?:\b(?:passport|passeport|pasaporte|reisepass)\b|护照(?:号|号码)?|パスポート|여권|паспорт)'
+    r'\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*[:：#=\-]?\s*'
+    r'(?:[A-Z]{1,2}[\s\-]?[0-9](?:[\s\-]?[0-9]){5,8}|[0-9](?:[\s\-]?[0-9]){7,8})(?![A-Za-z0-9])'
 )
 _SPACED_PASSPORT_TOKEN_RE = re.compile(
     r'(?i)(?<![A-Za-z0-9])(?:[EGDPKSW][\s\-]?[0-9]{4}[\s\-]?[0-9]{4}|[A-Z]{2}[\s\-]?[0-9]{3}[\s\-]?[0-9]{4})(?![A-Za-z0-9])'
@@ -148,7 +150,7 @@ _WECHAT_ID_RE = re.compile(
 _HOTEL_ROOM_RE = re.compile(
     r'(?i)(?:'
     r'(?:\b(?:room|rm|suite|ste|apt|apartment|chambre|habitaci[oó]n|zimmer)\b|房间(?:号|号码)?|房号|客房号?|客室(?:番号)?|号室|객실\s*(?:번호)?|комната)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?|'
-    r'(?:[A-Z]?\d{1,3})\s*(?:楼|层|F)\s*[-#]?\s*\d{2,5}[A-Z]?(?:\s*(?:室|房|号房|号室))?|'
+    r'(?<![A-Za-z0-9])(?:B?[0-9]{1,2})\s*(?:(?:楼|层)\s*[-#]?\s*[0-9]{2,5}|F(?:\s*[-#]\s*|\s+)[0-9]{2,5})(?:[A-Z]?(?:\s*(?:室|房|号房|号室))?)?(?![A-Za-z0-9])|'
     r'(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:室|号室|号房|房(?:间)?|호실?)(?![0-9A-Za-z])'
     r')'
 )
@@ -173,10 +175,10 @@ def _strip_exempt_tokens(text: str, *, allow_nmpa_and_ean13: bool) -> str:
     cleaned = _STREET_NUMBER_RE.sub(' ', text)
     if allow_nmpa_and_ean13:
         cleaned = _NMPA_APPROVAL_RE.sub(' ', cleaned)
-    cleaned = _EAN13_CANDIDATE_RE.sub(
-        lambda m: ' ' if _is_valid_ean13(m.group(1)) else m.group(0),
-        cleaned,
-    )
+        cleaned = _EAN13_CANDIDATE_RE.sub(
+            lambda m: ' ' if _is_valid_ean13(m.group(1)) else m.group(0),
+            cleaned,
+        )
     return cleaned
 
 
@@ -1474,7 +1476,7 @@ def generate_business_expense_pack(
     clean_title = str(trip_title or '').strip()
     if not clean_title or len(clean_title) > 120:
         raise ExpenseReceiptError('trip_title must be 1..120 characters')
-    _assert_receipt_safe(clean_title, context='expense_pack.trip_title')
+    _assert_receipt_safe(clean_title, context='expense_pack.trip_title', forbid_room_number=True)
     clean_currency = validate_currency(target_currency)
 
     try:

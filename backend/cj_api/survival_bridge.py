@@ -79,11 +79,14 @@ LENS_TRIO_MODES: frozenset[str] = frozenset(('menu_ingredients', 'otc_packaging'
 _IOS_STEERING_SURFACES: frozenset[str] = frozenset((
     'ios',
     'ios_native',
+    'iosnative',
     'ios_app',
+    'iosapp',
     'storekit',
     'app_store',
     'appstore',
     'apple_iap',
+    'appleiap',
     'ipados',
     'iphoneos',
 ))
@@ -97,6 +100,7 @@ IOS_STEERING_FORBIDDEN_TERMS: tuple[str, ...] = (
     'go2china.space/buy',
     'go2china.space/start',
     'buy on web',
+    'buy on our website',
     'cheaper on web',
     'save on web',
     'web checkout',
@@ -107,6 +111,7 @@ IOS_STEERING_FORBIDDEN_TERMS: tuple[str, ...] = (
     'external checkout',
     'external payment',
     '网页购买更便宜',
+    '网页端购买',
     '官网直充免苹果税',
     '网页端支付更省钱',
     '官网购买更省',
@@ -116,18 +121,19 @@ IOS_STEERING_FORBIDDEN_TERMS: tuple[str, ...] = (
 _IOS_STEERING_RE = re.compile(
     r'(?i)(?:'
     r'go2china\.space/(?:[a-z]{2}(?:-[a-z]+)?/)?(?:checkout|expense|survival|pricing|pay|buy|start)(?:/|\b)|'
-    r'\b(?:buy|pay|cheaper|save|subscribe|upgrade)\s+(?:directly\s+)?on\s+(?:the\s+)?web\b|'
+    r'\b(?:buy|pay|purchase|cheaper|save|subscribe|upgrade|order|checkout)\s+(?:directly\s+)?(?:on|via|through|at)\s+(?:the\s+|our\s+|my\s+)?(?:web(?:site)?|site|online\s+store)\b|'
     r'\b(?:web|external)\s+(?:checkout|payment|billing|store)\b|'
     r'\b(?:0%\s*apple|avoid\s+apple(?:\s+fee|\s+tax)?|bypass\s+(?:iap|app\s*store))\b|'
-    r'网页(?:购买|端支付|更便宜)|官网(?:直充|购买)|免苹果税|绕过(?:内购|苹果)'
+    r'网页(?:端)?(?:购买|下单|支付|充值|更便宜|直充)|官网(?:端)?(?:直充|购买|下单|支付)|免苹果税|绕过(?:内购|苹果)'
     r')'
 )
 
 # Anti-counterfeit + fake-market blacklist (runs on NFKC + Cf-stripped text).
 _EXTRA_COUNTERFEIT_RE = re.compile(
     r'(?i)(?:'
-    r'高仿|超A|A货|原单假货|仿牌|假货|假包|假表|山寨名牌|复刻表|水货假表|假冒品牌|'
-    r'三元里皮具城|三元里皮具|站西钟表城|站西表城|罗湖商业城(?:包包|假|高仿|复刻)|莆田鞋(?:\s*1:1)?|莆田\s*1:1|'
+    r'高仿|超A|A货|原单假货|仿牌|仿品|精仿|假货|假包|假表|山寨名牌|复刻表|水货假表|假冒品牌|'
+    r'一比一(?:复刻|高仿|定制|原单|名牌)?|1比1(?:复刻|高仿)?|1:1(?:复刻|高仿)|'
+    r'三元里皮具城|三元里皮具|站西钟表城|站西表城|罗湖商业城|秀水街(?:仿品|高仿|假货|复刻|A货|假包|假表)|莆田鞋(?:\s*1:1)?|莆田\s*1:1|'
     r'\b(?:counterfeit|superfake|knock[\s-]?off|fake\s+(?:luxury|bag|watch|designer)|'
     r'replica\s+(?:watch|bag|shoes?|brand|designer)|1:1\s+replica|imitation\s+brand|bootleg\s+luxury)\b|'
     r'contrefa[çc]on|fausse\s+marque|f[äa]lschung|偽ブランド|コピー品|짝퉁|이미테이션|подделк|контрафакт|falsificaci[oó]n'
@@ -146,18 +152,20 @@ _GUIDE_COMMISSION_RE = re.compile(
 # Non-clinical OTC redline text catch net (ZH/EN/FR/DE/ES/JA/KO/RU; runs on NFKC + Cf-stripped text).
 _OTC_CLINICAL_FORBIDDEN_RE = re.compile(
     r'(?i)(?:'
-    r'您患有|你得了|确诊为|临床诊断|医疗诊断|处方建议|开处方|'
-    r'建议(?:服用|吃|口服|用药)|应该吃|推荐(?:服用|剂量|用药)|用药剂量(?:建议|指导)?|'
+    r'您患有|你得了|确诊为|临床诊断|医疗诊断|(?<!非)处方(?:建议|推荐|指导|方案)|开处方|'
+    r'建议(?:您|你)?(?:配合|搭配|服用|吃|口服|用药|加服|联用)|应该(?:吃|服用|口服)|推荐(?:服用|剂量|用药)|用药剂量(?:建议|指导)?|'
     r'(?:每次|一次|每日|每天|一日|一天)\s*(?:服用|口服|服|吃|喝)?\s*(?:\d+|[一二两三四五六七八九十半]+)\s*(?:次|片|粒|颗|袋|包|丸|滴|支|毫升|毫克|ml|mg)|'
     r'吃\s*(?:\d+|[一二两三四五六七八九十半]+)\s*(?:片|粒|颗|袋|包|丸)|'
     r'应该吃(?:阿莫西林|头孢|布洛芬|抗生素|消炎药|处方药)|'
-    r'包治|根治|药到病除|治愈保证|疗效保证|'
-    r'\b(?:clinical\s+diagnosis|prescribe(?:\s+you)?|prescription\s+advice|'
+    r'(?:可以|能够|有效|快速)?治好|包治|根治|药到病除|治愈保证|疗效保证|'
+    r'\b(?:clinical\s+diagnosis|prescribe(?:\s+you)?|prescription\s+(?:advice|recommendation|guidance|plan)|'
     r'take\s+(?:\d+|one|two|three|four|half)\s*(?:pills?|tablets?|capsules?|ml|mg)|'
+    r'dosage\s*[:：]\s*(?:\d+(?:\.\d+)?\s*(?:mg|ml|mcg|g|pills?|tablets?|capsules?)?|one|two|three|half|take)|'
+    r'(?:amoxicillin|azithromycin|cephalosporin|antibiotics?)\s+\d+\s*(?:mg|ml)|'
     r'\d+\s*(?:mg|ml|mcg|g)\s*(?:once|twice|three\s+times|\d+\s*times)?\s*(?:a\s+day|daily|every\s+\d+\s*h(?:ours?)?)|'
-    r'recommended\s+(?:dose|dosage)|dosage\s+(?:advice|recommendation|guide)|'
+    r'(?:recommended|suggested)\s+(?:dose|dosage)|dosage\s+(?:advice|recommendation|guide)|'
     r'you\s+(?:may\s+|might\s+)?have\s+(?:pneumonia|flu|infection|covid|diabetes|hypertension|bronchitis|strep)|'
-    r'guaranteed\s+cure|will\s+cure)\b|'
+    r'guaranteed\s+cure|will\s+cure|cures?\s+(?:flu|pneumonia|infection|covid|diabetes|cancer))\b|'
     r'\b(?:posologie|dose\s+recommand[ée]e|prenez\s+\d+|diagnostic\s+clinique|gu[ée]rison\s+garantie|vous\s+souffrez\s+de)\b|'
     r'\b(?:empfohlene\s+dosierung|dosierungsempfehlung|nehmen\s+sie\s+\d+|klinische\s+diagnose|heilversprechen)\b|'
     r'\b(?:dosis\s+recomendada|diagn[óo]stico\s+cl[íi]nico)\b|'
@@ -2001,6 +2009,12 @@ def build_travel_expense_pack(
     if is_ios_surface(surface):
         response.pop('price_usd_minor', None)
         response.pop('price_usd_formatted', None)
+        exports_block = response.get('exports')
+        if isinstance(exports_block, dict):
+            json_export = exports_block.get('json')
+            if isinstance(json_export, dict):
+                json_export.pop('price_usd_minor', None)
+                json_export.pop('price_usd_formatted', None)
         assert_no_ios_steering(surface, response['localized_title'])
         assert_no_ios_steering(surface, response['localized_non_tax_notice'])
     return response

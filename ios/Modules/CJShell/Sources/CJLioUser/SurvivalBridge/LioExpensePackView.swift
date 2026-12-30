@@ -14,7 +14,7 @@ import SwiftUI
 public struct LioExpensePackView: View {
     public let language: LioLanguage
     public var isPackEnabled: Bool
-    private let fileExporter: LioSurvivalExpenseFileExporter
+    @State private var fileExporter: LioSurvivalExpenseFileExporter
 
     @State private var tripTitle: String
     @State private var targetCurrency: String = "USD"
@@ -41,11 +41,11 @@ public struct LioExpensePackView: View {
         language: LioLanguage,
         isPackEnabled: Bool = LioSurvivalBridgeFeature.isExpensePackEnabled(),
         initialRecords: [LioTravelExpenseRecord] = [],
-        fileExporter: LioSurvivalExpenseFileExporter = LioSurvivalExpenseFileExporter()
+        fileExporter: LioSurvivalExpenseFileExporter? = nil
     ) {
         self.language = language
         self.isPackEnabled = isPackEnabled
-        self.fileExporter = fileExporter
+        _fileExporter = State(initialValue: fileExporter ?? LioSurvivalExpenseFileExporter())
         let today = LioCachedFormatters.isoDayShanghai.withFormatter { $0.string(from: Date()) }
         _tripTitle = State(initialValue: LioSurvivalBridgeCopy.defaultTripTitle(language))
         _dateISO = State(initialValue: today)
@@ -453,59 +453,85 @@ public struct LioExpensePackView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(records) { item in
-                HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.merchantZH.isEmpty ? item.merchantEN : "\(item.merchantEN) · \(item.merchantZH)")
-                            .font(.footnote.weight(.semibold))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("\(item.dateISO) · \(item.kind.label(language)) · \(item.invoiceCategory.label(language))")
-                            .font(.caption2)
-                            .foregroundStyle(LioTheme.inkSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("\(item.targetCurrency) @ \(String(format: "%.4f", item.fxRateCNYToTarget))")
-                            .font(.caption2.monospacedDigit())
-                            .foregroundStyle(LioTheme.inkSecondary)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
+                        recordDetailsBlock(for: item)
+                        Spacer(minLength: LioTheme.Spacing.xs)
+                        recordAmountsBlock(for: item, alignment: .trailing)
+                        recordDeleteButton(for: item)
                     }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text(String(format: "¥%.2f", Double(item.amountCNYFen) / 100.0))
-                            .font(.footnote.weight(.semibold).monospacedDigit())
-                        if item.foreignCardFeeCNYFen > 0 {
-                            Text(String(format: "+¥%.2f (3%%)", Double(item.foreignCardFeeCNYFen) / 100.0))
-                                .font(.caption2.monospacedDigit())
-                                .foregroundStyle(LioTheme.vermilion)
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                        recordDetailsBlock(for: item)
+                        HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
+                            recordAmountsBlock(for: item, alignment: .leading)
+                            Spacer(minLength: LioTheme.Spacing.xs)
+                            recordDeleteButton(for: item)
                         }
                     }
-                    Button(role: .destructive) {
-                        records.removeAll { $0.id == item.id }
-                        cleanupTempFiles()
-                        generatedBundle = nil
-                    } label: {
-                        Image(systemName: "trash")
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(LioTheme.vermilion)
-                    .accessibilityLabel(
-                        language.pick(
-                            en: "Remove entry",
-                            zh: "删除该条目",
-                            fr: "Supprimer cette dépense",
-                            ja: "この明細を削除",
-                            ru: "Удалить запись",
-                            es: "Eliminar gasto",
-                            ko: "항목 삭제",
-                            de: "Eintrag entfernen"
-                        )
-                    )
                 }
                 .padding(LioTheme.Spacing.xs)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
             }
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    private func recordDetailsBlock(for item: LioTravelExpenseRecord) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(item.merchantZH.isEmpty ? item.merchantEN : "\(item.merchantEN) · \(item.merchantZH)")
+                .font(.footnote.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            Text("\(item.dateISO) · \(item.kind.label(language)) · \(item.invoiceCategory.label(language))")
+                .font(.caption2)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("\(item.targetCurrency) @ \(String(format: "%.4f", item.fxRateCNYToTarget))")
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func recordAmountsBlock(for item: LioTravelExpenseRecord, alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: 2) {
+            Text(String(format: "¥%.2f", Double(item.amountCNYFen) / 100.0))
+                .font(.footnote.weight(.semibold).monospacedDigit())
+                .fixedSize(horizontal: false, vertical: true)
+            if item.foreignCardFeeCNYFen > 0 {
+                Text(String(format: "+¥%.2f (3%%)", Double(item.foreignCardFeeCNYFen) / 100.0))
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(LioTheme.vermilion)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func recordDeleteButton(for item: LioTravelExpenseRecord) -> some View {
+        Button(role: .destructive) {
+            records.removeAll { $0.id == item.id }
+            cleanupTempFiles()
+            generatedBundle = nil
+        } label: {
+            Image(systemName: "trash")
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(LioTheme.vermilion)
+        .accessibilityLabel(
+            language.pick(
+                en: "Remove entry",
+                zh: "删除该条目",
+                fr: "Supprimer cette dépense",
+                ja: "この明細を削除",
+                ru: "Удалить запись",
+                es: "Eliminar gasto",
+                ko: "항목 삭제",
+                de: "Eintrag entfernen"
+            )
+        )
     }
 
     private var exportActionsCard: some View {
