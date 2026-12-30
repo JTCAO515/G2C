@@ -20,15 +20,19 @@ struct LioAppStoreComplianceP0Tests {
             "G2CCommercePreviewModeEnabled": "YES",
             "G2CChatReviewConsentEnabled": "YES",
             "G2CCommerceESIMEnabled": "YES",
+            "G2CCommerceHotelEnabled": "YES",
+            "G2CTripPassStoreEnabled": "NO",
         ]
         #expect(LioAppStoreReleaseFeature.isAppStoreRelease(info: appStoreInfo))
         #expect(LioAppStoreReleaseFeature.isOverseasOnlyStorefront(info: appStoreInfo))
         #expect(!LioAppStoreReleaseFeature.showsBetaChrome(info: appStoreInfo))
         #expect(!LioAppStoreReleaseFeature.showsPlaceholderSubscription(info: appStoreInfo))
+        #expect(!LioAppStoreReleaseFeature.showsTripPassStore(info: appStoreInfo))
         #expect(!LioAppStoreReleaseFeature.showsESIMToolkitEntry(info: appStoreInfo, hasLivePlans: false))
         #expect(LioAppStoreReleaseFeature.showsESIMToolkitEntry(info: appStoreInfo, hasLivePlans: true))
         #expect(!LioCommercePreviewModeFeature.isEnabled(info: appStoreInfo))
         #expect(!LioChatReviewConsentFeature.enabled(info: appStoreInfo))
+        #expect(!LioHotelL2Feature.isEnabled(defaults: UserDefaults(suiteName: "lio.test.appstore.hotel.\(UUID().uuidString)")!, info: appStoreInfo))
 
         // Beta / TestFlight configuration keeps preview mode and beta chrome intact.
         let betaInfo: [String: Any] = [
@@ -81,12 +85,15 @@ struct LioAppStoreComplianceP0Tests {
         }
         #expect(depth == 0, "Info.plist #if/#endif blocks must be balanced")
         let unconditionalBody = unconditionalLines.joined(separator: "\n")
+        #expect(unconditionalBody.contains("<key>UIBackgroundModes</key><array><string>audio</string></array>"))
+        #expect(unconditionalBody.contains("GPS city audio guides"))
         for key in [
             "NSLocationWhenInUseUsageDescription",
             "NSMicrophoneUsageDescription",
             "NSCameraUsageDescription",
             "NSPhotoLibraryUsageDescription",
             "NSPhotoLibraryAddUsageDescription",
+            "NSAlarmKitUsageDescription",
         ] {
             #expect(unconditionalBody.contains("<key>\(key)</key>"), "\(key) must be outside every #if block")
         }
@@ -100,8 +107,29 @@ struct LioAppStoreComplianceP0Tests {
                 "NSCameraUsageDescription",
                 "NSPhotoLibraryUsageDescription",
                 "NSPhotoLibraryAddUsageDescription",
+                "NSAlarmKitUsageDescription",
             ] {
                 #expect(text.contains("\"\(key)\""), "\(locale).lproj/InfoPlist.strings missing \(key)")
+            }
+        }
+    }
+
+    @Test func liveActivityWidgetsAndSafariSheetHaveZeroUnscaledLineLimitOneSites() throws {
+        let targets = [
+            "Sources/CJLioUser/LiveActivity/LioJourneyLiveActivityViews.swift",
+            "Sources/CJLioUser/LiveActivity/LioQuickLaunchWidgets.swift",
+            "Sources/CJLioUser/Commerce/LioInAppSafariSheet.swift",
+        ]
+        for rel in targets {
+            let lines = try String(contentsOf: Self.shellRoot.appendingPathComponent(rel), encoding: .utf8)
+                .components(separatedBy: .newlines)
+            for (idx, line) in lines.enumerated() where line.contains(".lineLimit(1)") {
+                let end = min(lines.count, idx + 4)
+                let window = lines[idx..<end].joined(separator: "\n")
+                #expect(
+                    window.contains(".minimumScaleFactor("),
+                    "\(rel):\(idx + 1) has .lineLimit(1) without .minimumScaleFactor for German/Russian long copy"
+                )
             }
         }
     }

@@ -1281,6 +1281,7 @@ private var developmentHostEnvironment: [String: String] {
                 self?.trip?.invalidate(); self?.trip = nil
             },
             clearOffline: offline == nil ? nil : { [weak self] in try self?.offline?.clearLocally() },
+            clearOfflineVault: { try LioOfflineVaultCleanup.eraseAll() },
             serverRejected: offline == nil || cleanupEnabled ? nil : { [weak self] material in try self?.offline?.identityRejected(material: material) },
             identityWillChange: { [weak self] in
                 #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
@@ -1343,6 +1344,9 @@ private var developmentHostEnvironment: [String: String] {
         lioChatContinuity = nil
         lioSessionProblem = nil
         LioDeviceDefaultsCleanup.eraseForSignOut()
+        LioAppIntentRouteBridge.clearSharedSurfaces()
+        LioDeviceDefaultsCleanup.eraseAppGroupDefaults()
+        try? LioOfflineVaultCleanup.eraseAll()
         LioDiagnosticLog.shared.clear()
     }
 
@@ -1530,6 +1534,10 @@ private var developmentHostEnvironment: [String: String] {
             do { try sourcingVault.clear(.init(environment: environment, account: account)) }
             catch { medicalCardFailed = true }
         }
+        do { try LioOfflineVaultCleanup.eraseAll() }
+        catch { medicalCardFailed = true }
+        LioAppIntentRouteBridge.clearSharedSurfaces()
+        LioDeviceDefaultsCleanup.eraseAppGroupDefaults()
         do {
             try localSupportVault.clear(scope)
             if scope != .guest { try localSupportVault.clear(.guest) }
@@ -2300,6 +2308,9 @@ private func developmentCleanupHash(_ value: Data) -> String {
             // when the account is deleted only, not when a session is found invalid or offline data expires.
             if LioDeviceDefaultsCleanup.applies(to: reason.rawValue) {
                 LioDeviceDefaultsCleanup.erase()
+                try LioOfflineVaultCleanup.eraseAll()
+                LioAppIntentRouteBridge.clearSharedSurfaces()
+                LioDeviceDefaultsCleanup.eraseAppGroupDefaults()
                 // #1741: the nationality now lives under this account's own key; only this account's is removed.
                 LioNationalityStore.erase(account: scope.account.uuidString)
                 try LioLocationConsentStore.eraseWithdrawal(environment: scope.environment, account: scope.account)
@@ -2347,6 +2358,11 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 // keeps an interrupted deletion from ending as unknown.
                 LioDeviceDefaultsCleanup.erase()
                 try LioDeviceDefaultsCleanup.requireAbsent()
+                try LioOfflineVaultCleanup.eraseAll()
+                try LioOfflineVaultCleanup.requireAbsent()
+                LioAppIntentRouteBridge.clearSharedSurfaces()
+                LioDeviceDefaultsCleanup.eraseAppGroupDefaults()
+                try LioDeviceDefaultsCleanup.requireAppGroupAbsent()
                 // #1741 / #1689: the same holds for the account's nationality and the sight booking reminders:
                 // remove again (harmless), then read back and fail the step if anything is left.
                 LioNationalityStore.erase(account: scope.account.uuidString)

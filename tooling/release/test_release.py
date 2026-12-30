@@ -246,6 +246,7 @@ class CheckTests(unittest.TestCase):
                     'NSLocationWhenInUseUsageDescription': 'loc',
                     'NSPhotoLibraryUsageDescription': 'photos',
                     'NSPhotoLibraryAddUsageDescription': 'save photos',
+                    'NSAlarmKitUsageDescription': 'alarms',
                     **flags}
             if family is not None:
                 info['UIDeviceFamily'] = family
@@ -382,6 +383,8 @@ class AppStoreReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, appstore['on'])
         # TestFlight Beta keeps preview mode enabled per JT decision.
         self.assertIn('G2C_COMMERCE_PREVIEW_MODE_ENABLED', self.manifest['release']['on'])
+        # Retired chat-review consent is off in both AppStore and TestFlight Beta.
+        self.assertNotIn('G2C_CHAT_REVIEW_CONSENT_ENABLED', self.manifest['release']['on'])
 
     def test_appstore_manifest_rejects_forbidden_flag(self):
         for forbidden in sorted(build_app.APPSTORE_FORBIDDEN_FLAGS):
@@ -401,6 +404,8 @@ class AppStoreReleaseTests(unittest.TestCase):
         self.assertIn('G2C_APP_STORE_PLIST=1', pbx)
         self.assertIn('G2C_APP_STORE_RELEASE', pbx)
         self.assertIn('MARKETING_VERSION = 1.0.0;', pbx)
+        self.assertIn('path = Widgets/PrivacyInfo.xcprivacy;', pbx)
+        self.assertIn('000000000000000000000209 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000020B);', pbx)
         scheme = ROOT / 'ios/CJProbeApp.xcodeproj/xcshareddata/xcschemes/G2CAppStore.xcscheme'
         self.assertTrue(scheme.is_file())
         self.assertIn('buildConfiguration="AppStore"', scheme.read_text(encoding='utf-8'))
@@ -411,6 +416,8 @@ class AppStoreReleaseTests(unittest.TestCase):
         self.assertIn('G2C_COMMERCE_PREVIEW_MODE_ENABLED = NO', xc_text)
         self.assertIn('G2C_CHAT_REVIEW_CONSENT_ENABLED = NO', xc_text)
         self.assertIn('G2C_COMMERCE_ESIM_ENABLED = NO', xc_text)
+        self.assertIn('G2C_COMMERCE_HOTEL_ENABLED = NO', xc_text)
+        self.assertIn('G2C_TRIP_PASS_STORE_ENABLED = NO', xc_text)
         xc_flags = dict(re.findall(r'^(G2C_[A-Z0-9_]+_ENABLED)\s*=\s*(YES|NO)\s*$', xc_text, re.M))
         expected_xc_flags = {
             f['setting']: ('YES' if f['setting'] in set(self.manifest['appstore']['on']) else 'NO')
@@ -464,7 +471,10 @@ class AppStoreReleaseTests(unittest.TestCase):
                 lambda d: d.update(G2CDemoBeta=True),
                 lambda d: d.update(G2CCommercePreviewModeEnabled='YES'),
                 lambda d: d.update(G2CChatReviewConsentEnabled='YES'),
+                lambda d: d.update(G2CCommerceHotelEnabled='YES'),
+                lambda d: d.update(G2CTripPassStoreEnabled='YES'),
                 lambda d: d.pop('NSPhotoLibraryAddUsageDescription'),
+                lambda d: d.pop('NSAlarmKitUsageDescription'),
             ):
                 bad = dict(info)
                 mutate(bad)
@@ -673,6 +683,8 @@ class R01ReleaseIntegrityTests(unittest.TestCase):
         self.assertIn('G2C_COMMERCE_PREVIEW_MODE_ENABLED=NO', sim_cmd)
         self.assertIn('G2C_CHAT_REVIEW_CONSENT_ENABLED=NO', sim_cmd)
         self.assertIn('G2C_COMMERCE_ESIM_ENABLED=NO', sim_cmd)
+        self.assertIn('G2C_COMMERCE_HOTEL_ENABLED=NO', sim_cmd)
+        self.assertIn('G2C_TRIP_PASS_STORE_ENABLED=NO', sim_cmd)
 
         with tempfile.TemporaryDirectory() as tmp:
             app = Path(tmp) / 'CJProbeApp.app'

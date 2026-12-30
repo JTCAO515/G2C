@@ -11,6 +11,9 @@ enum LioHotelL2Feature {
         defaults: UserDefaults = .standard,
         info: [String: Any]? = Bundle.main.infoDictionary
     ) -> Bool {
+        guard !LioAppStoreReleaseFeature.isAppStoreRelease(info: info) else {
+            return false
+        }
         #if DEBUG
         if let override = defaults.object(forKey: defaultsKey) as? Bool {
             return override

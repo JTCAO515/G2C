@@ -1,5 +1,6 @@
-"NSLocationWhenInUseUsageDescription" = "Go2China verwendet Ihren Standort während der App-Nutzung, um den Taxi-Abholort festzulegen, Orte in der Nähe zu finden, Ihre chinesische Adresse unter „Wo bin ich?“ anzuzeigen und Ihre Reisekarte zu zentrieren. Bei Taxi, In der Nähe und „Wo bin ich?“ wird Ihr Standort an unseren Dienst sowie Karten- und Taxianbieter (Amap, DiDi) gesendet.";
+"NSLocationWhenInUseUsageDescription" = "Go2China verwendet Ihren Standort während der App-Nutzung, um den Taxi-Abholort festzulegen, Orte in der Nähe zu finden, Ihre chinesische Adresse unter „Wo bin ich?“ anzuzeigen, GPS-Stadtaudioguides in der Nähe von Sehenswürdigkeiten auszulösen und Ihre Reisekarte zu zentrieren. Bei Taxi, In der Nähe und „Wo bin ich?“ wird Ihr Standort an unseren Dienst sowie Karten- und Taxianbieter (Amap, DiDi) gesendet.";
 "NSMicrophoneUsageDescription" = "Go2China verwendet Ihr Mikrofon für Sprachübersetzungen und Spracheingaben bei Fragen an Lio.";
 "NSCameraUsageDescription" = "Go2China verwendet Ihre Kamera, um Schilder, Speisekarten und Texte zum Übersetzen oder Erklären zu fotografieren.";
 "NSPhotoLibraryUsageDescription" = "Go2China greift auf ausgewählte Fotos zu, um Texte zu übersetzen, Speisekarten zu scannen oder Produkte zu vergleichen.";
 "NSPhotoLibraryAddUsageDescription" = "Go2China speichert Reisekarten und Reisepostkarten, die Sie exportieren möchten, in Ihrer Fotomediathek.";
+"NSAlarmKitUsageDescription" = "Go2China nutzt AlarmKit, um Sie rechtzeitig an Abflüge, Zugabfahrten und Rückkehrzeiten bei Zwischenstopps zu erinnern.";

@@ -49,9 +49,16 @@ public struct LioSavedMemoryView: View {
                         case .failed:
                             if !suggestions.isEmpty { memorySuggestions }
                             Text(
-                                language.text(
-                                    "Couldn’t show your memories. Pull down to try again.",
-                                    "暂时看不到你的记忆，下拉再试一次。"))
+                                language.pick(
+                                    en: "Couldn’t show your memories. Pull down to try again.",
+                                    zh: "暂时看不到你的记忆，下拉再试一次。",
+                                    fr: "Impossible d’afficher vos mémoires. Tirez vers le bas pour réessayer.",
+                                    ja: "メモリを表示できませんでした。下に引いて再試行してください。",
+                                    ru: "Не удалось показать вашу память. Потяните вниз, чтобы повторить.",
+                                    es: "No se pudieron mostrar tus recuerdos. Desliza hacia abajo para reintentar.",
+                                    ko: "메모리를 표시할 수 없습니다. 아래로 당겨 다시 시도해 주세요.",
+                                    de: "Deine Erinnerungen konnten nicht angezeigt werden. Zum Aktualisieren nach unten ziehen."
+                                ))
                         case .loaded(let items):
                             let saved = items.filter { isSaved($0) }
                             if !saved.isEmpty || host.hasMore { memoryIntro }
@@ -83,12 +90,22 @@ public struct LioSavedMemoryView: View {
                 if let close {
                     ToolbarItem(placement: .confirmationAction) {
                         // Same as the chat menu's Done: text that follows Dynamic Type in the navigation bar.
+                        let doneTitle = language.pick(
+                            en: "Done",
+                            zh: "完成",
+                            fr: "Terminé",
+                            ja: "完了",
+                            ru: "Готово",
+                            es: "Listo",
+                            ko: "완료",
+                            de: "Fertig"
+                        )
                         Button { close() } label: {
-                            RunReadableText(text: language.text("Done", "完成"), color: LioTheme.vermilion)
+                            RunReadableText(text: doneTitle, color: LioTheme.vermilion)
                                 .fixedSize()
                                 .frame(minHeight: 44)
                         }
-                        .accessibilityLabel(language.text("Done", "完成"))
+                        .accessibilityLabel(doneTitle)
                         .accessibilityIdentifier("lio.me.memory.done")
                     }
                 }
@@ -146,7 +163,16 @@ public struct LioSavedMemoryView: View {
             let current = surface
             Task { await host.loadItems(surface: current, more: true) }
         } label: {
-            Text(language.text("More memories", "更多记忆"))
+            Text(language.pick(
+                en: "More memories",
+                zh: "更多记忆",
+                fr: "Plus de mémoires",
+                ja: "さらに表示",
+                ru: "Ещё записи памяти",
+                es: "Más recuerdos",
+                ko: "메모리 더 보기",
+                de: "Weitere Erinnerungen"
+            ))
                 .font(.headline)
                 .foregroundStyle(LioTheme.ink)
                 .padding(.horizontal, LioTheme.Spacing.sm)
@@ -162,7 +188,16 @@ public struct LioSavedMemoryView: View {
         Button {
             deletion = .history
         } label: {
-            Text(language.text("Memory deletions", "记忆删除记录"))
+            Text(language.pick(
+                en: "Memory deletions",
+                zh: "记忆删除记录",
+                fr: "Suppressions de mémoire",
+                ja: "メモリ削除履歴",
+                ru: "История удалений памяти",
+                es: "Eliminaciones de recuerdos",
+                ko: "메모리 삭제 기록",
+                de: "Speicherlöschungen"
+            ))
                 .foregroundStyle(LioTheme.ink)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
@@ -252,7 +287,16 @@ public struct LioSavedMemoryView: View {
     private var memorySuggestions: some View {
         let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.card)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Suggestions from this chat", "当前对话的记忆建议"))
+            Text(language.pick(
+                en: "Suggestions from this chat",
+                zh: "当前对话的记忆建议",
+                fr: "Suggestions de cette discussion",
+                ja: "この会話からの提案",
+                ru: "Предложения из этого чата",
+                es: "Sugerencias de este chat",
+                ko: "이 대화의 메모리 제안",
+                de: "Vorschläge aus diesem Chat"
+            ))
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lio.memory.suggestions")
@@ -261,7 +305,16 @@ public struct LioSavedMemoryView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.memory.suggestion.\(index)")
             }
-            Text(language.text("Choose what to remember in Chat.", "在聊天里选择要记住的内容。"))
+            Text(language.pick(
+                en: "Choose what to remember in Chat.",
+                zh: "在聊天里选择要记住的内容。",
+                fr: "Choisissez dans le chat ce qu’il faut retenir.",
+                ja: "覚えておく内容はチャットで選べます。",
+                ru: "Выберите в чате, что нужно запомнить.",
+                es: "Elige en el chat qué recordar.",
+                ko: "기억할 내용은 채팅에서 선택하세요.",
+                de: "Wähle im Chat aus, was gespeichert werden soll."
+            ))
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -313,16 +366,31 @@ public struct LioSavedMemoryView: View {
         var parts: [String] = []
         if let title = read.item.title { parts.append(title) }
         parts.append(memoryCategory(read))
-        if read.item.value.status == .disabled { parts.append(language.text("Deactivated", "已停用")) }
+        if read.item.value.status == .disabled {
+            parts.append(language.pick(
+                en: "Deactivated",
+                zh: "已停用",
+                fr: "Désactivé",
+                ja: "一時停止中",
+                ru: "Отключено",
+                es: "Desactivado",
+                ko: "비활성화됨",
+                de: "Deaktiviert"
+            ))
+        }
         return parts.joined(separator: " · ")
     }
 
     private func memoryCategory(_ read: TypedMemoryRead) -> String {
         switch read.item.value.command.kind {
-        case .fact: language.text("About you", "关于你")
-        case .experience: language.text("Experience", "经历")
-        case .preference: language.text("Preference", "偏好")
-        case .inference: language.text("Suggestion", "小提示")
+        case .fact:
+            language.pick(en: "About you", zh: "关于你", fr: "À votre sujet", ja: "あなたについて", ru: "О вас", es: "Sobre ti", ko: "내 정보", de: "Über dich")
+        case .experience:
+            language.pick(en: "Experience", zh: "经历", fr: "Expérience", ja: "体験", ru: "Опыт", es: "Experiencia", ko: "경험", de: "Erlebnis")
+        case .preference:
+            language.pick(en: "Preference", zh: "偏好", fr: "Préférence", ja: "好み", ru: "Предпочтение", es: "Preferencia", ko: "선호", de: "Vorliebe")
+        case .inference:
+            language.pick(en: "Suggestion", zh: "小提示", fr: "Suggestion", ja: "提案", ru: "Подсказка", es: "Sugerencia", ko: "제안", de: "Hinweis")
         }
     }
 
@@ -397,7 +465,16 @@ private struct LioMemoryRowLabel: View {
     }
 
     private var deactivatedBadge: some View {
-        Text(language.text("Deactivated", "已停用"))
+        Text(language.pick(
+            en: "Deactivated",
+            zh: "已停用",
+            fr: "Désactivé",
+            ja: "一時停止中",
+            ru: "Отключено",
+            es: "Desactivado",
+            ko: "비활성화됨",
+            de: "Deaktiviert"
+        ))
             .accessibilityIdentifier("lio.memory.deactivated.\(itemID)")
             .font(.subheadline)
             .fontWeight(.semibold)
@@ -431,17 +508,44 @@ private struct LioSavedMemoryDetail: View {
             Section {
             Group {
                 if let draft {
-                    TextField(language.text("Memory", "记忆"),
+                    TextField(language.pick(
+                        en: "Memory",
+                        zh: "记忆",
+                        fr: "Mémoire",
+                        ja: "メモリ",
+                        ru: "Память",
+                        es: "Recuerdo",
+                        ko: "메모리",
+                        de: "Erinnerung"
+                    ),
                               text: Binding(get: { self.draft ?? draft }, set: { self.draft = $0 }), axis: .vertical)
                         .lineLimit(3...8)
                         .disabled(saving)
                         .focused($editing)
                         .accessibilityIdentifier("lio.memory.editor")
-                    Button(language.text("Save", "保存")) { Task { await save(draft) } }
+                    Button(language.pick(
+                        en: "Save",
+                        zh: "保存",
+                        fr: "Enregistrer",
+                        ja: "保存",
+                        ru: "Сохранить",
+                        es: "Guardar",
+                        ko: "저장",
+                        de: "Speichern"
+                    )) { Task { await save(draft) } }
                         .disabled(saving || !(1...4096).contains(draft.unicodeScalars.count) ||
                                   draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .accessibilityIdentifier("lio.memory.save")
-                    Button(language.text("Cancel", "取消")) { self.draft = nil }
+                    Button(language.pick(
+                        en: "Cancel",
+                        zh: "取消",
+                        fr: "Annuler",
+                        ja: "キャンセル",
+                        ru: "Отмена",
+                        es: "Cancelar",
+                        ko: "취소",
+                        de: "Abbrechen"
+                    )) { self.draft = nil }
                         .disabled(saving)
                 } else {
                     switch host.detail {
@@ -451,31 +555,86 @@ private struct LioSavedMemoryDetail: View {
                         if let entry, isSaved(entry) {
                             let item = entry.item.value
                             if item.status == .disabled {
-                                Text(language.text("Lio isn’t using this memory.", "Lio 暂时不用这条记忆。"))
+                                Text(language.pick(
+                                    en: "Lio isn’t using this memory.",
+                                    zh: "Lio 暂时不用这条记忆。",
+                                    fr: "Lio n’utilise pas cette mémoire pour le moment.",
+                                    ja: "Lio は現在このメモリを使用していません。",
+                                    ru: "Lio сейчас не использует эту запись памяти.",
+                                    es: "Lio no está usando este recuerdo.",
+                                    ko: "Lio가 현재 이 메모리를 사용하지 않습니다.",
+                                    de: "Lio nutzt diese Erinnerung derzeit nicht."
+                                ))
                                     .foregroundStyle(LioTheme.inkSecondary)
                             }
                             Text(item.command.text)
                             if entry.item.scope == .longTerm, item.command.kind != .inference {
-                                Button(language.text("Edit", "编辑")) {
+                                Button(language.pick(
+                                    en: "Edit",
+                                    zh: "编辑",
+                                    fr: "Modifier",
+                                    ja: "編集",
+                                    ru: "Изменить",
+                                    es: "Editar",
+                                    ko: "편집",
+                                    de: "Bearbeiten"
+                                )) {
                                     notice = nil
                                     draft = item.command.text
                                 }
                                 .disabled(saving || host.busy)
                                 .accessibilityIdentifier("lio.memory.edit")
-                                Button(language.text(item.status == .disabled ? "Reactivate" : "Deactivate",
-                                                     item.status == .disabled ? "继续使用" : "暂停使用")) {
+                                Button(item.status == .disabled
+                                    ? language.pick(
+                                        en: "Reactivate",
+                                        zh: "继续使用",
+                                        fr: "Réactiver",
+                                        ja: "使用を再開",
+                                        ru: "Возобновить",
+                                        es: "Reactivar",
+                                        ko: "다시 사용",
+                                        de: "Wieder aktivieren"
+                                    )
+                                    : language.pick(
+                                        en: "Deactivate",
+                                        zh: "暂停使用",
+                                        fr: "Désactiver",
+                                        ja: "一時停止",
+                                        ru: "Приостановить",
+                                        es: "Desactivar",
+                                        ko: "사용 일시중지",
+                                        de: "Deaktivieren"
+                                    )) {
                                     Task { await change(item.status == .disabled ? .resume : .pause) }
                                 }
                                 .disabled(saving || host.busy)
                                 .accessibilityIdentifier(item.status == .disabled ? "lio.memory.resume" : "lio.memory.pause")
                             }
                             if let model = host.erasurePresentation {
-                                Button(language.text("Delete memory", "删除记忆"), role: .destructive) {
+                                Button(language.pick(
+                                    en: "Delete memory",
+                                    zh: "删除记忆",
+                                    fr: "Supprimer la mémoire",
+                                    ja: "メモリを削除",
+                                    ru: "Удалить память",
+                                    es: "Eliminar recuerdo",
+                                    ko: "메모리 삭제",
+                                    de: "Erinnerung löschen"
+                                ), role: .destructive) {
                                     do {
                                         try host.prepareErasure(surface: surface)
                                         showDeletion()
                                     } catch {
-                                        notice = language.text("Couldn’t open memory deletion.", "暂时无法删除这条记忆。")
+                                        notice = language.pick(
+                                            en: "Couldn’t open memory deletion.",
+                                            zh: "暂时无法删除这条记忆。",
+                                            fr: "Impossible d’ouvrir la suppression de mémoire.",
+                                            ja: "メモリ削除画面を開けませんでした。",
+                                            ru: "Не удалось открыть удаление памяти.",
+                                            es: "No se pudo abrir la eliminación del recuerdo.",
+                                            ko: "메모리 삭제 화면을 열 수 없습니다.",
+                                            de: "Speicherlöschung konnte nicht geöffnet werden."
+                                        )
                                     }
                                 }
                                 .disabled(saving || model.state.isBusy || host.busy)
@@ -483,10 +642,28 @@ private struct LioSavedMemoryDetail: View {
                                 .accessibilityIdentifier("lio.memory.delete")
                             }
                         } else {
-                            Text(language.text("This memory is no longer available.", "这条记忆已不可用。"))
+                            Text(language.pick(
+                                en: "This memory is no longer available.",
+                                zh: "这条记忆已不可用。",
+                                fr: "Cette mémoire n’est plus disponible.",
+                                ja: "このメモリは利用できなくなりました。",
+                                ru: "Эта запись памяти больше недоступна.",
+                                es: "Este recuerdo ya no está disponible.",
+                                ko: "이 메모리는 더 이상 사용할 수 없습니다.",
+                                de: "Diese Erinnerung ist nicht mehr verfügbar."
+                            ))
                         }
                     case .failed:
-                        Text(language.text("Couldn’t show this memory. Pull down to try again.", "暂时看不到这条记忆，下拉再试一次。"))
+                        Text(language.pick(
+                            en: "Couldn’t show this memory. Pull down to try again.",
+                            zh: "暂时看不到这条记忆，下拉再试一次。",
+                            fr: "Impossible d’afficher cette mémoire. Tirez vers le bas pour réessayer.",
+                            ja: "このメモリを表示できませんでした。下に引いて再試行してください。",
+                            ru: "Не удалось показать эту запись памяти. Потяните вниз, чтобы повторить.",
+                            es: "No se pudo mostrar este recuerdo. Desliza hacia abajo para reintentar.",
+                            ko: "이 메모리를 표시할 수 없습니다. 아래로 당겨 다시 시도해 주세요.",
+                            de: "Diese Erinnerung konnte nicht angezeigt werden. Zum Aktualisieren nach unten ziehen."
+                        ))
                     }
                 }
                 if let notice { Text(notice).font(.footnote) }
@@ -494,7 +671,16 @@ private struct LioSavedMemoryDetail: View {
             }
             .lioRow()
             } header: {
-                Text(language.text("Memory", "记忆"))
+                Text(language.pick(
+                    en: "Memory",
+                    zh: "记忆",
+                    fr: "Mémoire",
+                    ja: "メモリ",
+                    ru: "Память",
+                    es: "Recuerdo",
+                    ko: "메모리",
+                    de: "Erinnerung"
+                ))
                     .font(LioTheme.display(.title2))
                     .foregroundStyle(LioTheme.ink)
                     .textCase(nil)
@@ -514,7 +700,16 @@ private struct LioSavedMemoryDetail: View {
             ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
             if editing {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(language.text("Done", "完成")) { editing = false }
+                    Button(language.pick(
+                        en: "Done",
+                        zh: "完成",
+                        fr: "Terminé",
+                        ja: "完了",
+                        ru: "Готово",
+                        es: "Listo",
+                        ko: "완료",
+                        de: "Fertig"
+                    )) { editing = false }
                         .accessibilityIdentifier("lio.memory.keyboard-done")
                 }
             }
@@ -591,10 +786,36 @@ private struct LioSavedMemoryDetail: View {
         }
     }
 
+    private var couldnTSaveText: String {
+        language.pick(
+            en: "Couldn’t save this change. Try again.",
+            zh: "暂时无法保存这次修改，请再试一次。",
+            fr: "Impossible d’enregistrer cette modification. Réessayez.",
+            ja: "この変更を保存できませんでした。もう一度お試しください。",
+            ru: "Не удалось сохранить это изменение. Попробуйте снова.",
+            es: "No se pudo guardar este cambio. Inténtalo de nuevo.",
+            ko: "변경 사항을 저장할 수 없습니다. 다시 시도해 주세요.",
+            de: "Diese Änderung konnte nicht gespeichert werden. Bitte erneut versuchen."
+        )
+    }
+
+    private var savedText: String {
+        language.pick(
+            en: "Saved.",
+            zh: "已保存。",
+            fr: "Enregistré.",
+            ja: "保存しました。",
+            ru: "Сохранено.",
+            es: "Guardado.",
+            ko: "저장됨.",
+            de: "Gespeichert."
+        )
+    }
+
     private func attemptChange(_ operation: TypedMemoryOperation, text: String?) async -> ChangeAttempt {
         host.loadOriginals(surface: surface)
         guard case .loaded(let before) = host.managementOriginals else {
-            notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            notice = couldnTSaveText
             return .finished
         }
         do {
@@ -603,7 +824,7 @@ private struct LioSavedMemoryDetail: View {
         } catch MemoryFailure.pendingRequiresQuery {
             return .blockedByEarlierChange
         } catch {
-            notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            notice = couldnTSaveText
             return .finished
         }
 
@@ -625,7 +846,7 @@ private struct LioSavedMemoryDetail: View {
         case .historical:
             switch operation {
             case .pause, .resume: notice = nil
-            default: notice = language.text("Saved.", "已保存。")
+            default: notice = savedText
             }
         case .rejected:
             // #2762: a refusal says this request did not apply, not that the change is missing: an earlier request
@@ -634,17 +855,35 @@ private struct LioSavedMemoryDetail: View {
             if alreadyApplied(operation, text: text) {
                 switch operation {
                 case .pause, .resume: notice = nil
-                default: notice = language.text("Saved.", "已保存。")
+                default: notice = savedText
                 }
             } else {
-                notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+                notice = couldnTSaveText
             }
             return .finished
         case .notObserved:
             // The service answered that it has not applied this change. Trying again reads it once more first.
-            notice = language.text("This change didn’t go through. Try again.", "这次修改没有生效，请再试一次。")
+            notice = language.pick(
+                en: "This change didn’t go through. Try again.",
+                zh: "这次修改没有生效，请再试一次。",
+                fr: "Cette modification n’a pas abouti. Réessayez.",
+                ja: "この変更は反映されませんでした。もう一度お試しください。",
+                ru: "Это изменение не применилось. Попробуйте снова.",
+                es: "Este cambio no se aplicó. Inténtalo de nuevo.",
+                ko: "변경 사항이 반영되지 않았습니다. 다시 시도해 주세요.",
+                de: "Diese Änderung wurde nicht übernommen. Bitte erneut versuchen."
+            )
         default:
-            notice = language.text("Your change may still be pending. Try again in a moment.", "这次修改可能还没完成，请稍后再试。")
+            notice = language.pick(
+                en: "Your change may still be pending. Try again in a moment.",
+                zh: "这次修改可能还没完成，请稍后再试。",
+                fr: "Votre modification est peut-être encore en cours. Réessayez dans un instant.",
+                ja: "変更がまだ処理中の可能性があります。少し待ってからもう一度お試しください。",
+                ru: "Изменение, возможно, ещё обрабатывается. Попробуйте чуть позже.",
+                es: "Es posible que tu cambio siga pendiente. Inténtalo en un momento.",
+                ko: "변경 사항이 아직 처리 중일 수 있습니다. 잠시 후 다시 시도해 주세요.",
+                de: "Deine Änderung wird möglicherweise noch verarbeitet. Bitte versuche es gleich noch einmal."
+            )
         }
         await load()
         return .finished
@@ -675,7 +914,16 @@ private struct LioSavedMemoryDetail: View {
         }
         draft = nil
         await load()
-        notice = language.text("An earlier change may still be pending. Try again in a moment.", "上次修改可能还没完成，请稍后再试。")
+        notice = language.pick(
+            en: "An earlier change may still be pending. Try again in a moment.",
+            zh: "上次修改可能还没完成，请稍后再试。",
+            fr: "Une modification précédente est peut-être encore en cours. Réessayez dans un instant.",
+            ja: "以前の変更がまだ処理中の可能性があります。少し待ってからもう一度お試しください。",
+            ru: "Предыдущее изменение, возможно, ещё обрабатывается. Попробуйте чуть позже.",
+            es: "Es posible que un cambio anterior siga pendiente. Inténtalo en un momento.",
+            ko: "이전 변경 사항이 아직 처리 중일 수 있습니다. 잠시 후 다시 시도해 주세요.",
+            de: "Eine frühere Änderung wird möglicherweise noch verarbeitet. Bitte versuche es gleich noch einmal."
+        )
     }
 }
 #endif

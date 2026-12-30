@@ -250,7 +250,6 @@
       "G2C_LOCATION_CONSENT_ENABLED",
       "G2C_TRIP_BUSINESS_ENABLED",
       "G2C_MEMORY_CONSENT_ENABLED",
-      "G2C_CHAT_REVIEW_CONSENT_ENABLED",
       "G2C_MEMORY_NOTE_ENABLED",
       "G2C_TRIP_MEMORY_LABEL_ENABLED",
       "G2C_RD_SEAL_ENABLED",
@@ -289,7 +288,7 @@
     ]
   },
   "appstore": {
-    "about": "App Store v1.0 public release (G2CAppStore scheme / AppStore configuration). Overseas storefronts only (Mainland China storefront excluded). Keeps TestFlight release section untouched while disabling commerce preview mode, Anthropic chat-review consent, empty-shell eSIM, and DemoBeta.",
+    "about": "App Store v1.0 public release (G2CAppStore scheme / AppStore configuration). Overseas storefronts only (Mainland China storefront excluded). Keeps TestFlight release section isolated while disabling commerce preview mode, retired chat-review consent, unconnected hotel L2 checkout, empty-shell eSIM, Trip Pass store, and DemoBeta.",
     "build": 1,
     "marketing_version": "1.0.0",
     "storefront_policy": "overseas_excluding_mainland_china",
@@ -299,7 +298,9 @@
     "forbidden": [
       "G2C_COMMERCE_PREVIEW_MODE_ENABLED",
       "G2C_CHAT_REVIEW_CONSENT_ENABLED",
-      "G2C_COMMERCE_ESIM_ENABLED"
+      "G2C_COMMERCE_ESIM_ENABLED",
+      "G2C_COMMERCE_HOTEL_ENABLED",
+      "G2C_TRIP_PASS_STORE_ENABLED"
     ],
     "on": [
       "G2C_TAXI_ENABLED",
@@ -384,8 +385,7 @@
       "G2C_LIVE_ACTIVITY_ENABLED",
       "G2C_SHOW_CARD_PINS_ENABLED",
       "G2C_PLACE_DRAWERS_ENABLED",
-      "G2C_ME_LIO_VIEW_ENABLED",
-      "G2C_COMMERCE_HOTEL_ENABLED"
+      "G2C_ME_LIO_VIEW_ENABLED"
     ]
   }
 }

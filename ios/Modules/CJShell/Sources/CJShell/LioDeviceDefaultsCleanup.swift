@@ -1,3 +1,4 @@
+import CJLioUser
 import Foundation
 
 /// Values stored in the app's shared UserDefaults rather than an account folder:
@@ -52,6 +53,37 @@ public enum LioDeviceDefaultsCleanup {
         "lio.toolkit.arrival.dismissed.v1.",
     ]
 
+    /// App Group UserDefaults suite shared between the main app and `G2CWidgets`.
+    public static let appGroupSuiteName = LioAppGroupDefaultsStore.appGroupIdentifier
+
+    /// Explicit keys stored in App Group `group.g2c.offline` shared UserDefaults.
+    public static let appGroupKeys = [
+        LioLiveActivityInteractiveStore.journeyStateKey,
+        LioLiveActivityInteractiveStore.pendingActionKey,
+    ]
+
+    /// Pure filesystem directory names removed from `tmp/` on sign-out, account deletion, and launch hygiene.
+    /// Uses filesystem names/prefixes only (zero compile-time coupling to optional feature modules).
+    public static let temporaryExportDirectoryNames = [
+        "LioRoadbookExport",
+        "go2china-export",
+        "LioExpensePackExport",
+        "Go2ChinaExpenseExport",
+        "go2china-expense-pack",
+        "ExpensePackExport",
+        "LioAudioGuideExport",
+    ]
+
+    /// Pure filesystem directory names removed from `Caches/` (and `Caches/Go2China/`) for Audio Guide audio caches.
+    public static let audioGuideCacheDirectoryNames = [
+        "LioAudioGuide",
+        "G2CAudioGuide",
+        "Go2ChinaAudioGuide",
+        "AudioGuideCache",
+        "audio-guide-cache",
+        "go2china-audio-guide",
+    ]
+
     /// Only account deletion (`account_cleanup`) clears them; `session_invalid` and `offline_expired` cleanups keep them.
     public static func applies(to cleanupReason: String) -> Bool { cleanupReason == "account_cleanup" }
 
@@ -73,16 +105,116 @@ public enum LioDeviceDefaultsCleanup {
         removeTemporaryExports()
     }
 
-    /// Removes temporary plaintext export directories (`LioRoadbookExport` and `go2china-export`)
-    /// so a crash during sharing cannot leave personal PDF/JSON files in `tmp/` across sessions.
+    /// Clears all account-owned App Group (`group.g2c.offline`) shared UserDefaults state
+    /// (widget quick-launch snapshots, pending AppIntent handoffs, and any `g2c.`/`lio.` keys).
+    public static func eraseAppGroupDefaults(
+        suiteName: String = appGroupSuiteName,
+        defaults: UserDefaults? = nil
+    ) {
+        let trimmed = suiteName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let target = defaults ?? (trimmed.isEmpty ? nil : UserDefaults(suiteName: trimmed)) else {
+            return
+        }
+        for key in appGroupKeys {
+            target.removeObject(forKey: key)
+        }
+        if !trimmed.isEmpty, let persistent = target.persistentDomain(forName: trimmed) {
+            for key in persistent.keys where key.hasPrefix("g2c.") || key.hasPrefix("lio.") {
+                target.removeObject(forKey: key)
+            }
+            let remaining = (target.persistentDomain(forName: trimmed) ?? [:]).filter {
+                !$0.key.hasPrefix("g2c.") && !$0.key.hasPrefix("lio.")
+            }
+            if remaining.isEmpty {
+                target.removePersistentDomain(forName: trimmed)
+            }
+        } else {
+            for key in target.dictionaryRepresentation().keys where key.hasPrefix("g2c.") || key.hasPrefix("lio.") {
+                target.removeObject(forKey: key)
+            }
+        }
+    }
+
+    /// Verifies that App Group (`group.g2c.offline`) shared UserDefaults contains zero lingering
+    /// widget/intent or `g2c.`/`lio.` keys before account deletion reports completion.
+    public static func requireAppGroupAbsent(
+        suiteName: String = appGroupSuiteName,
+        defaults: UserDefaults? = nil
+    ) throws {
+        let trimmed = suiteName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let target = defaults ?? (trimmed.isEmpty ? nil : UserDefaults(suiteName: trimmed)) else {
+            return
+        }
+        guard appGroupKeys.allSatisfy({ target.object(forKey: $0) == nil }) else {
+            throw Failure.stillPresent
+        }
+        if !trimmed.isEmpty, let persistent = target.persistentDomain(forName: trimmed) {
+            let hasAccountKey = persistent.keys.contains { $0.hasPrefix("g2c.") || $0.hasPrefix("lio.") }
+            guard !hasAccountKey else { throw Failure.stillPresent }
+        }
+    }
+
+    /// Removes temporary plaintext export directories (`LioRoadbookExport`, `go2china-export`),
+    /// Route Reel temporary videos (`tmp/go2china-route-reel-*.mp4`), Expense Pack temporary exports,
+    /// and Audio Guide cache directories so a crash or sign-out/deletion never leaves personal files on disk.
     public static func removeTemporaryExports(
-        temporaryDirectory: URL = FileManager.default.temporaryDirectory
+        temporaryDirectory: URL = FileManager.default.temporaryDirectory,
+        cachesDirectory: URL? = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
     ) {
         let fm = FileManager.default
-        for name in ["LioRoadbookExport", "go2china-export"] {
+        for name in temporaryExportDirectoryNames {
             let folder = temporaryDirectory.appendingPathComponent(name, isDirectory: true)
             try? fm.removeItem(at: folder)
         }
+        if let tmpEntries = try? fm.contentsOfDirectory(at: temporaryDirectory, includingPropertiesForKeys: nil) {
+            for entry in tmpEntries where matchesTemporaryExportEntry(entry.lastPathComponent) {
+                try? fm.removeItem(at: entry)
+            }
+        }
+        if let cachesDirectory {
+            for name in audioGuideCacheDirectoryNames {
+                let direct = cachesDirectory.appendingPathComponent(name, isDirectory: true)
+                try? fm.removeItem(at: direct)
+                let nested = cachesDirectory
+                    .appendingPathComponent("Go2China", isDirectory: true)
+                    .appendingPathComponent(name, isDirectory: true)
+                try? fm.removeItem(at: nested)
+            }
+            if let cacheEntries = try? fm.contentsOfDirectory(at: cachesDirectory, includingPropertiesForKeys: nil) {
+                for entry in cacheEntries where matchesAudioGuideCacheEntry(entry.lastPathComponent) {
+                    try? fm.removeItem(at: entry)
+                }
+            }
+        }
+    }
+
+    private static func matchesTemporaryExportEntry(_ name: String) -> Bool {
+        let lower = name.lowercased()
+        if lower.hasPrefix("go2china-route-reel-") && lower.hasSuffix(".mp4") {
+            return true
+        }
+        if lower.hasPrefix("go2china-expense-")
+            || lower.hasPrefix("g2c-expense-")
+            || lower.hasPrefix("lio-expense-")
+            || lower.hasPrefix("lioexpensepack")
+            || lower.hasPrefix("lioexpenseexport")
+            || lower.hasPrefix("go2chinaexpense")
+            || lower.hasPrefix("expense-pack-")
+            || lower.hasPrefix("go2china-audio-guide")
+            || lower.hasPrefix("lio-audio-guide")
+        {
+            return true
+        }
+        return false
+    }
+
+    private static func matchesAudioGuideCacheEntry(_ name: String) -> Bool {
+        let lower = name.lowercased()
+        return lower.hasPrefix("go2china-audio-guide")
+            || lower.hasPrefix("g2c-audio-guide")
+            || lower.hasPrefix("lio-audio-guide")
+            || lower.hasPrefix("lioaudioguide")
+            || lower.hasPrefix("audioguide-cache")
     }
 
     /// Account cleanup confirms that nothing is left before it reports the step done.
