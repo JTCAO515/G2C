@@ -1,0 +1,1908 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-ext-h",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.bj-shoudujichangwanfeng-airport-shuttle",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_shuttle",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都机场万枫酒店｜首都机场接机在哪一层等",
+      "title_en": "Fairfield by Marriott Beijing Capital Airport — Where to meet the PEK shuttle",
+      "summary_zh": "免费接驳只往返酒店与首都机场 T2、T3，全天运行，须提前两小时预约。T2 在二层出发层 8 号门，T3 在一层 5 号门。",
+      "summary_en": "Reserve the free 24-hour shuttle two hours ahead. It serves PEK T2 and T3 only. Meet it at T2 departures, level 2, door 8, or T3 level 1, door 5.",
+      "applicability": {
+        "who": "首都机场转机或到店住客",
+        "when": "订车前及落地后",
+        "conditions": [
+          "仅限 PEK T2 或 T3 与本店之间"
+        ],
+        "limitations": [
+          "酒店端整点发车，不能据此推算机场接客时刻或凌晨入住资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对机场代码和航站楼，提前两小时致电 +86 10 64585888 预约。",
+        "让酒店回复机场接人时间和门号，航班延误后重新确认。"
+      ],
+      "actionable_steps_en": [
+        "Check the airport code and terminal. Call +86 10 64585888 two hours ahead to reserve.",
+        "Confirm the pickup time and door with the hotel. Reconfirm after a delay. Hourly departures on the hour refer to the hotel end."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店端整点发车，不能据此推算机场接客时刻或凌晨入住资格。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_shoudujichangwanfeng",
+        "name_zh": "北京首都机场万枫酒店",
+        "name_en": "Fairfield by Marriott Beijing Capital Airport",
+        "airport": "PEK",
+        "pickup": {
+          "T2": "2F Departures, Gate 8",
+          "T3": "1F Gate 5"
+        },
+        "complimentary": true,
+        "operates_24h": true,
+        "reservation_lead_hours": 2,
+        "hotel_departure": "hourly on the hour",
+        "booking_phone": "+86 10 64585888"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/bjspe-fairfield-beijing-capital-airport/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "首都机场两座航站楼与酒店间有免费全天班车，需提前两小时电话预约。官网列明分层接客点及酒店整点发车规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pickup",
+        "booking_phone",
+        "reservation_lead_hours",
+        "hotel_departure"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.bj-haidianyalexuan-late-arrival-food",
+      "domain": "living_and_expat_ops",
+      "subtopic": "late_arrival_food",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京海淀雅乐轩酒店｜错过晚餐后哪里能买点吃的",
+      "title_en": "Aloft Beijing, Haidian — Snacks after dinner hours",
+      "summary_zh": "re:fuel 全天提供甜咸小食等选择，店内也列有洗衣设施。晚到可先解决简单餐食，另问洗衣时间。",
+      "summary_en": "The re:fuel pantry offers snacks around the clock. The property also lists on-site laundry, with no matching 24-hour promise.",
+      "applicability": {
+        "who": "晚到后需要简单补给的住客",
+        "when": "预计错过餐厅晚餐时",
+        "conditions": [
+          "全天供应指 re:fuel 小食区"
+        ],
+        "limitations": [
+          "不能由小食区营业时间推断热餐、洗衣或凌晨入住安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "晚到先向酒店确认保留房间。",
+        "抵店后找 re:fuel，若要洗衣再问最后使用时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm that the hotel will hold your room for your arrival time.",
+        "Look for re:fuel for snacks and ask separately about the laundry cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由小食区营业时间推断热餐、洗衣或凌晨入住安排。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_haidianyalexuan",
+        "name_zh": "北京海淀雅乐轩酒店",
+        "name_en": "Aloft Beijing, Haidian",
+        "pantry": "re:fuel by Aloft",
+        "pantry_hours": "24/7",
+        "on_site_laundry": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/bjsal-aloft-beijing-haidian/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "酒店将 re:fuel 列为全天小食区，并在设施中列出店内洗衣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pantry_hours",
+        "on_site_laundry"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sh-putuomoxy-luggage-storage",
+      "domain": "living_and_expat_ops",
+      "subtopic": "luggage_storage",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海普陀Moxy酒店｜到店先寄箱，机场另安排交通",
+      "title_en": "Moxy Shanghai Putuo — Bag drop and airport transport",
+      "summary_zh": "酒店列有有安保监控的行李寄存及店内洗衣。虹桥、浦东两个机场均无本店班车。",
+      "summary_en": "The hotel lists security-monitored luggage storage and on-site laundry. It runs no shuttle to either Hongqiao or Pudong airport.",
+      "applicability": {
+        "who": "带大件行李早到或晚走的住客",
+        "when": "安排机场到店和寄取行李时",
+        "conditions": [
+          "寄存须按本店接收条件办理"
+        ],
+        "limitations": [
+          "未核实入住前或退房后可存多久、能否过夜及是否收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按到达机场安排交通。",
+        "报出箱数及寄取时间，问清是否能在入住前或退房后寄放及费用。"
+      ],
+      "actionable_steps_en": [
+        "Arrange your own airport transfer.",
+        "Give the bag count and collection time. Ask whether storage before check-in or after checkout is possible and what it costs."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实入住前或退房后可存多久、能否过夜及是否收费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_putuomoxy",
+        "name_zh": "上海普陀Moxy酒店",
+        "name_en": "Moxy Shanghai Putuo",
+        "luggage_storage": true,
+        "on_site_laundry": true,
+        "airport_shuttle": {
+          "SHA": false,
+          "PVG": false
+        },
+        "security_monitored_storage": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shaxx-moxy-shanghai-putuo/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "服务清单有受监控的行李寄存和洗衣设施，交通栏对上海两个机场均注明不提供班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "luggage_storage",
+        "airport_shuttle",
+        "security_monitored_storage"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sh-fairmont-peace-hotel-club-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "club_arrival",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海和平饭店｜订哪类房能用专属入住和早餐",
+      "title_en": "Fairmont Peace Hotel — Which bookings include private check-in and breakfast",
+      "summary_zh": "酒店将专属入住、酒廊使用权和欧陆式早餐列为费尔蒙金尊楼层待遇。",
+      "summary_en": "Fairmont Gold includes private check-in, lounge access and a continental breakfast.",
+      "applicability": {
+        "who": "关注早餐和专属接待的旅客",
+        "when": "比较金尊与其他房价时",
+        "conditions": [
+          "预订须含 Fairmont Gold 待遇"
+        ],
+        "limitations": [
+          "这些权益不能直接套用到普通客房，随行人待遇需另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在订单权益中找 Fairmont Gold 字样。",
+        "确认覆盖人数、报到地点和早餐供应时段。"
+      ],
+      "actionable_steps_en": [
+        "Look for Fairmont Gold in the rate benefits.",
+        "Confirm how many people are covered, where to check in and when breakfast is served."
+      ],
+      "pitfalls_or_warnings": [
+        "这些权益不能直接套用到普通客房，随行人待遇需另核。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_fairmont_peace_hotel",
+        "name_zh": "上海和平饭店",
+        "name_en": "Fairmont Peace Hotel",
+        "benefit_tier": "Fairmont Gold",
+        "private_check_in": true,
+        "lounge_access": true,
+        "breakfast_type": "continental"
+      },
+      "sources": [
+        {
+          "url": "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel.html",
+          "publisher": "Fairmont",
+          "tier": "S1",
+          "excerpt": "金尊楼层待遇包括专属办理入住、使用酒廊和欧陆式早餐。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "benefit_tier",
+        "breakfast_type"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.gz-shangrila-guangzhou-childcare",
+      "domain": "living_and_expat_ops",
+      "subtopic": "childcare",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州香格里拉｜参展期间能否安排儿童看护",
+      "title_en": "Shangri-La Guangzhou — Arranging childcare during an event",
+      "summary_zh": "酒店儿童服务列有临时看护，交通服务另列机场接送。带孩子参展时，两项都可以事先询问。",
+      "summary_en": "The hotel lists babysitting or childcare and an airport transfer service. Check availability for each part of your visit separately.",
+      "applicability": {
+        "who": "带孩子参展的家庭",
+        "when": "决定是否需要同行照看人及接机前",
+        "conditions": [
+          "须由广州本店确认孩子年龄和所需时段"
+        ],
+        "limitations": [
+          "官网清单没有承诺接受所有年龄、随到随用或免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知孩子年龄、人数和离店时段，问清看护地点、费用及预约期限。",
+        "如需接机，另报航班和行李量，取得两项确认后再排日程。"
+      ],
+      "actionable_steps_en": [
+        "Give the children's ages, group size and hours needed. Ask about location, fees and booking notice.",
+        "For pickup, provide flight and baggage details separately. Wait for both confirmations before committing to plans."
+      ],
+      "pitfalls_or_warnings": [
+        "官网清单没有承诺接受所有年龄、随到随用或免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_shangrila_guangzhou",
+        "name_zh": "广州香格里拉",
+        "name_en": "Shangri-La Guangzhou",
+        "babysitting_or_childcare": true,
+        "airport_transfer_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/guangzhou/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "分店在儿童服务下列看护，在出行服务下列机场接送。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "babysitting_or_childcare",
+        "airport_transfer_listed"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.gz-tianhewanhao-dry-cleaning",
+      "domain": "living_and_expat_ops",
+      "subtopic": "dry_cleaning",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州正佳广场万豪酒店｜当天要穿的正装能否送干洗",
+      "title_en": "Guangzhou Marriott Hotel Tianhe — Same-day dry cleaning for formalwear",
+      "summary_zh": "酒店分别列出店内洗衣、代办干洗和当日干洗。赶会议时，应直接询问当日干洗的收件截止时间。",
+      "summary_en": "The hotel lists on-site laundry, valet dry cleaning and same-day dry cleaning. Ask for the same-day cutoff if you need a suit back for a meeting.",
+      "applicability": {
+        "who": "携正装出差的住客",
+        "when": "到店日需洗好衣服时",
+        "conditions": [
+          "先确认衣物材质可接收且赶得上收件时间"
+        ],
+        "limitations": [
+          "当日服务不保证任意时间送洗都能在会前取回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵店前报出衣物材质和最迟取回时间。",
+        "交件前确认总价、收件截止时间和送回时间。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel the fabric and the latest acceptable return time before arrival.",
+        "Confirm the total cost, collection cutoff and return time before handing over the clothes."
+      ],
+      "pitfalls_or_warnings": [
+        "当日服务不保证任意时间送洗都能在会前取回。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_tianhewanhao",
+        "name_zh": "广州正佳广场万豪酒店",
+        "name_en": "Guangzhou Marriott Hotel Tianhe",
+        "on_site_laundry": true,
+        "valet_dry_cleaning": true,
+        "same_day_dry_cleaning": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/canti-guangzhou-marriott-hotel-tianhe/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "酒店设施分别列有店内洗衣、代客干洗和当日干洗。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "same_day_dry_cleaning"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sz-hilton-shekou-nanhai-crib",
+      "domain": "living_and_expat_ops",
+      "subtopic": "crib",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳蛇口希尔顿南海酒店｜婴儿床、连通房和儿童看护如何分别确认",
+      "title_en": "Hilton Shenzhen Shekou Nanhai — Requesting cribs, connecting rooms and childcare",
+      "summary_zh": "本店列有婴儿床、连通房、儿童俱乐部和儿童看护。需要婴儿睡床的家庭可提前提出具体要求。",
+      "summary_en": "Cribs, connecting rooms, a kids club and childcare are listed separately. Ask for a crib explicitly when travelling with a baby.",
+      "applicability": {
+        "who": "带婴幼儿或多间房同行的家庭",
+        "when": "订房前及出发前",
+        "conditions": [
+          "婴儿床须与所订房型和实际入住人数匹配"
+        ],
+        "limitations": [
+          "儿童俱乐部不能代替已确认的婴儿看护，清单也不保证库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报孩子年龄、房型和人数，请酒店书面确认婴儿床及连通房。",
+        "需要看护时另问年龄限制、时段和费用。"
+      ],
+      "actionable_steps_en": [
+        "Give ages, room type and party size. Request written confirmation of the crib and connecting rooms.",
+        "Ask separately about accepted ages, hours and fees for childcare."
+      ],
+      "pitfalls_or_warnings": [
+        "儿童俱乐部不能代替已确认的婴儿看护，清单也不保证库存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_hilton_shekou_nanhai",
+        "name_zh": "深圳蛇口希尔顿南海酒店",
+        "name_en": "Hilton Shenzhen Shekou Nanhai",
+        "cribs_listed": true,
+        "connecting_rooms_listed": true,
+        "kids_club": true,
+        "childcare_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/szxsshi-hilton-shenzhen-shekou-nanhai/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "蛇口南海分店将连通房、婴儿床、儿童俱乐部及看护分别列为设施或服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cribs_listed",
+        "connecting_rooms_listed",
+        "childcare_listed"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sz-qianhaiwanfeng-hearing-access",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hearing_access",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳前海万枫酒店｜听障辅助是设备包还是专用客房",
+      "title_en": "Fairfield by Marriott Shenzhen Qianhai — Hearing access in the room or via a kit",
+      "summary_zh": "官网将听障辅助标为客房和／或设备包，并列出浴缸座椅、扶手及轮椅可进入的淋浴间。",
+      "summary_en": "The hotel lists hearing-accessible rooms and/or kits, plus bathtub seating, grab rails and roll-in showers.",
+      "applicability": {
+        "who": "需要听障辅助或特定洗浴设施的旅客",
+        "when": "选房及确认辅助设备时",
+        "conditions": [
+          "按实际需求逐项确认房间与设备组合"
+        ],
+        "limitations": [
+          "未确认听障辅助的具体形式，也不能假设所有设施在同一间房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问清提供专用房还是设备包，并列出所需提醒功能。",
+        "如同时需要无门槛淋浴，请酒店确认能与听障设备安排在同一间房。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the hotel provides a dedicated room or a kit. Specify which alerts you need.",
+        "If you also need a roll-in shower, confirm that both can be arranged in the same room."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认听障辅助的具体形式，也不能假设所有设施在同一间房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_qianhaiwanfeng",
+        "name_zh": "深圳前海万枫酒店",
+        "name_en": "Fairfield by Marriott Shenzhen Qianhai",
+        "hearing_access": "room and/or kit",
+        "bath_features_listed": [
+          "bathtub seat",
+          "bathtub grab rails",
+          "roll-in shower"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "无障碍清单对听障辅助采用客房和／或套件表述，并分别列明浴缸座椅、浴缸扶手及可推轮椅进入的淋浴区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hearing_access",
+        "bath_features_listed"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cd-shangrila-chengdu-late-arrival-dining",
+      "domain": "living_and_expat_ops",
+      "subtopic": "late_arrival_dining",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都香格里拉｜晚到后能否在房内点餐",
+      "title_en": "Shangri-La Chengdu — Dining in the room after a late arrival",
+      "summary_zh": "酒店列有全天客房送餐、快速办理入住和退房，以及洗衣服务。晚到用餐可先问当时供应的菜单。",
+      "summary_en": "The hotel lists 24-hour in-room dining, express check-in and checkout, and laundry service. Ask what is on the overnight menu.",
+      "applicability": {
+        "who": "晚到且希望在房间用餐的住客",
+        "when": "预计到店时已过晚餐时段",
+        "conditions": [
+          "客房送餐适用于已能使用客房的住客"
+        ],
+        "limitations": [
+          "全天送餐不能证明凌晨可以入住或整晚提供完整菜单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把预计到店日期和当地时间告知酒店，确认留房和办理方式。",
+        "入住后另问夜间菜单、送达时间与费用。"
+      ],
+      "actionable_steps_en": [
+        "Give the hotel your local arrival date and time. Confirm the room hold and check-in arrangements.",
+        "Once in the room, ask about the overnight menu, delivery time and charges."
+      ],
+      "pitfalls_or_warnings": [
+        "全天送餐不能证明凌晨可以入住或整晚提供完整菜单。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_shangrila_chengdu",
+        "name_zh": "成都香格里拉",
+        "name_en": "Shangri-La Chengdu",
+        "in_room_dining_hours": "24 hours",
+        "express_check_in_out": true,
+        "laundry_service": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/chengdu/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "分店列明全天房内餐饮，另有快速入住退房及洗衣服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "in_room_dining_hours",
+        "express_check_in_out"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cd-tianfuguangchangwanfeng-accessible-shower",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_shower",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都天府广场万豪万枫酒店｜轮椅进淋浴间还是转移到座位",
+      "title_en": "Fairfield by Marriott Chengdu Tianfu Square — Choosing between roll-in and transfer showers",
+      "summary_zh": "本店列有轮椅可进入的淋浴间和转移式淋浴设施，另列浴室防滑扶手及可调高度手持花洒。",
+      "summary_en": "Both roll-in and transfer showers appear in the accessibility list, along with bathroom grab rails and adjustable hand-held shower heads.",
+      "applicability": {
+        "who": "需要特定洗浴布局的旅客",
+        "when": "选择无障碍房型时",
+        "conditions": [
+          "须让酒店核对所订房间的实际布局"
+        ],
+        "limitations": [
+          "两类淋浴的使用方式不同，未确认同房具备两者或指定座椅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明是否需要轮椅直接进入淋浴区，明确用词 roll-in 或 transfer。",
+        "请酒店确认门槛、座椅和扶手位置，必要时索取对应房型照片。"
+      ],
+      "actionable_steps_en": [
+        "Specify whether the wheelchair must enter the shower. Use the term roll-in or transfer as appropriate.",
+        "Confirm the threshold, seat and grab rail positions. Ask for a photo of the actual room type if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "两类淋浴的使用方式不同，未确认同房具备两者或指定座椅。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_tianfuguangchangwanfeng",
+        "name_zh": "成都天府广场万豪万枫酒店",
+        "name_en": "Fairfield by Marriott Chengdu Tianfu Square",
+        "shower_types_listed": [
+          "roll-in",
+          "transfer"
+        ],
+        "adjustable_hand_shower": true,
+        "bathroom_grab_rails": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "客房无障碍清单列两种淋浴布局、可调手持花洒和防滑扶手。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shower_types_listed",
+        "bathroom_grab_rails"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cq-intercontinental-raffles-wheelchair-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wheelchair_arrival",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆来福士洲际酒店｜轮椅到店如何选下客点和房间",
+      "title_en": "InterContinental Chongqing Raffles City — Wheelchair drop-off and accessible room requests",
+      "summary_zh": "酒店列出 4 间无障碍客房，可提供轮椅，停车下客点靠近入口。江北机场和本地区域均无酒店班车。",
+      "summary_en": "The hotel lists four accessible rooms, wheelchair availability and a parking drop-off point beside the entrance. There is no hotel shuttle from CKG or around the local area.",
+      "applicability": {
+        "who": "行动不便且需车辆送达的旅客",
+        "when": "订房和安排车辆时",
+        "conditions": [
+          "轮椅、客房和车辆须分别落实"
+        ],
+        "limitations": [
+          "4 间是公布的客房总数，无法代表所选日期余量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认无障碍客房和抵达时的轮椅安排。",
+        "自行订车，请酒店把入口旁下客点的中文说明发给司机。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the accessible room and wheelchair availability for your arrival.",
+        "Arrange transport separately and ask for the entrance drop-off directions in Chinese for your driver."
+      ],
+      "pitfalls_or_warnings": [
+        "4 间是公布的客房总数，无法代表所选日期余量。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_intercontinental_raffles",
+        "name_zh": "重庆来福士洲际酒店",
+        "name_en": "InterContinental Chongqing Raffles City",
+        "accessible_room_count": 4,
+        "wheelchair_available": true,
+        "drop_off_adjacent_to_entrance": true,
+        "airport_shuttle_CKG": false,
+        "local_shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/chongqing/chghb/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "分店列四间无障碍房、可用轮椅及靠入口的下客点，江北机场与地区班车两栏均为无。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_room_count",
+        "wheelchair_available",
+        "airport_shuttle_CKG",
+        "local_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cq-moxyjiudian-front-desk",
+      "domain": "living_and_expat_ops",
+      "subtopic": "front_desk",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆Moxy酒店｜到店找不到传统前台去哪领房卡",
+      "title_en": "Moxy Chongqing — Where to collect your key",
+      "summary_zh": "Bar Moxy 酒吧兼做入住前台。酒店也列出万豪旅享家 App 的移动入住、退房和数字房卡功能。",
+      "summary_en": "Bar Moxy doubles as the reception desk. The property also lists mobile check-in, checkout and digital keys through the Marriott Bonvoy app.",
+      "applicability": {
+        "who": "首次入住或找不到接待处的住客",
+        "when": "抵达八一路这家门店时",
+        "conditions": [
+          "实体接待点为本店 Bar Moxy"
+        ],
+        "limitations": [
+          "移动功能不代表可免除证件核验，也不能保证任何时刻自助入住。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到 Bar Moxy 出示预订信息及所需证件，办理入住并领卡。",
+        "若 App 未显示数字房卡，在吧台请员工核对。"
+      ],
+      "actionable_steps_en": [
+        "Go to Bar Moxy with your booking and required identification to check in and collect your key.",
+        "If no digital key appears in the app, ask staff at the bar to check."
+      ],
+      "pitfalls_or_warnings": [
+        "移动功能不代表可免除证件核验，也不能保证任何时刻自助入住。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_moxyjiudian",
+        "name_zh": "重庆Moxy酒店",
+        "name_en": "Moxy Chongqing",
+        "reception_location": "Bar Moxy",
+        "app": "Marriott Bonvoy",
+        "mobile_features_listed": [
+          "check-in",
+          "check-out",
+          "digital room key"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "酒店注明吧台兼任前台，可在此领取房卡，另列 App 入住、退房及数字房卡功能。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reception_location",
+        "mobile_features_listed"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.bj-intercontinental-sanlitun-language-support",
+      "domain": "living_and_expat_ops",
+      "subtopic": "language_support",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京三里屯通盈中心洲际酒店｜怎样预约翻译协助",
+      "title_en": "InterContinental Beijing Sanlitun — Arranging interpretation",
+      "summary_zh": "酒店列出中文和英文，另有口译与翻译服务。",
+      "summary_en": "The hotel lists Chinese and English among staff languages and separately offers interpretation and translation.",
+      "applicability": {
+        "who": "需要语言协助的住客",
+        "when": "到店前",
+        "conditions": [
+          "需与礼宾确认所需语言和服务方式"
+        ],
+        "limitations": [
+          "语言列表不代表夜间一定有英语接待，亦未说明翻译免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知当地到店时间、语言和需协助的事项。",
+        "请酒店确认时段、费用和联系人。"
+      ],
+      "actionable_steps_en": [
+        "Send your local arrival time, language and task.",
+        "Confirm availability, cost and a contact person. Overnight coverage is unspecified."
+      ],
+      "pitfalls_or_warnings": [
+        "语言列表不代表夜间一定有英语接待，亦未说明翻译免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_intercontinental_sanlitun",
+        "name_zh": "北京三里屯通盈中心洲际酒店",
+        "name_en": "InterContinental Beijing Sanlitun",
+        "staff_languages": [
+          "Chinese",
+          "English"
+        ],
+        "interpretation_translation_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/beijing/peghe/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "设施页列中英文，并在其他服务栏列口译和翻译。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "staff_languages",
+        "interpretation_translation_listed"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.bj-mandarin-oriental-wfj-connecting-rooms",
+      "domain": "living_and_expat_ops",
+      "subtopic": "connecting_rooms",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京王府井文华东方酒店｜四人怎样订到内部相通的两间房",
+      "title_en": "Mandarin Oriental Wangfujing, Beijing — Booking connecting rooms for four",
+      "summary_zh": "Two-Bedroom Deluxe Room 由两间连通豪华房组成，合计 110 平方米，最多住 4 人。",
+      "summary_en": "The Two-Bedroom Deluxe Room combines two interconnecting Deluxe Rooms, totalling 110 square metres for up to four guests.",
+      "applicability": {
+        "who": "希望房间互通的家庭",
+        "when": "选房时",
+        "conditions": [
+          "限此双卧房型"
+        ],
+        "limitations": [
+          "分订两间普通豪华房不能保证连通。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的完整英文房型名。",
+        "报成人和儿童人数，确认床型及婴儿床需求。"
+      ],
+      "actionable_steps_en": [
+        "Check the full room name. Separate Deluxe bookings do not guarantee a connection.",
+        "Give adult and child counts and verify bedding and any crib request."
+      ],
+      "pitfalls_or_warnings": [
+        "分订两间普通豪华房不能保证连通。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_mandarin_oriental_wfj",
+        "name_zh": "北京王府井文华东方酒店",
+        "name_en": "Mandarin Oriental Wangfujing, Beijing",
+        "room_type": "Two-Bedroom Deluxe Room",
+        "connecting_deluxe_rooms": 2,
+        "max_guests": 4,
+        "area_sqm": 110
+      },
+      "sources": [
+        {
+          "url": "https://www.mandarinoriental.com/en/beijing/wangfujing/stay/two-bedroom-deluxe-room",
+          "publisher": "Mandarin Oriental Hotel Group",
+          "tier": "S1",
+          "excerpt": "两间豪华房内部相连，合计 110 平方米，最多四位住客。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room_type",
+        "max_guests"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.bj-peninsula-beijing-chauffeured-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "chauffeured_transfer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "王府半岛酒店｜首都和大兴机场专车如何计价",
+      "title_en": "The Peninsula Beijing — Chauffeured rates for Beijing’s two airports",
+      "summary_zh": "宝马 7 系单程标价为首都机场 1,280 元、大兴机场 1,900 元，均另加 6% 附加费。酒店建议提前订车。",
+      "summary_en": "One-way BMW 7 Series rates are CNY 1,280 for Capital and CNY 1,900 for Daxing, plus a 6% surcharge. Advance booking is recommended.",
+      "applicability": {
+        "who": "需机场专车的住客",
+        "when": "比价及预约前",
+        "conditions": [
+          "仅适用于本店宝马 7 系机场单程"
+        ],
+        "limitations": [
+          "标价未含附加费，按小时包车另有规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对 PEK 或 PKX，告知航班和行李量。",
+        "索取含附加费总价并确认接人点。"
+      ],
+      "actionable_steps_en": [
+        "Check PEK or PKX. Send the flight and bag count.",
+        "Request the total with surcharge and confirm the meeting point."
+      ],
+      "pitfalls_or_warnings": [
+        "标价未含附加费，按小时包车另有规则。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_peninsula_beijing",
+        "name_zh": "王府半岛酒店",
+        "name_en": "The Peninsula Beijing",
+        "vehicle": "BMW 7 Series",
+        "one_way_base_cny": {
+          "PEK": 1280,
+          "PKX": 1900
+        },
+        "surcharge_percent": 6,
+        "advance_booking_recommended": true
+      },
+      "sources": [
+        {
+          "url": "https://www.peninsula.com/en/beijing/luxury-fleet",
+          "publisher": "The Peninsula Hotels",
+          "tier": "S1",
+          "excerpt": "车队按机场分别列单程价，首都 1280 元、大兴 1900 元，另加 6%，建议提前订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "one_way_base_cny",
+        "surcharge_percent"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sh-hilton-hongqiao-airport-airport-shuttle",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_shuttle",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海虹桥国际机场希尔顿酒店｜哪个机场有免费班车",
+      "title_en": "Hilton Shanghai Hongqiao International Airport — Which airport has a free shuttle",
+      "summary_zh": "酒店位于虹桥机场 T1。虹桥机场有免费酒店班车，浦东机场没有。",
+      "summary_en": "The hotel is at Hongqiao Terminal 1. It lists a free shuttle for Hongqiao and none for Pudong.",
+      "applicability": {
+        "who": "在上海换机场或航站楼的旅客",
+        "when": "规划接驳时",
+        "conditions": [
+          "免费班车仅对应虹桥机场 SHA"
+        ],
+        "limitations": [
+          "未列具体站点，不能推定覆盖 T2、虹桥火车站或通宵运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看机票是 SHA 还是 PVG。",
+        "虹桥到达先核对站点和班次，浦东到达另订交通。"
+      ],
+      "actionable_steps_en": [
+        "Check the airport code on the ticket.",
+        "For SHA, verify stops and times, especially for T2. For PVG, arrange separate transport."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体站点，不能推定覆盖 T2、虹桥火车站或通宵运行。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_hilton_hongqiao_airport",
+        "name_zh": "上海虹桥国际机场希尔顿酒店",
+        "name_en": "Hilton Shanghai Hongqiao International Airport",
+        "hotel_terminal": "SHA T1",
+        "airport_shuttle": {
+          "SHA": "complimentary",
+          "PVG": "unavailable"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/shaaphi-hilton-shanghai-hongqiao-international-airport/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "位置页列明虹桥一号航站楼，虹桥有免费班车，浦东无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sh-ritz-carlton-pudong-airport-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_car",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东丽思卡尔顿酒店｜两座机场的礼宾车都要预约吗",
+      "title_en": "The Ritz-Carlton Shanghai, Pudong — Reserving a limousine from PVG or SHA",
+      "summary_zh": "两个机场均无班车。礼宾车须预约，浦东单程标价 1,250 元，虹桥 1,000 元。员工语言列中、英、意、俄、韩语。",
+      "summary_en": "Neither airport has a hotel shuttle. Reserve the limousine in advance. One-way rates are CNY 1,250 for Pudong and CNY 1,000 for Hongqiao. Staff languages include Chinese, English, Italian, Russian and Korean.",
+      "applicability": {
+        "who": "需接机并希望指定沟通语言的住客",
+        "when": "航班确定后",
+        "conditions": [
+          "报价适用于本店预约礼宾车"
+        ],
+        "limitations": [
+          "员工语言不保证司机或某班次能用该语言。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发送机场、航班及沟通语言。",
+        "确认总价、举牌地点及司机联系方式。"
+      ],
+      "actionable_steps_en": [
+        "Send the airport, flight and preferred language.",
+        "Confirm the total, meeting point and driver contact. Driver languages may differ."
+      ],
+      "pitfalls_or_warnings": [
+        "员工语言不保证司机或某班次能用该语言。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_ritz_carlton_pudong",
+        "name_zh": "上海浦东丽思卡尔顿酒店",
+        "name_en": "The Ritz-Carlton Shanghai, Pudong",
+        "airport_shuttle": {
+          "PVG": false,
+          "SHA": false
+        },
+        "reservation_required": true,
+        "one_way_cny": {
+          "PVG": 1250,
+          "SHA": 1000
+        },
+        "staff_languages": [
+          "English",
+          "Chinese",
+          "Italian",
+          "Russian",
+          "Korean"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/shasz-the-ritz-carlton-shanghai-pudong/overview/",
+          "publisher": "The Ritz-Carlton",
+          "tier": "S1",
+          "excerpt": "两机场无班车，预约礼宾车浦东单程 1250 元、虹桥 1000 元，酒店另列五种员工语言。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle",
+        "one_way_cny",
+        "staff_languages"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sh-the-shanghai-edition-airport-sedan",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_sedan",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海艾迪逊酒店｜接机能否指定车型",
+      "title_en": "The Shanghai EDITION — Can you choose your airport sedan",
+      "summary_zh": "酒店轿车须预约，车型随机分配。浦东单程标价 1,000 元，虹桥 800 元，两机场均无班车。",
+      "summary_en": "The hotel assigns sedan models at random and requires reservations. One-way fares are CNY 1,000 for Pudong and CNY 800 for Hongqiao. Neither airport has a shuttle.",
+      "applicability": {
+        "who": "携大件行李或婴儿车的旅客",
+        "when": "订接机前",
+        "conditions": [
+          "限酒店轿车"
+        ],
+        "limitations": [
+          "随机派车不能保证指定车型或行李容量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报人数、箱子尺寸和婴儿车数量。",
+        "确认能装下再订，并索取最终车费和接人点。"
+      ],
+      "actionable_steps_en": [
+        "Give passenger count, suitcase dimensions and stroller count.",
+        "Check capacity before booking, then request the final fare and meeting point."
+      ],
+      "pitfalls_or_warnings": [
+        "随机派车不能保证指定车型或行李容量。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_the_shanghai_edition",
+        "name_zh": "上海艾迪逊酒店",
+        "name_en": "The Shanghai EDITION",
+        "sedan_model_assignment": "random",
+        "reservation_required": true,
+        "one_way_cny": {
+          "PVG": 1000,
+          "SHA": 800
+        },
+        "airport_shuttle": {
+          "PVG": false,
+          "SHA": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shaeb-the-shanghai-edition/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "两机场不设班车，预约轿车随机分配，浦东和虹桥单程分别标价 1000 元、800 元。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sedan_model_assignment",
+        "one_way_cny",
+        "airport_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sh-waldorf-astoria-bund-club-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "club_arrival",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海外滩华尔道夫酒店｜三楼酒廊的专属入住覆盖几人",
+      "title_en": "Waldorf Astoria Shanghai on the Bund — Who gets personalised check-in at the Library Lounge",
+      "summary_zh": "三楼 Library Lounge 的专属入住退房面向希尔顿钻石会员、美国运通 Centurion 持卡人、套房住客及本店 VIP。每间符合条件的房或套房最多两人免费享受所列服务。",
+      "summary_en": "The third-floor Library Lounge lists personalised check-in and checkout for Hilton Diamond members, American Express Centurion cardholders, suite guests and hotel VIPs. Services are complimentary for up to two people per eligible room or suite.",
+      "applicability": {
+        "who": "多人同行的住客",
+        "when": "决定是否使用专属接待时",
+        "conditions": [
+          "须符合指定身份或套房要求"
+        ],
+        "limitations": [
+          "额外人员另收费，小食时段不能当作办理入住时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报房型、资格和同行人数。",
+        "到三楼前确认办理时段和额外人员费用。"
+      ],
+      "actionable_steps_en": [
+        "Give the room type, eligibility and party size.",
+        "Check arrival hours and extra-person charges before going to the third floor."
+      ],
+      "pitfalls_or_warnings": [
+        "额外人员另收费，小食时段不能当作办理入住时间。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_waldorf_astoria_bund",
+        "name_zh": "上海外滩华尔道夫酒店",
+        "name_en": "Waldorf Astoria Shanghai on the Bund",
+        "lounge": "Library Lounge",
+        "floor": 3,
+        "eligible_groups": [
+          "Hilton Diamond",
+          "American Express Centurion",
+          "suite guests",
+          "hotel VIPs"
+        ],
+        "complimentary_guests_per_room_max": 2,
+        "personalised_check_in_out": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en-gb/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "三楼酒廊为指定会员、持卡人、套房客人和酒店 VIP 提供专属入住退房，每房最多两人免费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "eligible_groups",
+        "complimentary_guests_per_room_max"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.gz-white-swan-hotel-taxi-card",
+      "domain": "living_and_expat_ops",
+      "subtopic": "taxi_card",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州白天鹅宾馆｜怎样向司机说明沙面下车地址",
+      "title_en": "White Swan Hotel Guangzhou — Showing the Shamian destination to a taxi driver",
+      "summary_zh": "酒店提供双语出租车卡，地址为广州市荔湾区沙面南街1号。",
+      "summary_en": "The hotel provides a bilingual taxi card. Show your driver 广州市荔湾区沙面南街1号, White Swan Hotel on Shamian.",
+      "applicability": {
+        "who": "需要给司机看中文地址的旅客",
+        "when": "从机场或车站乘车前",
+        "conditions": [
+          "目的地是沙面岛白天鹅宾馆"
+        ],
+        "limitations": [
+          "出租车卡只用于说明地址，不是接机预订或通行凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官网联系页查找并保存出租车卡。",
+        "向司机出示“白天鹅宾馆，广州市荔湾区沙面南街1号”，大件行李下客点另向酒店确认。"
+      ],
+      "actionable_steps_en": [
+        "Save the taxi card from the hotel contact page.",
+        "Show 白天鹅宾馆，广州市荔湾区沙面南街1号 to the driver. Confirm the drop-off point for bulky bags separately."
+      ],
+      "pitfalls_or_warnings": [
+        "出租车卡只用于说明地址，不是接机预订或通行凭证。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_white_swan_hotel",
+        "name_zh": "广州白天鹅宾馆",
+        "name_en": "White Swan Hotel Guangzhou",
+        "taxi_card": "bilingual",
+        "driver_text_zh": "白天鹅宾馆，广州市荔湾区沙面南街1号"
+      },
+      "sources": [
+        {
+          "url": "https://www.whiteswanhotel.com/en/contact",
+          "publisher": "白天鹅宾馆 White Swan Hotel",
+          "tier": "S1",
+          "excerpt": "酒店交通信息说明可向司机展示双语出租车卡，地址为荔湾区沙面南街1号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "taxi_card",
+        "driver_text_zh"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sz-four-seasons-shenzhen-family-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_arrival",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳四季酒店｜孩子免费同住是否也含餐和看护",
+      "title_en": "Four Seasons Hotel Shenzhen — What the under-18 stay benefit covers",
+      "summary_zh": "未满 18 岁与父母或监护人同住可免住宿费。另列儿童餐饮和行政酒廊折扣、儿童看护及免费多语礼宾。",
+      "summary_en": "Children under 18 stay free with parents or guardians. The hotel separately lists children's dining and lounge discounts, childcare and complimentary multilingual concierge service.",
+      "applicability": {
+        "who": "带未成年子女的家庭",
+        "when": "核算住宿预算时",
+        "conditions": [
+          "孩子未满 18 岁并与父母或监护人同住"
+        ],
+        "limitations": [
+          "须符合房型容量，住宿减免不代表加床、餐饮或看护免费，多语礼宾未明确夜间语种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报孩子年龄，确认房型容量和加床费。",
+        "分别询问餐费、酒廊、看护费用及所需语言的可用时段。"
+      ],
+      "actionable_steps_en": [
+        "Provide ages and check room capacity and extra-bed charges.",
+        "Ask about meals, lounge and childcare charges and when your language is available."
+      ],
+      "pitfalls_or_warnings": [
+        "须符合房型容量，住宿减免不代表加床、餐饮或看护免费，多语礼宾未明确夜间语种。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_four_seasons_shenzhen",
+        "name_zh": "深圳四季酒店",
+        "name_en": "Four Seasons Hotel Shenzhen",
+        "child_stay_free_under_years": 18,
+        "sharing_with": "parent or guardian",
+        "child_dining_and_lounge_discounts": true,
+        "childcare_listed": true,
+        "complimentary_multilingual_concierge": true
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/shenzhen/services-and-amenities/",
+          "publisher": "Four Seasons Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "未满十八岁可随父母或监护人免费同住，另列用餐与酒廊折扣、看护和免费多语礼宾。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "child_stay_free_under_years",
+        "child_dining_and_lounge_discounts",
+        "childcare_listed"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cd-upper-house-chengdu-in-room-laundry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "in_room_laundry",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都居舍（旧称博舍）｜哪种双卧公寓可以在房内洗烘衣服",
+      "title_en": "Upper House Chengdu (formerly The Temple House) — A two-bedroom apartment with a washer-dryer",
+      "summary_zh": "Premier Apartment 是 153 平方米的双卧公寓，配洗烘一体机，厨房有双门冰箱、微波炉、烤箱和洗碗机。",
+      "summary_en": "The 153-square-metre Premier Apartment has two bedrooms and a washer-dryer. Its kitchen includes a double-door refrigerator, microwave, oven and dishwasher.",
+      "applicability": {
+        "who": "需频繁洗衣的家庭",
+        "when": "订长住房时",
+        "conditions": [
+          "仅对应 Premier Apartment"
+        ],
+        "limitations": [
+          "不能套用到全部客房，未确认是否提供洗衣液。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的公寓名称。",
+        "确认洗烘设备及洗衣液供应，按人数另核入住容量。"
+      ],
+      "actionable_steps_en": [
+        "Check that the booking says Premier Apartment.",
+        "Confirm the washer-dryer, detergent supply and occupancy for your party."
+      ],
+      "pitfalls_or_warnings": [
+        "不能套用到全部客房，未确认是否提供洗衣液。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_upper_house_chengdu",
+        "name_zh": "成都居舍（旧称博舍）",
+        "name_en": "Upper House Chengdu (formerly The Temple House)",
+        "room_type": "Premier Apartment",
+        "bedrooms": 2,
+        "area_sqm": 153,
+        "in_unit_washer_dryer": true,
+        "kitchen_equipment": [
+          "double-door refrigerator",
+          "microwave",
+          "oven",
+          "dishwasher"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.upperhouse.com/en/chengdu/rooms/premier-apartment/",
+          "publisher": "Upper House Chengdu",
+          "tier": "S1",
+          "excerpt": "房型页列双卧、153 平方米、洗烘设备及配有冰箱、烤箱、微波炉和洗碗机的厨房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room_type",
+        "in_unit_washer_dryer",
+        "kitchen_equipment"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cd-dongzhanfupeng-luggage-storage",
+      "domain": "living_and_expat_ops",
+      "subtopic": "luggage_storage",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都东站福朋喜来登酒店｜到成都东站后能否先寄箱再进房",
+      "title_en": "Four Points by Sheraton Chengdu East Station — Planning bag drop around an early train",
+      "summary_zh": "酒店公布入住时间为 14:00，退房为 12:00，另列有安保监控的行李寄存。",
+      "summary_en": "The hotel lists check-in at 2 pm, checkout at noon and security-monitored luggage storage.",
+      "applicability": {
+        "who": "乘早班车抵达的住客",
+        "when": "安排火车与住宿衔接时",
+        "conditions": [
+          "寄存地点为酒店，非成都东站站内"
+        ],
+        "limitations": [
+          "未确认早到必收、可跨夜寄存或免费，亦未保证提前进房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报寄取时间，确认可存件数、费用和领取办法。",
+        "取件后预留返回车站时间。"
+      ],
+      "actionable_steps_en": [
+        "Ask about drop-off and collection times, bag limits, fees and retrieval.",
+        "Allow time to return to the station. Storage is at the hotel and early room access is separate."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认早到必收、可跨夜寄存或免费，亦未保证提前进房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_dongzhanfupeng",
+        "name_zh": "成都东站福朋喜来登酒店",
+        "name_en": "Four Points by Sheraton Chengdu East Station",
+        "check_in_local": "14:00",
+        "check_out_local": "12:00",
+        "luggage_storage": true,
+        "security_monitored_storage": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "酒店列下午两点入住、中午退房，行李寄存项标明有安保监控。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check_in_local",
+        "check_out_local",
+        "luggage_storage"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cq-regent-chongqing-airport-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆丽晶酒店｜江北机场接送怎样提出请求",
+      "title_en": "Regent Chongqing — Requesting a transfer to or from Jiangbei Airport",
+      "summary_zh": "酒店可按要求安排重庆江北国际机场双向接送，咨询邮箱为 regent.chongqing@ihg.com。",
+      "summary_en": "The hotel can arrange transfers to and from Chongqing Jiangbei International Airport on request. It lists regent.chongqing@ihg.com for enquiries.",
+      "applicability": {
+        "who": "需要机场接送的住客",
+        "when": "航班确定或变更时",
+        "conditions": [
+          "限本店与江北机场之间，须向酒店提出请求"
+        ],
+        "limitations": [
+          "未承诺免费定班接驳，发出请求不代表已派车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发送日期、航班号、人数和行李件数。",
+        "请酒店书面确认车费、接人点和延误处理方式。"
+      ],
+      "actionable_steps_en": [
+        "Send the date, flight number, passenger count and luggage count.",
+        "Get the fare, meeting point and delay procedure in writing. A request alone does not confirm the car."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺免费定班接驳，发出请求不代表已派车。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_regent_chongqing",
+        "name_zh": "重庆丽晶酒店",
+        "name_en": "Regent Chongqing",
+        "airport": "CKG",
+        "transfer_directions": [
+          "to airport",
+          "from airport"
+        ],
+        "arrangement": "on request",
+        "hotel_enquiries": "regent.chongqing@ihg.com"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "酒店交通段说明江北机场双向接送可按要求安排，并列出酒店咨询邮箱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "arrangement",
+        "hotel_enquiries"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.gz-daxuechengyuelexuan-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "breakfast",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州大学城雅乐轩酒店｜周末赶早班车能否六点吃早餐",
+      "title_en": "Aloft Guangzhou University Park — Will Nook open at six on weekends",
+      "summary_zh": "Nook 餐厅早餐收费。周一至周五早市 06:00–10:00，周末 07:00–11:00。",
+      "summary_en": "Nook charges for breakfast. Morning hours are 6–10 am Monday to Friday and 7–11 am at weekends.",
+      "applicability": {
+        "who": "需早出发的旅客",
+        "when": "排出发当天时间时",
+        "conditions": [
+          "适用 Nook 餐厅早市"
+        ],
+        "limitations": [
+          "未确认节假日时刻或打包早餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按用餐日核对早市时段。",
+        "如周末七点前离店，提前询问是否有打包选择及费用。"
+      ],
+      "actionable_steps_en": [
+        "Check the day you will eat.",
+        "If leaving before 7 am on a weekend, ask about takeaway availability and cost."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认节假日时刻或打包早餐。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_daxuechengyuelexuan",
+        "name_zh": "广州大学城雅乐轩酒店",
+        "name_en": "Aloft Guangzhou University Park",
+        "venue": "Nook Restaurant",
+        "weekday_morning": "06:00-10:00",
+        "weekend_morning": "07:00-11:00",
+        "breakfast_for_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/dining/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "Nook 早市工作日六至十点，周末七至十一点，常见问题列收费早餐。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "weekday_morning",
+        "weekend_morning",
+        "breakfast_for_fee"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.gz-tianhegongyuanwanfeng-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "breakfast",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州天河公园万枫酒店｜房价到底包不包早餐",
+      "title_en": "Fairfield by Marriott Guangzhou Tianhe Park — Checking whether your rate covers breakfast",
+      "summary_zh": "Western Restaurant 只供早餐，时段 06:30–10:30。餐饮页把自助及热早餐列为收费项目，概览页标题和问答说法不一。",
+      "summary_en": "Western Restaurant serves breakfast only, from 6:30 to 10:30 am. Dining lists buffet and hot breakfast for a fee. The overview headline and FAQ disagree about free breakfast.",
+      "applicability": {
+        "who": "比较含早与无早房价的旅客",
+        "when": "下单前及到店核价时",
+        "conditions": [
+          "以实际预订的早餐条款为准"
+        ],
+        "limitations": [
+          "不能单凭官网标题认定全员免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对确认单的早餐份数和适用日期。",
+        "未列明时向酒店索取另购价格再比较。"
+      ],
+      "actionable_steps_en": [
+        "Check covered dates and guest count on the booking.",
+        "If breakfast is unspecified, ask for the separate price before comparing rates."
+      ],
+      "pitfalls_or_warnings": [
+        "不能单凭官网标题认定全员免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_tianhegongyuanwanfeng",
+        "name_zh": "广州天河公园万枫酒店",
+        "name_en": "Fairfield by Marriott Guangzhou Tianhe Park",
+        "venue": "Western Restaurant",
+        "breakfast_local": "06:30-10:30",
+        "breakfast_only": true,
+        "rate_inclusion": "verify booking"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/canfi-fairfield-guangzhou-tianhe-park/dining/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "餐饮页列仅供早餐的西餐厅，六点半至十点半，常见问题列收费自助和热早餐。"
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/canfi-fairfield-guangzhou-tianhe-park/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "概览页标题提到免费早餐，页内常见问题则明确否认普遍免费。"
+        }
+      ],
+      "conflicts": [
+        "概览标题与其常见问题冲突。餐饮页列收费，具体套餐需按订单核对，未将免费作为默认权益。"
+      ],
+      "needs_recheck_fields": [
+        "breakfast_local",
+        "rate_inclusion"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sz-baoanruiji-airport-shuttle",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_shuttle",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳前海华侨城瑞吉酒店｜从深圳、广州或香港落地有没有酒店班车",
+      "title_en": "The St. Regis Shenzhen Bao'an — Shuttle coverage from Shenzhen, Guangzhou and Hong Kong",
+      "summary_zh": "宝安这家瑞吉对深圳宝安、广州白云及香港国际机场均注明没有酒店班车。",
+      "summary_en": "The Bao'an property lists no hotel shuttle for Shenzhen Bao'an, Guangzhou Baiyun or Hong Kong International Airport.",
+      "applicability": {
+        "who": "从不同机场抵达深圳的住客",
+        "when": "选落地机场时",
+        "conditions": [
+          "限宝安分店，非罗湖瑞吉"
+        ],
+        "limitations": [
+          "无班车不代表不能另约付费车，未确认跨境接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的 Bao'an 和机场代码。",
+        "自行规划交通，如需专车，先向本店核对路线和报价。"
+      ],
+      "actionable_steps_en": [
+        "Check for Bao'an on the booking and verify your airport code.",
+        "Plan transport separately. Confirm route and price directly if requesting a private car."
+      ],
+      "pitfalls_or_warnings": [
+        "无班车不代表不能另约付费车，未确认跨境接送。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_baoanruiji",
+        "name_zh": "深圳前海华侨城瑞吉酒店",
+        "name_en": "The St. Regis Shenzhen Bao'an",
+        "airport_shuttle": {
+          "SZX": false,
+          "CAN": false,
+          "HKG": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "交通页对宝安、白云、香港三座机场逐一标注无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.sz-shenzhenwanwanyi-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "breakfast",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳湾万怡酒店｜四楼早餐周末几点结束",
+      "title_en": "Courtyard by Marriott Shenzhen Bay — Weekend breakfast on the fourth floor",
+      "summary_zh": "四楼 Pavilion 供应收费早餐，早市每天 06:30 开始，周一至五 10:00 结束，周末延至 10:30。",
+      "summary_en": "Pavilion on floor 4 offers breakfast for a fee. Morning hours start at 6:30 am and end at 10 am on weekdays or 10:30 am at weekends.",
+      "applicability": {
+        "who": "准备在酒店吃早餐的住客",
+        "when": "安排会议或周末退房前",
+        "conditions": [
+          "限四楼 Pavilion"
+        ],
+        "limitations": [
+          "收餐时间未必等于最后入场时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实订单是否含早。",
+        "如接近收餐时间，问清最晚入场再上四楼。"
+      ],
+      "actionable_steps_en": [
+        "Check your rate for breakfast.",
+        "If running late, ask about last seating before going to floor 4."
+      ],
+      "pitfalls_or_warnings": [
+        "收餐时间未必等于最后入场时间。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_shenzhenwanwanyi",
+        "name_zh": "深圳湾万怡酒店",
+        "name_en": "Courtyard by Marriott Shenzhen Bay",
+        "venue": "Pavilion",
+        "floor": 4,
+        "weekday_morning": "06:30-10:00",
+        "weekend_morning": "06:30-10:30",
+        "breakfast_for_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/dining/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "四楼 Pavilion 收费供早，周中与周末早市结束相差半小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "weekday_morning",
+        "weekend_morning",
+        "breakfast_for_fee"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cd-gaoxinwanfeng-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "breakfast",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都高新万豪万枫酒店｜早餐是在大堂还是楼上",
+      "title_en": "Fairfield by Marriott Chengdu Hi-Tech Zone — Where to find the breakfast lounge",
+      "summary_zh": "官网将早餐餐厅列在 20 楼，早餐另有收费说明。",
+      "summary_en": "The hotel places its breakfast restaurant on floor 20 and lists breakfast for a fee.",
+      "applicability": {
+        "who": "赶时间或需要先核对含早权益的住客",
+        "when": "入住后安排次日早餐时",
+        "conditions": [
+          "限成都高新分店"
+        ],
+        "limitations": [
+          "未确认开餐时间和具体套餐覆盖人数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对房价是否含早及份数。",
+        "向前台确认当天开餐时间和去 20 楼的电梯。"
+      ],
+      "actionable_steps_en": [
+        "Check how many breakfasts your rate covers.",
+        "Confirm opening time and which lift reaches the restaurant on floor 20."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认开餐时间和具体套餐覆盖人数。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_gaoxinwanfeng",
+        "name_zh": "成都高新万豪万枫酒店",
+        "name_en": "Fairfield by Marriott Chengdu Hi-Tech Zone",
+        "venue": "Fairfield breakfast lounge",
+        "floor": 20,
+        "breakfast_for_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/dining/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "早餐厅介绍标明二十楼，餐饮问答说明早餐收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor",
+        "breakfast_for_fee"
+      ]
+    },
+    {
+      "id": "cdx_h.hotels-homestays-and-checkin.cq-jiefangbeiweisiting-airport-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_car",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆解放碑威斯汀酒店｜江北机场班车和专车有何区别",
+      "title_en": "The Westin Chongqing Liberation Square — Private car pricing from Jiangbei Airport",
+      "summary_zh": "酒店不设江北机场班车，可按要求安排私人用车，单程标价 500 元，往返 1,000 元。",
+      "summary_en": "There is no hotel shuttle for Jiangbei Airport. A private car is listed on request at CNY 500 one way or CNY 1,000 round trip.",
+      "applicability": {
+        "who": "希望落地后直接到店的住客",
+        "when": "决定订哪段用车时",
+        "conditions": [
+          "限本店江北机场专车"
+        ],
+        "limitations": [
+          "网页报价不代表已有车辆等候。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知单程或往返及每程航班。",
+        "请酒店逐程确认车费、接人点和司机联系办法。"
+      ],
+      "actionable_steps_en": [
+        "Specify one way or return and provide each flight.",
+        "Get the fare, meeting point and driver contact for each leg confirmed."
+      ],
+      "pitfalls_or_warnings": [
+        "网页报价不代表已有车辆等候。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_jiefangbeiweisiting",
+        "name_zh": "重庆解放碑威斯汀酒店",
+        "name_en": "The Westin Chongqing Liberation Square",
+        "airport": "CKG",
+        "airport_shuttle": false,
+        "private_car": "on request",
+        "one_way_cny": 500,
+        "round_trip_cny": 1000
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "机场无班车，另列按需专车单程 500 元、往返 1000 元。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle",
+        "one_way_cny",
+        "round_trip_cny"
+      ]
+    }
+  ]
+}

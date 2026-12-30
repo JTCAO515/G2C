@@ -1,0 +1,1896 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-embassies-lost-passport-and-crisis-playbooks",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.beijing-two-records",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在北京丢护照，派出所给的报案记录够吗",
+      "title_en": "Two different reports for a passport lost in Beijing",
+      "summary_zh": "北京指南要求先立即到当地派出所报案，取得报案记录原件，再到公安出入境管理部门申办外国人护照报失证明。",
+      "summary_en": "Beijing directs you to report immediately at a local police station and obtain its original incident report. Then apply to the public security exit-entry authority for the passport loss confirmation.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在北京丢护照，派出所给的报案记录够吗",
+        "conditions": [
+          "Two different reports for a passport lost in Beijing"
+        ],
+        "limitations": [
+          "两份记录用途不同，派出所回执不能当成出入境的护照报失证明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留派出所原件。",
+        "询问12367受理点和材料，尽快联系本国使领馆办理补证。"
+      ],
+      "actionable_steps_en": [
+        "Keep the original police record.",
+        "Check the office and documents with 12367 and contact your consulate promptly about replacement."
+      ],
+      "pitfalls_or_warnings": [
+        "两份记录用途不同，派出所回执不能当成出入境的护照报失证明。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在北京丢护照，派出所给的报案记录够吗",
+        "first_action_zh": "保留派出所原件。",
+        "first_action_en": "Keep the original police record."
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/lossofpassports/",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "派出所报案原件与出入境报失证明的区别、未成年人材料和期限。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.beijing-child",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "孩子在北京丢了护照，家长带哪些材料",
+      "title_en": "A child loses a passport in Beijing",
+      "summary_zh": "北京报失指南列出派出所记录原件、二寸照片和遗失情况说明。为未成年子女办理还需证明亲子关系。",
+      "summary_en": "Beijing lists the original police report, a two-inch photo and a statement explaining the loss. Parents reporting for a minor also need evidence of the parental relationship.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "孩子在北京丢了护照，家长带哪些材料",
+        "conditions": [
+          "A child loses a passport in Beijing"
+        ],
+        "limitations": [
+          "本国使领馆为孩子补发护照另有材料要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向受理点确认可接受的亲子关系材料和照片规格，再带原件办理。"
+      ],
+      "actionable_steps_en": [
+        "Check the accepted relationship documents and photo specification with the office before going."
+      ],
+      "pitfalls_or_warnings": [
+        "本国使领馆为孩子补发护照另有材料要求。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "孩子在北京丢了护照，家长带哪些材料",
+        "first_action_zh": "先向受理点确认可接受的亲子关系材料和照片规格，再带原件办理。",
+        "first_action_en": "Check the accepted relationship documents and photo specification with the office before going."
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/lossofpassports/",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "派出所报案原件与出入境报失证明的区别、未成年人材料和期限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.beijing-expiry",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京护照报失证明有效期与原停留期",
+      "title_en": "A Beijing loss certificate and the original stay deadline",
+      "summary_zh": "北京指南将报失证明有效期列为30日。补办护照要立即推进，原停留期限需另核。",
+      "summary_en": "Beijing gives the loss confirmation a 30-day validity period. Start replacement immediately and check the original stay deadline separately.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "北京护照报失证明有效期与原停留期",
+        "conditions": [
+          "A Beijing loss certificate and the original stay deadline"
+        ],
+        "limitations": [
+          "不得把证明的有效期算成新增30天免签停留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把入境日期、原停留截止日及补证进度告诉出入境部门，快到期先拨12367。"
+      ],
+      "actionable_steps_en": [
+        "Give exit-entry officials the entry date, original deadline and replacement status. Call 12367 if time is short."
+      ],
+      "pitfalls_or_warnings": [
+        "不得把证明的有效期算成新增30天免签停留。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "北京护照报失证明有效期与原停留期",
+        "first_action_zh": "把入境日期、原停留截止日及补证进度告诉出入境部门，快到期先拨12367。",
+        "first_action_en": "Give exit-entry officials the entry date, original deadline and replacement status. Call 12367 if time is short."
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/lossofpassports/",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "派出所报案原件与出入境报失证明的区别、未成年人材料和期限。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.shanghai-update",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在上海补到新护照后还要做什么",
+      "title_en": "After receiving a replacement passport in Shanghai",
+      "summary_zh": "上海指南要求向出入境报失、取证明并向本国领事机构补照。拿到新号码后应更新住宿信息，再办理相应停居留手续。",
+      "summary_en": "Shanghai’s guide covers reporting to exit-entry, getting the report and applying through the consulate. Update accommodation records with the new passport number and complete applicable stay or residence formalities.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在上海补到新护照后还要做什么",
+        "conditions": [
+          "After receiving a replacement passport in Shanghai"
+        ],
+        "limitations": [
+          "30日是当地指南的手续时限，不是重新计算停留期限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系酒店或居住地附近派出所更新号码。",
+        "上海指南列出报失证明签发后30日内办理相关居留手续，原期限更近要立即问出入境。"
+      ],
+      "actionable_steps_en": [
+        "Update the number with the hotel or local police station.",
+        "Shanghai lists 30 days from report issuance for relevant residence formalities. Check immediately if your existing deadline is sooner."
+      ],
+      "pitfalls_or_warnings": [
+        "30日是当地指南的手续时限，不是重新计算停留期限。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在上海补到新护照后还要做什么",
+        "first_action_zh": "联系酒店或居住地附近派出所更新号码。",
+        "first_action_en": "Update the number with the hotel or local police station."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Visa2/20240409/0a88d0dfa144414884f91996f6b23e64.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "出入境报失、补照、更新住宿信息和后续停居留手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.guangzhou-chain",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "广州丢护照，拿到旅行证后就能走吗",
+      "title_en": "A replacement document in Guangzhou and permission to leave",
+      "summary_zh": "广州公安列出的顺序是向出入境申办护照报失证明，向本国使领馆补护照或其他国际旅行证件，再按原入境身份办理签证证件手续。",
+      "summary_en": "Guangzhou police list a loss confirmation from exit-entry, a replacement passport or travel document from your mission, then applicable Chinese immigration formalities.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "广州丢护照，拿到旅行证后就能走吗",
+        "conditions": [
+          "A replacement document in Guangzhou and permission to leave"
+        ],
+        "limitations": [
+          "广州提示原免签期内有可能免补签，不能推断所有情况都能直接登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "遇盗及时报警。",
+        "说明入境方式、期限和补发证件类型，请出入境部门确认是否需补办。"
+      ],
+      "actionable_steps_en": [
+        "Report theft promptly.",
+        "Tell exit-entry officials how you entered, when your stay expires and what document you received to check what is needed."
+      ],
+      "pitfalls_or_warnings": [
+        "广州提示原免签期内有可能免补签，不能推断所有情况都能直接登机。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "广州丢护照，拿到旅行证后就能走吗",
+        "first_action_zh": "遇盗及时报警。",
+        "first_action_en": "Report theft promptly."
+      },
+      "sources": [
+        {
+          "url": "https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_10504151.html",
+          "publisher": "广州市公安局",
+          "tier": "S1",
+          "excerpt": "外国人报失、补证及按入境身份办理后续手续。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.visa-in-lost-book",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "签证也随护照丢了，补办要带什么",
+      "title_en": "Replacing a Chinese visa lost with a passport",
+      "summary_zh": "国家移民管理局列出的证明组合包括新有效护照或其他国际旅行证件，另加护照报失证明或本国驻华使领馆照会。",
+      "summary_en": "For visa reissue, the National Immigration Administration lists a new valid passport or other international travel document plus a passport loss confirmation or official note from the mission in China.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "签证也随护照丢了，补办要带什么",
+        "conditions": [
+          "Replacing a Chinese visa lost with a passport"
+        ],
+        "limitations": [
+          "这里是签证遗失的材料要求，不保证续期或恢复原签证全部条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向公安出入境部门确认完整材料、原签证情况与办结时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the full checklist, original visa status and processing time with the local exit-entry office."
+      ],
+      "pitfalls_or_warnings": [
+        "这里是签证遗失的材料要求，不保证续期或恢复原签证全部条件。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "签证也随护照丢了，补办要带什么",
+        "first_action_zh": "向公安出入境部门确认完整材料、原签证情况与办结时间。",
+        "first_action_en": "Confirm the full checklist, original visa status and processing time with the local exit-entry office."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158215/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "签证遗失后补办的新有效证件及报失资料。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.visa-free-replacement",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "单方面免签入境后用紧急护照出境",
+      "title_en": "Leaving on an emergency document after unilateral visa-free entry",
+      "summary_zh": "中方2026年12月问答说明，换持护照、紧急护照或旅行证后，边检核验身份、入境记录或报失证明及使领馆材料。在材料无误、未超期等条件下可依法办理出境。",
+      "summary_en": "China’s December 2026 FAQ allows exit after checks of identity, entry records or loss confirmation and consular evidence for a replacement passport, emergency passport or travel document. Records must be in order and there must be no overstay or other violation.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "单方面免签入境后用紧急护照出境",
+        "conditions": [
+          "Leaving on an emergency document after unilateral visa-free entry"
+        ],
+        "limitations": [
+          "仅限这份单方面免签问答的适用范围。不能直接套用到过境免签或双边协定，亦不能保证放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留报失和使领馆材料，先向12367说明具体免签政策、出境口岸和证件，再与承运人核对。"
+      ],
+      "actionable_steps_en": [
+        "Keep the loss and consular records. Tell 12367 the precise entry basis, port and document, then check with the carrier."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限这份单方面免签问答的适用范围。不能直接套用到过境免签或双边协定，亦不能保证放行。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "单方面免签入境后用紧急护照出境",
+        "first_action_zh": "保留报失和使领馆材料，先向12367说明具体免签政策、出境口岸和证件，再与承运人核对。",
+        "first_action_en": "Keep the loss and consular records. Tell 12367 the precise entry basis, port and document, then check with the carrier."
+      },
+      "sources": [
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签政策问答，证件遗失后换证出境的核查条件。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.cannot-reissue",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "本国使领馆无法补发旅行证件怎么办",
+      "title_en": "When the home mission cannot reissue a travel document",
+      "summary_zh": "国家移民管理局列有特殊申请路径。没有有效旅行证件且无法向本国驻华使领馆补办时，可按条件申请有效期不超过30日的出入境证。",
+      "summary_en": "The NIA describes a special exit-entry permit valid for up to 30 days for eligible applicants who lack a valid document and cannot obtain reissue through their mission in China.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "本国使领馆无法补发旅行证件怎么办",
+        "conditions": [
+          "When the home mission cannot reissue a travel document"
+        ],
+        "limitations": [
+          "普通补照等待期不能直接视为无法补发。是否批准由主管机关决定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向12367或当地出入境询问资格，说明无法补发的原因，并按情形提供报失证明、使领馆照会或损坏失效证件等。"
+      ],
+      "actionable_steps_en": [
+        "Ask 12367 or local exit-entry officials about eligibility. Explain why reissue is impossible and confirm which loss record, mission note or invalid document to submit."
+      ],
+      "pitfalls_or_warnings": [
+        "普通补照等待期不能直接视为无法补发。是否批准由主管机关决定。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "本国使领馆无法补发旅行证件怎么办",
+        "first_action_zh": "向12367或当地出入境询问资格，说明无法补发的原因，并按情形提供报失证明、使领馆照会或损坏失效证件等。",
+        "first_action_en": "Ask 12367 or local exit-entry officials about eligibility. Explain why reissue is impossible and confirm which loss record, mission note or invalid document to submit."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158215/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "无法向本国驻华机构补证时出入境证申请条件。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.passport.hotline",
+      "domain": "policies_safety",
+      "subtopic": "passport",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在陌生城市找出入境窗口",
+      "title_en": "Finding the right immigration office away from home",
+      "summary_zh": "国家移民管理局12367平台提供全天候多语种人工移民管理咨询，连接边检和各地公安出入境部门。",
+      "summary_en": "China’s 12367 service offers round-the-clock multilingual immigration assistance and connects border inspection and local exit-entry offices.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在陌生城市找出入境窗口",
+        "conditions": [
+          "Finding the right immigration office away from home"
+        ],
+        "limitations": [
+          "咨询热线不能补发外国护照，也不能代替紧急报警。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在中国内地拨12367，说明所在城市、遗失地点、证件类型、入境依据及剩余停留期。"
+      ],
+      "actionable_steps_en": [
+        "In mainland China call 12367 with your current city, place of loss, document, entry basis and remaining stay."
+      ],
+      "pitfalls_or_warnings": [
+        "咨询热线不能补发外国护照，也不能代替紧急报警。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在陌生城市找出入境窗口",
+        "first_action_zh": "在中国内地拨12367，说明所在城市、遗失地点、证件类型、入境依据及剩余停留期。",
+        "first_action_en": "In mainland China call 12367 with your current city, place of loss, document, entry basis and remaining stay."
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.us",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "美国公民｜报失后又找到旧护照",
+      "title_en": "US citizens who find a passport after reporting it lost",
+      "summary_zh": "美国国务院要求尽快报失。已向美方报失的护照不能再用于国际旅行，补发需本人到使领馆。",
+      "summary_en": "The US State Department directs prompt reporting. A passport reported lost to US authorities is invalid for international travel. Replacement requires an in-person application at a mission.",
+      "applicability": {
+        "who": "美国公民",
+        "when": "美国公民｜报失后又找到旧护照",
+        "conditions": [
+          "US citizens who find a passport after reporting it lost"
+        ],
+        "limitations": [
+          "美方材料要求不能代替中方报案或出入境手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从驻华使领馆护照服务入口联系最近领事处，说明临近行程并询问紧急护照。"
+      ],
+      "actionable_steps_en": [
+        "Use the US mission’s passport service page to reach the nearest consular section. Explain imminent travel and ask about an emergency passport."
+      ],
+      "pitfalls_or_warnings": [
+        "美方材料要求不能代替中方报案或出入境手续。"
+      ],
+      "structured_facts": {
+        "applies_to": "美国公民",
+        "when": "美国公民｜报失后又找到旧护照",
+        "first_action_zh": "从驻华使领馆护照服务入口联系最近领事处，说明临近行程并询问紧急护照。",
+        "first_action_en": "Use the US mission’s passport service page to reach the nearest consular section. Explain imminent travel and ask about an emergency passport."
+      },
+      "sources": [
+        {
+          "url": "https://china.usembassy-china.org.cn/passports/important-passport-information/",
+          "publisher": "U.S. Embassy and Consulates in China",
+          "tier": "S1",
+          "excerpt": "美国驻华护照服务及紧急联络入口。"
+        },
+        {
+          "url": "https://travel.state.gov/en/international-travel/help-abroad/lost-stolen-passport.html",
+          "publisher": "U.S. Department of State",
+          "tier": "S1",
+          "excerpt": "境外证件遗失应尽快报失，已报失的护照不能再用于国际旅行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.gb",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "英国公民｜孩子急需紧急旅行证件",
+      "title_en": "British children needing emergency travel documents",
+      "summary_zh": "英国驻北京使馆说明，无法及时取得替换护照时可按资格申请紧急旅行证件。未满16岁应由家长或监护人代申请。",
+      "summary_en": "The British Embassy in Beijing links to emergency travel document applications when a replacement cannot arrive in time. A parent or guardian applies for a child under 16.",
+      "applicability": {
+        "who": "英国公民",
+        "when": "英国公民｜孩子急需紧急旅行证件",
+        "conditions": [
+          "British children needing emergency travel documents"
+        ],
+        "limitations": [
+          "护照正交公安办理居留手续时，不要把紧急证件当作绕开手续的办法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从使馆页面核对资格和行程，特别确认经停地是否接受证件。"
+      ],
+      "actionable_steps_en": [
+        "Use the embassy page to check eligibility and itinerary, including transit acceptance."
+      ],
+      "pitfalls_or_warnings": [
+        "护照正交公安办理居留手续时，不要把紧急证件当作绕开手续的办法。"
+      ],
+      "structured_facts": {
+        "applies_to": "英国公民",
+        "when": "英国公民｜孩子急需紧急旅行证件",
+        "first_action_zh": "从使馆页面核对资格和行程，特别确认经停地是否接受证件。",
+        "first_action_en": "Use the embassy page to check eligibility and itinerary, including transit acceptance."
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/world/organisations/british-embassy-beijing",
+          "publisher": "British Embassy Beijing",
+          "tier": "S1",
+          "excerpt": "紧急旅行证件申请条件及未满16岁者申请人。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.ca",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "加拿大公民｜护照服务还是紧急领事协助",
+      "title_en": "Canadian passport service versus urgent assistance",
+      "summary_zh": "加拿大驻北京使馆列有遗失、失窃或损坏护照服务，紧急领事协助全天候提供。",
+      "summary_en": "Canada’s Beijing embassy lists services for lost, stolen or damaged passports and round-the-clock emergency consular assistance.",
+      "applicability": {
+        "who": "加拿大公民",
+        "when": "加拿大公民｜护照服务还是紧急领事协助",
+        "conditions": [
+          "Canadian passport service versus urgent assistance"
+        ],
+        "limitations": [
+          "全天候协助不等于全天候受理补发证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "一般申请走中国内地协助表的护照服务，紧急情况从使馆页面进入紧急领事协助。"
+      ],
+      "actionable_steps_en": [
+        "Use the mainland China assistance form for passport services. For an emergency use the embassy’s emergency assistance route."
+      ],
+      "pitfalls_or_warnings": [
+        "全天候协助不等于全天候受理补发证件。"
+      ],
+      "structured_facts": {
+        "applies_to": "加拿大公民",
+        "when": "加拿大公民｜护照服务还是紧急领事协助",
+        "first_action_zh": "一般申请走中国内地协助表的护照服务，紧急情况从使馆页面进入紧急领事协助。",
+        "first_action_en": "Use the mainland China assistance form for passport services. For an emergency use the embassy’s emergency assistance route."
+      },
+      "sources": [
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/beijing.aspx?lang=eng",
+          "publisher": "Global Affairs Canada",
+          "tier": "S1",
+          "excerpt": "加拿大驻北京使馆护照服务及紧急领事协助。"
+        },
+        {
+          "url": "https://www.international.gc.ca/country-pays/forms-formulaires/china-chine/form-citizen-formulaire-citoyen.aspx?lang=eng",
+          "publisher": "Global Affairs Canada",
+          "tier": "S1",
+          "excerpt": "中国内地护照和领事协助表单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.au",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "澳大利亚公民｜护照被盗先通知谁",
+      "title_en": "Australian travellers reporting a stolen passport",
+      "summary_zh": "澳驻华使馆要求立即向使领馆报告，取得中方正式报失材料，并在领新证后落实中方出境手续。",
+      "summary_en": "Australia’s embassy directs immediate notification to an Australian mission, obtaining official Chinese loss documentation and resolving Chinese exit formalities after replacement.",
+      "applicability": {
+        "who": "澳大利亚公民",
+        "when": "澳大利亚公民｜护照被盗先通知谁",
+        "conditions": [
+          "Australian travellers reporting a stolen passport"
+        ],
+        "limitations": [
+          "澳方页面提到补签。原为单方面免签者还要核实中方最新条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从澳驻华使馆失照指引联系领事人员，并向当地出入境说明原入境身份。"
+      ],
+      "actionable_steps_en": [
+        "Use the embassy’s lost-passport instructions to contact consular staff and tell local exit-entry officials how you entered."
+      ],
+      "pitfalls_or_warnings": [
+        "澳方页面提到补签。原为单方面免签者还要核实中方最新条件。"
+      ],
+      "structured_facts": {
+        "applies_to": "澳大利亚公民",
+        "when": "澳大利亚公民｜护照被盗先通知谁",
+        "first_action_zh": "从澳驻华使馆失照指引联系领事人员，并向当地出入境说明原入境身份。",
+        "first_action_en": "Use the embassy’s lost-passport instructions to contact consular staff and tell local exit-entry officials how you entered."
+      },
+      "sources": [
+        {
+          "url": "https://china.embassy.gov.au/bjng/Consular2_6.html",
+          "publisher": "Australian Embassy Beijing",
+          "tier": "S1",
+          "excerpt": "丢失或被盗护照应及时通知使领馆并取得中方报失材料。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签政策问答，证件遗失后换证出境的核查条件。"
+        }
+      ],
+      "conflicts": [
+        "澳方失照指南提及重新申请签证。单方面免签入境者需另核中方现行条件。"
+      ],
+      "needs_recheck_fields": [
+        "exit_document_requirements"
+      ]
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.de",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "德国公民｜在上海急需回德国",
+      "title_en": "German citizens needing an urgent return from Shanghai",
+      "summary_zh": "德国驻上海总领馆应急指引列出可受理向德方的护照遗失声明，以及签发用于返回德国的旅行证件。",
+      "summary_en": "Germany’s Shanghai consular guidance covers recording a loss for German authorities and issuing a travel document for return to Germany.",
+      "applicability": {
+        "who": "德国公民",
+        "when": "德国公民｜在上海急需回德国",
+        "conditions": [
+          "German citizens needing an urgent return from Shanghai"
+        ],
+        "limitations": [
+          "不能假定返德证件适合继续前往第三国旅游。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系领事处说明行程，询问 Reiseausweis zur Rückkehr 的材料和经停限制。"
+      ],
+      "actionable_steps_en": [
+        "Contact the consulate with your itinerary and ask about the Reiseausweis zur Rückkehr and transit restrictions."
+      ],
+      "pitfalls_or_warnings": [
+        "不能假定返德证件适合继续前往第三国旅游。"
+      ],
+      "structured_facts": {
+        "applies_to": "德国公民",
+        "when": "德国公民｜在上海急需回德国",
+        "first_action_zh": "联系领事处说明行程，询问 Reiseausweis zur Rückkehr 的材料和经停限制。",
+        "first_action_en": "Contact the consulate with your itinerary and ask about the Reiseausweis zur Rückkehr and transit restrictions."
+      },
+      "sources": [
+        {
+          "url": "https://china.diplo.de/resource/blob/2732636/523113e336a72431e21a2535c012b4d6/gk-shan-notfallmerkblatt-data.pdf#page=1",
+          "publisher": "Deutsches Generalkonsulat Shanghai",
+          "tier": "S1",
+          "excerpt": "驻上海总领馆可接受遗失声明并办理返回德国的旅行证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.fr",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "法国公民｜回法国还是继续去第三国",
+      "title_en": "French nationals returning home or continuing abroad",
+      "summary_zh": "法国外交部区分仅供回法国的 laissez-passer 和符合条件时可申请的临时护照。遇盗先向当地警方报案。",
+      "summary_en": "France distinguishes a laissez-passer solely for return to France from a conditional temporary passport for other travel. Report theft to local police first.",
+      "applicability": {
+        "who": "法国公民",
+        "when": "法国公民｜回法国还是继续去第三国",
+        "conditions": [
+          "French nationals returning home or continuing abroad"
+        ],
+        "limitations": [
+          "是否发证及目的地是否接受须分别核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从驻华联系目录找领事机构，提交报案材料并说明所有目的地和经停地。"
+      ],
+      "actionable_steps_en": [
+        "Use the China consular directory. Provide the report and list every destination and transit country."
+      ],
+      "pitfalls_or_warnings": [
+        "是否发证及目的地是否接受须分别核实。"
+      ],
+      "structured_facts": {
+        "applies_to": "法国公民",
+        "when": "法国公民｜回法国还是继续去第三国",
+        "first_action_zh": "从驻华联系目录找领事机构，提交报案材料并说明所有目的地和经停地。",
+        "first_action_en": "Use the China consular directory. Provide the report and list every destination and transit country."
+      },
+      "sources": [
+        {
+          "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/chine/conseils-aux-voyageurs-contacts-utiles",
+          "publisher": "France Diplomatie",
+          "tier": "S1",
+          "excerpt": "驻华使领馆领事联系目录。"
+        },
+        {
+          "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/assistance-et-securite/vol-ou-perte-de-documents-a-l-etranger",
+          "publisher": "France Diplomatie",
+          "tier": "S1",
+          "excerpt": "临时护照与仅供返法的通行证用途区别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.jp",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "日本公民｜急需回国的渡航书",
+      "title_en": "Japanese citizens seeking an urgent return document",
+      "summary_zh": "日本驻华使馆为等不及补发护照的紧急归国情形列出“帰国のための渡航書”，要求能核对归国日程的资料。",
+      "summary_en": "Japan’s embassy lists a return travel document for urgent journeys when a passport cannot be issued in time. Evidence of the return itinerary is required.",
+      "applicability": {
+        "who": "日本公民",
+        "when": "日本公民｜急需回国的渡航书",
+        "conditions": [
+          "Japanese citizens seeking an urgent return document"
+        ],
+        "limitations": [
+          "使馆列有出境签证步骤，单方面免签者另核中方现行条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好显示乘机人、日期和航班号的机票或预订确认，向使馆及中国出入境确认后续要求。"
+      ],
+      "actionable_steps_en": [
+        "Prepare a booking confirmation or ticket showing traveller, date and flight number. Confirm next steps with the mission and Chinese exit-entry authority."
+      ],
+      "pitfalls_or_warnings": [
+        "使馆列有出境签证步骤，单方面免签者另核中方现行条件。"
+      ],
+      "structured_facts": {
+        "applies_to": "日本公民",
+        "when": "日本公民｜急需回国的渡航书",
+        "first_action_zh": "备好显示乘机人、日期和航班号的机票或预订确认，向使馆及中国出入境确认后续要求。",
+        "first_action_en": "Prepare a booking confirmation or ticket showing traveller, date and flight number. Confirm next steps with the mission and Chinese exit-entry authority."
+      },
+      "sources": [
+        {
+          "url": "https://www.cn.emb-japan.go.jp/itpr_ja/tokosho_00001.html",
+          "publisher": "在中国日本国大使館",
+          "tier": "S1",
+          "excerpt": "紧急归国的渡航书、行程证明及后续出境手续。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签政策问答，证件遗失后换证出境的核查条件。"
+        }
+      ],
+      "conflicts": [
+        "日方办理流程列出出境签证步骤。单方面免签旅客另看中方更新后的条件，须按个案核实。"
+      ],
+      "needs_recheck_fields": [
+        "exit_document_requirements"
+      ]
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.kr",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "韩国公民｜免签后换了非电子紧急护照",
+      "title_en": "Korean nationals replacing a passport with a non-electronic emergency one",
+      "summary_zh": "韩国驻华使馆2025年曾提示个案无法出境。中方2026年12月单方面免签问答允许符合条件的换证者经核验办理出境。",
+      "summary_en": "Korea’s embassy reported a refusal involving an emergency document in 2025. China’s December 2026 unilateral visa-waiver FAQ allows exit after checks when its conditions are met.",
+      "applicability": {
+        "who": "韩国公民",
+        "when": "韩国公民｜免签后换了非电子紧急护照",
+        "conditions": [
+          "Korean nationals replacing a passport with a non-electronic emergency one"
+        ],
+        "limitations": [
+          "不要将旧通告写成一律补签，也不要保证凭紧急护照直接离境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向12367和签发使领馆说明入境依据、剩余期限和非电子紧急证件类型，问清是否另需签证或证明。"
+      ],
+      "actionable_steps_en": [
+        "Tell 12367 and the issuing mission the entry basis, time left and exact emergency document. Ask whether a visa or further proof is needed."
+      ],
+      "pitfalls_or_warnings": [
+        "不要将旧通告写成一律补签，也不要保证凭紧急护照直接离境。"
+      ],
+      "structured_facts": {
+        "applies_to": "韩国公民",
+        "when": "韩国公民｜免签后换了非电子紧急护照",
+        "first_action_zh": "向12367和签发使领馆说明入境依据、剩余期限和非电子紧急证件类型，问清是否另需签证或证明。",
+        "first_action_en": "Tell 12367 and the issuing mission the entry basis, time left and exact emergency document. Ask whether a visa or further proof is needed."
+      },
+      "sources": [
+        {
+          "url": "https://overseas.mofa.go.kr/cn-ko/brd/m_26911/view.do?seq=2347756",
+          "publisher": "주중국 대한민국 대사관",
+          "tier": "S1",
+          "excerpt": "2025年通告提醒免签后改用非电子紧急护照出境的风险。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签政策问答，证件遗失后换证出境的核查条件。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n1439376/c1439348/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "12367移民咨询平台多语种服务。"
+        }
+      ],
+      "conflicts": [
+        "2025年韩方通告曾特别提醒非电子紧急护照需办出境签证。中方2026年12月单方面免签问答允许符合条件者经核验办理出境，勿沿用旧答复作一律要求。"
+      ],
+      "needs_recheck_fields": [
+        "exit_document_requirements"
+      ]
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.sg",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡公民｜急返新加坡办理DOI",
+      "title_en": "Singapore citizens seeking a Document of Identity",
+      "summary_zh": "新加坡驻北京使馆要求联系派出所和出入境，通过Singpass向ICA报失。急返新加坡可申请DOI。",
+      "summary_en": "Singapore’s Beijing embassy directs travellers to the local police station and exit-entry authority, then to report to ICA via Singpass. Urgent returnees can request a DOI.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "新加坡公民｜急返新加坡办理DOI",
+        "conditions": [
+          "Singapore citizens seeking a Document of Identity"
+        ],
+        "limitations": [
+          "即使找回，向ICA报失的旧护照也不能再用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "领证后再向出入境更新资料，按使馆DOI说明申请出境许可，备好住宿登记证明。"
+      ],
+      "actionable_steps_en": [
+        "After collection update exit-entry records. Follow the embassy’s DOI instructions to apply for an exit permit and have accommodation registration evidence ready."
+      ],
+      "pitfalls_or_warnings": [
+        "即使找回，向ICA报失的旧护照也不能再用。"
+      ],
+      "structured_facts": {
+        "applies_to": "新加坡公民",
+        "when": "新加坡公民｜急返新加坡办理DOI",
+        "first_action_zh": "领证后再向出入境更新资料，按使馆DOI说明申请出境许可，备好住宿登记证明。",
+        "first_action_en": "After collection update exit-entry records. Follow the embassy’s DOI instructions to apply for an exit permit and have accommodation registration evidence ready."
+      },
+      "sources": [
+        {
+          "url": "https://beijing.mfa.gov.sg/consular-services/loss-of-singapore-passport/",
+          "publisher": "Embassy of Singapore in Beijing",
+          "tier": "S1",
+          "excerpt": "向中国公安和新加坡ICA报失，急返可申请DOI。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.my",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "马来西亚公民｜广州紧急证件与报案翻译",
+      "title_en": "Malaysian applicants in Guangzhou needing an Emergency Certificate",
+      "summary_zh": "马来西亚驻广州总领馆的失照说明要求就近报案，由当地主管机关或公证机构将报案材料译为英文。",
+      "summary_en": "Malaysia’s Guangzhou consulate directs travellers to make a local police report and obtain an English translation from the local authority or a notary.",
+      "applicability": {
+        "who": "马来西亚公民",
+        "when": "马来西亚公民｜广州紧急证件与报案翻译",
+        "conditions": [
+          "Malaysian applicants in Guangzhou needing an Emergency Certificate"
+        ],
+        "limitations": [
+          "这是广州领馆的说明，其他领区请复核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向领事处确认遗失问卷和面谈，按要求复印材料后提交紧急证件申请。"
+      ],
+      "actionable_steps_en": [
+        "Check the loss questionnaire and interview with the consular section. Copy the required documents for the Emergency Certificate application."
+      ],
+      "pitfalls_or_warnings": [
+        "这是广州领馆的说明，其他领区请复核。"
+      ],
+      "structured_facts": {
+        "applies_to": "马来西亚公民",
+        "when": "马来西亚公民｜广州紧急证件与报案翻译",
+        "first_action_zh": "向领事处确认遗失问卷和面谈，按要求复印材料后提交紧急证件申请。",
+        "first_action_en": "Check the loss questionnaire and interview with the consular section. Copy the required documents for the Emergency Certificate application."
+      },
+      "sources": [
+        {
+          "url": "https://www.kln.gov.my/web/chn_guangzhou/post/application-for-emergency-certificate",
+          "publisher": "Consulate General of Malaysia, Guangzhou",
+          "tier": "S1",
+          "excerpt": "丢失护照后的面谈和紧急证件流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.ru",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "俄罗斯公民｜联系驻华领事处申请返俄证件",
+      "title_en": "Russian citizens seeking documentation for return to Russia",
+      "summary_zh": "俄外交部提供驻华领事机构目录，并列有境外丢失护照时用于返回俄罗斯的临时身份证明。",
+      "summary_en": "Russia’s foreign ministry lists its consular offices in China and describes a temporary identity document for return to Russia following passport loss abroad.",
+      "applicability": {
+        "who": "俄罗斯公民",
+        "when": "俄罗斯公民｜联系驻华领事处申请返俄证件",
+        "conditions": [
+          "Russian citizens seeking documentation for return to Russia"
+        ],
+        "limitations": [
+          "返俄用途不能推定为普通护照的全部用途。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从目录选负责所在地的领事机构，询问 свидетельство на возвращение 的身份核实和申请材料。"
+      ],
+      "actionable_steps_en": [
+        "Use the directory to reach the responsible post and ask about identification and documents for a свидетельство на возвращение."
+      ],
+      "pitfalls_or_warnings": [
+        "返俄用途不能推定为普通护照的全部用途。"
+      ],
+      "structured_facts": {
+        "applies_to": "俄罗斯公民",
+        "when": "俄罗斯公民｜联系驻华领事处申请返俄证件",
+        "first_action_zh": "从目录选负责所在地的领事机构，询问 свидетельство на возвращение 的身份核实和申请材料。",
+        "first_action_en": "Use the directory to reach the responsible post and ask about identification and documents for a свидетельство на возвращение."
+      },
+      "sources": [
+        {
+          "url": "https://www.kdmid.ru/docs/china/russian-consular-offices/",
+          "publisher": "Консульский департамент МИД России",
+          "tier": "S1",
+          "excerpt": "中国境内俄方使领馆目录。"
+        },
+        {
+          "url": "https://www.kdmid.ru/cons/certification-of-entry-return/",
+          "publisher": "Консульский департамент МИД России",
+          "tier": "S1",
+          "excerpt": "返回俄罗斯的临时证件及申请适用范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.mission.es",
+      "domain": "policies_safety",
+      "subtopic": "mission",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "西班牙公民｜临时护照和中西文证明",
+      "title_en": "Spanish nationals requesting a provisional passport and bilingual certificate",
+      "summary_zh": "西班牙驻华使馆要求取得中方警方报案记录和护照报失证明，再向就近西班牙总领馆申请临时护照及中西文证明。",
+      "summary_en": "Spain’s embassy describes obtaining both the Chinese police report and passport loss confirmation before requesting a provisional passport and a Spanish-Chinese certificate from a Spanish consulate general.",
+      "applicability": {
+        "who": "西班牙公民",
+        "when": "西班牙公民｜临时护照和中西文证明",
+        "conditions": [
+          "Spanish nationals requesting a provisional passport and bilingual certificate"
+        ],
+        "limitations": [
+          "不要把有签证旅客的要求直接套用给原免签旅客。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如旧护照有中国签证，按使馆说明向中国出入境部门申请相应出境签证。"
+      ],
+      "actionable_steps_en": [
+        "If the original passport contained a Chinese visa, follow the embassy’s instructions on applying for an exit visa with Chinese exit-entry officials."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把有签证旅客的要求直接套用给原免签旅客。"
+      ],
+      "structured_facts": {
+        "applies_to": "西班牙公民",
+        "when": "西班牙公民｜临时护照和中西文证明",
+        "first_action_zh": "如旧护照有中国签证，按使馆说明向中国出入境部门申请相应出境签证。",
+        "first_action_en": "If the original passport contained a Chinese visa, follow the embassy’s instructions on applying for an exit visa with Chinese exit-entry officials."
+      },
+      "sources": [
+        {
+          "url": "https://www.exteriores.gob.es/Embajadas/Pekin/es/ViajarA/Paginas/Recomendaciones-de-viaje.aspx",
+          "publisher": "Embajada de España en Pekín",
+          "tier": "S1",
+          "excerpt": "中国警方报案和报失证明、临时护照及中西文证书。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.ticket.rail-counter",
+      "domain": "policies_safety",
+      "subtopic": "ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "没有护照，能拿报失证明买火车票吗",
+      "title_en": "Using a passport loss confirmation at a railway ticket counter",
+      "summary_zh": "12306列出的人工售票证件包括公安机关出具的护照报失证明。使领馆签发的临时性国际旅行证件另须附公安机关签发的有效签证或停留证件。",
+      "summary_en": "12306 lists the official passport loss confirmation for counter purchases. A temporary international travel document from a mission requires a valid visa or stay document issued by Chinese public security authorities.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "没有护照，能拿报失证明买火车票吗",
+        "conditions": [
+          "Using a passport loss confirmation at a railway ticket counter"
+        ],
+        "limitations": [
+          "普通报警回执不是清单中的护照报失证明，窗口规则不能保证网上也能购票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带原件到人工窗口说明情况，请工作人员核实证件类型。"
+      ],
+      "actionable_steps_en": [
+        "Take originals to a staffed counter and ask which document can be used."
+      ],
+      "pitfalls_or_warnings": [
+        "普通报警回执不是清单中的护照报失证明，窗口规则不能保证网上也能购票。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "没有护照，能拿报失证明买火车票吗",
+        "first_action_zh": "带原件到人工窗口说明情况，请工作人员核实证件类型。",
+        "first_action_en": "Take originals to a staffed counter and ask which document can be used."
+      },
+      "sources": [
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/001531826598347866163440b580b2e0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "人工窗口有效购票证件及临时国际旅行证件附加要求。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "实名查验核对乘车人、有效证件和车票信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.ticket.rail-old-number",
+      "domain": "policies_safety",
+      "subtopic": "ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "高铁票已经用旧护照买好，能直接刷新证吗",
+      "title_en": "A train ticket booked with a lost passport number",
+      "summary_zh": "铁路实名查验核对旅客、证件和车票信息。12306电子临时乘车身份证明服务针对中国居民身份证类型旅客。",
+      "summary_en": "Rail checks match the traveller, ID and ticket. The 12306 app’s electronic temporary ID route is for Chinese resident ID users.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "高铁票已经用旧护照买好，能直接刷新证吗",
+        "conditions": [
+          "A train ticket booked with a lost passport number"
+        ],
+        "limitations": [
+          "可凭某证买新票，不代表已购旧票自动更新或免手续费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽快带订单和新证、报失证明去车站人工窗口，核实能否查验及是否需要退改重购。"
+      ],
+      "actionable_steps_en": [
+        "Take the order, new document and loss confirmation to a station counter early. Ask about verification or refund and rebooking requirements."
+      ],
+      "pitfalls_or_warnings": [
+        "可凭某证买新票，不代表已购旧票自动更新或免手续费。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "高铁票已经用旧护照买好，能直接刷新证吗",
+        "first_action_zh": "尽快带订单和新证、报失证明去车站人工窗口，核实能否查验及是否需要退改重购。",
+        "first_action_en": "Take the order, new document and loss confirmation to a station counter early. Ask about verification or refund and rebooking requirements."
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "实名查验核对乘车人、有效证件和车票信息。"
+        },
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/001531826593227825053440b580b2e0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "购票后缺失身份证件与电子临时乘车身份证明适用范围。"
+        },
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/001531826598347866163440b580b2e0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "人工窗口有效购票证件及临时国际旅行证件附加要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.ticket.flight-replacement",
+      "domain": "policies_safety",
+      "subtopic": "ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航客票能直接换成新旅行证号码吗",
+      "title_en": "A China Southern booking and a new travel document",
+      "summary_zh": "南航的证件误填更正规则针对票号以784开头的非团体客票，且该规则不允许互换证件类型。",
+      "summary_en": "China Southern’s correction policy for input errors covers non-group tickets beginning 784. It does not allow switching document types under that rule.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "南航客票能直接换成新旅行证号码吗",
+        "conditions": [
+          "A China Southern booking and a new travel document"
+        ],
+        "limitations": [
+          "不能把误填更正规则当作失照后一定免费换证或改签的依据。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "补证或换类型时联系原出票方或南航95539，分别确认资料更新、改期和航线证件接受条件。"
+      ],
+      "actionable_steps_en": [
+        "For replacement documents call China Southern at 95539 in mainland China or contact the issuing agent. Check ID updates, rebooking and route acceptance separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把误填更正规则当作失照后一定免费换证或改签的依据。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "南航客票能直接换成新旅行证号码吗",
+        "first_action_zh": "补证或换类型时联系原出票方或南航95539，分别确认资料更新、改期和航线证件接受条件。",
+        "first_action_en": "For replacement documents call China Southern at 95539 in mainland China or contact the issuing agent. Check ID updates, rebooking and route acceptance separately."
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/refund-and-change.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "784非团体客票证件信息误填更正规则和联络渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.lost.rail-match",
+      "domain": "policies_safety",
+      "subtopic": "lost",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在12306招领列表看见像我的包",
+      "title_en": "A likely match on the 12306 lost-property list",
+      "summary_zh": "铁路提供车站或车次的招领查询和遗失登记。看见相符记录可拨12306咨询申领。",
+      "summary_en": "Railways offer station or train lost-property listings and a loss registration form. Call 12306 about a matching listing.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在12306招领列表看见像我的包",
+        "conditions": [
+          "A likely match on the 12306 lost-property list"
+        ],
+        "limitations": [
+          "公开列表相似不能证明归属，不要把证件照片贴在公开评论中。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记下编号、日期、车次、座位和物品特征，按铁路指引核实归属。"
+      ],
+      "actionable_steps_en": [
+        "Note the reference, date, train, seat and identifying details for the claim."
+      ],
+      "pitfalls_or_warnings": [
+        "公开列表相似不能证明归属，不要把证件照片贴在公开评论中。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在12306招领列表看见像我的包",
+        "first_action_zh": "记下编号、日期、车次、座位和物品特征，按铁路指引核实归属。",
+        "first_action_en": "Note the reference, date, train, seat and identifying details for the claim."
+      },
+      "sources": [
+        {
+          "url": "https://hzfw.12306.cn/zgzfw/resources/web/yswpzl.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "站车遗失物品登记与招领查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.lost.wuxi-metro",
+      "domain": "policies_safety",
+      "subtopic": "lost",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "刚下无锡地铁发现东西落在车上",
+      "title_en": "Just off a Wuxi Metro train with an item missing",
+      "summary_zh": "无锡市指引建议立刻找车站工作人员，尽量提供时间和车厢位置，亦可在码上行App便民服务查询。",
+      "summary_en": "Wuxi directs passengers to station staff with the time and carriage location. The 码上行 app also lists lost items under convenience services.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "刚下无锡地铁发现东西落在车上",
+        "conditions": [
+          "Just off a Wuxi Metro train with an item missing"
+        ],
+        "limitations": [
+          "仅适用于无锡地铁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明线路、方向、刚下车的站名和物品特征。"
+      ],
+      "actionable_steps_en": [
+        "Give the line, direction, station where you got off and a description."
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用于无锡地铁。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "刚下无锡地铁发现东西落在车上",
+        "first_action_zh": "说明线路、方向、刚下车的站名和物品特征。",
+        "first_action_en": "Give the line, direction, station where you got off and a description."
+      },
+      "sources": [
+        {
+          "url": "https://www.wuxi.gov.cn/doc/2024/01/30/4167834.shtml",
+          "publisher": "无锡市人民政府",
+          "tier": "S1",
+          "excerpt": "车站工作人员、码上行和地铁遗失物查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.lost.shenzhen-metro",
+      "domain": "policies_safety",
+      "subtopic": "lost",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "几天后才发现东西落在深圳地铁",
+      "title_en": "Checking a Shenzhen Metro loss several days later",
+      "summary_zh": "深圳地铁官方微信和手机App提供招领信息。无人认领的物件可能转交失物招领中心。",
+      "summary_en": "Shenzhen Metro publishes listings via official WeChat and its app. Unclaimed items may move to a lost-property centre.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "几天后才发现东西落在深圳地铁",
+        "conditions": [
+          "Checking a Shenzhen Metro loss several days later"
+        ],
+        "limitations": [
+          "不保证仍在下车站保管，易腐物品另处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找到疑似物品后先核对当前保管点，再带可证明归属的材料认领。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the current holding location and bring ownership evidence."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证仍在下车站保管，易腐物品另处理。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "几天后才发现东西落在深圳地铁",
+        "first_action_zh": "找到疑似物品后先核对当前保管点，再带可证明归属的材料认领。",
+        "first_action_en": "Confirm the current holding location and bring ownership evidence."
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/dt/ywxx/cczy/content/post_9439367.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "深圳地铁线上查询和认领资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.lost.shanghai-airport",
+      "domain": "policies_safety",
+      "subtopic": "lost",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "不确定丢在飞机上还是上海航站楼",
+      "title_en": "Missing from a plane or terminal in Shanghai",
+      "summary_zh": "浦东和虹桥机场共用线上招领平台，覆盖登记在案的航站楼或机上失物。",
+      "summary_en": "Pudong and Hongqiao share an online platform for registered items left in terminals or on aircraft.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "不确定丢在飞机上还是上海航站楼",
+        "conditions": [
+          "Missing from a plane or terminal in Shanghai"
+        ],
+        "limitations": [
+          "没有搜到不表示没有人捡到，机上遗失还可联系承运人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在上海机场微信小程序打开失物招领，对照品名、发现时间地点及认领说明。"
+      ],
+      "actionable_steps_en": [
+        "Open Lost and Found in the Shanghai Airport WeChat mini program. Compare item, time and location and follow the claim instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "没有搜到不表示没有人捡到，机上遗失还可联系承运人。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "不确定丢在飞机上还是上海航站楼",
+        "first_action_zh": "在上海机场微信小程序打开失物招领，对照品名、发现时间地点及认领说明。",
+        "first_action_en": "Open Lost and Found in the Shanghai Airport WeChat mini program. Compare item, time and location and follow the claim instructions."
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/ensh/xwg/info_itemid_44614.html",
+          "publisher": "上海机场集团",
+          "tier": "S1",
+          "excerpt": "两场微信失物招领平台及遗失地点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.lost.didi",
+      "domain": "policies_safety",
+      "subtopic": "lost",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "网约车上落了手机，如何联系滴滴",
+      "title_en": "Contacting DiDi after leaving a phone in a ride",
+      "summary_zh": "滴滴官网列出乘客客服957659。济南市答复说明该热线可以转接遗失物品专线，由客服协助联系司机。",
+      "summary_en": "DiDi lists 957659 for passengers. Jinan’s municipal guidance says callers can ask for lost property support to contact the driver.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "网约车上落了手机，如何联系滴滴",
+        "conditions": [
+          "Contacting DiDi after leaving a phone in a ride"
+        ],
+        "limitations": [
+          "不要在公开平台公布司机或乘客隐私，不保证找回或回电时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "借电话拨乘客热线，说明时间和上下车地点，按客服核验流程处理。"
+      ],
+      "actionable_steps_en": [
+        "Borrow a phone, call passenger support and provide trip time and pickup and drop-off locations for verification."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在公开平台公布司机或乘客隐私，不保证找回或回电时限。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "网约车上落了手机，如何联系滴滴",
+        "first_action_zh": "借电话拨乘客热线，说明时间和上下车地点，按客服核验流程处理。",
+        "first_action_en": "Borrow a phone, call passenger support and provide trip time and pickup and drop-off locations for verification."
+      },
+      "sources": [
+        {
+          "url": "https://www.didiglobal.com/contact",
+          "publisher": "滴滴出行",
+          "tier": "S1",
+          "excerpt": "平台乘客客服与司机热线分列。"
+        },
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_3c7bdbc8c16547dd86d1771d398e25d2.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "滴滴客服可转接遗失物品专线、协助联系司机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.card.icbc-retained",
+      "domain": "policies_safety",
+      "subtopic": "card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "工行ATM吞了境外Visa卡",
+      "title_en": "A foreign Visa card retained by an ICBC ATM",
+      "summary_zh": "工商银行说明吞卡后应带本人有效身份证件到机具所属网点处理。外卡能否归还需另行核实。",
+      "summary_en": "ICBC directs users to the branch responsible for the machine with valid personal ID. Foreign-card return eligibility needs separate confirmation.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "工行ATM吞了境外Visa卡",
+        "conditions": [
+          "A foreign Visa card retained by an ICBC ATM"
+        ],
+        "limitations": [
+          "记录机具地点并立即通过发卡行官方渠道保护卡片。不要向路人提供密码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请帮我查这台ATM归哪个网点。我的卡被吞了，能否用护照办理？"
+      ],
+      "actionable_steps_en": [
+        "Which branch manages this ATM? It retained my card. Can I use my passport to request retrieval?"
+      ],
+      "pitfalls_or_warnings": [
+        "记录机具地点并立即通过发卡行官方渠道保护卡片。不要向路人提供密码。"
+      ],
+      "structured_facts": {
+        "show_zh": "请帮我查这台ATM归哪个网点。我的卡被吞了，能否用护照办理？",
+        "meaning_en": "Which branch manages this ATM? It retained my card. Can I use my passport to request retrieval?",
+        "wording": "illustrative"
+      },
+      "sources": [
+        {
+          "url": "https://m.icbc.com.cn/page/721855919762587662.html",
+          "publisher": "中国工商银行",
+          "tier": "S1",
+          "excerpt": "自助机具吞卡后带有效证件联系所属网点。"
+        },
+        {
+          "url": "https://www.visa.com/en-us/lost-stolen-card/what-to-do-lost-card",
+          "publisher": "Visa",
+          "tier": "S1",
+          "excerpt": "丢卡报告、阻止欺诈交易及补卡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.bank.declined",
+      "domain": "policies_safety",
+      "subtopic": "bank",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "Visa刷卡失败就一定被冻结了吗",
+      "title_en": "A declined Visa payment abroad",
+      "summary_zh": "Visa提示具体拒绝原因由发卡行核实。单次拒付不能直接判断整张卡被冻结。",
+      "summary_en": "Visa directs decline enquiries to the issuer. A single refusal does not establish that the entire card is frozen.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "Visa刷卡失败就一定被冻结了吗",
+        "conditions": [
+          "A declined Visa payment abroad"
+        ],
+        "limitations": [
+          "不要给自称能解冻的人付款或提供验证码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过发卡行官网或卡面正式客服电话核对时间、金额和交易状态。"
+      ],
+      "actionable_steps_en": [
+        "Contact the issuer through its website or the official number on the card and check the time, amount and status."
+      ],
+      "pitfalls_or_warnings": [
+        "不要给自称能解冻的人付款或提供验证码。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "Visa刷卡失败就一定被冻结了吗",
+        "first_action_zh": "通过发卡行官网或卡面正式客服电话核对时间、金额和交易状态。",
+        "first_action_en": "Contact the issuer through its website or the official number on the card and check the time, amount and status."
+      },
+      "sources": [
+        {
+          "url": "https://usa.visa.com/support.html",
+          "publisher": "Visa",
+          "tier": "S1",
+          "excerpt": "拒付原因由发卡机构核实，另有丢卡支持。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.bank.wise-freeze",
+      "domain": "policies_safety",
+      "subtopic": "bank",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "Wise卡找到了，却不能解除冻结",
+      "title_en": "A Wise card cannot be unfrozen",
+      "summary_zh": "Wise区分自行冻结和机构限制。受限制的卡无法由用户自行解冻，冻结期间不能从ATM取款。",
+      "summary_en": "Wise distinguishes a voluntary freeze from an issuer restriction. Users cannot lift a restriction themselves, and a frozen card cannot withdraw cash.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "Wise卡找到了，却不能解除冻结",
+        "conditions": [
+          "A Wise card cannot be unfrozen"
+        ],
+        "limitations": [
+          "仅适用于Wise，不能推广到所有发卡行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看Wise账户内的卡片状态，限制未解时联系官方客服。"
+      ],
+      "actionable_steps_en": [
+        "Check the card status in Wise and contact official support if restricted."
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用于Wise，不能推广到所有发卡行。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "Wise卡找到了，却不能解除冻结",
+        "first_action_zh": "查看Wise账户内的卡片状态，限制未解时联系官方客服。",
+        "first_action_en": "Check the card status in Wise and contact official support if restricted."
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2977977/how-do-i-freeze-or-unfreeze-my-wise-card",
+          "publisher": "Wise",
+          "tier": "S1",
+          "excerpt": "自行冻结和发卡机构限制的区别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "embassies-lost-passport-and-crisis-playbooks.bank.visa-emergency",
+      "domain": "policies_safety",
+      "subtopic": "bank",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "唯一一张Visa卡丢了，可否申请应急现金",
+      "title_en": "Emergency cash after losing the only Visa card",
+      "summary_zh": "Visa可协助报告丢卡并受理应急现金请求，是否批准由发卡机构决定。",
+      "summary_en": "Visa offers lost-card reporting and emergency cash requests. Issuer approval is required.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "唯一一张Visa卡丢了，可否申请应急现金",
+        "conditions": [
+          "Emergency cash after losing the only Visa card"
+        ],
+        "limitations": [
+          "不能承诺金额、到账时间或当地一定有取款点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报告丢卡并核对可疑交易，再通过Visa正式服务页询问资格、取款方式和费用。"
+      ],
+      "actionable_steps_en": [
+        "Report the loss and review suspicious transactions. Ask Visa’s official support about eligibility, collection and fees."
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺金额、到账时间或当地一定有取款点。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "唯一一张Visa卡丢了，可否申请应急现金",
+        "first_action_zh": "先报告丢卡并核对可疑交易，再通过Visa正式服务页询问资格、取款方式和费用。",
+        "first_action_en": "Report the loss and review suspicious transactions. Ask Visa’s official support about eligibility, collection and fees."
+      },
+      "sources": [
+        {
+          "url": "https://www.visa.com/en-us/lost-stolen-card/what-to-do-lost-card",
+          "publisher": "Visa",
+          "tier": "S1",
+          "excerpt": "丢卡报告、阻止欺诈交易及补卡。"
+        },
+        {
+          "url": "https://www.visa.com/en-us/lost-stolen-card/emergency-cash-disbursement",
+          "publisher": "Visa",
+          "tier": "S1",
+          "excerpt": "应急现金申请需发卡机构审批。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

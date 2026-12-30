@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave3-x",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_x4.booking_rules.xmu-registration-not-entry",
+      "domain": "booking_rules",
+      "subtopic": "visitor_entry_conditions",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-15",
+      "update_cadence": "event_driven",
+      "title_zh": "厦大思明校区登记成功后，能否直接出发？",
+      "title_en": "Is a Xiamen University visitor registration enough for entry?",
+      "summary_zh": "厦门网2026年1月对校方消息的报道区分登记、摇号和结果查询。只收到登记回执时，不应当作已取得参观资格。学校2024年指南中的旧时段不可当成现在的放号承诺。",
+      "summary_en": "A January 2026 report on the Siming campus distinguishes registration from the lottery result. A registration receipt alone does not establish admission. Earlier time slots in the university’s 2024 guide are not a current release guarantee.",
+      "applicability": {
+        "who": "自行安排参观的境外散客",
+        "when": "出发前、入馆前或临时变动时",
+        "conditions": [
+          "厦大思明校区登记成功后，能否直接出发？",
+          "仅适用于所述馆区或校区、个人、特定日期和票种。"
+        ],
+        "limitations": [
+          "新版机制依据公开报道，未取得最新校方完整时刻公告。不保证当前摇号时刻或入校结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看厦门大学访客预约系统或参观厦大中本人的最终参观结果及日期。",
+        "按最新校方要求核对入校凭证、证件原件与入口。未获名额不购买代约服务。"
+      ],
+      "actionable_steps_en": [
+        "Open your individual result for the correct date in the official visitor service.",
+        "Check the current identification and gate instructions. Do not buy a third-party reservation."
+      ],
+      "pitfalls_or_warnings": [
+        "新版机制依据公开报道，未取得最新校方完整时刻公告。不保证当前摇号时刻或入校结果。"
+      ],
+      "structured_facts": {
+        "related_rule_id": "xiamen.xiamen-university",
+        "scope": "evidence_boundary_only",
+        "official_only": true,
+        "partner_links": false,
+        "confirmation_must_be_checked": true,
+        "current_draw_time": null
+      },
+      "sources": [
+        {
+          "url": "https://news.xmnn.cn/xmxw/202601/t20260118_389334.html",
+          "publisher": "厦门网（校方消息报道）",
+          "tier": "S2",
+          "excerpt": "调整后登记与摇号结果分开，提及参观厦大和厦门大学访客预约系统。"
+        },
+        {
+          "url": "https://baowei.xmu.edu.cn/info/1003/1005.htm",
+          "publisher": "厦门大学保卫部",
+          "tier": "S1",
+          "excerpt": "2024年旧指南列有效证件、预约信息和访客中心核验，不用于证明新版放号时间。"
+        }
+      ],
+      "conflicts": [
+        "新版机制依据公开报道，未取得最新校方完整时刻公告。不保证当前摇号时刻或入校结果。"
+      ],
+      "needs_recheck_fields": [
+        "current_draw_time",
+        "current_result_time",
+        "passport_lane"
+      ]
+    },
+    {
+      "id": "cdx_x4.booking_rules.zhijiang-individual-scope",
+      "domain": "booking_rules",
+      "subtopic": "visitor_entry_conditions",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-15",
+      "update_cadence": "event_driven",
+      "title_zh": "浙江省博物馆之江馆区个人常设参观与团队预约",
+      "title_en": "Individual visits versus group booking at the Zhejiang Provincial Museum, Zhijiang",
+      "summary_zh": "馆方预约系统与公开主页均将个人常设参观列为免预约，团队另行预约。未见要求所有周末散客预约的现行依据。官网写实体身份证件，外籍护照的具体核验入口另问。",
+      "summary_en": "The museum’s public information lists individual permanent-gallery visits without an appointment. Group arrangements differ. A foreign passport holder should confirm where to have the original document checked.",
+      "applicability": {
+        "who": "自行安排参观的境外散客",
+        "when": "出发前、入馆前或临时变动时",
+        "conditions": [
+          "浙江省博物馆之江馆区个人常设参观与团队预约",
+          "仅适用于所述馆区或校区、个人、特定日期和票种。"
+        ],
+        "limitations": [
+          "核验依据为两处官网可检索正文，直连页面依赖动态渲染。不能据此保证某天有名额或护照可自助刷入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对之江馆区、常设展及个人身份。",
+        "如遇假期或特展查最新通告，持外籍证件先问服务台核验方式。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the Zhijiang branch and exhibition type.",
+        "Check holiday notices and ask the service desk about passport checks."
+      ],
+      "pitfalls_or_warnings": [
+        "核验依据为两处官网可检索正文，直连页面依赖动态渲染。不能据此保证某天有名额或护照可自助刷入。"
+      ],
+      "structured_facts": {
+        "related_rule_id": "hangzhou.zhejiang-provincial-museum",
+        "scope": "evidence_boundary_only",
+        "official_only": true,
+        "partner_links": false,
+        "personal_permanent_gallery_appointment": "not_required_in_indexed_notice",
+        "passport_verification_lane": null
+      },
+      "sources": [
+        {
+          "url": "https://zjpc.zjmuseum.com.cn/museum/",
+          "publisher": "浙江省博物馆预约服务系统",
+          "tier": "S1",
+          "excerpt": "之江馆区列个人参观免预约。"
+        },
+        {
+          "url": "https://www.zjmuseum.com.cn/cn/",
+          "publisher": "浙江省博物馆",
+          "tier": "S1",
+          "excerpt": "个人参观与团队预约分开。特殊临展可能例外。"
+        }
+      ],
+      "conflicts": [
+        "核验依据为两处官网可检索正文，直连页面依赖动态渲染。不能据此保证某天有名额或护照可自助刷入。"
+      ],
+      "needs_recheck_fields": [
+        "passport_verification_lane",
+        "temporary_exhibitions"
+      ]
+    },
+    {
+      "id": "cdx_x4.booking_rules.three-gorges-last-admission",
+      "domain": "booking_rules",
+      "subtopic": "visitor_entry_conditions",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-15",
+      "update_cadence": "event_driven",
+      "title_zh": "重庆中国三峡博物馆主馆16时后还能进吗？",
+      "title_en": "Is arrival after 4 pm safe at the Three Gorges Museum main building?",
+      "summary_zh": "主馆取消预约不代表可在闭馆前任意时间入场。官网早期须知与重庆市政府不同页面的停止入馆信息不一致，16:00 和 16:30 不能合成可自由选择的入馆区间。",
+      "summary_en": "The main building’s no-reservation policy does not mean admission until closing. Official sources differ between 16:00 and 16:30 for last entry. Do not treat this as a guaranteed admission window.",
+      "applicability": {
+        "who": "自行安排参观的境外散客",
+        "when": "出发前、入馆前或临时变动时",
+        "conditions": [
+          "重庆中国三峡博物馆主馆16时后还能进吗？",
+          "仅适用于所述馆区或校区、个人、特定日期和票种。"
+        ],
+        "limitations": [
+          "两个时刻的适用期不能合并。分馆与主馆的收费和入馆方式分开，临展与闭馆日另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当天先查主馆公告或向馆方确认最后入场时刻。",
+        "如无法确认，建议安排在16:00前抵达并留出安检时间。这是保守建议。"
+      ],
+      "actionable_steps_en": [
+        "Check the main building’s latest notice or contact the museum.",
+        "If the time is unclear, plan to arrive before 16:00 with a buffer for security. This is planning advice."
+      ],
+      "pitfalls_or_warnings": [
+        "两个时刻的适用期不能合并。分馆与主馆的收费和入馆方式分开，临展与闭馆日另查。"
+      ],
+      "structured_facts": {
+        "related_rule_id": "chongqing.three-gorges-museum",
+        "scope": "evidence_boundary_only",
+        "official_only": true,
+        "partner_links": false,
+        "last_admission_local_time": null,
+        "published_alternatives": [
+          "16:00",
+          "16:30"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
+          "publisher": "重庆中国三峡博物馆",
+          "tier": "S1",
+          "excerpt": "主馆等取消预约，持有效身份证件有序入馆。"
+        },
+        {
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html",
+          "publisher": "重庆市人民政府景点介绍",
+          "tier": "S1",
+          "excerpt": "主馆条目所列停入时刻为16:00。"
+        },
+        {
+          "url": "https://wap.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202607/t20260722_15842998.html",
+          "publisher": "重庆市人民政府暑期参观指南",
+          "tier": "S1",
+          "excerpt": "暑期参观信息列16:30停止入馆。"
+        }
+      ],
+      "conflicts": [
+        "两个时刻的适用期不能合并。分馆与主馆的收费和入馆方式分开，临展与闭馆日另查。"
+      ],
+      "needs_recheck_fields": [
+        "last_admission_local_time"
+      ]
+    }
+  ]
+}

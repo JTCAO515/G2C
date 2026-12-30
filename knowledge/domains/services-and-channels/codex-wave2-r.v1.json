@@ -1,0 +1,1140 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave2-r",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_r3.services_channels.iphone-restore-after-trip",
+      "domain": "services_channels",
+      "subtopic": "device_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国行 iPhone 在境外删过本地 eSIM，回中国后怎样恢复",
+      "title_en": "Restoring a deleted local eSIM after returning to mainland China",
+      "summary_zh": "大陆购入且支持 eSIM 的 iPhone 最多存两张。若在境外腾位置删了原大陆 eSIM，回来要去原运营商线下营业厅重新激活。删除配置不会代办销户。",
+      "summary_en": "A supported iPhone bought in mainland China stores up to two eSIMs. If you removed a mainland eSIM abroad to make room, visit that carrier’s store in mainland China for reactivation. Deleting the profile does not cancel the plan. An iPhone bought outside mainland China cannot install a mainland carrier’s eSIM.",
+      "applicability": {
+        "who": "持大陆购入兼容 iPhone、已有大陆号码的外籍旅客",
+        "when": "返回大陆发现原线路已删除",
+        "conditions": [
+          "原账户状态由运营商核实，适用 Apple 大陆购机说明"
+        ],
+        "limitations": [
+          "境外购买的 iPhone 不能安装大陆运营商 eSIM。线路只是关闭时先核实状态，别删除。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在设置里打开「通用 → 关于本机」，轻点型号栏查看 A 型号，核对 Apple 清单。带护照及适用的原 SIM 卡。",
+        "「我在境外删了这条 eSIM，想继续用原号码。账户还有效吗？这里能重新激活吗？」"
+      ],
+      "actionable_steps_en": [
+        "In Settings → General → About, tap the model field to reveal the A-number. Check Apple’s list. Bring your passport and existing SIM if applicable.",
+        "“I removed this eSIM abroad and want to keep my number. Is my account still active? Can you reactivate the line here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "境外购买的 iPhone 不能安装大陆运营商 eSIM。线路只是关闭时先核实状态，别删除。"
+      ],
+      "structured_facts": {
+        "purchase_market": "China mainland",
+        "profile_capacity": 2,
+        "restoration_channel": "in-person carrier store",
+        "profile_deletion_cancels_account": false
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/zh-cn/123879",
+          "publisher": "Apple 支持",
+          "tier": "S1",
+          "excerpt": "大陆购机出境旅行及到厅前准备两节。删除的本地配置回境后要到店重新激活，带证件和适用的原卡。"
+        },
+        {
+          "url": "https://support.apple.com/en-ie/102421",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "删除配置后需运营商重新提供，取消套餐需另行联系运营商。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.pixel-purchase-variants",
+      "domain": "services_channels",
+      "subtopic": "device_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "Pixel 到中国要买实体卡还是 eSIM，先看销售版本",
+      "title_en": "Check the Pixel variant before paying for a SIM in China",
+      "summary_zh": "Google 列明美版 Pixel 10、10 Pro、10 Pro XL 不能用实体卡。另一个容易买错的是 Pixel 3a，日本购买或随 Verizon 服务购买的版本不支持 eSIM。",
+      "summary_en": "US versions of Pixel 10, 10 Pro and 10 Pro XL cannot take a physical SIM. Pixel 3a phones bought in Japan or with Verizon service have the opposite constraint and do not support eSIM. Hardware support alone does not establish eligibility for a mainland carrier’s eSIM.",
+      "applicability": {
+        "who": "携带所列 Pixel 型号的访华旅客",
+        "when": "购买当地实体卡或旅行 eSIM 之前",
+        "conditions": [
+          "以实际型号、销售市场和原购机渠道判定"
+        ],
+        "limitations": [
+          "不外推到其他型号。支持 eSIM 硬件不保证大陆运营商可给它开本地号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照购机记录和完整型号，向计划使用的运营商确认它能为这一版本提供哪种卡。",
+        "「这台 Pixel 是在国外买的。这款能用你们的卡吗？如果只支持 eSIM，可以给这台设备开通吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the original purchase and full model, then ask the prospective carrier which SIM it can supply for that variant.",
+        "“I bought this Pixel abroad. Will your SIM work in this version? If it only takes eSIM, can you provision this device?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不外推到其他型号。支持 eSIM 硬件不保证大陆运营商可给它开本地号。"
+      ],
+      "structured_facts": {
+        "us_no_physical_sim": [
+          "Pixel 10",
+          "Pixel 10 Pro",
+          "Pixel 10 Pro XL"
+        ],
+        "pixel_3a_no_esim": [
+          "purchased in Japan",
+          "purchased with Verizon service"
+        ],
+        "carrier_check_required": true
+      },
+      "sources": [
+        {
+          "url": "https://support.google.com/pixelphone/answer/7086887",
+          "publisher": "Google Pixel Help",
+          "tier": "S1",
+          "excerpt": "Google 列出美版 Pixel 10、10 Pro、10 Pro XL 的实体卡限制，以及日本或随 Verizon 服务购买的 Pixel 3a 的 eSIM 例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.galaxy-manual-code",
+      "domain": "services_channels",
+      "subtopic": "esim_installation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "Galaxy 扫不了 eSIM 二维码，有激活码怎么装",
+      "title_en": "Install a Galaxy eSIM using a carrier code when scanning fails",
+      "summary_zh": "同名 Galaxy 机型可能因销售地区而不支持 eSIM。若设备和运营商均支持、服务商另给了激活码，可从 SIM 卡管理器手动输入。",
+      "summary_en": "Galaxy models with the same name can differ by sales region. If the device and provider support eSIM and the provider issued an activation code, enter it manually in SIM manager.",
+      "applicability": {
+        "who": "带 Galaxy 手机的旅行 eSIM 用户",
+        "when": "扫码失败但运营商提供手动安装码",
+        "conditions": [
+          "当前机型版本和系统显示手动安装选项，服务商允许在当前位置安装"
+        ],
+        "limitations": [
+          "只有订单编号不能当安装码。菜单缺失时先找运营商或三星确认版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开「设置 → 连接 → SIM 卡管理器 → 添加 eSIM → 扫描二维码 → 输入激活码」，只在设备上输入服务商给的码。",
+        "「这是我的型号和购买地区。这个版本支持吗？能在官方渠道提供手动安装码吗？」"
+      ],
+      "actionable_steps_en": [
+        "Open Settings → Connections → SIM manager → Add eSIM → Scan QR code → Enter activation code. Enter the provider’s code on the phone.",
+        "“Here are the model and purchase region. Does this version qualify? Can you issue a manual activation code through your official channel?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只有订单编号不能当安装码。菜单缺失时先找运营商或三星确认版本。"
+      ],
+      "structured_facts": {
+        "device_family": "Samsung Galaxy",
+        "compatibility_depends_on_sales_region": true,
+        "menu": [
+          "SIM manager",
+          "Add eSIM",
+          "Scan QR code",
+          "Enter activation code"
+        ],
+        "code_issuer": "carrier"
+      },
+      "sources": [
+        {
+          "url": "https://www.samsung.com/ca/support/mobile-devices/galaxy-esim-and-supported-network-carriers/",
+          "publisher": "Samsung Canada",
+          "tier": "S1",
+          "excerpt": "Samsung 提醒销售地区可影响兼容性。支持的 Galaxy 可经 SIM manager 添加 eSIM，手动输入运营商提供的激活码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.iphone-qr-on-same-screen",
+      "domain": "services_channels",
+      "subtopic": "esim_installation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "iPhone 上收到安装二维码，手边没有第二块屏幕",
+      "title_en": "Use an eSIM QR code displayed on the same iPhone",
+      "summary_zh": "iOS 17.4 或更高版本，在邮件或浏览器里长按运营商发的二维码，选「添加 eSIM」。这只解决扫码问题，设备和所在地区仍须允许安装。",
+      "summary_en": "On iOS 17.4 or later, press and hold the provider’s QR code in an email app or browser and choose Add eSIM. This works only where the device and provider permit installation. On a mainland-purchased iPhone, you cannot install an overseas provider’s eSIM while in mainland China.",
+      "applicability": {
+        "who": "已取得运营商安装二维码的 iPhone 用户",
+        "when": "为赴华行程安装旅行 eSIM，没有另一台设备",
+        "conditions": [
+          "兼容的 iPhone，二维码在邮件应用或浏览器内"
+        ],
+        "limitations": [
+          "不能借此让大陆购入的 iPhone 在大陆境内安装境外运营商 eSIM。不要公开转发二维码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "连接 Wi-Fi 或热点，长按后按提示继续添加套餐。若要求确认码，只使用运营商提供的号码。",
+        "「二维码就在这台手机上，长按没有添加选项。可以给我官方安装链接或手动安装资料吗？」"
+      ],
+      "actionable_steps_en": [
+        "Connect to Wi-Fi or a hotspot. After the long press, continue adding the plan. If prompted, use only the provider’s confirmation code.",
+        "“The code is on this phone and a long press shows no Add option. Can you provide an official setup link or manual details?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能借此让大陆购入的 iPhone 在大陆境内安装境外运营商 eSIM。不要公开转发二维码。"
+      ],
+      "structured_facts": {
+        "minimum_ios": "17.4",
+        "supported_contexts": [
+          "email app",
+          "browser"
+        ],
+        "gesture": "touch and hold",
+        "action": "Add eSIM",
+        "regional_restrictions_apply": true
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/118669",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "iOS 17.4起在邮件或浏览器长按运营商二维码添加 eSIM，可按提示输入运营商确认码。"
+        },
+        {
+          "url": "https://support.apple.com/zh-cn/123879",
+          "publisher": "Apple 支持",
+          "tier": "S1",
+          "excerpt": "大陆版兼容 iPhone 在中国大陆境内不能安装境外运营商的 eSIM。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.iphone-activation-stalled",
+      "domain": "services_channels",
+      "subtopic": "esim_installation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "iPhone 已显示旅行线路，但激活卡住",
+      "title_en": "The travel line appears on iPhone but activation stalls",
+      "summary_zh": "已有有效套餐、机型支持且到了允许激活的地点时，先排查线路状态和运营商设置。未经运营商指示不要删 eSIM 重试，删除后可能要重新领卡。",
+      "summary_en": "If the plan is active, the phone is compatible and activation is allowed where you are, check the line and carrier settings first. Avoid deleting the eSIM unless the provider instructs you to. You would need a replacement profile.",
+      "applicability": {
+        "who": "可看到新增线路的 iPhone 用户",
+        "when": "已到套餐可激活地点仍未接入",
+        "conditions": [
+          "有 Wi-Fi 或热点并已确认套餐可用"
+        ],
+        "limitations": [
+          "只操作故障线路。检查无效就联系发卡方，不能保证旧二维码可复用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "切换一次飞行模式，查控制中心有无运营商。仍无则在蜂窝网络里关闭再打开该线路，必要时重启。",
+        "打开「设置 → 通用 → 关于本机」，查看 eSIM 运营商设置有无更新。记下原始报错。",
+        "「线路已经在手机里了，但一直不能激活。能先查开通状态吗？请先别注销号码。」"
+      ],
+      "actionable_steps_en": [
+        "Toggle Airplane Mode and check Control Center for the carrier. If the carrier is absent, turn the affected line off and on in Cellular, then restart if needed.",
+        "In Settings → General → About, check the eSIM carrier settings for an update. Note the exact error.",
+        "“The line is installed but won’t activate. Could you check its provisioning status first? Please keep the number active.”"
+      ],
+      "pitfalls_or_warnings": [
+        "只操作故障线路。检查无效就联系发卡方，不能保证旧二维码可复用。"
+      ],
+      "structured_facts": {
+        "line_visible": true,
+        "check_order": [
+          "airplane mode",
+          "line off and on",
+          "restart",
+          "carrier settings",
+          "provider support"
+        ],
+        "delete_as_first_step": false
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-ie/102478",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "Apple 激活排错顺序包括飞行模式、线路开关、重启、运营商设置和报错信息。"
+        },
+        {
+          "url": "https://support.apple.com/en-ie/102421",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "除运营商明确指示，不要为排障删除配置，删除后需要运营商重发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.ios-travel-arrival-prompt",
+      "domain": "services_channels",
+      "subtopic": "dual_sim_routing",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "iOS 26 落地弹出「仅旅行 eSIM」，要收原号短信怎么选",
+      "title_en": "iOS 26 arrival prompt when you still need texts on your home number",
+      "summary_zh": "若需原号码收短信且已确认漫游条件，选择旅行与原 eSIM 同时启用。系统用旅行卡走数据，原号仍可能产生漫游费。仅用纯流量旅行卡本身收不到原号普通短信。",
+      "summary_en": "If you need home-number SMS and have checked roaming terms, choose Travel eSIM and Current eSIM. Data uses the travel line, but the home line may still incur charges. A data-only travel line alone cannot receive your home number’s cellular texts.",
+      "applicability": {
+        "who": "出发前已添加旅行 eSIM 的双线路 iPhone 用户",
+        "when": "抵达时出现系统旅行卡选择提示",
+        "conditions": [
+          "iOS 26 或更新，机型可同时启用两条线路，原号具备当地漫游能力"
+        ],
+        "limitations": [
+          "提示可能不出现，返程自动恢复取决于地区。不能保证验证码送达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "没弹窗时，到「设置 → 蜂窝网络 → 蜂窝数据」确认数据线路，并检查原号是否打开。",
+        "返程后核对主号已启用，再关闭不用的旅行线路。",
+        "「我想用旅行卡上网，原号只接收短信。原号在中国能收短信吗？接听或语音信箱会收费吗？」"
+      ],
+      "actionable_steps_en": [
+        "If there is no prompt, check Settings → Cellular → Cellular Data and make sure the home line is on if needed.",
+        "On return, check that the home line is enabled and turn off unused travel lines.",
+        "“I want data on my travel line and texts on my home number. Can that number receive texts in China? Are incoming calls or voicemail chargeable?”"
+      ],
+      "pitfalls_or_warnings": [
+        "提示可能不出现，返程自动恢复取决于地区。不能保证验证码送达。"
+      ],
+      "structured_facts": {
+        "minimum_ios": "26",
+        "prompt_option": "Travel eSIM and Current eSIM",
+        "data_line_when_both": "travel",
+        "home_roaming_charges_possible": true,
+        "automatic_return_switch": "region dependent"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/118227",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "iOS 26起抵达提示可选择仅旅行线路或双线路，返程自动切换视地区而定。"
+        },
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/how-can-i-receive-sms-and-calls-while-connected-with-my-data-only-esim/9416F6CUOV28",
+          "publisher": "Airalo Help Center",
+          "tier": "S1",
+          "excerpt": "纯流量套餐无蜂窝语音和短信，需要另保留可用语音线路，原运营商可能计漫游费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.pixel-call-blocks-second-line",
+      "domain": "services_channels",
+      "subtopic": "dual_sim_routing",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "Pixel 正用境外号码通话，为什么漏接了本地来电",
+      "title_en": "Why a local call was missed while using the home line on Pixel",
+      "summary_zh": "在支持双卡的 Pixel 8、8 Pro 及更早机型上，一路通话时另一路不能同时接听，来电会转语音信箱。通话期间数据跟随通话卡，留意原号漫游。",
+      "summary_en": "On dual-SIM Pixel 8, 8 Pro and earlier models, a call on one line sends calls to the other to voicemail. Data during the call uses the calling SIM, so check roaming exposure on your home line.",
+      "applicability": {
+        "who": "Pixel 双卡用户，境外原号和中国本地卡都在用",
+        "when": "等司机或酒店回电时",
+        "conditions": [
+          "针对 Pixel 8、8 Pro 及以前的双卡机型"
+        ],
+        "limitations": [
+          "Pixel 8a 及以后有不同条件。语音信箱能否留言取决于线路服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "等本地回电时先结束另一线通话。在「设置 → 网络和互联网 → SIM 卡」分别核对通话、短信和数据卡。",
+        "拨出前想每次选卡，可把通话设成「每次询问」。",
+        "「刚才另一张卡在通话，我没接到。请再打一次这个中国号码。」"
+      ],
+      "actionable_steps_en": [
+        "Finish the other call while waiting for the local callback. In Settings → Network & internet → SIMs, check calls, texts and data separately.",
+        "For outgoing calls, choose Ask every time under Calls to pick the line each time.",
+        "“I missed your call while I was on my other line. Please call this Chinese number again.”"
+      ],
+      "pitfalls_or_warnings": [
+        "Pixel 8a 及以后有不同条件。语音信箱能否留言取决于线路服务。"
+      ],
+      "structured_facts": {
+        "phone_scope": "dual-SIM Pixel 8, Pixel 8 Pro and earlier",
+        "concurrent_incoming_on_other_line": false,
+        "during_call_data": "calling SIM",
+        "outgoing_preference": "Ask every time"
+      },
+      "sources": [
+        {
+          "url": "https://support.google.com/pixelphone/answer/9449293",
+          "publisher": "Google Pixel Help",
+          "tier": "S1",
+          "excerpt": "Pixel 8、8 Pro及更早机型通话时另一卡来电转语音信箱，通话期间用通话卡数据。8a及以后双通话条件另列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.airalo-android-call-option",
+      "domain": "services_channels",
+      "subtopic": "travel_plan_capabilities",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "安卓能选这张 Airalo 卡打电话，为什么还是打不通",
+      "title_en": "Android offers a call button for an Airalo line that cannot dial",
+      "summary_zh": "看订单里的套餐类型。标为 Data 或 Data-only 的套餐没有电话号码、普通通话和短信。安卓允许把它选成通话卡，也不会增加这些服务。",
+      "summary_en": "Check the purchased package. A Data or Data-only plan has no phone number, cellular calls or SMS. Android may still offer it for calls. Selecting it does not add voice service.",
+      "applicability": {
+        "who": "使用覆盖中国的 Airalo 纯流量套餐的安卓用户",
+        "when": "可以上网但拨不了酒店电话或收不到普通短信",
+        "conditions": [
+          "先确认订单确实是纯流量套餐"
+        ],
+        "limitations": [
+          "只适用于所述套餐。原号接听和语音信箱仍可能计费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看套餐详情。有 My eSIMs 标签时，选对应卡再点 View details。",
+        "要拨普通电话，选择已开通语音的本地卡或已确认漫游费用的原号。",
+        "「我现在只有上网流量，不能接普通电话。能在订单聊天里把集合点写给我吗？」"
+      ],
+      "actionable_steps_en": [
+        "Read the package details. If you see My eSIMs, select the line and tap View details.",
+        "For an ordinary call, choose a voice-enabled local SIM or your home line after checking roaming rates.",
+        "“I only have mobile data and can’t take regular calls. Could you send the meeting point in the booking chat?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只适用于所述套餐。原号接听和语音信箱仍可能计费。"
+      ],
+      "structured_facts": {
+        "provider": "Airalo",
+        "package": "Data only",
+        "voice": false,
+        "sms": false,
+        "phone_number_included": false,
+        "android_menu_proves_entitlement": false
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/how-can-i-make-calls-and-send-texts-with-my-esim/3CR1PNGN426T",
+          "publisher": "Airalo Help Center",
+          "tier": "S1",
+          "excerpt": "Android 可显示通话和短信选项，但套餐能力由订单决定，旧版界面可从 My eSIMs 进入 View details。"
+        },
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/how-can-i-receive-sms-and-calls-while-connected-with-my-data-only-esim/9416F6CUOV28",
+          "publisher": "Airalo Help Center",
+          "tier": "S1",
+          "excerpt": "Data-only 没有电话号码、蜂窝语音和短信。原号接听或语音信箱可能产生漫游费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.airalo-voice-network-check",
+      "domain": "services_channels",
+      "subtopic": "travel_plan_capabilities",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "Airalo 套餐明确含通话，到了覆盖区仍不能拨号",
+      "title_en": "Troubleshoot an Airalo voice plan inside its coverage area",
+      "summary_zh": "若订单明确包含 Data / Calls / Texts，先确认已安装、当前位置在覆盖区、通话和短信都选对线路。仍不通时仅在套餐列出的合作网络中排查。",
+      "summary_en": "For an order explicitly including Data / Calls / Texts, verify installation, local coverage and the selected voice and SMS lines. If service still fails, check only the partner networks listed for the plan.",
+      "applicability": {
+        "who": "使用 Airalo 含通话短信套餐的旅客",
+        "when": "到达套餐覆盖的中国目的地后通话失败",
+        "conditions": [
+          "订单确实含语音和短信，应用显示 My eSIMs 和可用网络列表"
+        ],
+        "limitations": [
+          "纯流量卡不能靠手动选网获得语音，不保证提供中国本地号码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 My eSIMs 中选该卡，点 View details，记下允许使用的网络。",
+        "按设备的移动网络设置，在该线路手动选择列表内的网络。仍失败请让发卡方核查。",
+        "「订单含通话和短信，我也选了列出的网络。能查一下这条线路在这里的语音服务吗？」"
+      ],
+      "actionable_steps_en": [
+        "Select the line in My eSIMs and open View details to identify supported networks.",
+        "Use the device’s mobile network settings for this line to select a listed network manually. Contact the provider if the problem persists.",
+        "“My order includes calls and texts, and I selected a listed network. Can you check voice service for this line here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "纯流量卡不能靠手动选网获得语音，不保证提供中国本地号码。"
+      ],
+      "structured_facts": {
+        "provider": "Airalo",
+        "package": "Data / Calls / Texts",
+        "checks": [
+          "installation",
+          "coverage",
+          "voice and SMS routing",
+          "listed partner network"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/how-can-i-make-calls-and-send-texts-with-my-esim/3CR1PNGN426T",
+          "publisher": "Airalo Help Center",
+          "tier": "S1",
+          "excerpt": "含通话短信的套餐应核查安装、默认线路及覆盖，仍失败可在详情查看允许网络并手动选网。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.verizon-travelpass-session",
+      "domain": "services_channels",
+      "subtopic": "international_roaming",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "已买本地卡，Verizon 为什么仍提示 TravelPass 启动",
+      "title_en": "Why Verizon TravelPass started despite having a local SIM",
+      "summary_zh": "Verizon 的 TravelPass 覆盖中国。符合条件且已开此服务的手机线路，拨打或接听电话、发送短信或使用数据均可启动 24 小时服务，后台邮件同步也可能触发。",
+      "summary_en": "China is on Verizon’s TravelPass list. On an enrolled mobile line, making or answering a call, sending a text or using data can start a 24-hour session. Background email sync can count as data.",
+      "applicability": {
+        "who": "保留美国 Verizon TravelPass 手机线路的旅客",
+        "when": "收到启用提示或想改由本地卡上网",
+        "conditions": [
+          "本条针对已启用该服务的 Verizon 手机线路"
+        ],
+        "limitations": [
+          "不适用于所有美国运营商或其他国际包。实际费用、赠送天数和账单由原运营商确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "检查是否用原号接听、发短信或走了后台数据，把提示时间与使用记录对照。",
+        "「我已经用了中国本地卡，能帮我查原号这次服务从什么时候开始、什么用量触发的吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check calls, outgoing texts and background data on the US line against the session notice.",
+        "“I’m using a local Chinese SIM. Could you check when the session on my US line started and what usage triggered it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于所有美国运营商或其他国际包。实际费用、赠送天数和账单由原运营商确认。"
+      ],
+      "structured_facts": {
+        "carrier": "Verizon US",
+        "product": "TravelPass",
+        "destination": "China",
+        "session_hours": 24,
+        "possible_triggers": [
+          "outgoing call",
+          "answered call",
+          "outgoing SMS",
+          "data including background sync"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.verizon.com/plans/travelpass-countries/",
+          "tier": "S1",
+          "publisher": "Verizon",
+          "excerpt": "TravelPass 目的地清单列有 China。"
+        },
+        {
+          "url": "https://www.verizon.com/support/travelpass-faqs/",
+          "tier": "S1",
+          "publisher": "Verizon",
+          "excerpt": "TravelPass 手机线路可由拨接电话、发短信或数据启动24小时服务段，邮件同步等后台数据亦可触发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.iphone-roaming-no-service",
+      "domain": "services_channels",
+      "subtopic": "international_roaming",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "iPhone 已买中国漫游包，落地仍显示无服务",
+      "title_en": "No service after landing with a China roaming plan on iPhone",
+      "summary_zh": "先确认原运营商已开通中国大陆漫游及数据资费。若落地时间显示错误，启用自动日期时间，再用飞行模式重新搜网。双卡时仅检查要漫游的那条线路。",
+      "summary_en": "Confirm mainland China coverage, roaming activation and rates with your home carrier. If the clock is wrong, set it automatically. Reconnect using Airplane Mode and check the intended roaming line on a dual-SIM device.",
+      "applicability": {
+        "who": "用境外原号漫游上网的 iPhone 用户",
+        "when": "落地后显示无服务或仅 SOS",
+        "conditions": [
+          "原运营商已确认套餐在当地可用，确实要使用该线路漫游数据"
+        ],
+        "limitations": [
+          "不适用于只想用中国本地卡上网的人。开错线路可能产生额外费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "时间不对时进「设置 → 通用 → 日期与时间」打开自动设置。飞行模式开约30秒再关闭。",
+        "打开蜂窝数据，双卡先点计划漫游的号码，在蜂窝数据选项核对数据漫游。仍无服务就联系原运营商。",
+        "「我在中国大陆，已买漫游包但手机无服务。请核对这条线的开通状态和适用网络。」"
+      ],
+      "actionable_steps_en": [
+        "If the clock is wrong, enable Set Automatically in Settings → General → Date & Time. Turn Airplane Mode on for about 30 seconds, then off.",
+        "Enable cellular data, select the intended number on dual SIM and check Data Roaming under Cellular Data Options. Contact your carrier if there is still no service.",
+        "“I’m in mainland China with a roaming plan but have no service. Could you check activation and the networks I can use?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于只想用中国本地卡上网的人。开错线路可能产生额外费用。"
+      ],
+      "structured_facts": {
+        "device": "iPhone",
+        "line": "home line with confirmed roaming plan",
+        "airplane_mode_seconds_approx": 30,
+        "escalation": "home carrier"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/109037",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "Apple 漫游到达排障包括自动日期时间、飞行模式约30秒及按号码检查漫游选项，资费先咨询原运营商。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.beijing-reserved-sim-pickup",
+      "domain": "services_channels",
+      "subtopic": "local_sim_application",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京机场预申请的 SIM 卡，首都还是大兴领取",
+      "title_en": "Which Beijing airport handles your reserved SIM pickup",
+      "summary_zh": "北京英文指南列出的预申请渠道中，中国联通在大兴机场「北京服务」领取，中国移动在首都机场「北京服务」领取。线下新申请另可找移动、联通、电信自营厅，携使用者护照。",
+      "summary_en": "For the online reservation routes in Beijing’s guide, collect China Unicom at Daxing and China Mobile at Capital, both at Beijing Service counters. For a new walk-in application, bring the user’s passport to a directly operated China Mobile, Unicom or Telecom store.",
+      "applicability": {
+        "who": "准备按北京官方指南预申请或已下单的外籍旅客",
+        "when": "预订前、改降其他机场或找不到取卡点",
+        "conditions": [
+          "仅限该指南所列预申请产品和渠道"
+        ],
+        "limitations": [
+          "不可推定可跨机场领卡，也不能把现场重新开户视为原订单自动取消。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先对照预订单运营商、机场代码和领取地址。若不一致，先问原渠道能否变更。",
+        "「我预约的是这张卡，但航班换了机场。这里能领取原订单吗？如果不能，原订单怎么处理？」"
+      ],
+      "actionable_steps_en": [
+        "Match the provider, airport code and pickup address on the order. Ask the original channel about changes if they differ.",
+        "“I reserved this SIM but my arrival airport changed. Can I collect the original order here? If not, what should I do with that order?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不可推定可跨机场领卡，也不能把现场重新开户视为原订单自动取消。"
+      ],
+      "structured_facts": {
+        "online_pickup": {
+          "China Unicom": "PKX",
+          "China Mobile": "PEK"
+        },
+        "counter": "Beijing Service",
+        "walk_in_operators": [
+          "China Mobile",
+          "China Unicom",
+          "China Telecom"
+        ],
+        "document": "user passport"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "北京英文办卡指南将线上预申请分为联通大兴取卡和移动首都取卡，另列三家运营商直营厅线下申请与护照要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.futian-group-visa-sim",
+      "domain": "services_channels",
+      "subtopic": "local_sim_application",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田，团签旅客去营业厅开卡带什么",
+      "title_en": "Documents for a group-visa traveller getting a SIM in Futian",
+      "summary_zh": "深圳福田指引列出中国电信、移动和联通营业厅。持团体签证入境的成年申请人，需带本人护照和团签到店核验，不能只靠领队口头确认。",
+      "summary_en": "Futian’s guidance lists China Telecom, China Mobile and China Unicom stores. Adults who entered on a group visa should bring their own passport and the group visa for in-person identity checks.",
+      "applicability": {
+        "who": "团体签证入境并需本人办本地号的成年人",
+        "when": "在深圳福田前往运营商网点前",
+        "conditions": [
+          "福田区2023年双语指南所述团签情形"
+        ],
+        "limitations": [
+          "此处只列开卡材料，不判断入境资格。团签的可接受出示形式和网点能力须到店前确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先请领队协助准备团签，联系拟去的运营商确认能验外籍护照和团签，再本人到柜台。",
+        "「我是团签入境，护照在这里。团签要带哪种文件？这个营业厅能做本人实名核验吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the tour leader to help arrange the group visa document. Confirm the branch can check it and your passport before going in person.",
+        "“I entered on a group visa and have my passport. What form of the group visa should I bring? Can this branch complete my identity check?”"
+      ],
+      "pitfalls_or_warnings": [
+        "此处只列开卡材料，不判断入境资格。团签的可接受出示形式和网点能力须到店前确认。"
+      ],
+      "structured_facts": {
+        "district": "Futian",
+        "guide_year": 2023,
+        "documents": [
+          "personal passport",
+          "group visa"
+        ],
+        "in_person_check": true,
+        "operators": [
+          "China Telecom",
+          "China Mobile",
+          "China Unicom"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/bmxx/qfzhggj/gzdt/content/post_10934388.html",
+          "publisher": "深圳市福田区人民政府",
+          "tier": "S1",
+          "excerpt": "福田区双语指南步骤一至四列出团签材料、三家运营商、本人到店核验及签约流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r3.services_channels.futian-under-16-documents",
+      "domain": "services_channels",
+      "subtopic": "local_sim_application",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田，孩子未满 16 岁能自己办卡吗",
+      "title_en": "Getting a SIM for a child under 16 in Futian",
+      "summary_zh": "按福田区指南，未满 16 岁应由法定代理人亲自到营业厅代办，准备代理人和孩子各自的有效身份证件，以及监护关系证明。",
+      "summary_en": "Futian’s guide directs the legal representative to apply in person for a child under 16. Bring valid ID for both the representative and the child, plus proof of guardianship.",
+      "applicability": {
+        "who": "为未满16岁外籍孩子申请号码的法定代理人",
+        "when": "准备在福田营业厅办卡",
+        "conditions": [
+          "限福田区2023年指引描述的办理场景"
+        ],
+        "limitations": [
+          "外文证明格式、是否需要翻译及孩子是否须到场，指南未明确，先向受理网点核对。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系移动、联通或电信拟办理的网点，先说明孩子年龄和证件签发地。",
+        "「我给未满十六岁的孩子办电话卡。两本护照和这份监护证明可以吗？需要译文或孩子到场吗？」"
+      ],
+      "actionable_steps_en": [
+        "Tell the China Mobile, Unicom or Telecom branch the child’s age and where the documents were issued.",
+        "“I’m applying for a SIM for my child under 16. Will these two passports and this proof of guardianship work? Is a translation required, and must my child attend?”"
+      ],
+      "pitfalls_or_warnings": [
+        "外文证明格式、是否需要翻译及孩子是否须到场，指南未明确，先向受理网点核对。"
+      ],
+      "structured_facts": {
+        "district": "Futian",
+        "guide_year": 2023,
+        "age_less_than": 16,
+        "applicant": "legal representative in person",
+        "required": [
+          "representative ID",
+          "child ID",
+          "proof of guardianship"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/bmxx/qfzhggj/gzdt/content/post_10934388.html",
+          "publisher": "深圳市福田区人民政府",
+          "tier": "S1",
+          "excerpt": "福田区办卡指南第三步注意事项第2项，未满16岁由法定代理人到厅，准备双方有效身份证件和监护关系证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r3.services_channels.beijing-mobile-replacement",
+      "domain": "services_channels",
+      "subtopic": "sim_replacement",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "北京移动实体卡丢失或损坏，怎样保留原号补卡",
+      "title_en": "Replacing a lost or damaged Beijing Mobile SIM on the existing line",
+      "summary_zh": "按北京移动入网协议，本人到营业网点补换卡要带登记时使用的有效证件原件。用护照登记的请带该有效护照。补换卡可能收费。",
+      "summary_en": "Under Beijing Mobile’s service agreement, bring the original valid identity document registered to the line to a service outlet. For a passport registration, take that passport. A replacement fee may apply.",
+      "applicability": {
+        "who": "北京移动实名实体卡本人",
+        "when": "实体卡损坏或遗失，想继续使用原号",
+        "conditions": [
+          "属于北京移动且适用所引协议，本人到店办理"
+        ],
+        "limitations": [
+          "证件更换、号码已销户或跨省补卡另核，不能保证恢复原号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若卡已遗失先联系运营商挂失，再确认哪家北京移动网点能核验原证件。",
+        "「这张卡原来用护照登记。我想补原号码的卡，不另开新号。请核对证件和费用。」"
+      ],
+      "actionable_steps_en": [
+        "If lost, report the loss to the carrier first. Confirm which Beijing Mobile outlet can check your registered document.",
+        "“I registered with a passport. I need a replacement SIM for my existing number. Could you check the document and fee before proceeding?”"
+      ],
+      "pitfalls_or_warnings": [
+        "证件更换、号码已销户或跨省补卡另核，不能保证恢复原号。"
+      ],
+      "structured_facts": {
+        "operator": "China Mobile Beijing",
+        "reason": [
+          "lost SIM",
+          "damaged SIM"
+        ],
+        "channel": "service outlet",
+        "required": "original valid registered ID",
+        "fee_possible": true
+      },
+      "sources": [
+        {
+          "url": "https://service.bj.10086.cn/bjyd/web/support/xieyi/xieyi.html",
+          "publisher": "中国移动北京公司",
+          "tier": "S1",
+          "excerpt": "北京移动客户入网服务协议第二部分第5项。SIM卡丢失或损坏，补换卡凭登记的有效证件原件到营业网点，可能收费。"
+        },
+        {
+          "url": "https://rsj.weihai.gov.cn/art/2025/7/11/art_45707_5640985.html",
+          "publisher": "威海市人力资源和社会保障局",
+          "tier": "S1",
+          "excerpt": "手机号遗失可先致电运营商挂失。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.gd-telecom-away-replacement",
+      "domain": "services_channels",
+      "subtopic": "sim_replacement",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "广东电信卡在外地丢了，附近哪家能补",
+      "title_en": "Lost a Guangdong Telecom SIM away from its home area",
+      "summary_zh": "广东电信对异地补卡的指引是拨打所在地 10000，先问能办理的营业厅和条件。只有实名制客户可申请，护照登记能否在当地核验还要确认。",
+      "summary_en": "Guangdong Telecom directs travellers to call the local 10000 service line to find an eligible replacement outlet and check requirements. The service is limited to real-name customers. Confirm whether the outlet can verify a passport registration.",
+      "applicability": {
+        "who": "人在号码归属地以外的广东电信实名用户",
+        "when": "在中国内地异地遗失手机卡",
+        "conditions": [
+          "广东电信售后指南，向现所在地客服查询"
+        ],
+        "limitations": [
+          "实名是必要条件，不能据此认定每个营业厅都能异地办理或接受每种证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明号码归属地、当前位置和原登记证件类型，问清能受理的具体厅名和要带的原件。",
+        "「我用外国护照在广东办的电信卡，现在人在外地。哪家营业厅能用护照异地补卡？我需要带什么？」"
+      ],
+      "actionable_steps_en": [
+        "Give the home service area, current city and registered document type. Ask for the exact outlet and required originals.",
+        "“My Guangdong Telecom SIM was registered with a foreign passport. Which outlet here can replace it using that passport? What should I bring?”"
+      ],
+      "pitfalls_or_warnings": [
+        "实名是必要条件，不能据此认定每个营业厅都能异地办理或接受每种证件。"
+      ],
+      "structured_facts": {
+        "operator": "China Telecom Guangdong",
+        "local_inquiry": "10000",
+        "real_name_required": true,
+        "confirm": [
+          "eligible outlet",
+          "passport support",
+          "documents"
+        ],
+        "home_province": "Guangdong"
+      },
+      "sources": [
+        {
+          "url": "https://m.gd.189.cn/support/servguide/guide/tydrxmj.html",
+          "publisher": "中国电信广东公司",
+          "tier": "S1",
+          "excerpt": "广东电信售后指南紧急服务，异地补卡只面向实名客户，要向所在地10000核实受理厅和条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.beijing-mobile-balance-exit",
+      "domain": "services_channels",
+      "subtopic": "account_closure",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "北京移动销户前，余额能不能转走",
+      "title_en": "Can you transfer a Beijing Mobile balance before leaving China",
+      "summary_zh": "北京移动协议允许未参加赠送、优惠等营销活动的用户在销户时预约，将余额一次转至另一个有效北京移动号码账户。参加活动时看相应约定。",
+      "summary_en": "Under Beijing Mobile’s agreement, customers without relevant promotional offers may request a one-time balance transfer to another active Beijing Mobile account at closure. Promotions have their own terms.",
+      "applicability": {
+        "who": "适用所引协议、仍有余额的北京移动用户",
+        "when": "离境前准备注销号码",
+        "conditions": [
+          "到北京移动营业网点，持登记的有效证件，先结清费用"
+        ],
+        "limitations": [
+          "非现金退款承诺，也不保证能转至其他运营商或其他省份的号码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "号码可能重新发放。先核对并解除相关应用绑定，到厅分清实际余额和促销赠送部分。",
+        "「我想正式销户。扣完应付费用还有多少？可以预约一次转入另一个有效的北京移动账户吗？」"
+      ],
+      "actionable_steps_en": [
+        "The number may be reassigned. Unlink associated apps before closure, then ask the outlet to separate paid and promotional balances.",
+        "“I’d like to close this account. What remains after outstanding charges? Can I request a one-time transfer to another active Beijing Mobile account?”"
+      ],
+      "pitfalls_or_warnings": [
+        "非现金退款承诺，也不保证能转至其他运营商或其他省份的号码。"
+      ],
+      "structured_facts": {
+        "operator": "China Mobile Beijing",
+        "outstanding_charges": "settle before closure",
+        "balance_option": "one-time transfer by request",
+        "recipient": "another active Beijing Mobile number",
+        "promotions": "subject to separate agreement"
+      },
+      "sources": [
+        {
+          "url": "https://service.bj.10086.cn/bjyd/web/support/xieyi/xieyi.html",
+          "publisher": "中国移动北京公司",
+          "tier": "S1",
+          "excerpt": "北京移动客户入网协议的销户和余额条款。到网点出示登记证件并结清费用，未参加相关营销活动可预约一次性转余额。"
+        },
+        {
+          "url": "https://rsj.weihai.gov.cn/art/2025/7/11/art_45707_5640985.html",
+          "publisher": "威海市人力资源和社会保障局",
+          "tier": "S1",
+          "excerpt": "号码可能重新发放，销户前应先解除原号码与应用的绑定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r3.services_channels.unicom-unbilled-exit",
+      "domain": "services_channels",
+      "subtopic": "account_closure",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "联通离境销户，为什么还有未出账费用",
+      "title_en": "Closing a China Unicom line before the final bill is ready",
+      "summary_zh": "适用所引联通协议时，销户需有效身份证件原件并结清费用。后付费当月未出账，或预付余额可能不足时，联通可要求预存费用，次月按约结算后退还剩余部分。",
+      "summary_en": "Where this China Unicom agreement applies, bring original valid ID and settle charges. If a postpaid bill is pending or prepaid funds may fall short, Unicom may require an advance payment. Any remainder is returned after settlement the following month under the agreement.",
+      "applicability": {
+        "who": "准备销户且尚有未结费用的联通用户",
+        "when": "离境前最后一个账期",
+        "conditions": [
+          "本人合同含所引结算条款且无其他约定，到联通营业厅核实"
+        ],
+        "limitations": [
+          "该官网入网协议含特定产品补充条款，不能推定所有套餐都要求预存或都能当场退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带有效证件原件及本人入网协议，到联通营业厅区分已出账、未出账和需预存的部分。",
+        "「我下月已不在中国。销户申请今天能受理吗？最后一次结算和余款退回怎么查询？」"
+      ],
+      "actionable_steps_en": [
+        "Take your original valid ID and service agreement to a Unicom outlet. Ask which charges are billed, pending or payable in advance.",
+        "“I’ll be outside China next month. Can you accept the closure request today? How can I check the final settlement and any refund?”"
+      ],
+      "pitfalls_or_warnings": [
+        "该官网入网协议含特定产品补充条款，不能推定所有套餐都要求预存或都能当场退款。"
+      ],
+      "structured_facts": {
+        "operator": "China Unicom",
+        "channel": "carrier branch",
+        "document": "original valid ID",
+        "advance_possible_when": [
+          "unbilled postpaid charges",
+          "potentially insufficient prepaid balance"
+        ],
+        "settlement": "following month under cited agreement"
+      },
+      "sources": [
+        {
+          "url": "https://akcard2.10010.com/active/ks/kuaishou/server.html",
+          "publisher": "中国联通",
+          "tier": "S1",
+          "excerpt": "联通客户入网协议第一条第七项、终止服务费用条款。持有效证件原件办理，未出账等情况可要求预存并在次月结算。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147428/n147498/n147770/n147880/c158937/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "国家移民管理局英文通信指引列明停用号码可到运营商营业厅办理销户。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.settlement"
+      ]
+    }
+  ]
+}

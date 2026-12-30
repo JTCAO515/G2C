@@ -1,0 +1,1854 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-stay-registration-and-reservations",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "hotels-homestays-and-checkin.reception.license-refusal",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reception",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "前台说没有涉外资质",
+      "title_en": "Turned away for lack of a foreign-guest permit",
+      "summary_zh": "公安部等部门明确要求旅馆不得以无涉外资质为由拒绝接待境外人员。",
+      "summary_en": "Hotels may not turn away overseas visitors on the grounds that they lack a special permit for foreign guests.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "酒店仅以无涉外资质为由拒住",
+        "conditions": [
+          "中国内地 · 酒店仅以无涉外资质为由拒住"
+        ],
+        "limitations": [
+          "仍需有可用房间并按规定查验身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请值班经理核对订单及证件，出示官方答复。",
+        "可说“请协助办理境外旅客住宿登记。”"
+      ],
+      "actionable_steps_en": [
+        "Show the duty manager the official reply, your booking and ID.",
+        "Ask the manager to help register you as an overseas guest."
+      ],
+      "pitfalls_or_warnings": [
+        "仍需有可用房间并按规定查验身份。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "酒店仅以无涉外资质为由拒住",
+        "first_action_zh": "请值班经理核对订单及证件，出示官方答复。",
+        "first_action_en": "Show the duty manager the official reply, your booking and ID."
+      },
+      "sources": [
+        {
+          "url": "https://caizhengju.hnhx.gov.cn/portal/zmhd/hygq/webinfo/2024/05/1718255213106456.htm",
+          "publisher": "滑县政府网站转载公安部等部门答复",
+          "tier": "S1",
+          "excerpt": "答复说明不得以无涉外资质拒客，旅馆查验证件并按时报送。"
+        },
+        {
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html",
+          "publisher": "商务部等七部门",
+          "tier": "S1",
+          "excerpt": "住宿便利措施涵盖资质限制、平台信息审核、外语、热线及境外卡受理环境。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.reception.listing-exclusion",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reception",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "预订页面标注不接待外宾",
+      "title_en": "A listing excludes foreign guests",
+      "summary_zh": "七部门要求平台和经营者不得违规发布拒接境外人员的信息，平台不应以资质要求设置接待门槛。",
+      "summary_en": "National guidance addresses improper exclusion notices by operators and platforms, including extra qualification barriers imposed by booking sites.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "房源页面出现境外旅客限制",
+        "conditions": [
+          "中国内地 · 房源页面出现境外旅客限制"
+        ],
+        "limitations": [
+          "单凭截图不能判断具体订单被拒的全部原因。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "截取房型、日期和提示，请平台核查限制依据。"
+      ],
+      "actionable_steps_en": [
+        "Save the room, dates and notice together and ask the platform to investigate."
+      ],
+      "pitfalls_or_warnings": [
+        "单凭截图不能判断具体订单被拒的全部原因。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "房源页面出现境外旅客限制",
+        "first_action_zh": "截取房型、日期和提示，请平台核查限制依据。",
+        "first_action_en": "Save the room, dates and notice together and ask the platform to investigate."
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html",
+          "publisher": "商务部等七部门",
+          "tier": "S1",
+          "excerpt": "住宿便利措施涵盖资质限制、平台信息审核、外语、热线及境外卡受理环境。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.reception.escalation",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reception",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "酒店卡在护照登记，找谁协助",
+      "title_en": "Help with a passport registration impasse",
+      "summary_zh": "移民管理政策咨询可拨12367。退订、房费等消费争议先找酒店和平台，协商无果再向12345或12315反映。",
+      "summary_en": "Call 12367 about immigration registration rules. Raise room charges or cancellation disputes with the hotel and platform first, then try 12345 or 12315 if unresolved.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "前台登记困难且订单可能受损",
+        "conditions": [
+          "中国内地 · 前台登记困难且订单可能受损"
+        ],
+        "limitations": [
+          "热线受理不等于当场安排房间或批准退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记下酒店名称、地址、拒住原因和订单号。",
+        "把登记求助与退款诉求分开说明。"
+      ],
+      "actionable_steps_en": [
+        "Record the property name, address, reason given and booking number.",
+        "Explain registration and refund issues separately."
+      ],
+      "pitfalls_or_warnings": [
+        "热线受理不等于当场安排房间或批准退款。"
+      ],
+      "structured_facts": {
+        "immigration_inquiries": "12367",
+        "consumer_complaints": [
+          "12345",
+          "12315"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html",
+          "publisher": "商务部等七部门",
+          "tier": "S1",
+          "excerpt": "住宿便利措施涵盖资质限制、平台信息审核、外语、热线及境外卡受理环境。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.reception.language",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reception",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "晚到时前台没人会英语",
+      "title_en": "Checking in without an English-speaking receptionist",
+      "summary_zh": "七部门鼓励有条件的住宿单位提供外语接待或翻译设备，具体班次的服务需单独确认。",
+      "summary_en": "The national guidance encourages language support and translation devices where feasible. Availability can vary by shift.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "需要外语协助办理入住",
+        "conditions": [
+          "中国内地 · 需要外语协助办理入住"
+        ],
+        "limitations": [
+          "不能据政策承诺每家酒店全天都有英语前台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前发消息确认晚班接待，带好中文店名和订单。"
+      ],
+      "actionable_steps_en": [
+        "Message the property about the night shift and keep its Chinese name and booking confirmation handy."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据政策承诺每家酒店全天都有英语前台。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "需要外语协助办理入住",
+        "first_action_zh": "提前发消息确认晚班接待，带好中文店名和订单。",
+        "first_action_en": "Message the property about the night shift and keep its Chinese name and booking confirmation handy."
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html",
+          "publisher": "商务部等七部门",
+          "tier": "S1",
+          "excerpt": "住宿便利措施涵盖资质限制、平台信息审核、外语、热线及境外卡受理环境。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.reception.hotel-report",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reception",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "住酒店由谁报住宿登记",
+      "title_en": "Who registers an overnight hotel stay?",
+      "summary_zh": "旅馆查验证件、办理登记，并在24小时内向当地公安机关报送境外旅客的住宿登记表。",
+      "summary_en": "Hotel staff check your ID, register your stay and report it to local police within 24 hours.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "外国人在中国内地旅馆入住",
+        "conditions": [
+          "中国内地 · 外国人在中国内地旅馆入住"
+        ],
+        "limitations": [
+          "仅在平台下单不能代替前台登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住时出示有效身份证件并确认前台已登记本人。"
+      ],
+      "actionable_steps_en": [
+        "Present valid identification at check-in and confirm that reception registered you."
+      ],
+      "pitfalls_or_warnings": [
+        "仅在平台下单不能代替前台登记。"
+      ],
+      "structured_facts": {
+        "reporter": "hotel",
+        "reporting_window_hours": 24
+      },
+      "sources": [
+        {
+          "url": "https://caizhengju.hnhx.gov.cn/portal/zmhd/hygq/webinfo/2024/05/1718255213106456.htm",
+          "publisher": "滑县政府网站转载公安部等部门答复",
+          "tier": "S1",
+          "excerpt": "答复说明不得以无涉外资质拒客，旅馆查验证件并按时报送。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网上办理公告明确旅馆申报、非旅馆时限及线上线下同等效力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.homestay-type",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "民宿究竟由谁登记",
+      "title_en": "Is a homestay registered like a hotel?",
+      "summary_zh": "登记责任取决于是否属于旅馆住宿。非旅馆住所由外国人本人或留宿人在入住后24小时内向居住地公安机关登记。",
+      "summary_en": "The route depends on whether the stay is registered as hotel accommodation. For a non-hotel stay, the guest or host must register with local police within 24 hours of check-in.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "民宿、公寓或短租房登记方式不明确",
+        "conditions": [
+          "中国内地 · 民宿、公寓或短租房登记方式不明确"
+        ],
+        "limitations": [
+          "平台“民宿”标签本身不能证明已经申报。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住前问经营者是否按旅馆办理报送。",
+        "归类不清时立即向属地派出所或12367核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the operator files hotel registrations.",
+        "If unclear, check promptly with local police or 12367."
+      ],
+      "pitfalls_or_warnings": [
+        "平台“民宿”标签本身不能证明已经申报。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "民宿、公寓或短租房登记方式不明确",
+        "first_action_zh": "入住前问经营者是否按旅馆办理报送。",
+        "first_action_en": "Ask whether the operator files hotel registrations."
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网上办理公告明确旅馆申报、非旅馆时限及线上线下同等效力。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.move-to-friend",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "从酒店搬去朋友家",
+      "title_en": "Moving from a hotel to a friend’s home",
+      "summary_zh": "首次借住亲友私宅，需要针对新住所办理住宿登记，时限从入住该住所起算24小时。",
+      "summary_en": "On your first stay at a friend's private home, register that address within 24 hours of moving in.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "外国人首次在亲友家借住",
+        "conditions": [
+          "中国内地 · 外国人首次在亲友家借住"
+        ],
+        "limitations": [
+          "先前酒店的报送不覆盖新的私宅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请朋友准备详细住址，在入住当天一起办理。"
+      ],
+      "actionable_steps_en": [
+        "Ask your friend for the full address and arrange registration together on arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "先前酒店的报送不覆盖新的私宅。"
+      ],
+      "structured_facts": {
+        "deadline_hours_from_checkin": 24
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网上办理公告明确旅馆申报、非旅馆时限及线上线下同等效力。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.nationwide",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "所在城市能否网上申报",
+      "title_en": "Is online filing available outside the pilot areas?",
+      "summary_zh": "自2026年9月21日起，国家移民管理局在全国推广旅馆以外住宿网上登记，和现场办理效力相同。",
+      "summary_en": "On 21 September 2026, China extended online non-hotel registration nationwide. A completed online registration has the same effect as an in-person one.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "中国内地各地旅馆外住宿",
+        "conditions": [
+          "中国内地 · 中国内地各地旅馆外住宿"
+        ],
+        "limitations": [
+          "仍可到居住地公安机关现场办理，线上办理不延长24小时时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入移民局12367应用或微信、支付宝同名小程序，在外国人服务中选住宿登记。"
+      ],
+      "actionable_steps_en": [
+        "Open 移民局12367 in the app or on WeChat or Alipay and select accommodation registration under services for foreigners."
+      ],
+      "pitfalls_or_warnings": [
+        "仍可到居住地公安机关现场办理，线上办理不延长24小时时限。"
+      ],
+      "structured_facts": {
+        "effective_from": "2026-09-21",
+        "scope": "mainland_china_non_hotel",
+        "deadline_hours_from_checkin": 24,
+        "mini_program": "移民局12367"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网上办理公告明确旅馆申报、非旅馆时限及线上线下同等效力。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.first-host",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "第一次租住他人的房子",
+      "title_en": "First online filing at a rented home",
+      "summary_zh": "租住或借住他人住所时，首次网上办理应由留宿人协助。留宿人可以是中国公民或外国人。",
+      "summary_en": "For your first online registration in someone else's home, have the host assist. The host can be Chinese or a foreign national.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "首次通过国家平台申报租住或借住",
+        "conditions": [
+          "中国内地 · 首次通过国家平台申报租住或借住"
+        ],
+        "limitations": [
+          "自己过去住过酒店，不等于已在该平台登记过这一住所。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前约好房东或留宿人通过官方平台代办，不能完成就去属地派出所。"
+      ],
+      "actionable_steps_en": [
+        "Arrange for the host to file via the official platform. Go to the local police station if it fails."
+      ],
+      "pitfalls_or_warnings": [
+        "自己过去住过酒店，不等于已在该平台登记过这一住所。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "首次通过国家平台申报租住或借住",
+        "first_action_zh": "提前约好房东或留宿人通过官方平台代办，不能完成就去属地派出所。",
+        "first_action_en": "Arrange for the host to file via the official platform. Go to the local police station if it fails."
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795784/c1812634/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "办事指南列出谁可代办、自办及网上未成功时的现场办理要求。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n241201/c241229/content.html",
+          "publisher": "National Immigration Administration",
+          "tier": "S1",
+          "excerpt": "The guide explains registration by a host and in-person filing after an unsuccessful online attempt."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.guest-document",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "代办时护照信息识别错了",
+      "title_en": "Incorrect passport details in a host filing",
+      "summary_zh": "留宿人代办时上传住客证件资料页照片，系统识别错误可手动更正。",
+      "summary_en": "The host uploads a photo of the guest’s ID data page. Incorrectly recognized details can be corrected manually.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "留宿人在国家平台为住客代办",
+        "conditions": [
+          "中国内地 · 留宿人在国家平台为住客代办"
+        ],
+        "limitations": [
+          "仅通过官方办理页面提交证件资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照原件检查识别结果，填齐红星必填项再继续。"
+      ],
+      "actionable_steps_en": [
+        "Compare the fields with the original and complete the required fields marked in red."
+      ],
+      "pitfalls_or_warnings": [
+        "仅通过官方办理页面提交证件资料。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "留宿人在国家平台为住客代办",
+        "first_action_zh": "对照原件检查识别结果，填齐红星必填项再继续。",
+        "first_action_en": "Compare the fields with the original and complete the required fields marked in red."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n241201/c241247/content.html",
+          "publisher": "National Immigration Administration",
+          "tier": "S1",
+          "excerpt": "The host guide covers identity checks, the guest document, address evidence and the local station."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.address-proof",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "住址首次申报要哪些房屋材料",
+      "title_en": "Proof for a first address filing",
+      "summary_zh": "国家移民局代办指南列出首次登记该地址所需的不动产权证或购房合同。配偶名下房屋还要上传结婚证。",
+      "summary_en": "The host guide calls for a property ownership certificate or home purchase contract on first filing at an address. A spouse-owned home also requires a marriage certificate.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "留宿人为该房屋首次网上申报",
+        "conditions": [
+          "中国内地 · 留宿人为该房屋首次网上申报"
+        ],
+        "limitations": [
+          "这是国家平台留宿人代办流程，不是所有线下窗口的统一材料清单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先让留宿人核对房屋和产权人信息，再按页面要求上传证明。"
+      ],
+      "actionable_steps_en": [
+        "Have the host verify the address and owner and upload the requested documents."
+      ],
+      "pitfalls_or_warnings": [
+        "这是国家平台留宿人代办流程，不是所有线下窗口的统一材料清单。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "留宿人为该房屋首次网上申报",
+        "first_action_zh": "先让留宿人核对房屋和产权人信息，再按页面要求上传证明。",
+        "first_action_en": "Have the host verify the address and owner and upload the requested documents."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n241201/c241247/content.html",
+          "publisher": "National Immigration Administration",
+          "tier": "S1",
+          "excerpt": "The host guide covers identity checks, the guest document, address evidence and the local station."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.jurisdiction",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "地图定位后仍缺详细地址",
+      "title_en": "Finishing the address and police station fields",
+      "summary_zh": "选择地图或行政区后，还要手填详细地址。系统按街道或乡镇列出相关派出所。",
+      "summary_en": "After using the map or area selector, add the detailed address. The system lists police stations for that subdistrict or township.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "国家平台代办时卡在住所信息",
+        "conditions": [
+          "中国内地 · 国家平台代办时卡在住所信息"
+        ],
+        "limitations": [
+          "不要只凭距离选择派出所。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按房屋资料补全楼栋房号，核对街道再选管辖派出所。"
+      ],
+      "actionable_steps_en": [
+        "Enter the building and unit from the property records, verify the subdistrict and select the responsible station."
+      ],
+      "pitfalls_or_warnings": [
+        "不要只凭距离选择派出所。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "国家平台代办时卡在住所信息",
+        "first_action_zh": "按房屋资料补全楼栋房号，核对街道再选管辖派出所。",
+        "first_action_en": "Enter the building and unit from the property records, verify the subdistrict and select the responsible station."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n241201/c241247/content.html",
+          "publisher": "National Immigration Administration",
+          "tier": "S1",
+          "excerpt": "The host guide covers identity checks, the guest document, address evidence and the local station."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.repeat",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "同一住址再次借住怎么办",
+      "title_en": "Registering again at a previous address",
+      "summary_zh": "曾在国家平台办过该住所登记的外国人，需要再登记时可从记录自办。借住他人家时验证信息可能发给留宿人。",
+      "summary_en": "If you registered that address through the national platform before, you can use the prior record to register again when required. Verification for another person's home goes to the host.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "同一非旅馆住所需重复登记",
+        "conditions": [
+          "中国内地 · 同一非旅馆住所需重复登记"
+        ],
+        "limitations": [
+          "旧日期不会自动变成本次入住记录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开登记记录查询，选择再次登记，与留宿人一起核验。",
+        "更新本次入住日期、时长和住宿性质。"
+      ],
+      "actionable_steps_en": [
+        "Find the record, select repeat registration and verify with the host.",
+        "Update the arrival date, length and type of stay."
+      ],
+      "pitfalls_or_warnings": [
+        "旧日期不会自动变成本次入住记录。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "同一非旅馆住所需重复登记",
+        "first_action_zh": "打开登记记录查询，选择再次登记，与留宿人一起核验。",
+        "first_action_en": "Find the record, select repeat registration and verify with the host."
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n241201/c241343/content.html",
+          "publisher": "National Immigration Administration",
+          "tier": "S1",
+          "excerpt": "The repeat-registration guide explains record lookup, verification and fields to update."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.own-home",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "配偶名下自住房，旅行回来要再登记吗",
+      "title_en": "Returning to a home owned by your spouse",
+      "summary_zh": "已按规定登记的境内自有住所，包括本人或配偶所有的房子。境内外旅行后返回该住所无需再次登记。",
+      "summary_en": "A previously registered home owned by you or your spouse in mainland China qualifies for the return-from-travel exemption.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "外国人旅行后回已登记的自有住所",
+        "conditions": [
+          "中国内地 · 外国人旅行后回已登记的自有住所"
+        ],
+        "limitations": [
+          "首次入住仍需办理，父母或朋友的房屋不能仅凭亲友关系套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对上次登记地址和此次返回的房屋是否相同。"
+      ],
+      "actionable_steps_en": [
+        "Check that the registered address matches the home you are returning to."
+      ],
+      "pitfalls_or_warnings": [
+        "首次入住仍需办理，父母或朋友的房屋不能仅凭亲友关系套用。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "外国人旅行后回已登记的自有住所",
+        "first_action_zh": "核对上次登记地址和此次返回的房屋是否相同。",
+        "first_action_en": "Check that the registered address matches the home you are returning to."
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.usual-residence",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "长期住址的再次登记例外",
+      "title_en": "Returning to a registered long-term residence",
+      "summary_zh": "持居留证件或永久居留证件者，在同一证件有效期内旅行后返回已登记的境内经常住所，可免再次登记。",
+      "summary_en": "Holders of a residence permit or permanent residence document can return from travel to their registered usual residence without re-registering during the validity of the same document.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "居留证件持有人旅行后回经常住所",
+        "conditions": [
+          "中国内地 · 居留证件持有人旅行后回经常住所"
+        ],
+        "limitations": [
+          "短期游客多次借住同一房屋不能直接套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对证件、既有登记及住址。经常住所指长期居住或计划长期居住的住所，长期指超过180日。"
+      ],
+      "actionable_steps_en": [
+        "Check the document, address and previous filing. The residence must be for an actual or planned stay of more than 180 days."
+      ],
+      "pitfalls_or_warnings": [
+        "短期游客多次借住同一房屋不能直接套用。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "居留证件持有人旅行后回经常住所",
+        "first_action_zh": "核对证件、既有登记及住址。经常住所指长期居住或计划长期居住的住所，长期指超过180日。",
+        "first_action_en": "Check the document, address and previous filing. The residence must be for an actual or planned stay of more than 180 days."
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.failed",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "网上没办成，能等到明天吗",
+      "title_en": "Online registration failed near the deadline",
+      "summary_zh": "网上办理未成功应去派出所现场办理。规定时限仍是入住后24小时，未按规定登记可能被警告并处罚款。",
+      "summary_en": "If online registration fails, complete it at the local police station within the original 24-hour window. Noncompliance can lead to a warning and possibly a fine.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "旅馆以外网上登记异常",
+        "conditions": [
+          "中国内地 · 旅馆以外网上登记异常"
+        ],
+        "limitations": [
+          "提交中、报错截图或电话咨询均不能替代办结。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查登记记录，若未成功尽快到居住地派出所，必要时拨12367咨询。"
+      ],
+      "actionable_steps_en": [
+        "Check the filing record and go promptly to the local station if unsuccessful. Call 12367 for guidance."
+      ],
+      "pitfalls_or_warnings": [
+        "提交中、报错截图或电话咨询均不能替代办结。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "旅馆以外网上登记异常",
+        "first_action_zh": "查登记记录，若未成功尽快到居住地派出所，必要时拨12367咨询。",
+        "first_action_en": "Check the filing record and go promptly to the local station if unsuccessful. Call 12367 for guidance."
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795784/c1812634/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "办事指南列出谁可代办、自办及网上未成功时的现场办理要求。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "全国推行解读列明首次与再次登记、例外情形及线下求助渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.registration.shanghai-local",
+      "domain": "living_and_expat_ops",
+      "subtopic": "registration",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海本地申报后去哪找登记表",
+      "title_en": "Getting the form after filing in Shanghai",
+      "summary_zh": "上海本地自助申报系统审核通过会生成临时住宿登记表，下载链接通常通过邮件和短信发送。",
+      "summary_en": "Shanghai's local declaration system generates a temporary accommodation form after approval. A download link usually arrives by email and text.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在上海使用当地境外人员住宿登记系统",
+        "conditions": [
+          "shanghai · 在上海使用当地境外人员住宿登记系统"
+        ],
+        "limitations": [
+          "本地系统的回执方式不能推及其他城市或全国平台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对审核结果和联系方式，失败则检查资料，仍不成功尽快去派出所。"
+      ],
+      "actionable_steps_en": [
+        "Check the result and contact details. Correct errors and go promptly to a police station if it still fails."
+      ],
+      "pitfalls_or_warnings": [
+        "本地系统的回执方式不能推及其他城市或全国平台。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "在上海使用当地境外人员住宿登记系统",
+        "first_action_zh": "核对审核结果和联系方式，失败则检查资料，仍不成功尽快去派出所。",
+        "first_action_en": "Check the result and contact details. Correct errors and go promptly to a police station if it still fails."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Accommodation/20260903/6d864ae97a5a4bf0a1e28f4c8f026715.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The Shanghai guide describes local service counters and the result of a successful online review."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网上办理公告明确旅馆申报、非旅馆时限及线上线下同等效力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.private-offer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "社交账号说可以便宜代订",
+      "title_en": "A private account offers cheaper accommodation",
+      "summary_zh": "消委会提醒私人代订可能涉及诈骗或临时毁约，缺少经营者信息也会增加维权难度。",
+      "summary_en": "Consumer authorities warn of fraud and cancellations through private agents. Missing business details also make disputes harder to resolve.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "收到非官方渠道代订邀请",
+        "conditions": [
+          "中国内地 · 收到非官方渠道代订邀请"
+        ],
+        "limitations": [
+          "只凭聊天截图无法核实房间已留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在酒店官网或获授权平台核对营业名称、实际地址和订单。"
+      ],
+      "actionable_steps_en": [
+        "Verify the business name, physical address and reservation with the hotel or an authorized platform."
+      ],
+      "pitfalls_or_warnings": [
+        "只凭聊天截图无法核实房间已留。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "收到非官方渠道代订邀请",
+        "first_action_zh": "在酒店官网或获授权平台核对营业名称、实际地址和订单。",
+        "first_action_en": "Verify the business name, physical address and reservation with the hotel or an authorized platform."
+      },
+      "sources": [
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        },
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "民宿提示涵盖经营信息、设施、入住条件、额外费用与维权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.compare-rates",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "同一家店为何差价很大",
+      "title_en": "Comparing two rates for the same property",
+      "summary_zh": "同一房源可能同时由酒店和代理销售。早餐、房型和退改条件也需要逐项比较。",
+      "summary_en": "A hotel and a reseller may both offer the same room. Compare breakfast, room configuration and cancellation rules too.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "比较多个住宿渠道",
+        "conditions": [
+          "中国内地 · 比较多个住宿渠道"
+        ],
+        "limitations": [
+          "仅凭酒店名称和起价无法判断两单条件相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把相同日期、人数和房型的最终报价与条款截图并排核对。"
+      ],
+      "actionable_steps_en": [
+        "Compare screenshots of final prices and terms for the same dates, guests and room type."
+      ],
+      "pitfalls_or_warnings": [
+        "仅凭酒店名称和起价无法判断两单条件相同。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "比较多个住宿渠道",
+        "first_action_zh": "把相同日期、人数和房型的最终报价与条款截图并排核对。",
+        "first_action_en": "Compare screenshots of final prices and terms for the same dates, guests and room type."
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.jdz.gov.cn/zwzx/gggs/t1021587.shtml",
+          "publisher": "景德镇市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "假期住宿提醒比较平台、代理差异并留存关键页面。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.family-room",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "家庭房能住几人",
+      "title_en": "Will the family fit in this room?",
+      "summary_zh": "民宿需核实允许入住人数、床位数和规格、能否加床以及附加费用。",
+      "summary_en": "For a homestay, confirm the occupancy limit, bed sizes and count, extra beds and any fees.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "家庭或小团体预订民宿",
+        "conditions": [
+          "中国内地 · 家庭或小团体预订民宿"
+        ],
+        "limitations": [
+          "“家庭房”标签不能代替人数限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向房东写明大人和孩子的人数，索要床型与总价确认。"
+      ],
+      "actionable_steps_en": [
+        "Tell the host the number of adults and children and request the bed layout and total cost in writing."
+      ],
+      "pitfalls_or_warnings": [
+        "“家庭房”标签不能代替人数限制。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "家庭或小团体预订民宿",
+        "first_action_zh": "向房东写明大人和孩子的人数，索要床型与总价确认。",
+        "first_action_en": "Tell the host the number of adults and children and request the bed layout and total cost in writing."
+      },
+      "sources": [
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "民宿提示涵盖经营信息、设施、入住条件、额外费用与维权。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.incidental-costs",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "民宿另收清洁费和押金",
+      "title_en": "Extra cleaning fees and deposits",
+      "summary_zh": "预订前应核实押金、清洁费、停车费和损坏赔偿约定，保留明细和支付凭据。",
+      "summary_en": "Check deposits, cleaning charges, parking and damage terms before booking. Keep an itemized price and payment receipt.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "民宿要求另付费用",
+        "conditions": [
+          "中国内地 · 民宿要求另付费用"
+        ],
+        "limitations": [
+          "清洁费和可退押金不能混为一笔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请房东写清哪些费用可退、如何验房和何时退押金，付款前核对收款人。"
+      ],
+      "actionable_steps_en": [
+        "Ask which items are refundable, how inspections work and when deposits are returned. Verify the payee."
+      ],
+      "pitfalls_or_warnings": [
+        "清洁费和可退押金不能混为一笔。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "民宿要求另付费用",
+        "first_action_zh": "请房东写清哪些费用可退、如何验房和何时退押金，付款前核对收款人。",
+        "first_action_en": "Ask which items are refundable, how inspections work and when deposits are returned. Verify the payee."
+      },
+      "sources": [
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "民宿提示涵盖经营信息、设施、入住条件、额外费用与维权。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.confirmation",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "携程显示立即确认却仍在等待",
+      "title_en": "A Ctrip instant-confirmation room is pending",
+      "summary_zh": "适用携程住宿条款的订单需经酒店或供应商确认，结果看短信、邮件或应用通知。",
+      "summary_en": "Under Ctrip’s accommodation terms, the hotel or supplier must confirm the booking. Look for a text, email or in-app notification.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "使用携程旅行网所引住宿条款",
+        "conditions": [
+          "中国内地 · 使用携程旅行网所引住宿条款"
+        ],
+        "limitations": [
+          "“立即确认”标签本身不是已确认凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留准确联系方式，出发前查看确认状态，仍待确认时联系平台。"
+      ],
+      "actionable_steps_en": [
+        "Provide reachable contact details and check the booking status before leaving. Ask support about pending orders."
+      ],
+      "pitfalls_or_warnings": [
+        "“立即确认”标签本身不是已确认凭证。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "使用携程旅行网所引住宿条款",
+        "first_action_zh": "保留准确联系方式，出发前查看确认状态，仍待确认时联系平台。",
+        "first_action_en": "Provide reachable contact details and check the booking status before leaving. Ask support about pending orders."
+      },
+      "sources": [
+        {
+          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
+          "publisher": "携程旅行网",
+          "tier": "S1",
+          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.actual-guest",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "朋友代订，订单写了付款人",
+      "title_en": "Someone else booked in their own name",
+      "summary_zh": "携程条款要求填写实际入住人姓名。姓名不符可能导致拒住或订单被取消。",
+      "summary_en": "Ctrip requires the actual guest’s name. A mismatch may lead to refusal or cancellation.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "通过携程为他人预订",
+        "conditions": [
+          "中国内地 · 通过携程为他人预订"
+        ],
+        "limitations": [
+          "代付款人未必是入住人，不能以支付截图代替身份核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将入住人字段与本人证件核对，有误请平台确认更改。"
+      ],
+      "actionable_steps_en": [
+        "Check the guest field against your ID and obtain confirmation of corrections from the platform."
+      ],
+      "pitfalls_or_warnings": [
+        "代付款人未必是入住人，不能以支付截图代替身份核验。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "通过携程为他人预订",
+        "first_action_zh": "将入住人字段与本人证件核对，有误请平台确认更改。",
+        "first_action_en": "Check the guest field against your ID and obtain confirmation of corrections from the platform."
+      },
+      "sources": [
+        {
+          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
+          "publisher": "携程旅行网",
+          "tier": "S1",
+          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.minor",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "带未成年人住店需提前问什么",
+      "title_en": "Checking in with a minor on a Ctrip booking",
+      "summary_zh": "按携程条款，酒店可要求提供监护人联系方式和同住关系等信息。",
+      "summary_en": "Under Ctrip’s terms, a hotel may ask how a minor is related to accompanying guests and how to reach a guardian.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "携程订单包含未成年人",
+        "conditions": [
+          "中国内地 · 携程订单包含未成年人"
+        ],
+        "limitations": [
+          "不据此推断所有酒店对未成年人的独住年龄要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前联系酒店确认所需材料并备好监护人联系方式。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel what to bring and have guardian contact details available."
+      ],
+      "pitfalls_or_warnings": [
+        "不据此推断所有酒店对未成年人的独住年龄要求。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "携程订单包含未成年人",
+        "first_action_zh": "提前联系酒店确认所需材料并备好监护人联系方式。",
+        "first_action_en": "Ask the hotel what to bring and have guardian contact details available."
+      },
+      "sources": [
+        {
+          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
+          "publisher": "携程旅行网",
+          "tier": "S1",
+          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.late-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "航班延误，凌晨才能到酒店",
+      "title_en": "A flight delay pushes arrival past midnight",
+      "summary_zh": "携程要求最晚抵达时间变动时及时联系客服。预订还可能有逾期未入住扣费规则。",
+      "summary_en": "Ctrip asks guests to contact support when their latest arrival changes. No-show charges may apply under the rate terms.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "携程订单预计超过最晚到达时间",
+        "conditions": [
+          "中国内地 · 携程订单预计超过最晚到达时间"
+        ],
+        "limitations": [
+          "通知晚到不保证自动免除费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明确原订住宿夜和新的当地日期、时间，要求确认是否仍留房。"
+      ],
+      "actionable_steps_en": [
+        "State the booked night and revised local date and time and ask for confirmation that the room will be held."
+      ],
+      "pitfalls_or_warnings": [
+        "通知晚到不保证自动免除费用。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "携程订单预计超过最晚到达时间",
+        "first_action_zh": "明确原订住宿夜和新的当地日期、时间，要求确认是否仍留房。",
+        "first_action_en": "State the booked night and revised local date and time and ask for confirmation that the room will be held."
+      },
+      "sources": [
+        {
+          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
+          "publisher": "携程旅行网",
+          "tier": "S1",
+          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.special-request",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "备注要无烟房或相邻房算确认了吗",
+      "title_en": "Is a room preference guaranteed?",
+      "summary_zh": "携程条款把特殊需求与已确认房型区分开，酒店可能无法实现留言中的要求。",
+      "summary_en": "Ctrip treats special requests separately from the confirmed room type. A property may be unable to meet a preference in the notes.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "携程订单附加特殊需求",
+        "conditions": [
+          "中国内地 · 携程订单附加特殊需求"
+        ],
+        "limitations": [
+          "收到订单确认不等于每项备注被接受。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若无烟或相邻房是必要条件，向酒店索取明确答复再决定。"
+      ],
+      "actionable_steps_en": [
+        "If a smoke-free room or adjoining rooms are essential, get a specific answer before relying on the booking."
+      ],
+      "pitfalls_or_warnings": [
+        "收到订单确认不等于每项备注被接受。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "携程订单附加特殊需求",
+        "first_action_zh": "若无烟或相邻房是必要条件，向酒店索取明确答复再决定。",
+        "first_action_en": "If a smoke-free room or adjoining rooms are essential, get a specific answer before relying on the booking."
+      },
+      "sources": [
+        {
+          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
+          "publisher": "携程旅行网",
+          "tier": "S1",
+          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.change-confirmation",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "改期申请提交后原单还有效吗",
+      "title_en": "Did a date-change request go through?",
+      "summary_zh": "按携程条款，已生效订单的更改或取消需酒店或供应商确认，可能产生费用。",
+      "summary_en": "Under Ctrip’s terms, amendments and cancellations require confirmation from the property or supplier and may incur fees.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "携程已确认订单需要改期",
+        "conditions": [
+          "中国内地 · 携程已确认订单需要改期"
+        ],
+        "limitations": [
+          "待处理申请不能当作免费取消成功。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存原条款、申请时间和确认通知，核对新日期、总价与订单状态。"
+      ],
+      "actionable_steps_en": [
+        "Keep the original terms, request time and response. Verify the dates, price and status after the change."
+      ],
+      "pitfalls_or_warnings": [
+        "待处理申请不能当作免费取消成功。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "携程已确认订单需要改期",
+        "first_action_zh": "保存原条款、申请时间和确认通知，核对新日期、总价与订单状态。",
+        "first_action_en": "Keep the original terms, request time and response. Verify the dates, price and status after the change."
+      },
+      "sources": [
+        {
+          "url": "https://pages.c-ctrip.com/hotels/IBU/pages/bookingterms.html",
+          "publisher": "携程旅行网",
+          "tier": "S1",
+          "excerpt": "住宿预订条款列明确认、入住人信息、最晚到达、特殊需求及退改条件。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.refund-case",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "没抢到车票，房费全扣怎么办",
+      "title_en": "Train tickets sold out and the room is nonrefundable",
+      "summary_zh": "最高法公布过一宗提前14天预订、两小时后退订的客栈案例。法院考虑实际损失与再次售房机会，判决部分退款。",
+      "summary_en": "In a published court case, a guest booked 14 days ahead and canceled two hours later. The court considered actual loss and the chance to resell, awarding a partial refund.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "中国内地客栈限时退订争议",
+        "conditions": [
+          "中国内地 · 中国内地客栈限时退订争议"
+        ],
+        "limitations": [
+          "个案不能推出统一冷静期或必定全退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽快提出书面退订，保留时间线并要求说明扣款依据，必要时走消费投诉渠道。"
+      ],
+      "actionable_steps_en": [
+        "Request cancellation promptly in writing, keep the timeline and ask how the fee was calculated. Use consumer complaint channels if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "个案不能推出统一冷静期或必定全退。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "中国内地客栈限时退订争议",
+        "first_action_zh": "尽快提出书面退订，保留时间线并要求说明扣款依据，必要时走消费投诉渠道。",
+        "first_action_en": "Request cancellation promptly in writing, keep the timeline and ask how the fee was calculated. Use consumer complaint channels if needed."
+      },
+      "sources": [
+        {
+          "url": "https://www.court.gov.cn/zixun/xiangqing/494701.html",
+          "publisher": "最高人民法院",
+          "tier": "S1",
+          "excerpt": "消费者权益保护典型案例二综合考量退订时间、实际损失与再销售机会。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.booking.property-breach",
+      "domain": "living_and_expat_ops",
+      "subtopic": "booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "到店被要求补差价或换房",
+      "title_en": "A host changes the room or demands more money",
+      "summary_zh": "遇民宿临时加价、虚假宣传或违约，可向平台投诉，也可向当地12315或12345反映。",
+      "summary_en": "For a last-minute price increase, misrepresentation or a broken homestay agreement, contact the platform or local 12315 or 12345.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "实际住宿条件与订单不符",
+        "conditions": [
+          "中国内地 · 实际住宿条件与订单不符"
+        ],
+        "limitations": [
+          "补差或另订前先问清费用由谁承担。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存原房型和价格、现场变更要求与聊天记录，向平台明确提出履约或退款诉求。"
+      ],
+      "actionable_steps_en": [
+        "Keep the room and price confirmation, the new demand and messages. Ask the platform for the agreed stay or a refund."
+      ],
+      "pitfalls_or_warnings": [
+        "补差或另订前先问清费用由谁承担。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "实际住宿条件与订单不符",
+        "first_action_zh": "保存原房型和价格、现场变更要求与聊天记录，向平台明确提出履约或退款诉求。",
+        "first_action_en": "Keep the room and price confirmation, the new demand and messages. Ask the platform for the agreed stay or a refund."
+      },
+      "sources": [
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "民宿提示涵盖经营信息、设施、入住条件、额外费用与维权。"
+        },
+        {
+          "url": "https://zjamr.zhanjiang.gov.cn/gkmlpt/content/2/2195/post_2195317.html",
+          "publisher": "湛江市消委会（市场监督管理局发布）",
+          "tier": "S1",
+          "excerpt": "线上预订消费提示涵盖渠道核实、退改、凭证及投诉渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.payment.foreign-pos",
+      "domain": "living_and_expat_ops",
+      "subtopic": "payment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "网上能付外卡，前台也能刷吗",
+      "title_en": "Will the front desk accept my foreign card?",
+      "summary_zh": "七部门支持改善境外银行卡受理环境。前台能否刷特定外卡及能否办理押金仍需向酒店核实。",
+      "summary_en": "National guidance encourages wider foreign-card acceptance. Ask the property which cards its desk accepts and how it handles deposits.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "用境外银行卡支付中国内地酒店费用",
+        "conditions": [
+          "中国内地 · 用境外银行卡支付中国内地酒店费用"
+        ],
+        "limitations": [
+          "平台付款成功不能证明前台机具支持同一张卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前问清房费、押金各自可用的支付方式和金额。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the amount and accepted methods separately for the room and deposit."
+      ],
+      "pitfalls_or_warnings": [
+        "平台付款成功不能证明前台机具支持同一张卡。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "用境外银行卡支付中国内地酒店费用",
+        "first_action_zh": "提前问清房费、押金各自可用的支付方式和金额。",
+        "first_action_en": "Confirm the amount and accepted methods separately for the room and deposit."
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html",
+          "publisher": "商务部等七部门",
+          "tier": "S1",
+          "excerpt": "住宿便利措施涵盖资质限制、平台信息审核、外语、热线及境外卡受理环境。"
+        },
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "民宿提示涵盖经营信息、设施、入住条件、额外费用与维权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.payment.pending-hold",
+      "domain": "living_and_expat_ops",
+      "subtopic": "payment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "房费已付，外卡又显示待处理",
+      "title_en": "A pending card entry after prepaying",
+      "summary_zh": "酒店预授权可能包含客房服务等预计消费，会暂时占用可用信用额度。待处理金额不一定是第二笔已入账房费。",
+      "summary_en": "A hotel authorization can reserve credit for potential extras such as room service. A pending amount may be a hold even if the room is prepaid.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "使用信用卡预授权且出现待处理金额",
+        "conditions": [
+          "中国内地 · 使用信用卡预授权且出现待处理金额"
+        ],
+        "limitations": [
+          "如果两笔均已正式入账，另行核对账单，不要把实扣当作冻结。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对交易状态，向前台询问预授权用途、金额及结算方式。"
+      ],
+      "actionable_steps_en": [
+        "Check the transaction status and ask reception what was authorized, for how much and how it will be settled."
+      ],
+      "pitfalls_or_warnings": [
+        "如果两笔均已正式入账，另行核对账单，不要把实扣当作冻结。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "使用信用卡预授权且出现待处理金额",
+        "first_action_zh": "核对交易状态，向前台询问预授权用途、金额及结算方式。",
+        "first_action_en": "Check the transaction status and ask reception what was authorized, for how much and how it will be settled."
+      },
+      "sources": [
+        {
+          "url": "https://www.chase.com/personal/credit-cards/education/basics/what-are-credit-card-holds",
+          "publisher": "Chase",
+          "tier": "S1",
+          "excerpt": "The issuer explains pending authorizations, reduced available credit and how to follow up on a hold."
+        },
+        {
+          "url": "https://www.bankofchina.com/bcservice/bc5/200810/t20081013_7258_76.htm",
+          "publisher": "中国银行",
+          "tier": "S1",
+          "excerpt": "用卡指南介绍酒店预授权原理和交易凭证核对。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "hotels-homestays-and-checkin.payment.release-followup",
+      "domain": "living_and_expat_ops",
+      "subtopic": "payment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "退房后信用卡额度没有恢复",
+      "title_en": "A card hold remains after checkout",
+      "summary_zh": "预授权释放取决于商户处理和发卡行规则。已结算的押金退款则要核对实际收款与退款凭据。",
+      "summary_en": "Release of a hold depends on merchant processing and issuer rules. For a deposit actually charged, check the payment and refund records.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "退房后信用卡预授权仍占用额度",
+        "conditions": [
+          "中国内地 · 退房后信用卡预授权仍占用额度"
+        ],
+        "limitations": [
+          "不承诺统一到账天数，额度恢复也不一定出现独立入账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向酒店要结算或取消凭证并问预计释放时间。",
+        "逾期仍冻结，带凭证联系发卡行核查。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel for settlement or cancellation records and an expected release date.",
+        "If overdue, contact the card issuer with those records."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺统一到账天数，额度恢复也不一定出现独立入账。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "退房后信用卡预授权仍占用额度",
+        "first_action_zh": "先向酒店要结算或取消凭证并问预计释放时间。",
+        "first_action_en": "Ask the hotel for settlement or cancellation records and an expected release date."
+      },
+      "sources": [
+        {
+          "url": "https://www.chase.com/personal/credit-cards/education/basics/what-are-credit-card-holds",
+          "publisher": "Chase",
+          "tier": "S1",
+          "excerpt": "The issuer explains pending authorizations, reduced available credit and how to follow up on a hold."
+        },
+        {
+          "url": "https://www.jixi.gov.cn/jixi/c100073/202412/c06_317310.shtml",
+          "publisher": "鸡西市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "民宿提示涵盖经营信息、设施、入住条件、额外费用与维权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

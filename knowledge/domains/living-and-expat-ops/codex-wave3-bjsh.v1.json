@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave3-bjsh",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_bjsh4.living_and_expat_ops.bj-waldorf-jinyu-self-parking",
+      "domain": "living_and_expat_ops",
+      "subtopic": "self_parking",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京华尔道夫酒店｜自驾到店能否代客停车或给车充电",
+      "title_en": "Waldorf Astoria Beijing — Parking an electric car on arrival",
+      "summary_zh": "金鱼胡同5–15号这家酒店列出的地下自助停车费为每小时18元，日价432元。酒店没有代客泊车和电动车充电服务。",
+      "summary_en": "At 5–15 Jinyu Hutong, underground self-parking is listed at CNY 18 per hour or CNY 432 per day. Neither valet parking nor EV charging is available.",
+      "applicability": {
+        "who": "自驾或租用电动车的住客",
+        "when": "出发前安排停车和补电",
+        "conditions": [
+          "仅适用于东城区金鱼胡同这家分店。"
+        ],
+        "limitations": [
+          "官网列出小时价和日价，未说明跨日计费或零头如何计算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需充电，先安排其他充电地点。",
+        "到店前确认地下车库入口、限高和跨夜计费。"
+      ],
+      "actionable_steps_en": [
+        "Plan a separate charging stop if needed.",
+        "Check the garage entrance, height limit and overnight billing with the hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "官网列出小时价和日价，未说明跨日计费或零头如何计算。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_huaerdaofu",
+        "name_zh": "北京华尔道夫酒店",
+        "name_en": "Waldorf Astoria Beijing",
+        "scope": "property",
+        "underground_self_parking_hourly_cny": 18,
+        "self_parking_daily_cny": 432,
+        "valet_parking": false,
+        "ev_charging": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/bjswawa-waldorf-astoria-beijing/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "分店位置页列地下停车每小时18元，自助停车日价432元，无代客泊车及电动车充电。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "underground_self_parking_hourly_cny",
+        "self_parking_daily_cny",
+        "valet_parking",
+        "ev_charging"
+      ]
+    },
+    {
+      "id": "cdx_bjsh4.living_and_expat_ops.sh-jw-tomorrow-square-limousine",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海明天广场JW万豪酒店｜虹桥和浦东的礼宾车报价相同吗",
+      "title_en": "JW Marriott Hotel Shanghai at Tomorrow Square — Comparing Hongqiao and Pudong car reservations",
+      "summary_zh": "南京西路399号的明天广场JW万豪在两座机场均无酒店班车。另有须预约的礼宾车，虹桥单程600元、往返1200元，浦东单程900元、往返1800元。",
+      "summary_en": "The hotel at 399 Nanjing West Road has no shuttle at either airport. Its limousine requires a reservation. Hongqiao is listed at CNY 600 one way or CNY 1,200 return. Pudong is CNY 900 one way or CNY 1,800 return.",
+      "applicability": {
+        "who": "经上海两个机场出入的旅客",
+        "when": "确认航班和用车预算时",
+        "conditions": [
+          "仅适用于明天广场JW万豪的机场礼宾车。"
+        ],
+        "limitations": [
+          "未说明不同机场进出是否可用往返价，也未明确按人或按车收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分开写明去程和回程机场、航班、人数及行李量。",
+        "请酒店确认总价和会合地点，取得预约回复。"
+      ],
+      "actionable_steps_en": [
+        "List both airports, flight details, passenger count and bags.",
+        "Ask for the total price and meeting point. Wait for confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明不同机场进出是否可用往返价，也未明确按人或按车收费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_jw_marriott_tomorrow_sq",
+        "name_zh": "上海明天广场JW万豪酒店",
+        "name_en": "JW Marriott Hotel Shanghai at Tomorrow Square",
+        "scope": "property",
+        "shuttle_sha": false,
+        "shuttle_pvg": false,
+        "limousine_reservation_required": true,
+        "sha_one_way_cny": 600,
+        "sha_return_cny": 1200,
+        "pvg_one_way_cny": 900,
+        "pvg_return_cny": 1800
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shajw-jw-marriott-hotel-shanghai-at-tomorrow-square/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "虹桥与浦东机场栏均无酒店班车。预订礼宾车单程分别600元、900元，往返分别1200元、1800元。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_sha",
+        "shuttle_pvg",
+        "limousine_reservation_required",
+        "sha_one_way_cny",
+        "sha_return_cny",
+        "pvg_one_way_cny",
+        "pvg_return_cny"
+      ]
+    },
+    {
+      "id": "cdx_bjsh4.living_and_expat_ops.sh-courtyard-central-airport-and-metro",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦西万怡酒店｜两个机场有无班车，地铁从哪一口出站",
+      "title_en": "Courtyard by Marriott Shanghai Central — Airport car requests and the metro exit",
+      "summary_zh": "恒丰路338号的浦西万怡在虹桥和浦东均无酒店班车。另列可申请的接送用车，虹桥单程450元、浦东单程650元。乘地铁可参考酒店列出的汉中路站1号出口，途经1、12、13号线。",
+      "summary_en": "The property at 338 Hengfeng Road has no shuttle at either airport. Cars are available on request at listed one-way rates of CNY 450 from Hongqiao and CNY 650 from Pudong. The hotel lists Hanzhong Road station, Exit 1, on metro lines 1, 12 and 13.",
+      "applicability": {
+        "who": "在接送用车与地铁之间选择的旅客",
+        "when": "抵达上海前",
+        "conditions": [
+          "仅指上海浦西万怡的机场交通及周边车站。"
+        ],
+        "limitations": [
+          "未核实当日车辆、地铁末班车或出口无障碍设施。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用车时说明机场、航班和行李量，确认总价与接车点。",
+        "乘地铁前另查当日班次、换乘和出口状况。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the airport, flight, bags, total fare and pickup point when requesting a car.",
+        "Check train times, connections and exit access for that day."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实当日车辆、地铁末班车或出口无障碍设施。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_puxiwanyi",
+        "name_zh": "上海浦西万怡酒店",
+        "name_en": "Courtyard by Marriott Shanghai Central",
+        "scope": "property",
+        "shuttle_sha": false,
+        "shuttle_pvg": false,
+        "car_on_request": true,
+        "sha_one_way_cny": 450,
+        "pvg_one_way_cny": 650,
+        "metro_station": "Hanzhong Road",
+        "metro_exit": "1",
+        "metro_lines": [
+          1,
+          12,
+          13
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shapx-courtyard-shanghai-central/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "两机场无酒店班车，按需用车虹桥单程450元、浦东650元。地铁信息列汉中路站1号出口及1、12、13号线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_sha",
+        "shuttle_pvg",
+        "car_on_request",
+        "sha_one_way_cny",
+        "pvg_one_way_cny",
+        "metro_station",
+        "metro_exit",
+        "metro_lines"
+      ]
+    },
+    {
+      "id": "cdx_bjsh4.living_and_expat_ops.sh-renaissance-yu-garden-advance-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_pickup",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海豫园万丽酒店｜预约接机要提前多久",
+      "title_en": "Renaissance Shanghai Yu Garden Hotel — Advance notice for an airport car",
+      "summary_zh": "河南南路159号的豫园万丽在浦东和虹桥均无酒店班车。两地礼宾车均须提前24小时通过酒店预约，单程标价为浦东750元、虹桥550元。",
+      "summary_en": "At 159 South Henan Road, the hotel offers no airport shuttle. Reserve a limousine through the hotel with 24 hours’ notice. Listed one-way rates are CNY 750 for Pudong and CNY 550 for Hongqiao.",
+      "applicability": {
+        "who": "需从上海机场预约接机的住客",
+        "when": "距接机时间至少24小时",
+        "conditions": [
+          "预约时限和报价只适用于这家酒店的机场礼宾车。"
+        ],
+        "limitations": [
+          "不足24小时不能预设能安排车辆，单程标价未说明多人计价方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前告知机场、到达时间、航班及同行人数。",
+        "确认费用、会合地点和车辆，未获确认时另作出行安排。"
+      ],
+      "actionable_steps_en": [
+        "Give the hotel your airport, arrival time, flight and party size.",
+        "Confirm the cost, vehicle and meeting point. Make other plans if the request is unconfirmed."
+      ],
+      "pitfalls_or_warnings": [
+        "不足24小时不能预设能安排车辆，单程标价未说明多人计价方式。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_renaissance_yu_garden",
+        "name_zh": "上海豫园万丽酒店",
+        "name_en": "Renaissance Shanghai Yu Garden Hotel",
+        "scope": "property",
+        "shuttle_sha": false,
+        "shuttle_pvg": false,
+        "limousine_notice_hours": 24,
+        "limousine_reservation_required": true,
+        "sha_one_way_cny": 550,
+        "pvg_one_way_cny": 750
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shasy-renaissance-shanghai-yu-garden-hotel/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "浦东和虹桥机场交通栏分别列单程750元和550元的礼宾车，两者均须提前24小时预约，无酒店班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_sha",
+        "shuttle_pvg",
+        "limousine_notice_hours",
+        "limousine_reservation_required",
+        "sha_one_way_cny",
+        "pvg_one_way_cny"
+      ]
+    },
+    {
+      "id": "cdx_bjsh4.living_and_expat_ops.sh-westin-bund-guest-parking",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guest_parking",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海外滩中心威斯汀大饭店｜住客与到店访客怎样核对停车费",
+      "title_en": "The Westin Bund Center, Shanghai — Self-parking for overnight guests and visitors",
+      "summary_zh": "河南中路88号的外滩中心威斯汀列有店内停车，每小时15元、每天120元，另注明在住客人可免费自助停车。酒店还列有电动车充电站。",
+      "summary_en": "The hotel at 88 Henan Central Road lists on-site parking at CNY 15 per hour or CNY 120 per day. In-house guests get complimentary self-parking. An EV charging station is listed.",
+      "applicability": {
+        "who": "自驾入住的客人及前来会面的访客",
+        "when": "驶入车库前及退房前",
+        "conditions": [
+          "免费自助停车的说明明确针对在住客人。"
+        ],
+        "limitations": [
+          "未核实访客优惠、退房后免费时长、充电费用或车位余量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "住客先问车牌登记、免费时段和离场手续。",
+        "访客另问停车费，电动车驾驶人另核充电费用和可用情况。"
+      ],
+      "actionable_steps_en": [
+        "Ask how to register the car and when the guest parking benefit ends.",
+        "Visitors should check their rate. Confirm charger availability and charges separately."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实访客优惠、退房后免费时长、充电费用或车位余量。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sh_westin_bund_center",
+        "name_zh": "上海外滩中心威斯汀大饭店",
+        "name_en": "The Westin Bund Center, Shanghai",
+        "scope": "property",
+        "on_site_parking_hourly_cny": 15,
+        "on_site_parking_daily_cny": 120,
+        "in_house_guest_self_parking_free": true,
+        "ev_charging_station": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shawi-the-westin-bund-center-shanghai/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "店内停车小时价15元、日价120元，另列在住客人自助停车免费及电动车充电站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "on_site_parking_hourly_cny",
+        "on_site_parking_daily_cny",
+        "in_house_guest_self_parking_free",
+        "ev_charging_station"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1668 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-ext-r",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_r.services_channels.cz-damage-at-belt",
+      "domain": "services_channels",
+      "subtopic": "checked_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "南航国内到达，箱轮断了还没出提取区",
+      "title_en": "Broken suitcase wheel at domestic baggage claim on China Southern",
+      "summary_zh": "先留在行李认领区，向南航或地面代理申报，和工作人员一起填《行李运输事故记录》。索赔另办。",
+      "summary_en": "Report the damage to China Southern or its ground agent before leaving baggage claim. Complete a baggage irregularity report together. A claim is a separate step.",
+      "applicability": {
+        "who": "南航国内运输的托运行李旅客",
+        "when": "提取时发现破损或污损",
+        "conditions": [
+          "尚在认领区，按国内运输办理"
+        ],
+        "limitations": [
+          "国际联程中的国内段需另核规则，登记不代表已获赔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把箱子和行李牌给工作人员看，指出损坏位置。",
+        "「这个轮子断了。能现在做事故记录，给我一份，并告诉我怎么书面索赔吗？」"
+      ],
+      "actionable_steps_en": [
+        "Show the bag and tag to staff and point out the damage.",
+        "“This wheel is broken. Can we file a report now? May I have a copy and instructions for submitting a written claim?”"
+      ],
+      "pitfalls_or_warnings": [
+        "国际联程中的国内段需另核规则，登记不代表已获赔。"
+      ],
+      "structured_facts": {
+        "carrier": "CZ",
+        "report_before": "leaving baggage claim",
+        "record_zh": "行李运输事故记录",
+        "claim_separate": true
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/tw/zh/tourguide/luggage_service/luggage_lost_delay_damage/inquiry_lost/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "国内航班的事故记录与索赔段。破损或污损须在离开认领区前申明并办事故记录，索赔另需证明。"
+        },
+        {
+          "url": "https://www.csair.com/cts-products/group1/M00/18/77/rBtJFGi_8mSAQFNHAAdIzNpU--4157.pdf",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "《南航行李规定》2024年第三版第26页第八节，仅交叉印证与南航或地面代理共同登记事故的流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.cz-bag-missing-on-arrival",
+      "domain": "services_channels",
+      "subtopic": "checked_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "南航国际到达，转盘停了还没拿到箱子",
+      "title_en": "No bag after the last delivery on a China Southern international flight",
+      "summary_zh": "找南航或代理的行李服务柜台登记延误。若因南航原因没能同机运到，且影响旅途生活，可询问临时生活用品补偿。",
+      "summary_en": "File a delayed bag report at the China Southern or handling agent’s baggage desk. Ask about essentials if the airline caused the delay and it has disrupted your trip.",
+      "applicability": {
+        "who": "南航国际航班抵达旅客",
+        "when": "托运行李未到",
+        "conditions": [
+          "确认是托运行李，仍在目的地机场"
+        ],
+        "limitations": [
+          "未到不等于永久丢失，临时用品补偿须核实原因和影响。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示行李牌，和柜台一起填事故记录，记下查询信息。",
+        "「箱子里有换洗衣物，今晚用得上。临时用品能申请补偿吗？要留什么凭证？」"
+      ],
+      "actionable_steps_en": [
+        "Show your bag tag, complete the report with staff and note how to track it.",
+        "“My change of clothes is in the bag and I need it tonight. Can I claim for essentials? What receipts should I keep?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未到不等于永久丢失，临时用品补偿须核实原因和影响。"
+      ],
+      "structured_facts": {
+        "carrier": "CZ",
+        "desk": "baggage services",
+        "report_zh": "行李运输事故记录",
+        "essentials_conditions": [
+          "carrier responsibility",
+          "travel inconvenience"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/tw/zh/tourguide/luggage_service/luggage_lost_delay_damage/inquiry_lost/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "国际航班第1节。南航或代理的行李服务柜台与旅客填事故记录，因南航原因未同机到达并造成生活不便有临时用品补偿规定。"
+        },
+        {
+          "url": "https://www.csair.com/au/zh/tourguide/luggage_service/luggage_lost_delay_damage/inquiry_system/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "目的地未提取到托运行李，联系当地南航地面服务人员。"
+        },
+        {
+          "url": "https://www.csair.com/cts-products/group1/M00/18/77/rBtJFGi_8mSAQFNHAAdIzNpU--4157.pdf",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "《南航行李规定》2024年第三版第26页第八节，仅交叉印证与南航或地面代理共同登记事故的流程和因航司原因导致生活不便时的补偿条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.cz-bag-tracing-no-sms",
+      "domain": "services_channels",
+      "subtopic": "checked_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "南航行李已报延误，境外号码没收到进度",
+      "title_en": "Track a delayed China Southern bag without an SMS",
+      "summary_zh": "打开南航「行李查询系统」页，点「网上自助查询行李」。如需人工查询，按行程是否含国际航段选对应服务热线。",
+      "summary_en": "Open China Southern’s baggage inquiry page and select 网上自助查询行李. For phone support choose the line for itineraries with or without an international segment.",
+      "applicability": {
+        "who": "已报行李延误的南航旅客",
+        "when": "离开机场后没有进度消息",
+        "conditions": [
+          "有延误记录，需跟踪状态"
+        ],
+        "limitations": [
+          "状态查询不能替代首次报案或提出索赔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好事故记录和行李牌，对照系统里的航班及状态。",
+        "「我的境外号码没收到更新。这是记录，请帮我查箱子现在到哪了，下一步怎么联系？」"
+      ],
+      "actionable_steps_en": [
+        "Have your report and bag tag handy and check the flight and status shown.",
+        "“My overseas number hasn’t received any updates. Here’s my report. Could you check the latest status and tell me how to follow up?”"
+      ],
+      "pitfalls_or_warnings": [
+        "状态查询不能替代首次报案或提出索赔。"
+      ],
+      "structured_facts": {
+        "carrier": "CZ",
+        "portal_link_zh": "网上自助查询行李",
+        "phone_routing": "presence of international segment"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/au/zh/tourguide/luggage_service/luggage_lost_delay_damage/inquiry_system/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "行李查询系统页可查延误状态和记录，并区分含国际航段和不含国际航段的人工查询渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.cz-name-order-middle",
+      "domain": "services_channels",
+      "subtopic": "air_ticket_correction",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "南航票漏中间名、姓和名填反或拼错",
+      "title_en": "Missing middle name, reversed names or a typo on a China Southern ticket",
+      "summary_zh": "南航 784 开头的非团队票，姓名顺序错误、漏中间名和英文拼写错误可分别核查。英文字母拼写更改上限为 3 个字母，其他证件资料不能同时改。",
+      "summary_en": "For a non-group China Southern ticket starting with 784, ask about reversed names or a missing middle name. The spelling correction category allows up to three English letters. Other document details cannot change at the same time.",
+      "applicability": {
+        "who": "同一乘机人",
+        "when": "出票后核对英文姓名",
+        "conditions": [
+          "784 开头的南航国内或国际非团队票，其他证件信息无误"
+        ],
+        "limitations": [
+          "只办本人姓名纠错，先问能否直接更正，勿自行购新票假定旧票可退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐项比对护照和客票，联系南航直属销售单位、客服或指定代理。",
+        "「是同一个人，这是护照上的全名。能按姓名填错免费更正吗？请读一下改完的姓名。」"
+      ],
+      "actionable_steps_en": [
+        "Compare the passport with the ticket and contact a China Southern sales office, customer service or designated agent.",
+        "“I’m the same passenger. This is my full name as printed in my passport. Can you correct it free of charge and read the updated name back to me?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只办本人姓名纠错，先问能否直接更正，勿自行购新票假定旧票可退。"
+      ],
+      "structured_facts": {
+        "ticket_prefix": "784",
+        "group_eligible": false,
+        "spelling_max_letters": 3,
+        "other_document_edits_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/refund-and-change.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "问题10。784非团队票列出姓名次序、漏中间名和英文字母更正情形，不可同时改其他证件信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.cz-passport-number-expiry",
+      "domain": "services_channels",
+      "subtopic": "air_ticket_correction",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "南航票护照号码或有效期打错，姓名正确",
+      "title_en": "Wrong passport number or expiry on a China Southern booking",
+      "summary_zh": "784 非团队票可向南航申请一次免费更正。证件号、有效期、签发国、国籍、性别、出生日期中最多改两项，号码最多改 8 个字符。",
+      "summary_en": "On non-group 784 tickets with the correct name, China Southern allows one free correction of up to two fields among document number, expiry, issuing country, nationality, sex and birth date. Up to eight characters of the number can change.",
+      "applicability": {
+        "who": "本人姓名正确的南航旅客",
+        "when": "出票后发现证件资料有误",
+        "conditions": [
+          "国内或国际非团队票，票号以784开头"
+        ],
+        "limitations": [
+          "不能借此将身份证换成护照或改其他证件类型。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先把六项全部核对一遍，再联系南航客服、直属销售单位或指定代理。",
+        "「名字没错，护照号和到期日有误。可以一次改好这两项吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check all six fields before contacting China Southern customer service, a sales office or a designated agent.",
+        "“My name is correct, but my passport number and expiry date are wrong. Can you fix both in one request?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能借此将身份证换成护照或改其他证件类型。"
+      ],
+      "structured_facts": {
+        "ticket_prefix": "784",
+        "group_eligible": false,
+        "max_requests": 1,
+        "max_fields": 2,
+        "max_number_characters_changed": 8,
+        "document_type_switch": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/refund-and-change.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "问题9。姓名正确时六项中任选最多两项，一次办理，证件号码最多改8个字符，不可互换证件类型。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.mu-slash-or-spelling",
+      "domain": "services_channels",
+      "subtopic": "air_ticket_correction",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "东航未用票，英文姓名分隔符错位",
+      "title_en": "Surname split in the wrong place on an unused China Eastern ticket",
+      "summary_zh": "东航将英文名斜杠错位、姓与名颠倒列为可核查的错购情形。未使用的客票可向东航直属售票处或客服申请一次姓名更正。",
+      "summary_en": "China Eastern lists a misplaced slash and reversed given and family names as correctable errors. Ask its own ticket office or service center for one correction on a wholly unused ticket.",
+      "applicability": {
+        "who": "东航客票本人",
+        "when": "任何航段使用前",
+        "conditions": [
+          "证件其他信息正确，全票未用"
+        ],
+        "limitations": [
+          "部分使用、换乘机人或姓名和证件同时错误不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指出护照上姓与名的实际分界，让东航判断订座记录是否真的分错。",
+        "「字母都对，但斜杠位置看起来不对。可以核对姓和名两个栏位，再决定要不要更正吗？」"
+      ],
+      "actionable_steps_en": [
+        "Point out where the surname ends on your passport and ask China Eastern to check the actual booking fields.",
+        "“The letters are correct, but the slash looks misplaced. Could you check the surname and given name fields before making any correction?”"
+      ],
+      "pitfalls_or_warnings": [
+        "部分使用、换乘机人或姓名和证件同时错误不适用。"
+      ],
+      "structured_facts": {
+        "carrier": "MU",
+        "ticket_use": "wholly unused",
+        "name_corrections": 1,
+        "channels": [
+          "direct ticket office",
+          "customer service"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/ScheduledGuidelines/passengerNotice/SpecialRefundChangeRequire/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "错购认定第一部分第2、4、9项及第二部分。未用票可由东航直属售票处或客服更正姓名一次，部分使用和姓名证件同时错除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-itinerary-gone",
+      "domain": "services_channels",
+      "subtopic": "rail_ticket_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "火车行程单丢了，手机也找不到截图",
+      "title_en": "Lost your railway itinerary and screenshot",
+      "summary_zh": "12306 电子客票已出票且购票护照还在，可持该有效护照验票。需要车次、座位信息时可重新下载行程提示或到指定窗口打印。",
+      "summary_en": "If your 12306 e-ticket was issued, use the valid passport you booked with for ticket checks. Download the itinerary again or ask a designated station counter to print it for your seat details.",
+      "applicability": {
+        "who": "持购票护照原件的旅客",
+        "when": "进站前找不到电子行程提示",
+        "conditions": [
+          "国铁境内12306已出票订单"
+        ],
+        "limitations": [
+          "行程提示和报销凭证均不能代替购票证件乘车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开购票账户查看车票，或带护照找指定窗口。",
+        "「这是买票用的护照。能帮我查车次和座位，打印一份行程信息提示吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the booking account or take your passport to a designated ticket counter.",
+        "“This is the passport I booked with. Could you check the train and seat and print my itinerary?”"
+      ],
+      "pitfalls_or_warnings": [
+        "行程提示和报销凭证均不能代替购票证件乘车。"
+      ],
+      "structured_facts": {
+        "booking_channel": "12306",
+        "check_in_document": "original valid passport used for booking",
+        "itinerary_valid_for_boarding": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第十三条，12306购票可下载或打印行程信息提示，该提示不作为乘车凭证。"
+        },
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306",
+          "tier": "S1",
+          "excerpt": "FAQ 2, 10–11. Use the booking ID document for travel. Itinerary sheets can be obtained online or at designated counters."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-notice-no-sms",
+      "domain": "services_channels",
+      "subtopic": "rail_ticket_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "境外手机没收到火车停运或换座短信",
+      "title_en": "Check for a cancellation or seat change without a railway text",
+      "summary_zh": "铁路 12306 中文版首页右上角可查「通知消息」。出发前再核对本人车票和列车运行信息，别用短信是否到达来判断是否开车。",
+      "summary_en": "In the Chinese Railway 12306 app, open 通知消息 at the top right of the home screen. Check your ticket and train status directly before leaving, even if no text arrived.",
+      "applicability": {
+        "who": "能登录铁路12306的旅客",
+        "when": "担心停运、折返、封站或席位调整",
+        "conditions": [
+          "使用带系统通知功能的中文界面"
+        ],
+        "limitations": [
+          "仍须预留真实有效号码，系统通知不能替代注册验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在「我的」右上角进「设置」→「通知设置」，开启系统通知权限。",
+        "「我收不到短信，能核实这班车今天是否开行、座位有没有变吗？」"
+      ],
+      "actionable_steps_en": [
+        "Go to 我的 → 设置 → 通知设置 and enable 12306 system notifications.",
+        "“I can’t receive texts. Could you check whether this train is running today and whether my seat has changed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仍须预留真实有效号码，系统通知不能替代注册验证。"
+      ],
+      "structured_facts": {
+        "app": "铁路12306",
+        "inbox_zh": "首页右上角 → 通知消息",
+        "permission_zh": "我的 → 设置 → 通知设置",
+        "events": [
+          "cancellation",
+          "turnback",
+          "station closure",
+          "seat change"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/inotice/mormhweb_8/zxdt/202611/t20261120_30216.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "2026年11月20日通知。系统通知覆盖运行调整，首页可查通知消息、本人车票及列车运行信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-wrong-stop-inside",
+      "domain": "services_channels",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "提前下错火车站，还在闸机内",
+      "title_en": "Got off at the wrong station and still inside the gates",
+      "summary_zh": "先别出站。向站员说明误降，由车站指定最近列车免费送回票面到站或原乘车站。当日没有对应车次时，经本人同意可送至相应同城站。",
+      "summary_en": "Stay inside the gates and report the mistake. Station staff designate the next available train back to your ticketed destination or origin at no charge. If none runs there today, they may offer a station in the same city with your consent.",
+      "applicability": {
+        "who": "国铁境内列车误降旅客",
+        "when": "发现下错站且尚未出站",
+        "conditions": [
+          "由车站认定误降并安排"
+        ],
+        "limitations": [
+          "出站后提出不予受理。免费送回须按指定席别乘坐，途中不得下车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在站内出示原车票信息，说明原定到站，等待指定车次和席别。",
+        "「我下早了，还没出站。请问哪趟车可以送我到票上的站？如果换站，能写下站名吗？」"
+      ],
+      "actionable_steps_en": [
+        "Show staff your original journey inside the station. Wait for the assigned train and seat class.",
+        "“I got off too early and haven’t exited. Which train will take me to my booked station? If it’s a different station, could you write down the name?”"
+      ],
+      "pitfalls_or_warnings": [
+        "出站后提出不予受理。免费送回须按指定席别乘坐，途中不得下车。"
+      ],
+      "structured_facts": {
+        "report_before": "station exit",
+        "dispatch_by": "station staff",
+        "same_city_substitute_requires_consent": true,
+        "stopover_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第三十七、三十八条。误降在出站前提出，车站指定最近列车送回，无当日列车时经同意可送同城站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-on-wrong-train",
+      "domain": "services_channels",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "上错火车了，这趟也到目的地",
+      "title_en": "On the wrong train but it also stops at your destination",
+      "summary_zh": "马上告诉列车工作人员。误乘由列车长作客运记录交前方停车站。如申请坐这趟车直达原到站，票价高要补差，低不退差。",
+      "summary_en": "Tell the crew immediately. The conductor records the error for the next stop. If you ask to stay aboard to your booked destination, a higher fare means paying the difference. A lower fare brings no refund.",
+      "applicability": {
+        "who": "国铁境内误乘旅客",
+        "when": "已上错车且本车也到原票到站",
+        "conditions": [
+          "请列车工作人员先核实和办理"
+        ],
+        "limitations": [
+          "不能自行换车占座，拒绝铁路安排可能被按实乘区间补收票款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给乘务员看原车次和到站，询问是否需要在前方站交接。",
+        "「我上错车了。如果能坐这趟到原来的终点，我要补多少钱？应该坐哪里？」"
+      ],
+      "actionable_steps_en": [
+        "Show your booked train and destination and ask if you need to meet staff at the next stop.",
+        "“I boarded the wrong train. If I can stay on to my booked stop, what difference do I owe and where should I sit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能自行换车占座，拒绝铁路安排可能被按实乘区间补收票款。"
+      ],
+      "structured_facts": {
+        "record_by": "conductor",
+        "handover": "next scheduled stop",
+        "direct_higher_fare": "pay difference",
+        "direct_lower_fare": "no refund of difference"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第三十七条。误乘由列车长作记录交前方停车站，申请乘本车直达原到站时高补低不退。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-counter-error-now",
+      "domain": "services_channels",
+      "subtopic": "rail_ticket_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "售票窗口刚买完就发现车站选错",
+      "title_en": "Spotted the wrong station while still at the ticket window",
+      "summary_zh": "在车站售票窗口当场指出误售或误购，由车站换发新票。需退还票价差额时不收退票费。",
+      "summary_en": "Report the wrong station immediately at the ticket window where you bought the ticket. The station issues a replacement and charges no refund fee on any fare difference it returns.",
+      "applicability": {
+        "who": "刚在国铁境内车站窗口购票的旅客",
+        "when": "仍在购票现场",
+        "conditions": [
+          "窗口误售或误购，当场提出"
+        ],
+        "limitations": [
+          "不把当场换票规则套用到网上购票或事后改变计划。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把原定车站中文名给售票员看，一起核对日期和站名。",
+        "「刚买的这张票到站不对。我要去的是这个站，能现在换票并核一下差价吗？」"
+      ],
+      "actionable_steps_en": [
+        "Show the clerk the intended station name in Chinese and check the date together.",
+        "“This ticket I just bought shows the wrong destination. I need this station. Could you replace it now and check the fare difference?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不把当场换票规则套用到网上购票或事后改变计划。"
+      ],
+      "structured_facts": {
+        "channel": "station ticket window",
+        "timing": "immediate",
+        "remedy": "replacement ticket",
+        "fee_on_returned_difference": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第三十六条。窗口误售或误购当场提出可换发，需退差时免退票费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-delay-before-first-leg",
+      "domain": "services_channels",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "首趟晚点，赶不上末班接续车，还没上第一趟",
+      "title_en": "First train delayed and the last connection is at risk before boarding",
+      "summary_zh": "若决定不走，在首趟从票面发站实际开出前申请退票。晚点公布前已买好的联程票可一起申请免退票费，分开退按其他规定处理。",
+      "summary_en": "If you decide to cancel before boarding, request the refund before the delayed train actually leaves your booked origin. Ask to refund connecting tickets bought before the delay announcement together without a refund fee. Separate requests follow other rules.",
+      "applicability": {
+        "who": "国铁境内联程旅客",
+        "when": "第一程晚点且尚未乘车",
+        "conditions": [
+          "前段到站与后段发站同站或同城且可接续，联程票在公告前已买好"
+        ],
+        "limitations": [
+          "不适用于已乘完首段的情况，不保证安排次日车或住宿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带购票证件和两段车票到售票窗口，先核实联程资格，别单独先退一张。",
+        "「第一趟还没开，今晚接不上末班车了。两段都是晚点公告前买的，能一起退吗？」"
+      ],
+      "actionable_steps_en": [
+        "Take the booking ID and both tickets to the counter. Check eligibility before refunding either ticket separately.",
+        "“The first train hasn’t left and I’ll miss the last connection. I booked both before the delay announcement. Can you refund them together?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于已乘完首段的情况，不保证安排次日车或住宿。"
+      ],
+      "structured_facts": {
+        "first_leg_boarded": false,
+        "request_before": "actual departure at booked origin",
+        "purchase_before": "delay notice",
+        "refund_mode": "joint request",
+        "transfer": "same station or same city with viable connection"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第三、四十八、五十一条。晚点未乘在发站实际开车前退。公布前已购的联程票可一并退，分别办理另计。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.ca-missed-last-connection",
+      "domain": "services_channels",
+      "subtopic": "air_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "国航前段晚到，错过最后一班联程航班",
+      "title_en": "Missed the last onward Air China flight after a late arrival",
+      "summary_zh": "按国航 2026 年 12 月版条款，已乘航段实际到港挡轮挡时间晚于计划超过 15 分钟，且接续时间低于最短衔接时间，可申请后续联程一次免变更手续费的非自愿改签。放弃续程可问未用航段非自愿退票。",
+      "summary_en": "If your inbound flight reached its stand and the wheels were chocked more than 15 minutes late and the connection fell below the minimum, request one involuntary change of the onward connecting flight without a change fee. If you stop travelling, ask about an involuntary refund for unused segments. This applies to Air China-operated flights under the terms effective 10 December 2026. Earlier purchases follow the terms at booking.",
+      "applicability": {
+        "who": "已乘前段的国航联程旅客",
+        "when": "到港晚点已误末班续程",
+        "conditions": [
+          "国航实际承运，适用2026年12月10日生效的运输总条件，旧票看购票时版本，须确认属于联程"
+        ],
+        "limitations": [
+          "不推及自行拼接的票，不保证次日有座、免费酒店或可退所有税费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让国航或其授权销售代理核对联程、到港时间和最短衔接时间。",
+        "「这是两段行程。我错过末班了，最早能改到哪班？如果不飞了，未用段能退多少？」"
+      ],
+      "actionable_steps_en": [
+        "Ask Air China or its authorized sales agent to verify the connection, arrival time and minimum transfer time.",
+        "“Here are both flights. I missed the last connection. What’s the earliest flight available? How much can I get back for the unused leg if I stop here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推及自行拼接的票，不保证次日有座、免费酒店或可退所有税费。"
+      ],
+      "structured_facts": {
+        "carrier": "CA",
+        "conditions_effective": "2026-12-10",
+        "inbound_flown": true,
+        "arrival_delay_minutes_gt": 15,
+        "below_minimum_connection_time": true,
+        "changes_without_change_fee": 1
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack03@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第3.1.3.2、3.2.3.1款。已飞前程到港延误致低于最短衔接时间，后续联程可按非自愿变更或退票处理。"
+        },
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack13@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第13.39款，实际到港挡轮挡时间比计划到港时间晚超过15分钟才属于此处的到港延误。"
+        },
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack14@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第14.1款，2026年12月10日起施行，此前购票沿用购票时的版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.ca-protect-return",
+      "domain": "services_channels",
+      "subtopic": "air_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "国航去程赶不上，还想保留回程",
+      "title_en": "Cannot make the outbound Air China flight but still need the return",
+      "summary_zh": "确定赶不上就提前通知国航，请它保留续程或回程座位。未预告又没乘机，后面的定座可能被取消。",
+      "summary_en": "Contact Air China in advance and ask it to retain the onward or return reservation. If you miss a flight without prior notice, later reservations on the ticket may be cancelled. This applies to Air China-operated flights under the terms effective 10 December 2026. Earlier purchases follow the terms at booking.",
+      "applicability": {
+        "who": "同张客票还有后段的国航旅客",
+        "when": "预计前段无法搭乘时",
+        "conditions": [
+          "国航实际承运，适用2026年12月10日生效的运输总条件，旧票看购票时版本"
+        ],
+        "limitations": [
+          "保留定座不等于可以直接跳段使用原票，须核对剩余票联及费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在前段起飞前说明要保留的航班日期和航班号。",
+        "「我赶不上这一段，请保留回程。能确认座位还在、客票是否要重开、费用多少吗？」"
+      ],
+      "actionable_steps_en": [
+        "Before the first departure, give the dates and flight numbers you still need.",
+        "“I won’t make this leg. Please keep my return reservation. Is it still confirmed, and will you need to reissue the ticket at any cost?”"
+      ],
+      "pitfalls_or_warnings": [
+        "保留定座不等于可以直接跳段使用原票，须核对剩余票联及费用。"
+      ],
+      "structured_facts": {
+        "carrier": "CA",
+        "notice": "in advance",
+        "at_risk": [
+          "onward reservation",
+          "return reservation"
+        ],
+        "conditions_effective": "2026-12-10"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack03@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第3.1.1.3款。未搭乘且未预先通知保留后段座位时，国航有权取消续程或回程定座。"
+        },
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack14@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第14.1款，2026年12月10日起施行，此前购票沿用购票时的版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.ca-oversold-overnight",
+      "domain": "services_channels",
+      "subtopic": "air_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "国航超售没上成飞机，安排到明天",
+      "title_en": "Bumped from an oversold Air China flight until tomorrow",
+      "summary_zh": "确认因超售无法搭乘原航班后，可问最早可安排的非自愿改签或非自愿退票。国航安排至次日或更晚时，条款列明免费餐食和住宿。",
+      "summary_en": "If oversales prevent you from flying, ask for the earliest available involuntary rebooking or an involuntary refund. Air China provides meals and lodging at no charge if it rebooks you for the next day or later. This applies to Air China-operated flights under the terms effective 10 December 2026. Earlier purchases follow the terms at booking.",
+      "applicability": {
+        "who": "因超售未能登机的国航旅客",
+        "when": "柜台确认超售并提供替代航班时",
+        "conditions": [
+          "国航实际承运，适用2026年12月10日生效的运输总条件，旧票看购票时版本"
+        ],
+        "limitations": [
+          "自行选择延后出行、普通误机或自订酒店不当然适用，赔偿资格另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认未登机原因和替代航班日期，问清餐宿安排再订房。",
+        "「因超售改到明天了。请问餐食在哪里领？住宿由哪个柜台安排？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the reason and replacement date. Check what arrangements are available before booking a room yourself.",
+        "“I’ve been moved to tomorrow because of overbooking. Where do I get meals and which desk arranges my room?”"
+      ],
+      "pitfalls_or_warnings": [
+        "自行选择延后出行、普通误机或自订酒店不当然适用，赔偿资格另核。"
+      ],
+      "structured_facts": {
+        "carrier": "CA",
+        "cause": "oversales",
+        "meals_and_lodging": "airline rebooking for next day or later",
+        "conditions_effective": "2026-12-10"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack07@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第七条超售服务保障。优先安排最早可利用航班，安排至次日或更晚提供免费餐宿，或办非自愿退票。"
+        },
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack14@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第14.1款，2026年12月10日起施行，此前购票沿用购票时的版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.ca-diversion-meals",
+      "domain": "services_channels",
+      "subtopic": "air_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "国航因天气备降，餐宿该找谁",
+      "title_en": "Air China weather diversion and overnight arrangements",
+      "summary_zh": "国航航班备降，或在约定经停地点延误、取消，无论原因均按规定提供餐宿。若还在始发地因天气延误或取消，国航可协助安排，费用自理。",
+      "summary_en": "For a diversion or a delay or cancellation at a scheduled stop, Air China provides meals and lodging under its rules regardless of cause. At the origin, a weather delay or cancellation means assistance at your own expense. This applies to Air China-operated flights under the terms effective 10 December 2026. Earlier purchases follow the terms at booking.",
+      "applicability": {
+        "who": "国航实际承运旅客",
+        "when": "航班因天气临时降落其他机场或停在经停地",
+        "conditions": [
+          "国航实际承运，适用2026年12月10日生效的运输总条件，旧票看购票时版本"
+        ],
+        "limitations": [
+          "换乘另一航班的中转地不能直接认定为本航班经停地。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认当前机场属于备降地、经停地还是始发地，听取航司安排。",
+        "「我们是备降到这里的。请告诉我餐宿集合点，以及在哪里看后续起飞通知。」"
+      ],
+      "actionable_steps_en": [
+        "Check whether this is a diversion airport, scheduled stop or origin and follow airline instructions.",
+        "“Our flight diverted here. Where should we meet for meals and lodging, and where will you post onward flight updates?”"
+      ],
+      "pitfalls_or_warnings": [
+        "换乘另一航班的中转地不能直接认定为本航班经停地。"
+      ],
+      "structured_facts": {
+        "carrier": "CA",
+        "covered_locations": [
+          "diversion airport",
+          "scheduled stop with delay or cancellation"
+        ],
+        "origin_weather_cost": "passenger",
+        "conditions_effective": "2026-12-10"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack08@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第8.2.3款。经停延误、取消或备降地按规定提供餐宿，始发天气等非国航原因则协助安排、自理费用。"
+        },
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack14@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第14.1款，2026年12月10日起施行，此前购票沿用购票时的版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.ca-downgrade-choice",
+      "domain": "services_channels",
+      "subtopic": "air_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "国航值机时被降舱，要不要接受",
+      "title_en": "Offered a lower cabin at Air China check-in",
+      "summary_zh": "已定妥座位，因国航原因被降低客舱服务等级，接受降舱可问部分票款退还及补偿。不接受可拒乘该班，申请非自愿退改。",
+      "summary_en": "If Air China puts you in a lower cabin on a confirmed flight for reasons attributable to it, ask about a partial fare refund and compensation. You may instead decline that flight and request an involuntary change or refund. This applies to Air China-operated flights under the terms effective 10 December 2026. Earlier purchases follow the terms at booking.",
+      "applicability": {
+        "who": "国航已定妥座位的旅客",
+        "when": "值机时被告知客舱等级降低",
+        "conditions": [
+          "国航实际承运，适用2026年12月10日生效的运输总条件，旧票看购票时版本"
+        ],
+        "limitations": [
+          "同一客舱换了座位号不等于降低客舱等级。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请柜台核对原客舱和新客舱，先列明两种选择。",
+        "「接受降舱能退多少、补多少？如果我不同意，哪班还能坐原来的舱等？」"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to verify both cabins and explain both options.",
+        "“What refund and compensation would I get if I accept? If I decline, which flight has my original cabin available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "同一客舱换了座位号不等于降低客舱等级。"
+      ],
+      "structured_facts": {
+        "carrier": "CA",
+        "trigger": "involuntary cabin downgrade attributable to carrier",
+        "decline_options": [
+          "involuntary change",
+          "involuntary refund"
+        ],
+        "conditions_effective": "2026-12-10"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack04@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第4.2.2款。定妥座位因国航原因非自愿降舱有部分退票款及补偿，不接受可拒乘并办非自愿退改。"
+        },
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/ystjnextpage/homebackpack14@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "第14.1款，2026年12月10日起施行，此前购票沿用购票时的版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.mu-boarding-pass-reissue",
+      "domain": "services_channels",
+      "subtopic": "airport_document",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "东航网上值机后登机牌丢了或没打印",
+      "title_en": "Lost or never printed your China Eastern boarding pass",
+      "summary_zh": "网上值机成功后，可带有效证件到机场东航自助乘机服务柜台或东航值机柜台打印、补打登机牌。",
+      "summary_en": "After online check-in, take valid ID to a China Eastern self-service check-in point or staffed check-in counter for a printout or replacement.",
+      "applicability": {
+        "who": "东航网上值机旅客",
+        "when": "纸质登机牌遗失或无法打印",
+        "conditions": [
+          "有有效乘机证件，机场仍可办理手续"
+        ],
+        "limitations": [
+          "补打不延长值机或登机截止时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明值机是否已成功，持护照到东航柜台办理。",
+        "「我已网上值机，但登机牌丢了。能补打一张并确认登机口吗？」"
+      ],
+      "actionable_steps_en": [
+        "Tell the China Eastern desk whether online check-in succeeded and show your passport.",
+        "“I checked in online but lost my boarding pass. Could you print another one and confirm the gate?”"
+      ],
+      "pitfalls_or_warnings": [
+        "补打不延长值机或登机截止时间。"
+      ],
+      "structured_facts": {
+        "carrier": "MU",
+        "required": "valid ID",
+        "channels": [
+          "self-service check-in point",
+          "check-in counter"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/ScheduledGuidelines/boardingCheckin/checkinregulations/onlinequestionanswer/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "网上值机问答第11、12、17问，遗失可凭有效证件在东航自助乘机服务柜台或值机柜台补打。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.mu-gate-pending",
+      "domain": "services_channels",
+      "subtopic": "airport_document",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "东航登机口写着待定，没收到更新",
+      "title_en": "China Eastern gate still says pending and no update arrived",
+      "summary_zh": "提前值机时登机口可能尚未分配。到机场按航班号查动态显示屏或问东航，过安检后再核对一次。",
+      "summary_en": "Your gate may be unassigned at early check-in. Look up the flight number on the airport displays or ask China Eastern, then check the screens again after security.",
+      "applicability": {
+        "who": "东航旅客",
+        "when": "登机牌标待定或怀疑登机口已换",
+        "conditions": [
+          "已在出发机场，知道航班号和目的地"
+        ],
+        "limitations": [
+          "旧登机牌上的登机口可能变化，待定不等于航班取消。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对日期、航班号和目的地，查看最新显示。",
+        "「我的登机牌显示待定。现在分配登机口了吗？从这里怎么走？」"
+      ],
+      "actionable_steps_en": [
+        "Match the date, flight number and destination to the latest display.",
+        "“My pass says the gate is pending. Has one been assigned yet? How do I get there from here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧登机牌上的登机口可能变化，待定不等于航班取消。"
+      ],
+      "structured_facts": {
+        "carrier": "MU",
+        "display_zh": "待定",
+        "checkpoints": [
+          "airport flight display",
+          "China Eastern staff",
+          "airside flight display"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/ScheduledGuidelines/boardingCheckin/checkinregulations/onlinequestionanswer/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "网上值机问答第16、18问。早值机可能未分配登机口，到机场查动态显示屏或问东航，安检后再看屏幕。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.cz-delay-certificate",
+      "domain": "services_channels",
+      "subtopic": "airport_document",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "南航延误或取消，离开机场后补证明",
+      "title_en": "Get proof of a China Southern delay or cancellation after leaving",
+      "summary_zh": "南航官网「服务大厅」选「延误证明」，用护照号或票号和航班日期办理。还在发生延误的机场也可现场索取。",
+      "summary_en": "On China Southern’s website select 服务大厅 → 延误证明. Use your passport or ticket number plus the flight date. You can also request proof at the affected airport.",
+      "applicability": {
+        "who": "需要南航航班证明的旅客",
+        "when": "延误或取消后",
+        "conditions": [
+          "有对应航班日期和可核对的旅客信息"
+        ],
+        "limitations": [
+          "证明是辅助材料，不能代替退票或理赔申请。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在南航 App 可走「服务大厅」→「机场相关」→「航延证明」。",
+        "「我需要这班航班的延误或取消证明。能用护照号查询吗？」"
+      ],
+      "actionable_steps_en": [
+        "In the airline app use 服务大厅 → 机场相关 → 航延证明.",
+        "“I need written confirmation of the delay or cancellation. Can you look it up using my passport number?”"
+      ],
+      "pitfalls_or_warnings": [
+        "证明是辅助材料，不能代替退票或理赔申请。"
+      ],
+      "structured_facts": {
+        "carrier": "CZ",
+        "identifiers_any": [
+          "passport number",
+          "ticket number",
+          "national ID number"
+        ],
+        "also_required": "flight date",
+        "website_menu_zh": "服务大厅 → 延误证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/csair_newPhonePage/flight_delay.html",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "如何开具航延证明一节。输入护照号等标识及航班日期，可在南航官网、App办理，也可在延误机场索取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.pkx-three-way-call",
+      "domain": "services_channels",
+      "subtopic": "language_assistance",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "北京大兴机场听不懂换乘指引",
+      "title_en": "Ask for a three-way interpretation call at Beijing Daxing",
+      "summary_zh": "向大兴机场工作人员询问「外籍旅客三方通话」，可用英语、法语、德语、日语、韩语、俄语、阿拉伯语或西班牙语问询。已到国际到达出口可找「北京服务」咨询交通、行李。",
+      "summary_en": "Ask Daxing Airport staff about three-way assistance in English, French, German, Japanese, Korean, Russian, Arabic or Spanish. At the international arrivals exit, Beijing Service handles transport and baggage inquiries.",
+      "applicability": {
+        "who": "大兴机场外籍旅客",
+        "when": "现场问询语言不通",
+        "conditions": [
+          "在北京大兴机场 PKX"
+        ],
+        "limitations": [
+          "问询不能代办航司退改，仍在中转区就先问所在区域工作人员。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明所需语言，出示下一程的航班号和时间。",
+        "「我需要英语三方通话。请帮我确认换乘该往哪里走、要不要取行李。」"
+      ],
+      "actionable_steps_en": [
+        "Name the language you need and show your onward flight number and time.",
+        "“Could we use the three-way English service? I need to check where to transfer and whether to collect my bag.”"
+      ],
+      "pitfalls_or_warnings": [
+        "问询不能代办航司退改，仍在中转区就先问所在区域工作人员。"
+      ],
+      "structured_facts": {
+        "airport": "PKX",
+        "languages": [
+          "en",
+          "fr",
+          "de",
+          "ja",
+          "ko",
+          "ru",
+          "ar",
+          "es"
+        ],
+        "desk_zh": "国际到达出口北京服务"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/ywdt/gqrd/202509/t20250916_4203356.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "大兴机场提供八种语言三方通话问询，国际到达出口的北京服务点可咨询交通和行李等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.ckg-north-rail-language",
+      "domain": "services_channels",
+      "subtopic": "language_assistance",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆北站买票卡住，找双语志愿服务站",
+      "title_en": "Get bilingual booking help at Chongqing North railway station",
+      "summary_zh": "在重庆北站询问「国际志愿服务站」。中英双语志愿者可指导操作 12306 国际版、指引换乘，其他语种看现场调配。",
+      "summary_en": "Ask for the International Volunteer Service Station at Chongqing North. Chinese and English volunteers can guide you through international 12306 and transfers. Other languages depend on staffing.",
+      "applicability": {
+        "who": "重庆北站外籍旅客",
+        "when": "买票页面看不懂或不知道怎样换乘",
+        "conditions": [
+          "铁路重庆北站站区"
+        ],
+        "limitations": [
+          "志愿者做引导，出票、退改和核验由铁路办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向站员出示服务站中文名，说明卡在哪一步。",
+        "「可以请英语志愿者帮我看一下这个提示吗？如果要去人工窗口，请指一下路。」"
+      ],
+      "actionable_steps_en": [
+        "Show station staff the name 国际志愿服务站 and explain where you got stuck.",
+        "“Could an English-speaking volunteer explain this message? If I need a staffed ticket window, could you point me there?”"
+      ],
+      "pitfalls_or_warnings": [
+        "志愿者做引导，出票、退改和核验由铁路办理。"
+      ],
+      "structured_facts": {
+        "station_zh": "重庆北站",
+        "service_zh": "国际志愿服务站",
+        "core_languages": [
+          "zh",
+          "en"
+        ],
+        "services": [
+          "12306 guidance",
+          "transfer directions"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202608/t20260803_15887042.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "重庆北站国际志愿服务站设中英双语主岗和小语种机动岗，提供12306国际版操作协助及换乘指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.sz-metro-translation",
+      "domain": "services_channels",
+      "subtopic": "language_assistance",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳地铁闸机卡住，向站员借助翻译机",
+      "title_en": "Ask for translation help at three Shenzhen Metro stations",
+      "summary_zh": "在 4 号线深圳北站、福田口岸站和 13 号线深圳湾口岸站，遇票务或路线沟通困难可问站员能否使用多语种翻译机。",
+      "summary_en": "At Shenzhen North and Futian Checkpoint on Line 4 or Shenzhen Bay Checkpoint on Line 13, ask metro staff about a translation device for ticket or route problems.",
+      "applicability": {
+        "who": "地铁票务沟通困难的旅客",
+        "when": "闸机无法通行或换乘问询受阻",
+        "conditions": [
+          "限公布试点站及对应线路"
+        ],
+        "limitations": [
+          "试点设备由工作人员操作，不能推及全线或高铁窗口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找地铁站员，指出进站或出站方向和屏幕提示。",
+        "「我刷不出去。可以用英语翻译机帮我确认是哪一段乘车记录有问题吗？」"
+      ],
+      "actionable_steps_en": [
+        "Show metro staff the error message and explain whether you are entering or leaving.",
+        "“I can’t get through the exit gate. Could we use the translator in English to check which part of my trip needs attention?”"
+      ],
+      "pitfalls_or_warnings": [
+        "试点设备由工作人员操作，不能推及全线或高铁窗口。"
+      ],
+      "structured_facts": {
+        "line_4_zh": [
+          "深圳北站",
+          "福田口岸站"
+        ],
+        "line_13_zh": [
+          "深圳湾口岸站"
+        ],
+        "device_operator": "metro staff",
+        "pilot": true
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12749729.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "深圳地铁4号线深圳北站、福田口岸站，13号线深圳湾口岸站试点双向翻译机，用于票务与指路。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.pvg-offline-hotel-route",
+      "domain": "services_channels",
+      "subtopic": "language_assistance",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "浦东机场落地断网，联系不上酒店接车",
+      "title_en": "Offline at Pudong and unable to reach your hotel pickup",
+      "summary_zh": "在浦东机场入境途中可找「小航星」志愿者协助沟通和指路。已到公共到达区，可去外籍人员一站式综合服务中心咨询通信和交通。",
+      "summary_en": "Look for 小航星 volunteers along the Pudong arrivals route for language help and directions. In public arrivals, the one-stop service center for international visitors can advise on connectivity and transport.",
+      "applicability": {
+        "who": "上海浦东机场入境旅客",
+        "when": "接机失联、手机没有网络",
+        "conditions": [
+          "已在入境到达动线或到达公共区"
+        ],
+        "limitations": [
+          "志愿者排班以现场为准，不能保证接上司机或代订车辆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示酒店名称、地址和约定接机点，请对照当前出口。",
+        "「我没有网络，接机人也联系不上。请帮我认一下这个出口，告诉我还有什么交通方式。」"
+      ],
+      "actionable_steps_en": [
+        "Show the hotel name, address and pickup point and check which exit you are at.",
+        "“I’m offline and can’t reach my driver. Can you check if this is the right exit and tell me what other transport is available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "志愿者排班以现场为准，不能保证接上司机或代订车辆。"
+      ],
+      "structured_facts": {
+        "airport": "PVG",
+        "volunteers_zh": "小航星",
+        "center_location": "public arrivals",
+        "help": [
+          "connectivity",
+          "transport directions"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/xwg/info_itemid_44710.html",
+          "publisher": "上海机场集团",
+          "tier": "S1",
+          "excerpt": "小航星志愿者在两场入境动线协助解决网络、联系及去酒店的困难，可做翻译和指路。"
+        },
+        {
+          "url": "https://www.shanghaiairport.com/xwg/info_itemid_44442.html",
+          "publisher": "上海机场集团",
+          "tier": "S1",
+          "excerpt": "浦东机场到达公共区有外籍人员一站式综合服务中心，提供交通、通信等咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-bag-short-at-pickup",
+      "domain": "services_channels",
+      "subtopic": "rail_checked_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "铁路托运行李领取时发现少件或破损",
+      "title_en": "Missing contents or damage at railway baggage pickup",
+      "summary_zh": "领取时当场提出异常，要求检查、重新称重。确认损失后请拿到铁路出具的「行包记录」，留作索赔依据。",
+      "summary_en": "Report discrepancies at collection and ask for inspection and reweighing. If loss is confirmed, obtain the railway’s baggage record (行包记录) to support a claim.",
+      "applicability": {
+        "who": "国铁境内正式托运行李的旅客",
+        "when": "到站办理领取时",
+        "conditions": [
+          "由铁路行李办理站承运"
+        ],
+        "limitations": [
+          "不含自己带上车的物品、快递或普通寄存，行包记录不能保证赔付金额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人带购票时使用的有效证件，对照原托运件数和重量。",
+        "「包有破口，重量也不对。能当场复磅，确认损失后给我行包记录吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring the valid ID used to buy the ticket and compare item count and weight with the original record.",
+        "“The bag is torn and the weight seems wrong. Could you reweigh it now and give me a baggage record if you confirm a loss?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不含自己带上车的物品、快递或普通寄存，行包记录不能保证赔付金额。"
+      ],
+      "structured_facts": {
+        "report_at": "collection",
+        "check": "inspection and reweighing",
+        "claim_record_zh": "行包记录"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第八十三、八十四条。提取时提出异常，铁路复磅检查，发现损失编制行包记录交旅客。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-bag-overdue-onward",
+      "domain": "services_channels",
+      "subtopic": "rail_checked_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-14",
+      "update_cadence": "quarterly",
+      "title_zh": "铁路托运行李逾期，人要先去下一城",
+      "title_en": "An overdue checked railway bag and an onward journey",
+      "summary_zh": "请铁路核实是否超过运到期限。已经逾期且需要继续旅行，可凭新购车票和原行李票号申请免费转运至新到站，铁路开具新行李票。",
+      "summary_en": "Have staff verify the delivery deadline. If the bag is overdue and you must continue travelling, present the new train ticket and original baggage ticket number for free forwarding to the new destination and a new baggage ticket.",
+      "applicability": {
+        "who": "国铁境内正式托运行李旅客",
+        "when": "到原站后行李逾期、还需乘车",
+        "conditions": [
+          "持新购车票及原行李票号，确认新到站可办行李"
+        ],
+        "limitations": [
+          "人先到不等于行李逾期，期限未到时转运按另一规则办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请行李办理站查找，先核对运到期限和新到站。",
+        "「行李已经逾期，我今天还要走。这是新车票和原行李票号，能免费转运并开新行李票吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the baggage office to trace the bag and verify the deadline and new destination.",
+        "“My bag is overdue and I have to travel on today. Here are my new ticket and original baggage number. Can you forward it free and issue a new baggage ticket?”"
+      ],
+      "pitfalls_or_warnings": [
+        "人先到不等于行李逾期，期限未到时转运按另一规则办理。"
+      ],
+      "structured_facts": {
+        "required": [
+          "new train ticket",
+          "original baggage ticket number"
+        ],
+        "overdue_required": true,
+        "receipt_zh": "新行李票"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第七十八、八十一条。逾期可要求查找，需继续旅行时凭新票和原行李票号办理免费转运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-interruption-proof",
+      "domain": "services_channels",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "列车中途停驶，后续行程需要证明",
+      "title_en": "Ask for written proof when railway service is interrupted",
+      "summary_zh": "运行中断影响旅行，可向车站要求文字证明。先确认铁路安排的是返回发站、中途站退票还是绕道，原车绕道时自行中途下车会终止运输合同。",
+      "summary_en": "If a service interruption disrupts your trip, request written confirmation from the station. Check whether the railway is arranging a return, a refund en route or a diversion. Leaving the original rerouted train partway ends that transport contract.",
+      "applicability": {
+        "who": "国铁境内受运行中断影响的旅客",
+        "when": "列车不能继续按原线路运行",
+        "conditions": [
+          "铁路已确认运行中断并影响本人旅行"
+        ],
+        "limitations": [
+          "一般晚点与运行中断需区分，证明不会自动触发其他订单退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向站车人员确认安置方案，再向车站申请文字证明。",
+        "「这次运行中断影响了我的下一段行程。能开一份写明车次和日期的证明吗？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm arrangements with the crew or station, then request written proof from the station.",
+        "“This interruption affected my onward journey. Could the station issue written confirmation showing the train and date?”"
+      ],
+      "pitfalls_or_warnings": [
+        "一般晚点与运行中断需区分，证明不会自动触发其他订单退款。"
+      ],
+      "structured_facts": {
+        "issuer": "railway station",
+        "trigger": "service interruption affecting travel",
+        "document_zh": "文字证明"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第九十一至九十四条。运行中断可安排返回、退票或绕道，旅客要求时车站应就运行中断影响出具文字证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r.services_channels.rail-invoice-file-gone",
+      "domain": "services_channels",
+      "subtopic": "rail_ticket_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-12",
+      "update_cadence": "monthly",
+      "title_zh": "铁路电子发票邮件丢了，怎么找回",
+      "title_en": "Recover a railway e-invoice after deleting the email",
+      "summary_zh": "已开票可在 12306 查询、下载铁路电子发票。若查明从未开票，可在规定期限内到车站售票窗口申请，先分清车票、退票费还是改签费。",
+      "summary_en": "For an issued railway e-invoice, look it up and download it on 12306. If none was issued, request one at a ticket window within the applicable period. Specify whether it was for travel, a refund fee or a change fee.",
+      "applicability": {
+        "who": "国铁境内车票或相关手续费付款旅客",
+        "when": "报销时找不到电子发票文件",
+        "conditions": [
+          "先核对是否已开票及票种"
+        ],
+        "limitations": [
+          "电子发票只作收付款凭证，不能用于进站乘车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次申领车票发票从行程结束起算，退改费用从办理日起算，均在180日以内。",
+        "「我把发票邮件删了。请帮我确认是否已经开过票，该在哪里重新下载？」"
+      ],
+      "actionable_steps_en": [
+        "For first issue, apply within 180 days of the trip ending or, for a change or refund fee, within 180 days of that transaction.",
+        "“I deleted my invoice email. Could you check whether it was already issued and tell me where to download it again?”"
+      ],
+      "pitfalls_or_warnings": [
+        "电子发票只作收付款凭证，不能用于进站乘车。"
+      ],
+      "structured_facts": {
+        "issued_invoice_channel": "12306",
+        "first_issue_days": 180,
+        "fare_anchor": "end of trip",
+        "fee_anchor": "date of refund or change"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第五十四、五十五条。已开具的铁路电子发票支持12306查询和下载或邮件接收，首次申请可走车站售票窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

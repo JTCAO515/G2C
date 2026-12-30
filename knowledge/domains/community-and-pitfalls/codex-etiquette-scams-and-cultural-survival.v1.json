@@ -1,0 +1,1852 @@
+{
+  "version": 1,
+  "domain": "community_pitfalls",
+  "pack_id": "codex-etiquette-scams-and-cultural-survival",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.tea-invitation",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "天安门、外滩附近有人邀我练英语喝茶",
+      "title_en": "Tea and language practice near Tiananmen or the Bund",
+      "summary_zh": "加拿大旅行提示点名北京天安门广场、上海外滩、南京东路和人民广场。主动搭话再带去陌生茶馆，可能引出高额账单。",
+      "summary_en": "Canada flags Tiananmen Square, the Bund, East Nanjing Road and People’s Square. An unsolicited language exchange at a stranger’s chosen teahouse can end in a large bill.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "天安门、外滩附近有人邀我练英语喝茶",
+        "conditions": [
+          "Tea and language practice near Tiananmen or the Bund"
+        ],
+        "limitations": [
+          "地名是风险提示，不能据此指认某一家店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可以说“谢谢，我不去了”，留在人多的公共区域。"
+      ],
+      "actionable_steps_en": [
+        "Decline the invitation and stay in a public area."
+      ],
+      "pitfalls_or_warnings": [
+        "地名是风险提示，不能据此指认某一家店。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "天安门、外滩附近有人邀我练英语喝茶",
+        "first_action_zh": "可以说“谢谢，我不去了”，留在人多的公共区域。",
+        "first_action_en": "Decline the invitation and stay in a public area."
+      },
+      "sources": [
+        {
+          "url": "https://travel.gc.ca/destinations/china",
+          "publisher": "Global Affairs Canada",
+          "tier": "S1",
+          "excerpt": "京沪旅游区的茶饮、画展邀约和高额账单风险。"
+        },
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "UK Foreign, Commonwealth & Development Office",
+          "tier": "S1",
+          "excerpt": "茶饮或按摩邀约后可能伴随暴力威胁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.art-students",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "beijing",
+        "xian"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京和西安的学生画展邀约",
+      "title_en": "An invitation to a student art show in Beijing or Xi’an",
+      "summary_zh": "旅客在北京和西安反馈过借艺术师生身份邀请看画、施压推销字画的经历。无需因对方自称学生就购买作品。",
+      "summary_en": "Accounts from Beijing and Xi’an describe invitations linked to art students or teachers and pressure to buy art. You can decline a purchase.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "北京和西安的学生画展邀约",
+        "conditions": [
+          "An invitation to a student art show in Beijing or Xi’an"
+        ],
+        "limitations": [
+          "个案不能推断所有学生展览都有问题。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "想看画可以自己选展馆。拒绝时说“我不买，谢谢”。"
+      ],
+      "actionable_steps_en": [
+        "Choose your own gallery. Say “我不买，谢谢” to decline a sale."
+      ],
+      "pitfalls_or_warnings": [
+        "个案不能推断所有学生展览都有问题。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "北京和西安的学生画展邀约",
+        "first_action_zh": "想看画可以自己选展馆。拒绝时说“我不买，谢谢”。",
+        "first_action_en": "Choose your own gallery. Say “我不买，谢谢” to decline a sale."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1fa4xwf",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "北京游客描述受邀看展后被施压购买字画。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pes3gc",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "北京有人以自称教师和学生免费写字为由发出邀请。"
+        },
+        {
+          "url": "https://www.tripadvisor.com/Attraction_Review-g298557-d1801452-Reviews-Gao_Grand_Courtyard-Xi_an_Shaanxi.html",
+          "publisher": "Tripadvisor 旅客社区",
+          "tier": "S3",
+          "excerpt": "西安游客的艺术学生推销风险反馈，未经官方认定。"
+        },
+        {
+          "url": "https://www.tripadvisor.com/ShowTopic-g294211-i642-k12184807-Scams_in_China_Beware-China.html",
+          "publisher": "Tripadvisor 旅客社区",
+          "tier": "S3",
+          "excerpt": "旅行论坛讨论借学生身份邀请看画、推销作品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.forced-payment",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "被堵在酒吧里要求刷卡",
+      "title_en": "A bar will not let you leave without paying",
+      "summary_zh": "高额账单伴随威胁时，先保人身安全。中国内地报警电话是110。",
+      "summary_en": "If you are being threatened over a bill, put safety first. Call 110 for police in mainland China.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "被堵在酒吧里要求刷卡",
+        "conditions": [
+          "A bar will not let you leave without paying"
+        ],
+        "limitations": [
+          "不要冒险争抢卡机，报案也不保证退单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "安全时报警并说明店名和位置。",
+        "取得报案记录后尽快向发卡行报告可疑扣款。"
+      ],
+      "actionable_steps_en": [
+        "When safe, give police the venue and location.",
+        "Ask for a report and contact the card issuer promptly about suspicious charges."
+      ],
+      "pitfalls_or_warnings": [
+        "不要冒险争抢卡机，报案也不保证退单。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "被堵在酒吧里要求刷卡",
+        "first_action_zh": "安全时报警并说明店名和位置。",
+        "first_action_en": "When safe, give police the venue and location."
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "UK Foreign, Commonwealth & Development Office",
+          "tier": "S1",
+          "excerpt": "茶饮或按摩邀约后可能伴随暴力威胁。"
+        },
+        {
+          "url": "https://travel.gc.ca/destinations/china",
+          "publisher": "Global Affairs Canada",
+          "tier": "S1",
+          "excerpt": "报警后可凭记录与发卡机构沟通诈骗交易。"
+        },
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "中国报警电话为110。诈骗受害者应尽快报案并索取证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.fake-investigator",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "来电称你涉嫌洗钱，要求转账配合调查",
+      "title_en": "A caller demands a transfer during a supposed investigation",
+      "summary_zh": "冒充警方的来电可能借身份盗用、洗钱调查要求转账。来电号码也可能被伪装。",
+      "summary_en": "Callers posing as police may demand a transfer in a supposed money laundering or identity theft investigation. Caller ID can be misleading.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "来电称你涉嫌洗钱，要求转账配合调查",
+        "conditions": [
+          "A caller demands a transfer during a supposed investigation"
+        ],
+        "limitations": [
+          "不要按对方提供的号码回拨或转账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先挂断，在机构官网独立找号码核实。"
+      ],
+      "actionable_steps_en": [
+        "Hang up and look up the agency’s number independently."
+      ],
+      "pitfalls_or_warnings": [
+        "不要按对方提供的号码回拨或转账。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "来电称你涉嫌洗钱，要求转账配合调查",
+        "first_action_zh": "先挂断，在机构官网独立找号码核实。",
+        "first_action_en": "Hang up and look up the agency’s number independently."
+      },
+      "sources": [
+        {
+          "url": "https://travel.gc.ca/destinations/china",
+          "publisher": "Global Affairs Canada",
+          "tier": "S1",
+          "excerpt": "冒充警方、借调查要求汇款的电话诈骗。"
+        },
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "驻外机构来电显示可被冒用，应通过独立渠道联系机构。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.embassy-text",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "使馆号码发来要求补资料的链接",
+      "title_en": "An unexpected link from a supposed consulate",
+      "summary_zh": "澳大利亚政府记录过冒用驻华使领馆号码的诈骗。",
+      "summary_en": "Australia reports scams using the apparent phone numbers of its missions in China.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "使馆号码发来要求补资料的链接",
+        "conditions": [
+          "An unexpected link from a supposed consulate"
+        ],
+        "limitations": [
+          "不要向未核实身份的人交护照信息。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保持链接未打开，从本国使馆网页进入领事服务核实。"
+      ],
+      "actionable_steps_en": [
+        "Leave the link unopened and check with the consular section through the mission’s own website."
+      ],
+      "pitfalls_or_warnings": [
+        "不要向未核实身份的人交护照信息。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "使馆号码发来要求补资料的链接",
+        "first_action_zh": "保持链接未打开，从本国使馆网页进入领事服务核实。",
+        "first_action_en": "Leave the link unopened and check with the consular section through the mission’s own website."
+      },
+      "sources": [
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "驻外机构来电显示可被冒用，应通过独立渠道联系机构。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.drink-offer",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "陌生人请喝已经开封的饮料",
+      "title_en": "A stranger offers an open drink",
+      "summary_zh": "有旅客接受陌生人的饮食或搭车邀请后遭下药抢劫。",
+      "summary_en": "Travellers have reported being drugged and robbed after accepting food, drinks or transport from strangers.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "陌生人请喝已经开封的饮料",
+        "conditions": [
+          "A stranger offers an open drink"
+        ],
+        "limitations": [
+          "这种报告不能用来判断某杯饮料是否安全。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可直接谢绝，自己点单并保管好饮料。"
+      ],
+      "actionable_steps_en": [
+        "Decline, order your own drink and keep it in sight."
+      ],
+      "pitfalls_or_warnings": [
+        "这种报告不能用来判断某杯饮料是否安全。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "陌生人请喝已经开封的饮料",
+        "first_action_zh": "可直接谢绝，自己点单并保管好饮料。",
+        "first_action_en": "Decline, order your own drink and keep it in sight."
+      },
+      "sources": [
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "曾有接受陌生人饮食或搭车邀请后遭劫的报告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.fake-driver",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "有人自称接我的网约车司机",
+      "title_en": "A driver approaches you before pickup",
+      "summary_zh": "机场等地有未获许可的司机冒充网约车司机。",
+      "summary_en": "Unofficial drivers may pose as app drivers, particularly at airports.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "有人自称接我的网约车司机",
+        "conditions": [
+          "A driver approaches you before pickup"
+        ],
+        "limitations": [
+          "对方知道目的地也不能代替核对订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同时核对订单上的车辆与司机，任何一项对不上都不要上车。"
+      ],
+      "actionable_steps_en": [
+        "Match both the vehicle and driver to your trip before boarding. Decline a mismatch."
+      ],
+      "pitfalls_or_warnings": [
+        "对方知道目的地也不能代替核对订单。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "有人自称接我的网约车司机",
+        "first_action_zh": "同时核对订单上的车辆与司机，任何一项对不上都不要上车。",
+        "first_action_en": "Match both the vehicle and driver to your trip before boarding. Decline a mismatch."
+      },
+      "sources": [
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "使用正规计价车，上网约车前核对车辆和司机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.unmetered-cab",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "出站有人给出租车报一口价",
+      "title_en": "A taxi tout quotes a flat fare outside the station",
+      "summary_zh": "澳方旅行提示建议使用正规出租车候车点和计价车辆，加方提醒机场车费和找零风险。",
+      "summary_en": "Travel advisories recommend a licensed metered cab from the official rank and caution about overcharging and incorrect change.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "出站有人给出租车报一口价",
+        "conditions": [
+          "A taxi tout quotes a flat fare outside the station"
+        ],
+        "limitations": [
+          "这里指巡游出租车，网约车另看订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "跟随出租车指示牌排队，上车确认打表，下车当面核对找零。"
+      ],
+      "actionable_steps_en": [
+        "Follow taxi signs to the rank, check the meter and count your change before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "这里指巡游出租车，网约车另看订单。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "出站有人给出租车报一口价",
+        "first_action_zh": "跟随出租车指示牌排队，上车确认打表，下车当面核对找零。",
+        "first_action_en": "Follow taxi signs to the rank, check the meter and count your change before leaving."
+      },
+      "sources": [
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "使用正规计价车，上网约车前核对车辆和司机。"
+        },
+        {
+          "url": "https://travel.gc.ca/destinations/china",
+          "publisher": "Global Affairs Canada",
+          "tier": "S1",
+          "excerpt": "出租车找零和假钞风险。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.tours.xian-contract",
+      "domain": "community_pitfalls",
+      "subtopic": "tours",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "西安东线一日游临时删掉丽山园",
+      "title_en": "A stop disappears from a Xi’an day tour",
+      "summary_zh": "西安文旅部门公布过含兵马俑、丽山园和演出的东线一日游未履约案例。",
+      "summary_en": "Xi’an tourism authorities documented a contract dispute on an eastern-route tour including the Terracotta Warriors, Lishan Garden and a show.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "西安东线一日游临时删掉丽山园",
+        "conditions": [
+          "A stop disappears from a Xi’an day tour"
+        ],
+        "limitations": [
+          "12345处理政务投诉，遇人身危险先报警。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当场对照合同，请旅行社解释并给出处理办法。保留宣传截图、合同和付款记录，需要投诉可拨12345。"
+      ],
+      "actionable_steps_en": [
+        "Check the contract with the operator. Save the advertisement, agreement and receipts for a complaint via 12345."
+      ],
+      "pitfalls_or_warnings": [
+        "12345处理政务投诉，遇人身危险先报警。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "西安东线一日游临时删掉丽山园",
+        "first_action_zh": "当场对照合同，请旅行社解释并给出处理办法。保留宣传截图、合同和付款记录，需要投诉可拨12345。",
+        "first_action_en": "Check the contract with the operator. Save the advertisement, agreement and receipts for a complaint via 12345."
+      },
+      "sources": [
+        {
+          "url": "https://wlj.xa.gov.cn/ztzl/fzzfjs/2074698657285398530.html",
+          "publisher": "西安市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "一日游履约与另付项目处罚案例，附合同留证和12345投诉指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.tours.xian-optional-show",
+      "domain": "community_pitfalls",
+      "subtopic": "tours",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "不参加西安自费演出要等多久",
+      "title_en": "What if I skip an optional Xi’an show?",
+      "summary_zh": "西安有旅行社安排另付费项目，影响其余团员行程而受处罚。",
+      "summary_en": "Xi’an sanctioned operators whose paid extras disrupted other guests’ itineraries.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "不参加西安自费演出要等多久",
+        "conditions": [
+          "What if I skip an optional Xi’an show?"
+        ],
+        "limitations": [
+          "不能从处罚案例推算你所在团的等待时长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报名前让对方写清不参加者的活动、等待时长、集合时间。"
+      ],
+      "actionable_steps_en": [
+        "Ask for the alternative activity, waiting time and meeting point in writing before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "不能从处罚案例推算你所在团的等待时长。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "不参加西安自费演出要等多久",
+        "first_action_zh": "报名前让对方写清不参加者的活动、等待时长、集合时间。",
+        "first_action_en": "Ask for the alternative activity, waiting time and meeting point in writing before booking."
+      },
+      "sources": [
+        {
+          "url": "https://wlj.xa.gov.cn/ztzl/fzzfjs/2074698657285398530.html",
+          "publisher": "西安市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "一日游履约与另付项目处罚案例，附合同留证和12345投诉指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.tours.guide-id",
+      "domain": "community_pitfalls",
+      "subtopic": "tours",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林有人自称持证导游，如何查证",
+      "title_en": "Checking a guide’s credentials in Guilin",
+      "summary_zh": "桂林整治曾查到无证带团线索。新版导游身份标识卡背面有验证二维码。",
+      "summary_en": "Guilin inspections identified suspected unlicensed guiding. The current guide ID card has a verification QR code on the back.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "桂林有人自称持证导游，如何查证",
+        "conditions": [
+          "Checking a guide’s credentials in Guilin"
+        ],
+        "limitations": [
+          "核验导游证不需要向导游个人付款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请对方出示标识卡，用背面的验证功能查电子导游证，核对本人信息。"
+      ],
+      "actionable_steps_en": [
+        "Ask to see the guide ID card and compare the electronic credential returned by its verification code with the person."
+      ],
+      "pitfalls_or_warnings": [
+        "核验导游证不需要向导游个人付款。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "桂林有人自称持证导游，如何查证",
+        "first_action_zh": "请对方出示标识卡，用背面的验证功能查电子导游证，核对本人信息。",
+        "first_action_en": "Ask to see the guide ID card and compare the electronic credential returned by its verification code with the person."
+      },
+      "sources": [
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/scgl/202506/t20250613_960565.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "扫描导游身份标识卡背面的验证二维码可核验电子导游证。"
+        },
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202504/t20250402_959162.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "桂林旅游执法关注低价游、无证导游及包厢式购物推销。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.tours.guilin-low-price",
+      "domain": "community_pitfalls",
+      "subtopic": "tours",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林团费远低于其他报价",
+      "title_en": "A suspiciously cheap Guilin package",
+      "summary_zh": "广西文旅部门在桂林检查团费和购物安排，提醒游客抵制不合理低价游。",
+      "summary_en": "Guilin authorities checked fees and shopping stops and warned against implausibly cheap packages.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "桂林团费远低于其他报价",
+        "conditions": [
+          "A suspiciously cheap Guilin package"
+        ],
+        "limitations": [
+          "没有一条全国最低团费线可据此判断所有报价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前索取逐项报价，确认门票、交通和购物停留。"
+      ],
+      "actionable_steps_en": [
+        "Ask what the price covers, including admission, transport and shopping stops."
+      ],
+      "pitfalls_or_warnings": [
+        "没有一条全国最低团费线可据此判断所有报价。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "桂林团费远低于其他报价",
+        "first_action_zh": "付款前索取逐项报价，确认门票、交通和购物停留。",
+        "first_action_en": "Ask what the price covers, including admission, transport and shopping stops."
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202504/t20250402_959162.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "桂林旅游执法关注低价游、无证导游及包厢式购物推销。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.tours.guilin-sales",
+      "domain": "community_pitfalls",
+      "subtopic": "tours",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "桂林跟团进包厢被要求购物",
+      "title_en": "Pressure to buy in a private sales room in Guilin",
+      "summary_zh": "桂林旅游执法检查过购物店隔间推销和导游胁迫消费问题。",
+      "summary_en": "Inspectors in Guilin have targeted pressure selling behind closed partitions and coercion by guides.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "桂林跟团进包厢被要求购物",
+        "conditions": [
+          "Pressure to buy in a private sales room in Guilin"
+        ],
+        "limitations": [
+          "人身安全优先，不要为取证激化冲突。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明确说“我不买，请让我回到集合点”。若被限制离开并受威胁，安全时拨110。"
+      ],
+      "actionable_steps_en": [
+        "Decline and ask to return to the meeting point. If threatened and kept from leaving, call 110 when safe."
+      ],
+      "pitfalls_or_warnings": [
+        "人身安全优先，不要为取证激化冲突。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "桂林跟团进包厢被要求购物",
+        "first_action_zh": "明确说“我不买，请让我回到集合点”。若被限制离开并受威胁，安全时拨110。",
+        "first_action_en": "Decline and ask to return to the meeting point. If threatened and kept from leaving, call 110 when safe."
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202504/t20250402_959162.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "桂林旅游执法关注低价游、无证导游及包厢式购物推销。"
+        },
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "tier": "S1",
+          "excerpt": "中国报警电话为110。诈骗受害者应尽快报案并索取证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.temple-incense",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "寺门外有人说必须买高价香",
+      "title_en": "A seller insists expensive incense is required",
+      "summary_zh": "政府普法材料记录过在寺外声称只有烧高价香才灵验的推销。",
+      "summary_en": "An official consumer warning describes sellers outside temples claiming only costly incense will work.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "寺门外有人说必须买高价香",
+        "conditions": [
+          "A seller insists expensive incense is required"
+        ],
+        "limitations": [
+          "有些寺院赠香，不能推及所有寺院。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向寺内工作人员询问能否上香、在哪里请香。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff inside the temple about its own incense rules before buying."
+      ],
+      "pitfalls_or_warnings": [
+        "有些寺院赠香，不能推及所有寺院。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "寺门外有人说必须买高价香",
+        "first_action_zh": "先向寺内工作人员询问能否上香、在哪里请香。",
+        "first_action_en": "Ask staff inside the temple about its own incense rules before buying."
+      },
+      "sources": [
+        {
+          "url": "https://www.jcgov.gov.cn/dtxx/ztzl/2021nzt/FFDYWLZPJZGJXCY_43471/jctj_43474/202412/t20241226_2079437.shtml",
+          "publisher": "晋城市人民政府",
+          "tier": "S1",
+          "excerpt": "寺外高价香及付费消灾纠纷实例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.scams.fortune-payment",
+      "domain": "community_pitfalls",
+      "subtopic": "scams",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "算命后对方不断要求转账消灾",
+      "title_en": "Repeated requests for money after a reading",
+      "summary_zh": "公开案例中，推销者借个人焦虑加好友，反复索要消灾费用。",
+      "summary_en": "An official case describes a fortune teller moving the conversation to messaging and seeking repeated payments.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "算命后对方不断要求转账消灾",
+        "conditions": [
+          "Repeated requests for money after a reading"
+        ],
+        "limitations": [
+          "不要为追回先前付款再交所谓解咒费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "停止转账，保存聊天和交易记录。"
+      ],
+      "actionable_steps_en": [
+        "Stop further payments and retain chat and transaction records."
+      ],
+      "pitfalls_or_warnings": [
+        "不要为追回先前付款再交所谓解咒费。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "算命后对方不断要求转账消灾",
+        "first_action_zh": "停止转账，保存聊天和交易记录。",
+        "first_action_en": "Stop further payments and retain chat and transaction records."
+      },
+      "sources": [
+        {
+          "url": "https://www.jcgov.gov.cn/dtxx/ztzl/2021nzt/FFDYWLZPJZGJXCY_43471/jctj_43474/202412/t20241226_2079437.shtml",
+          "publisher": "晋城市人民政府",
+          "tier": "S1",
+          "excerpt": "寺外高价香及付费消灾纠纷实例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.money.airport-exchange",
+      "domain": "community_pitfalls",
+      "subtopic": "money",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海机场有人私下承诺优汇率",
+      "title_en": "An unsolicited exchange offer at a Shanghai airport",
+      "summary_zh": "上海列出的兑换渠道包括有兑换标识的银行、授权兑换点及部分自助设备。",
+      "summary_en": "Shanghai lists banks with exchange signs, authorized counters and selected self-service machines.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "上海机场有人私下承诺优汇率",
+        "conditions": [
+          "An unsolicited exchange offer at a Shanghai airport"
+        ],
+        "limitations": [
+          "不同航站楼、时段和币种可用性不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拒绝私下交易，到授权柜台确认牌价、费用和实收人民币金额。"
+      ],
+      "actionable_steps_en": [
+        "Decline private offers. Ask an authorized counter for the rate, fees and net amount in yuan."
+      ],
+      "pitfalls_or_warnings": [
+        "不同航站楼、时段和币种可用性不同。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "上海机场有人私下承诺优汇率",
+        "first_action_zh": "拒绝私下交易，到授权柜台确认牌价、费用和实收人民币金额。",
+        "first_action_en": "Decline private offers. Ask an authorized counter for the rate, fees and net amount in yuan."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-BankingServices/20231215/fd27b10493ae4a94b781fb734e2d4d55.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "有兑换标识的银行网点、授权兑换点及机场服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.dining.tips",
+      "domain": "community_pitfalls",
+      "subtopic": "dining",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "服务员追出来还小费怎么办",
+      "title_en": "A waiter returns the cash you left",
+      "summary_zh": "社区反馈内地普通餐厅通常不期待额外小费，工作人员可能对多付的钱感到疑惑。",
+      "summary_en": "Travellers say tips are generally unexpected at ordinary mainland restaurants and offering extra cash can confuse staff.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "服务员追出来还小费怎么办",
+        "conditions": [
+          "A waiter returns the cash you left"
+        ],
+        "limitations": [
+          "另列的服务费应对照菜单和账单确认。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "直接收回找零并道谢即可。"
+      ],
+      "actionable_steps_en": [
+        "Take the change back and thank the server."
+      ],
+      "pitfalls_or_warnings": [
+        "另列的服务费应对照菜单和账单确认。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "服务员追出来还小费怎么办",
+        "first_action_zh": "直接收回找零并道谢即可。",
+        "first_action_en": "Take the change back and thank the server."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1feu045/tipping_culture_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "旅行者讨论普通餐饮通常不期待小费，部分场所另列服务费。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1ll6qft",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "访客记录额外付小费让工作人员困惑的经历。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.dining.table-code",
+      "domain": "community_pitfalls",
+      "subtopic": "dining",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "只有桌上二维码，怎么请人点菜",
+      "title_en": "Ordering without using a table QR code",
+      "summary_zh": "社区指南提到不少餐馆用微信或支付宝展示菜单。",
+      "summary_en": "Travellers report that some restaurants display menus through WeChat or Alipay.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "只有桌上二维码，怎么请人点菜",
+        "conditions": [
+          "Ordering without using a table QR code"
+        ],
+        "limitations": [
+          "店内是否有纸质菜单各不相同。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打不开时可以问“可以给我看菜单，帮我点菜吗？”"
+      ],
+      "actionable_steps_en": [
+        "If the menu will not load, ask “可以给我看菜单，帮我点菜吗？” for help ordering."
+      ],
+      "pitfalls_or_warnings": [
+        "店内是否有纸质菜单各不相同。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "只有桌上二维码，怎么请人点菜",
+        "first_action_zh": "打不开时可以问“可以给我看菜单，帮我点菜吗？”",
+        "first_action_en": "If the menu will not load, ask “可以给我看菜单，帮我点菜吗？” for help ordering."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pl7m2s",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "旅客用微信或支付宝扫桌码查看菜单，纸质菜单供应有差异。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.dining.shared-portions",
+      "domain": "community_pitfalls",
+      "subtopic": "dining",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "两人吃合菜，怎么避免点太多",
+      "title_en": "How much to order when sharing dishes",
+      "summary_zh": "不少中式餐馆的大盘菜适合多人分食。",
+      "summary_en": "Many Chinese restaurants serve dishes for the whole table to share.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "两人吃合菜，怎么避免点太多",
+        "conditions": [
+          "How much to order when sharing dishes"
+        ],
+        "limitations": [
+          "套餐、面馆及单人饭例外。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问“这份两个人够吗？米饭要单点吗？”不够再加。"
+      ],
+      "actionable_steps_en": [
+        "Ask if one portion serves two and whether rice is separate. Add more later if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "套餐、面馆及单人饭例外。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "两人吃合菜，怎么避免点太多",
+        "first_action_zh": "先问“这份两个人够吗？米饭要单点吗？”不够再加。",
+        "first_action_en": "Ask if one portion serves two and whether rice is separate. Add more later if needed."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1poj8rz",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "旅行者介绍一人点多道菜、全桌分享及米饭搭配。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.dining.read-menu",
+      "domain": "community_pitfalls",
+      "subtopic": "dining",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "菜单上的炒、炸、蒸怎么读",
+      "title_en": "Picking a cooking method from a Chinese menu",
+      "summary_zh": "看菜名时，炒常指炒制，炸通常指油炸，蒸指蒸制。",
+      "summary_en": "On menus 炒 often means stir-fried, 炸 deep-fried and 蒸 steamed.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "菜单上的炒、炸、蒸怎么读",
+        "conditions": [
+          "Picking a cooking method from a Chinese menu"
+        ],
+        "limitations": [
+          "单凭菜名无法确认配料和过敏原。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可以指着菜问“这个是油炸的吗？”"
+      ],
+      "actionable_steps_en": [
+        "Point to the dish and ask “这个是油炸的吗？” to check if it is deep-fried."
+      ],
+      "pitfalls_or_warnings": [
+        "单凭菜名无法确认配料和过敏原。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "菜单上的炒、炸、蒸怎么读",
+        "first_action_zh": "可以指着菜问“这个是油炸的吗？”",
+        "first_action_en": "Point to the dish and ask “这个是油炸的吗？” to check if it is deep-fried."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/ChineseLanguage/comments/1snhmo4",
+          "publisher": "Reddit r/ChineseLanguage",
+          "tier": "S3",
+          "excerpt": "中文学习者对比炒制和油炸的用词。"
+        },
+        {
+          "url": "https://www.reddit.com/r/ChineseLanguage/comments/1wolbe8",
+          "publisher": "Reddit r/ChineseLanguage",
+          "tier": "S3",
+          "excerpt": "讨论通过炒、炸、蒸等字判断烹饪方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.dining.serving-chopsticks",
+      "domain": "community_pitfalls",
+      "subtopic": "dining",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "合餐想用公筷",
+      "title_en": "Asking for serving chopsticks",
+      "summary_zh": "公筷供全桌分菜，有些店要另问服务员。",
+      "summary_en": "Serving chopsticks are for transferring shared dishes. You may need to request a pair.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "合餐想用公筷",
+        "conditions": [
+          "Asking for serving chopsticks"
+        ],
+        "limitations": [
+          "夹起的食物别再放回公盘。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说“麻烦给我们一双公筷”，夹到自己碗里再用自己的筷子吃。"
+      ],
+      "actionable_steps_en": [
+        "Ask “麻烦给我们一双公筷”. Transfer food to your bowl and eat with your own pair."
+      ],
+      "pitfalls_or_warnings": [
+        "夹起的食物别再放回公盘。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "合餐想用公筷",
+        "first_action_zh": "说“麻烦给我们一双公筷”，夹到自己碗里再用自己的筷子吃。",
+        "first_action_en": "Ask “麻烦给我们一双公筷”. Transfer food to your bowl and eat with your own pair."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/China/comments/1lti8cn",
+          "publisher": "Reddit r/China",
+          "tier": "S3",
+          "excerpt": "社区讨论如何向餐厅要公筷，以及公筷只夹菜、不入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.dining.cantonese-rinse",
+      "domain": "community_pitfalls",
+      "subtopic": "dining",
+      "cities": [
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "粤菜馆餐前多出的空盆",
+      "title_en": "An extra bowl on a Cantonese table",
+      "summary_zh": "广州有旅客见过餐前用热水或茶冲洗餐具的习惯。粤式餐桌上另备的空盆有时用来盛接用过的水，先问清用途。",
+      "summary_en": "Visitors in Guangzhou have seen tableware rinsed with hot water or tea. In Cantonese dining an extra bowl may collect the used water. Ask before using it.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "粤菜馆餐前多出的空盆",
+        "conditions": [
+          "An extra bowl on a Cantonese table"
+        ],
+        "limitations": [
+          "地方习惯，别把所有空盆都当作接水盆。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可先问“这个是用来倒洗碗水的吗？”"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the bowl is for used rinsing water."
+      ],
+      "pitfalls_or_warnings": [
+        "地方习惯，别把所有空盆都当作接水盆。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "粤菜馆餐前多出的空盆",
+        "first_action_zh": "可先问“这个是用来倒洗碗水的吗？”",
+        "first_action_en": "Ask whether the bowl is for used rinsing water."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/AskAChinese/comments/1jse7ff",
+          "publisher": "Reddit r/AskAChinese",
+          "tier": "S3",
+          "excerpt": "广东访客分享用热水涮餐具的习惯。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1p801c3",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "旅客在广州等地见过餐前用茶冲洗餐具。"
+        },
+        {
+          "url": "https://www.reddit.com/r/HongKong/comments/1hin76l",
+          "publisher": "Reddit r/HongKong",
+          "tier": "S3",
+          "excerpt": "粤式餐桌大碗盛接冲洗后茶水的实例，见于香港讨论。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.restroom-map",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海附近哪个厕所开着",
+      "title_en": "Finding an open restroom in Shanghai",
+      "summary_zh": "微信小程序“上海智慧寻厕”用蓝色表示开放，灰色表示关闭。",
+      "summary_en": "Search WeChat for 上海智慧寻厕. Blue icons mean open and grey icons mean closed.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "上海附近哪个厕所开着",
+        "conditions": [
+          "Finding an open restroom in Shanghai"
+        ],
+        "limitations": [
+          "紫色标识不保证具备所需的每项无障碍设施。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点蓝色图标查开放时间，有老人或婴儿同行时可看带紫色小标的点位。"
+      ],
+      "actionable_steps_en": [
+        "Tap a blue icon for hours. A purple badge marks improvements for seniors and infants."
+      ],
+      "pitfalls_or_warnings": [
+        "紫色标识不保证具备所需的每项无障碍设施。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "上海附近哪个厕所开着",
+        "first_action_zh": "点蓝色图标查开放时间，有老人或婴儿同行时可看带紫色小标的点位。",
+        "first_action_en": "Tap a blue icon for hours. A purple badge marks improvements for seniors and infants."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-TouristServices/20260918/bc8f6f2a776f4790a00a5ea79d139870.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海智慧寻厕地图状态及开放时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.seated-toilet",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "需要坐便，公厕会有纸吗",
+      "title_en": "Finding a seated toilet and toilet paper",
+      "summary_zh": "旅客反馈有的公厕以蹲位为主，厕纸供应也不一致。",
+      "summary_en": "Travellers report that some public toilets have mainly squat stalls and paper is not always available.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "需要坐便，公厕会有纸吗",
+        "conditions": [
+          "Finding a seated toilet and toilet paper"
+        ],
+        "limitations": [
+          "不要假定任何一家连锁店都有坐厕。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "随身备纸，可问“请问哪里有坐便器？”"
+      ],
+      "actionable_steps_en": [
+        "Carry tissues and ask “请问哪里有坐便器？” for a seated toilet."
+      ],
+      "pitfalls_or_warnings": [
+        "不要假定任何一家连锁店都有坐厕。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "需要坐便，公厕会有纸吗",
+        "first_action_zh": "随身备纸，可问“请问哪里有坐便器？”",
+        "first_action_en": "Carry tissues and ask “请问哪里有坐便器？” for a seated toilet."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1krid3a",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "蹲位、坐便器和公厕厕纸供应差异，建议自备纸巾。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.vaping",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海室内能用电子烟吗",
+      "title_en": "Vaping indoors in Shanghai",
+      "summary_zh": "上海控烟条例涵盖电子烟。室内公共场所、室内工作场所和公共交通工具内禁烟。",
+      "summary_en": "Shanghai’s smoking restrictions include vaping in indoor public places, indoor workplaces and public transport vehicles.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "上海室内能用电子烟吗",
+        "conditions": [
+          "Vaping indoors in Shanghai"
+        ],
+        "limitations": [
+          "这是上海地方规定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在餐厅、办公区或车内收好电子烟。"
+      ],
+      "actionable_steps_en": [
+        "Put the device away in restaurants, workplaces and on public transport."
+      ],
+      "pitfalls_or_warnings": [
+        "这是上海地方规定。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "上海室内能用电子烟吗",
+        "first_action_zh": "在餐厅、办公区或车内收好电子烟。",
+        "first_action_en": "Put the device away in restaurants, workplaces and on public transport."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-LocalRules/20240913/d431a7d33fad4a3cbaaadda8abb273e1.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "控烟条例第二、六、七条，含电子烟及户外禁烟区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.outdoor-smoking",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在上海露天等公交时能抽烟吗",
+      "title_en": "Smoking at outdoor bus stops in Shanghai",
+      "summary_zh": "上海部分室外区域也禁烟，包括公共交通等候区和向公众开放的文物保护单位。",
+      "summary_en": "Shanghai’s outdoor restrictions cover public transport waiting areas and protected historic sites open to the public.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在上海露天等公交时能抽烟吗",
+        "conditions": [
+          "Smoking at outdoor bus stops in Shanghai"
+        ],
+        "limitations": [
+          "露天不能直接视为允许吸烟。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开等候区后也先看禁烟标识，询问是否有允许吸烟的地方。"
+      ],
+      "actionable_steps_en": [
+        "Even after leaving the stop, check signs or ask about a permitted smoking area."
+      ],
+      "pitfalls_or_warnings": [
+        "露天不能直接视为允许吸烟。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在上海露天等公交时能抽烟吗",
+        "first_action_zh": "离开等候区后也先看禁烟标识，询问是否有允许吸烟的地方。",
+        "first_action_en": "Even after leaving the stop, check signs or ask about a permitted smoking area."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-LocalRules/20240913/d431a7d33fad4a3cbaaadda8abb273e1.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "控烟条例第二、六、七条，含电子烟及户外禁烟区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.market-price",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "怎么问摊主能否议价",
+      "title_en": "Asking whether a stall price is negotiable",
+      "summary_zh": "旅行社区有人在市场摊位试着议价，在标价品牌店通常按标价买。",
+      "summary_en": "Some travellers bargain at market stalls and follow posted prices in brand stores.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "怎么问摊主能否议价",
+        "conditions": [
+          "Asking whether a stall price is negotiable"
+        ],
+        "limitations": [
+          "不要套用固定砍价百分比。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "摊位可先问“能便宜一点吗？”再核对数量和总价。"
+      ],
+      "actionable_steps_en": [
+        "Ask “能便宜一点吗？” at the stall, then confirm quantity and total."
+      ],
+      "pitfalls_or_warnings": [
+        "不要套用固定砍价百分比。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "怎么问摊主能否议价",
+        "first_action_zh": "摊位可先问“能便宜一点吗？”再核对数量和总价。",
+        "first_action_en": "Ask “能便宜一点吗？” at the stall, then confirm quantity and total."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1ku6toe",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "旅行社区讨论摊位议价与品牌店固定价格的差别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.gallery-camera",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上博人民广场馆拍照前要关什么",
+      "title_en": "Camera rules at Shanghai Museum on People’s Square",
+      "summary_zh": "馆内勿用闪光灯、自拍杆和支架。部分展览另有禁拍标志。",
+      "summary_en": "The museum asks visitors to avoid flash, selfie sticks and camera supports. Some exhibits prohibit photography altogether.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "上博人民广场馆拍照前要关什么",
+        "conditions": [
+          "Camera rules at Shanghai Museum on People’s Square"
+        ],
+        "limitations": [
+          "无闪光灯也须遵守禁拍标志。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "关闪光灯，进特展再看一遍标志，有疑问先问工作人员。"
+      ],
+      "actionable_steps_en": [
+        "Turn off flash, check each exhibition’s signs and ask staff if unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "无闪光灯也须遵守禁拍标志。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "上博人民广场馆拍照前要关什么",
+        "first_action_zh": "关闪光灯，进特展再看一遍标志，有疑问先问工作人员。",
+        "first_action_en": "Turn off flash, check each exhibition’s signs and ask staff if unsure."
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/m/service/visit-west",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "人民广场馆对摄影器材和个别展品禁拍的规定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.etiquette.sensitive-site",
+      "domain": "community_pitfalls",
+      "subtopic": "etiquette",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "遇到敏感区域能否拍照",
+      "title_en": "Taking photographs near sensitive areas",
+      "summary_zh": "英国旅行提示指出，在敏感区域拍照可能引起当局关注。",
+      "summary_en": "UK travel guidance warns that photography in sensitive areas may attract official attention.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "遇到敏感区域能否拍照",
+        "conditions": [
+          "Taking photographs near sensitive areas"
+        ],
+        "limitations": [
+          "其他游客在拍照不能证明这里允许摄影。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看见禁拍提示就收起设备，不确定时先向现场管理人员确认。"
+      ],
+      "actionable_steps_en": [
+        "Put the camera away where photography is restricted. Ask site staff before shooting if unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "其他游客在拍照不能证明这里允许摄影。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "遇到敏感区域能否拍照",
+        "first_action_zh": "看见禁拍提示就收起设备，不确定时先向现场管理人员确认。",
+        "first_action_en": "Put the camera away where photography is restricted. Ask site staff before shooting if unsure."
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "UK Foreign, Commonwealth & Development Office",
+          "tier": "S1",
+          "excerpt": "敏感地区摄影可能引起当局关注。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.card.allergen",
+      "domain": "community_pitfalls",
+      "subtopic": "card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "沟通卡 · 请厨房核对过敏原",
+      "title_en": "Show this to the kitchen about an allergy",
+      "summary_zh": "把括号替换成具体过敏原，核对酱料、食用油和交叉接触。",
+      "summary_en": "Fill in the specific allergen. Include sauces, cooking oil and cross-contact in your question.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "沟通卡 · 请厨房核对过敏原",
+        "conditions": [
+          "Show this to the kitchen about an allergy"
+        ],
+        "limitations": [
+          "示例过敏原需替换，这句话不能保证餐食安全。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我对【花生】过敏。请帮我问厨师，酱料里有没有？是否共用炸油或厨具？不确定的话请先别做。"
+      ],
+      "actionable_steps_en": [
+        "I am allergic to [peanuts]. Could you check the sauces with the chef? Is frying oil or equipment shared? Please hold my order if unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "示例过敏原需替换，这句话不能保证餐食安全。"
+      ],
+      "structured_facts": {
+        "show_zh": "我对【花生】过敏。请帮我问厨师，酱料里有没有？是否共用炸油或厨具？不确定的话请先别做。",
+        "meaning_en": "I am allergic to [peanuts]. Could you check the sauces with the chef? Is frying oil or equipment shared? Please hold my order if unsure.",
+        "wording": "illustrative"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers",
+          "publisher": "UK Food Standards Agency",
+          "tier": "S1",
+          "excerpt": "外食时核对酱料、食用油以及交叉接触的风险。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.card.lost-on-train",
+      "domain": "community_pitfalls",
+      "subtopic": "card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "沟通卡 · 刚下车发现丢包",
+      "title_en": "Show this to railway staff after leaving a bag behind",
+      "summary_zh": "向铁路描述乘车日期、车次、座位、遗失位置和物品特征。",
+      "summary_en": "Give staff the date, train number, seat, likely location and identifying features.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "沟通卡 · 刚下车发现丢包",
+        "conditions": [
+          "Show this to railway staff after leaving a bag behind"
+        ],
+        "limitations": [
+          "示例位置要按实际修改，正式登记走铁路渠道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我在【日期】【车次】【座位】上方的行李架忘了一个【颜色、款式】的包。请帮我登记遗失物品。"
+      ],
+      "actionable_steps_en": [
+        "I left a [colour and style] bag above [seat] on [train] on [date]. Could you help me file a lost item report?"
+      ],
+      "pitfalls_or_warnings": [
+        "示例位置要按实际修改，正式登记走铁路渠道。"
+      ],
+      "structured_facts": {
+        "show_zh": "我在【日期】【车次】【座位】上方的行李架忘了一个【颜色、款式】的包。请帮我登记遗失物品。",
+        "meaning_en": "I left a [colour and style] bag above [seat] on [train] on [date]. Could you help me file a lost item report?",
+        "wording": "illustrative"
+      },
+      "sources": [
+        {
+          "url": "https://hzfw.12306.cn/zgzfw/resources/web/yswpzl.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "遗失位置、乘车日期等登记字段及招领咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.card.taxi-route",
+      "domain": "community_pitfalls",
+      "subtopic": "card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "沟通卡 · 出租车突然改道",
+      "title_en": "Show this to a taxi driver about a route change",
+      "summary_zh": "巡游出租车应合理选路，禁止故意绕道。偏离导航也可能有合理原因。",
+      "summary_en": "Street taxis must take a reasonable route. A deviation alone does not establish an intentional detour.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "沟通卡 · 出租车突然改道",
+        "conditions": [
+          "Show this to a taxi driver about a route change"
+        ],
+        "limitations": [
+          "别在行驶中抢方向盘或要求危险停车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "师傅，我要去【地点】。刚才为什么改道了？如果要走收费路，请先告诉我。"
+      ],
+      "actionable_steps_en": [
+        "I’m going to [place]. Could you explain the route change and let me know before taking a toll road?"
+      ],
+      "pitfalls_or_warnings": [
+        "别在行驶中抢方向盘或要求危险停车。"
+      ],
+      "structured_facts": {
+        "show_zh": "师傅，我要去【地点】。刚才为什么改道了？如果要走收费路，请先告诉我。",
+        "meaning_en": "I’m going to [place]. Could you explain the route change and let me know before taking a toll road?",
+        "wording": "illustrative"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202208/t20220808_2788049.html",
+          "publisher": "交通运输部（北京市政府转载）",
+          "tier": "S1",
+          "excerpt": "巡游出租车按目的地合理选路，禁止故意绕道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "etiquette-scams-and-cultural-survival.card.room-repair",
+      "domain": "community_pitfalls",
+      "subtopic": "card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "沟通卡 · 酒店空调失灵",
+      "title_en": "Show this at reception for a room repair",
+      "summary_zh": "把房号和故障替换成实际情况，当面向前台说明。",
+      "summary_en": "Fill in your room number and the actual problem before showing reception.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "沟通卡 · 酒店空调失灵",
+        "conditions": [
+          "Show this at reception for a room repair"
+        ],
+        "limitations": [
+          "这是沟通示例，维修时间或换房要由酒店确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "您好，我住【房号】。房间空调不制冷，请问什么时候能来检查？进门前请先敲门。"
+      ],
+      "actionable_steps_en": [
+        "Hello, I’m in [room number]. The air conditioner isn’t cooling. When could someone check it? Please knock first."
+      ],
+      "pitfalls_or_warnings": [
+        "这是沟通示例，维修时间或换房要由酒店确认。"
+      ],
+      "structured_facts": {
+        "show_zh": "您好，我住【房号】。房间空调不制冷，请问什么时候能来检查？进门前请先敲门。",
+        "meaning_en": "Hello, I’m in [room number]. The air conditioner isn’t cooling. When could someone check it? Please knock first.",
+        "wording": "illustrative"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-LearnChinese/20240823/5220ec39c0824cc1b0acc154e4f64a56.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "酒店房间及前台沟通词汇。报修例句为自拟。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

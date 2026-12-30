@@ -1,0 +1,1569 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave2-a",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_a3.booking_rules.sun-mausoleum-chamber",
+      "domain": "booking_rules",
+      "subtopic": "restricted_area",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南京中山陵能预约进墓室吗？",
+      "title_en": "Does a Sun Yat-sen Mausoleum booking include the burial chamber?",
+      "summary_zh": "预约参观的是中山陵陵寝开放区域，墓室不对外开放。周一通常闭馆维护，法定节假日及孙中山诞辰、逝世纪念日除外。",
+      "summary_en": "A timed reservation covers the public part of the mausoleum. The burial chamber is closed to visitors. Monday maintenance excludes statutory holidays and the anniversaries of Sun Yat-sen’s birth and death.",
+      "applicability": {
+        "who": "中山陵散客",
+        "when": "常规参观日",
+        "conditions": [
+          "“天下为公”陵门以上的开放区域"
+        ],
+        "limitations": [
+          "周一例外不等于墓室开放，节日另查当期通告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“南京钟山风景区”官微选中山陵和参观时段。",
+        "按确认时段到陵门，不要为了进墓室改到工作日。"
+      ],
+      "actionable_steps_en": [
+        "Choose 中山陵 and a time slot in the official 南京钟山风景区 WeChat account.",
+        "Reach the mausoleum gate for your slot. A weekday visit will not give access to the burial chamber."
+      ],
+      "pitfalls_or_warnings": [
+        "周一例外不等于墓室开放，节日另查当期通告。"
+      ],
+      "structured_facts": {
+        "venue_zh": "南京中山陵",
+        "venue_en": "Sun Yat-sen Mausoleum",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "nanjing.sun-yat-sen-mausoleum",
+        "supersedes_fields": [
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "中山陵陵寝开放区",
+        "notice_date": "2025-06-26",
+        "source_dates": [
+          {
+            "notice_date": "2025-06-26",
+            "page_date": "2025-06-26"
+          },
+          {
+            "notice_date": "2026-06-18",
+            "page_date": "2026-06-18"
+          }
+        ],
+        "burial_chamber_public": false,
+        "entrance_marker": "天下为公",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "monday_exceptions": [
+          "法定节假日",
+          "孙中山诞辰纪念日",
+          "孙中山逝世纪念日"
+        ],
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "publisher": "中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "墓室不对外开放"
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+          "publisher": "中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "墓室关闭不开放"
+        }
+      ],
+      "conflicts": [
+        "撤销旧条目周二至周五可进墓室的建议。"
+      ],
+      "needs_recheck_fields": [
+        "release_time",
+        "window_days"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.xiamen-ferry-docks",
+      "domain": "booking_rules",
+      "subtopic": "departure_terminal",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "鼓浪屿日间船票写第一码头，还要去东渡吗？",
+      "title_en": "Gulangyu ferry from First Wharf or Dongdu?",
+      "summary_zh": "第一码头与鼓浪屿内厝澳之间有游客航线，同一对码头另有居民专线。东渡也有去内厝澳和三丘田的游客船。",
+      "summary_en": "First Wharf (第一码头) has a tourist service to Neicuo’ao and a separate residents’ service to the same pier. Dongdu serves both Neicuo’ao and Sanqiutian.",
+      "applicability": {
+        "who": "前往鼓浪屿的游客",
+        "when": "选班和出发前",
+        "conditions": [
+          "厦门轮渡游客航线"
+        ],
+        "limitations": [
+          "相同到达码头不代表可在另一出发港登船，航班按当日公布。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从“屿见厦门”确认订单的出发码头、到达码头和游客航线标记。",
+        "若票面写第一码头，去该码头找游客班次。到错码头先向轮渡人员核对。"
+      ],
+      "actionable_steps_en": [
+        "In 屿见厦门 check both piers and the tourist route label.",
+        "For a First Wharf ticket use that pier’s tourist service. If at the wrong terminal, ask ferry staff before queuing."
+      ],
+      "pitfalls_or_warnings": [
+        "相同到达码头不代表可在另一出发港登船，航班按当日公布。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鼓浪屿轮渡游客航线（厦门轮渡有限公司）",
+        "venue_en": "Xiamen Ferry to Gulangyu",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "xiamen.gulangyu-ferry",
+        "supersedes_fields": [
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "游客日间航线",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2026-10-31",
+            "page_date": "2026-10-31"
+          }
+        ],
+        "tourist_routes": {
+          "第一码头": [
+            "内厝澳"
+          ],
+          "东渡客运码头": [
+            "三丘田",
+            "内厝澳"
+          ]
+        },
+        "separate_resident_route": "第一码头至内厝澳",
+        "notice_date_note": "首项为未标日期的常设指南。各来源日期按 sources 顺序记录。"
+      },
+      "sources": [
+        {
+          "url": "https://m.xmferry.com/hxjpj/",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "第一码头往返鼓浪屿内厝澳码头（游客）"
+        },
+        {
+          "url": "https://xmferry.com/wybm/wshlk/wlgpp/index.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "线上可通过“屿见厦门”小程序购买鼓浪屿船票"
+        },
+        {
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "具体航班时刻以售票系统及各码头现场公布信息为准",
+          "url": "https://xmferry.com/xwzx/zxgg/32752.htm"
+        }
+      ],
+      "conflicts": [
+        "替换白天游客只能从东渡出发的绝对说法。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a3.booking_rules.xiamen-ferry-night-change",
+      "domain": "booking_rules",
+      "subtopic": "departure_schedule",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "厦鼓游客航线日夜切换，何时改去轮渡码头？",
+      "title_en": "When do Gulangyu tourist departures switch to Xiamen Ferry Terminal?",
+      "summary_zh": "2026年11月16日起，东渡末班为17:30，厦门轮渡码头夜航首班为17:50。运营方已统一这两处全年首末班时刻。",
+      "summary_en": "From 16 November 2026 the scheduled last Dongdu departure is 17:30. Night service from Xiamen Ferry Terminal starts at 17:50 under the year-round timetable.",
+      "applicability": {
+        "who": "傍晚从厦门岛上鼓浪屿的游客",
+        "when": "2026-11-16起常规班表",
+        "conditions": [
+          "仅东渡出发与厦门轮渡码头夜间游客航线"
+        ],
+        "limitations": [
+          "现场可能增减班，两个航班从不同地点出发，不能把间隔当换乘保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“屿见厦门”看当日出发码头及航班。预售含当天共15天，09:00开放第15日。",
+        "夜航去厦门轮渡码头，核对三丘田方向和现场班次。"
+      ],
+      "actionable_steps_en": [
+        "Check the departure terminal in 屿见厦门. The 15-day window counts today as day one. Day 15 opens at 09:00.",
+        "For night service go to 厦门轮渡码头 and verify the sailing to Sanqiutian on site."
+      ],
+      "pitfalls_or_warnings": [
+        "现场可能增减班，两个航班从不同地点出发，不能把间隔当换乘保证。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鼓浪屿轮渡游客航线（厦门轮渡有限公司）",
+        "venue_en": "Xiamen Ferry to Gulangyu",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "xiamen.gulangyu-ferry",
+        "supersedes_fields": [
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "东渡末班与轮渡码头夜航首班",
+        "notice_date": "2026-10-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-31",
+            "page_date": "2026-10-31"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2026-01-30",
+            "page_date": "2026-01-30"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2026-11-16",
+        "dongdu_last": "17:30",
+        "night_first": "17:50",
+        "night_departure": "厦门轮渡码头",
+        "night_destination": "三丘田",
+        "presale_effective_from": "2026-02-01",
+        "window_days_including_today": 15,
+        "day_15_release": "09:00",
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://xmferry.com/xwzx/zxgg/32752.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "轮渡码头夜间航线首班调整为17:50"
+        },
+        {
+          "url": "https://m.xmferry.com/hxjpj/",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "厦门轮渡码头往返鼓浪屿三丘田码头"
+        },
+        {
+          "url": "https://xmferry.com/xwzx/zxgg/32338.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "预售期由10天调整为15天（含当日）"
+        },
+        {
+          "url": "https://xmferry.com/wybm/wshlk/wlgpp/index.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "每日上午9点开放购买第15日船票"
+        }
+      ],
+      "conflicts": [
+        "旧说明列17:50或18:50，现按运营方统一班表。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a3.booking_rules.lingyin-waitlist",
+      "domain": "booking_rules",
+      "subtopic": "waitlist",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "杭州灵隐飞来峰约满，能当天去现场登记吗？",
+      "title_en": "Lingyin Feilai Peak is full. Can I register at the gate?",
+      "summary_zh": "常规预约为未来7日，不含当天，参观前第7天08:00开约。2026年2月1日起取消现场登记，改为线上候补，最晚在参观前一日20:00提交。",
+      "summary_en": "Standard booking opens at 08:00 seven days ahead and excludes today. From 1 February 2026 walk-up registration was replaced by an online waitlist. Apply by 20:00 the day before visiting.",
+      "applicability": {
+        "who": "需要预约的普通游客",
+        "when": "2026-02-01起日间常规参观",
+        "conditions": [
+          "飞来峰景区含灵隐寺，非免约人群"
+        ],
+        "limitations": [
+          "提交候补不等于获得入园资格，特殊夜场另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在微信或支付宝搜“杭州灵隐飞来峰”，选日期和时段，满额时按时提交候补。",
+        "在小程序确认预约或候补成功，带凭证和预约用有效证件原件核验。"
+      ],
+      "actionable_steps_en": [
+        "Find 杭州灵隐飞来峰 in WeChat or Alipay. Select a slot and join the waitlist before the deadline if full.",
+        "Check for a confirmed slot in the mini program. Bring confirmation and the original ID used to book."
+      ],
+      "pitfalls_or_warnings": [
+        "提交候补不等于获得入园资格，特殊夜场另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "杭州灵隐飞来峰景区（含灵隐寺）",
+        "venue_en": "Lingyin Feilai Peak Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "hangzhou.lingyin-feilaifeng",
+        "supersedes_fields": [
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "飞来峰日间普通预约及候补",
+        "notice_date": "2026-02-03",
+        "source_dates": [
+          {
+            "notice_date": "2026-02-03",
+            "page_date": "2026-02-03"
+          },
+          {
+            "notice_date": "2025-11-19",
+            "page_date": "2025-11-20"
+          }
+        ],
+        "effective_from": "2026-02-01",
+        "advance_days_min": 1,
+        "advance_days_max": 7,
+        "release_local": "08:00",
+        "onsite_registration": false,
+        "waitlist_deadline_prior_day": "20:00",
+        "channel": "杭州灵隐飞来峰",
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://en.lingyinsi.org/detail_15142.html",
+          "publisher": "杭州灵隐寺英文官网",
+          "tier": "S1",
+          "excerpt": "on-site registration for admission to Lingyin Feilai Peak Scenic Area shall be cancelled"
+        },
+        {
+          "url": "https://www.lingyinsi.org/detail_57_19455.html",
+          "publisher": "杭州西湖风景名胜区灵隐管理处（杭州灵隐寺官网）",
+          "tier": "S1",
+          "excerpt": "预约至少提前1天，可预约未来7日入园名额，不接受当日预约"
+        }
+      ],
+      "conflicts": [
+        "旧库误含当日。2025年须知第7条的现场余量登记已被2026年新通知取消。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a3.booking_rules.hubei-individual-release",
+      "domain": "booking_rules",
+      "subtopic": "individual_booking",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省博物馆散客新名额几点放，当天余票怎么约？",
+      "title_en": "Hubei Provincial Museum individual release and same-day slots",
+      "summary_zh": "散客最多提前5天预约，17:18放最新可约日名额。当日若有余票，须在16:00前预约。",
+      "summary_en": "Individual booking opens up to five days ahead. The newest date is released at 17:18. Any remaining same-day slots must be booked before 16:00.",
+      "applicability": {
+        "who": "湖北省博物馆个人观众",
+        "when": "新版预约系统常规运行时",
+        "conditions": [
+          "限散客入馆预约"
+        ],
+        "limitations": [
+          "不推算是否含当天，以可选日期为准。团队和编钟演出另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在湖北省博物馆官方微信公众号打开散客预约，核对可选日期。",
+        "当日找余票时先确认仍可预约，按成功订单所列时段入馆。"
+      ],
+      "actionable_steps_en": [
+        "Open individual reservations in the museum’s official WeChat account and check the calendar.",
+        "For today, check availability before the cutoff and arrive within the confirmed slot."
+      ],
+      "pitfalls_or_warnings": [
+        "不推算是否含当天，以可选日期为准。团队和编钟演出另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省博物馆",
+        "venue_en": "Hubei Provincial Museum",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "wuhan.hubei-provincial-museum",
+        "supersedes_fields": [
+          "limits",
+          "sources"
+        ],
+        "audit_status": "SOURCE_DRIFT",
+        "product_zh": "散客入馆票",
+        "notice_date": "2024-12-11",
+        "source_dates": [
+          {
+            "notice_date": "2024-12-11",
+            "page_date": "2024-12-11"
+          },
+          {
+            "notice_date": "2023-09-05",
+            "page_date": "2023-09-05"
+          }
+        ],
+        "system_trial_from": "2024-12-16",
+        "max_advance_days_as_published": 5,
+        "includes_today": null,
+        "release_local": "17:18",
+        "same_day_before_if_available": "16:00",
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://www.hbww.org.cn/xwdt/p/10432.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "新版门票预约系统每日放票时间由旧版预约24:00调整为17:18"
+        },
+        {
+          "url": "https://hbww.org.cn/yyxz/p/9085.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "最多可提前5天预约，每日17点18分开始放最新可预约日的门票"
+        }
+      ],
+      "conflicts": [
+        "新版系统公告与预约须知均列17:18，替换旧服务页零点口径；须知未明确5天是否含当日。"
+      ],
+      "needs_recheck_fields": [
+        "includes_today"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.potala-monday",
+      "domain": "booking_rules",
+      "subtopic": "opening_calendar",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "布达拉宫周一闭馆与冬夏停入时间",
+      "title_en": "Potala Palace Monday closures and seasonal entry cutoffs",
+      "summary_zh": "自2026年9月21日起全年周一闭馆，国家法定节假日除外。周二至周日，11月至次年4月09:30开馆、15:20停止入馆，5月至10月09:00开馆、15:40停止入馆。",
+      "summary_en": "From 21 September 2026 Mondays are closed except statutory holidays. Tuesday to Sunday, opening and last entry are 09:30 and 15:20 in November–April, 09:00 and 15:40 in May–October.",
+      "applicability": {
+        "who": "已具备参观条件的游客",
+        "when": "2026-09-21起",
+        "conditions": [
+          "布达拉宫常规开放日"
+        ],
+        "limitations": [
+          "停止入馆时间不取代预约时段，节假日另查临时安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对日期、星期和假日公告。",
+        "按预约时段抵达，核对当季停入时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the date, weekday and holiday notices first.",
+        "Follow the booked slot and check the seasonal last entry time."
+      ],
+      "pitfalls_or_warnings": [
+        "停止入馆时间不取代预约时段，节假日另查临时安排。"
+      ],
+      "structured_facts": {
+        "venue_zh": "拉萨布达拉宫",
+        "venue_en": "Potala Palace",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "lhasa.potala-palace",
+        "supersedes_fields": [
+          "closed_weekdays",
+          "open_on_public_holidays",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "宫殿常规开放",
+        "notice_date": "2026-09-05",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-05",
+            "page_date": "2026-09-07"
+          }
+        ],
+        "effective_from": "2026-09-21",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "exception": "国家法定节假日",
+        "nov_apr": {
+          "open": "09:30",
+          "last_entry": "15:20"
+        },
+        "may_oct": {
+          "open": "09:00",
+          "last_entry": "15:40"
+        },
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260907_557022.html",
+          "publisher": "西藏自治区布达拉宫管理处（西藏自治区文旅厅）",
+          "tier": "S1",
+          "excerpt": "实行全年每周一闭馆(国家法定节假日除外)"
+        }
+      ],
+      "conflicts": [
+        "旧日历缺全年周一闭馆及国家法定节假日例外。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a3.booking_rules.potala-winter-booking",
+      "domain": "booking_rules",
+      "subtopic": "seasonal_booking",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "布达拉宫冬游免票仍要预约，提前10天是建议",
+      "title_en": "Potala Palace winter waiver still requires a reservation",
+      "summary_zh": "第九轮冬游西藏免门票期为2026年10月15日至2027年3月15日。仍须提前实名预约，文旅厅建议提前10天。",
+      "summary_en": "The winter admission waiver runs from 15 October 2026 through 15 March 2027. Advance named reservations remain necessary. The tourism department recommends booking ten days ahead. This waiver does not establish eligibility to travel to Tibet.",
+      "applicability": {
+        "who": "符合参观条件并适用个人预约流程的游客",
+        "when": "2026-10-15至2027-03-15",
+        "conditions": [
+          "仅第九轮冬游西藏布达拉宫门票"
+        ],
+        "limitations": [
+          "建议天数不是硬上限。免票不代表可自行入藏，不涵盖旅行证件和组团要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“布达拉宫票务预订系统”查可预约日期。",
+        "确认预约结果和参观时段。团队游客向组织方核对安排。"
+      ],
+      "actionable_steps_en": [
+        "Check available dates in 布达拉宫票务预订系统. The ten-day advice is not a fixed booking limit.",
+        "Confirm the slot. Group visitors should verify arrangements with their organizer. The waiver concerns admission only."
+      ],
+      "pitfalls_or_warnings": [
+        "建议天数不是硬上限。免票不代表可自行入藏，不涵盖旅行证件和组团要求。"
+      ],
+      "structured_facts": {
+        "venue_zh": "拉萨布达拉宫",
+        "venue_en": "Potala Palace",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "lhasa.potala-palace",
+        "supersedes_fields": [
+          "window_days",
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "第九轮冬游西藏门票",
+        "notice_date": "2026-12-11",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-11",
+            "page_date": "2026-12-11"
+          }
+        ],
+        "from": "2026-10-15",
+        "through": "2027-03-15",
+        "advance_named_reservation": true,
+        "recommended_days": 10,
+        "maximum_days": null,
+        "fee_waived": true,
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202612/t20261211_572983.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "免费不免票，参观者须提前实名预约"
+        }
+      ],
+      "conflicts": [
+        "不沿用15天硬上限，也不把本期10天建议变成全年固定放号窗口。"
+      ],
+      "needs_recheck_fields": [
+        "maximum_days"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.harbin-28-dated-entry",
+      "domain": "booking_rules",
+      "subtopic": "dated_ticket",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "第28届哈尔滨冰雪大世界入园票何时能查？",
+      "title_en": "When to check dated admission for Harbin’s 28th Ice and Snow World",
+      "summary_zh": "本届首批预售于2026年12月6日09:00开启，覆盖12月24日及以后的指定日门票。查票不必等到出发前三天。",
+      "summary_en": "The first presale opened at 09:00 on 6 December 2026 for visits from 24 December onward. Check your date without waiting until three days before arrival.",
+      "applicability": {
+        "who": "计划去第28届主园区的游客",
+        "when": "第28届开放期间",
+        "conditions": [
+          "只适用于指定日入园票"
+        ],
+        "limitations": [
+          "预售起始时间不是每日放票时刻或开园日，不涉及冰滑梯等单项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从“哈尔滨冰雪大世界”景区微信官方商城小程序查可售日期。",
+        "核对入园票使用日，园内项目另查对应说明。"
+      ],
+      "actionable_steps_en": [
+        "Check dates in the official 哈尔滨冰雪大世界 WeChat store.",
+        "Verify the admission date and check attraction bookings separately."
+      ],
+      "pitfalls_or_warnings": [
+        "预售起始时间不是每日放票时刻或开园日，不涉及冰滑梯等单项。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "harbin.ice-and-snow-world",
+        "supersedes_fields": [
+          "window_days",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "第二十八届主园区指定日门票",
+        "notice_date": "2026-12-07",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-07",
+            "page_date": "2026-12-07"
+          }
+        ],
+        "edition": 28,
+        "initial_batch_start_local": "2026-12-06T09:00:00+08:00",
+        "first_eligible_date_for_batch": "2026-12-24",
+        "rolling_window_days": null,
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32002442.shtml",
+          "publisher": "哈尔滨冰雪大世界（黑龙江省文化和旅游厅）",
+          "tier": "S1",
+          "excerpt": "预售期间仅销售使用日期为2026年12月24日及以后的门票"
+        }
+      ],
+      "conflicts": [
+        "官方首批预售反证固定提前3日的说法，不推算其余批次或下一届。"
+      ],
+      "needs_recheck_fields": [
+        "rolling_window_days"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.summer-palace-interior",
+      "domain": "booking_rules",
+      "subtopic": "last_entry",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "颐和园进了大门，还赶得上佛香阁吗？",
+      "title_en": "Entering the Summer Palace does not guarantee time for the Tower of Buddhist Incense",
+      "summary_zh": "佛香阁、德和园和苏州街4至10月17:30停止进入、18:00结束，11至次年3月16:30停入、17:00结束。周一关闭，法定节假日除外。",
+      "summary_en": "The tower, Deheyuan and Suzhou Street close at 18:00 in April–October with last entry at 17:30. In November–March they close at 17:00 with last entry at 16:30. Closed Mondays except statutory holidays.",
+      "applicability": {
+        "who": "计划游览指定园中园的游客",
+        "when": "常规开放日期",
+        "conditions": [
+          "仅所列三个园中园"
+        ],
+        "limitations": [
+          "公园本身停入更晚，已经进园也要赶上各处停入时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认当天园中园开放，再核对票种是否覆盖目标点。",
+        "按目标点停入时刻预留园内步行时间。"
+      ],
+      "actionable_steps_en": [
+        "Check that the site is open and included in your ticket.",
+        "Allow time to walk from the park gate before the site stops admission."
+      ],
+      "pitfalls_or_warnings": [
+        "公园本身停入更晚，已经进园也要赶上各处停入时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京颐和园",
+        "venue_en": "Summer Palace",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "beijing.summer-palace",
+        "supersedes_fields": [
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "佛香阁、德和园、苏州街",
+        "notice_date": "2026-11-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-09",
+            "page_date": "2026-11-09"
+          }
+        ],
+        "sites": [
+          "佛香阁",
+          "德和园",
+          "苏州街"
+        ],
+        "apr_oct": {
+          "last_entry": "17:30",
+          "close": "18:00"
+        },
+        "nov_mar": {
+          "last_entry": "16:30",
+          "close": "17:00"
+        },
+        "monday_closed_except_statutory_holidays": true,
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938611.html",
+          "publisher": "北京市人民政府英文网站（颐和园官网及官微）",
+          "tier": "S1",
+          "excerpt": "8:00-18:00 (Last entry at 17:30)"
+        }
+      ],
+      "conflicts": [
+        "更正旧库旺季18:00停入、18:30结束的表述。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a3.booking_rules.summer-palace-counter",
+      "domain": "booking_rules",
+      "subtopic": "passport_counter",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "颐和园护照线上购票受阻，找哪个窗口？",
+      "title_en": "Where to ask if a Summer Palace passport booking fails",
+      "summary_zh": "北京市12345答复确认，护照游客可到公园门区服务窗口申请工作人员协助购票。官微也支持护照预订。",
+      "summary_en": "Beijing’s 12345 service confirms that visitors can request staff-assisted booking with a passport at a park entrance service window. The official WeChat account also accepts passport bookings.",
+      "applicability": {
+        "who": "持护照的外国散客",
+        "when": "游园前或到达门区时",
+        "conditions": [
+          "颐和园公园门票"
+        ],
+        "limitations": [
+          "现场协助取决于余票，不承诺售罄后补票，也不据此判断海外手机号能否使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在颐和园官微核对目标日期。",
+        "线上无法完成时带有效护照到门区服务窗口，询问“可以协助护照购票吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check your date in the official Summer Palace WeChat account.",
+        "Take a valid passport to the entrance service window and show 可以协助护照购票吗？ Availability still applies."
+      ],
+      "pitfalls_or_warnings": [
+        "现场协助取决于余票，不承诺售罄后补票，也不据此判断海外手机号能否使用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京颐和园",
+        "venue_en": "Summer Palace",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "beijing.summer-palace",
+        "supersedes_fields": [
+          "requirement",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "公园门票护照现场协助",
+        "notice_date": "2025-06-20",
+        "source_dates": [
+          {
+            "notice_date": "2025-06-20",
+            "page_date": "2025-06-20"
+          },
+          {
+            "notice_date": "2026-11-09",
+            "page_date": "2026-11-09"
+          }
+        ],
+        "document": "有效护照",
+        "service_point": "公园门区服务窗口",
+        "assisted_purchase": true,
+        "guaranteed_inventory": false,
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250620_4117980.html",
+          "publisher": "北京市人民政府英文网站（12345在线答复）",
+          "tier": "S1",
+          "excerpt": "go to the park’s entrance service window"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938611.html",
+          "publisher": "北京市人民政府英文网站（颐和园官网及官微）",
+          "tier": "S1",
+          "excerpt": "with their permanent residence permit or passport"
+        }
+      ],
+      "conflicts": [
+        "修正仅能提前线上预约的引导，未核实固定21:00开售。"
+      ],
+      "needs_recheck_fields": [
+        "release_time"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.henan-main-vs-extended",
+      "domain": "booking_rules",
+      "subtopic": "release_schedule",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "河南博物院日场与延时场怎样分开约？",
+      "title_en": "Henan Museum day and extended-session reservations",
+      "summary_zh": "常规日场可提前5天预约，每日17:00放票。院方服务页要求延长时段当天预约，19:30停止入馆，20:30闭馆。延时放号钟点在同页不一致。",
+      "summary_en": "Day slots open up to five days ahead at 17:00. The current service page calls for same-day booking for extended hours, with last entry at 19:30 and closing at 20:30. It lists conflicting release times for extended slots.",
+      "applicability": {
+        "who": "郑州河南博物院主展馆散客",
+        "when": "正常开放及公布延时安排的日期",
+        "conditions": [
+          "仅主展馆，延时安排以目标日预约页为准"
+        ],
+        "limitations": [
+          "不能依据旧试行公告提前两天锁定延时票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从“河南博物院”公众号进入预约，先核对是否开放延时场。",
+        "当天查看实际可选时段，凭预约用护照原件走人工通道核验。"
+      ],
+      "actionable_steps_en": [
+        "Open reservations in the official 河南博物院 account and check whether extended entry is offered.",
+        "Check available slots on the day. Passport bookings use the staffed lane with the original passport."
+      ],
+      "pitfalls_or_warnings": [
+        "不能依据旧试行公告提前两天锁定延时票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南博物院",
+        "venue_en": "Henan Museum",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "zhengzhou.henan-museum",
+        "supersedes_fields": [
+          "limits",
+          "notes",
+          "release_time"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "主展馆日场与延时入馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2025-11-28",
+            "page_date": "2025-11-28"
+          },
+          {
+            "notice_date": "2024-05-27",
+            "page_date": "2024-05-27"
+          }
+        ],
+        "day": {
+          "advance_days": 5,
+          "release": "17:00"
+        },
+        "extended": {
+          "same_day": true,
+          "release": null,
+          "last_entry": "19:30",
+          "close": "20:30"
+        },
+        "passport_check": "人工通道",
+        "day_schedule_from": "2024-05-28",
+        "notice_date_note": "首项为未标日期的常设指南。各来源日期按 sources 顺序记录。"
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmus.net/ch/service/index.html",
+          "publisher": "河南博物院",
+          "tier": "S1",
+          "excerpt": "观众需当天预约"
+        },
+        {
+          "url": "https://www.chnmus.net/ch/information/notice/details.html?id=7400058784204197888",
+          "publisher": "河南博物院",
+          "tier": "S1",
+          "excerpt": "可提前2天预约"
+        },
+        {
+          "url": "https://www.chnmus.net/ch/information/notice/details.html?id=7200693188112158720",
+          "publisher": "河南博物院",
+          "tier": "S1",
+          "excerpt": "每日门票放票时间由现在的每日0点调整为每日17:00"
+        }
+      ],
+      "conflicts": [
+        "2025-11-28试行公告写提前两天。现服务页明确当天预约，但同时出现14时和16时，不能固定延时开售钟点。"
+      ],
+      "needs_recheck_fields": [
+        "extended.release"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.li-river-holiday-batch",
+      "domain": "booking_rules",
+      "subtopic": "advance_booking",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "漓江精华游船应按哪个预售期买票？",
+      "title_en": "Which presale window applies to the Li River cruise?",
+      "summary_zh": "磨盘山或竹江至阳朔的常规指引要求至少提前一天购票。2026年春节曾专项提前20天预售，不能套到其他节日。",
+      "summary_en": "The regular guide asks visitors to book at least one day ahead for the one-way cruise from Mopanshan or Zhujiang to Yangshuo. The 20-day presale applied specifically to Spring Festival 2026.",
+      "applicability": {
+        "who": "桂林至阳朔单程游船旅客",
+        "when": "按实际乘船日查询",
+        "conditions": [
+          "只含漓江精华段星级游船"
+        ],
+        "limitations": [
+          "没有据此核定全年最长预售天数，2026年春节批次已经结束。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过“漓江售票处”官方微信服务号查看乘船日是否已开放。",
+        "核对票面码头，另行安排到码头及阳朔返程交通。"
+      ],
+      "actionable_steps_en": [
+        "Check the sailing date in the official 漓江售票处 WeChat account.",
+        "Use the departure pier on your ticket and arrange transport to it and back from Yangshuo separately."
+      ],
+      "pitfalls_or_warnings": [
+        "没有据此核定全年最长预售天数，2026年春节批次已经结束。"
+      ],
+      "structured_facts": {
+        "venue_zh": "桂林漓江精华游船（磨盘山/竹江至阳朔）",
+        "venue_en": "Li River cruise to Yangshuo",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "guilin.li-river-cruise",
+        "supersedes_fields": [
+          "window_days",
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "磨盘山或竹江至阳朔单程星级游船",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2026-01-26",
+            "page_date": "2026-01-28"
+          }
+        ],
+        "minimum_advance_days": 1,
+        "maximum_advance_days": null,
+        "departure_piers": [
+          "磨盘山",
+          "竹江"
+        ],
+        "arrival": "阳朔",
+        "historical_exception": {
+          "period": "2026年春节",
+          "advance_days": 20,
+          "active": false
+        },
+        "notice_date_note": "首项为未标日期的常设指南。各来源日期按 sources 顺序记录。"
+      },
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.tzgg/126",
+          "publisher": "桂林漓江风景名胜区市场拓展处",
+          "tier": "S1",
+          "excerpt": "游客至少需提前一天购买游船票"
+        },
+        {
+          "url": "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/173",
+          "publisher": "桂林漓江风景名胜区市场拓展处",
+          "tier": "S1",
+          "excerpt": "“磨盘山（竹江）至阳朔”游览线路游览票提前20天线上预售"
+        }
+      ],
+      "conflicts": [
+        "旧库常规固定5天和节假日7至15天上限均不作通用规则。"
+      ],
+      "needs_recheck_fields": [
+        "maximum_advance_days"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.laoshan-zone-quota",
+      "domain": "booking_rules",
+      "subtopic": "zone_reservation",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-01",
+      "update_cadence": "event_driven",
+      "title_zh": "崂山旺季门票按游览区预约，南北线去哪里？",
+      "title_en": "Laoshan peak-season reservations and transfer points",
+      "summary_zh": "2026年旺季通知要求网上实名预约购票，提前7天开放，各游览区分别限量。巨峰、太清走大河东客服中心，北线九水走九水换乘中心。该通告时段列至2026年12月31日。",
+      "summary_en": "Under the 2026 peak-season notice, online named bookings open seven days ahead with separate quotas by area. Use Dahedong for Jufeng or Taiqing and the Jiushui transfer center for Jiushui. This notice lists dates through 31 December 2026.",
+      "applicability": {
+        "who": "按旺季通告出行的散客",
+        "when": "仅2026年4月1日至12月31日旺季通告所列日期",
+        "conditions": [
+          "仅游览区门票，按当期通告执行"
+        ],
+        "limitations": [
+          "不延伸至下一季。车辆通行须另看交通通知，不套用十一临时措施。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“崂山风景区”官微选目标游览区及日期，核对剩余额度。",
+        "南线从大河东站A口出，九水方向从北九水站B口出，找对应换乘中心。"
+      ],
+      "actionable_steps_en": [
+        "Choose the area and date in the official 崂山风景区 account. Check remaining capacity.",
+        "Use Dahedong Exit A for the southern route or Beijiushui Exit B for Jiushui and follow transfer signs."
+      ],
+      "pitfalls_or_warnings": [
+        "不延伸至下一季。车辆通行须另看交通通知，不套用十一临时措施。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛崂山风景区",
+        "venue_en": "Laoshan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "qingdao.laoshan-scenic-area",
+        "supersedes_fields": [
+          "requirement",
+          "window_days",
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "2026年旺季游览区门票",
+        "notice_date": "2026-10-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-04",
+            "page_date": "2026-10-04"
+          },
+          {
+            "notice_date": "2026-04-05",
+            "page_date": "2026-04-05"
+          }
+        ],
+        "season_year": 2026,
+        "zone_capacity_control": true,
+        "opens_days_before": 7,
+        "online_named_booking": true,
+        "transfer_points": {
+          "巨峰": "大河东客服中心",
+          "太清": "大河东客服中心",
+          "九水": "九水换乘中心"
+        },
+        "vehicle_booking_separate": true,
+        "applies_through": "2026-12-31",
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://qdlaoshan.cn/News-info-nid-6565.html",
+          "publisher": "青岛崂山风景区",
+          "tier": "S1",
+          "excerpt": "崂山风景区实行实名制网上预约购票，预约通道提前7天开启"
+        },
+        {
+          "url": "https://qdlaoshan.cn/News-info-nid-6295.html",
+          "publisher": "青岛崂山风景区",
+          "tier": "S1",
+          "excerpt": "景区根据各游览区最大承载量，实行日客流预约限量控制"
+        }
+      ],
+      "conflicts": [
+        "景区旺季通知优先于早年全市性免预约表述。提前7天是开放窗口，并非必须提早7天购票。"
+      ],
+      "needs_recheck_fields": [
+        "next_season_policy"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.dazu-baodingshan-passport",
+      "domain": "booking_rules",
+      "subtopic": "passport_counter",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "大足宝顶山用护照买票，先去游客中心",
+      "title_en": "Passport ticketing for Baodingshan starts at Dazu Visitor Center",
+      "summary_zh": "2025年11月1日起，宝顶山景区统一由大足石刻游客中心进入。中心外售票窗口关闭，持护照散客在中心内人工售票处办理。",
+      "summary_en": "From 1 November 2025 the Dazu Rock Carvings Visitor Center is the entry point for Baodingshan. Outside ticket outlets closed. Individual passport holders buy tickets at the staffed counter inside.",
+      "applicability": {
+        "who": "持护照的外国散客",
+        "when": "2025-11-01起常规开放日",
+        "conditions": [
+          "限宝顶山散客，排除提前报备团队"
+        ],
+        "limitations": [
+          "不要直接去石刻区找售票窗，不据此认定北山入口相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把目的地设为“大足石刻游客中心”，带护照到人工售票处。",
+        "购票后在中心检票处出示门票和对应证件，按要求完成人证核对。"
+      ],
+      "actionable_steps_en": [
+        "Go to 大足石刻游客中心 with your passport and ask for 人工售票处.",
+        "Present the ticket and matching ID for identity checks at the visitor center."
+      ],
+      "pitfalls_or_warnings": [
+        "不要直接去石刻区找售票窗，不据此认定北山入口相同。"
+      ],
+      "structured_facts": {
+        "venue_zh": "重庆大足石刻",
+        "venue_en": "Dazu Rock Carvings",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "chongqing.dazu-rock-carvings",
+        "supersedes_fields": [
+          "requirement",
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "宝顶山护照散客购检票",
+        "notice_date": "2025-10-22",
+        "source_dates": [
+          {
+            "notice_date": "2025-10-22",
+            "page_date": "2025-10-22"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2025-11-01",
+        "entrance": "大足石刻游客中心",
+        "passport_ticketing": "游客中心人工售票处",
+        "check": "游客中心检票处",
+        "outside_ticket_outlets_closed": true,
+        "notice_date_note": "首项来源的落款日，无落款时取页面发布日期。"
+      },
+      "sources": [
+        {
+          "url": "https://www.dzskyjy.cn/web/article/1461299486021787648/web/content_1461299486021787648.html",
+          "publisher": "大足石刻研究院",
+          "tier": "S1",
+          "excerpt": "关闭大足石刻游客中心外的所有售票窗口"
+        },
+        {
+          "url": "https://www.dzskyjy.cn/web/article/1412466592988614656/web/content_1412466592988614656.html",
+          "publisher": "大足石刻研究院",
+          "tier": "S1",
+          "excerpt": "护照等证件者，在游客中心人工售票处办理购票"
+        }
+      ],
+      "conflicts": [
+        "纠正旧库无人工窗口、护照必须线上购票的断言。"
+      ],
+      "needs_recheck_fields": [
+        "window_days"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.dazu-cutoffs",
+      "domain": "booking_rules",
+      "subtopic": "last_entry",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "大足游客中心、宝顶山和北山有三个截止点",
+      "title_en": "Dazu Visitor Center, Baodingshan and Beishan have different cutoffs",
+      "summary_zh": "游客中心16:00停售、16:10停检，宝顶山16:30停入。北山白天场16:00停售、17:00停检。",
+      "summary_en": "The visitor center ends sales at 16:00 and ticket checks at 16:10. Baodingshan stops entry at 16:30. Beishan daytime sales end at 16:00 and checks at 17:00.",
+      "applicability": {
+        "who": "下午抵达的散客",
+        "when": "常规日间开放",
+        "conditions": [
+          "宝顶山须先经游客中心，北山为白天场"
+        ],
+        "limitations": [
+          "不适用于夜游或特定日期的限流安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去宝顶山现场购票，须预留16:00前购票和16:10前过检的时间。",
+        "若去北山，按北山白天场另算，不要用停检时间推算到场买票时间。"
+      ],
+      "actionable_steps_en": [
+        "For a walk-up Baodingshan visit allow time to buy before 16:00 and clear the center check before 16:10.",
+        "For Beishan plan around its own daytime sales cutoff even if checks continue later."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于夜游或特定日期的限流安排。"
+      ],
+      "structured_facts": {
+        "venue_zh": "重庆大足石刻",
+        "venue_en": "Dazu Rock Carvings",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "chongqing.dazu-rock-carvings",
+        "supersedes_fields": [
+          "limits",
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "宝顶山及北山白天场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2025-10-22",
+            "page_date": "2025-10-22"
+          }
+        ],
+        "visitor_center": {
+          "sales_end": "16:00",
+          "checks_end": "16:10"
+        },
+        "baodingshan": {
+          "last_entry": "16:30"
+        },
+        "beishan_day": {
+          "sales_end": "16:00",
+          "checks_end": "17:00"
+        },
+        "notice_date_note": "首项为未标日期的常设指南。各来源日期按 sources 顺序记录。"
+      },
+      "sources": [
+        {
+          "url": "https://www.dzskyjy.cn/web/column/col5008928.html",
+          "publisher": "大足石刻研究院",
+          "tier": "S1",
+          "excerpt": "参观宝顶山石刻须在大足石刻游客中心购检票"
+        },
+        {
+          "url": "https://www.dzskyjy.cn/web/article/1461299486021787648/web/content_1461299486021787648.html",
+          "publisher": "大足石刻研究院",
+          "tier": "S1",
+          "excerpt": "大足石刻游客中心作为宝顶山景区唯一入口"
+        }
+      ],
+      "conflicts": [
+        "拆分旧库约16:30停止入园的合并描述。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a3.booking_rules.dujiangyan-same-day",
+      "domain": "booking_rules",
+      "subtopic": "same_day_ticket",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "都江堰临时到场能买当日门票吗？",
+      "title_en": "Can I buy a same-day ticket at Dujiangyan?",
+      "summary_zh": "景区公示现场售票窗口和扫码购可买当日票。节假日建议提前3至7天线上预订，实际能否买到取决于余票。",
+      "summary_en": "The site lists same-day sales at ticket windows and by on-site QR code. For holidays it recommends booking three to seven days ahead. Availability still applies.",
+      "applicability": {
+        "who": "临时到访的散客",
+        "when": "当日售票时间内",
+        "conditions": [
+          "都江堰水利工程景区门票"
+        ],
+        "limitations": [
+          "提前建议不代表硬性预售上限，现场可能售罄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先从“青城山都江堰”或“悦游都江堰”官微查当日门票。",
+        "到场持护照可向售票窗口询问余票，办妥后走人工通道。"
+      ],
+      "actionable_steps_en": [
+        "Check same-day inventory in the official 青城山都江堰 or 悦游都江堰 account.",
+        "Show your passport at the ticket window to ask about availability. Use the staffed lane for passport tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "提前建议不代表硬性预售上限，现场可能售罄。"
+      ],
+      "structured_facts": {
+        "venue_zh": "都江堰景区",
+        "venue_en": "Dujiangyan Irrigation System Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "chengdu.dujiangyan-irrigation-system",
+        "supersedes_fields": [
+          "requirement",
+          "window_days",
+          "limits"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "都江堰水利工程景区当日门票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "same_day_channels": [
+          "现场售票窗口",
+          "现场扫码购"
+        ],
+        "holiday_recommended_days": [
+          3,
+          7
+        ],
+        "passport_lane": "人工通道",
+        "max_advance_days": null,
+        "notice_date_note": "首项为未标日期的常设指南。各来源日期按 sources 顺序记录。"
+      },
+      "sources": [
+        {
+          "url": "https://www.djy517.com/online.html?channelCode=mpyd",
+          "publisher": "青城山都江堰景区（都江堰市都江堰旅游商务有限责任公司）",
+          "tier": "S1",
+          "excerpt": "景区现场售票窗口、扫码购等渠道可购买当日门票"
+        }
+      ],
+      "conflicts": [
+        "更正必须提前预约的表述，7天不是该页确认的最长预售期。"
+      ],
+      "needs_recheck_fields": [
+        "max_advance_days"
+      ]
+    },
+    {
+      "id": "cdx_a3.booking_rules.dujiangyan-calendar",
+      "domain": "booking_rules",
+      "subtopic": "sales_cutoff",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "都江堰11月和12月几点停售？",
+      "title_en": "When do Dujiangyan ticket sales end in November and December?",
+      "summary_zh": "景区将11月和12月列入3月1日至12月31日时段，08:00至18:00开放，17:30停售。1月1日至2月28日为08:00至17:00，17:00停售。",
+      "summary_en": "November and December follow the 1 March–31 December schedule, open 08:00–18:00 with same-day sales ending at 17:30. From 1 January to 28 February the site opens at 08:00 and both sales and visiting end at 17:00.",
+      "applicability": {
+        "who": "按月份规划到达时间的游客",
+        "when": "官网所列常规日期",
+        "conditions": [
+          "只限都江堰景区，不套用青城山时刻"
+        ],
+        "limitations": [
+          "停售时间不能当作停止检票时间，未列的闰日须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对游览日所属日期段，给购票和游览留出时间。",
+        "已有票但临近闭园，先核对当日检票安排。"
+      ],
+      "actionable_steps_en": [
+        "Match the date to the correct period and allow time for both purchase and the visit.",
+        "If already ticketed and arriving late, check admission separately from sales hours."
+      ],
+      "pitfalls_or_warnings": [
+        "停售时间不能当作停止检票时间，未列的闰日须另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "都江堰景区",
+        "venue_en": "Dujiangyan Irrigation System Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "supersedes_rule_id": "chengdu.dujiangyan-irrigation-system",
+        "supersedes_fields": [
+          "notes"
+        ],
+        "audit_status": "CONFLICT",
+        "product_zh": "都江堰水利工程景区开放与停售",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "periods": [
+          {
+            "from": "01-01",
+            "through": "02-28",
+            "open": "08:00",
+            "close": "17:00",
+            "sales_end": "17:00"
+          },
+          {
+            "from": "03-01",
+            "through": "12-31",
+            "open": "08:00",
+            "close": "18:00",
+            "sales_end": "17:30"
+          }
+        ],
+        "checks_end": null,
+        "notice_date_note": "首项为未标日期的常设指南。各来源日期按 sources 顺序记录。"
+      },
+      "sources": [
+        {
+          "url": "https://www.djy517.com/online.html?channelCode=mpyd",
+          "publisher": "青城山都江堰景区（都江堰市都江堰旅游商务有限责任公司）",
+          "tier": "S1",
+          "excerpt": "3月1日—12月31日8:00—18:00(17:30停止售当日票)"
+        }
+      ],
+      "conflicts": [
+        "旧库将11月至次年3月1日归为同一时段，并将停售误写成停检。"
+      ],
+      "needs_recheck_fields": [
+        "checks_end"
+      ]
+    }
+  ]
+}

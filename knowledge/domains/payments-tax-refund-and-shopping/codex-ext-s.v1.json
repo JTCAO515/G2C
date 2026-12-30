@@ -1,0 +1,1757 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-ext-s",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_s.payments_tax_shopping.sha-t1-t09",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_refund_counter",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "虹桥机场 T1 过安检后去哪办退税",
+      "title_en": "Where to find the refund desk at Hongqiao T1",
+      "summary_zh": "虹桥 T1 的代理柜台在安检后、T09 登机口对面。税务局列出的服务时间从每天 07:00 到航班结束。",
+      "summary_en": "At Hongqiao T1, the refund agent is opposite gate T09 after security. Published service runs daily from 07:00 until flights end.",
+      "applicability": {
+        "who": "在上海办理离境退税的境外旅客",
+        "when": "从虹桥 T1 离境时",
+        "conditions": [
+          "已按系统提示处理海关验核"
+        ],
+        "limitations": [
+          "此处是退税代理点，不能把托运物品的查验留到安检后。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认是虹桥 T1，需验核的物品留在手边供海关查看。",
+        "过安检右转约 30 米，再右转直行约 150 米，找 T09 对面柜台。"
+      ],
+      "actionable_steps_en": [
+        "Check that you are flying from Hongqiao T1. Keep any goods selected for inspection available to Customs.",
+        "Turn right after security, walk about 30 m, turn right again and continue about 150 m to the desk opposite T09."
+      ],
+      "pitfalls_or_warnings": [
+        "此处是退税代理点，不能把托运物品的查验留到安检后。"
+      ],
+      "structured_facts": {
+        "terminal": "虹桥 T1",
+        "counter": "安检后 T09 对面",
+        "service_window": "每日 07:00 至航班结束"
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/blwz/201812/t443138.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "虹桥 T1 安检后两次右转，约 30 米及 150 米，T09 对面，每天 7 时至航班结束。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "系统提示需验核时备好证件、物品及电子资料，免验按系统提示，代理机构另行审核。"
+        },
+        {
+          "url": "https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14",
+          "publisher": "吉林省商务厅《离境退税政策问答手册》第13问",
+          "tier": "S1",
+          "excerpt": "机场验核应先于行李托运，仅引用先后顺序。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "service_window"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.wusong-cruise-terminals",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_refund_counter",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "吴淞口邮轮退税去二楼还是三楼",
+      "title_en": "Which floor handles refunds at Wusongkou Cruise Port?",
+      "summary_zh": "吴淞口 T1、T2 去三楼出境免税店旁，T3 东方之睛去二楼出境免税店对面。",
+      "summary_en": "At Wusongkou, look beside outbound duty free on level 3 in T1 or T2. In T3, look across from outbound duty free on level 2.",
+      "applicability": {
+        "who": "在上海办理离境退税的境外旅客",
+        "when": "邮轮出发日登船时",
+        "conditions": [
+          "船票标注吴淞口国际邮轮港"
+        ],
+        "limitations": [
+          "服务随登船时间安排，不能按机场全天柜台计划。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查船票客运楼编号，按系统提示完成需要的海关验核。",
+        "按对应楼层找出境免税店，再找旁边或对面的退税代理柜台。"
+      ],
+      "actionable_steps_en": [
+        "Check the terminal on your cruise ticket and complete any requested Customs check.",
+        "Use the outbound duty-free shop as a landmark. Look beside it in T1/T2 or opposite it in T3."
+      ],
+      "pitfalls_or_warnings": [
+        "服务随登船时间安排，不能按机场全天柜台计划。"
+      ],
+      "structured_facts": {
+        "port": "上海吴淞口国际邮轮港",
+        "counter": {
+          "T1/T2": "3F 免税店旁",
+          "T3": "2F 免税店对面"
+        },
+        "service_window": "邮轮出发日按登船时间"
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/blwz/201812/t443138.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "吴淞口 T1/T2 三楼免税店旁，T3 二楼免税店对面，随登船时间服务。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "系统提示需验核时备好证件、物品及电子资料，免验按系统提示，代理机构另行审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "service_window"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-port-international-cruise",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_refund_counter",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海港国际客运中心退税去哪个大厅、哪个时段",
+      "title_en": "Refunds at Shanghai Port International Cruise Terminal",
+      "summary_zh": "船票写上海港国际客运中心时，去客运综合楼联检大厅，代理点靠近海关查验区。出发日有两种公告时段。",
+      "summary_en": "At Shanghai Port International Cruise Terminal, the agent is near Customs in the passenger building’s joint inspection hall. Two alternative sailing-day windows are listed.",
+      "applicability": {
+        "who": "在上海办理离境退税的境外旅客",
+        "when": "邮轮出发当日",
+        "conditions": [
+          "实际出发港为上海港国际客运中心"
+        ],
+        "limitations": [
+          "两个时段为二选一，不能合并为连续营业时间，也不适用于吴淞口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向码头确认当班适用 09:30–11:30 还是 11:00–13:00。",
+        "在联检大厅按提示处理查验，再到海关查验区附近找代理点。"
+      ],
+      "actionable_steps_en": [
+        "Ask the terminal whether your sailing uses 09:30–11:30 or 11:00–13:00.",
+        "Follow inspection instructions in the joint hall, then look for the refund agent near Customs."
+      ],
+      "pitfalls_or_warnings": [
+        "两个时段为二选一，不能合并为连续营业时间，也不适用于吴淞口。"
+      ],
+      "structured_facts": {
+        "port": "上海港国际客运中心",
+        "counter": "客运综合楼联检大厅海关查验区附近",
+        "service_window": {
+          "one_of": [
+            "09:30–11:30",
+            "11:00–13:00"
+          ],
+          "on": "邮轮出发日"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/blwz/201812/t443138.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "国际客运中心代理点近联检大厅海关查验区，出发日 9:30–11:30 或 11:00–13:00。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "系统提示需验核时备好证件、物品及电子资料，免验按系统提示，代理机构另行审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "service_window"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-map",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_instant_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海多家商场购物，怎么查能一起办的退付点",
+      "title_en": "Finding one Shanghai counter for purchases from several malls",
+      "summary_zh": "可在浦东、虹桥机场口岸或主要商圈退税服务点索取免费《上海离境退税服务地图》。跨商场购物优先看全市退付点标记。",
+      "summary_en": "Ask for the free Shanghai tax refund map at Pudong or Hongqiao airport or a major shopping district refund point. For purchases across malls, look for citywide counters.",
+      "applicability": {
+        "who": "在上海退税商店购物的境外旅客",
+        "when": "离境前选择市内即买即退办理地点时",
+        "conditions": [
+          "需确认购买门店参与退税"
+        ],
+        "limitations": [
+          "地图只标出部分即买即退商户，没标注的店要向店员核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在地图上区分全市退付点、集中退付点和即买即退商户。",
+        "跨商圈时出示各店名称，先确认柜台能受理每一笔，再前往。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish citywide counters, mall or area counters and participating shops on the map.",
+        "For a mixed itinerary, show the store names and confirm coverage before heading to a counter."
+      ],
+      "pitfalls_or_warnings": [
+        "地图只标出部分即买即退商户，没标注的店要向店员核实。"
+      ],
+      "structured_facts": {
+        "map": "上海离境退税服务地图",
+        "pickup": [
+          "浦东机场口岸",
+          "虹桥机场口岸",
+          "重点商圈退税服务点"
+        ],
+        "scope": "全市参与商店或指定商场、商圈"
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zzzb/xxgk/202607/t480904.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "两机场和重点商圈退税服务点免费发放，标有两类退付点和部分商户。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "全市退付点覆盖本市参与商店。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "商场类点覆盖本商场或指定区域内参与商店。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "map",
+        "pickup",
+        "scope"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-lujiazui",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_instant_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "陆家嘴的国金中心和上海中心，哪处能办外商场的单",
+      "title_en": "Lujiazui refunds for purchases outside IFC Mall",
+      "summary_zh": "国金中心商场在限定范围名单里。拿着其他上海商场的退税单，可找上海中心银城中路 501 号 B1-06 的中国银行全市退付点。",
+      "summary_en": "IFC Mall has a local counter. For eligible purchases elsewhere in Shanghai, try Bank of China in Shanghai Tower, B1-06, 501 Middle Yincheng Road.",
+      "applicability": {
+        "who": "在上海退税商店购物的境外旅客",
+        "when": "离境前选择市内即买即退办理地点时",
+        "conditions": [
+          "区分同在陆家嘴的两个地点"
+        ],
+        "limitations": [
+          "同一商圈不代表商场专点通收周边所有店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只在国金中心参与门店购物，可到世纪大道 8 号问集中退付点。",
+        "有跨商场单据，去上海中心地下一层，按 B1-06 房号找银行。"
+      ],
+      "actionable_steps_en": [
+        "For participating IFC Mall shops, ask for the mall counter at 8 Century Avenue.",
+        "With forms from different malls, locate the bank by room B1-06 in Shanghai Tower."
+      ],
+      "pitfalls_or_warnings": [
+        "同一商圈不代表商场专点通收周边所有店。"
+      ],
+      "structured_facts": {
+        "local": "国金中心商场，世纪大道8号",
+        "citywide": "上海中心，银城中路501号B1-06，中国银行"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "上海中心中国银行 B1-06 列入全市名单。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "IFC Mall，世纪大道8号，列入限定范围名单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local",
+        "citywide"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-east-nanjing",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_instant_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南京东路买完去外滩，退税找哪栋楼",
+      "title_en": "East Nanjing Road refunds on the way to the Bund",
+      "summary_zh": "南京东路 139 号外滩中央美伦大楼一楼服务台可办全市参与门店的单。228 号新世界大丸百货列在商场范围名单。",
+      "summary_en": "The first-floor service desk in the Meilun Building at The Central, 139 East Nanjing Road, serves participating shops citywide. New World Daimaru at No. 228 is mall-specific.",
+      "applicability": {
+        "who": "在上海退税商店购物的境外旅客",
+        "when": "离境前选择市内即买即退办理地点时",
+        "conditions": [
+          "手中有上海参与门店开具的退税单"
+        ],
+        "limitations": [
+          "不要按街名判断范围，先核对门牌和购买商场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先分清是否有大丸百货以外的商户。",
+        "有跨店单据可直接问 139 号美伦大楼一楼的全市退付点。"
+      ],
+      "actionable_steps_en": [
+        "Check whether any purchases came from outside Daimaru.",
+        "For a mix of malls, ask for the citywide desk on the first floor of the Meilun Building at No. 139."
+      ],
+      "pitfalls_or_warnings": [
+        "不要按街名判断范围，先核对门牌和购买商场。"
+      ],
+      "structured_facts": {
+        "citywide": "南京东路139号美伦大楼1F服务台",
+        "local": "南京东路228号新世界大丸百货"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw31406/20250702/6667e2e3c7fe4b61bd975c421d12630f.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "外滩中央美伦大楼一楼服务台已升级全市通退。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "南京东路139号在全市名单内。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "南京东路228号大丸百货列在商场类名单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "citywide",
+        "local"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-huaihai",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_instant_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "淮海中路与新天地的退付点怎么选",
+      "title_en": "Choosing a refund desk around Huaihai Road and Xintiandi",
+      "summary_zh": "新天地马当路 159 号一楼、环贸 iapm 淮海中路 999 号均列为限定范围点。跨商场可去香港广场 B1 的中国银行。",
+      "summary_en": "Xintiandi at 159 Madang Road, level 1, and iapm at 999 Middle Huaihai Road have local counters. The Bank of China in Hong Kong Plaza, B1, takes eligible claims citywide.",
+      "applicability": {
+        "who": "在上海退税商店购物的境外旅客",
+        "when": "离境前选择市内即买即退办理地点时",
+        "conditions": [
+          "有上海参与商店购物申请单"
+        ],
+        "limitations": [
+          "香港广场是上海商场名，这里办理市内预付，离境手续另办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只在一处购买时，向该购物区柜台确认门店在受理范围内。",
+        "两处都买了，找淮海中路 282–283 号香港广场 B1 银行网点。"
+      ],
+      "actionable_steps_en": [
+        "If you shopped in one complex, confirm your store with that local counter.",
+        "If you shopped at both, look for the bank at Hong Kong Plaza, 282–283 Middle Huaihai Road, B1."
+      ],
+      "pitfalls_or_warnings": [
+        "香港广场是上海商场名，这里办理市内预付，离境手续另办。"
+      ],
+      "structured_facts": {
+        "local": [
+          "马当路159号1F",
+          "淮海中路999号"
+        ],
+        "citywide": "淮海中路282–283号香港广场B1中国银行"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/17c94e4ba9964e359df5df24c6c19840.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "香港广场地下一层的中国银行可办全市参与商户购物退付。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "新天地、iapm 均归入商场或片区范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local",
+        "citywide"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-yuyuan-metro",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_instant_refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "豫园逛完就坐地铁，站内能否办即买即退",
+      "title_en": "Instant refunds at Yuyuan Garden Metro station",
+      "summary_zh": "豫园站 6 号口附近的「地铁迎客厅」设全市退付点，可问询上海其他参与门店的退税单，不必只找景区商圈主点。",
+      "summary_en": "The visitor lounge at Yuyuan Garden Metro station near Exit 6 has a citywide counter. You can ask about eligible purchases from elsewhere in Shanghai there.",
+      "applicability": {
+        "who": "在上海退税商店购物的境外旅客",
+        "when": "离境前选择市内即买即退办理地点时",
+        "conditions": [
+          "申请来自上海参与退税商店"
+        ],
+        "limitations": [
+          "公告未注明具体闸机内外位置，进闸前先问站务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在进闸前向站务出示「6号口附近·地铁迎客厅·即买即退全市退付点」。",
+        "先让柜台核对门店及申请，再决定是否还需去商圈主点。"
+      ],
+      "actionable_steps_en": [
+        "Before entering the fare gates, show staff “6号口附近·地铁迎客厅·即买即退全市退付点”.",
+        "Ask the desk to check your shop and application before walking to the main shopping-area counter."
+      ],
+      "pitfalls_or_warnings": [
+        "公告未注明具体闸机内外位置，进闸前先问站务。"
+      ],
+      "structured_facts": {
+        "station": "豫园站",
+        "counter": "6号口附近地铁迎客厅",
+        "coverage": "上海全市参与门店"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261016/9a2eb99a725b4643ba289dc64d6c8282.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "豫园站地铁迎客厅已设即买即退全市退付点，与商圈主点联动。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261010/22bff72260144f9c85168ac45f24a1f0.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "6号口附近的 Metro Connect 面向全市参与商户。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station",
+        "counter",
+        "coverage"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.sz-lo-wu",
+      "domain": "payments_tax_shopping",
+      "subtopic": "land_port_refund",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳罗湖口岸出境，退税窗口在哪里",
+      "title_en": "Where to handle a refund at Luohu (Lo Wu) Port",
+      "summary_zh": "罗湖口岸退税点在旅检大楼3楼出境通道西侧。现场按出境方向看右侧，海关和银行窗口在同一业务点。",
+      "summary_en": "At Luohu (Lo Wu) Port, go to the west side of the outbound passage on level 3 of the passenger building. Facing outbound, look to your right for the Customs and bank windows.",
+      "applicability": {
+        "who": "经深圳陆路离境的境外购物旅客",
+        "when": "通过内地出境通道前",
+        "conditions": [
+          "实际走罗湖口岸旅检通道"
+        ],
+        "limitations": [
+          "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在罗湖旅检大楼找3楼出境通道西侧的离境退税标志。",
+        "按系统提示处理海关验核，再向代理点说明是普通退税还是已预领款待确认。"
+      ],
+      "actionable_steps_en": [
+        "Look for the tax refund sign on level 3, at the west side of the outbound passage.",
+        "Follow any Customs prompts. Tell the agent if you are claiming a refund or confirming an advance already received."
+      ],
+      "pitfalls_or_warnings": [
+        "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+      ],
+      "structured_facts": {
+        "port": "罗湖口岸",
+        "floor": 3,
+        "counter": "出境通道西侧",
+        "service": "旅检出境离境退税"
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/xxgk/ghjh/zxgh/content/post_12556570.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "罗湖旅检大楼3楼出境通道西侧设退税点。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/zjsz/fwts_1_3/tzdt_1/content/post_12307172.html",
+          "publisher": "深圳市罗湖区商务局",
+          "tier": "S1",
+          "excerpt": "联检楼三楼出境通道右侧设海关和银行窗口。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12294455.html",
+          "publisher": "深圳市财政局等六部门",
+          "tier": "S1",
+          "excerpt": "普通退税和即买即退分别由代理机构退税或确认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "验核或免验按系统提示办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor",
+        "counter"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.sz-futian",
+      "domain": "payments_tax_shopping",
+      "subtopic": "land_port_refund",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田口岸出境，退税窗口在哪里",
+      "title_en": "Where to handle a refund at Futian Port",
+      "summary_zh": "福田口岸退税点在旅检大楼3楼出境大厅东南角。看清福田口岸标牌，别照深圳湾二楼的指引走。",
+      "summary_en": "At Futian Port, go to the southeast corner of the departure hall on level 3 of the passenger building. Use the Futian signs. The level 2 directions for Shenzhen Bay do not apply here.",
+      "applicability": {
+        "who": "经深圳陆路离境的境外购物旅客",
+        "when": "通过内地出境通道前",
+        "conditions": [
+          "实际走福田口岸旅检通道"
+        ],
+        "limitations": [
+          "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在福田旅检大楼找3楼出境大厅东南角的离境退税标志。",
+        "按系统提示处理海关验核，再向代理点说明是普通退税还是已预领款待确认。"
+      ],
+      "actionable_steps_en": [
+        "Look for the tax refund sign on level 3, at the southeast corner of the departure hall.",
+        "Follow any Customs prompts. Tell the agent if you are claiming a refund or confirming an advance already received."
+      ],
+      "pitfalls_or_warnings": [
+        "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+      ],
+      "structured_facts": {
+        "port": "福田口岸",
+        "floor": 3,
+        "counter": "出境大厅东南角",
+        "service": "旅检出境离境退税"
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/xxgk/ghjh/zxgh/content/post_12556570.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "福田旅检大楼3楼出境大厅东南角设退税点。深圳湾点在二楼。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12294455.html",
+          "publisher": "深圳市财政局等六部门",
+          "tier": "S1",
+          "excerpt": "普通退税和即买即退分别由代理机构退税或确认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "验核或免验按系统提示办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor",
+        "counter"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.sz-shenzhen-bay",
+      "domain": "payments_tax_shopping",
+      "subtopic": "land_port_refund",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳深圳湾口岸出境，退税窗口在哪里",
+      "title_en": "Where to handle a refund at Shenzhen Bay Port",
+      "summary_zh": "深圳湾口岸退税点在旅检大楼2楼出境大厅西南角。在大厅西南角的同一服务点，可找到海关验核和银行退税服务。",
+      "summary_en": "At Shenzhen Bay Port, go to the southwest corner of the departure hall on level 2 of the passenger building. Look for Customs verification and bank refund services at the same point in the southwest corner.",
+      "applicability": {
+        "who": "经深圳陆路离境的境外购物旅客",
+        "when": "通过内地出境通道前",
+        "conditions": [
+          "实际走深圳湾口岸旅检通道"
+        ],
+        "limitations": [
+          "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在深圳湾旅检大楼找2楼出境大厅西南角的离境退税标志。",
+        "按系统提示处理海关验核，再向代理点说明是普通退税还是已预领款待确认。"
+      ],
+      "actionable_steps_en": [
+        "Look for the tax refund sign on level 2, at the southwest corner of the departure hall.",
+        "Follow any Customs prompts. Tell the agent if you are claiming a refund or confirming an advance already received."
+      ],
+      "pitfalls_or_warnings": [
+        "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+      ],
+      "structured_facts": {
+        "port": "深圳湾口岸",
+        "floor": 2,
+        "counter": "出境大厅西南角",
+        "service": "旅检出境离境退税"
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/xxgk/ghjh/zxgh/content/post_12556570.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "深圳湾旅检大楼2楼出境大厅西南角设退税点。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12255988.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "出境大厅代理点整合海关验核与银行退税。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12294455.html",
+          "publisher": "深圳市财政局等六部门",
+          "tier": "S1",
+          "excerpt": "普通退税和即买即退分别由代理机构退税或确认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "验核或免验按系统提示办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor",
+        "counter"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.sz-man-kam-to",
+      "domain": "payments_tax_shopping",
+      "subtopic": "land_port_refund",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳文锦渡口岸出境，退税窗口在哪里",
+      "title_en": "Where to handle a refund at Wenjindu (Man Kam To) Port",
+      "summary_zh": "文锦渡口岸退税点在旅检大楼2楼出境大厅西南角。同在罗湖区，文锦渡用二楼指引，罗湖口岸退税在三楼。",
+      "summary_en": "At Wenjindu (Man Kam To) Port, go to the southwest corner of the departure hall on level 2 of the passenger building. Check your crossing. Wenjindu uses level 2, while Luohu Port uses level 3.",
+      "applicability": {
+        "who": "经深圳陆路离境的境外购物旅客",
+        "when": "通过内地出境通道前",
+        "conditions": [
+          "实际走文锦渡口岸旅检通道"
+        ],
+        "limitations": [
+          "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在文锦渡旅检大楼找2楼出境大厅西南角的离境退税标志。",
+        "按系统提示处理海关验核，再向代理点说明是普通退税还是已预领款待确认。"
+      ],
+      "actionable_steps_en": [
+        "Look for the tax refund sign on level 2, at the southwest corner of the departure hall.",
+        "Follow any Customs prompts. Tell the agent if you are claiming a refund or confirming an advance already received."
+      ],
+      "pitfalls_or_warnings": [
+        "口岸通行时间不能当作退税窗口营业时间，行前核实当班服务。"
+      ],
+      "structured_facts": {
+        "port": "文锦渡口岸",
+        "floor": 2,
+        "counter": "出境大厅西南角",
+        "service": "旅检出境离境退税"
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/xxgk/ghjh/zxgh/content/post_12556570.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "文锦渡旅检大楼2楼出境大厅西南角设退税点。罗湖口岸在三楼。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12294455.html",
+          "publisher": "深圳市财政局等六部门",
+          "tier": "S1",
+          "excerpt": "普通退税和即买即退分别由代理机构退税或确认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "验核或免验按系统提示办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor",
+        "counter"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.pek-t2-vs-t3",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_refund_counter",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "首都机场国际候机区退税，T2 和 T3 分别在几层",
+      "title_en": "Beijing Capital refund desks by terminal",
+      "summary_zh": "首都机场的代理柜台都在国际候机隔离区。T2 去二层，T3 去四层。北京 12345 的税务局点位页将两个柜台均标为全天服务。",
+      "summary_en": "Both desks are airside in international departures at Beijing Capital. Go to level 2 in T2 or level 4 in T3. The municipal tax listings show round-the-clock service for both.",
+      "applicability": {
+        "who": "持离境退税申请的境外旅客",
+        "when": "经首都机场国际航班离境时",
+        "conditions": [
+          "已按海关提示处理所需验核"
+        ],
+        "limitations": [
+          "两处均为隔离区退税柜台，涉及托运行李的验核要在交运前确认，班次调整以现场为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查航班楼号，物品需验核就先出示给海关，再交运行李。",
+        "进入国际候机隔离区后按楼号去对应楼层找退税柜台。"
+      ],
+      "actionable_steps_en": [
+        "Check the terminal. If inspection is required, show Customs the goods before handing over the bag.",
+        "Once airside in international departures, use the floor for your terminal and follow the tax refund signs."
+      ],
+      "pitfalls_or_warnings": [
+        "两处均为隔离区退税柜台，涉及托运行李的验核要在交运前确认，班次调整以现场为准。"
+      ],
+      "structured_facts": {
+        "airport": "北京首都国际机场",
+        "airside_floor": {
+          "T2": 2,
+          "T3": 4
+        },
+        "listed_hours": "7×24"
+      },
+      "sources": [
+        {
+          "url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b347f8f52a79c0ac67c5",
+          "publisher": "北京市税务局（北京12345服务导图）",
+          "tier": "S1",
+          "excerpt": "T2 二层国际候机隔离区，全天。"
+        },
+        {
+          "url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67c7",
+          "publisher": "北京市税务局（北京12345服务导图）",
+          "tier": "S1",
+          "excerpt": "T3 四层国际候机隔离区，全天。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "需验核时海关凭证件、物品及电子资料办理。"
+        },
+        {
+          "url": "https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14",
+          "publisher": "吉林省商务厅《离境退税政策问答手册》第13问",
+          "tier": "S1",
+          "excerpt": "机场验核应先于行李托运，仅引用先后顺序。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airside_floor",
+        "listed_hours"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.shanghai-missed-desk",
+      "domain": "payments_tax_shopping",
+      "subtopic": "departure_refund_exception",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海机场已盖海关章却没去退税柜台，离境后还能补吗",
+      "title_en": "Missed the Shanghai airport refund desk after Customs clearance?",
+      "summary_zh": "上海官方答复指出，普通退税只过海关、未到指定柜台申请就离境，通常视为放弃。已到柜台却因系统故障未办完，才有可能按特殊情况核查。",
+      "summary_en": "Shanghai’s official guidance says a standard claim is generally forfeited if you leave without applying at the counter, even with a Customs stamp. A technical failure after reaching the desk may warrant review.",
+      "applicability": {
+        "who": "在上海机场办普通退税的境外旅客",
+        "when": "海关手续完成后、登机前或漏办后",
+        "conditions": [
+          "不是已领取预付金的即买即退业务"
+        ],
+        "limitations": [
+          "排队来不及不能当作系统故障，不承诺邮寄补办或退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仍在候机区时，带申请资料先到指定代理柜台申请。",
+        "若已到柜台遇系统故障，记下柜台、时间和报错，向上海 12366 咨询能否个案核查。"
+      ],
+      "actionable_steps_en": [
+        "If still airside, take the application to the designated agent before boarding.",
+        "If a system fault occurred at the desk, note the desk, time and error. Ask Shanghai’s 12366 tax hotline about an individual review."
+      ],
+      "pitfalls_or_warnings": [
+        "排队来不及不能当作系统故障，不承诺邮寄补办或退款。"
+      ],
+      "structured_facts": {
+        "ordinary_claim": "离境前向指定柜台申请",
+        "possible_exception": "已到柜台遇技术或系统故障",
+        "tax_help_local": "12366"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ServicesandGuides-FAQs-TaxesBenefits/20261010/18de09ff67e54e1abbe56f19aa9fe32d.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "上海答复区分未到柜台申请与已到柜台遇技术故障，并提供税务热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ordinary_claim",
+        "possible_exception",
+        "tax_help_local"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.nanning-mixc",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_instant_refund",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁万象城在哪里办即买即退",
+      "title_en": "Where to request an advance at Nanning MixC",
+      "summary_zh": "南宁市税务局列出的集中退付点在青秀区民族大道 136 号南宁华润中心万象城 L1 服务台。商店名单上的铺位号是零售门店位置。",
+      "summary_en": "Nanning’s tax bureau lists the L1 service desk at China Resources MixC, 136 Minzu Avenue, Qingxiu. Individual unit numbers in the store directory identify retailers.",
+      "applicability": {
+        "who": "在南宁万象城参与门店消费的境外旅客",
+        "when": "购物开单后、离境前",
+        "conditions": [
+          "先向购买门店确认可办即买即退"
+        ],
+        "limitations": [
+          "名单未证明这里受理全市任意商店，市内预领后仍须按离境流程办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先请退税商店开申请单，确认能在集中点受理。",
+        "到 L1 服务台说明要办即买即退，确认离境口岸和后续手续。"
+      ],
+      "actionable_steps_en": [
+        "Ask the participating shop for a refund application and check that the central desk accepts it.",
+        "Ask the L1 desk for an instant refund and confirm your exit port and remaining steps."
+      ],
+      "pitfalls_or_warnings": [
+        "名单未证明这里受理全市任意商店，市内预领后仍须按离境流程办理。"
+      ],
+      "structured_facts": {
+        "address": "青秀区民族大道136号南宁华润中心万象城",
+        "counter": "L1服务台"
+      },
+      "sources": [
+        {
+          "url": "https://guangxi.chinatax.gov.cn/nanning/tzgg/sjtzgg/202601/t20260108_427698.html",
+          "publisher": "国家税务总局南宁市税务局",
+          "tier": "S1",
+          "excerpt": "集中退付点表列万象城 L1 服务台，另附退税商店名单。"
+        },
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5252848/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "南宁可凭商店申请单至集中点办理预付，离境仍涉及口岸验核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "address",
+        "counter"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.nanning-pvg-t2",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "nanning",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁预退后从浦东 T2 飞走，托运前怎么查验",
+      "title_en": "Nanning advance with a Shanghai Pudong T2 departure",
+      "summary_zh": "在南宁预领后可从具备退税资质的上海口岸离境。浦东 T2 的自助查询在出发公共区 F 岛，退税代理柜台则在安检后。",
+      "summary_en": "A Nanning advance can be finalized at a qualified Shanghai exit. Pudong T2 has a status kiosk at island F in public departures and an agent after security.",
+      "applicability": {
+        "who": "已领或准备领取即买即退预付金的境外旅客",
+        "when": "2026年9月1日全国异地互认后，选择实际离境线路时",
+        "conditions": [
+          "本人携带退税商品，实际离境航班从浦东 T2 出发"
+        ],
+        "limitations": [
+          "先核对协议与承诺期限。F 岛查询不能代替代理审核，已预领的款项不能再领一次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "交运行李前在 F 岛查状态，如提示实物验核，带商品去智能验核机，可查看英文译文。",
+        "确认海关环节完成再托运，安检后主楼 D83 附近询问预付款确认。"
+      ],
+      "actionable_steps_en": [
+        "Before bag drop, check at island F. If selected, take the goods to the smart verification terminal with English translation.",
+        "After Customs clearance, check the bag. Ask about settling the advance near D83 in the main building after security."
+      ],
+      "pitfalls_or_warnings": [
+        "先核对协议与承诺期限。F 岛查询不能代替代理审核，已预领的款项不能再领一次。"
+      ],
+      "structured_facts": {
+        "purchase": "南宁",
+        "departure": "上海浦东 T2",
+        "before_bag_drop": "公共区F岛",
+        "agent": "安检后主楼D83附近",
+        "recognition_from": "2026-09-01",
+        "qualified_exit_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5252848/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "全国异地互认自2026年9月1日起落地，实际离境点须具备退税资质。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw15343/20260715/0cc97aab9af148ffbe25ec1c34a57aeb.html",
+          "publisher": "上海市浦东新区人民政府",
+          "tier": "S1",
+          "excerpt": "T2 公共区 F 岛有状态查询、智能验核和英文译文。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/blwz/201812/t443138.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "T2 主楼代理点在安检后 D83 附近。"
+        },
+        {
+          "url": "https://swt.jl.gov.cn/tzgg/202509/W020250901601045299287.pdf#page=14",
+          "publisher": "吉林省商务厅《离境退税政策问答手册》第13问",
+          "tier": "S1",
+          "excerpt": "托运前处理海关验核。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261010/22bff72260144f9c85168ac45f24a1f0.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "预领后仍有海关和代理审核环节，需遵守服务协议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "purchase",
+        "departure",
+        "before_bag_drop",
+        "agent",
+        "qualified_exit_required"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.nanning-guilin-air",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "nanning",
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁购物改从桂林飞，应该找哪家代理银行",
+      "title_en": "Changing departure from Nanning to Guilin after shopping",
+      "summary_zh": "广西税务局公布的机场代理机构不同。南宁吴圩对应中国银行广西分行，桂林两江对应工商银行广西分行。南宁预领后，符合条件可在桂林实际离境时办理。",
+      "summary_en": "The listed agent at Nanning Wuxu is Bank of China Guangxi. At Guilin Liangjiang it is ICBC Guangxi. A qualifying Nanning advance can be handled when exiting at Guilin.",
+      "applicability": {
+        "who": "已领或准备领取即买即退预付金的境外旅客",
+        "when": "2026年9月1日全国异地互认后，选择实际离境线路时",
+        "conditions": [
+          "国际离境航段实际从桂林两江或南宁吴圩出发"
+        ],
+        "limitations": [
+          "若只是境内转机，先确认真正离境口岸。代理公告未列柜台楼层或值班时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改签时把新口岸和日期给预付点核对，确认满足协议。",
+        "离境时按海关提示办理，在对应机场找公布的银行退税点确认预领业务。"
+      ],
+      "actionable_steps_en": [
+        "Show the new exit and date to the advance desk to check the agreement.",
+        "Follow Customs prompts at departure and ask the listed airport agent to confirm the advance."
+      ],
+      "pitfalls_or_warnings": [
+        "若只是境内转机，先确认真正离境口岸。代理公告未列柜台楼层或值班时间。"
+      ],
+      "structured_facts": {
+        "airports": {
+          "南宁吴圩": "中国银行广西分行",
+          "桂林两江": "工商银行广西分行"
+        },
+        "designation_date": "2026-11-20",
+        "recognition_from": "2026-09-01",
+        "qualified_exit_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5252848/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "全国异地互认自2026年9月1日起落地，实际离境点须具备退税资质。"
+        },
+        {
+          "url": "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202611/t20261121_443595.html",
+          "publisher": "国家税务总局广西壮族自治区税务局",
+          "tier": "S1",
+          "excerpt": "广西税务局11月通告分别指定南宁中行、桂林工行。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261010/22bff72260144f9c85168ac45f24a1f0.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "按协议离境并完成代理审核。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "按系统提示处理需验核或免验，代理机构另行审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airports",
+        "designation_date",
+        "qualified_exit_required"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.nanning-dongxing-road",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "nanning",
+        "dongxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁购物后走东兴陆路，哪个口岸有指定代理",
+      "title_en": "Taking a Nanning purchase out by land at Dongxing",
+      "summary_zh": "广西税务局将广西北部湾银行列为东兴口岸离境退税代理。计划改走陆路时，先确认所走通道当天能办理，再按协议安排离境。",
+      "summary_en": "Guangxi’s tax bureau names Guangxi Beibu Gulf Bank as the agent for Dongxing Port. Before switching to a land crossing, confirm service for your actual route and date against the agreement.",
+      "applicability": {
+        "who": "已领或准备领取即买即退预付金的境外旅客",
+        "when": "2026年9月1日全国异地互认后，选择实际离境线路时",
+        "conditions": [
+          "计划经东兴口岸旅检离境"
+        ],
+        "limitations": [
+          "指定代理机构不代表所有边境通道都设柜台，公告未给出旅检通道开放安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把东兴口岸全名和离境日交给预付点确认，核实当日退税服务。",
+        "确认所走通道可办理后，按海关提示操作，再向北部湾银行退税点确认预付业务。"
+      ],
+      "actionable_steps_en": [
+        "Give the advance desk the full port name and exit date. Verify service for that day.",
+        "If the service is available for your crossing, follow Customs instructions and ask the Beibu Gulf Bank refund agent to confirm the advance."
+      ],
+      "pitfalls_or_warnings": [
+        "指定代理机构不代表所有边境通道都设柜台，公告未给出旅检通道开放安排。"
+      ],
+      "structured_facts": {
+        "port": "广西东兴口岸",
+        "agent": "广西北部湾银行股份有限公司",
+        "designation_date": "2026-11-20",
+        "recognition_from": "2026-09-01",
+        "qualified_exit_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5252848/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "全国异地互认自2026年9月1日起落地，实际离境点须具备退税资质。"
+        },
+        {
+          "url": "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202611/t20261121_443595.html",
+          "publisher": "国家税务总局广西壮族自治区税务局",
+          "tier": "S1",
+          "excerpt": "东兴口岸指定广西北部湾银行为代理机构。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "按系统提示处理需验核或免验，代理机构另行审核。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261010/22bff72260144f9c85168ac45f24a1f0.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "即买即退须遵守约定口岸、期限并完成代理审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "port",
+        "agent",
+        "designation_date",
+        "qualified_exit_required"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.nanning-shekou-sea",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "nanning",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁即买即退后从深圳蛇口坐船离境，去哪确认",
+      "title_en": "Leaving by sea at Shekou with a Nanning advance",
+      "summary_zh": "若船程确实经深圳蛇口邮轮母港办理出境，可核对海运路 1 号二楼出境退税点。先确认航线、协议和当天服务。",
+      "summary_en": "If your sailing clears mainland exit controls at Shekou Cruise Homeport in Shenzhen, check the level 2 departures refund point at 1 Haiyun Road. Confirm the sailing, agreement and desk availability first.",
+      "applicability": {
+        "who": "已领或准备领取即买即退预付金的境外旅客",
+        "when": "2026年9月1日全国异地互认后，选择实际离境线路时",
+        "conditions": [
+          "经蛇口邮轮母港实际出境，有退税申请资料"
+        ],
+        "limitations": [
+          "不能套用到境内船程、其他码头或未经确认的专用转运通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订船前问清出境手续在哪里办、能否到达二楼退税点。",
+        "按海关提示办理，再向二楼代理点出示预领记录申请确认。"
+      ],
+      "actionable_steps_en": [
+        "Before booking, check where exit formalities occur and whether the route reaches the level 2 desk.",
+        "Follow Customs prompts, then show your advance record to the level 2 refund desk for confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不能套用到境内船程、其他码头或未经确认的专用转运通道。"
+      ],
+      "structured_facts": {
+        "port": "深圳蛇口邮轮母港",
+        "address": "南山区海运路1号",
+        "counter": "二楼出境离境退税点",
+        "recognition_from": "2026-09-01",
+        "qualified_exit_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5252848/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "全国异地互认自2026年9月1日起落地，实际离境点须具备退税资质。"
+        },
+        {
+          "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12294455.html",
+          "publisher": "深圳市财政局等六部门",
+          "tier": "S1",
+          "excerpt": "蛇口邮轮母港在海运路1号，二楼出境设点。普通退税由代理机构退税，已领预付金的由代理机构确认。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "按系统提示处理需验核或免验，代理机构另行审核。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261010/22bff72260144f9c85168ac45f24a1f0.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "离境安排应符合预付协议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "port",
+        "address",
+        "counter",
+        "qualified_exit_required"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.dali-kunming-contact",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tourist_purchase_returns",
+      "cities": [
+        "dali",
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "大理买的东西到了昆明才想退，联系哪里",
+      "title_en": "Starting a Dali return after arriving in Kunming",
+      "summary_zh": "在云南申请旅游购物退货按购物地分派。已经到了昆明，大理州购物的诉求仍按大理区号 0872 转 12345，昆明购物用 0871。也可向游客退货服务点求助。",
+      "summary_en": "Route a Yunnan tourist return by purchase location. For a Dali purchase from Kunming, dial 0872-12345 in China. For a Kunming purchase use 0871-12345. Tourist return desks can also help.",
+      "applicability": {
+        "who": "在云南旅行购买实物的境外游客",
+        "when": "离开原购物城市、尚未提交申请时",
+        "conditions": [
+          "适用于云南旅游购物退货服务范围内的商品"
+        ],
+        "limitations": [
+          "区号按购物地选择。未核实境外拨通能力或外语接线，受理还要审核商品和凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先从票据核实商家所在地，带商品和票据到游客退货服务点。",
+        "请工作人员协助录单，也可通过游云南 App 或加购物地区号的 12345 申请。"
+      ],
+      "actionable_steps_en": [
+        "Check the seller’s location on the receipt. Take the goods and proof to a tourist return desk.",
+        "Request help filing, use the 游云南 app, or call 12345 with the purchase area code."
+      ],
+      "pitfalls_or_warnings": [
+        "区号按购物地选择。未核实境外拨通能力或外语接线，受理还要审核商品和凭证。"
+      ],
+      "structured_facts": {
+        "hotline": "12345",
+        "purchase_area_codes": {
+          "大理": "0872",
+          "昆明": "0871"
+        },
+        "app": "游云南"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/7784/9760494.htm",
+          "publisher": "云南省文化和旅游厅行业管理处（保山市政府发布）",
+          "tier": "S1",
+          "excerpt": "服务点可协助录单，游云南或购物地区号加12345均可申请，列举昆明和大理区号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotline",
+        "purchase_area_codes",
+        "app"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.yunnan-cross-district-post",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tourist_purchase_returns",
+      "cities": [
+        "kunming",
+        "dali",
+        "baoshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "云南换城市后，能把退货直接留在服务点吗",
+      "title_en": "Can you leave a return at a tourist desk in another Yunnan city?",
+      "summary_zh": "云南服务点可核凭证并协助申请。跨辖区退货的指引是先和原商家就退货退款达成一致，再快递寄回。非质量原因的寄费由游客承担。",
+      "summary_en": "Yunnan desks can check proof and assist with filing. For a purchase in another jurisdiction, agree on the return and refund with the original seller before mailing. The visitor pays postage for a change of mind.",
+      "applicability": {
+        "who": "在云南旅行购买实物的境外游客",
+        "when": "在云南异地服务点咨询退货时",
+        "conditions": [
+          "购物地不属当前退货点辖区，适用云南旅游购物退货服务"
+        ],
+        "limitations": [
+          "不要把咨询点当作代收点。省内指引未承诺跨境寄送，质量争议另行确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请服务点核验票据，向商家确认同意退款及寄回地址。",
+        "在中国境内按确认的方式寄回并保存快递单号。"
+      ],
+      "actionable_steps_en": [
+        "Have the desk check your proof. Confirm the refund agreement and return address with the seller.",
+        "Mail within China as agreed and keep the tracking number."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把咨询点当作代收点。省内指引未承诺跨境寄送，质量争议另行确认。"
+      ],
+      "structured_facts": {
+        "scope": "云南省旅游购物异辖区退货",
+        "prior_agreement": "与零售企业达成退货退款共识",
+        "method": "快递寄回",
+        "non_defect_postage": "游客承担"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/7784/9760494.htm",
+          "publisher": "云南省文化和旅游厅行业管理处（保山市政府发布）",
+          "tier": "S1",
+          "excerpt": "第七条区分本辖区与跨辖区，异地协商一致后可邮寄，非质量问题由游客付邮资。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "prior_agreement",
+        "method",
+        "non_defect_postage"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.xishuangbanna-tea",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tourist_purchase_returns",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "西双版纳买的茶还能申请无理由退货吗",
+      "title_en": "Checking tea bought in Xishuangbanna before requesting a return",
+      "summary_zh": "州试行指南要求在购买之日起 30 日内申请，先查商家、目录与商品状态。散装无预包装茶、剩余保质期不超过 15 天的商品均被排除。",
+      "summary_en": "Under the prefecture’s trial guide, apply within 30 days of purchase. Check seller and product eligibility first. Loose tea without prepackaging and goods with 15 days or less of shelf life remaining are excluded.",
+      "applicability": {
+        "who": "在云南旅行购买实物的境外游客",
+        "when": "离开西双版纳后准备申请无理由退货时",
+        "conditions": [
+          "当地指定区域内符合条件并完成信用承诺的旅游零售企业，商品在目录内"
+        ],
+        "limitations": [
+          "预包装只是条件之一，不能据此保证受理。此处仅讨论无理由退货。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拍下原包装、保质期和正式发票，核对购买日期。",
+        "符合条件再用游云南渠道向购物地申请，等待受理答复。"
+      ],
+      "actionable_steps_en": [
+        "Photograph the packaging, shelf-life label and official invoice. Check the purchase date.",
+        "If eligible, apply via the Yunnan tourism platform for the purchase area and wait for acceptance."
+      ],
+      "pitfalls_or_warnings": [
+        "预包装只是条件之一，不能据此保证受理。此处仅讨论无理由退货。"
+      ],
+      "structured_facts": {
+        "trial_policy": "西双版纳州游客购物30天无理由退货",
+        "application_days_from_purchase": 30,
+        "excluded_remaining_days_lte": 15,
+        "unpackaged_tea_excluded": true
+      },
+      "sources": [
+        {
+          "url": "https://www.xsbn.gov.cn/lfw/fdzdgknr/bszn/12939396.html",
+          "publisher": "西双版纳州文化和旅游局",
+          "tier": "S1",
+          "excerpt": "试行指南要求商户承诺、目录内商品和期限条件，排除无预包装茶及临期十五天以内商品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "trial_policy",
+        "application_days_from_purchase",
+        "excluded_remaining_days_lte",
+        "unpackaged_tea_excluded"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.xishuangbanna-receipt",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tourist_purchase_returns",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "离开西双版纳只剩购物小票，退货前怎么补发票",
+      "title_en": "Only a receipt left after visiting Xishuangbanna?",
+      "summary_zh": "当地试行的游客无理由退货程序要求正式发票。小票上有企业名称、地址、电话等信息时，可先联系原商家换开正式发票。",
+      "summary_en": "The local trial return scheme requires an official invoice. If your receipt shows the business name, address and phone number, contact the original retailer to exchange it for an invoice.",
+      "applicability": {
+        "who": "在云南旅行购买实物的境外游客",
+        "when": "申请无理由退货前缺少正式发票时",
+        "conditions": [
+          "当地参与旅游零售商、目录内商品，购买之日起30日内"
+        ],
+        "limitations": [
+          "指南未承诺补票延长申请期限，也未保证仅凭支付截图受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "检查小票上的店名、地址与电话，向原店说明需要换开正式发票。",
+        "取得发票后尽快通过当地游客退货渠道申请，留存沟通记录。"
+      ],
+      "actionable_steps_en": [
+        "Check the seller’s name, address and phone on the receipt and request an official invoice from that store.",
+        "Once you have the invoice, file promptly through the local tourist return service. Keep the correspondence."
+      ],
+      "pitfalls_or_warnings": [
+        "指南未承诺补票延长申请期限，也未保证仅凭支付截图受理。"
+      ],
+      "structured_facts": {
+        "required_document": "正式发票",
+        "replacement_issuer": "原旅游商品零售企业",
+        "receipt_details": [
+          "企业名称",
+          "地址",
+          "电话"
+        ],
+        "application_days_from_purchase": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.xsbn.gov.cn/lfw/fdzdgknr/bszn/12939396.html",
+          "publisher": "西双版纳州文化和旅游局",
+          "tier": "S1",
+          "excerpt": "无正式发票的，凭含企业名称、地址、电话等信息的购物凭证向企业换开后再申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "required_document",
+        "replacement_issuer",
+        "receipt_details",
+        "application_days_from_purchase"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.xishuangbanna-approved-mail",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tourist_purchase_returns",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "西双版纳退货已获受理，寄件时别漏哪些材料",
+      "title_en": "Mailing an accepted Xishuangbanna return",
+      "summary_zh": "当地试行指南的异地受理短信要求 3 天内寄出，在游云南 App 回填运单号。纸质发票需全部联次随货退回，别漏附件和赠品。",
+      "summary_en": "The trial guide’s mail-return notice asks you to ship within three days and report tracking in the 游云南 app. Include every copy of a paper invoice, plus accessories and gifts.",
+      "applicability": {
+        "who": "在云南旅行购买实物的境外游客",
+        "when": "收到当地同意邮寄退货的通知后",
+        "conditions": [
+          "已确认收件人、地址和退货方式，在境内寄回"
+        ],
+        "limitations": [
+          "按本人受理通知操作，3 天是寄出期限，不是承诺到账时间。已申请离境退税还需处理对应单据。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对受理通知，备份票据，装入商品、附件、赠品和全部纸票联次。",
+        "按通知地址寄出并回填单号。若退货导致发票作废或红冲，向原店确认对应离境退税申请单已同步作废。"
+      ],
+      "actionable_steps_en": [
+        "Check the acceptance notice, copy your records, and pack the item, accessories, gifts and all paper invoice copies.",
+        "Ship as instructed and report tracking. If the invoice is voided or reversed, check that the shop has also voided the linked departure tax refund application."
+      ],
+      "pitfalls_or_warnings": [
+        "按本人受理通知操作，3 天是寄出期限，不是承诺到账时间。已申请离境退税还需处理对应单据。"
+      ],
+      "structured_facts": {
+        "ship_days_in_notice": 3,
+        "tracking_channel": "游云南 App",
+        "paper_invoice": "全部联次",
+        "invoice_void_or_reversal": "对应离境退税申请单同步作废"
+      },
+      "sources": [
+        {
+          "url": "https://www.xsbn.gov.cn/lfw/fdzdgknr/bszn/12939396.html",
+          "publisher": "西双版纳州文化和旅游局",
+          "tier": "S1",
+          "excerpt": "异地受理短信载明三天寄出、回填运单号，纸票全联随退，商家查验附件及赠品。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局（中国政府网）",
+          "tier": "S1",
+          "excerpt": "第十一条要求作废或红冲发票时同步作废对应退税申请单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ship_days_in_notice",
+        "tracking_channel",
+        "paper_invoice",
+        "invoice_void_or_reversal"
+      ]
+    },
+    {
+      "id": "cdx_s.payments_tax_shopping.nanning-pazhou",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "nanning",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁预退，广州琶洲乘船出境如何找代理",
+      "title_en": "From a Nanning advance to a Pazhou ferry departure",
+      "summary_zh": "实际从广州琶洲港澳客运口岸出境时，代理点位于出境候船厅、紧邻登船口，由农行广州分行运营。先按海关提示办理，再找代理点确认预付款。",
+      "summary_en": "If you exit through Guangzhou’s Pazhou ferry port, Agricultural Bank of China Guangzhou runs the refund point next to boarding in the outbound waiting hall. Follow Customs prompts first, then confirm the advance.",
+      "applicability": {
+        "who": "在南宁办理即买即退后乘船出境的境外旅客",
+        "when": "2026年9月1日全国异地互认后",
+        "conditions": [
+          "在符合协议要求的期限内从琶洲港澳客运口岸实际离境"
+        ],
+        "limitations": [
+          "琶洲展馆和市内商圈不能替代口岸，预订前确认该航线可经过出境候船厅退税点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对协议、离境日期和船票上的口岸，携带商品、证件、申请单及发票信息。",
+        "按提示完成必要验核，登船前找候船厅的农行代理点，说明已预领。"
+      ],
+      "actionable_steps_en": [
+        "Check the agreement, exit date and ferry terminal. Bring the goods, ID, application and invoice details.",
+        "Complete any required check and tell the bank desk by the boarding gate that you already received an advance."
+      ],
+      "pitfalls_or_warnings": [
+        "琶洲展馆和市内商圈不能替代口岸，预订前确认该航线可经过出境候船厅退税点。"
+      ],
+      "structured_facts": {
+        "port": "广州琶洲港澳客运口岸",
+        "agent": "农行广州分行",
+        "counter": "出境候船厅登船口旁",
+        "recognition_from": "2026-09-01",
+        "qualified_exit_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5252848/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "南宁预退后可从全国具备资质的口岸离境。"
+        },
+        {
+          "url": "https://czj.gz.gov.cn/zzzs/zwgk/content/post_10706973.html",
+          "publisher": "广州市财政局",
+          "tier": "S1",
+          "excerpt": "琶洲口岸3月1日启用，农行广州分行在候船厅登船口旁负责退税。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "海关是否验核以系统提示为准。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261010/22bff72260144f9c85168ac45f24a1f0.html",
+          "publisher": "上海市人民政府国际服务门户",
+          "tier": "S1",
+          "excerpt": "预付后仍需按协议完成离境手续及代理审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "agent",
+        "qualified_exit_required"
+      ]
+    }
+  ]
+}

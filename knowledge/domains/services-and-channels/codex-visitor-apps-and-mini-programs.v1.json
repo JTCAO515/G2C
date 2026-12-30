@@ -1,0 +1,1793 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-visitor-apps-and-mini-programs",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "digital-apps-and-miniprograms.wallet.alipay-before-flight",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "没有大陆手机号能否先开支付宝",
+      "title_en": "Setting up Alipay before getting a local SIM",
+      "summary_zh": "支付宝支持出发前用境外手机号注册。以后换用中国手机号时可在应用内更新。",
+      "summary_en": "You can register for Alipay abroad with an overseas mobile number and update the number later if you get a Chinese SIM.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "境外手机号持有人初次使用支付宝",
+        "conditions": [
+          "中国内地 · 境外手机号持有人初次使用支付宝"
+        ],
+        "limitations": [
+          "成功注册不代表发卡行一定会批准绑定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先用可接收验证信息的号码注册，再到我的 → 银行卡查看能否绑卡。"
+      ],
+      "actionable_steps_en": [
+        "Register using a reachable number and check card eligibility under Me → Bank Cards."
+      ],
+      "pitfalls_or_warnings": [
+        "成功注册不代表发卡行一定会批准绑定。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "境外手机号持有人初次使用支付宝",
+        "first_action_zh": "先用可接收验证信息的号码注册，再到我的 → 银行卡查看能否绑卡。",
+        "first_action_en": "Register using a reachable number and check card eligibility under Me → Bank Cards."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The payment guide covers card menus, merchant QR codes, overseas wallets and airport assistance."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635122.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The mobile payment guide describes phone registration and issuer verification for foreign cards."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.wechat-card-menu",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "微信登录后去哪添加外卡",
+      "title_en": "Finding the foreign-card menu in WeChat",
+      "summary_zh": "微信支付支持符合条件的境外卡，入口在我 → 服务 → 钱包 → 银行卡。",
+      "summary_en": "Weixin Pay accepts eligible overseas cards under Me → Services → Wallet → Bank Cards.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "已登录微信，准备开通微信支付",
+        "conditions": [
+          "中国内地 · 已登录微信，准备开通微信支付"
+        ],
+        "limitations": [
+          "卡组织在支持名单上仍不保证每张卡能绑定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "更新微信并登录，在钱包内按提示输入本人的卡片资料。"
+      ],
+      "actionable_steps_en": [
+        "Update WeChat, sign in and follow the prompts inside the wallet to enter your own card details."
+      ],
+      "pitfalls_or_warnings": [
+        "卡组织在支持名单上仍不保证每张卡能绑定。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "已登录微信，准备开通微信支付",
+        "first_action_zh": "更新微信并登录，在钱包内按提示输入本人的卡片资料。",
+        "first_action_en": "Update WeChat, sign in and follow the prompts inside the wallet to enter your own card details."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The payment guide covers card menus, merchant QR codes, overseas wallets and airport assistance."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635122.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The mobile payment guide describes phone registration and issuer verification for foreign cards."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.issuer-check",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "微信或支付宝绑卡验证被拒",
+      "title_en": "A bank declines wallet verification",
+      "summary_zh": "绑定境外银行卡需要发卡行验证。即使卡组织受支持，发卡行也会影响能否绑定。",
+      "summary_en": "Linking a foreign card requires issuer verification. A supported network alone does not guarantee the issuer will approve it.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "境外卡在微信支付或支付宝绑卡失败",
+        "conditions": [
+          "中国内地 · 境外卡在微信支付或支付宝绑卡失败"
+        ],
+        "limitations": [
+          "不要向聊天对象提供完整卡号、安全码或短信验证码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记下失败步骤和错误提示，通过钱包客服或发卡行官方渠道核实。"
+      ],
+      "actionable_steps_en": [
+        "Note the failed step and error and consult wallet support or your card issuer through official channels."
+      ],
+      "pitfalls_or_warnings": [
+        "不要向聊天对象提供完整卡号、安全码或短信验证码。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "境外卡在微信支付或支付宝绑卡失败",
+        "first_action_zh": "记下失败步骤和错误提示，通过钱包客服或发卡行官方渠道核实。",
+        "first_action_en": "Note the failed step and error and consult wallet support or your card issuer through official channels."
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635122.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The mobile payment guide describes phone registration and issuer verification for foreign cards."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The payment guide covers card menus, merchant QR codes, overseas wallets and airport assistance."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.roaming-sms",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "境外号码落地后收不到注册短信",
+      "title_en": "No verification text after landing",
+      "summary_zh": "境外号码可用于多种支付应用。使用境外SIM收短信时要确认号码开通国际漫游且能收短信。",
+      "summary_en": "Several payment apps accept overseas numbers. If using a foreign SIM for verification, check international roaming and incoming SMS availability.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "到达中国后使用境外号码注册支付应用",
+        "conditions": [
+          "中国内地 · 到达中国后使用境外号码注册支付应用"
+        ],
+        "limitations": [
+          "能使用数据网络并不说明原手机号能收短信。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认应用使用的号码和当前可收短信的线路一致，必要时联系运营商。"
+      ],
+      "actionable_steps_en": [
+        "Check which line the app is texting and ask your carrier about SMS reception abroad."
+      ],
+      "pitfalls_or_warnings": [
+        "能使用数据网络并不说明原手机号能收短信。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "到达中国后使用境外号码注册支付应用",
+        "first_action_zh": "确认应用使用的号码和当前可收短信的线路一致，必要时联系运营商。",
+        "first_action_en": "Check which line the app is texting and ask your carrier about SMS reception abroad."
+      },
+      "sources": [
+        {
+          "url": "https://en.by.gov.cn/2024-03/13/c_973081.htm",
+          "publisher": "Guangzhou Baiyun District Government",
+          "tier": "S1",
+          "excerpt": "The overseas payment guide explains roaming, Weixin identity checks and Alipay card limitations."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635122.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The mobile payment guide describes phone registration and issuer verification for foreign cards."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.alipay-transfer",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝付款能用，转账却失败",
+      "title_en": "Alipay works in shops but not for transfers",
+      "summary_zh": "广州支付指南说明，支付宝绑定的境外银行卡可用于日常消费，不支持个人间转账或收发红包。",
+      "summary_en": "Guangzhou's guide distinguishes Alipay merchant purchases from personal transfers and red packets, which a linked foreign bank card does not support.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "支付宝外卡不能用于个人转账",
+        "conditions": [
+          "guangzhou · 支付宝外卡不能用于个人转账"
+        ],
+        "limitations": [
+          "该限制针对绑定的境外卡，不推断所有支付账户功能。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问商户是否有正式商家收款方式，确认付款页允许的渠道。"
+      ],
+      "actionable_steps_en": [
+        "Ask for a merchant payment option and check which funding methods the checkout allows."
+      ],
+      "pitfalls_or_warnings": [
+        "该限制针对绑定的境外卡，不推断所有支付账户功能。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "支付宝外卡不能用于个人转账",
+        "first_action_zh": "问商户是否有正式商家收款方式，确认付款页允许的渠道。",
+        "first_action_en": "Ask for a merchant payment option and check which funding methods the checkout allows."
+      },
+      "sources": [
+        {
+          "url": "https://en.by.gov.cn/2024-03/13/c_973081.htm",
+          "publisher": "Guangzhou Baiyun District Government",
+          "tier": "S1",
+          "excerpt": "The overseas payment guide explains roaming, Weixin identity checks and Alipay card limitations."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.wechat-verification",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "微信已绑卡，为什么又要认证",
+      "title_en": "Why Weixin asks for more identification",
+      "summary_zh": "微信支付可为部分初次绑外卡用户简化流程，后续额度和服务仍可能要求补充身份资料。",
+      "summary_en": "Some first-time foreign-card users qualify for simplified Weixin setup. Further services or higher limits may require additional identity verification.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "微信支付在绑卡后发出补充认证提示",
+        "conditions": [
+          "中国内地 · 微信支付在绑卡后发出补充认证提示"
+        ],
+        "limitations": [
+          "不能承诺一直免实名或绕开核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在微信支付内查看认证提示，资料不符时联系官方客服。"
+      ],
+      "actionable_steps_en": [
+        "Read the verification prompt in Weixin Pay and contact official support about mismatches."
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺一直免实名或绕开核验。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "微信支付在绑卡后发出补充认证提示",
+        "first_action_zh": "在微信支付内查看认证提示，资料不符时联系官方客服。",
+        "first_action_en": "Read the verification prompt in Weixin Pay and contact official support about mismatches."
+      },
+      "sources": [
+        {
+          "url": "https://en.by.gov.cn/2024-03/13/c_973081.htm",
+          "publisher": "Guangzhou Baiyun District Government",
+          "tier": "S1",
+          "excerpt": "The overseas payment guide explains roaming, Weixin identity checks and Alipay card limitations."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635122.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The mobile payment guide describes phone registration and issuer verification for foreign cards."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.scan-direction",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "收银员举着扫码枪，手机该打开什么",
+      "title_en": "The cashier is holding a scanner",
+      "summary_zh": "微信支付与支付宝都支持扫商家码或展示自己的付款码，取决于商户收款方式。",
+      "summary_en": "With Weixin Pay or Alipay, either scan a merchant code or display your payment code for the cashier.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "线下门店扫码支付",
+        "conditions": [
+          "中国内地 · 线下门店扫码支付"
+        ],
+        "limitations": [
+          "只在真实结账时展示付款码，不把截图发给别人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "收银员用扫码枪时打开付款码。有商户二维码时用扫一扫并核对金额。"
+      ],
+      "actionable_steps_en": [
+        "Show the payment code to a cashier with a scanner. For a merchant QR, use Scan and verify the amount."
+      ],
+      "pitfalls_or_warnings": [
+        "只在真实结账时展示付款码，不把截图发给别人。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "线下门店扫码支付",
+        "first_action_zh": "收银员用扫码枪时打开付款码。有商户二维码时用扫一扫并核对金额。",
+        "first_action_en": "Show the payment code to a cashier with a scanner. For a merchant QR, use Scan and verify the amount."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The payment guide covers card menus, merchant QR codes, overseas wallets and airport assistance."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.existing-wallet",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "已有本国电子钱包，还要下载新应用吗",
+      "title_en": "Paying with an existing overseas wallet",
+      "summary_zh": "部分境外钱包能通过支付宝加或银联合作网络在参与商户扫码消费。",
+      "summary_en": "Some overseas wallets work at participating mainland merchants via Alipay+ or UnionPay partnerships.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "境外电子钱包持有人考虑扫码支付",
+        "conditions": [
+          "中国内地 · 境外电子钱包持有人考虑扫码支付"
+        ],
+        "limitations": [
+          "不同钱包、市场和商户覆盖不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查询自己钱包的跨境支持范围并比对收银台标识，再使用原应用扫码或出码。"
+      ],
+      "actionable_steps_en": [
+        "Check your wallet's cross-border support and the merchant logo before scanning or displaying a code in your usual app."
+      ],
+      "pitfalls_or_warnings": [
+        "不同钱包、市场和商户覆盖不同。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "境外电子钱包持有人考虑扫码支付",
+        "first_action_zh": "查询自己钱包的跨境支持范围并比对收银台标识，再使用原应用扫码或出码。",
+        "first_action_en": "Check your wallet's cross-border support and the merchant logo before scanning or displaying a code in your usual app."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The payment guide covers card menus, merchant QR codes, overseas wallets and airport assistance."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.wallet.shanghai-help",
+      "domain": "services_channels",
+      "subtopic": "wallet",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海机场哪里能帮忙设置支付",
+      "title_en": "In-person payment setup help at Shanghai airports",
+      "summary_zh": "浦东机场T1、T2和虹桥机场T1国际到达厅的一站式服务中心提供支付和常用应用设置指引。",
+      "summary_en": "One-stop centers in international arrivals at Pudong T1 and T2 and Hongqiao T1 offer help with payment setup and local apps.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "从上海国际航班到达且支付设置受阻",
+        "conditions": [
+          "shanghai · 从上海国际航班到达且支付设置受阻"
+        ],
+        "limitations": [
+          "现场协助不能代替发卡行授权。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在对应到达厅找服务中心，说明卡在注册还是绑卡环节。"
+      ],
+      "actionable_steps_en": [
+        "Find the center in the relevant arrivals hall and explain whether registration or card linking failed."
+      ],
+      "pitfalls_or_warnings": [
+        "现场协助不能代替发卡行授权。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "从上海国际航班到达且支付设置受阻",
+        "first_action_zh": "在对应到达厅找服务中心，说明卡在注册还是绑卡环节。",
+        "first_action_en": "Find the center in the relevant arrivals hall and explain whether registration or card linking failed."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The payment guide covers card menus, merchant QR codes, overseas wallets and airport assistance."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.translate.mini-menu",
+      "domain": "services_channels",
+      "subtopic": "translate",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "微信小程序没有英文按钮",
+      "title_en": "Translating a Chinese WeChat mini program",
+      "summary_zh": "微信可翻译小程序界面。没有独立翻译按钮时，可在右上角更多菜单寻找翻译。",
+      "summary_en": "WeChat supports mini-program translation. If there is no visible translate button, check the upper-right menu.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "微信小程序显示中文且菜单提供翻译",
+        "conditions": [
+          "中国内地 · 微信小程序显示中文且菜单提供翻译"
+        ],
+        "limitations": [
+          "图片、专名和部分页面可能仍需对照原文。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开小程序，点右上角“…” → 翻译。",
+        "需要改目标语言时查看我 → 设置 → 通用 → 翻译。"
+      ],
+      "actionable_steps_en": [
+        "Open the mini program and tap the top-right dots → Translate.",
+        "To adjust the target language, check Me → Settings → General → Translation."
+      ],
+      "pitfalls_or_warnings": [
+        "图片、专名和部分页面可能仍需对照原文。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "微信小程序显示中文且菜单提供翻译",
+        "first_action_zh": "打开小程序，点右上角“…” → 翻译。",
+        "first_action_en": "Open the mini program and tap the top-right dots → Translate."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-UsefulApps/20240222/84434a36efa84ff4a08c877278d4061a.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The WeChat guide covers message translation, language settings and the camera translator."
+        },
+        {
+          "url": "https://www.citynewsservice.cn/articles/cns/shanghai-living/short-and-sweet-two-new-suzhou-creek-cruise-routes-launched-dmjbqqyn",
+          "publisher": "Shanghai City News Service",
+          "tier": "S2",
+          "excerpt": "The bilingual navigation example shows the translation option in a WeChat mini program’s top-right menu."
+        },
+        {
+          "url": "https://english.henan.gov.cn/2026/12-18/3460282.html",
+          "publisher": "河南省政府英文网转载中国日报",
+          "tier": "S2",
+          "excerpt": "A WeChat representative describes interface and menu translation in mini programs."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.translate.host-message",
+      "domain": "services_channels",
+      "subtopic": "translate",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "读懂房东发来的微信消息",
+      "title_en": "Reading a message from a host",
+      "summary_zh": "微信聊天里的单条文字消息可以长按选择翻译，目标语言可在通用设置中调整。",
+      "summary_en": "Long-press a WeChat text message to translate it. Translation preferences are available in General settings.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在微信收到中文文字消息",
+        "conditions": [
+          "中国内地 · 在微信收到中文文字消息"
+        ],
+        "limitations": [
+          "文字消息翻译与小程序页面翻译入口不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "长按消息选翻译，核对原文中的门牌号和时间。"
+      ],
+      "actionable_steps_en": [
+        "Hold the message, choose Translate and compare house numbers and times with the original."
+      ],
+      "pitfalls_or_warnings": [
+        "文字消息翻译与小程序页面翻译入口不同。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "在微信收到中文文字消息",
+        "first_action_zh": "长按消息选翻译，核对原文中的门牌号和时间。",
+        "first_action_en": "Hold the message, choose Translate and compare house numbers and times with the original."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-UsefulApps/20240222/84434a36efa84ff4a08c877278d4061a.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The WeChat guide covers message translation, language settings and the camera translator."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.translate.printed-menu",
+      "domain": "services_channels",
+      "subtopic": "translate",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "纸质菜单如何用微信翻译",
+      "title_en": "Translating a printed menu in WeChat",
+      "summary_zh": "微信扫一扫有拍照翻译入口，适合读取菜单、通知等中文文字。",
+      "summary_en": "WeChat's Scan tool includes photo translation for printed text such as menus and notices.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "面对中文纸质菜单或标识",
+        "conditions": [
+          "中国内地 · 面对中文纸质菜单或标识"
+        ],
+        "limitations": [
+          "饮食禁忌等重要信息还需向店员确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点右上角加号 → 扫一扫 → 翻译，对准文字拍照。"
+      ],
+      "actionable_steps_en": [
+        "Tap + → Scan → Translate and take a clear photo of the text."
+      ],
+      "pitfalls_or_warnings": [
+        "饮食禁忌等重要信息还需向店员确认。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "面对中文纸质菜单或标识",
+        "first_action_zh": "点右上角加号 → 扫一扫 → 翻译，对准文字拍照。",
+        "first_action_en": "Tap + → Scan → Translate and take a clear photo of the text."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-UsefulApps/20240222/84434a36efa84ff4a08c877278d4061a.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The WeChat guide covers message translation, language settings and the camera translator."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.food.meituan-language",
+      "domain": "services_channels",
+      "subtopic": "food",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "美团外卖怎么切英文",
+      "title_en": "Switching Meituan delivery to English",
+      "summary_zh": "上海市政府2026年11月介绍美团外卖多语言版本，支持中文、英语、日语和韩语。",
+      "summary_en": "Shanghai’s November 2026 guide lists Chinese, English, Japanese and Korean for Meituan's multilingual delivery service.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在上海使用美团外卖多语言版",
+        "conditions": [
+          "shanghai · 在上海使用美团外卖多语言版"
+        ],
+        "limitations": [
+          "此路径针对支持该功能的应用版本，不能保证所有商家自填内容都翻译。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开美团应用，在我的 → 设置 → 语言切换中选择目标语言。"
+      ],
+      "actionable_steps_en": [
+        "In Meituan, go to 我的 (Me) → 设置 (Settings) → Language and choose your language."
+      ],
+      "pitfalls_or_warnings": [
+        "此路径针对支持该功能的应用版本，不能保证所有商家自填内容都翻译。"
+      ],
+      "structured_facts": {
+        "languages": [
+          "zh",
+          "en",
+          "ja",
+          "ko"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261109/fd8c666d010d485da7c8c51c7d51e938.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年11月发布的活动信息列出美团外卖语言切换路径及覆盖语种。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.food.meituan-sms",
+      "domain": "services_channels",
+      "subtopic": "food",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "只带境外号码如何尝试美团点餐",
+      "title_en": "Trying Meituan with an overseas number",
+      "summary_zh": "美团应用注册使用手机短信验证码，支付宝中也有美团入口。",
+      "summary_en": "Meituan app registration uses an SMS code. Meituan is also accessible from Alipay.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "未办大陆手机号且希望使用美团",
+        "conditions": [
+          "中国内地 · 未办大陆手机号且希望使用美团"
+        ],
+        "limitations": [
+          "未核实所有境外区号都能注册，内嵌入口也可能要求电话验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查看号码区号是否可选和短信是否到达，或在支付宝搜索“美团”。"
+      ],
+      "actionable_steps_en": [
+        "Check whether your country code is available and whether the text arrives, or search for 美团 in Alipay."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实所有境外区号都能注册，内嵌入口也可能要求电话验证。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "未办大陆手机号且希望使用美团",
+        "first_action_zh": "先查看号码区号是否可选和短信是否到达，或在支付宝搜索“美团”。",
+        "first_action_en": "Check whether your country code is available and whether the text arrives, or search for 美团 in Alipay."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-UsefulApps/20240109/89844b5729d64b199463a156bc8ef43d.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The delivery guide describes Meituan registration and ordering as well as Taobao Flash Shopping addresses."
+        },
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/tjfx/2025/11/ef5894d4ef2d4913838e288f0e5356dd88.html",
+          "publisher": "商务部离境退税服务平台",
+          "tier": "S1",
+          "excerpt": "呼和浩特境外人员指南列出支付宝中的出行、预订与外卖入口和Trip.com网站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.food.meituan-checkout",
+      "domain": "services_channels",
+      "subtopic": "food",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "美团外卖提交前要看什么",
+      "title_en": "Checking a Meituan delivery order",
+      "summary_zh": "外卖页面可搜索附近商家。提交订单时会提示餐具需求，支付环节可查看可选方式。",
+      "summary_en": "Search nearby restaurants in the delivery section. Checkout prompts for cutlery and offers payment choices.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "美团外卖点单到结账",
+        "conditions": [
+          "中国内地 · 美团外卖点单到结账"
+        ],
+        "limitations": [
+          "商户和账户决定具体可用支付方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选“外卖”，加购后核对菜品和餐具，再按页面选择支付宝、微信支付等方式。"
+      ],
+      "actionable_steps_en": [
+        "Select 外卖, review the basket and cutlery request, then choose an offered method such as Alipay or Weixin Pay."
+      ],
+      "pitfalls_or_warnings": [
+        "商户和账户决定具体可用支付方式。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "美团外卖点单到结账",
+        "first_action_zh": "选“外卖”，加购后核对菜品和餐具，再按页面选择支付宝、微信支付等方式。",
+        "first_action_en": "Select 外卖, review the basket and cutlery request, then choose an offered method such as Alipay or Weixin Pay."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-UsefulApps/20240109/89844b5729d64b199463a156bc8ef43d.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The delivery guide describes Meituan registration and ordering as well as Taobao Flash Shopping addresses."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.food.dianping-no-login",
+      "domain": "services_channels",
+      "subtopic": "food",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "大众点评只查餐厅要注册吗",
+      "title_en": "Browsing Dianping without registering",
+      "summary_zh": "大众点评隐私政策写明，只浏览、搜索无需注册。已有美团账号可用其注册手机号登录大众点评。",
+      "summary_en": "Dianping’s policy allows browsing and searching without registration. Meituan account holders can sign in using their registered number.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "境外游客只想在大众点评找店",
+        "conditions": [
+          "中国内地 · 境外游客只想在大众点评找店"
+        ],
+        "limitations": [
+          "不能把免登录浏览扩大到团购、下单或发评价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只查店时先用搜索，需登录的服务再核对手机验证要求。"
+      ],
+      "actionable_steps_en": [
+        "Search first for restaurant information. Check phone verification if a later service asks for login."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把免登录浏览扩大到团购、下单或发评价。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "境外游客只想在大众点评找店",
+        "first_action_zh": "只查店时先用搜索，需登录的服务再核对手机验证要求。",
+        "first_action_en": "Search first for restaurant information. Check phone verification if a later service asks for login."
+      },
+      "sources": [
+        {
+          "url": "https://rules-center.meituan.com/m/detail/guize/605",
+          "publisher": "大众点评（美团规则中心）",
+          "tier": "S1",
+          "excerpt": "隐私政策列明免注册浏览和搜索、美团账号登录及位置权限作用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.food.dianping-translation",
+      "domain": "services_channels",
+      "subtopic": "food",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "点评店铺里的中文推荐菜怎么看",
+      "title_en": "Reading Chinese dishes on Dianping",
+      "summary_zh": "南京市英文指南介绍把大众点评餐食选项截图后，用图片翻译工具阅读。",
+      "summary_en": "Nanjing’s English guide suggests using image translation on a screenshot of food options in Dianping.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "大众点评菜名仍是中文",
+        "conditions": [
+          "中国内地 · 大众点评菜名仍是中文"
+        ],
+        "limitations": [
+          "不承诺所有版本具备完整英文界面。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅截取公开菜单，去掉账号和订单信息，再在图片翻译中打开。"
+      ],
+      "actionable_steps_en": [
+        "Capture the public menu only, remove account and order details and open the image in a translator."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺所有版本具备完整英文界面。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "大众点评菜名仍是中文",
+        "first_action_zh": "仅截取公开菜单，去掉账号和订单信息，再在图片翻译中打开。",
+        "first_action_en": "Capture the public menu only, remove account and order details and open the image in a translator."
+      },
+      "sources": [
+        {
+          "url": "https://english.nanjing.gov.cn/LivinginNanjing/UsefulAPPs/",
+          "publisher": "Nanjing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The apps guide describes translating a screenshot of food options in Dianping."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.food.dianping-location",
+      "domain": "services_channels",
+      "subtopic": "food",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "大众点评附近推荐不准",
+      "title_en": "Dianping nearby suggestions look wrong",
+      "summary_zh": "附近推荐和距离估算会使用位置权限。关闭定位可能影响这些功能。",
+      "summary_en": "Dianping uses location access for nearby suggestions and estimated distances. Denying it can affect these features.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "大众点评附近列表或距离异常",
+        "conditions": [
+          "中国内地 · 大众点评附近列表或距离异常"
+        ],
+        "limitations": [
+          "仅查店无需为此永久开放定位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "检查当前位置和系统权限，也可直接输入店名、区域搜索。"
+      ],
+      "actionable_steps_en": [
+        "Check your current location and system permissions, or search directly for the area and restaurant."
+      ],
+      "pitfalls_or_warnings": [
+        "仅查店无需为此永久开放定位。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "大众点评附近列表或距离异常",
+        "first_action_zh": "检查当前位置和系统权限，也可直接输入店名、区域搜索。",
+        "first_action_en": "Check your current location and system permissions, or search directly for the area and restaurant."
+      },
+      "sources": [
+        {
+          "url": "https://rules-center.meituan.com/m/detail/guize/605",
+          "publisher": "大众点评（美团规则中心）",
+          "tier": "S1",
+          "excerpt": "隐私政策列明免注册浏览和搜索、美团账号登录及位置权限作用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.ride.didi-english",
+      "domain": "services_channels",
+      "subtopic": "ride",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "滴滴如何用英语叫车",
+      "title_en": "Booking a DiDi ride in English",
+      "summary_zh": "可从微信服务中的打车入口或滴滴应用进入。北京指南介绍可用能联系到本人的境外手机号注册。",
+      "summary_en": "Access DiDi from WeChat Services or the dedicated app. Beijing’s guide allows an active overseas phone number for DiDi registration.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "北京或上海使用滴滴叫车",
+        "conditions": [
+          "beijing / shanghai · 北京或上海使用滴滴叫车"
+        ],
+        "limitations": [
+          "不同入口的界面可能不同，登录和付款需另行完成。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在滴滴依次选我的 → 设置 → 通用 → 语言 → English 并确认。"
+      ],
+      "actionable_steps_en": [
+        "In DiDi, open 我的 → 设置 → 通用 → 语言, choose English and confirm."
+      ],
+      "pitfalls_or_warnings": [
+        "不同入口的界面可能不同，登录和付款需另行完成。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "北京或上海使用滴滴叫车",
+        "first_action_zh": "在滴滴依次选我的 → 设置 → 通用 → 语言 → English 并确认。",
+        "first_action_en": "In DiDi, open 我的 → 设置 → 通用 → 语言, choose English and confirm."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/4e46975d38f148cb9cf830021d349c46.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The DiDi guide gives English settings, ride hailing via WeChat and vehicle checks."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/202006/t20200623_1931439.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The DiDi guide covers active numbers, destination input, vehicle selection and messages."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.ride.didi-request",
+      "domain": "services_channels",
+      "subtopic": "ride",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "滴滴选多个车型会怎样",
+      "title_en": "Selecting several vehicle types in DiDi",
+      "summary_zh": "北京指南说明，目的地可输入中英文。选择多个车型会扩大可匹配范围，各类预估价和等待情况可不同。",
+      "summary_en": "Beijing’s guide accepts Chinese or English destinations. Selecting multiple categories broadens matching, with different estimates and wait times.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "北京滴滴叫车选车型",
+        "conditions": [
+          "beijing · 北京滴滴叫车选车型"
+        ],
+        "limitations": [
+          "多选不表示只派最低价车型。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对具体上车点、目的地分店和各车型报价，只选能接受的车型再呼叫。"
+      ],
+      "actionable_steps_en": [
+        "Check the pickup point, destination branch and each estimate before requesting only the categories you accept."
+      ],
+      "pitfalls_or_warnings": [
+        "多选不表示只派最低价车型。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "北京滴滴叫车选车型",
+        "first_action_zh": "核对具体上车点、目的地分店和各车型报价，只选能接受的车型再呼叫。",
+        "first_action_en": "Check the pickup point, destination branch and each estimate before requesting only the categories you accept."
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/202006/t20200623_1931439.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "The DiDi guide covers active numbers, destination input, vehicle selection and messages."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/4e46975d38f148cb9cf830021d349c46.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The DiDi guide gives English settings, ride hailing via WeChat and vehicle checks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.ride.didi-driver",
+      "domain": "services_channels",
+      "subtopic": "ride",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "司机只说中文，怎样核对上车",
+      "title_en": "Finding the correct DiDi car across a language barrier",
+      "summary_zh": "接单页显示车辆和车牌，可发自动翻译的消息。上车前应核对车牌。",
+      "summary_en": "The accepted ride shows vehicle details and a plate number. In-app messages offer translation. Match the plate before boarding.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在上海与滴滴司机会合",
+        "conditions": [
+          "shanghai · 在上海与滴滴司机会合"
+        ],
+        "limitations": [
+          "尾号核验不需要告诉司机短信验证码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发消息说明地标，现场核对车牌，按行程提示确认手机号尾号。"
+      ],
+      "actionable_steps_en": [
+        "Message a landmark, match the plate and follow trip prompts to confirm the last digits of the phone number."
+      ],
+      "pitfalls_or_warnings": [
+        "尾号核验不需要告诉司机短信验证码。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "在上海与滴滴司机会合",
+        "first_action_zh": "发消息说明地标，现场核对车牌，按行程提示确认手机号尾号。",
+        "first_action_en": "Message a landmark, match the plate and follow trip prompts to confirm the last digits of the phone number."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/4e46975d38f148cb9cf830021d349c46.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The DiDi guide gives English settings, ride hailing via WeChat and vehicle checks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.maps.english-routes",
+      "domain": "services_channels",
+      "subtopic": "maps",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "高德英文地图该找哪个应用",
+      "title_en": "Finding Gaode Maps in English",
+      "summary_zh": "上海市英文指南介绍 AMap Global，可比较步行、公交、驾车和骑行路线及预计时间。",
+      "summary_en": "Shanghai’s guide identifies AMap Global as an English option for Gaode Maps, with walking, transit, driving and cycling estimates.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "需要英文地图和路线比较",
+        "conditions": [
+          "中国内地 · 需要英文地图和路线比较"
+        ],
+        "limitations": [
+          "预计时间随情况变化，不能当作列车承诺时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在应用商店查找 AMap Global，核对起终点后选实际出行方式。"
+      ],
+      "actionable_steps_en": [
+        "Look for AMap Global in your app store, check the endpoints and choose your travel mode."
+      ],
+      "pitfalls_or_warnings": [
+        "预计时间随情况变化，不能当作列车承诺时刻。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "需要英文地图和路线比较",
+        "first_action_zh": "在应用商店查找 AMap Global，核对起终点后选实际出行方式。",
+        "first_action_en": "Look for AMap Global in your app store, check the endpoints and choose your travel mode."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/7fbc0bbb51b341fcbb65c83986a6e32a.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "The English AMap guide describes route modes and navigation features."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.rail.foreign-passport",
+      "domain": "services_channels",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "12306英文注册页可用什么证件",
+      "title_en": "Documents for the English 12306 sign-up page",
+      "summary_zh": "铁路12306英文注册页注明目前只接受外国护照注册，需填写护照号码、有效期等资料。",
+      "summary_en": "The English China Railway sign-up form currently accepts foreign passports only. It asks for the passport number and expiry date.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "铁路12306英文网站注册",
+        "conditions": [
+          "中国内地 · 铁路12306英文网站注册"
+        ],
+        "limitations": [
+          "英文网站注册限制不能推及全部售票渠道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照护照资料页填写姓名、号码及有效期，核对后再提交。"
+      ],
+      "actionable_steps_en": [
+        "Enter your name, number and expiry date from the passport data page and check before submitting."
+      ],
+      "pitfalls_or_warnings": [
+        "英文网站注册限制不能推及全部售票渠道。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "铁路12306英文网站注册",
+        "first_action_zh": "对照护照资料页填写姓名、号码及有效期，核对后再提交。",
+        "first_action_en": "Enter your name, number and expiry date from the passport data page and check before submitting."
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/register.html",
+          "publisher": "China Railway 12306",
+          "tier": "S1",
+          "excerpt": "The English registration form lists foreign passport and email fields."
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
+          "publisher": "北京市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "外籍护照购票指南区分邮箱激活、本人身份核验及同行乘客核验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.rail.email-activation",
+      "domain": "services_channels",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "没有大陆号码如何激活12306",
+      "title_en": "Activating 12306 without a mainland number",
+      "summary_zh": "外国护照持有人可选电子邮件注册。提交后按12306激活邮件操作，登录后可申请重发。",
+      "summary_en": "Foreign passport holders can register by email. Follow the activation message after submitting, or sign in to request a resend.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "外国护照用户没有大陆手机号",
+        "conditions": [
+          "中国内地 · 外国护照用户没有大陆手机号"
+        ],
+        "limitations": [
+          "邮箱已激活不表示护照核验已经通过。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "使用可访问的邮箱完成激活，再查看单独的实名核验状态。"
+      ],
+      "actionable_steps_en": [
+        "Use an accessible inbox to activate the account, then check identity verification separately."
+      ],
+      "pitfalls_or_warnings": [
+        "邮箱已激活不表示护照核验已经通过。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "外国护照用户没有大陆手机号",
+        "first_action_zh": "使用可访问的邮箱完成激活，再查看单独的实名核验状态。",
+        "first_action_en": "Use an accessible inbox to activate the account, then check identity verification separately."
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
+          "publisher": "北京市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "外籍护照购票指南区分邮箱激活、本人身份核验及同行乘客核验。"
+        },
+        {
+          "url": "https://www.12306.cn/en/register.html",
+          "publisher": "China Railway 12306",
+          "tier": "S1",
+          "excerpt": "The English registration form lists foreign passport and email fields."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.rail.failed-account",
+      "domain": "services_channels",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "12306本人实名未通过怎么办",
+      "title_en": "A failed identity check on your 12306 account",
+      "summary_zh": "可先修正个人资料重新提交，或按平台要求上传核验照片，也可持有效证件到车站售票窗口。",
+      "summary_en": "Correct your profile and resubmit, follow the online photo review process or take valid ID to a station ticket counter.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "铁路12306本人身份核验失败",
+        "conditions": [
+          "中国内地 · 铁路12306本人身份核验失败"
+        ],
+        "limitations": [
+          "不要把护照照片交给陌生代办人，也不承诺审核时长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "线上本人核验按提示准备护照资料页照片和本人手持资料页的照片。"
+      ],
+      "actionable_steps_en": [
+        "For your own online verification, prepare the passport data page and a photo of yourself holding it as instructed."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把护照照片交给陌生代办人，也不承诺审核时长。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "铁路12306本人身份核验失败",
+        "first_action_zh": "线上本人核验按提示准备护照资料页照片和本人手持资料页的照片。",
+        "first_action_en": "For your own online verification, prepare the passport data page and a photo of yourself holding it as instructed."
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
+          "publisher": "北京市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "外籍护照购票指南区分邮箱激活、本人身份核验及同行乘客核验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.rail.companion",
+      "domain": "services_channels",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "我的铁路账号已通过，同行人却失败",
+      "title_en": "A companion fails the 12306 check",
+      "summary_zh": "同行乘客有独立核验状态。可在乘客列表修正资料或按提示上传该乘客证件资料页。",
+      "summary_en": "Each passenger has a separate verification status. Correct their details in the passenger list or follow the prompt to upload their passport data page.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "为同行外国护照持有人购票",
+        "conditions": [
+          "中国内地 · 为同行外国护照持有人购票"
+        ],
+        "limitations": [
+          "不要用购票人的证件替补乘客身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开失败乘客的资料页，必要时携登记时所用的有效证件原件到售票窗口核验。"
+      ],
+      "actionable_steps_en": [
+        "Open the affected passenger record. If needed, take the original valid ID used for that record to a ticket counter."
+      ],
+      "pitfalls_or_warnings": [
+        "不要用购票人的证件替补乘客身份。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "为同行外国护照持有人购票",
+        "first_action_zh": "打开失败乘客的资料页，必要时携登记时所用的有效证件原件到售票窗口核验。",
+        "first_action_en": "Open the affected passenger record. If needed, take the original valid ID used for that record to a ticket counter."
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
+          "publisher": "北京市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "外籍护照购票指南区分邮箱激活、本人身份核验及同行乘客核验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.travel.trip-access",
+      "domain": "services_channels",
+      "subtopic": "travel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "想用国际平台订中国酒店和车票",
+      "title_en": "Finding Trip.com without another app",
+      "summary_zh": "官方城市指南列出 Trip.com 网站、应用及支付宝里的 Trip 入口，用于住宿和票务预订。",
+      "summary_en": "A government visitor guide lists the Trip.com website, app and Trip in Alipay for hotel and ticket bookings.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "境外游客需要携程国际平台入口",
+        "conditions": [
+          "中国内地 · 境外游客需要携程国际平台入口"
+        ],
+        "limitations": [
+          "不能据此认定第三方可代理仅限官方预约的场馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "浏览器进入 www.trip.com 或在支付宝内查找 Trip，核对实际供应方和退改规则。"
+      ],
+      "actionable_steps_en": [
+        "Open www.trip.com or search for Trip inside Alipay and check the supplier and cancellation terms."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此认定第三方可代理仅限官方预约的场馆。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "境外游客需要携程国际平台入口",
+        "first_action_zh": "浏览器进入 www.trip.com 或在支付宝内查找 Trip，核对实际供应方和退改规则。",
+        "first_action_en": "Open www.trip.com or search for Trip inside Alipay and check the supplier and cancellation terms."
+      },
+      "sources": [
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/tjfx/2025/11/ef5894d4ef2d4913838e288f0e5356dd88.html",
+          "publisher": "商务部离境退税服务平台",
+          "tier": "S1",
+          "excerpt": "呼和浩特境外人员指南列出支付宝中的出行、预订与外卖入口和Trip.com网站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.travel.ctrip-help",
+      "domain": "services_channels",
+      "subtopic": "travel",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "携程线上操作不顺，哪里能问英语客服",
+      "title_en": "Looking for English help at a Ctrip branch",
+      "summary_zh": "上海市文旅局介绍，部分携程双语示范门店有 English Travel Services 标识，能提供行程咨询等服务。",
+      "summary_en": "Shanghai's tourism authority identifies participating Ctrip branches by the English Travel Services sign for in-person itinerary assistance.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在京沪等有示范门店的城市寻求线下协助",
+        "conditions": [
+          "beijing / shanghai / guangzhou / shenzhen / chengdu / chongqing · 在京沪等有示范门店的城市寻求线下协助"
+        ],
+        "limitations": [
+          "不能保证每家门店都能处理国际平台的售后。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向门店确认当班能否英文沟通和受理相关订单。"
+      ],
+      "actionable_steps_en": [
+        "Check in advance whether an English-speaking employee is available and can handle your booking."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证每家门店都能处理国际平台的售后。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "在京沪等有示范门店的城市寻求线下协助",
+        "first_action_zh": "先向门店确认当班能否英文沟通和受理相关订单。",
+        "first_action_en": "Check in advance whether an English-speaking employee is available and can handle your booking."
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.sh.gov.cn/cysc/20250331/f6c49b3f44004308a752076e9cf7e604.html",
+          "publisher": "上海市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "双语服务示范门店可通过English Travel Services标识识别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.mini.arrival-card",
+      "domain": "services_channels",
+      "subtopic": "mini",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "填入境卡的小程序要收费吗",
+      "title_en": "Is there a fee to file the arrival card online?",
+      "summary_zh": "外国人入境卡官方网上填报免费。微信、支付宝可查找移民局12367，不能线上填报时可到口岸按指引办理。",
+      "summary_en": "Official online foreign arrival-card filing is free. Look for 移民局12367 on WeChat or Alipay. Port facilities or paper forms are alternatives if needed.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "需要填写中国外国人入境卡",
+        "conditions": [
+          "中国内地 · 需要填写中国外国人入境卡"
+        ],
+        "limitations": [
+          "入境卡填报不会替代入住后的住宿登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实国家移民管理局渠道再填写。遇到索费网站先退出。"
+      ],
+      "actionable_steps_en": [
+        "Verify the National Immigration Administration channel before entering details. Leave any page demanding a filing fee."
+      ],
+      "pitfalls_or_warnings": [
+        "入境卡填报不会替代入住后的住宿登记。"
+      ],
+      "structured_facts": {
+        "search_term_zh": "移民局12367",
+        "hosts": [
+          "WeChat",
+          "Alipay"
+        ],
+        "filing_fee_cny": 0
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/en/policy_release/others_1/202611/t20261110_4940009.html",
+          "publisher": "北京市人民政府外事办公室转载国家移民管理局",
+          "tier": "S1",
+          "excerpt": "入境卡填报防骗提醒说明免费官方渠道和口岸填报选择。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "公告列出移民局12367应用及两种小程序中的旅馆外住宿登记服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.mini.beijing",
+      "domain": "services_channels",
+      "subtopic": "mini",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京有哪些官方多语种服务入口",
+      "title_en": "Multilingual city services in Beijing",
+      "summary_zh": "北京与支付宝合作推出入京通GO BEIJING，聚合多语种导览、购物及离境退税信息。京通应用另有英文版。",
+      "summary_en": "Beijing and Alipay offer GO BEIJING for visitor guides, shopping and departure refund information. The separate Jingtong app also has an English version.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "来京游客查找城市服务",
+        "conditions": [
+          "beijing · 来京游客查找城市服务"
+        ],
+        "limitations": [
+          "具体业务仍需符合相应服务的资格要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在支付宝查找“入京通GO BEIJING”，需要城市公共服务时查看京通英文版。"
+      ],
+      "actionable_steps_en": [
+        "Look for 入京通GO BEIJING in Alipay and check Jingtong in English for public services."
+      ],
+      "pitfalls_or_warnings": [
+        "具体业务仍需符合相应服务的资格要求。"
+      ],
+      "structured_facts": {
+        "search_term_zh": "入京通GO BEIJING",
+        "hosts": [
+          "Alipay"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://zwfwj.beijing.gov.cn/zwgk/gzdt/202604/t20260429_4622568.html",
+          "publisher": "北京市政务服务和数据管理局",
+          "tier": "S1",
+          "excerpt": "北京市介绍与支付宝合作的入京通服务和京通英文版。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.mini.shanghai",
+      "domain": "services_channels",
+      "subtopic": "mini",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在上海集中查打车、寄存和点餐",
+      "title_en": "One place for Shanghai rides, storage and food",
+      "summary_zh": "上海入境通EasyGo整合小程序，覆盖打车导航、外卖、共享单车、行李寄存及离境退税等服务。",
+      "summary_en": "Shanghai’s EasyGo brings together mini programs for rides, directions, delivery, bike sharing, luggage storage and departure refunds.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在上海寻找多语种本地服务",
+        "conditions": [
+          "shanghai · 在上海寻找多语种本地服务"
+        ],
+        "limitations": [
+          "聚合入口不表示全部服务均免注册。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查找“入境通EasyGo”，切换语言后进入所需服务核对条件。"
+      ],
+      "actionable_steps_en": [
+        "Look for 入境通EasyGo, select your language and check the individual service requirements."
+      ],
+      "pitfalls_or_warnings": [
+        "聚合入口不表示全部服务均免注册。"
+      ],
+      "structured_facts": {
+        "search_term_zh": "入境通EasyGo"
+      },
+      "sources": [
+        {
+          "url": "https://sww.sh.gov.cn/jyta/20260615/2d1a3c9c4c3c48b0b91b8cbf15f82e0e.html",
+          "publisher": "上海市商务委员会",
+          "tier": "S1",
+          "excerpt": "入境通EasyGo聚合的服务包括出行、外卖、行李寄存和离境退税。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "digital-apps-and-miniprograms.mini.jilin-refund",
+      "domain": "services_channels",
+      "subtopic": "mini",
+      "cities": [
+        "jilin",
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "吉林省有哪些离境退税商店",
+      "title_en": "Finding participating stores in Jilin province",
+      "summary_zh": "吉林省商务厅推出多语种消费地图，可查商户、政策并导航。",
+      "summary_en": "Jilin’s commerce authority offers a multilingual map with participating merchants, policy details and directions.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "在吉林省查退税商户",
+        "conditions": [
+          "吉林省 · 在吉林省查退税商户"
+        ],
+        "limitations": [
+          "商户在地图中不等于每笔交易都符合退税条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "微信搜索“吉林离境退税”小程序，选择商户后核对店名和政策。"
+      ],
+      "actionable_steps_en": [
+        "Search WeChat mini programs for 吉林离境退税 and check the store details and rules."
+      ],
+      "pitfalls_or_warnings": [
+        "商户在地图中不等于每笔交易都符合退税条件。"
+      ],
+      "structured_facts": {
+        "search_term_zh": "吉林离境退税",
+        "hosts": [
+          "WeChat"
+        ],
+        "region_zh": "吉林省"
+      },
+      "sources": [
+        {
+          "url": "https://jl.gov.cn/yaowen/202609/t20260917_3670843.html",
+          "publisher": "吉林省人民政府",
+          "tier": "S1",
+          "excerpt": "省商务厅上线多语种离境退税地图并公布微信检索词。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

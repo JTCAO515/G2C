@@ -1,0 +1,1834 @@
+{
+  "version": 1,
+  "domain": "corridors_decisions",
+  "pack_id": "codex-holiday-rail-weather-and-expos",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.new-year-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027年元旦出行遇铁路调图",
+      "title_en": "New Year 2027 and the railway timetable change",
+      "summary_zh": "元旦放假1月1日至3日。铁路已于2026年12月28日启用新运行图，部分列车时刻和停站可能变化。",
+      "summary_en": "The New Year break is 1–3 January 2027. A new rail timetable took effect on 28 December 2026, affecting some stops and times.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年元旦前后乘火车",
+        "conditions": [
+          "中国内地 · 2027年元旦前后乘火车"
+        ],
+        "limitations": [
+          "旧行程截图不能证明当前停站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在12306重新核对车次、停站和接驳时间。"
+      ],
+      "actionable_steps_en": [
+        "Recheck your train, stops and onward connection in 12306."
+      ],
+      "pitfalls_or_warnings": [
+        "旧行程截图不能证明当前停站。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-03",
+        "makeup_workdays": []
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        },
+        {
+          "url": "https://www.jiangmen.gov.cn/home/bmdt/content/post_3605238.html",
+          "publisher": "江门市人民政府",
+          "tier": "S1",
+          "excerpt": "江门站元旦购票示例说明15天含乘车日及新运行图生效时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.spring-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027春节九天假及两个上班周日",
+      "title_en": "Spring Festival 2027 and working Sundays",
+      "summary_zh": "2027年2月5日除夕至13日放假调休，1月31日和2月14日两个周日上班。",
+      "summary_en": "The break runs from Chinese New Year’s Eve on 5 February through 13 February 2027. Sundays 31 January and 14 February are designated workdays.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "规划2027春节来华行程",
+        "conditions": [
+          "中国内地 · 规划2027春节来华行程"
+        ],
+        "limitations": [
+          "全国放假表不等于每家店的营业表。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把两个调休工作日单独标出，再核实所需窗口或场馆服务时间。"
+      ],
+      "actionable_steps_en": [
+        "Mark both working Sundays and check the actual hours of each office or attraction."
+      ],
+      "pitfalls_or_warnings": [
+        "全国放假表不等于每家店的营业表。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-02-05",
+        "end_date": "2027-02-13",
+        "makeup_workdays": [
+          "2027-01-31",
+          "2027-02-14"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        },
+        {
+          "url": "https://www.ndrc.gov.cn/xwdt/dt/sjdt/202612/t20261208_1410459.html",
+          "publisher": "国家发展改革委",
+          "tier": "S1",
+          "excerpt": "2027年春运准备会议研判人员流动及低温雨雪冰冻风险。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.qingming-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027清明周一是否放假",
+      "title_en": "Does Qingming 2027 include Monday?",
+      "summary_zh": "清明节放假4月3日周六至5日周一。若铁路仍按含当天15天预售，4月3日车票对应3月20日开售。",
+      "summary_en": "Qingming runs from Saturday 3 April to Monday 5 April 2027. Under the current inclusive 15-day rail rule, 3 April would go on sale on 20 March.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年清明节铁路往返",
+        "conditions": [
+          "中国内地 · 2027年清明节铁路往返"
+        ],
+        "limitations": [
+          "开售日是按现行规则推算，临近时复查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "单独查周一返程的起售时间和余票。"
+      ],
+      "actionable_steps_en": [
+        "Look up Monday's return journey separately for its release time and availability."
+      ],
+      "pitfalls_or_warnings": [
+        "开售日是按现行规则推算，临近时复查。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-04-03",
+        "end_date": "2027-04-05",
+        "makeup_workdays": []
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        },
+        {
+          "url": "https://www.jiangmen.gov.cn/home/bmdt/content/post_3605238.html",
+          "publisher": "江门市人民政府",
+          "tier": "S1",
+          "excerpt": "江门站元旦购票示例说明15天含乘车日及新运行图生效时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.labor-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "五一调休和广州展期重叠",
+      "title_en": "Labour Day 2027 overlaps the Canton Fair",
+      "summary_zh": "2027年5月1日至5日放假，5月8日周六上班。广交会第三期计划同为5月1日至5日。",
+      "summary_en": "The 1–5 May 2027 break overlaps the planned third Canton Fair phase. Saturday 8 May is a working day.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年五一在广州旅游或参展",
+        "conditions": [
+          "guangzhou · 2027年五一在广州旅游或参展"
+        ],
+        "limitations": [
+          "节假日与会展重叠不代表酒店必涨到某个价位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去广州前同时比较展期和相邻日期的车票、可取消住宿。"
+      ],
+      "actionable_steps_en": [
+        "Compare transport and cancellable rooms in Guangzhou for the overlap and nearby dates."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日与会展重叠不代表酒店必涨到某个价位。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-05-01",
+        "end_date": "2027-05-05",
+        "makeup_workdays": [
+          "2027-05-08"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        },
+        {
+          "url": "https://sw.gz.gov.cn/ztzl/hzcj/gjh/141j/content/post_11095863.html",
+          "publisher": "广州市商务局",
+          "tier": "S1",
+          "excerpt": "第141届广交会出口展展位通知列出拟定的三期展期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.dragon-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "端午能否连休三天",
+      "title_en": "Is Dragon Boat Festival a long weekend in 2027?",
+      "summary_zh": "2027年端午节只放6月9日周三一天，通知未安排周末连休。",
+      "summary_en": "The 2027 Dragon Boat Festival break is one day, Wednesday 9 June. The national schedule does not extend it into a weekend.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "计划2027年端午假期",
+        "conditions": [
+          "中国内地 · 计划2027年端午假期"
+        ],
+        "limitations": [
+          "不能按往年小长假推定赛龙舟日期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需要连续出行时把6月8日和10日分别检查，另核实活动时间。"
+      ],
+      "actionable_steps_en": [
+        "Check 8 and 10 June separately for an extended trip and verify local event schedules."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按往年小长假推定赛龙舟日期。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-06-09",
+        "end_date": "2027-06-09",
+        "makeup_workdays": []
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.midautumn-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "中秋会与国庆连休吗",
+      "title_en": "Will Mid-Autumn merge with National Day in 2027?",
+      "summary_zh": "2027年中秋只放9月15日周三一天，国庆另在10月1日至7日放假。",
+      "summary_en": "Mid-Autumn is a single day on Wednesday 15 September 2027. The National Day holiday is separate on 1–7 October.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年9月和10月出行",
+        "conditions": [
+          "中国内地 · 2027年9月和10月出行"
+        ],
+        "limitations": [
+          "不能沿用其他年份的合并假期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别检查两段行程的交通和住宿。"
+      ],
+      "actionable_steps_en": [
+        "Plan transport and rooms separately for each holiday."
+      ],
+      "pitfalls_or_warnings": [
+        "不能沿用其他年份的合并假期。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-09-15",
+        "end_date": "2027-09-15",
+        "makeup_workdays": []
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.holidays.national-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "holidays",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027年国庆前后的周末调休",
+      "title_en": "Working weekends around National Day 2027",
+      "summary_zh": "国庆10月1日至7日放假，9月26日周日和10月9日周六上班。高峰景区可能采取客流控制。",
+      "summary_en": "The national holiday runs 1–7 October 2027. Sunday 26 September and Saturday 9 October are workdays. Busy attractions may restrict entry.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "规划2027年国庆黄金周",
+        "conditions": [
+          "中国内地 · 规划2027年国庆黄金周"
+        ],
+        "limitations": [
+          "补班日不保证景区人少或正常开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把假期和补班分开标注，逐个查看景区预约及限流公告。"
+      ],
+      "actionable_steps_en": [
+        "Mark the break and working weekends separately and check admission notices for each attraction."
+      ],
+      "pitfalls_or_warnings": [
+        "补班日不保证景区人少或正常开放。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-10-01",
+        "end_date": "2027-10-07",
+        "makeup_workdays": [
+          "2027-09-26",
+          "2027-10-09"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        },
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261002_561403.html",
+          "publisher": "公安部（西藏自治区文旅厅转载）",
+          "tier": "S1",
+          "excerpt": "国庆游览提示说明超过安全容量时可停票或暂缓入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.rush.chunyun-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "rush",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027春运与春节假期如何分别规划",
+      "title_en": "Planning for the 2027 Spring Festival travel rush",
+      "summary_zh": "国家发展改革委预计2027年春运人员流动保持高位，阶段性低温雨雪冰冻可能影响运输。法定放假安排只说明休假窗口。",
+      "summary_en": "The NDRC expects heavy travel during the 2027 rush and possible local snow and ice disruptions. The holiday notice specifies days off only.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年春运跨城换乘",
+        "conditions": [
+          "中国内地 · 2027年春运跨城换乘"
+        ],
+        "limitations": [
+          "不能从九天假期推算春运正式起止或具体列车延误。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同时核对节前去程、节后返程和沿线预警，给换乘留出余量。"
+      ],
+      "actionable_steps_en": [
+        "Check journeys both before and after the break, review route warnings and leave transfer time."
+      ],
+      "pitfalls_or_warnings": [
+        "不能从九天假期推算春运正式起止或具体列车延误。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "2027年春运跨城换乘",
+        "first_action_zh": "同时核对节前去程、节后返程和沿线预警，给换乘留出余量。",
+        "first_action_en": "Check journeys both before and after the break, review route warnings and leave transfer time."
+      },
+      "sources": [
+        {
+          "url": "https://www.ndrc.gov.cn/xwdt/dt/sjdt/202612/t20261208_1410459.html",
+          "publisher": "国家发展改革委",
+          "tier": "S1",
+          "excerpt": "2027年春运准备会议研判人员流动及低温雨雪冰冻风险。"
+        },
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+          "publisher": "国务院办公厅（国家林草局转载）",
+          "tier": "S1",
+          "excerpt": "国办发明电〔2026〕10号列出2027年七个节日的休假和调休上班日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.rush.summer",
+      "domain": "corridors_decisions",
+      "subtopic": "rush",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "暑期去深圳，什么时段更值得比价查票",
+      "title_en": "Checking summer rail demand around Shenzhen",
+      "summary_zh": "2026年全国铁路暑运覆盖7月1日至8月31日。深圳铁路回顾显示周末客流高于平日，学生、旅游和探亲是主要客源。",
+      "summary_en": "China's 2026 summer rail period ran 1 July–31 August. Shenzhen reported weekend peaks driven by students, leisure and family travel.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "参考往年暑运规划深圳周末出行",
+        "conditions": [
+          "shenzhen · 参考往年暑运规划深圳周末出行"
+        ],
+        "limitations": [
+          "2026年回顾不能当作下一年逐日客流预测。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "深圳往返广州、长沙等热门方向时，同时查工作日和周末的可售班次。"
+      ],
+      "actionable_steps_en": [
+        "For busy routes from Shenzhen such as Guangzhou or Changsha, compare weekday and weekend availability."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年回顾不能当作下一年逐日客流预测。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "参考往年暑运规划深圳周末出行",
+        "first_action_zh": "深圳往返广州、长沙等热门方向时，同时查工作日和周末的可售班次。",
+        "first_action_en": "For busy routes from Shenzhen such as Guangzhou or Changsha, compare weekday and weekend availability."
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12963896.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年深圳铁路暑运回顾区分平日与周末客流及热门方向。"
+        },
+        {
+          "url": "https://www.jcgov.gov.cn/dtxx/gwyyw/202609/t20260902_2386779.shtml",
+          "publisher": "新华社（晋城市政府转载）",
+          "tier": "S2",
+          "excerpt": "国铁集团公布2026年暑运统计区间及运力安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.rail.inclusive-window",
+      "domain": "corridors_decisions",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "预售15天究竟减几天",
+      "title_en": "Counting a 15-day railway sales window",
+      "summary_zh": "铁路15天预售含乘车当天，通常用乘车日期减14天。2027年1月1日车票于2026年12月18日起售。",
+      "summary_en": "The 15-day window includes the travel day. Subtract 14 calendar days. Tickets for 1 January 2027 opened on 18 December 2026.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "使用中国铁路现行普通预售规则",
+        "conditions": [
+          "中国内地 · 使用中国铁路现行普通预售规则"
+        ],
+        "limitations": [
+          "调图或特殊车次可能调整发售安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按此估算各程开售日，再用12306核对当天开售时间。"
+      ],
+      "actionable_steps_en": [
+        "Calculate each leg separately and verify the actual opening time on 12306."
+      ],
+      "pitfalls_or_warnings": [
+        "调图或特殊车次可能调整发售安排。"
+      ],
+      "structured_facts": {
+        "days_including_departure": 15,
+        "calendar_days_before_departure": 14
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangmen.gov.cn/home/bmdt/content/post_3605238.html",
+          "publisher": "江门市人民政府",
+          "tier": "S1",
+          "excerpt": "江门站元旦购票示例说明15天含乘车日及新运行图生效时间。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202401/t20240103_3523412.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "铁路12306提供起售查询、提醒订阅和购票需求预填。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.rail.station-clock",
+      "domain": "corridors_decisions",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "同一城市的火车站同步放票吗",
+      "title_en": "Do all stations in one city release tickets together?",
+      "summary_zh": "铁路起售时间可能因站而异。北京多个车站即便在同一天也有不同起售时间。",
+      "summary_en": "Release times can vary by station, even within Beijing on the same date.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "同城多站购票",
+        "conditions": [
+          "中国内地 · 同城多站购票"
+        ],
+        "limitations": [
+          "不要统一按午夜或城市内另一车站的时间等票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在铁路12306查实际出发站和日期的起售时间，设置提醒。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact departure station and date on 12306 and set a release reminder."
+      ],
+      "pitfalls_or_warnings": [
+        "不要统一按午夜或城市内另一车站的时间等票。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "同城多站购票",
+        "first_action_zh": "在铁路12306查实际出发站和日期的起售时间，设置提醒。",
+        "first_action_en": "Check the exact departure station and date on 12306 and set a release reminder."
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260911_4860077.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "北京多站实际开售时间有别，报道演示节日预填和提交操作。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202401/t20240103_3523412.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "铁路12306提供起售查询、提醒订阅和购票需求预填。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.rail.prefill",
+      "domain": "corridors_decisions",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "预填信息后是否还要抢票",
+      "title_en": "Does a prefilled rail request reserve a seat?",
+      "summary_zh": "12306在起售当日可预填乘车人、车次、席别。正式起售后仍要提交订单并完成付款。",
+      "summary_en": "On sale day, 12306 lets you prepare passengers, train and class. You still need to submit when sales open and complete payment.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "铁路12306支持预填的页面",
+        "conditions": [
+          "中国内地 · 铁路12306支持预填的页面"
+        ],
+        "limitations": [
+          "订阅提醒和预填都不保证锁座。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "起售前检查人员与日期，开售后提交，查看出票结果。"
+      ],
+      "actionable_steps_en": [
+        "Review passengers and date, submit at release and check ticket issuance."
+      ],
+      "pitfalls_or_warnings": [
+        "订阅提醒和预填都不保证锁座。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "铁路12306支持预填的页面",
+        "first_action_zh": "起售前检查人员与日期，开售后提交，查看出票结果。",
+        "first_action_en": "Review passengers and date, submit at release and check ticket issuance."
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202401/t20240103_3523412.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "铁路12306提供起售查询、提醒订阅和购票需求预填。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260911_4860077.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "北京多站实际开售时间有别，报道演示节日预填和提交操作。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.waitlist.priority",
+      "domain": "corridors_decisions",
+      "subtopic": "waitlist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "候补要一直手动刷新吗",
+      "title_en": "Does a rail waitlist need constant refreshing?",
+      "summary_zh": "12306全天持续匹配日期、车次、区间、席别和人数，符合条件时按排队顺序自动兑现。",
+      "summary_en": "12306 automatically matches date, train, segment, class and party size around the clock and assigns matching tickets in queue order.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "节假日火车票售罄且已参加候补",
+        "conditions": [
+          "中国内地 · 节假日火车票售罄且已参加候补"
+        ],
+        "limitations": [
+          "手动刷新不能改变已生效的排队顺序。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽早提交可接受的组合，查看候补订单状态和截止时间。"
+      ],
+      "actionable_steps_en": [
+        "Submit acceptable combinations early and monitor the order status and cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "手动刷新不能改变已生效的排队顺序。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "节假日火车票售罄且已参加候补",
+        "first_action_zh": "尽早提交可接受的组合，查看候补订单状态和截止时间。",
+        "first_action_en": "Submit acceptable combinations early and monitor the order status and cutoff."
+      },
+      "sources": [
+        {
+          "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113788.shtml",
+          "publisher": "中国铁路（北京市房山区政府转载）",
+          "tier": "S1",
+          "excerpt": "铁路答疑说明全天按序匹配、票额来源和动态调整阶段。"
+        },
+        {
+          "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113789.shtml",
+          "publisher": "中国铁路（北京市房山区政府转载）",
+          "tier": "S1",
+          "excerpt": "铁路答疑解释候补等待时间取决于提交时机、组合和新增运力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.waitlist.extra-train",
+      "domain": "corridors_decisions",
+      "subtopic": "waitlist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "接受新增列车会匹配什么",
+      "title_en": "What accepting additional trains means on 12306",
+      "summary_zh": "新增列车包括恢复发售和临时增开的车次。系统按所选区间、出发时段和席位匹配，票价高于预付款则不兑现。",
+      "summary_en": "Additional trains can include restored sales or extra services. Matching uses the chosen segment, time window and seat class. A fare above the prepayment will not be fulfilled.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "12306候补考虑接受新增列车",
+        "conditions": [
+          "中国内地 · 12306候补考虑接受新增列车"
+        ],
+        "limitations": [
+          "新增车次不等于原车次，也不保证成功。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "勾选前核对可接受时段及同城车站，确认能赶到。"
+      ],
+      "actionable_steps_en": [
+        "Check your acceptable time window and possible stations in the same city before opting in."
+      ],
+      "pitfalls_or_warnings": [
+        "新增车次不等于原车次，也不保证成功。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "12306候补考虑接受新增列车",
+        "first_action_zh": "勾选前核对可接受时段及同城车站，确认能赶到。",
+        "first_action_en": "Check your acceptable time window and possible stations in the same city before opting in."
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "候补订单页面列明预付款、截止时间、接受新增列车、退款与席位注意事项。"
+        },
+        {
+          "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113789.shtml",
+          "publisher": "中国铁路（北京市房山区政府转载）",
+          "tier": "S1",
+          "excerpt": "铁路答疑解释候补等待时间取决于提交时机、组合和新增运力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.waitlist.cutoff",
+      "domain": "corridors_decisions",
+      "subtopic": "waitlist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "最晚兑现前20分钟，来得及赶车吗",
+      "title_en": "Choosing a practical waitlist cutoff",
+      "summary_zh": "铁路候补最晚可设到开车前20分钟。可以按需要提早截止，也可在允许时间内调整或主动终止。",
+      "summary_en": "The latest rail waitlist cutoff is 20 minutes before departure. Set an earlier one or change or end the request within the permitted window.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "距离车站较远或需换乘",
+        "conditions": [
+          "中国内地 · 距离车站较远或需换乘"
+        ],
+        "limitations": [
+          "候补截止不是停止检票时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从开车时刻倒推去车站、安检和进站所需时间，再设截止时间。"
+      ],
+      "actionable_steps_en": [
+        "Work backward from departure, allowing for the journey to the station, security and boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "候补截止不是停止检票时间。"
+      ],
+      "structured_facts": {
+        "latest_minutes_before_departure": 20
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "候补订单页面列明预付款、截止时间、接受新增列车、退款与席位注意事项。"
+        },
+        {
+          "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113790.shtml",
+          "publisher": "中国铁路（北京市房山区政府转载）",
+          "tier": "S1",
+          "excerpt": "铁路说明候补截止时间、调整方法和退改签相对集中的时点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.waitlist.prepayment",
+      "domain": "corridors_decisions",
+      "subtopic": "waitlist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "多车次候补为什么按高价预付",
+      "title_en": "Why a rail waitlist can hold the highest fare",
+      "summary_zh": "候补预付款按订单中最高票款计算，卧铺按下铺算。成功后多余部分自动退，终止未兑现的候补则退回预付款。",
+      "summary_en": "The waitlist prepayment uses the highest selected fare, using lower-berth pricing for sleepers. Excess is returned after fulfillment and an unfulfilled terminated request is refunded.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "铁路候补选择不同价格车次",
+        "conditions": [
+          "中国内地 · 铁路候补选择不同价格车次"
+        ],
+        "limitations": [
+          "候补预付不等于购票成功，也不保证即时到账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分预付款和出票金额，核对订单及退款记录。"
+      ],
+      "actionable_steps_en": [
+        "Compare the prepayment with the ticket amount and check the order and refund records."
+      ],
+      "pitfalls_or_warnings": [
+        "候补预付不等于购票成功，也不保证即时到账。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "铁路候补选择不同价格车次",
+        "first_action_zh": "区分预付款和出票金额，核对订单及退款记录。",
+        "first_action_en": "Compare the prepayment with the ticket amount and check the order and refund records."
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "候补订单页面列明预付款、截止时间、接受新增列车、退款与席位注意事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.waitlist.refund-waves",
+      "domain": "corridors_decisions",
+      "subtopic": "waitlist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "开车前的候补机会从哪里来",
+      "title_en": "When more waitlist inventory may appear",
+      "summary_zh": "退改签、运力调整都可能产生新票额。开车前8天、48小时和24小时附近退改签可能较多。",
+      "summary_en": "Changes, cancellations and extra capacity can release tickets. Changes may be more frequent around eight days, 48 hours and 24 hours before departure.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "节假日车票候补尚未成功",
+        "conditions": [
+          "中国内地 · 节假日车票候补尚未成功"
+        ],
+        "limitations": [
+          "这些是观察时点，不是固定批量放票承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "已有候补时留意这些节点，提前确定最迟改走其他路线的时刻。"
+      ],
+      "actionable_steps_en": [
+        "Monitor the existing request around those windows and decide when to switch to another route."
+      ],
+      "pitfalls_or_warnings": [
+        "这些是观察时点，不是固定批量放票承诺。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "节假日车票候补尚未成功",
+        "first_action_zh": "已有候补时留意这些节点，提前确定最迟改走其他路线的时刻。",
+        "first_action_en": "Monitor the existing request around those windows and decide when to switch to another route."
+      },
+      "sources": [
+        {
+          "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113790.shtml",
+          "publisher": "中国铁路（北京市房山区政府转载）",
+          "tier": "S1",
+          "excerpt": "铁路说明候补截止时间、调整方法和退改签相对集中的时点。"
+        },
+        {
+          "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113788.shtml",
+          "publisher": "中国铁路（北京市房山区政府转载）",
+          "tier": "S1",
+          "excerpt": "铁路答疑说明全天按序匹配、票额来源和动态调整阶段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.waitlist.group-seats",
+      "domain": "corridors_decisions",
+      "subtopic": "waitlist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "全家候补成功会坐一起吗",
+      "title_en": "Can a waitlisted group be split up?",
+      "summary_zh": "候补按实际剩余席位分配，多人同行可能分在不同车厢。儿童同行会尽量安排在同一车厢。",
+      "summary_en": "Available seats determine allocation. Groups may be split across carriages. The system tries to keep children in the same carriage as companions.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "家庭或多人铁路候补",
+        "conditions": [
+          "中国内地 · 家庭或多人铁路候补"
+        ],
+        "limitations": [
+          "同车厢也不能保证相邻座位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出票后逐人核对车厢和座号，确需协助时咨询铁路工作人员。"
+      ],
+      "actionable_steps_en": [
+        "Check each passenger's carriage and seat after ticketing and ask rail staff if assistance is needed."
+      ],
+      "pitfalls_or_warnings": [
+        "同车厢也不能保证相邻座位。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "家庭或多人铁路候补",
+        "first_action_zh": "出票后逐人核对车厢和座号，确需协助时咨询铁路工作人员。",
+        "first_action_en": "Check each passenger's carriage and seat after ticketing and ask rail staff if assistance is needed."
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "候补订单页面列明预付款、截止时间、接受新增列车、退款与席位注意事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.crowds.gate-hold",
+      "domain": "corridors_decisions",
+      "subtopic": "crowds",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "event_driven",
+      "title_zh": "景区还在营业，为何入口暂停放行",
+      "title_en": "Why entry can pause during opening hours",
+      "summary_zh": "公安机关提示，当人数超过安全容量时，景区可暂停售票或暂缓进入。",
+      "summary_en": "Public security guidance explains that an attraction may stop sales or pause admission if crowds exceed safe capacity.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "国庆等假期热门景区实施临时限流",
+        "conditions": [
+          "中国内地 · 国庆等假期热门景区实施临时限流"
+        ],
+        "limitations": [
+          "有票也不要绕过隔离设施，不承诺恢复放行时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按指定线路和工作人员安排等候或改走开放区域，遇险找现场民警或工作人员。"
+      ],
+      "actionable_steps_en": [
+        "Follow marked routes and staff instructions, wait or switch to an open area and seek on-site help if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "有票也不要绕过隔离设施，不承诺恢复放行时刻。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "国庆等假期热门景区实施临时限流",
+        "first_action_zh": "按指定线路和工作人员安排等候或改走开放区域，遇险找现场民警或工作人员。",
+        "first_action_en": "Follow marked routes and staff instructions, wait or switch to an open area and seek on-site help if needed."
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261002_561403.html",
+          "publisher": "公安部（西藏自治区文旅厅转载）",
+          "tier": "S1",
+          "excerpt": "国庆游览提示说明超过安全容量时可停票或暂缓入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.crowds.jiuzhaigou-free",
+      "domain": "corridors_decisions",
+      "subtopic": "crowds",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "九寨沟免票旅客能直接入园吗",
+      "title_en": "Do free-entry visitors need a Jiuzhaigou reservation?",
+      "summary_zh": "阿坝州2026年秋季公告明确，免票及优惠票旅客也需要实名预约，未预约不能入园。",
+      "summary_en": "The prefecture’s autumn 2026 notice required real-name reservations even for free and discounted Jiuzhaigou admission.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "参考九寨沟2026秋季旺季规则",
+        "conditions": [
+          "jiuzhaigou · 参考九寨沟2026秋季旺季规则"
+        ],
+        "limitations": [
+          "价格优惠不能当作绕开人数限制的依据。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在九寨沟旅游官方平台核对当天预约规则，确保每位同行者有记录。"
+      ],
+      "actionable_steps_en": [
+        "Check the current rules on 九寨沟旅游官方平台 and verify a reservation for each person."
+      ],
+      "pitfalls_or_warnings": [
+        "价格优惠不能当作绕开人数限制的依据。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "参考九寨沟2026秋季旺季规则",
+        "first_action_zh": "在九寨沟旅游官方平台核对当天预约规则，确保每位同行者有记录。",
+        "first_action_en": "Check the current rules on 九寨沟旅游官方平台 and verify a reservation for each person."
+      },
+      "sources": [
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202610/c7bbfd10b62b469c8ad1b9b8fe0dc83a.shtml",
+          "publisher": "阿坝州人民政府",
+          "tier": "S1",
+          "excerpt": "九寨沟2026年秋季售罄公告说明实名预约、承载量和候补方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.crowds.jiuzhaigou-wait",
+      "domain": "corridors_decisions",
+      "subtopic": "crowds",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "九寨沟售罄后能在哪里候补",
+      "title_en": "What happens when Jiuzhaigou sells out?",
+      "summary_zh": "九寨沟2026年秋季公告的旺季日上限为41000人次。11月16日至次年3月31日淡季日上限为23000人次，淡季线上候补仅对景区周边0至40公里内游客动态开放。退票按候补先后顺序匹配，未成功原路退款。",
+      "summary_en": "Jiuzhaigou reported a peak cap of 41,000 daily visits in autumn 2026. For 16 November through 31 March the cap is 23,000, with online waitlisting offered dynamically only within 40 km of the site. Returned tickets are matched in queue order. Unsuccessful requests are refunded to the original payment method.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "九寨沟旺季及2026至2027年淡季候补",
+        "conditions": [
+          "九寨沟 · 九寨沟旺季及2026至2027年淡季候补"
+        ],
+        "limitations": [
+          "该数字有季节和公告范围限制，不代表今天有票或所有季节容量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看“九寨沟旅游官方平台”小程序当日候补状态。未收到成功通知请改期或调整行程，不要到门口排队。"
+      ],
+      "actionable_steps_en": [
+        "Check 九寨沟旅游官方平台 for waitlist availability. Without confirmation, switch plans instead of queuing at the gate."
+      ],
+      "pitfalls_or_warnings": [
+        "该数字有季节和公告范围限制，不代表今天有票或所有季节容量。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "九寨沟旺季及2026至2027年淡季候补",
+        "first_action_zh": "查看“九寨沟旅游官方平台”小程序当日候补状态。未收到成功通知请改期或调整行程，不要到门口排队。",
+        "first_action_en": "Check 九寨沟旅游官方平台 for waitlist availability. Without confirmation, switch plans instead of queuing at the gate.",
+        "off_season_daily_capacity": 23000,
+        "off_season_waitlist_radius_km": 40,
+        "peak_season_daily_capacity": 41000
+      },
+      "sources": [
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202610/c7bbfd10b62b469c8ad1b9b8fe0dc83a.shtml",
+          "publisher": "阿坝州人民政府",
+          "tier": "S1",
+          "excerpt": "九寨沟2026年秋季售罄公告说明实名预约、承载量和候补方式。"
+        },
+        {
+          "url": "https://www.jiuzhai.com/news/notice/11585-2026-11-19-10-30-16",
+          "publisher": "九寨沟风景名胜区管理局",
+          "tier": "S1",
+          "excerpt": "2026年11月19日淡季提示给出承载量、候补距离限制和通知方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.plum-rain",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "wuhan",
+        "nanjing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "江南六月七月为什么要留雨天备选",
+      "title_en": "Planning for plum rain along the Yangtze",
+      "summary_zh": "长江中下游及淮河地区常在六七月出现一段持续阴雨或集中降水，可能伴随暴雨。",
+      "summary_en": "The middle and lower Yangtze and Huai basins often see persistent or concentrated rainfall in June and July, sometimes with downpours.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "六月至七月江淮及长江中下游旅行",
+        "conditions": [
+          "长江中下游及淮河地区 · 六月至七月江淮及长江中下游旅行"
+        ],
+        "limitations": [
+          "气候规律不能预测具体哪天入梅、出梅或是否下雨。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把露天步行和室内活动安排成可替换的两组，出门前查当地预警。"
+      ],
+      "actionable_steps_en": [
+        "Pair outdoor plans with indoor alternatives and check local warnings before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "气候规律不能预测具体哪天入梅、出梅或是否下雨。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "六月至七月江淮及长江中下游旅行",
+        "first_action_zh": "把露天步行和室内活动安排成可替换的两组，出门前查当地预警。",
+        "first_action_en": "Pair outdoor plans with indoor alternatives and check local warnings before leaving.",
+        "region_zh": "长江中下游及淮河地区"
+      },
+      "sources": [
+        {
+          "url": "https://www.jinjiang.gov.cn/gzcy/hdzsk/qxj/202403/t20240325_3018820.htm",
+          "publisher": "晋江市气象局",
+          "tier": "S1",
+          "excerpt": "气象问答介绍长江中下游和淮河地区的梅雨季及降水特征。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.northern-dust",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "beijing",
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "北方春天沙尘会影响航班吗",
+      "title_en": "Spring dust and transport in northern China",
+      "summary_zh": "3至5月北方沙尘天气多发，能见度下降可能影响道路、航空和船舶运输。",
+      "summary_en": "Dust is more frequent in northern China from March to May. Poor visibility may disrupt road, air and marine services.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "春季前往北方且收到沙尘提示",
+        "conditions": [
+          "中国北方 · 春季前往北方且收到沙尘提示"
+        ],
+        "limitations": [
+          "预警不表示具体航班一定取消。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "沙尘暴预警时减少外出，向承运方核对航班或车次。"
+      ],
+      "actionable_steps_en": [
+        "Reduce outdoor travel during a dust-storm warning and check your service with the operator."
+      ],
+      "pitfalls_or_warnings": [
+        "预警不表示具体航班一定取消。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "春季前往北方且收到沙尘提示",
+        "first_action_zh": "沙尘暴预警时减少外出，向承运方核对航班或车次。",
+        "first_action_en": "Reduce outdoor travel during a dust-storm warning and check your service with the operator.",
+        "region_zh": "中国北方"
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/c/www/hmscbyf/620268.jhtml",
+          "publisher": "国家林业和草原局",
+          "tier": "S1",
+          "excerpt": "科普文章指出北方沙尘多发月份、低能见度影响及预警应对。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.qiongzhou",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "zhanjiang",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "台风时去海南赶轮渡怎么办",
+      "title_en": "A typhoon threatens the Hainan ferry",
+      "summary_zh": "琼州海峡客滚运输可能随台风路径调整停运时间，复运另行公布。已有预约也要留意港口通知。",
+      "summary_en": "Vehicle ferries across the Qiongzhou Strait may change suspension times as a storm moves. Resumption is announced separately, including for travelers with bookings.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "台风影响广东与海南间轮渡",
+        "conditions": [
+          "zhanjiang / haikou · 台风影响广东与海南间轮渡"
+        ],
+        "limitations": [
+          "历史台风的停运时刻不能用作当前航班状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看琼州海峡轮渡管家或港口公告及短信。停运时不要前往港口，途中找安全服务区等候。"
+      ],
+      "actionable_steps_en": [
+        "Check 琼州海峡轮渡管家, port notices and texts. Stay away from closed ports and wait at a safe service area if en route."
+      ],
+      "pitfalls_or_warnings": [
+        "历史台风的停运时刻不能用作当前航班状态。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "台风影响广东与海南间轮渡",
+        "first_action_zh": "查看琼州海峡轮渡管家或港口公告及短信。停运时不要前往港口，途中找安全服务区等候。",
+        "first_action_en": "Check 琼州海峡轮渡管家, port notices and texts. Stay away from closed ports and wait at a safe service area if en route."
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/jtysj/zwgk/gzdt/content/post_2215125.html",
+          "publisher": "湛江市人民政府",
+          "tier": "S1",
+          "excerpt": "琼州海峡台风调整通知展示复航消息渠道及停运期间安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.fujian-storm",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "fuzhou",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "台风天福建的公交地铁都能照常走吗",
+      "title_en": "Buses and metro links during a Fujian typhoon",
+      "summary_zh": "福建2026年9月防台风记录显示，部分道路客运、公交曾停运，福州部分高架地铁区段曾限速。",
+      "summary_en": "During the September 2026 typhoon response in Fujian, some coach and bus services stopped and certain elevated metro sections in Fuzhou ran at reduced speed.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "福建沿海台风预警期间接驳",
+        "conditions": [
+          "fuzhou / xiamen · 福建沿海台风预警期间接驳"
+        ],
+        "limitations": [
+          "局部管控不能推断全城停运，也不能推断其他线路安全。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐段核对往车站或机场的公交、轨道和公路客运动态，必要时改期。"
+      ],
+      "actionable_steps_en": [
+        "Check each bus, rail and coach leg to the airport or station and defer travel if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "局部管控不能推断全城停运，也不能推断其他线路安全。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "福建沿海台风预警期间接驳",
+        "first_action_zh": "逐段核对往车站或机场的公交、轨道和公路客运动态，必要时改期。",
+        "first_action_en": "Check each bus, rail and coach leg to the airport or station and defer travel if needed."
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.fujian.gov.cn/fjysgl/hyxx/ysyw/202609/t20260928_7219226.html",
+          "publisher": "福建省运输事业发展中心",
+          "tier": "S1",
+          "excerpt": "2026年9月台风防御实录涉及客运、公交停运和轨道限速。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.tibet-rains",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "tibet"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "西藏夏季旅行要检查哪些路段",
+      "title_en": "Checking a summer itinerary in Tibet",
+      "summary_zh": "夏季是西藏汛期，暴雨、泥石流和山体滑坡风险升高。沿途风险与目的地天气都要查看。",
+      "summary_en": "Summer is flood season in Tibet, with greater risk of heavy rain, debris flows and landslides. Check the entire route as well as the destination.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "西藏夏季汛期出游",
+        "conditions": [
+          "西藏自治区 · 西藏夏季汛期出游"
+        ],
+        "limitations": [
+          "天气正常不能代替通行资格、许可或道路开放核查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开河谷、低洼地和陡坡，遵从景区安全提示和道路管控。"
+      ],
+      "actionable_steps_en": [
+        "Avoid valleys, low ground and steep slopes and follow site warnings and road controls."
+      ],
+      "pitfalls_or_warnings": [
+        "天气正常不能代替通行资格、许可或道路开放核查。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "西藏夏季汛期出游",
+        "first_action_zh": "避开河谷、低洼地和陡坡，遵从景区安全提示和道路管控。",
+        "first_action_en": "Avoid valleys, low ground and steep slopes and follow site warnings and road controls.",
+        "region_zh": "西藏自治区"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202607/t20260716_550274.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "夏季汛期提示要求查看沿途预警并避开地质灾害高风险区域。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.hubei-closure",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "hubei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "湖北景区因暴雨指令关停能退票吗",
+      "title_en": "Refunds after an official rain closure in Hubei",
+      "summary_zh": "湖北省文旅厅说明，因暴雨预警等政府指令闭园时，已购门票应退，可要求退还未实际发生的费用。",
+      "summary_en": "Hubei’s tourism department says tickets should be refunded for a government-ordered closure such as a rain emergency. Travelers may request reimbursement of costs not yet incurred.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "湖北景区因政府指令闭园",
+        "conditions": [
+          "湖北省 · 湖北景区因政府指令闭园"
+        ],
+        "limitations": [
+          "自行因天气放弃和政府指令闭园不同，不能推定连酒店也全退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查湖北文旅或景区公告，凭订单申请退票，商家拒绝可向12345或12315反映。"
+      ],
+      "actionable_steps_en": [
+        "Check official closure notices, request a refund against your booking and call 12345 or 12315 if refused."
+      ],
+      "pitfalls_or_warnings": [
+        "自行因天气放弃和政府指令闭园不同，不能推定连酒店也全退。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "湖北景区因政府指令闭园",
+        "first_action_zh": "查湖北文旅或景区公告，凭订单申请退票，商家拒绝可向12345或12315反映。",
+        "first_action_en": "Check official closure notices, request a refund against your booking and call 12345 or 12315 if refused.",
+        "region_zh": "湖北省"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/hdjl/lxgs/202603/t20260316_5892602.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "暴雨闭园问答列出核实渠道及政府指令关停时的退票处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.weather.kunyu-winter",
+      "domain": "corridors_decisions",
+      "subtopic": "weather",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "event_driven",
+      "title_zh": "昆嵛山封山时烟霞洞也关闭吗",
+      "title_en": "What stays open during Kunyu Mountain’s winter closure?",
+      "summary_zh": "2026年12月1日至2027年2月28日，石门里、九龙池、无染寺、岳姑殿关闭。烟霞洞公布的营业时间为8时至16时30分，15时30分停止入园。",
+      "summary_en": "From 1 December 2026 to 28 February 2027, Shimenli, Jiulongchi, Wuran Temple and Yuegu Hall are closed. Yanxia Cave lists 08:00–16:30, with last entry at 15:30.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "烟台昆嵛山2026至2027年冬季养护期",
+        "conditions": [
+          "yantai · 烟台昆嵛山2026至2027年冬季养护期"
+        ],
+        "limitations": [
+          "只适用本轮养护公告，不可套用到其他山岳。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大雪或霜冻时烟霞洞只开放入口至神清观路段，出发前再查现场公告。"
+      ],
+      "actionable_steps_en": [
+        "In heavy snow or frost, only the stretch from the entrance to Shenqing Temple opens. Check the latest notice before going."
+      ],
+      "pitfalls_or_warnings": [
+        "只适用本轮养护公告，不可套用到其他山岳。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "烟台昆嵛山2026至2027年冬季养护期",
+        "first_action_zh": "大雪或霜冻时烟霞洞只开放入口至神清观路段，出发前再查现场公告。",
+        "first_action_en": "In heavy snow or frost, only the stretch from the entrance to Shenqing Temple opens. Check the latest notice before going."
+      },
+      "sources": [
+        {
+          "url": "https://kys.yantai.gov.cn/col/col17534/art/2026/art_50eead76c2cc40a9b73be1d40c8e28c9.html",
+          "publisher": "烟台昆嵛山保护区政府网站",
+          "tier": "S1",
+          "excerpt": "2026年冬季封山公告说明养护起止日期和四处停开景区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.fairs.canton-spring",
+      "domain": "corridors_decisions",
+      "subtopic": "fairs",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "event_driven",
+      "title_zh": "2027春季广交会订房该对照哪几段",
+      "title_en": "Which spring Canton Fair dates matter for hotels?",
+      "summary_zh": "第141届广交会计划分三期举行，2027年4月15至19日、4月23至27日、5月1至5日。",
+      "summary_en": "The 141st Canton Fair is scheduled for 15–19 April, 23–27 April and 1–5 May 2027.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年春季广州会展出行",
+        "conditions": [
+          "guangzhou · 2027年春季广州会展出行"
+        ],
+        "limitations": [
+          "展期为计划日期，不假设连展或固定溢价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对所需展期，再比较该期与换展间隔的可退房价和交通成本。"
+      ],
+      "actionable_steps_en": [
+        "Check your phase first, then compare refundable rates and transport during the phase and the gaps."
+      ],
+      "pitfalls_or_warnings": [
+        "展期为计划日期，不假设连展或固定溢价。"
+      ],
+      "structured_facts": {
+        "planned_phases": [
+          [
+            "2027-04-15",
+            "2027-04-19"
+          ],
+          [
+            "2027-04-23",
+            "2027-04-27"
+          ],
+          [
+            "2027-05-01",
+            "2027-05-05"
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://sw.gz.gov.cn/ztzl/hzcj/gjh/141j/content/post_11095863.html",
+          "publisher": "广州市商务局",
+          "tier": "S1",
+          "excerpt": "第141届广交会出口展展位通知列出拟定的三期展期。"
+        },
+        {
+          "url": "https://scjgj.gz.gov.cn/gkmlpt/content/11/11047/post_11047453.html",
+          "publisher": "广州市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "第140届广交会住宿价格提醒涉及明码标价、线上线下差异和价格承诺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.fairs.canton-autumn",
+      "domain": "corridors_decisions",
+      "subtopic": "fairs",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "秋季广交会为什么要跨月查房价",
+      "title_en": "Checking autumn Canton Fair rates across two months",
+      "summary_zh": "2026年秋交会分10月15至19日、23至27日和10月31日至11月4日三期。当届市场监管提醒关注价格标示及不履行价格承诺等问题。",
+      "summary_en": "The 2026 autumn fair ran 15–19 and 23–27 October, then 31 October–4 November. Local regulators flagged concerns about displayed and promised prices.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "参考往年广交会秋季订房窗口",
+        "conditions": [
+          "guangzhou · 参考往年广交会秋季订房窗口"
+        ],
+        "limitations": [
+          "仅作季节参考，不能把2026年展期当作2027年秋季官宣。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "筹备下一届时先查新公告，对比相同房型的最终价格并保存确认记录。"
+      ],
+      "actionable_steps_en": [
+        "Check the new edition’s dates first, compare final rates for the same room and save confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "仅作季节参考，不能把2026年展期当作2027年秋季官宣。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "参考往年广交会秋季订房窗口",
+        "first_action_zh": "筹备下一届时先查新公告，对比相同房型的最终价格并保存确认记录。",
+        "first_action_en": "Check the new edition’s dates first, compare final rates for the same room and save confirmation."
+      },
+      "sources": [
+        {
+          "url": "https://gaj.gz.gov.cn/gaxw/gzdt/content/post_11044629.html",
+          "publisher": "广州市公安局",
+          "tier": "S1",
+          "excerpt": "第140届广交会通告列出当届三期展期及琶洲道路管理措施。"
+        },
+        {
+          "url": "https://scjgj.gz.gov.cn/gkmlpt/content/11/11047/post_11047453.html",
+          "publisher": "广州市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "第140届广交会住宿价格提醒涉及明码标价、线上线下差异和价格承诺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.fairs.ciie-2027",
+      "domain": "corridors_decisions",
+      "subtopic": "fairs",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "event_driven",
+      "title_zh": "2027进博会期间上海订房窗口",
+      "title_en": "Shanghai hotel planning for CIIE 2027",
+      "summary_zh": "进博会官网公布第十届展期为2027年11月5日至10日，地点上海。青浦曾在上一届为展期集中组织酒店接待。",
+      "summary_en": "The 10th China International Import Expo is set for 5–10 November 2027 in Shanghai. Qingpu coordinated hotel capacity for the preceding edition.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "2027年11月初在上海入住",
+        "conditions": [
+          "shanghai · 2027年11月初在上海入住"
+        ],
+        "limitations": [
+          "尚不能据展期断言具体房价、涨幅或客房余量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "比较展馆周边与其他交通便利区域的可取消房价，算上早晚通勤。"
+      ],
+      "actionable_steps_en": [
+        "Compare refundable rates near the venue and in other well-connected districts, including commute time."
+      ],
+      "pitfalls_or_warnings": [
+        "尚不能据展期断言具体房价、涨幅或客房余量。"
+      ],
+      "structured_facts": {
+        "start_date": "2027-11-05",
+        "end_date": "2027-11-10"
+      },
+      "sources": [
+        {
+          "url": "https://www.ciie.org/zbh/bqgffb/20261106/65666.html",
+          "publisher": "中国国际进口博览会官网（新华社）",
+          "tier": "S1",
+          "excerpt": "第十届进博会签约消息公布2027年上海展期。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw4411/20261029/938b4485e0c94af09b02d130fc383d56.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "青浦2026年进博会筹备信息列出当地酒店资源与接待安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "holidays-crowds-and-weather-calendar.fairs.ciie-transfer",
+      "domain": "corridors_decisions",
+      "subtopic": "fairs",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "进博会期间路过虹桥怎样留时间",
+      "title_en": "Allowing transfer time around Hongqiao during CIIE",
+      "summary_zh": "上海2026年交通指引提示国家会展中心站客流大，2号线及西登录厅可能排队，曾建议在虹桥火车站换乘17号线。",
+      "summary_en": "Shanghai’s 2026 guidance identified crowds at National Exhibition and Convention Center station and queues on Line 2 and at the west entrance. It suggested Line 17 via Hongqiao Railway Station as an option.",
+      "applicability": {
+        "who": "来中国内地的境外旅客及协助人",
+        "when": "参考进博会期间虹桥片区交通",
+        "conditions": [
+          "shanghai · 参考进博会期间虹桥片区交通"
+        ],
+        "limitations": [
+          "往年的接驳班次、换乘建议和限流措施不能直接用于下一届。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下一届出行前查当届交通指引和实时运营信息，换乘、进馆、赶车分开留时。"
+      ],
+      "actionable_steps_en": [
+        "Check the new edition’s transport notice and live operations, allowing separately for transfers, venue access and onward trains."
+      ],
+      "pitfalls_or_warnings": [
+        "往年的接驳班次、换乘建议和限流措施不能直接用于下一届。"
+      ],
+      "structured_facts": {
+        "applies_to": "来中国内地的境外旅客及协助人",
+        "when": "参考进博会期间虹桥片区交通",
+        "first_action_zh": "下一届出行前查当届交通指引和实时运营信息，换乘、进馆、赶车分开留时。",
+        "first_action_en": "Check the new edition’s transport notice and live operations, allowing separately for transfers, venue access and onward trains."
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261104/1f16021f1b794038b96f82aa9103544e.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "第九届进博会交通指引提示国家会展中心站客流和现场引导。"
+        },
+        {
+          "url": "https://www.ciie.org/zbh/bqgffb/20261106/65666.html",
+          "publisher": "中国国际进口博览会官网（新华社）",
+          "tier": "S1",
+          "excerpt": "第十届进博会签约消息公布2027年上海展期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

@@ -1,0 +1,1240 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave2-s",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_s3.payments_tax_shopping.apple-chengdu-to-chongqing",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_return_route",
+      "cities": [
+        "chengdu",
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "成都太古里 Apple 店买的东西，能在重庆万象城退吗",
+      "title_en": "Can Apple MixC Chongqing take a return from Taikoo Li Chengdu?",
+      "summary_zh": "按 Apple 中国大陆零售店的自愿退换政策，实体店购买要回原店。成都太古里店在锦江区中纱帽街 8 号，重庆万象城是另一家店。",
+      "summary_en": "Apple’s mainland retail return policy requires the original store. For a Taikoo Li Chengdu purchase, that means 8 Zhongshamao Street, Jinjiang. The MixC Chongqing store is a different location.",
+      "applicability": {
+        "who": "在 Apple 成都太古里实体店直接购买的旅客",
+        "when": "准备离开成都或到重庆后想退换时",
+        "conditions": [
+          "符合零售店标准退换条件，自购买之日起14个日历日内退回"
+        ],
+        "limitations": [
+          "此处仅讲商家额外退换政策。定制配置产品排除，质量保修、在线下单及经销商交易另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查小票上的销售门店和购买日期，若是成都太古里，尽量离开成都前处理。",
+        "带未损坏商品、原零件、配件、发票和原包装回原店，出发前先确认退换资格。"
+      ],
+      "actionable_steps_en": [
+        "Check the selling store and date on the receipt. For Taikoo Li, arrange the return before leaving Chengdu if possible.",
+        "Confirm eligibility first. Bring the undamaged product, original parts, accessories, invoice and packaging back to the selling store."
+      ],
+      "pitfalls_or_warnings": [
+        "此处仅讲商家额外退换政策。定制配置产品排除，质量保修、在线下单及经销商交易另查。"
+      ],
+      "structured_facts": {
+        "seller": "Apple 成都太古里",
+        "original_store_address": "成都市锦江区中纱帽街8号",
+        "other_store": "Apple 重庆万象城",
+        "original_store_required": true,
+        "calendar_days_from_purchase": 14
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/legal/sales-support/sales-policies/retail_cn.html",
+          "publisher": "Apple 中国大陆零售店购买政策",
+          "tier": "S1",
+          "excerpt": "大陆实体店购买限原店退换，购买日起14个日历日，须保留原件及包装，定制配置排除。"
+        },
+        {
+          "url": "https://www.apple.com.cn/retail/taikoolichengdu/",
+          "publisher": "Apple 成都太古里",
+          "tier": "S1",
+          "excerpt": "太古里门店页列锦江区中纱帽街8号。"
+        },
+        {
+          "url": "https://www.apple.com.cn/retail/mixcchongqing/",
+          "publisher": "Apple 重庆万象城",
+          "tier": "S1",
+          "excerpt": "重庆万象城店另在九龙坡谢家湾正街55号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "seller",
+        "original_store_address",
+        "other_store",
+        "original_store_required",
+        "calendar_days_from_purchase"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.apple-cash-refund-account",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_return_route",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 大陆实体店现金付款超过千元，退货能拿现金吗",
+      "title_en": "Cash purchases above CNY 1,000 at a mainland Apple Store",
+      "summary_zh": "现金或等同现金支付的交易超过人民币 1,000 元时，零售政策列出的退款方式是十个工作日内电子转账到你在中国大陆的银行账户。短期访客付款前尤其要核实这一点。",
+      "summary_en": "For transactions over CNY 1,000 paid in cash or a cash equivalent, Apple specifies electronic transfer to your mainland China bank account within ten working days. Check this before paying on a short visit.",
+      "applicability": {
+        "who": "考虑现金支付且可能没有大陆银行账户的旅客",
+        "when": "实体店付款前或发起符合条件的退货时",
+        "conditions": [
+          "限中国大陆 Apple Store 零售店现金或等同现金的交易，金额严格大于1000元"
+        ],
+        "limitations": [
+          "未核实无大陆账户时的替代退款渠道。商家处理期限不能当作银行实际到账保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若没有本人大陆银行账户，付款前请原店说明可用的退款安排。",
+        "已购买的，带原始凭证回原店核实交易方式，别预期现场领回现金。"
+      ],
+      "actionable_steps_en": [
+        "If you lack a mainland bank account in your name, ask the store about refund options before paying.",
+        "If you already bought the item, take the original records to the selling store and verify the payment method before expecting cash."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实无大陆账户时的替代退款渠道。商家处理期限不能当作银行实际到账保证。"
+      ],
+      "structured_facts": {
+        "channel": "Apple 中国大陆实体零售店",
+        "payment": "现金或等同现金",
+        "amount_cny_gt": 1000,
+        "refund_route": "本人中国大陆银行账户电子转账",
+        "transfer_business_days": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/legal/sales-support/sales-policies/retail_cn.html",
+          "publisher": "Apple 中国大陆零售店购买政策",
+          "tier": "S1",
+          "excerpt": "零售店退货条款列明现金类交易超过千元时的账户地区、转账方式和十个工作日时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "payment",
+        "amount_cny_gt",
+        "refund_route",
+        "transfer_business_days"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.apple-online-hotel-pickup",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_return_route",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 在线下单送到酒店，离店前能拿到附近门店退吗",
+      "title_en": "Returning a mainland Apple online order delivered to a hotel",
+      "summary_zh": "Apple 在线商店只对到店自提订单提供回取货门店退货的选项。配送到酒店的订单可在交付之日起 14 个自然日内申请，预约承运商取件。",
+      "summary_en": "Only store-pickup orders have the option of return at the collection store. For an eligible mainland Apple online order delivered to a hotel, request a return within 14 calendar days of delivery and arrange carrier pickup.",
+      "applicability": {
+        "who": "从 Apple 中国大陆在线商店收到配送商品的旅客",
+        "when": "退房或更换住宿地前",
+        "conditions": [
+          "符合在线商店退货条件，仍能交付退件"
+        ],
+        "limitations": [
+          "官网注明只支持境内退款。未确认跨境取件或任一酒店可代交，取件时间和地址需与承运商落实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登录订单列表，选择订单详情中的「发起退货」，确认取件能赶在退房前。",
+        "保留原包装和配件，纸质普通发票随货寄回。若位置超出取件范围，按通知送往指定承运商网点。"
+      ],
+      "actionable_steps_en": [
+        "Open your order details, select “发起退货” and check that you can meet the carrier before checkout.",
+        "Keep the original packaging and accessories. Enclose any paper ordinary invoice. If outside pickup coverage, use the carrier outlet specified in the instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "官网注明只支持境内退款。未确认跨境取件或任一酒店可代交，取件时间和地址需与承运商落实。"
+      ],
+      "structured_facts": {
+        "order_type": "Apple 中国大陆在线配送",
+        "store_return_only_for_store_pickup": true,
+        "calendar_days_from_delivery": 14,
+        "return_channel": "订单详情发起退货并预约取件",
+        "out_of_area": "按通知送承运商网点"
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/returns_refund",
+          "publisher": "Apple 中国大陆在线商店购买帮助",
+          "tier": "S1",
+          "excerpt": "退货帮助及标准政策区分门店自提和配送，列取件、纸质发票、超区网点和境内退款限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "order_type",
+        "store_return_only_for_store_pickup",
+        "calendar_days_from_delivery",
+        "return_channel",
+        "out_of_area"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.ikea-dongguan-baoan",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_return_route",
+      "cities": [
+        "dongguan",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "东莞宜家买的小件，到了深圳能就近退吗",
+      "title_en": "Can I return an IKEA Dongguan store purchase in Shenzhen?",
+      "summary_zh": "宜家中国大陆实体商场的退换要回原购买商场。东莞商场和深圳宝安商场列明支持本店售出的小件现场退换。大件应先联系在线客服。",
+      "summary_en": "For mainland IKEA store purchases, return to the original store. Dongguan and Shenzhen Bao’an specifically handle small items they sold themselves. Ask online support about large items before transporting them.",
+      "applicability": {
+        "who": "在东莞或深圳宝安宜家实体商场购买的旅客",
+        "when": "换城市前安排非质量原因退换货时",
+        "conditions": [
+          "商品完好且符合退货政策，普通顾客60天内，宜家俱乐部会员365天内"
+        ],
+        "limitations": [
+          "不套用网上订单规则。食品、家电、单签协议的特殊定制品及被切割、裁剪、油漆过的产品不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从原始购物凭证确认是哪家商场售出，先核实商品状态和退货期。",
+        "带商品、原购物凭证和已开发票回原店，银行卡付款另带原签购单和银行卡。"
+      ],
+      "actionable_steps_en": [
+        "Check the original receipt for the selling store and verify condition and timing.",
+        "Take the item, original proof and any issued invoice to that store. For card purchases, bring the card and original transaction slip."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用网上订单规则。食品、家电、单签协议的特殊定制品及被切割、裁剪、油漆过的产品不适用。"
+      ],
+      "structured_facts": {
+        "channel": "中国大陆宜家实体商场",
+        "small_item_stores": [
+          "东莞商场",
+          "深圳宝安商场"
+        ],
+        "return_to": "原购买商场",
+        "large_items": "先联系在线客服",
+        "ordinary_days": 60,
+        "member_days": 365
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/returns-claims/return-policy/",
+          "publisher": "宜家中国大陆",
+          "tier": "S1",
+          "excerpt": "实体购买回原店，两店列为本店小件退换点，另列时限、完好标准、排除品及银行卡凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "small_item_stores",
+        "return_to",
+        "large_items",
+        "ordinary_days",
+        "member_days"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.ikea-mainland-online",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_return_route",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "旅行中网购宜家，换了酒店怎样退件",
+      "title_en": "Returning a mainland IKEA web order after changing hotels",
+      "summary_zh": "宜家中国官网或 App 的订单可先查能否在收货前取消。已收货的合资格商品可咨询有偿上门收货、自寄至指定商场或携带凭证就近到店退货。",
+      "summary_en": "On IKEA.cn or the mainland IKEA app, check whether cancellation is still possible before delivery. After delivery, eligible returns can use paid collection, mailing to a designated store or an eligible nearby store.",
+      "applicability": {
+        "who": "直接通过宜家中国官网或 App 购买的旅客",
+        "when": "配送前更改行程或签收后换住处时",
+        "conditions": [
+          "退货须满足完好、品类及期限要求，准备原始购物凭证和已开发票"
+        ],
+        "limitations": [
+          "送货当天或服务完成后取消不退运费。小型门店可能仅受理本店小件，先问客服。未确认境外寄回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "未收到货先查「我的订单」能否取消，不能取消则联系在线客服。",
+        "已收货先核对可受理门店或寄回地址，确认费用后再交运，并保留包装。"
+      ],
+      "actionable_steps_en": [
+        "Check My Orders for cancellation before delivery. If unavailable, contact online support.",
+        "After receipt, verify the store or mailing address and any charges before handing over the return. Keep the packaging."
+      ],
+      "pitfalls_or_warnings": [
+        "送货当天或服务完成后取消不退运费。小型门店可能仅受理本店小件，先问客服。未确认境外寄回。"
+      ],
+      "structured_facts": {
+        "channels": [
+          "IKEA.cn",
+          "宜家 App"
+        ],
+        "routes": [
+          "付费上门",
+          "自寄指定商场",
+          "符合条件的就近商场"
+        ],
+        "original_delivery_fee_nonrefundable_on": [
+          "送货当日取消",
+          "服务完成后取消"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/returns-claims/return-policy/",
+          "publisher": "宜家中国大陆",
+          "tier": "S1",
+          "excerpt": "官网和App栏目列收货前取消、付费收货、自寄及就近退货，另列运费和门店限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channels",
+        "routes",
+        "original_delivery_fee_nonrefundable_on"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.wuhan-foreign-map",
+      "domain": "payments_tax_shopping",
+      "subtopic": "local_refund_services",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "武汉想用英文查退税商店，微信里搜什么",
+      "title_en": "How to open Wuhan’s tax refund store map in English",
+      "summary_zh": "在微信关注「武汉商务」，给公众号发送「离境退税」可获取湖北离境退税消费地图小程序链接。地图提供中、英、日、韩文等版本，另有即买即退商店名单。",
+      "summary_en": "Follow 武汉商务 on WeChat and message the account 离境退税 for the Hubei refund map mini program. Languages include English, Chinese, Japanese and Korean. A separate list identifies instant-refund shops.",
+      "applicability": {
+        "who": "准备在当地购买实物并办理离境退税的境外旅客",
+        "when": "在武汉选择购物门店时",
+        "conditions": [
+          "需可用的微信及公众号消息功能"
+        ],
+        "limitations": [
+          "地图中能开退税单的商店未必提供现场预付。未实际测试公众号回复或外籍账号登录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在微信搜「武汉商务」公众号，打开对话框发送「离境退税」。",
+        "打开返回的链接，选语言并核对即买即退名单，付款前向具体分店再次确认。"
+      ],
+      "actionable_steps_en": [
+        "Search WeChat Official Accounts for 武汉商务 and send 离境退税 in its chat.",
+        "Open the link, select a language and check the instant-refund list. Confirm with the exact branch before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "地图中能开退税单的商店未必提供现场预付。未实际测试公众号回复或外籍账号登录。"
+      ],
+      "structured_facts": {
+        "wechat_official_account": "武汉商务",
+        "message": "离境退税",
+        "mini_program": "湖北离境退税消费地图",
+        "languages": [
+          "zh",
+          "en",
+          "ja",
+          "ko"
+        ],
+        "instant_refund_list": "即买即退商店名单"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202509/t20250929_2654394.shtml",
+          "publisher": "武汉市商务局",
+          "tier": "S1",
+          "excerpt": "武汉商务公布公众号关键词、微信小程序入口、四种语言和单列的即买即退商店名单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wechat_official_account",
+        "message",
+        "mini_program",
+        "languages",
+        "instant_refund_list"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.fujian-guide",
+      "domain": "payments_tax_shopping",
+      "subtopic": "local_refund_services",
+      "cities": [
+        "fuzhou",
+        "quanzhou",
+        "xiamen",
+        "zhangzhou",
+        "pingtan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在福建查退税商店地址和材料，去哪里找官方指引",
+      "title_en": "Finding participating stores and required documents in Fujian",
+      "summary_zh": "福建税务部门将商店列表、材料和步骤放进闽政通 App 的《离境退税指引》。线下还可向当地税务服务人员询问带商店地址的多语种二维码折页。",
+      "summary_en": "Fujian’s tax service lists shops, required documents and steps in the 闽政通 app’s 离境退税指引. Ask local tax staff about multilingual QR leaflets with store addresses if needed.",
+      "applicability": {
+        "who": "准备在当地购买实物并办理离境退税的境外旅客",
+        "when": "在福建购物前核对分店与材料时",
+        "conditions": [
+          "使用闽政通或取得官方折页"
+        ],
+        "limitations": [
+          "两个官方页面使用的模块名不同，按手册名查找。没有实测外籍证件注册或折页库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开闽政通，在两岸税费「一件事」里找《离境退税指引》。",
+        "找不到时向税务服务人员出示手册名或询问多语种折页，按地址核对实际分店。"
+      ],
+      "actionable_steps_en": [
+        "In 闽政通 look under 两岸税费「一件事」 for 离境退税指引.",
+        "Show tax staff the guide title or ask for the multilingual leaflet. Match the branch by address."
+      ],
+      "pitfalls_or_warnings": [
+        "两个官方页面使用的模块名不同，按手册名查找。没有实测外籍证件注册或折页库存。"
+      ],
+      "structured_facts": {
+        "app": "闽政通",
+        "module": "两岸税费一件事",
+        "guide": "离境退税指引",
+        "offline": "福建税务多语种二维码折页"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5249543/content.html",
+          "publisher": "国家税务总局福建省税务局",
+          "tier": "S1",
+          "excerpt": "福建税务2026年5月介绍两岸税费一件事中的电子手册，含清单、条件、材料和步骤。"
+        },
+        {
+          "url": "https://fgw.fujian.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm",
+          "publisher": "福建省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "省发改委介绍多语种折页含退税商店名称地址，早期入口称闽台税费融易办。"
+        }
+      ],
+      "conflicts": [
+        "2026年1月说明使用闽台税费「融易办」，采用2026年5月福建税务页面的两岸税费「一件事」名称。"
+      ],
+      "needs_recheck_fields": [
+        "app",
+        "module",
+        "guide",
+        "offline"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.chongqing-guanyinqiao",
+      "domain": "payments_tax_shopping",
+      "subtopic": "local_refund_services",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "重庆别处买的东西，能在观音桥北城天街办即买即退吗",
+      "title_en": "Can Guanyinqiao process claims from other Chongqing shopping areas?",
+      "summary_zh": "重庆市税务局列出的集中退付点覆盖全市离境退税商店。观音桥商圈北城天街购物中心内有一处，适合已经在其他重庆退税门店开好单的旅客。",
+      "summary_en": "Chongqing’s centralized counters cover participating refund stores across the municipality. One is inside Beicheng Tianjie shopping center in Guanyinqiao, including for eligible forms issued elsewhere in Chongqing.",
+      "applicability": {
+        "who": "准备在当地购买实物并办理离境退税的境外旅客",
+        "when": "已在重庆其他商圈购物、还未预领时",
+        "conditions": [
+          "本人持护照、增值税发票和退税申请单，符合即买即退条件"
+        ],
+        "limitations": [
+          "全市受理范围限重庆退税商店，不能据此推断受理外省商店的首次预付或重复领取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在原店取得发票及退税申请单，核实尚未预领。",
+        "带护照和单据到北城天街，向服务台问「即买即退集中退付点」，核对协议后再办预授权。"
+      ],
+      "actionable_steps_en": [
+        "Collect the VAT invoice and refund application at the original shop. Check that no advance has already been paid.",
+        "Bring your passport and documents to Beicheng Tianjie. Ask for 即买即退集中退付点 and check the agreement before authorizing the hold."
+      ],
+      "pitfalls_or_warnings": [
+        "全市受理范围限重庆退税商店，不能据此推断受理外省商店的首次预付或重复领取。"
+      ],
+      "structured_facts": {
+        "mall": "北城天街购物中心",
+        "accepted_origin": "重庆全市离境退税商店",
+        "documents": [
+          "本人护照",
+          "增值税发票",
+          "离境退税申请单"
+        ],
+        "shopping_area": "观音桥商圈"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5250957/content.html",
+          "publisher": "国家税务总局重庆市税务局",
+          "tier": "S1",
+          "excerpt": "重庆税务局说明北城天街设点，集中退付覆盖重庆全部退税商店，并列出三项材料。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/tax/zcfw/zcjd/202504/t476015.html",
+          "publisher": "国家税务总局（上海市税务局发布）",
+          "tier": "S1",
+          "excerpt": "即买即退以本人签约及信用卡预授权担保。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mall",
+        "shopping_area",
+        "accepted_origin",
+        "documents"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.zhangpu-xiamen-air-sea",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "zhangzhou",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "漳浦天福服务区预领后，从厦门坐飞机或坐船怎么选口岸",
+      "title_en": "Flying or sailing from Xiamen after an advance in Zhangpu",
+      "summary_zh": "福建税务局记录了漳浦天福服务区的即买即退案例。福建互认名单中，厦门有高崎国际机场和五通码头。先核对机票或船票上真正办理离境的口岸。",
+      "summary_en": "Fujian tax authorities document an instant refund at Tianfu Service Area in Zhangpu. Fujian’s recognized exits include Xiamen Gaoqi International Airport and Wutong Ferry Terminal. Match your ticket to the actual exit point.",
+      "applicability": {
+        "who": "在漳州漳浦预领退税款、拟经厦门离境的境外旅客",
+        "when": "确定离境交通方式或改签前",
+        "conditions": [
+          "预付点已受理，航线实际经相应口岸离境且符合协议"
+        ],
+        "limitations": [
+          "五通码头的列名不适用于厦门所有码头，也不说明个人有资格乘该航线。服务区商户以当日受理为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "签预付协议或改签时，出示具体航线、口岸全称和离境日期，请服务点核对。",
+        "本人带商品和单据到实际离境口岸，按提示处理验核，再向代理机构确认预付业务。"
+      ],
+      "actionable_steps_en": [
+        "Show the agent the route, full exit port name and departure date when signing or rebooking.",
+        "Bring the goods and documents to the actual exit, follow Customs prompts and confirm the advance with the agent."
+      ],
+      "pitfalls_or_warnings": [
+        "五通码头的列名不适用于厦门所有码头，也不说明个人有资格乘该航线。服务区商户以当日受理为准。"
+      ],
+      "structured_facts": {
+        "purchase_example": "漳浦天福服务区",
+        "exit_by_air": "厦门高崎国际机场",
+        "exit_by_sea": "厦门五通码头",
+        "port_scope": "福建互认口岸举例，非航线准入"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5249543/content.html",
+          "publisher": "国家税务总局福建省税务局",
+          "tier": "S1",
+          "excerpt": "福建税务局披露漳浦天福服务区预付案例，闽粤互认范围含厦门。"
+        },
+        {
+          "url": "https://fgw.fujian.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm",
+          "publisher": "福建省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "福建省内互认口岸包括厦门高崎机场、五通码头、泉州晋江机场和福州长乐机场，预付后须完成口岸审核。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "需验核或免验依系统提示，代理机构审核可使用电子资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "purchase_example",
+        "exit_by_air",
+        "exit_by_sea"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.quanzhou-fuzhou-agent",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_cross_city",
+      "cities": [
+        "quanzhou",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "泉州购物改从福州飞，离境审核和信用卡解冻分别问谁",
+      "title_en": "Who handles the card hold if I shop in Quanzhou and fly from Fuzhou?",
+      "summary_zh": "泉州晋江和福州长乐两座国际机场均在福建互认名单。改从福州离境，现场审核问长乐口岸退税点。预授权的解除或扣款由购物商店所在地的即买即退代理机构负责。",
+      "summary_en": "Both Quanzhou Jinjiang and Fuzhou Changle airports are listed. If you exit at Changle, ask the local refund point about departure review. The instant-refund agent for the shop’s location handles release or charging of the card hold.",
+      "applicability": {
+        "who": "已在泉州领取即买即退预付金的境外旅客",
+        "when": "改从福州长乐国际机场离境或离境后核对预授权时",
+        "conditions": [
+          "行程仍符合协议，本人携货离境，已保留预付凭证"
+        ],
+        "limitations": [
+          "冻结额度和实际入账扣款要分清。口岸互认不保证银行立即恢复可用额度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改签前核对协议日期和实际离境机场，保存泉州预付机构名称与受理记录。",
+        "在长乐按提示完成海关与代理审核。若预授权仍有疑问，凭记录联系购物地代理，并向发卡行核对交易状态。"
+      ],
+      "actionable_steps_en": [
+        "Before rebooking, verify the date and exit airport against your agreement. Keep the Quanzhou agent’s name and receipt.",
+        "Complete the required checks at Changle. For an unresolved hold, contact the purchase-side agent with your record and check the posting status with your issuer."
+      ],
+      "pitfalls_or_warnings": [
+        "冻结额度和实际入账扣款要分清。口岸互认不保证银行立即恢复可用额度。"
+      ],
+      "structured_facts": {
+        "purchase_city": "泉州",
+        "recognized_airports": [
+          "泉州晋江国际机场",
+          "福州长乐国际机场"
+        ],
+        "review_at": "实际离境口岸",
+        "authorization_handler": "购物店所在地即买即退退税代理机构"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.fujian.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm",
+          "publisher": "福建省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "福建省内互认口岸包括厦门高崎机场、五通码头、泉州晋江机场和福州长乐机场，预付后须完成口岸审核。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/tax/zcfw/zcjd/202504/t476015.html",
+          "publisher": "国家税务总局（上海市税务局发布）",
+          "tier": "S1",
+          "excerpt": "第七问说明冻结、解冻及扣款责任，解除或扣款由即买即退商店所在地代理机构负责。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "需验核或免验依系统提示，代理机构审核可使用电子资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "recognized_airports",
+        "review_at",
+        "authorization_handler"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.instant-return-invoice",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_returns",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "已拿即买即退预付金又想退货，先核对哪一步",
+      "title_en": "Returning goods after receiving an instant refund advance",
+      "summary_zh": "先让原店查明是否已办结离境退税。预领和最终办结是两个环节。退货需要作废或红冲发票时，对应申请单须同步作废。已办理离境退税的销售发票，退税商店不得作废或红冲。",
+      "summary_en": "Ask the original shop whether the departure refund is final. An advance alone is provisional. If a return requires the invoice to be voided or reversed, the linked claim must be voided too. A shop may not void or reverse an invoice once the departure refund has been processed.",
+      "applicability": {
+        "who": "已领取即买即退预付金、计划退货的境外旅客",
+        "when": "在原店启动退货或提交离境退税申请前",
+        "conditions": [
+          "退税商店开具了对应的发票和退税申请单"
+        ],
+        "limitations": [
+          "商家退款不代表信用卡预授权已解除。未查到全国统一的退货即时解冻时限，不承诺已办结后的退货结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把发票、申请单和预领记录交原店核对，确认发票能否处理及申请状态，不再使用已作废申请。",
+        "向商店所在地退税代理机构核对预付金和预授权如何处理，保留书面结果。"
+      ],
+      "actionable_steps_en": [
+        "Show the invoice, claim and advance receipt to the seller. Verify their status and do not reuse a voided form.",
+        "Ask the instant-refund agent at the purchase location how the advance and card hold will be handled. Keep the written outcome."
+      ],
+      "pitfalls_or_warnings": [
+        "商家退款不代表信用卡预授权已解除。未查到全国统一的退货即时解冻时限，不承诺已办结后的退货结果。"
+      ],
+      "structured_facts": {
+        "invoice_void_before_completion": "作废或红冲时同步作废对应退税申请单",
+        "completed_invoice_reversal_allowed": false,
+        "authorization_handler": "商店所在地的即买即退代理机构",
+        "fixed_release_time_after_return": null
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局（中国政府网）",
+          "tier": "S1",
+          "excerpt": "管理办法第十一、十二条分别规定申请单联动作废和已退税发票禁止作废、红冲。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/tax/zcfw/zcjd/202504/t476015.html",
+          "publisher": "国家税务总局（上海市税务局发布）",
+          "tier": "S1",
+          "excerpt": "第五、第七问区分预领、办结，并明确预授权解冻及扣款的责任方。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "invoice_void_before_completion",
+        "completed_invoice_reversal_allowed",
+        "authorization_handler"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.hainan-pickup-location",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_duty_free_fulfillment",
+      "cities": [
+        "haikou",
+        "sanya",
+        "qionghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "从海南离岛，怎么按机票、火车票或船票找免税提货点",
+      "title_en": "Matching a Hainan duty-free pickup to the ticket",
+      "summary_zh": "三亚市商务局列出的机场提货点包括海口美兰 T1 和 T2、三亚凤凰、琼海博鳌。海口火车站、新海港和南港码头也各有提货点。先按离岛票选地点，再核对订单。",
+      "summary_en": "Listed airport pickup points include Haikou Meilan T1 and T2, Sanya Phoenix and Qionghai Boao. Haikou Railway Station, Xinhai Port and Nangang Wharf also have separate points. Match your ticket and order.",
+      "applicability": {
+        "who": "符合海南离岛免税条件的年满18周岁境外旅客",
+        "when": "已选隔离区提货、前往航站楼或车船站前",
+        "conditions": [
+          "从海南前往中国内地，订单使用口岸隔离区提货"
+        ],
+        "limitations": [
+          "不推断各点可以互提或覆盖国际出境动线。旧名单只用于识别地点，实际柜台以当次订单和口岸为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对票面离岛站、航站楼与订单提货地点，若不一致先联系原免税店。",
+        "进入相应隔离区后，带本人有效证件和乘机、车或船凭证到提货点。"
+      ],
+      "actionable_steps_en": [
+        "Compare the terminal or station on your ticket with the pickup location in the order. Contact the shop first if they differ.",
+        "Once inside the correct restricted area, present your valid ID or travel document and proof of travel at pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断各点可以互提或覆盖国际出境动线。旧名单只用于识别地点，实际柜台以当次订单和口岸为准。"
+      ],
+      "structured_facts": {
+        "scheme": "海南离岛免税",
+        "air_pickup": [
+          "海口美兰T1",
+          "海口美兰T2",
+          "三亚凤凰",
+          "琼海博鳌"
+        ],
+        "rail_pickup": "海口火车站",
+        "sea_pickup": [
+          "海口新海港",
+          "海口南港码头"
+        ],
+        "route": "海南至内地"
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第三、十二、十九条载明隔离区设置、验凭证件和交通凭证、离岛旅客范围。"
+        },
+        {
+          "url": "https://swj.sanya.gov.cn/swjsite/hygq/202606/3ef17c60965f48c3b65623999233a5ba.shtml",
+          "publisher": "三亚市商务局",
+          "tier": "S1",
+          "excerpt": "三亚市商务局列出美兰两个航站楼、凤凰、博鳌及海口火车站和两处码头。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "air_pickup",
+        "rail_pickup",
+        "sea_pickup",
+        "route"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.hainan-online-payer",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_duty_free_fulfillment",
+      "cities": [
+        "haikou",
+        "sanya",
+        "qionghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "同行人能替我支付海南离岛免税网单吗",
+      "title_en": "Can a companion pay for my Hainan duty-free order online?",
+      "summary_zh": "经批准的离岛免税网上销售窗口要求购物人和支付人是同一个人。即使同行同班机，也要按实际购物人的证件与离岛信息下单。",
+      "summary_en": "For an authorized Hainan offshore duty-free online order, the purchaser and payer must be the same person. Traveling together on one flight does not change that requirement.",
+      "applicability": {
+        "who": "符合海南离岛免税条件的年满18周岁境外旅客",
+        "when": "在离岛免税网上窗口提交订单前",
+        "conditions": [
+          "属于海南离岛免税网上购物"
+        ],
+        "limitations": [
+          "条款针对线上购买，不据此断定线下付款要求，也不保证某张境外卡可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按本人有效证件及离岛行程填写购物资料，核实支付人也是本人。",
+        "若付款页面显示同行人身份，先停止付款，向免税店确认本人可用的支付方式。"
+      ],
+      "actionable_steps_en": [
+        "Enter your own valid document and departure details. Verify that you are also the payer.",
+        "If checkout identifies a companion as payer, pause and ask the shop which payment options you can use yourself."
+      ],
+      "pitfalls_or_warnings": [
+        "条款针对线上购买，不据此断定线下付款要求，也不保证某张境外卡可用。"
+      ],
+      "structured_facts": {
+        "scheme": "海南离岛免税",
+        "sales_channel": "经批准的离岛免税网上窗口",
+        "same_purchaser_and_payer": true,
+        "required_info": [
+          "有效证件",
+          "离岛交通信息"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第五、六条要求本人证件和行程信息，线上购物人、支付人须为同一人。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sales_channel",
+        "same_purchaser_and_payer",
+        "required_info"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.hainan-airside-custody",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_duty_free_fulfillment",
+      "cities": [
+        "haikou",
+        "sanya",
+        "qionghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "海南机场已经提货，航班取消要出隔离区怎么办",
+      "title_en": "Leaving the secure area after collecting duty-free goods in Hainan",
+      "summary_zh": "在机场隔离区已经提货，因延误或航班取消需要离开隔离区时，要把免税品交给免税店或提货点代管。实际离岛时重新进入隔离区再取。",
+      "summary_en": "If a delay or cancellation means you must leave the secure area after pickup, hand the goods to the duty-free shop or pickup desk for safekeeping. Collect again when you re-enter for actual departure.",
+      "applicability": {
+        "who": "符合海南离岛免税条件的年满18周岁境外旅客",
+        "when": "提货后、因延误或取消必须离开隔离区前",
+        "conditions": [
+          "原订单使用机场隔离区提货，仍计划离岛"
+        ],
+        "limitations": [
+          "不能自行把已提免税品带回酒店。若退票取消行程，另向免税店办理退货。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出隔离区前回提货点说明情况，交回商品代管并确认再提取办法。",
+        "实际离岛时再进隔离区，凭有效证件和新行程凭证办理提取。"
+      ],
+      "actionable_steps_en": [
+        "Before leaving the secure area, return the goods to the pickup desk for safekeeping and confirm how to collect again.",
+        "Re-enter for the actual departure with valid ID and updated travel documents to collect the goods."
+      ],
+      "pitfalls_or_warnings": [
+        "不能自行把已提免税品带回酒店。若退票取消行程，另向免税店办理退货。"
+      ],
+      "structured_facts": {
+        "scheme": "海南离岛免税",
+        "trigger": "已提货且须离开隔离区",
+        "custodian": [
+          "离岛免税商店",
+          "提货点"
+        ],
+        "collect_again": "实际离岛再次进入隔离区"
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第十二、十三条要求查验凭证及临时离开隔离区时交店代管，重新进入后提取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "trigger",
+        "custodian",
+        "collect_again"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.hainan-reschedule",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_duty_free_fulfillment",
+      "cities": [
+        "haikou",
+        "sanya",
+        "qionghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "海南离岛免税改签，延期提货从哪天算",
+      "title_en": "Which date controls a delayed Hainan duty-free pickup?",
+      "summary_zh": "改签后班次在原离岛日期之后 30 天内，免税店可以办理延期提货。超出规定时限或购买后退票，店方应办理退货。",
+      "summary_en": "If the new flight, train or sailing falls within 30 days after the original departure date, the shop may defer pickup. It must process a return if the new date exceeds the window or the ticket is refunded.",
+      "applicability": {
+        "who": "符合海南离岛免税条件的年满18周岁境外旅客",
+        "when": "购买离岛免税品后改签至较晚班次或退票时",
+        "conditions": [
+          "适用海南离岛免税，订单尚待提货"
+        ],
+        "limitations": [
+          "从原离岛日计算，延期要找商店办理，不自动转至新口岸。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好原票和改签凭证，核对原离岛日与新班次日期。",
+        "联系原店申请延期并核实新提货点。超期或退票则请原店办理退货。"
+      ],
+      "actionable_steps_en": [
+        "Keep the old and revised tickets and compare the original departure date with the new one.",
+        "Ask the shop to defer pickup and confirm the new desk. Request a return for an out-of-window date or refunded ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "从原离岛日计算，延期要找商店办理，不自动转至新口岸。"
+      ],
+      "structured_facts": {
+        "scheme": "海南离岛免税",
+        "anchor": "原离岛日期",
+        "later_departure_window_days": 30,
+        "deferral": "店方可办理",
+        "return_required": [
+          "超过规定时限",
+          "购买后退票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第十三条以原离岛日期为准，规定三十天内可延期、超期或退票应退货。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "anchor",
+        "later_departure_window_days",
+        "deferral",
+        "return_required"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.hainan-same-sku-exchange",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_duty_free_fulfillment",
+      "cities": [
+        "haikou",
+        "sanya",
+        "qionghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "离岛免税品已取走，还能直接换另一个型号吗",
+      "title_en": "Can I switch to another model after Hainan duty-free pickup?",
+      "summary_zh": "提货后的换货要求原货和替换品的品名、货号、规格型号等完全一致，并经海关核准后交付。同价商品也不能据此直接换型号。",
+      "summary_en": "After pickup, an exchange must match the original product name, item number, specifications and model. The shop needs Customs approval before delivery. An equal price does not qualify a different model.",
+      "applicability": {
+        "who": "符合海南离岛免税条件的年满18周岁境外旅客",
+        "when": "已经提货，离开海南后提出换货时",
+        "conditions": [
+          "原免税店已收到换货诉求，按离岛免税品换货办理"
+        ],
+        "limitations": [
+          "监管要求不等于无条件接受换货。未核实境外收寄路径或邮费承担。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单与商品货号、规格、型号，向原免税店售后提出换货要求。",
+        "让店方确认受理条件、寄回地址和核准流程后再交回原货。"
+      ],
+      "actionable_steps_en": [
+        "Check the order, item code, specifications and model. Contact the original duty-free shop about the exchange.",
+        "Confirm acceptance, the return address and approval process with the shop before sending anything back."
+      ],
+      "pitfalls_or_warnings": [
+        "监管要求不等于无条件接受换货。未核实境外收寄路径或邮费承担。"
+      ],
+      "structured_facts": {
+        "scheme": "海南离岛免税",
+        "match_fields": [
+          "品名",
+          "货号",
+          "规格型号"
+        ],
+        "customs_approval_before_delivery": true,
+        "price_match_alone_sufficient": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第十四条要求退换的品名、货号、规格型号等完全一致，经海关核准后交付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "match_fields",
+        "customs_approval_before_delivery",
+        "price_match_alone_sufficient"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.downtown-arrival-reservation",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_duty_free_fulfillment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "市内免税店预订后，能等回中国时再付钱提货吗",
+      "title_en": "Can I reserve downtown and pay on arrival back in China?",
+      "summary_zh": "自 2025 年 11 月 1 日起，市内免税店所在城市设有口岸进境免税店时，政策允许在市内预订、进境时在口岸进境免税店付款提货。这笔按进境免税购物处理。",
+      "summary_en": "Since November 1, 2025, where the city has an arrivals duty-free shop at a port, the policy allows a downtown reservation with payment and collection there on entry. Arrivals duty-free rules apply.",
+      "applicability": {
+        "who": "计划回到中国并希望进境时付款提货的旅客",
+        "when": "下单前确认订单种类时",
+        "conditions": [
+          "需有相应的口岸进境免税店且门店实际提供此服务"
+        ],
+        "limitations": [
+          "不能把已支付的出境订单寄存在口岸等返程。未确认任何特定城市或航站楼已开通预订服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问清订单是否标为「进境免税店付款提货」，核实入境口岸、航站楼及参与柜台。",
+        "保留预订凭证，进境时本人带有效出入境证件和所需凭证到约定进境店办理。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the reservation is for payment on arrival. Verify the arrival port, terminal and participating shop.",
+        "Save the reservation. On entry, go in person to the agreed arrivals shop with your valid travel document and required proof."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把已支付的出境订单寄存在口岸等返程。未确认任何特定城市或航站楼已开通预订服务。"
+      ],
+      "structured_facts": {
+        "effective_from": "2025-11-01",
+        "booking": "市内免税店预订",
+        "payment_and_pickup": "相应口岸进境免税店",
+        "governing_rules": "口岸进境免税店政策",
+        "outbound_order_storage_for_reentry": false
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202510/30/539324/article.html",
+          "publisher": "财政部等五部门（中国政府网）",
+          "tier": "S1",
+          "excerpt": "财关税〔2025〕19号第四、五部分允许符合条件的进境付款提货，并规定生效及衔接原则。"
+        },
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_a972d3aa800343bc8ff6828faefe4664.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "市内免税商店监管办法第十条禁止将出境购买商品寄存口岸后进境提取。"
+        }
+      ],
+      "conflicts": [
+        "2024年办法禁止寄存出境订单后进境提货。2025年新规允许另行预订、进境店付款提货，按订单性质区分。"
+      ],
+      "needs_recheck_fields": [
+        "booking",
+        "payment_and_pickup",
+        "governing_rules"
+      ]
+    },
+    {
+      "id": "cdx_s3.payments_tax_shopping.downtown-rebook-flight",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_duty_free_fulfillment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "市内免税店已买好，改签换城市还能提货吗",
+      "title_en": "Changing departure city after buying downtown duty-free goods",
+      "summary_zh": "普通市内免税店的出境订单要求在实际出境口岸所在城市购买，购买人本人提货。改签后的出境时间仍在原购买之日起 60 日内（含），店方可办延期。改到另一城市不能只看天数。",
+      "summary_en": "For a downtown departure order, the shop must be in the city of the exit port and the buyer must collect in person. The store may defer collection if departure remains within 60 days of purchase, inclusive. A city change needs a separate check.",
+      "applicability": {
+        "who": "购买普通市内免税店出境商品的境外旅客",
+        "when": "已付款后改签国际航班或国际邮轮、或取消出境时",
+        "conditions": [
+          "限从相应机场或邮轮口岸出境提货的订单"
+        ],
+        "limitations": [
+          "不适用海南离岛免税，也不适用进境付款预订。条文没有承诺跨城转单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将原购买日期、新航班或航次、实际出境城市告知原店，先核实能否继续履行。",
+        "符合条件时申请延期，凭本人证件、购物凭证和乘机或乘船凭证提货。超期或取消出境则请原店办理退货。"
+      ],
+      "actionable_steps_en": [
+        "Give the shop your purchase date, revised flight or sailing and actual exit city. Verify whether it can fulfill the order.",
+        "If eligible, request deferred pickup and bring your travel document, purchase receipt and boarding proof. Ask for a return if out of time or the trip is canceled."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用海南离岛免税，也不适用进境付款预订。条文没有承诺跨城转单。"
+      ],
+      "structured_facts": {
+        "scheme": "市内免税出境已购订单",
+        "same_exit_city_required": true,
+        "buyer_collects_personally": true,
+        "anchor": "原购买免税品之日",
+        "window_days_inclusive": 60,
+        "return_required": [
+          "超过规定时限",
+          "取消出境行程"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_a972d3aa800343bc8ff6828faefe4664.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第九、十三、十四条规定购买地和本人提取、验凭单据及改签后以购买日起60日为界。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202510/30/539324/article.html",
+          "publisher": "财政部等五部门（中国政府网）",
+          "tier": "S1",
+          "excerpt": "另有进境店付款提货的预订方式，按进境政策办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "same_exit_city_required",
+        "buyer_collects_personally",
+        "anchor",
+        "window_days_inclusive",
+        "return_required"
+      ]
+    }
+  ]
+}

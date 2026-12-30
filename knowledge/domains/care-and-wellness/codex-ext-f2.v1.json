@@ -1,0 +1,857 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "codex-ext-f2",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_f2.care_and_wellness.pumch-counter-claim",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_checkin",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和国际医疗部商保取号后还要报到吗？",
+      "title_en": "Beijing PUMCH · Insurance counter and outpatient check-in",
+      "summary_zh": "商保取号和报到分两步。先持本人有效护照和保险卡或电子保险卡到通柜窗口办理取号、证卡复印和理赔单，再到自助机报到。",
+      "summary_en": "At the International Medical Services outpatient clinic, take your valid passport and physical or electronic insurance card to the full-service counter. Staff handle ticket collection and document copies there. Complete the claim form, then check in at a kiosk.",
+      "applicability": {
+        "who": "已预约且确认适用商保直付的外籍旅客",
+        "when": "到院取号时",
+        "conditions": [
+          "北京协和医院 · 国际医疗部商保门诊"
+        ],
+        "limitations": [
+          "仅适用本次获确认的商保流程，持卡不保证全额赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带好证件，找到“通柜”标识，办完取号后再确认报到状态。",
+        "可以问：“我办完商保取号了，请问在哪台机器报到？”"
+      ],
+      "actionable_steps_en": [
+        "Look for 通柜, then check that your kiosk check-in went through.",
+        "Ask “I collected my insurance ticket. Which kiosk should I use to check in?”",
+        "我办完商保取号了，请问在哪台机器报到？"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用本次获确认的商保流程，持卡不保证全额赔付。",
+        "An insurance card alone does not guarantee full coverage."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "北京协和医院",
+        "institution_en": "Peking Union Medical College Hospital",
+        "show_staff_zh": "我办完商保取号了，请问在哪台机器报到？",
+        "documents": [
+          "有效护照",
+          "保险卡或电子保险卡"
+        ],
+        "sequence": [
+          "通柜取号及复印",
+          "填写理赔单",
+          "自助机报到"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://ims.pumch.cn/detail/18679.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "商保取号使用本人有效证件、保险卡或电子保险卡，经通柜办理并填写理赔单后自助机报到。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documents",
+        "structured_facts.sequence"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.pumch-change-registration",
+      "domain": "care_and_wellness",
+      "subtopic": "registration_status",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和从国际医疗部转挂普通门诊，为什么提示变更身份？",
+      "title_en": "Beijing PUMCH · Switching from international to general outpatient booking",
+      "summary_zh": "协和普通和特需门诊不支持商业保险记账。原国际医疗部商保患者需在医院 App 或收费窗口切换为非商保身份。回国际医疗部前要重新复核商保身份。",
+      "summary_en": "General and special outpatient clinics do not bill commercial insurance directly under this process. Change your hospital billing status in the PUMCH app or at a cashier. Have it rechecked at the international service counter before returning there.",
+      "applicability": {
+        "who": "已在国际医疗部注册商保身份的旅客",
+        "when": "改挂普通或特需门诊时",
+        "conditions": [
+          "北京协和医院 · 门诊挂号遇到身份变更提示"
+        ],
+        "limitations": [
+          "这里只涉及院内挂号身份，保险事后能否理赔要问保险公司。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对要挂的门诊类别，再请收费窗口说明切换对本次结算的影响。",
+        "可以问：“这是普通门诊的身份切换提示吗？下次回国际医疗部去哪里复核？”"
+      ],
+      "actionable_steps_en": [
+        "Confirm the clinic type and ask the cashier how the change affects this bill.",
+        "Ask “Is this a billing-status change for the general clinic? Where do I reverify it for my next international visit?”",
+        "这是普通门诊的身份切换提示吗？下次回国际医疗部去哪里复核？"
+      ],
+      "pitfalls_or_warnings": [
+        "这里只涉及院内挂号身份，保险事后能否理赔要问保险公司。",
+        "This changes hospital registration status. Ask the insurer about reimbursement."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "北京协和医院",
+        "institution_en": "Peking Union Medical College Hospital",
+        "show_staff_zh": "这是普通门诊的身份切换提示吗？下次回国际医疗部去哪里复核？",
+        "change_channels": [
+          "北京协和医院App",
+          "收费窗口"
+        ],
+        "return_desk": "国际医疗部综合服务窗口"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/medical_notice.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "普通门诊和特需门诊不支持商业保险记账；切回国际医疗部前须到综合服务窗口重新复核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.change_channels",
+        "structured_facts.return_desk"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.pumch-dongdan-gop",
+      "domain": "care_and_wellness",
+      "subtopic": "inpatient_insurance",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和东单国际医疗部住院担保函由谁申请？",
+      "title_en": "Beijing PUMCH Dongdan · Who requests the inpatient payment guarantee?",
+      "summary_zh": "院方流程要求患者本人向保险公司申请住院费用担保函，等医院通知入院日期后，携有效证件和保险卡办理。",
+      "summary_en": "Under the Dongdan international service procedure, the patient requests a guarantee of payment from the insurer. Wait for the hospital to confirm admission and bring valid ID and your insurance card.",
+      "applicability": {
+        "who": "已取得住院单的商保直付患者",
+        "when": "等候入院通知期间",
+        "conditions": [
+          "北京协和医院 · 东单国际医疗部住院"
+        ],
+        "limitations": [
+          "门诊直付不能证明住院已获授权，日期以医院通知为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向保险公司确认担保函的提交方式，再向院方核对国际医疗部门诊住院处或外科楼一层住院处窗口。",
+        "可以问：“担保函收到了吗？我应该去哪个住院处窗口？”"
+      ],
+      "actionable_steps_en": [
+        "Check how the insurer will submit the guarantee. Confirm which admissions desk to use, in the international outpatient area or on the first floor of the surgery building.",
+        "Ask “Have you received the guarantee, and which admissions counter should I use?”",
+        "担保函收到了吗？我应该去哪个住院处窗口？"
+      ],
+      "pitfalls_or_warnings": [
+        "门诊直付不能证明住院已获授权，日期以医院通知为准。",
+        "Outpatient billing does not establish inpatient authorization. Wait for the hospital’s date."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "北京协和医院",
+        "institution_en": "Peking Union Medical College Hospital",
+        "show_staff_zh": "担保函收到了吗？我应该去哪个住院处窗口？",
+        "requested_by": "商保患者本人",
+        "issuer": "保险公司",
+        "paperwork": [
+          "住院费用担保函",
+          "有效身份证件",
+          "保险卡"
+        ],
+        "admissions_desks": [
+          "国际医疗部门诊住院处",
+          "外科楼一层住院处"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://ims.pumch.cn/detail/18679.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "住院提示要求商保患者本人联系保险公司申请担保函，待通知后携证件、保险卡办理。"
+        },
+        {
+          "url": "https://ims.pumch.cn/detail/36562.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "东单院区入院手续可在国际医疗部门诊住院处或外科楼一层住院处窗口办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.requested_by",
+        "structured_facts.issuer",
+        "structured_facts.paperwork",
+        "structured_facts.admissions_desks"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.zhongshan-booking-confirmation",
+      "domain": "care_and_wellness",
+      "subtopic": "appointment_change",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海中山医院国际医疗部如何确认预约和改期？",
+      "title_en": "Shanghai Zhongshan IMC · Confirming or changing an appointment",
+      "summary_zh": "可用电话、邮箱或微信公众号预约，商保客户还可请保险公司客服预约。成功会有短信。改期或取消须至少提前一个工作日通知。",
+      "summary_en": "The IMC lists telephone, email and WeChat booking. Commercial insurance customers can also book via their insurer. Expect an SMS on success. Give at least one working day’s notice to change or cancel.",
+      "applicability": {
+        "who": "持护照预约国际医疗部的旅客",
+        "when": "预约提交后或行程变化时",
+        "conditions": [
+          "复旦大学附属中山医院国际医疗部 · 国际医疗部门诊预约"
+        ],
+        "limitations": [
+          "不要把发出邮件当成预约成功。境外号码能否收信需核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "未收到短信就向院方核对。改约可用电话、邮件、公众号或小程序。到院带护照，商保客户带直结卡。",
+        "可以问：“我没收到预约短信，能帮我核对日期和预约状态吗？”"
+      ],
+      "actionable_steps_en": [
+        "If the SMS is missing, verify with the IMC. To change a booking use phone, email, WeChat official account or mini program. Bring your passport and any applicable direct billing card.",
+        "Ask “I have not received the SMS. Could you check my appointment date and status?”",
+        "我没收到预约短信，能帮我核对日期和预约状态吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "不要把发出邮件当成预约成功。境外号码能否收信需核实。",
+        "An email request alone does not confirm a slot. Verify SMS delivery to overseas numbers."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "复旦大学附属中山医院国际医疗部",
+        "institution_en": "Zhongshan Hospital, Fudan University · International Medical Center",
+        "show_staff_zh": "我没收到预约短信，能帮我核对日期和预约状态吗？",
+        "booking_phone": "400-626-0121",
+        "booking_email": "customer.service@zs-hospital.sh.cn",
+        "confirmation": "SMS",
+        "change_notice_min_working_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+          "publisher": "复旦大学附属中山医院国际医疗部",
+          "tier": "S1",
+          "excerpt": "预约信息列明电话、邮箱、微信公众号、保险公司客服及成功短信，变更或取消至少提前一个工作日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_phone",
+        "structured_facts.booking_email",
+        "structured_facts.confirmation",
+        "structured_facts.change_notice_min_working_days"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.zhongshan-imc-payment",
+      "domain": "care_and_wellness",
+      "subtopic": "payment_methods",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海中山医院国际医疗部可以用外币信用卡付款吗？",
+      "title_en": "Shanghai Zhongshan IMC · Paying with a foreign-currency credit card",
+      "summary_zh": "国际医疗部列出的付款方式包括信用卡（含外币卡）、现金、微信及支付宝。实际能否刷某张卡需由现场收银确认。",
+      "summary_en": "The IMC lists credit cards including foreign-currency cards, cash, WeChat and Alipay among its payment methods. Ask the cashier about your particular card.",
+      "applicability": {
+        "who": "计划现场自费结算的旅客",
+        "when": "缴费前",
+        "conditions": [
+          "复旦大学附属中山医院国际医疗部 · 国际医疗部财务说明"
+        ],
+        "limitations": [
+          "官网没有承诺所有境外卡、所有终端都能成功交易。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问收银台是否支持手中卡种，并核对本次应付金额和可用的其他方式。",
+        "可以问：“这里可以刷这张外币信用卡吗？如果刷不了，可以付现金吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the card network, the amount due and available alternatives with the cashier.",
+        "Ask “Can you accept this foreign-currency credit card here? If it fails, can I pay cash?”",
+        "这里可以刷这张外币信用卡吗？如果刷不了，可以付现金吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "官网没有承诺所有境外卡、所有终端都能成功交易。",
+        "The page does not guarantee every overseas card or payment terminal will work."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "复旦大学附属中山医院国际医疗部",
+        "institution_en": "Zhongshan Hospital, Fudan University · International Medical Center",
+        "show_staff_zh": "这里可以刷这张外币信用卡吗？如果刷不了，可以付现金吗？",
+        "listed_payment_examples": [
+          "信用卡（含外币卡）",
+          "现金",
+          "微信",
+          "支付宝"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.zs-hospital.sh.cn/guoji/channel/5344.html",
+          "publisher": "复旦大学附属中山医院国际医疗部",
+          "tier": "S1",
+          "excerpt": "付款方式包括现金、微信、支付宝和信用卡（含外币卡）等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_payment_examples"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.zhongshan-discharge-documents",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_documents",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海中山医院国际医疗部出院时领发票还是签结算单？",
+      "title_en": "Shanghai Zhongshan IMC · Discharge documents by billing type",
+      "summary_zh": "自费和商保后理赔患者办完出院手续可取住院发票及费用清单。商保直付流程则要求签字确认出院结算单，并提供费用清单。",
+      "summary_en": "After discharge formalities, self-paying patients and those claiming later can obtain an inpatient invoice and itemized charges. Under direct billing, patients sign the discharge statement and receive an itemized list.",
+      "applicability": {
+        "who": "出院后准备理赔或核账的患者",
+        "when": "办理出院结算时",
+        "conditions": [
+          "复旦大学附属中山医院国际医疗部 · 国际医疗部住院财务手续"
+        ],
+        "limitations": [
+          "凭证因结算类型不同，英文版本及理赔结果需另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认入院登记的费用类型，再向财务核对手中的单据是否符合保险公司清单。",
+        "可以问：“我是商保后理赔，能给我住院发票和费用清单吗？”"
+      ],
+      "actionable_steps_en": [
+        "Confirm how you were registered and compare the documents from finance with the insurer’s checklist.",
+        "Ask “I will claim later. May I have the inpatient invoice and itemized list?”",
+        "我是商保后理赔，能给我住院发票和费用清单吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "凭证因结算类型不同，英文版本及理赔结果需另核。",
+        "Confirm translation availability and claim eligibility separately."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "复旦大学附属中山医院国际医疗部",
+        "institution_en": "Zhongshan Hospital, Fudan University · International Medical Center",
+        "show_staff_zh": "我是商保后理赔，能给我住院发票和费用清单吗？",
+        "self_pay_or_claim_later": [
+          "住院发票",
+          "费用清单"
+        ],
+        "direct_billing": [
+          "签字确认出院结算单",
+          "领取费用清单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.zs-hospital.sh.cn/guoji/channel/5344.html",
+          "publisher": "复旦大学附属中山医院国际医疗部",
+          "tier": "S1",
+          "excerpt": "对账单一节分别列明自费、商保后理赔与商保结算时取得或签认的凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.self_pay_or_claim_later",
+        "structured_facts.direct_billing"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.nansha-passport-verification",
+      "domain": "care_and_wellness",
+      "subtopic": "passport_registration",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州中山一院南沙院区用外国护照去哪里实名？",
+      "title_en": "Guangzhou · Passport verification at FAH-SYSU Nansha",
+      "summary_zh": "院方把外国人士持护照列在人工办理一栏。前往临床诊疗中心一楼大堂服务中心人工窗口。",
+      "summary_en": "The Nansha guide directs foreign passport holders to the staffed service center counter in the first-floor lobby of the Clinical Care Center (临床诊疗中心). Complete identity verification before booking.",
+      "applicability": {
+        "who": "首次用外国护照办理实名的旅客",
+        "when": "预约或挂号前",
+        "conditions": [
+          "中山大学附属第一医院南沙院区 · 南沙院区门诊实名"
+        ],
+        "limitations": [
+          "实名完成后仍需挂号，不能保证当日有号。该位置限南沙院区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带本人有效护照，先办实名，再确认挂号渠道。",
+        "可以问：“我用外国护照，想先办实名。办好后在哪里挂号？”"
+      ],
+      "actionable_steps_en": [
+        "Bring your valid passport, complete verification and then ask how to register for a slot.",
+        "Ask “I have a foreign passport. Where can I verify my identity and then book an appointment?”",
+        "我用外国护照，想先办实名。办好后在哪里挂号？"
+      ],
+      "pitfalls_or_warnings": [
+        "实名完成后仍需挂号，不能保证当日有号。该位置限南沙院区。",
+        "Verification does not reserve a slot. This location is specific to Nansha."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "中山大学附属第一医院南沙院区",
+        "institution_en": "First Affiliated Hospital, Sun Yat-sen University · Nansha campus",
+        "show_staff_zh": "我用外国护照，想先办实名。办好后在哪里挂号？",
+        "document": "外国护照",
+        "counter": "临床诊疗中心一楼大堂服务中心人工窗口",
+        "prerequisite": "先实名后预约挂号"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28961",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "外国人士持护照可到临床诊疗中心1楼大堂服务中心人工窗口办理实名认证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.document",
+        "structured_facts.counter",
+        "structured_facts.prerequisite"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.nansha-cancel-booking",
+      "domain": "care_and_wellness",
+      "subtopic": "appointment_cancellation",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州中山一院南沙院区预约号和当日号怎么退？",
+      "title_en": "Guangzhou · Canceling advance and same-day registrations at Nansha",
+      "summary_zh": "预约号按院方指引在就诊前一天23时前通过原预约途径取消，费用原路返还。符合退号条件的当日号凭挂号凭证在当班时间内办理。",
+      "summary_en": "For advance bookings, cancel through the original channel before 23:00 local time on the preceding day. Refunds go back through that channel. Eligible same-day registrations require proof of registration during the same clinic session.",
+      "applicability": {
+        "who": "行程变化需要取消门诊的旅客",
+        "when": "无法按约到院时",
+        "conditions": [
+          "中山大学附属第一医院南沙院区 · 南沙院区门诊挂号"
+        ],
+        "limitations": [
+          "退号资格以院方审核为准，当班只覆盖相应出诊时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看凭证上的就诊时段。需要窗口办理时，问临床诊疗中心一楼门诊收费处1号或2号窗口。",
+        "可以问：“这是当日号，现在还在当班时间内，可以退号吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check the session on your registration slip. For in-person help, ask at outpatient cashier window 1 or 2 on the first floor of 临床诊疗中心.",
+        "Ask “This is a same-day registration. Can I cancel it during this session?”",
+        "这是当日号，现在还在当班时间内，可以退号吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "退号资格以院方审核为准，当班只覆盖相应出诊时段。",
+        "Eligibility is subject to hospital review. The clinic session does not span the entire day."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "中山大学附属第一医院南沙院区",
+        "institution_en": "First Affiliated Hospital, Sun Yat-sen University · Nansha campus",
+        "show_staff_zh": "这是当日号，现在还在当班时间内，可以退号吗？",
+        "advance_cancel_before": "就诊前一天23:00（北京时间）",
+        "advance_channel": "原预约途径",
+        "same_day": "符合条件且在当班时间内持挂号凭证",
+        "cashier_windows": [
+          "1号",
+          "2号"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28962",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "退号一节区分预约挂号前一天23时前原途径取消及当日号凭证当班退号，并列门诊收费窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.advance_cancel_before",
+        "structured_facts.advance_channel",
+        "structured_facts.same_day",
+        "structured_facts.cashier_windows"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.nansha-invoice-print",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_documents",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州中山一院南沙院区在哪里打印门诊清单和电子票据？",
+      "title_en": "Guangzhou · Printing outpatient receipts at Nansha",
+      "summary_zh": "南沙院区把门诊收费清单和电子票据的自助打印点列在临床诊疗中心负一楼至四楼。页面未交代外国护照怎么在机器上识别。",
+      "summary_en": "The Nansha campus lists kiosks on B1 through floor 4 of 临床诊疗中心 for printing outpatient itemized charges and electronic receipts. The guide does not specify how a kiosk reads foreign passports.",
+      "applicability": {
+        "who": "自费后需整理理赔资料的旅客",
+        "when": "完成门诊缴费后",
+        "conditions": [
+          "中山大学附属第一医院南沙院区 · 南沙院区门诊票据"
+        ],
+        "limitations": [
+          "这里只核实打印地点，未确认可以用外国护照直接刷机或获得英文单据。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按保险公司要求分别核对清单和票据。机器找不到记录时请现场人员协助。",
+        "可以问：“我是护照建档的，怎么打印门诊收费清单和电子票据？”"
+      ],
+      "actionable_steps_en": [
+        "Check both documents against the insurer’s requirements. If the kiosk cannot locate your record, ask staff for assistance.",
+        "Ask “I registered with a passport. How can I print an itemized outpatient bill and the electronic receipt?”",
+        "我是护照建档的，怎么打印门诊收费清单和电子票据？"
+      ],
+      "pitfalls_or_warnings": [
+        "这里只核实打印地点，未确认可以用外国护照直接刷机或获得英文单据。",
+        "Passport scanning and English printouts are unconfirmed."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "中山大学附属第一医院南沙院区",
+        "institution_en": "First Affiliated Hospital, Sun Yat-sen University · Nansha campus",
+        "show_staff_zh": "我是护照建档的，怎么打印门诊收费清单和电子票据？",
+        "print_location": "临床诊疗中心负1至4楼自助机",
+        "documents": [
+          "门诊收费清单",
+          "电子票据"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28972",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "门诊收费清单和电子票据打印指引列临床诊疗中心负1至4楼自助机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.print_location",
+        "structured_facts.documents"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.hkuszh-english-phone",
+      "domain": "care_and_wellness",
+      "subtopic": "english_booking",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院普通门诊和国际医疗中心的英文预约电话一样吗？",
+      "title_en": "Shenzhen HKU-SZH · Which number should a passport holder call?",
+      "summary_zh": "院方外籍预约指南图3将普通门诊英文热线 +86 755 8691 3366 与国际医疗中心深圳电话 +86 755 8691 3388 分开列出。",
+      "summary_en": "The hospital’s foreign-patient guide lists +86 755 8691 3366 for the general outpatient English line and +86 755 8691 3388 for the International Medical Center in Shenzhen.",
+      "applicability": {
+        "who": "持外国护照需要英文预约的旅客",
+        "when": "致电预约前",
+        "conditions": [
+          "香港大学深圳医院 · 普通门诊与国际医疗中心（IMC）"
+        ],
+        "limitations": [
+          "现场不保证当天有号，只在核实的医院渠道提供证件信息。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先选门诊类型。致电医院时备好护照全名、护照号、出生日期、联系电话和科室。也可到院咨询自助机或人工窗口。",
+        "可以问：“我想用护照约普通门诊，请问可以用英文办理吗？”"
+      ],
+      "actionable_steps_en": [
+        "Choose the service first. Have your passport name, passport number, birth date, contact number and department ready when calling the hospital. Kiosks and counters are also listed for on-site booking.",
+        "Ask “Can I book a general outpatient appointment in English with my passport?”",
+        "我想用护照约普通门诊，请问可以用英文办理吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "现场不保证当天有号，只在核实的医院渠道提供证件信息。",
+        "Same-day slots are not guaranteed. Give ID details only through verified hospital channels."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "香港大学深圳医院",
+        "institution_en": "The University of Hong Kong-Shenzhen Hospital",
+        "show_staff_zh": "我想用护照约普通门诊，请问可以用英文办理吗？",
+        "general_english": "+8675586913366",
+        "imc_shenzhen": "+8675586913388",
+        "phone_booking_fields": [
+          "护照全名",
+          "护照号",
+          "出生日期",
+          "联系电话",
+          "就诊科室"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/mjzjyxz/content/post_1993833.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "院方外籍预约指南列出五项预约资料和现场渠道，提示当日号源无保证。"
+        },
+        {
+          "url": "https://www.hku-szh.org/img/1/1099/1099081/1993833.png",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "图3电话预约一栏分别列出普通门诊英文热线和 IMC 深圳、香港号码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.general_english",
+        "structured_facts.imc_shenzhen",
+        "structured_facts.phone_booking_fields"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.hkuszh-insurance-voucher",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_voucher",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院国际医疗中心直付表里的 OP、IP 和 GOP 怎么读？",
+      "title_en": "Shenzhen HKU-SZH · Reading OP, IP and GOP on the IMC billing list",
+      "summary_zh": "对照中英文表，部分机构门诊（OP）用直结卡，住院（IP）用费用担保函（GOP）。有的机构只列担保函，具体看对应行。",
+      "summary_en": "In the IMC tables, some partners list a direct billing card for outpatient care (OP) and a guarantee of payment (GOP) for inpatient care (IP). Other rows list a GOP without that split.",
+      "applicability": {
+        "who": "需要核对保险直付凭证的旅客",
+        "when": "确认保险直付资格前",
+        "conditions": [
+          "香港大学深圳医院 · 国际医疗中心直付合作机构名单"
+        ],
+        "limitations": [
+          "合作名单不等于个人保单已获批，不外推至普通门诊。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在院方表中找对应机构，向保险公司明确本次门诊或住院所需凭证和自付部分。",
+        "可以问：“我的保单这次门诊能用直结卡吗？还需要担保函吗？”"
+      ],
+      "actionable_steps_en": [
+        "Locate the matching row and confirm the document and your share of the bill with the insurer for this visit.",
+        "Ask “Can I use a direct billing card for this outpatient visit, or is a payment guarantee also needed?”",
+        "我的保单这次门诊能用直结卡吗？还需要担保函吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "合作名单不等于个人保单已获批，不外推至普通门诊。",
+        "A listed partner does not establish individual coverage. This list is specific to the IMC."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "香港大学深圳医院",
+        "institution_en": "The University of Hong Kong-Shenzhen Hospital",
+        "show_staff_zh": "我的保单这次门诊能用直结卡吗？还需要担保函吗？",
+        "voucher_terms": {
+          "OP": "门诊",
+          "IP": "住院",
+          "DB card": "直结卡",
+          "GOP": "费用担保函"
+        },
+        "check_with": "承保机构"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/en/imc/IMCServices/InsuranceServices/index.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "Direct Billing List · Voucher examples include DB card (OP), GOP (IP) and GOP."
+        },
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/gjylzx/fwjs/bxfw/index.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "中文直付合作机构表列示直结卡（门诊）、担保函（住院）等凭证，具体取决于个人保险。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.voucher_terms",
+        "structured_facts.check_with"
+      ]
+    },
+    {
+      "id": "cdx_f2.care_and_wellness.hkuszh-foreign-record-copy",
+      "domain": "care_and_wellness",
+      "subtopic": "records_copy",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院外籍患者出院后能用微信申请病历复印吗？",
+      "title_en": "Shenzhen HKU-SZH · Getting inpatient records with foreign ID",
+      "summary_zh": "医院说明微信复印小程序暂不能识别外籍身份证件。外籍患者须到住院部 B 栋负一楼住院便民服务中心复印窗口办理。",
+      "summary_en": "The hospital says its WeChat records-copy service cannot currently recognize foreign IDs. Foreign patients should apply at the copy counter in the inpatient service center on B1 of inpatient building B.",
+      "applicability": {
+        "who": "用外国证件申请住院病历复印的旅客",
+        "when": "出院后、离深前",
+        "conditions": [
+          "香港大学深圳医院 · 住院病历复印窗口"
+        ],
+        "limitations": [
+          "仅限出院后病历复印，不能由网上挂号成功推断可以微信复印。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向保险公司确认需要哪些页和份数，携有效身份证明去窗口。委托他人前先向病案管理科确认授权材料。",
+        "可以问：“我用外国护照，想复印住院病历用于理赔。需要带哪些证明？”"
+      ],
+      "actionable_steps_en": [
+        "Ask the insurer which pages and how many copies it needs. Bring valid identification to the counter. Check authorization requirements before using a representative.",
+        "Ask “I use a foreign passport and need inpatient records for a claim. Which documents should I bring?”",
+        "我用外国护照，想复印住院病历用于理赔。需要带哪些证明？"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限出院后病历复印，不能由网上挂号成功推断可以微信复印。",
+        "Online booking access does not establish eligibility for online records requests."
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限院方公开的非诊疗办事流程，不作临床判断、费用估算或保险承诺。",
+        "institution_zh": "香港大学深圳医院",
+        "institution_en": "The University of Hong Kong-Shenzhen Hospital",
+        "show_staff_zh": "我用外国护照，想复印住院病历用于理赔。需要带哪些证明？",
+        "foreign_id_channel": "现场窗口",
+        "wechat_foreign_id_supported": false,
+        "desk": "住院部B栋负一楼住院便民服务中心复印窗口",
+        "notice_date": "2026-12-16"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_776793.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "病历复印须知特别说明外籍证件暂不能由微信小程序识别，外籍患者需到医院窗口办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.foreign_id_channel",
+        "structured_facts.wechat_foreign_id_supported",
+        "structured_facts.desk",
+        "structured_facts.notice_date"
+      ]
+    }
+  ]
+}

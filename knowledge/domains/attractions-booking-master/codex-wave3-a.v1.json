@@ -1,0 +1,1170 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave3-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a4.booking_rules.shaanxi-child-quota",
+      "domain": "booking_rules",
+      "subtopic": "child_admission",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陕历博本馆只有成人约到票，孩子能一起进吗？",
+      "title_en": "Can children join an adult booking at Shaanxi History Museum?",
+      "summary_zh": "本馆6周岁及以下或身高不超过1.4米的儿童免预约。满足一项即可，每位已成功预约的成人最多带两名。",
+      "summary_en": "At the main museum, children aged six or younger OR no taller than 140 cm need no separate reservation. Each booked adult can bring up to two qualifying children.",
+      "applicability": {
+        "who": "持本馆预约的成人与同行儿童",
+        "when": "核对全家名额时",
+        "conditions": [
+          "西安本馆常规入馆"
+        ],
+        "limitations": [
+          "不要套用秦汉馆的免带原件规则或特展规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对孩子年龄或身高，确认成人订单成功。",
+        "若超过两名或不符合条件，向馆方核对其余孩子的预约要求。"
+      ],
+      "actionable_steps_en": [
+        "Check age or height and confirm the adult booking.",
+        "Ask the museum about additional bookings if there are more than two or a child does not qualify."
+      ],
+      "pitfalls_or_warnings": [
+        "不要套用秦汉馆的免带原件规则或特展规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "陕西历史博物馆本馆",
+        "venue_en": "Shaanxi History Museum, main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西安本馆常规入馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "age_lte": 6,
+        "height_cm_lte": 140,
+        "condition_join": "OR",
+        "max_exempt_children_per_booked_adult": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/guide.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "可由已成功预约的成年人携带参观，一位成年人最多可携带两名儿童"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.shaanxi-missing-original",
+      "domain": "booking_rules",
+      "subtopic": "missing_id",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陕历博本馆忘带证件原件怎么办？",
+      "title_en": "Forgot the original ID for a Shaanxi History Museum visit?",
+      "summary_zh": "本人可带电子身份证或派出所出具的身份证明，连同成功订单，去本馆南门综合服务窗口换入馆凭证。",
+      "summary_en": "Go in person to the South Gate service window with your confirmed order and either an electronic Chinese ID or identity proof issued by a police station.",
+      "applicability": {
+        "who": "能提供所列替代证明的已预约观众",
+        "when": "预约时段内检票前",
+        "conditions": [
+          "本馆南门证件核验"
+        ],
+        "limitations": [
+          "不证明护照照片、换发的新护照或姓名不符订单可以通行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好成功订单和馆方认可的身份证明，亲自到南门综合服务窗口。",
+        "换取凭证后再检票。只有护照照片时先请窗口确认。"
+      ],
+      "actionable_steps_en": [
+        "Bring the order and accepted proof to 南门综合服务窗口 in person.",
+        "Get the entry slip before ticket inspection. Do not rely on a passport photo as a substitute."
+      ],
+      "pitfalls_or_warnings": [
+        "不证明护照照片、换发的新护照或姓名不符订单可以通行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "陕西历史博物馆本馆",
+        "venue_en": "Shaanxi History Museum, main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "本馆南门证件核验",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter": "南门综合服务窗口",
+        "proof_options": [
+          "电子身份证",
+          "派出所出具的身份证明"
+        ],
+        "order_required": true,
+        "new_passport_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/guide.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "前往馆南门综合服务窗口兑换入馆凭证后检票入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "new_passport_accepted"
+      ]
+    },
+    {
+      "id": "cdx_a4.booking_rules.nnhm-family-originals",
+      "domain": "booking_rules",
+      "subtopic": "child_admission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京国家自然博物馆能现场给孩子补约吗？",
+      "title_en": "Can a child be added at the National Natural History Museum gate?",
+      "summary_zh": "儿童也须提前预约，未满12岁不能单独预约。现场不办理预约。已预约的外籍观众须携护照原件到窗口取票。",
+      "summary_en": "Children need reservations too. Under-12s cannot book alone. There is no on-site booking. Foreign visitors with reservations collect tickets at the window with their original passports.",
+      "applicability": {
+        "who": "有儿童同行的散客",
+        "when": "出发前及现场取票时",
+        "conditions": [
+          "北京国家自然博物馆常规入馆"
+        ],
+        "limitations": [
+          "窗口取票不能代替预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官网或官微为孩子和成人预约，逐人核对成功通知。",
+        "护照预约的家庭成员各带预约用护照原件到窗口。"
+      ],
+      "actionable_steps_en": [
+        "Book through the museum website or official WeChat account and check each confirmation.",
+        "Take each passport holder’s original booking document to the ticket window."
+      ],
+      "pitfalls_or_warnings": [
+        "窗口取票不能代替预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家自然博物馆",
+        "venue_en": "National Natural History Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京国家自然博物馆常规入馆",
+        "notice_date": "2025-06-18",
+        "source_dates": [
+          {
+            "notice_date": "2025-06-18",
+            "page_date": "2025-06-18"
+          }
+        ],
+        "child_booking_required": true,
+        "under_12_can_book_alone": false,
+        "on_site_booking": false,
+        "passport_collection": "窗口取票"
+      },
+      "sources": [
+        {
+          "url": "https://wap.nnhm.org.cn/cgzx/cgxx/index.shtml",
+          "publisher": "国家自然博物馆",
+          "tier": "S1",
+          "excerpt": "老年人、儿童也需提前完成预约。我馆提供个人预约和团体预约，不接受现场预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.nnhm-missed-admission",
+      "domain": "booking_rules",
+      "subtopic": "late_admission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京国家自然博物馆快迟到，能退票再约当天另一场吗？",
+      "title_en": "Can I rebook a later slot today at Beijing’s natural history museum?",
+      "summary_zh": "错过预约入馆时段会被拒入。退票后不能重新预约当日门票，逾期未退且未到记一次爽约。",
+      "summary_en": "Missing the admission slot means no entry. Cancellation prevents another booking for the same date. Missing the slot without cancelling counts as a no-show.",
+      "applicability": {
+        "who": "已约入馆的散客",
+        "when": "入馆时段结束前",
+        "conditions": [
+          "北京国家自然博物馆入馆预约"
+        ],
+        "limitations": [
+          "不能用全天停入时间替代个人时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单时段。确定赶不上须在截止前申请退票。",
+        "另选可预约日期，不能退票改到当天下午。"
+      ],
+      "actionable_steps_en": [
+        "Check your slot. If you cannot make it, cancel before it ends.",
+        "Look for another date. Cancelling will not let you switch to this afternoon."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用全天停入时间替代个人时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家自然博物馆",
+        "venue_en": "National Natural History Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京国家自然博物馆入馆预约",
+        "notice_date": "2025-06-18",
+        "source_dates": [
+          {
+            "notice_date": "2025-06-18",
+            "page_date": "2025-06-18"
+          }
+        ],
+        "same_day_rebooking_after_cancel": false,
+        "late_entry": false,
+        "cancel_before": "预约时段截止时间"
+      },
+      "sources": [
+        {
+          "url": "https://wap.nnhm.org.cn/cgzx/cgxx/index.shtml",
+          "publisher": "国家自然博物馆",
+          "tier": "S1",
+          "excerpt": "退票后将无法重复预约当日门票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.nnhm-missed-tour",
+      "domain": "booking_rules",
+      "subtopic": "missed_meeting",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京国家自然博物馆已进馆，错过收费讲解怎么办？",
+      "title_en": "Already inside Beijing’s natural history museum but missed the paid tour?",
+      "summary_zh": "收费讲解应提前10分钟到咨询台核验并领耳机。已进馆但迟到者可去展厅与讲解员会合，迟到不退票。",
+      "summary_en": "Check in ten minutes before the paid tour for ID verification and a headset. If already inside but late, find the guide in the gallery. Lateness does not entitle you to a refund.",
+      "applicability": {
+        "who": "已入馆并预约收费讲解的观众",
+        "when": "讲解集合前后",
+        "conditions": [
+          "北京国家自然博物馆收费讲解"
+        ],
+        "limitations": [
+          "仅限已入馆者，不能补救门票时段过期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到咨询台确认讲解对应展厅。",
+        "讲解已开始就去展厅找穿官方讲解马甲的讲解员。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the gallery at the information desk.",
+        "Join the guide wearing the museum’s official guide vest inside the gallery."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限已入馆者，不能补救门票时段过期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家自然博物馆",
+        "venue_en": "National Natural History Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京国家自然博物馆收费讲解",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "check_in_minutes_early": 10,
+        "check_in": "咨询台",
+        "late_join": "展厅内",
+        "late_refund": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nnhm.org.cn/cgzx/wap_index.shtml",
+          "publisher": "国家自然博物馆",
+          "tier": "S1",
+          "excerpt": "如有观众迟到，请自行至展厅内与讲解员汇合"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.shanghai-discovery-late",
+      "domain": "booking_rules",
+      "subtopic": "activity_booking",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海自然博物馆探索中心约到课，还要买入馆票吗？",
+      "title_en": "Does a Discovery Center workshop include Shanghai Natural History Museum entry?",
+      "summary_zh": "免费活动预约不含入馆票。每人一券，本人须到地下二层探索中心前台核验，迟到不能参加。",
+      "summary_en": "A free activity reservation excludes museum admission. Each participant needs a voucher and must check in personally at the B2 Discovery Center desk. Late arrivals cannot join.",
+      "applicability": {
+        "who": "预约探索中心个人课程的家庭",
+        "when": "活动开始前",
+        "conditions": [
+          "上海自然博物馆探索中心个人活动"
+        ],
+        "limitations": [
+          "不能转让或代约。取消不足一小时按爽约处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "另备入馆票，预留到地下二层的时间。",
+        "本人出示身份证或预约二维码。不能参加时至少提前一小时取消。"
+      ],
+      "actionable_steps_en": [
+        "Arrange admission separately and allow time to reach B2.",
+        "Present your ID card or booking QR code. Cancel at least an hour ahead if unable to attend."
+      ],
+      "pitfalls_or_warnings": [
+        "不能转让或代约。取消不足一小时按爽约处理。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海自然博物馆",
+        "venue_en": "Shanghai Natural History Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上海自然博物馆探索中心个人活动",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "admission_included": false,
+        "desk": "地下二层探索中心前台",
+        "late_entry": false,
+        "min_cancel_lead_minutes": 60
+      },
+      "sources": [
+        {
+          "url": "https://www.snhm.org.cn/jyhd/hdyy.htm",
+          "publisher": "上海自然博物馆",
+          "tier": "S1",
+          "excerpt": "活动免费预约，但须购买上海自然博物馆门票进馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.tiantan-phone-verification",
+      "domain": "booking_rules",
+      "subtopic": "foreign_phone",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天坛公园用境外手机号验证失败怎么办？",
+      "title_en": "Can I buy Temple of Heaven admission if phone verification fails?",
+      "summary_zh": "北京市12345答复列明，无法完成线上验证的游客可以带有效身份证件到天坛公园门区综合服务窗口，请工作人员代为下单。",
+      "summary_en": "Beijing’s 12345 service confirms that visitors who cannot complete online verification can bring valid ID to a comprehensive service window at the park gate for staff-assisted booking.",
+      "applicability": {
+        "who": "境外号码验证不成功或无法使用微信的散客",
+        "when": "游园当日咨询购票时",
+        "conditions": [
+          "天坛公园门票"
+        ],
+        "limitations": [
+          "不承诺园内古建联票有余票或当天开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带有效身份证件到门区找“综合服务窗口”。",
+        "说明需要协助购票，确认票种和开放区域后再付款。"
+      ],
+      "actionable_steps_en": [
+        "Bring valid ID and look for 综合服务窗口 at the park entrance.",
+        "Request assisted ticketing. Check ticket type and accessible sites before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺园内古建联票有余票或当天开放。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天坛公园",
+        "venue_en": "Temple of Heaven Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "天坛公园门票",
+        "notice_date": "2025-07-22",
+        "source_dates": [
+          {
+            "notice_date": "2025-07-22",
+            "page_date": "2025-07-22"
+          }
+        ],
+        "failed_step": "线上手机验证",
+        "counter": "门区综合服务窗口",
+        "assisted_purchase": true,
+        "required": "有效身份证件"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202507/t20250722_4155052.html",
+          "publisher": "北京市人民政府英文网站（12345在线答复）",
+          "tier": "S1",
+          "excerpt": "The staff will place the order for you."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.chengdu-email-counter",
+      "domain": "booking_rules",
+      "subtopic": "foreign_phone",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都博物馆没有大陆手机号，邮件预约后怎么进馆？",
+      "title_en": "How do I book Chengdu Museum by email and get in with a passport?",
+      "summary_zh": "境外观众可在预约系统外语版用邮箱接收验证码完成预约。使用护照预约后，凭预约用证件到馆外观众服务中心票务窗口办理换票。",
+      "summary_en": "Overseas visitors can use an email verification code on the foreign-language booking site. With a confirmed passport booking, take the original passport to the ticket window at the visitor service center outside the museum.",
+      "applicability": {
+        "who": "没有微信或国内手机号的境外散客",
+        "when": "从预约到检票前",
+        "conditions": [
+          "成都博物馆散客常规参观"
+        ],
+        "limitations": [
+          "验证码仅用于预约流程，人工换票不保证未预约者入馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "切换外语版，填邮箱和收到的验证码，提交后查看预约结果。",
+        "先找馆外“观众服务中心”票务窗口，同行已约儿童另查系统生成的二维码。"
+      ],
+      "actionable_steps_en": [
+        "Select the foreign-language version. Enter your email and code, submit and check the booking result.",
+        "Find 观众服务中心 before joining the entry line. For booked children check their individual QR codes."
+      ],
+      "pitfalls_or_warnings": [
+        "验证码仅用于预约流程，人工换票不保证未预约者入馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都博物馆",
+        "venue_en": "Chengdu Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "成都博物馆散客常规参观",
+        "notice_date": "2026-02-11",
+        "source_dates": [
+          {
+            "notice_date": "2026-02-11",
+            "page_date": "2026-02-11"
+          },
+          {
+            "notice_date": "2024-07-05",
+            "page_date": "2024-07-05"
+          }
+        ],
+        "email_verification": true,
+        "passport_exchange": "馆外观众服务中心票务窗口",
+        "child_verification": "预约生成二维码",
+        "email_available_from": "2024-07-08"
+      },
+      "sources": [
+        {
+          "url": "https://www.cdmuseum.com/xinwen/202602/4250.html",
+          "publisher": "成都博物馆",
+          "tier": "S1",
+          "excerpt": "我们的人工窗口将继续提供换票、咨询等协助服务"
+        },
+        {
+          "url": "https://www.cdmuseum.com/xinwen/202407/3690.html",
+          "publisher": "成都博物馆",
+          "tier": "S1",
+          "excerpt": "进入成博预约系统外语版本，输入您的邮箱地址"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.chimelong-document-correction",
+      "domain": "booking_rules",
+      "subtopic": "id_change",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海长隆证件号填错，改会员资料能同时改门票吗？",
+      "title_en": "Can editing a Chimelong profile fix a passport number on an Ocean Kingdom ticket?",
+      "summary_zh": "已确认的乐园门票不能直接修改。会员资料可按规则申请一次证件号更正，仅限个别数字或字母填错等列明情况。换发护照取得新号码不在这项更正范围内。",
+      "summary_en": "Confirmed tickets cannot be edited directly. Membership rules allow a one-time ID-number correction in specified cases such as a mistyped digit or letter. A new passport number after renewal is outside that correction rule.",
+      "applicability": {
+        "who": "证件信息有误或已换证的实名游客",
+        "when": "发现错误后、检票前",
+        "conditions": [
+          "珠海长隆海洋王国一般门票与会员资料"
+        ],
+        "limitations": [
+          "不承诺免费退票、原票保留或凭新旧护照直接入园。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分会员资料与已出票订单。资料笔误可向长隆官方人工客服申请审核。",
+        "门票证件不符先查原订单退改条件和余票，联系官方核对是否须退订重购。"
+      ],
+      "actionable_steps_en": [
+        "Check the profile and ticket separately. Ask official member support to review an eligible typo.",
+        "For a ticket mismatch, check refund terms and availability. Ask the operator whether cancellation and rebooking are needed."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺免费退票、原票保留或凭新旧护照直接入园。"
+      ],
+      "structured_facts": {
+        "venue_zh": "珠海长隆海洋王国",
+        "venue_en": "Chimelong Ocean Kingdom, Zhuhai",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "珠海长隆海洋王国一般门票与会员资料",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "ticket_direct_edit": false,
+        "profile_correction_limit": 1,
+        "renewal_covered_by_profile_typo_rule": false,
+        "renewed_passport_admission": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/question/",
+          "publisher": "珠海长隆度假区",
+          "tier": "S1",
+          "excerpt": "一经预订成功即不可更改"
+        },
+        {
+          "url": "https://www.chimelong.com/member/news/?wTab=7",
+          "publisher": "长隆欢享家会员俱乐部",
+          "tier": "S1",
+          "excerpt": "其他情形下将无法更改证件号码"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "renewed_passport_admission"
+      ]
+    },
+    {
+      "id": "cdx_a4.booking_rules.po-pin-chau-same-day",
+      "domain": "booking_rules",
+      "subtopic": "same_day_standby",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "破边洲段没约到或迟到，当天还能进吗？",
+      "title_en": "Same-day openings and missed slots at Po Pin Chau",
+      "summary_zh": "指定预约日，没预约的人可在现场通过网上平台约剩余名额。已约但错过时段，工作人员会尽量安排当天其他有空位的时段。东坝段、标尖角段不在这项预约范围内。",
+      "summary_en": "On designated dates, unbooked visitors may book remaining slots online at the site. If late, ask staff about another opening that day. The East Dam and Biu Tsim Kok sections are outside this booking scheme.",
+      "applicability": {
+        "who": "到达入口的散客",
+        "when": "官方日历指定日09:00至17:00预约时段",
+        "conditions": [
+          "香港万宜地质步道破边洲段"
+        ],
+        "limitations": [
+          "满额时没有保证。已有预约须在当天17:00前完成核证，改走别段不能代替核证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "没约到先从渔护署指引页查余位，满额可另查东坝段开放情况。",
+        "迟到者到破边洲段入口出示电子凭证及匹配证件，争取17:00前完成核证。"
+      ],
+      "actionable_steps_en": [
+        "Check remaining slots from the official trail page. If full, check access to the separate East Dam section.",
+        "If late, take your voucher and matching ID to the section entrance for verification before 17:00."
+      ],
+      "pitfalls_or_warnings": [
+        "满额时没有保证。已有预约须在当天17:00前完成核证，改走别段不能代替核证。"
+      ],
+      "structured_facts": {
+        "venue_zh": "万宜地质步道破边洲段",
+        "venue_en": "High Island Geo Trail, Po Pin Chau Section",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港万宜地质步道破边洲段",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "unbooked": "现场线上预约剩余额度",
+        "late": "工作人员按当日余位安排",
+        "verify_before": "17:00",
+        "outside_scheme": [
+          "东坝段",
+          "标尖角段"
+        ],
+        "guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hiking.gov.hk/ppcbooking",
+          "publisher": "香港渔农自然护理署（郊野乐行）",
+          "tier": "S1",
+          "excerpt": "工作人員會儘量安排你在當天其他有剩餘名額的時段進入"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.po-pin-chau-party-change",
+      "domain": "booking_rules",
+      "subtopic": "booking_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "破边洲家庭预约漏填孩子，能只加减一人吗？",
+      "title_en": "Can I add a child or remove one person at Po Pin Chau?",
+      "summary_zh": "指定时段各年龄都须预约，一次含主预约人最多5人。调整同行人数须整单取消再申请，系统不能单独取消一人。",
+      "summary_en": "All ages need a reservation during controlled slots. One booking covers up to five including the lead visitor. Changing party size requires cancelling the entire booking and applying again.",
+      "applicability": {
+        "who": "孩子漏登或同行人数变化的家庭",
+        "when": "指定预约日出发前",
+        "conditions": [
+          "破边洲段实名同行预约"
+        ],
+        "limitations": [
+          "重订不保留原名额。换发证件后信息不符先向预约平台核对，不能借用他人凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对余位和每人姓名、证件。旅行证件填首4个字母或数字，核验须与登记资料一致。6人至少分两笔由两人分别申请。",
+        "如需调整人数，最迟在时段开始前24小时取消整笔，按实际名单重新申请。换证后资料不符先向预约平台核实。"
+      ],
+      "actionable_steps_en": [
+        "Check availability and exact names. Enter the first four characters of each travel document number and bring the matching document. Six visitors need at least two lead applicants.",
+        "To change headcount, cancel the whole booking at least 24 hours before the slot starts and apply again with the correct list. Ask the booking service about any mismatch after renewal."
+      ],
+      "pitfalls_or_warnings": [
+        "重订不保留原名额。换发证件后信息不符先向预约平台核对，不能借用他人凭证。"
+      ],
+      "structured_facts": {
+        "venue_zh": "万宜地质步道破边洲段",
+        "venue_en": "High Island Geo Trail, Po Pin Chau Section",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "破边洲段实名同行预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "all_ages_require_booking": true,
+        "max_party_including_lead": 5,
+        "partial_cancellation": false,
+        "cancel_lead_hours": 24,
+        "travel_document_number_prefix_length": 4,
+        "changed_passport_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hiking.gov.hk/ppcbooking",
+          "publisher": "香港渔农自然护理署（郊野乐行）",
+          "tier": "S1",
+          "excerpt": "如需更改同行人數，須取消整筆預約並重新申請"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "changed_passport_accepted"
+      ]
+    },
+    {
+      "id": "cdx_a4.booking_rules.king-yin-lei-waitlist",
+      "domain": "booking_rules",
+      "subtopic": "waitlist",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港景贤里导赏候补到何时？孩子能现场加吗？",
+      "title_en": "When does the King Yin Lei waitlist close? Can a child join at the gate?",
+      "summary_zh": "导赏候补名单到活动前一个工作日中午12时失效。每张申请表最多两人，未满12岁须成人陪同，不能现场加人或转让名额。",
+      "summary_en": "The waitlist expires at noon on the working day before the tour. Each form covers up to two people. Under-12s need an adult. No walk-up additions or transfers are accepted.",
+      "applicability": {
+        "who": "参加香港景贤里导赏的散客家庭",
+        "when": "周末导赏申请及候补时",
+        "conditions": [
+          "景贤里实名导赏团"
+        ],
+        "limitations": [
+          "须等正式确认邮件，候补不能直接入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "网上填报实际参加者，可填旅行证件号码。成人和孩子都要列入申请。",
+        "获确认后带确认邮件和身份证明，准时到司徒拔道45号集合。"
+      ],
+      "actionable_steps_en": [
+        "List the actual visitors online using travel document numbers where applicable. Include both adult and child.",
+        "After confirmation, bring the email and ID to 45 Stubbs Road on time."
+      ],
+      "pitfalls_or_warnings": [
+        "须等正式确认邮件，候补不能直接入场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "景贤里",
+        "venue_en": "King Yin Lei",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "景贤里实名导赏团",
+        "notice_date": "2026-01-22",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-22",
+            "page_date": "2026-01-22"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "max_per_form": 2,
+        "adult_required_under": 12,
+        "waitlist_until": "前一工作日12:00",
+        "walk_in_additions": false,
+        "accepts_travel_document_number": true
+      },
+      "sources": [
+        {
+          "url": "https://kyl.devb.gov.hk/index.php/zh-cn/",
+          "publisher": "香港发展局文物保育专员办事处",
+          "tier": "S1",
+          "excerpt": "候补名单的有效期至活动举行前一个工作天中午十二时"
+        },
+        {
+          "url": "https://kyl.devb.gov.hk/images/KYL%20-%20Notes%20to%20Applicant%20chi.pdf#page=1",
+          "publisher": "香港发展局文物保育专员办事处",
+          "tier": "S1",
+          "excerpt": "即场报名或携同未成功申请的亲友出席，概不受理"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.water-centre-late",
+      "domain": "booking_rules",
+      "subtopic": "late_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港水知园迟到，球幕影院也保留15分钟吗？",
+      "title_en": "Does the H₂OPE Centre’s 15-minute rule cover the Dome Theatre?",
+      "summary_zh": "参观时段开始15分钟仍未到，水知园的预约名额可能让给其他人。球幕影院另行登记，放映开始后一律不能入场。",
+      "summary_en": "The centre may release your place if you are 15 minutes late. The Dome Theatre checks visitors in separately and bars entry once the screening begins.",
+      "applicability": {
+        "who": "预约参观并加订球幕影院的个人游客",
+        "when": "正常预约的参观日",
+        "conditions": [
+          "香港水知园参观和球幕影院"
+        ],
+        "limitations": [
+          "没有保证保留15分钟，其他人失约也不代表候场者一定可以入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在入口出示入场票登记，迟到时请工作人员确认名额是否仍在。",
+        "另在电影开始前5分钟到球幕影院登记，已开场请勿排队补入。"
+      ],
+      "actionable_steps_en": [
+        "Present the admission ticket at the entrance. If late, ask whether the booking is still available.",
+        "Check in at the Dome Theatre five minutes before the film. There is no late seating."
+      ],
+      "pitfalls_or_warnings": [
+        "没有保证保留15分钟，其他人失约也不代表候场者一定可以入场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "水知园",
+        "venue_en": "H₂OPE Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港水知园参观和球幕影院",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "centre_release_after_minutes": 15,
+        "dome_check_in_lead_minutes": 5,
+        "dome_late_entry": false,
+        "terms_revision_month": "2023-09"
+      },
+      "sources": [
+        {
+          "url": "https://www.h2opecentre.gov.hk/filemanager/common/Terms-and-Conditions-for-H2OPE-CENTRE.pdf?d=1694411733",
+          "publisher": "香港水务署水知园",
+          "tier": "S1",
+          "excerpt": "開始放映後，所有觀眾均不得進場"
+        },
+        {
+          "url": "https://www.h2opecentre.gov.hk/tc/book-your-visit/index.html",
+          "publisher": "香港水务署水知园",
+          "tier": "S1",
+          "excerpt": "球幕影院預約人數"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.jilin-meteorite-alternative",
+      "domain": "booking_rules",
+      "subtopic": "sold_out_alternative",
+      "cities": [
+        "jilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "吉林市博物馆陨石展没约到，还能看其他展吗？",
+      "title_en": "No meteorite slot at Jilin City Museum? Other galleries have separate access rules",
+      "summary_zh": "据吉林市文旅部门答复，《吉林陨石雨陈列》以外的展览无需预约。陨石展另设电话及现场预约场次，与线上场次分开。",
+      "summary_en": "The city’s tourism bureau says other galleries do not require a reservation. The Jilin Meteorite Shower exhibition has phone and on-site booking sessions separate from online slots.",
+      "applicability": {
+        "who": "计划参观吉林市博物馆的个人观众",
+        "when": "线上没有合适场次时",
+        "conditions": [
+          "吉林市博物馆普通展览与吉林陨石雨陈列"
+        ],
+        "limitations": [
+          "不能保证当日余票、夜场或护照适用，按当前馆方安排确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对要看的是否为“吉林陨石雨陈列”，其他展览可按开放安排前往。",
+        "仍想看陨石展，向馆方查询电话或现场可约场次，确认后再安排到馆。"
+      ],
+      "actionable_steps_en": [
+        "Check whether you want 吉林陨石雨陈列. Visit other galleries during their published opening hours.",
+        "For the meteorite gallery, ask the museum about phone or counter slots before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证当日余票、夜场或护照适用，按当前馆方安排确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "吉林市博物馆",
+        "venue_en": "Jilin City Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "吉林市博物馆普通展览与吉林陨石雨陈列",
+        "notice_date": "2026-06-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-06-24",
+            "page_date": "2026-06-24"
+          }
+        ],
+        "reservation_exception": "吉林陨石雨陈列",
+        "other_exhibits_require_booking": false,
+        "additional_booking_channels": [
+          "电话",
+          "现场"
+        ],
+        "passport_eligibility": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jlcity.gov.cn/sqpt/slyj_17227/tspty_1/tspt_1/202606/t20260624_1326487.html",
+          "publisher": "吉林市文化广播电视和旅游局（吉林市政府诉求平台）",
+          "tier": "S1",
+          "excerpt": "吉林市博物馆除《吉林陨石雨陈列》外都不需要预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport_eligibility",
+        "session_schedule"
+      ]
+    },
+    {
+      "id": "cdx_a4.booking_rules.jingdezhen-companion",
+      "domain": "booking_rules",
+      "subtopic": "same_day_registration",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇中国陶瓷博物馆，符合优待的观众能带陪同人现场登记吗？",
+      "title_en": "Can a companion register at Jingdezhen China Ceramics Museum on arrival?",
+      "summary_zh": "馆方列明，65周岁以上老年人、残障人士可带1名陪同人员同步办理现场预约登记。本人需带有效优待证件及实体身份证，陪同人也需带本人实体身份证。",
+      "summary_en": "The museum lists visitors aged 65 and over and visitors with disabilities for on-site registration with one companion. The eligible visitor needs proof of eligibility and a physical mainland ID card. The companion needs their own physical mainland ID card.",
+      "applicability": {
+        "who": "符合所列条件且双方均持实体身份证的散客",
+        "when": "未提前预约、抵达游客服务中心时",
+        "conditions": [
+          "景德镇中国陶瓷博物馆优待群体绿色通道"
+        ],
+        "limitations": [
+          "只说明实体身份证的登记流程，不推定护照可替代或其他优待类别也有陪同名额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认目的地是中国陶瓷博物馆，并备齐双方证件。",
+        "两人一起到游客服务中心窗口登记，再按指引刷证入馆。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the China Ceramics Museum location and gather both visitors’ documents.",
+        "Register together at the visitor service center window before presenting the cards for entry."
+      ],
+      "pitfalls_or_warnings": [
+        "只说明实体身份证的登记流程，不推定护照可替代或其他优待类别也有陪同名额。"
+      ],
+      "structured_facts": {
+        "venue_zh": "景德镇中国陶瓷博物馆",
+        "venue_en": "Jingdezhen China Ceramics Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "景德镇中国陶瓷博物馆优待群体绿色通道",
+        "notice_date": "2026-03-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-31",
+            "page_date": "2026-03-31"
+          },
+          {
+            "notice_date": "2026-07-24",
+            "page_date": "2026-07-24"
+          }
+        ],
+        "counter": "游客服务中心窗口",
+        "eligible_categories_zh": [
+          "65周岁以上老年人",
+          "残障人士"
+        ],
+        "max_companions": 1,
+        "simultaneous_registration": true,
+        "physical_resident_id_each": true,
+        "source_scope_note": "暑期指南只辅助核对年龄表述，常规登记流程按馆方3月须知。"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zwgk/fdzdgknr/zdlyxxgk/shgysyyzdmsly/ggwh/t1085885.shtml",
+          "publisher": "景德镇中国陶瓷博物馆（景德镇市人民政府）",
+          "tier": "S1",
+          "excerpt": "陪同人员须凭本人实体身份证件同步办理预约登记后入馆"
+        },
+        {
+          "url": "https://www.jdzcjq.gov.cn/zwgk/fdzdgknr/zdly/ly/t1099958.shtml",
+          "publisher": "景德镇市昌江区人民政府（2026年暑期指南）",
+          "tier": "S1",
+          "excerpt": "65周岁及以上老人、残障人士可由1名陪同人员陪同入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a4.booking_rules.macau-tea-walk-in",
+      "domain": "booking_rules",
+      "subtopic": "walk_in_tour",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门茶文化馆没报上活动，驻场导赏能现场参加吗？",
+      "title_en": "Is there a walk-up option for a Macao Tea Culture House tour?",
+      "summary_zh": "澳门市政署公布的驻场导赏允许即场参与。每月第一、第三、第五个星期六和星期日15:00在茶文化馆，第二、第四个星期六和星期日同一时间在养心堂。",
+      "summary_en": "The municipal notice allows walk-up participation in regular guided tours. At 15:00 on the first, third and fifth Saturdays and Sundays, go to the Tea Culture House. On the second and fourth, the tour is at Yang Xin Tang.",
+      "applicability": {
+        "who": "考虑现场参加常规驻场导赏的公众",
+        "when": "按当月星期六或星期日的次序核对",
+        "conditions": [
+          "澳门茶文化馆及养心堂驻场导赏"
+        ],
+        "limitations": [
+          "公告面向市民，境外访客先核实资格。驻场导赏不包含另行报名的亲子班或工作坊。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对当日地点和开放安排，境外访客先向市政署确认能否参加。",
+        "到场询问驻场导赏余位。想参加“小小茶艺师”等课程须另行报名。"
+      ],
+      "actionable_steps_en": [
+        "Check the venue and opening arrangements. Overseas visitors should verify eligibility with the municipal authority.",
+        "Ask staff about remaining tour places. Classes such as the junior tea workshop require separate registration."
+      ],
+      "pitfalls_or_warnings": [
+        "公告面向市民，境外访客先核实资格。驻场导赏不包含另行报名的亲子班或工作坊。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门茶文化馆",
+        "venue_en": "Macao Tea Culture House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门茶文化馆及养心堂驻场导赏",
+        "notice_date": "2026-12-29",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-29",
+            "page_date": "2026-12-29"
+          }
+        ],
+        "onsite_participation": true,
+        "local_start": "15:00",
+        "tea_house_weekday_ordinals": [
+          1,
+          3,
+          5
+        ],
+        "yang_xin_tang_weekday_ordinals": [
+          2,
+          4
+        ],
+        "days": [
+          "Saturday",
+          "Sunday"
+        ],
+        "overseas_eligibility": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/zh-hant/news/1291763/",
+          "publisher": "澳门市政署",
+          "tier": "S1",
+          "excerpt": "歡迎市民在“一戶通”報名，或即場參與"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "overseas_eligibility"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave3-cdcq",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_cdcq4.living_and_expat_ops.cd-anren-ctu-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都安仁福朋喜来登酒店｜双流机场有没有酒店班车",
+      "title_en": "Four Points by Sheraton Chengdu, Anren — Getting to Anren from Shuangliu Airport",
+      "summary_zh": "安仁镇迎宾路198号这家福朋在成都双流国际机场栏明确写明不提供酒店班车。另列的私人用车和礼宾车服务没有说明能否在双流接机。酒店常规入住从15:00开始。",
+      "summary_en": "The property at 198 Ying Bin Road in Anren lists no hotel shuttle from Chengdu Shuangliu Airport. Its separate private car and limousine listings do not confirm airport pickup. Standard check-in starts at 3 pm.",
+      "applicability": {
+        "who": "从成都双流机场前往安仁的住客",
+        "when": "预订接机或安排早到前",
+        "conditions": [
+          "订单为安仁镇迎宾路198号分店，核对落地机场为双流。"
+        ],
+        "limitations": [
+          "双流一栏不涵盖天府机场。私人用车的接机范围、价格和提前入住均须另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将订单上的安仁店名及门牌给司机看，别在双流等酒店班车。",
+        "若想订专车，先向酒店核实机场、上车点和报价，早到另问房态。"
+      ],
+      "actionable_steps_en": [
+        "Show your driver the Anren property name and street number. Do not wait for a hotel shuttle at Shuangliu.",
+        "Ask the hotel about the airport covered, pickup point and cost before relying on a car. Confirm early access separately."
+      ],
+      "pitfalls_or_warnings": [
+        "双流一栏不涵盖天府机场。私人用车的接机范围、价格和提前入住均须另问。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_anrenfupeng",
+        "name_zh": "成都安仁福朋喜来登酒店",
+        "name_en": "Four Points by Sheraton Chengdu, Anren",
+        "scope": "property",
+        "airport": "Chengdu Shuangliu International Airport",
+        "hotel_shuttle": false,
+        "standard_check_in": "15:00",
+        "private_airport_pickup_confirmed": null,
+        "tianfu_shuttle": null
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "安仁店双流机场栏写无酒店班车，其他交通另列用车服务，常规15:00入住。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "hotel_shuttle",
+        "standard_check_in",
+        "private_airport_pickup_confirmed",
+        "tianfu_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_cdcq4.living_and_expat_ops.cq-north-station-minan",
+      "domain": "living_and_expat_ops",
+      "subtopic": "rail_arrival",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆北站福朋喜来登酒店｜北站下车后还要坐地铁吗",
+      "title_en": "Four Points by Sheraton Chongqing North Railway Station — Finding the hotel after arriving by rail",
+      "summary_zh": "酒店在天宫殿街道香锦路28号。官网列出的地铁站是民安大道，酒店介绍写明轨道交通4号线至重庆北站相隔一站。常规入住时间为14:00。",
+      "summary_en": "The hotel is at 28 Xiangjin Road, Tiangongdian. It lists Min’an Avenue as its metro stop and describes a one-stop ride on line 4 to Chongqing North Railway Station. Standard check-in starts at 2 pm.",
+      "applicability": {
+        "who": "在重庆北站下火车的住客",
+        "when": "离开国铁站前",
+        "conditions": [
+          "预订的是香锦路28号的重庆北站福朋。"
+        ],
+        "limitations": [
+          "未据此确认具体出站口、站内直通酒店或到店步行时长。14:00前到达须另问房态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对酒店门牌，乘轨道交通时按现场4号线站图确认民安大道方向。",
+        "出站前向酒店核对出口和最后一段步行路线。"
+      ],
+      "actionable_steps_en": [
+        "Match the street number and check the line 4 signs for Min’an Avenue (民安大道).",
+        "Ask the hotel which exit and walking route to use before leaving the metro."
+      ],
+      "pitfalls_or_warnings": [
+        "未据此确认具体出站口、站内直通酒店或到店步行时长。14:00前到达须另问房态。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_beizhanfupeng",
+        "name_zh": "重庆北站福朋喜来登酒店",
+        "name_en": "Four Points by Sheraton Chongqing North Railway Station",
+        "scope": "property",
+        "metro_stop": "Min’an Avenue",
+        "metro_line": 4,
+        "stops_to_chongqing_north": 1,
+        "metro_exit": null,
+        "standard_check_in": "14:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-gb/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "英国版同店页列香锦路28号、民安大道站、4号线一站到北站，14:00入住。"
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "美国版官方索引正文列香锦路28号、民安大道地铁站及4号线一站到北站，14:00入住。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "metro_stop",
+        "metro_line",
+        "stops_to_chongqing_north",
+        "metro_exit",
+        "standard_check_in"
+      ]
+    },
+    {
+      "id": "cdx_cdcq4.living_and_expat_ops.cq-fairfield-sky-lobby",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_entrance",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆南岸万豪万枫酒店｜到江南大道后在哪层找大堂",
+      "title_en": "Fairfield by Marriott Chongqing Nan’an District — Finding the sky lobby on Jiangnan Avenue",
+      "summary_zh": "南岸万枫在江南大道9号，空中大堂在31层，客房在17至29层。官网列工贸为地铁站，江北机场一栏写明不提供酒店班车。",
+      "summary_en": "At 9 Jiangnan Avenue, the Fairfield sky lobby is on floor 31, above the guest rooms on floors 17–29. The hotel lists Gongmao as its metro stop and no hotel shuttle from Chongqing Jiangbei Airport.",
+      "applicability": {
+        "who": "从机场或工贸站前往南岸万枫的住客",
+        "when": "安排交通和抵楼时",
+        "conditions": [
+          "订单街道为江南大道，酒店为万枫。"
+        ],
+        "limitations": [
+          "未确认工贸站的具体出口、电梯所在入口和无障碍路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到江北机场后另行安排交通，乘地铁时核对工贸站。",
+        "到江南大道9号后按万枫标识找31层空中大堂，电梯不明时请楼内人员指路。"
+      ],
+      "actionable_steps_en": [
+        "Arrange your own trip from Jiangbei Airport. If using the metro, look for Gongmao (工贸).",
+        "At 9 Jiangnan Avenue follow the Fairfield signs to the sky lobby on floor 31. Ask building staff which lift to take."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认工贸站的具体出口、电梯所在入口和无障碍路线。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_nananwanfeng",
+        "name_zh": "重庆南岸万豪万枫酒店",
+        "name_en": "Fairfield by Marriott Chongqing Nan’an District",
+        "scope": "property",
+        "sky_lobby_floor": 31,
+        "guest_room_floor_range": [
+          17,
+          29
+        ],
+        "metro_stop": "Gongmao",
+        "airport": "Chongqing Jiangbei International Airport",
+        "hotel_shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "江南大道9号，31层设大堂，客房17至29层，地铁站为工贸，江北机场无酒店班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sky_lobby_floor",
+        "guest_room_floor_range",
+        "metro_stop",
+        "airport",
+        "hotel_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_cdcq4.living_and_expat_ops.cq-marriott-ckg-reserve",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆万豪酒店｜江北机场接驳要先预约吗",
+      "title_en": "Chongqing Marriott Hotel — Reserving the Jiangbei Airport shuttle",
+      "summary_zh": "烟雨路9号的重庆万豪酒店列有江北国际机场接驳，须预约。官网标价单程200元、往返400元，另列的出租车费用不属于这项接驳。",
+      "summary_en": "Chongqing Marriott Hotel at 9 Yan Yu Road lists a Jiangbei Airport shuttle by reservation. The posted rates are CNY 200 one way and CNY 400 round trip. The separate taxi listing uses different prices.",
+      "applicability": {
+        "who": "计划从江北机场乘酒店接驳的住客",
+        "when": "出发前向分店预约时",
+        "conditions": [
+          "订单为烟雨路9号重庆万豪酒店，机场为重庆江北国际机场。"
+        ],
+        "limitations": [
+          "官网预约号码格式异常，未转录。未核定每车或每人计价、运行时段及当日余位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过订单中的酒店联系渠道确认日期、航站楼、人数及行李。",
+        "确认总价、计价单位及会合点，收到酒店预约回复后再按约前往。"
+      ],
+      "actionable_steps_en": [
+        "Use the hotel contact channel on your booking to confirm the date, terminal, party size and bags.",
+        "Check the total price, charging unit and meeting point. Wait for confirmation before counting on pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "官网预约号码格式异常，未转录。未核定每车或每人计价、运行时段及当日余位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_nanbinluwanhao",
+        "name_zh": "重庆万豪酒店",
+        "name_en": "Chongqing Marriott Hotel",
+        "scope": "property",
+        "airport": "Chongqing Jiangbei International Airport",
+        "hotel_shuttle": true,
+        "reservation_required": true,
+        "one_way_cny": 200,
+        "round_trip_cny": 400,
+        "pricing_unit": null
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "烟雨路9号分店的江北机场接驳须预约，官网单程200元、往返400元，出租车另列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "hotel_shuttle",
+        "reservation_required",
+        "one_way_cny",
+        "round_trip_cny",
+        "pricing_unit"
+      ]
+    },
+    {
+      "id": "cdx_cdcq4.living_and_expat_ops.cq-sheraton-car-on-request",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆喜来登大酒店｜免费用车标注等于有班车吗",
+      "title_en": "Sheraton Chongqing Hotel — What the private car listing means at Jiangbei Airport",
+      "summary_zh": "南滨路78号的重庆喜来登在江北机场栏写明不提供酒店班车。另列的私人用车标为按需申请，页面显示单程0元、免费。是否适用本次订单、是否有车须先确认。",
+      "summary_en": "The Sheraton at 78 Nan Bin Road lists no hotel shuttle from Chongqing Jiangbei Airport. A separate private car option is shown as complimentary, CNY 0 one way, on request. Confirm eligibility and availability with the hotel first.",
+      "applicability": {
+        "who": "看到免费用车字样的重庆喜来登住客",
+        "when": "安排江北机场到酒店的交通时",
+        "conditions": [
+          "仅适用于重庆南滨路78号喜来登分店的机场交通页面。"
+        ],
+        "limitations": [
+          "页面未说明适用房价、车次或返程条件，不能据此认定所有订单都有免费接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店说明落地航站楼、时间和同行人数，询问私人用车是否适用并可安排。",
+        "请酒店回复实际费用和会合点，未获确认前另备交通方案。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel whether the private car offer applies to your booking and arrival terminal, time and party size.",
+        "Get the actual charge and pickup location confirmed. Keep an alternative until the hotel replies."
+      ],
+      "pitfalls_or_warnings": [
+        "页面未说明适用房价、车次或返程条件，不能据此认定所有订单都有免费接送。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cq_sheraton_nanbin_cq_extra",
+        "name_zh": "重庆喜来登大酒店",
+        "name_en": "Sheraton Chongqing Hotel",
+        "scope": "property",
+        "airport": "Chongqing Jiangbei International Airport",
+        "hotel_shuttle": false,
+        "private_car_on_request": true,
+        "private_car_listed_one_way_cny": 0,
+        "private_car_eligibility": null,
+        "return_included": null
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "南滨路78号分店在江北机场栏标注无班车，另列按需申请私人用车并显示单程免费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "hotel_shuttle",
+        "private_car_on_request",
+        "private_car_listed_one_way_cny",
+        "private_car_eligibility",
+        "return_included"
+      ]
+    }
+  ]
+}

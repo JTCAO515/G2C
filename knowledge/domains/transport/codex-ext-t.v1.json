@@ -1,0 +1,1692 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-ext-t",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_t.transport.pvg-night-east-hub",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "浦东晚点到凌晨，去虹桥看哪一晚的守航车",
+      "title_en": "After midnight at Pudong, which night bus reaches Hongqiao?",
+      "summary_zh": "浦东往虹桥枢纽东交通中心的守航夜宵线，T1 列 23:00 至次日 05:30，T2 列 23:03 至次日 05:33。凌晨出关按前一晚开始的班段查。终点是交通中心，赶高铁还要进站。",
+      "summary_en": "The night bus to Hongqiao East Transportation Center runs on a published overnight schedule of 23:00–05:30 from T1 and 23:03–05:33 from T2. After midnight, check the run that began the previous evening. Allow time to reach the railway concourse.",
+      "applicability": {
+        "who": "浦东抵达后赶虹桥早班车的人",
+        "when": "晚点跨零点或清晨出关",
+        "conditions": [
+          "已到陆侧，目的地为虹桥枢纽"
+        ],
+        "limitations": [
+          "不按航班落地后固定分钟数推算末班，也不能套用于返程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "以取完行李走到车站时的上海当地日期和时间对照所在航站楼。",
+        "向站务确认当晚还有车到东交通中心。若已收班，改查出租车并核对铁路票面站名。"
+      ],
+      "actionable_steps_en": [
+        "Use the Shanghai date and time when you reach the stop after baggage claim. Check your own terminal row.",
+        "Confirm the next departure to the East Center. If service has ended, check taxis and show the exact station on your train ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不按航班落地后固定分钟数推算末班，也不能套用于返程。"
+      ],
+      "structured_facts": {
+        "route": "守航夜宵线",
+        "to": "虹桥枢纽东交通中心",
+        "from_T1": [
+          "23:00",
+          "05:30"
+        ],
+        "from_T2": [
+          "23:03",
+          "05:33"
+        ],
+        "end_day_offset": 1,
+        "timezone": "Asia/Shanghai"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/pudong/dmjt/index.html",
+          "publisher": "上海机场（集团）有限公司",
+          "tier": "S1",
+          "excerpt": "两楼分别列跨日区间，终到虹桥枢纽东交通中心，实际发车可调整。"
+        }
+      ],
+      "conflicts": [
+        "既有 transport.airport.pvg.arrival-and-city-transfer 使用末航后45分钟及T2 23:05。此处依机场现列时段，出发时复核。"
+      ],
+      "needs_recheck_fields": [
+        "from_T1",
+        "from_T2",
+        "to"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.sha-pvg-fixed-overnight",
+      "domain": "transport",
+      "subtopic": "inter_airport_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "虹桥转浦东，午夜后去东交通中心 2 号候车室",
+      "title_en": "Hongqiao to Pudong after midnight, waiting room 2",
+      "summary_zh": "虹桥东交通中心往浦东机场是单向直达定班车。晚间列 22:30、23:10、23:40，跨日后列 00:30、01:00。错过最后一班时，不能用浦东发车的时段推算下一班。",
+      "summary_en": "The one-way express from Hongqiao East Transportation Center to Pudong lists 22:30, 23:10 and 23:40, then 00:30 and 01:00 the next calendar day. The bus from Pudong has a different timetable.",
+      "applicability": {
+        "who": "需自行换机场的旅客",
+        "when": "夜间到达虹桥枢纽后",
+        "conditions": [
+          "可到虹桥东交通中心乘车"
+        ],
+        "limitations": [
+          "定班表不承诺等候晚点旅客或赶上后续航班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对下一程机场代码 PVG 和实际起飞日，再到东交通中心 2 号候车室。",
+        "按到候车室的时间确认席位及末班。若已错过，重新估算公路行程和值机截止时间。"
+      ],
+      "actionable_steps_en": [
+        "Verify PVG and the local departure date, then go to waiting room 2 at the East Center.",
+        "Check seats and the last bus when you reach the room. If you missed it, reassess road travel against the check-in deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "定班表不承诺等候晚点旅客或赶上后续航班。"
+      ],
+      "structured_facts": {
+        "origin": "虹桥东交通中心",
+        "waiting_room": 2,
+        "to": "浦东国际机场",
+        "departures_day_0": [
+          "22:30",
+          "23:10",
+          "23:40"
+        ],
+        "departures_day_1": [
+          "00:30",
+          "01:00"
+        ],
+        "timezone": "Asia/Shanghai"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/hongqiao/dmjt/index.html",
+          "publisher": "上海机场（集团）有限公司",
+          "tier": "S1",
+          "excerpt": "虹桥守航夜宵定班线从2号候车室单向直达浦东，表列五班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "waiting_room",
+        "departures_day_0",
+        "departures_day_1"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.pvg-rail-four-seven",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "浦东去上海站或上海南站，先分清四线和七线",
+      "title_en": "Pudong to Shanghai Railway Station or Shanghai South",
+      "summary_zh": "机场四线到上海火车站北广场，七线到上海南站。机场出发的表列末班在 T1 都是 23:00，在 T2 分别为 23:03、23:05。",
+      "summary_en": "Airport Bus 4 serves the North Square of Shanghai Railway Station. Bus 7 serves Shanghai South. Both list 23:00 as the last T1 departure. At T2 the respective times are 23:03 and 23:05.",
+      "applicability": {
+        "who": "浦东落地后转国铁的旅客",
+        "when": "接近机场巴士收班时",
+        "conditions": [
+          "车票为上海站或上海南站"
+        ],
+        "limitations": [
+          "上海站北广场是下车方位，上海南站是另一座车站。两线均不能按虹桥站使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把票面站名给售票员看，再确认四线或七线。",
+        "对照到站时间和所在航站楼的末班。若已过点，另查到票面车站的交通，别改搭去虹桥的夜宵车。"
+      ],
+      "actionable_steps_en": [
+        "Show the ticketed station to staff before choosing bus 4 or 7.",
+        "Compare your arrival at the bus stop with the terminal cutoff. If too late, find transport to the named station. The Hongqiao night bus serves a different hub."
+      ],
+      "pitfalls_or_warnings": [
+        "上海站北广场是下车方位，上海南站是另一座车站。两线均不能按虹桥站使用。"
+      ],
+      "structured_facts": {
+        "direction": "PVG outbound",
+        "line_4": {
+          "stop": "上海火车站北广场",
+          "last_T1": "23:00",
+          "last_T2": "23:03"
+        },
+        "line_7": {
+          "stop": "上海南站",
+          "last_T1": "23:00",
+          "last_T2": "23:05"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/pudong/dmjt/index.html",
+          "publisher": "上海机场（集团）有限公司",
+          "tier": "S1",
+          "excerpt": "机场四线和七线终点、两楼发车时间分列，市区始发时间另列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "line_4",
+        "line_7"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.sha-rail-south-square-or-bund",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "虹桥夜间换到上海站，别把 316 当作 941 的续班",
+      "title_en": "Late from Hongqiao to Shanghai Railway Station, bus 941 or 316?",
+      "summary_zh": "虹桥东交通中心 1 号候车室的 941 路去上海火车站南广场，表列至 23:00。同室的 316 路夜间去延安东路中山东一路，终点不同。",
+      "summary_en": "Bus 941 from waiting room 1 at Hongqiao East Transportation Center serves Shanghai Railway Station South Square until a listed 23:00. Night bus 316 uses the same room and ends at East Yan’an Road and East Zhongshan No. 1 Road.",
+      "applicability": {
+        "who": "虹桥机场或虹桥站下车后换站的旅客",
+        "when": "接近或已过 23:00",
+        "conditions": [
+          "下一程从上海站出发"
+        ],
+        "limitations": [
+          "上海站南广场与上海南站不同。316 路不应当作直达上海站的替班车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认车票写的是上海站，向 1 号候车室核实 941 路是否还发车。",
+        "若已收班，按上海站另查交通。只有去延安东路中山东一路方向才考虑 316 路。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the ticket says Shanghai Railway Station, then ask in room 1 whether bus 941 is still running.",
+        "If service has ended, look for another ride to Shanghai Railway Station. Choose 316 only if its downtown route suits you."
+      ],
+      "pitfalls_or_warnings": [
+        "上海站南广场与上海南站不同。316 路不应当作直达上海站的替班车。"
+      ],
+      "structured_facts": {
+        "origin": "虹桥东交通中心",
+        "waiting_room": 1,
+        "bus_941": {
+          "to": "上海火车站南广场",
+          "last": "23:00"
+        },
+        "bus_316": {
+          "to": "延安东路中山东一路",
+          "start": "23:00",
+          "end_next_day": "05:00"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/hongqiao/dmjt/index.html",
+          "publisher": "上海机场（集团）有限公司",
+          "tier": "S1",
+          "excerpt": "东交通中心1号候车室的941路与316路分列，后者跨夜运行至另一终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "waiting_room",
+        "bus_941",
+        "bus_316"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.szx-na2-north-west",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "深圳凌晨赶深圳北，NA2 下在西广场",
+      "title_en": "Overnight to Shenzhen North, NA2 stops on the west side",
+      "summary_zh": "龙华夜班 NA2 表列 00:00–04:00，到北站西广场应急停车场。若航班从前一晚延至凌晨，按实际出站日看这段时间。",
+      "summary_en": "NA2 to Longhua lists 00:00–04:00 and ends at the emergency car park on Shenzhen North’s West Square. Use the calendar date when you actually reach the bus stop.",
+      "applicability": {
+        "who": "转深圳北站早班高铁的人",
+        "when": "午夜后到机场巴士站",
+        "conditions": [
+          "从深圳机场出发，已到地面交通中心"
+        ],
+        "limitations": [
+          "停车场到检票口另需时间，不能保证车站已开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对车票是深圳北，告诉接站人约在西广场。",
+        "到站按进站指示步行，先确认开放入口。",
+        "到17号门柜台确认实际末班，夜班可能随最晚抵深航班调整。"
+      ],
+      "actionable_steps_en": [
+        "Check for Shenzhen North on your ticket and arrange pickup on the west side.",
+        "Follow railway signs from the car park and check which entrance is open.",
+        "Confirm the last bus at Gate 17. Night departures can change with the final arriving flight."
+      ],
+      "pitfalls_or_warnings": [
+        "停车场到检票口另需时间，不能保证车站已开放。"
+      ],
+      "structured_facts": {
+        "route": "NA2",
+        "window": [
+          "00:00",
+          "04:00"
+        ],
+        "stop": "北站西广场应急停车场",
+        "end_day_offset": 0,
+        "origin": "机场地面交通中心西平台",
+        "ticket_counter_gate": 17,
+        "last_departure_variable": true,
+        "timezone": "Asia/Shanghai"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/jcdb/zlm_tt.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "龙华夜班列午夜至凌晨4时，终到北站西广场应急停车场。夜班末班可调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window",
+        "stop",
+        "ticket_counter_gate"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.szx-t308-east-stop",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "深圳东站是布吉夜班 T308 的中途站",
+      "title_en": "Get off T308 before the terminus for Shenzhen East",
+      "summary_zh": "机场开出的 T308 表列 00:00–04:00，在深圳东站①停靠，之后还有木棉湾和大芬。",
+      "summary_en": "T308 from the airport lists 00:00–04:00. Shenzhen East Railway Station stop ① comes before Mumianwan and Dafen.",
+      "applicability": {
+        "who": "夜间需到深圳东站的人",
+        "when": "实际出关日凌晨",
+        "conditions": [
+          "从深圳机场出发，已到地面交通中心"
+        ],
+        "limitations": [
+          "坐到大芬就过了深圳东站，不能用深圳北的 NA2 替代。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在西平台找布吉夜班 T308。",
+        "过荣超花园④后留意深圳东站①报站，提前准备下车。",
+        "到17号门柜台确认实际末班，夜班可能随最晚抵深航班调整。"
+      ],
+      "actionable_steps_en": [
+        "Look for T308 to Buji on the west platform.",
+        "After Rongchao Garden stop ④, listen for Shenzhen East stop ① and get ready to leave.",
+        "Confirm the last bus at Gate 17. Night departures can change with the final arriving flight."
+      ],
+      "pitfalls_or_warnings": [
+        "坐到大芬就过了深圳东站，不能用深圳北的 NA2 替代。"
+      ],
+      "structured_facts": {
+        "route": "T308",
+        "window": [
+          "00:00",
+          "04:00"
+        ],
+        "stop": "深圳东站①",
+        "terminus": "大芬地铁站①",
+        "end_day_offset": 0,
+        "origin": "机场地面交通中心西平台",
+        "ticket_counter_gate": 17,
+        "last_departure_variable": true,
+        "timezone": "Asia/Shanghai"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/jcdb/zlm_tt.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "布吉夜班从机场经深圳东站①继续至大芬，表列午夜至凌晨4时。夜班末班可调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window",
+        "stop",
+        "ticket_counter_gate"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.szx-na1-luohu-gap",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "去罗湖的 NA1 到不到深圳站",
+      "title_en": "Does the Luohu night bus stop at Shenzhen Railway Station?",
+      "summary_zh": "NA1 往福田、罗湖，列 22:30 至次日 05:00，终点黄贝岭地铁站②。机场公布的沿途站表没有深圳火车站。",
+      "summary_en": "NA1 runs toward Futian and Luohu from a listed 22:30 to 05:00 the next day. It ends at Huangbeiling Metro stop ②. Shenzhen Railway Station is absent from the stop list.",
+      "applicability": {
+        "who": "住宿在罗湖或要赶深圳站火车的人",
+        "when": "夜间航班晚点错过地铁后",
+        "conditions": [
+          "从深圳机场出发，已到地面交通中心"
+        ],
+        "limitations": [
+          "站名含地铁不代表下车时还有地铁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把目的地与湖贝、黄贝岭等停站逐一比对。",
+        "去深圳站先安排下车后的接续，无法接上就另查直达车。",
+        "到17号门柜台确认实际末班，夜班可能随最晚抵深航班调整。"
+      ],
+      "actionable_steps_en": [
+        "Compare your destination with stops such as Hubei and Huangbeiling.",
+        "For Shenzhen Railway Station, plan the onward leg first or check a direct ride.",
+        "Confirm the last bus at Gate 17. Night departures can change with the final arriving flight."
+      ],
+      "pitfalls_or_warnings": [
+        "站名含地铁不代表下车时还有地铁。"
+      ],
+      "structured_facts": {
+        "route": "NA1",
+        "window": [
+          "22:30",
+          "05:00"
+        ],
+        "stop": "黄贝岭地铁站②",
+        "end_day_offset": 1,
+        "station_listed": false,
+        "requested_station": "深圳站",
+        "origin": "机场地面交通中心西平台",
+        "ticket_counter_gate": 17,
+        "last_departure_variable": true,
+        "timezone": "Asia/Shanghai"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/jcdb/zlm_tt.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "福田罗湖夜班跨日至5时，末段经湖贝至黄贝岭②。夜班末班可调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window",
+        "stop",
+        "ticket_counter_gate"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.szx-t302-airport-bound",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "深圳北下火车赶早班机，查 T302 回机场",
+      "title_en": "Early flight after arriving at Shenzhen North, check T302",
+      "summary_zh": "机场官网在市区往机场方向列龙华早间线 T302，北站西广场应急停车场发往机场新航站楼，04:30–06:30，约一小时一班。",
+      "summary_en": "For an early flight, T302 leaves the emergency car park at Shenzhen North West Square for the airport terminal. The listed window is 04:30–06:30 with roughly hourly service.",
+      "applicability": {
+        "who": "从深圳北换飞机的人",
+        "when": "火车清晨到站",
+        "conditions": [
+          "前往深圳宝安机场"
+        ],
+        "limitations": [
+          "NA2 是机场发往北站的夜班，不能倒用它的时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出站找西广场应急停车场，确认去机场的 T302 站台。",
+        "把等车时间也计入值机倒计时，来不及就另查车辆。"
+      ],
+      "actionable_steps_en": [
+        "Find the T302 airport stop at the emergency car park on the west side.",
+        "Include the possible wait when checking your flight deadline. Look for another ride if time is short."
+      ],
+      "pitfalls_or_warnings": [
+        "NA2 是机场发往北站的夜班，不能倒用它的时间。"
+      ],
+      "structured_facts": {
+        "route": "T302",
+        "origin": "北站西广场应急停车场",
+        "to": "机场新航站楼",
+        "window": [
+          "04:30",
+          "06:30"
+        ],
+        "approx_interval_minutes": 60
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/jcdb/zlm_tt.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "市区出发的龙华早间线从北站西广场至机场，早间约60分钟一班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "origin",
+        "window",
+        "approx_interval_minutes"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.can-t3-intercity-lift",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "白云 T3 带婴儿车转城际，从哪里下楼",
+      "title_en": "From Guangzhou T3 arrivals to intercity rail with a stroller",
+      "summary_zh": "国内和国际到达出口都可跟“城际列车”指引到交通中心一层。大件行李或婴儿车可在下行扶梯处继续向前约 30 米，乘无障碍电梯到负二层。",
+      "summary_en": "From either arrivals exit follow intercity rail signs to level 1 of the transport center. With a stroller or bulky bags, continue about 30 m beyond the descending escalator to the accessible lift for B2.",
+      "applicability": {
+        "who": "带行李或推车的抵达旅客",
+        "when": "出到 T3 公共区后",
+        "conditions": [
+          "要进入白云机场东站"
+        ],
+        "limitations": [
+          "这是城际铁路入口，深夜需先查所去方向是否仍有车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入交通中心一层，找无障碍电梯。",
+        "到负二层确认“白云机场东站”，按 B 入口指示过安检。"
+      ],
+      "actionable_steps_en": [
+        "Enter level 1 of the transport center and locate the accessible lift.",
+        "On B2 check for Baiyun Airport East and follow entrance B to security."
+      ],
+      "pitfalls_or_warnings": [
+        "这是城际铁路入口，深夜需先查所去方向是否仍有车。"
+      ],
+      "structured_facts": {
+        "terminal": "CAN T3",
+        "from_level": "1F",
+        "lift_ahead_m_approx": 30,
+        "station": "白云机场东站",
+        "level": "B2",
+        "entrance": "B"
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html",
+          "publisher": "广州市交通运输局（广州市政府门户）",
+          "tier": "S1",
+          "excerpt": "从交通中心一层乘无障碍电梯至负二层，按B入口指引进站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "entrance",
+        "lift_ahead_m_approx"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.can-south-to-east",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广州南站换飞机，T3 对应白云机场东站",
+      "title_en": "Guangzhou South to Terminal 3 via Baiyun Airport East",
+      "summary_zh": "去 T3 可从广州南站按换乘指引接广州东环城际，确认所乘列车停白云机场东站。机场北对应 T2。",
+      "summary_en": "At Guangzhou South follow signs for the Guangzhou East Ring intercity service. For T3 check that your train calls at Baiyun Airport East. Airport North serves T2.",
+      "applicability": {
+        "who": "高铁到广州南后转飞机的人",
+        "when": "铁路到站后",
+        "conditions": [
+          "下一程从白云 T3 出发"
+        ],
+        "limitations": [
+          "未核定每班停站及末车，不保证与高铁到达衔接。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在广州南先看城际方向和停站表，核实白云机场东。",
+        "到站按 3 号航站楼标识上楼，从 A 或 B 口出闸，经交通中心二层去 T3。"
+      ],
+      "actionable_steps_en": [
+        "At Guangzhou South check the intercity destination and stops for Baiyun Airport East.",
+        "Follow Terminal 3 signs upstairs. Use exit A or B and walk through level 2 of the transport center."
+      ],
+      "pitfalls_or_warnings": [
+        "未核定每班停站及末车，不保证与高铁到达衔接。"
+      ],
+      "structured_facts": {
+        "from_hub": "广州南站",
+        "line": "广州东环城际",
+        "alight": "白云机场东站",
+        "exits": [
+          "A",
+          "B"
+        ],
+        "to": "CAN T3",
+        "via_level": "2F"
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html",
+          "publisher": "广州市交通运输局（广州市政府门户）",
+          "tier": "S1",
+          "excerpt": "广州南可换东环城际前往机场东，站厅A、B口通往交通中心二层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "line",
+        "exits"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.can-airport-north-ticket-shuttle",
+      "domain": "transport",
+      "subtopic": "terminal_transfer",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "到机场北才发现要去 T3，先备好机票",
+      "title_en": "At Airport North with a T3 flight, have your ticket ready",
+      "summary_zh": "从机场北地铁站出站后，市交通局指引列出凭机票乘坐 24 小时免费穿梭巴士去 T3 的选择。城际仍在运营时也可查去白云机场东的车。",
+      "summary_en": "The transport bureau lists a free 24-hour shuttle to T3 for passengers showing a flight ticket after exiting Airport North metro. If intercity rail is running, check trains to Baiyun Airport East too.",
+      "applicability": {
+        "who": "到 T2 一侧才发现出发楼有误的人",
+        "when": "已到机场北，尤其深夜",
+        "conditions": [
+          "能出示机票，现场确认乘车资格"
+        ],
+        "limitations": [
+          "全天运营不代表随到随走。此指引不覆盖无票陪同人员或反向站位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示 T3 机票向工作人员确认资格、上车点和下一班。",
+        "若选择城际，查看机场东方向实际班次，别只看地铁运营时间。"
+      ],
+      "actionable_steps_en": [
+        "Show your T3 ticket and ask staff about eligibility, the stop and next shuttle.",
+        "For rail, check actual trains to Airport East separately from metro hours."
+      ],
+      "pitfalls_or_warnings": [
+        "全天运营不代表随到随走。此指引不覆盖无票陪同人员或反向站位。"
+      ],
+      "structured_facts": {
+        "from_stop": "机场北地铁站出站后",
+        "to": "CAN T3",
+        "proof": "机票",
+        "shuttle_hours": 24,
+        "free": true,
+        "rail_alternative": "白云机场东站"
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html",
+          "publisher": "广州市交通运输局（广州市政府门户）",
+          "tier": "S1",
+          "excerpt": "机场北出站后，持机票旅客可乘全天免费穿梭巴士前往T3。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "proof",
+        "shuttle_hours",
+        "free"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.can-gaozeng-a",
+      "domain": "transport",
+      "subtopic": "terminal_transfer",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "高增转白云 T3，按新指引走 A 口",
+      "title_en": "At Gaozeng use exit A for the Guangzhou T3 shuttle",
+      "summary_zh": "广州交通局 2026 年 12 月指引给出地铁 3 号线或 9 号线到高增，从 A 口经风雨连廊转 T3 免费接驳线。",
+      "summary_en": "The December 2026 transport guide directs riders from metro lines 3 or 9 to Gaozeng exit A, then along the covered walkway to the free T3 shuttle.",
+      "applicability": {
+        "who": "乘地铁赶白云 T3 的旅客",
+        "when": "在高增换地面接驳时",
+        "conditions": [
+          "从高增去 T3 方向"
+        ],
+        "limitations": [
+          "没查到这条接驳线的全天运营承诺。机场北穿梭车的服务时间不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出站前先问 T3 接驳线是否仍发车，再按 A 口标志走。",
+        "上车前确认终点，预留候车和到楼后值机时间。"
+      ],
+      "actionable_steps_en": [
+        "Before exiting, ask if the T3 shuttle still runs and follow the signs for A.",
+        "Verify T3 before boarding and allow time for waiting and check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "没查到这条接驳线的全天运营承诺。机场北穿梭车的服务时间不适用。"
+      ],
+      "structured_facts": {
+        "metro_lines": [
+          3,
+          9
+        ],
+        "change_at": "高增",
+        "exit": "A",
+        "to": "CAN T3",
+        "free": true,
+        "guide_date": "2026-12-02"
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11132091.html",
+          "publisher": "广州市交通运输局（广州市政府门户）",
+          "tier": "S1",
+          "excerpt": "高增A出口接风雨连廊，换乘免费线路去T3。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exit",
+        "free"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.pek-t2-beijing-service",
+      "domain": "transport",
+      "subtopic": "terminal_transfer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "首都机场 T2 到达，怎么去 T3 的北京服务柜台",
+      "title_en": "From Capital Airport T2 to the Beijing Service counter in T3",
+      "summary_zh": "T2 旅客可搭免费陆侧摆渡车去 T3。北京服务柜台在 T3 二层国际到达 B 出口对面的公共区，不必进入国际到达限制区。",
+      "summary_en": "Take the free landside shuttle from T2 to T3. The Beijing Service counter is in the public area on level 2 opposite international arrivals exit B.",
+      "applicability": {
+        "who": "在首都机场找入境旅客服务的人",
+        "when": "已在 T2 公共区",
+        "conditions": [
+          "可使用陆侧交通"
+        ],
+        "limitations": [
+          "深夜摆渡车有班次不代表柜台营业。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到 T2 到达层 7 号门确认去 T3 的摆渡车。",
+        "到 T3 出发层后转去二层国际到达 B 出口对面，夜间先问柜台是否开放。"
+      ],
+      "actionable_steps_en": [
+        "At T2 arrivals door 7 confirm the shuttle goes to T3.",
+        "From T3 departures go to level 2 opposite international arrivals exit B. Check opening hours before making a late trip."
+      ],
+      "pitfalls_or_warnings": [
+        "深夜摆渡车有班次不代表柜台营业。"
+      ],
+      "structured_facts": {
+        "origin": "PEK T2 到达层7号门",
+        "dropoff": "PEK T3 出发层",
+        "counter": "T3 2F 国际到达B出口对面",
+        "landside": true,
+        "verification": "city_page_direct_and_airport_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957891.html",
+          "publisher": "北京市政府英文网 12345",
+          "tier": "S1",
+          "excerpt": "北京市政府答复确认免费跨楼车和T3二层B出口对面公共区柜台。"
+        },
+        {
+          "url": "https://www.bcia.com.cn/mfbdc.html",
+          "publisher": "北京首都国际机场",
+          "tier": "S1",
+          "excerpt": "陆侧摆渡由T2到达层7号门开往T3出发层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "origin",
+        "dropoff",
+        "counter"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.pek-west-two-squares",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "凌晨首都机场去北京西站，两班车下在不同广场",
+      "title_en": "Two different drop-offs at Beijing West after midnight from PEK",
+      "summary_zh": "首都机场的北京西站线终到南广场。公主坟夜航线经停北京西站北广场，之后继续到公主坟南。两线都列有北京站东，别提前下车。",
+      "summary_en": "The Beijing West route ends at South Square. The Gongzhufen night route stops at North Square and continues to Gongzhufen South. Both also list Beijing Station East (北京站东), a different stop.",
+      "applicability": {
+        "who": "落地后去北京西站乘车或会合的人",
+        "when": "跨零点后确认下一班时",
+        "conditions": [
+          "从首都机场向市区乘巴士"
+        ],
+        "limitations": [
+          "西站线的全天标识不能当作每个时段都有南广场班车的保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按到柜台的实际日期问下一班的线路和下车广场。",
+        "票面为北京西就不要在北京站东下车，把广场方向告诉接站人。"
+      ],
+      "actionable_steps_en": [
+        "At the counter give the actual date and ask which route and square the next bus serves.",
+        "Stay aboard at Beijing Station East for Beijing West. Tell anyone meeting you which square to use."
+      ],
+      "pitfalls_or_warnings": [
+        "西站线的全天标识不能当作每个时段都有南广场班车的保证。"
+      ],
+      "structured_facts": {
+        "origin": "PEK",
+        "west_route_stop": "北京西站南广场",
+        "gongzhufen_night_stop": "北京西站北广场",
+        "earlier_stop": "北京站东",
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://www.bcia.com.cn/wljc.html",
+          "publisher": "北京首都国际机场",
+          "tier": "S1",
+          "excerpt": "往市区方向西站线和公主坟夜航线分别列南、北广场，班次以现场为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "west_route_stop",
+        "gongzhufen_night_stop"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.pek-pkx-via-t3",
+      "domain": "transport",
+      "subtopic": "inter_airport_transfer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "首都机场 T2 落地转大兴，先查 T3 发车表",
+      "title_en": "Landing at PEK T2 for a flight from Daxing",
+      "summary_zh": "首都机场官网把往大兴的巴士上车点列在 T3 一层 1 号门外，经环球影城 G 区停车场。航班晚点后先核实当天余班，再决定是否跨楼。",
+      "summary_en": "The bus to Daxing is listed outside T3 level 1 door 1 and calls at Universal Studios car park G. Check departures remaining on the actual arrival date before moving from T2.",
+      "applicability": {
+        "who": "自行从 PEK 转 PKX 的旅客",
+        "when": "航班晚点或到达 T2 后",
+        "conditions": [
+          "能进入陆侧并需跨机场"
+        ],
+        "limitations": [
+          "T2 至 T3 摆渡车只在首都机场内运行。未确认夜间有跨场班车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向机场巴士柜台问清到大兴的下一班和购票条件。",
+        "有合适班次再乘免费摆渡到 T3，转到一层 1 号门外。无车时先重算公路行程与值机截止时间。"
+      ],
+      "actionable_steps_en": [
+        "Ask the bus desk for the next Daxing departure and ticket conditions.",
+        "If it fits, shuttle to T3 and go outside door 1 on level 1. Otherwise compare a road transfer with your check-in deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "T2 至 T3 摆渡车只在首都机场内运行。未确认夜间有跨场班车。"
+      ],
+      "structured_facts": {
+        "origin": "PEK T3 1F 门1外",
+        "via": "环球影城G区停车场",
+        "destination": "PKX",
+        "terminal_shuttle_destination": "PEK T3",
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://www.bcia.com.cn/wljc.html",
+          "publisher": "北京首都国际机场",
+          "tier": "S1",
+          "excerpt": "大兴方向列T3一层1号门外上车，经环球影城G区到大兴机场。"
+        },
+        {
+          "url": "https://www.bcia.com.cn/mfbdc.html",
+          "publisher": "北京首都国际机场",
+          "tier": "S1",
+          "excerpt": "免费陆侧摆渡连接首都机场T2、T3。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "origin",
+        "via"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.beijing-chaoyang-bay-ten",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "北京朝阳站下火车，同一站台去两座机场",
+      "title_en": "One bay for two airports at Beijing Chaoyang Railway Station",
+      "summary_zh": "交通枢纽二层 10 号站台发往两场。站区公布的首都机场方向为 08:30–22:30，大兴方向为 08:30–21:30。",
+      "summary_en": "Both airport buses use bay 10 on level 2 of the transport hub. The published windows from the railway station are 08:30–22:30 to Capital and 08:30–21:30 to Daxing.",
+      "applicability": {
+        "who": "在北京朝阳站下火车转飞机的人",
+        "when": "尤其晚间火车晚点时",
+        "conditions": [
+          "从北京朝阳站出发"
+        ],
+        "limitations": [
+          "机场回程不适用。首都机场尚有车不能说明大兴还有车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对 PEK 或 PKX，再找交通枢纽二层 10 号站台。",
+        "按到站台的时间复核目的机场和余班，若错过就单独查询去该机场的车辆。"
+      ],
+      "actionable_steps_en": [
+        "Check PEK or PKX before going to level 2 bay 10.",
+        "Check the airport and remaining departures at the bay. If too late, arrange another ride to that specific airport."
+      ],
+      "pitfalls_or_warnings": [
+        "机场回程不适用。首都机场尚有车不能说明大兴还有车。"
+      ],
+      "structured_facts": {
+        "origin": "北京朝阳站交通枢纽",
+        "level": 2,
+        "bay": 10,
+        "PEK": [
+          "08:30",
+          "22:30"
+        ],
+        "PKX": [
+          "08:30",
+          "21:30"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjcyzdq/bjcyzjtjb/202604/t20260401_4571954.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "朝阳站二层10号站台两条线的公布收班时间相差一小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bay",
+        "PEK",
+        "PKX"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.pkx-beijing-not-south",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "大兴机场凌晨去北京站，先核对车票有没有“南”字",
+      "title_en": "Daxing after midnight, Beijing Railway Station or Beijing South?",
+      "summary_zh": "大兴自贸办公布北京站线双向全天运营。机场巴士公司另行公告自 2026 年 4 月 7 日停运夜间北京南站线。去南站应重新查询当晚可用线路。",
+      "summary_en": "The Daxing authority lists round-the-clock buses to and from Beijing Railway Station. The operator announced suspension of the Beijing South night route from 7 April 2026. For Beijing South, check current alternatives.",
+      "applicability": {
+        "who": "大兴机场落地后赶火车的人",
+        "when": "夜间错过轨道后",
+        "conditions": [
+          "从 PKX 出发"
+        ],
+        "limitations": [
+          "停运公告仅针对夜间南站线，不能推成白天所有南站车都停运。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给柜台看完整铁路站名，并以取完行李的日期确认余班。",
+        "去南站先查有无恢复公告或另选直达车辆，不要直接登上北京站线。"
+      ],
+      "actionable_steps_en": [
+        "Show the full train station name and check departures for the date after baggage claim.",
+        "For Beijing South, check for reinstatement or find a direct ride before boarding any Beijing Railway Station bus."
+      ],
+      "pitfalls_or_warnings": [
+        "停运公告仅针对夜间南站线，不能推成白天所有南站车都停运。"
+      ],
+      "structured_facts": {
+        "origin": "PKX",
+        "round_the_clock_route": "北京站",
+        "suspension_notice_route": "夜航2线（北京南站）",
+        "effective_from": "2026-04-07"
+      },
+      "sources": [
+        {
+          "url": "https://open.beijing.gov.cn/html/daxing/gzdt/2026/8/1786949878460.html",
+          "publisher": "大兴自贸办（开放北京）",
+          "tier": "S1",
+          "excerpt": "2026年8月大兴自贸办列北京站往返全天运行，发车随客流安排。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260330_4569298.html",
+          "publisher": "北京民航机场巴士有限公司（首都之窗）",
+          "tier": "S1",
+          "excerpt": "运营方4月调整公告明确夜间北京南站线停运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "round_the_clock_route",
+        "suspension_notice_route"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ctu-tfu-midnight",
+      "domain": "transport",
+      "subtopic": "inter_airport_transfer",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "双流晚点错过地铁，凌晨换天府查夜间 5 号线",
+      "title_en": "Delayed at Shuangliu, night bus 5 to Tianfu",
+      "summary_zh": "双流机场列天府机场公交专线夜间 5 号线经环球中心，双流往天府时段 00:00–05:00，约一小时一班。T1 到达层 6 号出口外南侧、T2 到达层 15 号出口外找站牌。",
+      "summary_en": "Night bus 5 from Shuangliu to Tianfu via Global Center lists 00:00–05:00, about hourly. Look south of T1 arrivals exit 6 or outside T2 arrivals exit 15. Confirm the bay on site.",
+      "applicability": {
+        "who": "凌晨从 CTU 转 TFU 的旅客",
+        "when": "错过当晚地铁后",
+        "conditions": [
+          "从双流出发，按午夜后的实际日期查车"
+        ],
+        "limitations": [
+          "不能用发车间隔估计车程，下一班不一定赶得上值机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出站后核对夜间 5 号线站牌与下一班。",
+        "把等待、路程和重新托运行李的时间都算上，来不及时另查直达车辆或联系航司。"
+      ],
+      "actionable_steps_en": [
+        "Check signs for night bus 5 and ask when the next bus leaves.",
+        "Include waiting, road travel and bag recheck. If time is tight, check a direct ride or contact your airline."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用发车间隔估计车程，下一班不一定赶得上值机。"
+      ],
+      "structured_facts": {
+        "origin": "CTU",
+        "to": "TFU",
+        "route": "天府机场公交专线夜间5号线",
+        "window": [
+          "00:00",
+          "05:00"
+        ],
+        "interval_minutes_approx": 60,
+        "T1": "1F 出口6外南侧",
+        "T2": "1F 出口15外"
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/traffic3.aspx?t=32",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "夜间5号线经环球中心，双流出发列零至五时，约每小时一班。"
+        },
+        {
+          "url": "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "双流往天府5号线指引列T1出口6南侧、T2出口15，具体站台需另核。"
+        }
+      ],
+      "conflicts": [
+        "专线页列T2出口15外4号站台，旧互通指南列1号。T1距离也有差异，仅采用一致的出口。"
+      ],
+      "needs_recheck_fields": [
+        "window",
+        "interval_minutes_approx",
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ctu-chunxi-after-metro",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "双流去春熙路，别把回机场的末班当成进城车",
+      "title_en": "Shuangliu to Chunxi Road after the metro closes",
+      "summary_zh": "夜间 1 路从双流往春熙路表列 21:00 至次日 04:30，反方向 22:00 至次日 05:30。进城可在锦江宾馆、盐市口等站下车。",
+      "summary_en": "Night bus 1 lists 21:00–04:30 from Shuangliu to Chunxi Road and 22:00–05:30 in reverse. City-bound stops include Jinjiang Hotel and Yanshikou.",
+      "applicability": {
+        "who": "住市中心的双流抵达旅客",
+        "when": "晚到或凌晨出站",
+        "conditions": [
+          "从 CTU 进城"
+        ],
+        "limitations": [
+          "05:30 是市区发车方向。到达酒店的时间另算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按走到站台的实际时间看前一晚开始的班段。",
+        "从 T1 一层 6 号出口外南侧或 T2 一层 15 号出口外 4 号站台确认进城班车。"
+      ],
+      "actionable_steps_en": [
+        "If it is after midnight, check the service that started the previous evening.",
+        "Confirm the city bus south of T1 level 1 exit 6 or at bay 4 outside T2 level 1 exit 15."
+      ],
+      "pitfalls_or_warnings": [
+        "05:30 是市区发车方向。到达酒店的时间另算。"
+      ],
+      "structured_facts": {
+        "route": "夜间1路",
+        "from_CTU": [
+          "21:00",
+          "04:30"
+        ],
+        "from_Chunxi": [
+          "22:00",
+          "05:30"
+        ],
+        "end_day_offset": 1,
+        "T2_bay": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/traffic3.aspx?t=32",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "夜间1路双向服务窗口不同，机场端先经T2再到T1。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_CTU",
+        "from_Chunxi",
+        "T2_bay"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ctu-airport-vs-west",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "双流落地接高铁，车票是双流机场还是双流西",
+      "title_en": "Shuangliu Airport and Shuangliu West are separate rail stops",
+      "summary_zh": "机场铁路乘车点在 T2 负二层 L3 通道。机场公布的成绵乐、成贵沿线将双流机场站与双流西站分别列出。",
+      "summary_en": "Rail access at the airport is in T2 passage L3 on B2. The published rail corridors list Shuangliu Airport and Shuangliu West as separate stations.",
+      "applicability": {
+        "who": "双流落地后接火车的人",
+        "when": "前往铁路检票口之前",
+        "conditions": [
+          "车票站名含双流"
+        ],
+        "limitations": [
+          "线路示意不能证明每班车在两站都停。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "票面为双流机场时，到 L3 找铁路入口。",
+        "若为双流西，按实际到达日查去双流西的接续交通，并复核车次停站。"
+      ],
+      "actionable_steps_en": [
+        "For Shuangliu Airport follow rail signs in L3.",
+        "For Shuangliu West, check transport to that station on your actual arrival date and confirm the train stops."
+      ],
+      "pitfalls_or_warnings": [
+        "线路示意不能证明每班车在两站都停。"
+      ],
+      "structured_facts": {
+        "airport_rail_station": "双流机场站",
+        "other_station": "双流西站",
+        "terminal": "T2",
+        "level": "B2",
+        "passage": "L3"
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/traffic3.aspx?t=35",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "机场列T2负二层L3铁路入口，两条线路都把机场与双流西分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passage",
+        "airport_rail_station"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ctu-shuttle-platforms",
+      "domain": "transport",
+      "subtopic": "terminal_transfer",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "双流两楼换乘，3 号门和 9 号门在哪一侧",
+      "title_en": "Shuangliu terminal shuttle, which side of doors 3 and 9?",
+      "summary_zh": "双流 T1 和 T2 间免费摆渡。T1 在 3 号门外南侧平台，T2 在 9 号门外北侧平台。机场给出的楼间步行参考约 8–10 分钟。",
+      "summary_en": "The free Shuangliu shuttle uses the south platform outside T1 door 3 and the north platform outside T2 door 9. The airport estimates 8–10 minutes on foot between buildings.",
+      "applicability": {
+        "who": "在 CTU 换航站楼的旅客",
+        "when": "走错楼或需去另一楼换乘",
+        "conditions": [
+          "目的地仍为双流机场"
+        ],
+        "limitations": [
+          "参考步行时间不含安检、值机或去天府机场的路程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认下一程仍写 CTU，按所在楼找对应平台。",
+        "若夜间无车，先向工作人员核实步行通道和下一程截止时间。"
+      ],
+      "actionable_steps_en": [
+        "Verify the onward flight still says CTU and find the platform for your building.",
+        "If there is no night departure, ask staff about the walking route and check your deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "参考步行时间不含安检、值机或去天府机场的路程。"
+      ],
+      "structured_facts": {
+        "T1": "3号门外南侧平台",
+        "T2": "9号门外北侧平台",
+        "free": true,
+        "walk_minutes_approx": [
+          8,
+          10
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/traffic3.aspx?t=199",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "两楼摆渡免费，站点分别位于3号门外南侧和9号门外北侧。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ctu-line19-terminal-stop",
+      "domain": "transport",
+      "subtopic": "inter_airport_transfer",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "双流转天府，19 号线坐到航站楼站还是机场北",
+      "title_en": "Line 19 to Tianfu, get off before Airport North",
+      "summary_zh": "在双流机场 2 航站楼东站乘 19 号线往天府机场北方向，去乘机应看天府机场 1 号 2 号航站楼站。机场北还在后面。双流 T2 东往该方向表列末车 23:30。",
+      "summary_en": "From Shuangliu Airport Terminal 2 East, take line 19 toward Tianfu Airport North. Get off at Tianfu Airport Terminals 1 & 2 before the terminus. The listed last departure in this direction from T2 East is 23:30.",
+      "applicability": {
+        "who": "从双流 T2 乘地铁跨场的人",
+        "when": "晚班机到达后",
+        "conditions": [
+          "从 CTU 前往 TFU 航站楼"
+        ],
+        "limitations": [
+          "天府机场北的始发时刻不适用于双流上车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到 T2 负二层 L3 通道，按 19 号线指示确认末班和停站。",
+        "认准天府机场 1 号 2 号航站楼下车，若已收班查夜间 5 号线。"
+      ],
+      "actionable_steps_en": [
+        "At T2 B2 passage L3 check line 19 departures and stops.",
+        "Get off at Tianfu Airport Terminals 1 & 2. If rail service has ended, check night bus 5."
+      ],
+      "pitfalls_or_warnings": [
+        "天府机场北的始发时刻不适用于双流上车。"
+      ],
+      "structured_facts": {
+        "line": 19,
+        "from_station": "双流机场2航站楼东",
+        "toward": "天府机场北",
+        "alight": "天府机场1号2号航站楼",
+        "last": "23:30",
+        "alternative": "夜间5号线"
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/traffic3.aspx?t=36",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "双流机场2航站楼东开往天府机场北的末班与站序分列。"
+        },
+        {
+          "url": "https://www.cdairport.com/traffic3.aspx?t=32",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "夜间5号线连接双流和天府机场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "last",
+        "alight",
+        "alternative"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ckg-airport-rail-levels",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "江北机场转东环铁路，负二层还没到候车厅",
+      "title_en": "Chongqing airport railway, B2 is the interchange",
+      "summary_zh": "T3 下方的东环铁路机场站分三层。负二层换乘，负三层候车，负四层站台。可从 T3A 或轨道 10 号线衔接。",
+      "summary_en": "The airport railway station beneath T3 uses B2 for transfers, B3 for waiting and B4 for platforms. It connects with T3A and metro line 10.",
+      "applicability": {
+        "who": "到江北机场后另持国铁车票的旅客",
+        "when": "在 T3A 地下找火车时",
+        "conditions": [
+          "票面从江北机场站出发"
+        ],
+        "limitations": [
+          "国铁东环铁路和城市轨道 10 号线的乘车凭证与入口不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认票面没有写重庆北、重庆西或重庆东。",
+        "在负二层找铁路标识，按进站指引到负三层候车，再按检票指引下站台。"
+      ],
+      "actionable_steps_en": [
+        "Check that the ticket does not name Chongqing North, West or East.",
+        "Follow railway signs on B2, wait on B3 and proceed to the platform when boarding opens."
+      ],
+      "pitfalls_or_warnings": [
+        "国铁东环铁路和城市轨道 10 号线的乘车凭证与入口不同。"
+      ],
+      "structured_facts": {
+        "terminal": "T3A",
+        "railway": "东环铁路",
+        "interchange": "B2",
+        "waiting": "B3",
+        "platform": "B4",
+        "metro": 10,
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.cq.gov.cn/sy_240/jdtp/202301/t20230103_11443884.html",
+          "publisher": "重庆市交通运输委员会",
+          "tier": "S1",
+          "excerpt": "机场站位于T3地下，换乘、候车与站台自上而下分层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "interchange",
+        "waiting",
+        "platform"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ckg-domestic-meetup",
+      "domain": "transport",
+      "subtopic": "terminal_transfer",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "江北机场国内航班停 T3B，接机人在哪等",
+      "title_en": "Meeting a domestic arrival at Chongqing T3B",
+      "summary_zh": "T3B 为卫星厅。国内到达接机点在 T3A 二层国内出口，托运行李也在 T3A 提取。",
+      "summary_en": "T3B is a satellite concourse. For a domestic arrival meet at the domestic exit on T3A level 2. Checked bags are reclaimed in T3A.",
+      "applicability": {
+        "who": "国内航班乘客和接机人",
+        "when": "航班停靠 T3B 后",
+        "conditions": [
+          "国内到达并结束航空行程"
+        ],
+        "limitations": [
+          "国际到达和空侧中转不套用此会合点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旅客跟随到达指示回 T3A 取行李。",
+        "接机人到二层国内出口等候，双方按实际走出时间安排后续车辆。"
+      ],
+      "actionable_steps_en": [
+        "Follow arrivals signs back to T3A for bags.",
+        "Meet at the level 2 domestic exit. Arrange the ride around the actual exit time."
+      ],
+      "pitfalls_or_warnings": [
+        "国际到达和空侧中转不套用此会合点。"
+      ],
+      "structured_facts": {
+        "arrival_concourse": "T3B",
+        "baggage_claim": "T3A",
+        "meeting_point": "T3A L2 国内出口",
+        "scope": "domestic",
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.cq.gov.cn/sy_240/bmdt/202503/t20250331_14467078.html",
+          "publisher": "重庆市交通运输委员会",
+          "tier": "S1",
+          "excerpt": "T3A办理行李提取，国内接机仍在T3A二层国内出口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "meeting_point",
+        "baggage_claim"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.chongqing-east-d620",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "重庆东站去江北机场，夜间疏运车会到机场吗",
+      "title_en": "Chongqing East to the airport, check D620 before taking a night bus",
+      "summary_zh": "市交通运输委把重庆东站至江北机场的 D620 列为定制公交。经上新街去磁器街的夜间疏运快线是另一条路线。",
+      "summary_en": "The transport commission lists D620 as a special bus between Chongqing East and Jiangbei Airport. The night service via Shangxinjie to Ciqi Street has a different destination.",
+      "applicability": {
+        "who": "火车晚到重庆东站后赶飞机的人",
+        "when": "深夜出站时",
+        "conditions": [
+          "从重庆东站去 CKG"
+        ],
+        "limitations": [
+          "夜间疏运保障不能用来推算 D620 的末班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问公交站台 D620 当天是否运营、是否还有去机场的车。",
+        "若已收车，去巡游车候车区看预计排队时间，或在网约车候车区核对车位。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether D620 operates that day and whether another airport departure remains.",
+        "If service has ended, check the taxi queue estimate or confirm your booked car’s bay on the pickup display."
+      ],
+      "pitfalls_or_warnings": [
+        "夜间疏运保障不能用来推算 D620 的末班。"
+      ],
+      "structured_facts": {
+        "from_hub": "重庆东站",
+        "airport_route": "D620",
+        "to": "江北机场",
+        "night_relief_terminus": "磁器街",
+        "backup": [
+          "巡游车候车区",
+          "网约车候车区"
+        ],
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://jtysw.cq.gov.cn/sy_240/jdtp/202506/t20250627_14753977.html",
+          "publisher": "重庆市交通运输委员会",
+          "tier": "S1",
+          "excerpt": "机场定制公交、夜间疏运线分别列示，站内候车屏提供排队或车位信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_route",
+        "night_relief_terminus",
+        "backup"
+      ]
+    },
+    {
+      "id": "cdx_t.transport.ckg-west-via-north-south",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "江北机场去重庆西，10 号线在哪个北站广场换环线",
+      "title_en": "From Jiangbei Airport to Chongqing West via North Station South Square",
+      "summary_zh": "从江北机场搭 10 号线接环线去重庆西站，要看重庆北站南广场。北广场标的是换 4 号线。",
+      "summary_en": "From the airport on line 10, change to the Loop Line at Chongqing North Station South Square for Chongqing West. North Square is the interchange for line 4.",
+      "applicability": {
+        "who": "落地后从重庆西站乘火车的人",
+        "when": "轨道仍有车时",
+        "conditions": [
+          "选择经重庆北站转环线"
+        ],
+        "limitations": [
+          "南广场只是换乘点。末班须逐段核实，不能沿用展会延时。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在机场先查 10 号线是否停重庆北站南广场，同时查环线到重庆西的余班。",
+        "到南广场按环线指示换车，确认列车经重庆西站再上车。"
+      ],
+      "actionable_steps_en": [
+        "At the airport check a line 10 train calling at South Square and the remaining Loop Line service to Chongqing West.",
+        "Transfer at South Square and verify that the train serves Chongqing West before boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "南广场只是换乘点。末班须逐段核实，不能沿用展会延时。"
+      ],
+      "structured_facts": {
+        "origin": "江北机场",
+        "first_line": 10,
+        "interchange": "重庆北站南广场",
+        "second_line": "环线",
+        "destination": "重庆西站",
+        "north_square_transfer": 4,
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.cq.gov.cn/sy_240/bmdt/202305/t20230518_11975390.html",
+          "publisher": "重庆市交通运输委员会",
+          "tier": "S1",
+          "excerpt": "10号线换乘表中，环线对应重庆北站南广场，4号线对应北广场。"
+        },
+        {
+          "url": "https://jtj.cq.gov.cn/sy_240/bmdt/202101/t20210120_8788761.html",
+          "publisher": "重庆市交通运输委员会",
+          "tier": "S1",
+          "excerpt": "轨道环线连接重庆北站和重庆西站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "interchange",
+        "second_line"
+      ]
+    }
+  ]
+}

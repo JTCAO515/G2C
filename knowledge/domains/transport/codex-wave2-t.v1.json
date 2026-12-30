@@ -1,0 +1,1102 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave2-t",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_t3.transport.hgh-passport-coach-counter",
+      "domain": "transport",
+      "subtopic": "airport_ground_transport",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "萧山机场用护照买汽车票，先找人工柜台",
+      "title_en": "Buying a coach ticket with a passport at Hangzhou Airport",
+      "summary_zh": "萧山机场汽车客运站在交通中心一层西北侧。车站实行实名购票，持护照或港澳通行证的旅客按机场指引到人工柜台办理，携童票和半票也走人工。",
+      "summary_en": "The coach station is on the northwest side of level 1 in the transport center. Tickets are sold under the traveler’s name. The airport directs passport and Hong Kong/Macao permit holders, as well as those buying child or half-fare tickets, to the staffed counter.",
+      "applicability": {
+        "who": "用护照在机场买长途或机场巴士票的人",
+        "when": "在杭州机场现场购票时",
+        "conditions": [
+          "搭乘机场汽车客运站发出的班车"
+        ],
+        "limitations": [
+          "网上有班次不代表护照可在自助机完成购票，未确认柜台通宵开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带本人有效护照到交通中心一层西北侧售票大厅。",
+        "向人工柜台出示目的地中文名，核对实际日期、停靠站和发车时间。"
+      ],
+      "actionable_steps_en": [
+        "Take your valid passport to the ticket hall on the northwest side of level 1.",
+        "Show the staffed counter your destination in Chinese. Verify the travel date, stop and departure time."
+      ],
+      "pitfalls_or_warnings": [
+        "网上有班次不代表护照可在自助机完成购票，未确认柜台通宵开放。"
+      ],
+      "structured_facts": {
+        "location": "交通中心1F西北侧",
+        "ticketing": "实名制",
+        "passport_channel": "人工柜台",
+        "other_counter_cases": [
+          "携童票",
+          "半票",
+          "港澳通行证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/Mobile/guide/index.html",
+          "publisher": "杭州萧山国际机场",
+          "tier": "S1",
+          "excerpt": "机场购票指引明确客运站楼层方位和须到人工柜台办理的票种与证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "location",
+        "passport_channel",
+        "other_counter_cases"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.hgh-east-jiubao-exception",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "杭州机场夜班车去东站，哪一班不到九堡",
+      "title_en": "Which late bus from Hangzhou Airport stops short of Jiubao?",
+      "summary_zh": "火车东站专线依次经火车城站、红会医院北和杭州东站。23:50 的车终到东站，跨日后的 00:30、01:10、01:50 班次按表继续到九堡客运站。该专线不设回机场班车。",
+      "summary_en": "The East Station coach calls at Chengzhan, Honghui Hospital North and Hangzhou East. The 23:50 run ends at Hangzhou East. Listed departures at 00:30, 01:10 and 01:50 the next day continue to Jiubao Coach Station. This service has no return run to the airport.",
+      "applicability": {
+        "who": "晚点抵达后去城站、杭州东站或九堡的人",
+        "when": "深夜至次日凌晨",
+        "conditions": [
+          "从萧山机场汽车客运站出发"
+        ],
+        "limitations": [
+          "杭州站（城站）和杭州东站要按票面区分。车站是否已开放须另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给售票员看要去的火车站名，去九堡时再确认终点。",
+        "过零点后用实际乘车日核对班次，在城站转车的旅客不要坐到东站。"
+      ],
+      "actionable_steps_en": [
+        "Show the ticket seller the exact station name. For Jiubao confirm the final stop.",
+        "After midnight check the new calendar date. Get off at Chengzhan for Hangzhou Railway Station, before Hangzhou East."
+      ],
+      "pitfalls_or_warnings": [
+        "杭州站（城站）和杭州东站要按票面区分。车站是否已开放须另查。"
+      ],
+      "structured_facts": {
+        "origin": "杭州萧山机场",
+        "early_terminus": {
+          "23:50": "杭州东站"
+        },
+        "next_day_to_jiubao": [
+          "00:30",
+          "01:10",
+          "01:50"
+        ],
+        "via": [
+          "杭州火车城站",
+          "杭州市红会医院北",
+          "杭州火车东站"
+        ],
+        "return_service": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/mobile/guide/index/gid/10007.html",
+          "publisher": "杭州萧山国际机场",
+          "tier": "S1",
+          "excerpt": "东站专线的首列夜班止于东站，其余列九堡终点，反向栏无返回班次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "early_terminus",
+        "next_day_to_jiubao",
+        "via",
+        "return_service"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.hgh-wulinmen-after-0130",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "凌晨一点半后到杭州，武林门班车还发吗",
+      "title_en": "Hangzhou arrivals after 01:30, ask about the Wulinmen coach",
+      "summary_zh": "机场往武林门的表列班次有 23:30、23:55 以及次日 00:30、01:00、01:30。此后至航班结束按到达情况安排。沿途可查浙医二院公交站、平海路。",
+      "summary_en": "From the airport to Wulinmen the timetable lists 23:30 and 23:55, then 00:30, 01:00 and 01:30 the next day. Later departures depend on arriving flights until flight operations end. Ask about the Second Affiliated Hospital bus stop or Pinghai Road en route.",
+      "applicability": {
+        "who": "错过轨道后去武林门或平海路的人",
+        "when": "凌晨到达汽车客运站时",
+        "conditions": [
+          "机场往市区方向"
+        ],
+        "limitations": [
+          "动态发车不保证等候个人航班，清晨武林门开出的班次方向相反。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "以取完行李到柜台的时刻查看当晚余班。",
+        "超过 01:30 先问调度是否仍发车及下一班停站，再决定是否换车。"
+      ],
+      "actionable_steps_en": [
+        "Use the time you reach the desk after baggage claim.",
+        "After 01:30 ask dispatch if another coach will run and where it stops before choosing another ride."
+      ],
+      "pitfalls_or_warnings": [
+        "动态发车不保证等候个人航班，清晨武林门开出的班次方向相反。"
+      ],
+      "structured_facts": {
+        "origin": "杭州萧山机场",
+        "destination": "武林门",
+        "evening": [
+          "23:30",
+          "23:55"
+        ],
+        "following_morning": [
+          "00:30",
+          "01:00",
+          "01:30"
+        ],
+        "later_departure_rule": "至航班结束视抵达情况安排"
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/Mobile/guide/index.html",
+          "publisher": "杭州萧山国际机场",
+          "tier": "S1",
+          "excerpt": "武林门方向列固定时刻与后段动态发车规则，反向另列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "evening",
+        "following_morning",
+        "later_departure_rule"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.kmg-b1-cab-or-bus",
+      "domain": "transport",
+      "subtopic": "airport_ground_transport",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "长水机场 B1 的 3 号门，排出租车还是坐市区大巴",
+      "title_en": "Kunming Airport B1 door 3, taxi queue or city coach?",
+      "summary_zh": "在长水机场 B1，3 号门正对面是出租车乘车点，3、4 号门之间是市区空港快线。机场说明，目的地在昆明市行政区域内的出租车按表计费，不收返空费。",
+      "summary_en": "On B1 the taxi rank is opposite door 3. City airport coaches board between doors 3 and 4. The airport specifies metered taxi fares without an empty-return fee for destinations within Kunming municipality.",
+      "applicability": {
+        "who": "晚到昆明准备在公共区找车的人",
+        "when": "地铁收班或需要改乘出租车时",
+        "conditions": [
+          "从机场出发，出租车目的地在昆明市行政区域内"
+        ],
+        "limitations": [
+          "返空费说明只适用于该范围的出租车，不能据此判断网约车价格或长途车站位置。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先到 3、4 号门之间确认市区大巴是否还到目的站。",
+        "若改乘出租车，走到 3 号门正对面的乘车点，出示完整目的地并核对计价器。"
+      ],
+      "actionable_steps_en": [
+        "Ask between doors 3 and 4 if a coach still serves your stop.",
+        "For a taxi, go opposite door 3, show the full address and check the meter."
+      ],
+      "pitfalls_or_warnings": [
+        "返空费说明只适用于该范围的出租车，不能据此判断网约车价格或长途车站位置。"
+      ],
+      "structured_facts": {
+        "level": "B1",
+        "taxi": "3号门正对面",
+        "city_coach": "3号门与4号门之间",
+        "meter_scope": "昆明市行政区域内",
+        "empty_return_fee_applies": false
+      },
+      "sources": [
+        {
+          "url": "https://km.ynairport.com/zhjt/5752.jhtml",
+          "publisher": "云南机场集团·昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "机场出租车页列B1乘车点、打表范围和返空费规则。"
+        },
+        {
+          "url": "https://km.ynairport.com/zhjt/5750.jhtml",
+          "publisher": "云南机场集团·昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "机场市区快线乘车位置在B1的3号门和4号门之间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "taxi",
+        "city_coach",
+        "meter_scope",
+        "empty_return_fee_applies"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.kmg-ride-h-zone",
+      "domain": "transport",
+      "subtopic": "airport_ground_transport",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "昆明落地叫了网约车，车接单后为何不在到达层",
+      "title_en": "Where to meet a booked car at Kunming Airport",
+      "summary_zh": "机场把网约车上客区设在停车楼 B3 的 H 区，指引列 01 道。车辆从远端蓄车场驶入，接单时可能还没到。候车屏可协助按车牌找车位。",
+      "summary_en": "The airport directs ride-hailing passengers to parking level B3, zone H, lane 01. Drivers come from a separate holding lot, so acceptance does not mean the car is already there. Check the display for the plate and bay.",
+      "applicability": {
+        "who": "在长水机场已预约合规网约车的旅客",
+        "when": "收到接单提示后",
+        "conditions": [
+          "订单为机场网约车上客点"
+        ],
+        "limitations": [
+          "B1 到达层与 B3 接车区分开，显示接单不能当作车辆已经到位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从 B1 按网约车上客点标识乘扶梯下到 B3 的 H 区。",
+        "按屏幕和订单核对车牌、车道与车位，信息不符时先联系平台。"
+      ],
+      "actionable_steps_en": [
+        "From B1 follow ride-hailing signs down the escalator to B3 zone H.",
+        "Match the plate, lane and bay against your booking and the display. Contact the platform if details differ."
+      ],
+      "pitfalls_or_warnings": [
+        "B1 到达层与 B3 接车区分开，显示接单不能当作车辆已经到位。"
+      ],
+      "structured_facts": {
+        "start_level": "B1",
+        "parking_level": "B3",
+        "zone": "H",
+        "lane": "01",
+        "driver_staging": "远端蓄车场"
+      },
+      "sources": [
+        {
+          "url": "https://km.ynairport.com/zhjt/5753.jhtml",
+          "publisher": "云南机场集团·昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "机场给出B1至停车楼B3的H区路线与01道，接单车辆从远端进场。"
+        },
+        {
+          "url": "https://km.ynairport.com/jtnews/6853.jhtml",
+          "publisher": "云南机场集团·昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "候车区屏幕可显示车牌与车位指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_level",
+        "zone",
+        "lane"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.kmg-rail-to-terminal",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "从昆明站坐接驳大巴，为什么停在机场 B2",
+      "title_en": "Why the coach from Kunming Railway Station arrives on B2",
+      "summary_zh": "机场公布的昆明站来车在航站楼 B2 东西端下穿通道设接驳点，旅客可询问 B2 值机、B3 安检流程。反向的市区空港快线上车点在 B1。",
+      "summary_en": "The airport describes B2 underpass stops at the east and west ends for coaches from Kunming Railway Station. Ask about check-in on B2 and security on B3. City coaches leaving the airport board on B1.",
+      "applicability": {
+        "who": "从昆明站到长水机场转飞机的人",
+        "when": "已确认搭乘昆明站至机场的接驳车",
+        "conditions": [
+          "起点是昆明站，具体值机和安检安排适用于所乘航班"
+        ],
+        "limitations": [
+          "未确认昆明南站同样适用，国际航班和特殊行李先核对航司指定柜台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上车前核对昆明站出发的机场接驳和机场落客层。",
+        "到 B2 后出示航班信息确认柜台与安检入口，不要按进城班车标识反向找车。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the coach from Kunming Railway Station and the terminal drop-off level.",
+        "On B2 show your flight details and confirm the correct check-in and security points, especially for international flights or special bags."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认昆明南站同样适用，国际航班和特殊行李先核对航司指定柜台。"
+      ],
+      "structured_facts": {
+        "origin": "昆明站",
+        "terminal_dropoff": "B2东西端下穿通道",
+        "check_in_option": "B2",
+        "security_option": "B3",
+        "city_bound_pickup": "B1"
+      },
+      "sources": [
+        {
+          "url": "https://km.ynairport.com/jtnews/6853.jhtml",
+          "publisher": "云南机场集团·昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "集团介绍昆明站发往机场的B2接驳点及可用值机、安检楼层。"
+        },
+        {
+          "url": "https://km.ynairport.com/zhjt/5750.jhtml",
+          "publisher": "云南机场集团·昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "反向市区空港快线的机场上车点设于B1。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "terminal_dropoff",
+        "check_in_option",
+        "security_option",
+        "city_bound_pickup"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.syx-t3-rail-shuttle",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "三亚 T3 到凤凰机场站，先认准楼间摆渡 1 号线",
+      "title_en": "Sanya T3 to Fenghuang Airport railway station by terminal shuttle",
+      "summary_zh": "T3 到达后去机场高铁站，找往 T1/T2 的楼间摆渡 1 号线。T1 一楼 2 号门斜对面站点可接高铁，铁路主入口在 T1 西侧。凤凰机场站和三亚站是两站。",
+      "summary_en": "From T3 use terminal shuttle 1 toward T1/T2. The T1 stop diagonally opposite level 1 door 2 serves the railway station, whose main entrance is west of T1. Fenghuang Airport and Sanya are separate rail stops.",
+      "applicability": {
+        "who": "在三亚 T3 落地接火车的人",
+        "when": "提取行李后",
+        "conditions": [
+          "车票从凤凰机场站出发"
+        ],
+        "limitations": [
+          "楼间摆渡 1 号线与去亚龙湾的机场巴士 1 号线用途不同。若车票写三亚站，须另行前往。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 T3 按摆渡标志确认去 T1 的车和当日站位。",
+        "下车向 T1 西侧找高铁入口，按票面站名和实际发车日核对车次。"
+      ],
+      "actionable_steps_en": [
+        "At T3 confirm the stop for the shuttle to T1. Avoid the Yalong Bay city coach with the same number.",
+        "Walk toward the rail entrance west of T1 and verify the departure date and exact station on your ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "楼间摆渡 1 号线与去亚龙湾的机场巴士 1 号线用途不同。若车票写三亚站，须另行前往。"
+      ],
+      "structured_facts": {
+        "from_terminal": "T3",
+        "shuttle": 1,
+        "transfer": "T1一楼2号门斜对面",
+        "rail_entrance": "T1西侧",
+        "station": "凤凰机场站",
+        "other_station": "三亚站"
+      },
+      "sources": [
+        {
+          "url": "https://www.sanyaairport.com/jcbd.jhtml",
+          "publisher": "三亚凤凰国际机场",
+          "tier": "S1",
+          "excerpt": "机场摆渡1号线连接T3与T1、T2，高铁在T1一侧衔接。"
+        },
+        {
+          "url": "https://www.sanyaairport.com/gtdc",
+          "publisher": "三亚凤凰国际机场",
+          "tier": "S1",
+          "excerpt": "机场高铁主入口在T1西侧，线路表把凤凰机场站和三亚站分别列出。"
+        },
+        {
+          "url": "https://www.sanyaairport.com/jcbs/43749.jhtml",
+          "publisher": "三亚凤凰国际机场",
+          "tier": "S1",
+          "excerpt": "机场巴士1号线终点为亚龙湾。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle",
+        "transfer",
+        "rail_entrance"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.syx-t3-booked-car",
+      "domain": "transport",
+      "subtopic": "airport_ground_transport",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-12",
+      "update_cadence": "event_driven",
+      "title_zh": "三亚 T3 预约网约车，先确认司机在哪座楼等",
+      "title_en": "Sanya T3 ride pickup while the temporary lot shuttle is paused",
+      "summary_zh": "机场当前指引让 T3 旅客从一层东侧 2 号门外搭摆渡车到 T1，再步行到网约车上车点。去 T3 临时停车点的摆渡 2 号线标注暂停。",
+      "summary_en": "Current airport guidance directs T3 passengers to take the shuttle outside east door 2 on level 1 to T1 and walk to ride pickup. Shuttle 2 to the temporary T3 lot is marked suspended.",
+      "applicability": {
+        "who": "从凤凰机场 T3 预约网约车的人",
+        "when": "临时停车场未启用期间",
+        "conditions": [
+          "当日机场仍按此方式分流"
+        ],
+        "limitations": [
+          "这是阶段性安排。若现场已启用 T3 临时停车场，先核对新指引。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 T3 先和司机核对上车楼及位置，再确认往 T1 的摆渡。",
+        "到 T1 一楼 2、3 号门对面，沿网约车东或西入口过斑马线至接车区。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the pickup terminal and bay with your driver and check the shuttle to T1.",
+        "Opposite T1 doors 2 and 3 on level 1 take the east or west ride-hailing entrance and use the marked crossing."
+      ],
+      "pitfalls_or_warnings": [
+        "这是阶段性安排。若现场已启用 T3 临时停车场，先核对新指引。"
+      ],
+      "structured_facts": {
+        "start": "T3 1F东侧2号门外",
+        "pickup": "T1 1F 2、3号门对面经网约车入口",
+        "temporary_lot_shuttle": 2,
+        "temporary_lot_status": "暂停，临时停车场未启用"
+      },
+      "sources": [
+        {
+          "url": "https://www.sanyaairport.com/wycc.jhtml",
+          "publisher": "三亚凤凰国际机场",
+          "tier": "S1",
+          "excerpt": "网约车说明列T3经T1乘车路径和T1两处入口。"
+        },
+        {
+          "url": "https://www.sanyaairport.com/jcbd.jhtml",
+          "publisher": "三亚凤凰国际机场",
+          "tier": "S1",
+          "excerpt": "临时停车场未启用，服务该处的2号摆渡暂停。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "start",
+        "pickup",
+        "temporary_lot_status"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.syx-yalong-haitang",
+      "domain": "transport",
+      "subtopic": "late_night_bus",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "三亚晚到，亚龙湾的夜车能去海棠湾吗",
+      "title_en": "Late in Sanya, does the Yalong Bay bus serve Haitang Bay?",
+      "summary_zh": "机场巴士 1 号线经大东海、亚龙湾路口去亚龙湾，机场页列到次日 02:00。2 号线往海棠湾三亚国际免税城，列到 22:00。两线接送范围分开核对。",
+      "summary_en": "Airport bus 1 serves Dadonghai and Yalong Bay with a listed final run at 02:00 the next day. Bus 2 serves Haitang Bay and the duty-free shopping complex, with a listed final run at 22:00. Check the hotel coverage separately.",
+      "applicability": {
+        "who": "较晚降落、酒店名称含海湾的旅客",
+        "when": "夜间从凤凰机场出发",
+        "conditions": [
+          "前往机场巴士实际覆盖的站点"
+        ],
+        "limitations": [
+          "亚龙湾路口不等于酒店门口。实际发班和接送范围以海汽行购票页为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到国内到达 5 号门对面综合体 C 座一楼，核对酒店所在湾区和下车点。",
+        "用实际乘车日查海汽行。海棠湾班车结束后另查到酒店的车，不要仅凭 1 号线仍运营就上车。"
+      ],
+      "actionable_steps_en": [
+        "Go to building C, level 1, opposite domestic arrivals door 5. Confirm the bay and actual hotel stop.",
+        "Check Haiqi Xing for the travel date. If bus 2 has ended, find another ride to Haitang Bay instead of relying on bus 1."
+      ],
+      "pitfalls_or_warnings": [
+        "亚龙湾路口不等于酒店门口。实际发班和接送范围以海汽行购票页为准。"
+      ],
+      "structured_facts": {
+        "boarding": "综合体C座1楼",
+        "route_1": {
+          "to": "亚龙湾",
+          "last": "02:00",
+          "day_offset": 1
+        },
+        "route_2": {
+          "to": "海棠湾三亚国际免税城",
+          "last": "22:00",
+          "day_offset": 0
+        },
+        "live_source": "海汽行"
+      },
+      "sources": [
+        {
+          "url": "https://www.sanyaairport.com/jcbs/43749.jhtml",
+          "publisher": "三亚凤凰国际机场",
+          "tier": "S1",
+          "excerpt": "机场两条巴士线路分列终点、发车表和酒店接送范围查询方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "boarding",
+        "route_1",
+        "route_2"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.nkg-line-six-through",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "禄口机场进城，经过南京南站要不要下车",
+      "title_en": "From Lukou Airport, do I need to change at Nanjing South?",
+      "summary_zh": "南京 6 号线和 S1 自 2026 年 9 月 29 日起贯通运营。坐往栖霞山方向的贯通车去 6 号线沿线，可以留在车上过南京南站。要在南京南站转高铁则需下车。",
+      "summary_en": "Metro lines S1 and 6 began through service on 29 September 2026. On a through train toward Qixia Mountain (栖霞山), stay aboard at Nanjing South for line 6 stops. Get off there for a high-speed train departing from Nanjing South.",
+      "applicability": {
+        "who": "禄口机场落地后经南京南站的旅客",
+        "when": "在机场站台选车时",
+        "conditions": [
+          "车厢或站台明确显示继续开往 6 号线目的站"
+        ],
+        "limitations": [
+          "南京南站往栖霞山的末班始发时刻不能用于推算禄口机场的末车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看清目的地是国铁南京南站还是地铁 6 号线沿线。",
+        "核对车头终点和车内停站屏。若列车在南京南站终止，按现场提示换车。"
+      ],
+      "actionable_steps_en": [
+        "Check whether your destination is the railway station itself or a stop on metro line 6.",
+        "Read the destination and stop display. If the train terminates at Nanjing South, follow transfer signs. Check the airport’s own last departure."
+      ],
+      "pitfalls_or_warnings": [
+        "南京南站往栖霞山的末班始发时刻不能用于推算禄口机场的末车。"
+      ],
+      "structured_facts": {
+        "from_station": "禄口机场",
+        "via": "南京南站",
+        "through_lines": [
+          "S1",
+          "6"
+        ],
+        "toward": "栖霞山",
+        "through_since": "2026-09-29"
+      },
+      "sources": [
+        {
+          "url": "https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html",
+          "publisher": "南京市人民政府（南京地铁运营信息）",
+          "tier": "S1",
+          "excerpt": "南京地铁开通信息说明6号线与S1贯通，南京南站可免下车换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "through_lines",
+        "toward"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.nkg-lishui-s7",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "溧水乘 S7 去禄口，在哪判断是否换车",
+      "title_en": "Lishui to Lukou Airport on S7, where to check for a transfer",
+      "summary_zh": "从溧水乘 S7 可在空港新城江宁换 S1 前往禄口机场。另有高峰贯通列车，按 6、S1、S7 贯通方案沿途各站停靠。普通车不能一概当作直达机场的车。",
+      "summary_en": "From Lishui take S7 to Konggang Xincheng Jiangning (空港新城江宁) and change to S1 for Lukou Airport. Selected peak trains run through on S7, S1 and line 6 with all stops. Check your train before staying aboard.",
+      "applicability": {
+        "who": "从溧水城区前往机场的旅客",
+        "when": "进站前或接近空港新城江宁站时",
+        "conditions": [
+          "乘坐 S7 往空港新城江宁方向"
+        ],
+        "limitations": [
+          "旧贯通快车的停站及耗时不适用于新列车。高峰也要看实际车次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 S7 车内确认是否列出禄口机场站。",
+        "若终到空港新城江宁，在此换 S1 并核对机场站停靠和余班。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the S7 train display lists Lukou Airport.",
+        "If it terminates at Konggang Xincheng Jiangning, change there to S1 and confirm the airport stop and remaining services."
+      ],
+      "pitfalls_or_warnings": [
+        "旧贯通快车的停站及耗时不适用于新列车。高峰也要看实际车次。"
+      ],
+      "structured_facts": {
+        "origin": "溧水",
+        "line": "S7",
+        "change": "空港新城江宁",
+        "next_line": "S1",
+        "alight": "禄口机场",
+        "through_service": "peak all-stop trains only per opening plan"
+      },
+      "sources": [
+        {
+          "url": "https://www.nanjing.gov.cn/xxgkn/jytabljggk/2025njytabl/shirddbjy/202512/t20251205_5706124.html",
+          "publisher": "南京市地铁集团（南京市政府网站）",
+          "tier": "S1",
+          "excerpt": "地铁集团明确S7在空港新城江宁换S1可前往禄口。"
+        },
+        {
+          "url": "https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html",
+          "publisher": "南京市人民政府（南京地铁运营信息）",
+          "tier": "S1",
+          "excerpt": "2026年9月公告把原快车调整为高峰贯通各站停车列车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change",
+        "through_service"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.tao-night-express-skips",
+      "domain": "transport",
+      "subtopic": "late_night_metro",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "胶东机场晚班快车，去澳柯玛桥能上哪几班",
+      "title_en": "Which late Qingdao Airport express trains stop at Aokema Bridge?",
+      "summary_zh": "8 号线全线开通公告列胶东机场往五四广场的五班夜间快车。仅前两班 21:42、22:02 加停澳柯玛桥。22:25、22:45、23:15 的快车不能按同一停站表乘坐。",
+      "summary_en": "The line 8 opening timetable lists five night express departures from Jiaodong Airport toward May Fourth Square. Only 21:42 and 22:02 add Aokema Bridge (澳柯玛桥). The listed 22:25, 22:45 and 23:15 expresses skip it.",
+      "applicability": {
+        "who": "晚间飞抵青岛、目的地为澳柯玛桥附近的人",
+        "when": "晚点后抵达机场地铁站时",
+        "conditions": [
+          "只适用于机场进城方向快速列车"
+        ],
+        "limitations": [
+          "开通公告不代表当天实时运行。胶州北站始发的常规末班时间不等于机场快车时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到站后按青岛地铁当天公告确认普通车与快车的停站。",
+        "若快车不停，先查仍停靠本站的普通车或另查地面交通。"
+      ],
+      "actionable_steps_en": [
+        "Check today’s stop list for local and express trains at the airport.",
+        "If the express skips the stop, check for a local train serving it or find ground transport."
+      ],
+      "pitfalls_or_warnings": [
+        "开通公告不代表当天实时运行。胶州北站始发的常规末班时间不等于机场快车时间。"
+      ],
+      "structured_facts": {
+        "line": 8,
+        "from_station": "胶东机场",
+        "toward": "五四广场",
+        "requested_stop": "澳柯玛桥",
+        "listed_serving": [
+          "21:42",
+          "22:02"
+        ],
+        "listed_skipping": [
+          "22:25",
+          "22:45",
+          "23:15"
+        ],
+        "timetable_date": "2026-09-22",
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+          "publisher": "青岛政务网（青岛地铁运营信息）",
+          "tier": "S1",
+          "excerpt": "全线开通信息逐班列出机场夜间快车，前两班加停澳柯玛桥。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "listed_serving",
+        "listed_skipping"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.tao-north-vs-jiaozhou",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "从胶东机场赶青岛北站，别跟着“胶州北站”上车",
+      "title_en": "From Jiaodong Airport to Qingdao North, avoid the Jiaozhou North direction",
+      "summary_zh": "8 号线的胶州北站和青岛北站在机场两侧。从机场接国铁青岛北站，应看往五四广场方向、停青岛北站的列车。青岛北站还可换地铁 1、3 号线。",
+      "summary_en": "Jiaozhou North and Qingdao North are on opposite sides of Jiaodong Airport on line 8. For a train from Qingdao North, take a service toward May Fourth Square calling at Qingdao North. Metro lines 1 and 3 also connect there.",
+      "applicability": {
+        "who": "持青岛北站出发车票的机场到达旅客",
+        "when": "机场综合交通中心选择地铁方向时",
+        "conditions": [
+          "票面为青岛北，不是胶州北或青岛站"
+        ],
+        "limitations": [
+          "车站名都有“北”，要用全名对照。地铁到站后仍要进入国铁站区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将票面“青岛北”与站台屏上的停站逐字核对。",
+        "到青岛北站后跟国铁指引进站，别走去换地铁 1 或 3 号线的通道。"
+      ],
+      "actionable_steps_en": [
+        "Match 青岛北 on your ticket to the stop display.",
+        "At Qingdao North follow national railway signs rather than the metro interchange for lines 1 and 3."
+      ],
+      "pitfalls_or_warnings": [
+        "车站名都有“北”，要用全名对照。地铁到站后仍要进入国铁站区。"
+      ],
+      "structured_facts": {
+        "origin": "胶东机场",
+        "metro_line": 8,
+        "toward": "五四广场",
+        "transfer_to_rail": "青岛北站",
+        "opposite_direction": "胶州北站",
+        "other_metro_lines": [
+          1,
+          3
+        ],
+        "verification": "official_page_text_via_web_search"
+      },
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+          "publisher": "青岛政务网（青岛地铁运营信息）",
+          "tier": "S1",
+          "excerpt": "地铁8号线列明快速列车站序及青岛北站与国铁和地铁1、3号线的衔接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "toward",
+        "transfer_to_rail"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.hrb-rail-west-vs-central",
+      "domain": "transport",
+      "subtopic": "airport_rail_connection",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "太平机场去哈站或哈西客站，核对哪一条巴士",
+      "title_en": "Harbin airport buses, Harbin Station or Harbin West?",
+      "summary_zh": "南航机场指南将机场进城的 1 号线列为经哈站，2 号线经哈西客站。两站均是沿途站。机场回程表与去程表不同，不能靠反向站序找上车点。",
+      "summary_en": "China Southern’s airport guide lists Harbin Railway Station (哈站) on city-bound bus 1 and Harbin West (哈西客站) on bus 2. Both are intermediate stops. Check a separate stop list if traveling back to the airport.",
+      "applicability": {
+        "who": "在哈尔滨机场转铁路的旅客",
+        "when": "下飞机核对巴士方向时",
+        "conditions": [
+          "从太平机场往市区，现场仍按此线路运营"
+        ],
+        "limitations": [
+          "航司页面未给出可核定的实时班次，不能保证停靠位置、末班或回程站点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给机场巴士柜台看完整车票，先确认当天是否停哈站或哈西客站。",
+        "询问下车后到国铁入口的走法，留意报站，不要坐到巴士终点。"
+      ],
+      "actionable_steps_en": [
+        "Show the full railway ticket at the airport bus desk and verify today’s stop for Harbin Station or Harbin West.",
+        "Ask how to reach the railway entrance from the stop and listen for the announcement before the bus terminus."
+      ],
+      "pitfalls_or_warnings": [
+        "航司页面未给出可核定的实时班次，不能保证停靠位置、末班或回程站点。"
+      ],
+      "structured_facts": {
+        "origin": "哈尔滨太平国际机场",
+        "direction": "机场进城",
+        "guide_bus_1": "哈站",
+        "guide_bus_2": "哈西客站",
+        "stop_type": "intermediate"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/tw/zh/tourguide/airport_service/airports_info/domestic/18h96h7nrogsk.shtml",
+          "publisher": "中国南方航空·哈尔滨机场交通指南",
+          "tier": "S1",
+          "excerpt": "南航进城方向的两张站表分列哈站、哈西客站，回程另列。"
+        },
+        {
+          "url": "https://www.csair.com/h5/cn/guonei/Harbin/1aqoi2jdb1u7p.shtml",
+          "publisher": "中国南方航空·哈尔滨机场巴士",
+          "tier": "S1",
+          "excerpt": "南航哈尔滨机场巴士页也列出2号线经哈西客站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guide_bus_1",
+        "guide_bus_2"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.xmn-gaoqi-counter-taxi",
+      "domain": "transport",
+      "subtopic": "airport_ground_transport",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-19",
+      "update_cadence": "event_driven",
+      "title_zh": "高崎机场深夜出关，空港快线柜台和出租车在哪",
+      "title_en": "Late arrival at Xiamen Gaoqi, find the bus desk or taxi rank",
+      "summary_zh": "高崎 T3 的空港快线柜台在到达层 9 号门对面，市区出租车在 7 号门。T4 快线柜台在到达层 7 号门及 3 号门对面，出租车在 3 号门。官网的 05:30–23:00 是柜台服务时段。",
+      "summary_en": "At Gaoqi T3 the airport coach desk is opposite arrivals door 9 and city taxis use door 7. At T4 find coach desks by door 7 and opposite door 3, and taxis at door 3. The published 05:30–23:00 window is for the desks.",
+      "applicability": {
+        "who": "从厦门高崎机场前往市区的人",
+        "when": "走到到达层时柜台即将收班",
+        "conditions": [
+          "高崎机场仍运营且本人已在对应航站楼"
+        ],
+        "limitations": [
+          "柜台时间不代表各线路末班。转场后旧楼门号失效。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "转场计划为 2027 年 1 月 21 日零时。跨日或晚点先向航司核实实际落地机场，翔安不适用。",
+        "确认所在楼和当晚是否还有到目的地的班车。",
+        "若无合适班车，按所在楼的出租车指引到市区车队排队。"
+      ],
+      "actionable_steps_en": [
+        "The move is scheduled for 21 January 2027 at midnight local time. For a delay or date change verify the actual arrival airport with your airline. These directions do not apply at Xiang’an.",
+        "Check your terminal and ask if another coach serves your destination that night.",
+        "If no coach works, use your terminal’s official city taxi queue."
+      ],
+      "pitfalls_or_warnings": [
+        "柜台时间不代表各线路末班。转场后旧楼门号失效。"
+      ],
+      "structured_facts": {
+        "T3_coach": "到达层9号门对面",
+        "T4_coach": [
+          "到达层7号门",
+          "到达层3号门对面"
+        ],
+        "T3_city_taxi": "到达层7号门",
+        "T4_city_taxi": "到达层3号门",
+        "desk_hours": [
+          "05:30",
+          "23:00"
+        ],
+        "airport": "厦门高崎",
+        "planned_switch_local": "2027-01-21T00:00:00+08:00",
+        "valid_only_while_gaoqi_operates": true
+      },
+      "sources": [
+        {
+          "url": "https://xiamenairport.com.cn/jcjt/jcjt-kgkx.aspx",
+          "publisher": "元翔（厦门）国际航空港股份有限公司",
+          "tier": "S1",
+          "excerpt": "机场列两楼柜台位置、服务时间及现场调度说明。"
+        },
+        {
+          "url": "https://xiamenairport.com.cn/jcjt/jcjt-czc.aspx",
+          "publisher": "元翔（厦门）国际航空港股份有限公司",
+          "tier": "S1",
+          "excerpt": "市区出租车在T3到达层7号门或T4到达层3号门排队。"
+        },
+        {
+          "url": "https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm",
+          "publisher": "国务院台湾事务办公室新闻发布会",
+          "tier": "S1",
+          "excerpt": "2026年12月16日发布会确认翔安机场计划2027年1月21日零时投运，高崎届时同步关闭。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "T3_coach",
+        "T4_coach",
+        "T3_city_taxi",
+        "T4_city_taxi",
+        "desk_hours",
+        "planned_switch_local"
+      ]
+    },
+    {
+      "id": "cdx_t3.transport.xmn-gaoqi-west-lot",
+      "domain": "transport",
+      "subtopic": "airport_ground_transport",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-19",
+      "update_cadence": "event_driven",
+      "title_zh": "高崎落地后去泉州、石狮或漳州，长途的士在哪里",
+      "title_en": "From Gaoqi T3 to Quanzhou, Shishi or Zhangzhou by intercity taxi",
+      "summary_zh": "高崎机场把长途的士与市区车分开指引。从 T3 国内到达厅出来向西约 120 米，到候机楼西停车场，可询问前往泉州、石狮、漳州等地的异地出租车。",
+      "summary_en": "Gaoqi lists a separate intercity taxi location. Walk about 120 metres west from the T3 domestic arrivals hall to the west car park to ask about taxis serving Quanzhou, Shishi or Zhangzhou.",
+      "applicability": {
+        "who": "从高崎机场转往闽南其他城市的旅客",
+        "when": "抵达 T3 后准备跨市出行",
+        "conditions": [
+          "仍在高崎运营期，步行起点为 T3 国内到达厅出口"
+        ],
+        "limitations": [
+          "未核定车辆供应、跨市费用或夜间服务时间。T4 或国际出口不能直接套用这段距离。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "转场计划为 2027 年 1 月 21 日零时。跨日或晚点先向航司核实实际落地机场，翔安不适用。",
+        "先向机场问询确认当时有无目的城市车辆和停车区位置。",
+        "到正规乘车区核对城市、目的地址和计费方式，保留乘车凭证。"
+      ],
+      "actionable_steps_en": [
+        "The move is scheduled for 21 January 2027 at midnight local time. For a delay or date change verify the actual arrival airport with your airline. These directions do not apply at Xiang’an.",
+        "Confirm vehicle availability and the pickup area with the airport. The distance starts at T3 domestic arrivals only.",
+        "At the designated area confirm the destination city, address and fare basis. Keep the receipt."
+      ],
+      "pitfalls_or_warnings": [
+        "未核定车辆供应、跨市费用或夜间服务时间。T4 或国际出口不能直接套用这段距离。"
+      ],
+      "structured_facts": {
+        "start": "高崎T3国内到达厅出口",
+        "walk_direction": "西",
+        "walk_metres_approx": 120,
+        "pickup": "候机楼西停车场",
+        "destination_examples": [
+          "泉州",
+          "石狮",
+          "漳州"
+        ],
+        "airport": "厦门高崎",
+        "planned_switch_local": "2027-01-21T00:00:00+08:00",
+        "valid_only_while_gaoqi_operates": true
+      },
+      "sources": [
+        {
+          "url": "https://xiamenairport.com.cn/jcjt/jcjt-czc.aspx",
+          "publisher": "元翔（厦门）国际航空港股份有限公司",
+          "tier": "S1",
+          "excerpt": "机场长途的士指引以T3国内到达厅为起点，向西至候机楼西停车场。"
+        },
+        {
+          "url": "https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm",
+          "publisher": "国务院台湾事务办公室新闻发布会",
+          "tier": "S1",
+          "excerpt": "2026年12月16日发布会确认翔安机场计划2027年1月21日零时投运，高崎届时同步关闭。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "start",
+        "pickup",
+        "destination_examples",
+        "planned_switch_local"
+      ]
+    }
+  ]
+}

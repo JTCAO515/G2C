@@ -42,7 +42,7 @@ SHANGHAI_TZ = ZoneInfo('Asia/Shanghai')
 VALID_EVIDENCE_LEVELS: frozenset[str] = frozenset(('official_fact', 'community_experience'))
 MAX_QUERY_CHARS = 512
 MAX_QUERY_TERMS = 64
-MAX_LIMIT = 1000
+MAX_LIMIT = 2000
 
 _TIER_RANK: dict[str, int] = {'S1': 3, 'S2': 2, 'S3': 1}
 _CONFIDENCE_RANK: dict[str, int] = {'high': 3, 'medium': 2, 'low': 1}
@@ -134,14 +134,19 @@ _CITY_ALIASES: dict[str, str] = {
     'alashankou': 'alashankou', '阿拉山口': 'alashankou',
     'altay': 'altay', '阿勒泰': 'altay',
     'anshun': 'anshun', '安顺': 'anshun',
+    'baoding': 'baoding', '保定': 'baoding',
+    'baoshan': 'baoshan', '保山': 'baoshan',
     'baishan': 'baishan', '白山': 'baishan',
     'burqin': 'burqin', '布尔津': 'burqin',
+    'cangzhou': 'cangzhou', '沧州': 'cangzhou',
     'changbaishan': 'changbaishan', '长白山': 'changbaishan',
     'chengde': 'chengde', '承德': 'chengde',
+    'chongzuo': 'chongzuo', '崇左': 'chongzuo',
     'datong': 'datong', '大同': 'datong',
     'dazu': 'dazu', '大足': 'dazu',
     'dengfeng': 'dengfeng', '登封': 'dengfeng',
     'deyang': 'deyang', '德阳': 'deyang',
+    'dongxing': 'dongxing', '东兴': 'dongxing',
     'dujiangyan': 'dujiangyan', '都江堰': 'dujiangyan',
     'emeishan': 'emeishan', '峨眉山': 'emeishan',
     'erenhot': 'erenhot', '二连浩特': 'erenhot',
@@ -149,31 +154,40 @@ _CITY_ALIASES: dict[str, str] = {
     'ganzi': 'ganzi', 'garze': 'ganzi', '甘孜': 'ganzi',
     'guanghan': 'guanghan', '广汉': 'guanghan',
     'guazhou': 'guazhou', '瓜州': 'guazhou',
+    'handan': 'handan', '邯郸': 'handan',
     'hekou': 'hekou', '河口': 'hekou',
+    'hohhot': 'hohhot', 'huhehaote': 'hohhot', '呼和浩特': 'hohhot',
     'horgos': 'horgos', '霍尔果斯': 'horgos',
+    'hubei': 'hubei', '湖北': 'hubei',
     'jiaxing': 'jiaxing', '嘉兴': 'jiaxing',
     'jilin': 'jilin', '吉林': 'jilin',
     'jingdezhen': 'jingdezhen', '景德镇': 'jingdezhen',
     'jining': 'jining', '济宁': 'jining',
     'jinzhong': 'jinzhong', '晋中': 'jinzhong',
+    'kaifeng': 'kaifeng', '开封': 'kaifeng',
     'linfen': 'linfen', '临汾': 'linfen',
     'luoyang': 'luoyang', '洛阳': 'luoyang',
     'manzhouli': 'manzhouli', '满洲里': 'manzhouli',
     'mohan': 'mohan', '磨憨': 'mohan',
+    'mudanjiang': 'mudanjiang', '牡丹江': 'mudanjiang',
     'nanchang': 'nanchang', '南昌': 'nanchang',
     'nanning': 'nanning', '南宁': 'nanning',
     'nanping': 'nanping', '南平': 'nanping',
     'ningbo': 'ningbo', '宁波': 'ningbo',
+    'pingtan': 'pingtan', '平潭': 'pingtan',
     'pingxiang': 'pingxiang', '凭祥': 'pingxiang',
     'pingyao': 'pingyao', '平遥': 'pingyao',
+    'qinhuangdao': 'qinhuangdao', '秦皇岛': 'qinhuangdao',
     'qufu': 'qufu', '曲阜': 'qufu',
     'shaoxing': 'shaoxing', '绍兴': 'shaoxing',
+    'shijiazhuang': 'shijiazhuang', '石家庄': 'shijiazhuang',
     'songpan': 'songpan', '松潘': 'songpan',
     'taian': 'taian', '泰安': 'taian',
     'taiyuan': 'taiyuan', '太原': 'taiyuan',
     'tianshui': 'tianshui', '天水': 'tianshui',
     'tongxiang': 'tongxiang', '桐乡': 'tongxiang',
     'weinan': 'weinan', '渭南': 'weinan',
+    'wuxi': 'wuxi', '无锡': 'wuxi',
     'wuyishan': 'wuyishan', '武夷山': 'wuyishan',
     'xianyang': 'xianyang', '咸阳': 'xianyang',
     'yanan': 'yanan', '延安': 'yanan',
@@ -181,6 +195,8 @@ _CITY_ALIASES: dict[str, str] = {
     'yili': 'yili', 'ili': 'yili', '伊犁': 'yili',
     'yixian': 'yixian', '黟县': 'yixian',
     'zhangjiakou': 'zhangjiakou', '张家口': 'zhangjiakou',
+    'zhangzhou': 'zhangzhou', '漳州': 'zhangzhou',
+    'zhanjiang': 'zhanjiang', '湛江': 'zhanjiang',
     'zhengzhou': 'zhengzhou', '郑州': 'zhengzhou',
     'hong_kong': 'hong_kong', 'hongkong': 'hong_kong', 'hong kong': 'hong_kong',
     'hk': 'hong_kong', '香港': 'hong_kong',
@@ -787,7 +803,7 @@ def search_domain_entries(
       - include_expired: when False, excludes entries with `as_of >= expires_on`.
       - as_of: optional reference date (`date`, timezone-aware `datetime`, or `YYYY-MM-DD`);
                defaults to Asia/Shanghai today. Naive `datetime` raises DomainKnowledgeError.
-      - limit: maximum results to return (integer 1..1000, default 20).
+      - limit: maximum results to return (integer 1..2000, default 20).
     """
     if evidence_level is not None:
         if not isinstance(evidence_level, str) or evidence_level not in VALID_EVIDENCE_LEVELS:

@@ -1,0 +1,1361 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave3-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f4.food_and_allergens.air-china-vegetarian-codes",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国航纯素、亚洲素和西式素食，哪种明确排除蛋奶？",
+      "title_en": "Air China · Which vegetarian code excludes eggs and dairy?",
+      "summary_zh": "国航把 VGML 列为纯素，明确排除蛋、奶及其他动物制品。VLML 列有黄油、奶酪、牛奶和鸡蛋。AVML 排除肉和海鲜，页面没说排除蛋奶。",
+      "summary_en": "Air China excludes eggs, dairy and other animal products from VGML. VLML includes butter, cheese, milk and eggs. The AVML description excludes meat and seafood but does not settle the egg or dairy question.",
+      "applicability": {
+        "who": "需要避开蛋奶的旅客",
+        "when": "选择餐别时",
+        "conditions": [
+          "中国国际航空 · 国航实际承运且系统可申请的航段"
+        ],
+        "limitations": [
+          "餐码描述不等于过敏原隔离措施。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按预计起飞时间至少提前24小时申请，等系统确认后核对餐码。",
+        "可以问：“我这段订的是纯素餐 VGML 吗？能核对面包和酱料有没有蛋奶吗？”"
+      ],
+      "actionable_steps_en": [
+        "Apply at least 24 hours before expected departure. Check the code in the confirmation for each Air China-operated flight.",
+        "Ask “Is VGML confirmed for this leg? Can you check the bread and sauces for eggs and dairy?”",
+        "我这段订的是纯素餐 VGML 吗？能核对面包和酱料有没有蛋奶吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "餐码描述不等于过敏原隔离措施。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国国际航空",
+        "venue_or_area_en": "Air China",
+        "source_scope": "airline",
+        "item_zh": "VGML / AVML / VLML",
+        "item_en": "Vegan, Asian vegetarian and Western vegetarian meals",
+        "documented_components_zh": [
+          "VGML排除动物制品",
+          "VLML列蛋奶",
+          "AVML未明确排除蛋奶"
+        ],
+        "confirm_before_order_zh": [
+          "本航段餐码",
+          "随餐配料"
+        ],
+        "show_staff_zh": "我这段订的是纯素餐 VGML 吗？能核对面包和酱料有没有蛋奶吗？",
+        "staff_question_en": "Is VGML confirmed for this leg? Can you check the bread and sauces for eggs and dairy?",
+        "official_only": true,
+        "partner_links": false,
+        "request_min_hours": 24
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/tscs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航素餐分类分别说明蛋奶和动物制品的范围，预订说明列出24小时申请时限，供应看系统回复。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.request_min_hours",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.air-china-change",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国航升舱或改期后，原来的特殊餐还在吗？",
+      "title_en": "Air China · Does a meal request carry over after an upgrade or rebooking?",
+      "summary_zh": "预计起飞前超过24小时，可联系95583更换或取消已订特餐。进入24小时内不能改餐。取消航班、改期、升舱或签转后，国航要求致电重新申请。",
+      "summary_en": "For an Air China-operated leg, contact 95583 more than 24 hours before expected departure to change or cancel a special meal. Changes are unavailable within 24 hours. After a flight cancellation, date change, upgrade or ticket endorsement, call to rebook the meal.",
+      "applicability": {
+        "who": "已订特餐、想换餐或航班有变的旅客",
+        "when": "改期、升舱、签转或换餐时",
+        "conditions": [
+          "中国国际航空 · 仅指国航实际承运航段"
+        ],
+        "limitations": [
+          "首次申请的24小时含临界点，改餐条款用的是24小时以外。不可假定临界点仍能改。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供新航班信息，逐段确认结果。国航说明特餐订成后不再配普通餐。",
+        "可以问：“我刚换了航班，原来的特餐需要重订吗？新航段已经确认了吗？”"
+      ],
+      "actionable_steps_en": [
+        "Give the new flight details and check each leg. Air China says a confirmed special meal replaces the regular meal.",
+        "Ask “I changed flights. Do I need to rebook the meal, and is it confirmed on the new leg?”",
+        "我刚换了航班，原来的特餐需要重订吗？新航段已经确认了吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "首次申请的24小时含临界点，改餐条款用的是24小时以外。不可假定临界点仍能改。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国国际航空",
+        "venue_or_area_en": "Air China",
+        "source_scope": "airline",
+        "item_zh": "特殊餐变更与重新预订",
+        "item_en": "Special meal changes and rebooking",
+        "documented_components_zh": [
+          "超过24小时可联系改餐或取消",
+          "航班变动需重订",
+          "确认特餐后不再配普通餐"
+        ],
+        "confirm_before_order_zh": [
+          "新承运人",
+          "新航段配餐回复"
+        ],
+        "show_staff_zh": "我刚换了航班，原来的特餐需要重订吗？新航段已经确认了吗？",
+        "staff_question_en": "I changed flights. Do I need to rebook the meal, and is it confirmed on the new leg?",
+        "official_only": true,
+        "partner_links": false,
+        "change_requires_more_than_hours": 24,
+        "service_number": "95583",
+        "reapply_after_flight_change": true
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/tscs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "预订说明要求变更餐别或取消联系95583，航班变动要重新预订，结果以工作人员回复为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.change_requires_more_than_hours",
+        "structured_facts.service_number",
+        "structured_facts.reapply_after_flight_change",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.air-china-seafood-leg",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国航国际联程的中国境内段能选海鲜餐吗？",
+      "title_en": "Air China · Can I get a seafood meal on the domestic leg of an international trip?",
+      "summary_zh": "国航将 SFML 描述为含一种或多种海鲜的餐食。国航国内航班及国际、地区航班的国内航段都不提供这一餐别。",
+      "summary_en": "Air China describes SFML as a meal with one or more kinds of seafood. It excludes this option on domestic flights and on domestic legs of international or regional flights it operates.",
+      "applicability": {
+        "who": "想以海鲜代替肉类的联程旅客",
+        "when": "核对各段配餐时",
+        "conditions": [
+          "中国国际航空 · 国航实际承运的国内航班和国际、地区航班的国内航段"
+        ],
+        "limitations": [
+          "海鲜餐不代表只有鱼，也不能据此排除虾蟹。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先拆开行程看航段。其他航段至少提前24小时提交并查看系统回复。",
+        "可以问：“国内这段能选什么餐？国际段的海鲜餐具体是哪几种海鲜？”"
+      ],
+      "actionable_steps_en": [
+        "Check each flight separately. For other eligible legs, apply at least 24 hours before expected departure and check the reply.",
+        "Ask “Which meals are available on the domestic leg? Which types of seafood are in the international meal?”",
+        "国内这段能选什么餐？国际段的海鲜餐具体是哪几种海鲜？"
+      ],
+      "pitfalls_or_warnings": [
+        "海鲜餐不代表只有鱼，也不能据此排除虾蟹。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国国际航空",
+        "venue_or_area_en": "Air China",
+        "source_scope": "airline",
+        "item_zh": "海鲜餐 SFML",
+        "item_en": "Seafood meal (SFML)",
+        "documented_components_zh": [
+          "SFML含一种或多种海鲜",
+          "国内航段不提供SFML"
+        ],
+        "confirm_before_order_zh": [
+          "分段供应",
+          "具体海鲜种类"
+        ],
+        "show_staff_zh": "国内这段能选什么餐？国际段的海鲜餐具体是哪几种海鲜？",
+        "staff_question_en": "Which meals are available on the domestic leg? Which types of seafood are in the international meal?",
+        "official_only": true,
+        "partner_links": false,
+        "domestic_leg_sfml_available": false,
+        "eligible_leg_request_min_hours": 24
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/tscs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "海鲜餐定义及特殊航线条款明确列出所有国内航班和国际、地区航班国内段的例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.domestic_leg_sfml_available",
+        "structured_facts.eligible_leg_request_min_hours",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.china-southern-green-flight",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "guangzhou",
+        "beijing",
+        "shanghai",
+        "urumqi",
+        "shenyang",
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南航“绿色飞行”是素餐吗？误选后如何恢复供餐？",
+      "title_en": "China Southern · Does Green Flight mean a vegetarian meal?",
+      "summary_zh": "“绿色飞行”表示不配餐，只提供饮品。南航 FAQ 指明，计划起飞前8小时内不能取消、变更或恢复餐食。",
+      "summary_en": "Green Flight means drinks only, with no meal. China Southern lists selected departures including Guangzhou, Beijing, Shanghai, Urumqi, Shenyang and Changchun. No changes, cancellation or restoration are available within eight hours of scheduled departure.",
+      "applicability": {
+        "who": "误选绿色飞行的旅客",
+        "when": "订餐后、值机前",
+        "conditions": [
+          "中国南方航空 · 广州、北京、上海、乌鲁木齐、沈阳、长春等地始发的部分航班，以南航系统为准"
+        ],
+        "limitations": [
+          "恢复供餐不代表素餐已订成，客票或航班变化后要复核。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在距计划起飞超过8小时时，进入南航 App、微信公众号或官网触屏版的餐食预订功能恢复供餐。另问能否订素餐。",
+        "可以问：“我是不是选了不供餐？还能恢复普通供餐并另查素餐吗？”"
+      ],
+      "actionable_steps_en": [
+        "With more than eight hours left, use meal booking in the airline app, official WeChat account or mobile site to restore meal service. Ask separately about vegetarian options.",
+        "Ask “Did I opt out of food? Can I restore meal service and check vegetarian options separately?”",
+        "我是不是选了不供餐？还能恢复普通供餐并另查素餐吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "恢复供餐不代表素餐已订成，客票或航班变化后要复核。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国南方航空",
+        "venue_or_area_en": "China Southern Airlines",
+        "source_scope": "airline",
+        "item_zh": "绿色飞行与恢复供餐",
+        "item_en": "Green Flight opt-out and meal restoration",
+        "documented_components_zh": [
+          "不配餐但提供饮品",
+          "最后8小时不能恢复"
+        ],
+        "confirm_before_order_zh": [
+          "本班服务状态",
+          "特餐申请资格"
+        ],
+        "show_staff_zh": "我是不是选了不供餐？还能恢复普通供餐并另查素餐吗？",
+        "staff_question_en": "Did I opt out of food? Can I restore meal service and check vegetarian options separately?",
+        "official_only": true,
+        "partner_links": false,
+        "restore_requires_more_than_hours": 8
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/in-flight/catering.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "餐饮 FAQ 第1至5问说明绿色飞行的部分始发地、饮品保留及8小时内不支持恢复餐食。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.restore_requires_more_than_hours",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.china-eastern-shanghai-online",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "在上海转机，为什么东航官网没有特餐按钮？",
+      "title_en": "China Eastern · Does a connection in Shanghai qualify for online meal booking?",
+      "summary_zh": "该官网产品要求上海始发。只在上海经停或中转的航班不支持这一线上入口。符合条件时，预订或取消均须至少提前24小时。",
+      "summary_en": "This website service covers adult and child tickets bought on the airline site for eligible MU or FM meal flights originating in Shanghai to Europe, America or Australia. Shanghai stopovers and transfers are excluded from this online option. Book or cancel at least 24 hours before departure.",
+      "applicability": {
+        "who": "官网购票并准备在上海出发或转机的旅客",
+        "when": "使用官网特餐产品时",
+        "conditions": [
+          "中国东方航空 · 官网所购成人或儿童票，上海始发欧美澳正餐航线，实际承运航班号为 MU 或 FM"
+        ],
+        "limitations": [
+          "仅限该官网产品，不能据此断言其他渠道或航段一律无法申请。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官网或通过95530核对航段并办理。订成特餐后按页面要求去柜台值机。",
+        "可以问：“我在上海中转，能帮我逐段查一下哪些航班能安排特餐吗？”"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility on the airline website or with 95530. After booking a special meal, use counter check-in.",
+        "Ask “I am connecting in Shanghai. Can you check special meal availability on each flight?”",
+        "我在上海中转，能帮我逐段查一下哪些航班能安排特餐吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该官网产品，不能据此断言其他渠道或航段一律无法申请。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国东方航空",
+        "venue_or_area_en": "China Eastern Airlines",
+        "source_scope": "airline",
+        "item_zh": "上海始发官网特殊餐食",
+        "item_en": "Shanghai-origin online special meal booking",
+        "documented_components_zh": [
+          "上海始发限定",
+          "仅正餐航班",
+          "订成后柜台值机"
+        ],
+        "confirm_before_order_zh": [
+          "票源",
+          "实际承运航班号",
+          "是否上海始发"
+        ],
+        "show_staff_zh": "我在上海中转，能帮我逐段查一下哪些航班能安排特餐吗？",
+        "staff_question_en": "I am connecting in Shanghai. Can you check special meal availability on each flight?",
+        "official_only": true,
+        "partner_links": false,
+        "request_cancel_min_hours": 24,
+        "website_sales_only": true,
+        "operating_flight_prefixes": [
+          "MU",
+          "FM"
+        ],
+        "service_number": "95530"
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/FeaturedProducts/enjoyTheService/specialMeal/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航官网产品规则第1至6条说明票源、适用航线、经停中转限制、24小时预订取消界限及柜台值机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.request_cancel_min_hours",
+        "structured_facts.website_sales_only",
+        "structured_facts.operating_flight_prefixes",
+        "structured_facts.service_number",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.cathay-peanuts",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国泰停发花生零食，是否也能保证正餐和贵宾室无坚果？",
+      "title_en": "Cathay Pacific · What does the peanut snack policy cover?",
+      "summary_zh": "国泰不再供应花生零食，但明确表示无法提供完全不含花生及木本坚果的餐膳，机舱和贵宾室也没有这项保证。特选经济舱、公务舱和头等舱替代零食仍可能含木本坚果。",
+      "summary_en": "Cathay no longer serves peanuts as a snack. It cannot provide peanut- or tree-nut-free meals or guarantee nut-free cabins or lounges. Alternative snacks in Premium Economy, Business and First may still contain tree nuts.",
+      "applicability": {
+        "who": "在国泰航班或贵宾室需避开花生或木本坚果的旅客",
+        "when": "出发前联系航司及机上派餐时",
+        "conditions": [
+          "国泰航空 · 国泰机上零食、机上餐膳和机场贵宾室的不同范围"
+        ],
+        "limitations": [
+          "72小时指特殊安排联系时间，不能当作过敏原隔离承诺。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上述三个舱等可在出发前要求不含木本坚果的零食。若因严重过敏需要特殊安排，至少提前72小时联系客户服务。",
+        "可以问：“我需要避开花生和木本坚果，能分别查一下零食标签和正餐配料吗？”"
+      ],
+      "actionable_steps_en": [
+        "In those three cabins, request a tree-nut-free snack before departure. For special accommodations related to severe allergies, contact Customer Care at least 72 hours ahead.",
+        "Ask “I need to avoid peanuts and tree nuts. Can you check the snack label and meal ingredients separately?”",
+        "我需要避开花生和木本坚果，能分别查一下零食标签和正餐配料吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "72小时指特殊安排联系时间，不能当作过敏原隔离承诺。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国泰航空",
+        "venue_or_area_en": "Cathay Pacific",
+        "source_scope": "airline",
+        "item_zh": "花生与木本坚果",
+        "item_en": "Peanut and tree nut requests",
+        "documented_components_zh": [
+          "停供花生零食",
+          "部分舱等替代零食可能含木本坚果",
+          "贵宾室无隔离保证"
+        ],
+        "confirm_before_order_zh": [
+          "零食包装",
+          "正餐配料",
+          "特殊安排确认"
+        ],
+        "show_staff_zh": "我需要避开花生和木本坚果，能分别查一下零食标签和正餐配料吗？",
+        "staff_question_en": "I need to avoid peanuts and tree nuts. Can you check the snack label and meal ingredients separately?",
+        "official_only": true,
+        "partner_links": false,
+        "special_accommodation_contact_min_hours": 72
+      },
+      "sources": [
+        {
+          "url": "https://flights.cathaypacific.com/sc_CN/flying-with-us/inflight-dining/special-meals-allergies.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "中文页区分零食、餐膳和环境，并列严重过敏特殊安排的72小时联络要求。"
+        },
+        {
+          "url": "https://flights.cathaypacific.com/en_US/flying-with-us/inflight-dining/special-meals-allergies.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "英文页列出替代零食仍可能含木本坚果的三个舱等及提前申请途径。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.special_accommodation_contact_min_hours",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.cathay-low-lactose",
+      "domain": "food_and_allergens",
+      "subtopic": "airline_meal_requests",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国泰低乳糖餐能作为牛奶过敏餐预订吗？",
+      "title_en": "Cathay Pacific · Is the low-lactose meal intended for a milk allergy?",
+      "summary_zh": "国泰虽列出低乳糖餐排除的乳类原料，但在牛奶过敏专节明确说明这款餐不适合牛奶过敏旅客。该页也说明特别餐膳不提供自选改谱。",
+      "summary_en": "Cathay lists dairy ingredients excluded from its low-lactose meal, yet explicitly says the meal is unsuitable for passengers with a milk allergy. The airline does not offer custom recipes for its special meals.",
+      "applicability": {
+        "who": "因牛奶过敏需要核对机上餐食的旅客",
+        "when": "选择特餐时",
+        "conditions": [
+          "国泰航空 · 仅限国泰特别餐膳页面所述产品"
+        ],
+        "limitations": [
+          "该说明仅针对国泰产品。联系航司不代表能提供替代餐。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "一般特餐至少提前24小时申请。说明是牛奶过敏，若因严重过敏需特殊安排，至少提前72小时联系客户服务。",
+        "可以问：“我是牛奶过敏。能帮我查本航班的配料资料和能提供的安排吗？”"
+      ],
+      "actionable_steps_en": [
+        "Ordinary special meal requests require at least 24 hours. Specify a milk allergy. Contact Customer Care at least 72 hours ahead for severe-allergy accommodations.",
+        "Ask “I have a milk allergy. Can you check ingredient information and arrangements for this flight?”",
+        "我是牛奶过敏。能帮我查本航班的配料资料和能提供的安排吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "该说明仅针对国泰产品。联系航司不代表能提供替代餐。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国泰航空",
+        "venue_or_area_en": "Cathay Pacific",
+        "source_scope": "airline",
+        "item_zh": "低乳糖餐",
+        "item_en": "Low-lactose meal",
+        "documented_components_zh": [
+          "航司明确低乳糖餐不适用于牛奶过敏",
+          "不提供自选改谱"
+        ],
+        "confirm_before_order_zh": [
+          "当班配料",
+          "航司可安排事项"
+        ],
+        "show_staff_zh": "我是牛奶过敏。能帮我查本航班的配料资料和能提供的安排吗？",
+        "staff_question_en": "I have a milk allergy. Can you check ingredient information and arrangements for this flight?",
+        "official_only": true,
+        "partner_links": false,
+        "request_min_hours": 24,
+        "special_accommodation_contact_min_hours": 72
+      },
+      "sources": [
+        {
+          "url": "https://flights.cathaypacific.com/sc_CN/flying-with-us/inflight-dining/special-meals-allergies.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "中文特别膳食页列低乳糖餐的牛奶过敏限制及不可自选改谱规则。"
+        },
+        {
+          "url": "https://flights.cathaypacific.com/en_US/flying-with-us/inflight-dining/special-meals-allergies.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "英文 Milk allergies 段明确限制，另列一般订餐及特殊安排的不同联络时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.request_min_hours",
+        "structured_facts.special_accommodation_contact_min_hours",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.hong-kong-disney-requests",
+      "domain": "food_and_allergens",
+      "subtopic": "theme_park_meal_requests",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼吃素和多人过敏，都要提前订餐吗？",
+      "title_en": "Hong Kong Disneyland · When should I make a dietary request?",
+      "summary_zh": "一般生活方式偏好如吃素可到店沟通。Main Street Corner Cafe及度假区酒店餐厅的一般特别要求，建议提前24小时联系经理和副厨。严重过敏、同一人多项过敏或不耐受、同团多人有过敏或不耐受，或需求不在常见过敏清单内，应提前48小时提出。",
+      "summary_en": "In Hong Kong, ordinary vegetarian preferences can be discussed on arrival. For general requests at Main Street Corner Cafe or resort hotel restaurants, contact the manager and sous chef preferably 24 hours ahead. Allow 48 hours for severe allergies, unlisted allergies or intolerances, multiple restrictions in one guest, or several affected guests in one party. There are no dedicated allergen-free kitchens or separate dining areas.",
+      "applicability": {
+        "who": "吃素或同行多人有食物过敏的游客",
+        "when": "选定餐厅及到店报到时",
+        "conditions": [
+          "香港迪士尼乐园度假区 · 香港迪士尼乐园度假区参与餐厅，非上海园区"
+        ],
+        "limitations": [
+          "园方明确没有独立无过敏原厨房或独立用餐区，无法保证满足全部要求。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前分人列清要求。到餐厅再告知当班人员，吃自助餐先请厨师或经理一起核对菜品。",
+        "可以问：“我們同行有兩位客人分別對花生和雞蛋過敏，可以請廚師逐項核對嗎？”"
+      ],
+      "actionable_steps_en": [
+        "List restrictions by guest and repeat them on arrival. At a buffet, ask a chef or manager to walk through the items with you.",
+        "Ask “Two of us have allergies, one to peanuts and one to eggs. Could the chef check the items with us?”",
+        "我們同行有兩位客人分別對花生和雞蛋過敏，可以請廚師逐項核對嗎？"
+      ],
+      "pitfalls_or_warnings": [
+        "园方明确没有独立无过敏原厨房或独立用餐区，无法保证满足全部要求。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园度假区",
+        "venue_or_area_en": "Hong Kong Disneyland Resort",
+        "source_scope": "theme_park",
+        "item_zh": "素食偏好及多重过敏特别餐食",
+        "item_en": "Vegetarian preferences and multiple food allergies",
+        "documented_components_zh": [
+          "一般饮食偏好可到店说明",
+          "一般特别要求建议提前24小时",
+          "多项或多人等情形提前48小时"
+        ],
+        "confirm_before_order_zh": [
+          "参与餐厅",
+          "逐人需求",
+          "共用设备"
+        ],
+        "show_staff_zh": "我們同行有兩位客人分別對花生和雞蛋過敏，可以請廚師逐項核對嗎？",
+        "staff_question_en": "Two of us have allergies, one to peanuts and one to eggs. Could the chef check the items with us?",
+        "official_only": true,
+        "partner_links": false,
+        "general_notice_preferred_hours": 24,
+        "complex_allergy_notice_hours": 48,
+        "separate_allergen_free_kitchen": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/en/guest-services/dietary-requests/",
+          "publisher": "香港迪士尼乐园度假区",
+          "tier": "S1",
+          "excerpt": "饮食需求服务页区分生活方式偏好、一般特别请求与多重或严重过敏，说明自助餐沟通方式及共用厨房限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.general_notice_preferred_hours",
+        "structured_facts.complex_allergy_notice_hours",
+        "structured_facts.separate_allergen_free_kitchen",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.shanghai-disney-peanut-noodles",
+      "domain": "food_and_allergens",
+      "subtopic": "theme_park_meal_requests",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海迪士尼老藤树食栈的“麻酱”只含芝麻吗？",
+      "title_en": "Shanghai Disneyland · Is the sesame sauce at Tangled Tree Tavern just sesame?",
+      "summary_zh": "中文招牌菜写“麻酱拌面”，英文同时写明芝麻和花生，南乳排骨也明确是猪排骨。换成同页的肥牛虾仁或南乳排骨虾仁面，英文仍列相同的芝麻花生酱。",
+      "summary_en": "The English menu identifies both sesame and peanut in the sauce and specifies pork ribs in the beef and rib combo. The beef and shrimp and the pork rib and shrimp noodles on the same page also list sesame and peanut sauce.",
+      "applicability": {
+        "who": "需要避开花生、芝麻或猪肉的游客",
+        "when": "选择面食套餐时",
+        "conditions": [
+          "上海迪士尼度假区 · 上海迪士尼乐园老藤树食栈，限所引菜单"
+        ],
+        "limitations": [
+          "仅说明所引菜单，未核实去酱或替换服务。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到店先说明要避开的原料，请工作人员核对当日酱料，别只换浇头。",
+        "可以问：“我对花生过敏。这三款面用的是同一种含花生的麻酱吗？有没有其他单独制作的餐食？”"
+      ],
+      "actionable_steps_en": [
+        "Tell a Cast Member on arrival. Ask about the actual sauce before changing toppings.",
+        "Ask “I am allergic to peanuts. Do all three noodles use the same peanut sauce? Is another meal prepared separately?”",
+        "我对花生过敏。这三款面用的是同一种含花生的麻酱吗？有没有其他单独制作的餐食？"
+      ],
+      "pitfalls_or_warnings": [
+        "仅说明所引菜单，未核实去酱或替换服务。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海迪士尼乐园老藤树食栈",
+        "venue_or_area_en": "Tangled Tree Tavern, Shanghai Disneyland",
+        "source_scope": "theme_park",
+        "item_zh": "铁板肥牛南乳排骨配麻酱拌面",
+        "item_en": "Teppanyaki beef and pork rib noodles with sesame peanut sauce",
+        "documented_components_zh": [
+          "麻酱列芝麻和花生",
+          "南乳排骨为猪排骨",
+          "同页三款拌面均列芝麻花生酱"
+        ],
+        "confirm_before_order_zh": [
+          "当日酱料",
+          "备餐是否分开"
+        ],
+        "show_staff_zh": "我对花生过敏。这三款面用的是同一种含花生的麻酱吗？有没有其他单独制作的餐食？",
+        "staff_question_en": "I am allergic to peanuts. Do all three noodles use the same peanut sauce? Is another meal prepared separately?",
+        "official_only": true,
+        "partner_links": false,
+        "menu_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/restaurant/tangled-tree-tavern/",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "中文餐厅招牌菜列铁板肥牛南乳排骨配麻酱拌面。"
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/en/experience/restaurant/tangled-tree-tavern/",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "英文同款列明猪排骨，酱汁写作 Sesame Peanut Sauce。"
+        },
+        {
+          "url": "https://static.shanghaidisneyresort.com/web-img-gallery/tangled_tree_tavern.pdf",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "菜单第1页三款拌面均列芝麻和花生，提示到店告知特殊餐饮需求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.menu_page",
+        "structured_facts.item_en",
+        "structured_facts.venue_or_area_zh",
+        "structured_facts.venue_or_area_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.shanghai-disney-mock-chicken",
+      "domain": "food_and_allergens",
+      "subtopic": "theme_park_meal_requests",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "老藤树食栈的“素鸡烧笋”是鸡肉吗？",
+      "title_en": "Tangled Tree Tavern · What is the “chicken” in suji shaosun?",
+      "summary_zh": "英文菜单将这道“素鸡烧笋”写成豆制品配竹笋。餐厅标注有素食选项，但这道菜的汤底、调味汁和用油没有完整列出。",
+      "summary_en": "At Tangled Tree Tavern in Shanghai, the English menu describes suji as bean curd with bamboo shoots. The restaurant lists vegetarian options. The dish description leaves the stock, sauce and cooking oil unspecified.",
+      "applicability": {
+        "who": "在上海迪士尼寻找纯素菜的游客",
+        "when": "看到“素食可选”及单点小菜时",
+        "conditions": [
+          "上海迪士尼度假区 · 上海迪士尼乐园老藤树食栈，菜单第1页"
+        ],
+        "limitations": [
+          "现场问题中的肉汤、蚝油、猪油是待核项。菜单没有作纯素保证。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "吃纯素时让工作人员查烧制用料。需要避开大豆时，也要核对素鸡原料。",
+        "可以问：“这份素鸡是什么做的？烧笋用的汤汁里有没有肉汤、蚝油或猪油？”"
+      ],
+      "actionable_steps_en": [
+        "Ask what goes into the braising liquid for a vegan order. If avoiding soy, check the bean curd ingredients too.",
+        "Ask “What is this mock chicken made from? Is there meat stock, oyster sauce or lard in the braising liquid?”",
+        "这份素鸡是什么做的？烧笋用的汤汁里有没有肉汤、蚝油或猪油？"
+      ],
+      "pitfalls_or_warnings": [
+        "现场问题中的肉汤、蚝油、猪油是待核项。菜单没有作纯素保证。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海迪士尼乐园老藤树食栈",
+        "venue_or_area_en": "Tangled Tree Tavern, Shanghai Disneyland",
+        "source_scope": "theme_park",
+        "item_zh": "素鸡烧笋",
+        "item_en": "Braised bean curd with bamboo shoots",
+        "documented_components_zh": [
+          "素鸡对应英文豆制品",
+          "搭配竹笋"
+        ],
+        "confirm_before_order_zh": [
+          "豆制品配料",
+          "汤汁和油脂"
+        ],
+        "show_staff_zh": "这份素鸡是什么做的？烧笋用的汤汁里有没有肉汤、蚝油或猪油？",
+        "staff_question_en": "What is this mock chicken made from? Is there meat stock, oyster sauce or lard in the braising liquid?",
+        "official_only": true,
+        "partner_links": false,
+        "menu_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://static.shanghaidisneyresort.com/web-img-gallery/tangled_tree_tavern.pdf",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "菜单第1页将素鸡烧笋译为 Braised Bean Curd with Bamboo Shoot。"
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/restaurant/tangled-tree-tavern/",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "中文餐厅页列出素食可选，未标示每道菜的完整配方。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.menu_page",
+        "structured_facts.item_en",
+        "structured_facts.venue_or_area_zh",
+        "structured_facts.venue_or_area_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.beijing-universal-mels-burgers",
+      "domain": "food_and_allergens",
+      "subtopic": "theme_park_meal_requests",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球影城梅尔斯餐厅的牛肉汉堡只配牛肉吗？",
+      "title_en": "Universal Beijing · What else comes in the beef burgers at Mel’s?",
+      "summary_zh": "“炸鸡排牛肉汉堡”同时列鸡排、牛肉及水牛城风味辣椒酱。另一款经典培根芝士牛肉汉堡另有培根、芝士，网页没写培根肉源。",
+      "summary_en": "At Mel’s in Universal Beijing, one beef burger includes fried chicken and Buffalo-style chili sauce. The classic bacon cheeseburger adds bacon and cheese. The menu does not identify the meat used for the bacon.",
+      "applicability": {
+        "who": "避开鸡肉、培根或乳品的游客",
+        "when": "在好莱坞景区选汉堡时",
+        "conditions": [
+          "北京环球度假区 · 北京环球影城梅尔斯餐厅官网招牌菜"
+        ],
+        "limitations": [
+          "官网列出的是招牌菜名，未承诺能按要求删改配料。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着完整菜名核对肉类、芝士和酱料，再问是否可以单独制作。",
+        "可以问：“这款牛肉汉堡还夹鸡排或培根吗？培根是什么肉？能帮我查酱里有没有奶吗？”"
+      ],
+      "actionable_steps_en": [
+        "Show the full menu name and check the meats, cheese and sauce before asking for a separate preparation.",
+        "Ask “Does this beef burger also have chicken or bacon? What meat is the bacon made from? Can you check the sauce for dairy?”",
+        "这款牛肉汉堡还夹鸡排或培根吗？培根是什么肉？能帮我查酱里有没有奶吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "官网列出的是招牌菜名，未承诺能按要求删改配料。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京环球度假区",
+        "venue_or_area_en": "Universal Beijing Resort",
+        "source_scope": "theme_park",
+        "item_zh": "炸鸡排牛肉汉堡、经典培根芝士牛肉汉堡",
+        "item_en": "Chicken and beef burger / bacon cheeseburger",
+        "documented_components_zh": [
+          "炸鸡排牛肉款另有鸡排",
+          "经典培根芝士款另有培根和芝士"
+        ],
+        "confirm_before_order_zh": [
+          "培根肉源",
+          "酱料用乳",
+          "能否调整"
+        ],
+        "show_staff_zh": "这款牛肉汉堡还夹鸡排或培根吗？培根是什么肉？能帮我查酱里有没有奶吗？",
+        "staff_question_en": "Does this beef burger also have chicken or bacon? What meat is the bacon made from? Can you check the sauce for dairy?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/restaurant/meiersicanting",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "餐厅招牌菜列炸鸡排牛肉汉堡配水牛城风味辣椒酱及经典培根芝士牛肉汉堡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.hkg-tong-kee-rice",
+      "domain": "food_and_allergens",
+      "subtopic": "airport_meal_requests",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场唐记“足料糯米鸡”里还有什么肉？",
+      "title_en": "Hong Kong airport · What else is in Tong Kee’s sticky rice with chicken?",
+      "summary_zh": "机场中文页写“足料糯米鸡”。英文页除了鸡肉，还列烤猪肉和咸蛋黄。店铺位于 T2 抵港层非禁区，转机旅客先确认能否到达。",
+      "summary_en": "The airport’s English listing names roast pork and salted egg yolk alongside chicken in this sticky rice wrap. Tong Kee is in the public Coach Hall on T2 Arrivals L3. Check access if you are in transit.",
+      "applicability": {
+        "who": "在香港机场到达区选餐且避开猪肉或蛋的旅客",
+        "when": "购买蒸点前",
+        "conditions": [
+          "香港国际机场 · 香港国际机场二号客运大楼抵港层 L3 旅游车候车大堂非禁区"
+        ],
+        "limitations": [
+          "仅适用机场所列唐记商品，不外推到其他品牌。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示“足料糯米雞”，核对当批内馅及拌饭用汁。",
+        "可以问：“這批糯米雞裡面有豬肉和鹹蛋黃嗎？糯米也拌了肉汁嗎？”"
+      ],
+      "actionable_steps_en": [
+        "Show the name 足料糯米雞 and check both the filling and the seasoning mixed into the rice.",
+        "Ask “Does this batch contain pork and salted egg yolk? Is meat gravy mixed into the rice too?”",
+        "這批糯米雞裡面有豬肉和鹹蛋黃嗎？糯米也拌了肉汁嗎？"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用机场所列唐记商品，不外推到其他品牌。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港国际机场唐記包點",
+        "venue_or_area_en": "Tong Kee Bao Dim, Hong Kong International Airport",
+        "source_scope": "airport",
+        "item_zh": "唐記包點足料糯米雞",
+        "item_en": "Tong Kee Bao Dim sticky rice with chicken",
+        "documented_components_zh": [
+          "鸡肉",
+          "烤猪肉",
+          "咸蛋黄"
+        ],
+        "confirm_before_order_zh": [
+          "实际内馅",
+          "拌饭用汁"
+        ],
+        "show_staff_zh": "這批糯米雞裡面有豬肉和鹹蛋黃嗎？糯米也拌了肉汁嗎？",
+        "staff_question_en": "Does this batch contain pork and salted egg yolk? Is meat gravy mixed into the rice too?",
+        "official_only": true,
+        "partner_links": false,
+        "terminal": "T2",
+        "level": "L3",
+        "restricted_area": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/tong-kee-bao-dim",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "英文招牌蒸点介绍在糯米鸡中列烤猪肉和咸蛋黄，地点为二号客运大楼抵港层公共区域。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/tc/shop-dine/dining/tong-kee-bao-dim",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "繁体中文页列足料糯米雞，地点为二號客運大樓抵港層旅遊車候車大堂非禁區。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.terminal",
+        "structured_facts.level",
+        "structured_facts.restricted_area",
+        "structured_facts.item_en",
+        "structured_facts.venue_or_area_zh",
+        "structured_facts.venue_or_area_en",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.fuzhou-baibingyuan-libing",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_archive_meal_requests",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "福州机场买百饼园礼饼，写了植物油还用猪油吗？",
+      "title_en": "Fuzhou · Does Baibingyuan’s gift pastry use both vegetable oil and lard?",
+      "summary_zh": "百饼园礼饼工艺把猪油和植物油都列在饼皮里，另有小麦粉。馅料还列肥膘肉、冬瓜条、花生和芝麻。只看到冬瓜或植物油不能判断这是素饼。",
+      "summary_en": "Baibingyuan’s Fuzhou pastry profile lists lard, vegetable oil and wheat flour in the crust. The filling also includes fatty meat, winter melon, peanuts and sesame. The archive mentions airport and rail sales, not current stock.",
+      "applicability": {
+        "who": "在福州机场或高铁站选购伴手礼的旅客",
+        "when": "试吃或购买礼盒前",
+        "conditions": [
+          "商务部老字号数字博物馆 · 百饼园品牌档案提到福州长乐国际机场和高铁站，具体柜台与在售口味待核"
+        ],
+        "limitations": [
+          "仅为档案做法，不保证各柜台持续营业或所有礼盒采用相同配方。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "翻到这盒礼饼背面，逐款查饼皮和馅料，混装礼盒要看内袋。",
+        "可以问：“这盒礼饼的饼皮同时用猪油和植物油吗？哪几款馅里有肥膘肉、花生或芝麻？”"
+      ],
+      "actionable_steps_en": [
+        "Check each flavor’s crust and filling on the box or individual wrappers.",
+        "Ask “Does the crust use both lard and vegetable oil? Which fillings have fatty meat, peanuts or sesame?”",
+        "这盒礼饼的饼皮同时用猪油和植物油吗？哪几款馅里有肥膘肉、花生或芝麻？"
+      ],
+      "pitfalls_or_warnings": [
+        "仅为档案做法，不保证各柜台持续营业或所有礼盒采用相同配方。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "福州百饼园",
+        "venue_or_area_en": "Baibingyuan, Fuzhou",
+        "source_scope": "brand_archive",
+        "item_zh": "百饼园福州礼饼",
+        "item_en": "Baibingyuan Fuzhou gift pastry",
+        "documented_components_zh": [
+          "饼皮含猪油、植物油和小麦粉",
+          "馅料列肥膘肉、冬瓜条、花生和芝麻"
+        ],
+        "confirm_before_order_zh": [
+          "批次配方",
+          "混装口味"
+        ],
+        "show_staff_zh": "这盒礼饼的饼皮同时用猪油和植物油吗？哪几款馅里有肥膘肉、花生或芝麻？",
+        "staff_question_en": "Does the crust use both lard and vegetable oil? Which fillings have fatty meat, peanuts or sesame?",
+        "official_only": true,
+        "partner_links": false,
+        "brand_zh": "百饼园"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8138a6180cea48ffbe1ace5d83aa1705",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "百饼园品牌档案列福州机场和高铁站等渠道，礼饼制作工艺分别列饼皮两种油和混合馅料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.brand_zh",
+        "structured_facts.item_en",
+        "structured_facts.venue_or_area_zh",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.zhengzhou-baiji-peanut-cake",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_archive_meal_requests",
+      "cities": [
+        "kaifeng",
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "郑州东站买的白记花生糕，看不到整粒花生是怎么回事？",
+      "title_en": "Zhengzhou East · Why can Baiji peanut cake look smooth?",
+      "summary_zh": "老字号档案说明花生仁是主料，制作中用花生面，与糖料加工成糕。即使切面看不到整粒，仍要按含花生的产品辨认。",
+      "summary_en": "Baiji’s Kaifeng peanut cake uses peanuts as its main ingredient, including ground peanuts worked into the confection. A smooth cut surface can hide them. The archive lists Zhengzhou East and Xinzheng Airport T2 among its outlets.",
+      "applicability": {
+        "who": "在开封、郑州交通枢纽需要避开花生的旅客",
+        "when": "试吃散切糕点或选礼盒前",
+        "conditions": [
+          "商务部老字号数字博物馆 · 白记荟萃斋品牌档案所列开封门店、郑州高铁东站及新郑国际机场 T2 销售渠道"
+        ],
+        "limitations": [
+          "销售地点来自品牌档案，非实时门店目录。相邻商品是否含花生尚未核实。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需要避开花生就跳过这款。选相邻试吃品前先看原包装，问是否共用刀具。",
+        "可以问：“请问旁边这款也加了花生粉吗？试吃品和花生糕共用切刀吗？”"
+      ],
+      "actionable_steps_en": [
+        "Skip this cake if avoiding peanuts. For other samples, check the original pack and ask about shared knives.",
+        "Ask “Does the item next to it also contain ground peanuts? Are the samples cut with the same knife as the peanut cake?”",
+        "请问旁边这款也加了花生粉吗？试吃品和花生糕共用切刀吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "销售地点来自品牌档案，非实时门店目录。相邻商品是否含花生尚未核实。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "开封、郑州白记荟萃斋",
+        "venue_or_area_en": "Baiji Huicuizhai, Kaifeng and Zhengzhou",
+        "source_scope": "brand_archive",
+        "item_zh": "白记荟萃斋开封花生糕",
+        "item_en": "Baiji Huicuizhai ground peanut cake",
+        "documented_components_zh": [
+          "花生仁为主料",
+          "加工使用花生面",
+          "另列白糖和饴糖"
+        ],
+        "confirm_before_order_zh": [
+          "邻近试吃品配料",
+          "切刀共用"
+        ],
+        "show_staff_zh": "请问旁边这款也加了花生粉吗？试吃品和花生糕共用切刀吗？",
+        "staff_question_en": "Does the item next to it also contain ground peanuts? Are the samples cut with the same knife as the peanut cake?",
+        "official_only": true,
+        "partner_links": false,
+        "brand_zh": "白记荟萃斋"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ad17b77b65d549728f0aff96cdc7a186",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "档案列开封、郑州高铁东站、新郑国际机场T2等销售点及花生仁、白糖、饴糖和垫花生面的工艺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.brand_zh",
+        "structured_facts.item_en",
+        "structured_facts.venue_or_area_zh",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.nanning-liyuan-laoyoubing",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_archive_meal_requests",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南宁荔园老友饼的冬瓜馅是纯素的吗？",
+      "title_en": "Nanning · What is mixed into Liyuan’s winter melon pastry?",
+      "summary_zh": "老友饼用鸡蛋和小麦粉制皮，馅料将冬瓜馅与冰肉、芝麻仁、花生仁和西瓜仁混合。这种做法含蛋，不能按纯素糕点选择。",
+      "summary_en": "Liyuan’s Nanning recipe uses egg and wheat flour in the pastry. The winter melon filling is mixed with an ingredient called bingrou (冰肉), sesame, peanuts and watermelon seeds. The egg alone rules this version out for a vegan order. The profile also mentions airport and high-speed rail retail channels in Guangxi, without listing individual counters.",
+      "applicability": {
+        "who": "在南宁或广西交通枢纽选择素食伴手礼的旅客",
+        "when": "购买老友饼前",
+        "conditions": [
+          "商务部老字号数字博物馆 · 南宁荔园饼家档案所述老友饼，档案也列广西高铁、机场特产销售渠道"
+        ],
+        "limitations": [
+          "档案没有在该段指明冰肉的肉源，也未列每个交通枢纽的在售品种。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要仅凭冬瓜图样选购。避开特定肉类时另问冰肉原料，再核对过敏提示。",
+        "可以问：“这盒老友饼的冰肉是什么做的？饼皮放鸡蛋吗？馅里有花生和芝麻吗？”"
+      ],
+      "actionable_steps_en": [
+        "Read beyond the winter melon picture. Ask what bingrou is made from and check the allergen statement.",
+        "Ask “What is the bingrou in this box made from? Is egg used in the crust? Are there peanuts and sesame inside?”",
+        "这盒老友饼的冰肉是什么做的？饼皮放鸡蛋吗？馅里有花生和芝麻吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "档案没有在该段指明冰肉的肉源，也未列每个交通枢纽的在售品种。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南宁荔园饼家",
+        "venue_or_area_en": "Liyuan Bakery, Nanning",
+        "source_scope": "brand_archive",
+        "item_zh": "荔园老友饼",
+        "item_en": "Liyuan Laoyou pastry",
+        "documented_components_zh": [
+          "饼皮列鸡蛋和小麦粉",
+          "馅料列冰肉、芝麻仁、花生仁、西瓜仁及冬瓜馅"
+        ],
+        "confirm_before_order_zh": [
+          "冰肉具体来源",
+          "当批标签"
+        ],
+        "show_staff_zh": "这盒老友饼的冰肉是什么做的？饼皮放鸡蛋吗？馅里有花生和芝麻吗？",
+        "staff_question_en": "What is the bingrou in this box made from? Is egg used in the crust? Are there peanuts and sesame inside?",
+        "official_only": true,
+        "partner_links": false,
+        "brand_zh": "荔园饼家"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/19e0aeac666d4320a64de554015953df",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "荔园档案列南宁门店及广西机场、高铁销售渠道，制作工艺列老友饼的蛋、麦、冰肉及多种籽仁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.brand_zh",
+        "structured_facts.item_en",
+        "structured_facts.venue_or_area_zh",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f4.food_and_allergens.21cake-dark-ale",
+      "domain": "food_and_allergens",
+      "subtopic": "chain_meal_requests",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "21cake 深艾尔慕斯里的啤酒只是风味名吗？",
+      "title_en": "21cake · Is Dark Ale just a flavor name?",
+      "summary_zh": "廿一客把深艾尔列入“含酒”，商品页明确列出四种啤酒，并搭配酸樱桃果酱和巧克力甘纳许。页面没有公布成品的酒精浓度。",
+      "summary_en": "21cake lists Dark Ale in its alcohol-containing category. Its description names four beers alongside sour cherry jam and chocolate ganache. It gives no final alcohol concentration.",
+      "applicability": {
+        "who": "在中国大陆订蛋糕且需要避开酒精的旅客",
+        "when": "下单或分享蛋糕前",
+        "conditions": [
+          "21cake 廿一客 · 21cake 官网商品 525，实际城市供应以当次选择为准"
+        ],
+        "limitations": [
+          "未核实可否改配方或去酒，不能推断加工后无酒精。",
+          "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需要避酒时换选其他款，向客服逐项确认慕斯、夹层和浸泡液。",
+        "可以问：“我不吃含酒的甜点。能帮我确认另一款的慕斯、夹层和浸泡液都没有加酒吗？”"
+      ],
+      "actionable_steps_en": [
+        "If avoiding alcohol, choose another product and ask about the mousse, filling and any soaking liquid.",
+        "Ask “I avoid desserts made with alcohol. Could you check the mousse, filling and soaking liquid in the other cake for added alcohol?”",
+        "我不吃含酒的甜点。能帮我确认另一款的慕斯、夹层和浸泡液都没有加酒吗？"
+      ],
+      "pitfalls_or_warnings": [
+        "未核实可否改配方或去酒，不能推断加工后无酒精。",
+        "配料表或预订确认无法排除交叉接触。涉及过敏请先告知工作人员，未核清就先不吃。",
+        "Ingredient lists and confirmations cannot rule out cross-contact. Tell staff about allergies and skip the item if anything remains unclear."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "21cake 廿一客",
+        "venue_or_area_en": "21cake",
+        "source_scope": "chain",
+        "item_zh": "Dark Ale 深艾尔",
+        "item_en": "Dark Ale mousse cake",
+        "documented_components_zh": [
+          "官网归类含酒",
+          "使用四种啤酒",
+          "酸樱桃果酱和巧克力甘纳许"
+        ],
+        "confirm_before_order_zh": [
+          "替代款各层配料",
+          "所在城市是否供应"
+        ],
+        "show_staff_zh": "我不吃含酒的甜点。能帮我确认另一款的慕斯、夹层和浸泡液都没有加酒吗？",
+        "staff_question_en": "I avoid desserts made with alcohol. Could you check the mousse, filling and soaking liquid in the other cake for added alcohol?",
+        "official_only": true,
+        "partner_links": false,
+        "product_name": "Dark Ale 深艾尔",
+        "beer_count": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.21cake.com/goods-525.html",
+          "publisher": "21cake 廿一客",
+          "tier": "S1",
+          "excerpt": "深艾尔商品页列入含酒类别，并在慕斯说明中逐项列出四种啤酒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts.documented_components_zh",
+        "structured_facts.product_name",
+        "structured_facts.beer_count",
+        "structured_facts.item_en",
+        "sources"
+      ]
+    }
+  ]
+}
