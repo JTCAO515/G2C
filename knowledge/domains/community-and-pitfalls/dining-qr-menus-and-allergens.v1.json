@@ -15,7 +15,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "扫码点单隐藏基础费：茶位费、塑封消毒餐具费与桌放付费纸巾",
       "title_en": "Hidden Table QR Charges: Tea-Seat Fee, Wrapped Tableware & Paid Tissue Packs",
@@ -83,7 +83,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.dining.hotpot-sauce-bar-and-pot-base-charges",
@@ -96,7 +104,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "火锅店自助小料台按人头计费与锅底叠加收费提醒",
       "title_en": "Hotpot DIY Sauce Bar Per-Person Fees & Separate Broth Base Charges",
@@ -150,7 +158,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.dining.wechat-miniprogram-vip-recharge-and-phone-wall",
@@ -163,7 +179,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "餐厅小程序\"会员充值弹窗\"与\"强制绑定+86手机号\"陷阱",
       "title_en": "Restaurant Mini-Program VIP Recharge Popups & +86 Phone Number Walls",
@@ -233,7 +249,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.dining.qr-menu-translation-alipay-vs-wechat",
@@ -304,7 +328,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.dining.seafood-liang-vs-jin-unit-shock",
@@ -317,7 +342,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "海鲜、牛羊肉与农贸市场\"按两（50g）\"而非\"按斤（500g）\"计价十倍账单落差",
       "title_en": "Liang (50g) vs. Jin (500g) Weight-Unit Sticker Shock at Seafood & Meat Venues",
@@ -374,7 +399,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.dining.no-tipping-culture-and-bill-splitting",
@@ -387,7 +420,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "中国内地无小费惯例与多人聚餐分账实操提醒",
       "title_en": "No-Tipping Norm in Mainland China & Group Bill-Splitting Friction",
@@ -437,7 +470,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.allergens.peanut-oil-and-cross-contamination",
@@ -450,7 +491,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "花生油、碎花生与共锅炒菜导致的严重花生/坚果过敏避坑",
       "title_en": "Peanut Oil, Crushed Peanuts & Shared-Wok Cross-Contamination Risks",
@@ -518,7 +559,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.allergens.sesame-oil-paste-and-chili-oil-traps",
@@ -531,7 +580,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "隐形香油（芝麻油）、麻酱与红油中的芝麻过敏陷阱",
       "title_en": "Hidden Sesame Oil (Xiangyou), Sesame Paste (Majiang) & Chili Oil Allergen Traps",
@@ -596,7 +645,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.allergens.hidden-shellfish-dried-shrimp-oyster-sauce",
@@ -609,7 +666,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "素菜与清汤里的隐形海鲜：虾皮、蚝油、鱼露与干贝提鲜",
       "title_en": "Hidden Shellfish in 'Vegetable' Dishes & Soups: Dried Shrimp, Oyster Sauce & Scallop Stock",
@@ -667,7 +724,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.allergens.hidden-gluten-soy-sauce-vinegar-mock-meat",
@@ -680,7 +745,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "乳糜泻 / 严格无麸质（Gluten-Free）避坑：含小麦酱油、陈醋与素肉面筋",
       "title_en": "Celiac & Strict Gluten-Free Traps: Wheat-Brewed Soy Sauce, Vinegars & Seitan Mock Meat",
@@ -741,7 +806,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.dietary.vegetarian-vegan-lard-broth-and-minced-pork",
@@ -754,7 +827,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "素食 / 纯素旅客踩雷：猪油炒青菜、骨汤底、鸡精与隐形肉末",
       "title_en": "Vegetarian & Vegan Hidden-Meat Traps: Lard, Bone Broth, Chicken Powder & Minced Pork",
@@ -828,7 +901,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.dietary.halal-qingzhen-verification-and-han-kitchen-risk",
@@ -841,7 +922,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "清真（Halal）餐馆识别与普通汉餐馆\"点牛肉/素菜\"共锅猪油风险",
       "title_en": "Identifying Certified Halal (Qingzhen) Venues vs. Non-Halal Kitchen Cross-Contamination",
@@ -904,7 +985,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     }
   ]
 }

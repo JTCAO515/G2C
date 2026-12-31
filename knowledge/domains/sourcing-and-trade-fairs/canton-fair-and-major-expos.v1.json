@@ -91,7 +91,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_2027_session_exact_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.canton_fair.overseas-buyer-pre-registration-and-badge",
@@ -176,7 +177,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "on_site_walkin_unregistered_fee_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.canton_fair.airport-hotel-and-venue-badge-pickup",
@@ -259,7 +261,8 @@
       "needs_recheck_fields": [
         "current_session_exact_hotel_list",
         "baiyun_t3_counter_exact_booth_location"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.canton_fair.invitation-letter-and-m-visa",
@@ -341,7 +344,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_unilateral_visa_free_country_list"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.canton_fair.pazhou-complex-metro-airport-and-shuttle",
@@ -431,7 +435,8 @@
       "needs_recheck_fields": [
         "current_intercity_fare_cny",
         "current_ferry_daily_sailings_count"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.canton_fair.online-platform-and-on-site-services",
@@ -500,7 +505,8 @@
         "on_site_ip_desks_coverage",
         "trade_dispute_desk_locations",
         "respondent_objection_window_working_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.expos.ciie-shanghai-buyer-registration-and-access",
@@ -578,7 +584,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_year_visitor_registration_cutoff_date"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.expos.yiwu-fair-overseas-buyer-guide",
@@ -591,7 +598,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "seasonal",
       "title_zh": "中国义乌国际小商品博览会（义博会）展期、境外采购商免费预注册与商贸城联动攻略",
       "title_en": "China Yiwu International Commodities Fair (Yiwu Fair): Dates, Free Overseas Buyer Registration & Market Linkage",
@@ -661,7 +668,15 @@
       "needs_recheck_fields": [
         "expo_shuttle_routes_current_year",
         "next_edition_dates_and_badge_conditions"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.expos.chtf-shenzhen-high-tech-fair-guide",
@@ -674,7 +689,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "seasonal",
       "title_zh": "中国国际高新技术成果交易会（高交会 / CHTF）深圳宝安新馆迁址纠偏与境外买家入场实操",
       "title_en": "China Hi-Tech Fair (CHTF, Shenzhen): Venue Shift to Shenzhen World (Bao'an) & Overseas Buyer Entry Rules",
@@ -741,7 +756,15 @@
         "next_edition_exact_dates_and_ticket_price_cny",
         "foreign_visitor_verification_desk",
         "current_venue_name_zh"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.expos.east-china-fair-and-specialized-sector-fairs",
@@ -756,7 +779,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "seasonal",
       "title_zh": "中国华东进出口商品交易会（华交会 / ECF）3月开年采购档期与长三角/珠三角垂直展会协同",
       "title_en": "East China Fair (ECF, Shanghai SNIEC) March Sourcing Window & Specialized Sector Fair Calendar Synergy",
@@ -824,7 +847,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "2027_35th_ecf_registration_open_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.canton_fair.hotel-surge-and-crowd-logistics-playbook",
@@ -896,7 +927,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_average_surge_hotel_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.expos.pre-fair-supplier-verification-and-followup",
@@ -972,7 +1004,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_share_of_trading_companies_at_expos"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

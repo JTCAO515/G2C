@@ -22,7 +22,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海随申办护照注册，境外手机号输不进加号",
       "title_en": "Overseas phone format for Shanghai Suishenban passport registration",
@@ -73,7 +73,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.sh-maas-overseas",
@@ -93,7 +101,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海查机场联络线，海外应用商店找哪一个随申行",
       "title_en": "Find Shanghai’s transport app using an overseas phone number",
@@ -145,7 +153,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.sh-maas-family",
@@ -166,7 +182,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海同行人没有本地手机号，一部手机能给几人刷码",
       "title_en": "Using one Shanghai transport phone for companions",
@@ -216,7 +232,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.customs-individual-email",
@@ -236,7 +260,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海关自然人账号只有 +86 选项，境外旅客如何验证",
       "title_en": "China Customs personal registration with only a +86 field",
@@ -279,7 +303,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.jingshan-no-sms",
@@ -299,7 +331,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京景山公园接受护照，为什么网上首购仍卡在手机号",
       "title_en": "Jingshan Park accepts passports but online phone binding failed",
@@ -346,7 +378,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.nmc-email-child-booking",
@@ -366,7 +406,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国博邮箱预约带孩子，十四岁能独自用确认消息进馆吗",
       "title_en": "National Museum of China email booking with a 14-year-old",
@@ -416,7 +456,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.beijing-square-web-vs-mini",
@@ -436,7 +484,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京天安门广场网站不收境外号码，又想看升旗",
       "title_en": "Foreign number rejected on Beijing’s Tian’anmen Square reservation site",
@@ -483,7 +531,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.nlc-passport-in-person",
@@ -503,7 +559,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京国家图书馆，没有大陆手机号能找谁办读者卡",
       "title_en": "National Library of China reader card with a foreign passport",
@@ -548,7 +604,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.zhejiang-library-passport",
@@ -568,7 +632,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "杭州浙江图书馆，持外国护照现场办证先问清押金",
       "title_en": "Zhejiang Library in Hangzhou with a foreign passport and no local login",
@@ -619,7 +683,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.gzlib-permanent-id-vs-passport",
@@ -639,7 +711,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州图书馆，换了五星卡要不要重新办读者证",
       "title_en": "Guangzhou Library after a foreign permanent residence card change",
@@ -689,7 +761,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.rail-account-already-used",
@@ -709,7 +789,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "12306 提示护照号已注册，但旧手机号收不到短信",
       "title_en": "12306 says the passport was registered and the old phone is unavailable",
@@ -759,7 +839,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.west-kowloon-passport-fallback",
@@ -779,7 +867,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "没有大陆手机号，香港西九龙买往返高铁票怎么办",
       "title_en": "Buying a return high-speed rail journey at West Kowloon without a mainland SIM",
@@ -829,7 +917,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.hsr-family-contact",
@@ -849,7 +945,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "跨境高铁一家人只有一个可用号码，哪些人计入上限",
       "title_en": "One accepted contact number for a family on cross-boundary high-speed rail",
@@ -900,7 +996,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.cx-verified-sign-in",
@@ -921,7 +1025,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国泰有我的邮箱，为什么不能用它登录会员账号",
       "title_en": "Cathay sends email but the address fails as a membership login",
@@ -973,7 +1077,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r13.services_channels.cx-contact-versus-travel-document",
@@ -995,7 +1107,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国泰航班换了护照，只改预订邮箱还要做什么",
       "title_en": "New passport for a Cathay flight after changing the contact email",
@@ -1045,7 +1157,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

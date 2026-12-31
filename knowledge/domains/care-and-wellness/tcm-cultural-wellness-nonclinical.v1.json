@@ -79,7 +79,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.tuina-and-massage-cultural-etiquette-safety",
@@ -154,7 +155,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.foot-bath-zuliao-culture-hygiene-safety",
@@ -230,7 +232,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.medicinal-food-homology-catalog-and-allergens",
@@ -307,7 +310,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.lingnan-herbal-tea-intangible-heritage",
@@ -379,7 +383,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.taijiquan-and-baduanjin-cultural-movement",
@@ -456,7 +461,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.tcm-heritage-museums-beijing-hangzhou-guangzhou",
@@ -471,7 +477,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "中国公立与老字号中医药文化博物馆（北中医博物馆/广东中医药博物馆/胡庆余堂）参观预约导航",
       "title_en": "Visiting China's Top TCM Cultural Heritage Museums (Beijing, Guangzhou & Hangzhou) — Official Access Guide",
@@ -561,7 +567,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "museums[2].admission_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.wellness.hot-spring-wellness-etiquette-and-safety-standards",
@@ -638,7 +652,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.24-solar-terms-and-tea-cultural-customs",
@@ -719,7 +734,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.consumer-rights-prepaid-cards-and-false-claims",
@@ -793,7 +809,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wellness.traveler-massage-and-bathhouse-etiquette",
@@ -812,7 +829,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客社区实操经验：正规连锁推拿/足浴/24小时大型洗浴中心识别与过夜护照登记常识",
       "title_en": "Traveler Community Guide: Navigating Legitimate Massage Chains, Foot Spas & 24-Hour Bath Centers (Passport Check-In)",
@@ -872,7 +889,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     }
   ]
 }

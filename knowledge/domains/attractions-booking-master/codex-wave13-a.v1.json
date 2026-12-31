@@ -72,7 +72,8 @@
       "tags": [
         "苏州博物馆本馆",
         "Suzhou Museum, main site"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.suzhou-late",
@@ -142,7 +143,8 @@
       "tags": [
         "苏州博物馆本馆",
         "Suzhou Museum, main site"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.longchi-code",
@@ -213,7 +215,8 @@
       "tags": [
         "龙池山生物多样性体验馆",
         "Longchishan Biodiversity Experience Hall"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.opark-correction",
@@ -283,7 +286,8 @@
       "tags": [
         "有机资源回收中心一期",
         "O · PARK1"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.opark-cancel",
@@ -352,7 +356,8 @@
       "tags": [
         "有机资源回收中心一期",
         "O · PARK1"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.wetland-group",
@@ -421,7 +426,8 @@
       "tags": [
         "香港湿地公园",
         "Hong Kong Wetland Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.water-centre-reschedule",
@@ -490,7 +496,8 @@
       "tags": [
         "水知园",
         "H₂OPE Centre"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.tsinghua-unused",
@@ -560,7 +567,8 @@
       "tags": [
         "清华大学艺术博物馆",
         "Tsinghua University Art Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.panda-bus-refund",
@@ -630,7 +638,8 @@
       "tags": [
         "成都大熊猫繁育研究基地",
         "Chengdu Research Base of Giant Panda Breeding"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.legco-tour-late",
@@ -699,7 +708,8 @@
       "tags": [
         "香港立法会综合大楼",
         "Legislative Council Complex"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.rail-passport-spaces",
@@ -778,7 +788,8 @@
       "tags": [
         "铁路12306",
         "China Railway 12306"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.west-kowloon-id",
@@ -850,7 +861,8 @@
       "tags": [
         "港铁高速铁路",
         "MTR High Speed Rail"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a14.booking_rules.eastern-middle-name",
@@ -920,7 +932,8 @@
       "tags": [
         "中国东方航空",
         "China Eastern Airlines"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

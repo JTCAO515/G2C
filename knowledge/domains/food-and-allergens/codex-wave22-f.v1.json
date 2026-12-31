@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "烟台蓬莱｜鲅鱼水饺",
       "title_en": "Penglai, Yantai · Mackerel dumplings",
@@ -86,7 +86,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.penglai-noodle-gravy",
@@ -105,7 +113,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "烟台蓬莱｜蓬莱小面",
       "title_en": "Penglai, Yantai · Penglai thin noodles",
@@ -170,7 +178,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.corn-cakes-fish-pot",
@@ -189,7 +205,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "烟台蓬莱｜咸鱼饼子",
       "title_en": "Penglai, Yantai · Salted fish with corn cakes",
@@ -253,7 +269,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.yiluxian-wine",
@@ -272,7 +296,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "烟台蓬莱｜一卤鲜",
       "title_en": "Penglai, Yantai · Yiluxian fish",
@@ -337,7 +361,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.stuffed-ball-pork",
@@ -356,7 +388,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州林氏鱼丸｜阿文包心鱼丸",
       "title_en": "Lin Fish Balls · Awen stuffed fish balls",
@@ -421,7 +453,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.anan-soup-choice",
@@ -440,7 +480,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州阿南｜洪濑酸菜面",
       "title_en": "Anan, Quanzhou · Honglai pickled mustard noodles",
@@ -505,7 +545,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.pangong-lumian-seafood",
@@ -524,7 +572,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州泮宫｜泮宫卤面",
       "title_en": "Pangong, Quanzhou · Pangong lumian",
@@ -589,7 +637,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.gongtang-sesame",
@@ -608,7 +664,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州涂门｜泉州贡糖",
       "title_en": "Tumen, Quanzhou · Gongtang candy",
@@ -673,7 +729,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.squid-body-tentacles",
@@ -692,7 +756,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "武汉武昌｜粮道街陈大焱铁板鱿鱼",
       "title_en": "Wuchang, Wuhan · Griddled squid at Chen Dayan",
@@ -757,7 +821,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.duoduo-buffalo",
@@ -776,7 +848,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "武汉武昌｜多多牛肉粉",
       "title_en": "Wuchang, Wuhan · Duoduo beef rice noodles",
@@ -841,7 +913,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.geng-pistachio-paste",
@@ -860,7 +940,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "武汉武昌｜耿氏开心果糊",
       "title_en": "Wuchang, Wuhan · Gengshi pistachio dessert soup",
@@ -925,7 +1005,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f23.food_and_allergens.wang-crab-stock",
@@ -944,7 +1032,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "上海静安｜王家沙蟹粉小笼",
       "title_en": "Jing’an, Shanghai · Wangjiasha crab xiaolongbao",
@@ -1009,7 +1097,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

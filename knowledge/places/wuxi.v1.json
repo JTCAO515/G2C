@@ -811,7 +811,18 @@
       "services_zh": "T1国际出发离境退税代办、封装打码核验、580问询台及行李查询（0510-85323007）",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.494444,
+          "lng": 120.429444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1433255",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

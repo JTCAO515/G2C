@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "拉萨民航大巴购票后航班跨日",
       "title_en": "Lhasa airport bus tickets after midnight",
@@ -62,7 +62,15 @@
       "tags": [
         "拉萨空港快线",
         "贡嘎机场大巴"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.lhasa_verify",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "贡嘎机场大巴网上身份校验失败",
       "title_en": "Lhasa bus booking fails ID verification",
@@ -124,7 +132,15 @@
       "tags": [
         "拉萨机场大巴",
         "实名购票"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.lhasa_refund",
@@ -137,7 +153,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "拉萨空港快线App找不到退票入口",
       "title_en": "Refund options in the Lhasa Airport Express app",
@@ -184,7 +200,15 @@
       "tags": [
         "拉萨空港快线",
         "机场巴士退票"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.lhasa_bag_stop",
@@ -197,7 +221,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "机场大巴在柳梧火车站下车要先放对行李",
       "title_en": "Luggage for a stop at Liuwu railway station",
@@ -250,7 +274,15 @@
       "tags": [
         "柳梧火车站",
         "拉萨机场民航班车"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.lhasa_dongga",
@@ -263,7 +295,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "东嘎桥能否搭堆龙专线去机场",
       "title_en": "Can you board for the airport at Dongga Bridge?",
@@ -310,7 +342,15 @@
       "tags": [
         "堆龙东嘎",
         "贡嘎机场专线"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.lhasa_child",
@@ -323,7 +363,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "拉萨民航大巴儿童票线上没有优惠",
       "title_en": "Child discounts on Lhasa airport buses",
@@ -370,7 +410,15 @@
       "tags": [
         "拉萨机场大巴",
         "儿童半价"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.wenzhou_overrun",
@@ -383,7 +431,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "温州轨道交通坐过了票面区间",
       "title_en": "Travelling beyond a ticketed stop in Wenzhou",
@@ -430,7 +478,15 @@
       "tags": [
         "温州轨道交通",
         "超程补票"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t91.transport.wenzhou_failure",
@@ -443,7 +499,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "温州轨道故障中断后票款怎么处理",
       "title_en": "Wenzhou rail refunds after service disruption",
@@ -490,7 +546,15 @@
       "tags": [
         "温州轨道交通",
         "故障退票"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

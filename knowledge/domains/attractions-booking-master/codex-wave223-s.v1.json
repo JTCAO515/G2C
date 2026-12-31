@@ -66,7 +66,8 @@
       "tags": [
         "梵净山东线冬季往返索道复乘",
         "Fanjing winter cableway repeat rides"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s223.booking_rules.gate-ticket",
@@ -129,7 +130,8 @@
       "tags": [
         "梵净山改换山门要核票种",
         "Fanjing gate-specific tickets"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s223.booking_rules.museum-reopen",
@@ -192,7 +194,8 @@
       "tags": [
         "万山汞矿馆恢复开放后的团体预约",
         "Wanshan mining museum group visits"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

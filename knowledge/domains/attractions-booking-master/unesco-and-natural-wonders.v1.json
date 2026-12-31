@@ -123,7 +123,8 @@
         "release_time",
         "ticket_price_cny",
         "emergency_passport_eligibility"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.jiuzhaigou-scenic-area",
@@ -229,7 +230,8 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.zhangjiajie-national-forest-park",
@@ -336,7 +338,8 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.zhangjiajie-tianmen-mountain",
@@ -451,7 +454,8 @@
         "release_time",
         "ticket_price_cny",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.huangshan-scenic-area",
@@ -556,7 +560,8 @@
         "ticket_price_cny",
         "opening_hours_zh",
         "tiandu_peak_open_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.yulong-snow-mountain-glacier-cableway",
@@ -659,7 +664,8 @@
         "ticket_price_cny",
         "opening_hours_zh",
         "annual_quota_limit_per_passport"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.li-river-star-cruise",
@@ -798,7 +804,8 @@
         "low_water_season_schedule",
         "window_days",
         "passport_entry_mode"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.mount-huashan",
@@ -896,7 +903,8 @@
       "needs_recheck_fields": [
         "cableway_and_shuttle_prices_cny",
         "foreign_card_payment_in_wechat_miniprogram"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.mount-taishan",
@@ -996,7 +1004,8 @@
       "needs_recheck_fields": [
         "ticket_price_cny",
         "shuttle_and_cableway_prices_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.mount-wuyi",
@@ -1100,7 +1109,8 @@
         "release_time",
         "free_admission_policy_end_date",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.changbai-mountain",
@@ -1212,7 +1222,8 @@
         "opening_hours_zh",
         "south_slope_seasonal_open_dates",
         "shuttle_and_4wd_prices_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.hukou-waterfall",
@@ -1311,7 +1322,8 @@
         "release_time",
         "flood_season_temporary_closure_notice",
         "official_https_portal_url"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.daocheng-yading",
@@ -1418,7 +1430,8 @@
         "ticket_price_cny",
         "opening_hours_zh",
         "winter_long_trail_open_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.tianshan-tianchi",
@@ -1523,7 +1536,8 @@
         "window_days",
         "release_time",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.kanas-scenic-area",
@@ -1623,7 +1637,8 @@
         "foreign_passport_online_support_on_yuanxingwang",
         "baihaba_foreign_access_status",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.mount-emei",
@@ -1731,7 +1746,8 @@
         "release_time",
         "ticket_price_cny",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.huanglong-scenic-area",
@@ -1832,7 +1848,8 @@
         "ticket_price_cny",
         "opening_hours_zh",
         "winter_cableway_maintenance_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.nature.huangguoshu-waterfall",
@@ -1953,7 +1970,8 @@
         "foreign_passport_anlvtong_flow",
         "onsite_sale_scope",
         "current_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

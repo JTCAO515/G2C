@@ -71,7 +71,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.yz_canals_show",
@@ -140,7 +141,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.yz_canals_audio",
@@ -214,7 +216,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.yz_canals_sign",
@@ -284,7 +287,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.yz_canals_team",
@@ -356,7 +360,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.yz_canals_turnstile",
@@ -428,7 +433,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.yz_canals_camera",
@@ -498,7 +504,8 @@
       "tags": [
         "扬州中国大运河博物馆",
         "China Grand Canal Museum in Yangzhou"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a94.booking_rules.changchun_gazetteer",
@@ -568,7 +575,8 @@
       "tags": [
         "吉林省方志馆",
         "Jilin Provincial Local Chronicles Library"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

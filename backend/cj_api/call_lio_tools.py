@@ -31,8 +31,8 @@ from cj_fact import attraction as cj_attraction
 from cj_fact import places as cj_places
 from cj_fact.policy import FactFailure
 
-from . import domain_kb_grounding as dk_grounding
 from . import domain_knowledge as dk
+from . import kb_harness_bridge as kb_bridge
 from .call_lio_config import (
     CALL_LIO_ALLOWED_TOOLS,
     CALL_LIO_ALLOWED_TOOLS_SET,
@@ -320,102 +320,36 @@ _TRIP_TIME_SLOTS: frozenset[str] = frozenset(('morning', 'afternoon', 'evening',
 _SHOWCARD_TYPES: frozenset[str] = frozenset(('taxi_driver', 'restaurant_order', 'allergy_safety', 'custom_phrase'))
 
 # Reverse map from cj_fact.places city prefix (e.g. 'bj') -> city slug ('beijing')
-_PLACE_PREFIX_TO_CITY: Mapping[str, str] = MappingProxyType({
-    prefix: city for city, prefix in cj_places.CITIES.items()
-})
+_PLACE_PREFIX_TO_CITY: Mapping[str, str] = kb_bridge._PLACE_PREFIX_TO_CITY
 
 
-@lru_cache(maxsize=128)
 def _load_places_city_cached(city: str) -> dict[str, Any]:
-    return cj_places.load_city(city)
+    return kb_bridge.get_places_city_doc(city)
 
 
-@lru_cache(maxsize=1)
 def _load_booking_rules_cached() -> dict[str, Any]:
-    return cj_attraction.load_rules()
+    return kb_bridge.get_booking_rules()
 
 
 def _resolve_place_city_from_input(raw_city: str | None) -> str | None:
     if raw_city is None or type(raw_city) is not str or not raw_city.strip():
         return None
-    norm = raw_city.strip().lower().replace("'", '').replace('-', '').replace(' ', '')
-    if norm in cj_places.CITIES:
-        return norm
-    # Try domain_knowledge alias table (handles Chinese names like 北京/西安/成都)
-    alias_hit = dk._CITY_ALIASES.get(raw_city.strip().lower()) or dk._CITY_ALIASES.get(raw_city.strip())
-    if alias_hit and alias_hit in cj_places.CITIES:
-        return alias_hit
-    return None
+    return kb_bridge.normalize_places_city_slug(raw_city)
 
 
 def _resolve_place_by_id(place_id: str) -> dict[str, Any] | None:
-    if type(place_id) is not str or not place_id.startswith('pl_'):
-        return None
-    parts = place_id.split('_')
-    if len(parts) < 3:
-        return None
-    city = _PLACE_PREFIX_TO_CITY.get(parts[1])
-    if city is None:
-        return None
-    try:
-        doc = _load_places_city_cached(city)
-    except FactFailure:
-        return None
-    return cj_places.by_id(doc, place_id)
+    return kb_bridge.resolve_place_by_id(place_id)
 
 
 def _search_places_in_city(doc: dict[str, Any], *, query: str | None, category: str | None, limit: int) -> list[dict[str, Any]]:
-    places_list: list[dict[str, Any]] = doc['places']
-    if category is not None:
-        if category not in cj_places.CATEGORIES:
-            raise CallLioToolValidationError('invalid_place_category')
-        places_list = [p for p in places_list if p.get('category') == category]
-
-    if not query:
-        return sorted(places_list, key=lambda p: (p.get('rank') is None, p.get('rank') or 0, p['id']))[:limit]
-
-    exact = cj_places.match_name(doc, query)
-    if exact is not None and (category is None or exact.get('category') == category):
-        return [exact]
-
-    q_fold = query.strip().casefold()
-    scored: list[tuple[tuple[int, int, str], dict[str, Any]]] = []
-    for p in places_list:
-        names = [
-            str(p.get('name_zh') or ''),
-            str(p.get('name_en') or ''),
-            *[str(a) for a in (p.get('aliases_zh') or ())],
-            *[str(a) for a in (p.get('aliases_en') or ())],
-        ]
-        hit_rank: int | None = None
-        for idx, n in enumerate(names):
-            nf = n.casefold()
-            if nf == q_fold:
-                hit_rank = 0
-                break
-            if q_fold in nf or (len(nf) >= 2 and nf in q_fold):
-                hit_rank = 1 if idx < 2 else 2
-                break
-        if hit_rank is not None:
-            rank_val = p.get('rank') if isinstance(p.get('rank'), int) else 9999
-            scored.append(((hit_rank, rank_val, str(p['id'])), p))
-    scored.sort(key=lambda item: item[0])
-    return [item[1] for item in scored[:limit]]
+    try:
+        return kb_bridge.search_places_in_city(doc, query=query, category=category, limit=limit)
+    except ValueError as exc:
+        raise CallLioToolValidationError(str(exc)) from exc
 
 
 def _extract_official_urls(sources: Sequence[Any]) -> list[str]:
-    urls: list[str] = []
-    for src in sources:
-        if isinstance(src, Mapping):
-            tier = str(src.get('tier') or src.get('source_tier') or '').upper()
-            url = str(src.get('url') or '').strip()
-            if url.startswith('https://') and tier in ('S1', 'S2', ''):
-                if url not in urls:
-                    urls.append(url)
-        elif isinstance(src, str) and src.startswith('https://'):
-            if src not in urls:
-                urls.append(src)
-    return urls[:3]
+    return kb_bridge.extract_official_urls(sources)
 
 
 # ---------------------------------------------------------------------------
@@ -635,49 +569,22 @@ class CallLioToolBridge:
 
         today = self._today(args.get('as_of'))
         try:
-            entries = dk.search_domain_entries(
+            kb_res = kb_bridge.search_domain_kb(
                 query=query,
                 domain=domain.strip() if isinstance(domain, str) else None,
                 city=city.strip() if isinstance(city, str) else None,
                 evidence_level=evidence_level,
-                include_expired=True,
+                locale=loc,
                 as_of=today,
                 limit=raw_limit,
-                include_nationwide=True,
+                include_expired=True,
                 root=self._kb_root,
             )
-        except dk.DomainKnowledgeError as exc:
+        except (dk.DomainKnowledgeError, ValueError) as exc:
             raise CallLioToolValidationError(f'kb_search_error:{exc}') from exc
 
-        # Run domain_kb_grounding safety classifier (enforce_switch=False inside gated Call Lio bridge)
-        safety_notices: list[str] = []
-        try:
-            grounding = dk_grounding.build_lio_domain_grounding(
-                query,
-                locale=loc,
-                city_hint=city.strip() if isinstance(city, str) else None,
-                as_of=today,
-                max_entries=raw_limit,
-                enforce_switch=False,
-                root=self._kb_root,
-            )
-            matched_safety = {getattr(b, 'safety_kind', None) for b in grounding.blocks}
-            prompt_lower = grounding.prompt_text.lower()
-            if (
-                'allergen_safety' in matched_safety
-                or any(tok in query.lower() for tok in ('allerg', 'peanut', 'gluten', 'shellfish', 'sesame', '过敏', '花生'))
-                or 'cross-contamination' in prompt_lower
-                or '交叉污染' in grounding.prompt_text
-            ):
-                safety_notices.append(ALLERGEN_CROSS_CONTAMINATION_I18N[loc])
-            if (
-                'medical_nonclinical' in matched_safety
-                or any(tok in query.lower() for tok in ('medicine', 'drug', 'dosage', 'pharmacy', 'diagnos', 'otc', '吃药', '剂量', '诊断', '药'))
-            ):
-                safety_notices.append(OTC_NON_CLINICAL_WARNING_I18N[loc])
-        except Exception:
-            # Grounding is additive safety enrichment; never crash verified KB search
-            pass
+        entries = kb_res['entries']
+        safety_notices = list(kb_res['safety_notices'])
 
         if not entries:
             spoken = sanitize_spoken_summary(_NOT_FOUND_SPOKEN_I18N['kb'][loc], locale=loc)
@@ -693,27 +600,21 @@ class CallLioToolBridge:
         is_zh = loc == 'zh'
         visual_blocks: list[dict[str, object]] = []
         for entry in entries:
-            title = _strip_controls(str(entry.get('title_zh' if is_zh else 'title_en') or entry.get('title_en') or ''))
-            summary = _strip_controls(str(entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''))
-            steps_raw = entry.get('actionable_steps_zh' if is_zh else 'actionable_steps_en') or entry.get('actionable_steps_en') or ()
-            steps = [_strip_controls(str(s)) for s in steps_raw if isinstance(s, str) and s.strip()][:4]
-            is_official = bool(entry.get('is_official'))
-            official_urls = _extract_official_urls(entry.get('sources') or ()) if is_official else []
             visual_blocks.append({
                 'block_kind': 'kb_knowledge_card',
-                'entry_id': str(entry.get('id') or ''),
-                'domain': str(entry.get('domain') or ''),
-                'title': title,
-                'summary': summary[:420],
-                'actionable_steps': steps,
-                'evidence_level': str(entry.get('evidence_level') or 'community_experience'),
-                'is_official': is_official,
-                'source_tier': str(entry.get('source_tier') or 'S3'),
-                'is_expired': bool(entry.get('is_expired')),
-                'checked_on': str(entry.get('checked_on') or ''),
-                'expires_on': str(entry.get('expires_on') or ''),
-                'official_urls': official_urls,
-                'official_url': official_urls[0] if official_urls else None,
+                'entry_id': entry['entry_id'],
+                'domain': entry['domain'],
+                'title': entry['title'],
+                'summary': entry['summary'],
+                'actionable_steps': list(entry['actionable_steps']),
+                'evidence_level': entry['evidence_level'],
+                'is_official': entry['is_official'],
+                'source_tier': entry['source_tier'],
+                'is_expired': entry['is_expired'],
+                'checked_on': entry['checked_on'],
+                'expires_on': entry['expires_on'],
+                'official_urls': list(entry['official_urls']),
+                'official_url': entry['official_url'],
             })
 
         top = visual_blocks[0]
@@ -759,55 +660,28 @@ class CallLioToolBridge:
         if raw_category is not None and (type(raw_category) is not str or raw_category not in cj_places.CATEGORIES):
             raise CallLioToolValidationError('invalid_place_category')
 
-        matched: list[dict[str, Any]] = []
-        if raw_place_id is not None:
-            if type(raw_place_id) is not str or not raw_place_id.strip():
-                raise CallLioToolValidationError('invalid_place_id')
-            found = _resolve_place_by_id(raw_place_id.strip())
-            if found is not None:
-                matched = [found]
-        else:
-            city_slug = _resolve_place_city_from_input(raw_city) if raw_city is not None else None
-            if raw_city is not None and city_slug is None:
-                raise CallLioToolValidationError('unsupported_city')
-            q_str = _strip_controls(raw_query)[:120] if isinstance(raw_query, str) and raw_query.strip() else None
-            if city_slug is not None:
-                try:
-                    doc = _load_places_city_cached(city_slug)
-                except FactFailure as exc:
-                    raise CallLioToolValidationError(f'places_city_unavailable:{exc}') from exc
-                matched = _search_places_in_city(doc, query=q_str, category=raw_category, limit=raw_limit)
-            elif q_str is not None:
-                # Search across loaded cities (exact name match first, then substring bounded)
-                priority_cities = (
-                    'beijing', 'shanghai', 'xian', 'chengdu', 'guangzhou', 'hangzhou', 'suzhou',
-                    'hongkong', 'macau', 'chongqing', 'guilin', 'nanjing', 'zhangjiajie', 'lijiang', 'harbin',
-                )
-                ordered_cities = list(priority_cities) + [c for c in sorted(cj_places.CITIES) if c not in priority_cities]
-                for c in ordered_cities:
-                    try:
-                        doc = _load_places_city_cached(c)
-                    except FactFailure:
-                        continue
-                    exact = cj_places.match_name(doc, q_str)
-                    if exact is not None and (raw_category is None or exact.get('category') == raw_category):
-                        matched.append(exact)
-                        if len(matched) >= raw_limit:
-                            break
-                if not matched:
-                    for c in priority_cities:
-                        try:
-                            doc = _load_places_city_cached(c)
-                        except FactFailure:
-                            continue
-                        matched.extend(_search_places_in_city(doc, query=q_str, category=raw_category, limit=raw_limit))
-                        if len(matched) >= raw_limit:
-                            matched = matched[:raw_limit]
-                            break
-            else:
-                raise CallLioToolValidationError('place_id_city_or_query_required')
+        if raw_place_id is not None and (type(raw_place_id) is not str or not raw_place_id.strip()):
+            raise CallLioToolValidationError('invalid_place_id')
+        if raw_city is not None and (type(raw_city) is not str or not raw_city.strip()):
+            raise CallLioToolValidationError('unsupported_city')
 
-        if not matched:
+        today = self._today(args.get('as_of'))
+        try:
+            place_res = kb_bridge.lookup_local_place(
+                place_id=raw_place_id,
+                query=raw_query,
+                city=raw_city,
+                category=raw_category,
+                locale=loc,
+                as_of=today,
+                limit=raw_limit,
+                booking_rules_path=self._booking_rules_path,
+            )
+        except ValueError as exc:
+            raise CallLioToolValidationError(str(exc)) from exc
+
+        matched_places = place_res['places']
+        if not matched_places:
             return CallLioToolResult(
                 call_id=call_id,
                 tool_name='lookup_place_125c',
@@ -818,38 +692,26 @@ class CallLioToolBridge:
 
         is_zh = loc == 'zh'
         visual_blocks: list[dict[str, object]] = []
-        for p in matched[:raw_limit]:
-            official_rule = (
-                match_official_only(
-                    venue_name=str(p.get('name_zh') or ''),
-                    destination_url=p.get('official_url') if isinstance(p.get('official_url'), str) else None,
-                )
-                or match_official_only(venue_name=str(p.get('name_en') or ''))
-            )
-            is_official_only = official_rule is not None
-            official_url = official_rule.official_url if official_rule is not None else p.get('official_url')
-            if not (isinstance(official_url, str) and official_url.startswith('https://')):
-                official_url = None
-            taxi_dest = cj_places.exact_taxi_destination(p)
+        for p in matched_places[:raw_limit]:
             visual_blocks.append({
                 'block_kind': 'place_info_card',
-                'place_id': str(p['id']),
-                'city': str(p['city']),
-                'category': str(p['category']),
-                'name_zh': str(p.get('name_zh') or ''),
-                'name_en': str(p.get('name_en') or ''),
-                'title': str(p.get('name_zh') if is_zh else (p.get('name_en') or p.get('name_zh') or '')),
-                'address_zh': str(p.get('address_zh') or ''),
-                'address_en': str(p.get('address_en') or ''),
-                'nearest_metro': p.get('nearest_metro'),
-                'hours_zh': p.get('hours_zh'),
-                'intro': str(p.get('intro_short_zh') if is_zh else (p.get('intro_short_en') or p.get('intro_short_zh') or '')),
-                'official_url': official_url,
-                'official_only': is_official_only,
-                'partner_links': False if is_official_only else True,
-                'affiliate_allowed': not is_official_only,
-                'taxi_destination': taxi_dest,
-                'coord_status': cj_places.coord_status(p),
+                'place_id': p['place_id'],
+                'city': p['city'],
+                'category': p['category'],
+                'name_zh': p['name_zh'],
+                'name_en': p['name_en'],
+                'title': p['title'],
+                'address_zh': p['address_zh'],
+                'address_en': p['address_en'],
+                'nearest_metro': p['nearest_metro'],
+                'hours_zh': p['hours_zh'],
+                'intro': p['intro'],
+                'official_url': p['official_url'],
+                'official_only': p['official_only'],
+                'partner_links': p['partner_links'],
+                'affiliate_allowed': p['affiliate_allowed'],
+                'taxi_destination': p['taxi_destination'],
+                'coord_status': p['coord_status'],
             })
 
         top = visual_blocks[0]
@@ -880,33 +742,17 @@ class CallLioToolBridge:
         target = _strip_controls(raw_target)[:160]
         today = self._today(args.get('as_of'))
 
-        doc = (
-            cj_attraction.load_rules(self._booking_rules_path)
-            if self._booking_rules_path is not None
-            else _load_booking_rules_cached()
-        )
+        try:
+            rule_res = kb_bridge.lookup_booking_rule(
+                target,
+                locale=loc,
+                as_of=today,
+                booking_rules_path=self._booking_rules_path,
+            )
+        except ValueError as exc:
+            raise CallLioComplianceError(str(exc)) from exc
 
-        # 1. Exact ID match or cj_fact.attraction normalized name/alias match
-        matched_rule: dict[str, Any] | None = None
-        norm_target = cj_attraction.normalized(target)
-        for rule in doc['rules']:
-            if rule['id'].lower() == target.lower():
-                matched_rule = rule
-                break
-            names = {cj_attraction.normalized(n) for n in (rule['name']['zh'], rule['name']['en'], *rule['aliases'])}
-            if norm_target in names:
-                matched_rule = rule
-                break
-
-        # 2. Cross-check 30/30 official-only 8-language matcher (e.g. DE "Verbotene Stadt", KO "자금성", RU "Запретный город")
-        official_match = match_official_only(venue_id=target, venue_name=target)
-        if matched_rule is None and official_match is not None:
-            for rule in doc['rules']:
-                if rule['id'] == official_match.venue_id:
-                    matched_rule = rule
-                    break
-
-        if matched_rule is None:
+        if not rule_res['matched'] or rule_res['rule'] is None:
             return CallLioToolResult(
                 call_id=call_id,
                 tool_name='lookup_booking_rule_49',
@@ -915,48 +761,41 @@ class CallLioToolBridge:
                 visual_blocks=(),
             )
 
-        # Strict ADR-0018 30/30 official_only zero-commission enforcement
-        official_only = bool(matched_rule['official_only']) or (official_match is not None)
-        partner_links = False if official_only else bool(matched_rule['partner_links'])
+        rule_rec = rule_res['rule']
+        official_only = bool(rule_rec['official_only'])
+        partner_links = bool(rule_rec['partner_links'])
         if official_only and partner_links:
             raise CallLioComplianceError('adr0018_official_only_must_forbid_partner_links')
 
-        is_stale = today >= cj_attraction.review_due(doc, matched_rule)
+        is_stale = bool(rule_rec['recheck_required'])
         is_zh = loc == 'zh'
-        venue_name = str(matched_rule['name']['zh' if is_zh else 'en'])
-        city_name = str(matched_rule['city']['zh' if is_zh else 'en'])
-        channel_name = str(matched_rule['official_channel']['name']['zh' if is_zh else 'en'])
-        channel_url = str(matched_rule['official_channel']['url'])
-        if not channel_url.startswith('https://'):
-            raise CallLioComplianceError('booking_rule_official_url_must_be_https')
-
-        closed_days = list(matched_rule.get('closed_weekdays') or ())
-        window_days = matched_rule.get('window_days')
-        release_time = matched_rule.get('release_time')
-        passport_policy = str(matched_rule.get('passport') or '')
+        venue_name = str(rule_rec['venue_name'])
+        closed_days = list(rule_rec['closed_weekdays'])
+        window_days = rule_rec['window_days']
+        release_time = rule_rec['release_time']
 
         card: dict[str, object] = {
             'block_kind': 'booking_rule_card',
-            'rule_id': str(matched_rule['id']),
+            'rule_id': rule_rec['rule_id'],
             'venue_name': venue_name,
             'title': venue_name,
-            'city': city_name,
-            'requirement': str(matched_rule['requirement']),
-            'window_days': None if is_stale else window_days,
-            'release_time': None if is_stale else release_time,
-            'passport': passport_policy,
+            'city': rule_rec['city'],
+            'requirement': rule_rec['requirement'],
+            'window_days': window_days,
+            'release_time': release_time,
+            'passport': rule_rec['passport'],
             'closed_weekdays': closed_days,
-            'open_on_public_holidays': matched_rule.get('open_on_public_holidays'),
-            'limits': list(matched_rule['limits']['zh' if is_zh else 'en']),
-            'notes': list(matched_rule['notes']['zh' if is_zh else 'en']),
-            'official_channel_name': channel_name,
-            'official_url': channel_url,
+            'open_on_public_holidays': rule_rec['open_on_public_holidays'],
+            'limits': list(rule_rec['limits']),
+            'notes': list(rule_rec['notes']),
+            'official_channel_name': rule_rec['official_channel_name'],
+            'official_url': rule_rec['official_url'],
             'official_only': official_only,
             'partner_links': partner_links,
-            'affiliate_allowed': not official_only,
-            'commission_links': [],
+            'affiliate_allowed': rule_rec['affiliate_allowed'],
+            'commission_links': list(rule_rec['commission_links']),
             'recheck_required': is_stale,
-            'checked_on': str(matched_rule['checked_on']),
+            'checked_on': rule_rec['checked_on'],
         }
 
         if is_stale:

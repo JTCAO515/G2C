@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "安顺查询外币兑换点",
       "title_en": "Anshun currency exchange directory",
@@ -65,7 +65,15 @@
       "tags": [
         "安顺查询外币兑换点",
         "Anshun currency exchange directory"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.kaifeng-exchange",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "开封外币代兑点",
       "title_en": "Kaifeng exchange locations",
@@ -128,7 +136,15 @@
       "tags": [
         "开封外币代兑点",
         "Kaifeng exchange locations"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.qufu-visa",
@@ -141,7 +157,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜孔博丝绸店外卡",
       "title_en": "Visa at Qufu Kongbo silk shop",
@@ -191,7 +207,15 @@
       "tags": [
         "曲阜孔博丝绸店外卡",
         "Visa at Qufu Kongbo silk shop"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.ganzhou-hotel",
@@ -204,7 +228,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "赣州酒店现金兑换",
       "title_en": "Ganzhou hotel cash exchange",
@@ -254,7 +278,15 @@
       "tags": [
         "赣州酒店现金兑换",
         "Ganzhou hotel cash exchange"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.agent-cash",
@@ -267,7 +299,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "外币代兑点业务方向",
       "title_en": "Exchange agent transaction direction",
@@ -323,7 +355,15 @@
       "tags": [
         "外币代兑点业务方向",
         "Exchange agent transaction direction"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.agent-receipt",
@@ -336,7 +376,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "代兑点凭证与牌价",
       "title_en": "Exchange agent receipts",
@@ -386,7 +426,15 @@
       "tags": [
         "代兑点凭证与牌价",
         "Exchange agent receipts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.machine-cash",
@@ -399,7 +447,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "自助兑换机方向及上限",
       "title_en": "Self-service exchange machine limits",
@@ -449,7 +497,15 @@
       "tags": [
         "自助兑换机方向及上限",
         "Self-service exchange machine limits"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.yantai-port",
@@ -462,7 +518,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "烟台港客运站兑换",
       "title_en": "Yantai port exchange counter",
@@ -512,7 +568,15 @@
       "tags": [
         "烟台港客运站兑换",
         "Yantai port exchange counter"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.yantai-air",
@@ -525,7 +589,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "烟台蓬莱机场两层兑换",
       "title_en": "Yantai airport exchange floors",
@@ -575,7 +639,15 @@
       "tags": [
         "烟台蓬莱机场两层兑换",
         "Yantai airport exchange floors"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s40.payments_tax_shopping.kunming-arrival",
@@ -588,7 +660,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "昆明长水国际到达兑换",
       "title_en": "Kunming arrival exchange outlets",
@@ -638,7 +710,15 @@
       "tags": [
         "昆明长水国际到达兑换",
         "Kunming arrival exchange outlets"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

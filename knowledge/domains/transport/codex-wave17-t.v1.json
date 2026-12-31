@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路轮椅托运的每票和每件限额",
       "title_en": "Rail wheelchair limits per ticket and piece",
@@ -62,7 +62,15 @@
       "tags": [
         "中国铁路",
         "轮椅托运"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.ca_aid",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国航手动轮椅之外还能带辅助设备吗",
       "title_en": "A second mobility aid on Air China",
@@ -123,7 +131,15 @@
         "国航",
         "Air China",
         "辅助设备"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.ca_baby",
@@ -136,7 +152,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国航婴儿车与安全座椅能否同时额外免费",
       "title_en": "Stroller and car seat on an Air China infant ticket",
@@ -184,7 +200,15 @@
         "国航",
         "婴儿车",
         "婴儿安全座椅"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.cz_segments",
@@ -197,7 +221,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航联程预付特殊行李怎么买",
       "title_en": "Prepaying China Southern special bags across flights",
@@ -244,7 +268,15 @@
       "tags": [
         "南航",
         "特殊行李运输"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.cz_reissue",
@@ -257,7 +289,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航换票号后原雪具订单还有效吗",
       "title_en": "Special baggage after a China Southern reissue",
@@ -304,7 +336,15 @@
       "tags": [
         "南航",
         "特殊行李退订"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.cz_bike",
@@ -317,7 +357,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航国内特殊行李的自行车装箱准备",
       "title_en": "Packing a bicycle for China Southern domestic service",
@@ -364,7 +404,15 @@
       "tags": [
         "南航",
         "自行车托运"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.cz_ski",
@@ -377,7 +425,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航预订一套双板能否装两人的器材",
       "title_en": "Sharing one China Southern ski set",
@@ -424,7 +472,15 @@
       "tags": [
         "南航",
         "滑雪用具"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.cz_surf",
@@ -437,7 +493,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航国内托运冲浪板的固定尾鳍怎么办",
       "title_en": "Fixed fins on a China Southern surfboard",
@@ -484,7 +540,15 @@
       "tags": [
         "南航",
         "冲浪板"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.hu_bike",
@@ -497,7 +561,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海航自行车超出行李重量上限走哪里",
       "title_en": "Heavy bicycles on Hainan Airlines",
@@ -545,7 +609,15 @@
         "海南航空",
         "自行车",
         "海航货运"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.hu_board",
@@ -558,7 +630,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海航单板套装与雪橇分开判断",
       "title_en": "A snowboard set versus a sled on Hainan",
@@ -605,7 +677,15 @@
       "tags": [
         "海航",
         "单板滑雪"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.hu_cello",
@@ -618,7 +698,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海航大提琴占座要量琴还是量箱",
       "title_en": "Measuring a cello for a cabin seat on Hainan",
@@ -666,7 +746,15 @@
         "海南航空",
         "占座行李",
         "乐器"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t18.transport.hu_surf",
@@ -679,7 +767,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海航冲浪板软包对声明价值的影响",
       "title_en": "Soft surfboard bags and declared value on Hainan",
@@ -726,7 +814,15 @@
       "tags": [
         "海南航空",
         "冲浪板托运"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

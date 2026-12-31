@@ -182,7 +182,8 @@
         "部分2024年底至2025年旧版中文与英文攻略仍标注“54国”或“55国”；本条目已按NIA 2026年8月20日最新公告更新为57国。"
       ],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.240h-65-ports-and-24-provinces-cross-travel",
@@ -362,7 +363,8 @@
         "部分第三方媒体误将四川、黑龙江等简写为“全省”，以国家移民管理局及深圳市口岸办公示的城市级限区为准。"
       ],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.240h-onward-ticket-third-region-rule",
@@ -450,7 +452,8 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.digital-arrival-card-and-temp-entry-permit",
@@ -529,7 +532,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.24h-direct-airside-transit-19-airports",
@@ -644,7 +648,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.unilateral-30d-visa-free-50-countries-2028",
@@ -801,7 +806,8 @@
         "2025年11月公告原定截至2026年12月31日，且部分早先资料标注俄罗斯截至2027年；2026年12月1日最新官方公告已统一将49国延长至2028年12月31日。"
       ],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.mutual-visa-free-ordinary-passports-2026",
@@ -909,7 +915,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_current_total_ordinary_treaty_count"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.hainan-30d-visa-free-81-countries-dec2026",
@@ -1036,7 +1043,8 @@
       "conflicts": [
         "部分2024-2026年中旧页面仍显示59国或61国；2026年12月18日起已正式增至81国（叠加全国政策共108国）。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.cruise-15d-visa-free-13-ports",
@@ -1125,7 +1133,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.guangdong-144h-hk-macau-tour-group",
@@ -1138,7 +1147,7 @@
         "dongguan",
         "foshan",
         "zhongshan",
-        "hong_kong",
+        "hongkong",
         "macau"
       ],
       "evidence_type": "official_fact",
@@ -1217,7 +1226,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.xishuangbanna-asean-6d-tour-group",
@@ -1298,7 +1308,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.policy.entry-policy-decision-tree-precedence",
@@ -1384,7 +1395,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

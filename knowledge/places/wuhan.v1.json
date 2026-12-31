@@ -1315,7 +1315,18 @@
       "services_zh": "境外旅客离境退税海关核验与代理退付、“一单一包一码”快检、地铁天河机场站8台寄存柜",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.77484,
+          "lng": 114.21739
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q601091",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1432,7 +1443,18 @@
       "services_zh": "安检后、进展厅前存放旅行箱或双肩包，贵重物品随身带。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.5663,
+          "lng": 114.36019
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q124884487",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1763,7 +1785,18 @@
       "services_zh": "机场代表介绍此处可咨询支付和自助兑换设施。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.77484,
+          "lng": 114.21739
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q601091",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2650,7 +2683,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.56303,
+          "lng": 114.25686
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q124921010",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2750,7 +2794,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.590167,
+          "lng": 114.282139
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q60148908",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

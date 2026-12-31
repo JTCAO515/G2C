@@ -65,7 +65,8 @@
       "tags": [
         "一码游丹东能否直接预约榜单场馆",
         "Dandong booking and listings"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s221.booking_rules.gallery-street",
@@ -128,7 +129,8 @@
       "tags": [
         "丹东群众艺术馆街边展廊与馆内工作室",
         "Dandong street gallery and studios"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

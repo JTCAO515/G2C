@@ -105,7 +105,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "seasonal.calendar.summer-jun-aug",
@@ -209,7 +210,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "seasonal.calendar.autumn-sep-nov",
@@ -225,7 +227,7 @@
         "kunming",
         "dunhuang",
         "guangzhou",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
@@ -303,7 +305,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "seasonal.calendar.winter-dec-feb",
@@ -315,7 +318,7 @@
         "kunming",
         "dali",
         "guangzhou",
-        "hong_kong",
+        "hongkong",
         "sanya",
         "xiamen"
       ],
@@ -412,7 +415,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "seasonal.crowd.chunyun-spring-festival",
@@ -503,7 +507,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "seasonal.crowd.may-day-golden-week",
@@ -580,7 +585,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "seasonal.crowd.summer-vacation-jul-aug",
@@ -667,7 +673,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "seasonal.crowd.national-day-golden-week",
@@ -752,7 +759,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "seasonal.hazard.meiyu-and-typhoon",
@@ -765,14 +773,14 @@
         "huangshan",
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "xiamen"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "seasonal",
       "title_zh": "华东梅雨季（6–7 月）与东南沿海台风季（7–9 月）预警分级与穿衣应急决策树",
       "title_en": "Yangtze Meiyu Rainy Season (Jun–Jul) & Coastal Typhoon (Jul–Sep) Warning Tiers & Gear Decision Tree",
@@ -844,7 +852,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "seasonal.hazard.spring-sandstorm-and-aqi",
@@ -861,7 +877,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "seasonal",
       "title_zh": "华北与西北春季沙尘（3–5 月）预警应对与防护装备指南",
       "title_en": "North & Northwest China Spring Sandstorms (Mar–May): Official Warnings & Protective Gear Guide",
@@ -926,7 +942,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "event_duration"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "seasonal.hazard.high-altitude-acclimatization",
@@ -943,7 +967,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "semiannual",
       "title_zh": "高海拔目的地（拉萨/香格里拉/稻城亚丁/九寨沟/玉龙雪山）行程阶梯适应与安全下撤决策树",
       "title_en": "High-Altitude Destinations (Lhasa, Shangri-La, Daocheng Yading, Jiuzhaigou): Gradual Ascent & Descent Safety Tree",
@@ -1010,7 +1034,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "seasonal.hazard.extreme-cold-and-heat-gear",
@@ -1092,7 +1124,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

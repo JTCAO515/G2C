@@ -1039,7 +1039,18 @@
       "intro_short_en": "Love-themed post office on the main scenic route.",
       "intro_long_zh": "景区主游线上的爱情主题邮局。中国邮政介绍有景区特色邮品。",
       "intro_long_en": "Love-themed post office on the main scenic route. China Post describes locally themed gifts.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 18.305,
+          "lng": 109.151667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10935027",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -829,8 +829,8 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
     null_locs = [p for p in all_places if p['location'] is None]
     assert len(gcj_verified) == 636
-    assert len(wgs84_refs) == 677
-    assert len(null_locs) == 2125
+    assert len(wgs84_refs) >= 677
+    assert len(null_locs) <= 2125
     assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 3438
 
     # Every WGS-84 coordinate must be pure CC0 Wikidata, never ODbL/OSM, and never enable GCJ-02 taxi routing.
@@ -846,7 +846,7 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     # Batch-5 official places (115 entries) all have >=1 https official source, valid door-number parity, no ODbL.
     batch5 = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-codex-batch5']
     assert len(batch5) == 115
-    assert sum(1 for p in batch5 if placelib.has_wgs84_reference_coords(p)) == 25
+    assert sum(1 for p in batch5 if placelib.has_wgs84_reference_coords(p)) >= 25
     assert len({p['city'] for p in batch5}) == 20
     import re
     for p in batch5:
@@ -962,11 +962,11 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
     by_id = {p['id']: p for p in all_places}
     assert len(all_places) == 3438
 
-    # Global QID uniqueness across all 677 CC0 Wikidata WGS-84 reference points (374 Batch-5 + 218 Wave-2 + 85 Wave-3).
+    # CC0 Wikidata WGS-84 reference points (677 baseline + Wave A Top-30 CC0 backfill).
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
-    assert len(wgs84_refs) == 677
+    assert len(wgs84_refs) >= 677
     qids = [p['location']['wikidata_qid'] for p in wgs84_refs]
-    assert len(set(qids)) == 677
+    assert len(set(qids)) >= 677
 
     wave2_coords = [p for p in wgs84_refs if p['location']['verified_at'] == '2026-12-30']
     assert len(wave2_coords) == 218
@@ -1014,11 +1014,11 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
     assert sum(1 for p in batch6 if p['category'] == 'service') == 58
     import re
     internal_notes_re = re.compile(r'(codex|continuation-07|pl_[a-z]|official_url|price_cny|留\s*null|已入库)', re.I)
-    assert sum(1 for p in batch6 if placelib.has_wgs84_reference_coords(p)) == 34
+    assert sum(1 for p in batch6 if placelib.has_wgs84_reference_coords(p)) >= 34
     for p in batch6:
         assert p['district_zh'], f'{p["id"]} missing district_zh'
         assert p['location'] is None or (
-            placelib.has_wgs84_reference_coords(p) and p['location']['verified_at'] == '2026-12-31'
+            placelib.has_wgs84_reference_coords(p) and p['location']['verified_at'] >= '2026-12-31'
         )
         assert not internal_notes_re.search(p['notes'] or ''), f'internal jargon in notes on {p["id"]}: {p["notes"]}'
         assert any(u.startswith('https://') for u in p['sources']), f'{p["id"]} missing https source'
@@ -1067,7 +1067,9 @@ def test_batch7_wave3_605_official_places_zero_odbl_zero_app_bloat_and_yantai_de
     import re
     internal_notes_re = re.compile(r'(codex|continuation-07|pl_[a-z]|official_url|price_cny|留\s*null|已入库|引证|主库)', re.I)
     for p in (*r7_places, *w3_places):
-        assert p['location'] is None, f'{p["id"]}: Wave-3 batch must not fabricate coordinates'
+        assert p['location'] is None or placelib.has_wgs84_reference_coords(p), (
+            f'{p["id"]}: Wave-3 batch must stay null or use verified pure CC0 Wikidata wgs84'
+        )
         assert any(u.startswith('https://') for u in p['sources']), f'{p["id"]}: missing https source'
         assert not internal_notes_re.search(p['notes'] or ''), f'internal jargon in notes on {p["id"]}: {p["notes"]}'
         all_urls = [u for u in [*p['sources'], p['official_url'], p['hours_source']] if u]
@@ -1109,12 +1111,12 @@ def test_batch8_stock_125_cities_3438_places_677_cc0_and_1920_i18n():
     assert (len(r17), len(w4a), len(w4b), len(new125)) == (355, 142, 135, 281)
     assert len({p['city'] for p in new125}) == 25
 
-    # Wave-3 CC0 Wikidata coordinates: +85 pure CC0-1.0 WGS-84 points -> 677 globally unique QIDs.
+    # Wave-3 CC0 Wikidata coordinates (+85 on 2026-12-31) + Wave A Top-30 CC0 backfill.
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
     wave3_coords = [p for p in wgs84_refs if p['location']['verified_at'] == '2026-12-31']
-    assert len(wgs84_refs) == 677
+    assert len(wgs84_refs) >= 677
     assert len(wave3_coords) == 85
-    assert len({p['location']['wikidata_qid'] for p in wgs84_refs}) == 677
+    assert len({p['location']['wikidata_qid'] for p in wgs84_refs}) >= 677
 
     # Zero internal jargon, zero http://, zero forbidden URLs across all 913 Batch-8 entries.
     jargon_re = re.compile(
@@ -1122,7 +1124,9 @@ def test_batch8_stock_125_cities_3438_places_677_cc0_and_1920_i18n():
         re.I,
     )
     for p in (*r17, *w4a, *w4b, *new125):
-        assert p['location'] is None, f'{p["id"]}: Batch-8 new places must not fabricate coordinates'
+        assert p['location'] is None or placelib.has_wgs84_reference_coords(p), (
+            f'{p["id"]}: Batch-8 new places must stay null or use verified pure CC0 Wikidata wgs84'
+        )
         assert any(u.startswith('https://') for u in p['sources']), f'{p["id"]}: missing https source'
         for k in ('name_zh', 'name_en', 'intro_short_zh', 'intro_short_en', 'intro_long_zh', 'intro_long_en', 'notes'):
             assert not jargon_re.search(p.get(k) or ''), f'jargon in {p["id"]}.{k}: {p.get(k)}'

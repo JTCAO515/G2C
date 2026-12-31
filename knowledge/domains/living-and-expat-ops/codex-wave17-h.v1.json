@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "在北京租公寓，只有护照扫描件能办吗",
       "title_en": "Beijing rental with just a passport scan",
@@ -77,7 +77,15 @@
         "address_page",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.bj-proxy",
@@ -90,7 +98,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京朋友代跑派出所还要带什么",
       "title_en": "A friend registering for you in Beijing",
@@ -147,7 +155,15 @@
         "residence_evidence",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.daxing-weekend",
@@ -160,7 +176,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "周末在北京大兴借住，城镇窗口都一样吗",
       "title_en": "Weekend registration in Daxing District",
@@ -218,7 +234,15 @@
         "rural",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.sh-window-docs",
@@ -231,7 +255,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海窗口还要照旧清单带房产证明吗",
       "title_en": "Checking an older Shanghai counter checklist",
@@ -290,7 +314,15 @@
         "proxy_id",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.sh-window-supplement",
@@ -303,7 +335,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "在上海窗口被要求补材料怎么办",
       "title_en": "Missing paperwork at a Shanghai registration counter",
@@ -360,7 +392,15 @@
         "online_download",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.sh-rural-clock",
@@ -373,7 +413,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海郊区借住能否等72小时",
       "title_en": "Rural stays in Shanghai and the 72-hour exception",
@@ -434,7 +474,15 @@
         "foreign_deadline_hours",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.sh-city-counter",
@@ -447,7 +495,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海随申办入口和公安窗口怎样选",
       "title_en": "Using Suishenban or a Shanghai police desk",
@@ -504,7 +552,15 @@
         "online_submission_24h",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.nj-local",
@@ -517,7 +573,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "住南京朋友家，找不到公安微信菜单怎么办",
       "title_en": "Nanjing alternatives if the police WeChat menu is missing",
@@ -574,7 +630,15 @@
         "channels",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.suzhou-private",
@@ -587,7 +651,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "苏州换到单位宿舍，原租房记录能直接沿用吗",
       "title_en": "Moving from a Suzhou rental to a dormitory",
@@ -647,7 +711,15 @@
         "prior_address_not_portable",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.suzhou-channel-change",
@@ -660,7 +732,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "旧版苏周到指引找不到时向哪核对",
       "title_en": "When old Suzhou app directions no longer match",
@@ -723,7 +795,15 @@
         "verified_option",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.shekou-delegation",
@@ -736,7 +816,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "住深圳蛇口，社区中心能否办理住宿登记",
       "title_en": "Who can use the Shekou registration centre",
@@ -802,7 +882,15 @@
         "stations",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h18.living_and_expat_ops.gz-short-let",
@@ -815,7 +903,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州私人短租从免费借住变为付租，如何填住所性质",
       "title_en": "Changing from guest to renter in Guangzhou",
@@ -881,7 +969,15 @@
         "national_rollout",
         "as_of",
         "deadline_hours_after_move_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

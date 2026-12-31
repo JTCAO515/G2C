@@ -117,8 +117,74 @@ TRANSIT_TOOLS = (
                                                'destination, copied exactly from a place result in this turn.'))),
 )
 TRANSIT_NAMES = tuple(tool['function']['name'] for tool in TRANSIT_TOOLS)
+
+# [Harness-KB-1] (#2969): 3 zero-network local-first knowledge tools, behind CJ_LIO_HARNESS_KB_TOOLS.
+# Declared in fixed canonical order after TRANSIT_TOOLS so KV prompt prefix cache stays 100% byte-stable.
+SEARCH_DOMAIN_KB = 'search_domain_kb'
+LOOKUP_LOCAL_PLACE = 'lookup_local_place'
+LOOKUP_AUDIO_GUIDE = 'lookup_audio_guide'
+KB_TOOLS = (
+    _function(
+        SEARCH_DOMAIN_KB,
+        'Search the local verified China travel knowledge base (4,676 entries across 16 vertical domains: payments, '
+        '240h visa-free transit, HSR/12306, allergens, attractions, regional corridors, safety). Zero network, zero '
+        'fee. Local-first strategy: use local KB, local place, and audio guide tools FIRST for China travel guides, '
+        '125-city curated sights, booking rules, and walking routes; call AMap tools (place_search, place_detail, '
+        'place_route, weather) ONLY for live weather, live turn-by-turn routing, or long-tail POIs not in the local catalog.',
+        dict(
+            query=dict(type='string', minLength=1, maxLength=256,
+                       description='Search question or keywords in Chinese, English, or any supported travel language.'),
+            domain=dict(type='string', minLength=1, maxLength=64,
+                        description='Optional 16-domain filter such as payments-tax-refund-and-shopping or food-and-allergens.'),
+            city=dict(type='string', minLength=1, maxLength=64,
+                      description='Optional city or region filter (e.g. beijing, guangzhou, gba, yangtze_delta).'),
+            evidence_level=dict(type='string', enum=['official_fact', 'community_experience'],
+                                description='Optional evidence tier filter: official_fact (S1/S2) or community_experience (S3).'),
+            limit=dict(type='integer', minimum=1, maximum=6,
+                       description='Maximum entries to return (1 to 6, default 3).'),
+        ),
+        required=['query'],
+    ),
+    _function(
+        LOOKUP_LOCAL_PLACE,
+        'Look up curated official China places across 125 cities (3,438 places) with Chinese/English names, addresses, '
+        'nearest metro, hours, and automatic official booking rules (49 venues, 30 official-only zero-commission). '
+        'Zero network, zero AMap quota. Local-first strategy: call this BEFORE AMap place_search for China landmarks, '
+        'museums, and booking rules; call AMap tools ONLY for live weather, live routing, or long-tail POIs missing here.',
+        dict(
+            query=dict(type='string', minLength=1, maxLength=120,
+                       description='Place or attraction name in Chinese, English, or supported 8-language alias.'),
+            city=dict(type='string', minLength=1, maxLength=64,
+                      description='Optional city name or slug across 125 covered China cities.'),
+            category=dict(type='string', enum=['attraction', 'experience', 'food', 'hotel', 'hub', 'service', 'shopping'],
+                          description='Optional curated place category filter.'),
+            place_id=dict(type='string', minLength=1, maxLength=80,
+                          description='Optional canonical place_id (e.g. pl_bj_gugong).'),
+            limit=dict(type='integer', minimum=1, maximum=6,
+                       description='Maximum places to return (1 to 6, default 3).'),
+        ),
+        required=[],
+    ),
+    _function(
+        LOOKUP_AUDIO_GUIDE,
+        'Look up curated self-guided walking audio tours (15 China cities, 39 routes, 336 waypoints, 8 languages) with '
+        'route overview, duration, and matching stops. Zero network, zero AMap quota. Local-first strategy: use this '
+        'FIRST for walking tours and audio guides in covered cities; call AMap tools ONLY for live weather, live '
+        'turn-by-turn navigation, or uncovered long-tail POIs.',
+        dict(
+            city=dict(type='string', minLength=1, maxLength=64,
+                      description='City name or slug (e.g. beijing, shanghai, xian, chengdu, guangzhou, hangzhou).'),
+            query=dict(type='string', minLength=1, maxLength=120,
+                       description='Optional route theme, landmark, or neighborhood keyword.'),
+            locale=dict(type='string', enum=['zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de'],
+                        description='Optional 8-language output locale.'),
+        ),
+        required=['city'],
+    ),
+)
+KB_NAMES = tuple(tool['function']['name'] for tool in KB_TOOLS)
 _SCHEMA = {tool['function']['name']: tool['function']['parameters']
-           for tool in TOOLS + OPTIONAL_TOOLS + F3_TOOLS + TRANSIT_TOOLS}
+           for tool in TOOLS + OPTIONAL_TOOLS + F3_TOOLS + TRANSIT_TOOLS + KB_TOOLS}
 
 # Four groups of what a traveler needs (#2735). Every tool is in exactly one; a group may be empty until its tools come.
 GROUPS = {
@@ -151,6 +217,9 @@ EXAMPLES = {
     ASK_USER: dict(missing='city'),
     SHOW_CARD: dict(provider_id='Yu Garden (1)'),
     TRANSIT: dict(origin_provider_id='Yu Garden (1)', destination_provider_id='The Bund (2)'),
+    SEARCH_DOMAIN_KB: dict(query='Alipay foreign credit card', city='shanghai', limit=3),
+    LOOKUP_LOCAL_PLACE: dict(query='Palace Museum', city='beijing', limit=3),
+    LOOKUP_AUDIO_GUIDE: dict(city='beijing', query='Forbidden City', locale='en'),
 }
 # What the example stands for, where a value in it is only a placeholder for one the model must take from elsewhere.
 _EXAMPLE_NOTES = {
@@ -165,6 +234,9 @@ _EXAMPLE_NOTES = {
     ASK_USER: 'missing is one of city, dates, passport_country, place, starting_point',
     SHOW_CARD: 'copy the provider_id label from this turn’s place_search result',
     TRANSIT: 'copy both provider_id labels from this turn’s place results',
+    SEARCH_DOMAIN_KB: 'query is required; domain, city, evidence_level and limit are optional',
+    LOOKUP_LOCAL_PLACE: 'provide at least one of place_id, query or city; category and limit are optional',
+    LOOKUP_AUDIO_GUIDE: 'city is required; query and locale are optional',
 }
 
 
@@ -228,6 +300,12 @@ def no_results(name):
                   'do not estimate a rate from memory. Do not repeat the same call.',
         'visitor_fact': 'No reviewed guidance matched. Do not cite this lookup. If local rules matter and the city '
                         'is unknown, ask "Which city are you in?" Otherwise say what to check where.',
+        SEARCH_DOMAIN_KB: 'No local KB entry matched this query. Answer from verified facts you already have, or '
+                          'say what needs checking on an official channel without guessing.',
+        LOOKUP_LOCAL_PLACE: 'No curated local place matched. If this is a long-tail venue and a destination city is '
+                            'confirmed, you may use place_search; otherwise say you could not verify it locally.',
+        LOOKUP_AUDIO_GUIDE: 'No curated walking audio guide matched for this city or query. Answer without inventing '
+                            'an audio route, and mention available covered routes only if returned above.',
     }[name]
     if name == 'place_detail':
         hint += ' For the argument format only, see ' + example(name) + '.'
@@ -279,7 +357,7 @@ FACT_NO_CARD = ('No reviewed card covers this. Say so, point the traveler to the
 
 
 def unavailable(name):
-    if name in F3_NAMES + TRANSIT_NAMES:
+    if name in F3_NAMES + TRANSIT_NAMES + KB_NAMES:
         return ('%s is not available right now, so it was not run. Answer from what you have and say what you could not '
                 'confirm. Do not call it again.' % name)
     return ('%s is not available right now, so it was not run. Answer without it: say you cannot look up the rate here and '
@@ -333,6 +411,8 @@ def _problem(name, value):
         return 'amount must be greater than zero'
     if set(_DATES) <= set(value) and date.fromisoformat(value['start_date']) > date.fromisoformat(value['end_date']):
         return 'start_date is after end_date'
+    if name == LOOKUP_LOCAL_PLACE and not any(k in value for k in ('place_id', 'query', 'city')):
+        return 'at least one of place_id, query, or city is required'
     return None
 
 
@@ -341,7 +421,7 @@ def parse(call):
     reads instead, which names the problem and shows a correct call. A name not in NAMES is the loop's to answer."""
     if call.name not in _SCHEMA:
         raise KeyError(call.name)
-    if call.name in F3_NAMES + TRANSIT_NAMES:
+    if call.name in F3_NAMES + TRANSIT_NAMES + KB_NAMES:
         # While its switch is off such a tool is a name outside the list, exactly as before it existed.
         from .switch import tool_enabled
         if not tool_enabled(call.name):
@@ -362,13 +442,14 @@ def parse(call):
 _INTERNAL_SUMMARY_KEYS = frozenset((
     'place_id', 'placeId', 'pl_id', 'parent_id', 'navigation_id', 'binding_digest', 'recording_ref',
     'raw_response_sha256', 'source_sha256', 'image_key', 'media_key', 'thumb_key',
+    'entry_id', 'rule_id', 'tour_id', 'waypoint_id',
     'internal_id', 'owner_account_id', 'account_id', 'trace_id', 'request_id',
     'run_id', 'message_id', 'trip_id', 'op_id', 'operation_id',
     'raw_headers', 'debug', 'meta_blob',
 ))
 _COORDINATE_SUMMARY_KEYS = frozenset(('coordinate', 'latitude', 'longitude', 'lat', 'lng', 'lon'))
 # Result-collection keys whose explicit empty list (`[]`) carries semantic no-match meaning for the model.
-_KEEP_EMPTY_LIST_KEYS = frozenset(('entries', 'places', 'forecasts', 'excerpts', 'routes', 'rides', 'cards'))
+_KEEP_EMPTY_LIST_KEYS = frozenset(('entries', 'places', 'forecasts', 'excerpts', 'routes', 'rides', 'cards', 'tours'))
 
 
 def _strip_for_summary(node, *, keep_coordinates: bool = False):

@@ -73,7 +73,8 @@
       "tags": [
         "苏州科技馆",
         "Suzhou Science Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.manual",
@@ -141,7 +142,8 @@
       "tags": [
         "苏州科技馆",
         "Suzhou Science Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.station",
@@ -210,7 +212,8 @@
       "tags": [
         "苏州科技馆",
         "Suzhou Science Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.cutoff",
@@ -281,7 +284,8 @@
       "tags": [
         "苏州科技馆",
         "Suzhou Science Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.zhengzhou-cutoff",
@@ -350,7 +354,8 @@
       "tags": [
         "郑州博物馆",
         "Zhengzhou Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.foreign-group",
@@ -421,7 +426,8 @@
       "tags": [
         "郑州博物馆",
         "Zhengzhou Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.shang-group",
@@ -489,7 +495,8 @@
       "tags": [
         "郑州商代都城遗址博物院",
         "Zhengzhou Shang Dynasty Capital Site Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.hakka-free",
@@ -558,7 +565,8 @@
       "tags": [
         "郑州瞻世客家文化博物馆",
         "Zhengzhou Zhanshi Hakka Culture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.silk-last",
@@ -627,7 +635,8 @@
       "tags": [
         "郑州市丝路文化博物馆",
         "Zhengzhou Silk Road Culture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.bojin-break",
@@ -698,7 +707,8 @@
       "tags": [
         "郑州博金书画艺术博物馆",
         "Zhengzhou Bojin Calligraphy and Painting Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.wood-last",
@@ -766,7 +776,8 @@
       "tags": [
         "郑州红木文化博物馆",
         "Zhengzhou Hardwood Culture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a31.booking_rules.gazetteer",
@@ -837,7 +848,8 @@
       "tags": [
         "吉林省方志馆",
         "Jilin Gazetteer Library"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

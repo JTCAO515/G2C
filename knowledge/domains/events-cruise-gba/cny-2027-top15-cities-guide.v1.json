@@ -87,7 +87,8 @@
       "needs_recheck_fields": [
         "2027_ditan_longtan_temple_fair_dates",
         "2027_palace_museum_feb5_closure_notice"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.shanghai-yugarden-lanterns-and-museums",
@@ -172,7 +173,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "shanghai_museum_east_feb9_tuesday_holiday_override"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.guangzhou-flower-markets-and-canton-tower",
@@ -252,7 +254,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "2027_baietan_cny_fireworks_confirmation_and_ballot"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.shenzhen-ports-flower-fair-and-empty-city",
@@ -338,7 +341,8 @@
       "needs_recheck_fields": [
         "2027_aiguo_road_flower_fair_dates",
         "2027_cny_hk_sz_port_extended_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.chengdu-panda-wuhou-temple-fair",
@@ -422,7 +426,8 @@
       "needs_recheck_fields": [
         "2027_wuhou_shrine_temple_fair_dates",
         "chengdu_museum_feb5_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.chongqing-hongyadong-lightshow-and-rails",
@@ -500,7 +505,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "2027_chongqing_eve_lightshow_and_bridge_control_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.xian-tang-everbright-city-and-terracotta",
@@ -582,7 +588,8 @@
       "needs_recheck_fields": [
         "2027_xian_city_wall_lantern_dates",
         "shaanxi_history_museum_feb5_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.hangzhou-westlake-lingyin-and-night-cruise",
@@ -665,7 +672,8 @@
       "needs_recheck_fields": [
         "2027_westlake_cny_traffic_control_notice",
         "2027_lingyin_eve_night_opening_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.suzhou-gardens-museum-and-hanshan-temple",
@@ -749,7 +757,8 @@
       "needs_recheck_fields": [
         "2027_hanshan_temple_eve_bell_ringing_tickets",
         "suzhou_museum_feb5_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.nanjing-qinhuai-lantern-and-museums",
@@ -831,7 +840,8 @@
       "needs_recheck_fields": [
         "2027_qinhuai_lantern_reservation_dates",
         "nanjing_museum_feb5_and_feb8_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.xiamen-gulangyu-ferry-and-airport-ops",
@@ -915,7 +925,8 @@
       "needs_recheck_fields": [
         "xiamen_airport_gaoqi_xiangan_feb2027_operating_status",
         "nanputuo_cny_reservation_rules"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.hongkong-parade-fireworks-and-border",
@@ -997,7 +1008,8 @@
       "needs_recheck_fields": [
         "2027_hktb_parade_ticket_and_fireworks_exact_time",
         "2027_mtr_eve_overnight_schedule"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.macau-float-parade-fireworks-and-cotai",
@@ -1080,7 +1092,8 @@
       "needs_recheck_fields": [
         "2027_mgto_official_parade_routes_and_exact_times",
         "live_weather_status_for_feb8_and_feb12_drone_fireworks"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.harbin-ice-snow-world-28th-cny",
@@ -1160,7 +1173,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "feb_2027_season_closing_date_weather_notice"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.guilin-li-river-yangshuo-cny",
@@ -1232,7 +1246,8 @@
       "needs_recheck_fields": [
         "feb_2027_li_river_water_level_pier_notice",
         "impression_liu_sanjie_cny_2027_schedule"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.city.lijiang-yulong-cableway-and-old-town",
@@ -1307,7 +1322,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "daily_feb_2027_yulong_cableway_wind_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

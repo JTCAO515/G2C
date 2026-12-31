@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "绍兴｜从杭州换乘地铁要不要另买票",
       "title_en": "Hangzhou to Shaoxing Metro: tickets and interchange",
@@ -67,7 +67,15 @@
       "needs_recheck_fields": [
         "transfer",
         "fare"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.airport-bus",
@@ -80,7 +88,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "绍兴｜萧山机场巴士能在柯桥下车吗",
       "title_en": "Hangzhou airport coach to Keqiao or Shaoxing",
@@ -129,7 +137,15 @@
       "needs_recheck_fields": [
         "destination",
         "stop"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.station-shopping",
@@ -142,7 +158,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香格里拉站｜候车时能否买到当地特产",
       "title_en": "Shangri-La station: local products before departure",
@@ -187,7 +203,15 @@
       "needs_recheck_fields": [
         "station",
         "products"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.canyon",
@@ -200,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "张家界西站｜去大峡谷的定制专线经过哪里",
       "title_en": "Zhangjiajie West to the Grand Canyon by coach",
@@ -245,7 +269,15 @@
       "needs_recheck_fields": [
         "route",
         "end"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.coach-rest",
@@ -258,7 +290,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "张家界｜城景巴士驿站能候车和寄存吗",
       "title_en": "Zhangjiajie coach service posts and luggage",
@@ -303,7 +335,15 @@
       "needs_recheck_fields": [
         "posts",
         "service"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.xichong-buses",
@@ -316,7 +356,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳溪涌站｜大鹏所城、坝光和南澳如何选车",
       "title_en": "Shenzhen Xichong: three buses into Dapeng",
@@ -363,7 +403,15 @@
         "E90",
         "E91",
         "E92"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.xichong-night",
@@ -376,7 +424,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳｜溪涌夜间快线两端末班如何分",
       "title_en": "Shenzhen Xichong night bus: last departures",
@@ -421,7 +469,15 @@
       "needs_recheck_fields": [
         "xinda",
         "metro"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h94.transport.line13-first",
@@ -434,7 +490,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳地铁13号线｜往深圳湾方向的早班车",
       "title_en": "Shenzhen Metro Line 13: early trains towards Shenzhen Bay",
@@ -479,7 +535,15 @@
       "needs_recheck_fields": [
         "lisonglang",
         "fenghuangcheng"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

@@ -234,6 +234,10 @@ LIO_SWITCHES=frozenset({
     # #2735 F3: the new chain's model may call lookup_fact, ask_user and make_show_card (no external request, no cost).
     # Registered only; absent = off.
     'CJ_LIO_HARNESS_F3_TOOLS',
+    # #2969 Harness-KB-1: expose the 3 zero-network local-first knowledge tools (search_domain_kb, lookup_local_place,
+    # lookup_audio_guide) in fixed canonical Section 2 order (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
+    # Registered only; absent stays off.
+    'CJ_LIO_HARNESS_KB_TOOLS',
     # #2836 box 4: the new chain's model may call transit_route (AMap city transit, budgeted as a route lookup). Registered
     # only; absent = off. Turning it on waits for AMap's written answer on showing transit line details (#2739).
     'CJ_LIO_HARNESS_TRANSIT_STEPS',

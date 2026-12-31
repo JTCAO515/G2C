@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阿勒泰｜将军山与可可托海之间有固定班车吗",
       "title_en": "Altay ski resorts: is there a regular direct bus?",
@@ -62,7 +62,15 @@
       "needs_recheck_fields": [
         "from",
         "to"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.hotel-shuttle",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阿勒泰｜机场至酒店的雪季接送是否都免费",
       "title_en": "Altay airport to hotel: which winter transfers are free?",
@@ -127,7 +135,15 @@
       "needs_recheck_fields": [
         "bus",
         "hotel"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.airport-transfer",
@@ -140,7 +156,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "呼和浩特｜旧攻略里的白塔机场还能出发吗",
       "title_en": "Hohhot flights after the Baita airport transfer",
@@ -193,7 +209,15 @@
         "transfer_date",
         "closed",
         "current"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.air-china-first",
@@ -206,7 +230,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "呼和浩特盛乐机场｜国航首次出发如何找指引",
       "title_en": "Air China first-flight assistance at Hohhot Shengle",
@@ -253,7 +277,15 @@
         "carrier",
         "counter",
         "lead_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.science-ave",
@@ -266,7 +298,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "合肥｜从两座火车站去科学大道站在哪里换乘",
       "title_en": "Hefei rail stations to Kexue Dadao metro station",
@@ -313,7 +345,15 @@
         "station",
         "south",
         "direction"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.airport-shili",
@@ -326,7 +366,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "合肥新桥机场｜到十里庙下车后还有多远",
       "title_en": "Hefei Xinqiao Airport to Shilimiao and Tianbo Road",
@@ -373,7 +413,15 @@
         "bus",
         "stop",
         "last_km"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.teda-airport",
@@ -386,7 +434,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "天津经开区｜机场专线7路两方向末班一样吗",
       "title_en": "Tianjin airport bus 7 from TEDA and back",
@@ -433,7 +481,15 @@
         "terminal",
         "to_airport",
         "from_airport"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_h91.transport.jingbin-future",
@@ -446,7 +502,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "天津滨海机场｜京滨城际隧道贯通能买直达票吗",
       "title_en": "Tianjin airport: does tunnel completion mean trains are running?",
@@ -497,7 +553,15 @@
       "needs_recheck_fields": [
         "phase_one",
         "airport"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

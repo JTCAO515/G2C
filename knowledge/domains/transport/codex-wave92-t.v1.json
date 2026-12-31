@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜高铁站的B1到济宁哪个北站",
       "title_en": "Which Jining North stop does the B1 serve?",
@@ -62,7 +62,15 @@
       "tags": [
         "曲阜高铁",
         "济宁汽车北站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.qufu_jinxiang",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜高铁去金乡怎样辨认上门接送",
       "title_en": "Door-to-door or coach service to Jinxiang",
@@ -122,7 +130,15 @@
       "tags": [
         "曲阜高铁",
         "金乡"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.qufu_consult",
@@ -135,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜高铁去宁阳找谁查当天班次",
       "title_en": "Checking the Ningyang coach from Qufu",
@@ -188,7 +204,15 @@
       "tags": [
         "曲阜高铁客运",
         "宁阳"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.qufu_fragile",
@@ -201,7 +225,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜高铁接驳客车能否带易碎品",
       "title_en": "Fragile items on Qufu’s connecting coaches",
@@ -248,7 +272,15 @@
       "tags": [
         "曲阜高铁客运",
         "易碎品"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.jinghong_k1",
@@ -261,7 +293,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "告庄回火车站在泼水广场找临时站台",
       "title_en": "K1 from Gaozhuang towards the railway station",
@@ -308,7 +340,15 @@
       "tags": [
         "景洪K1",
         "告庄"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.jinghong_z66",
@@ -321,7 +361,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "景洪客运南站去嘎洒机场要看Z66方向",
       "title_en": "Z66 from Jinghong South Coach Station",
@@ -368,7 +408,15 @@
       "tags": [
         "景洪Z66",
         "景洪客运南站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.jinghong_forest",
@@ -381,7 +429,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "告庄西双景去森林公园选哪边",
       "title_en": "Z21 from Gaozhuang to Forest Park",
@@ -428,7 +476,15 @@
       "tags": [
         "景洪Z21",
         "告庄西双景"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t93.transport.jinghong_app",
@@ -441,7 +497,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "景洪公交小程序能不能查附近上车点",
       "title_en": "Finding bus stops in Jinghong",
@@ -488,7 +544,15 @@
       "tags": [
         "景洪公交",
         "公交小程序"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

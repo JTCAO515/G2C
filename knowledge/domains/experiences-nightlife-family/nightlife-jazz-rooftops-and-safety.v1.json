@@ -15,7 +15,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京正规爵士乐地标：Blue Note Beijing（前门23号）与后海东岸爵士吧",
       "title_en": "Beijing Legitimate Jazz Institutions: Blue Note Beijing (Qianmen 23) & East Shore Live Jazz Cafe (Houhai)",
@@ -96,7 +96,15 @@
         "venues[0].cover_charge_cny",
         "venues[1].cover_charge_cny",
         "venues[1].hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.beijing-hutong-craft-beer",
@@ -109,7 +117,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京胡同四合院与社区精酿啤酒指南：大跃、京A、悠航鲜啤",
       "title_en": "Beijing Hutong & Neighborhood Craft Beer Guide: Great Leap Brewing, Jing-A & Slow Boat",
@@ -187,7 +195,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "venues[*].hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.beijing-rooftop-skyline-lounges",
@@ -200,7 +216,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京国贸大酒店80层云·酷 Atmosphere",
       "title_en": "Atmosphere at China World Summit Wing, Beijing",
@@ -258,7 +274,15 @@
         "venues[0].minimum_spend_cny",
         "venues[0].hours",
         "foreign_cards_accepted"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.shanghai-jazz-clubs-historic-venues",
@@ -271,7 +295,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "上海爵士乐地图：JZ Club（衡山路8号）、和平饭店老年爵士酒吧与 Heyday 复古爵士廊",
       "title_en": "Shanghai Jazz Map: JZ Club (Hengshan 8), Fairmont Peace Hotel Old Jazz Bar & Heyday Vintage Jazz Lounge",
@@ -358,7 +382,15 @@
         "venues[0].cover_charge_cny",
         "venues[1].minimum_spend_cny",
         "venues[2].cover_charge_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.shanghai-bund-lujiazui-rooftops",
@@ -371,7 +403,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "上海外滩与陆家嘴高空露台酒吧实操：FLAIR（58层）、艾利爵士露台与船长酒吧",
       "title_en": "Shanghai Bund & Pudong Rooftop Bars: FLAIR (Ritz-Carlton 58F), Sir Elly's Terrace & The Captain Bar",
@@ -461,7 +493,15 @@
       "needs_recheck_fields": [
         "venues[0].minors_policy",
         "venues[2].minors_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.guangzhou-pearl-river-rooftops-jazz",
@@ -474,7 +514,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "广州珠江夜游：柏悦70层悦吧与琶醍啤酒文化创意艺术区",
       "title_en": "Guangzhou Pearl River evenings: Park Hyatt The Roof Bar and Party Pier",
@@ -544,7 +584,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "foreign_cards_accepted_at_hotel_bars"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.shenzhen-livehouses-rooftops-shekou",
@@ -557,7 +605,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳音乐现场与酒店酒吧：B10、MO Bar、The Attic和Eden Garden",
       "title_en": "Shenzhen live music and hotel bars: B10, MO Bar, The Attic and Eden Garden",
@@ -664,7 +712,15 @@
       "needs_recheck_fields": [
         "venues[1].minimum_spend_cny",
         "venues[2].floor"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.chengdu-yulin-jiuyanqiao-livehouses",
@@ -677,7 +733,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "成都夜生活分层：玉林西路与小酒馆、九眼桥锦江酒吧带及 MAO Livehouse",
       "title_en": "Chengdu Nightlife Guide: Yulin Road & Little Bar, Jiuyanqiao Riverfront & MAO Livehouse",
@@ -750,7 +806,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "districts_and_venues[2].address_zh"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.chongqing-nanbin-raffles-jiujie",
@@ -763,7 +827,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "重庆两江夜景与夜生活分区：来福士洲际高空露台、南滨路观景清吧与观音桥九街",
       "title_en": "Chongqing Nightlife & River Views: InterContinental Raffles City Sky Terrace, Nanbin Road & Guanyinqiao Jiujie",
@@ -850,7 +914,15 @@
       "needs_recheck_fields": [
         "areas[0].hours",
         "areas[1].hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.hangzhou-lakeside-livehouse-loopy-alert",
@@ -863,7 +935,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "杭州夜生活实操与停业避坑：南山路湖畔酒吧、MAO Livehouse、城中啤酒吧及 Loopy 永久停业提示",
       "title_en": "Hangzhou Nightlife & Closure Alert: Nanshan Road, MAO Livehouse, Midtown Brewery & Permanent Closure of Loopy",
@@ -950,7 +1022,15 @@
       "needs_recheck_fields": [
         "active_venues[0].hours",
         "active_venues[2].hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.livehouse-ticketing-foreign-passports",
@@ -970,7 +1050,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "中国 Livehouse 与演出外籍护照购票实操：秀动（ShowStart）、大麦与猫眼",
       "title_en": "Booking China Livehouses & Concerts with a Foreign Passport: ShowStart, Damai & Maoyan",
@@ -1038,7 +1118,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.late-night-return-didi-drinking-rules",
@@ -1051,7 +1139,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "夜间返程、未成年人禁售酒类与求助电话（110/12345）",
       "title_en": "Late-night return trips, alcohol sales to minors and emergency contacts",
@@ -1125,7 +1213,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.nightlife.bar-ktv-shill-scam-redlines",
@@ -1141,7 +1237,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "陌生人邀约到酒吧、茶馆或按摩店时防范高额账单",
       "title_en": "Avoiding inflated bills after invitations to bars, tea houses or massage venues",
@@ -1205,7 +1301,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

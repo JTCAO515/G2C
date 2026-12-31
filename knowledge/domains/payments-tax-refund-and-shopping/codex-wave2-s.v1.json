@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "成都太古里 Apple 店买的东西，能在重庆万象城退吗",
       "title_en": "Can Apple MixC Chongqing take a return from Taikoo Li Chengdu?",
@@ -77,7 +77,15 @@
         "other_store",
         "original_store_required",
         "calendar_days_from_purchase"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s3.payments_tax_shopping.apple-cash-refund-account",
@@ -139,7 +147,8 @@
         "amount_cny_gt",
         "refund_route",
         "transfer_business_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.apple-online-hotel-pickup",
@@ -152,7 +161,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "Apple 在线下单送到酒店，离店前能拿到附近门店退吗",
       "title_en": "Returning a mainland Apple online order delivered to a hotel",
@@ -201,7 +210,15 @@
         "calendar_days_from_delivery",
         "return_channel",
         "out_of_area"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s3.payments_tax_shopping.ikea-dongguan-baoan",
@@ -215,7 +232,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "东莞宜家买的小件，到了深圳能就近退吗",
       "title_en": "Can I return an IKEA Dongguan store purchase in Shenzhen?",
@@ -269,7 +286,15 @@
         "large_items",
         "ordinary_days",
         "member_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s3.payments_tax_shopping.ikea-mainland-online",
@@ -282,7 +307,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "旅行中网购宜家，换了酒店怎样退件",
       "title_en": "Returning a mainland IKEA web order after changing hotels",
@@ -337,7 +362,15 @@
         "channels",
         "routes",
         "original_delivery_fee_nonrefundable_on"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s3.payments_tax_shopping.wuhan-foreign-map",
@@ -350,7 +383,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "武汉想用英文查退税商店，微信里搜什么",
       "title_en": "How to open Wuhan’s tax refund store map in English",
@@ -404,7 +437,15 @@
         "mini_program",
         "languages",
         "instant_refund_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s3.payments_tax_shopping.fujian-guide",
@@ -421,7 +462,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "在福建查退税商店地址和材料，去哪里找官方指引",
       "title_en": "Finding participating stores and required documents in Fujian",
@@ -476,7 +517,15 @@
         "module",
         "guide",
         "offline"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s3.payments_tax_shopping.chongqing-guanyinqiao",
@@ -546,7 +595,8 @@
         "shopping_area",
         "accepted_origin",
         "documents"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.zhangpu-xiamen-air-sea",
@@ -629,7 +679,8 @@
         "purchase_example",
         "exit_by_air",
         "exit_by_sea"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.quanzhou-fuzhou-agent",
@@ -704,7 +755,8 @@
         "recognized_airports",
         "review_at",
         "authorization_handler"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.instant-return-invoice",
@@ -769,7 +821,8 @@
         "invoice_void_before_completion",
         "completed_invoice_reversal_allowed",
         "authorization_handler"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.hainan-pickup-location",
@@ -846,7 +899,8 @@
         "rail_pickup",
         "sea_pickup",
         "route"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.hainan-online-payer",
@@ -910,7 +964,8 @@
         "sales_channel",
         "same_purchaser_and_payer",
         "required_info"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.hainan-airside-custody",
@@ -974,7 +1029,8 @@
         "trigger",
         "custodian",
         "collect_again"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.hainan-reschedule",
@@ -1040,7 +1096,8 @@
         "later_departure_window_days",
         "deferral",
         "return_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.hainan-same-sku-exchange",
@@ -1105,7 +1162,8 @@
         "match_fields",
         "customs_approval_before_delivery",
         "price_match_alone_sufficient"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.downtown-arrival-reservation",
@@ -1173,7 +1231,8 @@
         "booking",
         "payment_and_pickup",
         "governing_rules"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s3.payments_tax_shopping.downtown-rebook-flight",
@@ -1245,7 +1304,8 @@
         "anchor",
         "window_days_inclusive",
         "return_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

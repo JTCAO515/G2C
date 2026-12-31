@@ -21,6 +21,10 @@ from .policy_source import NON_ENTRY_POLICY_DOMAINS, entry_fact, missing_source_
 _audit = logging.getLogger('cj_usage.audit')
 MAX_CARDS = 4
 MAX_CHARS = 4000
+# [Harness-KB-1] Section ⑥ Domain KB pre-injection budgets (coordinated with F-1 cards under SECTION6_TOTAL_BUDGET).
+DOMAIN_KB_MAX_BLOCKS = 3
+DOMAIN_KB_MAX_CHARS = 1800
+SECTION6_TOTAL_BUDGET = MAX_CHARS
 
 
 def _sources(rows):
@@ -170,3 +174,83 @@ def collect_cards_and_dropped(request, state, route, *, without_domains=()):
 
 def collect_cards(request, state, route, *, without_domains=()):
     return collect_cards_and_dropped(request, state, route, without_domains=without_domains)[0]
+
+
+def _f1_card_metadata(cards, *, today=None):
+    """Build lightweight `{card.key: {source_id, verified_on, dual_verified, is_expired}}` for F-1 vs Domain KB dedupe."""
+    if not cards:
+        return {}
+    catalogue = _fact_cards()
+    by_key = {card.key: card for card in catalogue.values()}
+    dual_verified_rules = set()
+    try:
+        from ..kb_harness_bridge import get_booking_rules
+        for rule in get_booking_rules().get('rules') or ():
+            if rule.get('dual_verified'):
+                dual_verified_rules.add(str(rule['id']))
+    except Exception:
+        pass
+    meta = {}
+    for card in cards:
+        f1 = by_key.get(card.key)
+        if f1 is None:
+            continue
+        source_id = str(getattr(f1, 'source_id', '') or '')
+        rule_id = source_id.split(':', 1)[1] if source_id.startswith('attraction:') else ''
+        review_on = getattr(f1, 'review_on', None)
+        is_expired = bool(today is not None and review_on is not None and today >= review_on)
+        meta[card.key] = {
+            'source_id': source_id,
+            'verified_on': f1.verified_on.isoformat() if getattr(f1, 'verified_on', None) is not None else '',
+            'dual_verified': rule_id in dual_verified_rules,
+            'is_expired': is_expired,
+        }
+    return meta
+
+
+def collect_domain_grounding(request, state, route, cards, *, without_domains=(), env=None):
+    """Collect cache-friendly Section ⑥ Domain KB pre-injection gated by `CJ_LIO_DOMAIN_KB_ENABLED=on`.
+
+    Returns `(final_cards, TurnGroundingResult | None)`:
+      - When switch is `off` (default), returns `(cards, None)` immediately with zero KB reads and
+        zero behavior change.
+      - When switch is `on`, coordinates total Section ⑥ budget with F-1 cards (`<= 3` blocks,
+        `<= 1,800` chars, combined `<= SECTION6_TOTAL_BUDGET`), applies turn-local geo scoping,
+        intent/low-info gating, BM25F confidence threshold, and F-1 deduplication preferring
+        `dual_verified: true` or newer `checked_on` (never dropping intent-named cards or `entry-rules`).
+    """
+    from ..domain_kb_grounding import is_domain_kb_grounding_enabled
+    if not is_domain_kb_grounding_enabled(env):
+        return cards, None
+
+    from ..kb_harness_bridge import build_turn_grounding
+
+    f1_chars = sum(len(card.text) for card in cards)
+    remaining_budget = max(0, SECTION6_TOTAL_BUDGET - f1_chars)
+    effective_kb_chars = min(DOMAIN_KB_MAX_CHARS, remaining_budget)
+    intent_named_keys = frozenset(getattr(route.intent, 'cards', ()) or ())
+    f1_meta = _f1_card_metadata(cards, today=getattr(request, 'today', None))
+
+    grounding = build_turn_grounding(
+        request.text,
+        locale=request.locale,
+        as_of=request.today,
+        intent_channel=route.intent.channel,
+        intent_key=route.intent.key,
+        attached_entity=getattr(request, 'attached_entity', None),
+        state_city=getattr(state, 'city', None),
+        existing_f1_cards=cards,
+        existing_f1_meta=f1_meta,
+        intent_named_card_keys=intent_named_keys,
+        without_domains=without_domains,
+        max_entries=DOMAIN_KB_MAX_BLOCKS,
+        max_chars=effective_kb_chars,
+        enforce_switch=False,
+        env=env,
+    )
+    if grounding.superseded_f1_keys:
+        superseded = set(grounding.superseded_f1_keys)
+        final_cards = tuple(card for card in cards if card.key not in superseded)
+    else:
+        final_cards = cards
+    return final_cards, grounding

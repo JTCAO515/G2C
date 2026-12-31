@@ -355,7 +355,18 @@
       "services_zh": "境外旅客离境退税海关验核签章、隔离区退税代理审核及福建全省“即买即退”口岸互认核销",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.935,
+          "lng": 119.663333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1350630",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

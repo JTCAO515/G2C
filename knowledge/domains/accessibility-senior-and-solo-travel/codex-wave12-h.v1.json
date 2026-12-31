@@ -22,7 +22,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "故宫冬天出东华门，还能取到行李吗",
       "title_en": "Choosing the right Palace Museum bag collection exit",
@@ -82,7 +82,15 @@
         "nov_mar",
         "apr_oct",
         "same_day"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -101,7 +109,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "国博绿色通道和借轮椅的柜台在同一侧吗",
       "title_en": "Finding the green lane and wheelchair desk at the National Museum",
@@ -161,7 +169,15 @@
         "loan_desk",
         "study_tour_desk",
         "deposit_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -180,7 +196,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "国博中途取衣服，应回原柜还是去最近的柜子",
       "title_en": "Reopening the original museum locker during a visit",
@@ -242,7 +258,15 @@
         "locations",
         "reopen",
         "finish"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -261,7 +285,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "国博看累了，三层哪里适合与家人会合",
       "title_en": "Meeting for a rest inside the National Museum",
@@ -312,7 +336,15 @@
       "needs_recheck_fields": [
         "level_3",
         "nursing_room"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -331,7 +363,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "河南博物院有晚场预约，能否直接开车进院",
       "title_en": "Does a later Henan Museum booking guarantee parking access",
@@ -380,7 +412,15 @@
         "all_occupants_booked",
         "vehicle_cutoff",
         "queue_closure_possible"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -399,7 +439,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "洛阳古墓博物馆：优先入馆能代替陪同吗",
       "title_en": "Does priority entry replace a companion at Luoyang Ancient Tombs Museum",
@@ -455,7 +495,15 @@
         "transfer_station",
         "bus",
         "priority_does_not_waive_companion"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -474,7 +522,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "湖北省博物馆从地铁到北门近，借轮椅也在北门吗",
       "title_en": "Hubei Provincial Museum north entrance versus the wheelchair desk",
@@ -541,7 +589,15 @@
         "north_approaches",
         "entry_exit",
         "equipment_return"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -559,7 +615,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "湖北省博物馆自驾停车和步行入口为何不同",
       "title_en": "Choosing a vehicle entrance at Hubei Provincial Museum",
@@ -618,7 +674,15 @@
         "cars",
         "coaches",
         "leave_together"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -636,7 +700,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "湖北省博物馆遇暴雨，带长者在哪等候",
       "title_en": "Where to wait at Hubei Provincial Museum during severe weather",
@@ -696,7 +760,15 @@
         "north_options",
         "south",
         "group_contingency"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -715,7 +787,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "去香港文化中心，尖东站普通出口和升降机出口有何区别",
       "title_en": "East Tsim Sha Tsui exits for Hong Kong Cultural Centre",
@@ -785,7 +857,15 @@
         "outside_lifts",
         "external_lift",
         "accessible_toilet"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -804,7 +884,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "港铁九龙站平层会合与搭升降机分别看哪个出口",
       "title_en": "Level access versus a lift at Kowloon Station",
@@ -858,7 +938,15 @@
         "outside_lift",
         "paid_lift",
         "public_accessible_toilet"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -934,7 +1022,8 @@
         "temporary_entrance",
         "reception",
         "contact"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "tags": [
@@ -952,7 +1041,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港文物探知馆从正门到演讲厅怎样找到协助",
       "title_en": "From the main entrance to the lecture hall at Hong Kong Heritage Discovery Centre",
@@ -1014,7 +1103,15 @@
         "office_hours",
         "office_contact",
         "duty_contact"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "tags": [
@@ -1033,7 +1130,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港街市写有无障碍入口，是否都能乘梯上楼",
       "title_en": "Accessible entrances and lift exceptions at Hong Kong markets",
@@ -1091,7 +1188,15 @@
         "operator",
         "lift_exceptions_zh",
         "exception_type"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

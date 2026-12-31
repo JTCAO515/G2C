@@ -87,7 +87,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "municipal_traffic_odd_even_or_weekday_restrictions_on_adjusted_workdays"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.national.chunyun-12306-presale-waitlist",
@@ -182,7 +183,8 @@
       "needs_recheck_fields": [
         "official_2027_chunyun_start_end_announcement",
         "extra_relief_train_schedules"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.national.museum-monday-closure-and-eve-pattern",
@@ -265,7 +267,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "confirmed_2027_cny_eve_and_day1_to_day8_museum_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.national.open-malls-chain-dining-and-24h-pharmacies",
@@ -357,7 +360,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "specific_mall_feb5_early_closing_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.national.emergency-medical-police-consular-12308",
@@ -458,7 +462,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "public_hospital_imc_cny_2027_duty_rosters"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cny2027.national.crowd-pacing-and-anti-scalper-redline",
@@ -540,7 +545,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "daily_scenic_crowd_cap_alerts_feb_2027"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

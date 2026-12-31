@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "安顺百灵希尔顿逸林酒店｜自驾到店充电和临时出入",
       "title_en": "DoubleTree by Hilton Anshun — Charging and re-entry in Anshun",
@@ -64,7 +64,15 @@
         "charging_km",
         "reentry",
         "shuttle"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.anshun-doubletree-hilton-anshun-lobby",
@@ -77,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "安顺百灵希尔顿逸林酒店｜等人时大堂咖啡和正餐怎么选",
       "title_en": "DoubleTree by Hilton Anshun — Lobby coffee or a sit-down meal",
@@ -124,7 +132,15 @@
       "needs_recheck_fields": [
         "lobby",
         "dinner"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.qf-shangri-la-qufu-qufu-shuttle",
@@ -137,7 +153,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "曲阜香格里拉｜免费接站凭证和人数",
       "title_en": "Shangri-La Qufu — Free shuttle pass and party size",
@@ -186,7 +202,15 @@
         "pass",
         "max_per_room",
         "advance_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.qf-shangri-la-qufu-qufu-car",
@@ -199,7 +223,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "曲阜香格里拉｜接机与接站专车分开报价",
       "title_en": "Shangri-La Qufu — Private airport and railway transfers",
@@ -254,7 +278,15 @@
         "GL8",
         "coaster",
         "order"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.qf-shangri-la-qufu-qufu-post",
@@ -267,7 +299,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "曲阜香格里拉｜离店前寄送与快速退房",
       "title_en": "Shangri-La Qufu — Shipping before express checkout",
@@ -316,7 +348,15 @@
         "shipping",
         "express_checkout",
         "club"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.zunyi-days-inn-conference-site-zunyi-desk",
@@ -329,7 +369,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "戴斯精选温德姆酒店｜到站后夜间办理和补给",
       "title_en": "Days Inn by Wyndham Zunyi Conference Site — Late reception and basic supplies",
@@ -376,7 +416,15 @@
       "needs_recheck_fields": [
         "desk",
         "airport_km"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.zunyi-hilton-garden-inn-maotai-maotai-transfer",
@@ -389,7 +437,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "贵州茅台镇联裕希尔顿花园酒店｜茅台机场到店自驾条件",
       "title_en": "Hilton Garden Inn Guizhou Maotai Town — Arriving from Maotai Airport",
@@ -438,7 +486,15 @@
         "airport_shuttle",
         "ev",
         "parking"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.chongzuo-lux-resort-lux-lunch",
@@ -451,7 +507,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "广西崇左秘境丽世度假村｜午间到店能否先用餐",
       "title_en": "LUX* Chongzuo, Guangxi — Lunch before check-in",
@@ -498,7 +554,15 @@
       "needs_recheck_fields": [
         "lunch",
         "dinner"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.chongzuo-lux-resort-lux-cafe",
@@ -511,7 +575,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "广西崇左秘境丽世度假村｜大堂附近等候与泳池边小食",
       "title_en": "LUX* Chongzuo, Guangxi — Lobby refreshments versus poolside snacks",
@@ -570,7 +634,15 @@
       "needs_recheck_fields": [
         "cafe",
         "pool_bar"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h36.living_and_expat_ops.chongzuo-lux-resort-lux-rooftop",
@@ -583,7 +655,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "广西崇左秘境丽世度假村｜屋顶晚餐与衣着要求",
       "title_en": "LUX* Chongzuo, Guangxi — Rooftop dinner and dress expectations",
@@ -636,7 +708,15 @@
       "needs_recheck_fields": [
         "dinner",
         "dress"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

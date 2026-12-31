@@ -71,7 +71,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_limits",
@@ -140,7 +141,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_child",
@@ -210,7 +212,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_luggage",
@@ -280,7 +283,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_tour",
@@ -350,7 +354,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_late",
@@ -419,7 +424,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_activity",
@@ -491,7 +497,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a92.booking_rules.qd_audio",
@@ -576,7 +583,8 @@
       "tags": [
         "青岛市博物馆",
         "Qingdao Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

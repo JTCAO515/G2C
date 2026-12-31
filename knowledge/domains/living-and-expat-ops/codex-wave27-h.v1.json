@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京望京凯悦酒店｜凌晨到店与次日下午房晚",
       "title_en": "Hyatt Regency Beijing Wangjing — After midnight or early for the next booking",
@@ -76,7 +76,15 @@
       "tags": [
         "北京望京凯悦酒店",
         "Hyatt Regency Beijing Wangjing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.shiyuan-regency",
@@ -89,7 +97,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京世园凯悦酒店｜延庆晚到后能否多睡一会",
       "title_en": "Hyatt Regency Beijing Shiyuan — Late arrival and a later departure",
@@ -150,7 +158,15 @@
       "tags": [
         "北京世园凯悦酒店",
         "Hyatt Regency Beijing Shiyuan"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.wuzhen-holiday",
@@ -163,7 +179,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "阿丽拉乌镇｜假日午夜到，次日能延退吗",
       "title_en": "Alila Wuzhen — Holiday arrival after midnight",
@@ -222,7 +238,15 @@
       "tags": [
         "阿丽拉乌镇",
         "Alila Wuzhen"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.deqing-rack",
@@ -235,7 +259,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "德清凯悦嘉轩酒店｜寄件和夜间外卖去哪里",
       "title_en": "Hyatt Place Deqing — Packages and late takeaway",
@@ -299,7 +323,15 @@
       "tags": [
         "德清凯悦嘉轩酒店",
         "Hyatt Place Deqing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.nanhu-express",
@@ -312,7 +344,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "嘉兴南湖凯悦酒店｜凌晨到店后赶早车",
       "title_en": "Hyatt Regency Jiaxing Nanhu — Early departure after a late arrival",
@@ -373,7 +405,15 @@
       "tags": [
         "嘉兴南湖凯悦酒店",
         "Hyatt Regency Jiaxing Nanhu"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.lishui-bag-log",
@@ -386,7 +426,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "佛山里水凯悦嘉轩酒店｜晚到前先通知，寄箱要登记",
       "title_en": "Hyatt Place Foshan Lishui — Late notice and bag registration",
@@ -447,7 +487,15 @@
       "tags": [
         "佛山里水凯悦嘉轩酒店",
         "Hyatt Place Foshan Lishui"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.shiyuan-place",
@@ -460,7 +508,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京世园凯悦嘉轩酒店｜跨日到达能否改成早入住",
       "title_en": "Hyatt Place Beijing Shiyuan — When arrival falls on the booking date",
@@ -521,7 +569,15 @@
       "tags": [
         "北京世园凯悦嘉轩酒店",
         "Hyatt Place Beijing Shiyuan"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.bay-departure",
@@ -534,7 +590,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳湾安达仕酒店｜晚到后怎么申请快速离店",
       "title_en": "Andaz Shenzhen Bay — Express departure after midnight check-in",
@@ -593,7 +649,15 @@
       "tags": [
         "深圳湾安达仕酒店",
         "Andaz Shenzhen Bay"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.xintiandi-original",
@@ -606,7 +670,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海新天地安达仕酒店｜夜间入住带原件，特殊延退找谁",
       "title_en": "Andaz Xintiandi, Shanghai — Original ID and exceptional late departure",
@@ -665,7 +729,15 @@
       "tags": [
         "上海新天地安达仕酒店",
         "Andaz Xintiandi, Shanghai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.fila-parcel",
@@ -678,7 +750,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海斐乐酒店｜早寄快递遇到两个门牌",
       "title_en": "FILA HOUSE Shanghai — Conflicting addresses for advance parcels",
@@ -743,7 +815,15 @@
       "tags": [
         "上海斐乐酒店",
         "FILA HOUSE Shanghai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.zhaolong-lost",
@@ -756,7 +836,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "首北兆龙饭店｜离店后发现遗失物品",
       "title_en": "BEI Zhaolong Hotel — Lost items after a late stay",
@@ -815,7 +895,15 @@
       "tags": [
         "首北兆龙饭店",
         "BEI Zhaolong Hotel"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h28.living_and_expat_ops.caption-early-fee",
@@ -828,7 +916,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海中山公园凯悦嘉荟酒店｜凌晨早到收费与陪客寄存",
       "title_en": "Caption by Hyatt Zhongshan Park Shanghai — Very early arrival and visitor bags",
@@ -887,7 +975,15 @@
       "tags": [
         "上海中山公园凯悦嘉荟酒店",
         "Caption by Hyatt Zhongshan Park Shanghai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

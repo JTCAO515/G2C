@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "机场快线团体票买反了，能从另一端用吗",
       "title_en": "Hong Kong Airport Express, a group ticket bought in the wrong direction",
@@ -69,7 +69,15 @@
         "機場快綫",
         "Airport Express Group Ticket",
         "wrong direction"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.ael-group-late-bag",
@@ -82,7 +90,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "同组有人还在取箱，其他人能先刷团体票吗",
       "title_en": "One person is collecting bags, can the group scan ahead?",
@@ -137,7 +145,15 @@
         "港铁团体票",
         "Airport Express",
         "group QR codes"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.ael-city-storage-vs-hsr",
@@ -150,7 +166,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "高铁西九龙、机场快线九龙、香港站，取箱窗口怎么分",
       "title_en": "West Kowloon, Kowloon or Hong Kong Station, where was the bag stored?",
@@ -224,7 +240,15 @@
         "Kowloon Station",
         "West Kowloon",
         "left luggage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.hkg-night-collection",
@@ -237,7 +261,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港机场凌晨取完寄存箱，还能坐机场快线回市区吗",
       "title_en": "Can I ride into town after a late-night bag pickup at Hong Kong Airport?",
@@ -308,7 +332,15 @@
         "baggage storage",
         "AsiaWorld-Expo",
         "機場快綫"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.kowloon-cathay-bag-drop",
@@ -321,7 +353,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "九龙站寄存处还开着，国泰就能收运行李吗",
       "title_en": "Kowloon storage is open, is Cathay still accepting bags?",
@@ -388,7 +420,15 @@
         "Kowloon",
         "in-town check-in",
         "bag drop"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.ael-expo-checkin-gate",
@@ -401,7 +441,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "买成博览馆票，能用来进市区预办登机区吗",
       "title_en": "Can an AsiaWorld-Expo ticket open the in-town check-in gates?",
@@ -459,7 +499,15 @@
         "博览馆站",
         "AsiaWorld-Expo",
         "Self Bag Drop"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.szx-line11-unused",
@@ -472,7 +520,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳机场买错 11 号线单程票，进闸前后怎么办",
       "title_en": "Wrong Shenzhen line 11 single ticket, before or after tapping in",
@@ -536,7 +584,15 @@
         "深圳地铁11号线",
         "Shenzhen Airport Express",
         "single journey ticket"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.szx-half-run-pickup",
@@ -549,7 +605,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳机场取完箱已过零点，00:57 能到福田吗",
       "title_en": "Shenzhen Airport after bag pickup, can the 00:57 train take me to Futian?",
@@ -612,7 +668,15 @@
         "松岗",
         "Futian",
         "short turn"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.ctu-storage-flight-clock",
@@ -625,7 +689,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "成都双流赶早班车，寄存处几点能取箱",
       "title_en": "Early train from Chengdu Shuangliu, when can I retrieve my case?",
@@ -692,7 +756,15 @@
         "P值机岛",
         "行李寄存",
         "lost and found"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.ctu-partial-or-proxy",
@@ -705,7 +777,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "双流寄存箱里忘拿外套，能只取一件或找人代领吗",
       "title_en": "At Shuangliu, can a friend remove one item from my stored bag?",
@@ -758,7 +830,15 @@
         "部分取件",
         "proxy collection",
         "redeposit"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.syx-t1-storage-not-lost",
@@ -771,7 +851,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "三亚 T1 自己寄的箱子，能按失物时间到凌晨两点取吗",
       "title_en": "Sanya T1, can I collect paid storage at the lost property closing time?",
@@ -839,7 +919,15 @@
         "E20",
         "Sanya",
         "paid storage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.syx-power-bank-clock",
@@ -852,7 +940,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "三亚机场找到外套和充电宝，保管时间从哪天算",
       "title_en": "Sanya lost property, a coat and a power bank have different clocks",
@@ -908,7 +996,15 @@
         "遗失物品",
         "power bank",
         "lost property"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.hkg-unclaimed-clock",
@@ -921,7 +1017,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港机场寄存超过一个月，能按失物三个月的期限取吗",
       "title_en": "Hong Kong airport storage, does the three-month lost property period apply?",
@@ -983,7 +1079,15 @@
         "无人认领",
         "lost property",
         "left luggage receipt"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.cr-claim-notice",
@@ -996,7 +1100,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国铁托运行李先到，免费保管从哪天算，能让朋友取吗",
       "title_en": "Rail baggage arrived first, when does storage start and who can collect?",
@@ -1062,7 +1166,15 @@
         "免费保管",
         "checked rail baggage",
         "proxy pickup"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.cr-bag-destination",
@@ -1075,7 +1187,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "火车票变更到站，托运行李也会自动改到新站吗",
       "title_en": "Does changing my rail destination redirect my checked bag?",
@@ -1136,7 +1248,15 @@
         "改到站",
         "China Railway",
         "baggage destination"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t13.transport.mu-not-reclaimed",
@@ -1149,7 +1269,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "东航托运行李已到但我要赶车，能留到明天免费送吗",
       "title_en": "China Eastern bag is on the belt, can I catch a train and have it sent later?",
@@ -1204,7 +1324,15 @@
         "托运行李自取",
         "baggage reclaim",
         "delayed baggage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

@@ -1745,7 +1745,18 @@
           "https://sofitel.accor.com/en/hotels/6156.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.267124,
+          "lng": 108.954094
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405116",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3421,7 +3432,18 @@
       "services_zh": "入口正前方可问讲解服务。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.41368,
+          "lng": 108.8705
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q109350262",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3468,7 +3490,18 @@
       "services_zh": "秦汉馆馆外寄存点在阙楼东西两侧。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.41368,
+          "lng": 108.8705
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q109350262",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3512,7 +3545,18 @@
       "intro_short_en": "Rubbing-themed postcards north of the museum entrance.",
       "intro_long_zh": "碑林出入口北侧有拓片主题邮品。门前邮筒仿石台孝经。",
       "intro_long_en": "Rubbing-themed postcards north of the museum entrance. Look for a mailbox inspired by the Stone Classics.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.255729,
+          "lng": 108.948201
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q641427",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3555,7 +3599,18 @@
       "intro_short_en": "Seasonal cards and stamp books on the city wall.",
       "intro_long_zh": "城墙邮局售四季明信片与集章本。可认绿色邮筒与老式自行车。",
       "intro_long_en": "Seasonal cards and stamp books on the city wall. Look for the green mailbox and vintage bicycle.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.253339,
+          "lng": 108.942226
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1334336",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -13,13 +13,13 @@
         "beijing",
         "guangzhou",
         "chengdu",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "中国内地国际中转进城：入境条件与实际可用时间",
       "title_en": "Mainland China layovers: entry eligibility and time available for sightseeing",
@@ -80,7 +80,15 @@
       "needs_recheck_fields": [
         "airport_specific_timing",
         "tour_eligibility"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.pvg.6-8h-maglev-lujiazui",
@@ -93,7 +101,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "上海浦东 PVG 6–8 小时闪电进城微路线（磁浮 8 分钟 + 陆家嘴天际线）",
       "title_en": "Shanghai Pudong (PVG) 6–8h Flash Layover: 8-Minute Maglev + Lujiazui Skyline Loop",
@@ -170,7 +178,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "maglev_details.fare_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.pvg.12-24h-bund-yuyuan-french-concession",
@@ -183,7 +199,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海浦东 PVG 12–24 小时官方免费中转游与经典浦西深度路线",
       "title_en": "Shanghai Pudong (PVG) 12–24h Layover: Official Free 'Shanghai Express' Tour & Classic Puxi Circuit",
@@ -260,7 +276,15 @@
         "official_free_tour.registration_area",
         "official_free_tour.allocation",
         "current_departures"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.pek.6-10h-capital-express-hutong",
@@ -273,7 +297,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京首都 PEK 6–10 小时闪电进城微路线（首都机场线直达东直门/北新桥胡同圈）",
       "title_en": "Beijing Capital (PEK) 6–10h Flash Layover: Capital Airport Express to Dongzhimen & Hutong Loop",
@@ -352,7 +376,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "capital_airport_express.fare_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.pek.12-24h-great-wall-or-city-tour",
@@ -365,7 +397,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京首都 PEK 12–24 小时官方免费中转游与慕田峪长城双选走廊",
       "title_en": "Beijing Capital (PEK) 12–24h Layover: Official Free 'Beijing Express' Tour vs. Mutianyu Great Wall",
@@ -428,7 +460,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.pkx.8-12h-daxing-express-temple-of-heaven",
@@ -441,7 +481,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京大兴 PKX 8–12 小时闪电进城微路线（大兴机场线 19 分钟 + 天坛/前门南中轴）",
       "title_en": "Beijing Daxing (PKX) 8–12h Flash Layover: 19-Min Express to Caoqiao + Temple of Heaven & Qianmen",
@@ -516,7 +556,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "daxing_airport_express.fare_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.pkx.12-24h-beijing-overnight-transit",
@@ -529,7 +577,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京大兴 PKX 12–24 小时过夜中转与草桥城市航站楼衔接策略",
       "title_en": "Beijing Daxing (PKX) 12–24h Overnight Transit & Caoqiao City Terminal Strategy",
@@ -588,7 +636,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "caoqiao_city_terminal_intl_airlines_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.can.6-10h-canton-tower-dimsum",
@@ -601,7 +657,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州白云机场中转：免费半日游旧公告、航站楼接驳与进城时间",
       "title_en": "Guangzhou Baiyun transit: earlier tour eligibility and terminal connections",
@@ -687,7 +743,15 @@
         "official_free_tour.registration_desk",
         "official_free_tour.inquiry_email",
         "metro_line3_minutes_to_downtown"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.can.12-24h-xiguan-shamian-pearl-river",
@@ -700,7 +764,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州白云 CAN 12–24 小时南航免费中转住宿与西关沙面珠江夜游路线",
       "title_en": "Guangzhou Baiyun (CAN) 12–24h Layover: China Southern Free Transit Hotel & Xiguan / Shamian / Pearl River Route",
@@ -758,7 +822,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "csair_free_transit_hotel.eligibility_fare_classes"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.tfu.8-24h-tianfu-airport-distance-trap",
@@ -772,7 +844,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "成都天府 TFU 8–24 小时「超远机场距离避坑」与进城/简阳分流决策",
       "title_en": "Chengdu Tianfu (TFU) 8–24h Layover: Overcoming the 70 km Distance Trap (Metro Line 18 vs. Jianyang)",
@@ -853,20 +925,28 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "metro_line_18.fare_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.hkg.6-10h-airport-express-central-peak",
       "domain": "corridors_decisions",
       "subtopic": "layover_hkg_short",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "香港国际机场 HKG 6–10 小时闪电进城路线（机场快线 24 分钟 + 维港天星小轮/中环）",
       "title_en": "Hong Kong (HKG) 6–10h Flash Layover: 24-Min Airport Express + Central & Star Ferry Loop",
@@ -949,21 +1029,29 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "mtr_airport_express.fare_hkd"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "layover.hkg.12-24h-victoria-harbour-and-lantau",
       "domain": "corridors_decisions",
       "subtopic": "layover_hkg_long",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港机场中转游览昂坪或维港及跨境条件",
       "title_en": "Hong Kong layover: Ngong Ping, Victoria Harbour and border requirements",
@@ -1032,7 +1120,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     }
   ]
 }

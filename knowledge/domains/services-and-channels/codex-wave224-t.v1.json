@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "宜昌东站问三峡旅游票，找哪种服务点",
       "title_en": "Tour information at Yichang East station",
@@ -65,7 +65,15 @@
         "宜昌东站",
         "宜昌旅游信息咨询中心",
         "三峡游客中心"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_t224.services_channels.complaint",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "宜昌旅游咨询和投诉应找同一渠道吗",
       "title_en": "Yichang tourism information versus complaints",
@@ -134,7 +142,15 @@
         "宜昌市文化和旅游局",
         "旅游投诉",
         "12345"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_t224.services_channels.nineair_ticket",
@@ -147,7 +163,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "宜昌三峡机场九元航空值机柜台能补票吗",
       "title_en": "9 Air check-in and ticket help at Yichang airport",
@@ -197,7 +213,15 @@
         "九元航空",
         "宜昌三峡机场",
         "T2"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

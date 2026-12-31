@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "故宫走到东华门或西华门，怎么去午门？",
       "title_en": "At Donghuamen or Xihuamen? Walk to the Meridian Gate",
@@ -74,7 +74,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.palace-bag-transfer",
@@ -87,7 +95,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "故宫行李箱在哪里寄存和领取？",
       "title_en": "Where to leave and collect a suitcase at the Palace Museum",
@@ -151,7 +159,15 @@
       "conflicts": [
         "青少页列午门至神武门。通用参观须知列端门寄存及神武门和东华门外领取。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.nmc-north-slot",
@@ -220,7 +236,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.nmc-exterior-bag-desk",
@@ -233,7 +250,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国博拖箱先去北门外存包处",
       "title_en": "Check suitcases outside the National Museum’s North Gate",
@@ -288,7 +305,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.nmc-ancient-china-guide",
@@ -353,7 +378,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.capital-museum-north",
@@ -366,7 +392,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "首都博物馆复兴门馆址从北门登记",
       "title_en": "Capital Museum on Fuxingmenwai Street uses the North Gate",
@@ -412,7 +438,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.shmuseum-east-level",
@@ -425,7 +459,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上博东馆散客从丁香路一侧下到B1",
       "title_en": "Shanghai Museum East individual entrance is on B1",
@@ -470,7 +504,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.shmuseum-east-luggage",
@@ -483,7 +525,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上博东馆B1柜放不下箱子，去哪儿？",
       "title_en": "Large bags at Shanghai Museum East go to 1F",
@@ -529,7 +571,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.shmuseum-square-south",
@@ -588,7 +638,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.panda-gate-shuttles",
@@ -660,7 +711,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.panda-after-hours-collection",
@@ -673,7 +725,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "成都熊猫基地取行李时游客中心已下班",
       "title_en": "Collecting luggage after the Panda Base desk closes",
@@ -724,7 +776,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.hubei-passport-scan",
@@ -792,7 +852,8 @@
       ],
       "needs_recheck_fields": [
         "north_gate_access"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.zhengyangmen-two-towers",
@@ -805,7 +866,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "正阳门城楼走西门，箭楼走北门",
       "title_en": "Zhengyangmen Gate Tower or Archery Tower? Check the last two characters",
@@ -865,7 +926,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.zhengyangmen-claim-before-exit",
@@ -878,7 +947,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "正阳门城楼须先取包再离场",
       "title_en": "Collect belongings before leaving Zhengyangmen Gate Tower",
@@ -929,7 +998,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.zhihua-tour-or-music",
@@ -986,7 +1063,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.universal-pre-screening-lockers",
@@ -999,7 +1077,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京环球城市大道安检外哪里有柜子？",
       "title_en": "Finding lockers before security at Universal CityWalk Beijing",
@@ -1056,7 +1134,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.universal-wheel-rule",
@@ -1069,7 +1155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京环球小登机箱带轮也要寄存吗？",
       "title_en": "Even small wheeled suitcases need storage at Universal Beijing",
@@ -1118,7 +1204,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.mutianyu-passport-reader",
@@ -1176,7 +1270,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.mutianyu-north-split",
@@ -1234,7 +1329,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.jiuzhai-passport-lane",
@@ -1298,7 +1394,8 @@
       ],
       "needs_recheck_fields": [
         "passport_self_check"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.qingcheng-front-staffed",
@@ -1362,7 +1459,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a.booking_rules.taishan-bus-direction",
@@ -1375,7 +1473,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "泰山站坐3路，红门与天外村是两个方向",
       "title_en": "Bus 3 from Taishan Station goes to two different trailheads",
@@ -1428,7 +1526,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.namoc-checked-parcels",
@@ -1441,7 +1547,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "中国美术馆用护照进馆，包裹在哪里寄存？",
       "title_en": "Passport check and parcel storage at the National Art Museum of China",
@@ -1487,7 +1593,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Physical venue entry/baggage/gate logistics with semi-stable baseline"
+      }
     },
     {
       "id": "cdx_a.booking_rules.shmuseum-east-english-bronze",
@@ -1547,7 +1661,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

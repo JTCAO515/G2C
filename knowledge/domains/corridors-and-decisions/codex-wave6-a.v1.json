@@ -84,7 +84,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.border-night-buses",
@@ -168,7 +169,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.jinshan-shuttle",
@@ -245,7 +247,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.suzhou-park-ride",
@@ -316,7 +319,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.jinji-crowd",
@@ -388,7 +392,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.forest-gate",
@@ -466,7 +471,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "passport_alternative"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.forest-code",
@@ -550,7 +556,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "cancel_cutoff"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.shaanxi-new-year-branches",
@@ -625,7 +632,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.shaanxi-mural-choices",
@@ -699,7 +707,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.prince-kung-deadlines",
@@ -781,7 +790,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.film-museum-floors",
@@ -852,7 +862,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.zhihua-new-year-eve",
@@ -923,7 +934,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.science-spring-festival",
@@ -997,7 +1009,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.civil-defense-spring",
@@ -1069,7 +1082,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a7.corridors_decisions.shenzhen-winter-seats",
@@ -1147,7 +1161,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "长春香格里拉｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shangri-La Changchun — Foreign Guest Arrival & Ops Card",
@@ -148,7 +148,15 @@
         "accessible_rooms.available",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.chengde.hilton-garden-inn-mountain-resort",
@@ -161,7 +169,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "承德避暑山庄希尔顿花园酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Garden Inn Chengde Mountain Resort — Foreign Guest Arrival & Ops Card",
@@ -265,7 +273,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "breakfast_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.dunhuang.silk-road-dunhuang-hotel",
@@ -278,7 +294,7 @@
       "source_tier": "S1",
       "confidence": "low",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "敦煌山庄｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The Silk Road Dunhuang Hotel — Foreign Guest Arrival & Ops Card",
@@ -405,7 +421,15 @@
         "executive_lounge",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.hohhot.holiday-inn-express-east-station",
@@ -418,7 +442,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "呼和浩特东站智选假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Holiday Inn Express Hohhot East Station — Foreign Guest Arrival & Ops Card",
@@ -538,7 +562,15 @@
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.hohhot.shangri-la-huhhot",
@@ -551,7 +583,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "呼和浩特香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shangri-La Huhhot — Foreign Guest Arrival & Ops Card",
@@ -696,7 +728,15 @@
         "accessible_rooms.available",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.hohhot.sheraton-hohhot",
@@ -709,7 +749,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "呼和浩特喜来登酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Sheraton Hohhot Hotel — Foreign Guest Arrival & Ops Card",
@@ -824,7 +864,15 @@
         "accessible_rooms",
         "connecting_rooms",
         "parking_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.hulunbuir.shangri-la-manzhouli",
@@ -837,7 +885,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "满洲里香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shangri-La Manzhouli — Foreign Guest Arrival & Ops Card",
@@ -969,7 +1017,15 @@
         "accessible_rooms.available",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.kaifeng.pullman-kaifeng-jianye",
@@ -982,7 +1038,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "开封建业铂尔曼酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Pullman Kaifeng Jianye — Foreign Guest Arrival & Ops Card",
@@ -1121,7 +1177,15 @@
         "family_extra_bed_policy",
         "breakfast_policy",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.tianjin.astor-hotel-tianjin",
@@ -1134,7 +1198,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "天津利顺德大饭店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The Astor Hotel, Tianjin — Foreign Guest Arrival & Ops Card",
@@ -1262,7 +1326,15 @@
         "executive_lounge",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.weinan.novotel-huashan",
@@ -1275,7 +1347,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "华山雅高诺富特酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Novotel Huashan — Foreign Guest Arrival & Ops Card",
@@ -1412,7 +1484,15 @@
         "connecting_rooms",
         "executive_lounge",
         "parking_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.yanji.doubletree-by-hilton-yanji",
@@ -1425,7 +1505,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "延吉希尔顿逸林酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "DoubleTree by Hilton Yanji — Foreign Guest Arrival & Ops Card",
@@ -1546,7 +1626,15 @@
         "family_extra_bed_policy",
         "breakfast_policy",
         "executive_lounge"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops_w3.yanji.hampton-by-hilton-yanji-city-center",
@@ -1559,7 +1647,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "延吉中心希尔顿欢朋酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hampton by Hilton Yanji City Center — Foreign Guest Arrival & Ops Card",
@@ -1672,7 +1760,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "accessible_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

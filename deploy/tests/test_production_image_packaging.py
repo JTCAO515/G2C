@@ -219,7 +219,7 @@ assert sourcing.REPO_ROOT.resolve() == root
 assert resolver.GEO_CATALOG_PATH.resolve().is_relative_to(root)
 
 kb_loaded = domain_kb.load_domain_kb()
-assert len(kb_loaded.entries) == 4676, f'expected 4676 domain KB entries, got {len(kb_loaded.entries)}'
+assert len(kb_loaded.entries) == 4698, f'expected 4698 domain KB entries, got {len(kb_loaded.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert len(domain_kb.search_domain_entries(query='浦东机场', as_of='2026-12-30')) >= 1
 assert len(domain_kb.search_domain_entries(query='240小时过境免签 65个适用口岸', domain='transit-hubs-and-ports-240h', as_of='2026-12-30')) >= 1

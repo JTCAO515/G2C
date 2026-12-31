@@ -80,7 +80,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "dutyfree.hainan.single-trip-quantity-caps",
@@ -94,7 +95,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "海南离岛免税单次限购数量明细（化妆品30件、手机4部、酒类1,500毫升）与超额征税",
       "title_en": "Hainan Offshore Duty-Free Per-Trip Quantity Limits (30 Cosmetics, 4 Phones, 1,500 ml Alcohol) & Excess Duty",
@@ -150,7 +151,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "mini_drone_specific_unit_cap_pdf_detail"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "dutyfree.hainan.pickup-modes-for-foreign-passports",
@@ -164,7 +173,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍持护照旅客海南离岛免税提货方式全解（口岸提货、即购即提、担保即提与离境限制）",
       "title_en": "Hainan Duty-Free Pickup Modes for Foreign Passport Holders: Port Pickup, Buy & Take, Guarantee & Take",
@@ -220,7 +229,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "airport_pickup_cutoff_hours_by_store"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "dutyfree.hainan.ftp-closure-2025-and-anti-daigou-redline",
@@ -234,7 +251,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "海南自贸港2025年12月18日全岛封关后离岛免税政策延续与严禁“套代购”法律红线",
       "title_en": "Post-Dec 18, 2025 Hainan FTP Island-Wide Customs Closure Continuity & Strict Anti-Resale ('Taodaigou') Ban",
@@ -292,7 +309,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "dutyfree.downtown.five-ministry-policy-60-day-rule",
@@ -381,7 +406,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "dutyfree.downtown.city-rollout-2025-2026-coverage",
@@ -469,7 +495,8 @@
       "needs_recheck_fields": [
         "hangzhou_downtown_df_opening_date",
         "beijing_new_downtown_df_flagship_status_2026"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "dutyfree.customs.inbound-personal-allowance-and-arrival-df",
@@ -537,7 +564,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "dutyfree.customs.alcohol-and-tobacco-limits",
@@ -550,7 +578,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "中国海关进出境免税烟酒限额（一般国际400支/1.5升 vs 港澳200支/0.75升）",
       "title_en": "China Customs Duty-Free Tobacco & Alcohol Limits (400 Cigarettes / 1.5L General vs. 200 / 0.75L HK/Macao)",
@@ -609,7 +637,15 @@
       ],
       "needs_recheck_fields": [
         "vape_exact_cartridge_limit_2026"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "dutyfree.customs.cash-declaration-20k-rmb-5k-usd",
@@ -682,7 +718,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "dutyfree.customs.cultural-relics-endangered-species-prohibitions",
@@ -748,7 +785,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "dutyfree.community.tax-refund-vs-downtown-vs-hainan-choice",
@@ -814,7 +852,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "live_cross_channel_price_spread_pct"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -72,7 +72,8 @@
       "tags": [
         "正阳门城楼",
         "Zhengyangmen Gate Tower"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.bell-residency",
@@ -154,7 +155,8 @@
       "tags": [
         "大钟寺古钟博物馆",
         "Dazhong Temple Ancient Bell Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.stone-wednesday",
@@ -234,7 +236,8 @@
       "tags": [
         "北京石刻艺术博物馆",
         "Beijing Stone Carving Art Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.liugong-child",
@@ -305,7 +308,8 @@
       "tags": [
         "刘公岛景区",
         "Liugong Island"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.liugong-senior",
@@ -377,7 +381,8 @@
       "tags": [
         "刘公岛景区",
         "Liugong Island"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.shenzhen-senior",
@@ -446,7 +451,8 @@
       "tags": [
         "深圳敬老优待",
         "Shenzhen senior concessions"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.ngong-senior",
@@ -518,7 +524,8 @@
       "tags": [
         "昂坪360",
         "Ngong Ping 360"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.ngong-family",
@@ -590,7 +597,8 @@
       "tags": [
         "昂坪360",
         "Ngong Ping 360"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.macao-age",
@@ -662,7 +670,8 @@
       "tags": [
         "澳门博物馆",
         "Macao Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.hkpm-senior",
@@ -732,7 +741,8 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.hkpm-students",
@@ -811,7 +821,8 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.hkpm-carer",
@@ -880,7 +891,8 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a19.booking_rules.joyyou-visitor",
@@ -954,7 +966,8 @@
       "tags": [
         "香港公共交通长者优惠",
         "JoyYou Card"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

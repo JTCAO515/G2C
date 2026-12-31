@@ -72,7 +72,8 @@
         "current_draw_time",
         "current_result_time",
         "passport_lane"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_x4.booking_rules.zhijiang-individual-scope",
@@ -141,7 +142,8 @@
       "needs_recheck_fields": [
         "passport_verification_lane",
         "temporary_exhibitions"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_x4.booking_rules.three-gorges-last-admission",
@@ -218,7 +220,8 @@
       ],
       "needs_recheck_fields": [
         "last_admission_local_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

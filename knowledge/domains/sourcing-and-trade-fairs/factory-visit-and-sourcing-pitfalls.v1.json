@@ -86,7 +86,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "third_party_social_audit_fee_usd"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.factory.business-etiquette-and-compliance-boundaries",
@@ -151,7 +152,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "company_specific_gift_value_cap_usd"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.corridor.prd-guangzhou-foshan-dongguan-shenzhen-rail",
@@ -167,7 +169,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "珠三角验厂交通：广东城际四线贯通与广深港高铁",
       "title_en": "Pearl River Delta Rail Travel: Guangdong Intercity and Guangzhou–Shenzhen–Hong Kong HSR",
@@ -244,7 +246,15 @@
         "current_second_class_exact_fares_cny",
         "prd_hsr_fastest_durations",
         "current_intercity_stops"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.corridor.yrd-shanghai-hangzhou-yiwu-ningbo-rail",
@@ -260,7 +270,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "长三角高频商贸验厂高铁走廊：上海虹桥–杭州东–义乌（杭温高铁枢纽升级）–宁波直达干线",
       "title_en": "Yangtze River Delta Sourcing HSR Corridor: Shanghai Hongqiao–Hangzhou East–Yiwu–Ningbo Direct Links",
@@ -327,7 +337,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_second_class_exact_fares_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.logistics.international-courier-sample-shipping-and-customs",
@@ -414,7 +432,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_dhl_fedex_fuel_surcharge_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.logistics.lithium-battery-liquid-powder-magnet-restrictions",
@@ -427,7 +446,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "空运及国际快递样品危险品与敏感货硬性管控：锂电池UN38.3、液体/粉末MSDS与强磁“磁检报告”",
       "title_en": "Air & Courier Sample Restrictions: Lithium Battery UN38.3, Liquid/Powder MSDS & Magnetic Inspection Certificates",
@@ -495,7 +514,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_year_iata_soc_cap_pct_by_pi"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.disputes.12315-samr-and-12345-government-channels",
@@ -590,7 +617,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "12315_foreign_passport_app_signup_flow_status"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.disputes.cietac-ccpit-and-commercial-arbitration",
@@ -671,7 +699,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_cietac_fee_schedule_by_claim_usd"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.disputes.canton-fair-and-yiwu-on-site-mediation",
@@ -747,7 +776,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "yiwu_office_exact_direct_phone"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.pitfalls.golden-sample-bait-and-switch-and-mold-ownership",
@@ -821,7 +851,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_average_mold_cost_usd"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.pitfalls.trading-company-vs-factory-and-hidden-commission",
@@ -892,7 +923,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_independent_interpreter_daily_rate_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

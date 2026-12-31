@@ -82,7 +82,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "overseas_mobile"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.xian-campus-break",
@@ -162,7 +163,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "school_break_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.hit-campus-pass",
@@ -243,7 +245,8 @@
       ],
       "needs_recheck_fields": [
         "holiday_opening"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.hit-off-campus",
@@ -327,7 +330,8 @@
       "needs_recheck_fields": [
         "passport_method",
         "special_period_booking"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.yuelu-child",
@@ -396,7 +400,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "foreign_minor_price"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.yuelu-season-cutoff",
@@ -470,7 +475,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.jnu-panyu-reader",
@@ -543,7 +549,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.low-carbon-individual",
@@ -613,7 +620,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.shenzhen-library-campus",
@@ -680,7 +688,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.norbulingka-group",
@@ -749,7 +758,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.zhuhai-front-desk",
@@ -829,7 +839,8 @@
       ],
       "needs_recheck_fields": [
         "current_advance_booking_requirement"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.tsinghua-dedicated-entry",
@@ -896,7 +907,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a6.booking_rules.chongqing-sports",
@@ -965,7 +977,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_admission_notice"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

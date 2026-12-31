@@ -9,7 +9,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_unilateral",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -103,14 +103,15 @@
         "eligible_country_count",
         "valid_until_49_countries"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.uk-canada-2026-and-purpose-boundaries",
       "domain": "policies_safety",
       "subtopic": "visa_unilateral",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -181,14 +182,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "valid_until"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.transit-240h-57-countries-core",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -274,14 +276,15 @@
         "eligible_country_count",
         "open_ports_count"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.transit-240h-65-ports-and-6-province-limits",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -359,14 +362,15 @@
         "ports_count",
         "partial_area_provinces"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.transit-240h-a-cn-a-denied-boarding-redline",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -435,14 +439,15 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.transit-24h-direct-all-ports",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -492,14 +497,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.nia-online-arrival-card-and-scam-warning",
       "domain": "policies_safety",
       "subtopic": "visa_arrival_card",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -566,14 +572,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.accommodation-registration-24h-and-online",
       "domain": "policies_safety",
       "subtopic": "visa_accommodation_registration",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -646,7 +653,8 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.hainan-81-countries-30d-and-hk-macao-144h",
@@ -745,7 +753,8 @@
       "conflicts": [
         "2024–2026 年中部分旧网页与攻略仍标注 59 国或 61 国；国家移民管理局 2026 年第 9 号公告已于 2026-12-18 正式扩至 81 国（叠加全国免签共 108 国）。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.cruise-ship-tour-group-15d-13-ports",
@@ -834,7 +843,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.regional-asean-xishuangbanna-and-guangdong-144h",
@@ -914,14 +924,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "guangdong_hk_macao_group_max_stay_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.stay-calculation-extension-and-overstay",
       "domain": "policies_safety",
       "subtopic": "visa_stay_overstay",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -987,7 +998,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.west-kowloon-co-location-immigration",
@@ -1055,14 +1067,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.visa.community-twov-airline-checkin-and-hk-macao-loop",
       "domain": "policies_safety",
       "subtopic": "visa_community_tips",
       "cities": [
-        "national",
+        "nationwide",
         "hongkong",
         "beijing",
         "shanghai",
@@ -1135,7 +1148,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

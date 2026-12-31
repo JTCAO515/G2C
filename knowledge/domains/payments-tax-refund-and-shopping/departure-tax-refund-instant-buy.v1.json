@@ -76,7 +76,8 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.policy.rates-11-8-and-net-9-6-calculation",
@@ -147,7 +148,8 @@
       "needs_recheck_fields": [
         "regional_agency_fee_discounts_exist"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.instant.nationwide-rollout-and-preauth-rules",
@@ -225,7 +227,8 @@
       "needs_recheck_fields": [
         "preauth_release_bank_posting_days"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.instant.cross-region-recognition-and-centralized-points",
@@ -317,7 +320,8 @@
       "needs_recheck_fields": [
         "full_national_interoperable_port_list_2026"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.rules.unopened-sealed-bag-and-paperless-spot-check",
@@ -397,7 +401,8 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.airport.customs-before-checkin-sequence",
@@ -468,7 +473,8 @@
       "needs_recheck_fields": [
         "domestic_to_international_transfer_direct_bag_exception"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.ports.beijing-pek-pkx-counters-and-downtown",
@@ -541,7 +547,8 @@
       "needs_recheck_fields": [
         "exact_gate_number_pek_t3_2026",
         "exact_gate_number_pkx_2026"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.ports.shanghai-pvg-sha-counters-and-kiosks",
@@ -620,7 +627,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "sha_t1_exact_counter_gate_2026"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.ports.guangzhou-can-and-shenzhen-six-ports",
@@ -634,7 +642,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广州白云机场（CAN）扫码快验与深圳宝安机场（SZX，24小时服务）及深圳六大退税口岸",
       "title_en": "Guangzhou Baiyun (CAN) QR Verification & Shenzhen's 24-Hour SZX Airport Plus 6 Tax-Refund Ports",
@@ -710,7 +718,15 @@
       "needs_recheck_fields": [
         "west_kowloon_hsr_port_tax_refund_status",
         "can_t1_t2_exact_gate_numbers_2026"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "taxrefund.ports.chengdu-tfu-and-hangzhou-hgh-hubs",
@@ -782,7 +798,8 @@
       "needs_recheck_fields": [
         "tfu_24h_staffed_confirmed",
         "hgh_24h_staffed_confirmed"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.payout.cash-card-alipay-timelines",
@@ -858,7 +875,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "bank_card_transfer_exact_days_by_issuer"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.community.airport-timing-and-common-mistakes",
@@ -939,7 +957,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_queue_minutes_by_flight_wave"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

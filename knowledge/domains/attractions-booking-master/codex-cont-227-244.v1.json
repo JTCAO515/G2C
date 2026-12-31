@@ -74,7 +74,8 @@
       "tags": [
         "武当博物馆",
         "Wudang Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a233.booking_rules.shiyan-museum",
@@ -145,7 +146,8 @@
       "tags": [
         "十堰市博物馆",
         "Shiyan Municipal Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a233.booking_rules.zhenwu-location",
@@ -218,7 +220,8 @@
       "tags": [
         "武当山五龙宫与武当博物馆",
         "Wulong Palace and Wudang Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a242.booking_rules.bell-minors",
@@ -287,7 +290,8 @@
       "tags": [
         "大钟寺古钟博物馆",
         "Dazhong Temple Ancient Bell Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a242.booking_rules.gulangyu-child-ticket",
@@ -358,7 +362,8 @@
       "tags": [
         "鼓浪屿故宫文物馆",
         "Gulangyu Gallery of the Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a242.booking_rules.infant-reservation",
@@ -428,7 +433,8 @@
       "tags": [
         "中国儿童中心老牛儿童探索馆",
         "Lao Niu Children’s Discovery Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a243.booking_rules.beijing-museum-senior",
@@ -498,7 +504,8 @@
       "tags": [
         "北京市文物局局属收费博物馆",
         "Paid museums under the Beijing Municipal Cultural Heritage Bureau"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a243.booking_rules.fuzhou-senior-ticket",
@@ -568,7 +575,8 @@
       "tags": [
         "福州熊猫世界",
         "Fuzhou Panda World"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a243.booking_rules.guangzhou-priority",
@@ -637,7 +645,8 @@
       "tags": [
         "广州华侨博物馆",
         "Guangzhou Overseas Chinese Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a243.booking_rules.shenzhen-senior-scenic",
@@ -712,7 +721,8 @@
       "tags": [
         "深圳市政府投资景区",
         "Municipal attractions in Shenzhen"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

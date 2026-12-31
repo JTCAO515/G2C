@@ -74,7 +74,8 @@
         "address",
         "ticket_path",
         "advance_trade_admission"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-checkin",
@@ -152,7 +153,8 @@
         "cutoff_before",
         "counter",
         "allocation"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-lost",
@@ -232,7 +234,8 @@
         "bring",
         "fee_cny",
         "temporary_badge_confirmed"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-work-pass",
@@ -304,7 +307,8 @@
         "builder",
         "installer",
         "installer_deadline_before"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-release",
@@ -384,7 +388,8 @@
         "issuer",
         "check",
         "moveout_clock"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-deposit-refund",
@@ -456,7 +461,8 @@
         "proof",
         "refund_arranged_before",
         "unremoved_waste"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-foreign-pickup",
@@ -534,7 +540,8 @@
         "advance_mail_before",
         "international_method",
         "minimum_age"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-north-lobby",
@@ -614,7 +621,8 @@
         "credential",
         "exhibitor_entry",
         "visitor_open"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-badge-role",
@@ -688,7 +696,8 @@
         "visitor_as_exhibitor_allowed",
         "worker_pass_valid",
         "generic_temporary_visitor_pass"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-setup-deposit",
@@ -762,7 +771,8 @@
         "above_54_sqm_cny",
         "clearance_before",
         "scope"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-truck-clock",
@@ -840,7 +850,8 @@
         "timing_card_loss",
         "minutes",
         "per_started_half_hour_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-release-pass",
@@ -922,7 +933,8 @@
         "stamp_after",
         "desk",
         "stamp_by"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-return-crating",
@@ -998,7 +1010,8 @@
         "venue",
         "return_packaging",
         "recommended"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

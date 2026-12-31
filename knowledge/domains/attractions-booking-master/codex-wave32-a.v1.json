@@ -73,7 +73,8 @@
       "tags": [
         "济南野生动物世界",
         "Jinan Wildlife World"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.zoo-walk",
@@ -142,7 +143,8 @@
       "tags": [
         "济南野生动物世界",
         "Jinan Wildlife World"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.zoo-time",
@@ -217,7 +219,8 @@
       "tags": [
         "济南野生动物世界",
         "Jinan Wildlife World"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.zoo-circus",
@@ -289,7 +292,8 @@
       "tags": [
         "济南野生动物世界",
         "Jinan Wildlife World"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.zoo-drive",
@@ -358,7 +362,8 @@
       "tags": [
         "济南野生动物世界",
         "Jinan Wildlife World"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.spring-height",
@@ -428,7 +433,8 @@
       "tags": [
         "趵突泉园区",
         "Baotu Spring"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.spring-student",
@@ -499,7 +505,8 @@
       "tags": [
         "趵突泉园区",
         "Baotu Spring"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.eye-child",
@@ -570,7 +577,8 @@
       "tags": [
         "苏州之眼",
         "Suzhou Eye"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.eye-check",
@@ -638,7 +646,8 @@
       "tags": [
         "苏州之眼",
         "Suzhou Eye"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.fairy-child",
@@ -707,7 +716,8 @@
       "tags": [
         "仙湖植物园",
         "Fairy Lake Botanical Garden"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.fairy-night",
@@ -775,7 +785,8 @@
       "tags": [
         "仙湖植物园",
         "Fairy Lake Botanical Garden"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a33.booking_rules.fairy-parking",
@@ -843,7 +854,8 @@
       "tags": [
         "仙湖植物园",
         "Fairy Lake Botanical Garden"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

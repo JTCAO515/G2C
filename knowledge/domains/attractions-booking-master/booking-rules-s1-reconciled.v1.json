@@ -132,7 +132,8 @@
       "needs_recheck_fields": [
         "release_time"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.beijing.badaling",
@@ -262,7 +263,8 @@
         "opening_hours_zh",
         "ticket_price_cny"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.beijing.temple-of-heaven",
@@ -390,7 +392,8 @@
       "needs_recheck_fields": [
         "window_includes_today",
         "release_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.beijing.lama-temple",
@@ -519,7 +522,8 @@
         "release_time",
         "foreign_passport_channel.online_booking_supported"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.xian.qin-mausoleum-museum",
@@ -636,7 +640,8 @@
         "window_days",
         "window_includes_today",
         "release_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.chengdu.museum",
@@ -754,7 +759,8 @@
         "window_includes_today",
         "release_time"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.shanghai.museum-peoples-square",
@@ -898,7 +904,8 @@
       "needs_recheck_fields": [
         "ticket_price_cny",
         "evening_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.shanghai.astronomy-museum",
@@ -1030,7 +1037,8 @@
         "submit_countdown_0935_active",
         "dome_theater_ticket_release_time"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.shanghai.disney-resort",
@@ -1162,7 +1170,8 @@
         "opening_hours_zh",
         "ticket_price_cny"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.suzhou.suzhou-museum-main",
@@ -1286,7 +1295,8 @@
         "release_time",
         "foreign_passport_channel.online_booking_supported"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.suzhou.zhuozheng-wenya-night",
@@ -1404,7 +1414,8 @@
         "window_includes_today",
         "release_time",
         "foreign_passport_channel.online_booking_supported"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.nanjing.nanjing-museum",
@@ -1537,7 +1548,8 @@
         "current_2026_full_year_notice",
         "cancellation_no_show_penalty_current_rule"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.nanjing.nanjing-massacre-memorial",
@@ -1661,7 +1673,8 @@
       "needs_recheck_fields": [
         "dual_release_1700_trial_current_status"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.hangzhou.liangzhu-archaeological-ruins",
@@ -1780,7 +1793,8 @@
         "daily_capacity_cap_current",
         "window_days_2026_mini_program_sync",
         "shuttle_bus_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.wuhan.yellow-crane-tower",
@@ -1904,7 +1918,8 @@
         "release_time",
         "night_show_schedule_and_price_cny"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.zhangjiajie.national-forest-park",
@@ -2043,7 +2058,8 @@
         "onsite_single_4day_ticket_availability",
         "third_party_4day_reentry_booking_scope"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.changsha.hunan-museum",
@@ -2179,7 +2195,8 @@
         "system_maintenance_hours",
         "no_show_penalty_policy"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.jiuzhaigou.scenic-area",
@@ -2323,7 +2340,8 @@
         "release_time",
         "foreign_passport_gate_vs_window"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.dunhuang.mogao-caves",
@@ -2453,7 +2471,8 @@
         "emergency_ticket_advance_window",
         "emergency_ticket_passport_rules"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.guangzhou.guangdong-museum",
@@ -2588,7 +2607,8 @@
         "foreign_passport_online_booking",
         "passport_accepted"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.huangshan.scenic-area",
@@ -2720,7 +2740,8 @@
         "opening_hours_zh",
         "foreign_passport_online_booking",
         "winter_2026_2027_dates_and_peak_rotation_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.nanjing.sun-yat-sen-mausoleum",
@@ -2848,7 +2869,8 @@
         "foreign_passport_channel",
         "passport_accepted"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.xiamen.gulangyu-ferry",
@@ -2977,7 +2999,8 @@
       "needs_recheck_fields": [
         "seasonal_first_last_ferry_times"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.hangzhou.lingyin-feilaifeng",
@@ -3098,7 +3121,8 @@
       "needs_recheck_fields": [
         "foreign_passport_gate_vs_manual_lane"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.hangzhou.zhejiang-provincial-museum",
@@ -3225,7 +3249,8 @@
         "holiday_peak_reservation_trigger",
         "foreign_passport_entry_lane"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.lhasa.potala-palace",
@@ -3360,7 +3385,8 @@
         "non_winter_promo_offpeak_ticket_price_cny",
         "winter_tibet_post_2027_03_15_policy"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.harbin.ice-and-snow-world",
@@ -3499,7 +3525,8 @@
         "inpark_super_slide_ferris_wheel_booking_rules",
         "season_closing_date_2027"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.beijing.summer-palace",
@@ -3627,7 +3654,8 @@
       "needs_recheck_fields": [
         "window_includes_today",
         "release_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.zhengzhou.henan-museum",
@@ -3759,7 +3787,8 @@
         "extended_hours_permanent_status",
         "window_includes_today"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.guilin.li-river-cruise",
@@ -3892,7 +3921,8 @@
         "four_and_five_star_ticket_prices",
         "foreign_passport_online_booking",
         "offpeak_1100_1600_release_consistency"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.qingdao.laoshan-scenic-area",
@@ -4026,7 +4056,8 @@
         "passport_accepted",
         "offpeak_walkin_availability"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.chongqing.three-gorges-museum",
@@ -4163,7 +4194,8 @@
         "release_time",
         "foreign_passport_manual_lane_details"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.chongqing.dazu-rock-carvings",
@@ -4290,7 +4322,8 @@
         "release_time",
         "ticket_price_cny",
         "wechat_mini_program"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.chengdu.dujiangyan-irrigation-system",
@@ -4410,7 +4443,8 @@
         "window_includes_today",
         "release_time"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.xiamen.xiamen-university",
@@ -4538,7 +4572,8 @@
         "opening_hours_zh",
         "official_s1_2026_lottery_notice_url"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.wuhan.hubei-provincial-museum",
@@ -4671,7 +4706,8 @@
         "window_includes_today",
         "chime_bell_performance_ticket_price_cny"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.deyang.sanxingdui-museum",
@@ -4809,7 +4845,8 @@
         "inbound_email_wbyy_current_workflow",
         "extended_hours_seasonal_dates"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.lijiang.jade-dragon-snow-mountain-cableway",
@@ -4935,7 +4972,8 @@
         "ticket_price_cny",
         "foreign_passport_2026_separate_order_verification"
       ],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.beijing.universal-beijing-resort",
@@ -5065,7 +5103,8 @@
         "opening_hours_zh",
         "current_2026_tiered_price_calendar",
         "express_pass_dynamic_pricing"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.hongkong.disneyland",
@@ -5191,7 +5230,8 @@
         "ticket_price_cny",
         "ticket_price_hkd_by_tier",
         "monthly_closure_dates_calendar"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.hongkong.ocean-park",
@@ -5323,7 +5363,8 @@
         "release_time",
         "opening_hours_zh",
         "monthly_tuesday_exceptions"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.guangzhou.chimelong-resort",
@@ -5449,7 +5490,8 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.zhuhai.chimelong-ocean-kingdom",
@@ -5576,7 +5618,8 @@
         "opening_hours_zh",
         "ticket_price_cny",
         "hotel_early_entry_minutes_current"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.hangzhou.west-lake-cruise",
@@ -5694,7 +5737,8 @@
         "wechat_mini_program",
         "foreign_passport_online_wechat_support",
         "winter_last_boat_cutoff"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.leshan.mount-emei",
@@ -5818,7 +5862,8 @@
         "release_time",
         "opening_hours_zh",
         "ticket_2day_validity_s1_https_source"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.weinan.mount-huashan",
@@ -5933,7 +5978,8 @@
         "validity_48h_s1_confirmation",
         "foreign_passport_online_support_in_miniprogram",
         "cableway_and_shuttle_prices_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.zhoushan.mount-putuo",
@@ -6045,7 +6091,8 @@
         "ticket_price_cny",
         "foreign_passport_online_support_on_yimatong",
         "wugongzhi_ferry_first_last_schedule"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.altay.kanas-scenic-area",
@@ -6173,7 +6220,8 @@
         "ticket_price_cny",
         "foreign_passport_online_support_on_yuanxingwang",
         "baihaba_foreign_access_local_border_police_policy"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.haixi.chaka-salt-lake",
@@ -6307,7 +6355,8 @@
         "official_channel.wechat_mini_program",
         "peak_season_admission_price_2027",
         "peak_season_opening_hours_2027"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.zhangjiajie.tianmen-mountain",
@@ -6441,7 +6490,8 @@
         "cableway_renovation_reopening_date",
         "route_c_package_total_price_cny",
         "daily_ticketing_and_operating_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.taian.mount-taishan",
@@ -6575,7 +6625,8 @@
       "needs_recheck_fields": [
         "cableway_prices_cny",
         "2026_winter_trailhead_hours_adjustment"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.baishan.changbai-mountain",
@@ -6699,7 +6750,8 @@
       "needs_recheck_fields": [
         "opening_hours_zh",
         "south_slope_2027_reopening_date"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.nanping.mount-wuyi",
@@ -6815,7 +6867,8 @@
         "free_admission_policy_2027_extension",
         "bamboo_raft_and_bus_prices_s1",
         "foreign_passport_channel.online_booking_supported"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.anshun.huangguoshu-waterfall",
@@ -6948,7 +7001,8 @@
         "official_url_2026",
         "foreign_passport_channel.online_booking_supported",
         "winter_opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.leshan.giant-buddha",
@@ -7068,7 +7122,8 @@
         "winter_opening_hours_zh",
         "night_cruise_schedule_and_price",
         "foreign_passport_channel.online_booking_supported"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.luoyang.longmen-grottoes",
@@ -7201,7 +7256,8 @@
         "foreign_passport_channel.online_booking_supported",
         "night_tour_2027_reopening_date",
         "two_day_reentry_policy"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.datong.yungang-grottoes",
@@ -7353,7 +7409,8 @@
         "peak_season_opening_hours_zh",
         "foreign_passport_channel.online_booking_supported",
         "child_reservation_exception"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.aba.huanglong-scenic-area",
@@ -7508,7 +7565,8 @@
         "winter_reentry",
         "cableway_price",
         "foreign_passport_channel.passport_accepted"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.ganzi.daocheng-yading",
@@ -7628,7 +7686,8 @@
         "release_time",
         "peak_season_ticket_price_2027",
         "peak_season_opening_hours_2027"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.xian.shaanxi-history-museum-qinhan",
@@ -7763,7 +7822,8 @@
       "needs_recheck_fields": [
         "spring_festival_and_summer_2027_booking_switch",
         "summer_2027_extended_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.xian.song-of-everlasting-sorrow",
@@ -7894,7 +7954,8 @@
         "release_time",
         "ice_fire_2026_2027_exact_end_date",
         "classic_edition_2027_start_date_and_times"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.shanghai.legoland-resort",
@@ -8025,7 +8086,8 @@
         "release_time",
         "opening_hours_zh",
         "2026_2027_annual_pass_and_hotel_early_entry_perks"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.jiaxing.wuzhen-water-town",
@@ -8152,7 +8214,8 @@
         "release_time",
         "foreign_passport_channel.online_booking_supported",
         "world_internet_conference_2027_closure_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_s1.luoyang.museum",
@@ -8268,7 +8331,8 @@
         "foreign_passport_channel.passport_accepted",
         "foreign_passport_channel.passport_required",
         "foreign_passport_channel.online_booking_supported"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

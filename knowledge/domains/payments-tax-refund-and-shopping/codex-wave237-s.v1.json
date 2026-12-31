@@ -65,7 +65,8 @@
       "tags": [
         "微信与支付宝外卡绑定姓名核实",
         "Cardholder name when linking a card"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s237.payments_tax_shopping.sms-number",
@@ -78,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "境外号码注册微信支付的短信条件",
       "title_en": "International SMS for Weixin Pay",
@@ -128,7 +129,15 @@
       "tags": [
         "境外号码注册微信支付的短信条件",
         "International SMS for Weixin Pay"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

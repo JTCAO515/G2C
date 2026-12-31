@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "叶氏麻糍不裹黑芝麻粉，里面还有芝麻吗？",
       "title_en": "Does Ye’s mochi still contain sesame without the black coating?",
@@ -78,7 +78,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.huangzehe-peanut-soup",
@@ -91,7 +99,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "黄则和花生汤能到盛碗时才决定加糖吗？",
       "title_en": "Can Huang Ze He leave the sugar out when serving peanut soup?",
@@ -153,7 +161,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.gulangyu-bean-pastry",
@@ -166,7 +182,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "鼓浪屿馅饼用了木糖醇，豆馅还加糖吗？",
       "title_en": "Does a xylitol crust mean the Gulangyu pastry filling has no added sugar?",
@@ -228,7 +244,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.jianxinyuan-noodle-broth",
@@ -241,7 +265,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "建新园过桥米线不要肉片，汤还是荤的吗？",
       "title_en": "Does skipping the sliced meat make Jianxinyuan rice noodles vegetarian?",
@@ -302,7 +326,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.dianchi-mushroom-hotpot",
@@ -315,7 +347,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "滇池沿岸的菌子火锅，汤底也是菌汤吗？",
       "title_en": "What is under the mushrooms in a Dianchi stone hot pot?",
@@ -376,7 +408,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.shilin-buckwheat-honey",
@@ -389,7 +429,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "石林荞粑粑蘸蜂蜜，纯素点单先问哪一步？",
       "title_en": "Shilin buckwheat cakes · Is the honey only a dip?",
@@ -451,7 +491,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.gongcheng-oil-tea",
@@ -464,7 +512,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "恭城油茶里的花生是打进去的，还是端碗时加的？",
       "title_en": "Gongcheng oil tea · Where do the peanuts go?",
@@ -526,7 +574,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.shang-palace-swan",
@@ -539,7 +595,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "monthly",
       "title_zh": "桂林香宫的天鹅酥里包的是什么？",
       "title_en": "Shang Palace Guilin · What is inside the swan pastry?",
@@ -601,7 +657,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.shang-palace-fish",
@@ -614,7 +678,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "monthly",
       "title_zh": "桂林香宫“浓汤过桥桂鱼”里的桂花鱼是什么？",
       "title_en": "Guilin · What does guihua yu mean in Shang Palace’s soup?",
@@ -677,7 +741,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.sanba-ice-pop",
@@ -690,7 +762,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "哈尔滨三八冰棍里为什么要查面粉？",
       "title_en": "Harbin · Why check a Sanba ice pop for flour?",
@@ -754,7 +826,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.shangwei-red-sausage",
@@ -767,7 +847,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "哈尔滨商委红肠用的是什么肉？",
       "title_en": "Harbin · What meat goes into Shangwei red sausage?",
@@ -827,7 +907,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.jinsha-morel-soup",
@@ -840,7 +928,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "monthly",
       "title_zh": "杭州金沙厅羊肚菌炖汤里为什么要查干贝？",
       "title_en": "Hangzhou Jin Sha · Does the morel soup contain scallops?",
@@ -904,7 +992,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.jinsha-crab-pastry",
@@ -917,7 +1013,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "monthly",
       "title_zh": "杭州金沙厅蟹形酥和芝士挞，哪款列了蟹肉？",
       "title_en": "Jin Sha dim sum · Crab-shaped pastry or cheese tart?",
@@ -981,7 +1077,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.hangzhou-toon-walnut",
@@ -994,7 +1098,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "杭州春菜里，香椿拌豆腐也会放核桃吗？",
       "title_en": "Hangzhou · What else might be in Chinese toon and tofu salad?",
@@ -1058,7 +1162,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.qifangge-jade-bun",
@@ -1071,7 +1183,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "南京奇芳阁“什锦素菜包”的工艺里列了虾米吗？",
       "title_en": "Nanjing · Why ask about dried shrimp in Qifangge’s vegetable bun?",
@@ -1135,7 +1247,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.qifangge-duck-fat",
@@ -1148,7 +1268,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "南京奇芳阁鸭油酥烧饼的鸭油只刷在表面吗？",
       "title_en": "Nanjing Qifangge · Is duck fat only brushed on the shaobing?",
@@ -1209,7 +1329,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.yongheyuan-huilugan",
@@ -1222,7 +1350,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "南京永和园的如意回卤干只用豆干和豆芽吗？",
       "title_en": "Nanjing Yongheyuan · What simmers with the tofu and bean sprouts?",
@@ -1285,7 +1413,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f3.food_and_allergens.yongheyuan-four-pastries",
@@ -1298,7 +1434,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "南京永和园四味酥饼换成豆沙馅就能避开猪油吗？",
       "title_en": "Nanjing Yongheyuan · Does choosing red bean filling avoid lard?",
@@ -1361,7 +1497,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }
