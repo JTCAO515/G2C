@@ -19,15 +19,17 @@ Fail-closed invariants:
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 import hashlib
+import json
 import os
 import re
 import threading
-from typing import Any, Literal, Mapping
+from typing import Any, Callable, Iterator, Literal, Mapping, Protocol
 
-from .coupons import MemberCouponEngine
+from .coupons import CouponEngineProtocol, MemberCouponEngine
 from .disclosure import Quote, build_disclosure_snapshot, split_checkout_cart
 from .handoff_token import IssuedHandoffToken, WebToAppHandoffStore
 from .orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
@@ -56,6 +58,7 @@ from .suppliers.esim.base import (
 from .trip_pass import (
     InMemoryTripPassStore,
     TRIP_PASS_BY_SKU_ID,
+    TripPassStore,
 )
 
 WebPaymentRail = Literal['airwallex_hk', 'stripe_hk', 'stripe_us']
@@ -208,17 +211,348 @@ class WebCheckoutSession:
         }
 
 
-class WebCheckoutService:
-    """Orchestrates fail-closed dual-channel Web Checkout, eSIM fulfillment, Pass activation, and QR handoff."""
+class WebCheckoutSessionStore(Protocol):
+    is_persistent: bool
+
+    def get_by_request_id(self, user_id: str, client_request_id: str) -> WebCheckoutSession | None: ...
+    def insert_session(self, session: WebCheckoutSession) -> tuple[WebCheckoutSession, bool]: ...
+    def get_by_session_id(
+        self,
+        session_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> WebCheckoutSession | None: ...
+    def get_by_payment_intent_id(
+        self,
+        payment_intent_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> WebCheckoutSession | None: ...
+    def update_session(self, session: WebCheckoutSession) -> WebCheckoutSession: ...
+
+
+class InMemoryWebCheckoutSessionStore:
+    """Thread-safe in-memory Web Checkout session store for offline unit tests."""
 
     is_persistent: bool = False
+
+    def __init__(self) -> None:
+        self._lock = threading.RLock()
+        self._sessions: dict[str, WebCheckoutSession] = {}
+        self._by_req_id: dict[tuple[str, str], str] = {}
+        self._by_pi: dict[str, str] = {}
+
+    def get_by_request_id(self, user_id: str, client_request_id: str) -> WebCheckoutSession | None:
+        with self._lock:
+            sid = self._by_req_id.get((user_id, client_request_id))
+            return None if sid is None else self._sessions.get(sid)
+
+    def insert_session(self, session: WebCheckoutSession) -> tuple[WebCheckoutSession, bool]:
+        req_key = (session.user_id, session.client_request_id)
+        with self._lock:
+            existing_id = self._by_req_id.get(req_key)
+            if existing_id is not None:
+                return self._sessions[existing_id], False
+            self._sessions[session.session_id] = session
+            self._by_req_id[req_key] = session.session_id
+            self._by_pi[session.payment_intent_id] = session.session_id
+            return session, True
+
+    def get_by_session_id(
+        self,
+        session_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> WebCheckoutSession | None:
+        with self._lock:
+            session = self._sessions.get((session_id or '').strip())
+            if session is None:
+                return None
+            if caller_user_id is not None and session.user_id != caller_user_id:
+                return None
+            return session
+
+    def get_by_payment_intent_id(
+        self,
+        payment_intent_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> WebCheckoutSession | None:
+        with self._lock:
+            sid = self._by_pi.get((payment_intent_id or '').strip())
+            if sid is None:
+                return None
+            session = self._sessions.get(sid)
+            if session is None:
+                return None
+            if caller_user_id is not None and session.user_id != caller_user_id:
+                return None
+            return session
+
+    def update_session(self, session: WebCheckoutSession) -> WebCheckoutSession:
+        with self._lock:
+            self._sessions[session.session_id] = session
+            return session
+
+
+_WEB_CHECKOUT_SELECT_COLS = (
+    'session_id, client_request_id, user_id, sku_id, payment_rail, legal_entity, '
+    'payment_intent_id, client_secret, gross_amount_minor, discount_minor, net_amount_minor, '
+    'currency, native_usd_settlement, line_items_json, split_reasons, status, '
+    'esim_compatibility_acknowledged, entitlement_id, esim_order_id, esim_fulfillment_status, '
+    'coupon_ids, applied_coupon_id, created_at, confirmed_at'
+)
+_WEB_CHECKOUT_INSERT_COLS = _WEB_CHECKOUT_SELECT_COLS + ', updated_at'
+
+
+def _serialize_line_items(items: tuple[WebCheckoutLineItem, ...]) -> str:
+    return json.dumps([
+        {
+            'item_code': li.item_code,
+            'title_en': li.title_en,
+            'title_zh': li.title_zh,
+            'category': li.category,
+            'amount_minor': li.amount_minor,
+            'currency': li.currency,
+            'seller_name': li.seller_name,
+            'mor_entity': li.mor_entity,
+            'legal_entity': li.legal_entity,
+            'apple_policy_basis': li.apple_policy_basis,
+        }
+        for li in items
+    ])
+
+
+def _deserialize_line_items(raw: Any) -> tuple[WebCheckoutLineItem, ...]:
+    if not raw:
+        return ()
+    data = json.loads(raw) if isinstance(raw, str) else raw
+    return tuple(
+        WebCheckoutLineItem(
+            item_code=str(item['item_code']),
+            title_en=str(item['title_en']),
+            title_zh=str(item['title_zh']),
+            category=item['category'],
+            amount_minor=int(item['amount_minor']),
+            currency=str(item['currency']),
+            seller_name=str(item['seller_name']),
+            mor_entity=str(item['mor_entity']),
+            legal_entity=item['legal_entity'],
+            apple_policy_basis=str(item['apple_policy_basis']),
+        )
+        for item in data
+    )
+
+
+def _row_to_web_checkout(row: tuple[Any, ...]) -> WebCheckoutSession:
+    return WebCheckoutSession(
+        session_id=row[0],
+        client_request_id=row[1],
+        user_id=row[2],
+        sku_id=row[3],
+        payment_rail=row[4],
+        legal_entity=row[5],
+        payment_intent_id=row[6],
+        client_secret=row[7],
+        gross_amount_minor=int(row[8]),
+        discount_minor=int(row[9]),
+        net_amount_minor=int(row[10]),
+        currency=row[11],
+        native_usd_settlement=bool(row[12]),
+        line_items=_deserialize_line_items(row[13]),
+        split_reasons=tuple(row[14] or ()),
+        status=row[15],
+        esim_compatibility_acknowledged=bool(row[16]),
+        entitlement_id=row[17],
+        esim_order_id=row[18],
+        esim_fulfillment_status=row[19],
+        coupon_ids=tuple(row[20] or ()),
+        applied_coupon_id=row[21],
+        created_at=row[22],
+        confirmed_at=row[23],
+    )
+
+
+class PostgresWebCheckoutSessionStore:
+    """PostgreSQL 17 persistent Web Checkout session store (migration 0088, FORCE RLS)."""
+
+    is_persistent: bool = True
+
+    def __init__(
+        self,
+        conn: Any = None,
+        *,
+        connect_scoped: Callable[[str], Any] | None = None,
+        connect_webhook: Callable[[], Any] | None = None,
+    ) -> None:
+        if conn is None and connect_scoped is None:
+            raise ValueError('PostgresWebCheckoutSessionStore requires either conn or connect_scoped')
+        self._conn = conn
+        self._connect_scoped = connect_scoped
+        self._connect_webhook = connect_webhook
+
+    @contextmanager
+    def _connection(self, scope: str | None) -> Iterator[Any]:
+        if self._conn is not None:
+            yield self._conn
+            return
+        if scope is not None and self._connect_scoped is not None:
+            with self._connect_scoped(scope) as conn:
+                conn.execute("SELECT pg_catalog.set_config('cj.message_scope', %s, true)", (scope,))
+                yield conn
+            return
+        if self._connect_webhook is not None:
+            with self._connect_webhook() as conn:
+                yield conn
+            return
+        raise ValueError('scope or connect_webhook is required for PostgresWebCheckoutSessionStore operation')
+
+    def get_by_request_id(self, user_id: str, client_request_id: str) -> WebCheckoutSession | None:
+        with self._connection(user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_WEB_CHECKOUT_SELECT_COLS} FROM public.cj_commerce_web_checkouts '
+                    'WHERE user_id = %s AND client_request_id = %s AND erased_at IS NULL',
+                    (user_id, client_request_id),
+                )
+                row = cur.fetchone()
+        return None if row is None else _row_to_web_checkout(row)
+
+    def insert_session(self, session: WebCheckoutSession) -> tuple[WebCheckoutSession, bool]:
+        with self._connection(session.user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'INSERT INTO public.cj_commerce_web_checkouts ({_WEB_CHECKOUT_INSERT_COLS}) VALUES ('
+                    '%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s, '
+                    '%s, %s, %s, %s, %s, %s, %s, %s, %s'
+                    ') ON CONFLICT DO NOTHING '
+                    f'RETURNING {_WEB_CHECKOUT_SELECT_COLS}',
+                    (
+                        session.session_id,
+                        session.client_request_id,
+                        session.user_id,
+                        session.sku_id,
+                        session.payment_rail,
+                        session.legal_entity,
+                        session.payment_intent_id,
+                        session.client_secret,
+                        session.gross_amount_minor,
+                        session.discount_minor,
+                        session.net_amount_minor,
+                        session.currency,
+                        session.native_usd_settlement,
+                        _serialize_line_items(session.line_items),
+                        list(session.split_reasons),
+                        session.status,
+                        session.esim_compatibility_acknowledged,
+                        session.entitlement_id,
+                        session.esim_order_id,
+                        session.esim_fulfillment_status,
+                        list(session.coupon_ids),
+                        session.applied_coupon_id,
+                        session.created_at,
+                        session.confirmed_at,
+                        session.created_at,
+                    ),
+                )
+                inserted = cur.fetchone()
+                if inserted is not None:
+                    return _row_to_web_checkout(inserted), True
+                cur.execute(
+                    f'SELECT {_WEB_CHECKOUT_SELECT_COLS} FROM public.cj_commerce_web_checkouts '
+                    'WHERE user_id = %s AND client_request_id = %s AND erased_at IS NULL',
+                    (session.user_id, session.client_request_id),
+                )
+                existing_row = cur.fetchone()
+        if existing_row is None:
+            raise WebCheckoutValidationError('checkout session conflict (payment_intent_id or request_id)')
+        return _row_to_web_checkout(existing_row), False
+
+    def get_by_session_id(
+        self,
+        session_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> WebCheckoutSession | None:
+        with self._connection(caller_user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_WEB_CHECKOUT_SELECT_COLS} FROM public.cj_commerce_web_checkouts '
+                    'WHERE session_id = %s AND erased_at IS NULL',
+                    ((session_id or '').strip(),),
+                )
+                row = cur.fetchone()
+        if row is None:
+            return None
+        sess = _row_to_web_checkout(row)
+        if caller_user_id is not None and sess.user_id != caller_user_id:
+            return None
+        return sess
+
+    def get_by_payment_intent_id(
+        self,
+        payment_intent_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> WebCheckoutSession | None:
+        with self._connection(caller_user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_WEB_CHECKOUT_SELECT_COLS} FROM public.cj_commerce_web_checkouts '
+                    'WHERE payment_intent_id = %s AND erased_at IS NULL',
+                    ((payment_intent_id or '').strip(),),
+                )
+                row = cur.fetchone()
+        if row is None:
+            return None
+        sess = _row_to_web_checkout(row)
+        if caller_user_id is not None and sess.user_id != caller_user_id:
+            return None
+        return sess
+
+    def update_session(self, session: WebCheckoutSession) -> WebCheckoutSession:
+        stamp = _utc_now()
+        with self._connection(session.user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    'SELECT session_id FROM public.cj_commerce_web_checkouts '
+                    'WHERE session_id = %s AND erased_at IS NULL FOR UPDATE',
+                    (session.session_id,),
+                )
+                if cur.fetchone() is None:
+                    raise LookupError('web checkout session not found')
+                cur.execute(
+                    'UPDATE public.cj_commerce_web_checkouts '
+                    'SET status = %s, entitlement_id = %s, esim_order_id = %s, '
+                    'esim_fulfillment_status = %s, coupon_ids = %s, applied_coupon_id = %s, '
+                    'confirmed_at = %s, updated_at = %s '
+                    f'WHERE session_id = %s RETURNING {_WEB_CHECKOUT_SELECT_COLS}',
+                    (
+                        session.status,
+                        session.entitlement_id,
+                        session.esim_order_id,
+                        session.esim_fulfillment_status,
+                        list(session.coupon_ids),
+                        session.applied_coupon_id,
+                        session.confirmed_at,
+                        stamp,
+                        session.session_id,
+                    ),
+                )
+                return _row_to_web_checkout(cur.fetchone())
+
+
+class WebCheckoutService:
+    """Orchestrates fail-closed dual-channel Web Checkout, eSIM fulfillment, Pass activation, and QR handoff."""
 
     def __init__(
         self,
         *,
-        trip_pass_store: InMemoryTripPassStore,
-        coupon_engine: MemberCouponEngine,
+        trip_pass_store: TripPassStore,
+        coupon_engine: CouponEngineProtocol,
         handoff_store: WebToAppHandoffStore,
+        session_store: WebCheckoutSessionStore | None = None,
+        voice_wallet_port: Any | None = None,
         airwallex_client: AirwallexHKCheckoutClient | None = None,
         stripe_client: StripeCheckoutClient | None = None,
         order_repo: OrderRepository | None = None,
@@ -229,6 +563,10 @@ class WebCheckoutService:
         self._trip_pass_store = trip_pass_store
         self._coupon_engine = coupon_engine
         self._handoff_store = handoff_store
+        self._session_store: WebCheckoutSessionStore = (
+            session_store if session_store is not None else InMemoryWebCheckoutSessionStore()
+        )
+        self._voice_wallet_port = voice_wallet_port
         self._airwallex_client = airwallex_client
         self._stripe_client = stripe_client
         self._order_repo = order_repo
@@ -236,11 +574,16 @@ class WebCheckoutService:
         self._capability_registry = capability_registry or CapabilityRegistry()
         self._manual_followup_queue = manual_followup_queue
         self._lock = threading.RLock()
-        self._sessions: dict[str, WebCheckoutSession] = {}
-        self._by_req_id: dict[tuple[str, str], str] = {}
-        self._by_pi: dict[str, str] = {}
         self._in_flight_req_keys: set[tuple[str, str]] = set()
         self._confirming_sessions: set[str] = set()
+
+    @property
+    def is_persistent(self) -> bool:
+        return bool(
+            getattr(self._session_store, 'is_persistent', False)
+            and getattr(self._trip_pass_store, 'is_persistent', False)
+            and getattr(self._coupon_engine, 'is_persistent', False)
+        )
 
     def _starter_pack_esim_ready(
         self,
@@ -335,9 +678,8 @@ class WebCheckoutService:
 
         req_key = (clean_user, clean_req)
         with self._lock:
-            existing_id = self._by_req_id.get(req_key)
-            if existing_id is not None:
-                existing = self._sessions[existing_id]
+            existing = self._session_store.get_by_request_id(clean_user, clean_req)
+            if existing is not None:
                 if existing.sku_id != clean_sku or existing.payment_rail != rail:
                     raise WebCheckoutValidationError('client_request_id already bound to another checkout session')
                 return existing, False
@@ -495,11 +837,10 @@ class WebCheckoutService:
                 esim_compatibility_acknowledged=esim_compatibility_acknowledged,
                 created_at=stamp,
             )
-            with self._lock:
-                self._sessions[session.session_id] = session
-                self._by_req_id[req_key] = session.session_id
-                self._by_pi[pi_id] = session.session_id
-            return session, True
+            stored, created = self._session_store.insert_session(session)
+            if not created and (stored.sku_id != clean_sku or stored.payment_rail != rail):
+                raise WebCheckoutValidationError('client_request_id already bound to another checkout session')
+            return stored, created
         finally:
             with self._lock:
                 self._in_flight_req_keys.discard(req_key)
@@ -509,17 +850,18 @@ class WebCheckoutService:
         *,
         session_id: str | None = None,
         payment_intent_id: str | None = None,
+        caller_user_id: str | None = None,
     ) -> WebCheckoutSession | None:
-        with self._lock:
-            if session_id:
-                found = self._sessions.get(session_id.strip())
-                if found is not None:
-                    return found
-            if payment_intent_id:
-                sid = self._by_pi.get(payment_intent_id.strip())
-                if sid is not None:
-                    return self._sessions.get(sid)
-            return None
+        if session_id:
+            found = self._session_store.get_by_session_id(session_id.strip(), caller_user_id=caller_user_id)
+            if found is not None:
+                return found
+        if payment_intent_id:
+            return self._session_store.get_by_payment_intent_id(
+                payment_intent_id.strip(),
+                caller_user_id=caller_user_id,
+            )
+        return None
 
     def _provision_starter_pack_esim(
         self,
@@ -678,9 +1020,12 @@ class WebCheckoutService:
             # Phase 2: Perform external eSIM supplier provisioning OUTSIDE self._lock!
             esim_order_id, esim_status = self._provision_starter_pack_esim(session, now=stamp)
 
-            # Phase 3: Re-acquire lock to commit entitlement, coupons, and final session state atomically.
+            # Phase 3: Re-acquire lock to commit entitlement, coupons, voice pass grant, and final session state atomically.
             with self._lock:
-                latest = self._sessions.get(session.session_id, session)
+                latest = self._session_store.get_by_session_id(
+                    session.session_id,
+                    caller_user_id=session.user_id,
+                ) or session
                 if latest.status in ('failed', 'refunded'):
                     return latest
                 if latest.status == 'confirmed':
@@ -697,6 +1042,14 @@ class WebCheckoutService:
                     activated_at=stamp,
                 )
                 coupons = self._coupon_engine.issue_for_entitlement(entitlement, now=stamp)
+                if self._voice_wallet_port is not None:
+                    self._voice_wallet_port.grant_trip_pass_minutes(
+                        account_id=latest.user_id,
+                        sku_id=entitlement.sku_id,
+                        entitlement_id=entitlement.entitlement_id,
+                        expires_at=entitlement.expires_at,
+                        now=stamp,
+                    )
                 confirmed = replace(
                     latest,
                     status='confirmed',
@@ -706,8 +1059,7 @@ class WebCheckoutService:
                     coupon_ids=tuple(c.coupon_id for c in coupons),
                     confirmed_at=stamp,
                 )
-                self._sessions[latest.session_id] = confirmed
-                return confirmed
+                return self._session_store.update_session(confirmed)
         finally:
             with self._lock:
                 self._confirming_sessions.discard(session.session_id)
@@ -728,23 +1080,39 @@ class WebCheckoutService:
             if session is None:
                 raise LookupError('web checkout session not found')
             if session.entitlement_id:
-                self._trip_pass_store.revoke(session.entitlement_id, reason=reason, now=stamp)
-                self._coupon_engine.void_unredeemed_for_entitlement(session.entitlement_id, now=stamp)
+                self._trip_pass_store.revoke(
+                    session.entitlement_id,
+                    reason=reason,
+                    now=stamp,
+                    owner_user_id=session.user_id,
+                )
+                self._coupon_engine.void_unredeemed_for_entitlement(
+                    session.entitlement_id,
+                    now=stamp,
+                    caller_user_id=session.user_id,
+                )
+                if self._voice_wallet_port is not None:
+                    self._voice_wallet_port.revoke_trip_pass_minutes(
+                        account_id=session.user_id,
+                        entitlement_id=session.entitlement_id,
+                        now=stamp,
+                    )
             if session.esim_order_id:
-                self._coupon_engine.reverse_redemptions_for_order(session.esim_order_id, now=stamp)
-            self._coupon_engine.reverse_redemptions_for_order(session.session_id, now=stamp)
+                self._coupon_engine.reverse_redemptions_for_order(
+                    session.esim_order_id,
+                    now=stamp,
+                    caller_user_id=session.user_id,
+                )
+            self._coupon_engine.reverse_redemptions_for_order(
+                session.session_id,
+                now=stamp,
+                caller_user_id=session.user_id,
+            )
             updated = replace(session, status=target_status)
-            self._sessions[session.session_id] = updated
-            return updated
+            return self._session_store.update_session(updated)
 
     def get_session(self, session_id: str, *, caller_user_id: str | None = None) -> WebCheckoutSession | None:
-        with self._lock:
-            session = self._sessions.get((session_id or '').strip())
-            if session is None:
-                return None
-            if caller_user_id is not None and session.user_id != caller_user_id:
-                return None
-            return session
+        return self._session_store.get_by_session_id((session_id or '').strip(), caller_user_id=caller_user_id)
 
     def issue_handoff_qr(
         self,

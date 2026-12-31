@@ -66,11 +66,11 @@ _TELECOM_ICCID_RE = re.compile(r'89[0-9]{16,18}')
 # values can never spoof an internal ID):
 # 32-hex: co_=order_id, cl_=entry_id, sb_=batch_id, ac_=click_id, ed_=deposit_id, er_=receipt_id,
 #         ep_=expense_pack_id, med_=medication_id, tp_=trip_pass_entitlement_id, cp_=coupon_id,
-#         wc_=web_checkout_session_id, ht_=handoff_token_id
+#         wc_=web_checkout_session_id, ht_=handoff_token_id, vl_=voice_ledger_id, vs_=voice_session_id
 # 24-hex: qe_=esim_quote_id, qh_=hotel_quote_id, qt_=transfer_quote_id, mf_=manual_followup_id, ea_=esim_access_req_id
 # 12-hex or 24-hex: qsf_dom_ / qsf_intl_ = SF Express quote_id
 _OPAQUE_32HEX_ID_RE = re.compile(
-    r'^(?:co|cl|sb|ac|ed|er|ep|med|tp|cp|wc|ht)_([0-9a-f]{32})\Z',
+    r'^(?:co|cl|sb|ac|ed|er|ep|med|tp|cp|wc|ht|vl|vs)_([0-9a-f]{32})\Z',
     re.ASCII,
 )
 _OPAQUE_24HEX_ID_RE = re.compile(
@@ -78,7 +78,7 @@ _OPAQUE_24HEX_ID_RE = re.compile(
     re.ASCII,
 )
 _OPAQUE_PREFIX_TOKEN_RE = re.compile(
-    r'(?i)(?<![A-Za-z0-9])((?:co|cl|sb|ac|ed|er|ep|med|tp|cp|wc|ht|qe|qh|qt|mf|ea|qsf_(?:dom|intl))_([0-9a-f]{12,40}))(?![A-Za-z0-9])'
+    r'(?i)(?<![A-Za-z0-9])((?:co|cl|sb|ac|ed|er|ep|med|tp|cp|wc|ht|vl|vs|qe|qh|qt|mf|ea|qsf_(?:dom|intl))_([0-9a-f]{12,40}))(?![A-Za-z0-9])'
 )
 _OPAQUE_ID_KEY_WHITELIST = frozenset((
     'order_id',
@@ -102,6 +102,9 @@ _OPAQUE_ID_KEY_WHITELIST = frozenset((
     'esim_order_id',
     'starter_pack_session_id',
     'client_request_id',
+    'ledger_id',
+    'call_session_id',
+    'reversal_of_ledger_id',
 ))
 _SAFE_PREFIX_RE = re.compile(r'^[a-z][a-z0-9_]{0,15}\Z', re.ASCII)
 

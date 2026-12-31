@@ -698,6 +698,14 @@
       "sha256": "1bcd807bd4903268fa8b76b4d9f5b32d4aca38b41dbb0ebd33e1c0a351d64f34",
       "down": "backend/migrations/down/0087_proactive_2_0.down.sql",
       "down_sha256": "123b7ee8f00da1ce51ec94d555eedefad47b223f5b513c134688f13b597f3a58"
+    },
+    {
+      "version": 88,
+      "name": "commerce_and_voice_ledger",
+      "file": "backend/migrations/0088_commerce_and_voice_ledger.sql",
+      "sha256": "f60e4ca34e17cb2f6eb3703ec908e33051725774524bec55975e941b78bf8c48",
+      "down": "backend/migrations/down/0088_commerce_and_voice_ledger.down.sql",
+      "down_sha256": "8b858440f97021f10cc1e930c2cbd297d7b9208c2a3cf6bea230b9733e2494f4"
     }
   ]
 }

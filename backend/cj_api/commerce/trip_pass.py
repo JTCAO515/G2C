@@ -11,13 +11,14 @@ Apple compliance & accounting boundaries (strictly enforced):
 from __future__ import annotations
 
 import base64
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
 import threading
-from typing import Any, Literal, Mapping, Protocol, Sequence
+from typing import Any, Callable, Iterator, Literal, Mapping, Protocol, Sequence
 
 from cryptography import x509
 from cryptography.exceptions import InvalidSignature
@@ -108,6 +109,7 @@ class X5cAppleStoreKitJwsVerifier:
         expected_bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
         allowed_environments: Sequence[str] = ('Production', 'Sandbox'),
         required_leaf_oid: str | None = APPLE_STOREKIT_LEAF_OID,
+        allowed_product_ids: Sequence[str] | frozenset[str] | None = None,
     ) -> None:
         if not trusted_root_certs_pem:
             raise AppleIapVerifierNotConfiguredError('at least one trusted Apple Root CA cert is required')
@@ -126,9 +128,19 @@ class X5cAppleStoreKitJwsVerifier:
             if required_leaf_oid is not None and required_leaf_oid.strip()
             else None
         )
+        self._allowed_product_ids = (
+            frozenset(p.strip() for p in allowed_product_ids if p.strip())
+            if allowed_product_ids is not None
+            else None
+        )
 
     @classmethod
-    def from_env(cls, env: Mapping[str, str] | None = None) -> 'X5cAppleStoreKitJwsVerifier | None':
+    def from_env(
+        cls,
+        env: Mapping[str, str] | None = None,
+        *,
+        allowed_product_ids: Sequence[str] | frozenset[str] | None = None,
+    ) -> 'X5cAppleStoreKitJwsVerifier | None':
         source = os.environ if env is None else env
         raw_pem = (source.get(ENV_APPLE_IAP_ROOT_CERT_PEM) or '').strip()
         if not raw_pem:
@@ -140,6 +152,7 @@ class X5cAppleStoreKitJwsVerifier:
             expected_bundle_id=bundle_id,
             allowed_environments=[e.strip() for e in raw_envs if e.strip()],
             required_leaf_oid=APPLE_STOREKIT_LEAF_OID,
+            allowed_product_ids=allowed_product_ids,
         )
 
     @staticmethod
@@ -284,7 +297,12 @@ class X5cAppleStoreKitJwsVerifier:
         if environment not in self._allowed_environments:
             raise AppleIapVerificationError(f'JWS environment not permitted: {environment!r}')
         product_id = str(payload.get('productId') or '').strip()
-        if product_id not in TRIP_PASS_BY_APPLE_PRODUCT_ID:
+        valid_products = (
+            self._allowed_product_ids
+            if self._allowed_product_ids is not None
+            else TRIP_PASS_BY_APPLE_PRODUCT_ID
+        )
+        if product_id not in valid_products:
             raise AppleIapVerificationError(f'unknown Apple productId in JWS: {product_id!r}')
         tx_id = str(payload.get('transactionId') or '').strip()
         orig_tx_id = str(payload.get('originalTransactionId') or tx_id).strip()
@@ -340,6 +358,7 @@ class TripPassSku:
     concierge_credits: int
     includes_24_7_human: bool
     includes_expense_export: bool
+    voice_minutes_included: int = 0
 
     @property
     def price_display_usd(self) -> str:
@@ -360,6 +379,7 @@ class TripPassSku:
             'seat_count': self.seat_count,
             'highlighted': self.highlighted,
             'concierge_credits': self.concierge_credits,
+            'voice_minutes_included': self.voice_minutes_included,
             'includes_24_7_human': self.includes_24_7_human,
             'includes_expense_export': self.includes_expense_export,
             'member_physical_service_coupons': {
@@ -391,6 +411,7 @@ TRIP_PASS_CATALOG: tuple[TripPassSku, ...] = (
         concierge_credits=1,
         includes_24_7_human=False,
         includes_expense_export=False,
+        voice_minutes_included=30,
     ),
     TripPassSku(
         sku_id='pass_explorer_14d',
@@ -409,6 +430,7 @@ TRIP_PASS_CATALOG: tuple[TripPassSku, ...] = (
         concierge_credits=2,
         includes_24_7_human=False,
         includes_expense_export=True,
+        voice_minutes_included=60,
     ),
     TripPassSku(
         sku_id='pass_explorer_30d',
@@ -427,6 +449,7 @@ TRIP_PASS_CATALOG: tuple[TripPassSku, ...] = (
         concierge_credits=3,
         includes_24_7_human=False,
         includes_expense_export=True,
+        voice_minutes_included=120,
     ),
     TripPassSku(
         sku_id='pass_duo_14d',
@@ -445,6 +468,7 @@ TRIP_PASS_CATALOG: tuple[TripPassSku, ...] = (
         concierge_credits=3,
         includes_24_7_human=False,
         includes_expense_export=True,
+        voice_minutes_included=120,
     ),
     TripPassSku(
         sku_id='pass_guardian_14d',
@@ -463,6 +487,7 @@ TRIP_PASS_CATALOG: tuple[TripPassSku, ...] = (
         concierge_credits=5,
         includes_24_7_human=True,
         includes_expense_export=True,
+        voice_minutes_included=200,
     ),
     TripPassSku(
         sku_id='pass_business_annual',
@@ -481,6 +506,7 @@ TRIP_PASS_CATALOG: tuple[TripPassSku, ...] = (
         concierge_credits=8,
         includes_24_7_human=False,
         includes_expense_export=True,
+        voice_minutes_included=200,
     ),
 )
 
@@ -784,9 +810,19 @@ class InMemoryTripPassStore:
             self._by_tx_key[tx_key] = entitlement.entitlement_id
             return entitlement, True
 
-    def get(self, entitlement_id: str) -> TripPassEntitlement | None:
+    def get(
+        self,
+        entitlement_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> TripPassEntitlement | None:
         with self._lock:
-            return self._by_id.get(entitlement_id)
+            ent = self._by_id.get(entitlement_id)
+            if ent is None:
+                return None
+            if caller_user_id is not None and ent.user_id != caller_user_id and ent.companion_user_id != caller_user_id:
+                return None
+            return ent
 
     def revoke(
         self,
@@ -794,13 +830,14 @@ class InMemoryTripPassStore:
         *,
         reason: str = 'refunded',
         now: datetime | None = None,
+        owner_user_id: str | None = None,
     ) -> TripPassEntitlement:
         stamp = _utc_now() if now is None else _require_aware_utc(now, 'now')
         clean_reason = (reason or 'refunded').strip()[:64]
         assert_no_sensitive_data(clean_reason, context='trip_pass.revocation_reason')
         with self._lock:
             existing = self._by_id.get(entitlement_id)
-            if existing is None:
+            if existing is None or (owner_user_id is not None and existing.user_id != owner_user_id):
                 raise LookupError(f'Trip Pass entitlement not found: {entitlement_id}')
             if existing.revoked_at is not None:
                 return existing
@@ -846,4 +883,457 @@ class InMemoryTripPassStore:
             for e in self._by_id.values():
                 if e.revoked_at is None:
                     totals[e.ledger_domain] += e.gross_amount_minor
+        return totals
+
+
+class TripPassStore(Protocol):
+    is_persistent: bool
+
+    def activate_from_verified_apple_jws(
+        self,
+        *,
+        user_id: str,
+        verified_tx: VerifiedAppleTransaction,
+    ) -> tuple[TripPassEntitlement, bool]: ...
+    def activate_from_apple_iap(
+        self,
+        *,
+        user_id: str,
+        product_id_or_sku: str,
+        apple_transaction_id: str,
+        purchased_at: datetime,
+        expires_at: datetime | None = None,
+        revoked_at: datetime | None = None,
+    ) -> tuple[TripPassEntitlement, bool]: ...
+    def activate_from_web_checkout(
+        self,
+        *,
+        user_id: str,
+        sku_id: str,
+        checkout_session_id: str,
+        legal_entity: LegalEntity,
+        gross_amount_minor: int,
+        currency: str,
+        activated_at: datetime,
+    ) -> tuple[TripPassEntitlement, bool]: ...
+    def bind_companion(
+        self,
+        *,
+        entitlement_id: str,
+        owner_user_id: str,
+        companion_user_id: str,
+        now: datetime | None = None,
+    ) -> TripPassEntitlement: ...
+    def get(
+        self,
+        entitlement_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> TripPassEntitlement | None: ...
+    def revoke(
+        self,
+        entitlement_id: str,
+        *,
+        reason: str = 'refunded',
+        now: datetime | None = None,
+        owner_user_id: str | None = None,
+    ) -> TripPassEntitlement: ...
+    def list_for_user(self, user_id: str) -> tuple[TripPassEntitlement, ...]: ...
+    def active_entitlement_for_user(
+        self,
+        user_id: str,
+        *,
+        now: datetime | None = None,
+    ) -> TripPassEntitlement | None: ...
+    def ledger_totals_by_domain(self) -> dict[PassLedgerDomain, int]: ...
+
+
+_ENTITLEMENT_SELECT_COLS = (
+    'entitlement_id, user_id, sku_id, apple_product_id, source_channel, ledger_domain, '
+    'legal_entity, external_transaction_ref, gross_amount_minor, currency, '
+    'activated_at, expires_at, revoked_at, revocation_reason, companion_user_id'
+)
+_ENTITLEMENT_INSERT_COLS = (
+    'entitlement_id, user_id, sku_id, apple_product_id, source_channel, ledger_domain, '
+    'legal_entity, external_transaction_ref, gross_amount_minor, currency, '
+    'activated_at, expires_at, revoked_at, revocation_reason, companion_user_id, '
+    'created_at, updated_at'
+)
+
+
+def _row_to_entitlement(row: tuple[Any, ...]) -> TripPassEntitlement:
+    return TripPassEntitlement(
+        entitlement_id=row[0],
+        user_id=row[1],
+        sku_id=row[2],
+        apple_product_id=row[3],
+        source_channel=row[4],
+        ledger_domain=row[5],
+        legal_entity=row[6],
+        external_transaction_ref=row[7],
+        gross_amount_minor=int(row[8]),
+        currency=row[9],
+        activated_at=row[10],
+        expires_at=row[11],
+        revoked_at=row[12],
+        revocation_reason=row[13],
+        companion_user_id=row[14],
+    )
+
+
+class PostgresTripPassStore:
+    """PostgreSQL 17 persistent Trip Pass entitlement store (migration 0088, FORCE RLS)."""
+
+    is_persistent: bool = True
+
+    def __init__(
+        self,
+        conn: Any = None,
+        *,
+        connect_scoped: Callable[[str], Any] | None = None,
+        connect_owner: Callable[[], Any] | None = None,
+    ) -> None:
+        if conn is None and connect_scoped is None:
+            raise ValueError('PostgresTripPassStore requires either conn or connect_scoped')
+        self._conn = conn
+        self._connect_scoped = connect_scoped
+        self._connect_owner = connect_owner
+
+    @contextmanager
+    def _connection(self, scope: str | None) -> Iterator[Any]:
+        if self._conn is not None:
+            yield self._conn
+            return
+        if scope is not None and self._connect_scoped is not None:
+            with self._connect_scoped(scope) as conn:
+                conn.execute("SELECT pg_catalog.set_config('cj.message_scope', %s, true)", (scope,))
+                yield conn
+            return
+        if self._connect_owner is not None:
+            with self._connect_owner() as conn:
+                yield conn
+            return
+        raise ValueError('scope is required for connect_scoped PostgresTripPassStore operation')
+
+    def activate_from_verified_apple_jws(
+        self,
+        *,
+        user_id: str,
+        verified_tx: VerifiedAppleTransaction,
+    ) -> tuple[TripPassEntitlement, bool]:
+        sku = lookup_trip_pass(verified_tx.product_id)
+        if sku is None:
+            raise ValueError(f'unknown Trip Pass product: {verified_tx.product_id!r}')
+        computed_expiry = verified_tx.purchase_date + timedelta(days=sku.duration_days)
+        if sku.billing_kind == 'auto_renewable_yearly' and verified_tx.expires_date is not None:
+            max_exp = verified_tx.purchase_date + timedelta(days=370)
+            computed_expiry = min(max(verified_tx.expires_date, verified_tx.purchase_date + timedelta(days=1)), max_exp)
+        return self._activate(
+            user_id=user_id,
+            sku=sku,
+            source_channel='apple_iap',
+            ledger_domain='apple_iap_digital',
+            legal_entity='CN_GZ',
+            external_transaction_ref=verified_tx.transaction_id,
+            gross_amount_minor=sku.price_usd_minor,
+            currency='USD',
+            activated_at=verified_tx.purchase_date,
+            expires_at=computed_expiry,
+            revoked_at=verified_tx.revocation_date,
+        )
+
+    def activate_from_apple_iap(
+        self,
+        *,
+        user_id: str,
+        product_id_or_sku: str,
+        apple_transaction_id: str,
+        purchased_at: datetime,
+        expires_at: datetime | None = None,
+        revoked_at: datetime | None = None,
+    ) -> tuple[TripPassEntitlement, bool]:
+        sku = lookup_trip_pass(product_id_or_sku)
+        if sku is None:
+            raise ValueError(f'unknown Trip Pass product/sku: {product_id_or_sku!r}')
+        return self._activate(
+            user_id=user_id,
+            sku=sku,
+            source_channel='apple_iap',
+            ledger_domain='apple_iap_digital',
+            legal_entity='CN_GZ',
+            external_transaction_ref=apple_transaction_id,
+            gross_amount_minor=sku.price_usd_minor,
+            currency='USD',
+            activated_at=purchased_at,
+            expires_at=expires_at,
+            revoked_at=revoked_at,
+        )
+
+    def activate_from_web_checkout(
+        self,
+        *,
+        user_id: str,
+        sku_id: str,
+        checkout_session_id: str,
+        legal_entity: LegalEntity,
+        gross_amount_minor: int,
+        currency: str,
+        activated_at: datetime,
+    ) -> tuple[TripPassEntitlement, bool]:
+        if legal_entity not in ('HK', 'US_NM'):
+            raise TripPassComplianceError(
+                f'Web digital Trip Pass checkout requires HK or US_NM entity, got {legal_entity!r}'
+            )
+        sku = lookup_trip_pass(sku_id)
+        if sku is None:
+            raise ValueError(f'unknown Trip Pass sku: {sku_id!r}')
+        if type(gross_amount_minor) is not int or gross_amount_minor <= 0:
+            raise ValueError('gross_amount_minor must be a positive integer')
+        if currency != 'USD':
+            raise ValueError('web Trip Pass pricing must be settled in USD')
+        return self._activate(
+            user_id=user_id,
+            sku=sku,
+            source_channel='web_checkout',
+            ledger_domain='web_digital_pass',
+            legal_entity=legal_entity,
+            external_transaction_ref=checkout_session_id,
+            gross_amount_minor=gross_amount_minor,
+            currency=currency,
+            activated_at=activated_at,
+            expires_at=None,
+            revoked_at=None,
+        )
+
+    def _activate(
+        self,
+        *,
+        user_id: str,
+        sku: TripPassSku,
+        source_channel: PassSourceChannel,
+        ledger_domain: PassLedgerDomain,
+        legal_entity: LegalEntity,
+        external_transaction_ref: str,
+        gross_amount_minor: int,
+        currency: str,
+        activated_at: datetime,
+        expires_at: datetime | None,
+        revoked_at: datetime | None,
+    ) -> tuple[TripPassEntitlement, bool]:
+        clean_user = (user_id or '').strip()
+        clean_tx = (external_transaction_ref or '').strip()
+        if not clean_user or len(clean_user) > 256:
+            raise ValueError('invalid user_id')
+        if not _SAFE_TX_REF_RE.fullmatch(clean_tx):
+            raise ValueError('invalid external_transaction_ref')
+        if not (source_channel == 'apple_iap' and _APPLE_NUMERIC_TX_RE.fullmatch(clean_tx)):
+            assert_no_sensitive_data(clean_tx, context='trip_pass.external_transaction_ref')
+        act_utc = _require_aware_utc(activated_at, 'activated_at')
+        exp_utc = (
+            act_utc + timedelta(days=sku.duration_days)
+            if expires_at is None
+            else _require_aware_utc(expires_at, 'expires_at')
+        )
+        if exp_utc <= act_utc:
+            raise ValueError('expires_at must be strictly after activated_at')
+        rev_utc = _require_aware_utc(revoked_at, 'revoked_at') if revoked_at is not None else None
+        rev_reason = 'apple_revocation' if rev_utc is not None else None
+        entitlement_id = generate_safe_opaque_id('tp', 16)
+        stamp = _utc_now()
+
+        with self._connection(clean_user) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'INSERT INTO public.cj_commerce_entitlements ({_ENTITLEMENT_INSERT_COLS}) VALUES ('
+                    '%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s'
+                    ') ON CONFLICT (source_channel, external_transaction_ref) DO NOTHING '
+                    f'RETURNING {_ENTITLEMENT_SELECT_COLS}',
+                    (
+                        entitlement_id,
+                        clean_user,
+                        sku.sku_id,
+                        sku.apple_product_id,
+                        source_channel,
+                        ledger_domain,
+                        legal_entity,
+                        clean_tx,
+                        gross_amount_minor,
+                        currency,
+                        act_utc,
+                        exp_utc,
+                        rev_utc,
+                        rev_reason,
+                        stamp,
+                        stamp,
+                    ),
+                )
+                inserted = cur.fetchone()
+                if inserted is not None:
+                    return _row_to_entitlement(inserted), True
+
+                cur.execute(
+                    f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
+                    'WHERE source_channel = %s AND external_transaction_ref = %s FOR UPDATE',
+                    (source_channel, clean_tx),
+                )
+                existing_row = cur.fetchone()
+                if existing_row is None:
+                    raise TripPassComplianceError('transaction_ref already bound to another user or sku')
+                existing = _row_to_entitlement(existing_row)
+                if existing.user_id != clean_user or existing.sku_id != sku.sku_id:
+                    raise TripPassComplianceError('transaction_ref already bound to another user or sku')
+                if rev_utc is not None and existing.revoked_at is None:
+                    cur.execute(
+                        'UPDATE public.cj_commerce_entitlements '
+                        'SET revoked_at = %s, revocation_reason = %s, updated_at = %s '
+                        f'WHERE entitlement_id = %s RETURNING {_ENTITLEMENT_SELECT_COLS}',
+                        (rev_utc, 'apple_revocation', stamp, existing.entitlement_id),
+                    )
+                    updated_row = cur.fetchone()
+                    return _row_to_entitlement(updated_row), False
+                return existing, False
+
+    def bind_companion(
+        self,
+        *,
+        entitlement_id: str,
+        owner_user_id: str,
+        companion_user_id: str,
+        now: datetime | None = None,
+    ) -> TripPassEntitlement:
+        clean_owner = (owner_user_id or '').strip()
+        clean_companion = (companion_user_id or '').strip()
+        if not clean_owner or not clean_companion or len(clean_companion) > 256:
+            raise ValueError('valid owner_user_id and companion_user_id are required')
+        if clean_owner == clean_companion:
+            raise ValueError('companion_user_id must differ from owner_user_id')
+        assert_no_sensitive_data(clean_companion, context='trip_pass.companion_user_id')
+        current = _utc_now() if now is None else _require_aware_utc(now, 'now')
+
+        with self._connection(clean_owner) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
+                    'WHERE entitlement_id = %s FOR UPDATE',
+                    (entitlement_id,),
+                )
+                row = cur.fetchone()
+                if row is None:
+                    raise LookupError('Trip Pass entitlement not found for owner')
+                existing = _row_to_entitlement(row)
+                if existing.user_id != clean_owner:
+                    raise LookupError('Trip Pass entitlement not found for owner')
+                if not existing.is_active(current):
+                    raise TripPassComplianceError('cannot bind companion to inactive or revoked Trip Pass')
+                sku = TRIP_PASS_BY_SKU_ID[existing.sku_id]
+                if sku.seat_count < 2:
+                    raise TripPassComplianceError(f'SKU {existing.sku_id} supports only 1 seat')
+                if existing.companion_user_id is not None:
+                    if existing.companion_user_id == clean_companion:
+                        return existing
+                    raise TripPassComplianceError('Duo Pass second seat is already bound to another traveler')
+                cur.execute(
+                    'UPDATE public.cj_commerce_entitlements '
+                    'SET companion_user_id = %s, updated_at = %s '
+                    f'WHERE entitlement_id = %s RETURNING {_ENTITLEMENT_SELECT_COLS}',
+                    (clean_companion, current, entitlement_id),
+                )
+                return _row_to_entitlement(cur.fetchone())
+
+    def get(
+        self,
+        entitlement_id: str,
+        *,
+        caller_user_id: str | None = None,
+    ) -> TripPassEntitlement | None:
+        with self._connection(caller_user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
+                    'WHERE entitlement_id = %s',
+                    (entitlement_id,),
+                )
+                row = cur.fetchone()
+        return None if row is None else _row_to_entitlement(row)
+
+    def revoke(
+        self,
+        entitlement_id: str,
+        *,
+        reason: str = 'refunded',
+        now: datetime | None = None,
+        owner_user_id: str | None = None,
+    ) -> TripPassEntitlement:
+        stamp = _utc_now() if now is None else _require_aware_utc(now, 'now')
+        clean_reason = (reason or 'refunded').strip()[:64]
+        assert_no_sensitive_data(clean_reason, context='trip_pass.revocation_reason')
+
+        with self._connection(owner_user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
+                    'WHERE entitlement_id = %s FOR UPDATE',
+                    (entitlement_id,),
+                )
+                row = cur.fetchone()
+                if row is None:
+                    raise LookupError(f'Trip Pass entitlement not found: {entitlement_id}')
+                existing = _row_to_entitlement(row)
+                if owner_user_id is not None and existing.user_id != owner_user_id:
+                    raise LookupError(f'Trip Pass entitlement not found: {entitlement_id}')
+                if existing.revoked_at is not None:
+                    return existing
+                cur.execute(
+                    'UPDATE public.cj_commerce_entitlements '
+                    'SET revoked_at = %s, revocation_reason = %s, updated_at = %s '
+                    f'WHERE entitlement_id = %s RETURNING {_ENTITLEMENT_SELECT_COLS}',
+                    (stamp, clean_reason, stamp, entitlement_id),
+                )
+                return _row_to_entitlement(cur.fetchone())
+
+    def list_for_user(self, user_id: str) -> tuple[TripPassEntitlement, ...]:
+        clean = (user_id or '').strip()
+        with self._connection(clean) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
+                    'WHERE (user_id = %s OR companion_user_id = %s) AND erased_at IS NULL '
+                    'ORDER BY activated_at ASC, entitlement_id ASC',
+                    (clean, clean),
+                )
+                rows = cur.fetchall()
+        return tuple(_row_to_entitlement(r) for r in rows)
+
+    def active_entitlement_for_user(
+        self,
+        user_id: str,
+        *,
+        now: datetime | None = None,
+    ) -> TripPassEntitlement | None:
+        current = _utc_now() if now is None else _require_aware_utc(now, 'now')
+        active = [e for e in self.list_for_user(user_id) if e.is_active(current)]
+        if not active:
+            return None
+        active.sort(
+            key=lambda e: (
+                TRIP_PASS_BY_SKU_ID[e.sku_id].tier_rank,
+                e.expires_at,
+                e.entitlement_id,
+            ),
+            reverse=True,
+        )
+        return active[0]
+
+    def ledger_totals_by_domain(self, *, caller_user_id: str | None = None) -> dict[PassLedgerDomain, int]:
+        totals: dict[PassLedgerDomain, int] = {'apple_iap_digital': 0, 'web_digital_pass': 0}
+        with self._connection(caller_user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    'SELECT ledger_domain, COALESCE(SUM(gross_amount_minor), 0) '
+                    'FROM public.cj_commerce_entitlements '
+                    'WHERE revoked_at IS NULL GROUP BY ledger_domain'
+                )
+                for domain, total in cur.fetchall():
+                    if domain in totals:
+                        totals[domain] = int(total)
         return totals
