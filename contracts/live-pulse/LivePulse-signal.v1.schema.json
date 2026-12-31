@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://go2china.space/schemas/LivePulse-signal.v1.schema.json",
+  "title": "G2C Live Pulse Micro-Signal Submission v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "place_id",
+    "signal_type",
+    "signal_value",
+    "trigger_surface"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "live-pulse.1"
+    },
+    "place_id": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 96,
+      "pattern": "^pl_[a-z]{2,12}_[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "signal_type": {
+      "type": "string",
+      "enum": [
+        "foreign_card_ok",
+        "queue_band",
+        "passport_gate_smooth",
+        "english_menu_available",
+        "venue_unexpectedly_closed",
+        "wifi_or_signal_dead_zone"
+      ]
+    },
+    "signal_value": {
+      "type": "string",
+      "enum": [
+        "card_ok",
+        "alipay_wechat_only",
+        "card_failed",
+        "lt_15m",
+        "15_45m",
+        "gt_45m",
+        "direct_scan_ok",
+        "manual_window_needed",
+        "gate_friction",
+        "available",
+        "picture_or_qr_only",
+        "chinese_only",
+        "open_confirmed",
+        "unexpectedly_closed",
+        "signal_ok",
+        "weak_or_dead_zone"
+      ]
+    },
+    "trigger_surface": {
+      "type": "string",
+      "enum": [
+        "show_card_dismiss",
+        "menu_order_dismiss",
+        "place_page_strip",
+        "trips_today_card",
+        "offline_outbox_flush"
+      ]
+    },
+    "proximity_hint": {
+      "type": "string",
+      "enum": [
+        "at_venue_lt_500m",
+        "in_city_same_day",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "client_queued_age_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400,
+      "default": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "signal_type": { "const": "foreign_card_ok" } } },
+      "then": { "properties": { "signal_value": { "enum": ["card_ok", "alipay_wechat_only", "card_failed"] } } }
+    },
+    {
+      "if": { "properties": { "signal_type": { "const": "queue_band" } } },
+      "then": { "properties": { "signal_value": { "enum": ["lt_15m", "15_45m", "gt_45m"] } } }
+    },
+    {
+      "if": { "properties": { "signal_type": { "const": "passport_gate_smooth" } } },
+      "then": { "properties": { "signal_value": { "enum": ["direct_scan_ok", "manual_window_needed", "gate_friction"] } } }
+    },
+    {
+      "if": { "properties": { "signal_type": { "const": "english_menu_available" } } },
+      "then": { "properties": { "signal_value": { "enum": ["available", "picture_or_qr_only", "chinese_only"] } } }
+    },
+    {
+      "if": { "properties": { "signal_type": { "const": "venue_unexpectedly_closed" } } },
+      "then": { "properties": { "signal_value": { "enum": ["open_confirmed", "unexpectedly_closed"] } } }
+    },
+    {
+      "if": { "properties": { "signal_type": { "const": "wifi_or_signal_dead_zone" } } },
+      "then": { "properties": { "signal_value": { "enum": ["signal_ok", "weak_or_dead_zone"] } } }
+    }
+  ]
+}
