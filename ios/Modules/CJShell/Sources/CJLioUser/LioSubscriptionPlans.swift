@@ -105,6 +105,8 @@ public enum LioSubscriptionPlans {
         public let esimCouponUSDCents: Int
         public let transferCouponUSDCents: Int
         public let esimCouponCount: Int
+        /// Included Call Lio voice minutes granted by this Trip Pass tier (Spec §3.3 / Migration 0088).
+        public let includedVoiceMinutes: Int
 
         public var priceText: String {
             "$" + String(format: "%.2f", Double(priceUSCents) / 100.0)
@@ -358,7 +360,8 @@ public enum LioSubscriptionPlans {
             highlighted: false,
             esimCouponUSDCents: 500,
             transferCouponUSDCents: 800,
-            esimCouponCount: 1
+            esimCouponCount: 1,
+            includedVoiceMinutes: 30
         ),
         .init(
             id: "explorer14d",
@@ -376,7 +379,8 @@ public enum LioSubscriptionPlans {
             highlighted: true,
             esimCouponUSDCents: 500,
             transferCouponUSDCents: 800,
-            esimCouponCount: 1
+            esimCouponCount: 1,
+            includedVoiceMinutes: 60
         ),
         .init(
             id: "explorer30d",
@@ -394,7 +398,8 @@ public enum LioSubscriptionPlans {
             highlighted: false,
             esimCouponUSDCents: 500,
             transferCouponUSDCents: 800,
-            esimCouponCount: 1
+            esimCouponCount: 1,
+            includedVoiceMinutes: 120
         ),
         .init(
             id: "duo14d",
@@ -412,7 +417,8 @@ public enum LioSubscriptionPlans {
             highlighted: false,
             esimCouponUSDCents: 500,
             transferCouponUSDCents: 800,
-            esimCouponCount: 2
+            esimCouponCount: 2,
+            includedVoiceMinutes: 120
         ),
         .init(
             id: "guardian14d",
@@ -430,7 +436,8 @@ public enum LioSubscriptionPlans {
             highlighted: false,
             esimCouponUSDCents: 500,
             transferCouponUSDCents: 800,
-            esimCouponCount: 1
+            esimCouponCount: 1,
+            includedVoiceMinutes: 200
         ),
         .init(
             id: "businessAnnual",
@@ -448,12 +455,135 @@ public enum LioSubscriptionPlans {
             highlighted: false,
             esimCouponUSDCents: 500,
             transferCouponUSDCents: 800,
-            esimCouponCount: 1
+            esimCouponCount: 1,
+            includedVoiceMinutes: 200
+        ),
+    ]
+
+    /// Build 115 StoreKit 2 consumable Call Lio Voice Top-Up Pack (valid 1 year, no auto-renewal, zero boundless claims).
+    public struct VoicePack: Identifiable, Equatable, Hashable, Sendable {
+        public let id: String
+        public let skuID: String
+        public let appleProductID: String
+        public let minutes: Int
+        public let priceUSCents: Int
+        public let validityDays: Int
+        public let highlighted: Bool
+
+        public var seconds: Int { minutes * 60 }
+
+        public var priceText: String {
+            "$" + String(format: "%.2f", Double(priceUSCents) / 100.0)
+        }
+
+        public func localizedName(_ language: LioLanguage) -> String {
+            if minutes == 30 {
+                return LioSubscriptionPlans.localize(
+                    language,
+                    en: "Voice Pack 30 (+30 min)",
+                    zh: "语音时长加购包 30 分钟",
+                    ja: "音声パック 30（+30分）",
+                    ko: "음성 팩 30 (+30분)",
+                    fr: "Pack vocal 30 (+30 min)",
+                    es: "Paquete de voz 30 (+30 min)",
+                    ru: "Пакет минут 30 (+30 мин)",
+                    de: "Sprachpaket 30 (+30 Min.)"
+                )
+            }
+            return LioSubscriptionPlans.localize(
+                language,
+                en: "Voice Pack 120 (+120 min)",
+                zh: "语音时长加购包 120 分钟",
+                ja: "音声パック 120（+120分）",
+                ko: "음성 팩 120 (+120분)",
+                fr: "Pack vocal 120 (+120 min)",
+                es: "Paquete de voz 120 (+120 min)",
+                ru: "Пакет минут 120 (+120 мин)",
+                de: "Sprachpaket 120 (+120 Min.)"
+            )
+        }
+
+        public func localizedSubtitle(_ language: LioLanguage) -> String {
+            if minutes == 30 {
+                return LioSubscriptionPlans.localize(
+                    language,
+                    en: "One-time consumable top-up for Call Lio real-time voice · Valid 1 year · No auto-renewal",
+                    zh: "一次性消耗型语音时长加购包 · 有效期 1 年 · 不自动续费",
+                    ja: "Call Lio 用の買い切り音声チャージ・有効期限1年・自動更新なし",
+                    ko: "Call Lio 실시간 음성용 일회성 충전 팩 · 1년 유효 · 자동 갱신 없음",
+                    fr: "Recharge vocale ponctuelle Call Lio · Valable 1 an · Sans renouvellement",
+                    es: "Recarga consumible única para Call Lio · Válida 1 año · Sin renovación",
+                    ru: "Разовое пополнение минут для Call Lio · Действует 1 год · Без автопродления",
+                    de: "Einmaliges Verbrauchspaket für Call Lio · 1 Jahr gültig · Keine Verlängerung"
+                )
+            }
+            return LioSubscriptionPlans.localize(
+                language,
+                en: "Best value one-time top-up for multi-city Call Lio voice help · Valid 1 year · No auto-renewal",
+                zh: "高性价比多城旅途语音加购包 · 有效期 1 年 · 不自动续费",
+                ja: "多都市旅行に最適な買い切り音声パック・有効期限1年・自動更新なし",
+                ko: "다도시 여행에 알맞은 대용량 일회성 음성 팩 · 1년 유효 · 자동 갱신 없음",
+                fr: "Meilleure valeur pour plusieurs villes avec Call Lio · Valable 1 an · Sans renouvellement",
+                es: "Mejor valor para viajes por varias ciudades · Válido 1 año · Sin renovación",
+                ru: "Выгодный пакет минут для маршрута по Китаю · Действует 1 год · Без автопродления",
+                de: "Bestes Preis-Leistungs-Verhältnis für mehrere Städte · 1 Jahr gültig · Keine Verlängerung"
+            )
+        }
+
+        public func validityLabel(_ language: LioLanguage) -> String {
+            LioSubscriptionPlans.localize(
+                language,
+                en: "Valid 1 year · Consumable top-up",
+                zh: "有效期 1 年 · 一次性加购包",
+                ja: "有効期限1年・消費型チャージ",
+                ko: "1년 유효 · 소모성 충전 팩",
+                fr: "Valable 1 an · Recharge consommable",
+                es: "Válido 1 año · Recarga consumible",
+                ru: "Действует 1 год · Разовый пакет",
+                de: "1 Jahr gültig · Verbrauchspaket"
+            )
+        }
+    }
+
+    public static let voicePacks: [VoicePack] = [
+        .init(
+            id: "voice_pack_30m",
+            skuID: "iap_topup_30m",
+            appleProductID: "g2c.voice.pack.30m",
+            minutes: 30,
+            priceUSCents: 499,
+            validityDays: 365,
+            highlighted: false
+        ),
+        .init(
+            id: "voice_pack_120m",
+            skuID: "iap_topup_120m",
+            appleProductID: "g2c.voice.pack.120m",
+            minutes: 120,
+            priceUSCents: 1499,
+            validityDays: 365,
+            highlighted: true
         ),
     ]
 
     public static var allAppleProductIDs: [String] {
         plans.map(\.appleProductID)
+    }
+
+    public static var allVoicePackProductIDs: [String] {
+        voicePacks.map(\.appleProductID)
+    }
+
+    public static var allStoreKitProductIDs: [String] {
+        allAppleProductIDs + allVoicePackProductIDs
+    }
+
+    public static func voicePack(forAppleProductID productID: String) -> VoicePack? {
+        voicePacks.first { $0.appleProductID == productID }
+    }
+
+    public static func voicePack(forID id: String) -> VoicePack? {
+        voicePacks.first { $0.id == id || $0.skuID == id || $0.appleProductID == id }
     }
 
     public static func plan(forAppleProductID productID: String) -> Plan? {

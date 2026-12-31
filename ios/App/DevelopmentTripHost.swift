@@ -139,6 +139,11 @@ private var developmentHostEnvironment: [String: String] {
     let lioAvatar: LioAvatarClient?
     /// A-8 (#2852): TRIP-REMINDERS.1. nil while `G2CRemindersEnabled` is off, so nothing asks the route.
     let lioTripReminders: LioTripReminderClient?
+    /// B115-C (#2969): StoreKit 2 JWS backend verification & Postgres ledger sync hook.
+    let lioStoreKitSyncHandler: LioTripPassStore.EntitlementSyncHandler
+    /// B115-C (#2969): Signed-in backend endpoint & bearer provider for Call Lio live ticket issuance.
+    let lioCallLioEndpoint: URL
+    let lioCallLioBearerProvider: @Sendable () async -> String?
     #endif
     let messages: DevelopmentMessageHost
     #if DEBUG
@@ -279,6 +284,14 @@ private var developmentHostEnvironment: [String: String] {
         lioJourney = LioJourneyClient.internalBeta(
             endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
             isCurrent: relaySessionIsCurrent, bearer: relayBearer)
+        // B115-C (#2969): Bind signed session bearer to StoreKit 2 Trip Pass + Voice Pack backend sync & Call Lio live transport.
+        let signedInBearer: @Sendable () async -> String? = { await MainActor.run { relayBearer() } }
+        lioCallLioEndpoint = configuration.endpoint
+        lioCallLioBearerProvider = signedInBearer
+        lioStoreKitSyncHandler = LioTripPassStore.makeBackendEntitlementSyncHandler(
+            endpoint: configuration.endpoint,
+            bearer: signedInBearer
+        )
         if tripEditingProfile != nil {
             lioTripLibrary = LioTripLibrary(list: {
                 var rows: [StructuredTripSummary] = []
