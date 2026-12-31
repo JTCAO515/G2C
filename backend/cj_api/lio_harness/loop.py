@@ -7,7 +7,7 @@ from .failure import diagnose_model_turn, downgrade_reason_for_transition
 from .intents import EDIT_TRIP, TOOL_NAMES
 from .streaming import emit, status_event
 from .switch import tool_enabled
-from .tools import F3_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
+from .tools import F3_NAMES, KB_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
 from .ports import ToolFailed
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
@@ -26,6 +26,11 @@ TOOL_FAILED = 'This lookup failed and returned nothing. Answer without it and sa
 TOO_MANY = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
             'they do not cover.')
 _CITY_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather')
+# Model-channel travel intents that may invoke the 3 zero-network local KB tools when CJ_LIO_HARNESS_KB_TOOLS=1.
+_KB_TOOL_INTENTS = frozenset((
+    'general', 'city_transport', 'payment', 'food', 'weather', 'entry_policy',
+    'trip_compare_decide', 'trip_draft_plan',
+))
 # The old chain's allowances (real_services.MAX_TOOLS_PER_RUN, one to four calls a round), kept as they were.
 MAX_CALLS_PER_TURN = 8
 MAX_CALLS_PER_STEP = 4
@@ -50,9 +55,13 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
     has one (#2814 review R-4: arguments that differ but ask the same were each metered)."""
     # An optional tool is a tool of the list only while its switch is on; off, the answers are what they always were.
-    optional = OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES
-    # transit_route is also allowed on the city_transport row, which keeps its own tool tuple: the switch alone adds it.
-    allowed = route.intent.tools + (TRANSIT_NAMES if route.intent.key == 'city_transport' else ())
+    optional = OPTIONAL_NAMES + F3_NAMES + TRANSIT_NAMES + KB_NAMES
+    # transit_route is also allowed on the city_transport row, and KB tools on model travel intents while enabled.
+    allowed = (
+        route.intent.tools
+        + (TRANSIT_NAMES if route.intent.key == 'city_transport' else ())
+        + (KB_NAMES if route.intent.key in _KB_TOOL_INTENTS else ())
+    )
     listed = tuple(name for name in allowed if name not in optional or tool_enabled(name))
     # edit_trip is a tool only of the route that carries it (#2644); on every other turn it is a name there is no tool for.
     offered = call.name == EDIT_TRIP and call.name in route.intent.tools
