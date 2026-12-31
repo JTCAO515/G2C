@@ -82,6 +82,51 @@ import Testing
         }
     }
 
+    private actor SuspendingLiveActivityRuntime: LioCallLioLiveActivityRuntime {
+        var starts: Int = 0
+        var updates: [LioCallLioLiveActivitySnapshot] = []
+        var ends: Int = 0
+        private var startGate: CheckedContinuation<Void, Never>?
+        private var enteredStartGate: Bool = false
+        private let gateStart: Bool
+
+        init(gateStart: Bool) {
+            self.gateStart = gateStart
+        }
+
+        func start(snapshot: LioCallLioLiveActivitySnapshot) async -> Bool {
+            starts += 1
+            if gateStart {
+                enteredStartGate = true
+                await withCheckedContinuation { cont in
+                    startGate = cont
+                }
+            } else {
+                try? await Task.sleep(for: .milliseconds(10))
+            }
+            return true
+        }
+
+        func update(snapshot: LioCallLioLiveActivitySnapshot) async {
+            updates.append(snapshot)
+        }
+
+        func end() async {
+            ends += 1
+        }
+
+        func isSuspendedAtStart() -> Bool { enteredStartGate }
+
+        func releaseStart() {
+            startGate?.resume()
+            startGate = nil
+        }
+
+        func stats() -> (starts: Int, updateCount: Int, lastUpdateElapsed: Int?, ends: Int) {
+            (starts, updates.count, updates.last?.elapsedSeconds, ends)
+        }
+    }
+
     @MainActor
     private final class MockSpeechDriver: LioAudioGuideSpeechDriver {
         var onDidFinishSpeaking: (@MainActor () -> Void)?
@@ -1261,5 +1306,87 @@ import Testing
         let inlineTapRegex = try NSRegularExpression(pattern: #"installTap\s*\([^)]*\)\s*\{"#)
         let matches = inlineTapRegex.matches(in: src, range: NSRange(src.startIndex..., in: src))
         #expect(matches.isEmpty, "installTap must never use an inline trailing closure inside @MainActor code")
+    }
+
+    @Test @MainActor func liveActivityConcurrentSyncReentrancyStartsOnceAndEndDuringStartCleansUp() async throws {
+        // 1. Concurrent sync() burst while initial start() is suspended must trigger EXACTLY 1 start()
+        //    and coalesce the latest snapshot cleanly into a follow-up update().
+        let slowRuntime = SuspendingLiveActivityRuntime(gateStart: false)
+        let controller = LioCallLioLiveActivityController(runtime: slowRuntime, isFeatureEnabled: { true })
+
+        let burstTasks: [Task<Void, Never>] = (1...10).map { sec in
+            let snap = LioCallLioLiveActivitySnapshot(
+                avatarState: .speaking,
+                elapsedSeconds: sec,
+                remainingSeconds: max(0, 600 - sec),
+                isMuted: false,
+                isHalfRateStandby: false,
+                track: .qwenAudio4Live,
+                language: .english
+            )
+            return Task { @MainActor in
+                await controller.sync(snapshot: snap)
+            }
+        }
+        for task in burstTasks {
+            await task.value
+        }
+
+        let burstStats = await slowRuntime.stats()
+        #expect(burstStats.starts == 1)
+        #expect(burstStats.updateCount >= 1)
+        #expect(controller.isActive)
+        #expect(burstStats.lastUpdateElapsed == controller.latestSnapshot?.elapsedSeconds)
+
+        // 2. Deterministic coalescing while start() is suspended + end() during start() fence!
+        let coalesceRuntime = SuspendingLiveActivityRuntime(gateStart: true)
+        let coalesceController = LioCallLioLiveActivityController(runtime: coalesceRuntime, isFeatureEnabled: { true })
+        let makeSnap: (Int) -> LioCallLioLiveActivitySnapshot = { sec in
+            LioCallLioLiveActivitySnapshot(
+                avatarState: .speaking,
+                elapsedSeconds: sec,
+                remainingSeconds: max(0, 600 - sec),
+                isMuted: false,
+                isHalfRateStandby: false,
+                track: .qwenAudio4Live,
+                language: .english
+            )
+        }
+        let firstStart = Task { @MainActor in
+            await coalesceController.sync(snapshot: makeSnap(1))
+        }
+        while !(await coalesceRuntime.isSuspendedAtStart()) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        // These arrive while start() is suspended -> MUST coalesce without invoking start() again!
+        await coalesceController.sync(snapshot: makeSnap(2))
+        await coalesceController.sync(snapshot: makeSnap(3))
+        await coalesceRuntime.releaseStart()
+        await firstStart.value
+
+        let coalesceStats = await coalesceRuntime.stats()
+        #expect(coalesceStats.starts == 1)
+        #expect(coalesceStats.updateCount == 1)
+        #expect(coalesceStats.lastUpdateElapsed == 3)
+        #expect(coalesceController.latestSnapshot?.elapsedSeconds == 3)
+
+        // 3. end() arriving while start() is suspended must prevent zombie activation & tear down the late activity!
+        let gatedRuntime = SuspendingLiveActivityRuntime(gateStart: true)
+        let fencedController = LioCallLioLiveActivityController(runtime: gatedRuntime, isFeatureEnabled: { true })
+        let syncTask = Task { @MainActor in
+            await fencedController.sync(snapshot: makeSnap(0))
+        }
+        while !(await gatedRuntime.isSuspendedAtStart()) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+
+        await fencedController.end()
+        await gatedRuntime.releaseStart()
+        await syncTask.value
+
+        let fencedStats = await gatedRuntime.stats()
+        #expect(!fencedController.isActive)
+        #expect(fencedStats.starts == 1)
+        #expect(fencedStats.ends >= 2)
     }
 }

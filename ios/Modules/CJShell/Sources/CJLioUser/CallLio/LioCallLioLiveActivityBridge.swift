@@ -172,12 +172,17 @@ public actor LioCallLioSystemLiveActivityRuntime: LioCallLioLiveActivityRuntime 
 }
 
 /// Coordinates starting, deduplicating updates, and ending the Call Lio Dynamic Island Live Activity.
+/// Guards `runtime.start` against Swift concurrency actor reentrancy so concurrent `sync` calls
+/// never create duplicate Live Activities and `end()` during an in-flight `start()` cleans up immediately.
 @MainActor
 public final class LioCallLioLiveActivityController {
     private let runtime: any LioCallLioLiveActivityRuntime
     private let isFeatureEnabled: @Sendable () -> Bool
     public private(set) var isActive: Bool = false
     public private(set) var latestSnapshot: LioCallLioLiveActivitySnapshot?
+    private var isStarting: Bool = false
+    private var pendingSnapshotDuringStart: LioCallLioLiveActivitySnapshot?
+    private var lifecycleGeneration: UInt64 = 0
 
     public init(
         runtime: any LioCallLioLiveActivityRuntime = LioCallLioSystemLiveActivityRuntime(),
@@ -189,21 +194,58 @@ public final class LioCallLioLiveActivityController {
 
     public func sync(snapshot: LioCallLioLiveActivitySnapshot) async {
         guard isFeatureEnabled(), snapshot.passesZeroPIIGuard else { return }
+
+        // Coalesce concurrent updates arriving while an initial start() is already suspended.
+        if isStarting {
+            pendingSnapshotDuringStart = snapshot
+            return
+        }
+
         if isActive {
+            let myGen = lifecycleGeneration
             latestSnapshot = snapshot
             await runtime.update(snapshot: snapshot)
-        } else {
-            let started = await runtime.start(snapshot: snapshot)
-            isActive = started
-            if started {
-                latestSnapshot = snapshot
+            guard lifecycleGeneration == myGen, isActive else { return }
+            return
+        }
+
+        // Flip `isStarting` synchronously BEFORE suspending on `runtime.start` to prevent reentrant double-start.
+        isStarting = true
+        pendingSnapshotDuringStart = nil
+        let myGen = lifecycleGeneration
+
+        let started = await runtime.start(snapshot: snapshot)
+
+        // Fence: if end() ran while start() was suspended, never mark active and clean up the late-started activity.
+        guard lifecycleGeneration == myGen else {
+            if started && !isStarting && !isActive {
+                await runtime.end()
             }
+            return
+        }
+
+        isStarting = false
+        isActive = started
+        guard started else {
+            pendingSnapshotDuringStart = nil
+            return
+        }
+
+        latestSnapshot = snapshot
+
+        if let pending = pendingSnapshotDuringStart {
+            pendingSnapshotDuringStart = nil
+            latestSnapshot = pending
+            await runtime.update(snapshot: pending)
         }
     }
 
     public func end() async {
+        lifecycleGeneration &+= 1
+        isStarting = false
         isActive = false
         latestSnapshot = nil
+        pendingSnapshotDuringStart = nil
         await runtime.end()
     }
 }
