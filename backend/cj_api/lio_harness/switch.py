@@ -71,6 +71,10 @@ KB_TOOLS = 'CJ_LIO_HARNESS_KB_TOOLS'
 # booking rules, S1 high-risk number/clinical/allergen redlines, cross-city isolation, and 8-lang expiry/safety
 # footers). Only '0' or '1'; off by default (fail-closed) with zero side effects until enabled.
 KB_VERIFY = 'CJ_LIO_HARNESS_KB_VERIFY'
+# [Harness-KB-3] (#2969): enable deterministic tiered DashScope Qwen model routing (qwen3.8-flash for routine
+# high-hit S1 zh/en Q&A, qwen4-35b-a3b for multi-city/planning/6-lang/low-confidence, qwen4-max for Step 6 retry
+# escalation & high-risk decisions). Only '0' or '1'; off by default (fail-closed) with zero side effects until enabled.
+TIERED_QWEN = 'CJ_LIO_HARNESS_TIERED_QWEN'
 EVERYONE = 'all'
 _LOCAL_ISSUER = 'https://local.g2c.invalid'
 _audit = logging.getLogger('cj_usage.audit')
@@ -159,6 +163,10 @@ def kb_tools_enabled(*, environ=None):
 
 def kb_verify_enabled(*, environ=None):
     return _on(KB_VERIFY, environ)
+
+
+def tiered_qwen_enabled(*, environ=None):
+    return _on(TIERED_QWEN, environ)
 
 
 def tool_enabled(name, *, environ=None):

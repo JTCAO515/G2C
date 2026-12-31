@@ -242,6 +242,10 @@ LIO_SWITCHES=frozenset({
     # booking rules, S1 high-risk number/clinical/allergen redlines, cross-city isolation, and 8-lang expiry/safety
     # footers) (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only; absent stays off.
     'CJ_LIO_HARNESS_KB_VERIFY',
+    # #2969 Harness-KB-3: enable deterministic tiered DashScope Qwen routing (qwen3.8-flash / qwen4-35b-a3b /
+    # qwen4-max) per attempt with zero-PII model_routing trace (cj_api.lio_harness.switch; worker reads it;
+    # only '0'/'1'). Registered only; absent stays off (fail-closed).
+    'CJ_LIO_HARNESS_TIERED_QWEN',
     # #2836 box 4: the new chain's model may call transit_route (AMap city transit, budgeted as a route lookup). Registered
     # only; absent = off. Turning it on waits for AMap's written answer on showing transit line details (#2739).
     'CJ_LIO_HARNESS_TRANSIT_STEPS',

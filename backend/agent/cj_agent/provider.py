@@ -901,6 +901,8 @@ class MeteredDashScopeProvider:
         DashScope Qwen tier via `CJ_DASHSCOPE_ANSWER_MODEL` or cold-standby DeepSeek); every other
         call stays here. Same journal attempt, one call, no retry and no fallback.
         """
+        if options.get('model_override') is not None:
+            return self._invoke(messages,system,attempt,**options)
         if self.answer is not None and options.get('native_turn_profile')==M4_NATIVE_TURN_BUFFERED:
             # DashScope answer models always run with enable_thinking=False and never use DeepSeek's
             # thinking low-retry path. The harness also owns single retries after settled receipts.
@@ -964,12 +966,20 @@ class MeteredDashScopeProvider:
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
                discussion_preview_days=None,discussion_preview_sha256=None,discussion_stream=False,
-               effort=None,no_think=None,usage_out=None,thinking_out=None,reask_settled=False,_trial=None,_effort=None,_timeout=None):
+               effort=None,no_think=None,usage_out=None,thinking_out=None,reask_settled=False,model_override=None,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
         # #2687: a caller may name the thinking effort of a DeepSeek answer turn. Absent, nothing changes; the low
         # retry's own _effort still wins. DashScope calls do not think and ignore it.
         if effort is not None and effort not in THINKING_EFFORTS:raise ProviderFailed('explicit thinking effort required')
         if no_think is not None and type(no_think) is not bool:raise ProviderFailed('explicit no_think flag required')
+        active_supplier=self.supplier
+        if model_override is not None:
+            if not self.supplier.strict_schema or model_override not in DASHSCOPE_ALLOWED_MODEL_SET:
+                raise ProviderFailed('explicit dashscope model override required')
+            override_supplier=DASHSCOPE_SUPPLIERS.get((self.supplier.region,model_override))
+            if override_supplier is None:
+                raise ProviderFailed('explicit dashscope model override required')
+            active_supplier=override_supplier
         native_tools=tools or []
         answer_target,_=_m4_answer_locales(lio_locale)
         buffered=native_turn_profile==M4_NATIVE_TURN_BUFFERED
@@ -1083,7 +1093,7 @@ class MeteredDashScopeProvider:
         limit=(2*self.config.max_output_tokens if structured_profile==PLAN_UNDERSTANDING else
                self.config.max_output_tokens if compact or incremental or structured_profile is not None or rich_draft or preview_format is not None
                else min(1024,self.config.max_output_tokens))
-        body=dict(model=self.supplier.model_id,messages=[dict(role='system',content=prompt),*wire_messages],stream=True,
+        body=dict(model=active_supplier.model_id,messages=[dict(role='system',content=prompt),*wire_messages],stream=True,
                   stream_options={'include_usage':True},enable_thinking=False,max_tokens=limit)
         if proxy:
             definition=(_m4_compact_turn_function(native_tools,final_answer,lio_locale) if compact else
@@ -1180,7 +1190,7 @@ class MeteredDashScopeProvider:
                     if self.config.api_key in json.dumps(value,ensure_ascii=False):
                         raise ProviderUnknown('M4 model secret echo rejected')
                     phase='model_identity'
-                    if value.get('model')!=self.supplier.model_id:
+                    if value.get('model')!=active_supplier.model_id:
                         identity_rejection='model_mismatch'
                         identity_fields={k:value[k] for k in ('model','id','error') if k in value}
                         if not allow_unsettled_answer or value.get('model') is not None or 'error' in value:
@@ -1365,7 +1375,7 @@ class MeteredDashScopeProvider:
                     raise _unusable('empty',incomplete) if empty else incomplete
                 def settled():
                     tokens=usage if reasoning_tokens is None else dict(usage,reasoning_tokens=reasoning_tokens)
-                    return dict(model_id=self.supplier.model_id,endpoint=self.supplier.base_url,region=self.supplier.region,
+                    return dict(model_id=active_supplier.model_id,endpoint=active_supplier.base_url,region=active_supplier.region,
                                 usage=tokens,receipt_sha256=hashlib.sha256(next(iter(response_ids)).encode()).hexdigest(),
                                 actual_cost_cny='UNKNOWN')
 
