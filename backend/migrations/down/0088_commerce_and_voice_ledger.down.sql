@@ -103,14 +103,14 @@ DO $$ BEGIN
     END IF;
 END $$;
 
-DROP TABLE IF EXISTS public.cj_voice_sessions;
-DROP TABLE IF EXISTS public.cj_voice_lots;
-DROP TABLE IF EXISTS public.cj_voice_ledger;
-DROP TABLE IF EXISTS public.cj_voice_wallets;
-DROP TABLE IF EXISTS public.cj_commerce_web_checkouts;
-DROP TABLE IF EXISTS public.cj_commerce_promo_ledger;
-DROP TABLE IF EXISTS public.cj_commerce_coupons;
-DROP TABLE IF EXISTS public.cj_commerce_entitlements;
+DROP TABLE public.cj_voice_sessions;
+DROP TABLE public.cj_voice_lots;
+DROP TABLE public.cj_voice_ledger;
+DROP TABLE public.cj_voice_wallets;
+DROP TABLE public.cj_commerce_web_checkouts;
+DROP TABLE public.cj_commerce_promo_ledger;
+DROP TABLE public.cj_commerce_coupons;
+DROP TABLE public.cj_commerce_entitlements;
 
 DROP FUNCTION IF EXISTS public.cj_voice_sessions_guard_update();
 DROP FUNCTION IF EXISTS public.cj_voice_lots_guard_update();

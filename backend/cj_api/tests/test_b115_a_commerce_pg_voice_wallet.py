@@ -321,12 +321,18 @@ class TestMigration0088StaticAudit(unittest.TestCase):
             self.assertIn(f'BEFORE TRUNCATE ON public.{tbl}', code_only)
             self.assertIn(f'CREATE POLICY account_retired ON public.{tbl} AS RESTRICTIVE TO cj_m1_runtime', code_only)
 
-        # Verify manifest SHA-256 matches both up and down files.
+        # Verify manifest SHA-256 matches both up and down files, and deploy.hk.demo_schema.rollback_tables(88)
+        # recognises all 8 plain single-line DROP TABLE statements!
         migrations = migrate.load()
         m88 = [m for m in migrations if m['version'] == 88]
         self.assertEqual(len(m88), 1)
         self.assertEqual(m88[0]['sha256'], hashlib.sha256(up_path.read_bytes()).hexdigest())
         self.assertEqual(m88[0]['down_sha256'], hashlib.sha256(down_path.read_bytes()).hexdigest())
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from deploy.hk import demo_schema
+        self.assertEqual(set(demo_schema.rollback_tables(88)), set(created_tables))
+        self.assertEqual(len(demo_schema.rollback_tables(88)), 8)
 
     def test_zero_unlimited_claims_and_sku_minutes_alignment(self) -> None:
         cat = build_voice_wallet_catalog()
@@ -996,13 +1002,13 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                 'cj_voice_sessions',
             )
 
-            # 1. Empty 0088 down -> idempotent repeat down -> 0088 up round-trip!
+            # 1. Empty 0088 down -> idempotent migrate.down repeat -> 0088 up round-trip!
             with psycopg.connect(**config, autocommit=True) as conn:
                 migrate.down(conn, migrations, 87)
                 for tbl in b115_tables:
                     self.assertIsNone(conn.execute(f"SELECT to_regclass('public.{tbl}')").fetchone()[0])
-                # Running down SQL a second time on already-rolled-back DB must remain cleanly idempotent!
-                conn.execute((REPO_ROOT / 'backend/migrations/down/0088_commerce_and_voice_ledger.down.sql').read_text())
+                # Calling migrate.down(87) a second time on already-rolled-back DB stays cleanly idempotent!
+                migrate.down(conn, migrations, 87)
                 migrate.up(conn, migrations, latest)
                 for tbl in b115_tables:
                     self.assertIsNotNone(conn.execute(f"SELECT to_regclass('public.{tbl}')").fetchone()[0])

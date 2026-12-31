@@ -705,7 +705,7 @@
       "file": "backend/migrations/0088_commerce_and_voice_ledger.sql",
       "sha256": "2f80080cb4dba967dc3c5934755122f7b4e389f27e02f6ce16d8f63fad00c6ed",
       "down": "backend/migrations/down/0088_commerce_and_voice_ledger.down.sql",
-      "down_sha256": "f07eea470c142b0319c6daebba2d70582b6df0ff49228efe59a941b625b8dbc1"
+      "down_sha256": "10d89dff54dfa4177d39fe4a0e47462b555c009a5a235b1c0f5e225124861f11"
     }
   ]
 }
