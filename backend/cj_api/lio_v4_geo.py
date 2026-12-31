@@ -1035,6 +1035,7 @@ _SUPPLEMENTARY_OFFICIAL_EXCLUSIVE_PLACE_IDS: Mapping[str, tuple[str, ...]] = {
     'hangzhou.zhejiang-provincial-museum': ('pl_hz_zhejiang_provincial_museum',),
     'shanghai.astronomy-museum': ('pl_sh_astronomy_museum',),
     'lijiang.jade-dragon-snow-mountain-cableway': ('pl_lj_jade_dragon_snow_mountain',),
+    'macau.grand-prix-museum': ('pl_mo_macao_grand_prix_museum',),
 }
 _GATE_OR_TICKET_SUFFIXES: tuple[str, ...] = (
     '午门', '神武门', '东华门', '西华门', '正门', '南门', '北门', '东门', '西门',

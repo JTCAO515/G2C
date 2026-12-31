@@ -254,9 +254,9 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/4,676 entr
     fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
   );
   assert.equal(domainsIdx.total_domains, 16);
-  assert.equal(domainsIdx.total_packs, 441);
-  assert.equal(domainsIdx.total_entries, 4676);
-  assert.equal(domainsIdx.evidence_counts.official_fact, 4328);
+  assert.equal(domainsIdx.total_packs, 443);
+  assert.equal(domainsIdx.total_entries, 4698);
+  assert.equal(domainsIdx.evidence_counts.official_fact, 4350);
   assert.equal(domainsIdx.evidence_counts.community_experience, 348);
   assert.match(domainsIdx.corpus_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(domainsIdx.domains.map((d) => d.domain_dir).sort(), [...EXPECTED_16_DOMAINS].sort());

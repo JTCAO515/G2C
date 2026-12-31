@@ -38,7 +38,7 @@ struct LioAttractionPartnerTests {
             #expect(LioAttractionPartner.links(for: rule(id)).isEmpty, "\(id) is official-channel only")
         }
         #expect(Set(LioAttractionPartner.officialOnly) == Set(allNoPartnerIDs))
-        #expect(LioAttractionPartner.officialOnly.count == 30)
+        #expect(LioAttractionPartner.officialOnly.count == 42)
     }
 
     @Test func officialOnlyHoldsEvenIfTheTableIsMisedited() {

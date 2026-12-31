@@ -45,6 +45,18 @@ enum LioAttractionPartner: Sendable, Equatable {
         "zhengzhou.henan-museum",
         "lijiang.jade-dragon-snow-mountain-cableway",
         "chongqing.three-gorges-museum",
+        "guangzhou.nanyue-king-museum",
+        "guangzhou.chen-clan-ancestral-hall",
+        "shenzhen.shenzhen-museum",
+        "shenzhen.mocape",
+        "chengdu.sichuan-museum",
+        "hangzhou.china-national-silk-museum",
+        "guilin.elephant-trunk-hill",
+        "harbin.unit-731-museum",
+        "macau.grand-prix-museum",
+        "beijing.china-science-technology-museum",
+        "chengdu.wuhou-shrine",
+        "nanjing.presidential-palace",
     ]
 
     /// True once links carry an affiliate ID (server-side hand-off); the #225 disclosure follows it.

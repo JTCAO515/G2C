@@ -415,7 +415,7 @@ struct LioCommerceC2Tests {
             "shanghai.museum-east",
         ]
         #expect(expected10.isSubset(of: LioAffiliateLinkBuilder.officialOnlyVenueIDs))
-        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs.count == 30)
+        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs.count == 42)
         for id in LioAffiliateLinkBuilder.officialOnlyVenueIDs {
             #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .tripCom, venueID: id, config: config) == nil, "\(id)")
         }
@@ -611,7 +611,7 @@ struct LioCommerceC2Tests {
     @Test func all30OfficialOnlyURLsAndRedirectWrapsBlockedWhileGenericHostsAndIndependentMuseumsStayUnblocked() throws {
         let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
         let exclusiveRules = LioAttractionBookingRule.all.filter { $0.officialOnly || !$0.partnerLinks }
-        #expect(exclusiveRules.count == 30)
+        #expect(exclusiveRules.count == 42)
         #expect(exclusiveRules.allSatisfy { $0.officialOnly && !$0.partnerLinks })
 
         // P0-2 / ADR-0018: Every single one of the 30 official-exclusive venues MUST be blocked by rule, URL-only, AND Trip.com/Klook redirect wraps.
