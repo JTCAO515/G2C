@@ -34,7 +34,7 @@ def test_every_rule_has_sources_a_check_day_and_both_languages():
             official_only_count += 1
         assert len(rule['limits']['en']) == len(rule['limits']['zh']), rule['id']
         assert len(rule['notes']['en']) == len(rule['notes']['zh']), rule['id']
-    assert official_only_count == 30
+    assert official_only_count == 42
 
 
 def _broken(tmp_path, change):
@@ -69,9 +69,9 @@ def test_batch8_dual_verified_39_and_10_venue_adjudications():
     """#2740: 39 consensus dual-verified gold venues + 10-venue blind adjudication updates while preserving 30 official_only."""
     doc = rules.load()
     by_id = {r['id']: r for r in doc['rules']}
-    assert len(by_id) == 49
+    assert len(by_id) == 90
     assert sum(1 for r in doc['rules'] if r.get('dual_verified') is True) == 39
-    assert sum(1 for r in doc['rules'] if r['official_only'] is True) == 30
+    assert sum(1 for r in doc['rules'] if r['official_only'] is True) == 42
 
     wenya = by_id['suzhou.zhuozheng-wenya-night']
     assert wenya['closed_weekdays'] == ['monday']
@@ -169,16 +169,16 @@ def test_d05_cross_platform_booking_rules_are_in_sync_across_server_ios_android_
         (ROOT / 'web/src/data/facts/attraction_booking_rules.snapshot.json').read_text(encoding='utf-8')
     )
 
-    assert len(canonical['rules']) == 49
+    assert len(canonical['rules']) == 90
     assert server_doc == canonical
     assert android_doc == canonical
-    # Web snapshot covers all 49 canonical rules (PR-W2) with explicit ADR-0018 commercial_policy metadata.
+    # Web snapshot covers all 90 canonical rules with explicit ADR-0018 commercial_policy metadata.
     assert web_snapshot['version'] == canonical['version']
     assert web_snapshot['review_days'] == canonical['review_days']
-    assert web_snapshot['total_rules'] == 49
-    assert web_snapshot['official_only_count'] == 30
+    assert web_snapshot['total_rules'] == 90
+    assert web_snapshot['official_only_count'] == 42
     canonical_by_id = {r['id']: r for r in canonical['rules']}
-    assert len(web_snapshot['rules']) == 49
+    assert len(web_snapshot['rules']) == 90
     assert {r['id'] for r in web_snapshot['rules']} == set(canonical_by_id)
     official_only_web = 0
     for web_rule in web_snapshot['rules']:
@@ -192,7 +192,7 @@ def test_d05_cross_platform_booking_rules_are_in_sync_across_server_ios_android_
         if is_official_only:
             official_only_web += 1
         assert web_rule == expected, f'web snapshot drifted on {web_rule["id"]}'
-    assert official_only_web == 30
+    assert official_only_web == 42
     assert rules.ANDROID_COPY.read_text(encoding='utf-8').strip() == rules.render_android(canonical)
     assert rules.main(['--check']) == 0
 

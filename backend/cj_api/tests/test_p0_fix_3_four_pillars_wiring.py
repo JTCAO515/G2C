@@ -424,7 +424,7 @@ class PgV4TurnStoreAnswerBlockV2Tests(unittest.TestCase):
 
     def test_pg_store_read_path_degrades_all_10_official_venues_and_trip_diff_on_next_day(self) -> None:
         guard = get_default_official_exclusive_guard()
-        self.assertEqual(len(guard.venue_ids), 30)
+        self.assertEqual(len(guard.venue_ids), 42)
         store = PgV4TurnStore(connect_fn=lambda: None, require_restore_pin=False, wall_clock=lambda: T_DAY2)
 
         for venue_id in sorted(guard.venue_ids):

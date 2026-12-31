@@ -3,7 +3,7 @@
 > Genaue Vorbuchungsfristen, Freigabeuhrzeiten nach Pekinger Zeit, Montags-/Dienstagsschließungen und Passregeln für 49 geprüfte Museen und Wahrzeichen.
 
 - Canonical HTML: https://go2china.space/de/guides/book-china-attractions-foreign-passport
-- Zuletzt geprüft: 2026-12-30
+- Zuletzt geprüft: 2027-01-01
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

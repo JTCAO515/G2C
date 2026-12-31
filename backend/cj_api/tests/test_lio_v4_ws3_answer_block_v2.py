@@ -275,7 +275,7 @@ class R11OfficialExclusiveAndRankingNeutralityTests(unittest.TestCase):
         guard = get_default_official_exclusive_guard()
         venues = guard.gate.venues
         self.assertEqual(len(venues), EXPECTED_OFFICIAL_EXCLUSIVE_COUNT)
-        self.assertEqual(len(venues), 30)
+        self.assertEqual(len(venues), 42)
 
         expected_core = {'beijing.palace-museum', 'beijing.national-museum'}
         self.assertTrue(expected_core.issubset(guard.venue_ids))

@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/sourcing-and-trade-fairs.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Domain SHA-256**: `aad894fa19573e512bd47dbf39ea0d13960a0043c6da8efbf30fdba848d93510`
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Domain SHA-256**: `144b2f0f3e3168a74eb611d1d2cd53c0e8d0b740f9187ebc4d290c9aa2fea577`
 - **Entries**: 96 (8 packs · 89 official_fact · 7 community_experience · S1=86, S2=3, S3=7)
 - **Latest checked**: 2026-12-30
 
@@ -204,7 +204,7 @@
 
 ### Damaged, lost or forgotten Canton Fair card? (广交会旧卡损坏和遗失，补办有什么差别)
 - **ID**: `cdx_s2.sourcing_and_trade_fairs.canton-damaged-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
-- **Cities**: hong_kong, guangzhou
+- **Cities**: hongkong, guangzhou
 - **Summary (EN)**: The Hong Kong office lists free replacement for verified damage. The 140th fair’s venue notice listed CNY 200 for replacing a lost or forgotten badge. Check current terms before visiting a different counter.
 - **Summary (ZH)**: 香港办事处英文指南把经核实损坏的卡列为免费补换。第 140 届广州展馆通知对遗失或忘带列出每证人民币 200 元补办费。
 - **Actionable steps**:
@@ -232,7 +232,7 @@
 
 ### Switching an approved Canton Fair pickup to Guangzhou (香港预申请已获批，能改在广州领广交会证吗)
 - **ID**: `cdx_s2.sourcing_and_trade_fairs.canton-hk-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
-- **Cities**: hong_kong, guangzhou
+- **Cities**: hongkong, guangzhou
 - **Summary (EN)**: The Hong Kong office lists a CNY 200 fee per badge for moving an accepted Hong Kong pre-application to the Guangzhou complex or a designated hotel due to an itinerary change. The guide is undated. Confirm the fee for your session first.
 - **Summary (ZH)**: 香港办事处英文指南规定，香港预申请已获受理后因行程变化改到广州展馆或指定酒店领证，页面列有每证人民币 200 元服务费。
 - **Actionable steps**:
@@ -245,7 +245,7 @@
 
 ### Collecting a Canton Fair buyer badge in Wan Chai (经香港去广交会，湾仔领证需要带什么)
 - **ID**: `cdx_s2.sourcing_and_trade_fairs.canton-wan-chai` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
-- **Cities**: hong_kong, guangzhou
+- **Cities**: hongkong, guangzhou
 - **Summary (EN)**: The Hong Kong office offers year-round collection at Room 3106, 31/F, Office Tower, Convention Plaza, 1 Harbour Road, Wan Chai. Its local guide asks for a printed registration QR code and a company business card.
 - **Summary (ZH)**: 广交会驻香港办事处全年提供领证服务，地点在湾仔港湾道 1 号会展广场办公大楼 31 楼 3106 室。办事处中文指引要求打印预登记二维码并带公司名片。
 - **Actionable steps**:
@@ -312,7 +312,7 @@
   - [S1] 中国华东进出口商品交易会海外采购商官网: https://g.ecf.org.cn/
 
 ### Taking trade samples out of China in your luggage (展会拿到商业货样，自己带出境走哪个通道)
-- **ID**: `cdx_s2.sourcing_and_trade_fairs.hand-carry-samples` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_s2.sourcing_and_trade_fairs.hand-carry-samples` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: Customs Announcement 43 of 2025 requires a written declaration for outbound goods, trade samples or advertising materials. Use a paper or electronic declaration and take the red channel for verification.
 - **Summary (ZH)**: 海关总署公告 2025 年第 43 号把出境携带货物、货样、广告品列为书面申报情形。填纸质申报单或电子数据，选择红色通道并接受验核。
@@ -339,7 +339,7 @@
   - [S1] 法兰克福展览（上海春季家纺展班车附件）: https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/intertextile_shanghai_hometextiles_spring/download/itshs26/ITSHS26_Hotel_Shuttle_Schedule.pdf
 
 ### Does a low sample value guarantee Category C courier clearance? (样品报价很低就能用 C 类快件寄出吗)
-- **ID**: `cdx_s2.sourcing_and_trade_fairs.sample-express-exclusions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_s2.sourcing_and_trade_fairs.sample-express-exclusions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: The Customs ceiling for Category C goods is CNY 5,000 excluding freight, insurance and incidental charges. Licensing controls, an export tax rebate or export proceeds settlement can still rule out this channel.
 - **Summary (ZH)**: 海关公告的低值货物类快件上限为人民币 5,000 元，运、保、杂费不计入。许可证件管制、出口退税或出口收汇需求等仍可能排除这条路径。
@@ -353,7 +353,7 @@
   - [S1] 海关总署政务服务平台: https://online.customs.gov.cn/static/pages/guides/000629017002/000629017002.html
 
 ### Is an invoice enough for an approved Category C sample shipment? (已确认用 C 类快件寄样，只有发票够吗)
-- **ID**: `cdx_s2.sourcing_and_trade_fairs.sample-express-file` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_s2.sourcing_and_trade_fairs.sample-express-file` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: Customs also lists a Category C declaration, customs brokerage authorization or agreement, an individual waybill for each shipment, and any additional required documents. The express operator handles filing.
 - **Summary (ZH)**: 海关办事指南还列出 C 类快件报关单、代理报关委托书或代理报关协议、每票分运单及其他要求的单证。申报由快件运营人办理。
@@ -367,7 +367,7 @@
   - [S1] 海关总署（商务部公告库）: https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2018/art_ab63d612cedb4119a3622ca74c690327.html
 
 ### Is the market seller a branch or a subsidiary? (商贸城签单先辨分公司与子公司)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-branch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-branch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: Under China’s Company Law a subsidiary has legal personality and bears civil liability independently. A branch has no separate legal personality and its company bears its civil liability.
 - **Summary (ZH)**: 按中国公司法，子公司有法人资格，依法独立承担民事责任。分公司没有法人资格，其民事责任由公司承担。
@@ -380,7 +380,7 @@
   - [S1] 泰州市姜堰区人民政府: https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html
 
 ### Match a draft order to a Chinese electronic business licence (电子营业执照能核对合同哪些信息)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-licence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-licence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: An electronic business licence issued by the registration authority has the same legal effect as paper. Compare company name, domicile, legal representative, registered capital and business scope.
 - **Summary (ZH)**: 登记机关颁发的电子营业执照与纸质执照法律效力相同。可核公司名称、住所、法定代表人、注册资本和经营范围。
@@ -393,7 +393,7 @@
   - [S1] 泰州市姜堰区人民政府: https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html
 
 ### Check a market interpreter’s written mandate (翻译代签采购单先核书面授权范围)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-mandate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-mandate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: For a written mandate under China’s Civil Code, check the agent’s identity, task, powers and term. The principal signs or seals it. Check that signing this order falls within scope.
 - **Summary (ZH)**: 授权委托书应载明代理人姓名或名称、代理事项、权限和期限，由被代理人签名或者盖章。核对代签是否在授权内。
@@ -419,7 +419,7 @@
   - [S1] Messe Frankfurt · Intertextile Shanghai Home Textiles Spring: https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
 
 ### When an order reproduces a hidden defect in the sample (大货和样品有同一隐蔽问题怎么核)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-hidden` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-hidden` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: Under China’s Civil Code, preserve the sample under seal and document its quality. If a hidden defect was unknown to the buyer, matching the sample still requires the usual standard for such goods.
 - **Summary (ZH)**: 凭样品买卖应封存样品，可对质量作说明。买方不知样品存在隐蔽瑕疵时，即便大货相同，仍应符合同种物通常标准。
@@ -432,7 +432,7 @@
   - [S1] 中央网信办: https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm
 
 ### Silence at the end of a trial sale (试用样机到期前要不要表态)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-trial` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-trial` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: In a trial sale under China’s Civil Code the buyer can accept or decline during the trial. Silence at expiry counts as purchase, and paying part of the price during the trial also counts as acceptance.
 - **Summary (ZH)**: 试用期内买方可购买或拒购，到期未表示视为购买。试用期内已付部分价款等情形也视为同意购买。
@@ -445,7 +445,7 @@
   - [S1] 中央网信办: https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm
 
 ### When a consolidation warehouse uses a different inspection standard (集货仓验货单与采购合同标准不同)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-warehouse` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-warehouse` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: Under China’s Civil Code, where delivery to a third party was directed by the buyer, the buyer–seller inspection standard prevails over a conflicting buyer–warehouse standard.
 - **Summary (ZH)**: 卖方按买方指示向第三人交货，两套检验标准不一致时，以买卖双方约定的检验标准为准。仓库另签的清单要提前对齐。
@@ -458,7 +458,7 @@
   - [S1] 中央网信办: https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm
 
 ### Two agency documents for a UPS formal goods shipment (UPS 正式报关时两种委托文件怎么分)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: The UPS China category D list includes a customs declaration authorisation and a separate agreement when a trading agent handles import or export. Also prepare the waybill, clearance confirmation or draft declaration, invoice, packing list and contract or agreement.
 - **Summary (ZH)**: UPS D类清单列代理报关委托书。若收发货公司委托进出口代理公司进出口，还列代理协议。另备运单、清关信息确认函或报关单草单、商业发票、装箱单和合同或协议。
@@ -471,7 +471,7 @@
   - [S1] UPS 中国大陆: https://www.ups.com/assets/resources/webcontent/zh_CN/Requirement_doc_for_ABCD_and_luggage.pdf
 
 ### Labels and paper invoices for a multi-piece UPS shipment (UPS 样品分箱时标签和纸质发票怎么放)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-multipiece` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-multipiece` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: Label every parcel. For one multi-piece shipment to the same recipient, include three paper copies of the commercial invoice with just one parcel.
 - **Summary (ZH)**: 每个包裹都贴自己的寄件标签。寄给同一收件人的这票多件包裹，只在其中一件放商业发票一式三份。
@@ -484,7 +484,7 @@
   - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates
 
 ### Can a packing list cover free fabric samples? (免费布样只放装箱单够吗)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-swatch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-swatch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: nationwide
 - **Summary (EN)**: UPS exempts documents of no commercial value. Physical swatches shipped as goods need a commercial or pro forma invoice. A packing list cannot replace it.
 - **Summary (ZH)**: UPS将无商业价值文件列为发票例外。实物样品作为货物寄送须备商业或形式发票，装箱单不能替代。
@@ -497,7 +497,7 @@
   - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates
 
 ### Individual registration for a Yarn Expo Autumn group (秋季纱线展团员要不要自己登记)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.yarn-delegation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.yarn-delegation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: All participants must pre-register online at least one day ahead and present valid travel documents on site. Check group badge and fast-track arrangements separately with the Yarn Expo team.
 - **Summary (ZH)**: 主办方要求所有参会者至少提前一天在线预登记，现场出示有效旅行证件。团体胸卡和快速通道由采购团另行确认。
@@ -510,7 +510,7 @@
   - [S1] Messe Frankfurt · Yarn Expo Autumn: https://yarn-expo-autumn.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
 
 ### Failed face check at Yiwu Fair (义博会刷脸失败后去哪个通道)
-- **ID**: `cdx_s21.sourcing_and_trade_fairs.yiwu-face` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.yiwu-face` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: yiwu
 - **Summary (EN)**: Take your own buyer badge to the staffed lane for a scan and identity check. A mismatch can prevent entry. Confirm photo requirements on the live registration form.
 - **Summary (ZH)**: 可持本人采购商证改走人工通道，由工作人员扫码核对信息。现场流程强调本人证件及人像相符，不能借证。
@@ -848,7 +848,7 @@
   - [S1] 中华人民共和国海关总署（中国海关企业进出口信用信息公示平台）: https://credit.customs.gov.cn/
 
 ### Pearl River Delta Rail Travel: Guangdong Intercity and Guangzhou–Shenzhen–Hong Kong HSR (珠三角验厂交通：广东城际四线贯通与广深港高铁)
-- **ID**: `sourcing.corridor.prd-guangzhou-foshan-dongguan-shenzhen-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `sourcing.corridor.prd-guangzhou-foshan-dongguan-shenzhen-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: guangzhou, foshan, dongguan, shenzhen
 - **Summary (EN)**: The Guangdong four-line intercity service opened on 26 May 2024 with 39 stations over 258 km linking Zhaoqing, Foshan, Guangzhou, Dongguan and Huizhou. Check separate services to Shenzhen, including the Guangzhou–Shenzhen–Hong Kong HSR. The 30-minute estimate from Guangzhou Chimelong to Foshan West or Xiping West was a pre-opening estimate for express trains.
 - **Summary (ZH)**: 广东城际四线贯通于2024年5月26日开通，开通时为258公里、39站，连接肇庆、佛山、广州、东莞和惠州。前往深圳须另查广深港高铁等线路。广州长隆至佛山西、西平西的快车约30分钟为开通前测算，实际以班次为准。
@@ -865,7 +865,7 @@
   - [S1] 深圳市政府: https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/mpost_11119830.html
 
 ### Yangtze River Delta Sourcing HSR Corridor: Shanghai Hongqiao–Hangzhou East–Yiwu–Ningbo Direct Links (长三角高频商贸验厂高铁走廊：上海虹桥–杭州东–义乌（杭温高铁枢纽升级）–宁波直达干线)
-- **ID**: `sourcing.corridor.yrd-shanghai-hangzhou-yiwu-ningbo-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `sourcing.corridor.yrd-shanghai-hangzhou-yiwu-ningbo-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai, hangzhou, yiwu, ningbo
 - **Summary (EN)**: Backed by the Shanghai–Kunming HSR, the 350 km/h Hangzhou–Wenzhou HSR (opened September 6, 2024), and the Ningbo–Jinhua rail link, the Yangtze River Delta forms an ultra-efficient sourcing corridor: Shanghai Hongqiao <-> Yiwu in as fast as ~1h19m (typically 1.5–2h), Hangzhou East <-> Yiwu in as fast as ~29 min (typically 30–50 min), and direct Ningbo <-> Yiwu trains in as fast as ~1h22m without detouring through Hangzhou. Yiwu Station's upgraded three-yard hub seamlessly connects Shanghai expos, Hangzhou/Keqiao textiles, Yiwu markets, and Ningbo appliances/export port.
 - **Summary (ZH)**: 长三角核心外贸与制造走廊依托沪昆高铁、2024年9月6日通车的杭温高铁（设计时速350公里）及甬金铁路通道，已形成极高效的商贸黄金三角：上海虹桥 <-> 义乌最快约1小时19分（常规1.5–2小时）、杭州东 <-> 义乌最快约29分钟（常规30–50分钟）、宁波 <-> 义乌实现直达最快约1小时22分（无需再绕行杭州）。义乌站经改扩建实现普速、沪昆、杭温“三场同开”高密度办客，方便外籍买家一条高铁线贯通上海展会、杭州/柯桥纺织、义乌小商品及宁波小家电/深水港供应链。
@@ -916,7 +916,7 @@
   - [S2] FedEx 官方中国清关合规指引: https://www.fedex.com/en-ca/shipping-services/international/regulatory/china-customs-information.html
 
 ### China's 4 Compliant Export Modes (0110/1039/9710/9810) & STA 2025 No. 17 Crackdown on 'Buying Export Docs' (中国出口报关四大合规监管代码（0110/1039/9710/9810）与2025年税务总局17号公告严堵“买单出口”)
-- **ID**: `sourcing.customs.export-declaration-modes-0110-9710-9810-1039` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `sourcing.customs.export-declaration-modes-0110-9710-9810-1039` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: Legitimate Chinese exports fall under four primary Customs codes: 0110 (General Trade B2B with VAT Special Invoices & export rebates), 1039 (Market Procurement <= USD 150k in designated clusters, VAT-exempt without refund), 9710 (Cross-border E-commerce B2B Direct Export), and 9810 (Cross-border E-commerce Overseas Warehouse Export). Major 2025 compliance shift: under State Taxation Administration Announcement 2025 No. 17 (effective October 1, 2025), any enterprise exporting as an agent (including 1039 or foreign trade comprehensive services) must disclose the actual domestic entrusting exporter's identity and export value in CIT prepayments—or be taxed directly as the principal exporter—effectively shutting down gray-market 'buying export declarations (买单出口).'
 - **Summary (ZH)**: 境外采购商在中国采购大货出口主要对应四种法定海关监管方式：0110（一般贸易，常规B2B合同、工厂开增值税专票并可退税）、1039（市场采购贸易，认定市场集聚区单票<=15万美元无票免征不退）、9710（跨境电商B2B直接出口）与9810（跨境电商出口海外仓）。2025年重大合规剧变：根据国家税务总局公告2025年第17号（2025年10月1日起施行），凡以代理方式（含市场采购与外综服）出口的企业，预缴企业所得税时必须同步穿透报送“实际委托出口方（真实境内货主）”基础信息与出口金额，否则将视同代理自营承担25%企业所得税。这一穿透监管彻底压缩了过去借他人抬头隐瞒货主的灰色“买单出口”空间。
@@ -984,7 +984,7 @@
   - [S2] 中国国际贸易促进委员会商事调解官方信息: https://www.ccpitbj.org/web/static/articles/catalog_ff8080819e1b113b019e3f315d920092/article_ff8080819f35eae501a22f66a24d0f38/ff8080819f35eae501a22f66a24d0f38.html
 
 ### China Hi-Tech Fair (CHTF, Shenzhen): Venue Shift to Shenzhen World (Bao'an) & Overseas Buyer Entry Rules (中国国际高新技术成果交易会（高交会 / CHTF）深圳宝安新馆迁址纠偏与境外买家入场实操)
-- **ID**: `sourcing.expos.chtf-shenzhen-high-tech-fair-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `sourcing.expos.chtf-shenzhen-high-tech-fair-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shenzhen
 - **Summary (EN)**: The 2026 CHTF guide lists Shenzhen World Exhibition & Convention Center at 1 Zhancheng Road, Bao’an. Metro lines 12 and 20 serve Guozhan for the South Lobby and Guozhanbei for the North Lobby. Overseas and Hong Kong, Macao and Taiwan visitors should consult Visitor Services about entry. Confirm the next edition separately.
 - **Summary (ZH)**: 2026年高交会入场须知列深圳国际会展中心（宝安区福海街道和平社区展城路1号），地铁12、20号线国展站和国展北站分别通南、北登录大厅。外籍及港澳台人员入场事务请到观众服务处咨询。下一届须核实公告。
@@ -1016,7 +1016,7 @@
   - [S1] 中国国际进口博览会官网: https://www.ciie.org/
 
 ### East China Fair (ECF, Shanghai SNIEC) March Sourcing Window & Specialized Sector Fair Calendar Synergy (中国华东进出口商品交易会（华交会 / ECF）3月开年采购档期与长三角/珠三角垂直展会协同)
-- **ID**: `sourcing.expos.east-china-fair-and-specialized-sector-fairs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `sourcing.expos.east-china-fair-and-specialized-sector-fairs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai, guangzhou, shenzhen
 - **Summary (EN)**: Co-hosted by commerce authorities of nine East China provinces and municipalities (Shanghai, Jiangsu, Zhejiang, Anhui, Fujian, Jiangxi, Shandong, Nanjing, and Ningbo), the East China Fair (ECF) runs annually March 1–4 at the Shanghai New International Expo Centre (SNIEC; verified for 33rd in 2025 and 34th in 2026). Focusing on apparel, textiles, home products, gifts, and cross-border e-commerce, ECF serves as China's earliest major post-Spring Festival export fair and anchors an annual sourcing calendar alongside Canton Fair (Apr/Oct), Yiwu Fair (Oct), and CHTF (Nov).
 - **Summary (ZH)**: 中国华东进出口商品交易会（华交会 / ECF）由上海、江苏、浙江、安徽、福建、江西、山东及南京、宁波九省市商务主管部门联合主办，固定于每年3月1日–4日在上海新国际博览中心（SNIEC）举办（2025年第33届、2026年第34届均如期于3月1–4日举行），主打服装服饰、纺织面料、家庭用品、装饰礼品及跨境电商，是农历春节后最早的大型官方出口采购展。买家可将其与4月春季广交会、10月秋季广交会/义博会及11月深圳高交会组成全年分季采购日历。
@@ -1049,7 +1049,7 @@
   - [S3] Reddit r/guangzhou（社区实战经验）: https://www.reddit.com/r/guangzhou/comments/1vmktgq/first_time_at_canton_fair_phase_1_oct_1518/
 
 ### China Yiwu International Commodities Fair (Yiwu Fair): Dates, Free Overseas Buyer Registration & Market Linkage (中国义乌国际小商品博览会（义博会）展期、境外采购商免费预注册与商贸城联动攻略)
-- **ID**: `sourcing.expos.yiwu-fair-overseas-buyer-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `sourcing.expos.yiwu-fair-overseas-buyer-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: yiwu
 - **Summary (EN)**: The 31st and 32nd Yiwu Fair notices list 21–24 October in 2025 and 2026 respectively at Yiwu International Expo Center. The overseas buyer page describes pre-registration and free badges. Confirm dates and badge conditions for the next edition.
 - **Summary (ZH)**: 官方公告列2025年第31届和2026年第32届义博会均为10月21日至24日，地点为义乌国际博览中心。境外采购商办证页列预登记及免费领取采购商证方式。下一届展期及办证条件另核实。
@@ -1231,7 +1231,7 @@
   - [S2] DHL 官方国际贸易发票指南: https://www.dhl.com/discover/en-tr/logistics-advice/import-export-advice/commercial-invoice
 
 ### Air & Courier Sample Restrictions: Lithium Battery UN38.3, Liquid/Powder MSDS & Magnetic Inspection Certificates (空运及国际快递样品危险品与敏感货硬性管控：锂电池UN38.3、液体/粉末MSDS与强磁“磁检报告”)
-- **ID**: `sourcing.logistics.lithium-battery-liquid-powder-magnet-restrictions` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `sourcing.logistics.lithium-battery-liquid-powder-magnet-restrictions` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: Under IATA Dangerous Goods Regulations (DGR) and PRC civil aviation safety rules, four sample categories face strict air-transport gates: (1) Lithium-ion / lithium-metal / sodium-ion batteries (UN3480/UN3481/UN3090/UN3091; Packing Instructions PI965–PI970) MUST pass UN Manual of Tests and Criteria Sub-section 38.3 testing and require CNAS-accredited UN38.3 reports, Test Summaries, MSDS, and Air Transport Identification Reports before pickup (standalone lithium-metal batteries face passenger-aircraft bans); (2) liquids, gels, cosmetics, and powders require MSDS and non-hazardous appraisals; (3) strong magnets, motors, and speakers require magnetic field testing ('磁检报告') or shielded packaging to prevent aircraft compass interference. Undeclared inclusion is strictly illegal.
 - **Summary (ZH)**: 依据国际航协《危险品规则》（IATA DGR）及中国民航安全运输强制规范，采购样品中最常触发退运或禁运的四类敏感物料具有严格合规门槛：（1）锂离子/锂金属/钠离子电池（UN3480/UN3481/UN3090/UN3091，对应包装说明PI965–PI970）：所有航空运输锂电池必须通过 UN38.3 安全测试，发货前须提交具备CNAS资质第三方机构出具的UN38.3报告、试验概要（Test Summary）、MSDS及《航空货物运输条件鉴定报告书》；（2）液体、膏体、凝胶、化妆品及粉末：须提供规范MSDS与非危鉴定书；（3）含强磁铁/电机/扬声器的电子样品：超标磁场干扰航空仪表，空运前须做磁性安全检测（“磁检报告”）或屏蔽消磁包装。严禁夹带瞒报。
@@ -1247,7 +1247,7 @@
   - [S2] IATA 官方《Battery Guidance Document》PDF: https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf
 
 ### Compliant B2B Procurement Payments: Corporate Wire (T/T), L/C, Cross-Border RMB & Anti-Underground-Bank Rules (境外买家大额采购合规收付款：银行对公电汇（T/T）、信用证（L/C）、跨境人民币结算与严禁非持牌跨境私汇冻结红线)
-- **ID**: `sourcing.payments.cross-border-b2b-tt-lc-and-fx-compliance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `sourcing.payments.cross-border-b2b-tt-lc-and-fx-compliance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: Under PBOC and SAFE regulations governing cross-border FX and RMB goods-trade settlement, banks strictly enforce KYC and real-trade verification ('alignment of contract flow, cargo/customs flow, and fund flow'). Overseas buyers must pay bulk B2B orders via regulated commercial-bank wire transfer (T/T) or Letter of Credit (L/C) into the Chinese exporter's matching corporate FX or cross-border RMB account. Paying via informal money changers ('underground banks') or into personal Chinese bank cards exposes both buyer and supplier to judicial account freezes, anti-money-laundering blocks, and FX penalties.
 - **Summary (ZH)**: 根据中国人民银行与国家外汇管理局（SAFE）货物贸易外汇及跨境人民币结算规定，银行执行“了解你的客户（KYC）、了解你的业务、尽职审查”展业三原则，大额B2B货款必须坚守“三流合一”（合同流、货物流/报关单、资金流一致）。境外买家应通过正规商业银行向中国出口商的同名对公外币账户或跨境人民币结算账户支付电汇（T/T）或开立信用证（L/C）；严禁通过非持牌跨境私汇渠道、私人资金“对敲”或向中国工厂老板个人银行卡打入大额货款——否则极易因资金链混入涉案黑钱触发公安司法冻结、银行风控冻卡或外汇行政处罚。
@@ -1376,7 +1376,7 @@
   - [S1] 国家税务总局全国增值税发票查验平台: https://inv-veri.chinatax.gov.cn/
 
 ### Tourist Departure Tax Refund (Apr 2025 Upgrade: RMB 200 Min / RMB 20k Cash / Instant Refund) vs. General Trade Export VAT Rebate (境外旅客离境退税（2025年4月新政：200元起退/2万元现金上限/即买即退）vs 一般贸易出口退税本质区别)
-- **ID**: `sourcing.tax.tourist-departure-tax-refund-vs-export-vat-rebate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `sourcing.tax.tourist-departure-tax-refund-vs-export-vat-rebate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: nationwide
 - **Summary (EN)**: Overseas buyers frequently confuse two completely separate Chinese VAT refund regimes: (1) Overseas Tourist Departure Tax Refund—strictly for personal retail goods bought at designated tax-free shops and hand-carried out of China. In April 2025, MOFCOM, MOF, and STA upgraded this regime nationwide by cutting the same-day/same-store threshold from RMB 500 to RMB 200, raising the cash refund cap from RMB 10,000 to RMB 20,000, and expanding 'refund-upon-purchase (即买即退)' nationwide. (2) General Trade Export VAT Rebate (0110)—exclusively for registered Chinese exporting enterprises filing commercial customs declarations, matching VAT Special Invoices, and verified FX receipts. Personal tourist refunds cannot be used for B2B wholesale cargo.
 - **Summary (ZH)**: 许多首次来华采购的外籍买家常混淆两项完全不同的退税制度：（1）境外旅客购物离境退税：面向短期访华外籍及港澳台个人旅客在挂牌“退税商店”购买并随身携带出境的个人消费品；2025年4月商务部、财政部、税务总局等部门联合优化该政策，将同日同店起退点由500元大幅下调至200元人民币、现金退税上限由1万元上调至20,000元人民币，并将“即买即退”推广至全国。（2）一般贸易出口退税（0110）：仅适用于具备中国境内纳税与出口退税备案资质的出口企业，凭海关出口报关单、增值税专用发票与合规收汇办理商业大货退税，绝不可用个人旅客离境退税替代B2B商业出口退税。
@@ -1394,7 +1394,7 @@
   - [S1] 国家税务总局法规库（出口业务增值税退免税管理办法）: https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247423/content.html
 
 ### Vetting Legitimate Yiwu Export Agents & Dual Export Corridors: Ningbo-Zhoushan Sea-Rail & Yixinou Rail Express (义乌合规外贸代理资质核验与“宁波舟山港海铁联运（第六港区）+义新欧中欧班列”出海双通道)
-- **ID**: `sourcing.yiwu.foreign-trade-agents-and-consolidation-logistics` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `sourcing.yiwu.foreign-trade-agents-and-consolidation-logistics` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: yiwu, ningbo
 - **Summary (EN)**: Overseas buyers consolidating orders across multiple Yiwu stalls commonly engage licensed foreign trade agencies for warehousing, QC, export declaration (1039 or 0110), and freight booking. Despite being inland, Yiwu operates two major state-backed export arteries: eastward sea-rail intermodal linkage with Ningbo-Zhoushan Port (Yiwu's 'Sixth Port Area' enabling single inland customs declaration, inspection, and release before ocean loading), and westward China–Europe Railway Express ('Yixinou') trains running from Yiwu Railway Port across Central Asia and Europe.
 - **Summary (ZH)**: 境外买家在义乌多档口拼单采购通常依赖合规外贸代理公司完成收货集拼、质检、报关（1039或0110）与订舱。依托国家发改委与交通运输部重点推进的物流枢纽体系，不临海的义乌已构建东西双向出海通道：向东经义乌（苏溪）国际枢纽港与宁波舟山港深度联动，通过海铁联运发挥“第六港区”功能，实现义乌内陆“一次申报、一次查验、一次放行”无缝对接远洋海运；向西依托“义新欧”中欧班列从义乌铁路口岸直通中亚及欧洲多国枢纽。
@@ -1411,7 +1411,7 @@
   - [S1] 中国海关企业进出口信用信息公示平台: https://credit.customs.gov.cn/
 
 ### Yiwu International Trade City Districts 1–5 & Global Digital Trade Center (Opened Oct 2025): Categories & Hours (义乌国际商贸城1–5区与2025年新开业全球数贸中心（第六代市场）官方分区品类与营业时间)
-- **ID**: `sourcing.yiwu.international-trade-city-districts-1-to-5` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `sourcing.yiwu.international-trade-city-districts-1-to-5` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: yiwu
 - **Summary (EN)**: Operated by listed SOE Zhejiang China Commodities City Group, Yiwu International Trade City spans Districts 1–5 plus the newly opened sixth-generation Yiwu Global Digital Trade Center (opened October 14, 2025 east of District 5, focusing on fashion jewelry, designer toys, smart hardware/drones/robotics, and original-brand/IP lines). Physical markets operate year-round—closing only for ~2 weeks during Lunar New Year while staying open on other public holidays—generally from 08:30 to 17:30 (District 5 closes ~17:00). The official Chinagoods platform (chinagoods.com) mirrors verified stalls 24/7.
 - **Summary (ZH)**: 由上市国企浙江中国小商品城集团运营的义乌国际商贸城分为1至5区，并已于2025年10月14日在五区以东正式开业第六代标志项目“义乌全球数贸中心”（聚焦时尚珠宝、创意潮玩、智能装备、数字视听等新赛道及自主品牌/IP产品）。常规实体市场全年除农历春节统一休市约两周外，国庆、五一等其余法定假日均正常营业；一般开门时间为08:30，1–4区与全球数贸中心约17:30闭市（部分入口16:30后只出不进），5区约17:00闭市；官方线上平台 Chinagoods（chinagoods.com）全年24小时开放看样对接。
@@ -1429,7 +1429,7 @@
   - [S2] 中国日报网（官媒）: https://cn.chinadaily.com.cn/a/202510/15/WS68ef4806a310c4deea5ec686.html
 
 ### China Market Procurement Trade Mode (Customs Code 1039): USD 150k Cap, VAT Exemption & Compliant FX Settlement (市场采购贸易方式（海关监管代码1039）官方政策：单票15万美元限额、免征不退与合规收结汇)
-- **ID**: `sourcing.yiwu.market-procurement-trade-1039-policy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `sourcing.yiwu.market-procurement-trade-1039-policy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: yiwu, guangzhou, dongguan
 - **Summary (EN)**: Jointly established by MOFCOM, China Customs, and the State Taxation Administration, Market Procurement Trade (Customs Supervision Code 1039) enables compliant export of multi-SKU small commodities sourced in nationally designated market clusters (such as Yiwu and approved hubs nationwide). Single declarations up to USD 150,000 qualify for simplified tariff classification, VAT 'exemption without refund' (allowing compliant export even when small stall vendors cannot issue VAT Special Invoices), and regulated bank FX settlement for registered participants.
 - **Summary (ZH)**: 市场采购贸易方式（海关监管代码“1039”）是由商务部、海关总署、国家税务总局等部门联合推出的合规小商品出口制度：符合条件的经营者在国家认定的市场集聚区（如义乌国际商贸城及全国多个试点市场）内采购商品，单票报关单货值在15万美元（含）以下并在采购地报关出口，依法适用增值税“免征不退”（无进项增值税发票也可合规免税出口）、大类简化归类申报，并支持经备案主体通过正规银行开展合规跨境收结汇。

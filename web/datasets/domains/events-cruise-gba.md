@@ -7,16 +7,16 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/events-cruise-gba.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Domain SHA-256**: `6c47b68b2b84483647358ae7c066ded34cebfe182d1a616664037dbea583ffba`
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Domain SHA-256**: `856106f3977a7713c83d243de108da4bf369425e4eb6ec5b23d546a2b59ed5f1`
 - **Entries**: 108 (9 packs · 98 official_fact · 10 community_experience · S1=95, S2=3, S3=10)
 - **Latest checked**: 2026-12-30
 
 ## Entries (108)
 
 ### Flying into Hong Kong and connecting to a ferry, go to E2 before baggage claim (香港落地接船，取托运行李前先到 E2)
-- **ID**: `cdx_t2.events_cruise_gba.hkg-e2-before-arrivals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, shenzhen, guangzhou, dongguan, zhongshan
+- **ID**: `cdx_t2.events_cruise_gba.hkg-e2-before-arrivals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau, shenzhen, guangzhou, dongguan, zhongshan
 - **Summary (EN)**: For a same-day SkyPier ferry, reach the E2 ferry counter before immigration. Count back from scheduled sailing time. Allow at least 60 minutes with checked bags and show the bag receipt, or 30 minutes without checked bags.
 - **Summary (ZH)**: 同日转海天快船要在入境前去 E2 快船柜台。有托运行李须至少提前 60 分钟到柜台并出示行李票，无托运行李为 30 分钟。时间从计划开船倒推。
 - **Actionable steps**:
@@ -28,8 +28,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### Can I rely on a posted Hong Kong airport ferry to Macao? (飞抵香港机场后去澳门，旧船期还能订吗)
-- **ID**: `cdx_t2.events_cruise_gba.hkg-macau-ferry-status` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t2.events_cruise_gba.hkg-macau-ferry-status` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau
 - **Summary (EN)**: TurboJET labels its HKIA–Macao service charter only. HKIA also marks Taipa ferry service temporarily unavailable. Confirm an individual ticket is actually on sale before relying on a displayed time.
 - **Summary (ZH)**: 喷射飞航香港机场至澳门段标明目前只提供包船服务。香港机场的海天快船页也将氹仔标为暂不可用。未确认可售散客船票前，不要按旧时间安排接船。
 - **Actionable steps**:
@@ -43,8 +43,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/transfer-coach-service.page
 
 ### HKMO Express, take your bags and keep your ticket at the border (港澳快线过关时行李要带走，车票要留好)
-- **ID**: `cdx_t2.events_cruise_gba.hkmo-reboarding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t2.events_cruise_gba.hkmo-reboarding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau
 - **Summary (EN)**: HKMO Express requires you to take your bags through clearance and back on board. Keep the ticket for reinspection. The stated wait limit is 20 minutes. A later seat depends on availability and staff discretion.
 - **Summary (ZH)**: 港澳快线要求旅客自行携行李过关、再带上车，复乘还要验票。条款列明车辆等候上限 20 分钟，逾时安排下一班要看空位及运营方决定。
 - **Actionable steps**:
@@ -57,7 +57,7 @@
 
 ### Hong Kong Port connections for the airport, Sunny Bay or Tung Chung (过桥到香港口岸，去机场、欣澳或东涌怎么分车)
 - **ID**: `cdx_t2.events_cruise_gba.hzmb-hk-feeders` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, zhuhai, macau
+- **Cities**: hongkong, zhuhai, macau
 - **Summary (EN)**: From Hong Kong Port, B4 serves the airport, B5 connects to Sunny Bay Station and B6 serves Tung Chung town centre. B5 serves Disneyland only at specified times. In the small hours check NA routes or N35 serving the port.
 - **Summary (ZH)**: 香港口岸本地接驳中，B4 接机场，B5 接欣澳站，B6 经东涌市中心。B5 只在指定时段服务迪士尼。凌晨可另查途经口岸的 NA 线或 N35。
 - **Actionable steps**:
@@ -70,7 +70,7 @@
 
 ### Leaving Macao at the bridge, board for Hong Kong or walk to Zhuhai Port (澳门口岸离境后，去香港上车还是去珠海步行)
 - **ID**: `cdx_t2.events_cruise_gba.hzmb-macao-east-west` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: macau, zhuhai, hong_kong
+- **Cities**: macau, zhuhai, hongkong
 - **Summary (EN)**: From town, get off on the first floor of the west area. After Macao departure clearance, use the east ground level for Hong Kong vehicles or follow the indoor walkway to Zhuhai Port. Arriving in Macao, use the west ground level for local rides.
 - **Summary (ZH)**: 澳门市区车辆在西区一楼落客。进边检大楼办离境后，往香港到东区地面上车，往珠海按楼内步行指引去珠海口岸。反向入境澳门后到西区地面接市区交通。
 - **Actionable steps**:
@@ -83,7 +83,7 @@
 
 ### Hong Kong to Macao, does the ticket end in town or at the port? (从香港去澳门，票上写市区站还是澳门口岸)
 - **ID**: `cdx_t2.events_cruise_gba.hzmb-ticket-city-or-port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, zhuhai
+- **Cities**: hongkong, macau, zhuhai
 - **Summary (EN)**: Cross-boundary city coaches use designated stops and times. The Hong Kong–Macao bridge shuttle links the two ports. The Hong Kong–Zhuhai shuttle goes to Zhuhai Port.
 - **Summary (ZH)**: 港澳市区跨境巴士按指定时刻和站点运行。口岸穿梭巴士的港澳线在香港口岸与澳门口岸之间运行，港珠线到珠海口岸。
 - **Actionable steps**:
@@ -97,7 +97,7 @@
 
 ### Which way does the 00:20 B2 run at Shenzhen Bay? (深圳湾口岸 B2 的 00:20 末班从哪边开)
 - **ID**: `cdx_t2.events_cruise_gba.shenzhen-bay-b2-last` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, shenzhen
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: The published last B2 from Yuen Long Station to Shenzhen Bay Port is 22:30. The return from the port runs to 00:20 the next day for travelers already through to the Hong Kong bus stop. This does not establish border opening hours.
 - **Summary (ZH)**: 运输署列 B2 从元朗站往深圳湾口岸至 22:30，口岸返元朗至次日 00:20。后者只适合已走完手续到香港侧车站的人，不能反推口岸开放时间。
 - **Actionable steps**:
@@ -109,8 +109,8 @@
   - [S1] 香港特别行政区政府运输署: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html
 
 ### From Sheung Wan, check Outer Harbour and Taipa night sailings separately (上环去澳门，外港夜船和氹仔夜船要分开查)
-- **ID**: `cdx_t2.events_cruise_gba.sheung-wan-macau-pier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t2.events_cruise_gba.sheung-wan-macau-pier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau
 - **Summary (EN)**: TurboJET has separate tables for Sheung Wan to Outer Harbour and to Taipa. Stars on these city routes indicate optional sailings. The Hong Kong Macau Ferry Terminal is on level 3 of Shun Tak Centre.
 - **Summary (ZH)**: 喷射飞航把上环至外港、上环至氹仔列在不同船期表。两条市区航线的星号表示非固定航班。上环港澳码头在信德中心三楼。
 - **Actionable steps**:
@@ -122,8 +122,8 @@
   - [S1] 喷射飞航 TurboJET: https://www2.turbojet.com.hk/travel-with-us-sea-ferry/
 
 ### Can a SkyPier coach passenger collect luggage stored landside at HKIA? (从澳门或珠海搭中转巴士，能去香港机场公共区取寄存箱吗)
-- **ID**: `cdx_t2.events_cruise_gba.skypier-coach-stored-bags` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, zhuhai
+- **ID**: `cdx_t2.events_cruise_gba.skypier-coach-stored-bags` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau, zhuhai
 - **Summary (EN)**: On a SkyPier coach from Macao or Zhuhai Port to HKIA, you must stay in the restricted area and cannot collect bags stored landside. Exchange a self-printed boarding pass at the SkyPier airline desk.
 - **Summary (ZH)**: 从大桥澳门或珠海口岸搭海天中转客车去香港机场转机，全程在限制区，不能去公共区取寄存行李。持自行打印登机牌者须在海天航司柜台换正式登机牌。
 - **Actionable steps**:
@@ -135,8 +135,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/transfer-coach-service.page
 
 ### Can a ferry the night before connect to a flight the next day? (前一晚搭船到香港机场，能接次日航班吗)
-- **ID**: `cdx_t2.events_cruise_gba.skypier-next-day-flight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, shenzhen, guangzhou, dongguan, zhongshan
+- **ID**: `cdx_t2.events_cruise_gba.skypier-next-day-flight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau, shenzhen, guangzhou, dongguan, zhongshan
 - **Summary (EN)**: SkyPier normally requires a confirmed same-day flight with a participating airline. To sail the day before, check the separate next-day airline list and ensure the flight leaves within 24 hours of ferry arrival.
 - **Summary (ZH)**: 海天快船接飞机通常要求参与航司的当日确认航班。要前一天乘船，需另核次日转机航司名单，且航班须在船抵达后的 24 小时内起飞。
 - **Actionable steps**:
@@ -148,7 +148,7 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### Flying from Shenzhen after a ferry from Macao, use Taipa (澳门坐船赶深圳航班，旧外港地址还适用吗)
-- **ID**: `cdx_t2.events_cruise_gba.szx-taipa-sailing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `cdx_t2.events_cruise_gba.szx-taipa-sailing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: macau, shenzhen
 - **Summary (EN)**: TurboJET moved its Shenzhen Airport ferry route from Outer Harbour to Taipa on 15 June 2026. The boat arrives at a ferry terminal. A shuttle connects the pier to the airport.
 - **Summary (ZH)**: 喷射飞航深圳机场码头线自 2026 年 6 月 15 日由澳门外港转至氹仔。抵达深圳的是码头，去机场航站楼还有接驳巴士一段。
@@ -161,8 +161,8 @@
   - [S1] 喷射飞航 TurboJET: https://www2.turbojet.com.hk/travel-with-us-sea-ferry/
 
 ### Where to show a TurboJET eBoarding code (喷射飞航电子登船码，在哪一道闸出示)
-- **ID**: `cdx_t2.events_cruise_gba.turbojet-eboarding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t2.events_cruise_gba.turbojet-eboarding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau
 - **Summary (EN)**: With TurboJET eBoarding, each passenger shows the confirmation QR code on a mobile device at the first gate before immigration. Have identification ready. These tickets cannot be collected at a counter or kiosk.
 - **Summary (ZH)**: 选择 eBoarding 后，每位旅客在出入境检查前的第一道闸用手机出示确认二维码，并备妥身份证明。此票种不能去柜台或自助机取纸票。
 - **Actionable steps**:
@@ -174,8 +174,8 @@
   - [S1] 喷射飞航 TurboJET: https://www2.turbojet.com.hk/promotions/turbojet-eboarding-service/
 
 ### Air Canada check-in at Shekou versus Fuyong (加航从深圳两个码头上游值机有何区别)
-- **ID**: `cdx_t21.events_cruise_gba.hka_pair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, shenzhen, guangzhou
+- **ID**: `cdx_t21.events_cruise_gba.hka_pair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen, guangzhou
 - **Summary (EN)**: HKIA lists Air Canada upstream check-in at Shekou, Nansha and Pazhou. The Fuyong cell is unmarked. Do not infer eligibility from a city name or ferry listing.
 - **Summary (ZH)**: 香港机场上游值机表在加航一行勾选蛇口及广州南沙、琶洲。深圳福永对应格未标支持，不能由同城或航线目录推定能办。
 - **Actionable steps**:
@@ -187,8 +187,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### Home-printed pass at SkyPier Terminal (从蛇口带自印登机牌抵达海天还要换吗)
-- **ID**: `cdx_t21.events_cruise_gba.hka_paper` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen
+- **ID**: `cdx_t21.events_cruise_gba.hka_paper` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: Exchange a self-printed boarding pass at the SkyPier airline check-in counters. Ferry transfer passengers must stay in the restricted area and cannot collect bags stored landside.
 - **Summary (ZH)**: 香港机场要求持自印登机牌的船转机旅客到海天航空公司值机柜台领取正式登机牌。旅客仅可在限制区停留，不能去非限制区取寄存行李。
 - **Actionable steps**:
@@ -200,8 +200,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### Upstream check-in before a ferry to HKIA (从内地乘船去香港机场上游值机该留多久)
-- **ID**: `cdx_t21.events_cruise_gba.hka_upstream` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen, guangzhou
+- **ID**: `cdx_t21.events_cruise_gba.hka_upstream` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen, guangzhou
 - **Summary (EN)**: HKIA’s general connection calculation includes arriving 30 minutes before sailing. For upstream check-in reach the counter at least 60 minutes early with ferry ticket, confirmed same-day air ticket including midnight departures and required documents. Verify airline connection time.
 - **Summary (ZH)**: 香港机场指引一般衔接计算含提前30分钟到内地码头，办理上游值机则须至少提前60分钟到柜台。须持有效船票、确认同日含午夜的机票及所需旅行文件，航司最低衔接另核。
 - **Actionable steps**:
@@ -213,8 +213,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### TurboJET walk-up versus collection at Sheung Wan (上环喷射飞航临场买最近班与网订取票)
-- **ID**: `cdx_t21.events_cruise_gba.jet_kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t21.events_cruise_gba.jet_kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, macau
 - **Summary (EN)**: Standard machines on both bridges on level 3 of Shun Tak Centre collect eligible web or app bookings. The West Bridge Tap to Board machine sells the first available sailing by electronic payment.
 - **Summary (ZH)**: 喷射飞航普通自助机可取适用网页和App预订票，信德中心三楼东西桥均列有机器。三楼西桥Tap to Board机用于电子支付购买最早可售班次。
 - **Actionable steps**:
@@ -226,8 +226,8 @@
   - [S1] TurboJET: https://www2.turbojet.com.hk/ticketing/
 
 ### MSC QR code versus travel documents (MSC手机登船码和证件分别在哪用)
-- **ID**: `cdx_t21.events_cruise_gba.msc_form` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.msc_form` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Show a paper or digital MSC embarkation form or personal QR code alongside required documents. Keep your passport or ID and any required visa out of checked bags. The form or code is scanned again after security.
 - **Summary (ZH)**: MSC可出示纸质或电子登船表或个人二维码，值船人员还要核旅行文件。护照或所需身份证件及必要签证不可托运，安检后上船前仍扫表或码。
 - **Actionable steps**:
@@ -239,8 +239,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/embarkation
 
 ### MSC check-in slots and Yacht Club limits (MSC分时登船和游艇会截止有何不同)
-- **ID**: `cdx_t21.events_cruise_gba.msc_time` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.msc_time` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: MSC assigns check-in slots to regular guests. An alternative may be available online and early arrivals may have to wait outside. Yacht Club guests may arrive flexibly within operating hours, but no later than two hours before departure.
 - **Summary (ZH)**: MSC普通旅客按船票时段值船，网上值船可视余位改选，提前到场可能要在外等候。游艇会客人可在船方运营时段内灵活到场，但不得晚于开航前2小时。
 - **Actionable steps**:
@@ -252,8 +252,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/embarkation
 
 ### Royal Caribbean after website check-in closes (皇家加勒比网页关闭后还能否办理登船)
-- **ID**: `cdx_t21.events_cruise_gba.rci_cutoff` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.rci_cutoff` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Royal Caribbean lists website access until 48 hours before sailing and app access until 8 am on sailing day. Complete check-in via app or terminal at least 90 minutes before scheduled sailing. Late guests cannot sail. Local cutoffs can differ.
 - **Summary (ZH)**: 皇家加勒比网页可至开航前48小时办理，App窗口至开航日早8时，最终通过App或码头完成。通用要求最迟在计划开航前90分钟办完，迟到不可登船，各港另有限制。
 - **Actionable steps**:
@@ -265,8 +265,8 @@
   - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/online-checkin-boarding-pass-completion
 
 ### Royal Caribbean train excursion cancellation clock (皇家加勒比含火车岸游不能只看抵港前两天)
-- **ID**: `cdx_t21.events_cruise_gba.rci_excursion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.rci_excursion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Ordinary tours generally allow penalty-free changes or cancellation at least 48 hours before port arrival. Flights, rail, special events, overnight or hotel stays and Private Journeys require cancellation at least 30 days before sailing to avoid penalties.
 - **Summary (ZH)**: 皇家加勒比普通岸游通常可在抵港前至少48小时免罚改退。含航班、火车、特殊活动、过夜、酒店或Private Journeys须开航前至少30天取消方可免罚，另有限制。
 - **Actionable steps**:
@@ -278,8 +278,8 @@
   - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/book-shore-excursion-pre-cruise-onboard
 
 ### Joining Royal Caribbean at the next port (误了母港出发能否自行追到下一港)
-- **ID**: `cdx_t21.events_cruise_gba.rci_miss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.rci_miss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Consult the Emergency Travel Team first. Next-port joining is possible only in specific cases with proper documents. Expect to pay catch-up costs unless applicable protection covers the event.
 - **Summary (ZH)**: 皇家加勒比要求先与Emergency Travel Team讨论所有方案，具备适当文件也仅在特定情况下可能下一港登船。仅符合有关旅行保障的情形才可能报销追船开支，否则相关费用自理。
 - **Actionable steps**:
@@ -291,8 +291,8 @@
   - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/miss-departure-time
 
 ### A missed Royal Caribbean call and two separate refunds (皇家加勒比跳港后船费和岸游分别处理)
-- **ID**: `cdx_t21.events_cruise_gba.rci_port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.rci_port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Itineraries can change without a guaranteed fare refund. Royal Caribbean Australia says an excursion cancelled because the ship misses the port is refunded.
 - **Summary (ZH)**: 皇家加勒比行程可因情况调整，港口和时间变动本身不保证退还船费。澳洲站说明若船舶跳港导致相应船方岸游取消则退该岸游费。
 - **Actionable steps**:
@@ -305,8 +305,8 @@
   - [S1] Royal Caribbean Australia: https://www.royalcaribbean.com/aus/en/faq/questions/do-i-receive-a-refund-for-my-shore-excursion-if-the-ship-misses-a-port
 
 ### Delayed return from a Royal Caribbean excursion (皇家加勒比官方团耽误返船由谁安排)
-- **ID**: `cdx_t21.events_cruise_gba.rci_return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.rci_return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: For tours booked through Royal Caribbean the ship waits or, for significant delays preventing a wait, the line arranges return to the ship at no cost. Independent guests must return on time without that protection.
 - **Summary (ZH)**: 皇家加勒比经船公司预订的岸游延误时船会等，严重延误无法等则船公司免费安排返船。自行出行不享受等待安排，须自行准时返回。
 - **Actionable steps**:
@@ -318,8 +318,8 @@
   - [S1] Royal Caribbean International: https://www.royalcaribbean.com/int/en/faq/questions/will-the-ship-wait-for-guests-on-a-shore-excursion
 
 ### Royal Caribbean terminal check after a sailing change (换航次后上海和香港的皇家加勒比登船单怎么核)
-- **ID**: `cdx_t21.events_cruise_gba.rci_terminal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t21.events_cruise_gba.rci_terminal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Royal Caribbean lists Wusongkou at 1 Baoyang Road, Baoshan in Shanghai and Kai Tak at 33 Shing Fung Road in Hong Kong. Verify your departure terminal in current documents and follow port signs.
 - **Summary (ZH)**: 皇家加勒比上海指南列宝山区宝杨路1号港区内吴淞口，须核航次文件及现场指引。香港指南列启德邮轮码头33 Shing Fung Road，亦须查船票对应客运楼。
 - **Actionable steps**:
@@ -332,8 +332,8 @@
   - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/driving-directions-port-hong-kong-china
 
 ### Equipment from Central to Cheung Chau (中环去长洲带设备箱在哪办货票)
-- **ID**: `cdx_t23.events_cruise_gba.central_goods` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.central_goods` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: On Sun Ferry from Central Pier 5 to Cheung Chau the exception is for hand cases or bags smaller than 32 inches wide, 23 high and 12 deep. Otherwise take the item to the freight office, use a freight sailing and store it in the designated area.
 - **Summary (ZH)**: 中环五码头往长洲，新渡轮列小于32英寸宽、23英寸高、12英寸深的手提箱袋例外。其余须带物品到货票售票处购货票，登船放指定载货区，先核可载货班次。
 - **Actionable steps**:
@@ -345,8 +345,8 @@
   - [S1] 新渡轮: https://www.sunferry.com.hk/cn/route-and-fare/timetable
 
 ### Planning a train after the Cheung Chau ferry (长洲接铁路别只按高速船航时选车)
-- **ID**: `cdx_t23.events_cruise_gba.central_wait` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.central_wait` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: Seats on the Central Pier 5–Cheung Chau route are first come first served. If full wait for the next boat. Allow roughly 55–60 minutes on ordinary ferries or 35–40 on fast ones, subject to conditions.
 - **Summary (ZH)**: 中环五码头与长洲航线座位先到先得，满座须等下一班。普通渡轮约55至60分钟，高速船约35至40分钟，均受天气海况和交通影响。
 - **Actionable steps**:
@@ -358,8 +358,8 @@
   - [S1] 新渡轮: https://www.sunferry.com.hk/cn/route-and-fare/timetable
 
 ### Cabin case on the ferry to HKIA (蛇口到香港机场随身箱按谁的尺寸)
-- **ID**: `cdx_t23.events_cruise_gba.hka_size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen
+- **ID**: `cdx_t23.events_cruise_gba.hka_size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: HKIA’s connecting ferry hand baggage limit is 9 × 14 × 22 inches. Check remaining rules with the ferry or airline. A flight allowance alone is insufficient.
 - **Summary (ZH)**: 香港机场内地或澳门接驳船手提行李限9×14×22英寸以内。其余行李规定要向船公司或航司核实，不能单凭机票额度决定。
 - **Actionable steps**:
@@ -371,8 +371,8 @@
   - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### HKKF freight schedules for Lamma piers (港九小轮载货班次两个南丫岛码头不同)
-- **ID**: `cdx_t23.events_cruise_gba.hkkf_cargo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.hkkf_cargo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: Central services to and from Yung Shue Wan and Peng Chau accept freight on selected sailings. Sok Kwu Wan lists all sailings, subject to operator acceptance.
 - **Summary (ZH)**: 港九小轮中环往返榕树湾及坪洲仅指定班次有货运。中环往返索罟湾列全部班次有货运，是否实际承运仍由公司决定。
 - **Actionable steps**:
@@ -384,8 +384,8 @@
   - [S1] Hong Kong & Kowloon Ferry: https://hkkf.com.hk/en/notes-to-ferry-passengers-2/
 
 ### Testing a long case on HKKF (港九小轮长条箱怎样判断免费)
-- **ID**: `cdx_t23.events_cruise_gba.hkkf_case` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.hkkf_case` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: One case per person up to 60 cm long, 30 cm wide and 80 cm high is free. Excess volume or any over-limit side triggers freight rules. Abnormal or heavy goods may be refused.
 - **Summary (ZH)**: 港九小轮每名乘客免费带一只不超过60厘米长、30厘米宽、80厘米高的箱子。体积或任一边超标准按货运表处理，异常尺寸或重货可拒运。
 - **Actionable steps**:
@@ -397,8 +397,8 @@
   - [S1] Hong Kong & Kowloon Ferry: https://hkkf.com.hk/en/notes-to-ferry-passengers-2/
 
 ### MSC total luggage in a shared cabin (MSC多人同舱超件能现场加钱吗)
-- **ID**: `cdx_t23.events_cruise_gba.msc_cabin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.msc_cabin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: MSC’s international guide allows two checked cases and two carry-on items per person. Each carry-on must fit within 56 × 45 × 25 cm and weigh no more than 23 kg. The cabin limit is eight pieces and 100 kg in total. Nine pieces exceed the limit even at 85 kg. Excess bags are not accepted at check-in.
 - **Summary (ZH)**: MSC国际指南列每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米及23公斤。全舱合计不超8件及100公斤。三人各三件共9件，虽仅85公斤仍超件数，值船不接收超额行李。
 - **Actionable steps**:
@@ -410,8 +410,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
 
 ### Fragile goods and MSC bag labels (MSC托运前把哪些东西和箱子分开)
-- **ID**: `cdx_t23.events_cruise_gba.msc_fragile` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.msc_fragile` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: MSC requires fragile, personal or valuable items in hand luggage. Delivery generally runs late afternoon to early evening. Label each checked bag with name, ship, cabin number, departure date and port.
 - **Summary (ZH)**: MSC要求易碎、私人或贵重物品只作手提，客舱行李通常下午晚些至傍晚才送到。交运前每件标姓名、船名、舱号、开航日期和港口。
 - **Actionable steps**:
@@ -424,8 +424,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/embarkation
 
 ### MSC self-assist before a train (MSC停稳后能马上自行拖箱赶车吗)
-- **ID**: `cdx_t23.events_cruise_gba.msc_leave` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.msc_leave` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Carry all bags yourself and wait for local clearance. MSC says disembarkation generally starts about an hour after arrival, subject to operations. Vacating the cabin is separate.
 - **Summary (ZH)**: MSC自助离船须自己携全部行李，待当地主管部门放行。通常约抵达一小时后开始，受口岸运作影响，提前腾房不等于能下船。
 - **Actionable steps**:
@@ -437,8 +437,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/faq/disembarkation
 
 ### Wheelchair help and Royal Caribbean early departure (皇家加勒比离船要轮椅协助能否选自提早走)
-- **ID**: `cdx_t23.events_cruise_gba.rci_access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.rci_access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: The Singapore guide requires keeping bags overnight and carrying them yourself for early departure, with no wheelchair assistance. Regular departure uses assigned timing and baggage service. Confirm support separately.
 - **Summary (ZH)**: 皇家加勒比新加坡指南自助早离须前夜行李留房、自行带走，不提供轮椅协助。常规离船使用行李服务及分配的离船时间，有协助需要须提前向船方核实。
 - **Actionable steps**:
@@ -450,8 +450,8 @@
   - [S1] Royal Caribbean Singapore: https://www.royalcaribbean.com/sgp/en/faq/questions/what-is-the-difference-between-self-assist-and-regular-departure
 
 ### Finding Royal Caribbean bags after regular departure (皇家加勒比常规离船按什么号码找箱子)
-- **ID**: `cdx_t23.events_cruise_gba.rci_collect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.rci_collect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: For standard departure tag bags outside the cabin by the specified time the night before. Keep passports, flight tickets and valuables. Wait for your number, leave with SeaPass and find the area matching the luggage tag number.
 - **Summary (ZH)**: 皇家加勒比常规离船按指定时间前夜挂签放舱门外，随身留证件机票贵重物。次日等叫号，携SeaPass离船，按行李牌号码去对应领取区。
 - **Actionable steps**:
@@ -463,8 +463,8 @@
   - [S1] Royal Caribbean Singapore: https://www.royalcaribbean.com/sgp/en/faq/questions/what-is-the-difference-between-self-assist-and-regular-departure
 
 ### An MSC suitcase on the Hong Kong high-speed train (邮轮箱子合规也要再算跨境高铁尺寸)
-- **ID**: `cdx_t23.events_cruise_gba.ship_rail_size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.ship_rail_size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: Hong Kong high-speed rail allows an adult 20 kg of ordinary luggage in total, with a 130 cm combined dimension limit per item and no checked baggage. Confirm a case accepted by a cruise line against the train rules.
 - **Summary (ZH)**: 港铁跨境高铁成人普通行李合计不超过20公斤，每件三边和不超过130厘米，列车不提供托运。邮轮收过的箱子仍须按高铁规则重新核对。
 - **Actionable steps**:
@@ -476,8 +476,8 @@
   - [S1] 港铁高速铁路: https://www.highspeed.mtr.com.hk/sc/guide/carriage-of-luggage.html
 
 ### Family lane at West Kowloon after the ferry (轮渡转西九龙二等座带娃可用哪个优先通道)
-- **ID**: `cdx_t23.events_cruise_gba.wk_priority` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t23.events_cruise_gba.wk_priority` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: Passengers with babies or children can use the B1 priority lane for identity, ticket, baggage and security checks. Second class is not listed for the B3 lounge. B1 verification closes 30 minutes before departure. Allow extra time with passports.
 - **Summary (ZH)**: 西九龙站B1优先通道涵盖带婴幼儿或儿童旅客，可办实名验票及行李安检。B3贵宾室的席别清单不含二等座。B1实名验票于开车前30分钟停止，持护照须额外留时。
 - **Actionable steps**:
@@ -490,8 +490,8 @@
   - [S1] 港铁高速铁路: https://www.highspeed.mtr.com.hk/en/guide/process-departure.html
 
 ### Jumbo lockers before a Kai Tak pickup (启德大号柜放不下，哪里另列特大柜)
-- **ID**: `cdx_t25.events_cruise_gba.kt_locker` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.kt_locker` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: Ground floor near Exit Hall lists small, large and jumbo lockers. Upstairs Atrium A lists large, B medium and large. Charges run in four-hour blocks or parts thereof.
 - **Summary (ZH)**: 启德客运楼地面层近出口大堂列小、大及特大柜。一楼A中庭列大柜，B中庭列中及大柜，按每4小时或不足4小时一段计价。
 - **Actionable steps**:
@@ -503,8 +503,8 @@
   - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/passenger-info/
 
 ### Ferry days from North Point to Kai Tak (北角乘船去启德邮轮码头要选哪一天)
-- **ID**: `cdx_t25.events_cruise_gba.kt_pier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.kt_pier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: The listed ferry runs North Point via Kwun Tong to adjacent Kai Tak Runway Park Pier on weekends and public holidays only. Check bus 22S from Kai Tak MTR or AIRSIDE on ordinary weekdays.
 - **Summary (ZH)**: 启德港方列北角经观塘到相邻的启德跑道公园码头，只在周六、周日和公众假期运行。普通工作日可查启德港铁站或AIRSIDE往邮轮码头22S。
 - **Actionable steps**:
@@ -516,8 +516,8 @@
   - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/about-us/getting-here/
 
 ### Kai Tak weekday taxi fallback (启德平日早上下船排不到出租车怎么办)
-- **ID**: `cdx_t25.events_cruise_gba.kt_taxi` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.kt_taxi` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: The taxi area is in front of the terminal. Supply can be tight on weekday mornings. Check available free or paid shuttles and transfer onward to a taxi, MTR or bus.
 - **Summary (ZH)**: 启德邮轮码头出租车上下客在客运楼前。码头提示离船时尤其工作日上午供应有限，可查当日免费或付费接驳后转的士、港铁或巴士。
 - **Actionable steps**:
@@ -530,8 +530,8 @@
   - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/passenger-info/
 
 ### Weekend 20A departures from Kai Tak to West Kowloon (启德周末下船转西九龙不要倒看首班)
-- **ID**: `cdx_t25.events_cruise_gba.kt_wk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.kt_wk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: The terminal lists weekend and public holiday 20A starts at 08:00 from the pier versus 05:40 from West Kowloon. Ordinary weekday departures from the pier start at 06:45. Check Citybus updates.
 - **Summary (ZH)**: 港方20A指南周六日及公众假期从启德邮轮码头首班8时，反向西九龙高铁站首班5时40分。周一至五通常由码头6时45分起，出发前核城巴当日调整。
 - **Actionable steps**:
@@ -543,8 +543,8 @@
   - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/about-us/getting-here/
 
 ### MSC clothes irons versus hair irons (MSC衣物熨斗与直发夹是否一样处理)
-- **ID**: `cdx_t25.events_cruise_gba.msc_heat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.msc_heat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: MSC prohibits clothes irons and kettles and warns of confiscation without return. Hairdryers, hair irons and straighteners are listed exceptions.
 - **Summary (ZH)**: MSC禁带衣物熨斗、电水壶等加热物品，港口安检可没收且不退还。吹风机、烫发器、直发夹列为例外。
 - **Actionable steps**:
@@ -556,8 +556,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
 
 ### Carrying a drone versus flying it on MSC (MSC带上船的无人机能否在港口试飞)
-- **ID**: `cdx_t25.events_cruise_gba.msc_tender` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.msc_tender` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: MSC allows drones in cabins for safe storage but prohibits onboard use. Off the ship, operation is subject to local permission and must be outside port areas. Use at Ocean Cay Marine Reserve is prohibited.
 - **Summary (ZH)**: MSC允许携带无人机但须妥存舱房，严禁船上使用。船外也须在港区以外，遵守当地规则及许可。海洋礁自然保护区明确禁用。
 - **Actionable steps**:
@@ -569,8 +569,8 @@
   - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
 
 ### Retrieving an item held by Royal Caribbean (皇家加勒比安检暂扣后如何找回可领物品)
-- **ID**: `cdx_t25.events_cruise_gba.rci_hold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: shanghai, hong_kong
+- **ID**: `cdx_t25.events_cruise_gba.rci_hold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hongkong
 - **Summary (EN)**: Suspected items trigger onboard security screening. Keep the prohibited item receipt. For items eligible for return present it on departure day at the designated location, which varies by port.
 - **Summary (ZH)**: 皇家加勒比对疑含禁带物的行李由船上安保复检，需要扣留时发放禁带物收据。按该处理程序可领回物品须在离船日持首日收据到指定区域，位置因港而异。
 - **Actionable steps**:
@@ -582,7 +582,7 @@
   - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/prohibited-items-security-screening-failure
 
 ### Arranging a vehicle from Tianjin Cruise Home Port (东疆离船去景点要预约哪种车辆服务)
-- **ID**: `cdx_t25.events_cruise_gba.tj_vehicle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_t25.events_cruise_gba.tj_vehicle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: tianjin
 - **Summary (EN)**: The Tianjin passenger transport operator and port announced bookable vehicle and tour services online or by phone for city pickups, port transfers and direct sightseeing trips.
 - **Summary (ZH)**: 天津市交通客运有限公司与母港公布邮轮旅客专属车辆租赁及旅游地接，可经线上平台或电话预约。公布场景有市区上门接送、港口点对点接驳和景点直达。
@@ -595,7 +595,7 @@
   - [S1] 天津东疆综合保税区: https://www.dongjiang.gov.cn/contents/40/23953.html
 
 ### Who arranges a booked pickup at Wusongkou? (吴淞口预约车接客码谁来办)
-- **ID**: `cdx_t25.events_cruise_gba.wsk_code` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t25.events_cruise_gba.wsk_code` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: The sailing passenger follows in-port pickup instructions with the daily code. For private or app pickups select the actual terminal after scanning and follow signs to P1 or P4.
 - **Summary (ZH)**: 吴淞口私家或网约车接客由乘船旅客按港内指示申请，密码每日更新，按航站楼去P1或P4。T1与T2流程相同，扫码后选择本人所在航站楼。
@@ -609,7 +609,7 @@
   - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20251230/ff82c8ef7dcb499e9e1b56eba8364b9c.html
 
 ### After passport control at Wusongkou, a bag is missing (吴淞口已办入境，少一箱该先找谁)
-- **ID**: `cdx_t25.events_cruise_gba.wsk_customs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t25.events_cruise_gba.wsk_customs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: Have cruise ticket and passport ready for entry checks. Collect by tag colour or number and report missing items promptly. Customs and truthful declarations still come before ground transport.
 - **Summary (ZH)**: 吴淞口入境检查备船票和护照，之后按行李条颜色或编号找箱，丢失及时联系工作人员。取件后仍有海关检查，如实申报配合检查后再乘车离港。
@@ -622,7 +622,7 @@
   - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
 
 ### Drop-off versus pickup at Wusongkou (吴淞口送客和返程接客能去同一停车场吗)
-- **ID**: `cdx_t25.events_cruise_gba.wsk_drop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t25.events_cruise_gba.wsk_drop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: Show the cruise ticket for private or app drop-off, use P2 or P3 as directed and leave promptly. Pickup uses P1 or P4 by terminal.
 - **Summary (ZH)**: 吴淞口私家车和网约车送客凭船票进港，按指示进P2或P3即停即走。接客另按航站楼去P1或P4。
@@ -636,7 +636,7 @@
   - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
 
 ### Overnight parking outside Wusongkou (吴淞口租车过夜和返程取车怎么衔接)
-- **ID**: `cdx_t25.events_cruise_gba.wsk_overnight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t25.events_cruise_gba.wsk_overnight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: No overnight passenger parking in port. The guide lists Shanghai Sea World at 60 Wusongkou Road for overnight parking. The free outbound shuttle lists Sea World and Baoyang Road metro station.
 - **Summary (ZH)**: 吴淞口港区内不提供过夜停车，指南列港外吴淞口路60号上海海上世界停车场可过夜。回程港内免费离港接驳列海上世界及地铁3号线宝杨路站两处下客。
@@ -650,7 +650,7 @@
   - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
 
 ### SkyPier coach service versus a city trip (海天中转客车能从香港市区去澳门吗)
-- **ID**: `cdx_t250.events_cruise_gba.coach_sky` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t250.events_cruise_gba.coach_sky` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong, macau
 - **Summary (EN)**: Hong Kong’s Transport Department lists SkyPier Terminal coaches between the airport and the Macao and Zhuhai bridge ports for air connections. For a city journey without a flight, use a public cross-border service.
 - **Summary (ZH)**: 香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸。该车服务航班转乘旅客，香港市区出发且不转机应另查公众跨境车船。
@@ -663,7 +663,7 @@
   - [S1] 香港运输署: https://www.td.gov.hk/sc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html
 
 ### TurboJET age threshold on the Hong Kong–Macao service (香港上环到澳门外港，满一岁要买船票吗)
-- **ID**: `cdx_t250.events_cruise_gba.turbo_child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t250.events_cruise_gba.turbo_child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong, macau
 - **Summary (EN)**: TurboJET requires a ticket from age one on its Hong Kong–Macao service. The under-12 discount excludes the listed premium cabins and seats.
 - **Summary (ZH)**: 喷射飞航香港澳门线票价备注列儿童满一岁必须购票。未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外。
@@ -676,8 +676,8 @@
   - [S1] 喷射飞航: https://www2.turbojet.com.hk/zh-cn/%E6%B5%B7-%E8%88%B9-cn/
 
 ### Bridge shuttle, refund after collecting a printed ticket (金巴网购票已扫码出票，能在公众号直接退吗)
-- **ID**: `cdx_t7.events_cruise_gba.bridge-shuttle-issued-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, macau, zhuhai
+- **ID**: `cdx_t7.events_cruise_gba.bridge-shuttle-issued-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, macau, zhuhai
 - **Summary (EN)**: The bridge shuttle does not offer changes. For official WeChat purchases use the buying account before ticket issuance. Once scanned to issue a ticket, bring it to a staffed counter. Offline tickets must go to a staffed counter in the original purchase locality.
 - **Summary (ZH)**: 口岸穿梭巴士不设改票。公众号购买且未扫码出票可在购票公众号申请，扫码出票后须凭票去人工柜台。线下购票要回购票所属地人工柜台。普通退票以交易时间计。
 - **Actionable steps**:
@@ -689,7 +689,7 @@
   - [S1] 港珠澳大桥穿梭巴士营办方: https://www.hzmbus.com/hk/ticket.html
 
 ### Does reaching Hengqin by Macao LRT complete border clearance? (轻轨到横琴站，已经办完澳门离境了吗)
-- **ID**: `cdx_t7.events_cruise_gba.hengqin-lrt-side` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **ID**: `cdx_t7.events_cruise_gba.hengqin-lrt-side` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: macau, zhuhai
 - **Summary (EN)**: Hengqin LRT station is underground in the Macao Port Area of Hengqin Port. From Lotus station take the Hengqin Line, go up by lift or escalator and walk to departures for clearance. After entering Macao in reverse, change at Lotus for the Taipa Line.
 - **Summary (ZH)**: 轻轨横琴站在横琴口岸澳门口岸区地下。从莲花站乘横琴线到站后，仍要乘电梯或扶梯上楼，步行到离境大堂。反向办妥手续进入澳门后可在莲花站换氹仔线。
@@ -704,7 +704,7 @@
   - [S1] 澳门治安警察局: https://www.fsm.gov.mo/psp/cht/psp_top7_sm_12_7.html
 
 ### Does Macao night bus N3 go directly to the Hengqin checkpoint? (澳门夜巴 N3 能直接送到横琴旅检楼吗)
-- **ID**: `cdx_t7.events_cruise_gba.hengqin-night-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_t7.events_cruise_gba.hengqin-night-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: macau, zhuhai
 - **Summary (EN)**: The transport guide lists N3 as a feeder requiring a transfer at Avenida Flor de Lótus (莲花路), while N6 is listed as a direct night route to the Macao Port Area. By day the same distinction applies to feeder 25 and direct 25B.
 - **Summary (ZH)**: 交通事务局换乘指引把 N3 列在莲花路转乘组，把 N6 列为直达澳门口岸区的夜线。日间 25 与 25B 也要分清，25 列作转乘，25B 列作直达。
@@ -717,8 +717,8 @@
   - [S1] 澳门交通事务局及公共建设局: https://www.dsat.gov.mo/bus/site/bus_news_detail.aspx?a_id=A22E2755A3E7CFA75A2300B75249F430
 
 ### Can I take a 22:20 bus to cross at Heung Yuen Wai? (香园围 22:20 的 B7、B8 能用来赶过关吗)
-- **ID**: `cdx_t7.events_cruise_gba.heung-yuen-wai-b7-b8` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen
+- **ID**: `cdx_t7.events_cruise_gba.heung-yuen-wai-b7-b8` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: Heung Yuen Wai lists clearance hours of 07:00–22:00. The 22:20 B7 and B8 buses leave the crossing. Toward the port the last listed B7 from Sheung Shui (Po Wan Road) is 21:00 and B8 from Tai Wai Station is 20:30.
 - **Summary (ZH)**: 运输署列香园围管制站 07:00–22:00。22:20 是 B7、B8 从口岸离开的末班。往口岸，上水宝运路 B7 列至 21:00，大围站 B8 列至 20:30。
 - **Actionable steps**:
@@ -730,8 +730,8 @@
   - [S1] 香港运输署·香园围管制站: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/index.html
 
 ### Yuen Long West to Heung Yuen Wai, B9A has limited days and directions (元朗西去香园围，B9A 是每天双向全天车吗)
-- **ID**: `cdx_t7.events_cruise_gba.heung-yuen-wai-b9a` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen
+- **ID**: `cdx_t7.events_cruise_gba.heung-yuen-wai-b9a` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: KMB B9A is listed only on Saturdays, Sundays and public holidays. Yuen Long West departures run 09:00–12:00 and port departures 17:00–22:00. Regular B9 serves Tuen Mun Station. Extra Yuen Long trips depend on demand.
 - **Summary (ZH)**: 九巴 B9A 只列周六、周日及公众假期。元朗西开 09:00–12:00，口岸开 17:00–22:00。B9 的常规总站是屯门站，元朗特别班次视需求。
 - **Actionable steps**:
@@ -743,8 +743,8 @@
   - [S1] 香港运输署·香园围管制站: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/index.html
 
 ### Australian passport holders, where to enrol for Hong Kong visitor e-Channel (澳洲护照从陆路访港，首次登记 e-Channel 去哪里)
-- **ID**: `cdx_t7.events_cruise_gba.hk-australian-enrolment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong
+- **ID**: `cdx_t7.events_cruise_gba.hk-australian-enrolment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: Australian visitors can apply from age 16 with at least six months left on an Australian passport and no adverse record in Hong Kong. The listed offices are Immigration Headquarters, Hong Kong International Airport and Macau Ferry Terminal. Use at land crossings after enrolment is distinct from first registration.
 - **Summary (ZH)**: 香港入境处列澳洲访客登记条件为年满 16 岁、澳洲护照有效期至少六个月及在港无不良记录。登记点列入境事务处总部、香港国际机场和港澳客轮码头。陆路管制站可用已登记服务，不等于设首次登记处。
 - **Actionable steps**:
@@ -756,8 +756,8 @@
   - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/echannel_visitors.html
 
 ### Leaving Hong Kong by land, can a child use Smart Departure? (带孩子从香港陆路离境，电子护照就能走自助吗)
-- **ID**: `cdx_t7.events_cruise_gba.hk-smart-departure-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong
+- **ID**: `cdx_t7.events_cruise_gba.hk-smart-departure-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong
 - **Summary (EN)**: For Hong Kong’s enrolment-free Smart Departure, visitors must be at least 7 and at least 1.1 m tall, with a valid ICAO-compliant electronic document on the Immigration Department’s designated list. Eligible visitors may use it at all control points. Staffed counters remain available.
 - **Summary (ZH)**: 香港访客免登记 Smart Departure 要同时年满 7 岁、至少 1.1 米高，并持入境处指定且符合 ICAO 要求的有效电子旅行证件。合资格者可在各管制站使用，仍可选人工柜台。
 - **Actionable steps**:
@@ -769,8 +769,8 @@
   - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/echannel_visitors.html
 
 ### Comparing HKMO Express and One Bus with the same suitcase (同一只箱子，港澳快线和港澳一号的限额一样吗)
-- **ID**: `cdx_t7.events_cruise_gba.hkmo-onebus-bag-split` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t7.events_cruise_gba.hkmo-onebus-bag-split` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, macau
 - **Summary (EN)**: HKMO Express lists one free hold bag up to 64 × 41 × 23 cm and 10 kg, plus one hand item up to 37.5 × 25 × 15 cm. One Bus lists one piece up to 56 × 36 × 22 cm.
 - **Summary (ZH)**: 港澳快线免费大件一件，最大 64×41×23 厘米、10 公斤，放行李舱。另可带一件 37.5×25×15 厘米内手提行李。One Bus 列一件 56×36×22 厘米内的行李。
 - **Actionable steps**:
@@ -784,7 +784,7 @@
 
 ### Huanggang, can someone who is not crossing come in with my bags? (皇岗刷脸过关，同行送客人能进香港口岸区吗)
 - **ID**: `cdx_t7.events_cruise_gba.huanggang-escort` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, shenzhen
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: The Hong Kong Port Area at Huanggang is a Closed Area. Travelers need valid travel documents meeting both sides’ requirements even with face scanning. A non-crossing escort needs a valid Closed Area Permit to enter.
 - **Summary (ZH)**: 皇岗香港口岸区是禁区。过境旅客需携符合两地要求的有效旅行证件，刷脸也要带证件。不跨境的人进入禁区须持有效禁区许可证。
 - **Actionable steps**:
@@ -796,8 +796,8 @@
   - [S1] 香港保安局·皇岗口岸: https://www.sb.gov.hk/eng/hg/usage-tips.html
 
 ### Kai Tak to Huanggang, which end has the 23:00 B14? (从启德回皇岗，B14 的 23 点末班是哪边开)
-- **ID**: `cdx_t7.events_cruise_gba.huanggang-kai-tak-b14` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen
+- **ID**: `cdx_t7.events_cruise_gba.huanggang-kai-tak-b14` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: Citybus B14 lists 08:00–23:00 from the port to Kai Tak (Olympic Avenue) and 08:00–21:00 from Kai Tak to the port. It serves Kai Tak Sports Park and the Sung Wong Toi Station area.
 - **Summary (ZH)**: 城巴 B14 从口岸往启德奥运大道列 08:00–23:00，从启德往口岸列 08:00–21:00。服务范围包括启德体育园和宋皇台站附近。
 - **Actionable steps**:
@@ -809,8 +809,8 @@
   - [S1] 香港运输署·皇岗口岸: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/athp/index.html
 
 ### Huanggang to Sha Tin after dark, two start times for NB73 (皇岗过关后夜里去沙田，NB73 两头几点首发)
-- **ID**: `cdx_t7.events_cruise_gba.huanggang-nb73` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, shenzhen
+- **ID**: `cdx_t7.events_cruise_gba.huanggang-nb73` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: KMB NB73 from Huanggang’s Hong Kong side to Sha Tin Town Centre lists 23:30–05:30 next day via San Tin, Sheung Shui Station and Kwong Fuk in Tai Po. From Sha Tin to the port it lists 00:00–05:30.
 - **Summary (ZH)**: 九巴 NB73 从皇岗香港口岸区往沙田市中心列 23:30 至次日 05:30，经新田、上水站、大埔广福。反向从沙田往口岸列 00:00–05:30。
 - **Actionable steps**:
@@ -823,7 +823,7 @@
 
 ### Where are the bridge shuttle ticket machines at Hong Kong Port? (香港口岸到达厅找不到金巴售票机，应该去哪层)
 - **ID**: `cdx_t7.events_cruise_gba.hzmb-counter-zones` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
-- **Cities**: hong_kong, macau, zhuhai
+- **Cities**: hongkong, macau, zhuhai
 - **Summary (EN)**: At Hong Kong Port the ground floor is arrivals. Bridge shuttle counters and machines are in the restricted part of the first-floor departure hall. In the reverse direction Macao lists counters and machines inside its border inspection building.
 - **Summary (ZH)**: 香港口岸旅检大楼地面为到达厅，一楼为离境厅。口岸穿梭巴士柜台和售票机设在离境厅限制区。反向从澳门口岸出发，边检大楼内也列有穿梭巴士售票处和自助机。
 - **Actionable steps**:
@@ -836,8 +836,8 @@
   - [S1] 澳门交通事务局: https://www.dsat.gov.mo/hzmb/bus_mac_hk.aspx
 
 ### Bridge shuttle with a stroller, does folding guarantee carriage? (金巴带婴儿车，折好后就算免费行李吗)
-- **ID**: `cdx_t7.events_cruise_gba.hzmb-stroller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, macau, zhuhai
+- **ID**: `cdx_t7.events_cruise_gba.hzmb-stroller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, macau, zhuhai
 - **Summary (EN)**: The bridge shuttle allows one free bag up to 76 × 51 × 32 cm and 20 kg per full or concession ticket. Ask staff before buying for irregular items such as a stroller. It must fold. Extra pieces depend on available space.
 - **Summary (ZH)**: 口岸穿梭巴士正价或优惠票免费行李一件，上限 76×51×32 厘米、20 公斤。婴儿车等不规则物品购票前须经工作人员同意，且能折叠。超额是否接受取决于空间。
 - **Actionable steps**:
@@ -849,7 +849,7 @@
   - [S1] 港珠澳大桥穿梭巴士营办方: https://www.hzmbus.com/hk/ticket.html
 
 ### By coach to Macao, which date anchors passport validity? (坐跨境巴士到澳门，护照剩余有效期从哪天算)
-- **ID**: `cdx_t7.events_cruise_gba.macau-validity-anchor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_t7.events_cruise_gba.macau-validity-anchor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: macau
 - **Summary (EN)**: Macao’s police FAQ says the travel document must remain valid for at least 90 days beyond the intended stay. The Chinese government guide uses “exceed”. If exactly on that boundary, check with Public Security Police before traveling.
 - **Summary (ZH)**: 澳门治安警察局英文答疑要求旅行证件在预计逗留期结束后至少仍有效 90 天。澳门政府中文服务页写“超过”逗留期加 90 天。若刚好卡在边界，出发前向治安警察局核实。
@@ -863,8 +863,8 @@
   - [S1] 澳门特区政府·非居民出入境: https://www.gov.mo/zh-hant/services/ps-1474/ps-1474b/
 
 ### One Bus in Jordan, where to redeem the voucher and board (港澳一号佐敦取票和上车，广东道两个地址怎么用)
-- **ID**: `cdx_t7.events_cruise_gba.onebus-jordan-voucher` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t7.events_cruise_gba.onebus-jordan-voucher` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, macau
 - **Summary (EN)**: One Bus lists Shop G, G/F, The Jade Plaza, 513 Canton Road for Jordan ticketing and 505 Canton Road for boarding. Redeem the online voucher number or QR code for a paper ticket before boarding.
 - **Summary (ZH)**: 港澳一号佐敦授权门市是广东道 513 号玉器交易广场地下 G 铺。路线页列上车点为广东道 505 号。官网网购兑换号或二维码须先换实体票，不能直接上车。
 - **Actionable steps**:
@@ -877,8 +877,8 @@
   - [S1] 港澳一号 One Bus: https://www.onebus.hk/en/
 
 ### One Bus, personal delays versus an official weather cancellation (港澳一号临时赶不上和官方天气取消，能改的方向相同吗)
-- **ID**: `cdx_t7.events_cruise_gba.onebus-weather-vs-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: hong_kong, macau
+- **ID**: `cdx_t7.events_cruise_gba.onebus-weather-vs-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, macau
 - **Summary (EN)**: One Bus allows one voluntary change at the original ticketing center for HK$20 per ticket. Same-day changes can only be earlier. Apply at least a day ahead for an earlier or later time on the same route. An official weather cancellation has a separate seven-day application process.
 - **Summary (ZH)**: 自愿改期需回原出票点，限一次，每张 HK$20。出发日申请只可改早，至少提前一天申请才可选早或晚，不能换路线。若公司正式因天气取消，受影响旅客可于事发后七天内按购票渠道申请退改。
 - **Actionable steps**:
@@ -924,7 +924,7 @@
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
 ### China Cruise Port All-Aboard Deadlines: Realistic Traffic & Exit-Immigration Buffers (邮轮靠港1日游 All-Aboard 返船死线与边检二次排队缓冲法则)
-- **ID**: `cruise.port.all-aboard-deadline-buffer` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **ID**: `cruise.port.all-aboard-deadline-buffer` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai, tianjin, qingdao, xiamen, shenzhen, sanya
 - **Summary (EN)**: Experienced cruisers on Reddit and cruise forums consistently warn that re-boarding in China takes longer than at open European or Caribbean piers: ships enforce strict All-Aboard gangway cutoffs (typically 30–60 minutes before sailing), and returning passengers must first clear terminal security, Mainland China exit immigration, and shipboard security checks. Independent shore explorers should depart downtown Shanghai 2–2.5 hours before All-Aboard for Wusongkou, leave Gulangyu 90–120 minutes ahead for Xiamen Dongdu, and never cut buffers to raw navigation estimates.
 - **Summary (ZH)**: 邮轮社区旅客反复强调，中国大型邮轮港口的返船流程比欧美开放式泊位更耗时：船方通常在开航前30–60分钟强制关闭登船廊桥（All-Aboard），而旅客在抵达码头后还需先过港区海关安检、中国边检出境查验及船卡核验。独立下船旅客若从上海市区返吴淞口建议至少在 All-Aboard 前2–2.5小时动身，若从鼓浪屿返厦门东渡需提前90–120分钟排队登返程渡轮，切忌按高德预计车程严丝合缝卡点。
@@ -941,7 +941,7 @@
   - [S3] Reddit r/Chinavisa (Community Discussion): https://www.reddit.com/r/Chinavisa/comments/1qta7e3/is_the_240_hour_visa_available_at_the_wusongkou/
 
 ### China Shore Excursion Decision Guide: Ship Excursion vs. Licensed Private Tour vs. DIY (靠港1日游决策：邮轮官方岸上游 vs 持牌地接团 vs 散客自由行)
-- **ID**: `cruise.port.independent-vs-ship-excursion` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **ID**: `cruise.port.independent-vs-ship-excursion` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai, tianjin, qingdao, xiamen, shenzhen, sanya
 - **Summary (EN)**: Choosing how to tour Chinese cruise ports depends on both visa eligibility and distance to key sights. Cruiser consensus recommends: (1) booking cruise-line-sponsored excursions for long inland trips like Tianjin Dongjiang to Beijing/Great Wall or when relying on the 15-day group visa waiver (guaranteeing the ship waits if delayed); (2) doing independent DIY touring at close-in ports like Qingdao, Xiamen, Shenzhen Shekou, or Sanya if you hold unilateral visa-free status or a Chinese visa; and (3) verifying that any private operator is a China-registered licensed travel agency if relying on group immigration paperwork.
 - **Summary (ZH)**: 在中国邮轮港口选择游览模式需同时权衡“签证合规”与“离港距离”两个维度。社区经验普遍建议：（1）天津东疆赴北京/长城或无独立免签/签证资格者，优先选邮轮官方岸上游（同时解决15天团签与误时等船兜底）；（2）具备单方面免签或有效签证且靠泊青岛、厦门东渡、深圳蛇口、三亚等近城港口者，适合高性价比散客自由行；（3）选择第三方私人包车地接时，若拟用15天邮轮团签，务必提前核验其为中国境内合法注册旅行社并完成边检团单申报。
@@ -973,7 +973,7 @@
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n794014/n794021/c1651404/content.html
 
 ### Cruise Ship Passport Custody & Ashore Document Rules at Chinese Ports (东亚邮轮靠泊中国港口期间护照原件托管与岸上核验实操)
-- **ID**: `cruise.port.passport-custody-disembarkation` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **ID**: `cruise.port.passport-custody-disembarkation` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai, tianjin, qingdao, xiamen, shenzhen, sanya
 - **Summary (EN)**: On East Asia cruise itineraries, lines frequently collect physical passports at embarkation to streamline multi-port immigration clearance. Community reports show that before docking in Chinese ports such as Shanghai or Tianjin, the ship announces specific onboard or gangway pickup points for physical passports (or stamped landing copies). Carrying the required physical passport ashore is essential because Chinese immigration, high-speed trains, and attractions like Gulangyu ferries require original ID verification; ships may recollect passports upon re-boarding.
 - **Summary (ZH)**: 在往返中日韩及东南亚的国际邮轮航线中，邮轮公司常在登船时统一收存旅客护照原件以便集中向沿线港口边检报关。根据邮轮社区实战经验，抵靠上海、天津等中国港口前，船方会通过前一日船上日报通知在指定剧场/廊桥领取护照原件或带有边检核验章的副本，且在华景点预约、高铁及鼓浪屿轮渡均高度依赖护照原件核验，返船后船方可能再次收回托管。
@@ -990,7 +990,7 @@
   - [S3] Reddit r/Cruise (Community Discussion): https://www.reddit.com/r/Cruise/comments/1fa5afj/tour_company_want_to_keep_my_passport_during_the/
 
 ### Qingdao Cruise Home Port: Close-In Old Town Access & Metro Line 2 Transfer (青岛国际邮轮母港下船直抵老城区与地铁2号线接驳实操)
-- **ID**: `cruise.port.qingdao-home-port-transfer` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `cruise.port.qingdao-home-port-transfer` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: qingdao
 - **Summary (EN)**: Operated by Shandong Port Group in Shibei District's historic harbor area, Qingdao Cruise Home Port is one of China's rare deep-water cruise terminals located immediately adjacent to the historic downtown core. Since Qingdao Metro Line 2's western extension opened on December 18, 2024, International Cruise Terminal Station (Exit A toward Gangji Road and the Passenger Center, ~10–15 min walk) directly connects the port to the subway network, while taxis reach Zhanqiao Pier (~5 km by road) in ~12–15 minutes off-peak.
 - **Summary (ZH)**: 青岛国际邮轮母港位于青岛市市北区老港区（大港港区中港池），由山东港口青岛港运营，是中国少有的紧邻主城核心历史区的深水邮轮母港。随2024年12月18日青岛地铁2号线西延段通车，“国际邮轮港站”（A口通往港极路及青岛邮轮母港客运中心，步行约10–15分钟）已直接连通港口与老城区；乘出租车前往栈桥、中山路约5公里车程（非高峰12–15分钟），非常契合靠港半日或1日紧凑游览栈桥、青岛啤酒博物馆及八大关。
@@ -1025,7 +1025,7 @@
   - [S2] Sanya Tourism Official Portal (Visit Sanya): https://www.visitsanya.com/destination/fenghuang-island
 
 ### Shanghai Wusongkou International Cruise Terminal: Disembarkation Transit & Metro Line 3 Connection (上海吴淞口国际邮轮港下船进城交通与地铁3号线接驳实操)
-- **ID**: `cruise.port.shanghai-wusongkou-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `cruise.port.shanghai-wusongkou-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: Located at No. 1 Baoyang Road in Baoshan District roughly 25 km north of central Shanghai (The Bund / People's Square), Shanghai Wusongkou International Cruise Terminal is China's busiest mega-cruise port. Because the terminal sits on a pier without a direct inside-terminal metro stop, disembarking passengers connect to Metro Line 3 (Baoyang Road Station) via port shuttles, local buses, or short taxis, or take direct metered taxis/ride-hailing into downtown (typically 25–45 minutes off-peak, longer during rush hours).
 - **Summary (ZH)**: 上海吴淞口国际邮轮港位于宝山区宝杨路1号，距市中心（外滩/人民广场）约25公里，为亚洲重要大型邮轮母港。由于航站楼位于栈桥外端且无地铁站直接落于港内，旅客下船后需通过港内接驳短驳巴士、周边常规公交（如宝山29路/160路）或短途出租车至地铁3号线宝杨路站换乘进城，或直接从航站楼官方出租车/网约车区乘车赴市区（非高峰约25–45分钟，高峰时段明显延长）。
@@ -1043,8 +1043,8 @@
   - [S2] China Daily Government Portal: https://govt.chinadaily.com.cn/s/201803/23/WS5b7878c3498e855160e8ee2a/wusongkou-international-cruise-terminal.html
 
 ### Shenzhen Shekou Cruise Home Port (Prince Bay): Metro Line 12 Access & HKIA SkyPier Sea-Air Transfer (深圳蛇口邮轮母港（太子湾）地铁12号线直达与香港机场海天码头联运实操)
-- **ID**: `cruise.port.shenzhen-shekou-metro-ferry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
-- **Cities**: shenzhen, hong_kong, macau
+- **ID**: `cruise.port.shenzhen-shekou-metro-ferry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shenzhen, hongkong, macau
 - **Summary (EN)**: Shekou Cruise Home Port is about 370 m from Exit A of Taiziwan Station on Line 12. Flying into HKIA for the ferry to Shekou, stay airside and go to E2 without collecting luggage. Arrive at least 60 minutes before sailing with checked luggage or 30 minutes without it. Check separate conditions for the reverse journey.
 - **Summary (ZH)**: 蛇口邮轮母港距地铁12号线太子湾站A口约370米。飞抵香港机场转蛇口快船时勿过香港入境或提取行李，前往E2办理。距开船至少60分钟到柜台，无托运行李至少30分钟。反向由蛇口赴香港机场应另核船班及航空公司条件。
 - **Actionable steps**:
@@ -1060,7 +1060,7 @@
   - [S1] 深圳市政府: https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12633224.html
 
 ### Pre-Embarkation Digital Prep for China Cruise Port Days: Payments, Ride-Hailing & Bilingual Address Cards (靠港1日游登船前必做准备：支付绑卡、滴滴叫车与中英文码头地址卡)
-- **ID**: `cruise.port.shore-payment-hailing-prep` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **ID**: `cruise.port.shore-payment-hailing-prep` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai, tianjin, qingdao, xiamen, shenzhen, sanya
 - **Summary (EN)**: With only 6–10 hours ashore and expensive slow maritime Wi-Fi at sea, cruise passengers cannot wait until landing to configure Mainland China apps. Community travelers strongly advise completing Alipay and WeChat Pay passport verification and foreign-card linking before embarkation, preparing an international roaming data plan for shore days, and saving offline bilingual screenshots of the exact Chinese terminal name and address so taxi or DiDi drivers can locate the cruise pier accurately.
 - **Summary (ZH)**: 靠港1日游有效岸上时间仅6–10小时，海上卫星网速慢且收费高，绝不可等到下船站在码头大厅才配置手机应用。根据海外旅客社区实操经验，务必在登船前完成支付宝（Alipay）与微信支付（WeChat Pay）绑定国际信用卡及实名验证、在应用内激活当地公交乘车码或备妥支持外卡非接拍卡的实体卡，并离线保存“码头中文全称与地址”截图以供返程出租车或网约车核对定位。
@@ -1077,7 +1077,7 @@
   - [S3] Reddit r/shenzhen (Community Discussion): https://www.reddit.com/r/shenzhen/comments/1ytlf3r/best_border_crossing_from_shenzhen_to_hong_kong/
 
 ### Tianjin International Cruise Home Port (Dongjiang): Distance & High-Speed Rail Transfer Limits to Tianjin and Beijing (天津国际邮轮母港（东疆）进京与天津市区高铁/包车交通边界)
-- **ID**: `cruise.port.tianjin-dongjiang-beijing-transfer` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `cruise.port.tianjin-dongjiang-beijing-transfer` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: tianjin, beijing
 - **Summary (EN)**: Situated at the southern tip of the Dongjiang Port Area in Binhai New Area, Tianjin International Cruise Home Port is northern China's largest cruise hub serving Beijing and Tianjin, but has no direct subway link. It lies roughly 20–35 km (20–30 min by taxi) from Binhai/Binhai West Railway Stations, 50–60 km (~1 hour by car) from central Tianjin Railway Station, and 170–180 km total from central Beijing. Even using the high-speed Beijing–Tianjin intercity rail (30–35 min from Tianjin Station to Beijing South), realistic port-to-Beijing door-to-door transit takes 2–3 hours each way.
 - **Summary (ZH)**: 天津国际邮轮母港位于天津港东疆港区南端，为中国北方最大邮轮母港及京津冀海上门户，但地处滨海新区填海港区，无直达地铁。码头距滨海站/滨海西站约20–35公里（打车约20–30分钟），距天津市区天津站约50–60公里（车程约1小时），距北京市区总距离约170–180公里。由码头经滨海站或天津站换乘京津城际高铁赴北京南站（天津站至北京南约30–35分钟），叠加出港、车程与铁路安检，单程门到门普遍需2–3小时。
@@ -1093,7 +1093,7 @@
   - [S2] 新华网: https://www.news.cn/fortune/20261224/1bd71875633045c3b9b1ac6b15c9086d/c.html
 
 ### Shanghai Wusongkou Multi-Ship Disembarkation Crowds & Heavy Luggage Pitfalls (上海吴淞口母港大船齐靠日下船排队长龙与大件行李避堵实操)
-- **ID**: `cruise.port.wusongkou-luggage-peak-congestion` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **ID**: `cruise.port.wusongkou-luggage-peak-congestion` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: Shanghai Wusongkou frequently hosts two or three mega-ships simultaneously, unleashing thousands of disembarking guests between 07:30 and 10:30 onto the single Baoyang Road access corridor. Reddit and cruise-community travelers report long queues at taxi stands, confusing ride-hailing pickup spots, and heavy traffic spikes on multi-ship days. Travelers with large luggage heading to PVG/SHA airports or downtown should stagger disembarkation or pre-book a licensed transfer, whereas light day-trippers can escape gridlock faster via shuttle plus Metro Line 3.
 - **Summary (ZH)**: 上海吴淞口母港常出现单日两至三艘超大型邮轮同时靠泊（如海洋光谱号、爱达·魔都号等），数千名旅客集中在上午07:30–10:30离船时，航站楼外宝杨路出租车候车区、网约车定位区及短驳巴士排队常出现明显拥堵。社区实战建议：携多件大行李下船赴浦东/虹桥机场或市区的旅客，切勿临时与万人抢出租车，宜错峰离船或提前预约正规接送车；轻装1日游旅客则建议优先短驳车+地铁3号线脱困。
@@ -1108,7 +1108,7 @@
   - [S3] Reddit r/shanghai (Community Discussion): https://www.reddit.com/r/shanghai/comments/1ctrb4w/does_anyone_know_how_to_get_to_wusongkou/
 
 ### Xiamen International Cruise Center (Dongdu): Metro Line 2 Access & Gulangyu Ferry Real-Name Booking (厦门国际邮轮中心（东渡）下船接驳与鼓浪屿轮渡实名购票实操)
-- **ID**: `cruise.port.xiamen-dongdu-gulangyu-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **ID**: `cruise.port.xiamen-dongdu-gulangyu-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: xiamen
 - **Summary (EN)**: Daytime ferries from Dongdu serve Sanqiutian and Neicuo’ao. Buy a real-name ticket with valid ID such as a passport and present matching ID at boarding. The operator lists online sales, windows and machines. Confirm passport support. Since November 16, 2026, Dongdu departures run from 07:30 to 17:30, with night departures from Lundu Hall 2 starting at 17:50. Check live schedules.
 - **Summary (ZH)**: 东渡客运码头日间游客船前往鼓浪屿三丘田或内厝澳。旅客凭护照等有效证件实名购票，验票时票证人一致。轮渡公司列线上、窗口和自助机购票渠道，护照适用渠道先问现场。自2026年11月16日起东渡首末班7:30和17:30，厦门轮渡码头2号厅夜航17:50首班，按售票系统和现场公告核实。
@@ -1129,7 +1129,7 @@
   - [S1] 厦门轮渡有限公司: https://m.xmferry.com/hxjpj/yk/index.htm
 
 ### Shanghai International Circuit: Metro Line 11 Access & Post-Race Crowd Dispersal (上海国际赛车场地铁11号线直达与F1正赛散场客流分流实操)
-- **ID**: `events.f1.shanghai-circuit-metro11-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `events.f1.shanghai-circuit-metro11-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: Located at No. 2000 Yining Road in Jiading District (~30 km northwest of central Shanghai), the Shanghai International Circuit sees heavy highway controls on race weekends. Official guides strongly recommend Shanghai Metro Line 11 directly to Shanghai Circuit Station (or adjacent Baiyin Road Station), taking roughly 45–50 minutes from central Shanghai while bypassing road gridlock. After Sunday's race, expect organized switchback queuing at Line 11 gates.
 - **Summary (ZH)**: 上海国际赛车场位于嘉定区伊宁路2000号（距市中心约30公里），赛期周边高速及地面道路实行严格交通管制。官方强烈推荐搭乘上海地铁11号线直达“上海赛车场站”（或邻站“白银路站”），自江苏路/市中心换乘单程约45–50分钟，可彻底避开地面拥堵。周日正赛结束后数万观众集中返城，11号线实行蛇形栏杆分批限流，建议提前备好乘车码并错峰离开。
@@ -1164,7 +1164,7 @@
   - [S1] Shanghai Municipal People's Government: https://english.shanghai.gov.cn/en-SportsEvents/20240417/d2e84d3e710b47219dd6d0db7d1629f6.html
 
 ### Shanghai F1 & International Sports Events: Official Prohibited Items & Spectator Packing Checklist (上海F1大奖赛与大师赛安检禁带/限带物品官方清单与观赛装备)
-- **ID**: `events.f1.shanghai-prohibited-items-checklist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `events.f1.shanghai-prohibited-items-checklist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: Official spectator security notices for major Shanghai international events (F1 Chinese Grand Prix and Rolex Shanghai Masters) enforce thorough bag and metal-detector screening. Strictly prohibited items include lighters/matches, glass containers, outside alcohol, long-handled/pointed umbrellas, drones, whistles/air horns/loudhailers, flagpoles, and unauthorized promotional materials; professional interchangeable-lens cameras and tripods/monopods are restricted or barred without accreditation. Spectators are encouraged to bring rain ponchos, sun hats, ear protection, and non-glass water bottles (free water refill stations operate inside the F1 circuit).
 - **Summary (ZH)**: 依据上海国际赛车场 F1 中国大奖赛及上海劳力士大师赛等国际大赛官方观众须知，现场实施严格开包及金属探测安检：严禁携带打火机与火柴、玻璃瓶/易碎容器、外带酒精饮料、长柄尖头雨伞、无人机、哨子/气喇叭/扩音器、未经许可的旗杆及商业宣传品；专业可换镜头相机（单反/微单长焦）与三脚架/独脚架受严格限制或禁止入场。允许携带折叠雨衣、防晒帽、耳塞及合规非玻璃小包装饮水（F1场内设免费饮水补给点）。
@@ -1197,7 +1197,7 @@
   - [S2] 澎湃新闻 (Policy Text Report): https://www.thepaper.cn/newsDetail_forward_24594848
 
 ### China Open (Beijing National Tennis Center): Subway Line 8 Direct Access & Real-Name Passport Entry (中国网球公开赛（北京国家网球中心）地铁8号线直达与护照核验实操)
-- **ID**: `events.tennis.china-open-beijing-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `events.tennis.china-open-beijing-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Held every autumn overlapping China's National Day Golden Week at the China National Tennis Center (Diamond and Lotus Courts) in Beijing's Olympic Green, the China Open enjoys direct rapid-transit access via Beijing Subway Line 8 at Lincuiqiao Station near the western gates. Because Golden Week brings strict perimeter traffic controls along Lincui Road, official guides strongly urge taking Subway Line 8 and bringing the exact physical passport linked to your real-name e-ticket for gate verification.
 - **Summary (ZH)**: 中国网球公开赛每年秋季（涵盖国庆黄金周）在北京朝阳区奥林匹克公园内的国家网球中心（钻石球场、莲花球场等）举办。与上海旗忠不同，北京国家网球中心拥有极佳的轨道交通直达条件：北京地铁8号线“林萃桥站”紧邻网球中心西门区域。赛期逢黄金周，林萃路及奥林匹克公园周边实行严格交通管制，官方强烈倡议乘地铁绿色出行，并须持购票登记之实体护照原件刷证/走人工通道核验入场。
@@ -1214,7 +1214,7 @@
   - [S1] Beijing Municipal Government Portal (english.beijing.gov.cn): https://english.beijing.gov.cn/travellinginbeijing/transportation/
 
 ### Rolex Shanghai Masters (Qizhong Arena): Foreign Passport Entry & Official Shuttle / Taxi Transit (上海劳力士大师赛（旗忠网球中心）购票、护照入场与无直达地铁接驳实操)
-- **ID**: `events.tennis.rolex-shanghai-masters-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `events.tennis.rolex-shanghai-masters-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: Held every autumn at Qizhong Forest Sports City Arena in Minhang District (~30 km southwest of downtown), the Rolex Shanghai Masters is Asia's sole ATP Masters 1000 tournament. Because no metro line reaches the venue directly, organizers operate dedicated shuttle buses from Metro Line 1 Xinzhuang Station (South Square) and Zhuanqiao Station, plus post-match return shuttles to downtown hubs like Shanghai Stadium; taxis/DiDi drop off near Yuanjiang Road and Zhongqing Road. General spectators typically enter via Gate 2, and foreign visitors must bring their physical passport for first-entry facial/ID verification.
 - **Summary (ZH)**: 上海劳力士大师赛是亚洲唯一的 ATP1000 大师赛，每年秋季在闵行区马桥镇久事体育场馆旗忠网球中心（距市中心约30公里）举办。场馆无直达地铁，官方通常在地铁1号线莘庄站南广场与颛桥站开通赛事定制接驳专线，赛后亦开行返市区专线（如至上海体育馆）；打车/网约车需导航至指定落客点（通常位于元江路中青路交叉口附近）。观众普遍由2号门入场，外籍观众首次进场须持购票登记的实体护照原件完成人脸/证件核验。
@@ -1231,7 +1231,7 @@
   - [S2] City News Service / Shanghai Daily: https://www.citynewsservice.cn/articles/shanghaidaily/news/big-guide-to-rolex-shanghai-masters-2025-5nq59gjn
 
 ### Anti-Scalping Red Lines & Official Tiered Refund / Re-Release Windows in China (大型演出防黄牛红线与官方梯次退票/回流候补规则)
-- **ID**: `events.ticketing.anti-scalper-and-refund-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `events.ticketing.anti-scalper-and-refund-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing, shanghai, guangzhou, shenzhen, chengdu
 - **Summary (EN)**: Under the MCT/MPS Notice No. 96 framework requiring strong real-name entry and 85%+ public sales (with the remaining 15% real-name bound 24 hours before showtime), official tiered refund windows return canceled seats exclusively to authorized ticketing platforms for official re-release. Social-media posts, chat-group sellers, or venue touts promising 'post-purchase passport name swaps', 'internal invite guarantees', or 'face-scan bypass' are major scam red flags—mismatched tickets are refused at the gate with no refund.
 - **Summary (ZH)**: 在文旅部、公安部〔2023〕96号通知的强实名与85%公开售票监管框架下，所有合规大型演出均严打倒票炒票，其余15%工作/邀请票亦须演出前24小时实名绑定。官方明确要求建立梯次退票机制，退票后门票统一回流至官方平台二次公开发售。任何社交平台、二手交易群或场馆门口兜售的“可后改护照名”“内部邀请函包进”“代拍先付定金”均属极高风险骗局，买到非本人实名票在闸机将被直接拦截。
@@ -1247,7 +1247,7 @@
   - [S2] 澎湃新闻 (Policy Text Report): https://www.thepaper.cn/newsDetail_forward_24594848
 
 ### Buying China Concert Tickets on Damai & Maoyan with a Foreign Passport: Setup & Pre-Fill Strategy (大麦（Damai）与猫眼（Maoyan）外籍护照实名抢票与观演人预填实操)
-- **ID**: `events.ticketing.damai-maoyan-foreign-passport` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `events.ticketing.damai-maoyan-foreign-passport` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai, guangzhou, shenzhen, chengdu, hangzhou
 - **Summary (EN)**: Major concerts in Mainland China sell primarily through Damai and Maoyan, with top stadium shows frequently selling out in under 60 seconds. Community reports on Reddit note that Maoyan's standalone app tends to accept international phone numbers more smoothly, while Damai controls the largest share of stadium tours; foreign fans without a Mainland phone number often bypass standalone Damai login hurdles by using the Damai mini-program inside a passport-verified Alipay or WeChat account and pre-saving attendee passport details well before the drop.
 - **Summary (ZH)**: 中国内地大型演唱会门票主要由大麦网（Damai）和猫眼演出（Maoyan）两大平台发售，热门场次常在开票60秒内售罄。根据海外乐迷在 Reddit 等社区的大量实战反馈：猫眼独立 App 通常对国际手机号与护照注册更友好；大麦则掌握最多体育场头部演出，若独立 App 注册受限于内地手机号验证，许多外籍观众会直接通过已完成护照实名认证的支付宝或微信内置“大麦小程序”登录下单，并在开票前务必提前录好“观演人”护照信息。
@@ -1265,7 +1265,7 @@
   - [S3] Reddit r/travelchina (Community Discussion): https://www.reddit.com/r/travelchina/comments/1endkti/does_%E5%A4%A7%E9%BA%A6_do_etickets/
 
 ### Entering Strong Real-Name China Events with a Foreign Passport: The Manual Verification Lane (强实名演出与大赛现场“人工通道（Manual Lane）”外籍护照核验入场流程)
-- **ID**: `events.ticketing.manual-lane-entry-passport` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `events.ticketing.manual-lane-entry-passport` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai, guangzhou, shenzhen, chengdu
 - **Summary (EN)**: Automated venue turnstiles in Mainland China are built primarily to read RFID chips in Mainland Resident ID cards, meaning foreign passports and HK/Macao/Taiwan permits typically cannot clear standard self-service gates. Official notices and attendee reports advise heading straight to the 'Manual Lane' (人工通道) with both your physical passport and live e-ticket QR code so staff can inspect your photo page and verify your face against the booking; arrive 30–45 minutes earlier than local attendees.
 - **Summary (ZH)**: 中国大型体育场馆的自助检票闸机普遍为读取内地二代居民身份证非接芯片而设计，持外国护照、港澳回乡证或台胞证的观众大多无法直接刷自动闸机。根据官方赛事须知与海外观众社区经验，持护照入场需在初检与终检口主动寻找“人工通道（人工核验口）”，同步出示实体护照原件与平台电子票二维码，由工作人员核验护照照片页、电子订单并配合人脸核对后放行，建议比普通观众多预留30–45分钟。
@@ -1282,7 +1282,7 @@
   - [S3] Reddit r/travelchina (Community Discussion): https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/
 
 ### Troubleshooting Overseas Payment Declines & Phone Verification on Damai/Maoyan Ticket Drops (境外观众大麦/猫眼抢票扣款失败与海外手机号验证排查实操)
-- **ID**: `events.ticketing.overseas-payment-failure-troubleshooting` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `events.ticketing.overseas-payment-failure-troubleshooting` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai, guangzhou, shenzhen
 - **Summary (EN)**: Overseas fans buying China concert or sports tickets often lose secured seats during the final checkout seconds due to bank 3DS verification timeouts, international card anti-fraud blocks, or SMS login errors on standalone domestic apps. Community best practices emphasize completing Alipay/WeChat passport verification with two linked backup cards, running a small test payment beforehand, checking out inside Alipay's official mini-programs, and enabling in-app push approvals with your card issuer before drop time.
 - **Summary (ZH)**: 海外粉丝在抢购中国演唱会或大赛门票时，最常见的失利原因并非没抢到座，而是最后付款环节触发发卡行3DS短信风控超时、单笔超额被拒，或在独立 App 卡死于内地手机号短信验证。社区经验总结核心防坑法：开票前提前通过支付宝/微信完成实名认证与双外卡绑定并做一次小额交易测试，优先经支付宝内嵌官方小程序下单，并确保发卡行已开启境外在线交易通知与App内批准功能。
@@ -1299,7 +1299,7 @@
   - [S3] Reddit r/travelchina (Community Experience): https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/
 
 ### Beijing Major Concert Venues (Bird's Nest & Wukesong Arena): Subway Access & Post-Show Crowd Strategy (北京两大演艺地标（国家体育场鸟巢 & 华熙LIVE五棵松）地铁散场避堵实操)
-- **ID**: `events.venues.beijing-birdsnest-wukesong-dispersal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `events.venues.beijing-birdsnest-wukesong-dispersal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Beijing National Stadium (Bird's Nest) in Olympic Green is served by Subway Line 8 (Olympic Sports Center Station) and Lines 8/15 (Olympic Park Station); during major concert exits, Olympic Sports Center Station frequently enforces crowd controls or temporary skip-stops, so walking south to Beitucheng Station (Lines 8 & 10) offers a reliable relief route. Wukesong Arena sits at Huaxi LIVE in Haidian District directly outside Subway Line 1 Wukesong Station (Exit B1), where lingering 30 minutes in the adjacent dining plaza helps avoid initial station bottlenecks.
 - **Summary (ZH)**: 北京国家体育场（鸟巢）位于朝阳区奥林匹克公园，由地铁8号线“奥体中心站”与8/15号线“奥林匹克公园站”服务；大型演唱会散场时奥体中心站极易实施限流或临时封站甩站，观众可向南步行至“北土城站”换乘8/10号线避堵。华熙LIVE·五棵松体育馆位于海淀区西四环附近，由地铁1号线“五棵松站”B1口直达，散场客流密集时可先在紧邻的华熙LIVE商圈错峰用餐休息30分钟再乘地铁离场。
@@ -1315,7 +1315,7 @@
   - [S1] Visit Beijing (Beijing Municipal Bureau of Culture and Tourism): https://r.visitbeijing.com.cn/line/33
 
 ### China Stadium Concert Security Pitfalls: Cameras, Power Banks, Drinks & Lack of Storage Lockers (中国大型演唱会安检避坑：专业相机、充电宝上限、饮水与寄存痛点)
-- **ID**: `events.venues.concert-security-banned-items` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
+- **ID**: `events.venues.concert-security-banned-items` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai, guangzhou, shenzhen, chengdu
 - **Summary (EN)**: Security screening at Chinese stadium concerts is generally stricter than at Western venues. Across Bird's Nest, Wukesong, Shanghai, and Shenzhen arenas, standard enforcement bars DSLRs/mirrorless cameras with detachable lenses, tripods/selfie sticks, all outside bottled/canned drinks and insulated flasks, long umbrellas, lighters, and unauthorized oversized LED signs. Power banks are typically capped at 20,000 mAh with clearly legible capacity/3C markings and undamaged casings. Critically, venues have very limited or no bag-check lockers, so attendees must travel light.
 - **Summary (ZH)**: 中国大型演唱会的安检严格程度通常高于海外同级场馆。综合北京鸟巢、五棵松、上海及深圳等场馆常态规定与观众实测反馈：严禁携带专业单反/微单及可换镜头设备、三脚架/自拍杆、任何外带瓶装/罐装水与保温杯、长柄雨伞、打火机及未经批准的大尺寸发光灯牌；充电宝普遍限 20,000 mAh 以内且机身必须印有清晰容量参数与 3C 认证标识、无鼓包破损；此外，大型体育场馆现场几乎无充足行李寄存柜，切勿背旅行双肩包或拉行李箱赴现场。
@@ -1331,7 +1331,7 @@
   - [S3] Reddit r/travelchina (Community Discussion): https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/
 
 ### Shanghai Major Concert Venues (Shanghai Stadium & Mercedes-Benz Arena): Metro Dispersal & Gate Controls (上海两大热门演出场馆（上海体育场 & 梅赛德斯-奔驰文化中心）地铁散场管控实操)
-- **ID**: `events.venues.shanghai-stadium-mbarena-dispersal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `events.venues.shanghai-stadium-mbarena-dispersal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: Shanghai's flagship concert venues are Shanghai Stadium (Xujiahui Sports Park) and Mercedes-Benz Arena (Pudong Expo area, 18,000 capacity). For major shows at Shanghai Stadium, authorities coordinate Lines 1, 4, and 11 across Shanghai Indoor Stadium, Shanghai Stadium, and Shanghai Swimming Center stations—implementing Lingling Road pedestrian-vehicle separation, one-way exit/entry gate controls, and extended late-night extra trains. Mercedes-Benz Arena connects directly to China Art Museum Station (Line 8, Exit 4) and nearby Yaohua Road Station (Lines 7 & 8) with managed one-way dispersal along Shibo Avenue.
 - **Summary (ZH)**: 上海大型演唱会高度集中在徐家汇体育公园的上海体育场（室外万人体育场）与浦东世博区的梅赛德斯-奔驰文化中心（18,000座室内馆）。上海体育场联动地铁1/4号线上海体育馆站、4号线上海体育场站及11号线上海游泳馆站，大型演出散场常实施零陵路人车分流、部分站口临时“只进不出/只出不进”及地铁延时加开空车；梅奔中心直连地铁8号线中华艺术宫站（4号口）及7/8号线耀华路站，散场沿世博大道设单向疏散通道。
@@ -1348,7 +1348,7 @@
   - [S2] City News Service / Shanghai Daily: https://www.citynewsservice.cn/articles/shanghaidaily/news/300000-fans-shanghai-metro-to-add-extra-trains-for-teens-in-times-concert-crowds-env0ovem
 
 ### GBA Major Concert Hubs (Shenzhen Universiade Sports Centre & Guangzhou Baoneng Arena): Metro Access & Crowd Control (大湾区演出热点（深圳大运中心 & 广州宝能演艺中心）地铁接驳与散场管控)
-- **ID**: `events.venues.shenzhen-guangzhou-arena-dispersal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `events.venues.shenzhen-guangzhou-arena-dispersal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shenzhen, guangzhou
 - **Summary (EN)**: Major concerts in Shenzhen and Guangzhou draw heavy cross-border crowds from Hong Kong and Macao. Shenzhen Universiade Sports Centre (Longgang District) is served by Metro Line 16 (Universiade Centre Station, Exit C) and Lines 3/14 (Universiade Station, walkable via Exits 3/11/12/13), with strict event-day parking and gate controls. Guangzhou Baoneng International Sports Arena (Huangpu District) sits adjacent to Luogang Station (Metro Lines 6 & 7), where multiple exits routinely switch to exit-only or metered entry post-show—making metro transit vastly more reliable than curb ride-hailing.
 - **Summary (ZH)**: 深广两地大型演唱会频次极高且吸引大量港澳观众北上观演。深圳大运中心（龙岗区）由深圳地铁16号线“大运中心站”（C口）及3/14号线“大运站”（3/11/12/13口步行）服务，大型演出日场馆内部车位及部分出入口常实行预约或限流管控；广州宝能国际体育演艺中心（黄埔区）紧邻广州地铁6/7号线“萝岗站”，散场时萝岗站多个出入口常规切换为“只出不进”或分段限流，官方均强力建议乘地铁往返。
@@ -1365,8 +1365,8 @@
   - [S1] 广州市人民政府官网 (gz.gov.cn): https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9389264.html
 
 ### 24-Hour Overnight Border Fallback Routes When Futian, Lo Wu, Shenzhen Bay, or Gongbei Close (深港及珠澳深夜24小时兜底通关路线（错过福田/罗湖/拱北闭关后实操）)
-- **ID**: `gba.border.24h-overnight-return-fallback` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong, macau, shenzhen, zhuhai
+- **ID**: `gba.border.24h-overnight-return-fallback` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau, shenzhen, zhuhai
 - **Summary (EN)**: After late dinners, concerts, or evening events in Shenzhen or Zhuhai, travelers who miss closing times at Liantang (22:00), Futian (22:30), Lo Wu/Shenzhen Bay (24:00), or Gongbei (01:00) have three 24/7 fallback crossings: (1) Shenzhen <-> Hong Kong via 24-hour Huanggang Port (reached by SZ Metro Line 7 until ~23:00 or taxi/DiDi overnight, connecting to 24h cross-boundary coaches to Mong Kok/Wan Chai/Tsuen Wan/Kwun Tong or the Yellow Bus to San Tin); (2) Zhuhai <-> Hong Kong via 24h HZMB Golden Bus; (3) Zhuhai <-> Macao for all nationalities via 24h Hengqin Port.
 - **Summary (ZH)**: 大湾区高频北上用餐、看演唱会或参加商务晚宴后，若错过莲塘（22:00）、福田（22:30）、罗湖/深圳湾（24:00）或珠澳拱北（01:00）的日常关闸时间，仍可通过三条24小时全天候旅检通道兜底返回：（1）深圳⇄香港：改走24小时皇岗口岸（深圳地铁7号线可达，或打车直抵口岸，过关后乘24小时跨境直通巴直达香港旺角/湾仔/荃湾/观塘或乘皇巴士至落马洲新田转香港通宵巴/的士）；（2）珠海⇄香港：走港珠澳大桥24小时金巴；（3）珠海⇄澳门：外籍及全体旅客走24小时横琴口岸。
 - **Actionable steps**:
@@ -1382,8 +1382,8 @@
   - [S1] Greater Bay Area Official Portal (cnbayarea.org.cn): https://www.cnbayarea.org.cn/english/News/content/post_1074099.html
 
 ### Hong Kong–Shenzhen Land Border Control Points: Official Operating Hours & Metro Connections (深港主要陆路口岸通关开放时间与两地地铁接驳总表)
-- **ID**: `gba.border.hk-sz-land-ports-matrix` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong, shenzhen
+- **ID**: `gba.border.hk-sz-land-ports-matrix` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: Per the Hong Kong Immigration Department and Shenzhen Port authorities, standard passenger clearance hours and rail connections across the five major HK–Shenzhen land checkpoints are: Lo Wu / Luohu (06:30–24:00, MTR East Rail <-> SZ Metro Line 1); Lok Ma Chau Spur Line / Futian (06:30–22:30, MTR East Rail <-> SZ Lines 4 & 10); Shenzhen Bay (06:30–24:00, co-location <-> SZ Line 13); Heung Yuen Wai / Liantang (07:00–22:00, HK buses <-> SZ Lines 2 & 8); and Huanggang (24 hours <-> SZ Line 7, connected on the HK side by 24h coaches/shuttle buses).
 - **Summary (ZH)**: 根据香港入境事务处及深圳市口岸办公开信息，深港五大主要陆路口岸常态客运通关时间与深圳地铁衔接如下：罗湖口岸（06:30–24:00，港铁东铁线罗湖站⇄深铁1号线罗湖站）、福田/落马洲支线口岸（06:30–22:30，港铁东铁线落马洲站⇄深铁4/10号线福田口岸站）、深圳湾口岸（06:30–24:00，一地两检⇄深铁13号线深圳湾口岸站）、莲塘/香园围口岸（07:00–22:00，香港B7/B8/B9巴士⇄深铁2/8号线莲塘口岸站）、皇岗口岸（24小时全天通关⇄深铁7号线皇岗口岸站，港方无直达港铁需搭24小时跨境巴/皇巴士）。
 - **Actionable steps**:
@@ -1399,8 +1399,8 @@
   - [S1] Shenzhen Municipal District Portal: https://www.szpsq.gov.cn/English/SERVICES/Checkpoints/content/post_11122192.html
 
 ### Hong Kong–Zhuhai–Macao Bridge (HZMB): 24-Hour Clearance & 'Golden Bus' Shuttle Operations (港珠澳大桥24小时通关与“金巴”穿梭巴士票价班次实操)
-- **ID**: `gba.border.hzmb-golden-bus-24h` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
-- **Cities**: hong_kong, zhuhai, macau
+- **ID**: `gba.border.hzmb-golden-bus-24h` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, zhuhai, macau
 - **Summary (EN)**: HZMB shuttles run around the clock between Hong Kong and Zhuhai or Macao. Adult fares are HKD 65 from 06:00 to 23:59 and HKD 70 from 00:00 to 05:59. From Zhuhai to Hong Kong, buses run every 15–20 minutes from 08:00 to 21:59. From Hong Kong to Zhuhai, they run every 5–10 minutes from 08:00 to 23:59. Zhuhai Port joined the 240-hour transit scheme on November 5, 2025.
 - **Summary (ZH)**: 港珠澳大桥穿梭巴士连接香港口岸与珠海、澳门口岸，24小时运营。成人票日间06:00至23:59为65港元，夜间00:00至05:59为70港元。班距按方向和时段查询。珠海往香港08:00至21:59约15至20分钟一班，香港往珠海08:00至23:59约5至10分钟一班。珠海公路口岸自2025年11月5日起纳入240小时过境免签适用口岸。
 - **Actionable steps**:
@@ -1436,7 +1436,7 @@
 
 ### Shenzhen 5-Day SEZ Port Visa (VOA): Eligible Checkpoints & Strict Shenzhen-Only Limits (深圳5天经济特区旅游口岸签证（VOA）受理口岸与严禁跨城边界)
 - **ID**: `gba.border.shenzhen-5-day-port-visa` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: shenzhen, hong_kong
+- **Cities**: shenzhen, hongkong
 - **Summary (EN)**: Foreign ordinary passport holders who lack a Chinese visa and are not covered by unilateral visa-free policies may apply on arrival for the Shenzhen 5-Day Special Economic Zone (SEZ) Tourist Port Visa at designated ports: Luohu Port, Huanggang Port (24 hours), Shekou Cruise Home Port (reachable by ferry from HK Sheung Wan or HKIA SkyPier), and Shenzhen Bao'an Airport. The visa restricts travel strictly to Shenzhen for 5 days (no onward travel to Guangzhou or Zhuhai), and is NOT issued at Hong Kong West Kowloon HSR Station, Futian Port, or Shenzhen Bay Port.
 - **Summary (ZH)**: 不享有中国单方面免签、亦未提前办妥中国签证的外籍普通护照旅客，若仅计划从香港赴深圳短途游览，可在指定口岸现场申请深圳5天经济特区旅游口岸签证（VOA）。受理口岸包括罗湖口岸、皇岗口岸（24小时）、蛇口邮轮母港（可经香港上环或香港机场海天码头乘船抵达）及深圳宝安国际机场。该签证停留期5天且严格限定在深圳市行政区域内活动，不得乘高铁或车辆前往广州、珠海等其他内地城市；且绝对不可经香港西九龙高铁站、福田口岸或深圳湾口岸办理。
 - **Actionable steps**:
@@ -1453,8 +1453,8 @@
   - [S1] Hong Kong International Airport (HKIA): https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
 
 ### Shenzhen Bay Port Co-Location & Direct Shenzhen Metro Line 13 Access into Nanshan (深圳湾口岸“一地两检”与深圳地铁13号线直达南山实操)
-- **ID**: `gba.border.shenzhen-bay-line13-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong, shenzhen
+- **ID**: `gba.border.shenzhen-bay-line13-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: Shenzhen Bay Port features co-location immigration clearance from 06:30 to midnight daily and serves as the primary gateway between western Hong Kong (Tuen Mun, Yuen Long, West Kowloon direct coaches) and Shenzhen's Nanshan/Houhai/Qianhai hubs. With Shenzhen Metro Line 13's south section operating directly from Shenzhen Bay Checkpoint Station, travelers no longer face taxi-only bottlenecks—connecting immediately across Houhai, Shenzhen University, and Hi-Tech Park with transfers to Lines 1, 2, 5, 6, 9, and 11.
 - **Summary (ZH)**: 深圳湾口岸实行“一地两检”，客运通关时间为每日06:30–24:00，一直是香港新界西（屯门/元朗/天水围）及九龙西经直通跨境巴士往返深圳南山、后海与前海的核心门户。随着深圳地铁13号线南段正式通车直达“深圳湾口岸站”，该口岸已彻底告别过去无地铁只能排长队打车的痛点，旅客过关后可直接坐13号线纵贯南山后海、深圳大学、高新园并换乘1、2、5、6、9、11号线。
 - **Actionable steps**:
@@ -1470,8 +1470,8 @@
   - [S1] Hong Kong Immigration Department (ImmD): https://www.immd.gov.hk/eng/contactus/control_points.html
 
 ### Hong Kong West Kowloon High-Speed Rail: Co-Location Clearance & Same-Day 'Flexi-Trip' Changes (广深港高铁香港西九龙站“一地两检”通关与“灵活行”同日免费改签实操)
-- **ID**: `gba.border.west-kowloon-hsr-colocation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong, shenzhen, guangzhou
+- **ID**: `gba.border.west-kowloon-hsr-colocation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, shenzhen, guangzhou
 - **Summary (EN)**: Hong Kong West Kowloon Station operates a co-location arrangement where passengers clear both Hong Kong departure and Mainland China entry immigration underground before boarding, arriving directly as domestic passengers at Futian (~14 min), Shenzhen North (~18–22 min), Guangzhou South (~45–50 min express), or Guangzhou East (~90 min into Tianhe). MTR officially recommends arriving 45–60 minutes ahead (boarding gates close 5 minutes prior). Passengers traveling between West Kowloon and Futian or Shenzhen North enjoy the free 'Flexi-trip' arrangement for up to 3 extra same-day train changes (processable up to 1 hour after the original departure and at least 15 minutes before the new train).
 - **Summary (ZH)**: 香港西九龙高铁站实行“一地两检”，旅客在登车前于站内B3层一次性完成香港出境与内地入境手续，下车直抵深圳福田（约14分钟）、深圳北（约18–22分钟）、广州南（直达快车约45–50分钟）或广州东（直达天河区约1.5小时），无需二次过关。港铁官方建议至少提前45–60分钟到站，闸机于开车前5分钟关闭。往返福田及深圳北站旅客可使用“灵活行”安排，在乘车当日最多免费额外改签3次（原车开出后1小时内、新车开出前15分钟仍可办理）。
 - **Actionable steps**:
@@ -1488,8 +1488,8 @@
   - [S1] MTR High Speed Rail Trip Planner: https://www.highspeed.mtr.com.hk/en/trip-planner.html?id=GZN2WEK&sortBy=SJT
 
 ### Weekend & HK Public Holiday Northbound Survival: Beating Border Queues, Bulk Shopping & Restaurant Apps (周末与香港公众假期北上深圳避峰策略、商超物流与餐饮远程取号实操)
-- **ID**: `gba.community.weekend-peak-avoidance-and-apps` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
-- **Cities**: hong_kong, shenzhen, guangzhou, zhuhai
+- **ID**: `gba.community.weekend-peak-avoidance-and-apps` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
+- **Cities**: hongkong, shenzhen, guangzhou, zhuhai
 - **Summary (EN)**: Weekend and Hong Kong public-holiday cross-border crowds follow predictable surges: Lo Wu and Futian back up heavily northbound on Saturday mornings (09:00–12:30) and southbound on Sunday evenings (17:30–21:30). Hong Kong and Shenzhen community travelers recommend checking live wait times in the ImmD mobile app before departing, shifting to West Kowloon HSR, midday Shenzhen Bay, or quieter Huanggang Port, pulling remote restaurant queue numbers on Dianping before arriving at malls, and using cross-border courier services (like SF Express) for bulky non-perishable Sam's Club/Costco hauls instead of dragging boxes through MTR gates.
 - **Summary (ZH)**: 香港与深圳高频周末北上客流规律高度集中：周六及香港公众假期上午（09:00–12:30）北上方向、周日及假期最后一日傍晚（17:30–21:30）南下返港方向，罗湖与福田口岸常出现大幅拥堵。综合香港与深圳本地社区实战经验：出行前务必先查香港入境处 App 实时轮候提示，错峰优先选高铁西九龙、深圳湾或午间人流低谷，或走24小时皇岗口岸；热门深圳烤鱼/火锅/椰子鸡餐厅务必在过关前即用大众点评远程取号；山姆/Costco 采购大件合规干货与日用品可善用顺丰等跨境快递寄回香港免手拎过关。
 - **Actionable steps**:
@@ -1506,8 +1506,8 @@
   - [S3] Reddit r/Chinavisa (Community Discussion): https://www.reddit.com/r/Chinavisa/comments/1jqdtya/any_idea_how_long_luohu_and_futian_checkpoints/
 
 ### HK/GBA Frequent Northbound Payment Stack: AlipayHK, WeChat Pay HK & Octopus–China T-Union Card (港澳高频北上三大工具官方分工：AlipayHK、WeChat Pay HK 与八达通-全国通卡)
-- **ID**: `gba.payment.alipayhk-wechatpayhk-octopus-tunion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, shenzhen, guangzhou, zhuhai, foshan
+- **ID**: `gba.payment.alipayhk-wechatpayhk-octopus-tunion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, macau, shenzhen, guangzhou, zhuhai, foshan
 - **Summary (EN)**: Hong Kong residents and frequent northbound commuters do not need a Mainland bank account thanks to three distinct official tools: (1) AlipayHK and WeChat Pay HK scan directly at millions of Mainland Alipay/Alipay+ and Weixin Pay merchants, taxis, and Meituan mini-programs, automatically settling RMB bills in HKD at real-time conversion rates; (2) the physical Octopus – China T-Union Card is strictly a public-transport-only card usable across 336 Mainland cities (including the entire GBA) and Macao wherever the China T-Union logo appears, auto-converting HKD balance to RMB fares—it CANNOT be used for Mainland retail shopping or dining.
 - **Summary (ZH)**: 香港居民及在港常驻人士高频北上大湾区已无须专门开设内地银行账户，官方三大跨境工具各司其职：（1）AlipayHK 与 WeChat Pay HK 均支持在内地数百万支持支付宝/Alipay+或微信支付的餐饮、零售、商超、网约车及美团小程序直接扫码付款，以港币实时优惠汇率自动扣款结算；（2）实体“八达通–全国通卡”（含旅客版）则严格限定为公共交通专用卡，以港币充值后可在内地336城（含全大湾区）及澳门带有“交通联合（China T-Union）”标志的地铁、公交与渡轮直接拍卡扣人民币车资，但不可在餐厅或商店零售刷卡消费。
 - **Actionable steps**:
@@ -1523,7 +1523,7 @@
   - [S1] Octopus Cards Limited Official Website: https://www.octopus.com.hk/en/consumer/octopus-cards/products/cross-border/china-t-union.html
 
 ### Shenzhen, Guangzhou & Foshan Metro: Contactless Foreign Bank Card Tap-to-Ride & Transit QR Guide (深圳/广州/佛山地铁外卡“拍卡直过（Tap-to-Ride）”与乘车码实操)
-- **ID**: `gba.payment.gba-metro-contactless-foreign-cards` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `gba.payment.gba-metro-contactless-foreign-cards` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shenzhen, guangzhou, foshan
 - **Summary (EN)**: Major GBA urban rail networks now offer frictionless open-loop transit for international visitors: all 17 lines of the Shenzhen Metro (including Line 11 Business Class gates) plus Guangzhou Metro and Foshan Metro (including Guangfo Line and Nanhai Tram) accept direct contactless tap-to-ride with overseas-issued Visa, Mastercard, American Express, JCB, and UnionPay physical cards or mobile wallets (Apple Pay / Google Pay). Travelers must tap in and tap out with the exact same card or device—mixing a physical card with its digital wallet copy triggers maximum penalty fares.
 - **Summary (ZH)**: 大湾区核心城轨网络已对境外旅客实现高度无障碍拍卡通行：深圳地铁全网17条线全部车站（含11号线商务车厢核验闸机）以及广州地铁、佛山地铁（含广佛线及南海有轨电车）均全面支持境外发行的非接触式 Visa、Mastercard、American Express、JCB 及银联实体卡或手机钱包（Apple Pay / Google Pay）直接拍闸机进出站，无需排队购票或下载内地专用交通 App。进出站务必严格使用“同一张实体卡或同一台手机钱包”以免被系统按最高单程票价扣款。
@@ -1541,7 +1541,7 @@
 
 ### Nov 2025 Expansion: 5 Guangdong Ports Added to 240-Hour Visa-Free Transit & 144-Hour HK/Macao Tour Group Policy (2025年11月广东新增5个毗邻港澳240小时过境免签口岸与广东144小时港澳团签边界)
 - **ID**: `gba.policy.240h-transit-5-gd-ports-nov2025` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, shenzhen, guangzhou, zhuhai, foshan, zhongshan
+- **Cities**: hongkong, macau, shenzhen, guangzhou, zhuhai, foshan, zhongshan
 - **Summary (EN)**: Effective November 5, 2025 (announced November 3, 2025), the NIA added five Guangdong ports adjacent to Hong Kong and Macao—Guangzhou Pazhou Ferry Terminal, Hengqin Port, HZMB Zhuhai Port, Zhongshan Port, and West Kowloon High-Speed Rail Station—to China's 240-hour (10-day) visa-free transit network, raising the national total to 65 ports. Foreign nationals traveling A -> Guangdong -> C (e.g., Hong Kong -> Mainland GBA -> Macao or a third country) with confirmed onward tickets can enter via these ports; separately, foreign tour groups (2+) organized by HK/Macao-registered travel agencies may use the 144-hour Guangdong visa-free group policy across the 9 GBA mainland cities plus Shantou.
 - **Summary (ZH)**: 国家移民管理局于2025年11月3日公告，自2025年11月5日起正式新增广东5个毗邻港澳口岸——广州琶洲客运港、横琴口岸、港珠澳大桥珠海公路口岸、中山港口岸、广深港高铁西九龙站口岸——为240小时（10天）过境免签适用入境口岸，使全国适用口岸增至65个。外籍旅客若走“香港→经西九龙/大桥北上大湾区→澳门或第三国离境”（或反之）且持确定联程票，即可合法适用240小时过境免签；此外，经港澳合法旅行社组织的2人及以上外国旅游团亦可享广东144小时（6天）大湾区9市+汕头免签入境。
 - **Actionable steps**:
@@ -1558,7 +1558,7 @@
 
 ### Northbound Travel for HK Vehicles (HZMB) & Hong Kong Customs Prohibition on Raw Meat / Eggs Returning from Mainland (“港车北上”预约通行规则与深圳/大湾区扫货返港食品海关严禁红线)
 - **ID**: `gba.policy.hk-macau-northbound-vehicles-and-customs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, shenzhen, zhuhai, guangzhou, foshan
+- **Cities**: hongkong, macau, shenzhen, zhuhai, guangzhou, foshan
 - **Summary (EN)**: Eligible Hong Kong private car owners may apply under 'Northbound Travel for Hong Kong Vehicles' (www.hzmbqfs.gov.hk) via computer ballot, joint Guangdong–HK vetting, and approved insurance to drive into Guangdong via the HZMB by booking designated travel dates (no separate physical Closed Road Permit display required). Crucially for all northbound shoppers—driving or on foot—Hong Kong Customs and the Centre for Food Safety strictly prohibit bringing any raw, chilled, frozen, or partially cooked meat, poultry, game, or raw eggs from Mainland China into Hong Kong without official health certificates/FEHD permission, regardless of vacuum sealing or personal use; maximum penalties reach HK$500,000 and 2 years' imprisonment.
 - **Summary (ZH)**: 符合资格的香港单牌私家车主可经“港车北上”官方平台（www.hzmbqfs.gov.hk）参与电脑抽签、获粤港两地联合审批及购买跨境认可车险后，无须常规两地牌配额即可按指定日期预约经港珠澳大桥驾车入粤（获批车辆亦无须另行张贴实体封闭道路通行许可证）。同时，无论是自驾“港车北上”还是步行经陆路口岸北上山姆/Costco/街市采购返港，香港海关与食安中心（CFS）均严厉执法：无官方卫生证明书与书面准许，严禁携带任何生肉、冰鲜/冷冻肉类、家禽、野味及未全熟蛋类入境香港——哪怕真空包装、锡纸包裹或纯属自用亦属违法，违者最高可被判罚款50万港元及监禁2年。
 - **Actionable steps**:
@@ -1575,7 +1575,7 @@
 
 ### Mainland Travel Permit for Non-Chinese Hong Kong and Macao Permanent Residents (非中国籍港澳永久性居民《港澳居民来往内地通行证（非中国籍）》官方政策)
 - **ID**: `gba.policy.non-chinese-hk-macau-pr-permit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, macau, shenzhen, guangzhou, zhuhai, foshan
+- **Cities**: hongkong, macau, shenzhen, guangzhou, zhuhai, foshan
 - **Summary (EN)**: Launched on July 10, 2024 by China's National Immigration Administration (NIA), the Mainland Travel Permit for Hong Kong and Macao Residents (Non-Chinese Citizens) grants eligible non-Chinese permanent residents of Hong Kong and Macao a 5-year multiple-entry card permitting stays of up to 90 days per trip for tourism, business, investment, family visits, and exchanges. Permit holders can use automated e-Channels at Mainland boundary control points, though the card does not authorize employment, study, or journalism in Mainland China.
 - **Summary (ZH)**: 国家移民管理局自2024年7月10日起为港澳永久性居民中的非中国籍人员签发《港澳居民来往内地通行证（非中国籍）》。该证件有效期5年，持证人可在有效期内多次往来中国内地，每次停留不超过90日，适用投资、探亲、旅游、商务、研讨、交流等短期活动，且采集指纹等生物信息后可直接使用内地口岸边检快捷通道（e-Channel）自助通关；但持证不得在内地工作、学习或从事新闻采访活动。
 - **Actionable steps**:
@@ -1591,7 +1591,7 @@
   - [S1] Hong Kong Immigration Department (ImmD): https://www.immd.gov.hk/eng/press/press-releases/20261006.html
 
 ### GBA Intercity Rail & Guangfo Metro: Connecting Zhuhai & Shenzhen to Guangzhou, Foshan & Shunde (广珠城际铁路与广佛地铁衔接：珠海/深圳高频北上广州、佛山、顺德实操)
-- **ID**: `gba.transport.gz-zhuhai-foshan-intercity` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `gba.transport.gz-zhuhai-foshan-intercity` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: zhuhai, guangzhou, foshan, shenzhen
 - **Summary (EN)**: The 116 km Guangzhou–Zhuhai Intercity Railway forms the west-bank GBA transit spine: express trains from Zhuhai Station (next to Gongbei) reach Guangzhou South in 45–55 minutes, while stopping trains serve Zhongshan and Shunde stations in 60–80 minutes, with the southern extension directly serving Hengqin Station inside Hengqin Port. At Guangzhou South, travelers seamlessly transfer to Guangzhou Metro Lines 2 and 7 plus Foshan Metro Line 2 (and onward to the Guangfo Line) for central Guangzhou, Foshan, and Shunde—matching rapid HSR links from Shenzhen North and HK West Kowloon.
 - **Summary (ZH)**: 从澳门/港珠澳大桥抵珠海后北上广州、佛山及顺德觅食，核心动脉为广珠城际铁路（约116公里）：拱北口岸旁的“珠海站”发车至“广州南站”快车仅约45–55分钟，经停中山/顺德/北滘/容桂等站的普速城际约1小时–1小时20分钟，其延长线亦直通横琴口岸“横琴站”。抵达广州南站后，可零出站换乘广州地铁2/7号线与佛山地铁2号线，并接入广佛线直达佛山祖庙、千灯湖与顺德核心商圈；从香港西九龙或深圳北乘高铁同样仅约30–50分钟即抵广州南站。

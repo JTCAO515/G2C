@@ -88,10 +88,10 @@ class OfficialExclusive30Of30PlaceRefTests(unittest.TestCase):
     def test_all_30_official_exclusive_venues_have_place_ref_and_zero_commission_closure(self) -> None:
         guard = get_default_official_exclusive_guard()
         self.assertEqual(len(guard.gate.venues), EXPECTED_OFFICIAL_EXCLUSIVE_COUNT)
-        self.assertEqual(len(guard.gate.venues), 30)
+        self.assertEqual(len(guard.gate.venues), 42)
 
         mapped_rule_ids = set(guard._by_place_ref.values())
-        self.assertEqual(len(mapped_rule_ids), 30)
+        self.assertEqual(len(mapped_rule_ids), 42)
         self.assertEqual(mapped_rule_ids, guard.venue_ids)
 
         for idx, venue in enumerate(guard.gate.venues):

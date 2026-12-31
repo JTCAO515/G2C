@@ -340,8 +340,8 @@ class Stage3E2E200GateTests(unittest.TestCase):
         self.assertEqual(full['contrastive_61_pass'], 61)
         self.assertEqual(full['contrastive_61_regressions'], 0)
 
-        # 30/30 ADR-0018 official-exclusive venues: zero commission leak.
-        self.assertEqual(full['official_exclusive_30_pass'], 30)
+        # 42/42 ADR-0018 official-exclusive venues: zero commission leak.
+        self.assertEqual(full['official_exclusive_30_pass'], 42)
         self.assertEqual(full['official_exclusive_commission_leaks'], 0)
 
         # 2027 CNY Golden Week Top-15 cities grounded.

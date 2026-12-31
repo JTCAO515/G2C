@@ -7,15 +7,15 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/community-and-pitfalls.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Domain SHA-256**: `44cac6e526a9d6bf6b845a1edd510dbcde376a78e8e707ecb6368508c7e45210`
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Domain SHA-256**: `a6cd26cdd0b83e17eef9c4cb1af0cf9a27c521935abcc5fccab8416f61765603`
 - **Entries**: 81 (5 packs · 35 official_fact · 46 community_experience · S1=34, S2=1, S3=46)
 - **Latest checked**: 2026-12-30
 
 ## Entries (81)
 
 ### Celiac & Strict Gluten-Free Traps: Wheat-Brewed Soy Sauce, Vinegars & Seitan Mock Meat (乳糜泻 / 严格无麸质（Gluten-Free）避坑：含小麦酱油、陈醋与素肉面筋)
-- **ID**: `community_pitfalls.allergens.hidden-gluten-soy-sauce-vinegar-mock-meat` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.allergens.hidden-gluten-soy-sauce-vinegar-mock-meat` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Traditional Chinese soy sauces (生抽/老抽), bean pastes (豆瓣酱), sweet flour sauces, and some dark vinegars are brewed with wheat, while Buddhist mock meats (烤麸/面筋) are pure wheat gluten. Because celiac disease is rarely understood in mainland kitchens, strict gluten-free dining requires major precautions.
 - **Summary (ZH)**: 中式传统生抽、老抽、豆瓣酱、甜面酱及部分黑醋普遍以小麦酿造，素菜馆常见"素鸡/素鸭/烤麸"实质为小麦面筋（seitan），加之多数中餐馆不了解"无麸质/乳糜泻"概念，严格无麸质旅客在外就餐难度极高。
@@ -34,7 +34,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1f1kqyy/food_allergy/
 
 ### Hidden Shellfish in 'Vegetable' Dishes & Soups: Dried Shrimp, Oyster Sauce & Scallop Stock (素菜与清汤里的隐形海鲜：虾皮、蚝油、鱼露与干贝提鲜)
-- **ID**: `community_pitfalls.allergens.hidden-shellfish-dried-shrimp-oyster-sauce` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.allergens.hidden-shellfish-dried-shrimp-oyster-sauce` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Many seemingly vegetable-only Chinese dishes and light soups (e.g., blanched greens, winter melon soup, wonton broth, fried rice) routinely use oyster sauce (蚝油), tiny dried shrimp (虾皮), dried scallop (干贝), fish sauce (鱼露), or XO sauce as umami seasonings—posing hidden risks for shellfish allergies.
 - **Summary (ZH)**: 许多看似纯蔬菜或蛋花汤的中餐菜品（如白灼生菜、蒜蓉芥蓝、冬瓜汤、小馄饨、炒青菜、扬州炒饭）习惯用蚝油（牡蛎提取）、虾皮（干小虾）、虾仁、干贝/瑶柱或 XO 酱提鲜，甲壳类与贝类过敏者极易误食。
@@ -51,7 +51,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1q3ad4z/vegetarian/
 
 ### Peanut Oil, Crushed Peanuts & Shared-Wok Cross-Contamination Risks (花生油、碎花生与共锅炒菜导致的严重花生/坚果过敏避坑)
-- **ID**: `community_pitfalls.allergens.peanut-oil-and-cross-contamination` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.allergens.peanut-oil-and-cross-contamination` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Mainland Chinese restaurants generally have limited familiarity with severe food allergies and trace cross-contamination. Peanut oil is common in southern/Cantonese kitchens, crushed peanuts and peanut paste appear widely in Sichuan dishes, cold plates, and pastries, and street stalls use shared woks and frying oil.
 - **Summary (ZH)**: 中国内地日常餐饮对严重食物过敏及"微量交叉污染"的认知普遍低于欧美。广东等南方菜系常用花生油炒菜，川湘菜、凉菜、串串与糕点普遍使用碎花生、花生酱或混合炒油，且街边摊与小餐馆几乎均共用铁锅与炸油。
@@ -71,7 +71,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1yeox89/traveling_in_beijing_with_food_allergies/
 
 ### Hidden Sesame Oil (Xiangyou), Sesame Paste (Majiang) & Chili Oil Allergen Traps (隐形香油（芝麻油）、麻酱与红油中的芝麻过敏陷阱)
-- **ID**: `community_pitfalls.allergens.sesame-oil-paste-and-chili-oil-traps` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.allergens.sesame-oil-paste-and-chili-oil-traps` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: In Chinese kitchens, 'xiangyou' (香油, literally 'fragrant oil') is pure sesame oil routinely drizzled into clear soups, wontons, dumplings, cold dishes, and noodles right before serving; sesame paste (麻酱) and toasted sesame seeds also appear unmarked in sauces, chili oil, and baked goods.
 - **Summary (ZH)**: 在中文餐饮语境中，"香油"就是芝麻油，极易在出锅前淋入清汤、馄饨、凉菜、饺子馅与拌面中提香；北方涮肉与热干面/担担面常用麻酱（芝麻酱），市售及自制红油辣椒亦常撒白芝麻或含芝麻油，菜单文字往往不会单独列出。
@@ -88,7 +88,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1f1kqyy/food_allergy/
 
 ### Shared Power Bank 99 RMB Deposit & Manual Refund Trap for Foreign Users (共享充电宝无芝麻信用预扣 99 元押金及归还后需手动点"退押金")
-- **ID**: `community_pitfalls.apps.shared-powerbank-deposit-manual-refund` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.apps.shared-powerbank-deposit-manual-refund` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Without a domestic Zhima Credit score, international tourists renting shared power banks via Alipay/WeChat are usually charged a ~99 RMB refundable deposit. Returning the pack does not always auto-refund the deposit—some mini-programs require reopening order history to manually tap 'Refund Deposit' (退押金)—and failing to seat the pack until it clicks keeps the meter running up to the full 99 RMB cap.
 - **Summary (ZH)**: 海外游客因无国内芝麻信用分，扫码租借街边共享充电宝（美团、怪兽、街电、来电等）通常会被预扣约 99 元人民币押金。不少游客归还后误以为押金会自动秒退，但部分小程序需重新进入订单页手动点击"退押金"；另若机柜已满或未插紧咔哒锁死，会持续按小时计费直至扣光全部 99 元押金。
@@ -105,7 +105,7 @@
   - [S3] Reddit r/China: https://www.reddit.com/r/China/comments/1fstfva/china_power_bank_rentals/
 
 ### Passport Authentication for Beijing Daxing Airport Wi-Fi (北京大兴机场免费Wi-Fi护照认证)
-- **ID**: `community_pitfalls.connectivity.airport-wifi-sms-deadlock-and-kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.connectivity.airport-wifi-sms-deadlock-and-kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-12-30
 - **Cities**: beijing
 - **Summary (EN)**: At Beijing Daxing connect to BDIA-FREE-WIFI and photograph the passport data page on the login screen. Kiosk, WeChat and mobile number options are also listed. Beijing Capital offers free Wi-Fi. Confirm its login options on site.
 - **Summary (ZH)**: 北京大兴机场旅客可连接BDIA-FREE-WIFI，在认证页拍摄护照资料页验证。另有自助机、微信快捷登录或手机号认证。北京首都机场也有免费Wi-Fi，具体认证方式现场确认。
@@ -121,7 +121,7 @@
   - [S1] 北京市政府: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html
 
 ### Buying a Travel eSIM on a Carrier-Locked Phone That Cannot Activate It (运营商锁网机（Carrier-Locked）错买旅游 eSIM 无法激活陷阱)
-- **ID**: `community_pitfalls.connectivity.carrier-locked-phone-esim-failure` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.connectivity.carrier-locked-phone-esim-failure` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Phones purchased on carrier installment plans (e.g., AT&T, T-Mobile, Verizon) are frequently SIM-locked. Even if the model supports eSIM hardware, a carrier lock blocks installing or activating any third-party travel eSIM profile—wasting the purchase and leaving travelers offline.
 - **Summary (ZH)**: 许多北美及其他地区分期合约购入的手机（如 AT&T、T-Mobile、Verizon 等合约机）处于运营商网络锁状态，即便机型本身支持 eSIM 硬件，也会在扫描旅游 eSIM 二维码时直接报错拒绝安装，导致买好的套餐彻底作废且落地断网。
@@ -138,7 +138,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1si4zk3/carrier_lock_on_personal_phone_necessary_to_have/
 
 ### Mainland/HK Dual-Physical-SIM iPhone Hardware Limits vs. International eSIM Setup (中国内地/港澳版手机硬件不支持 eSIM 与国际版双卡漫游设置混淆)
-- **ID**: `community_pitfalls.connectivity.iphone-regional-esim-hardware-difference` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.connectivity.iphone-regional-esim-hardware-difference` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Travelers often misread Apple documentation stating eSIM is unsupported in mainland China: that hardware limitation applies to dual-physical-SIM models sold in mainland China (and certain HK/Macao models), whereas unlocked international iPhones and eSIM-capable Androids can use international roaming travel eSIMs in China while keeping the home SIM active solely for bank 2FA SMS.
 - **Summary (ZH)**: 许多旅客看到苹果官网注明"中国内地不支持 eSIM"而误以为国际版手机在中国也不能用旅游 eSIM；实际上该限制针对的是中国内地及部分港澳销售的双实体卡槽硬件机型（无 eSIM 模块），而已解锁的海外版 iPhone/Android 可正常在华使用境外运营商漫游型旅游 eSIM，并可同时保留主卡仅收银行验证短信。
@@ -152,7 +152,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1kjdiaj/iphones_and_esims/
 
 ### Missing +86 Chinese Phone Number Blocking Meituan Delivery, Smart Lockers & Some Mini-Programs (纯流量 eSIM 缺少 +86 手机号：美团外卖、丰巢存包柜与部分小程序受阻)
-- **ID**: `community_pitfalls.connectivity.no-chinese-86-number-app-walls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.connectivity.no-chinese-86-number-app-walls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: While a data-only travel eSIM handles Alipay, WeChat Pay, Amap, and Didi fine for short trips, lacking a local +86 voice/SMS number blocks Meituan food delivery (drivers call local numbers on arrival), Fengchao smart luggage lockers, and certain restaurant/attraction queue mini-programs.
 - **Summary (ZH)**: 短期赴华旅客使用纯数据 eSIM 虽能正常用支付宝、微信支付、高德与滴滴，但在使用美团外卖（骑手需直拨本地号码确认送达）、丰巢等自助智能存包柜、部分景点/餐厅小程序排号或公共 Wi-Fi 时，常会遇到硬性要求中国内地 +86 手机号的门槛。
@@ -168,7 +168,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1cyqsh1/storing_luggage_for_day_trips/
 
 ### Identifying Certified Halal (Qingzhen) Venues vs. Non-Halal Kitchen Cross-Contamination (清真（Halal）餐馆识别与普通汉餐馆"点牛肉/素菜"共锅猪油风险)
-- **ID**: `community_pitfalls.dietary.halal-qingzhen-verification-and-han-kitchen-risk` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dietary.halal-qingzhen-verification-and-han-kitchen-risk` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Dedicated Halal (清真, Qīngzhēn) restaurants run by Hui and Uyghur communities—such as Lanzhou beef noodle shops and Xinjiang grills—are widely available across China and strictly exclude pork. However, trying to eat 'no-pork' at regular non-Halal restaurants or mainstream hotpot chains carries high risks of hidden lard, pork broth, and shared woks.
 - **Summary (ZH)**: 中国各大城市遍布回族、维吾尔族等经营的正规清真（清真 / Halal）餐馆（如兰州牛肉面、新疆餐厅、清真老字号），门头常挂绿底"清真"或阿拉伯文标志，厨房严格禁绝猪肉；但切勿在普通非清真汉餐馆或大众连锁火锅店尝试"只点牛肉或青菜"，极易接触猪油、猪骨汤及共锅交叉污染。
@@ -185,7 +185,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1u455mj/halal_vegetarian_food_eaters_how_did_you_survive/
 
 ### Vegetarian & Vegan Hidden-Meat Traps: Lard, Bone Broth, Chicken Powder & Minced Pork (素食 / 纯素旅客踩雷：猪油炒青菜、骨汤底、鸡精与隐形肉末)
-- **ID**: `community_pitfalls.dietary.vegetarian-vegan-lard-broth-and-minced-pork` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dietary.vegetarian-vegan-lard-broth-and-minced-pork` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Saying 'no meat' at regular Chinese restaurants is often interpreted as 'no big chunks of meat,' while kitchens still stir-fry greens in pork lard (猪油), use pork/chicken bone broth for noodle soups, add chicken bouillon (鸡精) or oyster sauce, or toss minced pork into tofu and vegetable dishes like Mapo Tofu or dry-fried green beans.
 - **Summary (ZH)**: 在普通中餐馆说"吃素（不要肉）"往往会被理解为"不要大块肉"，但厨师仍可能用猪油炒青菜、用猪骨/鸡骨高汤煮素面和素菜汤、撒鸡精/蚝油/虾皮，或在麻婆豆腐、干煸四季豆、鱼香茄子等常见菜里加少量肉末提味。
@@ -202,7 +202,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1y4c1pu/vegetarian_restaurant_recommendations_please/
 
 ### Hotpot DIY Sauce Bar Per-Person Fees & Separate Broth Base Charges (火锅店自助小料台按人头计费与锅底叠加收费提醒)
-- **ID**: `community_pitfalls.dining.hotpot-sauce-bar-and-pot-base-charges` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dining.hotpot-sauce-bar-and-pot-base-charges` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: At hotpot chains (such as Haidilao) and local Sichuan/Beijing hotpot spots, the DIY condiment/fruit station (小料费/油碟费, typically 7–15 RMB per person) and the soup base (锅底) are billed separately from meats and vegetables.
 - **Summary (ZH)**: 在海底捞及各地川渝/铜锅涮肉火锅店，自助调料台（小料台/油碟费，通常约 7–15 元/人）与锅底费（单锅/鸳鸯锅/四宫格）均单独计价，并非随点菜免费赠送；外籍游客若在平板或小程序漏看，常对结账多出的基础费感到意外。
@@ -218,7 +218,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1vo2wwf/travelling_with_a_peanut_allergy_in_china/
 
 ### No-Tipping Norm in Mainland China & Group Bill-Splitting Friction (中国内地无小费惯例与多人聚餐分账实操提醒)
-- **ID**: `community_pitfalls.dining.no-tipping-culture-and-bill-splitting` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dining.no-tipping-culture-and-bill-splitting` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Mainland China does not have a tipping culture at restaurants, cafes, bars, or taxis—menu prices are final, and cash left on a table is often chased back to you as forgotten change. Additionally, most Chinese restaurants settle one consolidated bill per table rather than splitting checks by individual dish.
 - **Summary (ZH)**: 中国内地日常餐厅、咖啡馆、酒吧及出租车均不实行小费制，账单明码标价即最终应付额；留现金在桌上常会被服务员追出来归还。另许多中餐厅习惯按整桌统一结算，不擅长美式逐道拆单（split check）。
@@ -233,7 +233,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1mdxji0/payment_fees_in_wechat_pay_for_more_than_200rmb/
 
 ### Hidden Table QR Charges: Tea-Seat Fee, Wrapped Tableware & Paid Tissue Packs (扫码点单隐藏基础费：茶位费、塑封消毒餐具费与桌放付费纸巾)
-- **ID**: `community_pitfalls.dining.qr-menu-hidden-tea-tableware-tissue-fees` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dining.qr-menu-hidden-tea-tableware-tissue-fees` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: When ordering via table QR codes in China, bills routinely auto-add small local charges unfamiliar to overseas visitors: per-person tea/seating fees (茶位费, often 2–5 RMB, especially at Cantonese/dim sum venues), plastic-wrapped sterilized tableware (餐具费, 1–3 RMB/set once unwrapped), and table tissue/wet-wipe packs (纸巾费, 1–2 RMB if opened).
 - **Summary (ZH)**: 在中国内地餐厅扫码点餐时，账单常自动带出游客未主动勾选的小额收费项目：茶位费（多见于粤菜/茶楼，通常约 2–5 元/人）、塑封消毒餐具费（拆开即收约 1–3 元/套）以及桌面上摆放的独立包装纸巾/湿巾（拆封收约 1–2 元/包）。这些属于本地常见明码收费而非诈骗，但常令不知情的海外游客误解。
@@ -268,7 +268,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1pl7m2s/about_asking_for_food_in_china/
 
 ### Liang (50g) vs. Jin (500g) Weight-Unit Sticker Shock at Seafood & Meat Venues (海鲜、牛羊肉与农贸市场"按两（50g）"而非"按斤（500g）"计价十倍账单落差)
-- **ID**: `community_pitfalls.dining.seafood-liang-vs-jin-unit-shock` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dining.seafood-liang-vs-jin-unit-shock` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: China uses traditional weight units where 1 jin (斤) = 500g and 1 liang (两) = 50g (one-tenth of a jin). Live seafood tanks, specialty meats, and tea shops frequently list prices per liang (50g); mistaking the figure for a whole dish or per-500g price can multiply a bill tenfold.
 - **Summary (ZH)**: 中国内地传统市制重量单位中 1 斤（Jin）= 500 克，1 两（Liang）= 50 克（1/10 斤）。许多活海鲜池、高级和牛/烤肉或茶叶店标价为"每两（50g）"，海外游客误以为是整份或每斤价格，最终点一整只蟹或鱼后账单飙升至预期十倍。
@@ -283,7 +283,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1uri63a/how_much_to_tip_in_shanghai_for_tour_guide_driver/
 
 ### Restaurant Mini-Program VIP Recharge Popups & +86 Phone Number Walls (餐厅小程序"会员充值弹窗"与"强制绑定+86手机号"陷阱)
-- **ID**: `community_pitfalls.dining.wechat-miniprogram-vip-recharge-and-phone-wall` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.dining.wechat-miniprogram-vip-recharge-and-phone-wall` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Many chain restaurant WeChat mini-programs trigger aggressive full-screen popups promoting prepaid VIP balances (e.g., 'Top up 200 RMB get 50 free'—hard to refund once you leave) or mandatory +86 SMS phone verification walls that trap data-only eSIM tourists.
 - **Summary (ZH)**: 不少连锁餐厅的微信点餐小程序会高频弹出"充 200 送 50""成为会员领券"等大按钮弹窗，引导误点储值卡充值（离店/离境后极难退款），或强制要求绑定中国内地 +86 手机号接收短信验证码导致纯流量 eSIM 旅客卡死在首页。
@@ -336,7 +336,7 @@
   - [S1] 苏州博物馆: https://www.szmuseum.com/En/News/Index/EnOpenGuide
 
 ### Accommodation and Registration for Overseas Guests (境外人员住宿接待与登记核实)
-- **ID**: `community_pitfalls.hotels.foreign-guest-policy-vs-front-desk-refusal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **ID**: `community_pitfalls.hotels.foreign-guest-policy-vs-front-desk-refusal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-12-30
 - **Cities**: nationwide
 - **Summary (EN)**: A 2024 notice from seven departments calls on local authorities and platforms not to use qualification barriers to restrict accommodation for overseas guests. Platforms and operators should not unlawfully advertise refusal of such guests. Hotels handle registration and reporting.
 - **Summary (ZH)**: 商务部等七部门2024年通知要求地方部门、平台不以资质要求等门槛限制境外人员住宿，平台及住宿经营者不得违规发布不接待境外人员的消息。旅馆负责住宿登记和报送。
@@ -351,7 +351,7 @@
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1806111/content.html
 
 ### Homestay & Private Apartment Hosts Skipping Mandatory 24-Hour Police Registration (入住民宿/私人短租房东声称"不用登记"潜藏的 24 小时公安报备罚款风险)
-- **ID**: `community_pitfalls.hotels.homestay-missing-police-registration-risk` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.hotels.homestay-missing-police-registration-risk` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Licensed hotels automatically transmit passport details to local police, but guests staying at private homestays, informal apartments, or friends' homes must register with police within 24 hours. Some private hosts casually tell tourists registration is 'unnecessary,' exposing visitors to fines or questioning at exit control.
 - **Summary (ZH)**: 正规酒店会在入住扫护照时自动将信息上传公安系统，但入住私人日租公寓、非正规民宿或借宿亲友家时，依法须在抵达 24 小时内完成临时住宿登记。部分个体民宿房东图省事或因房屋未备案而宣称"不用登记"，可能给旅客带来出境盘查、罚款或后续续签受阻风险。
@@ -367,7 +367,7 @@
   - [S3] Reddit r/chinalife: https://www.reddit.com/r/chinalife/comments/1w2ykmf/do_some_hotels_still_not_allow_foreigners/
 
 ### Amap/Baidu English-Search Wrong-City Mismatches & Airport Didi Pickup Pin Drift (高德/百度地图英文拼音搜索"同名串城"与机场网约车上车点定位漂移)
-- **ID**: `community_pitfalls.maps.english-search-wrong-city-and-didi-pickup` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.maps.english-search-wrong-city-and-didi-pickup` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Searching Amap, Baidu Maps, or Didi in English/Pinyin frequently matches identically named hotels, streets, or landmarks in a different district or entirely different city (e.g., 'People's Square' or chain hotels). Meanwhile, booking Didi from inside an airport terminal without walking to the official ride-hailing garage often drops pins on restricted curbs, causing cancellations.
 - **Summary (ZH)**: 在高德、百度或滴滴内输入英文名或拼音搜索酒店、景点或连锁店（如 Hilton、Atour、Nanjing Road、People's Square 等全国重名地标）时，极易误选中其他城市或远郊同名分店；另在大型机场航站楼内直接点滴滴默认定位，容易把上车点标到禁停出发层导致司机无法接驾或被取消。
@@ -385,7 +385,7 @@
   - [S3] Reddit r/chinalife: https://www.reddit.com/r/chinalife/comments/198bdwn/best_navigation_app_or_website_for_china/
 
 ### Google Maps 100–500m GCJ-02 Coordinate Offset & Outdated Transit Data in China (Google Maps 在中国内地因 GCJ-02 坐标系偏移 100–500 米且路网滞后)
-- **ID**: `community_pitfalls.maps.google-maps-gcj02-gps-offset` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.maps.google-maps-gcj02-gps-offset` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Mainland Chinese digital maps legally use the GCJ-02 coordinate system while Google Maps uses WGS-84 and maintains stale mainland POI/transit data. As a result, Google Maps blue-dot pins frequently drift 100–500 meters off actual streets or into rivers, and metro lines or business listings are often outdated.
 - **Summary (ZH)**: 中国内地合规数字地图须采用 GCJ-02 坐标系，而 Google Maps 使用全球 WGS-84 坐标且内地商户/地铁数据长期未更新，导致在华使用 Google Maps 时蓝色定位点常偏移 100–500 米（偏进河里或隔一条街），地铁线路与已关停店铺信息严重失真。
@@ -417,7 +417,7 @@
   - [S1] 深圳市口岸办: https://ka.sz.gov.cn/gkmlpt/content/12/12912/post_12912370.html
 
 ### ATM & POS Dynamic Currency Conversion (DCC) Markup Trap & Foreign-Card ATM Selection (ATM 取现与刷卡"动态货币转换（DCC）"高汇损陷阱及取现银行选择)
-- **ID**: `community_pitfalls.payment.atm-dcc-conversion-and-card-network` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.payment.atm-dcc-conversion-and-card-network` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: When using foreign cards at Chinese ATMs or hotel POS terminals, screens frequently offer to bill in your home currency (USD/EUR/GBP) vs. local RMB (CNY). Accepting your home currency triggers Dynamic Currency Conversion (DCC) at a poor markup rate. Additionally, smaller domestic bank ATMs may reject foreign networks, so stick to major national bank ATMs.
 - **Summary (ZH)**: 境外旅客在中国机场或酒店刷外币卡及 ATM 取现时，终端常弹出"按本国货币（USD/EUR/GBP）结算"或"按当地货币（CNY/RMB）结算"二选一界面；选本国货币即触发动态货币转换（DCC），会按极差汇率隐性加收高额汇损。另并非所有中小银行 ATM 均受理 Visa/Mastercard，应认准国有大行网点。
@@ -450,7 +450,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1v3vuim/why_your_wechat_pay_transfer_is_failing_the/
 
 ### Personal P2P QR Codes & Small Street Stalls Rejecting Linked Foreign Credit Cards (街边小摊"个人收款码"与个人转账不支持境外信用卡支付报错)
-- **ID**: `community_pitfalls.payment.personal-qr-vs-merchant-qr-rejection` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.payment.personal-qr-vs-merchant-qr-rejection` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Foreign credit/debit cards bound to Alipay and WeChat Pay work at registered commercial merchant QR codes, but are blocked for personal peer-to-peer transfers, red packets, and certain micro-vendors/street stalls displaying unverified personal collection QR codes.
 - **Summary (ZH)**: 支付宝和微信支付绑定的境外银行卡主要支持正规注册的商业商户码消费，无法用于给个人微信号发红包、个人转账，且扫描部分无营业执照街边摊/夜市小贩贴出的"个人静态收款码"时常直接报错提示不支持国际卡付款。
@@ -481,7 +481,7 @@
   - [S3] Reddit r/chinaexplorer: https://www.reddit.com/r/chinaexplorer/comments/1w0kl07/how_to_set_up_alipay_before_your_china_trip_a/
 
 ### Fraudulent Fee Requests for China’s Arrival Card (外国人入境卡仿冒收费网站警示)
-- **ID**: `community_pitfalls.phishing.fake-paid-nia-arrival-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **ID**: `community_pitfalls.phishing.fake-paid-nia-arrival-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-12-30
 - **Cities**: nationwide
 - **Summary (EN)**: The National Immigration Administration says online arrival card filing is free and warns of counterfeit websites charging travelers. Stop if asked for a filing fee and verify the official channel.
 - **Summary (ZH)**: 国家移民管理局提示，外国人入境卡线上填报免费，已有仿冒网站骗取费用。若网站索要填报费用，停止操作并通过官方渠道核实。
@@ -499,7 +499,7 @@
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741577/c1755806/content.html
 
 ### Venue Reservations and Paid Booking Risks (场馆实名预约与收费代订风险)
-- **ID**: `community_pitfalls.phishing.official-only-venue-scalpers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **ID**: `community_pitfalls.phishing.official-only-venue-scalpers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-12-30
 - **Cities**: beijing, xian, chengdu, suzhou, nanjing, lhasa
 - **Summary (EN)**: Authorities have reported action against resale of museum slots. The Terracotta Warriors museum lists its website and two official WeChat accounts. Suzhou Museum lists free admission and separately priced tours. Verify booking methods and fees for each venue.
 - **Summary (ZH)**: 政府网曾通报打击博物馆等预约名额倒卖。秦始皇帝陵博物院列官方网站和两个官方公众号，苏州博物馆说明免费开放和另收费讲解。按各馆公告核实预约方式及费用。
@@ -517,7 +517,7 @@
   - [S1] 秦始皇帝陵博物院: https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html
 
 ### 12306 Advance Sales and Official Waitlisting (铁路12306预售与官方候补订单)
-- **ID**: `community_pitfalls.rail.12306-15-day-window-and-houbu-waitlist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **ID**: `community_pitfalls.rail.12306-15-day-window-and-houbu-waitlist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-12-30
 - **Cities**: nationwide
 - **Summary (EN)**: MTR says 12306 normally sells tickets 15 days ahead. The official waitlist has no extra service charge. Each buyer can request six orders, each with up to 19 passengers, three dates and 60 train/date combinations. Matching follows the effective order sequence. The latest cutoff is 20 minutes before departure.
 - **Summary (ZH)**: 港铁说明12306通常提前15天售票。售罄后官方候补不另收手续费，每人可申请6单，每单最多19人、3个日期及60个车次与日期组合。按订单生效顺序匹配，最晚截止开车前20分钟。
@@ -534,7 +534,7 @@
   - [S1] 港铁高铁: https://www.highspeed.mtr.com.hk/en/latest-news/ticketing-via-12306-purchase-ticket.html
 
 ### 12306 Passport Verification Stuck ('Pending'/Locked) & Using Manual Station Gates (12306 护照线上核验卡死（灰显/Pending）与高铁刷护照走人工通道实操)
-- **ID**: `community_pitfalls.rail.12306-passport-verification-and-manual-gate` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.rail.12306-passport-verification-and-manual-gate` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Foreign travelers frequently encounter 12306 app passport uploads stalling on 'Pending' or locking name fields. Rather than waiting on email/phone support, travelers confirm the fastest fix is visiting any manned railway station ticket window with your physical passport (or booking via Trip.com). At boarding, HSR is paperless—head straight to the staffed manual lane next to the e-gates with your physical passport.
 - **Summary (ZH)**: 不少外籍旅客在 12306 App 上传护照照片实名认证时遇到系统拒收、长时间停在"待核验（Pending）"或姓名字段变灰无法修改的死锁；社区实测邮件/电话客服极慢，最可靠解法是直接到任意火车站人工售票窗口由工作人员几分钟强制核验，或改用 Trip.com 购票。此外高铁无需取纸质票，凭原件实体护照走检票口旁的人工通道最快。
@@ -551,7 +551,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1d1ywcp/tripcom_same_id_verification_as_on_12306cn/
 
 ### Strict 3–5 Minute HSR Boarding Gate Cutoffs & Same-Day Ticket Change (Gaiqian) Recovery (高铁开车前 3–5 分钟硬停检误车与当日免费"改签"补救指南)
-- **ID**: `community_pitfalls.rail.strict-gate-closure-and-same-day-rebooking` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.rail.strict-gate-closure-and-same-day-rebooking` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Unlike open-platform European rail, Chinese HSR stations require airport-style baggage X-rays and long concourse walks, and boarding gates strictly lock 3–5 minutes before scheduled departure. However, a missed ticket is not a total loss: head immediately to a manned ticket window to request a same-day change (改签) onto a later train with available seats.
 - **Summary (ZH)**: 与欧洲许多开放式站台火车不同，中国高铁站须先经严密行李 X 光安检和超大候车大厅步行，且检票闸机在**开车前 3–5 分钟准时硬性关闭停止检票**，晚一秒也无法上车。但若不幸误车，票面并非彻底作废：按铁路规则可立即前往车站人工改签窗，办理当日后续有余票车次的**改签（Gaiqian）**。
@@ -568,7 +568,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1d1ywcp/tripcom_same_id_verification_as_on_12306cn/
 
 ### Airport & Railway Station Arrival-Hall Unlicensed Taxi Touts (机场与高铁站到达厅"黑车"拉客及假冒工作人员引导陷阱)
-- **ID**: `community_pitfalls.scams.airport-station-black-taxi-touts` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.airport-station-black-taxi-touts` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai, guangzhou, chengdu, xian
 - **Summary (EN)**: Upon exiting baggage claim or railway arrival halls at major hubs (PEK, PVG, CAN, etc.), unauthorized touts—sometimes mimicking staff—solicit jet-lagged travelers with 'Taxi? Didi?' and steer them away from official queues to unlicensed private cars charging several times the metered fare.
 - **Summary (ZH)**: 刚出机场行李提取厅或高铁站出站口时，常有身穿类似制服或手举标牌的拉客人员主动低声搭讪"Taxi? Didi? Hotel?"，谎称官方排队太长或网约车取消，将疲惫的海外旅客带往停车场无证"黑车"，事后索要数倍高价。
@@ -586,7 +586,7 @@
   - [S3] Reddit r/shanghai: https://www.reddit.com/r/shanghai/comments/105csxm/airport_taxi_scam/
 
 ### 'Art Student / Art Teacher Exhibition' High-Pressure Gallery Scam ("美院学生 / 艺术老师画展"高价字画强卖骗局)
-- **ID**: `community_pitfalls.scams.art-student-gallery-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.art-student-gallery-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai
 - **Summary (EN)**: Around Beijing's Wangfujing/Tiananmen or Shanghai's People's Square, fluent English speakers claiming to be art students or 'art teachers' invite tourists to a nearby graduation showcase or exhibition, then use guilt and high-pressure sales tactics to sell mass-produced scrolls at inflated 'original artwork' prices.
 - **Summary (ZH)**: 在天安门周边、王府井或上海人民广场等地，搭讪者自称美术学院学生、毕业生或艺术老师，声称附近正在举办免费毕业展或个人画展，将游客带入隐蔽画室后，通过心理施压高价兜售批量印刷或低质临摹的字画卷轴。
@@ -603,7 +603,7 @@
   - [S3] Reddit r/China: https://www.reddit.com/r/China/comments/2aqq6l/common_scams_you_should_know_before_traveling_to/
 
 ### 'Main Gate Closed' Parking-Lot Touts & Fake Monk Blessing Scams (景区停车场"主门关闭"假引导与寺庙周边"假僧人强索功德钱")
-- **ID**: `community_pitfalls.scams.closed-gate-fake-guide-and-monk-blessings` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.closed-gate-fake-guide-and-monk-blessings` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, xian, shanghai
 - **Summary (EN)**: Outside Great Wall parking lots, Forbidden City approaches, or Terracotta Army exits, unlicensed 'helpers' falsely claim the official gate or cable car is closed to steer visitors to overpriced private counters; elsewhere near temples or tourist streets, fake monks hand out beads/amulets and demand steep 'donations.'
 - **Summary (ZH)**: 在长城停车场、故宫/兵马俑外围，黑导游或拉客人员常拦截下车游客谎称"官方售票口关闭/缆车停运/门票已售罄"，诱导去街对面高价买假票或黑包车；另在寺庙及闹市景区外偶有假僧人塞手串/护身符并借"祈福/合影"索要高额捐款。
@@ -619,7 +619,7 @@
   - [S3] Reddit community discussion: https://www.reddit.com/r/videos/comments/4jt08a/comprehensive_guide_on_chinese_scamsa_must_for/
 
 ### Dating App (Tinder/Bumble/Tantan) Bar & Teahouse Shill Trap (交友软件（Tinder / Bumble / 探探）酒托与茶托定点宰客)
-- **ID**: `community_pitfalls.scams.dating-app-bar-shill-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.dating-app-bar-shill-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai, beijing
 - **Summary (EN)**: Matches on Tinder, Bumble, or Tantan rapidly move to WeChat and push for an immediate meetup near tourist hubs (People's Square, Nanjing East Road, Wangfujing), insisting on a specific obscure bar or cafe where they order overpriced drinks/fruit platters in collusion with venue staff.
 - **Summary (ZH)**: 在国际或本地交友软件配对后，对方极快要求转微信并当天在南京东路、人民广场或王府井附近见面，坚持由其挑选指定隐蔽酒吧/咖啡馆/茶室，随后疯狂点高价红酒、果盘或茶叶，与店家串通分成并强迫游客买单。
@@ -637,7 +637,7 @@
   - [S3] Reddit r/shanghai: https://www.reddit.com/r/shanghai/comments/xnfwxo/i_recently_became_single_i_went_on_tinder_and/
 
 ### Ultra-Cheap Great Wall Day Tours With Forced Jade/Tea/Silk Shopping Stops (低价长城一日游强制进玉石/茶叶/丝绸购物店陷阱)
-- **ID**: `community_pitfalls.scams.great-wall-low-cost-shopping-tours` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.great-wall-low-cost-shopping-tours` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing
 - **Summary (EN)**: Suspiciously cheap group bus tours to the Great Wall subsidize their low upfront price via mandatory detours to commission-heavy 'government' jade, silk, traditional medicine, or tea factories, trapping visitors in high-pressure sales rooms and cutting actual Wall time short.
 - **Summary (ZH)**: 价格低得反常（低于正常往返车费+门票成本）的长城散拼团，常在途中绕道所谓的"官方玉石工厂/中医馆/丝绸或茶叶展览馆"，用半封闭动线和高压话术耗费数小时强推高溢价纪念品，大幅压缩真正登长城的时间。
@@ -655,7 +655,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1sxufnp/my_advice_for_visiting_the_great_wall_mutianyu/
 
 ### Coastal Seafood Market Short-Weighting, Water-Filled Bags & Substitution Traps (滨海旅游海鲜市场"鬼秤缺斤少两"、厚塑料袋兜水与调包避坑)
-- **ID**: `community_pitfalls.scams.seafood-market-short-weight-and-swap` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.scams.seafood-market-short-weight-and-swap` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: sanya, qingdao, xiamen, beihai
 - **Summary (EN)**: State media and market regulators have repeatedly cracked down on coastal tourist seafood stalls (notably in hubs like Sanya and Qingdao) for rigged scales, heavy water-filled plastic bags, and swapping live seafood for dead items during cooking; markets provide official 'fair scales' (公平秤) and 12345 enforcement carries steep fines.
 - **Summary (ZH)**: 据中国日报及市场监管部门通报，三亚、青岛等滨海旅游城市曾多次严查海鲜排档及水产摊位"鬼秤（遥控作弊秤）"、用厚塑料袋兜水压秤或加工时用死海鲜调包活海鲜等欺客宰客行为；市场普遍设有官方"公平秤"且 12345 投诉响应严厉。
@@ -671,7 +671,7 @@
   - [S2] China Daily: https://www.chinadaily.com.cn/a/202307/05/WS64a580e3a310bf8a75d6d6e6.html
 
 ### Pasted-Over Fake QR Code Stickers on Shared Bikes & Street Signs ('Quishing') (共享单车、路边缴费牌与桌贴"覆盖假二维码"钓鱼（Quishing）)
-- **ID**: `community_pitfalls.scams.street-fake-qr-sticker-quishing` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.street-fake-qr-sticker-quishing` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Scammers paste fake QR code stickers directly over genuine QR codes on shared bikes, street parking signs, or public kiosks; scanning redirects travelers to personal transfer accounts, fake deposit prompts, or phishing web pages.
 - **Summary (ZH)**: 不法分子会将伪造的二维码贴纸直接覆盖在共享单车车把、路边停车缴费牌、自助服务亭甚至无人看管的餐桌二维码上，扫描后会跳转至个人转账页、假冒押金页或非官方外部网页骗取资金。
@@ -687,7 +687,7 @@
   - [S3] The Nanjinger: https://thenanjinger.com/the-nanjinger/gavel/a-new-virus-qr-code-theft-in-china-2/
 
 ### Cash Taxi 100 RMB Counterfeit Bill-Switching Trick (现金付车费 100 元纸币"假币调包"手法)
-- **ID**: `community_pitfalls.scams.taxi-cash-counterfeit-bill-switch` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.taxi-cash-counterfeit-bill-switch` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Because locals almost exclusively pay digitally, tourists paying street taxis with 100 RMB banknotes can be targeted by a sleight-of-hand swap: the driver palms your genuine note, hands back a counterfeit claiming yours is fake, and pressures you into handing over another genuine note.
 - **Summary (ZH)**: 由于本地人几乎全部使用移动支付，少数使用现金支付车费的海外游客可能成为极个别不法司机的目标：你递出真 100 元钞票后，对方迅速用手法换成假钞并声称"这张是假的"退回给你，诱导你再递一张真钞，甚至连续调包两次。
@@ -702,7 +702,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/9rfh7c/unpleasant_but_necessary_topic_scams_in_china/
 
 ### Taxi Meter Refusal, Rigged Meters & Inflated Toll Claims (出租车拒打表、异常跳表（跑表器）与虚报高速过路费)
-- **ID**: `community_pitfalls.scams.taxi-meter-rigging-and-detours` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.taxi-meter-rigging-and-detours` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Occasional rogue street or queue taxis demand inflated flat fares (e.g., 500–750 RMB for a 150–200 RMB ride), use hidden devices to make meters jump abnormally fast, take circuitous detours, or add fabricated highway tolls at drop-off.
 - **Summary (ZH)**: 部分景区门口或机场深夜排队的个别出租车可能借口"计价器坏了"强报高额一口价（如将 150–200 元车程报至 500–750 元）、使用隐蔽装置加速跳表，或下车时虚报高额高速过路费、通过个人收款码多收款项。
@@ -719,7 +719,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1j8kq47/did_i_get_scammed_by_an_official_taxi_driver_in/
 
 ### Tea House / 'Traditional Tea Ceremony' Inflated Bill Scam (茶托 / "传统茶艺体验"高价账单骗局)
-- **ID**: `community_pitfalls.scams.tea-house-ceremony-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.scams.tea-house-ceremony-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai, xian, chengdu
 - **Summary (EN)**: In high-traffic tourist zones (e.g., Wangfujing, Tiananmen/Jingshan in Beijing; Nanjing East Road and The Bund in Shanghai), friendly English-speaking strangers claiming to be students or fellow travelers invite visitors to a nearby 'traditional tea ceremony,' where hidden per-gram menus or fabricated charges produce bills of hundreds to thousands of RMB/USD under intimidation.
 - **Summary (ZH)**: 在王府井、天安门周边、景山公园、外滩、南京东路等热门景点，陌生人（常自称大学生或来旅游的年轻人、英语流利）主动搭讪称想练习英语或体验茶艺，随后带你前往隐蔽茶馆，结账时按克计价或临时虚构天价茶费（数百至数千美元/人民币），并以店员堵门施压逼迫付款。
@@ -738,7 +738,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1xbrelf/was_i_scammed_in_beijing_370_tea/
 
 ### Beijing Capital (PEK) vs. Daxing (PKX) Opposite-End Airport Mix-Up (北京首都（PEK）与大兴（PKX）南北双机场走错及环路堵车误机陷阱)
-- **ID**: `community_pitfalls.transport.beijing-pek-vs-pkx-airport-mixup` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.transport.beijing-pek-vs-pkx-airport-mixup` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing
 - **Summary (EN)**: Beijing's two mega-airports sit at opposite ends of the city: Capital (PEK) in the northeast and Daxing (PKX) ~40–50 km to the far south. Travelers assuming 'Beijing Airport' means PEK regularly arrive at the wrong hub—where cross-city traffic gridlock makes recovery nearly impossible and missed flights are treated as standard no-shows.
 - **Summary (ZH)**: 北京首都国际机场（PEK）位于东北郊，而大兴国际机场（PKX）位于正南远郊约 40–50 公里处（距市区驱车常需 1–1.5 小时）。旅客常习惯性直奔首都机场却发现航班实际从大兴起飞，两场跨城相距极远，一旦跑错且遇北京环路早晚高峰堵车极易导致彻底误机并按 No-show 作废机票。
@@ -754,7 +754,7 @@
   - [S3] Reddit r/asiatravel: https://www.reddit.com/r/asiatravel/comments/1ytaoqj/flying_into_beijing_for_the_first_time_check/
 
 ### Domestic Flight Mandatory 3C (CCC) Power Bank Confiscation Rule vs. Railway 100Wh & Security Rules (国内航班充电宝强制 3C（CCC）认证没收新规 vs 高铁 100Wh 及违禁品差异)
-- **ID**: `community_pitfalls.transport.caac-3c-powerbank-confiscation-vs-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `community_pitfalls.transport.caac-3c-powerbank-confiscation-vs-rail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Effective June 28, 2025, China's Civil Aviation Administration (CAAC) strictly bans power banks lacking a clearly legible Chinese 3C (CCC) certification mark—or from recalled batches—on mainland domestic flights; overseas power banks bearing only CE/FCC/UL marks are routinely confiscated at domestic security checkpoints. Conversely, China Railway (12306) does NOT require a 3C logo on trains, enforcing legible ≤ 100 Wh capacity plus carry-on limits on knives (>60 mm) and pressurized aerosols (>150 ml/can).
 - **Summary (ZH)**: 自 2025 年 6 月 28 日起，中国民航局（CAAC）严禁旅客携带**无清晰 3C（CCC）认证标志**、标识模糊或属召回批次的充电宝乘坐中国内地**国内航班**——海外购入仅印 CE/FCC/UL 标的充电宝（即便印着 Made in China）在国内安检会被当场没收！而中国铁路（高铁）官方目前**不要求 3C 标志**，只核查清晰标注且单块 **≤ 100 Wh**，同时严查超 60 mm 刀具与超 150 ml 自喷压力容器。
@@ -773,7 +773,7 @@
   - [S2] Shanghai Daily / City News Service: https://www.citynewsservice.cn/articles/shanghaidaily/news/no-change-in-power-bank-rules-for-high-speed-trains-zmawj65n
 
 ### Chengdu Tianfu (TFU) vs. Shuangliu (CTU) Dual-Airport Distance & Last-Minute Swap Trap (成都天府（TFU）与双流（CTU）双机场跨场转机与航司临时换场预警)
-- **ID**: `community_pitfalls.transport.chengdu-tfu-vs-ctu-airport-mixup` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.transport.chengdu-tfu-vs-ctu-airport-mixup` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: chengdu
 - **Summary (EN)**: Chengdu's newer Tianfu International Airport (TFU, handling most international flights) sits far to the southeast, whereas older Shuangliu Airport (CTU) is closer in to the southwest and still handles heavy domestic traffic. Transfers between TFU and CTU take 1 to 1.5+ hours, and travelers report last-minute airline schedule changes swapping connecting legs between the two airports.
 - **Summary (ZH)**: 成都天府国际机场（TFU，承接绝大多数国际及干线航班）位于东南远郊，距离市区及位于西南近郊的双流机场（CTU，保留大批国内精品快线）均非常遥远；两场间打车或地铁互转往往耗时 1 至 1.5 小时以上，且社区多次反馈有航司临近起飞时调整联程或将国内段变更至另一机场导致误机。
@@ -788,7 +788,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1ux08sq/airline_changed_my_connecting_flight_to_a/
 
 ### What to Do at the Wrong Railway Station Before Boarding (出发前走错火车站的处理办法)
-- **ID**: `community_pitfalls.transport.multi-station-same-city-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-27
+- **ID**: `community_pitfalls.transport.multi-station-same-city-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-12-30
 - **Cities**: beijing, shanghai, xian, hangzhou, chongqing
 - **Summary (EN)**: If you arrive at the wrong station before boarding, check for trains from there to your ticketed destination. If available, request a refund or change under ticket rules and wait there. Otherwise allow for the transfer to your original departure station.
 - **Summary (ZH)**: 上车前发现走错站时，先查当前站有无前往原票目的地的列车。有车时按票务规则退改并在当前站候车。无车时核实同城换站时间，前往原票出发站。
@@ -803,7 +803,7 @@
   - [S1] 上海市政府: https://english.shanghai.gov.cn/en-Transportation/20250126/72f8a53afc05418d8478633ede94260f.html
 
 ### Shanghai Pudong (PVG) vs. Hongqiao (SHA) Airport Mix-Up & 40-Minute Airport Link Recovery (上海浦东（PVG）与虹桥（SHA）双机场走错及市域机场线 40 分钟直达补救)
-- **ID**: `community_pitfalls.transport.shanghai-pvg-vs-sha-airport-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `community_pitfalls.transport.shanghai-pvg-vs-sha-airport-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: Shanghai operates two major airports on opposite sides of the city: Pudong (PVG, east, mostly international) and Hongqiao (SHA, west, mostly domestic/regional, linked to Hongqiao HSR Station). While the Shanghai Airport Link Line (opened Dec 27, 2024) slashes PVG T1/T2 ↔ Hongqiao T2 transit from ~100 minutes on Metro Line 2 to ~40 minutes (26 RMB, ~15-min intervals), going to the wrong airport still risks missing flights.
 - **Summary (ZH)**: 上海东西两端分设浦东国际机场（PVG，主承国际及部分国内）与虹桥国际机场（SHA，主承国内及日韩港澳台地区航班，紧邻虹桥高铁站）。走错机场曾需近 1 小时 40 分钟地铁转场；自 2024 年 12 月 27 日上海**市域机场线**开通后，PVG T1/T2 与虹桥 T2 间直达缩短至约 40 分钟（全程票价 26 元、发车间隔约 15 分钟），但跨场转机仍需预留充足缓冲。
@@ -818,7 +818,7 @@
   - [S1] Shanghai Pudong New Area Government: https://english.pudong.gov.cn/chinashftz/2025-01/02/c_1062367.htm
 
 ### Show this to the kitchen about an allergy (沟通卡 · 请厨房核对过敏原)
-- **ID**: `etiquette-scams-and-cultural-survival.card.allergen` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.card.allergen` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Fill in the specific allergen. Include sauces, cooking oil and cross-contact in your question.
 - **Summary (ZH)**: 把括号替换成具体过敏原，核对酱料、食用油和交叉接触。
@@ -830,7 +830,7 @@
   - [S1] UK Food Standards Agency: https://www.gov.uk/government/publications/food-allergy-and-intolerance-advice-for-consumers/food-allergy-and-intolerance-advice-for-consumers
 
 ### Show this to railway staff after leaving a bag behind (沟通卡 · 刚下车发现丢包)
-- **ID**: `etiquette-scams-and-cultural-survival.card.lost-on-train` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.card.lost-on-train` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Give staff the date, train number, seat, likely location and identifying features.
 - **Summary (ZH)**: 向铁路描述乘车日期、车次、座位、遗失位置和物品特征。
@@ -842,7 +842,7 @@
   - [S1] 中国铁路12306: https://hzfw.12306.cn/zgzfw/resources/web/yswpzl.html
 
 ### Show this at reception for a room repair (沟通卡 · 酒店空调失灵)
-- **ID**: `etiquette-scams-and-cultural-survival.card.room-repair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.card.room-repair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Fill in your room number and the actual problem before showing reception.
 - **Summary (ZH)**: 把房号和故障替换成实际情况，当面向前台说明。
@@ -854,7 +854,7 @@
   - [S1] 上海市人民政府英文网: https://english.shanghai.gov.cn/en-LearnChinese/20240823/5220ec39c0824cc1b0acc154e4f64a56.html
 
 ### Show this to a taxi driver about a route change (沟通卡 · 出租车突然改道)
-- **ID**: `etiquette-scams-and-cultural-survival.card.taxi-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.card.taxi-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Street taxis must take a reasonable route. A deviation alone does not establish an intentional detour.
 - **Summary (ZH)**: 巡游出租车应合理选路，禁止故意绕道。偏离导航也可能有合理原因。
@@ -866,7 +866,7 @@
   - [S1] 交通运输部（北京市政府转载）: https://www.beijing.gov.cn/zhengce/zhengcefagui/202208/t20220808_2788049.html
 
 ### An extra bowl on a Cantonese table (粤菜馆餐前多出的空盆)
-- **ID**: `etiquette-scams-and-cultural-survival.dining.cantonese-rinse` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.dining.cantonese-rinse` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: guangzhou, shenzhen
 - **Summary (EN)**: Visitors in Guangzhou have seen tableware rinsed with hot water or tea. In Cantonese dining an extra bowl may collect the used water. Ask before using it.
 - **Summary (ZH)**: 广州有旅客见过餐前用热水或茶冲洗餐具的习惯。粤式餐桌上另备的空盆有时用来盛接用过的水，先问清用途。
@@ -880,7 +880,7 @@
   - [S3] Reddit r/HongKong: https://www.reddit.com/r/HongKong/comments/1hin76l
 
 ### Picking a cooking method from a Chinese menu (菜单上的炒、炸、蒸怎么读)
-- **ID**: `etiquette-scams-and-cultural-survival.dining.read-menu` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.dining.read-menu` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: On menus 炒 often means stir-fried, 炸 deep-fried and 蒸 steamed.
 - **Summary (ZH)**: 看菜名时，炒常指炒制，炸通常指油炸，蒸指蒸制。
@@ -893,7 +893,7 @@
   - [S3] Reddit r/ChineseLanguage: https://www.reddit.com/r/ChineseLanguage/comments/1wolbe8
 
 ### Asking for serving chopsticks (合餐想用公筷)
-- **ID**: `etiquette-scams-and-cultural-survival.dining.serving-chopsticks` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.dining.serving-chopsticks` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Serving chopsticks are for transferring shared dishes. You may need to request a pair.
 - **Summary (ZH)**: 公筷供全桌分菜，有些店要另问服务员。
@@ -905,7 +905,7 @@
   - [S3] Reddit r/China: https://www.reddit.com/r/China/comments/1lti8cn
 
 ### How much to order when sharing dishes (两人吃合菜，怎么避免点太多)
-- **ID**: `etiquette-scams-and-cultural-survival.dining.shared-portions` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.dining.shared-portions` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Many Chinese restaurants serve dishes for the whole table to share.
 - **Summary (ZH)**: 不少中式餐馆的大盘菜适合多人分食。
@@ -917,7 +917,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1poj8rz
 
 ### Ordering without using a table QR code (只有桌上二维码，怎么请人点菜)
-- **ID**: `etiquette-scams-and-cultural-survival.dining.table-code` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.dining.table-code` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Travellers report that some restaurants display menus through WeChat or Alipay.
 - **Summary (ZH)**: 社区指南提到不少餐馆用微信或支付宝展示菜单。
@@ -929,7 +929,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1pl7m2s
 
 ### A waiter returns the cash you left (服务员追出来还小费怎么办)
-- **ID**: `etiquette-scams-and-cultural-survival.dining.tips` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.dining.tips` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Travellers say tips are generally unexpected at ordinary mainland restaurants and offering extra cash can confuse staff.
 - **Summary (ZH)**: 社区反馈内地普通餐厅通常不期待额外小费，工作人员可能对多付的钱感到疑惑。
@@ -942,7 +942,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1ll6qft
 
 ### Camera rules at Shanghai Museum on People’s Square (上博人民广场馆拍照前要关什么)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.gallery-camera` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.gallery-camera` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: The museum asks visitors to avoid flash, selfie sticks and camera supports. Some exhibits prohibit photography altogether.
 - **Summary (ZH)**: 馆内勿用闪光灯、自拍杆和支架。部分展览另有禁拍标志。
@@ -954,7 +954,7 @@
   - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/m/service/visit-west
 
 ### Asking whether a stall price is negotiable (怎么问摊主能否议价)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.market-price` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.market-price` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Some travellers bargain at market stalls and follow posted prices in brand stores.
 - **Summary (ZH)**: 旅行社区有人在市场摊位试着议价，在标价品牌店通常按标价买。
@@ -966,7 +966,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1ku6toe
 
 ### Smoking at outdoor bus stops in Shanghai (在上海露天等公交时能抽烟吗)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.outdoor-smoking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.outdoor-smoking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: Shanghai’s outdoor restrictions cover public transport waiting areas and protected historic sites open to the public.
 - **Summary (ZH)**: 上海部分室外区域也禁烟，包括公共交通等候区和向公众开放的文物保护单位。
@@ -978,7 +978,7 @@
   - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en-LocalRules/20240913/d431a7d33fad4a3cbaaadda8abb273e1.html
 
 ### Finding an open restroom in Shanghai (上海附近哪个厕所开着)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.restroom-map` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.restroom-map` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: Search WeChat for 上海智慧寻厕. Blue icons mean open and grey icons mean closed.
 - **Summary (ZH)**: 微信小程序“上海智慧寻厕”用蓝色表示开放，灰色表示关闭。
@@ -990,7 +990,7 @@
   - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en-Individuals-Tourism-TouristServices/20260918/bc8f6f2a776f4790a00a5ea79d139870.html
 
 ### Finding a seated toilet and toilet paper (需要坐便，公厕会有纸吗)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.seated-toilet` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.seated-toilet` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Travellers report that some public toilets have mainly squat stalls and paper is not always available.
 - **Summary (ZH)**: 旅客反馈有的公厕以蹲位为主，厕纸供应也不一致。
@@ -1002,7 +1002,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1krid3a
 
 ### Taking photographs near sensitive areas (遇到敏感区域能否拍照)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.sensitive-site` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.sensitive-site` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: UK travel guidance warns that photography in sensitive areas may attract official attention.
 - **Summary (ZH)**: 英国旅行提示指出，在敏感区域拍照可能引起当局关注。
@@ -1014,7 +1014,7 @@
   - [S1] UK Foreign, Commonwealth & Development Office: https://www.gov.uk/foreign-travel-advice/china/safety-and-security
 
 ### Vaping indoors in Shanghai (上海室内能用电子烟吗)
-- **ID**: `etiquette-scams-and-cultural-survival.etiquette.vaping` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.etiquette.vaping` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: Shanghai’s smoking restrictions include vaping in indoor public places, indoor workplaces and public transport vehicles.
 - **Summary (ZH)**: 上海控烟条例涵盖电子烟。室内公共场所、室内工作场所和公共交通工具内禁烟。
@@ -1026,7 +1026,7 @@
   - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en-LocalRules/20240913/d431a7d33fad4a3cbaaadda8abb273e1.html
 
 ### An unsolicited exchange offer at a Shanghai airport (上海机场有人私下承诺优汇率)
-- **ID**: `etiquette-scams-and-cultural-survival.money.airport-exchange` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `etiquette-scams-and-cultural-survival.money.airport-exchange` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: shanghai
 - **Summary (EN)**: Shanghai lists banks with exchange signs, authorized counters and selected self-service machines.
 - **Summary (ZH)**: 上海列出的兑换渠道包括有兑换标识的银行、授权兑换点及部分自助设备。
@@ -1038,7 +1038,7 @@
   - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en-BankingServices/20231215/fd27b10493ae4a94b781fb734e2d4d55.html
 
 ### An invitation to a student art show in Beijing or Xi’an (北京和西安的学生画展邀约)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.art-students` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.art-students` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, xian
 - **Summary (EN)**: Accounts from Beijing and Xi’an describe invitations linked to art students or teachers and pressure to buy art. You can decline a purchase.
 - **Summary (ZH)**: 旅客在北京和西安反馈过借艺术师生身份邀请看画、施压推销字画的经历。无需因对方自称学生就购买作品。
@@ -1053,7 +1053,7 @@
   - [S3] Tripadvisor 旅客社区: https://www.tripadvisor.com/ShowTopic-g294211-i642-k12184807-Scams_in_China_Beware-China.html
 
 ### A stranger offers an open drink (陌生人请喝已经开封的饮料)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.drink-offer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.drink-offer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Travellers have reported being drugged and robbed after accepting food, drinks or transport from strangers.
 - **Summary (ZH)**: 有旅客接受陌生人的饮食或搭车邀请后遭下药抢劫。
@@ -1065,7 +1065,7 @@
   - [S1] Australian Department of Foreign Affairs and Trade: https://www.smartraveller.gov.au/destinations/asia/china
 
 ### An unexpected link from a supposed consulate (使馆号码发来要求补资料的链接)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.embassy-text` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.embassy-text` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Australia reports scams using the apparent phone numbers of its missions in China.
 - **Summary (ZH)**: 澳大利亚政府记录过冒用驻华使领馆号码的诈骗。
@@ -1077,7 +1077,7 @@
   - [S1] Australian Department of Foreign Affairs and Trade: https://www.smartraveller.gov.au/destinations/asia/china
 
 ### A driver approaches you before pickup (有人自称接我的网约车司机)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.fake-driver` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.fake-driver` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Unofficial drivers may pose as app drivers, particularly at airports.
 - **Summary (ZH)**: 机场等地有未获许可的司机冒充网约车司机。
@@ -1089,7 +1089,7 @@
   - [S1] Australian Department of Foreign Affairs and Trade: https://www.smartraveller.gov.au/destinations/asia/china
 
 ### A caller demands a transfer during a supposed investigation (来电称你涉嫌洗钱，要求转账配合调查)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.fake-investigator` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.fake-investigator` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Callers posing as police may demand a transfer in a supposed money laundering or identity theft investigation. Caller ID can be misleading.
 - **Summary (ZH)**: 冒充警方的来电可能借身份盗用、洗钱调查要求转账。来电号码也可能被伪装。
@@ -1102,7 +1102,7 @@
   - [S1] Australian Department of Foreign Affairs and Trade: https://www.smartraveller.gov.au/destinations/asia/china
 
 ### A bar will not let you leave without paying (被堵在酒吧里要求刷卡)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.forced-payment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.forced-payment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai
 - **Summary (EN)**: If you are being threatened over a bill, put safety first. Call 110 for police in mainland China.
 - **Summary (ZH)**: 高额账单伴随威胁时，先保人身安全。中国内地报警电话是110。
@@ -1117,7 +1117,7 @@
   - [S1] Australian Department of Foreign Affairs and Trade: https://www.smartraveller.gov.au/destinations/asia/china
 
 ### Repeated requests for money after a reading (算命后对方不断要求转账消灾)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.fortune-payment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.fortune-payment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: An official case describes a fortune teller moving the conversation to messaging and seeking repeated payments.
 - **Summary (ZH)**: 公开案例中，推销者借个人焦虑加好友，反复索要消灾费用。
@@ -1129,7 +1129,7 @@
   - [S1] 晋城市人民政府: https://www.jcgov.gov.cn/dtxx/ztzl/2021nzt/FFDYWLZPJZGJXCY_43471/jctj_43474/202412/t20241226_2079437.shtml
 
 ### Tea and language practice near Tiananmen or the Bund (天安门、外滩附近有人邀我练英语喝茶)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.tea-invitation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.tea-invitation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: beijing, shanghai
 - **Summary (EN)**: Canada flags Tiananmen Square, the Bund, East Nanjing Road and People’s Square. An unsolicited language exchange at a stranger’s chosen teahouse can end in a large bill.
 - **Summary (ZH)**: 加拿大旅行提示点名北京天安门广场、上海外滩、南京东路和人民广场。主动搭话再带去陌生茶馆，可能引出高额账单。
@@ -1142,7 +1142,7 @@
   - [S1] UK Foreign, Commonwealth & Development Office: https://www.gov.uk/foreign-travel-advice/china/safety-and-security
 
 ### A seller insists expensive incense is required (寺门外有人说必须买高价香)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.temple-incense` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.temple-incense` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: An official consumer warning describes sellers outside temples claiming only costly incense will work.
 - **Summary (ZH)**: 政府普法材料记录过在寺外声称只有烧高价香才灵验的推销。
@@ -1154,7 +1154,7 @@
   - [S1] 晋城市人民政府: https://www.jcgov.gov.cn/dtxx/ztzl/2021nzt/FFDYWLZPJZGJXCY_43471/jctj_43474/202412/t20241226_2079437.shtml
 
 ### A taxi tout quotes a flat fare outside the station (出站有人给出租车报一口价)
-- **ID**: `etiquette-scams-and-cultural-survival.scams.unmetered-cab` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.scams.unmetered-cab` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: nationwide
 - **Summary (EN)**: Travel advisories recommend a licensed metered cab from the official rank and caution about overcharging and incorrect change.
 - **Summary (ZH)**: 澳方旅行提示建议使用正规出租车候车点和计价车辆，加方提醒机场车费和找零风险。
@@ -1167,7 +1167,7 @@
   - [S1] Global Affairs Canada: https://travel.gc.ca/destinations/china
 
 ### Checking a guide’s credentials in Guilin (桂林有人自称持证导游，如何查证)
-- **ID**: `etiquette-scams-and-cultural-survival.tours.guide-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.tours.guide-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: guilin
 - **Summary (EN)**: Guilin inspections identified suspected unlicensed guiding. The current guide ID card has a verification QR code on the back.
 - **Summary (ZH)**: 桂林整治曾查到无证带团线索。新版导游身份标识卡背面有验证二维码。
@@ -1180,7 +1180,7 @@
   - [S1] 文化和旅游部: https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202504/t20250402_959162.html
 
 ### A suspiciously cheap Guilin package (桂林团费远低于其他报价)
-- **ID**: `etiquette-scams-and-cultural-survival.tours.guilin-low-price` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.tours.guilin-low-price` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: guilin
 - **Summary (EN)**: Guilin authorities checked fees and shopping stops and warned against implausibly cheap packages.
 - **Summary (ZH)**: 广西文旅部门在桂林检查团费和购物安排，提醒游客抵制不合理低价游。
@@ -1192,7 +1192,7 @@
   - [S1] 文化和旅游部: https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202504/t20250402_959162.html
 
 ### Pressure to buy in a private sales room in Guilin (桂林跟团进包厢被要求购物)
-- **ID**: `etiquette-scams-and-cultural-survival.tours.guilin-sales` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.tours.guilin-sales` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: guilin
 - **Summary (EN)**: Inspectors in Guilin have targeted pressure selling behind closed partitions and coercion by guides.
 - **Summary (ZH)**: 桂林旅游执法检查过购物店隔间推销和导游胁迫消费问题。
@@ -1205,7 +1205,7 @@
   - [S1] Australian Department of Foreign Affairs and Trade: https://www.smartraveller.gov.au/destinations/asia/china
 
 ### A stop disappears from a Xi’an day tour (西安东线一日游临时删掉丽山园)
-- **ID**: `etiquette-scams-and-cultural-survival.tours.xian-contract` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.tours.xian-contract` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: xian
 - **Summary (EN)**: Xi’an tourism authorities documented a contract dispute on an eastern-route tour including the Terracotta Warriors, Lishan Garden and a show.
 - **Summary (ZH)**: 西安文旅部门公布过含兵马俑、丽山园和演出的东线一日游未履约案例。
@@ -1217,7 +1217,7 @@
   - [S1] 西安市文化和旅游局: https://wlj.xa.gov.cn/ztzl/fzzfjs/2074698657285398530.html
 
 ### What if I skip an optional Xi’an show? (不参加西安自费演出要等多久)
-- **ID**: `etiquette-scams-and-cultural-survival.tours.xian-optional-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `etiquette-scams-and-cultural-survival.tours.xian-optional-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-12-29
 - **Cities**: xian
 - **Summary (EN)**: Xi’an sanctioned operators whose paid extras disrupted other guests’ itineraries.
 - **Summary (ZH)**: 西安有旅行社安排另付费项目，影响其余团员行程而受处罚。

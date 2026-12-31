@@ -236,27 +236,27 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/4,676 entr
   assert.equal(citiesSnap.city_count, 125);
   assert.equal(citiesSnap.cities.length, 125);
   assert.equal(citiesSnap.total_places, 3438);
-  assert.equal(citiesSnap.cc0_coordinates_count, 677);
+  assert.equal(citiesSnap.cc0_coordinates_count, 732);
   assert.equal(citiesSnap.license, 'CC-BY-4.0');
 
   const attrSnap = JSON.parse(
     fs.readFileSync(path.join(WEB, 'src/data/facts/attraction_booking_rules.snapshot.json'), 'utf8'),
   );
-  assert.equal(attrSnap.total_rules, 49);
-  assert.equal(attrSnap.rules.length, 49);
-  assert.equal(attrSnap.official_only_count, 30);
+  assert.equal(attrSnap.total_rules, 90);
+  assert.equal(attrSnap.rules.length, 90);
+  assert.equal(attrSnap.official_only_count, 42);
   const officialOnlyRules = attrSnap.rules.filter(
     (r) => r.official_only === true && r.partner_links === false && r.commercial_policy === 'official_only_zero_commission',
   );
-  assert.equal(officialOnlyRules.length, 30, 'expected exactly 30 ADR-0018 official-only zero-commission attractions');
+  assert.equal(officialOnlyRules.length, 42, 'expected exactly 42 ADR-0018 official-only zero-commission attractions');
 
   const domainsIdx = JSON.parse(
     fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
   );
   assert.equal(domainsIdx.total_domains, 16);
-  assert.equal(domainsIdx.total_packs, 441);
-  assert.equal(domainsIdx.total_entries, 4676);
-  assert.equal(domainsIdx.evidence_counts.official_fact, 4328);
+  assert.equal(domainsIdx.total_packs, 443);
+  assert.equal(domainsIdx.total_entries, 4698);
+  assert.equal(domainsIdx.evidence_counts.official_fact, 4350);
   assert.equal(domainsIdx.evidence_counts.community_experience, 348);
   assert.match(domainsIdx.corpus_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(domainsIdx.domains.map((d) => d.domain_dir).sort(), [...EXPECTED_16_DOMAINS].sort());
@@ -297,8 +297,8 @@ test('all 100 city pages and 49 attraction ticket pages render cleanly with ADR-
   // 49 attraction ticket cards + /tickets index
   const ticketsIdxHtml = fs.readFileSync(path.join(WEB, 'tickets/index.html'), 'utf8');
   assertCleanStaticHtml(ticketsIdxHtml, 'tickets/index.html', `${SITE_URL}/tickets`, titles, descs);
-  assert.ok(ticketsIdxHtml.includes('49 verified venues'));
-  assert.ok(ticketsIdxHtml.includes('30 official-only'));
+  assert.ok(ticketsIdxHtml.includes('90 verified venues'));
+  assert.ok(ticketsIdxHtml.includes('42 official-only'));
 
   let verifiedOfficialOnlyPages = 0;
   for (const rule of attrSnap.rules) {
@@ -330,7 +330,7 @@ test('all 100 city pages and 49 attraction ticket pages render cleanly with ADR-
       }
     }
   }
-  assert.equal(verifiedOfficialOnlyPages, 30, 'must verify all 30 ADR-0018 official-only venue pages');
+  assert.equal(verifiedOfficialOnlyPages, 42, 'must verify all 42 ADR-0018 official-only venue pages');
 });
 
 test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain JSON/MD streams pass schema & sanitization redlines', () => {
@@ -401,9 +401,9 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     auditJsonTree(parsed, jsonRel);
 
     if (slug === 'china-top-49-attractions-foreign-passport-booking') {
-      assert.equal(parsed.attractions.length, 49);
+      assert.equal(parsed.attractions.length, 90);
       const offOnly = parsed.attractions.filter((a) => a.commercial_policy === 'official_only_zero_commission');
-      assert.equal(offOnly.length, 30);
+      assert.equal(offOnly.length, 42);
       for (const venue of offOnly) {
         assert.equal(venue.official_only, true);
         assert.equal(venue.partner_links, false);
@@ -416,8 +416,8 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
       assert.equal(parsed.cities.length, 125);
       assert.equal(parsed.summary_stats.total_places, 3438);
       assert.equal(parsed.summary_stats.exported_places_count, 3438);
-      assert.equal(parsed.summary_stats.cc0_coordinates_count, 677);
-      assert.equal(parsed.summary_stats.exported_cc0_coordinates_count, 677);
+      assert.equal(parsed.summary_stats.cc0_coordinates_count, 732);
+      assert.equal(parsed.summary_stats.exported_cc0_coordinates_count, 732);
       assert.equal(parsed.summary_stats.truncated, false);
       const actualPlaces = parsed.cities.reduce((sum, c) => sum + c.places.length, 0);
       const actualCc0 = parsed.cities.reduce(
@@ -425,7 +425,7 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
         0,
       );
       assert.equal(actualPlaces, 3438, 'exported places array must contain all 3,438 places');
-      assert.equal(actualCc0, 677, 'exported places array must contain all 677 CC0-1.0 coordinates');
+      assert.equal(actualCc0, 732, 'exported places array must contain all 732 CC0-1.0 coordinates');
       // P2-2: Verify visible directory HTML/MD shows 125 cities while preserving SEO slug
       assert.ok(html.includes('Explore all 125 City Guides'), `${htmlRel}: missing 125 City Guides link`);
       assert.ok(html.includes('All 125 China cities bilingual places summary'), `${htmlRel}: missing 125 cities table heading`);

@@ -995,9 +995,9 @@ class VerifyBeforeEmitAndOfficialNeutralityTests(unittest.TestCase):
         self.assertIn('WHEELCHAIR_BARRIER_EXCLUDED', c_codes)
 
     def test_official_exclusive_10_of_10_venues_commission_invariance_and_sold_out_adv_21(self) -> None:
-        # All 30 authoritative partner_links=false venues from knowledge/attractions/booking-rules.v1.json
+        # All 42 authoritative partner_links=false venues from knowledge/attractions/booking-rules.v1.json
         gate = self.catalog.official_gate
-        self.assertEqual(len(gate.venues), 30)
+        self.assertEqual(len(gate.venues), 42)
 
         # Register the 3 Tian'anmen/Mao venues via Tier 2 metered Amap so ALL 10/10 run end-to-end through planner!
         tier2_official_pois = {

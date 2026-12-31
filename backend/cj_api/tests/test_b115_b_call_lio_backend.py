@@ -1071,9 +1071,9 @@ class TestHarnessV4ToolBridgeAndDualChannel(unittest.TestCase):
     def test_lookup_booking_rule_49_preserves_all_30_official_only_adr0018_and_stale_guard(self) -> None:
         bridge = CallLioToolBridge(today_fn=lambda: date(2026, 12, 31))
         doc = cj_attraction.load_rules()
-        self.assertEqual(len(doc['rules']), 49)
+        self.assertEqual(len(doc['rules']), 90)
         official_rules = [r for r in doc['rules'] if r['official_only']]
-        self.assertEqual(len(official_rules), 30)
+        self.assertEqual(len(official_rules), 42)
 
         for rule in official_rules:
             res = bridge.dispatch(

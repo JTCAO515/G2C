@@ -1,15 +1,15 @@
 # China Top 49 Attractions Foreign-Passport Booking Rules Dataset
 
-> Verified CC-BY-4.0 booking rulebook for 49 flagship Chinese museums, UNESCO sites and parks — including 30 official-only venues locked to zero commissions under ADR-0018 (Palace Museum, National Museum of China, Shaanxi History Museum, Sanxingdui, Potala Palace, Mogao Caves, Lingyin Temple and more). Zero ticket prices are fabricated.
+> Verified CC-BY-4.0 booking rulebook for 90 flagship Chinese museums, UNESCO sites and parks — including 42 official-only venues locked to zero commissions under ADR-0018 (Palace Museum, National Museum of China, Shaanxi History Museum, Sanxingdui, Potala Palace, Mogao Caves, Lingyin Temple and more). Zero ticket prices are fabricated.
 
 - **Canonical HTML**: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking
 - **JSON endpoint**: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking.json
 - **Markdown mirror**: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking.md
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Canonical attribution**: Go2China Open Datasets (https://go2china.space/datasets)
-- **Last verified**: 2026-12-30
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Evidence counts**: 49 official_fact · 0 community_experience
+- **Last verified**: 2027-01-01
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Evidence counts**: 90 official_fact · 0 community_experience
 
 > **Scope & compliance notice**: ADR-0018 neutrality lock: 30 official-only venues (commercial_policy = official_only_zero_commission) link exclusively to their own official booking channels with zero affiliate commissions or proxy scalping. Live ticket prices are intentionally omitted — confirm directly on official portals.
 
@@ -66,6 +66,47 @@
 | Chongqing China Three Gorges Museum | Chongqing | Not published | Not published | Monday | Official only (0% commission) | 2026-12-30 |
 | Dazu Rock Carvings | Chongqing (Dazu) | Not published | Not published | No regular closure | Official primary | 2026-12-30 |
 | Dujiangyan Irrigation System Scenic Area | Chengdu (Dujiangyan) | Not published | Not published | No regular closure | Official primary | 2026-12-30 |
+| Nanyue King Museum | Guangzhou | 7 days | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Chen Clan Ancestral Hall | Guangzhou | Not published | Not published | Tuesday | Official only (0% commission) | 2027-01-01 |
+| Chimelong Safari Park | Guangzhou | 30 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Canton Tower | Guangzhou | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Shenzhen Museum | Shenzhen | Not published | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Shenzhen Museum of Contemporary Art and Urban Planning | Shenzhen | Not published | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Free Sky at Ping An Finance Centre | Shenzhen | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Yangtze River Cableway | Chongqing | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Huguang Guild Hall | Chongqing | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Sichuan Museum | Chengdu | 7 days | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Wuhou Shrine Museum | Chengdu | 7 days | Not published | No regular closure | Official only (0% commission) | 2027-01-01 |
+| Du Fu Thatched Cottage | Chengdu | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Mount Qingcheng Front Mountain | Chengdu (Dujiangyan) | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Leshan Giant Buddha Scenic Area | Leshan | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| West Lake Cruise & Three Pools Mirroring the Moon | Hangzhou | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Hangzhou Songcheng & Eternal Love Show | Hangzhou | 30 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| China National Silk Museum | Hangzhou | Not published | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Presidential Palace, Nanjing | Nanjing | 7 days | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Ming Xiaoling Mausoleum | Nanjing | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Niushoushan Cultural Tourism Zone | Nanjing | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Elephant Trunk Hill | Guilin | Not published | Not published | No regular closure | Official only (0% commission) | 2027-01-01 |
+| Solitary Beauty Peak and Jingjiang Princes City | Guilin | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Blue Moon Valley (Baishui River) | Lijiang | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Tianmen Mountain National Forest Park | Zhangjiajie | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Zhangjiajie Grand Canyon & Glass Bridge (Yuntiandu) | Zhangjiajie | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Exhibition Hall of Evidences of Crime Committed by Unit 731 | Harbin | 7 days | Not published | Monday | Official only (0% commission) | 2027-01-01 |
+| Tsingtao Beer Museum (Dengzhou Road) | Qingdao | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Zhiyin Hao Yangtze Immersive Steamship Show | Wuhan | 14 days | Not published | Monday | Official primary | 2027-01-01 |
+| Xiamen Botanical Garden | Xiamen | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Wuzhizhou Island | Sanya | 14 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Nanshan Cultural Tourism Zone | Sanya | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Lingering Garden | Suzhou | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| M+ Museum | Hong Kong | Not published | Not published | Monday | Official primary | 2027-01-01 |
+| Hong Kong Palace Museum | Hong Kong | Not published | Not published | Tuesday | Official primary | 2027-01-01 |
+| Victoria Peak, The Peak Tram & Sky Terrace 428 | Hong Kong | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Hong Kong Disneyland | Hong Kong | 90 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| Tian Tan Buddha & Ngong Ping 360 Cable Car | Hong Kong | Not published | Not published | No regular closure | Official primary | 2027-01-01 |
+| Macao Grand Prix Museum | Macau | Not published | Not published | Tuesday | Official only (0% commission) | 2027-01-01 |
+| Universal Beijing Resort | Beijing | 30 days | Not published | No regular closure | Official primary | 2027-01-01 |
+| China Science and Technology Museum | Beijing | 7 days | 18:00 | Monday | Official only (0% commission) | 2027-01-01 |
+| Oriental Pearl Tower | Shanghai | 7 days | Not published | No regular closure | Official primary | 2027-01-01 |
 
 ## Frequently asked questions
 

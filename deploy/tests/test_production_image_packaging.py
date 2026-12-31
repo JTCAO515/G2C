@@ -249,10 +249,10 @@ for _lang in ('de', 'es', 'fr', 'ja', 'ko', 'ru'):
     assert f'places-server-wavec1.{_lang}.v1.json' in i18n_names
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
-assert len(gate.venues) == 30
+assert len(gate.venues) == 42
 
 guard = ab.OfficialExclusiveAnswerBlockGuard.load_default()
-assert len(guard.venue_ids) == 30
+assert len(guard.venue_ids) == 42
 
 catalog = resolver.get_geo_catalog()
 assert len(catalog['cities']) >= 300

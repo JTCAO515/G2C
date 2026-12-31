@@ -367,7 +367,7 @@
       "locale": "en",
       "query": "Where is a clean CC-BY-4.0 bilingual directory of 125 Chinese cities and 3,438 official places with Wikidata CC0 coordinates?",
       "targetUrl": "/datasets/china-100-cities-bilingual-places-directory",
-      "expectedEntities": ["125", "3438", "677", "CC0-1.0", "Beijing", "Lhasa"],
+      "expectedEntities": ["125", "3438", "732", "CC0-1.0", "Beijing", "Lhasa"],
       "factKeys": ["places.100-cities"]
     },
     {

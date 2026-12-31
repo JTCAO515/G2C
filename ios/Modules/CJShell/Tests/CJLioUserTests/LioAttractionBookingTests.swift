@@ -8,7 +8,7 @@ struct LioAttractionBookingTests {
     private let rules = LioAttractionBookingRule.all
 
     @Test func tableCoversPopularSights() {
-        #expect(rules.count == 49)
+        #expect(rules.count == 90)
         #expect(Set(rules.map(\.id)).count == rules.count)
         for id in ["beijing.palace-museum", "beijing.national-museum", "beijing.mao-mausoleum",
                    "xian.qin-mausoleum-museum"] {
@@ -39,7 +39,7 @@ struct LioAttractionBookingTests {
 
     @Test func numbersAreOnlyGivenWhereTheSourceStatesThem() {
         for rule in rules {
-            if let window = rule.windowDays { #expect((1...60).contains(window), "\(rule.id)") }
+            if let window = rule.windowDays { #expect((1...90).contains(window), "\(rule.id)") }
             if let release = rule.releaseTime {
                 #expect(rule.windowDays != nil, "\(rule.id): a release time needs the day it applies to")
                 #expect((0..<24).contains(release.hour) && (0..<60).contains(release.minute))
@@ -119,7 +119,7 @@ struct LioAttractionBookingTests {
         #expect(!rule("beijing.palace-museum").partnerLinks && rule("beijing.palace-museum").officialOnly)
         #expect(!rule("beijing.mao-mausoleum").partnerLinks && !rule("beijing.tiananmen-rostrum").partnerLinks)
         #expect(rule("shanghai.museum-peoples-square").partnerLinks && !rule("shanghai.museum-peoples-square").officialOnly, "the museum names Trip.com for international visitors")
-        #expect(rules.filter(\.officialOnly).count == 30)
+        #expect(rules.filter(\.officialOnly).count == 42)
         // ADR-0018: officialOnly must gate both LioAttractionPartner and LioAffiliateLinkBuilder for every exclusive rule
         // as well as any dynamically constructed official-only venue not listed in static ID sets.
         let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")

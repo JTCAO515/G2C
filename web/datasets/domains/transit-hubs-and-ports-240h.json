@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
-  "domain_sha256": "e42e9b09698d05110921adf93059ae7bdf721540ecac32be0ea69220db1516cd",
+  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
+  "domain_sha256": "1eeef498ad4652f3b0009a20f10bfd933d63f473a3dae30750615bbc840a1675",
   "pack_count": 10,
   "entry_count": 83,
   "latest_checked_on": "2026-12-30",
@@ -3767,7 +3767,7 @@
       "subtopic": "land_border_240h_boundary",
       "cities": [
         "mohan",
-        "hong_kong",
+        "hongkong",
         "zhuhai",
         "hekou",
         "pingxiang",
@@ -4026,7 +4026,7 @@
       "cities": [
         "dongguan",
         "guangzhou",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -4123,7 +4123,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "gba_cross_border_community_pitfalls",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "zhuhai",
@@ -4194,7 +4194,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "hk_west_kowloon_240h_entry",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou"
       ],
@@ -4266,7 +4266,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "hk_west_kowloon_hsr",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou"
       ],
@@ -4355,7 +4355,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "hkia_departure_tax_refund",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou",
         "dongguan"
@@ -4435,7 +4435,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "hzmb_bridge_shuttle",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "zhuhai",
         "macau"
       ],
@@ -4520,7 +4520,7 @@
       "subtopic": "skypier_sea_air_ferry",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -4600,7 +4600,7 @@
       "subtopic": "shenzhen_hk_road_ports",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -4688,7 +4688,7 @@
       "subtopic": "shenzhen_hk_24h_port",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -4766,7 +4766,7 @@
       "subtopic": "shenzhen_hk_rail_ports",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -6111,7 +6111,7 @@
         "dongguan",
         "foshan",
         "zhongshan",
-        "hong_kong",
+        "hongkong",
         "macau"
       ],
       "evidence_type": "official_fact",

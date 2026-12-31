@@ -72,8 +72,8 @@ def test_volatile_s1_live_refresh_active_across_cny_launch_and_adr0018_intact():
                     refreshed += 1
     assert refreshed == 103
 
-    # Verify ADR-0018 30/30 official_only / partner_links=false on booking-rules.v1.json
+    # Verify ADR-0018 42/42 official_only / partner_links=false on booking-rules.v1.json (Wave C-3: 49->90)
     br = json.loads((REPO_ROOT / 'knowledge' / 'attractions' / 'booking-rules.v1.json').read_text(encoding='utf-8'))
-    assert len(br['rules']) == 49
-    assert sum(1 for r in br['rules'] if r.get('official_only') is True) == 30
-    assert sum(1 for r in br['rules'] if r.get('partner_links') is False) == 30
+    assert len(br['rules']) == 90
+    assert sum(1 for r in br['rules'] if r.get('official_only') is True) == 42
+    assert sum(1 for r in br['rules'] if r.get('partner_links') is False) == 42

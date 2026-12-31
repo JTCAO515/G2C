@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/attractions-booking-master.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Domain SHA-256**: `a7665f77170f3308345f0d36ef7b6dbdcbb0b2aed5b3b1bba967942e3cd41499`
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Domain SHA-256**: `23bc7def8040131fc23c25119d046514986a2bd0fe79e7315e4381b1d4b1e1b2`
 - **Entries**: 463 (44 packs · 463 official_fact · 0 community_experience · S1=436, S2=27, S3=0)
 - **Latest checked**: 2026-12-30
 
@@ -2266,7 +2266,7 @@
   - [S1] 横琴长隆海洋王国官网: https://www.chimelong.com/zh/oceankingdom/
 
 ### Capital Museum on Fuxingmenwai Street uses the North Gate (首都博物馆复兴门馆址从北门登记)
-- **ID**: `cdx_a.booking_rules.capital-museum-north` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.capital-museum-north` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: At the Capital Museum, 16 Fuxingmenwai Street in Xicheng, register at the North Gate. The east door on B1 is an exit.
 - **Summary (ZH)**: 北京市西城区复兴门外大街16号的首都博物馆从北门登记入馆，地下一层东门已改为观众出口。
@@ -2332,7 +2332,7 @@
   - [S1] 慕田峪长城景区英文官网: https://en.mutianyugreatwall.com/pdf/one-day#page=5
 
 ### Passport check and parcel storage at the National Art Museum of China (中国美术馆用护照进馆，包裹在哪里寄存？)
-- **ID**: `cdx_a.booking_rules.namoc-checked-parcels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.namoc-checked-parcels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: For passport bookings use the reservation lane with the original passport. After security, leave parcels at the exhibition hall front desk and keep valuables with you.
 - **Summary (ZH)**: 用护照预约的观众在预约通道出示证件原件，安检入馆后去展厅前台寄存包裹，贵重物品自行保管。
@@ -2359,7 +2359,7 @@
   - [S1] 中国国家博物馆: https://www.chnmuseum.cn/fw/wzgbjww/shjj/
 
 ### Check suitcases outside the National Museum’s North Gate (国博拖箱先去北门外存包处)
-- **ID**: `cdx_a.booking_rules.nmc-exterior-bag-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.nmc-exterior-bag-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Rolling cases and suitcases must be checked. The paid desk outside the North Gate serves that day’s visitors. Indoor lockers are for temporary storage of personal items.
 - **Summary (ZH)**: 拉杆箱和行李箱须寄存。北门外有面向当日观众的收费存包处，进馆后的智能柜供临时存放随身物品。
@@ -2387,7 +2387,7 @@
   - [S1] 中国国家博物馆: https://en.chnmuseum.cn/visit_692/admission_695/202508/t20250807_272333.html
 
 ### Where to leave and collect a suitcase at the Palace Museum (故宫行李箱在哪里寄存和领取？)
-- **ID**: `cdx_a.booking_rules.palace-bag-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.palace-bag-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: beijing
 - **Summary (EN)**: Suitcases cannot enter the Palace Museum. Leave eligible baggage free of charge at the Visitor Service Center on the west side of Duanmen Square. Confirm the pickup point and claim slip at drop-off. Collection points are east of the square outside Shenwumen and north of the square outside Donghuamen.
 - **Summary (ZH)**: 行李箱不能带进故宫。符合标准的行李在端门广场西侧观众服务中心免费寄存。取件点在神武门外广场东侧或东华门外广场北侧，交存时请核对取件凭证和领取点。
@@ -2402,7 +2402,7 @@
   - [S1] 故宫博物院: https://www.dpm.org.cn/singles_detail/259831.html
 
 ### At Donghuamen or Xihuamen? Walk to the Meridian Gate (故宫走到东华门或西华门，怎么去午门？)
-- **ID**: `cdx_a.booking_rules.palace-moat-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.palace-moat-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Enter the Forbidden City at Wumen, the Meridian Gate on the south side. Donghuamen and Shenwumen are exits. Xihuamen normally serves staff. This side route is for Palace Museum-only bookings. With both square and museum reservations, use the square security checkpoints for your museum slot.
 - **Summary (ZH)**: 故宫观众从南面的午门进入。东华门和神武门是出口，西华门平时供工作人员通行。只约故宫可走筒子河沿线，另约天安门广场时按故宫时段从广场周边安检口前往。
@@ -2416,7 +2416,7 @@
   - [S1] 故宫博物院: https://www.dpm.org.cn/subject_booking/
 
 ### Collecting luggage after the Panda Base desk closes (成都熊猫基地取行李时游客中心已下班)
-- **ID**: `cdx_a.booking_rules.panda-after-hours-collection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.panda-after-hours-collection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: chengdu
 - **Summary (EN)**: The West and South Gate visitor centers offer storage. If the desk has closed, ask on-site security for help collecting a bag or returning borrowed equipment.
 - **Summary (ZH)**: 西、南大门游客中心提供寄存。工作人员下班后仍需取行李或归还便民设备，可向现场安保人员求助。
@@ -2469,7 +2469,7 @@
   - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/guide
 
 ### Shanghai Museum East individual entrance is on B1 (上博东馆散客从丁香路一侧下到B1)
-- **ID**: `cdx_a.booking_rules.shmuseum-east-level` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.shmuseum-east-level` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: At Shanghai Museum East, individual visitors use the B1 East Gate near Dingxiang Road. The 1F North Gate near Century Avenue has lanes for booked groups and eligible priority visitors.
 - **Summary (ZH)**: 东馆普通散客走近丁香路的B1东门。靠世纪大道的1楼北门有预约团队和符合条件者的优先通道。
@@ -2482,7 +2482,7 @@
   - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east
 
 ### Large bags at Shanghai Museum East go to 1F (上博东馆B1柜放不下箱子，去哪儿？)
-- **ID**: `cdx_a.booking_rules.shmuseum-east-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.shmuseum-east-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: B1 lockers only take small items. Level 1 has staffed and self-service storage for coats and larger luggage.
 - **Summary (ZH)**: B1自助柜仅放小件。东馆1层有自助及人工寄存，可办理大件行李和衣帽寄存。
@@ -2508,7 +2508,7 @@
   - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west
 
 ### Bus 3 from Taishan Station goes to two different trailheads (泰山站坐3路，红门与天外村是两个方向)
-- **ID**: `cdx_a.booking_rules.taishan-bus-direction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.taishan-bus-direction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: taian
 - **Summary (EN)**: From Taishan Station one direction of bus 3 goes to Hongmen for hiking. The other leads to Tianwaicun Square for the mountain bus to Zhongtianmen.
 - **Summary (ZH)**: 从泰山站出发，3路一个方向到徒步起点红门，另一方向到乘旅游车上山的天外村。后者从天外村广场出发，经旅游车到中天门。
@@ -2522,7 +2522,7 @@
   - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html
 
 ### Finding lockers before security at Universal CityWalk Beijing (北京环球城市大道安检外哪里有柜子？)
-- **ID**: `cdx_a.booking_rules.universal-pre-screening-lockers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.universal-pre-screening-lockers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Before security, paid lockers are on the left of Metro Plaza and on the left on level 2 of the pedestrian hub. Other lockers are inside the park near its main entrance.
 - **Summary (ZH)**: 安检前有两处付费寄存柜，分别在地铁广场左侧和人行枢纽二层左侧。公园主入口附近另有园内柜。
@@ -2536,7 +2536,7 @@
   - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/faq
 
 ### Even small wheeled suitcases need storage at Universal Beijing (北京环球小登机箱带轮也要寄存吗？)
-- **ID**: `cdx_a.booking_rules.universal-wheel-rule` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.universal-wheel-rule` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Store wheeled suitcases regardless of size. Ordinary non-wheeled cases, bags and containers over 56 × 36 × 23 cm also require storage.
 - **Summary (ZH)**: 带轮行李箱需要寄存。无轮普通箱、包或容器超过56 × 36 × 23厘米也须寄存。
@@ -2549,7 +2549,7 @@
   - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/faq
 
 ### Collect belongings before leaving Zhengyangmen Gate Tower (正阳门城楼须先取包再离场)
-- **ID**: `cdx_a.booking_rules.zhengyangmen-claim-before-exit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.zhengyangmen-claim-before-exit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Bags, food, power banks, gimbals, selfie sticks and strollers must be checked. You cannot return to the storage desk after exiting.
 - **Summary (ZH)**: 包、食品、充电宝、云台、自拍杆和婴儿车等要寄存。出场后无法返回寄存处。
@@ -2562,7 +2562,7 @@
   - [S1] 北京市人民政府门户网站（北京发布）: https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html
 
 ### Zhengyangmen Gate Tower or Archery Tower? Check the last two characters (正阳门城楼走西门，箭楼走北门)
-- **ID**: `cdx_a.booking_rules.zhengyangmen-two-towers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+- **ID**: `cdx_a.booking_rules.zhengyangmen-two-towers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: For the Gate Tower (城楼), use its west entrance at the south end of Tian’anmen Square. The Archery Tower (箭楼) uses its north entrance at the north end of Qianmen Street.
 - **Summary (ZH)**: 城楼（Gate Tower）入口在天安门广场南端的城楼西侧。箭楼（Archery Tower）入口在前门大街北端的箭楼北门。

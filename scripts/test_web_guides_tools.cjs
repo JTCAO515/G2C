@@ -625,12 +625,12 @@ test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) 
           assert.ok(!html.includes(stale), `${rel}: leaked legacy count "${stale}"`);
         }
         if (loc.code === "en") {
-          assert.ok(html.includes("100 City Guides"), `${rel}: missing dynamic 100 City Guides CTA`);
-          assert.ok(html.includes("49 Ticket Rules"), `${rel}: missing dynamic 49 Ticket Rules CTA`);
+          assert.ok(html.includes("125 City Guides"), `${rel}: missing dynamic 125 City Guides CTA`);
+          assert.ok(html.includes("90 Ticket Rules"), `${rel}: missing dynamic 90 Ticket Rules CTA`);
         } else {
           for (const eng of [
-            "100 City Guides",
-            "49 Ticket Rules",
+            "125 City Guides",
+            "90 Ticket Rules",
             "City Comparisons",
             "City Decision Comparisons",
             "Practical China trip checkers",

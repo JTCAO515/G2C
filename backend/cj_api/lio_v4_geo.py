@@ -963,7 +963,7 @@ _FORBIDDEN_SNIPING_MARKERS: tuple[str, ...] = (
     'skip_the_line_agent', 'guaranteed_ticket_agent', 'third_party_reseller',
 )
 
-_EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 30
+_EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 42
 _PAREN_SUFFIX_RE = re.compile(r'[（(][^）)]{1,24}[）)]\s*$')
 
 # Hosts shared across unrelated government pages or across partner/non-partner museum branches:
@@ -972,6 +972,9 @@ _SHARED_OR_GENERIC_HOSTS: frozenset[str] = frozenset({
     'english.beijing.gov.cn',
     'cpc.people.com.cn',
     'gov.cn',
+    'glljsh.com',
+    'wlt.hlj.gov.cn',
+    'wlj.nanjing.gov.cn',
     'shanghaimuseum.cn',
     'shanghaimuseum.net',
     'szmuseum.com',
@@ -1032,6 +1035,7 @@ _SUPPLEMENTARY_OFFICIAL_EXCLUSIVE_PLACE_IDS: Mapping[str, tuple[str, ...]] = {
     'hangzhou.zhejiang-provincial-museum': ('pl_hz_zhejiang_provincial_museum',),
     'shanghai.astronomy-museum': ('pl_sh_astronomy_museum',),
     'lijiang.jade-dragon-snow-mountain-cableway': ('pl_lj_jade_dragon_snow_mountain',),
+    'macau.grand-prix-museum': ('pl_mo_macao_grand_prix_museum',),
 }
 _GATE_OR_TICKET_SUFFIXES: tuple[str, ...] = (
     '午门', '神武门', '东华门', '西华门', '正门', '南门', '北门', '东门', '西门',

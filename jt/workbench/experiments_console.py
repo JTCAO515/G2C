@@ -906,6 +906,145 @@ STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialOnlyVenue, ...] = (
             ("cq.gov.cn", "/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html"),
         ),
     ),
+    OfficialOnlyVenue(
+        "guangzhou.nanyue-king-museum",
+        "南越王博物院",
+        "Nanyue King Museum",
+        (
+            "南越王博物院", "南越王博物院（王墓展区）", "南越王博物院（王宫展区）", "南越王博物馆", "南越王博物館",
+            "nanyue king museum", "nanyue king museum (tomb exhibition area)", "nanyue king museum (palace exhibition area)",
+            "musee du roi de nanyue", "музей царя наньюэ", "museo del rey de nanyue", "남월왕박물원", "nanyue-konig-museum",
+        ),
+        frozenset(("nywmuseum.org.cn", "www.nywmuseum.org.cn", "duc.nywmuseum.org.cn")),
+    ),
+    OfficialOnlyVenue(
+        "guangzhou.chen-clan-ancestral-hall",
+        "陈家祠",
+        "Chen Clan Ancestral Hall",
+        (
+            "陈家祠", "广东民间工艺博物馆", "陈家祠堂", "陳家祠",
+            "chen clan ancestral hall", "guangdong folk arts museum", "chen clan academy",
+            "temple des ancetres de la famille chen", "храм предков клана чэнь", "templo ancestral del clan chen", "진가사", "ahnenhalle des chen-clans",
+        ),
+        frozenset(("gzcjc.com.cn", "www.gzcjc.com.cn")),
+    ),
+    OfficialOnlyVenue(
+        "shenzhen.shenzhen-museum",
+        "深圳博物馆",
+        "Shenzhen Museum",
+        (
+            "深圳博物馆", "深圳博物馆（金田路馆·历史民俗）", "深圳博物馆历史民俗馆", "深セン博物館",
+            "shenzhen museum", "shenzhen museum (jintian road branch · history and folk culture)",
+            "musee de shenzhen", "музей шэньчжэня", "museo de shenzhen", "선전박물관", "shenzhen-museum",
+        ),
+        frozenset(("shenzhenmuseum.com", "www.shenzhenmuseum.com", "mobile.shenzhenmuseum.com")),
+    ),
+    OfficialOnlyVenue(
+        "shenzhen.mocape",
+        "深圳市当代艺术与城市规划馆",
+        "Shenzhen Museum of Contemporary Art and Urban Planning",
+        (
+            "深圳市当代艺术与城市规划馆", "深圳两馆", "深圳当代艺术与城市规划馆", "深セン現代美術館",
+            "shenzhen museum of contemporary art and urban planning", "mocape", "mocaup",
+            "musee art contemporain shenzhen", "музей современного искусства шэньчжэня", "museo de arte contemporaneo de shenzhen", "선전 현대미술관", "museum fur zeitgenossische kunst shenzhen",
+        ),
+        frozenset(("mocaup.com", "www.mocaup.com")),
+    ),
+    OfficialOnlyVenue(
+        "chengdu.sichuan-museum",
+        "四川博物院",
+        "Sichuan Museum",
+        (
+            "四川博物院", "川博", "四川博物館",
+            "sichuan museum", "sichuan provincial museum",
+            "musee du sichuan", "музей сычуани", "museo de sichuan", "쓰촨박물원", "sichuan-museum",
+        ),
+        frozenset(("scmuseum.cn", "www.scmuseum.cn")),
+    ),
+    OfficialOnlyVenue(
+        "hangzhou.china-national-silk-museum",
+        "中国丝绸博物馆",
+        "China National Silk Museum",
+        (
+            "中国丝绸博物馆", "国丝馆", "丝绸博物馆", "中国シルク博物館",
+            "china national silk museum",
+            "musee national de la soie de chine", "национальный музей шелка китая", "museo nacional de la seda de china", "중국실크박물관", "chinesisches seidenmuseum",
+        ),
+        frozenset(("chinasilkmuseum.com", "www.chinasilkmuseum.com")),
+    ),
+    OfficialOnlyVenue(
+        "guilin.elephant-trunk-hill",
+        "象鼻山",
+        "Elephant Trunk Hill",
+        (
+            "象鼻山", "象鼻山景区", "象山公园", "象鼻山公園",
+            "elephant trunk hill", "elephant trunk hill scenic area",
+            "colline de la trompe d elephant", "холм слоновий хобот", "colina trompa de elefante", "상비산", "elefantenrusselhugel",
+        ),
+        frozenset(),
+        official_url_prefixes=(
+            ("www.glljsh.com", "/post/13772.html"),
+            ("glljsh.com", "/post/13772.html"),
+        ),
+    ),
+    OfficialOnlyVenue(
+        "harbin.unit-731-museum",
+        "侵华日军第七三一部队罪证陈列馆",
+        "Exhibition Hall of Evidences of Crime Committed by Unit 731",
+        (
+            "侵华日军第七三一部队罪证陈列馆", "731陈列馆", "731罪证陈列馆", "侵华日军第731部队罪证陈列馆", "731部隊罪証陳列館",
+            "exhibition hall of evidences of crime committed by unit 731", "unit 731 museum",
+            "musee unite 731", "музей отряда 731", "museo unidad 731", "731부대 죄증진열관", "einheit-731-museum",
+        ),
+        frozenset(),
+        official_url_prefixes=(
+            ("wlt.hlj.gov.cn", "/wlt/c114254/202508/c00_31864192.shtml"),
+        ),
+    ),
+    OfficialOnlyVenue(
+        "macau.grand-prix-museum",
+        "澳门大赛车博物馆",
+        "Macao Grand Prix Museum",
+        (
+            "澳门大赛车博物馆", "大赛车博物馆", "マカオグランプリ博物館",
+            "macao grand prix museum", "macau grand prix museum",
+            "musee du grand prix de macao", "музей гран-при макао", "museo del gran premio de macao", "마카오 그랑프리 박물관", "macao-grand-prix-museum",
+        ),
+        frozenset(("mgpm.macaotourism.gov.mo",)),
+    ),
+    OfficialOnlyVenue(
+        "beijing.china-science-technology-museum",
+        "中国科学技术馆",
+        "China Science and Technology Museum",
+        (
+            "中国科学技术馆", "中国科技馆", "北京科技馆", "cstm", "中国科学技術館",
+            "china science and technology museum",
+            "musee des sciences et technologies de chine", "китайский музей науки и техники", "museo de ciencia y tecnologia de china", "중국과학기술관", "chinesisches museum fur wissenschaft und technik",
+        ),
+        frozenset(("cstm.org.cn", "www.cstm.org.cn", "cstm.cdstm.cn")),
+    ),
+    OfficialOnlyVenue(
+        "chengdu.wuhou-shrine",
+        "成都武侯祠博物馆",
+        "Wuhou Shrine Museum",
+        (
+            "成都武侯祠博物馆", "武侯祠", "成都武侯祠", "武侯祠博物館",
+            "wuhou shrine museum", "wuhou temple", "temple of marquis wu",
+            "sanctuaire wuhou", "храм ухоу", "templo wuhou", "무후사", "wuhou-schrein",
+        ),
+        frozenset(("wuhouci.net.cn", "www.wuhouci.net.cn")),
+    ),
+    OfficialOnlyVenue(
+        "nanjing.presidential-palace",
+        "南京总统府景区",
+        "Presidential Palace, Nanjing",
+        (
+            "南京总统府景区", "南京总统府", "总统府", "南京総統府",
+            "presidential palace, nanjing", "nanjing presidential palace",
+            "palais presidentiel de nankin", "президентский дворец в нанкине", "palacio presidencial de nanjing", "난징 총통부", "prasidentenpalast nanjing",
+        ),
+        frozenset(("njztf.cn", "www.njztf.cn")),
+    ),
 )
 
 STATIC_OFFICIAL_ONLY_IDS: frozenset[str] = frozenset(v.venue_id for v in STATIC_OFFICIAL_ONLY_RULES)
