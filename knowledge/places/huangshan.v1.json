@@ -276,6 +276,315 @@
       }
     },
     {
+      "id": "pl_hs_huangshan_hongcun_aju_live_show",
+      "city": "huangshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《宏村·阿菊》大型户外水上实景演艺（奇墅湖剧场）",
+      "name_en": "'Hongcun Aju' Outdoor Waterside Live Spectacle (Qishu Lake Theatre)",
+      "aliases_zh": [
+        "奇墅湖《宏村·阿菊》实景演出"
+      ],
+      "aliases_en": [
+        "Hongcun Aju Outdoor Live Show Yixian"
+      ],
+      "address_zh": "安徽省黄山市黟县宏村镇奇墅湖国际旅游度假区实景剧场",
+      "address_en": "Qishu Lake International Resort Outdoor Theatre, Hongcun Town, Yixian, Huangshan",
+      "address_source": null,
+      "district_zh": "黟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ndrc.gov.cn/xwdt/ztzl/qgxclydxalhjpxl/qgxclydxal/mswhytx/202004/t20200423_1226463.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "户外湖畔剧场受强降雨及冬季低温影响存在停演期，出行当日下午请向剧场或宏村民宿前台确认开演信息。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宏村畔奇墅湖大型户外水上实景特技秀，融合高空跳水、火焰与徽州婚俗",
+      "intro_short_en": "Open-air lakeside stunt & projection spectacle beside Hongcun ancient village.",
+      "intro_long_zh": "坐落于黟县宏村外奇墅湖畔的大型室外实景演出《宏村·阿菊》，以徽州女性阿菊选亲、送夫经商、守家护村故事为主线，结合古村马头墙巨幕投影、水上摩托艇火海特技与高空杂技跳水，极适合夜宿宏村旅客观赏。",
+      "intro_long_en": "Featured as a National Development and Reform Commission cultural-tourism benchmark, 'Hongcun Aju' is staged outdoors beside Qishu Lake just outside UNESCO-listed Hongcun Village, combining Huizhou bridal folklore with architectural projection mapping, high-diving acrobatics, and water-fire stunts (spring-autumn season).",
+      "booking": "recommended",
+      "booking_channel_zh": "“宏村阿菊”官方微信公众号或奇墅湖剧场售票窗口按当季场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_huiyun_show_theatre",
+      "city": "huangshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄山演艺剧场（《徽韵》/《徽秀》大型徽文化多媒体歌舞秀）",
+      "name_en": "Huangshan Performing Arts Theatre ('Huiyun / Huixiu' Huizhou Cultural Show)",
+      "aliases_zh": [
+        "黄山《徽韵》歌舞演艺",
+        "黄山《徽秀》演艺城"
+      ],
+      "aliases_en": [
+        "Spirit of Huizhou (Huiyun / Huixiu) Live Show Huangshan"
+      ],
+      "address_zh": "安徽省黄山市屯溪区与黄山区汤口南大门文旅演艺片区",
+      "address_en": "Tunxi Cultural District & Tangkou South Gate Performing Arts Zone, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ah.chinanews.com.cn/news/2025/0513/334609.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意区分屯溪市区剧院与黄山南大门（汤口）演艺剧场院址，购票时请核对所住酒店片区对应场馆。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "演绎徽商传奇与“徽班进京”京剧渊源的黄山王牌室内多媒体大秀",
+      "intro_short_en": "Signature indoor multimedia show celebrating Huizhou merchants & Peking Opera roots.",
+      "intro_long_zh": "作为黄山标志性室内文旅演艺，《徽韵》及升级演艺《徽秀》通过大型升降瀑布水舞台、高空杂技与全息声光科技，浓缩呈现黄山奇松云海、徽商悲欢离合、徽州女人牌坊故事以及清代“四大徽班进京”孕育国粹京剧的文化史诗。",
+      "intro_long_en": "Huangshan's signature indoor theatrical productions ('Huiyun' and the upgraded 'Huixiu' spectacle) combine hydraulic waterfall stages, acrobatics, and 3D projection to dramatize Mount Huangshan's seasons, Huizhou merchant journeys, and the historic Anhui opera troupes that gave birth to Peking Opera.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧场官方微信公众号/小程序或现场售票大厅按当晚排期实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_hukaiwen_ink_factory",
+      "city": "huangshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "屯溪胡开文墨厂（首批国家级非遗徽墨制作技艺中华老字号工坊）",
+      "name_en": "Tunxi Hu Kaiwen Ink Factory (National ICH Huizhou Ink Workshop & Store)",
+      "aliases_zh": [
+        "黄山市屯溪胡开文墨厂",
+        "胡开文徽墨观光工坊与直营展厅"
+      ],
+      "aliases_en": [
+        "Hu Kaiwen Huizhou Inkstick Manufactory"
+      ],
+      "address_zh": "安徽省黄山市屯溪区徽山路片区及老街直营门店（屯溪胡开文墨厂）",
+      "address_en": "Huishan Road Workshop Area & Direct Heritage Stores, Tunxi District, Huangshan",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14608.html",
+        "https://www.gqb.gov.cn/news/2021/0427/51209.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "手工生产车间多在工作日上午及午后时段作业，节假日若车间休工仍可在厂部直营厅选购正品徽墨。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "始创清乾隆年间的中华老字号，首批国家级非遗古法徽墨观光与直营厂",
+      "intro_short_en": "18th-century China Time-Honored manufactory crafting National ICH Huizhou inksticks.",
+      "intro_long_zh": "源自1765年清乾隆年间的胡开文徽墨，其制作技艺列入第一批国家级非物质文化遗产名录。屯溪胡开文墨厂完整保留点烟、和胶、锤炼、翻晾、描金等全套传统手工制墨车间，厂内直营展厅发售书画实用墨与集锦观赏徽墨礼盒。",
+      "intro_long_en": "Tracing its lineage to 1765 and listed in China's first batch of National Intangible Cultural Heritage, Tunxi Hu Kaiwen Ink Factory preserves traditional pine-soot lampblack collection, kneading, wood-mold pressing, and gold-leaf painting—selling authentic calligraphy and collector inkstick sets directly from the workshop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_instant_tax_refund_stores",
+      "city": "huangshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "合百黄山百大商厦与宏村“黟品五黑”离境退税“即买即退”商店",
+      "name_en": "Huangshan Baida Mall & Hongcun 'Yipin Wuhei' Instant Tax-Refund Stores",
+      "aliases_zh": [
+        "黄山百大商厦离境退税商店",
+        "黟县宏村黟品五黑即买即退特色店"
+      ],
+      "aliases_en": [
+        "Huangshan Instant Departure Tax-Refund Retail Network"
+      ],
+      "address_zh": "安徽省黄山市屯溪区新安北路商业区（黄山百大商厦）及黟县宏村景区特色退税店",
+      "address_en": "Xin'an North Rd (Huangshan Baida Mall, Tunxi) & Hongcun Instant Tax-Refund Store, Yixian",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html",
+        "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9600_1273053.html",
+        "https://www.chinanews.com.cn/cj/2026/02-02/10563488.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "办理现场“即买即退”后，离境时仍须在黄山屯溪国际机场或全国互认退税口岸经海关验核未拆封退税物品以解除预授权。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "支持满200元当场领退税款的黄山主城百大商厦与宏村特色“即买即退”店",
+      "intro_short_en": "Tunxi Baida Mall & Hongcun specialty shops offering 200-CNY instant VAT refunds.",
+      "intro_long_zh": "黄山市将离境退税“即买即退”服务从屯溪核心商圈合百黄山百大商厦延伸至宏村“黟品五黑”等5A景区特色门店。境外旅客同日同店选购徽茶、徽雕等商品满200元，凭护照办理信用卡预授权即可现场即时领取增值税退税款。",
+      "intro_long_en": "Backed by Anhui Provincial Tax Service's 2025-2026 expansion, Huangshan's instant tax-refund ('Buy & Refund Immediately') network links downtown Tunxi's Baida Department Store with scenic boutiques like Hongcun's 'Yipin Wuhei', letting passport holders spending >=200 CNY on Huizhou teas or carvings receive VAT refunds on the spot.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_liyang_in_lane",
+      "city": "huangshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "屯溪黎阳in巷（国家级旅游休闲街区与新安江畔非遗文创街）",
+      "name_en": "Liyang in Lane (National Tourism & Leisure Block & Huizhou Creative Quarter)",
+      "aliases_zh": [
+        "黎阳in巷",
+        "黄山黎阳水街"
+      ],
+      "aliases_en": [
+        "Liyang Water Street Tunxi Huangshan"
+      ],
+      "address_zh": "安徽省黄山市屯溪区黎阳镇三江口西岸（黎阳in巷旅游休闲街区）",
+      "address_en": "West Bank of Sanjiangkou, Liyang Town, Tunxi District, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/ah/202007/t20200722_873649.htm",
+        "https://www.forestry.gov.cn/c/www/lcstly/622541.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开放式步行街区免门票；夜间亮灯后可顺游镇海桥与三江口滨江步道。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "与屯溪老街隔桥相望的国家级旅游休闲街区，融合徽派老宅与现代文创",
+      "intro_short_en": "National Tourism & Leisure Block blending Huizhou ancestral houses with craft shops.",
+      "intro_long_zh": "坐落于屯溪三江口西岸的黎阳in巷，经明代镇海桥与屯溪老街相连，将保留完好的徽派百年老宅与现代几何玻璃幕墙有机嫁接，汇聚徽州漆器、木雕竹雕设计师文创店、独立咖啡书屋及非遗市集，夜间滨水景观极具魅力。",
+      "intro_long_en": "Positioned across the Ming-dynasty Zhenhai Bridge from Tunxi Old Street, Liyang in Lane pairs centuries-old Huizhou horse-head-wall residences with sleek glass pavilions, hosting contemporary Huizhou lacquerware and woodcarving boutiques, tea concept stores, and riverside evening markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_north_hsr_tourism_hub",
+      "city": "huangshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黄山北站旅游客运枢纽中心（高铁直达汤口/宏村/西递集散与行李寄存大厅）",
+      "name_en": "Huangshan North HSR Tourist Coach Hub (Mountain/Hongcun Shuttles & Luggage)",
+      "aliases_zh": [
+        "黄山北站客运中心",
+        "黄山高铁北站旅游集散中心"
+      ],
+      "aliases_en": [
+        "Huangshan North HSR Scenic Bus & Baggage Storage Terminal"
+      ],
+      "address_zh": "安徽省黄山市徽州区西溪南镇黄山北站出站口右侧综合旅游客运枢纽楼",
+      "address_en": "Tourist Transport Terminal Building (Right of Exit), Huangshan North HSR Station, Huangshan",
+      "address_source": null,
+      "district_zh": "徽州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ah.chinanews.com.cn/news/2026/0930/342140.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ah.chinanews.com.cn/news/2026/0930/342140.shtml",
+        "https://www.xuancheng.gov.cn/Content/show/1219213.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "上黄山山顶住白云宾馆等酒店仅建议背双肩包，可将24–28寸大行李箱寄存于此客运枢纽或山下酒店。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "黄山北高铁出站连廊直通的官方旅游大巴总枢纽与过夜大件行李寄存大厅",
+      "intro_short_en": "Covered-walkway tourist bus terminal at Huangshan North HSR with luggage storage.",
+      "intro_long_zh": "从黄山北站高铁出站后沿室内风雨连廊步行约3分钟即达黄山北站旅游客运枢纽中心，常态化发班直达黄山风景区汤口南大门、太平索道北大门、宏村、西递及呈坎的官方旅游大巴，并设人工与智能柜大件行李寄存（极适合轻装上黄山住山顶1晚的旅客存箱）。",
+      "intro_long_en": "Connected via a 3-minute covered walkway from the arrivals hall of Huangshan North High-Speed Railway Station, this official tourist coach terminal dispatches direct buses to Huangshan South/North Gates, Hongcun, Xidi, and Chengkan while offering overnight large-suitcase storage ideal for hikers sleeping on the summit.",
+      "services_zh": "直达黄山南/北大门及宏村西递官方旅游专线大巴、过夜大件行李寄存与旅游问询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_hs_huangshan_north_station",
       "city": "huangshan",
       "category": "hub",
@@ -346,6 +655,150 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_p15_baida_kicks",
+      "city": "huangshan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "黄山百大耐克Kicks Lounge",
+      "name_en": "Nike Kicks Lounge at Huangshan Baida",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "黄山市屯溪区新安北路23号黄山百大3楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nike.com/retail/s/%E5%AE%89%E5%BE%BD%E7%9C%81%E9%BB%84%E5%B1%B1%E5%B8%82%E5%AE%9D%E8%83%9C%E9%BB%84%E5%B1%B1%E7%99%BE%E5%A4%A7KICKS%20LOUNGE-SIS",
+      "sources": [
+        "https://www.nike.com/retail/s/%E5%AE%89%E5%BE%BD%E7%9C%81%E9%BB%84%E5%B1%B1%E5%B8%82%E5%AE%9D%E8%83%9C%E9%BB%84%E5%B1%B1%E7%99%BE%E5%A4%A7KICKS%20LOUNGE-SIS"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅核具体店铺，未核营业或退税资格。",
+      "subcategory": "sportswear",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新安北路黄山百大三楼",
+      "intro_short_en": "Level 3 of Huangshan Baida on Xin’an North Road",
+      "intro_long_zh": "黄山百大耐克Kicks Lounge位于黄山市屯溪区新安北路23号黄山百大3楼。",
+      "intro_long_en": "Nike Kicks Lounge at Huangshan Baida is listed at Level 3 of Huangshan Baida on Xin’an North Road.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_p15_yuping_xuan",
+      "city": "huangshan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "黄山昱城皇冠假日酒店玉屏轩中餐厅",
+      "name_en": "Yuping Xuan Chinese Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "安徽省黄山市屯溪区徽州大道1号黄山昱城皇冠假日酒店一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/huangshan/txncp/hoteldetail/dining",
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/huangshan/txncp/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "黄山昱城皇冠假日酒店在屯溪区徽州大道1号。玉屏轩中餐厅在酒店一楼。",
+      "intro_long_en": "Yuping Xuan Chinese Restaurant is on the hotel's first floor.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_peoples_hospital",
+      "city": "huangshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黄山市人民医院（三级甲等公立医院导航）",
+      "name_en": "Huangshan People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "皖南医学院附属黄山医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Huangshan City"
+      ],
+      "address_zh": "安徽省黄山市屯溪区栗园路主院区（黄山市人民医院）",
+      "address_en": "Liyuan Road Main Campus, Tunxi District, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nhc.gov.cn/cms-search/downFiles/5f4f8b0492ad42469f8c068697826a37.pdf",
+        "https://www.nhc.gov.cn/yzygj/c100068/202403/e0328f505bcc47619e464148b2304dc0/files/1732871019315_14550.docx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若在黄山山顶突发急病，请先联系景区山上医疗救援站协助索道下撤并联动120转送医院。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "黄山市龙头公立三级甲等综合医院24小时急诊与挂号导航（急救120）",
+      "intro_short_en": "Huangshan's flagship Grade-3A public general hospital navigation; dial 120.",
+      "intro_long_zh": "黄山市人民医院位于屯溪主城区栗园路片区，为国家卫生健康委协作网成员公立三级甲等综合医院，承担黄山全市市民及海内外登山游客突发急危重症、骨折创伤救治重任。外籍旅客请携护照挂号，危急情况请直拨120。",
+      "intro_long_en": "Located on Liyuan Road in central Tunxi District, Huangshan People's Hospital is the municipality's sole municipal Grade-3A public general hospital and primary emergency trauma referral center for Mount Huangshan hikers. Present your original passport for registration; dial 120 in medical emergencies.",
+      "services_zh": "公立三级甲等综合医院24小时急诊通道与门诊挂号导航（紧急医疗救援直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -421,6 +874,61 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_tunxi_airport_tax_payment_desk",
+      "city": "huangshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黄山屯溪国际机场离境退税口岸核验与境外来宾支付服务中心",
+      "name_en": "Huangshan Tunxi Airport Departure Tax Refund & Foreign Visitor Payment Center",
+      "aliases_zh": [
+        "屯溪机场离境退税口岸窗口",
+        "黄山机场境外来宾支付服务示范区"
+      ],
+      "aliases_en": [
+        "TXN Airport Tax Refund & International Visitor Service Center"
+      ],
+      "address_zh": "安徽省黄山市屯溪区弈棋镇黄山屯溪国际机场国际及国内航站楼服务区",
+      "address_en": "International & Domestic Terminal Halls, Huangshan Tunxi International Airport (TXN)",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.chinanews.com.cn/sh/2026/01-30/10562040.shtml",
+          "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/sh/2026/01-30/10562040.shtml",
+        "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "乘国际/港澳台航班自屯溪机场出境办理离境退税的旅客，请务必在托运行李前携未拆封退税商品及申请单先经海关验核签章。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安徽两大离境退税口岸之一，配套境外来宾支付服务中心与多语种问询",
+      "intro_short_en": "Official Anhui departure tax-refund port & foreign-visitor payment service center at TXN.",
+      "intro_long_zh": "黄山屯溪国际机场（TXN）为安徽省指定离境退税航空口岸及240小时过境免签适用口岸，航站楼内建有境外来宾支付服务中心与多语种引导台，一站式协助外籍旅客办理外币兑换/外卡绑付咨询、离境退税海关验核退付及行李寄存。",
+      "intro_long_en": "Serving both as an approved 240-hour visa-free transit port and one of Anhui Province's two official Departure Tax Refund exit ports, Huangshan Tunxi International Airport (TXN) operates an International Visitor Payment Service Center assisting incoming travelers with foreign-card mobile pay setup, currency exchange, customs VAT-refund verification, and baggage storage.",
+      "services_zh": "离境退税海关验核与代理退付、境外来宾外卡支付/汇兑咨询、240小时免签引导及行李服务",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

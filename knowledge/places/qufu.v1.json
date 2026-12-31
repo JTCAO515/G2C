@@ -302,7 +302,8 @@
       },
       "official_url": "https://whc.unesco.org/en/list/704/",
       "sources": [
-        "https://whc.unesco.org/en/list/704/"
+        "https://whc.unesco.org/en/list/704/",
+        "https://whlyj.jining.gov.cn/art/2020/1/27/art_65780_2441398.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -318,10 +319,10 @@
         "booking_channel_zh": "纳入三孔联票（约140元），可通过“文博曲阜”或“曲阜三孔景区”微信公众号预约",
         "booking_url": null
       },
-      "intro_short_zh": "孔子嫡系后裔衍圣公历代居住与理政的“衙宅合一”大型贵族府邸，现存152座古建筑。",
-      "intro_short_en": "The aristocratic residence and administrative seat of Confucius' direct descendants.",
-      "intro_long_zh": "孔府紧邻孔庙东侧，是明清时期孔子嫡长孙衍圣公的官署与住宅合一体，现存152座建筑、九进院落，分东、中、西三路布局。中路前为大堂、二堂、三堂等理政衙署，后为内宅与后花园，完整呈现中国古代世袭贵族的官仪礼制、家族档案传承与日常生活风貌。",
-      "intro_long_en": "Sitting immediately east of the Temple of Confucius, the Kong Family Mansion served as both official yamen and family estate for the Dukes Yansheng. Divided into three parallel axes with front administrative halls, inner residential courtyards, and a tranquil rear garden, its 152 remaining structures showcase centuries of imperial patronage and aristocratic life.",
+      "intro_short_zh": "孔庙东侧的衍圣公衙署与宅邸。",
+      "intro_short_en": "The historic residence and offices of the Duke Yansheng, east of the Temple of Confucius.",
+      "intro_long_zh": "孔府位于孔庙东侧，曾是衍圣公处理事务和居住的地方。参观时可对照衙署和内宅的不同功能，通行范围以当日开放区域为准。",
+      "intro_long_en": "Kong Family Mansion stands east of the Temple of Confucius. Look for the different functions of its official and residential areas. Check which sections are open on your visit.",
       "visit_minutes": 90,
       "best_time_zh": "建议紧接孔庙之后步行参观，上午10:00前或下午15:00后院落更显清幽",
       "location": {
@@ -477,6 +478,698 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_qufu_east_station_transit_hub",
+      "city": "qufu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "曲阜东站文旅公交与景区旅游客运换乘中心",
+      "name_en": "Qufu East HSR Station Cultural-Tourism Bus & Scenic Transfer Hub",
+      "aliases_zh": [
+        "曲阜东站旅游客运换乘港",
+        "曲阜高铁站景区直通公交枢纽"
+      ],
+      "aliases_en": [
+        "Qufu East Station Tourist Bus Interchange"
+      ],
+      "address_zh": "山东省济宁市曲阜市息陬镇曲阜东站出站广场客运换乘区",
+      "address_en": "Arrivals Square Bus Interchange, Qufu East HSR Station, Xizou Town, Qufu",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://nrp.jining.gov.cn/art/2026/9/10/art_60664_2739886.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "曲阜东站站前文旅公交与景区换乘服务点，末班车随高铁到发时刻动态衔接。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "曲阜东站直通三孔景区、尼山圣境及济宁核心文化场馆的官方换乘中心",
+      "intro_short_en": "Official tourist bus & transit hub at Qufu East HSR Station linking key cultural sites.",
+      "intro_long_zh": "依托京沪高铁曲阜东站出站广场建设的旅游客运与文旅公交干线换乘枢纽，已打通曲阜东站与三孔核心景区、孔子博物馆、尼山圣境及济宁城市文化场馆的公共交通接驳网络，为乘高铁抵曲游客提供规范透明的景区直达公交与客运换乘服务。",
+      "intro_long_en": "Located at the arrivals plaza of Qufu East High-Speed Railway Station on the Beijing–Shanghai HSR line, this official tourist bus interchange connects arriving travelers directly to the Three Confucian Sites, Confucius Museum, Nishan Sacred Land, and regional cultural venues.",
+      "services_zh": "高铁出站至三孔景区、尼山圣境及济宁文化场馆的官方文旅公交与旅游专线换乘指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_jinsheng_yuzhen_show",
+      "city": "qufu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "尼山圣境·大学堂《金声玉振》大型礼乐盛典演出",
+      "name_en": "Golden Sound & Jade Vibration Ritual-Music Show (Nishan Sacred Land)",
+      "aliases_zh": [
+        "《金声玉振》礼乐盛典",
+        "尼山大学堂金声玉振演出"
+      ],
+      "aliases_en": [
+        "Jinsheng Yuzhen Confucian Performance Qufu"
+      ],
+      "address_zh": "山东省济宁市曲阜市尼山镇尼山圣境景区大学堂礼乐厅",
+      "address_en": "Daxuetang Ritual-Music Hall, Nishan Sacred Land, Nishan Town, Qufu, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.jining.gov.cn/art/2026/10/25/art_32445_2712253.html",
+        "https://www.jining.gov.cn/art/2024/9/10/art_65757_2898818.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "尼山圣境内需单独购票选座的《金声玉振》室内剧场演艺，节假日场次紧俏建议提前预订。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "尼山大学堂驻场大型儒家礼乐舞台盛典，融合编钟雅乐与全息舞美",
+      "intro_short_en": "Grand indoor Confucian ritual-and-music theatrical spectacle at Nishan Daxuetang.",
+      "intro_long_zh": "在尼山圣境大学堂专业剧场驻场上演的大型礼乐盛典《金声玉振》，以“风雅颂”与中国古代人生九大礼仪为主线，将古琴、编钟八音雅乐、古典佾舞与现代全息声光电舞台融为一体，晚间可衔接观赏尼山无人机水幕光影秀。",
+      "intro_long_en": "Staged inside the grand Daxuetang theater at Nishan Sacred Land, Golden Sound & Jade Vibration brings classical Confucian rites, bronze chime-bell music, yiwu court dance, and holographic stagecraft together, pairing seamlessly with evening water-screen and drone light shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "尼山圣境官方微信公众号或大学堂售票处单独选座购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_kaidiao_woodcarving_craft",
+      "city": "qufu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "曲阜楷木雕刻国家级非遗传习与展销工坊",
+      "name_en": "Qufu Pistacia Woodcarving (Kaidiao) National ICH Workshops",
+      "aliases_zh": [
+        "曲阜楷雕",
+        "曲阜三宝·楷木雕刻"
+      ],
+      "aliases_en": [
+        "Qufu Kaidiao Woodcarving Heritage Studios"
+      ],
+      "address_zh": "山东省济宁市曲阜市明故城及鲁城街道楷雕非遗传习展销片区",
+      "address_en": "Ming Walled City & Lucheng Subdistrict Kaidiao ICH Studio Zone, Qufu, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14131/",
+        "https://whlyj.jining.gov.cn/art/2021/1/26/art_69979_2705983.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购高价值楷木摆件建议优先选择挂牌非遗传习所或传承人工作室，并留意木材植物检疫入境规定。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "“曲阜三宝”之首国家级非遗楷木雕刻，主营孔子造像与文房雅器",
+      "intro_short_en": "National ICH Qufu Kaidiao woodcarving studios crafting Confucian figures & study wares.",
+      "intro_long_zh": "曲阜楷木雕刻拥有两千余年历史，与碑帖、尼山砚并称“曲阜三宝”，已列入国家级非物质文化遗产代表性项目名录。匠人以木纹细腻坚韧的楷木（黄连木）为材，运用圆雕、透雕技法精制孔子行教像、如意与文房清供，是极具儒家底蕴的正规工艺伴手礼。",
+      "intro_long_en": "Inscribed as a National Intangible Cultural Heritage craft and prized as the foremost of 'Qufu's Three Treasures', Qufu Kaidiao woodcarving uses fine-grained Chinese pistache wood to sculpt Confucius figurines, ruyi scepters, and scholar's desk objects.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_minggucheng_volunteer_luggage_stations",
+      "city": "qufu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "曲阜明故城（后作街/五马祠街）与孔子博物馆文旅便民寄存服务驿站",
+      "name_en": "Qufu Ming Walled City & Confucius Museum Convenience & Luggage Stations",
+      "aliases_zh": [
+        "明故城后作街五马祠街文旅服务点",
+        "孔子博物馆志愿便民服务驿站"
+      ],
+      "aliases_en": [
+        "Qufu Historic Quarter Volunteer Service & Baggage Stations"
+      ],
+      "address_zh": "山东省济宁市曲阜市明故城后作街、五马祠街及孔子博物馆入口固定便民服务点",
+      "address_en": "Houzuo St, Wumaci St & Confucius Museum Entrance Service Stations, Qufu",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jining.gov.cn/art/2025/10/10/art_107378_2915268.html",
+        "https://csgl.jining.gov.cn/art/2024/5/26/art_71056_2710035.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "分布在后作街、五马祠街与孔子博物馆周边的固定文旅便民寄存服务点，出行前请核对当日服务时段。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "明故城后作街、五马祠街与孔子博物馆固定便民物品寄存及咨询驿站",
+      "intro_short_en": "Fixed convenience stations in Qufu's historic quarter for luggage storage & aid.",
+      "intro_long_zh": "曲阜市在明故城后作街、五马祠街及孔子博物馆入口等核心区域设置固定文旅便民服务驿站，常态化向中外游客提供物品寄存、免费饮用热水、古街游览路线咨询及应急医疗包扎等十大类暖心便民服务，方便高铁当日往返游客轻装漫步古城。",
+      "intro_long_en": "Positioned across Qufu's Ming Walled City (Houzuo Street and Wumaci Street) and the Confucius Museum entrance, these fixed municipal convenience stations offer luggage storage, hot drinking water, route guidance, and first-aid kits for day-trippers.",
+      "services_zh": "后作街、五马祠街及孔子博物馆周边物品寄存、旅游路线指引、免费热水与应急医疗协助",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_peoples_hospital",
+      "city": "qufu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "曲阜市人民医院（公立综合医院急诊与就医导航）",
+      "name_en": "Qufu People's Hospital (Public General Hospital Navigation)",
+      "aliases_zh": [
+        "曲阜人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Qufu"
+      ],
+      "address_zh": "山东省济宁市曲阜市春秋西路111号",
+      "address_en": "No. 111 Chunqiu West Road, Qufu, Jining, Shandong",
+      "address_source": "official",
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sybj.jining.gov.cn/col/col33266/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "曲阜市公立综合医院，仅提供公开院址与急诊联络指引，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；门诊时间以医院现场排班为准",
+      "hours_source": null,
+      "intro_short_zh": "曲阜核心公立综合医院24小时急诊与就医导航（急救直拨120）",
+      "intro_short_en": "Qufu's main municipal public general hospital; dial 120 in medical emergencies.",
+      "intro_long_zh": "曲阜市人民医院位于曲阜市春秋西路111号，为曲阜市核心公立综合医疗机构及济宁市医保综合定点医院，距离明故城三孔景区车程便捷。本条目仅提供公开院址与急诊出行参考，不含任何临床诊疗意见；突发危急重症请立即拨打120。",
+      "intro_long_en": "Located at 111 Chunqiu West Road within easy reach of the Three Confucian Sites, Qufu People's Hospital is the city's primary municipal public general hospital providing 24-hour emergency care. Listed strictly for non-clinical navigation; carry your passport and dial 120 for emergencies.",
+      "services_zh": "公立综合医院24小时急诊与综合门诊就医地址导航；危急重症请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_queli_pedestrian_street",
+      "city": "qufu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "曲阜阙里步行街（三孔核心区字画篆刻与儒风文创街）",
+      "name_en": "Queli Pedestrian Street (Calligraphy, Seal-Carving & Confucian Souvenirs)",
+      "aliases_zh": [
+        "阙里街",
+        "三孔阙里商业步行街"
+      ],
+      "aliases_en": [
+        "Queli Cultural Shopping Street Qufu"
+      ],
+      "address_zh": "山东省济宁市曲阜市明故城孔庙与孔府之间阙里步行街",
+      "address_en": "Queli Pedestrian Street between Confucius Temple and Kong Family Mansion, Qufu, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csgl.jining.gov.cn/art/2024/5/26/art_71056_2710035.html",
+        "https://www.sdxc.gov.cn/sy/jrywsy/202605/t20260522_17759370.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已收录的孔庙奎文阁单点文创柜台及蓼河古街区分；定制印章前建议先确认石料单价与刻字工时。",
+      "subcategory": "cultural_shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻孔庙孔府的千年儒风街巷，汇聚80余家字画篆刻与文创店铺",
+      "intro_short_en": "Historic Confucian lane beside Confucius Temple with 80+ seal-carving & craft shops.",
+      "intro_long_zh": "阙里步行街地处曲阜明故城孔庙与孔府核心衔接处，街名承载千年孔氏故里文脉。经曲阜城市管理与文旅部门统一标准化提升，全街80余家字画、金石篆刻、线装典籍及儒风纪念品商户规范经营，适合海外游客现场定制中文姓名印章与选购伴手礼。",
+      "intro_long_en": "Located between the Temple of Confucius and Kong Family Mansion inside Qufu's Ming Walled City, Queli Pedestrian Street gathers over 80 standardized shops specializing in traditional calligraphy, custom Chinese name-seal carving, rubbings, and Confucian cultural gifts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_rubbing_inkstone_crafts",
+      "city": "qufu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "曲阜碑帖拓片与尼山砚省级非遗文房艺术展销坊",
+      "name_en": "Qufu Stele Rubbings & Nishan Inkstone Heritage Studios",
+      "aliases_zh": [
+        "曲阜拓片制作技艺工坊",
+        "曲阜三宝碑帖与尼山砚"
+      ],
+      "aliases_en": [
+        "Qufu Rubbing & Nishan Inkstone Scholar Shops"
+      ],
+      "address_zh": "山东省济宁市曲阜市鲁城街道鼓楼大街及古玩文房商业片区",
+      "address_en": "Gulou Street & Traditional Scholar-Craft Quarter, Lucheng Subdistrict, Qufu, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.jining.gov.cn/art/2020/8/3/art_69980_2600506.html",
+        "https://www.sdxc.gov.cn/sy/jrywsy/202610/t20261009_18185685.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅选购合法授权的复刻碑板拓印文创作品；离境退税资格以门店现场悬挂退税标识为准。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "山东省级非遗曲阜拓片技艺与传统书画碑帖、文房四宝体验空间",
+      "intro_short_en": "Shandong provincial ICH Qufu rubbing art & traditional calligraphy studio shops.",
+      "intro_long_zh": "曲阜碑帖拓片制作技艺列入山东省级非物质文化遗产名录，承袭汉魏碑刻椎拓传统，在鼓楼大街及三孔周边非遗工坊中常态化面向游客展示上纸、捶拓、施墨技艺，并提供合法复刻碑帖卷轴与鲁砚文房器具零售；山东离境退税“即买即退”亦持续向重点文旅区延伸。",
+      "intro_long_en": "Listed as a Shandong Provincial Intangible Cultural Heritage craft, Qufu's traditional rubbing technique preserves Han- and Wei-era ink-rubbing artistry. Authorized studios around Gulou Street offer hands-on rubbing experiences, legal replica calligraphy scrolls, and scholar's inkstones.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_w37a_culture",
+      "city": "qufu",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "曲阜市文化馆",
+      "name_en": "Qufu Cultural Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "曲阜市会展南路1号孔子文化会展中心5楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jining.gov.cn/art/2021/1/11/art_65759_2896141.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "孔子文化会展中心内的市文化馆。",
+      "intro_short_en": "The municipal cultural centre inside the Confucius convention complex.",
+      "intro_long_zh": "孔子文化会展中心内的市文化馆。设书法美术展厅和青少年文化艺术中心，先查开放范围。",
+      "intro_long_en": "The municipal cultural centre inside the Confucius convention complex. It has a calligraphy gallery and youth arts centre. Check public access.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_w37a_luban",
+      "city": "qufu",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "鲁班故里园",
+      "name_en": "Lu Ban Heritage Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "孔子博物馆东侧",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qfwhjssfq.jining.gov.cn/art/2026/6/18/art_31770_2706232.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "孔子博物馆东侧的鲁班文化园。",
+      "intro_short_en": "A craft heritage park east of the Confucius Museum.",
+      "intro_long_zh": "孔子博物馆东侧的鲁班文化园。园内有鲁班工坊和博物馆，手作接待按具体项目确认。",
+      "intro_long_en": "A craft heritage park east of the Confucius Museum. The park includes a workshop and museum. Check individual activities.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_w37h_six_arts",
+      "city": "qufu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "曲阜孔子六艺城游客中心",
+      "name_en": "Qufu Six Arts City Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省济宁市曲阜市春秋中路33号孔子六艺城内游客中心",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qfwhjssfq.jining.gov.cn/art/2016/4/21/art_31772_1469953.html",
+        "https://tyjrswj.jining.gov.cn/art/2023/8/7/art_31259_2694178.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "六艺城内有游客中心，另设餐饮场所。",
+      "intro_short_en": "Find the visitor centre inside Six Arts City, which also lists dining.",
+      "intro_long_zh": "六艺城内有游客中心，另设餐饮场所。按春秋路东首找六艺城。馆内位置据旧介绍，先核是否需购票及具体开放状态。",
+      "intro_long_en": "Find the visitor centre inside Six Arts City, which also lists dining. Use the east end of Chunqiu Road. Confirm access and ticket requirements first.",
+      "services_zh": "六艺城内有游客中心，另设餐饮场所。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_w37h_three_sites",
+      "city": "qufu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "曲阜三孔景区游客中心",
+      "name_en": "Qufu Three Confucian Sites Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "曲阜市三孔景区游客中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jining.gov.cn/art/2025/10/10/art_107378_2915268.html",
+        "https://whlyj.jining.gov.cn/art/2025/1/16/art_66896_2705656.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在三孔游客中心可问孔庙、孔府、孔林顺序。",
+      "intro_short_en": "Ask about visiting the temple, mansion and cemetery at the visitor centre.",
+      "intro_long_zh": "在三孔游客中心可问孔庙、孔府、孔林顺序。济宁官方报道在此有志愿指引。具体服务和营业时间先问，不将假期岗位视作常设柜台。",
+      "intro_long_en": "Ask about visiting the temple, mansion and cemetery at the visitor centre. Local coverage describes volunteer guidance. Check staffing outside holiday periods.",
+      "services_zh": "在三孔游客中心可问孔庙、孔府、孔林顺序。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_w37s_kuiwen",
+      "city": "qufu",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "曲阜孔庙奎文阁文创柜台",
+      "name_en": "Kuiwen Pavilion Gift Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "曲阜市孔庙奎文阁",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qfwhjssfq.jining.gov.cn/art/2025/11/24/art_31770_2706033.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "政府公开介绍列具体展销场所，未核实时经营。",
+      "subcategory": "heritage_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "孔庙奎文阁有文创销售柜台。",
+      "intro_short_en": "Gift counter at Kuiwen Pavilion in the temple.",
+      "intro_long_zh": "孔庙奎文阁有文创销售柜台。公开介绍列书签、冰箱贴及编钟小件。",
+      "intro_long_en": "Gift counter at Kuiwen Pavilion in the temple. Ask about bookmarks, magnets and miniature bells.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_w88t_shang_palace",
+      "city": "qufu",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "曲阜香格里拉香宫中餐厅",
+      "name_en": "Shang Palace at Shangri-La Qufu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省曲阜市春秋中路3号曲阜香格里拉西楼一层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/restaurants-bars/qufu/shangrila/shang-palace/",
+      "sources": [
+        "https://www.shangri-la.com/cn/restaurants-bars/qufu/shangrila/shang-palace/",
+        "https://www.shangri-la.com/cn/qufu/shangrila/about/map-directions/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "chinese",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店西楼一层的中餐厅。",
+      "intro_short_en": "A Chinese restaurant on the first floor of the west building.",
+      "intro_long_zh": "酒店西楼一层的中餐厅。酒店介绍以新派孔府菜和鲁菜为主，具体供应以当日菜单为准。",
+      "intro_long_en": "A Chinese restaurant on the first floor of the west building. The hotel highlights contemporary Kong family cuisine and Shandong dishes. Check the current menu.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qf_qufu_wanren_gongqiang_light_show",
+      "city": "qufu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "曲阜明故城（万仞宫墙）晨钟开城仪式与《大哉孔子》光影秀",
+      "name_en": "Ming Walled City Opening Ceremony & Wanren Palace Wall 3D Light Show",
+      "aliases_zh": [
+        "万仞宫墙开城佾舞",
+        "万仞宫墙《大哉孔子》光影秀"
+      ],
+      "aliases_en": [
+        "Wanren Gongqiang Gate Ceremony & Night Projection Show"
+      ],
+      "address_zh": "山东省济宁市曲阜市静轩中路曲阜明故城南门（万仞宫墙广场）",
+      "address_en": "Wanren Gongqiang South Gate Square, Ming Walled City, Jingxuan Middle Rd, Qufu",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.jining.gov.cn/art/2026/10/25/art_32445_2712253.html",
+        "https://www.jining.gov.cn/art/2024/9/10/art_65757_2898818.html",
+        "https://www.sdxc.gov.cn/sy/jrywsy/202509/t20250929_16536501.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "清晨开城与夜间光影秀具体时刻随季节日照微调，建议以三孔景区当日现场公示牌为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "明故城南门清晨古礼开城佾舞与夜间3D城墙投影《大哉孔子》光影秀",
+      "intro_short_en": "Morning ancient gate-opening ritual dance and evening 3D wall light show in Qufu.",
+      "intro_long_zh": "在曲阜明故城标志性南门“万仞宫墙”前，每日清晨伴随鼓乐上演庄重典雅的开城佾舞仪式；夜幕降临后则以古老城垣为天然巨幕，采用全息3D投影呈现《大哉孔子》光影秀及暮鼓关城演艺，向中外游客免费展现千年圣城的晨昏礼乐风华。",
+      "intro_long_en": "Held outside the iconic Wanren Gongqiang South Gate of Qufu's Ming Walled City, this open-air cultural program pairs a solemn morning gate-opening yiwu ritual dance with the evening 'Great Confucius' 3D holographic wall-projection show, free to watch from the south plaza.",
+      "booking": "none",
+      "booking_channel_zh": "万仞宫墙南广场开放式观演，无需门票（进入孔庙院内需另购三孔门票）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

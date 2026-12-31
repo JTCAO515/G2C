@@ -211,6 +211,212 @@
       }
     },
     {
+      "id": "pl_ta_taian_central_hospital",
+      "city": "taian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "泰安市中心医院（三级甲等公立综合医院急诊与就医导航）",
+      "name_en": "Tai'an Central Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "青岛大学附属泰安市中心医院",
+        "泰安市中心医院龙潭路院区"
+      ],
+      "aliases_en": [
+        "Central Hospital of Tai'an"
+      ],
+      "address_zh": "山东省泰安市泰山区龙潭路29号（院本部；另设高新院区）",
+      "address_en": "No. 29 Longtan Road, Taishan District, Tai'an, Shandong (Main Campus)",
+      "address_source": "official",
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00592",
+        "https://wjw.taian.gov.cn/art/2022/6/22/art_48230_10303582.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院就医地址与急诊指引，外籍游客就诊请携带护照原件，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院当日公示为准",
+      "hours_source": null,
+      "intro_short_zh": "毗邻泰山进山口的国家三级甲等公立综合医院导航（急救直拨120）",
+      "intro_short_en": "Grade-3A municipal hospital near Mount Tai trailheads; dial 120 in emergencies.",
+      "intro_long_zh": "泰安市中心医院始建于1948年，1993年获评国家三级甲等综合医院（院本部位于泰山区龙潭路29号，紧邻泰山天外村与红门登山片区，联系电话0538-6298475；另设高新院区）。本条目仅供登山及来泰游客非临床急诊就医导航，突发危急重症请立即直拨120。",
+      "intro_long_en": "Founded in 1948 and accredited as a Grade-3A public general hospital, Tai'an Central Hospital sits at 29 Longtan Road right near the Tianwaicun and Hongmen entrances to Mount Tai (0538-6298475), with an additional High-Tech Zone campus. Strictly non-clinical navigation; dial 120 for emergencies.",
+      "services_zh": "三级甲等公立医院24小时急诊与综合门诊就医导航（0538-6298475）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_fantawild_adventure",
+      "city": "taian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "泰安方特欢乐世界（泰山方特科幻主题乐园）",
+      "name_en": "Tai'an Fantawild Adventure Theme Park",
+      "aliases_zh": [
+        "泰山方特欢乐世界"
+      ],
+      "aliases_en": [
+        "Taishan Fantawild Adventure"
+      ],
+      "address_zh": "山东省泰安市泰山区东部新区明堂路片区（泰安方特欢乐世界）",
+      "address_en": "Mingtang Road Area, Eastern New District, Taishan District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jtj.taian.gov.cn/art/2024/10/15/art_45797_10297228.html",
+        "https://whlyj.taian.gov.cn/art/2026/4/13/art_366345_10312041.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "实行一票制入园，外籍游客凭护照原件在人工窗口核验购票入园；夜场开放日期以官方当季公告为准。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泰山区国家4A级高科技主题乐园，融合巨幕飞行影院与聊斋文化演艺",
+      "intro_short_en": "4A sci-fi & cultural theme park in Tai'an with dome flying theaters & night shows.",
+      "intro_long_zh": "位于泰安市泰山区东部新区的国家4A级大型高科技主题公园，与岱庙、红门等景区由城市旅游公交干线直联。园区融合球幕飞行影院《飞越极限》、全息AR剧场《聊斋》及大型过山车等室内外主题项目，节假日与暑期常态开放璀璨主题夜场，丰富泰安家庭亲子休闲选择。",
+      "intro_long_en": "Located in eastern Taishan District and connected via municipal tourist buses, Tai'an Fantawild Adventure is a 4A high-tech theme park combining giant-dome flying theaters, holographic聊斋 folklore shows, thrill coasters, and seasonal evening fireworks.",
+      "booking": "recommended",
+      "booking_channel_zh": "方特旅游官方App、微信小程序或园区售票处实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_feicheng_peach_wood_carving",
+      "city": "taian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "泰山桃木王与肥城桃木雕刻非遗文创展示体验馆",
+      "name_en": "Taishan Peach-Wood Carving ICH & Cultural Gift Gallery",
+      "aliases_zh": [
+        "肥城桃木雕刻地理标志文创馆",
+        "泰山桃木剑与掐丝珐琅桃木工坊"
+      ],
+      "aliases_en": [
+        "Feicheng Peach-Wood Carving Heritage Store Tai'an"
+      ],
+      "address_zh": "山东省泰安市泰山区及肥城市桃木雕刻非遗文创直营展销片区",
+      "address_en": "Taishan District & Feicheng Peach-Wood Carving Direct Gallery Zone, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sh/202511/t20251119_963335.htm",
+        "https://www.forestry.gov.cn/c/www/lcstly/560652.jhtml",
+        "https://ipr.mofcom.gov.cn/article/gnxw/zfbm/zfbmdf/sd/202401/1983887.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "较长剑形木雕工艺品乘坐高铁或航班可能受安检尺寸限制，建议选购便携挂件或办理快递寄递。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "进博会亮相的地理标志“肥城桃木雕刻”与掐丝珐琅国潮桃木文创馆",
+      "intro_short_en": "Geographical-indication Feicheng peach-wood carving & cloisonne cultural gift galleries.",
+      "intro_long_zh": "依托泰山西麓千年桃文化，“肥城桃木雕刻”获国家地理标志证明商标并发展出4000余个品种。以泰山桃木王为代表的非遗工坊在传统木雕基础上创新融合掐丝珐琅与国潮折扇、平安挂饰设计，亮相中国国际进口博览会非遗展区，是泰安极具辨识度的正规非遗伴手礼。",
+      "intro_long_en": "Backed by a national geographical-indication trademark, Feicheng peach-wood carving transforms dense local peach wood into over 4,000 traditional and modern designs—including cloisonne-inlaid ornaments, folding fans, and auspicious keepsakes showcased at the China International Import Expo.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_hongmen_transit_smart_lockers",
+      "city": "taian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "泰山红门及主要景区公交枢纽站官方智能行李寄存柜",
+      "name_en": "Mount Tai Hongmen & Scenic Bus Hubs Official Smart Luggage Lockers",
+      "aliases_zh": [
+        "泰安公交红门智能行李寄存柜",
+        "泰城景区交通枢纽自助存包柜"
+      ],
+      "aliases_en": [
+        "Hongmen Trailhead Bus Hub Smart Baggage Lockers"
+      ],
+      "address_zh": "山东省泰安市泰山区红门登山口等主要景区及公交枢纽站点旁智能行李寄存区",
+      "address_en": "Smart Locker Points beside Hongmen Trailhead & Major Scenic Bus Hubs, Taishan District, Tai'an",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jtj.taian.gov.cn/art/2024/10/15/art_45797_10297228.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "红门登山口附近的官方公交智能寄存设施，夜间登山请随身携带保暖衣物、头灯与护照。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泰安公交在红门徒步登山口及交通枢纽投放的大中小三规格智能寄存柜",
+      "intro_short_en": "Official S/M/L smart luggage lockers run by Tai'an Public Bus at Hongmen & hubs.",
+      "intro_long_zh": "针对徒步攀登泰山十八盘不宜负重的刚需，泰安市公共交通有限公司在红门等主要景区入口及公交换乘枢纽站点旁规范投放了大、中、小三种规格的智能行李寄存柜，可分别容纳拉杆行李箱、大型登山背包及随身手提袋，方便夜爬及日间徒步游客扫码自助存取。",
+      "intro_long_en": "Operated by Tai'an Public Transport Co. alongside the Hongmen hiking trailhead and key scenic bus hubs, these official smart luggage lockers come in small, medium, and large compartments to store rolling suitcases and large packs before climbing Mount Tai.",
+      "services_zh": "红门及公交枢纽站大中小三规格智能自助行李寄存柜与景区直达公交换乘服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_ta_taian_hsr_station",
       "city": "taian",
       "category": "hub",
@@ -251,13 +457,511 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.1719,
+          "lng": 117.029
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7675705",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_taian_liyu_taishan_jade_crafts",
+      "city": "taian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "“山东手造·礼遇泰安”泰山玉与泰山茶正规展销中心",
+      "name_en": "'Shandong Handcrafted · Gifts of Tai'an' Taishan Jade & Tea Center",
+      "aliases_zh": [
+        "山东手造礼遇泰安展示中心",
+        "泰山玉地理标志专营区"
+      ],
+      "aliases_en": [
+        "Taishan Jade & Taishan Tea Official Craft Center"
+      ],
+      "address_zh": "山东省泰安市泰山区及岱岳区“山东手造·礼遇泰安”示范展销片区",
+      "address_en": "Taishan & Daiyue Districts 'Shandong Handcrafted' Demonstration Retail Zone, Tai'an",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sdxc.gov.cn/fzgg/whtzgg/202403/t20240325_13886623.htm",
+        "https://nrp.jinan.gov.cn/col43695/art/2025/art_43695_5155111.html",
+        "https://gaj.taian.gov.cn/art/2025/7/6/art_47857_10295428.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购泰山玉请认准地理标志授权门店并核对一物一证国检/省检鉴定证书；离境退税“即买即退”以悬挂退税标识门店为准。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "官方培育的“山东手造·礼遇泰安”地理标志泰山玉与泰山茶展销平台",
+      "intro_short_en": "Municipal 'Shandong Handcrafted' showcase for authentic Taishan jade and alpine tea.",
+      "intro_long_zh": "依托泰安市深入推进的“山东手造·礼遇泰安”品牌工程，集中展销国家地理标志保护产品泰山玉（墨绿与碧绿蛇纹石玉雕“稳如泰山”镇尺、佩饰）及高纬度泰山茶等本土手造精品。官方规范门店明码标价并附权威质检凭证，帮助中外游客避开景区路边假玉陷阱。",
+      "intro_long_en": "Developed under Tai'an's official 'Shandong Handcrafted · Gifts of Tai'an' initiative, these authorized retail showcases feature geographical-indication Taishan serpentine jade carvings and high-latitude Mount Tai green teas with transparent pricing and certified gemological documentation.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_p15_burger_king_hongmen",
+      "city": "taian",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "汉堡王泰山红门广场店",
+      "name_en": "Burger King, Hongmen Square",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省泰安市泰山景区红门广场西侧营业楼二楼",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tsgw.taian.gov.cn/art/2026/7/7/art_335172_10324145.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "fast_food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泰山红门广场西侧的汉堡王。",
+      "intro_short_en": "A Burger King on the west side of Hongmen Square.",
+      "intro_long_zh": "泰山景区公示将汉堡王列在红门广场西侧营业楼二楼。",
+      "intro_long_en": "The scenic area's notice places Burger King on the second floor of the commercial building west of Hongmen Square.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_taishan_grand_theatre",
+      "city": "taian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "泰山大剧院（泰安市文化艺术中心保利院线剧场）",
+      "name_en": "Taishan Grand Theatre (Tai'an Cultural Arts Center · Poly Theatre)",
+      "aliases_zh": [
+        "泰安保利泰山大剧院",
+        "泰安文化艺术中心大剧院"
+      ],
+      "aliases_en": [
+        "Taishan Poly Grand Theater Tai'an"
+      ],
+      "address_zh": "山东省泰安市泰山区望岳东路泰安市文化艺术中心（泰山大剧院）",
+      "address_en": "Tai'an Cultural Arts Center, Wangyue East Road, Taishan District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/newsCer/80",
+      "sources": [
+        "https://www.polytheatre.com/newsCer/80"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非演出时段不对外开放自由游览，请提前通过保利票务查询演出排期购票入场。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "保利院线运营的泰安旗舰公共大剧院，常年承接交响乐与精品舞剧",
+      "intro_short_en": "Poly-operated municipal flagship theatre in Tai'an staging symphonies & dance dramas.",
+      "intro_long_zh": "坐落于泰安市文化艺术中心核心区，由北京保利剧院管理有限公司山东区域事业部直属运营。作为泰安市最高规格的室内专业舞台艺术殿堂，常年引进国内外交响乐团音乐会、经典话剧、民族舞剧及山东地方戏曲精品展演。",
+      "intro_long_en": "Situated inside the Tai'an Cultural Arts Center on Wangyue East Road and managed by the Poly Theatre chain, Taishan Grand Theatre serves as the city's premier indoor performing-arts venue for touring symphony concerts, stage dramas, dance productions, and Shandong regional opera.",
+      "booking": "recommended",
+      "booking_channel_zh": "保利票务官方App/小程序或泰山大剧院售票厅购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_taishan_show_city",
+      "city": "taian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "泰山秀城（国家级夜间文旅消费集聚区与《铁道游击战》实景演艺）",
+      "name_en": "Taishan Show City & 'Railway Guerrillas' Live-Action Stunt Show",
+      "aliases_zh": [
+        "泰山秀城·铁道游击战演艺",
+        "泰安府民俗商业演艺街区"
+      ],
+      "aliases_en": [
+        "Taishan Show City Night Cultural Block"
+      ],
+      "address_zh": "山东省泰安市岱岳区泰安旅游经济开发区天平湖南侧（泰山秀城）",
+      "address_en": "South of Tianping Lake, Tai'an Tourism Economic Development Zone, Daiyue District, Tai'an",
+      "address_source": null,
+      "district_zh": "岱岳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sxtourgroup.com/cshc/l/tr_4227.htm",
+      "sources": [
+        "https://www.sdxc.gov.cn/sy/xcdt/202208/t20220817_10682826.htm",
+        "https://whlyj.taian.gov.cn/art/2026/4/13/art_366345_10312041.html",
+        "https://www.sxtourgroup.com/cshc/l/tr_4227.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大型演艺主题公园，户外实景演出冬季或暴雨天排期可能调整，出行前请确认当日场次。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "首批国家级夜间文旅消费集聚区，主打1:1蒸汽火车环形实景特技大秀",
+      "intro_short_en": "National night-tourism hub staging a 1:1 steam-train circular live-action stunt show.",
+      "intro_long_zh": "坐落于泰山南麓天平湖畔，由泰安旅游经济开发区与陕旅集团联合打造，入选文旅部首批国家级夜间文化和旅游消费集聚区及国家文化产业发展项目库。主打1:1还原蒸汽火车进场的环形沉浸特技大秀《铁道游击战》，融合飞车、水爆特效与免费开放的泰安府国潮夜游街区。",
+      "intro_long_en": "Situated by Tianping Lake in Tai'an and named among China's first National Nighttime Culture and Tourism Consumption Clusters, Taishan Show City pairs open-entry folk streets with 'Railway Guerrillas', a spectacular circular live-action stunt show featuring a full-scale steam locomotive and pyrotechnics.",
+      "booking": "recommended",
+      "booking_channel_zh": "泰山秀城官方购票小程序或景区售票窗口购演艺票（街区免费入园）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_w37h_peach",
+      "city": "taian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泰山桃花峪游客中心",
+      "name_en": "Mount Tai Taohuayu Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泰安市泰山西麓桃花峪游客中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.taian.gov.cn/art/2026/4/13/art_366263_10312096.html",
+        "https://tsgw.taian.gov.cn/art/2021/5/26/art_363479_10320186.html",
+        "https://gxq.taian.gov.cn/art/2026/2/13/art_350045_10331319.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西麓乘车入口可问去桃花源的专线。",
+      "intro_short_en": "Ask about the shuttle to Taohuayuan on the western side of Mount Tai.",
+      "intro_long_zh": "西麓乘车入口可问去桃花源的专线。桃花峪为起点，桃花源为终点。索道和车票须分开确认。",
+      "intro_long_en": "Ask about the shuttle to Taohuayuan on the western side of Mount Tai. Taohuayu is the starting point. Check the onward cableway separately.",
+      "services_zh": "西麓乘车入口可问去桃花源的专线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_w37h_red_gate",
+      "city": "taian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泰山红门游客中心",
+      "name_en": "Mount Tai Red Gate Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泰安市泰山红门登山线路起点红门游客中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gxq.taian.gov.cn/art/2026/2/13/art_350045_10331319.html",
+        "https://tsgw.taian.gov.cn/art/2026/1/21/art_363479_10320191.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "红门是传统徒步登山线路的起点。",
+      "intro_short_en": "Find the starting point for the traditional walking route at Red Gate.",
+      "intro_long_zh": "红门是传统徒步登山线路的起点。按徒步入口选点。需乘车先问其他入口，不沿用假日夜间专线。",
+      "intro_long_en": "Find the starting point for the traditional walking route at Red Gate. Use this entrance for walking. Check alternative access for buses.",
+      "services_zh": "红门是传统徒步登山线路的起点。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_w37h_taian_transfer",
+      "city": "taian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泰山景区游客换乘中心",
+      "name_en": "Mount Tai Visitor Transfer Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泰安市政中心东侧泰山景区游客换乘中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gxq.taian.gov.cn/art/2026/2/13/art_350045_10331319.html",
+        "https://whlyj.taian.gov.cn/art/2026/4/13/art_366353_10312056.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市政中心东侧可问中天门方向换乘。",
+      "intro_short_en": "Ask about transfers to Zhongtianmen east of the municipal centre.",
+      "intro_long_zh": "泰安市政中心东侧生态停车场设泰山景区游客换乘中心，北临天外村进山口。交通指南列节假日专线直达中天门，普通日期先核是否运营。",
+      "intro_long_en": "The transfer centre is at the parking area east of Tai’an Municipal Centre, just south of the Tianwai Village entrance. The guide lists a holiday shuttle to Zhongtianmen. Check service on ordinary days.",
+      "services_zh": "市政中心东侧可问中天门方向换乘。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_w37h_tianping",
+      "city": "taian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泰山天平湖游客中心",
+      "name_en": "Mount Tai Tianping Lake Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泰安市天平湖旅游度假区泰山天平湖游客中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tsgw.taian.gov.cn/art/2024/7/3/art_48270_10312934.html",
+        "https://tsgw.taian.gov.cn/art/2024/7/6/art_363469_10322442.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可问敢当号至中天门或桃花源的两条线路。",
+      "intro_short_en": "Ask about Gandang buses to Zhongtianmen or Taohuayuan.",
+      "intro_long_zh": "可问敢当号至中天门或桃花源的两条线路。在泰安城区西南部，适合自驾或高铁转乘。先核回程与停车安排。",
+      "intro_long_en": "Ask about Gandang buses to Zhongtianmen or Taohuayuan. In southwest Tai’an, check the return route and parking before transferring.",
+      "services_zh": "可问敢当号至中天门或桃花源的两条线路。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_w37s_longines_inzone",
+      "city": "taian",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表山东亨达利泰安银座商城店",
+      "name_en": "Longines Hengdali Tai’an Inzone",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泰安市东岳大街81号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/sd-hengdali-ta-inzone-store-taian-1323847"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "银座商城的浪琴门店列客户服务。",
+      "intro_short_en": "Longines customer service at Inzone.",
+      "intro_long_zh": "银座商城的浪琴门店列客户服务。可咨询电池和表链更换。",
+      "intro_long_en": "Longines customer service at Inzone. Ask about batteries or bracelets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ta_taian_wanda_plaza",
+      "city": "taian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "泰安万达广场（泰山大街核心现代商业综合体）",
+      "name_en": "Tai'an Wanda Plaza",
+      "aliases_zh": [
+        "泰城万达广场",
+        "万达泰山1545文旅街"
+      ],
+      "aliases_en": [
+        "Wanda Plaza Tai'an"
+      ],
+      "address_zh": "山东省泰安市泰山区泰山大街核心商圈（泰安万达广场）",
+      "address_en": "Taishan Street Core Commercial District, Taishan District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jtj.taian.gov.cn/art/2024/10/15/art_45797_10297228.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "泰安市区大型现代商业综合体，适合一站式购买户外防风装备与日用补给。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泰山大街核心大型城市购物中心，便捷补给登山装备与现代品牌零售",
+      "intro_short_en": "Major modern shopping mall on Taishan Street for outdoor gear, retail & dining.",
+      "intro_long_zh": "坐落于泰安市泰山区泰山大街主轴，由泰安旅游公交线路与高铁泰安站、泰山火车站、天外村及红门直接串联，汇集国内外运动户外服饰、大型生活超市、数码零售及多元连锁餐饮，是海外游客登泰山前后进行装备物资补给的主力现代化商圈。",
+      "intro_long_en": "Anchored along Taishan Street in central Tai'an and linked directly by municipal bus routes to Tai'an HSR Station, Taishan Railway Station, and the Mount Tai trailheads, Tai'an Wanda Plaza offers reliable brand-name outdoor apparel, supermarket supplies, and dining.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -298,7 +1002,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.1869,
+          "lng": 117.103
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11145007",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

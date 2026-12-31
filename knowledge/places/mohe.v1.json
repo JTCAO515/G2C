@@ -1,0 +1,401 @@
+{
+  "version": "g2c-places.1",
+  "city": "mohe",
+  "places": [
+    {
+      "id": "pl_mohe_ballroom_christmas_village_ice_splash",
+      "city": "mohe",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《漠河舞厅》怀旧打卡与北极圣诞村极寒“泼水成冰”体验",
+      "name_en": "Retro 'Mohe Ballroom' Visit & Arctic Christmas Village Boiling-Water-to-Ice Splash",
+      "aliases_zh": [
+        "漠河舞厅",
+        "北极圣诞村",
+        "漠河泼水成冰体验"
+      ],
+      "aliases_en": [
+        "Mohe Dance Hall",
+        "Mohe Santa Village & Boiling Water Ice Arc"
+      ],
+      "address_zh": "漠河舞厅：漠河市西林吉镇中心振林路旁半地下室；北极圣诞村：北极村以东约22公里处中俄界江畔",
+      "address_en": "Mohe Ballroom (Downtown Xilinji Town) & Arctic Christmas Village (~22 km east of Beiji Village), Mohe, Heilongjiang",
+      "address_source": null,
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": true,
+        "evidence": [
+          "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml"
+        ]
+      },
+      "official_url": "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml",
+      "sources": [
+        "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【泼水成冰实操口诀】1）必用滚烫沸水（物理姆潘巴水蒸气凝华原理，冷水只会浇成冰柱不会炸成雾花）；2）戴好厚防水手套握紧杯口不松手，手臂伸直从身侧划弧，周围3米内绝对不要站人！",
+      "subcategory": "seasonal",
+      "hours_zh": "北极圣诞村约08:30-16:30；漠河舞厅通常午后至晚间营业（具体开厅时段视现场挂牌）",
+      "hours_source": null,
+      "intro_short_zh": "清晨在零下35℃金色朝阳下挥出震撼“泼水成冰”光弧",
+      "intro_short_en": "Fling boiling water into a glowing golden ice-crystal halo at -35°C dawn",
+      "intro_long_zh": "来漠河必完成的三大冬日浪漫仪式：清晨07:30日出逆光下，在北极村或圣诞村雪原将保温杯内滚烫开水顺风划出180度圆弧，沸水水汽在-35℃极寒空气中瞬间凝华成放射状金色冰雾花环（海外Instagram与TikTok极高赞名场面）；白天造访距北极村22公里的“北极圣诞村”（长年聘请芬兰罗瓦涅米官方认证的芬兰圣诞老人驻村，英语无障碍互动盖章，毗邻北极滑雪场）",
+      "intro_long_en": "Three signature Mohe moments rolled into one: at -35°C sunrise, arc a thermos of boiling water downwind to watch vapor flash-crystallize into a glowing golden ice halo; visit Arctic Christmas Village east of Beiji Village to chat in English with an officially certified Santa Claus from Rovaniemi, Finland",
+      "booking": "none",
+      "booking_channel_zh": "现场购票入场（漠河舞厅怀旧门票/饮品券参考约10-20元；北极圣诞村门票参考约60元，含与芬兰圣诞老人英语合影）",
+      "duration_minutes": 180,
+      "language_support": true,
+      "price_cny": 60,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mohe_beiji_arctic_village",
+      "city": "mohe",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北极村旅游风景区（神州北极广场、北极沙洲与极光观测地）",
+      "name_en": "Beiji Village Scenic Area (China's Arctic Village & Aurora Watchpoint)",
+      "aliases_zh": [
+        "漠河北极村",
+        "神州北极村"
+      ],
+      "aliases_en": [
+        "Arctic Village Mohe",
+        "Beijicun"
+      ],
+      "address_zh": "黑龙江省大兴安岭地区漠河市北极镇（中俄界江黑龙江上游南岸，距漠河市区西北约75-85公里，车程约1-1.2小时）",
+      "address_en": "Beiji Town along the Amur/Heilongjiang River, Mohe City, Daxing'anling, Heilongjiang (~1h northwest of downtown Mohe)",
+      "address_source": null,
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34844&curId=10"
+        ]
+      },
+      "official_url": "https://www.dxal.gov.cn/",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34844&curId=10",
+        "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml",
+        "https://www.dxal.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【极寒设备与边防双警示】1）冬季室外-35℃手机暴露3分钟即会冻关机，务必给手机贴暖宝宝并备大容量充电宝，切忌用裸手湿手触碰户外铁栏杆（瞬间粘皮冻伤！）；2）江面红旗警戒线即中俄国界，严禁越线拍照，禁飞跨境无人机。",
+      "subcategory": "landmark",
+      "hours_zh": "村落景区全天24小时开放（冬季下午15:45-16:00即天黑，户外北极沙洲步道建议08:30-15:30白昼游览）",
+      "hours_source": "https://www.dxal.gov.cn/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 68,
+        "closed_weekdays": [],
+        "booking_channel_zh": "北极村游客服务中心窗口或官方微信平台实名购票（成人进村大门票参考约68元，村内电瓶观光车或马拉爬犁按需另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "北纬53°中俄界江畔的中国5A最北边陲村落，汇聚“神州北极”石碑、北极沙洲“金…",
+      "intro_short_en": "China's northernmost 5A resort village at 53°N facing Russia across the frozen Amur River…",
+      "intro_long_zh": "坐落于大兴安岭北麓七星山脚下、中俄界江黑龙江（阿穆尔河）南岸，隔江即可清晰望见俄罗斯阿穆尔州伊格那思依诺村的木屋炊烟。游客进村必开展充满仪式感的“找北之旅”：在“神州北极”巨石碑、北极沙洲岛（玄武广场与金鸡之冠雕塑、138号国界碑）、中国最北哨所外观、最北一家与鄂温克驯鹿园逐一打卡。",
+      "intro_long_en": "Set at 53°29'N along the southern bank of the Heilongjiang (Amur) River directly opposite Siberian log villages in Russia, 5A-rated Beiji Village is China's iconic 'Arctic' pilgrimage. Travelers hunt down northernmost landmarks across Beiji Sandbar Island (Boundary Marker 138 and Golden Rooster Crown), visit Ewenki reindeer enclosures, experience near-midnight twilight around June's summer solstice, or brave -40°C fairy-tale winters.",
+      "visit_minutes": 720,
+      "best_time_zh": "12月-次年2月极致冰雪极寒季（下午15:50日落，务必早起出门！）；6月夏至前后北极光节与白夜避暑季",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mohe_first_bay_of_heilongjiang",
+      "city": "mohe",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙江第一湾景区（黑龙江Ω形大回环与乌苏里浅滩真正最北点）",
+      "name_en": "First Bay of the Heilongjiang River & Wusuli Shoal (China's True Geographic Northernmost Point)",
+      "aliases_zh": [
+        "龙江第一湾金环岛",
+        "乌苏里浅滩北纬53度33分"
+      ],
+      "aliases_en": [
+        "Longjiang First Bay Omega Bend",
+        "Wusuli Shoal 53°33'N"
+      ],
+      "address_zh": "黑龙江省大兴安岭地区漠河市图强林业局施业区红旗岭段（北极村与北红村之间界江沿线）",
+      "address_en": "Tuqiang Forestry Zone along the Amur River (between Beihong and Beiji villages), Mohe, Heilongjiang",
+      "address_source": null,
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml"
+        ]
+      },
+      "official_url": "https://www.dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml",
+      "sources": [
+        "https://www.dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "冬季登900级木栈道出汗后山顶寒风极易导致失温感冒，爬坡时可微拉衣领散热、一到山顶观景台立刻拉严防风羽绒服！全程严格遵守边防界碑警戒线。",
+      "subcategory": "park",
+      "hours_zh": "约08:00-16:30（冬季15:30后迅速天黑，建议14:00前入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票大厅购票（根据大兴安岭行署2025批复，龙江第一湾门票50元/人，与乌苏里浅滩之间长距离林区必乘观光换乘车约60元另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "登900级木梯俯瞰中俄界江勾勒的30公里完美“Ω”形森林金环岛",
+      "intro_short_en": "Climb to a breathtaking panorama of the Amur River's 30 km 'Omega' horseshoe bend around…",
+      "intro_long_zh": "如果说北极村是人文象征上的最北，那么深藏大兴安岭原始樟子松白桦林海中的“乌苏里浅滩”与“龙江第一湾”则是地理与视觉的双重巅峰：在红旗岭段，奔腾的中俄界江黑龙江受山势阻挡骤然折出长达30公里的完美“Ω”形大回环，将俄罗斯境内的金环岛半岛环抱中央（夏秋碧水金林，隆冬则化作巨幅白雪水墨玉带）；同一景交线上的“乌苏里浅滩”立着北纬53°33′43″“中国最北点”与“恭喜你找到北了”两块国境坐标巨石。",
+      "intro_long_en": "Deep inside Tuqiang's boreal birch-and-pine wilderness, one park shuttle route pairs two bucket-list sights: climbing ~900 wooden steps above Longjiang First Bay to behold a colossal 30 km 'Omega' (Ω) loop of the border river encircling a Russian peninsula, and standing at nearby Wusuli Shoal (53°33'43\"N)—China's true surveyed northernmost geographic point ('Congratulations, You Found North!').",
+      "visit_minutes": 210,
+      "best_time_zh": "9月中旬大兴安岭五花山金秋落叶松层林尽染最惊艳；12-2月雪原苍茫（登木栈道戴好面罩防冻脸）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mohe_jinma_hotel",
+      "city": "mohe",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "漠河金马饭店（漠河市区核心涉外接待酒店）",
+      "name_en": "Mohe Jinma Hotel (Golden Horse Hotel Downtown Mohe)",
+      "aliases_zh": [
+        "金马饭店"
+      ],
+      "aliases_en": [
+        "Golden Horse Hotel Mohe"
+      ],
+      "address_zh": "黑龙江省大兴安岭地区漠河市西林吉镇潮林路14号（中华街核心，步行可达松苑公园与五·六火灾纪念馆）",
+      "address_en": "14 Chaolin Rd (Zhonghua St), Xilinji Town (Downtown Mohe), Mohe City, Heilongjiang",
+      "address_source": "official",
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://dxal.gov.cn/dxal/c100147/202209/c13_20805.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://dxal.gov.cn/dxal/c100147/202209/c13_20805.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【防订错位置提醒】金马饭店在“漠河市区（县城）”，索金大酒店在75公里外的“北极村景区内”，切勿把两地搞混影响次日包车接人动线。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "坐落漠河市中心潮林路14号的老牌星级涉外饭店，步行畅游松苑公园与漠河舞厅",
+      "intro_short_en": "Downtown Mohe's established star-rated foreign-guest hotel at 14 Chaolin Road—15 minutes…",
+      "intro_long_zh": "位于漠河市政府驻地西林吉镇潮林路14号，是漠河城区历史悠久、政务与外宾团队接待资质完备的标志性综合饭店。对于搭乘哈尔滨“雪国列车”抵达漠河站或飞抵古莲机场的旅客，打车仅需10-15分钟即可入住暖气充足的客房，下楼步行即可串联松苑原始森林公园、五·六火灾纪念馆、漠河舞厅以及周边热闹的东北铁锅炖餐馆。",
+      "intro_long_en": "Located right in central Xilinji Town at 14 Chaolin Road (note: ~75 km south of Beiji Village), Mohe Jinma Hotel is the city center's reliable star-rated hotel for foreign passport check-in—perfect for first- or last-night transfers just 10–15 minutes from Mohe Railway Station and Gulian Airport, within walking distance of Songyuan Park, the Fire Memorial Museum, and iron-pot stew restaurants.",
+      "star": 4,
+      "price_band": "500-1000",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mohe_northernmost_post_office",
+      "city": "mohe",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国最北邮局（北极村53°N专属极地邮戳与明信片文创店）",
+      "name_en": "China's Northernmost Post Office (53°N Arctic Postmark & Postcard Shop)",
+      "aliases_zh": [
+        "北极村最北邮局",
+        "圣诞邮局与最北邮局"
+      ],
+      "aliases_en": [
+        "Northernmost Post Office Beiji Village"
+      ],
+      "address_zh": "黑龙江省大兴安岭地区漠河市北极村风景区中心商业街（近索金大酒店）",
+      "address_en": "Central Street inside Beiji Village Scenic Area, Mohe City, Daxing'anling, Heilongjiang",
+      "address_source": null,
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml"
+        ]
+      },
+      "official_url": "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml",
+      "sources": [
+        "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "寄往海外的明信片请用大写英文清晰拼写目的国名称（最好同时注上中文国名如“美国 USA”方便国内分拣段快速识别），并提醒柜员加盖正式带日期的黑色邮政日戳后投递。",
+      "subcategory": "souvenirs",
+      "hours_zh": "08:30-17:30（冬季午间与傍晚关门时间请以门店牌示为准，建议16:00前办理国际邮寄）",
+      "hours_source": "https://www.hlj.gov.cn/hlj/c107859/202312/c00_31695450.shtml",
+      "intro_short_zh": "中国邮政官方大陆最北支局，挑一张极光桦树皮明信片亲手盖满北纬53°纪念戳",
+      "intro_short_en": "China Post's official northernmost branch in Beiji Village",
+      "intro_long_zh": "原木红顶绿邮筒映衬皑皑白雪，门前巨型圣诞树与“中国最北邮局”木牌是北极村人气最高的温暖落脚点。推门而入暖意融融，柜台供应大兴安岭四季风光、北极光与纯天然白桦树皮手工明信片、驯鹿冰箱贴及热咖啡奶茶；买好中国邮政国际航空邮票（寄欧美澳日等请向柜员确认贴足国际航空资费并写清英文国家名如 To: USA / UK / Australia），即可亲手盖上几十枚免费特色风景纪念章投入大红邮筒。",
+      "intro_long_en": "Framed by snow-laden pines and a classic green China Post mailbox inside Beiji Village, China's Northernmost Post Office (postal code 165303) is a cozy heated haven where international visitors buy birch-bark or aurora postcards, stamp dozens of free 53°N commemorative seals, affix international airmail postage, and mail greetings home across the globe.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mohe_peoples_hospital",
+      "city": "mohe",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "漠河市人民医院（极寒冻伤与冬季应急医疗联络点）",
+      "name_en": "Mohe People's Hospital (Sub-Arctic Cold & Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "漠河县人民医院（旧称）"
+      ],
+      "aliases_en": [
+        "People's Hospital of Mohe City"
+      ],
+      "address_zh": "黑龙江省大兴安岭地区漠河市西林吉镇河东新区（漠河市区核心公立综合医院）",
+      "address_en": "Hedong New District, Xilinji Town (Downtown Mohe), Mohe City, Daxing'anling, Heilongjiang",
+      "address_source": null,
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.ljjk.org.cn/hosptail.do?id=400"
+        ]
+      },
+      "official_url": "https://www.ljjk.org.cn/hosptail.do?id=400",
+      "sources": [
+        "https://www.ljjk.org.cn/hosptail.do?id=400",
+        "https://www.dxal.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开院址与急救联络电话（120 / 0457-2882278），实际诊疗请遵医嘱。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开咨询总机参考：0457-2882278）",
+      "hours_source": "https://www.ljjk.org.cn/hosptail.do?id=400",
+      "intro_short_zh": "神州北极核心公立综合医院，为-40℃冬日极寒旅行提供24小时冰雪跌伤与突发急症…",
+      "intro_short_en": "China's northernmost municipal public hospital in downtown Mohe",
+      "intro_long_zh": "位于漠河市区（西林吉镇）河东新区，承担漠河全市及北极村、北红村沿线游客24小时医疗急救任务。由于漠河冬季常年处于-30℃至-45℃极寒环境，南方及热带国家旅客务必做好防风面罩、厚羽绒手套与防滑冰爪防护；一旦出现耳廓手指苍白麻木起泡（疑似冻伤，切忌用滚烫开水或火烤揉搓！）或冰面滑倒骨折等意外，应立即撤入温暖室内并拨打120或前往本院由专业医师处置。本条目仅提供公开联络信息，严禁替代专业医疗诊断。",
+      "intro_long_en": "Located in Hedong New District of downtown Mohe, Mohe People's Hospital provides 24-hour emergency care for China's northernmost city. During -30°C to -45°C winter trips, should any traveler suffer ice-fall injuries or suspected frostbite/hypothermia, move indoors immediately and dial 120 or +86 457 288 2278 with your passport for professional physician evaluation. Strictly public emergency directory info—zero clinical or medication advice.",
+      "services_zh": "24小时公立综合医院急诊救治与极寒冰雪应急医疗联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mohe_railway_station",
+      "city": "mohe",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "漠河站（中国最北客运火车站·哈尔滨“雪国列车”终点）",
+      "name_en": "Mohe Railway Station (China's Northernmost Passenger Train Station)",
+      "aliases_zh": [
+        "漠河火车站"
+      ],
+      "aliases_en": [
+        "Mohe Train Station"
+      ],
+      "address_zh": "黑龙江省大兴安岭地区漠河市西林吉镇北侧站前路（距漠河市中心仅约2-3公里，打车5-10分钟）",
+      "address_en": "Zhanqian Rd, Xilinji Town, Mohe City, Daxing'anling, Heilongjiang (~3 km from downtown)",
+      "address_source": null,
+      "district_zh": "漠河市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从25℃温暖卧铺车厢迈出车门瞬间面对-35℃温差高达60℃，切忌穿着单衣下站台拍照！",
+      "hub_type": "rail",
+      "code": "MVB",
+      "terminals": null,
+      "to_city_zh": [
+        "出站打车至漠河市中心（金马饭店/松苑公园）仅需5-10分钟（约10-15元）",
+        "站前设有发往北极村景区的客运班车或提前预订的3日环线合规四驱包车直接举牌接站"
+      ],
+      "to_city_en": [
+        "Just 5–10 min by taxi (~10–15 CNY) into downtown Mohe (Jinma Hotel / Songyuan Park)",
+        "Local shuttle buses to Beiji Village (~1.2h) and pre-booked 3-day northern loop drivers meet arriving morning trains right outside the exit"
+      ],
+      "foreigner_tips_zh": [
+        "哈尔滨至漠河K字头过夜卧铺列车车厢内供暖极强（甚至可穿短袖T恤），清晨推开窗帘满目银白大兴安岭雾凇白桦林，浪漫度拉满；软卧（4人间带门）最适合外籍旅客，务必在12306提前15天准点抢购！"
+      ],
+      "foreigner_tips_en": [
+        "Riding the heated overnight sleeper train (K7039/K7041, ~17–18h) from Harbin through frosted birch forests into ornate Euro-Russian-roofed Mohe Station is a legendary bucket-list rail journey; book Soft Sleeper (4-berth cabin) on the 12306 App the second tickets open 15 days ahead!"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

@@ -641,9 +641,9 @@
       "aliases_en": [
         "Kashgar Museum"
       ],
-      "address_zh": "新疆维吾尔自治区喀什地区喀什市天山西路（全域旅游服务中心旁）",
-      "address_en": "Tianshan West Road (beside Kashgar Tourism Service Center), Kashgar, Xinjiang",
-      "address_source": null,
+      "address_zh": "新疆维吾尔自治区喀什市天山西路28号喀什地区博物馆",
+      "address_en": "Kashgar Prefecture Museum, 28 Tianshan West Road, Kashgar, Xinjiang",
+      "address_source": "official",
       "district_zh": "喀什市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -656,13 +656,16 @@
       },
       "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
       "sources": [
-        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+        "https://www.kashi.gov.cn/ksdqxzgs/c112191/202203/3f541aaa3ba346868dfa97d0b8421d9b.shtml",
+        "https://www.btzx.com.cn/web/2025/9/3/ARTI1756904393560705.html",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106694/202602/63aaff7eebf6426cbc6642497270ebd5.shtml"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
-      "notes": "官方独家公益场馆（official_only）；为防门牌校验冲突，未核市政府正文门牌号故改用路段表述。",
+      "notes": "馆址见市政府景区介绍。开放时间资料存在10:00与10:30两种说法，出发前请向馆方确认当日开馆及停止入馆时间。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日 10:00-19:00（18:30停止入场）；每周一闭馆（法定节假日除外）",
+      "hours_zh": null,
       "hours_source": null,
       "ticket": {
         "booking": "none",
@@ -814,6 +817,56 @@
       }
     },
     {
+      "id": "pl_khg_kashgar_w86t_xue_yu",
+      "city": "kashgar",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "喀什福朋喜来登酒店雪域早餐厅",
+      "name_en": "Xue Yu at Four Points by Sheraton Kashgar",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "新疆喀什市深喀大道66号喀什福朋喜来登酒店",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.marriott.com.cn/hotels/khgfp-four-points-kashgar/dining/",
+      "sources": [
+        "https://www.marriott.com.cn/hotels/khgfp-four-points-kashgar/dining/",
+        "https://www.marriott.com.cn/hotels/khgfp-four-points-kashgar/overview/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "chinese",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店餐饮页列雪域早餐厅为中餐厅。",
+      "intro_short_en": "Xue Yu serves Chinese food at Four Points by Sheraton Kashgar.",
+      "intro_long_zh": "酒店餐饮页列雪域早餐厅为中餐厅。餐饮页同时列有午餐和晚餐。非住客先问餐厅接待安排。",
+      "intro_long_en": "Xue Yu serves Chinese food at Four Points by Sheraton Kashgar. Lunch and dinner are listed too. Non-guests should check access before visiting.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_khg_kashgar_wanda_plaza",
       "city": "kashgar",
       "category": "shopping",
@@ -941,8 +994,8 @@
       "city": "kashgar",
       "category": "experience",
       "tier": "main",
-      "name_zh": "喀什牛羊大巴扎（周四与周日活畜集市）",
-      "name_en": "Kashgar Livestock Bazaar (Thursday & Sunday Market)",
+      "name_zh": "喀什市牛羊大巴扎",
+      "name_en": "Kashgar City Livestock Bazaar",
       "aliases_zh": [
         "喀什星期天大巴扎",
         "喀什牲畜巴扎",
@@ -952,8 +1005,8 @@
         "Kashgar Sunday Animal Market",
         "Kashgar Sunday Bazaar"
       ],
-      "address_zh": "新疆维吾尔自治区喀什地区喀什市东北郊荒地乡314国道旁（距古城约10-12公里）",
-      "address_en": "Off G314 Highway, Huangdi Township (~10-12 km northeast of Old City), Kashgar, Xinjiang",
+      "address_zh": "新疆维吾尔自治区喀什市西北郊（出发前核实当日集市入口）",
+      "address_en": "Northwestern outskirts of Kashgar City, Xinjiang. Confirm the entrance before setting out.",
       "address_source": null,
       "district_zh": "喀什市",
       "nearest_metro": null,
@@ -968,18 +1021,19 @@
       "official_url": "https://www.kashi.gov.cn/ksdqxzgs/c106692/202602/1b45cdef70744bf1a954640c24b223b5.shtml",
       "sources": [
         "https://www.kashi.gov.cn/ksdqxzgs/c106692/202602/1b45cdef70744bf1a954640c24b223b5.shtml",
-        "https://www.court.gov.cn/zixun/xiangqing/476861.html"
+        "https://www.court.gov.cn/zixun/xiangqing/476861.html",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106707/202604/4d34335645454c978bea57331eb90ac4.shtml"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
       "notes": "场内尘土与牲畜气味浓重，建议穿耐脏防滑鞋；切勿站立在牛马骆驼正后方以免受惊踢伤，近拍商贩请微笑示意。",
       "subcategory": "market",
-      "hours_zh": "每周四、周日约 10:00-20:00（周日最壮观，最佳体验时段为 11:30-16:00）",
-      "hours_source": null,
-      "intro_short_zh": "丝路千年活态牛羊交易大集，保留袖中捏指议价传统，仅周四与周日开市。",
-      "intro_short_en": "Iconic Silk Road livestock market famous for sleeve-handshake bargaining (Thu & Sun only).",
-      "intro_long_zh": "位于喀什东北郊的牛羊大巴扎是中亚地区极具生命力的传统活畜市场：数以万计的刀郎羊、肥尾羊、牦牛、骆驼与骏马云集一堂，牧民至今保留「袖中握手议价」的默契古风。集市旁更有露天大锅手抓饭、缸子肉与烤包子摊，强烈建议围绕周日排喀什行程。",
-      "intro_long_en": "Held every Thursday and Sunday (with Sunday by far the largest), Kashgar's legendary livestock bazaar brings thousands of herders trading fat-tailed sheep, yaks, camels, and horses via traditional hidden-sleeve handshakes—ringed by smoky cauldrons of fresh lamb polo and skewers. Free entry.",
+      "hours_zh": "喀什地区报道列喀什市牛羊大巴扎每周日开市。周四是否另开、当日交易时段和入口请另核。",
+      "hours_source": "https://www.kashi.gov.cn/ksdqxzgs/c106692/202602/1b45cdef70744bf1a954640c24b223b5.shtml",
+      "intro_short_zh": "喀什市西北郊的周日牛羊集市。",
+      "intro_short_en": "A Sunday livestock market on the northwestern outskirts of Kashgar City.",
+      "intro_long_zh": "向司机说明目的地是喀什市的牛羊大巴扎。出发前核实当天是否开市及入口，不要把巴楚县色力布亚的交易日用于喀什市。",
+      "intro_long_en": "Ask for the livestock bazaar in Kashgar City and confirm its market day and entrance locally. Listings for the market in Selibuya, Bachu County, refer to a different location.",
       "booking": "none",
       "booking_channel_zh": null,
       "duration_minutes": 150,
@@ -1071,9 +1125,9 @@
         "Abakh Khoja Mausoleum",
         "Fragrant Concubine Tomb"
       ],
-      "address_zh": "新疆维吾尔自治区喀什地区喀什市浩罕乡香妃路（市区东北郊约5公里）",
-      "address_en": "Xiangfei Road, Haohan Township, Kashgar, Xinjiang (~5 km northeast of Old City)",
-      "address_source": null,
+      "address_zh": "新疆维吾尔自治区喀什市中西亚市场路217号香妃园",
+      "address_en": "Xiangfei Garden, 217 Zhongxiya Shichang Road, Kashgar, Xinjiang",
+      "address_source": "official",
       "district_zh": "喀什市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1090,7 +1144,7 @@
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
-      "notes": "基础观光票与含大型民俗演出套票分开定价故 price_cny 留 null；陵墓殿内庄重请勿喧哗。",
+      "notes": "基础观光票与含大型民俗演出套票分开定价，具体票种与价格请以景区现场或官方渠道为准；陵墓殿内庄重请勿喧哗。",
       "subcategory": "history",
       "hours_zh": "常规约 09:30-20:30（19:30停止售票，具体以景区当日公示为准）",
       "hours_source": null,
@@ -1104,8 +1158,8 @@
       },
       "intro_short_zh": "精美的17世纪绿蓝琉璃穹顶古陵建筑群，融合维吾尔婚俗演艺。",
       "intro_short_en": "17th-century glazed-tile domed mausoleum blending Silk Road Islamic art and folklore.",
-      "intro_long_zh": "坐落于喀什东北郊约5公里的香妃园以全国重点文保单位「阿帕克霍加墓」为核心，高耸的翠绿与宝蓝琉璃砖穹顶殿堂、雕花礼拜寺与百年古榆相映生辉，园区同时呈现维吾尔庭院建筑与民族婚俗互动演艺。",
-      "intro_long_en": "Five kilometers northeast of Kashgar, 4A-rated Xiangfei Garden centers on the 17th-century Abakh Hoja Mausoleum—a dazzling masterpiece of emerald and cobalt glazed tiles beneath a grand central dome—paired with Uyghur courtyard exhibits and cultural performances.",
+      "intro_long_zh": "喀什市政府将香妃园列在中西亚市场路217号。园内有香妃故居、民俗文化馆等参观区域，演出与开放安排另核。",
+      "intro_long_en": "The city lists Xiangfei Garden at 217 Zhongxiya Shichang Road. Its visitor areas include a folk culture museum. Check opening times and performances for your date.",
       "visit_minutes": 120,
       "best_time_zh": "上午或傍晚光线柔和时段拍摄琉璃砖外立面色彩最纯净",
       "location": {

@@ -611,7 +611,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.922194,
+          "lng": 100.428725
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19852528",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -688,6 +699,418 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_alan_lageda_night_show",
+      "city": "zhangye",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《阿兰拉格达》七彩丹霞沉浸式梦幻山谷光影演艺",
+      "name_en": "'Alan Lageda' Colorful Danxia Immersive Canyon Light & Myth Show",
+      "aliases_zh": [
+        "七彩丹霞夜游《阿兰拉格达》",
+        "万象土林谷光影秀"
+      ],
+      "aliases_en": [
+        "Alan Lageda Night Canyon Light Show Zhangye Danxia"
+      ],
+      "address_zh": "甘肃省张掖市临泽县七彩丹霞旅游景区万象土林谷夜游专线",
+      "address_en": "Wanxiang Earth-Forest Valley Night Route, Colorful Danxia Scenic Area, Linze, Zhangye",
+      "address_source": null,
+      "district_zh": "临泽县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/travel/20210927/bfd5b588a23d481ca13d4dd1fba54678/c.html",
+        "https://cn.chinadaily.com.cn/a/202109/27/WS61512f9ca3107be4979efeab.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "七彩丹霞夜间实景演艺须单独购票；峡谷夜晚温差较大，夏秋季观演亦请备防风外套。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "以七彩丹霞真实峡谷崖壁为幕布的裕固族神话沉浸式夜间光影演绎",
+      "intro_short_en": "Walk-through evening laser & holographic myth show inside Colorful Danxia canyons.",
+      "intro_long_zh": "“阿兰拉格达”在甘肃独有的裕固族语中意为“红色的山”。该演艺依托张掖七彩丹霞景区万象土林谷奇特地质地貌，综合运用山体3D投影、声光电雾与真人互动演艺，将裕固族七彩神鹿守护家园的古老神话投映于壮丽丹霞岩壁之上，开启世界级地质公园梦幻夜游。",
+      "intro_long_en": "Named after the Yugur phrase for 'Red Mountains', Alan Lageda transforms the dramatic rock formations of Wanxiang Earth-Forest Valley inside Zhangye Colorful Danxia after dark with 3D cliffside projection mapping, mist lasers, and live performers retelling an ancient Yugur legend.",
+      "booking": "recommended",
+      "booking_channel_zh": "张掖七彩丹霞官方微信公众号或景区售票大厅购买夜游专场票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_danxia_north_west_visitor_center",
+      "city": "zhangye",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "张掖七彩丹霞5A景区北入口/西入口游客服务中心（行李寄存与换乘枢纽）",
+      "name_en": "Zhangye Colorful Danxia 5A North & West Entrance Visitor Service Centers",
+      "aliases_zh": [
+        "七彩丹霞北门游客服务中心",
+        "七彩丹霞西入口游客中心"
+      ],
+      "aliases_en": [
+        "Colorful Danxia Visitor Center, Shuttle & Baggage Storage Hub"
+      ],
+      "address_zh": "甘肃省张掖市临泽县倪家营镇张掖七彩丹霞旅游景区北入口及西入口游客服务中心",
+      "address_en": "North & West Entrance Visitor Service Centers, Colorful Danxia Scenic Area, Linze, Zhangye",
+      "address_source": null,
+      "district_zh": "临泽县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/travel/20210927/bfd5b588a23d481ca13d4dd1fba54678/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/travel/20210927/bfd5b588a23d481ca13d4dd1fba54678/c.html",
+        "https://www.jingtai.gov.cn/zfxxgk/bmhxzxxgk/xzjdzfml/zqz/fdzdgknr/whly/art/2025/art_bbaa3ee9bb924eda96c07e2b9b93b175.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "重要提示：在哪个入口（如北入口）寄存行李，游览结束务必乘标注对应入口方向的观光车返回取包。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家5A级七彩丹霞门户服务中心，提供护照购票、次日二次入园登记与存包",
+      "intro_short_en": "5A Colorful Danxia North/West visitor hubs for passport tickets & baggage storage.",
+      "intro_long_zh": "张掖七彩丹霞景区面积广阔且设有北入口、西入口、东入口多座门户，内部由对应循环观光车串联四大观景台。北入口与西入口大型游客服务中心提供外籍护照人工购验票、大件行李寄存及著名的“次日清晨免费二次入园看日出（仅补观光车票）”现场登记办理，是过境旅客核心服务枢纽。",
+      "intro_long_en": "Because 5A Zhangye Colorful Danxia spans multiple gates (North, West, and East) linked by dedicated internal shuttle loops, the North and West Visitor Service Centers handle manual passport ticketing, large-luggage storage, and registration for next-morning sunrise re-entry—be sure to exit to the same gate where your bags are stored.",
+      "services_zh": "5A景区外籍护照人工购票、多入口大件行李寄存、次日二次入园登记与观光车换乘引导",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_ganzhou_fucheng_cultural_plaza",
+      "city": "zhangye",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "甘州府城文旅商业综合街区（仿古府衙城垣国风市集与河西风物区）",
+      "name_en": "Ganzhou Fucheng Cultural-Commercial Complex (Silk Road Market & Gifts)",
+      "aliases_zh": [
+        "张掖甘州府城商街"
+      ],
+      "aliases_en": [
+        "Ganzhou Prefectural Walled Complex Zhangye"
+      ],
+      "address_zh": "甘肃省张掖市甘州区滨河新区/玉关路片区（甘州府城文旅街区）",
+      "address_en": "Binhe New Area / Yuguan Road Cultural Quarter (Ganzhou Fucheng), Ganzhou District, Zhangye",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/01/27/27373.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "瓶装河西走廊葡萄酒无法随身带过民航安检（须妥善加固办理飞机托运，高铁可按限量规定携带未开封原装酒水）。",
+      "subcategory": "cultural_shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "重现古甘州城垣格局的国潮文旅商街，展销河西葡萄酒、红枣与丝路文创",
+      "intro_short_en": "Walled Silk Road cultural-shopping complex offering Hexi wines, jujubes & heritage gifts.",
+      "intro_long_zh": "作为甘州区擦亮“夜甘州”消费品牌的核心双引擎之一，甘州府城以恢弘的仿古府城门楼与十字街巷为载体，集合河西走廊地理标志农产品（临泽小枣、祁连冰酒与干红葡萄酒）、丝路铜器陶瓷文创及汉服国风旅拍市集，与老城明清街形成新老城区双商圈联动。",
+      "intro_long_en": "Developed as a twin engine of Ganzhou's 'Night Ganzhou' cultural consumption district, Ganzhou Fucheng recreates historic Silk Road city gates and market avenues filled with Hexi Corridor wines, Linze red dates, Silk Road craft boutiques, and traditional Hanfu photography studios.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_hexi_university_hospital",
+      "city": "zhangye",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "河西学院附属张掖人民医院（国家三级甲等公立综合医院导航）",
+      "name_en": "Hexi University Affiliated Zhangye People's Hospital (Grade-3A Hospital)",
+      "aliases_zh": [
+        "原张掖市人民医院",
+        "河西学院附属医院"
+      ],
+      "aliases_en": [
+        "Zhangye People's Hospital Affiliated to Hexi University"
+      ],
+      "address_zh": "甘肃省张掖市甘州区西环路67号",
+      "address_en": "No. 67 Xihuan Road, Ganzhou District, Zhangye, Gansu",
+      "address_source": "official",
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhangye.gov.cn/rsj/dzdt/tzgg/202510/t20251015_1464610_ghb.html",
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/wsjk_9085/202212/t20221228_962283_ghb.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于甘州区西环路67号的三甲公立综合医院（电话0936-8293330），仅提供公开院址与就医指引，危急请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊排班以医院当日公示为准",
+      "hours_source": null,
+      "intro_short_zh": "河西走廊中段核心国家三级甲等公立综合医院导航（急救直拨120）",
+      "intro_short_en": "Flagship Grade-3A public general hospital in central Hexi Corridor; dial 120 in crisis.",
+      "intro_long_zh": "河西学院附属张掖人民医院（原张掖市人民医院）始建于1956年，位于甘州主城区西环路67号（联系电话0936-8293330），为张掖市人民政府公示的国家三级甲等公立综合医院，距张掖西站与大佛寺均仅十余分钟车程。本条目仅供非临床急诊就医导航，突发急症请直拨120。",
+      "intro_long_en": "Founded in 1956 at 67 Xihuan Road in central Ganzhou District (0936-8293330), Hexi University Affiliated Zhangye People's Hospital is Zhangye's flagship Grade-3A public general hospital serving travelers across the central Hexi Corridor and Qilian Mountains. Strictly non-clinical navigation; dial 120 in crisis.",
+      "services_zh": "国家三级甲等公立医院24小时急诊与综合门诊就医导航（0936-8293330）；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_huidao_zhangye_sand_show",
+      "city": "zhangye",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《回道张掖》大型室内实景沙秀演艺（丹霞口文旅小镇剧场）",
+      "name_en": "'Return to Zhangye' Indoor Live Sand-Stage Silk Road Spectacular",
+      "aliases_zh": [
+        "回道张掖实景演艺",
+        "丹霞口《回道张掖》剧场"
+      ],
+      "aliases_en": [
+        "Huidao Zhangye Silk Road Sand Show"
+      ],
+      "address_zh": "甘肃省张掖市临泽县倪家营镇丹霞口文旅小镇演艺剧场（近七彩丹霞景区）",
+      "address_en": "Danxiakou Cultural Tourism Town Theater (near Colorful Danxia), Linze County, Zhangye",
+      "address_source": null,
+      "district_zh": "临泽县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.baiyinqu.gov.cn/XZJDBMDW/xzjd/rmljdbsc/fdzdgknr/whly/art/2026/art_fbd723112c3d4936b2cbd3666758b9d3.html",
+        "https://www.jingtai.gov.cn/zfxxgk/bmhxzxxgk/xzjdzfml/zqz/fdzdgknr/whly/art/2025/art_bbaa3ee9bb924eda96c07e2b9b93b175.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前排靠近流沙特效区可能略有细微沙尘感；西北冬季淡季演出排期可能调整，请行前确认当日场次。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻七彩丹霞的大型室内流沙舞台剧，重现霍去病与隋炀帝万国博览盛景",
+      "intro_short_en": "Spectacular indoor flowing-sand stage epic near Colorful Danxia on Silk Road lore.",
+      "intro_long_zh": "驻场于七彩丹霞旁丹霞口文旅小镇的大型实景沙秀《回道张掖》，被甘肃多地政务文化综述与《乐动敦煌》并列推崇为河西走廊必看演艺。剧场首创从天倾泻百吨黄沙的360度旋转机械舞台，震撼演绎天山之魂、霍去病西征河西、张骞凿空及隋炀帝焉支山“万国博览会”丝路华章。",
+      "intro_long_en": "Staged inside Danxiakou Tourism Town beside Zhangye Colorful Danxia, 'Return to Zhangye' utilizes a rotating indoor theater and cascading real-sand stage effects to dramatize General Huo Qubing's Hexi campaign, Zhang Qian's Silk Road mission, and Emperor Yang of Sui's 27-nation diplomatic expo.",
+      "booking": "recommended",
+      "booking_channel_zh": "丹霞口文旅小镇剧场售票处或《回道张掖》官方票务小程序预订",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_mingqing_street_cultural_block",
+      "city": "zhangye",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "张掖明清街旅游休闲街区（甘州古城风貌商业街与河西非遗文创集市）",
+      "name_en": "Zhangye Ming-Qing Street Cultural & Leisure Shopping Block",
+      "aliases_zh": [
+        "甘州明清街",
+        "张掖明清古街文创区"
+      ],
+      "aliases_en": [
+        "Mingqing Historic Commercial Street Zhangye"
+      ],
+      "address_zh": "甘肃省张掖市甘州区中心城区明清街旅游休闲街区（毗邻甘泉公园）",
+      "address_en": "Ming-Qing Street Leisure Block (adjacent to Ganquan Park), Ganzhou District, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/01/27/27373.html",
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202501/t20250123_1350086_ghb.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "张掖市区明清仿古文化商业街区，适合傍晚漫步选购丝路文创与地方特产。",
+      "subcategory": "cultural_shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "还原明清甘州风貌的旅游休闲商业街，汇聚河西特产与非遗文创",
+      "intro_short_en": "Restored Ming-Qing architectural shopping street featuring Hexi Corridor crafts & gifts.",
+      "intro_long_zh": "坐落于国家历史文化名城张掖甘州核心区、紧邻甘泉公园，经业态焕新还原了明清甘州古城飞檐青砖风貌。街区引入非遗手作、创意饰品与河西走廊地方特产店铺，常态化举办省市区三级非遗展示展演与“夜甘州”市集，是散步选购丝路纪念品的主力文化商业街。",
+      "intro_long_en": "Located beside Ganquan Park in historic Ganzhou District and highlighted by Gansu cultural authorities in January 2026, Ming-Qing Street restores traditional courtyard storefronts stocked with Hexi Corridor local specialties, handmade ornaments, and vibrant 'Night Ganzhou' heritage markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_silkroad_grand_theatre",
+      "city": "zhangye",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "张掖丝绸之路文化艺术中心（张掖大剧院）",
+      "name_en": "Zhangye Silk Road Cultural Arts Center (Zhangye Grand Theatre)",
+      "aliases_zh": [
+        "张掖大剧院"
+      ],
+      "aliases_en": [
+        "Zhangye Grand Theater"
+      ],
+      "address_zh": "甘肃省张掖市甘州区滨河新区张掖丝绸之路文化艺术中心（张掖大剧院）",
+      "address_en": "Zhangye Silk Road Cultural Arts Center, Binhe New Area, Ganzhou District, Zhangye",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202501/t20250123_1350086_ghb.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "按具体演出排期检票入场，冬季亦正常举办室内音乐会与迎新文艺演出。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "甘州滨河新区丝绸之路文化艺术中心旗舰剧院，四季上演音乐会与舞台剧",
+      "intro_short_en": "Flagship theater at Zhangye Silk Road Cultural Arts Center for concerts & dramas.",
+      "intro_long_zh": "坐落于甘州区滨河新区的张掖丝绸之路文化艺术中心（张掖大剧院），造型汲取祁连雪山与丹霞丝路灵感，是河西走廊中段最高规格的现代化大剧院。全年不受季节限制承办“彩虹张掖”音乐演出季、交响乐、民族歌舞及戏曲曲艺晚会，为停留市区的旅客提供高品质夜间演艺。",
+      "intro_long_en": "Located in Ganzhou's Binhe New Area with architecture inspired by Qilian snow peaks and Silk Road ribbons, Zhangye Silk Road Cultural Arts Center (Zhangye Grand Theatre) presents year-round symphony concerts, touring dance dramas, and regional folk performances.",
+      "booking": "recommended",
+      "booking_channel_zh": "张掖大剧院官方票务平台或市文旅局文化惠民演出预约窗口",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_sunan_yugur_ich_craft",
+      "city": "zhangye",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "肃南裕固族服饰与刺绣国家级非遗手工艺传承展销工坊",
+      "name_en": "Sunan Yugur Costume & Beadwork National ICH Handicraft Studios",
+      "aliases_zh": [
+        "裕固族非遗手工艺展示工坊",
+        "张掖裕固族刺绣头面文创坊"
+      ],
+      "aliases_en": [
+        "Yugur Ethnic Embroidery & Coral-Bead Craft Workshops Zhangye"
+      ],
+      "address_zh": "甘肃省张掖市肃南裕固族自治县及甘州城区裕固族非遗工坊展销片区",
+      "address_en": "Sunan Yugur Autonomous County & Ganzhou Urban Yugur ICH Craft Zone, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/15267/",
+        "https://www.ihchina.cn/project_details/15428/",
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202501/t20250123_1350086_ghb.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购现代文创珠绣饰品通常采用合法人工琉璃/贝珠或养殖有机宝石替代历史野生红珊瑚，请拒绝任何无证濒危野生海洋珊瑚制品。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "甘肃独有世居民族国家级非遗“裕固族服饰”珠绣、红缨帽文创工坊",
+      "intro_short_en": "National ICH Yugur beadwork, embroidery & red-tassel hat craft studios in Zhangye.",
+      "intro_long_zh": "聚居于张掖祁连山北麓肃南县的裕固族是甘肃特有的古老游牧民族，“裕固族服饰”已列入国家级非物质文化遗产名录，以高领长袍、珊瑚青金石串珠“头面”及标志性喇叭形红缨白毡帽著称。当地非遗工坊将传统珠绣、毡绣技艺转化为微型帽饰挂件、刺绣零钱包与织锦书签，极具收藏辨识度。",
+      "intro_long_en": "Home to China's unique Yugur ethnic group along the northern Qilian foothills, Zhangye preserves National Intangible Cultural Heritage Yugur costume and beadwork artistry—transforming traditional red-tasseled conical hat motifs, felt embroidery, and beadwork into distinctive travel keepsakes and pouches.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

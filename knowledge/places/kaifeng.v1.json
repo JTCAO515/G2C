@@ -362,6 +362,165 @@
       }
     },
     {
+      "id": "pl_kf_kaifeng_central_hospital",
+      "city": "kaifeng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "开封市中心医院（三级甲等公立医院导航）",
+      "name_en": "Kaifeng Central Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "原开封市第一人民医院",
+        "开封市中心医院河道街总院"
+      ],
+      "aliases_en": [
+        "Central Hospital of Kaifeng"
+      ],
+      "address_zh": "河南省开封市鼓楼区河道街主院区（紧邻包公湖与开封府片区）",
+      "address_en": "Hedao Street Main Campus (Near Lord Bao Lake & Kaifeng Prefecture), Gulou District, Kaifeng",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nhc.gov.cn/yzygj/c100068/202403/e0328f505bcc47619e464148b2304dc0/files/1732871019315_14550.docx",
+        "https://www.chinanews.com.cn/gn/2023/10-28/10102177.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开封市区主要三甲公立综合医院，仅提供公开院址与急诊联络方式，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "紧邻包公湖与开封府的市属龙头公立三甲综合医院导航（急救直拨120）",
+      "intro_short_en": "Municipal Grade-3A public general hospital near Lord Bao Lake & Drum Tower; dial 120.",
+      "intro_long_zh": "开封市中心医院为国家卫健委协作网成员大型市属公立三级甲等综合医院，河道街总院直接坐落于鼓楼区包公湖畔，距离开封府、大相国寺与鼓楼商圈仅数分钟车程，设24小时急诊救治通道。请携护照挂号，紧急救护直拨120。",
+      "intro_long_en": "Listed in China's National Health Commission hospital network, Kaifeng Central Hospital is a major municipal Grade-3A public general hospital situated beside Lord Bao Lake in Gulou District—minutes from Kaifeng Prefecture, Daxiangguo Temple, and Drum Tower. Present your passport to register; dial 120 in emergencies.",
+      "services_zh": "市属公立三甲综合医院24小时急诊与门诊护照挂号导航（紧急医疗救援直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_dasong_yuhe_night_cruise",
+      "city": "kaifeng",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大宋御河水系画舫夜游（包公湖—龙亭湖宋韵桥梁水上游线）",
+      "name_en": "Song Imperial Canal (Dasong Yuhe) Illuminated Painted-Boat Night Cruise",
+      "aliases_zh": [
+        "开封大宋御河游船夜游",
+        "御河七角亭码头/西司码头夜游船"
+      ],
+      "aliases_en": [
+        "Dasong Yuhe River Night Cruise Kaifeng"
+      ],
+      "address_zh": "河南省开封市龙亭区与鼓楼区连通水系大宋御河各游船码头（龙亭/七角亭/西司码头）",
+      "address_en": "Longting, Qijiaoting & Xisi Piers along Dasong Imperial Canal, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_1822818635350532096.html",
+        "https://hct.henan.gov.cn/2025/06-20/3172099.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "冬季《东京梦华》休演期间，大宋御河封闭保暖画舫夜游（无冰封天气下）依然是夜赏汴京水城灯火的绝佳选择。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "贯通龙亭湖与包公湖、穿行11座仿宋古桥的“北方水城”画舫夜游",
+      "intro_short_en": "Illuminated Song-style painted boat cruise gliding beneath 11 historic-replica bridges.",
+      "intro_long_zh": "大宋御河作为开封“一渠六河”水系贯通核心景观带，连接龙亭湖、清明上河园与包公湖，乘仿宋木质画舫夜游其间，依次穿过虹桥等11座形态各异的宋风桥梁，两岸亭台水榭灯火辉煌并伴古筝宋词演艺，尽显“北方水城”神韵。",
+      "intro_long_en": "Connecting Longting Lake (near Qingming Riverside Garden) with Lord Bao Lake across central Kaifeng, the Dasong Imperial Canal night cruise carries passengers aboard lantern-lit Song-style painted boats under 11 reconstructed Song-era bridges lined with waterside pavilions and classical music performances.",
+      "booking": "recommended",
+      "booking_channel_zh": "“开封大宋御河”官方微信公众号或沿线游船码头（龙亭码头、西司码头等）现场购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_dongjing_menghua_water_show",
+      "city": "kaifeng",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《大宋·东京梦华》大型水上实景演出（景龙湖剧场）",
+      "name_en": "'Song Dynasty · Dongjing Menghua' Grand Waterborne Live Show",
+      "aliases_zh": [
+        "清明上河园《大宋·东京梦华》晚间实景演出"
+      ],
+      "aliases_en": [
+        "Splendor of Tokyo (Dongjing Menghua) Night Show Kaifeng"
+      ],
+      "address_zh": "河南省开封市龙亭区龙亭西路清明上河园景龙湖水上实景剧场",
+      "address_en": "Jinglong Lake Water Theatre, Longting West Road, Longting District, Kaifeng",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://paper.people.com.cn/rmrbhwb/html/2018-11/22/content_1894219.htm",
+        "https://www.chinanews.com.cn/tp/hd2011/2024/10-24/1127203.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "节假日与菊花文化节（10–11月）一票难求，务必提前数日在线选座购票，切勿先买日间门票到现场再补全价演出票。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "八首经典宋词串联的700名演员景龙湖水上实景巨制（购票含日间入园）",
+      "intro_short_en": "700-cast Song-poetry waterborne night show on Jinglong Lake (includes park entry).",
+      "intro_long_zh": "以八首脍炙人口的经典宋词与《清明上河图》画卷为蓝本，调动700余名演员在景龙湖真水亭台间恢弘演绎北宋汴京上元夜盛景、万国来朝与杨家将卫国豪情。购买《大宋·东京梦华》演出票即可享受当日免费入园，无需重复买日间大门票。",
+      "intro_long_en": "Structured around eight iconic Song Dynasty ci poems and Zhang Zeduan's scroll painting, 'Dongjing Menghua' mobilizes over 700 performers, illuminated pavilions, and imperial dragon boats across Jinglong Lake. Holding a show ticket grants complimentary daytime admission into Qingming Riverside Landscape Garden—saving a separate park ticket.",
+      "booking": "required",
+      "booking_channel_zh": "“清明上河园”官方微信公众号/小程序实名选座预订（演出票含日间免费提前入园权益）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_kf_kaifeng_museum",
       "city": "kaifeng",
       "category": "attraction",
@@ -434,6 +593,57 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_north_hsr_tourist_transfer",
+      "city": "kaifeng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "开封北站综合旅游咨询、宋都景区直通接驳与行李寄存服务区",
+      "name_en": "Kaifeng North HSR Tourist Inquiry, Scenic Bus & Luggage Locker Zone",
+      "aliases_zh": [
+        "开封北站旅游集散与直通车换乘点"
+      ],
+      "aliases_en": [
+        "Kaifeng North Station Scenic Shuttle & Baggage Service"
+      ],
+      "address_zh": "河南省开封市城乡一体化示范区四大街北端开封北站出站换乘广场",
+      "address_en": "Exit Transfer Plaza, Kaifeng North HSR Station, 4th Avenue North, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/gn/2026/05-02/10614749.shtml",
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若从郑州东或新郑机场方向乘郑开城际动车抵达“宋城路站”，同样可在站前换乘公交直赴各大宋韵景区。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "开封北高铁出站层自助行李寄存柜与直达清明上河园/万岁山的文旅专线点",
+      "intro_short_en": "Self-service baggage lockers & direct scenic bus hub outside Kaifeng North HSR Station.",
+      "intro_long_zh": "作为徐兰高铁进出开封的主门户，开封北站出站广场配套综合公交客运换乘区、自助行李寄存柜及节假日文旅志愿服务台，开通直达清明上河园、万岁山武侠城、龙亭与开封市博物馆的旅游公交专线，便利郑汴洛连线过境一日游旅客。",
+      "intro_long_en": "Serving bullet trains arriving in ~20 minutes from Zhengzhou East on the Xuzhou-Lanzhou High-Speed Railway, Kaifeng North HSR Station's arrivals plaza features self-service luggage lockers, tourist guidance booths, and direct municipal bus lines to Qingming Riverside Garden, Wansui Mountain, and Kaifeng Museum.",
+      "services_zh": "高铁出站自助行李寄存、清明上河园/万岁山旅游公交专线换乘与全域文旅问询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -513,6 +723,55 @@
       }
     },
     {
+      "id": "pl_kf_kaifeng_p15_luhuaxuan",
+      "city": "kaifeng",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "开封建业铂尔曼酒店露华轩中餐厅",
+      "name_en": "Luhuaxuan Chinese Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "河南省开封市龙亭区龙亭北路16号开封建业铂尔曼酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://pullman.accor.com/zh/hotels/kaifeng/8509/restaurants/r002.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "开封建业铂尔曼酒店在龙亭区龙亭北路16号。露华轩中餐厅介绍融合豫菜与粤菜。",
+      "intro_long_en": "Luhuaxuan Chinese Restaurant combines Henan and Cantonese cuisine.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_kf_kaifeng_prefecture",
       "city": "kaifeng",
       "category": "attraction",
@@ -586,6 +845,252 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_shudian_street_cultural_quarter",
+      "city": "kaifeng",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "开封书店街历史文化商业街（百年书肆文创与老字号花生糕手信街）",
+      "name_en": "Kaifeng Shudian Street (Century-Old Bookshop Lane & Song Heritage Gift Street)",
+      "aliases_zh": [
+        "开封书店街",
+        "书店街宋韵文创与老字号步行街"
+      ],
+      "aliases_en": [
+        "Bookstore Street Historic Shopping Lane Kaifeng"
+      ],
+      "address_zh": "河南省开封市鼓楼区书店街（北起东西大街、南接鼓楼广场历史商业步行街）",
+      "address_en": "Shudian Street (Between Dongxi St & Drum Tower Plaza), Gulou District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_1822818635350532096.html",
+        "https://hct.henan.gov.cn/2025/06-20/3172099.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购开封花生糕与麻辣花生请认准书店街固定门面老字号直营店，避免路边无厂址散装糕点受潮碎裂。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "清代传承至今的青石板文化商业老街，云集书肆文房、北宋官瓷与花生糕老字号",
+      "intro_short_en": "Qing-era cobblestone bookshop street famous for Song-porcelain gifts & peanut pastries.",
+      "intro_long_zh": "开封书店街纵贯大相国寺与鼓楼商圈之间，延续三百余年书局笔庄林立的文脉风貌，两侧分布百年书店、朱仙镇年画老铺、北宋官瓷茶器文创馆以及深受游客青睐的开封传统手工花生糕、兴盛德花生正规专卖老店。",
+      "intro_long_en": "Running north from Drum Tower Plaza toward Daxiangguo Temple, 300-year-old Shudian Street ('Bookstore Street') lines its flagstone pedestrian promenade with heritage bookshops, calligraphy-brush stores, Northern Song Guan-celadon ceramic boutiques, and time-honored Kaifeng peanut-brittle pastry shops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_songdu_imperial_city_visitor_center",
+      "city": "kaifeng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "宋都皇城旅游度假区游客服务中心（龙亭—清园片区官方行李寄存与集散大厅）",
+      "name_en": "Songdu Imperial City Resort Official Visitor & Luggage Storage Center",
+      "aliases_zh": [
+        "开封龙亭湖片区游客服务中心",
+        "清明上河园迎宾门游客中心行李寄存处"
+      ],
+      "aliases_en": [
+        "Songdu Imperial City & Qingming Garden Visitor Service Center"
+      ],
+      "address_zh": "河南省开封市龙亭区龙亭西路宋都皇城旅游度假区核心入口（紧邻清明上河园与龙亭公园）",
+      "address_en": "Longting West Road Core Plaza (Beside Qingming Garden & Dragon Pavilion), Kaifeng",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_1822818635350532096.html",
+        "https://www.chinanews.com.cn/sh/2026/08-25/10684000.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若计划看完晚间21:20散场的《大宋·东京梦华》直接去开封北站乘末班高铁，请提前确认寄存处夜间最晚取件时间。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "清明上河园与龙亭湖景区群核心官方游客大厅，提供大件行李寄存与票务协助",
+      "intro_short_en": "Central official visitor hall for Qingming Garden & Dragon Pavilion with luggage storage.",
+      "intro_long_zh": "坐落于开封古城北侧龙亭湖核心景区圈的宋都皇城旅游度假区及清明上河园迎宾门官方游客服务中心，为退房后继续看夜场演出或从郑州/洛阳当日往返的旅客提供规范大件行李寄存、护照实名核验咨询与多景区联游路线规划。",
+      "intro_long_en": "Anchoring the Songdu Imperial City resort cluster around Longting Lake—within walking distance of Qingming Riverside Landscape Garden, Dragon Pavilion Park, and Dasong Imperial Canal—this official visitor service center provides large-luggage storage, foreign-passport ticket assistance, stroller/wheelchair loans, and late-night exit transport guidance.",
+      "services_zh": "核心景区群大件行李箱寄存、护照人工票务协助、轮椅童车便民借用与夜场交通指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_w37s_bianxiu_hall",
+      "city": "kaifeng",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "开封汴绣厂展销大厅",
+      "name_en": "Kaifeng Bian Embroidery Sales Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "开封市顺河回族区穆家桥街88号开封汴绣厂内展销大厅",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "顺河回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shunhequ.gov.cn/kfsshhzqwz/c00216/pc/content/content_2119956607052476416.html",
+        "https://www.shunhequ.gov.cn/kfsshhzqwz/c00004/1994325084076752896/CLKknhsZ.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "政府公开介绍列具体展销场所，未核实时经营。",
+      "subcategory": "heritage_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "汴绣厂内有常设作品展销厅。",
+      "intro_short_en": "Embroidery sales hall inside the factory.",
+      "intro_long_zh": "汴绣厂内有常设作品展销厅。区政府列书签、丝巾等文创品类。",
+      "intro_long_en": "Embroidery sales hall inside the factory. The district lists bookmarks and scarves among factory products.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_xingguang_tiandi_tax_refund",
+      "city": "kaifeng",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "开封星光天地购物中心（河南省官方备案离境退税商店入驻商场）",
+      "name_en": "Kaifeng Starlight Place Mall (Henan Registered Departure Tax Refund Store)",
+      "aliases_zh": [
+        "开封星光天地",
+        "星光天地A馆小米之家离境退税店"
+      ],
+      "aliases_en": [
+        "Xingguang Tiandi Shopping Mall Kaifeng"
+      ],
+      "address_zh": "河南省开封市龙亭区黄河路北段99号（星光天地购物中心A馆一楼A1-009E退税门店）",
+      "address_en": "No. 99 North Section of Huanghe Road, Longting District, Kaifeng, Henan",
+      "address_source": "official",
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://hnsswt.henan.gov.cn/2025/11-28/3268587.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://hnsswt.henan.gov.cn/2025/11-28/3268587.html",
+        "https://www.ha.chinanews.com.cn/news/hncj/2025/1201/64657.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "河南省离境退税口岸位于郑州新郑国际机场T2国际出发261号厅中国银行柜台（自开封宋城路站乘郑开城际可便捷衔接新郑机场）。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "开封西区现代购物中心，入驻河南省商务厅备案开封离境退税数码门店",
+      "intro_short_en": "Modern Kaifeng mall housing Henan's officially registered Kaifeng tax-refund store.",
+      "intro_long_zh": "位于开封市黄河路北段99号的星光天地购物中心是开封新区核心现代商业综合体，场内A馆一楼A1-009E（小米之家开封第一分公司）列入河南省商务厅《河南省离境退税信息指引》官方名录，外籍旅客选购国产智能数码产品满200元可凭护照开具离境退税单。",
+      "intro_long_en": "Located at No. 99 North Huanghe Road in Longting District, Starlight Place (Xingguang Tiandi) is a flagship modern shopping mall housing Kaifeng's officially registered Departure Tax Refund store (Xiaomi Home, Hall A 1F Unit A1-009E, per Henan Department of Commerce's Nov 2025 directory), with VAT refunds processed at Zhengzhou Xinzheng Airport T2.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_zhuxianzhen_woodblock_prints",
+      "city": "kaifeng",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "朱仙镇木版年画国家级非遗老字号作坊街区（中国木版年画鼻祖）",
+      "name_en": "Zhuxianzhen Woodblock New Year Prints National ICH Heritage Workshops",
+      "aliases_zh": [
+        "开封朱仙镇木版年画社与天成老店作坊",
+        "朱仙镇启封故园非遗年画街"
+      ],
+      "aliases_en": [
+        "Zhuxianzhen Woodblock Printmaking Studios Kaifeng"
+      ],
+      "address_zh": "河南省开封市祥符区朱仙镇木版年画非遗街区及鼓楼区书店街直营老字号门店",
+      "address_en": "Zhuxianzhen Printmaking Street (Xiangfu District) & Shudian Street Shops, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "祥符区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xiangfuqu.gov.cn/kfsxfqwz/msyc/pc/content/content_1878635824010838016.html",
+        "https://www.longting.gov.cn/ltq/c00870/pc/content/content_2028650199411896320.html",
+        "https://www.ihchina.cn/project_details/9730.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "朱仙镇木版年画为国家级非遗代表，选购单张宣纸年画建议请店方配硬纸画筒防折损。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "首批国家级非遗、中国木版年画鼻祖“朱仙镇木版年画”梨木雕版套印工坊",
+      "intro_short_en": "First-batch National ICH Zhuxianzhen pear-woodblock polychrome printmaking workshops.",
+      "intro_long_zh": "肇始于北宋东京门神纸画、鼎盛于明清的开封朱仙镇木版年画被奉为中国四大木版年画鼻祖，列入首批国家级非物质文化遗产。朱仙镇古镇老作坊及市区书店街直营店支持亲手刷印梨木古版，并选购五色套印门神与宋风卷轴年画。",
+      "intro_long_en": "Originating in Northern Song Dynasty Kaifeng and listed in China's first batch of National Intangible Cultural Heritage in 2006, Zhuxianzhen Woodblock New Year Prints represent China's oldest woodblock printmaking tradition—offering hands-on pear-woodblock rubbing experiences and rolled mineral-ink door-god prints.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

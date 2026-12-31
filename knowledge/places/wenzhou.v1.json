@@ -991,9 +991,9 @@
       "name_en": "Wenzhou Museum Self-service Lockers",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "温州市鹿城区市府路温州博物馆内",
+      "address_zh": "温州市鹿城区市府路491号温州博物馆内",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1004,7 +1004,9 @@
       },
       "official_url": "https://www.wzmuseum.cn/Col/Col22/Index.aspx",
       "sources": [
-        "https://www.wzmuseum.cn/Col/Col22/Index.aspx"
+        "https://www.wzmuseum.cn/Col/Col22/Index.aspx",
+        "https://www.wzmuseum.cn/Art/Art_20/Art_20_4672.aspx",
+        "https://wzjgdj.wenzhou.gov.cn/col/col1229739660/art/2026/art_8daef1b0258c4afd9ffff1a6e3763aac.html"
       ],
       "checked_on": "2026-12-30",
       "confidence": "medium",
@@ -1026,6 +1028,106 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_w86t_energy_museum",
+      "city": "wenzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "温州之光能源博物馆",
+      "name_en": "Wenzhou Light Energy Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "温州市飞霞南路3号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wzast.wenzhou.gov.cn/art/2024/9/20/art_1340938_58920712.html",
+      "sources": [
+        "https://wzast.wenzhou.gov.cn/art/2024/9/20/art_1340938_58920712.html",
+        "https://hzjl.sh.gov.cn/n1315/20260928/4f247486684440c4a2a09b7e2342243a.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东屿电厂旧厂房改造的能源科普场馆。",
+      "intro_short_en": "Explore energy technology in a former power plant.",
+      "intro_long_zh": "温州科协2024年公布的体验馆资料列飞霞南路3号及预约方式。2026年资料确认同址的园区。出发前另查馆方当期预约和入馆安排。",
+      "intro_long_en": "A 2024 science association listing gives 3 Feixia South Road and reservation information. More recent coverage confirms the park address. Check the museum’s current booking rules separately.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_w86t_shang_palace",
+      "city": "wenzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "温州香格里拉香宫中餐厅",
+      "name_en": "Shang Palace at Shangri-La Wenzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "温州市香源路1号温州香格里拉",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/wenzhou/shangrila/dining/",
+      "sources": [
+        "https://www.shangri-la.com/cn/wenzhou/shangrila/dining/",
+        "https://www.shangri-la.com/cn/wenzhou/shangrila/about/map-directions/?urlAlias=hotel-limousine",
+        "https://www.shangri-la.com/cn/wenzhou/shangrila/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "chinese",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店餐饮页将香宫列为中餐厅。",
+      "intro_short_en": "Shang Palace is the Chinese restaurant at Shangri-La Wenzhou.",
+      "intro_long_zh": "酒店餐饮页将香宫列为中餐厅。酒店介绍列出瓯菜与粤菜，具体菜品请向餐厅核实。",
+      "intro_long_en": "Shang Palace is the Chinese restaurant at Shangri-La Wenzhou. The hotel lists Wenzhou and Cantonese cuisines. Ask about the current menu.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

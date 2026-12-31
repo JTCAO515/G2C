@@ -1,0 +1,765 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhanjiang",
+  "places": [
+    {
+      "id": "pl_zhanjiang_chikan_old_street",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赤坎老街（古商埠骑楼群·《隐秘的角落》取景地）",
+      "name_en": "Chikan Old Street (Guangzhouwan Arcade Quarter & Ancient Wharves)",
+      "aliases_zh": [
+        "赤坎古商埠",
+        "三民路历史文化街区"
+      ],
+      "aliases_en": [
+        "Chikan Historic Commercial Port",
+        "Sanmin Road Old Quarter"
+      ],
+      "address_zh": "广东省湛江市赤坎区三民路片区（民主路、民权路、民族路、大通街及古码头一带）",
+      "address_en": "Sanmin Rd Quarter (Minzhu Rd, Minquan Rd, Minzu Rd & Datong St), Chikan District, Zhanjiang, Guangdong",
+      "address_source": null,
+      "district_zh": "赤坎区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://global.chinadaily.com.cn/a/202409/24/WS66f2ada2a310f1265a1c496c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/tsg/content/post_1897877.html",
+        "https://global.chinadaily.com.cn/a/202409/24/WS66f2ada2a310f1265a1c496c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "老街巷道狭窄且仍有原住民居住，建议步行Citywalk漫游；步行至寸金桥公园与湛江市博物馆仅约15分钟。",
+      "subcategory": "landmark",
+      "hours_zh": "街区全天开放（街内文博小馆、老字号小吃铺与独立咖啡馆多在 08:30-18:00 营业）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/tsg/content/post_1897877.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区全年免费免预约开放（部分小型私人陈列馆按现场指引参观）",
+        "booking_url": null
+      },
+      "intro_short_zh": "浓缩近代“广州湾”百年商埠风云的南洋法式混搭骑楼老街",
+      "intro_short_en": "Zhanjiang's atmospheric Guangzhouwan-era arcade neighborhood",
+      "intro_long_zh": "赤坎自宋代成集、清康熙解除海禁后商船云集，近代法租界“广州湾”时期更兴建起融合岭南骑楼与法式欧陆山花的“三民路”百年商埠街群。漫步大通街与和平路，既能寻访踏浪入城历史的清代古码头石阶、水仙庙、广州湾商会旧址及《隐秘的角落》“本原堂”取景地，也能品尝牛腩粉、虾饼、木叶搭与田艾籺等地道老城早点。",
+      "intro_long_en": "Once a bustling maritime trading port during the Qing dynasty and the French leased-territory era of Kouang-Tchéou-Wan (Guangzhouwan), Chikan Old Street preserves weathered pastel arcades, the historic Guangzhouwan Chamber of Commerce, ancient stepped stone wharves, and nostalgic lanes featured in the hit series 'The Bad Kids'—all alive with sizzling prawn-fritter stalls and local coffee shops.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:30-11:30吃赤坎老街早餐并顺游湛江市博物馆，或午后15:00-18:00柔光下街拍骑楼最佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_crowne_plaza_hotel",
+      "city": "zhanjiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "湛江皇冠假日酒店",
+      "name_en": "Crowne Plaza Zhanjiang",
+      "aliases_zh": [
+        "湛江开发区皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "IHG Crowne Plaza Zhanjiang"
+      ],
+      "address_zh": "广东省湛江市经济技术开发区乐山大道31号",
+      "address_en": "31 Leshan Ave, Economic & Technological Development Zone, Zhanjiang, Guangdong 524022",
+      "address_source": "official",
+      "district_zh": "霞山区 / 经开区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://digital.ihg.com/is/content/ihg/crowne-plaza-zhanjiang-4964631577-original?fmt=pdf"
+        ]
+      },
+      "official_url": "https://digital.ihg.com/is/content/ihg/crowne-plaza-zhanjiang-4964631577-original?fmt=pdf",
+      "sources": [
+        "https://digital.ihg.com/is/content/ihg/crowne-plaza-zhanjiang-4964631577-original?fmt=pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前往金沙湾或霞山海滨公园打车均约10-15分钟。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "洲际（IHG）旗下老牌国际高星级酒店，位于湛江中轴CBD乐山大道",
+      "intro_short_en": "An established IHG business-and-leisure hotel on Leshan Avenue CBD",
+      "intro_long_zh": "湛江皇冠假日酒店坐落于湛江经济技术开发区核心干道乐山大道31号，处于赤坎区与霞山区两大主城片区中点，驱车前往金沙湾、广州湾法国公使署旧址或上海湾大桥赴吴川国际机场均十分顺畅。酒店配有户外园林泳池、皇冠行政酒廊及口碑地道的粤式早茶中餐厅。",
+      "intro_long_en": "Situated along Leshan Avenue in Zhanjiang's central business corridor midway between Chikan and Xiashan districts, Crowne Plaza Zhanjiang offers IHG international hospitality, spacious rooms, a resort-style outdoor pool, and popular Cantonese dim sum—with quick bridge access toward Zhanjiang Wuchuan International Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_guangzhouwan_french_street",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广州湾法国公使署旧址与霞山法式风情街",
+      "name_en": "Former French Commissioner's Office of Kouang-Tchéou-Wan & Xiashan French Heritage Street",
+      "aliases_zh": [
+        "广州湾法国公使署旧址",
+        "霞山海滨一路法式建筑群"
+      ],
+      "aliases_en": [
+        "Guangzhouwan French Legation Former Site",
+        "Kouang-Tcheou-Wan Heritage Quarter"
+      ],
+      "address_zh": "广东省湛江市霞山区海滨一路3号（延伸至延安路维多尔天主教堂历史街区）",
+      "address_en": "3 Haibin 1st Rd (extending to Yan'an Rd St. Victor's Catholic Church), Xiashan District, Zhanjiang, Guangdong",
+      "address_source": "official",
+      "district_zh": "霞山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_2217311.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_2217311.html",
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_1710252.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与霞山东风海鲜市场、海滨码头（往特呈岛渡口）同处霞山老海滨核心区，步行或短途打车仅5-10分钟。",
+      "subcategory": "history",
+      "hours_zh": "法国公使署旧址展馆：周二至周日 09:00-16:30（16:00停止入场），周一闭馆；霞山法式风情街区全天可漫步",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_2217311.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，进入公使署旧址展馆需凭有效身份证件/护照现场登记核验",
+        "booking_url": null
+      },
+      "intro_short_zh": "见证1899-1945年法租界“广州湾”历史的1903年法式券廊官邸旧址",
+      "intro_short_en": "Built in 1903 during the French leased-territory era of Kouang-Tchéou-Wan",
+      "intro_long_zh": "广州湾法国公使署旧址始建于1903年（清光绪二十九年），采用典型近代法式热带殖民地三层/二层砖混外券廊结构，隔海滨一路正对椰影婆娑的霞山海滨公园。周边步行数分钟即可串联法军指挥部旧址、东方汇理银行旧址及1903年哥特式双钟楼维多尔天主教堂，完整呈现湛江近代开埠与抗法收复历史。",
+      "intro_long_en": "Facing palm-lined Haibin Park in Xiashan District, the 1903 Former French Commissioner's Office preserves arched verandas and exhibition halls chronicling Zhanjiang's half-century as the French leased territory of Kouang-Tchéou-Wan. A short walk along nearby Yan'an Road links the former French Military Headquarters, Banque de l'Indochine building, and twin-spired Gothic St. Victor's Catholic Church.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日白天15:00前抵达可入馆看展，随后步行前往附近渔人码头/东风海鲜市场吃晚餐。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_huguangyan",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "湖光岩风景区（雷琼世界地质公园玛珥湖）",
+      "name_en": "Huguangyan Scenic Area (UNESCO Global Geopark Maar Lake)",
+      "aliases_zh": [
+        "湖光岩玛珥湖",
+        "雷琼世界地质公园湛江园区"
+      ],
+      "aliases_en": [
+        "Huguangyan Maar Lake",
+        "Leiqiong UNESCO Global Geopark Huguangyan"
+      ],
+      "address_zh": "广东省湛江市麻章区湖光镇湖光岩风景区",
+      "address_en": "Huguang Town, Mazhang District, Zhanjiang, Guangdong",
+      "address_source": null,
+      "district_zh": "麻章区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhanjiang.gov.cn/zjsfw/bmdh/hgy/zwgk/tzgg/content/post_2147227.html",
+          "https://regional.chinadaily.com.cn/en/zhanjiangspecial_3.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/hgy/zwgk/tzgg/content/post_2147227.html",
+        "https://regional.chinadaily.com.cn/en/zhanjiangspecial_3.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距湛江西站与赤坎/霞山市区均约20-30分钟车程；湖水严禁游泳垂钓，林荫茂密建议携带防蚊喷雾。",
+      "subcategory": "landmark",
+      "hours_zh": "每日约 07:30-18:00（节假日或特殊活动期间以湖光岩风景区管理局实时公告为准）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/hgy/zwgk/tzgg/content/post_2147227.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或“湖光岩风景区”官方微信公众号购票（成人大门票参考50元，环湖观光车按需另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界罕见的低平火山口“玛珥湖”世界地质奇观，16万年火山岩壁环抱清澈碧湖、热带…",
+      "intro_short_en": "A rare 160,000-year-old volcanic Maar Lake inside the Leiqiong UNESCO Global Geopark",
+      "intro_long_zh": "湖光岩核心为距今约14万至16万年前平地火山蒸汽岩浆爆发后冷却塌陷形成的典型“玛珥湖”（Maar Lake），与德国艾菲尔地区玛珥湖齐名，湖底沉积泥层被地质学界誉为记录地球古气候变迁的“天然年鉴”。全长约7公里的环湖绿道绿树成荫，串联火山地质博物馆、高耸火山碎屑岩剖面、隋唐古刹楞严寺及白衣庵摩崖石刻。",
+      "intro_long_en": "Formed roughly 140,000–160,000 years ago by a phreatomagmatic volcanic explosion, Huguangyan's spring-fed Maar Lake is the crown jewel of the Leiqiong UNESCO Global Geopark. Scientists prize its deep lakebed sediments as a 'natural archive' of paleoclimate history, while visitors enjoy a shaded 7 km lakeside trail passing dramatic volcanic-tuff cliffs, the Volcanic Geology Museum, and cliffside Lengyan Temple.",
+      "visit_minutes": 180,
+      "best_time_zh": "全年皆宜，11月至次年4月旱季气候温暖清爽，最适合环湖漫步或骑行吸氧。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_jinshawan",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "金沙湾滨海休闲旅游区（观海长廊·海滨浴场）",
+      "name_en": "Jinshawan Seaside Promenade & Beach",
+      "aliases_zh": [
+        "金沙湾观海长廊",
+        "金沙湾海滨浴场"
+      ],
+      "aliases_en": [
+        "Jinsha Bay Coastal Leisure Tourism Zone",
+        "Jinshawan Beach"
+      ],
+      "address_zh": "广东省湛江市赤坎区观海北路8号",
+      "address_en": "8 Guanhai North Rd, Chikan District, Zhanjiang, Guangdong",
+      "address_source": "official",
+      "district_zh": "赤坎区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/a/201712/13/WS5b78512b498e855160e8d621.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zfxwfbh/content/post_2005281.html",
+        "https://cghzf.zhanjiang.gov.cn/xwdt/gzdt/content/post_1589990.html",
+        "https://govt.chinadaily.com.cn/a/201712/13/WS5b78512b498e855160e8d621.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "马路对面即是湛江民大喜来登酒店与万象金沙湾广场，吃烤生蚝、喝冷饮与冲洗十分方便。",
+      "subcategory": "park",
+      "hours_zh": "观海长廊全天24小时开放（海滨浴场安全救生看护与水上运动项目按日间现场公示时段开放）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zfxwfbh/content/post_2005281.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "沙滩及观海长廊全年免费开放；帆板、皮划艇等水上运动中心项目按项收费",
+        "booking_url": null
+      },
+      "intro_short_zh": "湛江最具活力的热带椰林城市白沙滩，2.65公里观海长廊正对湛江海湾大桥",
+      "intro_short_en": "Zhanjiang's signature urban white-sand beach and 2.65 km coconut-palm promenade overlooki…",
+      "intro_long_zh": "金沙湾滨海休闲旅游区地处赤坎区东海岸，拥有细腻平缓的天然沙滩浴场、热带棕榈椰林草坪、水上运动中心以及以湛江籍跳水奥运冠军劳丽诗为原型的“奥运女神”雕塑广场。面朝碧波荡漾的麻斜海与宏伟的湛江海湾大桥，背靠喜来登与万象金沙湾摩天楼群，是感受粤西热带海湾慢生活的城市客厅。",
+      "intro_long_en": "Stretching 2.65 kilometers along Chikan's eastern bayfront, Jinshawan pairs a clean urban swimming beach and swaying coconut groves with the Olympic Goddess Plaza honoring Zhanjiang's world diving champions. Framing sweeping views across the water toward Zhanjiang Bay Bridge, it comes alive at sunrise and sunset with joggers, paddleboarders, and seaside oyster lounges.",
+      "visit_minutes": 120,
+      "best_time_zh": "清晨海上日出或傍晚17:00-20:00吹海风踏浪最为惬意，冬季正午亦温暖宜人。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_museum",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "湛江市博物馆",
+      "name_en": "Zhanjiang Museum",
+      "aliases_zh": [
+        "赤坎寸金桥湛江博物馆"
+      ],
+      "aliases_en": [
+        "Zhanjiang Municipal Museum"
+      ],
+      "address_zh": "广东省湛江市赤坎区南方路50号（寸金桥公园西侧）",
+      "address_en": "50 Nanfang Rd (beside Cunjinqiao Park), Chikan District, Zhanjiang, Guangdong",
+      "address_source": "official",
+      "district_zh": "赤坎区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/bwg/"
+        ]
+      },
+      "official_url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/bwg/",
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/bwg/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与赤坎老街相距仅约1-1.5公里，适合组合成赤坎人文半日游。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆），周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/bwg/",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，凭本人有效身份证件/护照现场核验或登记入馆",
+        "booking_url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/zdlyxxgk/whjgxxgk/bwg/"
+      },
+      "intro_short_zh": "坐落于寸金桥公园畔的城市历史总馆，系统梳理汉代徐闻海丝古港、雷州石狗民俗与近代…",
+      "intro_short_en": "Zhanjiang's municipal history museum beside Cunjinqiao Park",
+      "intro_long_zh": "湛江市博物馆建于1960年，主馆采用庄重的苏式尖塔红星造型矗立于赤坎寸金桥公园西侧。馆内常设《从广州湾到湛江——湛江开埠百年历史展览》、《湛江人民抗法斗争陈列》、古代海上丝绸之路沉船外销瓷、南方铜鼓以及憨态可掬的国家级非遗雷州石狗雕刻，建议在逛赤坎老街前先来此理顺历史脉络。",
+      "intro_long_en": "Crowned by a distinctive 1960s spire beside Chikan's Cunjinqiao Park, Zhanjiang Museum provides essential context before exploring the city's historic streets—featuring permanent galleries on the Guangzhouwan treaty-port era, local anti-colonial resistance, Han-dynasty Maritime Silk Road trade ceramics, bronze drums, and Leizhou Peninsula volcanic-stone guardian dogs.",
+      "visit_minutes": 90,
+      "best_time_zh": "夏季午后避暑看展极佳，出馆后可顺穿寸金桥公园步行前往赤坎老街。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_naozhou_island",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "硇洲岛（1899年水晶磨镜硇洲灯塔·那晏海石滩）",
+      "name_en": "Naozhou Volcanic Island & Historic 1899 French Crystal Lighthouse",
+      "aliases_zh": [
+        "硇洲灯塔",
+        "湛江硇洲火山岛"
+      ],
+      "aliases_en": [
+        "Naozhou Island",
+        "Naozhou Lighthouse"
+      ],
+      "address_zh": "广东省湛江市麻章区（湛江经开区）硇洲镇（由东海岛东南码头乘船登岛）",
+      "address_en": "Naozhou Town, Zhanjiang Economic & Technological Development Zone (ferry via Donghai Island Dongnan Wharf), Zhanjiang",
+      "address_source": null,
+      "district_zh": "经开区（硇洲镇）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_1594496.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_1594496.html",
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/mpost_1521333.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从湛江市区打车或自驾至东海岛东南码头约50-60分钟，建议将车辆停在东南码头乘快艇/水上巴士（约15-20分钟）轻装上岛，再租电动车或包三轮观光车环岛。",
+      "subcategory": "landmark",
+      "hours_zh": "海岛全天开放（东南码头⇄硇洲岛客渡船通常日间运营、傍晚收航，具体末班船以码头当日时刻表为准）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_1594496.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上岛、那晏海石滩及外观硇洲灯塔免收大门票；东海岛东南码头乘水上巴士/客轮单程参考约11-16元（车客渡轮单程约8元/人，车辆过海另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国第一大火山岛，矗立着1899年法建世界级水晶磨镜古灯塔",
+      "intro_short_en": "China's largest volcanic island, crowned by an iconic 1899 French crystal-lens stone ligh…",
+      "intro_long_zh": "硇洲岛由约20-50万年前海底火山喷发造就，岛东南马鞍山巅耸立着1899年（清光绪二十五年）法国人设计建造的麻石叠砌硇洲灯塔——与伦敦、好望角灯塔并称世界著名水晶磨镜灯塔（全国重点文物保护单位）。东岸那晏海石滩上漆黑的柱状玄武岩直面南海惊涛拍岸，岛上还存有南宋末代皇朝翔龙书院遗迹与肥美的硇洲青龙虾、鲍鱼渔港。",
+      "intro_long_en": "Born from ancient submarine volcanic eruptions off Zhanjiang's southeast coast, Naozhou Island is home to the 1899 Naozhou Lighthouse—a National Key Cultural Relic renowned as one of the world's historic cut-crystal Fresnel-lens stone lighthouses. Visitors circle the island to photograph roaring Pacific swells crashing against black basalt columns at Nayan Beach, Song-dynasty royal-exile relics",
+      "visit_minutes": 300,
+      "best_time_zh": "4-6月及9-11月风平浪静、阳光通透最宜出海登岛；7-9月需避开南海台风过境期。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_pineapple_sea_dengloujiao",
+      "city": "zhanjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "徐闻“菠萝的海”与南极村灯楼角（中国大陆最南端20°13′N）",
+      "name_en": "Xuwen 'Pineapple Sea' & Dengloujiao Mainland Southernmost Point (20°13′N)",
+      "aliases_zh": [
+        "曲界菠萝的海",
+        "中国大陆南极村灯楼角"
+      ],
+      "aliases_en": [
+        "Sea of Pineapples Xuwen",
+        "Nanjicun Dengloujiao Cape"
+      ],
+      "address_zh": "广东省湛江市徐闻县曲界镇（菠萝的海七彩田园）及角尾乡南极村灯楼角",
+      "address_en": "Qujie Town (Pineapple Sea) & Dengloujiao Cape, Jiaowei Township, Xuwen County, Zhanjiang, Guangdong",
+      "address_source": null,
+      "district_zh": "徐闻县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202103/02/WS603d8d61a31024ad0baabff9.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_1424472.html",
+        "https://www.chinadaily.com.cn/a/202103/02/WS603d8d61a31024ad0baabff9.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距湛江市区约2-2.5小时车程，非常适合自驾经徐闻港前往海口前预留大半天顺路打卡；灯楼角毗邻国家级珊瑚礁自然保护区，严禁捡拾或破坏活体珊瑚。",
+      "subcategory": "park",
+      "hours_zh": "开放式田园与海岸岬角全天开放（日间游览及灯楼角日落时段最佳）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/whgdj/zwgk/gzdt/content/post_1424472.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "菠萝的海观景带与南极村灯楼角均免费开放（果园采摘与古盐田/民宿体验按实际消费结算；切勿私自踩踏采挖珊瑚礁保护区）",
+        "booking_url": null
+      },
+      "intro_short_zh": "火山红土上绵延35万亩的“菠萝的海”大地调色盘，一路向南直抵北纬20°13′中…",
+      "intro_short_en": "Rolling red-earth hills blanketed by 350,000 mu of pineapple fields in Qujie Town",
+      "intro_long_zh": "中国每三颗菠萝就有一颗产自湛江徐闻：曲界镇缓坡火山红土地上，逾35万亩菠萝田与白色大风车交织出《中国国家地理》盛赞的“菠萝的海”大地艺术。继续南行至角尾乡南极村灯楼角（北纬20°13′），琼州海峡与北部湾两股海流在此呈“V”字相拥激起奇妙“合水线”，岸畔矗立着清光绪法国古灯塔旧址、现代六角灯塔与珊瑚石老渔屋。",
+      "intro_long_en": "Producing roughly a third of China's pineapples, Xuwen's Qujie Town unfolds across crimson volcanic hills in a patchwork 'Sea of Pineapples' dotted with white wind turbines. Continuing southwest to Jiaowei Township reaches Dengloujiao (20°13′N), Mainland China's geographic southernmost point",
+      "visit_minutes": 240,
+      "best_time_zh": "每年2月下旬至5月上旬为菠萝集中成熟采收季，田野色彩最绚丽、果香弥漫；灯楼角退潮及傍晚日落最出片。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_sheraton_hotel",
+      "city": "zhanjiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "湛江民大喜来登酒店",
+      "name_en": "Sheraton Zhanjiang Hotel",
+      "aliases_zh": [
+        "金沙湾喜来登酒店",
+        "湛江喜来登酒店"
+      ],
+      "aliases_en": [
+        "Zhanjiang Sheraton"
+      ],
+      "address_zh": "广东省湛江市赤坎区海滨大道北128号",
+      "address_en": "128 Haibin Ave North, Chikan District, Zhanjiang, Guangdong 524044",
+      "address_source": "official",
+      "district_zh": "赤坎区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com.cn/hotels/zhasi-sheraton-zhanjiang-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com.cn/hotels/zhasi-sheraton-zhanjiang-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com.cn/hotels/zhasi-sheraton-zhanjiang-hotel/overview/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "预订时优先选择“海景房（Ocean View）”，清晨足不出户即可欣赏壮丽海上日出。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "占据金沙湾头排海景的万豪系国际豪华地标酒店，过街即踏入椰林白沙滩",
+      "intro_short_en": "Zhanjiang's premier bayfront Marriott hotel right across from Jinshawan Beach",
+      "intro_long_zh": "湛江民大喜来登酒店坐落于赤坎区金沙湾观海长廊核心地段，与天然海滨浴场仅一街之隔，毗邻万象金沙湾购物广场。海景客房可无遮挡俯瞰湛江海湾与跨海大桥日出，配备室内外双泳池、行政酒廊及粤菜海鲜中餐厅，前往赤坎老街仅约10分钟车程，是外国游客度假下榻的首选。",
+      "intro_long_en": "Commanding prime waterfront views along Chikan's Jinshawan Promenade, Sheraton Zhanjiang Hotel places guests steps from white-sand beaches, seaside dining, and MixC Jinshawan Mall. Ocean-view rooms look directly toward sunrise over Zhanjiang Bay Bridge, backed by indoor and outdoor pools and reliable international guest support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_techeng_island_marine",
+      "city": "zhanjiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "特呈岛古红树林渔岛漫游与湛江湾渡海体验",
+      "name_en": "Techeng Island Ancient Mangroves & Zhanjiang Bay Ferry Experience",
+      "aliases_zh": [
+        "特呈岛国家级海洋公园",
+        "霞山渡轮游特呈岛"
+      ],
+      "aliases_en": [
+        "Techeng Island Marine Park",
+        "Zhanjiang Bay Ferry to Techeng Island"
+      ],
+      "address_zh": "广东省湛江市霞山区爱国街道特呈岛（自霞山渔人码头或海滨码头乘渡船约10分钟登岛）",
+      "address_en": "Techeng Island, Xiashan District (10-min ferry from Xiashan Fisherman's Wharf or Haibin Pier), Zhanjiang, Guangdong",
+      "address_source": null,
+      "district_zh": "霞山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhanjiang.gov.cn/zjwl/content/post_1873755.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhanjiang.gov.cn/zjwl/content/post_1873755.html",
+        "https://www.zhanjiang.gov.cn/gcfg/content/post_1755828.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "登船码头紧邻霞山海滨公园与广州湾法国公使署旧址，非常适合与霞山法式风情街串联成轻松的一日海湾漫游。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "海岛全天开放（霞山海滨码头/渔人码头客渡船主要于日间高频往返，请注意傍晚返程末班船时间）",
+      "hours_source": "https://www.zhanjiang.gov.cn/zjwl/content/post_1873755.html",
+      "intro_short_zh": "从霞山海滨乘船10分钟即达的湾心原生态小岛，环岛寻访五百年“盆景式”古红树林群…",
+      "intro_short_en": "Just a 10-minute harbor ferry from downtown Xiashan, this tranquil bay island shelters 50…",
+      "intro_long_zh": "“特呈”为古越语“吉祥和谐之地”，小岛静卧于湛江港湾中央天然避风水域，与霞山法式风情街隔海相望。乘渡船横越海湾可远眺繁忙港口巨轮与海湾大桥；登岛后无需长途跋涉，沿海岸栈道即可观赏罕见的数百年树龄古白骨壤红树林国家级海洋公园湿地、红色铁质火山岩滩涂与渔民晾晒鱼干的恬静图景。",
+      "intro_long_en": "Floating peacefully inside Zhanjiang Bay just 2.8 nautical miles off Xiashan's waterfront, Techeng Island offers an effortless half-day marine escape without long open-sea crossings. After a scenic 10-minute harbor boat ride past port cranes and bay views, visitors stroll boardwalks winding through twisted 500-year-old white-mangrove trees, red volcanic rocks, and laid-back fishing hamlets.",
+      "booking": null,
+      "booking_channel_zh": "特呈岛免收上岛大门票；于霞山海滨码头或渔人码头现场购往返渡船票登岛（岛上环岛电瓶车、自行车租赁与温泉度假村另计）",
+      "duration_minutes": 180,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_west_station",
+      "city": "zhanjiang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "湛江西站（江湛高铁核心客运枢纽）",
+      "name_en": "Zhanjiang West High-Speed Railway Station",
+      "aliases_zh": [
+        "湛江西高铁站",
+        "麻章湛江西站"
+      ],
+      "aliases_en": [
+        "Zhanjiang Xi Railway Station",
+        "Zhanjiang West HSR Station"
+      ],
+      "address_zh": "广东省湛江市麻章区麻章镇疏港大道西侧",
+      "address_en": "West of Shugang Ave, Mazhang Town, Mazhang District, Zhanjiang, Guangdong",
+      "address_source": null,
+      "district_zh": "麻章区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.zhanjiang.gov.cn/zjsfw/bmdh/yjglj/zwgk/gzdt/content/post_1719400.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "湛江有两座客运火车站：高铁动车一律停靠麻章区的“湛江西站”，霞山区解放西路的“湛江站”主要开行传统普速列车，出发前务必核准站名。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_wuchuan_airport",
+      "city": "zhanjiang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "湛江吴川国际机场（ZHA）",
+      "name_en": "Zhanjiang Wuchuan International Airport (ZHA)",
+      "aliases_zh": [
+        "湛江机场",
+        "吴川机场"
+      ],
+      "aliases_en": [
+        "ZHA Airport",
+        "Zhanjiang Airport"
+      ],
+      "address_zh": "广东省湛江市吴川市塘㙍镇机场大道（距湛江赤坎/霞山市区约35-45公里）",
+      "address_en": "Airport Ave, Tangzhui Town, Wuchuan City, Zhanjiang, Guangdong",
+      "address_source": null,
+      "district_zh": "吴川市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gdairport.com/",
+          "https://www.zhanjiang.gov.cn/hygq/content/post_1881545.html"
+        ]
+      },
+      "official_url": "https://www.gdairport.com/",
+      "sources": [
+        "https://www.gdairport.com/",
+        "https://www.zhanjiang.gov.cn/hygq/content/post_1881545.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "机场距湛江主城区约40公里，早晚高峰过湛江海湾大桥请预留约1小时前往机场的车程余量。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhanjiang_xuwen_port",
+      "city": "zhanjiang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "徐闻港（琼州海峡客滚轮渡超级枢纽）",
+      "name_en": "Xuwen Port (Qiongzhou Strait Ro-Ro Ferry Terminal to Haikou)",
+      "aliases_zh": [
+        "湛江徐闻港",
+        "徐闻南山港"
+      ],
+      "aliases_en": [
+        "Xuwen Ro-Ro Ferry Port",
+        "Qiongzhou Strait Ferry Terminal"
+      ],
+      "address_zh": "广东省湛江市徐闻县南山镇进港大道1号",
+      "address_en": "1 Jingang Ave, Nanshan Town, Xuwen County, Zhanjiang, Guangdong",
+      "address_source": "official",
+      "district_zh": "徐闻县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://subsites.chinadaily.com.cn/guangdong/zhanjiang/2020-06/28/c_504399.htm",
+          "https://www.hangyun.com.cn/"
+        ]
+      },
+      "official_url": "https://www.hangyun.com.cn/",
+      "sources": [
+        "https://www.hangyun.com.cn/",
+        "https://www.zhanjiang.gov.cn/attachment/0/267/267183/2122369.pdf",
+        "https://subsites.chinadaily.com.cn/guangdong/zhanjiang/2020-06/28/c_504399.htm",
+        "https://www.news.cn/politics/20251013/84caaf57d43c4ec0a084f409b45b1236/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "持外国护照旅客若线上小程序证件核验受阻，请预留充足时间在徐闻港综合枢纽人工售票专窗办理实名船票；从湛江西站打车或乘大巴至徐闻港约2小时。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

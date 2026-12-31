@@ -1,0 +1,715 @@
+{
+  "version": "g2c-places.1",
+  "city": "puer",
+  "places": [
+    {
+      "id": "pl_puer_aini_coffee_ranch",
+      "city": "puer",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "爱伲咖啡庄园（雨林遮阴瑰夏咖啡与万亩高原牧场）",
+      "name_en": "Aini Coffee Estate & Rainforest Highland Ranch",
+      "aliases_zh": [
+        "爱伲庄园",
+        "曼中田爱伲咖啡牧场"
+      ],
+      "aliases_en": [
+        "Aini Garden",
+        "Aini Coffee Manor"
+      ],
+      "address_zh": "云南省普洱市思茅区倚象镇蚌弄村曼中田牧场114号（距思茅市区约1.5小时车程）",
+      "address_en": "114 Manzhongtian Ranch, Bangnong Village, Yixiang Town, Simao District, Pu'er, Yunnan",
+      "address_source": "official",
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://yn.chinadaily.com.cn/a/202508/25/WS68ac1ff8a3104ba1353fea05.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://yn.chinadaily.com.cn/a/202508/25/WS68ac1ff8a3104ba1353fea05.html",
+        "https://www.chinadaily.com.cn/a/202403/18/WS65f79f31a31082fc043bd2d6.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若仅在思茅短暂停留半天建议优先去车程30分钟的小凹子咖啡庄园；若有完整一天或想住牧场星空房则推荐爱伲庄园。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "庄园全天接待住客，日间参观与牧场咖啡品鉴体验建议提前通过平台或庄园预约",
+      "hours_source": null,
+      "intro_short_zh": "融合1.5万亩热带雨林遮阴咖啡林与高山草甸牧场的壮阔庄园",
+      "intro_short_en": "A sprawling 15,000-mu rainforest coffee plantation and alpine cattle ranch offering Geish…",
+      "intro_long_zh": "爱伲咖啡庄园坐落于思茅倚象镇群山深处，把原始雨林下种植的瑰夏等数十个精品咖啡品种基因库、现代化脱皮脱胶与冷萃生产线，以及南方罕见的万亩高山生态肉牛牧场融为一体。白天可跟随庄园向导采豆杯测、在草甸牧场骑马远眺云海，傍晚品尝生态牧场鲜切牛肉火锅。",
+      "intro_long_en": "Hidden in the misty highlands of Yixiang Town (~90 minutes from downtown Simao), Aini Coffee Estate pairs 15,000 mu of rainforest-canopy Geisha and Arabica groves with rolling alpine pastures. Visitors tour the coffee variety gene bank and modern cold-brew processing lines, sample competition-grade Yunnan lots, ride horses across mountain meadows, and dine on estate-raised beef hotpot.",
+      "booking": "recommended",
+      "booking_channel_zh": "主流旅游平台预订庄园一日体验套餐或山顶牧场木屋住宿套餐",
+      "duration_minutes": 300,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_city_museum",
+      "city": "puer",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普洱市博物馆",
+      "name_en": "Pu'er City Museum",
+      "aliases_zh": [
+        "普洱博物馆"
+      ],
+      "aliases_en": [
+        "Puer Municipal Museum"
+      ],
+      "address_zh": "云南省普洱市思茅区北部新区滨河路10号（普洱市文化中心内）",
+      "address_en": "10 Binhe Rd, Northern New Area, Simao District, Pu'er, Yunnan",
+      "address_source": "official",
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/yn/202506/t20250626_960811.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/yn/202506/t20250626_960811.html",
+        "https://www.ynxc.gov.cn/html/2026/dongtailunbo_1012/3038155.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "毗邻普洱大剧院与城市河滨步道，距思茅老街打车约10-15分钟。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/yn/202506/t20250626_960811.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证件或护照现场实名登记核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "系统梳理“世界茶源”茶树演化、茶马古道马帮史与佤、拉祜、哈尼、傣、布朗多民族文…",
+      "intro_short_en": "Simao's free municipal museum chronicling wild-to-cultivated tea evolution",
+      "intro_long_zh": "普洱市博物馆坐落于思茅区北部文化中心，是进入景迈山与各大茶山前快速建立认知框架的理想首站。馆内常设普洱茶文化展、历史文物与茶马古道展、世居少数民族（佤族木鼓、拉祜族葫芦图腾、哈尼族与布朗族服饰）民俗展以及生物多样性主题厅，文创区还提供茶饼造型明信片与本地挂耳咖啡。",
+      "intro_long_en": "Located in Simao's Northern New Area, Pu'er City Museum provides essential context before exploring the region's tea mountains. Permanent galleries trace fossil and wild tea specimens, caravan artifacts from the Tea Horse Road, traditional textiles and instruments of the Wa, Lahu, Hani, Blang, and Dai peoples, plus creative tea-cake postcards and Pu'er drip-coffee souvenirs.",
+      "visit_minutes": 90,
+      "best_time_zh": "建议作为抵达思茅首日的室内文化导览站，避开午后烈日或雨季阵雨。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_jingmai_tea_forest",
+      "city": "puer",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普洱景迈山古茶林文化景观（大平掌·芒景千年万亩古茶林）",
+      "name_en": "Cultural Landscape of Old Tea Forests of the Jingmai Mountain in Pu'er",
+      "aliases_zh": [
+        "景迈山古茶林",
+        "景迈山世界文化遗产",
+        "大平掌古茶林"
+      ],
+      "aliases_en": [
+        "Jingmai Mountain Old Tea Forests",
+        "Jingmai Mountain UNESCO World Heritage Site"
+      ],
+      "address_zh": "云南省普洱市澜沧拉祜族自治县惠民镇景迈山遗产区（距思茅主城区约3.5-4小时车程，距澜沧景迈机场约1.5小时车程）",
+      "address_en": "Huimin Town, Lancang Lahu Autonomous County, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "澜沧拉祜族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1665",
+          "https://www.chinadaily.com.cn/a/202412/31/WS677361e6a310f1265a1d84a5.html"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1665",
+      "sources": [
+        "https://whc.unesco.org/en/list/1665",
+        "https://www.forestry.gov.cn/c/www/zrzryc/531328.jhtml",
+        "https://www.news.cn/politics/jmsgclsy/index.htm",
+        "https://www.chinadaily.com.cn/a/202412/31/WS677361e6a310f1265a1d84a5.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "上山弹石路（传统茶马风貌石板路）弯多颠簸，晕车者请备药；古茶林严禁随意折枝采叶或使用明火，建议在景迈山上住1-2晚才能完整看日出云海。",
+      "subcategory": "landmark",
+      "hours_zh": "遗产区村寨与古茶林步道全天开放（景区观光接驳车及展示中心按日间时段运营，以遗产地管委会实时公告为准）",
+      "hours_source": "https://whc.unesco.org/en/list/1665",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "进入景迈山遗产区目前免收大门票（园内环保观光接驳车按现场公示另行购票，旺季及春茶季建议提前通过当地官方文旅小程序登记预约）",
+        "booking_url": null
+      },
+      "intro_short_zh": "全球首个茶主题世界文化遗产，保存着布朗族与傣族延续千年的“林下种茶”万亩古茶林…",
+      "intro_short_en": "The world's first tea-culture UNESCO World Heritage Site",
+      "intro_long_zh": "普洱景迈山古茶林文化景观于2023年9月在第45届世界遗产大会上成功申遗，成为中国第57项世界遗产。世居于此的布朗族、傣族先民自公元10世纪起探索出在亚热带天然高大乔木树冠下栽种茶树的“林下茶”传统，形成5片规模宏大的千年古茶林、3片分隔防护林与9座传统村寨共生的活态景观，空气中常年弥漫兰花与山野茶香。",
+      "intro_long_en": "Inscribed on the UNESCO World Heritage List in September 2023, Jingmai Mountain showcases a millennium-old agroforestry tradition pioneered by indigenous Blang and Dai peoples. Rather than clearing hillsides, villagers cultivate ancient tea trees beneath the natural subtropical forest canopy—creating five vast old-growth tea groves, protective barrier forests, dramatic winter seas of clouds, and living timber villages.",
+      "visit_minutes": 480,
+      "best_time_zh": "11月至次年2月清晨极大概率邂逅翻涌的景迈云海与冬樱花（12月底至1月中旬）；3月下旬至4月为春茶头采季，茶香最浓郁。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_nakeli_tea_horse_post",
+      "city": "puer",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "那柯里茶马驿站（茶马古道历史古驿村）",
+      "name_en": "Nakeli Tea Horse Road Post Station",
+      "aliases_zh": [
+        "那柯里茶马古道小镇",
+        "那柯里村"
+      ],
+      "aliases_en": [
+        "Nakeli Ancient Post Village",
+        "Nakeli Tea-Horse Station"
+      ],
+      "address_zh": "云南省普洱市宁洱哈尼族彝族自治县同心镇那柯里村（G213国道旁，距思茅城区约25公里）",
+      "address_en": "Nakeli Village, Tongxin Town, Ning'er County, Pu'er, Yunnan (~25 km north of downtown Simao)",
+      "address_source": null,
+      "district_zh": "宁洱哈尼族彝族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/politics/20241230/d5ec7546941c47e4b354052ff973c25f/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20241230/d5ec7546941c47e4b354052ff973c25f/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从思茅城区或普洱高铁站打车前往约30分钟，也可搭乘思茅至宁洱方向的城乡公交在那柯里站下车。",
+      "subcategory": "landmark",
+      "hours_zh": "古村落全天24小时开放（马店展馆、制茶坊与马帮菜馆多于09:00-20:30营业）",
+      "hours_source": "https://www.news.cn/politics/20241230/d5ec7546941c47e4b354052ff973c25f/c.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免大门票自由参观，骑马走古道、手工压制茶饼与马帮菜餐饮按需自费",
+        "booking_url": null
+      },
+      "intro_short_zh": "滇藏茶马古道自普洱北上官道的重要千年古驿站，完整保留马蹄印石板道、百年荣发马店…",
+      "intro_short_en": "A free-entry, centuries-old caravan post village along the ancient Tea Horse Road preserv…",
+      "intro_long_zh": "那柯里地处思茅与宁洱交界的山谷溪流旁，曾是古代普洱茶商马帮北上昆明、进藏及南下东南亚途中必经的宿营大驿。村中溪水潺潺，至今留存着深嵌马蹄印痕的青石古驿道、清代风雨桥（凌云桥）、老水车与老字号“荣发马店”，游客可在此体验古法压制普洱茶饼并品尝地道马帮三宝与土鸡铜锅。",
+      "intro_long_en": "Set in a green valley between Simao and Ning'er, Nakeli served for centuries as a vital overnight stop for mule caravans hauling compressed Pu'er tea toward Tibet and Southeast Asia. Visitors can walk hoof-worn stone paths, cross the Qing-era covered wooden bridge, inspect historic caravan saddlery at Rongfa Horse Inn, and press a souvenir tea cake.",
+      "visit_minutes": 150,
+      "best_time_zh": "四季皆宜，上午或午后阳光斜照风雨桥与溪流时最出片，午餐可就地品尝马帮菜。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_railway_station",
+      "city": "puer",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "普洱站（中老铁路动车与跨境列车枢纽）",
+      "name_en": "Pu'er Railway Station (China–Laos Railway HSR Hub)",
+      "aliases_zh": [
+        "普洱高铁站",
+        "中老铁路普洱站"
+      ],
+      "aliases_en": [
+        "Puer Train Station",
+        "China-Laos Railway Pu'er Station"
+      ],
+      "address_zh": "云南省普洱市思茅区南屏镇（城区西侧，距思茅市中心约3-4公里）",
+      "address_en": "Nanping Town (west edge of downtown Simao), Simao District, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://la.china-embassy.gov.cn/zt/ydyl/202510/t20251022_11738533.htm",
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://la.china-embassy.gov.cn/zt/ydyl/202510/t20251022_11738533.htm",
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意：普洱站位于思茅主城，若直接前往世界遗产景迈山，出站后还需约3.5-4小时大巴或包车车程（并非下火车即到景迈山）。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_red_panda_manor",
+      "city": "puer",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "普洱小熊猫庄园酒店（太阳河森林独栋木屋）",
+      "name_en": "Pu'er Red Panda Manor (Little Panda Manor)",
+      "aliases_zh": [
+        "小熊猫庄园",
+        "普洱国家公园小熊猫庄园"
+      ],
+      "aliases_en": [
+        "Little Panda Manor Pu'er",
+        "Red Panda Manor Simao"
+      ],
+      "address_zh": "云南省普洱市思茅区倚象镇普洱太阳河国家森林公园内（距思茅市区约31公里）",
+      "address_en": "Inside Pu'er Sun River National Forest Park, Yixiang Town, Simao District, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/ci/20260520/7371d86dd12a414b9633e83ca1851de4/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/ci/20260520/7371d86dd12a414b9633e83ca1851de4/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "地处原始保护林区，偶有小昆虫或松鼠造访露台属正常自然现象，夜间进出请随手关紧纱门。",
+      "subcategory": "eco_resort",
+      "intro_short_zh": "散落于太阳河原始雨林参天巨树间的全木质独栋森林别墅酒店",
+      "intro_short_en": "Pu'er's signature rainforest eco-lodge of standalone timber villas inside Sun River Natio…",
+      "intro_long_zh": "普洱小熊猫庄园依山势将数十栋原木结构独立别墅隐入亚热带季风常绿阔叶林之中，推开露台木门即是桫椤古树与虫鸣鸟叫。住店旅客不仅可避开日间游客高峰独享静谧清晨的犀牛坪森林步道，还可报名参加庄园特色“夜探雨林观察昆虫”、植物拓印及森林音乐晚餐，是云南亲子与自然爱好者的标杆住宿。",
+      "intro_long_en": "Built along forested slopes deep inside Pu'er Sun River National Forest Park, Red Panda Manor features standalone stilted wood cabins surrounded by giant tree ferns and misty canopy. Overnight guests enjoy early-morning access to park wildlife trails before day-trippers arrive, plus naturalist-led night insect walks and rainforest dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_simao_migan_old_street",
+      "city": "puer",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "思茅老街戴家巷·豆汤米干与花生汤米干早点圈",
+      "name_en": "Simao Old Street (Daijia Alley) Pea-Soup & Peanut-Soup Rice Noodle Quarter",
+      "aliases_zh": [
+        "戴家巷思茅老街",
+        "思茅豆汤米干",
+        "花生汤米干"
+      ],
+      "aliases_en": [
+        "Simao Old Street Food Quarter",
+        "Daijiaxiang Breakfast & Coffee Lanes"
+      ],
+      "address_zh": "云南省普洱市思茅区戴家巷、南正街及五一路老街片区",
+      "address_en": "Daijia Alley, Nanzheng St & Wuyi Rd Old Quarter, Simao District, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ynxc.gov.cn/html/2025/xuexiqiangguo_0811/3028943.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/xuexiqiangguo_0811/3028943.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "米干店的佐料台通常摆有十余种免费灵魂小料（水腌菜、油呛干辣椒、小米辣、薄荷、蒜水等），建议先尝原汤醇香再逐步加料。",
+      "subcategory": "local_breakfast",
+      "hours_zh": "米干早点铺多为06:30-14:00；戴家巷独立精品咖啡馆多为10:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "思茅极具烟火气的青石板历史街巷，聚集了金黄浓稠的“豆汤米干”、乳白醇香的“花生…",
+      "intro_short_en": "Simao's atmospheric cobblestone old quarter famous for velvety yellow-pea-soup flat rice…",
+      "intro_long_zh": "到普洱思茅必吃两碗独树一帜的灵魂早点：一是用干黄豌豆慢火熬成金黄绵密浓浆、浇在现蒸手工宽米干上再撒韭菜油辣子与花生碎的“豆汤米干”；二是将红皮花生与大米同磨熬煮成乳白浓汤、醇甜米香交融的“花生汤米干”。吃完早餐拐进保留着茶马古道时代木结构老宅的戴家巷与南正街，随处可见本地烘豆师主理的精品咖啡小馆。",
+      "intro_long_en": "Mornings in downtown Simao revolve around two comforting bowls of freshly steamed flat rice noodles (`migan`): golden, savory yellow-pea soup noodles (`doutang migan`) and silky, stone-ground red-peanut soup noodles (`huashengtang migan`) topped with toasted sesame, chili oil, and pickled greens. Right next door along cobblestone Daijia Alley, historic courtyard homes now house dozens of independent Pu'er specialty coffee roasters.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_sun_river_forest_park",
+      "city": "puer",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普洱太阳河森林公园（原犀牛坪景区）",
+      "name_en": "Pu'er Sun River National Forest Park",
+      "aliases_zh": [
+        "太阳河国家森林公园",
+        "犀牛坪景区",
+        "普洱国家公园"
+      ],
+      "aliases_en": [
+        "Taiyanghe National Forest Park",
+        "Xiniuping Scenic Area"
+      ],
+      "address_zh": "云南省普洱市思茅区倚象镇帝泊洱大道尽头（距思茅市区约31公里）",
+      "address_en": "Yixiang Town, Simao District, Pu'er, Yunnan (~31 km southeast of downtown Simao)",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202110/29/WS617b8f77a310cdd39bc72205_2.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202110/29/WS617b8f77a310cdd39bc72205_2.html",
+        "https://www.news.cn/ci/20260520/7371d86dd12a414b9633e83ca1851de4/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请严格遵守保育员指令，切勿私自投喂自带食物或拉扯小熊猫；从普洱站或思茅市区打车/包车单程约45-50分钟。",
+      "subcategory": "park",
+      "hours_zh": "约08:00-16:00（通常16:00停止售票入园，具体以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票大厅或主流旅游平台购买大门票及往返电瓶车套票（入住小熊猫庄园住客通常享免门票及专属接驳政策，浮动套票价以当日公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "北回归线上的原始亚热带雨林生物多样性宝库，可在森林观察员引导下近距离邂逅小熊猫…",
+      "intro_short_en": "A lush Tropic-of-Cancer rainforest reserve renowned for ethical",
+      "intro_long_zh": "普洱太阳河森林公园坐落于思茅区东南原始林海，森林覆盖率逾90%，栖息着南亚白犀牛、小熊猫、西黑冠长臂猿、蜂猴、水獭等数百种珍稀野生动植物。不同于传统笼养动物园，犀牛坪核心游线沿着林间木栈道穿行于沟谷雨林之间，游客可在保育员指引下观察半散放状态的小熊猫在树干间觅食漫步。",
+      "intro_long_en": "Spanning dense subtropical evergreen broadleaf forest 45 minutes from downtown Simao, Sun River National Forest Park offers immersive boardwalk trails rather than traditional cages. Guided by park naturalists, visitors observe free-ranging red pandas, white rhinoceroses, gibbons, and macaques amid giant tree ferns and strangler figs.",
+      "visit_minutes": 240,
+      "best_time_zh": "全年皆宜；上午09:00-11:30动物最为活跃，雨季（6-9月）请随身携带雨具与防蚊液。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_tea_banquet_sour_bamboo",
+      "city": "puer",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "普洱生态茶宴与傣味酸笋鱼山野风味街区",
+      "name_en": "Pu'er Tea-Infused Banquet & Dai Sour-Bamboo Fish Dining Quarter",
+      "aliases_zh": [
+        "普洱茶宴",
+        "思茅酸笋鱼与野生菌火锅"
+      ],
+      "aliases_en": [
+        "Pu'er Tea Cuisine & Sour-Bamboo Fish Restaurants"
+      ],
+      "address_zh": "云南省普洱市思茅区茶马古城美食街、梅子湖旅游环线农家乐及振兴大道餐饮带",
+      "address_en": "Chama Ancient Town Dining Street, Meizi Lake Loop & Zhenxing Ave, Simao District, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/local/20240521/1a5bddd7d07b4f47bbb963cf61394f08/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20240521/1a5bddd7d07b4f47bbb963cf61394f08/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "食用云南野生菌火锅时务必严格遵守餐厅沙漏计时（沸腾煮熟透后再动筷），切勿自行采摘或混合饮酒。",
+      "subcategory": "regional_cuisine",
+      "hours_zh": "正餐多为11:00-14:30及17:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "把春天鲜茶叶端上餐桌的“普洱吃茶”文化代表：凉拌春茶尖、普洱熟茶红烧肉、茶香排…",
+      "intro_short_en": "Simao's signature 'eat-your-tea' culinary tradition featuring fresh tea-leaf salads",
+      "intro_long_zh": "在普洱，茶叶不仅用来冲泡，更是山野餐桌上的主角（“以茶入馔”）。思茅各大生态农家菜馆与茶宴餐厅擅长用当季鲜嫩茶芽做凉拌茶叶、酥炸茶尖、茶叶蒸江鱼与熟茶焖排骨，清苦回甘解腻；搭配滇西南本地自然发酵酸笋与小番茄慢煮的傣味酸笋罗非鱼/江鱼，以及雨季破土而出的鸡枞、牛肝菌、干巴菌土鸡火锅，层次极其鲜明。",
+      "intro_long_en": "In Pu'er, tea leaps from the gaiwan onto the dinner plate. Local kitchens around Chama Ancient Town and the Meizi Lake scenic loop specialize in 'tea banquets'—tossing tender spring tea buds into citrusy salads, crisping tea leaves with ribs, and steaming river fish over fragrant Pu'er leaves—alongside fiery Dai fermented sour-bamboo fish soup and summer wild-mushroom hotpots.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_wengji_nuogan_villages",
+      "city": "puer",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "翁基布朗族古寨与糯干傣族古寨（景迈山核心传统村落）",
+      "name_en": "Wengji Blang & Nuogan Dai Ancient Villages (Jingmai Mountain)",
+      "aliases_zh": [
+        "翁基古寨",
+        "糯干古寨",
+        "糯岗古寨"
+      ],
+      "aliases_en": [
+        "Wengji Ancient Village",
+        "Nuogan Ancient Village"
+      ],
+      "address_zh": "云南省普洱市澜沧拉祜族自治县惠民镇景迈山芒景村（翁基寨）与景迈村（糯干寨）",
+      "address_en": "Mangjing (Wengji) & Jingmai (Nuogan) Villages, Huimin Town, Lancang County, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "澜沧拉祜族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1665",
+          "https://www.chinadaily.com.cn/a/202412/31/WS677361e6a310f1265a1d84a5.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whc.unesco.org/en/list/1665",
+        "https://www.forestry.gov.cn/c/www/zrzryc/531328.jhtml",
+        "https://www.chinadaily.com.cn/a/202412/31/WS677361e6a310f1265a1d84a5.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "两寨相距约20-30分钟山路车程，均可坐在村民自家阳台上花数十元品饮现烤景迈古树茶或古树螃蟹脚茶。",
+      "subcategory": "landmark",
+      "hours_zh": "全天开放（寨内火塘茶馆与农户体验多在08:30-20:30营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式活态古村落免票进入，村民火塘烤茶与民宿食宿按实际消费结算",
+        "booking_url": null
+      },
+      "intro_short_zh": "景迈山最精华的两座千年干栏式古村：翁基俯瞰云海与千年古柏佛寺",
+      "intro_short_en": "Jingmai Mountain's two best-preserved living timber villages: cliff-perched Wengji Blang…",
+      "intro_long_zh": "翁基与糯干是景迈山九大传统村落中最具代表性的“双子星”。翁基古寨聚居着崇拜茶祖帕哎冷的布朗族，全寨保留古朴干栏式木楼、古佛寺与树龄逾千年的巨型古柏，寨口观景台视野开阔；糯干（傣语意为“鹿饮水的地方”）则是群山环抱的静谧傣族古寨，映画《一点就到家》曾在此取景，茶农在挂瓦木楼晒台摊晾春茶的画面极具原生态美感。",
+      "intro_long_en": "Wengji and Nuogan anchor the human heritage of Jingmai Mountain. Perched along a misty ridge, Wengji preserves Blang stilted wood houses, an ancient Theravada Buddhist temple, and a millennial sacred cypress; nestled in a quiet forested hollow, Nuogan showcases traditional Dai pitched-roof architecture, mountain streams, and bamboo drying racks fragrant with freshly picked tea leaves.",
+      "visit_minutes": 210,
+      "best_time_zh": "午后至日落时分在翁基古佛寺旁看晚霞与远山，清晨漫步糯干观景台俯瞰炊烟缭绕的全寨屋顶。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_wingate_wyndham",
+      "city": "puer",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "普洱茶马古城温格特温德姆酒店（及思茅国际品牌涉外酒店圈）",
+      "name_en": "Wingate by Wyndham Pu'er Tea Horse Ancient Town",
+      "aliases_zh": [
+        "普洱茶马古城温德姆酒店",
+        "思茅温德姆酒店"
+      ],
+      "aliases_en": [
+        "Wingate by Wyndham Puer"
+      ],
+      "address_zh": "云南省普洱市思茅区茶马古城旅游小镇核心区（同城另有梅子湖畔普洱浩枫温德姆酒店与思茅智选假日酒店）",
+      "address_en": "Tea Horse Ancient Town, Simao District, Pu'er, Yunnan",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wyndhamhotels.com/wingate/puer-china/wingate-puer-tea-horse-ancient-town",
+          "https://www.wyndhamhotels.com/hawthorn-extended-stay/puer-china/hawthorn-puer-simao"
+        ]
+      },
+      "official_url": "https://www.wyndhamhotels.com/wingate/puer-china/wingate-puer-tea-horse-ancient-town",
+      "sources": [
+        "https://www.wyndhamhotels.com/wingate/puer-china/wingate-puer-tea-horse-ancient-town",
+        "https://www.wyndhamhotels.com/hawthorn-extended-stay/puer-china/hawthorn-puer-simao"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若选择住茶马古城区域，建议预订背向夜市主广场的内院静谧房型以保证夜间睡眠安静。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "坐落于思茅茶马古城小镇的国际连锁温德姆品牌酒店，兼具现代涉外客房标准、东方茶室…",
+      "intro_short_en": "An international Wyndham upscale hotel set right at Simao's Tea Horse Ancient Town",
+      "intro_long_zh": "对于以思茅主城为大本营串联中老铁路、咖啡庄园与景迈山的国际旅客而言，普洱茶马古城温格特温德姆酒店提供了稳定可靠的涉外住宿保障。酒店设计融入新中式茶韵，内部设有品茗茶室、本地精品咖啡吧与全日餐厅，步行即可逛茶马古城夜市与茶马古道旅游景区；若偏好梅子湖畔或老街区，思茅区内另有浩枫温德姆（Hawthorn by Wyndham）与IHG旗下普洱思茅智选假日酒店可选。",
+      "intro_long_en": "Ideal as an urban base in Simao District before heading into coffee estates or Jingmai Mountain, Wingate by Wyndham sits directly beside Tea Horse Ancient Town. Guests enjoy international check-in standards, Chinese tea-inspired interiors, an in-house tea tasting room and coffee lounge, plus sister international options nearby including Hawthorn by Wyndham and Holiday Inn Express Puer Simao.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_puer_xiaoaozi_coffee_estate",
+      "city": "puer",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "小凹子咖啡庄园（普洱精品咖啡庄园手冲与杯测体验）",
+      "name_en": "Xiao'aozi (Little Valley) Coffee Estate",
+      "aliases_zh": [
+        "小凹子生态咖啡庄园"
+      ],
+      "aliases_en": [
+        "Little Valley Coffee Manor",
+        "Xiaoaozi Coffee Manor"
+      ],
+      "address_zh": "云南省普洱市思茅区南屏镇南岛河村大凹子（G213国道旁，距思茅主城区约30分钟车程）",
+      "address_en": "Nandaohe Village, Nanping Town, Simao District, Pu'er, Yunnan (~30 min drive from downtown Simao)",
+      "address_source": null,
+      "district_zh": "思茅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://yn.chinadaily.com.cn/a/202508/25/WS68ac1ff8a3104ba1353fea05.html",
+          "https://www.chinadaily.com.cn/a/202604/18/WS69e30749a310d6866eb44306.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://yn.chinadaily.com.cn/a/202508/25/WS68ac1ff8a3104ba1353fea05.html",
+        "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_0108/1709.html",
+        "https://www.news.cn/local/20240115/400d87a19cf44e3e95efb2020a06606a/c.html",
+        "https://www.chinadaily.com.cn/a/202604/18/WS69e30749a310d6866eb44306.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "南岛河片区聚集了小凹子、北归等多家精品咖啡庄园，包车半日可轻松串联两家不同风格的庄园。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "通常日间09:00-18:00开放接待（深度研学、烘焙课或庄园用餐建议提前联络预约）",
+      "hours_source": null,
+      "intro_short_zh": "三代咖啡人守护的300亩森林遮阴精品咖啡庄园，近距离体验“从种子到杯子”的采摘…",
+      "intro_short_en": "A beloved 300-mu shade-grown specialty coffee estate 30 minutes from Simao",
+      "intro_long_zh": "普洱是中国种植面积最大、产量最高的咖啡核心产区。位于思茅南岛河村的小凹子咖啡庄园由深耕云南咖啡数十年的廖秀桂家族三代经营，坚持不砍原生林的生态遮阴种植（夏季6-7月林间甚至可见成群萤火虫）。旅客可在360度山谷半露天吧台跟随咖啡师认识卡蒂姆、铁皮卡与瑰夏鲜果，辨析水洗、日晒与蜜处理风味差异并亲手冲煮云南精品豆。",
+      "intro_long_en": "Pu'er is China's undisputed Coffee Capital, and family-run Xiao'aozi Estate in Nandaohe Village is its most welcoming craft coffee sanctuary. Surrounded by 300 mu of bird- and firefly-friendly shade trees just 30 minutes from downtown Simao, visitors trace Arabica beans from cherry picking (Nov–Mar) and honey/natural drying beds to guided cupping and single-origin pour-overs on an open forest deck.",
+      "booking": "recommended",
+      "booking_channel_zh": "现场接待或提前预约“庄园导览+精品手冲畅饮/杯测”体验套餐（按所选咖啡品鉴与手作档位收费）",
+      "duration_minutes": 150,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

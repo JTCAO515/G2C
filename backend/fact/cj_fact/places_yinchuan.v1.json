@@ -744,6 +744,52 @@
       }
     },
     {
+      "id": "pl_yc_yinchuan_w29r_nxdoc",
+      "city": "yinchuan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "宁夏外办涉外文书受理点",
+      "name_en": "Ningxia Foreign Affairs Office Document Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "银川市凤凰北街106号",
+      "address_en": "106 Fenghuang North Street, Yinchuan",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁夏涉外文书受理点，目录注明转送办理。",
+      "intro_short_en": "Ningxia document desk with onward forwarding.",
+      "intro_long_zh": "宁夏涉外文书受理点，目录注明转送办理。先核时间及文书管辖。",
+      "intro_long_en": "Ningxia document desk with onward forwarding. Confirm timing and jurisdiction.",
+      "services_zh": "宁夏涉外文书受理点，目录注明转送办理。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_yc_yinchuan_w7r_hedong_payment",
       "city": "yinchuan",
       "category": "service",
@@ -787,6 +833,57 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_w88t_baicao",
+      "city": "yinchuan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "银川万怡酒店百草滩羊清水涮肉",
+      "name_en": "BaiCaoTan Sheep at Courtyard Yinchuan",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Baicao Tan Lamb at Courtyard Yinchuan"
+      ],
+      "address_zh": "银川市金凤区北京中路166号银川万怡酒店",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/inccy-courtyard-yinchuan/dining/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/inccy-courtyard-yinchuan/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "chinese",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "银川万怡酒店餐饮页列出的中餐厅。",
+      "intro_short_en": "BaiCaoTan Sheep is a Chinese restaurant at Courtyard Yinchuan.",
+      "intro_long_zh": "银川万怡酒店餐饮页列出的中餐厅。酒店列午餐和晚餐。到店前确认当日接待与餐位。",
+      "intro_long_en": "Courtyard Yinchuan lists BaiCaoTan Sheep as a Chinese restaurant serving lunch and dinner. Confirm availability before visiting.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

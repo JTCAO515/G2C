@@ -44,7 +44,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.54242,
+          "lng": 116.58284
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5072820",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -440,6 +451,52 @@
       }
     },
     {
+      "id": "pl_cz_chaozhou_p15_handong_boc",
+      "city": "chaozhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行潮州韩东支行",
+      "name_en": "Bank of China Chaozhou Handong Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潮州市湘桥区金马大道与金碧路交界处西北侧四季园4-7号商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/697/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/678/697/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金马大道与金碧路交界处西北侧",
+      "intro_short_en": "Northwest corner of Jinma Avenue and Jinbi Road",
+      "intro_long_zh": "中国银行潮州韩东支行位于潮州市湘桥区金马大道与金碧路交界处西北侧四季园4-7号商铺。",
+      "intro_long_en": "Bank of China Chaozhou Handong Branch is listed at Northwest corner of Jinma Avenue and Jinbi Road.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_cz_chaozhou_peoples_hospital",
       "city": "chaozhou",
       "category": "service",
@@ -541,6 +598,153 @@
         "reviewer": "kb-ingest-wave3-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_tianchi_tea_tax_refund); 广东省税务局与潮州市税务局三篇S1页面及2026-06-30官方名单附件直接核实地址、首家即买即退资质及广东7个退税口岸范围"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_w87s_chaojianglou",
+      "city": "chaozhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "潮州腾瑞皇冠假日酒店潮江楼西餐厅",
+      "name_en": "Chaojianglou at Crowne Plaza Chaozhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潮州市湘桥区韩江大桥东桥头北侧潮州腾瑞皇冠假日酒店四层",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/dining",
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店四层潮江楼西餐厅，列自助及零点。",
+      "intro_short_en": "Buffet and à la carte options on the fourth floor.",
+      "intro_long_zh": "酒店四层潮江楼西餐厅，列自助及零点。酒店就餐页列早午晚餐，先核当天安排。",
+      "intro_long_en": "Buffet and à la carte options on the fourth floor. Check meal availability with the restaurant.",
+      "cuisine_zh": "中西餐",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_w87s_chaoren",
+      "city": "chaozhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "潮人美食城",
+      "name_en": "Chaoren Food City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潮州市湘桥区上东平路143号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/en_szgov/aboutsz/whatson/content/post_12841763.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "上东平路的潮汕餐饮及小吃体验点。",
+      "intro_short_en": "Chaoshan food and cooking activities on Shangdongping Road.",
+      "intro_long_zh": "上东平路的潮汕餐饮及小吃体验点。可问红桃粿制作体验，活动须提前确认。",
+      "intro_long_en": "Chaoshan food and cooking activities on Shangdongping Road. Ask in advance about peach-shaped rice cake workshops.",
+      "cuisine_zh": "潮汕小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_w87s_yingge",
+      "city": "chaozhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "府城英歌舞体验馆",
+      "name_en": "Fucheng Yingge Dance Experience Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潮州市牌坊街太平路82号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/en_szgov/aboutsz/whatson/content/post_12841763.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "workshop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "牌坊街英歌舞表演与动作体验。",
+      "intro_short_en": "Yingge dance performances and introductory movements.",
+      "intro_long_zh": "牌坊街英歌舞表演与动作体验。可咨询基本动作体验，时段另核。",
+      "intro_long_en": "Yingge dance performances and introductory movements. Check times for introductory dance activities.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

@@ -2357,6 +2357,49 @@
       }
     },
     {
+      "id": "pl_yt_yantai_w88r_wenhuamarket",
+      "city": "yantai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "烟台文化路农贸市场",
+      "name_en": "Yantai Wenhua Road Market",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "烟台市芝罘区文化路9号",
+      "address_en": "9 Wenhua Road, Zhifu, Yantai",
+      "address_source": "official",
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_b908f10dcf6742529fd9cbafd131c8d3.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "两层街市，坡下生鲜，坡上熟食小吃。",
+      "intro_short_en": "Two-level market with fresh produce below and prepared food upstairs.",
+      "intro_long_zh": "两层街市，坡下生鲜，坡上熟食小吃。文旅介绍提醒各店时段有别。",
+      "intro_long_en": "Two-level market with fresh produce below and prepared food upstairs. Individual stalls have different hours.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_yt_yantai_yantaishan_hospital",
       "city": "yantai",
       "category": "service",

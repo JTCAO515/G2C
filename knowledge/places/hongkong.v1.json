@@ -777,7 +777,18 @@
       "intro_short_en": "Browse fashion boutiques and department stores, then stop for a meal on Queensway.",
       "intro_long_zh": "金钟道上的购物中心，时装精品、百货与餐饮集中在一起。购物前向具体商户确认支付方式及退换货条件。",
       "intro_long_en": "Browse fashion boutiques and department stores, then stop for a meal on Queensway. Check accepted payment methods and return terms with the individual shop.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.2773,
+          "lng": 114.165
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5292940",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -828,7 +839,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.381389,
+          "lng": 114.19
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7459888",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -938,9 +960,9 @@
       "name_en": "West Kowloon Port Passenger Information Desk",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "香港西九龙站口岸B2层抵港大厅南侧，内地边检出境查验区前",
+      "address_zh": "香港九龙尖沙咀柯士甸道西3号香港西九龙站口岸B2层抵港大厅南侧，内地边检出境查验区前",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -951,7 +973,8 @@
       },
       "official_url": "https://ka.sz.gov.cn/xxgk/qt/zyts/content/post_12681871.html",
       "sources": [
-        "https://ka.sz.gov.cn/xxgk/qt/zyts/content/post_12681871.html"
+        "https://ka.sz.gov.cn/xxgk/qt/zyts/content/post_12681871.html",
+        "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1076,9 +1099,9 @@
       "name_en": "Hong Kong Bridge Port Self-Service Visitor Centre",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "港珠澳大桥香港口岸旅检大楼地下",
+      "address_zh": "香港大屿山港珠澳大桥香港口岸顺晖路33号旅检大楼地下",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1089,7 +1112,8 @@
       },
       "official_url": "https://www.discoverhongkong.com/tc/travel-guide/traveller-essentials/visitor-centres.html",
       "sources": [
-        "https://www.discoverhongkong.com/tc/travel-guide/traveller-essentials/visitor-centres.html"
+        "https://www.discoverhongkong.com/tc/travel-guide/traveller-essentials/visitor-centres.html",
+        "https://www.info.gov.hk/gia/general/202601/22/P2026012200238.htm"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1122,9 +1146,9 @@
       "name_en": "TurboJET Service Centre at Shun Tak Centre",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "香港上环信德中心一楼103号铺",
+      "address_zh": "香港上环干诺道中200号信德中心一楼103号铺",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1135,7 +1159,8 @@
       },
       "official_url": "https://www2.turbojet.com.hk/zh-tw/%E8%B3%BC%E7%A5%A8/",
       "sources": [
-        "https://www2.turbojet.com.hk/zh-tw/%E8%B3%BC%E7%A5%A8/"
+        "https://www2.turbojet.com.hk/zh-tw/%E8%B3%BC%E7%A5%A8/",
+        "https://crossboundaryferryservices.mardep.gov.hk/tc/contact-us.html"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1344,6 +1369,380 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w29h_e_checkin",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港国际机场E行段前旅客服务中心",
+      "name_en": "HKIA Customer Services at Check-in Aisle E",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港国际机场离港层L7 E行段前",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres",
+        "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "离港层E行段前可问机场设施位置。",
+      "intro_short_en": "Ask about facilities in front of check-in aisle E on L7.",
+      "intro_long_zh": "离港层E行段前可问机场设施位置。先认办票行段字母。客运楼召援电话可全天求助，柜台时段另核。",
+      "intro_long_en": "Ask about facilities in front of check-in aisle E on L7. Use the aisle letter. Terminal help phones provide round-the-clock help. Check counter hours.",
+      "services_zh": "离港层E行段前可问机场设施位置。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w29h_pre_immigration",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港国际机场入境检查大堂前旅客服务中心",
+      "name_en": "HKIA Customer Services before Immigration",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港国际机场抵港层L5入境检查大堂前",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres",
+        "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "抵港后入境检查前可咨询机场设施和方向。",
+      "intro_short_en": "Ask for directions before immigration on arrivals level L5.",
+      "intro_long_zh": "抵港后入境检查前可咨询机场设施和方向。限抵港动线内旅客。与接机大堂的服务中心分开，接机者在公众区询问。",
+      "intro_long_en": "Ask for directions before immigration on arrivals level L5. For arriving passengers. People meeting a flight should use the public arrivals hall.",
+      "services_zh": "抵港后入境检查前可咨询机场设施和方向。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w33r_admiralty",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "港铁金钟站失物及特惠票务办事处",
+      "name_en": "MTR Admiralty Lost Property and Concessionary Travel Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港港铁金钟站失物及特惠票务办事处",
+      "address_en": "Admiralty Station, Hong Kong MTR",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mtr.com.hk/en/customer/services/lost.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "港铁失物线下查询，办公时段可先致电。",
+      "intro_short_en": "MTR lost property enquiries in person or by phone during office hours.",
+      "intro_long_zh": "港铁失物线下查询，办公时段可先致电。先问是否已核实物主及领取地点。",
+      "intro_long_en": "MTR lost property enquiries in person or by phone during office hours. Check ownership verification and collection point first.",
+      "services_zh": "港铁失物线下查询，办公时段可先致电。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w33t_bridge_bus",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "港珠澳大桥香港口岸穿梭巴士售票柜位",
+      "name_en": "Hong Kong Bridge Shuttle Ticket Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港大屿山顺晖路33号港珠澳大桥香港口岸旅检大楼一楼出境大堂禁区穿梭巴士售票柜位",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hzmb.gov.hk/tc/about-terminal.html",
+      "sources": [
+        "https://www.hzmb.gov.hk/tc/about-terminal.html",
+        "https://www.info.gov.hk/gia/general/202410/31/P2024103100269.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出境侧设穿梭巴士柜位和自动售票机。",
+      "intro_short_en": "Find a staffed ticket counter and machines in restricted departures.",
+      "intro_long_zh": "出境侧设穿梭巴士柜位和自动售票机。请按现场指引核实服务。",
+      "intro_long_en": "Find a staffed ticket counter and machines in restricted departures. Confirm service on site.",
+      "services_zh": "出境侧设穿梭巴士柜位和自动售票机。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w33t_bridge_check",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "港珠澳大桥香港口岸机场预办登机服务柜位",
+      "name_en": "Hong Kong Bridge Port Airport Check-in Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港大屿山顺晖路33号港珠澳大桥香港口岸旅检大楼地下入境大堂机场预办登机服务柜位",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hzmb.gov.hk/tc/about-terminal.html",
+      "sources": [
+        "https://www.hzmb.gov.hk/tc/about-terminal.html",
+        "https://www.info.gov.hk/gia/general/202410/31/P2024103100269.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "抵港可问机场预办登机手续。",
+      "intro_short_en": "Ask about airport check-in in the arrivals hall.",
+      "intro_long_zh": "抵港可问机场预办登机手续。请按现场指引核实服务。",
+      "intro_long_en": "Ask about airport check-in in the arrivals hall. Confirm service on site.",
+      "services_zh": "抵港可问机场预办登机手续。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w33t_wk_info",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港西九龙站B1问讯处",
+      "name_en": "West Kowloon B1 Information Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港九龙尖沙咀柯士甸道西3号香港西九龙站B1层问讯处",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.highspeed.mtr.com.hk/en/services-facilities/station-facilities.html",
+      "sources": [
+        "https://www.highspeed.mtr.com.hk/en/services-facilities/station-facilities.html",
+        "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可问站内设施及取票务说明。",
+      "intro_short_en": "Ask about station facilities and collect ticketing guides.",
+      "intro_long_zh": "可问站内设施及取票务说明。请按现场指引核实服务。",
+      "intro_long_en": "Ask about station facilities and collect ticketing guides. Confirm service on site.",
+      "services_zh": "可问站内设施及取票务说明。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w41t_kt",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港启德候机楼",
+      "name_en": "Kai Tak City Terminal",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港九龙启德协调道2号AIRSIDE商场B1层B135店",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "按商场铺号查深圳机场城市候机楼。",
+      "intro_short_en": "Use the AIRSIDE shop number for Shenzhen Airport services.",
+      "intro_long_zh": "按商场铺号查深圳机场城市候机楼。请按现场指引核实服务。",
+      "intro_long_en": "Use the AIRSIDE shop number for Shenzhen Airport services. Confirm service on site.",
+      "services_zh": "按商场铺号查深圳机场城市候机楼。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_w41t_sheung",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港上环港澳码头候机楼",
+      "name_en": "Sheung Wan City Terminal",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港上环干诺道中168至200号信德中心地下G05号铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html",
+        "https://www.nofakes.gov.hk/tc/result/details/index.php?s=144"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从上环港铁D出口找深圳机场候机楼。",
+      "intro_short_en": "Use Sheung Wan MTR exit D for the Shenzhen Airport desk.",
+      "intro_long_zh": "从上环港铁D出口找深圳机场候机楼。请按现场指引核实服务。",
+      "intro_long_en": "Use Sheung Wan MTR exit D for the Shenzhen Airport desk. Confirm service on site.",
+      "services_zh": "从上环港铁D出口找深圳机场候机楼。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

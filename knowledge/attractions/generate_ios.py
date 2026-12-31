@@ -33,6 +33,7 @@ WEEKDAYS = {'sunday': 1, 'monday': 2, 'tuesday': 3, 'wednesday': 4, 'thursday': 
 RULE_KEYS = {'id', 'name', 'city', 'aliases', 'requirement', 'window_days', 'release_time', 'passport',
              'closed_weekdays', 'open_on_public_holidays', 'limits', 'notes', 'official_channel',
              'official_only', 'partner_links', 'sources', 'checked_on'}
+OPTIONAL_RULE_KEYS = {'dual_verified'}
 
 
 class Invalid(ValueError):
@@ -81,7 +82,9 @@ def load(path=SOURCE):
     seen_ids, seen_names = set(), {}
     for index, rule in enumerate(rules):
         where = f'rules[{index}]'
-        _require(type(rule) is dict and rule.keys() == RULE_KEYS, f'{where}: keys')
+        _require(type(rule) is dict and RULE_KEYS <= rule.keys() <= (RULE_KEYS | OPTIONAL_RULE_KEYS), f'{where}: keys')
+        if 'dual_verified' in rule:
+            _require(type(rule['dual_verified']) is bool, f'{where}.dual_verified: bool')
         where = rule['id'] if type(rule['id']) is str else where
         _require(re.fullmatch(r'[a-z]+\.[a-z0-9-]+', rule['id'] or '') is not None, f'{where}: id')
         _require(rule['id'] not in seen_ids, f'{where}: duplicate id')

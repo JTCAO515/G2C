@@ -315,6 +315,472 @@
       }
     },
     {
+      "id": "pl_wys_wuyishan_china_wuyi_tea_expo_park",
+      "city": "wuyishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中华武夷茶博园（崇阳溪畔开放式茶文化园林与沉浸式夜游体验）",
+      "name_en": "China Wuyi Tea Expo Park (Riverside Tea Culture Park & Night Light Tour)",
+      "aliases_zh": [
+        "武夷山茶博园",
+        "中华武夷茶博园夜游"
+      ],
+      "aliases_en": [
+        "Zhonghua Wuyi Tea Culture Expo Park"
+      ],
+      "address_zh": "福建省南平市武夷山市三姑旅游度假区南端大王峰路（崇阳溪畔）",
+      "address_en": "Dawangfeng Road along Chongyang Stream, South Sangu Resort, Wuyishan, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.fujian.gov.cn/wldt/btdt/202307/t20230719_6209633.htm",
+        "https://fj.gov.cn/zwgk/ztzl/zswzjjylzzccs/sj/zx/202609/t20260927_7218383.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "园区西南侧毗邻《印象大红袍》剧场但属独立茶文化园林与夜游市集空间，适合在晚间看剧前后漫步品茗。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "隔溪仰望大王峰的茶史文化大观园，常态开展宋式点茶与月下光影夜游",
+      "intro_short_en": "Riverside open tea-history garden facing Dawang Peak with Song tea rituals & night shows.",
+      "intro_long_zh": "坐落于三姑度假区南端崇阳溪畔，与武夷山大王峰隔水相望，浓缩展示自汉唐宋元明清至今的武夷茶魂历史雕塑群与茶文化景观。园区不仅是海外参访团体验朱子文化与宋代点茶的官方阵地，近年来更融合溪畔光影夜游、围炉煮茶与福建省金秋文旅市集，成为惬意夜间休闲胜地。",
+      "intro_long_en": "Set along Chongyang Stream facing Dawang Peak in Sangu Resort, China Wuyi Tea Expo Park chronicles two millennia of Wuyi tea history through riverside gardens, Song-style whisked-tea workshops, and seasonal evening light walks and open-air tea gatherings.",
+      "booking": "none",
+      "booking_channel_zh": "园区公共景观带免费开放漫步；专项点茶研学或夜间演艺按现场活动参与",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_lapsang_zhengshan_tax_refund",
+      "city": "wuyishan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "正山茶业直营店（正山小种红茶源头品牌·福建首批“即买即退”退税店）",
+      "name_en": "Zhengshan Tea Direct Store (Origin Lapsang Souchong · Instant Tax-Refund)",
+      "aliases_zh": [
+        "正山堂正山茶业离境退税店",
+        "武夷山正山小种官方直营馆"
+      ],
+      "aliases_en": [
+        "Zhengshan Lapsang Souchong Black Tea Flagship Wuyishan"
+      ],
+      "address_zh": "福建省南平市武夷山市三姑度假区及星村桐木直营展示体验店",
+      "address_en": "Sangu Resort & Xingcun Direct Experience Stores, Wuyishan, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.greatwuyi.com/info/content/202507/31/c1553494.html",
+          "https://fgw.fj.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.greatwuyi.com/info/content/202507/31/c1553494.html",
+        "https://fgw.fj.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm",
+        "https://www.forestry.gov.cn/c/www/yltl/622852.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "桐木关自然保护区核心区对外来散客有严格准入管控，在三姑度假区正山直营门店即可合法品购正宗桐木红茶。",
+      "subcategory": "tax_refund_tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "世界红茶鼻祖“正山小种”源头茶企，支持福建离境退税即买即退",
+      "intro_short_en": "Heritage Lapsang Souchong black-tea flagship approved for Fujian instant tax refund.",
+      "intro_long_zh": "福建武夷山国家级自然保护区正山茶业有限公司传承逾四百年桐木关松烟香“正山小种”（欧美熟知的Lapsang Souchong）与金骏眉红茶技艺，于2025年入选福建省第一批离境退税“即买即退”商店名单，为海外游客避免景区虚高散茶、正规退税购茶提供权威渠道。",
+      "intro_long_en": "Tracing over four centuries of Lapsang Souchong pine-smoked black tea heritage from Tongmuguan, Zhengshan Tea is officially listed among Fujian's first-batch instant departure tax-refund stores—offering Western and Asian tea lovers authentic, fixed-price Lapsang Souchong and Jin Jun Mei with tax-refund service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_municipal_hospital",
+      "city": "wuyishan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "武夷山市立医院（核心公立综合医院24小时急诊与就医导航）",
+      "name_en": "Wuyishan Municipal Hospital (Public General Hospital Navigation)",
+      "aliases_zh": [
+        "南平市第一医院武夷分院",
+        "武夷山医院"
+      ],
+      "aliases_en": [
+        "Municipal Hospital of Wuyishan"
+      ],
+      "address_zh": "福建省南平市武夷山市崇安街道城区院区（武夷山市立医院）",
+      "address_en": "Chong'an Subdistrict Downtown Campus, Wuyishan, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wjw.fj.gov.cn/xxgk/gzdt/bmdt/202611/t20261118_7251567.htm",
+        "https://sthjt.fujian.gov.cn/zwgk/ywxx/fsjg/fsxmhpsl/202612/t20261208_7260018.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "武夷山市核心公立综合医院，仅提供公开院址与急诊指引，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院当日公示为准",
+      "hours_source": null,
+      "intro_short_zh": "武夷山市最大公立综合医院24小时急诊与就医导航（急救直拨120）",
+      "intro_short_en": "Wuyishan's primary municipal public general hospital; dial 120 in medical emergencies.",
+      "intro_long_zh": "武夷山市立医院位于武夷山市崇安主城区，是全市规模最大、急诊救治设施最完善的县市级公立综合医疗机构（2026年持续升级互联网医院与DSA介入救治设备），距三姑度假区与武夷山主景区约15-20分钟车程。本条目仅提供非临床就医导航，突发危急重症请直拨120。",
+      "intro_long_en": "Located in downtown Chong'an Subdistrict about 15–20 minutes from Sangu Resort and the national park, Wuyishan Municipal Hospital is the city's primary public general hospital offering 24-hour emergency and trauma care. Strictly non-clinical navigation; carry your passport and dial 120 for emergencies.",
+      "services_zh": "市级核心公立综合医院24小时急诊与综合门诊就医地址导航；危急重症直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_p15_resort_boc",
+      "city": "wuyishan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行武夷山度假区支行",
+      "name_en": "Bank of China Wuyishan Resort Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武夷山市国家旅游度假区大王峰北路2号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/586/593/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/586/593/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家旅游度假区大王峰北路2号",
+      "intro_short_en": "2 Dawangfeng North Road, National Tourist Resort",
+      "intro_long_zh": "中国银行武夷山度假区支行位于武夷山市国家旅游度假区大王峰北路2号。",
+      "intro_long_en": "Bank of China Wuyishan Resort Branch is listed at 2 Dawangfeng North Road, National Tourist Resort.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_south_entrance_visitor_center",
+      "city": "wuyishan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "武夷山景区南入口游客服务中心（观光车总站、护照票务与行李寄存）",
+      "name_en": "Mount Wuyi Scenic Area South Entrance Visitor Service Center",
+      "aliases_zh": [
+        "武夷山南门游客中心",
+        "三姑南次入口观光车换乘中心"
+      ],
+      "aliases_en": [
+        "Wuyishan National Park South Gate Visitor & Baggage Center"
+      ],
+      "address_zh": "福建省南平市武夷山市三姑度假区南侧（武夷山主景区南入口游客服务中心）",
+      "address_en": "South Entrance of Mount Wuyi Main Scenic Area (near Sangu Resort), Wuyishan, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.forestry.gov.cn/c/www/zrzryc/632996.jhtml",
+        "https://www.fdwmw.gov.cn/portal/article/index.html?id=38393"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "武夷山主景区南入口综合大厅，办理票务核验、景区观光车换乘与行李寄存。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武夷山主景区核心南大门，提供外籍护照人工核验、观光车总站与行李寄存",
+      "intro_short_en": "Main South Gate visitor hub for Mount Wuyi passport tickets, shuttles & baggage.",
+      "intro_long_zh": "武夷山风景名胜区实行内部环保观光车统一接驳（串联天游峰、九曲溪星村竹筏码头、武夷宫等）。南入口游客服务中心紧邻三姑度假区，设有外籍护照人工票务核验专窗、景区观光车始发大厅、旅游导览咨询台及大件行李寄存服务，方便当日高铁抵离游客轻装爬天游峰或漂流。",
+      "intro_long_en": "Located adjacent to Sangu Resort as the primary gateway into Mount Wuyi Scenic Area, the South Entrance Visitor Service Center handles manual passport verification for park and bamboo-raft combo tickets, dispatches internal eco-shuttle buses, and provides luggage storage for day-trippers.",
+      "services_zh": "外籍护照门票与竹筏票人工核验、景区环保观光车换乘、大件行李寄存与官方导览咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_transit_tram_luggage_guide",
+      "city": "wuyishan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "南平市站—武夷山景区旅游专线与轻轨换乘旅客咨询服务台",
+      "name_en": "Nanpingshi HSR Station – Wuyishan Scenic Transit & Tourist Inquiry Desk",
+      "aliases_zh": [
+        "南平市站旅游集散咨询点",
+        "武夷山高铁进山直通换乘服务台"
+      ],
+      "aliases_en": [
+        "Nanpingshi Station Wuyishan Tourist Transit Desk"
+      ],
+      "address_zh": "福建省南平市建阳区将口镇南平市站出站旅游换乘枢纽及三姑度假区终点站",
+      "address_en": "Arrivals Transit Center at Nanpingshi HSR Station & Sangu Resort Terminal, Wuyishan",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fdwmw.gov.cn/portal/article/index.html?id=38393",
+        "https://fgw.fj.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "乘高铁赴武夷山请核对车票站名（南平市站/武夷山北站），可在此获取有轨电车及1号风景道公共交通换乘指引。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随合福高铁列车到发与有轨电车运营时段开放",
+      "hours_source": null,
+      "intro_short_zh": "合福高铁“南平市站”出站换乘有轨电车/快速公交直达景区的官方问询点",
+      "intro_short_en": "Transit inquiry desk at Nanpingshi HSR Station for tram & buses to Wuyishan.",
+      "intro_long_zh": "外籍及外省游客乘合福高铁游武夷山极易被站名迷惑：“南平市站”（原名武夷山东站）与“武夷山北站”均通达景区。南平市站出站换乘中心无缝衔接武夷有轨电车及K1旅游快速公交直抵武夷山景区南入口与三姑度假区，现场服务台提供清晰换乘与行李随车指引，杜绝黑车误导。",
+      "intro_long_en": "Because High-Speed Rail travelers often confuse renamed 'Nanpingshi Station' (formerly Wuyishan East) with 'Wuyishan North Station', the official arrivals transit desk guides visitors directly onto the seamless Wuyi Tramway and K1 express bus linking straight to Mount Wuyi South Entrance and Sangu Resort.",
+      "services_zh": "高铁站名防混淆问询、有轨电车与K1景区快线无缝换乘引导及1号风景道公交咨询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_wuyistar_tax_refund_tea",
+      "city": "wuyishan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "武夷星茶业旗舰店（福建首批离境退税“即买即退”武夷岩茶商店）",
+      "name_en": "Wuyi Star Tea Flagship (Fujian First-Batch Instant Tax-Refund Rock Tea Store)",
+      "aliases_zh": [
+        "武夷星茶业离境退税店",
+        "武夷星大红袍直营体验中心"
+      ],
+      "aliases_en": [
+        "Wuyi Star Da Hong Pao Tax-Refund Store"
+      ],
+      "address_zh": "福建省南平市武夷山市旗山科技工业园区1号楼及武夷山官方直营门店",
+      "address_en": "Bldg 1, Qishan Sci-Tech Industrial Park & Direct Stores, Wuyishan, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.greatwuyi.com/info/content/202507/31/c1553494.html",
+          "https://fgw.fj.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.greatwuyi.com/info/content/202507/31/c1553494.html",
+        "https://fgw.fj.gov.cn/ztzl/fjys/dxjy/202602/t20260213_7098436.htm",
+        "https://www.ihchina.cn/project_details/14373/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "关键退税排雷：若现场办理“即买即退”预授权，须在承诺期限内经福州长乐、厦门高崎、泉州晋江机场或厦门五通/平潭码头离境核验；若从省外口岸出境请改走常规退税单流程。",
+      "subcategory": "tax_refund_tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福建首批离境退税“即买即退”武夷岩茶（大红袍）龙头直营旗舰店",
+      "intro_short_en": "Fujian first-batch instant tax-refund flagship store for authentic Wuyi Da Hong Pao tea.",
+      "intro_long_zh": "武夷星茶业有限公司作为国家级非遗“武夷岩茶（大红袍）制作技艺”核心传承龙头企业，于2025年入选福建省首批境外旅客购物离境退税“即买即退”商店。境外游客持护照与信用卡办理预授权即可现场领取退税预付金，并支持从厦门、福州、泉州等福建五口岸跨城互认离境核销。",
+      "intro_long_en": "A leading producer of National Intangible Heritage Wuyi Rock Tea (Da Hong Pao), Wuyi Star Tea was selected in 2025 among Fujian's first batch of instant departure tax-refund ('refund-upon-purchase') stores, allowing overseas visitors to claim immediate RMB tax advances and verify departure across Fujian's five designated mutual-recognition ports.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_xingcun_tea_street_jianzhan",
+      "city": "wuyishan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "星村镇万里茶道茶街与国家级非遗建窑建盏茶器工坊区",
+      "name_en": "Xingcun Tea-Road Street & National ICH Jianzhan Tenmoku Teaware Studios",
+      "aliases_zh": [
+        "星村茶街",
+        "武夷山建盏非遗茶器坊"
+      ],
+      "aliases_en": [
+        "Xingcun Tea Town Market & Jianzhan Ceramic Workshops"
+      ],
+      "address_zh": "福建省南平市武夷山市星村镇茶街及三姑度假区建盏茶器片区",
+      "address_en": "Xingcun Town (Scenic Byway 1 Tea Street) & Sangu Jianzhan Craft Quarter, Wuyishan",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fdwmw.gov.cn/portal/article/index.html?id=38393",
+        "https://www.ihchina.cn/project_details/14703/",
+        "https://wlt.fujian.gov.cn/zwgk/ztzl/elewnfjswljjfzdh/dhyw/202504/t20250419_6902507.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购正规原矿建盏可留意匠人收藏证书与铁胎底款，避免购买无标识仿品。",
+      "subcategory": "tea_and_ceramics",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "九曲溪上游万里茶道核心茶镇街市与国家级非遗“建窑建盏”茶器工坊",
+      "intro_short_en": "Historic Xingcun rock-tea market street paired with National ICH Jianzhan tenmoku studios.",
+      "intro_long_zh": "星村镇地处九曲溪竹筏码头起点与武夷山国家公园1号风景道腹地，自古为武夷岩茶核心茶市；与之相映生辉的南平国家级非遗“建窑建盏烧制技艺”（兔毫、油滴、鹧鸪斑铁胎黑釉盏，日本称天目茶碗）在当地工坊集聚展销，“岩茶配建盏”成为最具宋式美学的武夷非遗伴手礼组合。",
+      "intro_long_en": "Located at the upper Nine-Bend River raft pier along Wuyishan National Park's Scenic Byway No. 1, historic Xingcun Tea Street pairs local rock-tea estates with studios crafting National Intangible Heritage Jianzhan (iron-rich tenmoku tea bowls prized in Song-dynasty tea aesthetics).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wys_wuyishan_yueying_wuyi_show",
+      "city": "wuyishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《月映武夷》大型文旅山水史诗演艺（智能水舞台全景剧场）",
+      "name_en": "'Moonlight Over Wuyi' Epic Water-Stage Cultural Performance",
+      "aliases_zh": [
+        "月映武夷演艺剧场",
+        "大型文旅山水史诗《月映武夷》"
+      ],
+      "aliases_en": [
+        "Yueying Wuyi Panoramic Water-Stage Show"
+      ],
+      "address_zh": "福建省南平市武夷山市国家旅游度假区演艺剧场（《月映武夷》剧场）",
+      "address_en": "Wuyishan National Tourist Resort Theater Zone, Wuyishan, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.fujian.gov.cn/zwgk/ztzl/elewnfjswljjfzdh/dhyw/202504/t20250419_6902507.htm",
+        "https://www.forestry.gov.cn/c/www/zrzryc/632996.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与原工厂已收录的户外实景演出《印象大红袍》完全独立，是武夷山2025年重磅新增的全天候室内科技舞台大秀。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2025年全新亮相的智能水舞台全景剧场，演绎朱子理学、建盏与武夷山水",
+      "intro_short_en": "New 2025 panoramic indoor water-stage epic celebrating Zhu Xi philosophy, Jianzhan & Wuyi.",
+      "intro_long_zh": "于2025年4月福建省文旅经济发展大会惊艳首演的大型文旅山水史诗《月映武夷》，在全新室内智能水舞台与巨幕数字空间内，通过《月映万川》《白鹭翩跹》《天心明月》等七大篇章生动演绎朱子文化、建盏浴火曜变与万里茶道传奇，彻底不受闽北多雨天气制约。",
+      "intro_long_en": "Premiered at the April 2025 Fujian Cultural Tourism Economy Conference, 'Moonlight Over Wuyi' is an all-weather indoor panoramic water-stage spectacle weaving Song-dynasty philosopher Zhu Xi's heritage, fiery Jianzhan tenmoku kiln artistry, and Wuyi mountain-water aesthetics across seven visual chapters.",
+      "booking": "recommended",
+      "booking_channel_zh": "《月映武夷》官方票务小程序或度假区剧场售票窗口预订",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_wys_xiamei_ancient_village",
       "city": "wuyishan",
       "category": "attraction",

@@ -378,6 +378,417 @@
       }
     },
     {
+      "id": "pl_tc_tengchong_amber_museum_gallery",
+      "city": "tengchong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "腾冲市琥珀博物馆新馆与“中国琥珀之都”非遗文创体验区",
+      "name_en": "Tengchong Amber Museum New Hall & ICH Amber Carving Gallery",
+      "aliases_zh": [
+        "腾冲琥珀博物馆新馆",
+        "腾冲琥珀雕刻非遗文创区"
+      ],
+      "aliases_en": [
+        "Tengchong Amber History Museum & Craft Shop"
+      ],
+      "address_zh": "云南省保山市腾冲市城区琥珀文化产业片区（腾冲市琥珀博物馆新馆）",
+      "address_en": "Urban Amber Cultural Quarter (Tengchong Amber Museum New Hall), Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034081.html",
+        "https://ynswtzb.gov.cn/info/29421",
+        "https://bszx.gov.cn/info/1021/2520.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购天然缅甸琥珀/腾冲雕件请核对云南省珠宝质检等法定CMA/CAL机构证书，切勿轻信无证摊点“古董老蜜蜡”。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2026年焕新开馆的中国首家琥珀历史博物馆与琥珀雕刻文创体验区",
+      "intro_short_en": "China's first amber history museum (new 2026 hall) with ICH amber-carving cultural gifts.",
+      "intro_long_zh": "腾冲获中国轻工业联合会授予“中国琥珀之城/琥珀之都”称号，“腾冲琥珀雕刻”列入市级非遗。2026年5月正式开馆的腾冲市琥珀博物馆新馆占地1600余平方米，通过400余件实物与古籍梳理腾冲近千年琥珀商贸史，并设正规文创加工体验区供游客先鉴真知史、后放心选购。",
+      "intro_long_en": "Recognized as China's Amber Capital, Tengchong opened the 1,600-sqm new hall of the Tengchong Amber Museum in May 2026. Featuring over 400 historical specimens alongside a dedicated cultural-craft workshop zone, it allows visitors to learn authentic amber science before shopping certified carvings.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_gudong_shadow_puppetry",
+      "city": "tengchong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "固东镇刘家寨国家级非遗腾冲皮影戏活态演艺馆",
+      "name_en": "Gudong Liujiazhai National ICH Tengchong Shadow Puppetry Theater",
+      "aliases_zh": [
+        "腾冲刘家寨皮影馆",
+        "固东皮影戏非遗展演院"
+      ],
+      "aliases_en": [
+        "Tengchong Shadow Play Heritage Courtyard"
+      ],
+      "address_zh": "云南省保山市腾冲市固东镇刘家寨（“中国民间艺术皮影之乡”传承点）",
+      "address_en": "Liujiazhai Village, Gudong Town, Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/13424/",
+        "https://www.baoshan.gov.cn/info/8046/9475534.htm",
+        "https://www.baoshan.gov.cn/info/1032/10399594.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "国家级非遗腾冲皮影戏活态观演与手作体验点，具体演出时间建议提前电话确认。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "传承600余年的国家级非遗“腾冲皮影戏”古法牛皮雕刻与传统戏台展演",
+      "intro_short_en": "600-year-old National ICH Tengchong leather shadow-puppetry performance & craft studio.",
+      "intro_long_zh": "腾冲固东镇获评“中国民间艺术（皮影）之乡”，“皮影戏（腾冲皮影戏）”随明代戍边传入滇西并绵延600余年，已列入国家级非物质文化遗产名录。在刘家寨等传承院落，中外游客既能观赏高亢古朴的西腔皮影戏表演，也可近距离观摩手艺人镂刻着色黄牛皮“靠子”并体验亲子幕后操纵。",
+      "intro_long_en": "Preserved in Gudong Town since Ming-dynasty garrison migrations over 600 years ago, National Intangible Cultural Heritage Tengchong Shadow Puppetry comes alive at Liujiazhai's family courtyard stages, where visitors watch traditional shadow plays, see cowhide figure carving, and try puppetry backstage.",
+      "booking": "recommended",
+      "booking_channel_zh": "现场购票观演；团队或皮影上色手作体验建议提前电话/前台预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_heshun_visitor_service_center",
+      "city": "tengchong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "和顺古镇景区游客服务中心（票务咨询、接驳与便民行李暂存）",
+      "name_en": "Heshun Ancient Town Visitor Service Center",
+      "aliases_zh": [
+        "和顺游客中心",
+        "和顺古镇综合旅游咨询处"
+      ],
+      "aliases_en": [
+        "Heshun Scenic Area Visitor Information & Shuttle Desk"
+      ],
+      "address_zh": "云南省保山市腾冲市和顺镇和顺古镇景区主入口游客服务中心",
+      "address_en": "Main Entrance Visitor Service Center, Heshun Ancient Town, Tengchong, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yncj.gov.cn/cjxzfxxgk/zxgkxx5957/20261127/1691303.html",
+        "https://www.baoshan.gov.cn/info/1032/10399594.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "和顺古镇主入口游客综合服务大厅，提供票务咨询、行李寄存与石板路接驳指引。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家5A级和顺古镇主入口官方咨询、电瓶车接驳与行李暂存服务中心",
+      "intro_short_en": "Official 5A Heshun Ancient Town visitor center for ticket checks, shuttles & baggage help.",
+      "intro_long_zh": "位于和顺古镇景区主入口，按照国家5A级旅游景区标准配置旅游咨询、护照实名门票办理、镇内观光接驳车指引、无障碍设施及过境散客便民行李暂存指引服务。因和顺古镇内遍布传统火山石板坡道，建议携大件拉杆箱游客先通过游客中心或入住民宿联系电瓶车接驳。",
+      "intro_long_en": "Positioned at the main entrance of 5A-rated Heshun Ancient Town, this official visitor service center provides passport ticket verification, sightseeing maps, electric-shuttle transfers, accessible rest areas, and luggage assistance so travelers avoid dragging suitcases across volcanic-stone lanes.",
+      "services_zh": "5A景区护照门票咨询、古镇电瓶车接驳调度、无障碍设施与便民行李暂存指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_jade_carving_regulated_zone",
+      "city": "tengchong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "腾冲玉雕国家级非遗展示与正规质检翡翠交易商圈",
+      "name_en": "Tengchong National ICH Jade Carving & Certified Jadeite Retail Zone",
+      "aliases_zh": [
+        "腾冲翡翠城正规质检商圈",
+        "荷花玉雕非遗工坊片区"
+      ],
+      "aliases_en": [
+        "Tengchong Certified Jadeite & National ICH Jade Carving District"
+      ],
+      "address_zh": "云南省保山市腾冲市腾越街道翡翠商贸区及荷花镇玉雕非遗工坊片区",
+      "address_en": "Tengyue Jadeite Trade Quarter & Hehua Town ICH Jade-Carving Zone, Tengchong, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/23728/",
+        "https://www.baoshan.gov.cn/info/1032/10399594.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与猴桥口岸东南亚工艺轩单店完全区分；严守防假货红线：切勿参与翡翠赌石，所有成品须以法定CMA珠宝质检机构官网扫码核验A货为准。",
+      "subcategory": "jade_jewelry",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗“腾冲玉雕”与支持法定质检复核的天然翡翠规范零售区",
+      "intro_short_en": "National ICH Tengchong jade-carving studios & regulated jadeite shops with lab testing.",
+      "intro_long_zh": "腾冲拥有600余年翡翠加工贸易史，“玉雕（腾冲玉雕）”已列入国家级非物质文化遗产名录，荷花镇亦获评中国民间特色艺术（玉雕）之乡。自由行游客选购翡翠挂件或玉雕文创时，应认准纳入诚信监管的直营工坊与商场专柜，坚持“一物一国检/省检A货证书”并拒绝任何赌石原石交易。",
+      "intro_long_en": "With over 600 years of jadeite trade heritage, Tengchong's jade carving is inscribed as a National Intangible Cultural Heritage craft. Independent shoppers should buy only from regulated downtown galleries or Hehua master studios offering official provincial gemological 'Type-A' verification certificates, and strictly avoid raw-stone gambling.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_menghuan_grand_theatre",
+      "city": "tengchong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "梦幻腾冲大剧院（大型原生态边地文化歌舞剧《梦幻腾冲》）",
+      "name_en": "Dreamy Tengchong Grand Theatre ('Dreamy Tengchong' Cultural Stage Show)",
+      "aliases_zh": [
+        "《梦幻腾冲》旅游演艺",
+        "华侨城梦幻腾冲大剧院"
+      ],
+      "aliases_en": [
+        "Menghuan Tengchong Cultural Show Theater"
+      ],
+      "address_zh": "云南省保山市腾冲市西源街道宝峰山麓华侨城·梦幻腾冲国际温泉度假小镇大剧院",
+      "address_en": "OCT Dreamy Tengchong Resort Town, Foot of Baofeng Mt, Xiyuan Subdistrict, Tengchong",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.tengchong.gov.cn/info/10631/5538113.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "演出时长约70-90分钟，节假日旺季可能加场，建议提前核实当日开演时间。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宝峰山麓驻场大型歌舞剧《梦幻腾冲》，浓缩火山马帮与极边人文史诗",
+      "intro_short_en": "Signature indoor stage show portraying Tengchong's volcanoes & caravan heritage.",
+      "intro_long_zh": "坐落于腾冲西源街道宝峰山麓华侨城·梦幻腾冲温泉小镇内，超万平方米专业剧场常年驻场上演大型边地人文歌舞剧《梦幻腾冲》。全剧以声光电立体舞台串联火山喷发地质奇观、南方丝绸之路马帮商队、翡翠文化及少数民族风情，是晚间深度读懂腾冲的首选剧场。",
+      "intro_long_en": "Staged inside a purpose-built theater at the OCT Dreamy Tengchong resort town at the foot of Baofeng Mountain, 'Dreamy Tengchong' dramatizes the city's volcanic geology, Southern Silk Road horse caravans, jadeite history, and multi-ethnic borderland traditions.",
+      "booking": "recommended",
+      "booking_channel_zh": "梦幻腾冲大剧院售票处或官方指定文旅购票平台选座预订",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_peoples_hospital",
+      "city": "tengchong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "腾冲市人民医院（三级乙等公立综合医院急诊与就医导航）",
+      "name_en": "Tengchong People's Hospital (Grade-3B Public Hospital Navigation)",
+      "aliases_zh": [
+        "腾冲人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Tengchong"
+      ],
+      "address_zh": "云南省保山市腾冲市腾越街道天成社区明和小区139号",
+      "address_en": "No. 139 Minghe Community, Tiancheng Neighborhood, Tengyue Subdistrict, Tengchong, Yunnan",
+      "address_source": "official",
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tcsrmyy.cn/",
+      "sources": [
+        "https://tengchong.gov.cn/info/12791/5551323.htm",
+        "https://www.tcsrmyy.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "腾冲市三级乙等公立综合医院，仅提供公开院址与急诊联络信息，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊医学科24小时开放；常规门诊排班以医院公告为准",
+      "hours_source": null,
+      "intro_short_zh": "腾冲最大三级乙等公立综合医院24小时急诊导航（急救直拨120）",
+      "intro_short_en": "Tengchong's flagship Grade-3B municipal public hospital; dial 120 in emergencies.",
+      "intro_long_zh": "腾冲市人民医院始建于1940年，据腾冲市卫健局公开执业登记为三级乙等公立综合医院及国家首批“千县工程”达标医院，开放床位1000张，院址位于腾越街道天成社区明和小区139号。本条目仅提供公开院址与急诊就医导航，泡温泉头晕或突发急症请直拨120。",
+      "intro_long_en": "Founded in 1940 and officially registered by the Tengchong Health Bureau as a 1,000-bed Grade-3B municipal public general hospital at 139 Minghe Community in Tengyue Subdistrict, Tengchong People's Hospital provides 24-hour emergency care. Strictly non-clinical navigation; dial 120 for emergencies.",
+      "services_zh": "三级乙等公立综合医院24小时急诊与综合门诊就医地址导航；危急重症直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_rattan_weaving_workshop",
+      "city": "tengchong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "腾冲藤编传统非遗手作工坊与生活美学伴手礼店",
+      "name_en": "Tengchong Traditional Rattan-Weaving ICH Workshops",
+      "aliases_zh": [
+        "腾冲非遗藤编体验坊",
+        "高黎贡野生藤器非遗手作"
+      ],
+      "aliases_en": [
+        "Tengchong Rattan Handicraft Heritage Studios"
+      ],
+      "address_zh": "云南省保山市腾冲市腾越街道及和顺周边非遗藤编工坊片区",
+      "address_en": "Tengyue Subdistrict & Heshun-Area Rattan ICH Workshop Quarter, Tengchong, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/shouyewenrunyunnan_0304/3020685.html",
+        "https://www.baoshan.gov.cn/info/1032/10399594.htm",
+        "https://bssjw.gov.cn/info/1132/95394.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "腾冲非遗藤编工艺体验工坊，藤编植物制品携带出入境请保持洁净干燥以符合海关检疫要求。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入选全国民间文艺版权保护试点的腾冲百年手工藤编茶器与伴手礼工坊",
+      "intro_short_en": "Centuries-old Tengchong rattan-weaving ICH studios crafting tea trays, baskets & gifts.",
+      "intro_long_zh": "腾冲藤编享誉全国，经捡藤、破藤、刮藤、缠绕编织等十余道纯手工工序制成，兼具韧性与透气美感。依托腾冲入选全国民间文艺版权保护与促进试点地区契机，当地非遗工坊在传统藤椅之外开发出便携茶具收纳篮、杯垫与手提包等精致文创，成为轻巧实用的滇西手作伴手礼。",
+      "intro_long_en": "Celebrated across Yunnan and protected under Tengchong's National Folk-Art Copyright Pilot program, Tengchong rattan weaving transforms supple mountain rattan through over a dozen hand-braiding steps into durable tea trays, coasters, and woven handbags ideal for travel souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_tuofeng_airport_passenger_desk",
+      "city": "tengchong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "腾冲驼峰机场航站楼旅客综合问询与便民寄递服务台",
+      "name_en": "Tengchong Tuofeng Airport Terminal Passenger Inquiry & Express Desk",
+      "aliases_zh": [
+        "驼峰机场旅客问询处"
+      ],
+      "aliases_en": [
+        "TCZ Airport Passenger Assistance Counter"
+      ],
+      "address_zh": "云南省保山市腾冲市清水镇腾冲驼峰机场航站楼出发及到达公共服务区",
+      "address_en": "Terminal Public Service Area, Tengchong Tuofeng Airport, Qingshui Town, Tengchong",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.baoshan.gov.cn/info/1032/10399594.htm",
+        "https://www.yncj.gov.cn/cjxzfxxgk/zxgkxx5957/20261127/1691303.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "腾冲驼峰机场航站楼现场旅客问询与帮扶服务台，可咨询市区及周边接驳交通。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随当日进出港航班时刻开放",
+      "hours_source": null,
+      "intro_short_zh": "驼峰机场航站楼航班雨雾改签问询、景区交通指引与特殊旅客服务台",
+      "intro_short_en": "Terminal passenger inquiry, weather-delay assistance & scenic transit desk at TCZ Airport.",
+      "intro_long_zh": "腾冲驼峰机场地处高黎贡山南段山岳台地，夏秋雨雾季节航班易受气象影响。航站楼问询服务台为进出港中外旅客提供实时航延改签协调、前往腾冲市区与和顺古镇正规机场专线/出租车换乘指引及老年与无障碍旅客现场帮扶，与机场交通枢纽条目配套互补。",
+      "intro_long_en": "Because mountain fog and monsoon weather can affect schedules at high-elevation Tengchong Tuofeng Airport, the terminal passenger inquiry desk provides live flight-status updates, rebooking guidance, ground-transport directions to downtown and Heshun, and special-assistance support.",
+      "services_zh": "航班气象延误问询协调、市区与和顺古镇地面交通指引及重点旅客无障碍帮扶",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_tc_tengchong_w25a_ai",
       "city": "tengchong",
       "category": "experience",
@@ -519,6 +930,355 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37f_caamei",
+      "city": "tengchong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "菜阿妹火锅餐饮店",
+      "name_en": "Cai Amei Hot Pot",
+      "aliases_zh": [
+        "腾冲市菜阿妹火锅餐饮店"
+      ],
+      "aliases_en": [],
+      "address_zh": "腾越街道秀峰社区砚塘小区48号1号铺面",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/22371/5807433.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/22371/5807433.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "经营场所按许可公示，招牌、营业和菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "公示列砚塘小区一号铺面，业态为快餐店。",
+      "intro_short_en": "The public record identifies unit one and quick service.",
+      "intro_long_zh": "2026年第一期食品经营许可公示列腾越街道秀峰社区砚塘小区48号1号铺面，快餐店。核实当前门店和营业情况。",
+      "intro_long_en": "The public record identifies unit one and quick service. The permit notice dates from early 2026. Check the current location and opening status before visiting.",
+      "cuisine_zh": "火锅",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37f_chongwei",
+      "city": "tengchong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "腾舂味鸡脚小吃店",
+      "name_en": "Tengchongwei Snack Shop",
+      "aliases_zh": [
+        "腾冲市腾舂味鸡脚小吃店"
+      ],
+      "aliases_en": [],
+      "address_zh": "腾越镇天成社区天成商业街s3栋103号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/22371/5807433.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/22371/5807433.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "经营场所按许可公示，招牌、营业和菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "店名有鸡脚，公示列天成商业街小吃店。",
+      "intro_short_en": "The shop name mentions chicken feet. The notice lists a snack venue.",
+      "intro_long_zh": "2026年第一期食品经营许可公示列腾越镇天成社区天成商业街s3栋103号，小吃店。核实当前门店和营业情况。",
+      "intro_long_en": "The shop name mentions chicken feet. The notice lists a snack venue. The permit notice dates from early 2026. Check the current location and opening status before visiting.",
+      "cuisine_zh": "小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37f_liaofan",
+      "city": "tengchong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "了凡咖啡馆",
+      "name_en": "Liaofan Café",
+      "aliases_zh": [
+        "腾冲市了凡咖啡馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "和顺镇水碓村上一小组20号（赵家月台）",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/22371/5583023.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/22371/5583023.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "经营场所按许可公示，招牌、营业和菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "腾冲许可公示同时列饮品店和小吃店。",
+      "intro_short_en": "The permit notice lists beverages and snacks.",
+      "intro_long_zh": "2025年第一期食品经营许可公示列和顺镇水碓村上一小组20号（赵家月台），饮品店和小吃店。核实当前门店和营业情况。",
+      "intro_long_en": "The permit notice lists beverages and snacks. The permit notice dates from early 2025. Check the current location and opening status before visiting.",
+      "cuisine_zh": "饮品与小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37f_ningmeng",
+      "city": "tengchong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "柠萌花椒鸡小吃店",
+      "name_en": "Ningmeng Pepper Chicken Snack Shop",
+      "aliases_zh": [
+        "腾冲市柠萌花椒鸡小吃店"
+      ],
+      "aliases_en": [],
+      "address_zh": "腾越街道天成社区银河小区101号临街商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/22371/5583023.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/22371/5583023.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "经营场所按许可公示，招牌、营业和菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "店名含花椒鸡，许可公示列快餐店。",
+      "intro_short_en": "The name mentions Sichuan pepper chicken. The notice lists quick service.",
+      "intro_long_zh": "2025年第一期食品经营许可公示列腾越街道天成社区银河小区101号临街商铺，快餐店。核实当前门店和营业情况。",
+      "intro_long_en": "The name mentions Sichuan pepper chicken. The 2025 permit notice lists quick service. Confirm the current menu and opening status.",
+      "cuisine_zh": "快餐",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37f_suananiu",
+      "city": "tengchong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "酸阿牛火锅餐饮店",
+      "name_en": "Suan Aniu Hot Pot",
+      "aliases_zh": [
+        "腾冲市酸阿牛火锅餐饮店"
+      ],
+      "aliases_en": [],
+      "address_zh": "腾越街道文星社区广义直播基地5栋1-6号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/22371/5583023.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/22371/5583023.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "经营场所按许可公示，招牌、营业和菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "经营场所公示列广义直播基地，业态为快餐店。",
+      "intro_short_en": "The notice lists Guangyi Livestream Base and quick service.",
+      "intro_long_zh": "2025年第一期食品经营许可公示列腾越街道文星社区广义直播基地5栋1-6号，快餐店。核实当前门店和营业情况。",
+      "intro_long_en": "The notice lists Guangyi Livestream Base and quick service. The permit notice dates from early 2025. Check the current location and opening status before visiting.",
+      "cuisine_zh": "火锅",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37f_yiduo",
+      "city": "tengchong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "一朵菌餐厅",
+      "name_en": "Yiduojun Restaurant",
+      "aliases_zh": [
+        "腾冲市一朵菌餐厅"
+      ],
+      "aliases_en": [],
+      "address_zh": "腾越街道满邑社区华园三小区63号第8、9格商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/22371/5583023.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/22371/5583023.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "经营场所按许可公示，招牌、营业和菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "公示经营场所为华园三小区两格商铺，业态列小吃店。",
+      "intro_short_en": "The notice lists two shop units and a snack venue.",
+      "intro_long_zh": "2025年第一期食品经营许可公示列腾越街道满邑社区华园三小区63号第8、9格商铺，小吃店。核实当前门店和营业情况。",
+      "intro_long_en": "The notice lists two shop units and a snack venue. The permit notice dates from early 2025. Check the current location and opening status before visiting.",
+      "cuisine_zh": "小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tc_tengchong_w37s_houqiao_craft",
+      "city": "tengchong",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "东南亚工艺轩（猴桥口岸特色商业街）",
+      "name_en": "Southeast Asian Crafts at Houqiao",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "腾冲市猴桥口岸特色商业街特色产业区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tengchong.gov.cn/info/11031/5781983.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "政府公开介绍列具体展销场所，未核实时经营。",
+      "subcategory": "heritage_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "特色产业区有东南亚工艺轩。",
+      "intro_short_en": "Craft shop in the Houqiao commercial street.",
+      "intro_long_zh": "特色产业区有东南亚工艺轩。当地开街介绍列非遗手作，先核开放状态。",
+      "intro_long_en": "Craft shop in the Houqiao commercial street. Ask about handicrafts and check access first.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

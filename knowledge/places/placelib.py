@@ -32,7 +32,7 @@ APP_BUNDLED_CITIES = (
     'harbin', 'sanya', 'dunhuang', 'huangshan', 'tianjin', 'foshan',
 )
 
-# City -> id abbreviation (all 100 server-side China cities). The GCJ-02 boxes below catch out-of-city namesakes.
+# City -> id abbreviation (all 125 server-side China cities). The GCJ-02 boxes below catch out-of-city namesakes.
 # Existing boxes are unchanged; the expansion uses Amap's administrative outlines.
 CITIES = {
     'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
@@ -56,6 +56,13 @@ CITIES = {
     'xining': 'xn', 'xishuangbanna': 'xsbn', 'xuzhou': 'xz', 'yangshuo': 'ys', 'yangzhou': 'yz',
     'yanji': 'yj', 'yantai': 'yt', 'yinchuan': 'yc', 'yining': 'yn', 'yiwu': 'yw',
     'zhangye': 'zhangye', 'zhengzhou': 'zz', 'zhenjiang': 'zhenjiang', 'zhuhai': 'zuh', 'zunyi': 'zunyi',
+    # Batch 8 (25 server-side expansion cities: #KB45 120a + #KB46 120b + #KB63 130 5-city -> 125 China cities total)
+    'baoding': 'baoding', 'dandong': 'dandong', 'dongguan': 'dongguan', 'enshi': 'enshi', 'handan': 'handan',
+    'hezhou': 'hezhou', 'jiujiang': 'jiujiang', 'kaili': 'kaili', 'libo': 'libo', 'linfen': 'linfen',
+    'mangshi': 'mangshi', 'moganshan': 'moganshan', 'mohe': 'mohe', 'nyingchi': 'nyingchi', 'puer': 'puer',
+    'qinhuangdao': 'qinhuangdao', 'shennongjia': 'shennongjia', 'tongren': 'tongren', 'wudangshan': 'wudangshan',
+    'yichang': 'yichang', 'zhanjiang': 'zhanjiang', 'zhongshan': 'zhongshan', 'zhongwei': 'zhongwei',
+    'zhoushan': 'zhoushan', 'zibo': 'zibo',
 }
 NEW_CITY_ADCODES = {
     'xian': '610100', 'hangzhou': '330100', 'suzhou': '320500', 'nanjing': '320100', 'xiamen': '350200',

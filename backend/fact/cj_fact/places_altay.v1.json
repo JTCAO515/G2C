@@ -3,6 +3,553 @@
   "city": "altay",
   "places": [
     {
+      "id": "pl_alt_altay_fur_ski_heritage_craft",
+      "city": "altay",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "阿勒泰古老毛皮滑雪板非遗工坊与“阿勒泰礼物”展销区",
+      "name_en": "Altay Traditional Fur-Ski Heritage Workshop & Official Gift Zone",
+      "aliases_zh": [
+        "阿勒泰毛皮滑雪板制作技艺传习展示点",
+        "阿勒泰礼物冰雪文创专区"
+      ],
+      "aliases_en": [
+        "Altay Horsehide Ski Craft & Official Souvenirs"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市拉斯特乡非遗传习区及将军山冰雪文创展销片区",
+      "address_en": "Lasite Township ICH Workshop & Jiangjunshan Creative Retail Zone, Altay City",
+      "address_source": null,
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/xj/202301/t20230117_938686.html",
+        "https://jeddah.china-consulate.gov.cn/chn/zggk/202301/t20230111_11005717.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "跨国出境旅客选购含动物毛皮手工制品前请核实入境国海关检疫要求。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "自治区级非遗毛皮滑雪板手工技艺与“阿勒泰礼物”官方文创",
+      "intro_short_en": "Intangible-heritage horsehide ski craftsmanship & official Altay gifts.",
+      "intro_long_zh": "依托新疆自治区级非物质文化遗产“古老毛皮滑雪板制作技艺”（松木板底贴马小腿毛皮，顺毛滑行、逆毛止滑）与“阿勒泰礼物”官方文创体系，集中展销微缩毛皮滑雪板摆件、五大滑雪场金属徽章、哈萨克毡绣与阿勒泰转场风物伴手礼。",
+      "intro_long_en": "Rooted in Xinjiang's provincial intangible cultural heritage of traditional pine-and-horsehide ski making, this heritage craft and official 'Altay Gift' retail zone offers miniature fur-ski keepsakes, Altay ski-resort pins, Kazakh felt embroidery, and authentic regional specialties.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_jiadengyu_visitor_center",
+      "city": "altay",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "喀纳斯景区贾登峪游客服务中心",
+      "name_en": "Kanas Scenic Area Jiadengyu Official Visitor Service Center",
+      "aliases_zh": [
+        "贾登峪游客中心",
+        "喀纳斯贾登峪门票换乘服务中心"
+      ],
+      "aliases_en": [
+        "Jiadengyu Visitor & Shuttle Transfer Center"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区布尔津县喀纳斯景区贾登峪门票站广场",
+      "address_en": "Jiadengyu Ticket Gate Plaza, Kanas Scenic Area, Burqin County, Altay, Xinjiang",
+      "address_source": null,
+      "district_zh": "布尔津县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xj.spb.gov.cn/xjyzglj/c100057/c100061/202608/7efff00986094450b4137cdb94dcdc8f.shtml",
+        "https://www.nia.gov.cn/n741435/n741532/c1754888/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍旅客前往白哈巴村前请务必先向景区及边境管理部门核实外国人开放及通行规定。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "喀纳斯门户官方游客集散中心，含区间车换乘、行李寄存与邮局服务",
+      "intro_short_en": "Official Kanas gateway visitor center for shuttle transfers, luggage & post.",
+      "intro_long_zh": "贾登峪游客服务中心是进入喀纳斯核心景区的官方集散枢纽，提供门票核验咨询、景区区间车统一换乘、行李寄存与主题邮局特产寄递，并配套警务与涉外边境通行咨询引导，方便轻装入园游览三湾与观鱼台。",
+      "intro_long_en": "Serving as the official gateway hub into Kanas Scenic Area, Jiadengyu Visitor Service Center handles ticket verification, mandatory eco-shuttle transfers, luggage storage, postal parcel shipping, and travel inquiries for visitors continuing toward Kanas Lake or Baihaba.",
+      "services_zh": "喀纳斯官方票务核验、区间车换乘调度、行李寄存、邮政寄递与旅游安全咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_p15_urcove_lobby",
+      "city": "altay",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "阿勒泰逸扉酒店创逸空间",
+      "name_en": "Chuangyi Space at UrCove Altay",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "新疆阿勒泰市团结路25号康正商品综合楼1栋阿勒泰逸扉酒店一楼大堂",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hyatt.com/urcove/zh-CN/uc132-urcove-altay"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "cafe",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店大堂咖啡轻食点。",
+      "intro_short_en": "A coffee and light food venue in the UrCove Altay lobby.",
+      "intro_long_zh": "阿勒泰逸扉酒店在团结路25号康正商品综合楼1栋。创逸空间在酒店一楼大堂，提供咖啡和轻食。",
+      "intro_long_en": "The lobby venue serves coffee and light food on the first floor.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_prefecture_hospital",
+      "city": "altay",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "阿勒泰地区人民医院（三级甲等公立医院导航）",
+      "name_en": "Altay Prefecture People's Hospital (Grade-3A Emergency Navigation)",
+      "aliases_zh": [
+        "阿勒泰地区人民医院急诊中心"
+      ],
+      "aliases_en": [
+        "Altay Regional People's Hospital"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市公园路29号",
+      "address_en": "No. 29 Gongyuan Road, Altay City, Altay Prefecture, Xinjiang",
+      "address_source": "official",
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ncaids.chinacdc.cn/fazl/jcjg_10287/zyzxjcmz/201811/t20181113_197130.htm",
+        "https://wjw.xinjiang.gov.cn/hfpc/xwxc1/202505/44bea8760dea4c98bcd0ab7f7d609d84.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开地址与急诊联络方式，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "阿勒泰核心公立三甲综合医院急诊与冰雪创伤就医导航（急救120）",
+      "intro_short_en": "Altay's core Grade-3A public hospital navigation; dial 120 in emergencies.",
+      "intro_long_zh": "阿勒泰地区人民医院位于阿勒泰市公园路29号，为全地区核心公立三级甲等综合性医院，承担北疆高山滑雪创伤、极寒冻伤及突发急危重症救治保障。外籍旅客请持护照前往门急诊挂号，紧急医疗救援请直拨120。",
+      "intro_long_en": "Located at No. 29 Gongyuan Road in Altay City, Altay Prefecture People's Hospital is the region's primary Grade-3A public general hospital handling emergency care and winter-sports trauma referrals. Bring your original passport for registration; dial 120 for emergency ambulance dispatch.",
+      "services_zh": "公立三甲综合医院24小时急诊与门诊挂号导航（危急重症请直拨120急救热线）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_ski_origin_museum",
+      "city": "altay",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "人类滑雪起源地博物馆",
+      "name_en": "Museum of the Origin of Human Skiing (Altay)",
+      "aliases_zh": [
+        "阿勒泰人类滑雪起源地博物馆"
+      ],
+      "aliases_en": [
+        "Altay Human Skiing Origin Museum"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市将军山冰雪文旅片区（人类滑雪起源地博物馆）",
+      "address_en": "Jiangjunshan Winter Cultural Zone, Altay City, Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202610/t20261012_967339.html",
+        "https://wlt.xinjiang.gov.cn/wlt/mtbd/201811/49b7306cb8fb42bc97523f78286741f0.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与将军山国际滑雪度假区滑道运营独立，适合大风休滑日或雪后文化参观。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "解码墩德布拉克万年滑雪岩画与毛皮滑雪民俗的冰雪文化体验馆",
+      "intro_short_en": "Interactive cultural hall tracing Altay's 10,000-year rock-art skiing heritage.",
+      "intro_long_zh": "坐落于阿勒泰市将军山冰雪文旅片区，以墩德布拉克洞穴彩绘滑雪岩画与阿勒泰万年冰雪狩猎史为核心，系统陈列历代古老毛皮滑雪板实物、国际认证史料与多媒体冰雪民俗互动展项，直观呈现“人类滑雪起源地”的文化脉络。",
+      "intro_long_en": "Situated in Altay's Jiangjunshan winter cultural zone, the Museum of the Origin of Human Skiing showcases the 10,000-year-old Dundebulake cave ski paintings, historic horsehide skis, and multimedia folk exhibits celebrating Altay's heritage as the birthplace of human skiing.",
+      "booking": "none",
+      "booking_channel_zh": "现场登记入馆参观（开闭馆时段以馆方当季公告为准）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_w86h_xuedu_book",
+      "city": "altay",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "阿勒泰新华书店雪都书城",
+      "name_en": "Altay Xinhua Bookstore Xuedu Book City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "新疆维吾尔自治区阿勒泰市恰秀路街道建业街19号雪都书城",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nationalreading.gov.cn/ydkj/202505/t20250512_894759.html",
+        "https://www.nationalreading.gov.cn/ydzg/dfdt/202612/t20261211_1019696.html",
+        "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202611/t20261103_27613998.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "bookstore",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "建业街的新华书店有少儿绘本和亲子共读区。",
+      "intro_short_en": "A Xinhua bookstore on Jianye Street with picture books and a family reading area.",
+      "intro_long_zh": "公开采购信息列雪都书城位于建业街19号。2026年12月探访报道介绍了少儿绘本和亲子共读区。外文库存及当日开放情况请先询问书店。",
+      "intro_long_en": "A public listing places Xuedu Book City at 19 Jianye Street. A December 2026 visit report notes children’s picture books and a family reading area. Ask about foreign-language stock and opening times.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_w86h_xuedu_center",
+      "city": "altay",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "雪都村游客服务中心",
+      "name_en": "Xuedu Village Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "阿勒泰市阿苇滩镇雪都村游客服务中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwfw.xinjiang.gov.cn/altdq/zwfwqjd/dtxx/art/2025/art_3e03f8054f114742ac319efb705c471e.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "雪都村游客服务中心曾设自助值机柜台。",
+      "intro_short_en": "Xuedu Village Visitor Centre has hosted a self-service check-in counter.",
+      "intro_long_zh": "2025年报道雪都村游客服务中心设自助值机柜台可打印登机牌。雪都村距雪都机场约800米，柜台至航站楼距离及当日服务另核。",
+      "intro_long_en": "A 2025 report noted boarding pass printing at the visitor centre. Xuedu Village is about 800 metres from the airport. Confirm the route and current service.",
+      "services_zh": "雪都村游客服务中心曾设自助值机柜台。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_wangyuan_camel_dairy",
+      "city": "altay",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "新疆旺源驼奶（阿勒泰官方龙头特产馆）",
+      "name_en": "Xinjiang Wangyuan Camel Milk Specialty Store (Altay)",
+      "aliases_zh": [
+        "旺源驼奶",
+        "新疆旺源驼奶实业有限公司展销中心"
+      ],
+      "aliases_en": [
+        "Wangyuan Camel Dairy Altay"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区福海县工业园区旺源路及阿勒泰市区品牌直营专柜",
+      "address_en": "Wangyuan Road, Fuhai Industrial Park & Altay Urban Direct Stores, Altay, Xinjiang",
+      "address_source": null,
+      "district_zh": "福海县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://mpa.xinjiang.gov.cn/xjyjj/scxkgs/202510/81044defdeb640119a5b27a3fc41f5b1.shtml",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/xj/202301/t20230117_938686.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "液态乳制品不便长途托运，建议选购独立密封罐装驼乳粉或奶片并核查入境国乳制品携带规定。",
+      "subcategory": "local_specialty",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "阿勒泰本土国家重点龙头企业，主营正宗阿勒泰驼乳粉与伴手礼",
+      "intro_short_en": "Altay's flagship licensed camel-dairy producer offering pure camel milk gifts.",
+      "intro_long_zh": "发源于阿勒泰地区福海县的新疆旺源驼奶实业是当地标志性农牧深加工龙头品牌，持有自治区正规生产许可资质，主营冻干纯驼乳粉、驼奶片及驼乳日化伴手礼，为游客选购正宗阿勒泰草原特产、规避散装劣质乳品的可靠渠道。",
+      "intro_long_en": "Headquartered in Fuhai County of Altay Prefecture and officially licensed by Xinjiang regulatory authorities, Wangyuan Camel Dairy is the region's flagship producer of freeze-dried pure camel milk powder, camel milk tablets, and specialty skincare souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_wubaili_street",
+      "city": "altay",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "阿勒泰五百里·风情街（国家级旅游休闲街区）",
+      "name_en": "Altay Wubaili Cultural & Leisure Street",
+      "aliases_zh": [
+        "五百里风情街",
+        "阿勒泰五百里风情街区"
+      ],
+      "aliases_en": [
+        "Wubaili Style Street Altay"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市克兰河畔解放南路与惠民路片区（五百里·风情街）",
+      "address_en": "Kelan Riverbank, Jiefang South Rd & Huimin Rd Area, Altay City, Xinjiang",
+      "address_source": null,
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/rural?type=138",
+        "https://jr.jl.gov.cn/jrzx/zyjrxxzz/df/202605/t20260521_3632202.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开放式街区免门票；冬季夜间气温极低，逛街请注意防寒防滑，各商铺营业时间以现场为准。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "克兰河畔国家级旅游休闲街区，汇集雪都文创与非遗手作",
+      "intro_short_en": "National tourism & leisure street along Kelan River for local crafts.",
+      "intro_long_zh": "阿勒泰五百里·风情街坐落于阿勒泰市克兰河畔，获评国家级旅游休闲街区。街区融合雪都风貌与哈萨克民俗文化，汇集冰雪主题文创店、传统手工艺品铺、书吧与夜间休闲市集，是进出喀纳斯与将军山雪场的核心商业街。",
+      "intro_long_en": "Designated a National Tourism and Leisure Street by China's Ministry of Culture and Tourism, Wubaili Cultural & Leisure Street lines the Kelan River in Altay City. Blending alpine architecture with Kazakh heritage, it hosts winter-sports souvenir shops, folk handicrafts, bookstores, and evening markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_xuedu_airport_ski_luggage",
+      "city": "altay",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "阿勒泰雪都机场旅客问询与雪具超限行李专柜",
+      "name_en": "Altay Xuedu Airport Passenger Desk & Oversized Ski Baggage Service",
+      "aliases_zh": [
+        "阿勒泰机场雪板交运专柜",
+        "雪都机场航站楼旅客服务台"
+      ],
+      "aliases_en": [
+        "AAT Airport Ski Equipment Check-in & Luggage Desk"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市阿勒泰雪都机场航站楼出发与到达大厅",
+      "address_en": "Departures & Arrivals Hall, Altay Xuedu Airport (AAT), Altay City, Xinjiang",
+      "address_source": null,
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gzw.xinjiang.gov.cn/gzw/gzyw/202202/e689bce0cb6f4a5ab457295527851117.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "单板/双板托运请使用硬壳或加厚雪板包妥善包装，建议较普通航班提前抵达办理超限行李交运。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "雪都机场航站楼雪板专用值机托运通道与旅客行李问询柜台",
+      "intro_short_en": "AAT terminal dedicated ski-gear check-in counter & traveler baggage desk.",
+      "intro_long_zh": "阿勒泰雪都机场（AAT）针对冬季滑雪旅客在航站楼内专设“雪板交运”值机柜台与超限行李雪板安检托运绿色通道，并在大厅问询台提供行李暂存指引、雪场直通巴士接驳咨询及大风寒潮航班动态协助。",
+      "intro_long_en": "Altay Xuedu Airport (AAT) operates dedicated ski-board check-in counters and oversized ski-luggage security channels inside its passenger terminal during snow season, alongside an information desk assisting with baggage handling and ski-resort shuttle transfers.",
+      "services_zh": "航站楼“雪板交运”专柜、超限雪具安检托运通道、旅客问询与行李服务指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_alt_altay_xuedu_grand_theatre",
+      "city": "altay",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "阿勒泰雪都大剧院",
+      "name_en": "Altay Xuedu Grand Theatre",
+      "aliases_zh": [
+        "雪都剧场",
+        "阿勒泰市雪都大剧院"
+      ],
+      "aliases_en": [
+        "Snow Capital Grand Theatre Altay"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市城区（阿勒泰雪都大剧院）",
+      "address_en": "Urban Area, Altay City, Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114261/202609/c00_31974183.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非每日固定商业驻演，出行前请查阅阿勒泰文旅官方当周演出公告。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中国雪都核心公共演艺剧场，上演民族歌舞与冰雪季音乐会",
+      "intro_short_en": "Altay's premier performing-arts venue hosting ethnic dance dramas & concerts.",
+      "intro_long_zh": "阿勒泰雪都大剧院（雪都剧场）是阿勒泰市核心现代化室内演艺场馆，常态化承办哈萨克与蒙古族民俗歌舞晚会、对口援疆精品交响音乐会及冰雪节主题驻场演出，是冬季滑雪之余体验阿勒泰多元民族艺术的代表性剧场。",
+      "intro_long_en": "Altay Xuedu Grand Theatre serves as the premier indoor performing-arts venue in China's 'Snow Capital', regularly staging Kazakh and Mongolian folk dance productions, winter-festival symphony concerts, and regional cultural exchange performances.",
+      "booking": "required",
+      "booking_channel_zh": "阿勒泰地区文体广旅官方公众号或剧院现场窗口按场次预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_alt_hemu_village",
       "city": "altay",
       "category": "attraction",

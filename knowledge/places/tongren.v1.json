@@ -1,0 +1,594 @@
+{
+  "version": "g2c-places.1",
+  "city": "tongren",
+  "places": [
+    {
+      "id": "pl_tongren_fanjing_matcha_tea_experience",
+      "city": "tongren",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "“中国抹茶之都”梵净山生态抹茶点茶与创意下午茶体验",
+      "name_en": "'Matcha Capital of China' Fanjingshan Stone-Milled Matcha Tasting Experience",
+      "aliases_zh": [
+        "铜仁抹香集抹茶体验馆",
+        "江口梵净抹茶品鉴"
+      ],
+      "aliases_en": [
+        "Guizhou Fanjingshan Matcha Experience",
+        "Tongren Matcha Cafe Tasting"
+      ],
+      "address_zh": "贵州省铜仁市碧江区中南门历史文化旅游区抹香集及江口县梵净山抹茶主题体验店",
+      "address_en": "Zhongnanmen Historic Quarter (Bijiang District) & Jiangkou Matcha Experience Stores, Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "碧江区 / 江口县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gz.news.cn/20251025/311ca933e14a40aa9128c6990504c4a3/c.html"
+        ]
+      },
+      "official_url": "https://www.gz.news.cn/20251025/311ca933e14a40aa9128c6990504c4a3/c.html",
+      "sources": [
+        "https://www.gz.news.cn/20251025/311ca933e14a40aa9128c6990504c4a3/c.html",
+        "https://www.tongren.gov.cn/2025/0310/332651.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "店内的欧盟标准欧标高等级罐装“梵净抹茶”细粉轻巧便携，是极具话题度的返程伴手礼。",
+      "subcategory": "tea",
+      "hours_zh": "10:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "在出口全球40余国的“中国抹茶之都”铜仁，亲手体验宋代茶筅击拂点茶",
+      "intro_short_en": "Discover China's surprise 'World Matcha Super-Factory' at Fanjingshan—whisking Song-dynas…",
+      "intro_long_zh": "抹茶源于中国隋唐宋“点茶”，而如今高海拔、多云雾、寡日照、无污染的梵净山脚下江口县已崛起为“中国抹茶之都”（拥有全球规模宏大的单体抹茶精制车间，产品远销40多个国家和地区）。在中南门古城的“抹香集”文化体验空间，海外游客不仅能用茶筅亲手击拂一盏翠绿绵密的宋式点茶，还能尝到抹茶精酿、抹茶冰淇淋甚至创意“抹茶米豆腐”。",
+      "intro_long_en": "Few international visitors realize that Matcha—originally born as Song-dynasty Chinese whisked powdered tea—now has one of the world's largest high-altitude production bases right at the foot of UNESCO-listed Mount Fanjing, exporting to 40+ countries. Inside Zhongnanmen Old Town's flagship matcha houses, guests whisk emerald ceremonial foam tea and sample alpine matcha gelato, lattes, and pastries.",
+      "booking": "none",
+      "booking_channel_zh": "中南门古城“抹香集”等官方品牌抹茶体验门店直接到店品鉴体验",
+      "duration_minutes": 60,
+      "language_support": false,
+      "price_cny": 38,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_fanjing_tea_silver_crafts_market",
+      "city": "tongren",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "中南门非遗文创街（梵净山翠峰茶、欧标抹茶礼盒与松桃苗绣）",
+      "name_en": "Zhongnanmen Intangible Heritage & Fanjing Matcha/Miao Embroidery Shops",
+      "aliases_zh": [
+        "中南门梵净山好物集合店",
+        "松桃苗绣非遗馆"
+      ],
+      "aliases_en": [
+        "Zhongnanmen Heritage Craft & Tea Quarter"
+      ],
+      "address_zh": "贵州省铜仁市碧江区中南门历史文化旅游区主街",
+      "address_en": "Main Street, Zhongnanmen Historic Quarter, Bijiang District, Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "碧江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.tongren.gov.cn/2025/0310/332651.shtml"
+        ]
+      },
+      "official_url": "https://www.tongren.gov.cn/2025/0310/332651.shtml",
+      "sources": [
+        "https://www.tongren.gov.cn/2025/0310/332651.shtml",
+        "https://www.gz.news.cn/20251025/311ca933e14a40aa9128c6990504c4a3/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯手工松桃苗绣与机绣饰品价差明显，正规非遗工坊会清晰标注绣娘手工品与文创衍生品。",
+      "subcategory": "craft_and_tea",
+      "hours_zh": "10:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "汇集“贵茶欧标梵净抹茶”密封罐、梵净山翠峰高山绿茶与国家级非遗松桃苗绣手礼的古…",
+      "intro_short_en": "Curated Ming-courtyard shops offering export-grade Fanjingshan matcha tins",
+      "intro_long_zh": "依托中南门古城的明清四合院落，多家本土非遗工坊与地理标志品牌在此开设直营展销空间。最受海外旅客青睐的三大伴手礼包括：通过严苛农残检测的便携铝罐装“梵净抹茶”与梵净山翠峰茶、以飞鸟花蝶与黔金丝猴为纹样的国家级非遗“松桃苗绣”胸针挂饰，以及玉屏箫笛工艺文创。",
+      "intro_long_en": "Housed inside restored Ming-Qing timber courtyards along Zhongnanmen's central lane, official heritage boutiques showcase Tongren's signature souvenirs: ceremonial-grade Fanjingshan matcha tins, fragrant Cuifeng high-mountain green tea, vibrant hand-stitched Songtao Miao floral-and-bird embroidery, and Yuping bamboo flutes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_fanjingshan",
+      "city": "tongren",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "梵净山生态旅游区（UNESCO 世界自然遗产“天空之城”）",
+      "name_en": "Mount Fanjing (Fanjingshan) UNESCO World Natural Heritage Site",
+      "aliases_zh": [
+        "梵净山",
+        "红云金顶",
+        "武陵主峰蘑菇石"
+      ],
+      "aliases_en": [
+        "Fanjingshan",
+        "Red Clouds Golden Summit",
+        "Mount Fanjing Sky Temples"
+      ],
+      "address_zh": "贵州省铜仁市江口县太平镇黑湾河（东山门主入口；西山门位于印江自治县护国寺方向）",
+      "address_en": "Heiwanhe, Taiping Town, Jiangkou County (East Gate Main Entrance), Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "江口县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/mab/fanjingshan",
+          "https://fanjingshan.gz.cn/"
+        ]
+      },
+      "official_url": "https://fanjingshan.gz.cn/",
+      "sources": [
+        "https://fanjingshan.gz.cn/",
+        "https://www.unesco.org/en/mab/fanjingshan",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=guizhou&type=0",
+        "https://www.tongren.gov.cn/2025/0201/330973.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【外籍旅客预约与安全铁律】1）95%旅客应选“江口东门（黑湾河）”进出以搭乘高空索道（西门印江线无索道纯徒步耗时极长）；2）攀爬红云金顶近乎垂直的狭窄石阶必须双手抓牢铁链，严禁边爬边举手机自拍，山顶比山下低8-10℃须带防风冲锋衣。",
+      "subcategory": "park",
+      "hours_zh": "东线（江口黑湾河主门，含索道）07:00-15:00停止入园；西线（印江徒步线，无索道）07:00-13:00停止入园（旺淡季以官方当日公告为准）",
+      "hours_source": "https://fanjingshan.gz.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 288,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“梵净山旅游区”官方公众号或授权国际平台（如Trip.com）凭护照提前实名分时预约（旺季门票100元/淡季90元 + 东线往返观光车48元 + 往返索道14…",
+        "booking_url": "https://fanjingshan.gz.cn/"
+      },
+      "intro_short_zh": "孤峰拔地百米直插云海、天桥横跨一分为二双古刹的世界自然遗产奇峰",
+      "intro_short_en": "A surreal UNESCO World Heritage sky-island pinnacle split by a narrow chasm and bridged b…",
+      "intro_long_zh": "海拔2572米的武陵山脉主峰梵净山矗立于喀斯特海洋中的变质岩“生态孤岛”之上，是全球极危物种黔金丝猴与梵净山冷杉的唯一家园。轰动全球摄影界的“红云金顶”（新金顶）如巨笋垂直拔起近百米，中部被金刀峡劈为两半，释迦殿与弥勒殿分踞两峰绝顶，中间仅靠一座凌空石拱天桥相连；连同屹立十亿年不倒的“蘑菇石”与万卷书岩层，构成中国西南最具视觉震撼力的高山圣境。",
+      "intro_long_en": "Inscribed as a UNESCO World Natural Heritage site in 2018, Fanjingshan rises abruptly out of Guizhou's Wuling Mountains as a metamorphic 'sky island' sheltering the critically endangered Guizhou snub-nosed monkey. Its world-famous Red Clouds Golden Summit shoots nearly 100 meters vertically into swirling clouds, split down the middle by a razor-thin gorge spanned by an arched stone bridge linking two tiny hilltop temples",
+      "visit_minutes": 360,
+      "best_time_zh": "4-10月雨后初晴云海翻涌概率最高；务必抢约07:00-08:30第一时段从江口东门乘索道上山，减少红云金顶排号等待",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_fenghuang_airport",
+      "city": "tongren",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "铜仁凤凰机场（TEN）",
+      "name_en": "Tongren Fenghuang Airport (TEN)",
+      "aliases_zh": [
+        "铜仁机场",
+        "铜仁大兴机场"
+      ],
+      "aliases_en": [
+        "Tongren Phoenix Airport",
+        "Tongren Airport TEN"
+      ],
+      "address_zh": "贵州省铜仁市松桃苗族自治县大兴街道（横跨黔湘省界，距铜仁市区约22公里、距湖南凤凰古城约34公里）",
+      "address_en": "Daxing Subdistrict, Songtao County (straddling the Guizhou–Hunan border, ~22 km from Tongren & ~34 km from Fenghuang), Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "松桃苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tongren.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.tongren.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "夜间抵港若次日一早去梵净山，建议直接打车入住铜仁市区或江口县城酒店。",
+      "hub_type": "airport",
+      "code": "TEN",
+      "terminals": null,
+      "to_city_zh": [
+        "打车或乘机场巴士前往铜仁主城区/铜仁站约25-30分钟（距苗王城与铜仁大峡谷仅10-15分钟车程）",
+        "前往湖南凤凰古城约40-50分钟车程，前往江口梵净山东门约1小时15分钟高速车程"
+      ],
+      "to_city_en": [
+        "~25–30 min by taxi or airport shuttle to downtown Tongren / Tongren HSR Station (and just 10–15 min to Miaowangcheng)",
+        "~40–50 min by road east into Hunan's Fenghuang Ancient Town, or ~1h 15m west via expressway to Fanjingshan East Gate"
+      ],
+      "foreigner_tips_zh": [
+        "通航北京、贵阳、广州、上海、南京、杭州等主要城市（随航季微调）；若直飞班次不凑巧，飞贵阳龙洞堡机场（KWE）转高铁1.5小时抵铜仁站同样极便捷"
+      ],
+      "foreigner_tips_en": [
+        "Uniquely straddling the Guizhou–Hunan border, TEN serves as the closest air gateway for both Mount Fanjing and Fenghuang Ancient Town"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_hampton_by_hilton_jinlin",
+      "city": "tongren",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "铜仁万山金鳞大道希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Tongren Wanshan Jinlin Avenue",
+      "aliases_zh": [
+        "铜仁希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton by Hilton Tongren"
+      ],
+      "address_zh": "贵州省铜仁市万山区金鳞大道189号纵横国际城13栋",
+      "address_en": "Building 13, Zongheng International City, 189 Jinlin Ave, Wanshan District, Tongren, Guizhou",
+      "address_source": "official",
+      "district_zh": "万山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/zh-hant/hotels/zrhhwhx-hampton-tongren-wanshan-jinlin-avenue/hotel-location/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hant/hotels/zrhhwhx-hampton-tongren-wanshan-jinlin-avenue/hotel-location/",
+      "sources": [
+        "https://www.hilton.com/zh-hant/hotels/zrhhwhx-hampton-tongren-wanshan-jinlin-avenue/hotel-location/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若次日抢约了梵净山07:00头班入园票（市区去江口东门需约1小时15分钟车程），可提前一晚询问前台是否提供早班简餐打包袋。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "铜仁国际连锁品牌稳妥涉外之选，含中西式丰盛热早餐、舒达床垫与登山客刚需自助洗衣…",
+      "intro_short_en": "Reliable international Hilton-brand stay in Tongren featuring complimentary hot Western/C…",
+      "intro_long_zh": "坐落于铜仁新城南翼金鳞大道189号，往北驱车约15-20分钟即达中南门古城与铜仁站，往南约20分钟直达万山朱砂古镇。配备希尔顿欢朋统一标准的护脊床垫、健身房、免费自助洗烘洗衣房，以及兼顾面包咖啡与现煮铜仁绿豆粉的中西式早餐，深受习惯国际连锁品控的海外旅客信赖。",
+      "intro_long_en": "Located at 189 Jinlin Avenue between central Tongren's Zhongnanmen Old Town and Wanshan's Cinnabar Ancient Town, Hampton by Hilton Tongren delivers dependable international bedding, passport-ready front-desk check-in, complimentary hot breakfast, and self-service washer-dryers ideal after hiking Mount Fanjing.",
+      "star": 4,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_miaowangcheng_fortress",
+      "city": "tongren",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "松桃苗王城景区（600年明代军事迷宫古苗寨）",
+      "name_en": "Miaowangcheng (Miao King Fortress Village)",
+      "aliases_zh": [
+        "苗王城",
+        "松桃苗王城古寨"
+      ],
+      "aliases_en": [
+        "Miao King City Tongren"
+      ],
+      "address_zh": "贵州省铜仁市松桃苗族自治县正大镇新桥村（距铜仁凤凰机场仅约10-15分钟车程，距凤凰古城约40分钟）",
+      "address_en": "Xinqiao Village, Zhengda Town (~10–15 min from Tongren Fenghuang Airport), Songtao Miao Autonomous County, Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "松桃苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.tongren.gov.cn/2025/0201/330973.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.tongren.gov.cn/2025/0201/330973.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距铜仁凤凰机场（TEN）仅约10公里，赶晚班机或落地首站游览极为顺路。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:30（请留意景区入口当日苗族民俗与上刀山绝技表演场次时刻表）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或主流旅游平台购票（成人门票参考价约80元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于明洪武年间、以“歪门邪道”八卦防御巷道与悬崖竹海环抱著称的西南罕见军事古…",
+      "intro_short_en": "A 600-year-old fortified Ming-era Miao citadel famous for its defensive 'angled gates and…",
+      "intro_long_zh": "始建于明洪武初年的苗王城依峡谷绝壁与清溪竹海构筑，历经数代苗王扩建，是中国西南保存极为完整的集政治、军事防御与居住为一体的古苗寨。寨内11条青石巷道呈八卦迷宫布局，家家户户为防外敌弓弩视线特意采用门不对巷的“歪门邪道”营造智慧，并留存古城墙、地下秘道及震撼的黔东苗族“上刀山”、苗鼓迎宾非遗展演。",
+      "intro_long_en": "Founded in the early Ming Dynasty atop cliff-ringed gorges just 15 minutes from Tongren Fenghuang Airport, Miaowangcheng ('Miao King City') was engineered as a defensive mountain stronghold. Its 11 flagstone alleys form a tactical labyrinth of 'angled doorways and offset lanes' designed to confuse invaders, complemented by bamboo-lined streams, ancient stone ramparts, and traditional Eastern Guizhou Miao drum and folk acrobatics.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午10:00或下午14:30衔接寨内苗族非遗表演时段；极适合串联铜仁—苗王城—湖南凤凰古城跨省线路",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_peoples_hospital",
+      "city": "tongren",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "铜仁市人民医院（24小时应急医疗联络点）",
+      "name_en": "Tongren People's Hospital (24h Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "贵州省铜仁市人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Tongren"
+      ],
+      "address_zh": "贵州省铜仁市碧江区川硐教育园区桃源大道中段120号",
+      "address_en": "120 Middle Taoyuan Ave, Chuandong Education Park, Bijiang District, Tongren, Guizhou",
+      "address_source": "official",
+      "district_zh": "碧江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.trsrmyy.cn/"
+        ]
+      },
+      "official_url": "https://www.trsrmyy.cn/",
+      "sources": [
+        "https://www.trsrmyy.cn/",
+        "https://cn.chinadaily.com.cn/a/202303/02/WS64006718a3102ada8b2317f8.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开地址与急救联络电话（120 / 0856-5223651），实际诊疗请遵执业医师指导。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开诊（全国医疗急救电话：120；门诊公开咨询电话：0856-5223651）",
+      "hours_source": "https://www.trsrmyy.cn/",
+      "intro_short_zh": "铜仁市龙头公立三级甲等综合医院，为梵净山与峡谷行程提供24小时官方急救联络备份…",
+      "intro_short_en": "Tongren's flagship Grade-3A public general hospital, listed strictly as a 24-hour emergen…",
+      "intro_long_zh": "位于碧江区川硐桃源大道120号，是黔东规模最大、设备最完善的公立三级甲等综合医院。外籍旅客在梵净山或周边峡谷若遇突发伤病，在景区内可先求助景区医疗救援站并拨打120转运，抵院就医请携带本人护照原件与旅行医疗保险单。本条目仅提供公开官方地址与联络方式，一切医学处置均由医院执业医师现场决定。",
+      "intro_long_en": "Situated at 120 Taoyuan Avenue in Bijiang District, Tongren People's Hospital (founded in 1909) is Eastern Guizhou's premier Grade-3A public hospital with 24-hour trauma and emergency services. Carry your physical passport and insurance policy; dial 120 for ambulance dispatch or +86 856 522 3651 for hospital inquiry. Strictly public directory info—zero clinical or medication advice.",
+      "services_zh": "公立三甲综合医院24小时急诊与山地旅行应急医疗联络（非诊疗名录信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_railway_station",
+      "city": "tongren",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "铜仁站（市区核心高铁站·梵净山专线总站旁）",
+      "name_en": "Tongren Railway Station (Downtown HSR Gateway & Fanjingshan Bus Hub)",
+      "aliases_zh": [
+        "铜仁火车站",
+        "铜仁市区高铁站"
+      ],
+      "aliases_en": [
+        "Tongren Downtown HSR Station"
+      ],
+      "address_zh": "贵州省铜仁市碧江区清水大道（出站广场旁即铜仁旅游客运站，发往梵净山东门直通车）",
+      "address_en": "Qingshui Ave (adjacent to Tongren Tourist Bus Terminal for Fanjingshan East Gate), Bijiang District, Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "碧江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购票认准两字“铜仁”站（Tongren），避免误买50公里外的“铜仁南”站（Tongrennan）。",
+      "hub_type": "rail",
+      "code": "TRQ",
+      "terminals": null,
+      "to_city_zh": [
+        "出站即处碧江主城区，打车至中南门古城约10分钟（约10-15元）",
+        "出站步行至旁侧铜仁旅游客运站，每日多班官方专线大巴直达江口梵净山东门（票价约35元，车程约1-1.2小时）"
+      ],
+      "to_city_en": [
+        "Located right in downtown Bijiang District: ~10-min taxi (~10–15 CNY) to Zhongnanmen Old Town",
+        "Adjacent Tongren Tourist Coach Station runs direct shuttle buses to Fanjingshan East Gate (~35 CNY, ~1–1.2h) and Fenghuang Ancient Town (~1h)"
+      ],
+      "foreigner_tips_zh": [
+        "贵阳北至“铜仁站”直达高铁约1.5小时；张家界西、芙蓉镇、凤凰古城亦可通过张吉怀—吉玉高铁直达“铜仁站”（凤凰古城站至铜仁站最快仅约20-25分钟！），完美串起“张家界—凤凰—梵净山”国际黄金走廊",
+        "再次提醒：若12306搜出“铜仁南站”（玉屏县大龙镇），距市区50公里、距梵净山约1.5小时，仅在无直达铜仁站车次时作备选换乘"
+      ],
+      "foreigner_tips_en": [
+        "Direct high-speed trains connect Guiyang North (~1.5h), Fenghuang Ancient Town (~20–25 min!), Furong Town, and Zhangjiajie West (~1.5–2h), creating a seamless Zhangjiajie–Fenghuang–Fanjingshan UNESCO loop",
+        "CRITICAL STATION TIP: Book 'Tongren' (铜仁站) right in the city—NOT 'Tongren South' (铜仁南站), which sits 50 km away in Dalong Town"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_zhongnanmen_historic_quarter",
+      "city": "tongren",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中南门历史文化旅游区（中南门古城）",
+      "name_en": "Zhongnanmen Historic and Cultural Quarter (Tongren Old Town)",
+      "aliases_zh": [
+        "铜仁中南门古城",
+        "中南门国家级旅游休闲街区"
+      ],
+      "aliases_en": [
+        "Zhongnanmen Ancient City",
+        "Tongren Riverside Ming-Qing Quarter"
+      ],
+      "address_zh": "贵州省铜仁市碧江区中山路中南门历史文化旅游区（锦江河畔三江公园对面）",
+      "address_en": "Zhongshan Rd (along the Jinjiang River waterfront), Bijiang District, Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "碧江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tongren.gov.cn/2025/0310/332651.shtml"
+        ]
+      },
+      "official_url": "https://www.tongren.gov.cn/2025/0310/332651.shtml",
+      "sources": [
+        "https://www.tongren.gov.cn/2025/0310/332651.shtml",
+        "https://gz.cri.cn/n/20240119/58e6c521-446b-f622-2ef0-80b9d86e6d6d.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非常适合作为抵达铜仁首晚或登完梵净山回城当晚的休闲慢逛路线。",
+      "subcategory": "history",
+      "hours_zh": "街区全天24小时开放（室内历史展馆通常09:00-17:30；19:00-22:30锦江两岸古建亮灯夜景最佳）",
+      "hours_source": "https://www.tongren.gov.cn/2025/0310/332651.shtml",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式历史文化街区免费进入，无需预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "三面临锦江碧水的600年明清封火桶子古宅群，与东山楼阁隔江辉映",
+      "intro_short_en": "A 600-year-old riverside enclave of 300+ Ming and Qing courtyard homes framed by emerald…",
+      "intro_long_zh": "位于铜仁主城区大小十字交汇处的锦江半岛上，中南门完整留存了自明永乐建府以来300余栋高墙深巷的“封火桶子”古民居、四合大院与青石古巷，是黔东现存规模最大的明清原真历史街区。傍晚沿锦江步道漫步，对岸东山古建筑群金光璀璨倒映碧水，巷内汇聚了抹茶体验馆、苗绣非遗工坊与地道锅巴粉小吃。",
+      "intro_long_en": "Nestled on a peninsula embraced by the emerald Jinjiang River in central Tongren, Zhongnanmen preserves over 300 Ming- and Qing-dynasty brick fire-gabled merchant courtyards ('Fenghuo Tongzi') and flagstone lanes. Free to wander day and night, it pairs lantern-lit riverside reflections of East Hill's pavilions with Guizhou matcha cafes and folk craft studios just 10 minutes from Tongren Railway Station.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚17:30至晚21:30，先看青砖封火墙斜阳，入夜赏锦江东山灯光倒影并品尝铜仁小吃",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tongren_zhusha_ancient_town",
+      "city": "tongren",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "万山朱砂古镇（千年丹都地下970公里汞矿迷宫与悬崖栈道）",
+      "name_en": "Zhusha (Cinnabar) Ancient Town & Wanshan Underground Mine Tunnels",
+      "aliases_zh": [
+        "朱砂古镇",
+        "万山国家矿山公园",
+        "那个年代怀旧街"
+      ],
+      "aliases_en": [
+        "Wanshan Mercury Mine Park",
+        "Cinnabar Ancient Town Tongren"
+      ],
+      "address_zh": "贵州省铜仁市万山区万山镇（距铜仁主城区以南约30公里，车程约35-40分钟）",
+      "address_en": "Wanshan Town (~30 km south of central Tongren), Wanshan District, Tongren, Guizhou",
+      "address_source": null,
+      "district_zh": "万山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tongren.gov.cn/2025/1124/341868.shtml"
+        ]
+      },
+      "official_url": "https://www.tongren.gov.cn/2025/1124/341868.shtml",
+      "sources": [
+        "https://www.tongren.gov.cn/2025/1124/341868.shtml",
+        "https://www.tongren.gov.cn/2025/0201/330973.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购天然朱砂饰品请于正规场馆门店购买成品，切勿私自敲击坑道原矿石；佩戴朱砂工艺品避免接触高温明火与强酸。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:30（约16:30停止售票入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票大厅或主流平台购票（大门票+矿洞体验+观光车/玻璃栈道组合套票参考约85-120元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "由昔日“中国汞都”转型而来的硬核工业遗产奇观，深入斑斓幻彩的地下采矿迷宫并漫步…",
+      "intro_short_en": "China's historic 'Cinnabar Capital' reborn as a dramatic cliffside industrial heritage pa…",
+      "intro_long_zh": "万山拥有逾千年朱砂开采史，曾是亚洲规模最大的汞工业基地，地下纵横交错的采矿坑道总长竟达970公里。如今矿山华丽转型为国家4A级工业文旅秘境：游客可步入清凉奇幻的光影地下矿洞“时光隧道”（岩壁仍可见天然晶亮辰砂矿脉），漫步原汁原味保留苏联专家楼、电影院与供销社风貌的“那个年代”复古怀旧街，并踏上绝壁悬崖栈道俯瞰深谷。",
+      "intro_long_en": "Once China's largest cinnabar and mercury mining complex—boasting an astonishing 970 km of subterranean tunnels carved over centuries—Zhusha Ancient Town in Wanshan District transforms industrial heritage into an atmospheric adventure featuring illuminated underground mine galleries ('Time Tunnel'), authentic 1950s–1970s retro worker streets, and sheer cliffside skywalks.",
+      "visit_minutes": 180,
+      "best_time_zh": "四季皆宜，酷暑雨天钻入清凉恒温矿洞体验极佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

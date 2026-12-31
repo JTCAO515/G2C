@@ -3,6 +3,557 @@
   "city": "baishan",
   "places": [
     {
+      "id": "pl_bs_baishan_cbs_hsr_tourist_service",
+      "city": "baishan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "长白山站综合旅游换乘与便民行李服务中心",
+      "name_en": "Changbaishan HSR Station Integrated Tourist Shuttle & Luggage Service",
+      "aliases_zh": [
+        "长白山高铁站游客换乘服务中心"
+      ],
+      "aliases_en": [
+        "Changbaishan Railway Station Visitor Transfer Desk"
+      ],
+      "address_zh": "吉林省长白山保护开发区池北区长白山站出站换乘大厅及站前交通综合枢纽",
+      "address_en": "Arrivals Transfer Hall & Forecourt Hub, Changbaishan Railway Station, Chibei District",
+      "address_source": null,
+      "district_zh": "池北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/yaowen/202510/t20251004_3502982.html",
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "聚焦长白山站出站后的景区公交换乘、旅游问询与便民寄存服务，出发前请核对末班接驳车时间。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长白山高铁站出站无缝接驳北坡集散中心的旅游专线与行李便民服务点",
+      "intro_short_en": "Official tourist bus transfer & luggage service hub at Changbaishan HSR Station.",
+      "intro_long_zh": "随着沈佳高铁敦白段与沈白段贯通，长白山站配套建成站前综合旅游换乘枢纽，提供直达北景区游客集散中心与池北区小镇的旅游公交环线、跨区景区直通车咨询购票及便民行李暂存指引，实现“高铁+天池”高效接驳。",
+      "intro_long_en": "Serving passengers arriving on the Shenyang-Baihe and Dunhua-Baihe high-speed rail lines, the Changbaishan HSR Station tourist transfer hub connects directly to North-Slope distribution shuttles, Erdaobaihe loop buses, and traveler luggage assistance desks.",
+      "services_zh": "高铁出站景区旅游专线/微循环巴士换乘引导、全域旅游问询及便民行李寄存指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_changbaishan_central_hospital",
+      "city": "baishan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "长白山中心医院（池北区景区门户公立医院急诊导航）",
+      "name_en": "Changbaishan Central Hospital (North-Slope Public Emergency Navigation)",
+      "aliases_zh": [
+        "长白山保护开发区中心医院"
+      ],
+      "aliases_en": [
+        "Changbaishan Protection Zone Central Hospital"
+      ],
+      "address_zh": "吉林省长白山保护开发区池北区二道白河镇（长白山中心医院）",
+      "address_en": "Erdaobaihe Town, Chibei District, Changbaishan Protection & Development Zone, Jilin",
+      "address_source": null,
+      "district_zh": "池北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.changbaishan.gov.cn/zwgk/zwdt/zbsyw/202506/t20250604_267295.html?mode=zzzq"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立急诊地址导航与挂号指引，严禁替代专业急救诊疗；重度复杂创伤经院方评估后可转诊上级三甲医院。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "二道白河镇距长白山北坡最近的核心公立综合医院急诊导航（急救120）",
+      "intro_short_en": "Closest public general hospital to Changbaishan North Slope; dial 120 in emergencies.",
+      "intro_long_zh": "长白山保护开发区中心医院（长白山中心医院）位于池北区二道白河镇，是长白山北坡旅游核心区最重要的公立综合医疗与旅游突发伤病急救保障机构。外籍游客就诊请携带护照原件，突发意外或危急重症请立即拨打120。",
+      "intro_long_en": "Located directly in Erdaobaihe Town (Chibei District), Changbaishan Central Hospital is the primary public emergency hospital serving visitors at the foot of Changbaishan North Slope—saving a two-hour drive to downtown Baishan. Bring your passport for registration; dial 120 in emergencies.",
+      "services_zh": "长白山北坡景区门户公立综合医院门急诊挂号与旅游应急救治导航（急救直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_changbaishan_grand_theatre",
+      "city": "baishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "长白山大剧院（《天地长白》大型驻场演艺）",
+      "name_en": "Changbaishan Grand Theatre ('Heaven & Earth Changbai' Live Show)",
+      "aliases_zh": [
+        "长白山国际度假区大剧院",
+        "《天地长白》演艺剧场"
+      ],
+      "aliases_en": [
+        "Tiandi Changbai Show Theatre"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇长白山国际度假区小镇（长白山大剧院）",
+      "address_en": "Changbaishan International Resort Town, Songjianghe Town, Fusong County, Baishan",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jl/201212/t20121225_780911.htm",
+        "https://www.jl.gov.cn/yaowen/202411/t20241124_3323740.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "淡季或周一可能存在休演排期，建议当日午后向度假区或剧院票房确认开演状态。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "上演大型奇幻歌舞杂技秀《天地长白》的西坡度假区核心剧院",
+      "intro_short_en": "West-slope resort theatre staging the 'Heaven & Earth Changbai' acrobatics & dance show.",
+      "intro_long_zh": "位于抚松县长白山国际度假区小镇的长白山大剧院，常年驻演大型文旅演艺《天地长白》，以长白山采参传奇与天池神话为主线，融合满族、朝鲜族歌舞、惊险杂技及立体舞台机械特效，是滑雪与避暑夜间的代表性室内演出。",
+      "intro_long_en": "Situated in the Changbaishan International Resort village in Songjianghe, Changbaishan Grand Theatre hosts the signature indoor spectacle 'Heaven & Earth Changbai', weaving ginseng-foraging folklore and Tianchi legends with Manchu dance, acrobatics, and 3D stage effects.",
+      "booking": "recommended",
+      "booking_channel_zh": "长白山国际度假区官方小程序或长白山大剧院售票窗口购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_chuanqi_town_flyover",
+      "city": "baishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "长白山传奇小镇（《飞越长白山》沉浸式飞行影院）",
+      "name_en": "Changbaishan Legend Town ('Fly Over Changbaishan' Flying Cinema)",
+      "aliases_zh": [
+        "飞越长白山飞行影院",
+        "长白山传奇小镇演艺中心"
+      ],
+      "aliases_en": [
+        "Fly Over Changbaishan Dome Theatre"
+      ],
+      "address_zh": "吉林省长白山保护开发区池北区二道白河镇北景区集散门户区（长白山传奇小镇）",
+      "address_en": "North Slope Gateway Area, Erdaobaihe Town, Chibei District, Changbaishan, Jilin",
+      "address_source": null,
+      "district_zh": "池北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szfzt/gzlfz/gzdt/202412/t20241213_3342100.html",
+        "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202501/t20250129_3359696.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "动感悬空座椅对身高、恐高症、孕妇及心血管状况有安全限制，入场前请留意场馆健康提示。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "池北区巨型球幕悬空飞行影院，无惧天气俯瞰长白山天池四季奇观",
+      "intro_short_en": "Suspended dome flying cinema in Erdaobaihe offering all-weather views of Tianchi.",
+      "intro_long_zh": "长白山传奇小镇位于池北区北景区门户地带，核心体验《飞越长白山》采用悬空动感座椅与巨型球幕实景航拍技术，模拟海东青凌空飞越天池、长白瀑布与林海雪原四季胜景，并联动《粉雪·长白山传奇》室内沉浸式演艺。",
+      "intro_long_en": "Located at the North-Slope gateway in Chibei District, Changbaishan Legend Town features the 'Fly Over Changbaishan' suspended motion-seat dome theatre and 'Powder Snow Legend' live show, delivering exhilarating four-season aerial views of Tianchi Crater Lake even on stormy mountain-closure days.",
+      "booking": "recommended",
+      "booking_channel_zh": "“长白山”官方微信小程序或传奇小镇现场售票厅购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_enduli_commercial_block",
+      "city": "baishan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "长白山恩都里休闲度假商旅社区（非遗文创与伴手礼街区）",
+      "name_en": "Changbaishan Enduli Resort Commercial & Cultural Creative Quarter",
+      "aliases_zh": [
+        "二道白河恩都里商旅街区",
+        "长白山恩都里文创商业街"
+      ],
+      "aliases_en": [
+        "Enduli Cultural & Commercial Community Erdaobaihe"
+      ],
+      "address_zh": "吉林省长白山保护开发区池北区二道白河镇（恩都里休闲度假商旅社区）",
+      "address_en": "Erdaobaihe Town, Chibei District, Changbaishan Protection & Development Zone, Jilin",
+      "address_source": null,
+      "district_zh": "池北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.changbaishan.gov.cn/mtcbs/202507/t20250715_267687.html",
+        "https://changbaishan.gov.cn/zwgk/zwdt/zbsyw/202604/t20260414_270204.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "街区公共区域免费开放，紧邻北坡二道白河核心酒店群，适合下山后夜间逛购。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "池北区全新旗舰文旅商街，集结“长白山礼物”首店与非遗市集",
+      "intro_short_en": "Erdaobaihe's flagship cultural shopping quarter for Changbaishan gifts & ICH crafts.",
+      "intro_long_zh": "位于长白山北坡门户二道白河镇的恩都里休闲度假商旅社区，由长白山管委会统筹焕新打造，汇聚“长白山礼物”主题文创店、满族与朝鲜族非遗手作工坊、东北山珍蓝莓伴手礼及夜间水舞台民俗展演，是北坡山下核心商业新地标。",
+      "intro_long_en": "Revitalized under the Changbaishan Management Committee in Erdaobaihe Town, Enduli Resort Commercial Community brings together 'Changbaishan Gift' creative flagship shops, Manchu and Korean intangible-heritage craft studios, pine-nut and blueberry specialty stores, and evening plaza festivities.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_north_transfer_center",
+      "city": "baishan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "长白山北景区游客集散中心（池北区官方换乘与行李寄存枢纽）",
+      "name_en": "Changbaishan North Slope Tourist Distribution & Shuttle Transfer Center",
+      "aliases_zh": [
+        "池北区旅游集散中心",
+        "二道白河长白山北景区集散中心"
+      ],
+      "aliases_en": [
+        "Chibei Changbaishan Visitor & Luggage Center"
+      ],
+      "address_zh": "吉林省长白山保护开发区池北区二道白河大街南端（长白山北景区游客集散中心）",
+      "address_en": "South End of Erdaobaihe Avenue, Chibei District, Changbaishan, Jilin",
+      "address_source": null,
+      "district_zh": "池北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jl/202108/t20210810_927048.htm",
+        "https://www.jl.gov.cn/yaowen/202510/t20251004_3502982.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请严格按预约分时时段抵达集散中心检票，切勿自行打车前往旧山门（私家车与出租车禁入核心保护区）。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长白山北坡唯一官方检票乘车总枢纽，提供护照核验与行李寄存服务",
+      "intro_short_en": "Official North-Slope boarding hub offering passport ticket checks & luggage storage.",
+      "intro_long_zh": "位于池北区二道白河镇的长白山北景区游客集散中心承接原北坡山门检票与集散功能，所有前往北坡天池、长白瀑布的散客统一在此刷证/核验护照乘坐景区大巴出发，场内配套行李寄存、实时主峰风力开闭通告屏及旅游咨询台。",
+      "intro_long_en": "Positioned at the southern edge of Erdaobaihe Town, this official distribution center serves as the mandatory check-in and eco-bus boarding terminal for all Changbaishan North Slope visitors, featuring foreign-passport ticket counters, luggage storage, and live summit weather displays.",
+      "services_zh": "长白山北坡官方门票与护照人工核验、环保车统一换乘、行李寄存及天池实时气象通告",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_w37t_east_rental",
+      "city": "baishan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "白山东站汽车租赁服务网点",
+      "name_en": "Baishan East Car Rental Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "白山东站汽车租赁专用停车区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202509/t20250925_9327476.html",
+      "sources": [
+        "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202509/t20250925_9327476.html",
+        "https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2025/jlsdzyjglbf_199428/wzzb/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "白山东站有租车网点及专用停车区。",
+      "intro_short_en": "Look for rental services and dedicated parking at Baishan East.",
+      "intro_long_zh": "白山东站有租车网点及专用停车区。请按现场指引核实服务。",
+      "intro_long_en": "Look for rental services and dedicated parking at Baishan East. Confirm service on site.",
+      "services_zh": "白山东站有租车网点及专用停车区。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_w37t_west_rental",
+      "city": "baishan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "长白山西站汽车租赁服务网点",
+      "name_en": "Changbaishan West Car Rental Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长白山西站汽车租赁专用停车区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202509/t20250925_9327476.html",
+      "sources": [
+        "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202509/t20250925_9327476.html",
+        "https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2025/jlsdzyjglbf_199428/wzzb/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西站租车网点有专用停车区，先核预订。",
+      "intro_short_en": "Verify pickup at the West station rental parking area.",
+      "intro_long_zh": "西站租车网点有专用停车区，先核预订。请按现场指引核实服务。",
+      "intro_long_en": "Verify pickup at the West station rental parking area. Confirm service on site.",
+      "services_zh": "西站租车网点有专用停车区，先核预订。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_w87a_park_hyatt_yueting",
+      "city": "baishan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "悦厅",
+      "name_en": "Yueting at Park Hyatt Changbaishan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吉林省白山市抚松县长白山国际度假区冠冕街236号长白山柏悦酒店一层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/zh-CN/nbsph-park-hyatt-changbaishan/dining",
+        "https://whhlyt.jl.gov.cn/ggfw/lyfw/lyfd/lvfd/202312/t20231212_8850401.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "位于长白山柏悦酒店一层的餐厅。",
+      "intro_short_en": "A first-floor restaurant at Park Hyatt Changbaishan.",
+      "intro_long_zh": "位于长白山柏悦酒店一层的餐厅。凯悦介绍悦厅提供餐饮和下午茶，具体服务时段另查。",
+      "intro_long_en": "A first-floor restaurant at Park Hyatt Changbaishan. Hyatt lists dining and afternoon tea. Confirm service hours before visiting.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_wanda_resort_town_street",
+      "city": "baishan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "长白山万达国际度假区商业小镇步行街",
+      "name_en": "Changbaishan Wanda International Resort Town Shopping Promenade",
+      "aliases_zh": [
+        "长白山万达度假小镇商业街"
+      ],
+      "aliases_en": [
+        "Wanda Changbaishan Resort Village Retail Street"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇长白山国际度假区小镇商业街",
+      "address_en": "Resort Town Promenade, Songjianghe Town, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jl/201212/t20121225_780911.htm",
+        "https://www.jl.gov.cn/yaowen/202411/t20241124_3323740.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "冬季雪季（11月至次年3月）全业态营业最旺，春秋季换季时段部分季节性雪具门店营业时间可能调整。",
+      "subcategory": "shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长白山西坡核心度假小镇商业街，集结国际滑雪装备名品与山珍特产",
+      "intro_short_en": "West-slope resort shopping promenade featuring international ski-gear stores & gifts.",
+      "intro_long_zh": "坐落于抚松县松江河镇长白山国际度假区中心地带，商业小镇步行街串联起国内外知名冰雪户外运动品牌专卖店、雪具养护店、吉林特产伴手礼店及便利商超，满足西坡滑雪度假旅客一站式防寒装备添置与购物需求。",
+      "intro_long_en": "Anchoring the West-Slope resort hub in Songjianghe Town, this pedestrian commercial promenade connects international ski and outdoor apparel boutiques, equipment pro-shops, Jilin specialty gift stores, and convenience supermarkets within walking distance of resort hotels.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bs_baishan_wanliang_ginseng_market",
+      "city": "baishan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "抚松万良长白山人参市场（国家级人参官方专业交易中心）",
+      "name_en": "Wanliang Changbaishan Ginseng Market (National Ginseng Trading Hub)",
+      "aliases_zh": [
+        "万良人参市场",
+        "万良长白山野山参交易中心"
+      ],
+      "aliases_en": [
+        "Fusong Wanliang Ginseng Market"
+      ],
+      "address_zh": "吉林省白山市抚松县万良镇长白山人参市场园区",
+      "address_en": "Changbaishan Ginseng Market Complex, Wanliang Town, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/yaowen/202609/t20260909_3669081.html",
+        "https://www.jl.gov.cn/szfzt/jlssxsxnyxdh/gddt/202312/t20231220_2935909.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "秋季鲜参上市季清晨早市最为壮观；新鲜水参不易出境携带，外籍旅客建议选正规礼盒红参片或人参深加工制品。",
+      "subcategory": "specialty_market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全国唯一国家级长白山人参交易市场，支持驻场官方质检一参一码溯源",
+      "intro_short_en": "China's sole national Changbaishan ginseng trading hub with official lab verification.",
+      "intro_long_zh": "坐落于“中国人参之乡”白山市抚松县万良镇，是全球规模领先的国家级人参专业交易市场，承载全国约八成人参集散流通，联动野山参交易中心与官方质量检验鉴定站，推行“一参一码”溯源认证，有效杜绝景区假冒伪劣参品。",
+      "intro_long_en": "Located in Wanliang Town of Fusong County, this is China's sole national-level specialized ginseng trading center, handling roughly 80% of domestic ginseng circulation. On-site state quality-inspection stations provide 'one-root, one-code' authentication certificates for genuine Changbaishan ginseng.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_bs_cbs_airport",
       "city": "baishan",
       "category": "hub",
@@ -227,7 +778,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.186038,
+          "lng": 127.475287
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28410929",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -1,0 +1,581 @@
+{
+  "version": "g2c-places.1",
+  "city": "enshi",
+  "places": [
+    {
+      "id": "pl_enshi_central_hospital",
+      "city": "enshi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "恩施土家族苗族自治州中心医院（应急医疗联络点）",
+      "name_en": "Enshi Prefecture Central Hospital (Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "恩施州中心医院",
+        "武汉大学恩施临床学院"
+      ],
+      "aliases_en": [
+        "Central Hospital of Enshi Tujia and Miao Autonomous Prefecture"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市舞阳大道158号（西医部舞阳院区；另有金龙大道199号金龙院区）",
+      "address_en": "158 Wuyang Ave (Wuyang Campus) / 199 Jinlong Ave (Jinlong Campus), Enshi City, Hubei",
+      "address_source": "official",
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.es9e.cn/info/1022/11909.htm"
+        ]
+      },
+      "official_url": "https://www.es9e.cn/info/1022/11909.htm",
+      "sources": [
+        "https://www.es9e.cn/info/1022/11909.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开院区地址与急救联络电话（120 / 0718-8222760），实际诊疗请遵医嘱。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开诊（全国医疗急救电话：120；院方公开咨询总机：0718-8222760）",
+      "hours_source": "https://www.es9e.cn/info/1022/11909.htm",
+      "intro_short_zh": "恩施州龙头公立三甲综合医院，为大峡谷与屏山户外行程提供24小时官方急救联络备份…",
+      "intro_short_en": "Enshi Prefecture's leading Grade-3A public general hospital",
+      "intro_long_zh": "恩施州中心医院在市区设有舞阳大道158号（西医部老城核心）与金龙大道199号（近恩施高铁站新城）等院区，承担全州急危重症与峡谷景区突发伤病转运救治任务。外籍旅客如需紧急就医，请携带本人护照原件及旅行保险单，并可请酒店前台协助确认最近急诊院区。本条目仅提供公开官方地址与联络方式，一切医学诊断均须由医院执业医师现场决定。",
+      "intro_long_en": "Operating major campuses at 158 Wuyang Avenue downtown and 199 Jinlong Avenue near Enshi HSR Station, Enshi Prefecture Central Hospital is the prefecture's primary Grade-3A public emergency medical facility. Bring your physical passport and insurance documents; dial 120 for ambulance dispatch or +86 718 822 2760 for hospital inquiry. Strictly public emergency directory info—zero clinical or medication advice.",
+      "services_zh": "24小时公立三甲医院急诊与峡谷旅行应急医疗联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_days_hotel_wyndham",
+      "city": "enshi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "恩施戴斯温德姆酒店（女儿城店）",
+      "name_en": "Days Hotel by Wyndham Enshi Girls Town",
+      "aliases_zh": [
+        "恩施女儿城戴斯温德姆酒店"
+      ],
+      "aliases_en": [
+        "Days Hotel Enshi Girls Town"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市七里坪街道（紧邻恩施土家女儿城与湖北民族大学）",
+      "address_en": "Qiliping Subdistrict (adjacent to Tujia Girls' Town), Enshi City, Enshi Prefecture, Hubei",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wyndhamhotels.com/zh-cn/days-inn/-/days-hotel-enshi-girls-town-cn"
+        ]
+      },
+      "official_url": "https://www.wyndhamhotels.com/zh-cn/days-inn/-/days-hotel-enshi-girls-town-cn",
+      "sources": [
+        "https://www.wyndhamhotels.com/zh-cn/days-inn/-/days-hotel-enshi-girls-town-cn"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从酒店打车前往恩施许家坪机场或恩施高铁站均在20-25分钟以内，也是多数屏山峡谷一日游包车的上门接送范围。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "紧邻土家女儿城的温德姆国际品牌酒店，兼顾外宾护照合规接待与晚间下楼夜游觅食便利。",
+      "intro_short_en": "International Wyndham-branded hotel steps from Tujia Girls' Town",
+      "intro_long_zh": "恩施州内国际连锁高端大牌较少，温德姆旗下的恩施戴斯温德姆酒店（女儿城店）坐落于七里坪核心文旅区，紧邻土家女儿城与湖北民族大学。酒店按国际连锁标准运营，方便外籍旅客凭护照办理住宿登记，同时避开了古城内部木质客栈隔音偏弱的困扰，步行即可前往女儿城体验张关合渣、摔碗酒与晚间摆手舞。",
+      "intro_long_en": "In a mountain prefecture with limited international hotel chains, Days Hotel by Wyndham Enshi Girls Town provides dependable international-brand comfort and smooth foreign-passport registration right beside Enshi's Tujia Girls' Town—giving travelers quiet modern rooms within walking distance of evening folk shows and street food.",
+      "star": 4,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_grand_canyon",
+      "city": "enshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "恩施大峡谷景区（七星寨与云龙地缝）",
+      "name_en": "Enshi Grand Canyon (Qixingzhai & Yunlong Ground Fissure)",
+      "aliases_zh": [
+        "恩施大峡谷",
+        "七星寨",
+        "一炷香"
+      ],
+      "aliases_en": [
+        "Enshi Grand Canyon",
+        "One Incense Stick Peak"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市屯堡乡与板桥镇境内（恩施大峡谷游客接待中心）",
+      "address_en": "Tunbao Township & Banqiao Town, Enshi City, Enshi Prefecture, Hubei",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.esdaxiagu.com/"
+        ]
+      },
+      "official_url": "https://www.esdaxiagu.com/",
+      "sources": [
+        "https://www.esdaxiagu.com/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34982&curId=10",
+        "https://www.forestry.gov.cn/c/www/zrdzgy/563524.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【体力管理关键提示】七星寨全程徒步上下台阶超过8000级，普通旅客强烈建议购买“上行索道（105元）+ 下山手扶电梯（30元）”，仍需步行约4-5小时；恩施火车站斜对面汽车客运中心有直达大峡谷专线班车（约25元/单程）。",
+      "subcategory": "park",
+      "hours_zh": "旺季（3月1日-11月30日）08:00-16:00停止入园；淡季（12月1日-次年2月底）08:30-15:30停止入园",
+      "hours_source": "https://www.esdaxiagu.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 200,
+        "closed_weekdays": [],
+        "booking_channel_zh": "恩施大峡谷官网/官方公众号实名预约（旺季七星寨+云龙地缝+必乘景交车30元合计约200-205元；淡季分项优惠；上行索道105元、手扶梯30元按需选配）",
+        "booking_url": "https://www.esdaxiagu.com/"
+      },
+      "intro_short_zh": "以百米悬崖“一炷香”石柱、绝壁凌空栈道与飞瀑奔涌的云龙地缝轰动海外社交平台的5…",
+      "intro_short_en": "A UNESCO Global Geopark and 5A canyon famous worldwide for its razor-thin 'One Incense St…",
+      "intro_long_zh": "距恩施市区西北约50-60公里（车程约1.5小时），是世界罕见的“喀斯特地形地貌天然博物馆”。景区由深切百米、两岸瀑布垂挂的“云龙地缝”，以及盘旋于海拔1700余米百里绝壁之上的“七星寨”构成。最令YouTube与Instagram旅行者惊叹的奇观是高约150米、最细处直径仅约4米却屹立千年的单体喀斯特石柱“一炷香”，以及长达688米的户外下山观光手扶电梯。",
+      "intro_long_en": "Roughly 1.5 hours northwest of downtown Enshi, Enshi Grand Canyon pairs two extraordinary karst formations in a single full-day circuit: Yunlong Ground Fissure—a lush chasm draped with Curtain Waterfalls—and Qixingzhai's dizzying cliff-hugging skywalks. Its viral centerpiece is 'Yizhuxiang' (One Incense Stick), a slender 150 m-tall limestone needle just 4 m wide at its narrowest waist",
+      "visit_minutes": 360,
+      "best_time_zh": "4-10月雨后天晴极大概率邂逅峡谷云海缠绕“一炷香”；务必08:30前抵达游客中心开启全程",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_hampton_by_hilton",
+      "city": "enshi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "恩施希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Enshi",
+      "aliases_zh": [
+        "希尔顿欢朋恩施酒店"
+      ],
+      "aliases_en": [
+        "Hampton by Hilton Enshi Downtown"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市金桂大道（硒都茶城/新城区商务带，近机场与高铁站）",
+      "address_en": "Jingui Ave, New District (near Xujiaping Airport & Enshi HSR Station), Enshi City, Hubei",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/locations/china/enshi-tujia-and-miao-autonomous-prefecture/hampton-by-hilton/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/locations/china/enshi-tujia-and-miao-autonomous-prefecture/hampton-by-hilton/",
+      "sources": [
+        "https://www.hilton.com/en/locations/china/enshi-tujia-and-miao-autonomous-prefecture/hampton-by-hilton/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "预订时可通过希尔顿官网或App积分累积，入住须出示本人护照原件办理涉外登记。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "希尔顿旗下标准化涉外酒店，紧邻恩施高铁站与机场走廊，含丰盛热早餐与自助洗衣设施。",
+      "intro_short_en": "Standardized Hilton-brand stay along Enshi's airport–HSR corridor",
+      "intro_long_zh": "位于恩施市金桂大道新城核心走廊，介于恩施高铁站与许家坪机场之间（车程均约10-15分钟），紧邻硒都茶城商圈。配备希尔顿欢朋统一标准的舒达床垫、免费中西式热早餐（早起赶恩施大峡谷或屏山峡谷行程尤为实用）、健身房及免费自助洗烘一体洗衣房，深受连续多日峡谷徒步的海内外旅客青睐。",
+      "intro_long_en": "Strategically located on Jingui Avenue roughly 10–15 minutes from both Enshi HSR Station and Xujiaping Airport, Hampton by Hilton Enshi delivers consistent international bedding, complimentary Western/Chinese hot breakfast before early canyon departures, and self-service laundry machines ideal after muddy hikes.",
+      "star": 4,
+      "price_band": "500-1000",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_pingshan_canyon",
+      "city": "enshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鹤峰屏山峡谷景区（“中国仙本那”悬浮船峡谷）",
+      "name_en": "Pingshan Canyon Scenic Area (Hefeng 'Floating Boat' Gorge)",
+      "aliases_zh": [
+        "屏山峡谷",
+        "鹤峰屏山旅游景区",
+        "躲避峡悬浮船"
+      ],
+      "aliases_en": [
+        "Hefeng Pingshan Gorge",
+        "China Semporna Floating Boat Canyon"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州鹤峰县容美镇屏山村（距恩施市区约160-180公里，车程约2.5-3小时）",
+      "address_en": "Pingshan Village, Rongmei Town, Hefeng County, Enshi Prefecture, Hubei",
+      "address_source": null,
+      "district_zh": "鹤峰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hfpsly.com/intro/14.html"
+        ]
+      },
+      "official_url": "https://www.hfpsly.com/intro/14.html",
+      "sources": [
+        "https://www.hfpsly.com/intro/14.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【安全与避坑重中之重】切勿跟随路边拉客村民进入周边未开发野峡谷（曾发生山洪险情且属违法违规）；官方景区管理规范，从恩施市区建议包车或预订正规纯玩景区直通车当日往返。",
+      "subcategory": "park",
+      "hours_zh": "夏季08:00-16:00停止入园；冬季08:30-15:30停止入园（遇山洪暴雨实时预警闭园）",
+      "hours_source": "https://www.hfpsly.com/intro/14.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 210,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“鹤峰屏山旅游景区”官方公众号或主流平台实名预约（成人大门票+必选单程峡谷过渡游船套票约198-210元；打卡悬浮小木船拍照属自愿二次消费）",
+        "booking_url": "https://www.hfpsly.com/intro/14.html"
+      },
+      "intro_short_zh": "海外社交媒体疯传的“悬浮小木船”真身所在地，百米一线天绝壁夹峙着玻璃般澄澈的翡…",
+      "intro_short_en": "The viral 'floating wooden boat' gorge where crystal-clear emerald water trapped between…",
+      "intro_long_zh": "位于恩施州东南部鹤峰县容美镇，距恩施市区单程约2.5-3小时车程。峡谷两岸百米绝壁如刀削斧劈，仅留一线天光在正午前后直射谷底，令深达数米的山泉水呈现出毫无杂质的通透翡翠绿，乌篷小木船划行其上，船影投射水底，拍出如悬浮半空的奇幻视觉大片。常规游览路线为由山顶沿绝壁步阶下行至谷底阿打铺子码头乘过渡船穿行一线天出谷。",
+      "intro_long_en": "Located in Hefeng County roughly 2.5–3 hours southeast of Enshi City, Pingshan Canyon is the authentic home of China's world-famous 'floating boat' photographs. Around midday, a shaft of sunlight pierces the narrow 100-meter-deep limestone slot canyon, illuminating water so transparent that wooden skiffs cast shadows on the riverbed below and appear to levitate in mid-air.",
+      "visit_minutes": 240,
+      "best_time_zh": "晴天正午11:00-14:00阳光直射谷底时“悬浮船”透光效果最惊艳；避开大暴雨后1-2天浑水期",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_railway_station",
+      "city": "enshi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "恩施站",
+      "name_en": "Enshi Railway Station",
+      "aliases_zh": [
+        "恩施火车站",
+        "恩施高铁站"
+      ],
+      "aliases_en": [
+        "Enshi HSR Station"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市舞阳坝街道金龙大道（斜对面即恩施汽车客运中心）",
+      "address_en": "Jinlong Ave, Wuyangba Subdistrict, Enshi City, Enshi Prefecture, Hubei",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "出站广场偶有非正规私家车揽客去屏山峡谷，请一律前往正规客运中心购票或提前通过正规平台预订合规包车。",
+      "hub_type": "rail",
+      "code": "ESN",
+      "terminals": null,
+      "to_city_zh": [
+        "出站步行3-5分钟即达恩施汽车客运中心，可乘恩施大峡谷旅游专线车（约25元，车程约1.5小时）或梭布垭石林专线",
+        "打车前往恩施土司城或土家女儿城约15-20分钟（约20-30元）"
+      ],
+      "to_city_en": [
+        "Walk 3–5 min across the plaza to Enshi Coach Center for direct shuttle buses to Enshi Grand Canyon (~25 CNY, 1.5h) and Suobuya Stone Forest",
+        "Taxi to Enshi Tusi Castle or Tujia Girls' Town takes ~15–20 min (~20–30 CNY)"
+      ],
+      "foreigner_tips_zh": [
+        "重庆北/西至恩施动车最快约2.5小时，宜昌东至恩施约1.5-2小时，武汉至恩施约4小时，是串联重庆—恩施—宜昌三峡黄金走廊的核心节点",
+        "前往腾龙洞可直接在此站买22分钟动车票至下一站“利川站”再打车15分钟即达"
+      ],
+      "foreigner_tips_en": [
+        "Direct bullet trains link Chongqing (~2.5h), Yichang East (~1.5–2h), and Wuhan (~4h), making Enshi an effortless stop between Chongqing and Yangtze cruises",
+        "For Tenglong Cave, hop a 22-minute train one stop west to Lichuan Station"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_suobuya_stone_forest",
+      "city": "enshi",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "梭布垭石林景区",
+      "name_en": "Suobuya Stone Forest Scenic Area",
+      "aliases_zh": [
+        "恩施梭布垭石林",
+        "海底石林"
+      ],
+      "aliases_en": [
+        "Suobuya Ordovician Stone Forest"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市太阳河乡（距恩施市区约50公里，车程约1-1.5小时）",
+      "address_en": "Taiyanghe Township, Enshi City, Enshi Prefecture, Hubei",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "恩施站旁汽车客运中心有直达梭布垭石林的旅游专线班车，精华片区首推“莲花寨（犀牛沟）”与“磨子沟”。",
+      "subcategory": "park",
+      "hours_zh": "旺季08:00-18:00（16:00停止入园）；淡季08:30-17:00（以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 108,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票处或线上旅游平台购买门票+景交车套票（成人套票参考约108元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "形成于4.6亿年前奥陶纪的“古海底迷宫石林”，窄缝峡巷布满鱼鳞纹溶蚀褶皱与苍翠…",
+      "intro_short_en": "A 460-million-year-old Ordovician 'undersea' limestone labyrinth of mossy slot alleys and…",
+      "intro_long_zh": "坐落于恩施市太阳河乡，因整个石林外廓状若一只巨大的葫芦、四周翠屏环绕且岩层布满4.6亿年前奥陶纪海洋古生物化石与溶蚀纹路，被地质学界誉为“戴冠石林”与“海底迷宫”。游客乘坐景交车串联青龙台、莲花寨（核心精华一线天与犀牛沟窄巷）、磨子沟及九龙汇瀑布，穿行于高耸幽暗的岩石裂隙之间清凉宜人，无需大段高强度爬升即可拍出奇幻地心大片。",
+      "intro_long_en": "Formed 460 million years ago beneath an Ordovician sea, Suobuya Stone Forest (~1–1.5 hours from Enshi City) differs from open-air stone forests by enclosing lush vegetation and mossy walking paths inside deep, cool, corrugated limestone corridors—especially around Lianhuazhai's Rhino Trench and Mozigou—requiring far less stair-climbing than Enshi Grand Canyon.",
+      "visit_minutes": 210,
+      "best_time_zh": "夏季正午进入石林缝隙天然清凉；雨天注意窄巷青石板防滑",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_tenglong_cave",
+      "city": "enshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "利川腾龙洞风景区",
+      "name_en": "Tenglong Cave Scenic Area",
+      "aliases_zh": [
+        "腾龙洞",
+        "利川腾龙洞"
+      ],
+      "aliases_en": [
+        "Tenglong Karst Cave",
+        "Lichuan Tenglong Cave"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州利川市腾龙大道1号（距利川高铁站约15-20分钟车程）",
+      "address_en": "1 Tenglong Ave, Lichuan City, Enshi Prefecture, Hubei",
+      "address_source": "official",
+      "district_zh": "利川市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=hubei&type=0"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=hubei&type=0",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【盛夏防寒提醒】洞外35℃酷暑时洞内依然只有14-18℃，务必随身带一件卫衣或冲锋衣；乘恩施—利川高铁（约22分钟）比全程汽车更快捷舒适。",
+      "subcategory": "park",
+      "hours_zh": "08:30-17:30（约15:50停止入园；请核对当日洞内激光秀与《夷水丽川》演出场次时刻）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 170,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或旅游平台实名购票（成人门票约150元含洞内激光秀与歌舞演出，必乘往返景交车约20-22元另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "洞口高74米、宽64米可容直升机盘旋的世界特大喀斯特溶洞",
+      "intro_short_en": "One of the world's largest karst cavern chambers (74 m-high portal)",
+      "intro_long_zh": "位于恩施州利川市城郊，是中国已探明空间容积最为宏伟的5A级特大溶洞群。景区由旱洞与水洞两部分构成：水洞口上演“卧龙吞江”奇观，八百里清江源头水流在此咆哮跌落30余米深渊化作地下伏流；旱洞口高达74米、宽64米，庞大的穹顶足以容纳高楼甚至曾供直升机穿洞飞行，洞内铺设电瓶车道并设有大型原生态土家歌舞剧《夷水丽川》与穹顶激光秀剧场。",
+      "intro_long_en": "Just 15–20 minutes from Lichuan HSR Station (one 25-minute train stop west of Enshi), Tenglong Cave is one of the largest cavernous volumes on Earth. Outside its 74-meter-tall portal, the entire Qingjiang River thunders down the 'Sleeping Dragon Swallowing the River' waterfall to vanish underground, while the colossal dry cavern inside hosts electric tramways, natural rock halls, laser projections, and a Tujia cultural stage show.",
+      "visit_minutes": 210,
+      "best_time_zh": "四季皆宜（雨天与酷暑避暑极佳）；按洞内每日激光秀与《夷水丽川》开演前1小时进洞衔接最紧凑",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_xujiaping_airport",
+      "city": "enshi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "恩施许家坪国际机场（ENH）",
+      "name_en": "Enshi Xujiaping International Airport (ENH)",
+      "aliases_zh": [
+        "许家坪机场",
+        "恩施机场"
+      ],
+      "aliases_en": [
+        "Enshi Airport",
+        "Enshi Airport ENH"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市机场路（距市中心仅约4.5-6公里，车程约15分钟）",
+      "address_en": "Jichang Rd, Enshi City, Enshi Prefecture, Hubei (~5 km from downtown)",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "机场无独立公开票务官网，航班时刻与值机规则请以中国国航、东航、南航、长龙航空等实际执飞航司官方渠道为准。",
+      "hub_type": "airport",
+      "code": "ENH",
+      "terminals": null,
+      "to_city_zh": [
+        "机场紧贴市区，打车至恩施高铁站或市中心约10-15分钟（约15-20元），至土家女儿城约20分钟"
+      ],
+      "to_city_en": [
+        "Unusually close to town: taxi to Enshi HSR Station or downtown takes just 10–15 min (~15–20 CNY), and ~20 min to Tujia Girls' Town"
+      ],
+      "foreigner_tips_zh": [
+        "开通北京、上海、广州、深圳、武汉、杭州、西安等主要城市航线及部分季节性国际/地区包机航线"
+      ],
+      "foreigner_tips_en": [
+        "Direct domestic flights from Beijing, Shanghai, Guangzhou, Shenzhen, Wuhan, and Hangzhou allow fast weekend access to Enshi's canyons"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_enshi_yulu_selenium_tea_street",
+      "city": "enshi",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "硒都茶城·恩施玉露富硒茶文化街区",
+      "name_en": "Selenium Capital Tea City (Enshi Yulu Steamed Green Tea Quarter)",
+      "aliases_zh": [
+        "恩施硒都茶城",
+        "恩施玉露茶专营街"
+      ],
+      "aliases_en": [
+        "Enshi Yulu Tea Market",
+        "Xidu Tea City"
+      ],
+      "address_zh": "湖北省恩施土家族苗族自治州恩施市金桂大道硒都茶城",
+      "address_en": "Xidu Tea City, Jingui Ave, Enshi City, Enshi Prefecture, Hubei",
+      "address_source": null,
+      "district_zh": "恩施市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "建议优先选择带地理标志保护防伪标与明码标价的品牌专卖门店，密封罐装干茶便于携带出境（请核对目的国海关植物制品定量规定）。",
+      "subcategory": "tea_and_specialty",
+      "hours_zh": "09:00-20:30（各品牌茶庄营业时间略有差异）",
+      "hours_source": null,
+      "intro_short_zh": "世界“硒都”核心茶市，可品鉴并选购中国极少数传承唐代“蒸青”古法的非遗名茶——…",
+      "intro_short_en": "Enshi's premier tea quarter for tasting and buying UNESCO-listed Enshi Yulu—one of China'…",
+      "intro_long_zh": "恩施拥有全球罕见的独立硒矿床，被誉为“世界硒都”。位于金桂大道的硒都茶城汇集了恩施本土老字号茶企，核心伴手礼首推入选人类非遗代表作名录的“恩施玉露”——不同于中国绝大多数炒青绿茶，恩施玉露传承唐代蒸汽杀青（蒸青）工艺，茶条紧直翠绿如松针、汤色嫩绿鲜爽，深受熟悉日式煎茶/玉露风味的欧美与日本旅客惊喜喜爱；同场亦可对比选购醇甜温润的“利川红”工夫红茶。",
+      "intro_long_en": "Famed globally for its naturally selenium-rich soil, Enshi produces Enshi Yulu—one of China's very few green teas still crafted using ancient Tang-dynasty steam-fixation rather than pan-firing, yielding vivid emerald pine-needle leaves and a brisk umami cup prized by international tea lovers. Xidu Tea City on Jingui Avenue gathers reputable local producers offering free sit-down tastings alongside Lichuan black tea.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

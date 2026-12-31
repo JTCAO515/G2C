@@ -95,10 +95,10 @@ class LioV4GeoProjectionTests(unittest.TestCase):
         cls.official_gate = OfficialExclusiveNeutralityGate.load_default(registry=cls.geo_registry)
 
     def test_registry_loads_all_100_city_packs_and_2525_curated_places(self) -> None:
-        # 100 city JSON packs map to 98 distinct GB/T 2260 prefecture city_keys
+        # 125 city JSON packs map to 123 distinct GB/T 2260 prefecture city_keys
         # (dujiangyan -> Chengdu CN_510100, yangshuo -> Guilin CN_450300).
-        self.assertEqual(len(self.geo_registry.city_keys), 98)
-        self.assertEqual(self.geo_registry.entity_count, 2525)
+        self.assertEqual(len(self.geo_registry.city_keys), 123)
+        self.assertEqual(self.geo_registry.entity_count, 3438)
         for excluded_id in (
             'pl_zjj_furong_town_link',
             'pl_dl_xizhou_ancient_town',

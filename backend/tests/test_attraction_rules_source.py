@@ -57,11 +57,38 @@ def _broken(tmp_path, change):
     lambda r: r['sources'].append('http://example.invalid/x'),
     lambda r: r.update(official_only=r['partner_links']),
     lambda r: r.pop('official_only'),
+    lambda r: r.update(dual_verified='yes'),
     lambda r: r.update(extra=True),
 ])
 def test_invalid_source_is_rejected(tmp_path, change):
     with pytest.raises(rules.Invalid):
         rules.load(_broken(tmp_path, change))
+
+
+def test_batch8_dual_verified_39_and_10_venue_adjudications():
+    """#2740: 39 consensus dual-verified gold venues + 10-venue blind adjudication updates while preserving 30 official_only."""
+    doc = rules.load()
+    by_id = {r['id']: r for r in doc['rules']}
+    assert len(by_id) == 49
+    assert sum(1 for r in doc['rules'] if r.get('dual_verified') is True) == 39
+    assert sum(1 for r in doc['rules'] if r['official_only'] is True) == 30
+
+    wenya = by_id['suzhou.zhuozheng-wenya-night']
+    assert wenya['closed_weekdays'] == ['monday']
+    assert wenya['open_on_public_holidays'] is True
+    assert 'https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml' in wenya['sources']
+    assert 'https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml' in wenya['sources']
+    assert wenya['checked_on'] == '2026-12-30'
+
+    tiantan = by_id['beijing.temple-of-heaven']
+    assert tiantan['closed_weekdays'] == []
+    assert 'https://www.tiantanpark.cn/guide_service.html' in tiantan['sources']
+    assert any('周一闭馆' in n for n in tiantan['notes']['zh'])
+
+    qin = by_id['xian.qin-mausoleum-museum']
+    assert qin['checked_on'] == '2026-12-26'
+    assert any('未授权第三方平台' in n for n in qin['notes']['zh'])
+    assert any('bmy.com.cn' in n for n in qin['notes']['en'])
 
 
 def test_kb_audit_fix_49_audited_booking_rule_corrections():

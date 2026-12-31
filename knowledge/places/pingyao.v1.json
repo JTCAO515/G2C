@@ -556,6 +556,55 @@
       }
     },
     {
+      "id": "pl_py_pingyao_p15_yi_cu_yi_mian",
+      "city": "pingyao",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "平遥云锦成公馆一醋一面",
+      "name_en": "Yi Cu Yi Mian at Yunjincheng",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山西省晋中市平遥县平遥古城北大街、西大街、东大街交汇处云锦成公馆旗下",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f32320c388cc4ae092277daa268ffea1"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "平遥云锦成公馆旗下餐饮点。",
+      "intro_short_en": "A dining venue at Yunjincheng in Pingyao.",
+      "intro_long_zh": "平遥云锦成公馆位于北大街、西大街和东大街交汇处。一醋一面是公馆旗下餐饮点，介绍山西老陈醋与面食。",
+      "intro_long_en": "Yunjincheng is at the junction of North, West and East Streets in Pingyao. Yi Cu Yi Mian is a dining venue at Yunjincheng featuring Shanxi aged vinegar and noodles.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_py_pingyao_peoples_hospital",
       "city": "pingyao",
       "category": "service",
@@ -664,7 +713,18 @@
       "foreigner_tips_en": [
         "Verify your ticket carefully: 'Pingyao' is this walkable conventional station, whereas 'Pingyaogucheng' is the HSR station ~8 km away."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.20628,
+          "lng": 112.161684
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11061323",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

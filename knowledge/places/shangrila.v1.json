@@ -420,6 +420,417 @@
       }
     },
     {
+      "id": "pl_xg_shangrila_diqing_tibetan_hospital",
+      "city": "shangrila",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "迪庆藏族自治州藏医院（云南省藏医院·三级公立医院就医导航）",
+      "name_en": "Diqing Tibetan Medicine Hospital (Yunnan Provincial Tibetan Hospital)",
+      "aliases_zh": [
+        "云南省藏医院",
+        "迪庆州藏医院康珠大道院区"
+      ],
+      "aliases_en": [
+        "Diqing Prefecture Tibetan Hospital"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇康珠大道白塔片区（另设尼旺路院区）",
+      "address_en": "Baita Area, Kangzhu Avenue, Jiantang Town, Shangri-La, Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dqzzyy.com/a/yiyuangaikuang/",
+      "sources": [
+        "https://www.dqzzyy.com/a/yiyuangaikuang/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "迪庆州公立藏医医院，仅提供公开院址与就医导航信息，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "加挂“云南省藏医院”牌子的三级公立医院导航（急救直拨120）",
+      "intro_short_en": "Grade-3 public Yunnan Provincial Tibetan Hospital in Shangri-La; dial 120 in crisis.",
+      "intro_long_zh": "始建于1987年，2023年8月获云南省卫健委核定为三级民族医医院，2024年1月正式加挂“云南省藏医院”牌子，主院区位于康珠大道白塔片区（咨询电话0887-8223974），配备80排CT等现代医技科室。与既有迪庆州人民医院形成高原就医双备份；严重高反或急危重症请直拨120。",
+      "intro_long_en": "Founded in 1987, approved as a Grade-3 public ethnic hospital in August 2023, and designated Yunnan Provincial Tibetan Hospital in January 2024, this hospital on Kangzhu Avenue (0887-8223974) complements Diqing People's Hospital. Strictly non-clinical navigation; dial 120 for acute altitude or medical emergencies.",
+      "services_zh": "三级公立民族医医院门诊就医导航（0887-8223974）；严重高原反应与急救请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_dukezong_thangka_ich_center",
+      "city": "shangrila",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "独克宗“月光城”唐卡与藏族非遗手工艺体验展销街区",
+      "name_en": "Dukezong Moonlight City Thangka & Tibetan ICH Craft Studios",
+      "aliases_zh": [
+        "独克宗古城非遗体验点",
+        "月光城唐卡藏香文创街"
+      ],
+      "aliases_en": [
+        "Dukezong Thangka & Tibetan Handicraft Quarter"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇独克宗古城核心街区非遗工坊群",
+      "address_en": "Dukezong Ancient Town Core ICH Studio Quarter, Jiantang Town, Shangri-La, Diqing",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
+        "https://yptimes.shyp.gov.cn/html/2026-10/13/content_9402_19934890.htm",
+        "https://ynswtzb.gov.cn/info/28152"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "独克宗古城内的非遗工坊体验与文创选购空间，请勿购买任何疑似野生动物制品。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "月光城茶马古道石板街上的唐卡手绘、雕版印经与藏式文创工坊群",
+      "intro_short_en": "Thangka painting, woodblock printing, and Tibetan craft studios in Dukezong Town.",
+      "intro_long_zh": "依托迪庆州253项各级非遗代表性项目，独克宗“月光城”核心街区汇聚了一批挂牌非遗工坊与文创小店，常态化开放天然矿物颜料唐卡手绘、藏族传统木雕版印经及高原织物手作体验与零售，与独克宗古城历史观光条目形成深度文创消费互补。",
+      "intro_long_en": "Drawing on Diqing Prefecture's 253 intangible cultural heritage items, Dukezong's Moonlight City lane studios host resident artisans demonstrating mineral-pigment Thangka painting, Tibetan woodblock printing, and yak-wool crafts alongside curated cultural gift shops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_dukezong_visitor_center",
+      "city": "shangrila",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "独克宗古城游客服务中心（旅游咨询与高海拔应急便民驿站）",
+      "name_en": "Dukezong Ancient Town Visitor Service Center",
+      "aliases_zh": [
+        "独克宗游客中心",
+        "月光城旅游咨询服务中心"
+      ],
+      "aliases_en": [
+        "Dukezong Tourist Information Center Shangri-La"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇独克宗古城入口广场游客服务中心",
+      "address_en": "Entrance Square Visitor Center, Dukezong Ancient Town, Jiantang Town, Shangri-La",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yncj.gov.cn/cjxzfxxgk/zxgkxx5957/20261127/1691303.html",
+        "https://yptimes.shyp.gov.cn/html/2026-10/13/content_9402_19934890.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "报名周边一日游或包车请核实正规营运资质，切勿轻信路边无证揽客。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "独克宗古城官方旅游咨询、周边景区交通问询与高原便民休憩驿站",
+      "intro_short_en": "Official Dukezong visitor center for transit info & highland rest amenities.",
+      "intro_long_zh": "作为大香格里拉生态旅游圈核心集散节点的公共服务窗口，独克宗古城游客服务中心面向中外散客提供古城导览、普达措与松赞林等周边景区正规交通咨询、热水饮用、无障碍设施及旅游投诉维权指引，助力初抵高原游客平稳适应行程。",
+      "intro_long_en": "Serving as the primary public tourist information window in Dukezong Ancient Town, this official visitor center offers sightseeing maps, legitimate transit inquiries for Pudacuo and Songzanlin, hot drinking water, accessible rest areas, and consumer-rights assistance.",
+      "services_zh": "官方旅游路线与景区班车咨询、古城导览、热水休憩及涉旅维权指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_highland_specialty_plaza",
+      "city": "shangrila",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "香格里拉长征大道与坛城商圈高原农特产规范零售区",
+      "name_en": "Shangri-La Changzheng Avenue & Mandala Plaza Highland Specialty Zone",
+      "aliases_zh": [
+        "香格里拉坛城商业广场特产区",
+        "迪庆高原松茸青稞特产商圈"
+      ],
+      "aliases_en": [
+        "Shangri-La Highland Matsutake & Tibetan Barley Retail District"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇长征大道与康珠大道商业片区",
+      "address_en": "Changzheng Ave & Kangzhu Ave Commercial Area, Jiantang Town, Shangri-La, Diqing",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
+        "https://credit.ms.gov.cn/detail.do?contentId=fa4a295e42134977a9463fd586a5a512&channelId=7a2ce2d0612342ef91897fb1d6477630"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "生鲜松茸与菌类受各国入境动植物检疫严格限制，跨国旅客建议仅在境内品尝或核实目的地海关规定；压缩氧气罐严禁带上飞机或托运。",
+      "subcategory": "specialty_commercial_zone",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "香格里拉城区正规商超与青稞、野生菌干货、高原本草伴手礼采购商圈",
+      "intro_short_en": "Downtown Shangri-La commercial zone for regulated supermarkets & highland food gifts.",
+      "intro_long_zh": "位于香格里拉市建塘镇长征大道至坛城广场城市主干商业带，集中了本地正规连锁商超、户外防寒装备店及迪庆高原农特产专营门店。游客可在此明码标价采购青稞饼、酥油茶粉、冻干松茸及便携氧气瓶，有效规避景区流动摊贩散装高价药材风险。",
+      "intro_long_en": "Spanning the main urban commercial corridor along Changzheng Avenue and Mandala Plaza in Jiantang Town, this regulated retail zone houses supermarkets, alpine gear shops, and fixed-price specialty stores selling highland barley snacks, yak jerky, dried matsutake, and portable oxygen canisters.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_kalachakra_mandala_center",
+      "city": "shangrila",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "香巴拉时轮坛城文化博览中心（立体坛城与千幅唐卡艺术宫）",
+      "name_en": "Shambhala Kalachakra Mandala Cultural Expo Center",
+      "aliases_zh": [
+        "香巴拉时轮坛城",
+        "香格里拉坛城文化博览中心"
+      ],
+      "aliases_en": [
+        "Shangri-La Kalachakra Mandala Museum & Cultural Center"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇康珠大道坛城广场",
+      "address_en": "Mandala Plaza, Kangzhu Avenue, Jiantang Town, Shangri-La, Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
+        "https://www.xinping.gov.cn/xpxzfxxgk/gzdt9835/20251009/1627046.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "海拔约3300米，馆内多层楼梯请缓步慢行预防高反；展厅内请尊重藏传佛教礼仪。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "康珠大道地标文化博览宫，展陈巨型立体时轮坛城与藏医药唐卡瑰宝",
+      "intro_short_en": "Landmark cultural expo palace housing a monumental 3D Kalachakra Mandala & Thangkas.",
+      "intro_long_zh": "坐落于香格里拉市中心康珠大道坛城广场，是集藏族建筑艺术、立体时轮金刚坛城、巨幅唐卡画卷、藏医药历史文献与彩沙坛城非遗展示于一体的大型室内文化博览综合体，门前广场亦常年承接民族歌舞节庆巡游，是雨雪天气深度体验藏文化的理想室内场馆。",
+      "intro_long_en": "Rising above Mandala Plaza on Kangzhu Avenue in central Shangri-La, the Shambhala Kalachakra Mandala Cultural Expo Center houses a towering gilded 3D Kalachakra Mandala alongside vast collections of Thangka paintings, Tibetan medical scrolls, and sand-mandala art exhibitions.",
+      "booking": "none",
+      "booking_channel_zh": "现场售票窗口购票入馆（门前坛城广场免费开放）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_moonlight_square_guozhuang",
+      "city": "shangrila",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "独克宗古城月光广场与四方街夜间藏族锅庄舞联欢",
+      "name_en": "Dukezong Moonlight Square & Sifang Street Evening Guozhuang Circle Dance",
+      "aliases_zh": [
+        "月光广场锅庄舞",
+        "独克宗四方街建塘锅庄夜演"
+      ],
+      "aliases_en": [
+        "Moonlight Square Tibetan Guozhuang Evening Dance"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇独克宗古城月光广场及四方街广场",
+      "address_en": "Moonlight Square & Sifang Street, Dukezong Ancient Town, Shangri-La, Diqing",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://dct.yn.gov.cn/xwzx/wldt/202610/t20261008_4341570.html",
+        "https://www.xinping.gov.cn/xpxzfxxgk/gzdt9835/20251009/1627046.html",
+        "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "高海拔夜间气温常降至零度以下且空气稀薄，刚抵达香格里拉前24小时请量力缓步体验并做好防寒保暖。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "每晚转经筒下各族群众与中外游客围圈踏歌的免费非遗藏族锅庄夜游",
+      "intro_short_en": "Free nightly Tibetan Guozhuang circle dancing beneath Dukezong's giant prayer wheel.",
+      "intro_long_zh": "夜幕降临后，独克宗古城月光广场与四方街在龟山金色大转经筒映照下响起《建塘锅庄》与弦子旋律，当地藏族同胞与各地游客自发围成同心大圈踏歌起舞，获云南省文化和旅游厅重点推介为高原“隐藏款”夜游名片，零门槛传递藏乡热情。",
+      "intro_long_en": "Highlighted by the Yunnan Department of Culture and Tourism as an iconic highland night experience, locals and travelers gather nightly at Moonlight Square and Sifang Street beneath the illuminated prayer wheel to dance traditional Jiantang Guozhuang circle dances free of charge.",
+      "booking": "none",
+      "booking_channel_zh": "开放式公共广场夜间民俗共舞，免费自由参与",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_songlin_tibetan_incense",
+      "city": "shangrila",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "松林藏香非遗文化传承馆（传统藏香制作体验与展销）",
+      "name_en": "Songlin Tibetan Incense Intangible Heritage Gallery & Workshop",
+      "aliases_zh": [
+        "松林藏香非遗传承馆",
+        "迪庆松林藏香"
+      ],
+      "aliases_en": [
+        "Songlin Tibetan Incense Heritage Center Shangri-La"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇松赞林景区周边松林藏香非遗传承馆",
+      "address_en": "Near Songzanlin Scenic Area, Jiantang Town, Shangri-La, Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yndaily.com/html/2026/yunxinwen_0622/143263.html",
+        "https://yn.chinadaily.com.cn/a/202207/21/WS62d91c75a3101c3ee7ae02f6.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯植物线香与盘香不含违禁火源，打包妥当可随行李托运（请勿携带打火机或火柴乘机）。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "香格里拉古法本草藏香省级非遗传承馆，可体验手工制香与选购香品",
+      "intro_short_en": "Provincial ICH Tibetan herbal incense workshop offering crafting & natural incense gifts.",
+      "intro_long_zh": "毗邻松赞林景区的松林藏香非遗文化传承馆，传承源于《四部医典》的古法纯手工藏香制作技艺，选用藏红花、檀香、沉香及高原芳香本草经水磨、发酵、挤压成型与阴干制成，既是正规非遗研学体验空间，也是选购正宗高原天然藏香伴手礼的代表性场馆。",
+      "intro_long_en": "Located near Songzanlin Monastery, Songlin Tibetan Incense Heritage Gallery preserves traditional herbal incense-making rooted in classical Tibetan medicine. Visitors can watch water-milled botanical paste crafting, join hands-on incense-molding sessions, and purchase authentic natural highland incense.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xg_shangrila_station_light_travel_luggage",
+      "city": "shangrila",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "香格里拉站铁路“轻装行”便民行李寄存与寄递服务点",
+      "name_en": "Shangri-La Railway Station 'Light Travel' Luggage Storage & Delivery Desk",
+      "aliases_zh": [
+        "香格里拉火车站轻装行服务点",
+        "丽香铁路香格里拉站行李寄存"
+      ],
+      "aliases_en": [
+        "Shangri-La Station Baggage Convenience Counter"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇香格里拉站候车及出站便民服务区",
+      "address_en": "Passenger Service Area, Shangri-La Railway Station, Jiantang Town, Shangri-La",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2026/focus_0224/3032442.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "香格里拉站提供的“轻装行”行李寄送与便民寄存服务，具体资费与受理时段以车站现场为准。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "丽香铁路香格里拉站2026年新增“轻装行”高原旅客行李寄存与便民点",
+      "intro_short_en": "2026 'Light Travel' luggage storage & assistance point at 3,276m Shangri-La Station.",
+      "intro_long_zh": "针对高海拔地区旅客搬运重型行李易诱发缺氧疲劳的痛点，铁路部门于2026年在丽香铁路终点香格里拉站专门增设“轻装行”便民服务点，为抵离雪域高原的中外旅客提供行李暂存与轻装出行辅助，与车站交通枢纽本体条目形成精细服务配套。",
+      "intro_long_en": "Introduced in 2026 at the 3,276-meter terminus of the Lijiang–Shangri-La Railway, the 'Light Travel' passenger convenience point helps arriving and departing travelers store or transfer heavy luggage to reduce physical exertion at high altitude.",
+      "services_zh": "高海拔高铁站“轻装行”便民行李寄存、搬运协助与抵离换乘问询服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_xg_shangrila_w7f_anis_kitchen",
       "city": "shangrila",
       "category": "food",

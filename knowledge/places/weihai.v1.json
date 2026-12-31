@@ -286,9 +286,9 @@
       "aliases_en": [
         "International Bathing Beach Weihai"
       ],
-      "address_zh": "山东省威海市环翠区北环海路(紧邻火炬八街与万亩松林)",
-      "address_en": "Beihuanhai Road (adjacent to Torch 8th Street), Huancui District, Weihai, Shandong",
-      "address_source": null,
+      "address_zh": "山东省威海市高区北环海路178号威海国际海水浴场旅游区",
+      "address_en": "Weihai International Bathing Beach, 178 Beihuanhai Road, High-Tech Zone, Weihai, Shandong",
+      "address_source": "official",
       "district_zh": "环翠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -301,7 +301,8 @@
       },
       "official_url": "https://www.weihai.gov.cn/art/2025/7/4/art_58820_5626525.html",
       "sources": [
-        "https://www.weihai.gov.cn/art/2025/7/4/art_58820_5626525.html"
+        "https://www.weihai.gov.cn/art/2025/7/4/art_58820_5626525.html",
+        "https://wlj.weihai.gov.cn/art/2026/11/19/art_162556_4824985.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -819,6 +820,56 @@
       }
     },
     {
+      "id": "pl_weh_weihai_p15_caifeng_crowne",
+      "city": "weihai",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "威海滨海皇冠假日酒店彩丰楼中餐厅",
+      "name_en": "Cai Feng Lou, Crowne Plaza Weihai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省威海市经济技术开发区淞涧中路368号威海滨海皇冠假日酒店3楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/weihai/wehwb/hoteldetail/dining",
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/weihai/wehwb/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "威海滨海皇冠假日酒店在经济技术开发区淞涧中路368号。彩丰楼在酒店3楼，介绍鲁菜和粤菜。",
+      "intro_long_en": "Cai Feng Lou is on the third floor and serves Shandong and Cantonese cuisine.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_weh_weihai_park",
       "city": "weihai",
       "category": "attraction",
@@ -932,7 +983,18 @@
       "services_zh": "中韩海运客运重要口岸及渤海湾国内客滚码头，运营威东航运「威海⇄韩国仁川」国际过夜客滚轮（航程约14–15小时）及「威海⇄大连」国内客滚船",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.44747,
+          "lng": 122.19064
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7231296",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1051,7 +1113,18 @@
         "Weihai also has Weihai North Station (closer to Torch 8th Street and International Bathing Beach); pick Weihai Station (威海) for Hanlefang/Weihai Park/Port or Weihai North (威海北) for the northern beach zone.",
         "Bring your original booking passport and use staffed inspection lanes if automated gates cannot scan it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.425614,
+          "lng": 122.137889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19855595",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

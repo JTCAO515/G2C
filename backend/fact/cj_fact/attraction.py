@@ -20,6 +20,7 @@ VERSION = 'attraction-booking-rules.1'
 RULE_KEYS = frozenset({'id', 'name', 'city', 'aliases', 'requirement', 'window_days', 'release_time', 'passport',
                        'closed_weekdays', 'open_on_public_holidays', 'limits', 'notes', 'official_channel',
                        'official_only', 'partner_links', 'sources', 'checked_on'})
+OPTIONAL_RULE_KEYS = frozenset({'dual_verified'})
 MAX_BYTES = 262144
 
 
@@ -51,7 +52,9 @@ def load_rules(path=RULES_PATH):
     if type(doc['rules']) is not list or not doc['rules']:
         raise FactFailure('invalid_attraction_rules')
     for rule in doc['rules']:
-        if type(rule) is not dict or rule.keys() != RULE_KEYS or not rule['sources']:
+        if type(rule) is not dict or not (RULE_KEYS <= rule.keys() <= (RULE_KEYS | OPTIONAL_RULE_KEYS)) or not rule['sources']:
+            raise FactFailure('invalid_attraction_rules')
+        if 'dual_verified' in rule and type(rule['dual_verified']) is not bool:
             raise FactFailure('invalid_attraction_rules')
         if (type(rule['partner_links']) is not bool or type(rule['official_only']) is not bool
                 or rule['official_only'] is not (not rule['partner_links'])):

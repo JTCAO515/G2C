@@ -3,6 +3,508 @@
   "city": "beihai",
   "places": [
     {
+      "id": "pl_bh_beihai_fucheng_airport_port_service",
+      "city": "beihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "北海福成国际机场240小时过境免签口岸与旅客行李服务台",
+      "name_en": "Beihai Fucheng Airport 240h Visa-Free Transit Port & Passenger Desk",
+      "aliases_zh": [
+        "北海福成机场旅客服务中心",
+        "北海机场问询与行李寄存处"
+      ],
+      "aliases_en": [
+        "BHY Airport Passenger Inquiry & Baggage Desk"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区福成镇北海福成国际机场航站楼服务大厅",
+      "address_en": "Terminal Service Hall, Beihai Fucheng International Airport (BHY), Yinhai District, Beihai",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gx.chinanews.com.cn/sz/2024-12-18/detail-ihekymtp9473611.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gx.chinanews.com.cn/sz/2024-12-18/detail-ihekymtp9473611.shtml",
+        "https://www.nia.gov.cn/n741435/n1194535/n1689182/n1689239/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "申办240小时过境免签须持有效期不少于3个月的国际旅行证件及240小时内确定日期与座位前往第三国（地区）的联程客票。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "适用240小时过境免签的北海航空口岸通关指引与航站楼旅客行李服务台",
+      "intro_short_en": "240-hour visa-free transit port guidance & passenger baggage desk at BHY Airport.",
+      "intro_long_zh": "北海福成国际机场（BHY）为国家对外开放航空口岸，并纳入240小时（10天）过境免签政策适用口岸范围。航站楼大厅设有综合旅客问询柜台、行李打包寄存指引与市区/国际客运港机场巴士换乘服务点，便利境内外旅客直抵银滩与涠洲岛码头。",
+      "intro_long_en": "Approved as an official port for China's 240-hour (10-day) visa-free transit policy, Beihai Fucheng International Airport (BHY) provides passenger inquiry counters, baggage assistance, and direct shuttle connections toward downtown Beihai and the Weizhou Island ferry terminal.",
+      "services_zh": "240小时过境免签航空口岸通关咨询指引、航站楼旅客问询、行李服务与巴士接驳",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_haisi_shougang_night_show",
+      "city": "beihai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海丝首港·合浦始发港景区（《水与火之歌》全景交互夜游演艺）",
+      "name_en": "First Port of Maritime Silk Road ('Song of Water & Fire' Night Show)",
+      "aliases_zh": [
+        "合浦海丝首港全景交互演艺",
+        "海丝首港夜游"
+      ],
+      "aliases_en": [
+        "Haisi Shougang Scenic Area & Live Night Show"
+      ],
+      "address_zh": "广西壮族自治区北海市合浦县廉州湾大道海丝首港景区",
+      "address_en": "Lianzhou Bay Avenue, Hepu County, Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "合浦县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20251026/8aec84317c244089bc7278749a32c534/c.html",
+        "https://www.chinanews.com.cn/life/2022/04-27/9740998.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "建议下午16:30后入园，可一次衔接廉州湾海上日落、古港街头互动与晚间主秀。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "重现汉代海上丝路始发港盛景的全景交互夜游与《水与火之歌》实景剧",
+      "intro_short_en": "Panoramic seaside night-show complex recreating Han-era Maritime Silk Road port life.",
+      "intro_long_zh": "坐落于合浦县廉州湾畔的海丝首港景区，以两千年前汉代海上丝绸之路始发港历史与自治区级非遗“合浦珠还”传说为蓝本，打造退潮滩涂古堡码头与全景交互式夜间大秀《水与火之歌》，烟花、火焰、帆影与百名演员近距离互动。",
+      "intro_long_en": "Set along Lianzhou Bay in Hepu County, First Port of Maritime Silk Road revives the 2,000-year-old Han Dynasty departure port through roving harbourside theatre and the flagship night spectacle 'Song of Water & Fire', dramatizing the legend of returning pearls with ships, pyrotechnics, and tidal stages.",
+      "booking": "recommended",
+      "booking_channel_zh": "“海丝首港”官方微信公众号/小程序或景区售票大厅购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_nanzhu_palace",
+      "city": "beihai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "北海南珠宫（国家地理标志南珠文化馆与官方旗舰店）",
+      "name_en": "Beihai South Pearl Palace (Official South Sea Pearl Heritage Flagship)",
+      "aliases_zh": [
+        "南珠宫",
+        "北海南珠博物馆暨直营总店"
+      ],
+      "aliases_en": [
+        "Nanzhu Palace Beihai"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区茶亭路片区及北海老街直营旗舰门店",
+      "address_en": "Chating Road Area & Beihai Old Street Flagship Store, Haicheng District, Beihai",
+      "address_source": null,
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gx.chinanews.com.cn/jqzh/2024-04-08/detail-ihczkacq7217786.shtml",
+        "https://www.news.cn/politics/20251026/8aec84317c244089bc7278749a32c534/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购高价值海水南珠请索取正规发票与珠宝鉴定证书，切勿在码头或沙滩流动摊贩处购买低价散珠。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北海“南珠”老字号文化展馆与正规海水珍珠首饰官方直营品牌",
+      "intro_short_en": "Beihai's premier time-honored South Pearl exhibition hall & certified jewelry flagship.",
+      "intro_long_zh": "北海合浦自汉代起即以盛产凝重浑圆的海水“南珠”享誉海内外。南珠宫作为广西代表性南珠老字号与文化博展品牌，集千年“合浦珠还”文化陈列与分级认证南珠饰品直营于一体，为海内外游客提供保真、正规开票的珍珠选购渠道。",
+      "intro_long_en": "Famed since the Han Dynasty for lustrous marine 'South Pearls', Beihai's time-honored Nanzhu Palace combines a South Pearl heritage gallery with certified, transparently priced saltwater pearl jewelry retail—offering travelers an authentic alternative to unregulated beach stalls.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_old_street_night_show",
+      "city": "beihai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "北海老城骑楼光影实景演艺（《升平—1876》与冰境先锋剧场）",
+      "name_en": "Beihai Old Town Arcade Night Show ('Shengping 1876') & Ice Art Stage",
+      "aliases_zh": [
+        "北海老街《升平—1876》实景秀",
+        "银滩冰境纳凉馆《融》演艺空间"
+      ],
+      "aliases_en": [
+        "Shengping 1876 Arcade Live Performance Beihai"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区珠海路老城历史文化街区演艺节点及银滩冰雕艺术演艺空间",
+      "address_en": "Zhuhai Road Old Town Performance Zone & Silver Beach Ice Art Theatre, Beihai",
+      "address_source": null,
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/202507/t20250723_961348.htm",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/202411/t20241112_956222.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "户外骑楼街区实景演出多集中在周末、暑期及“活力夜广西”节庆晚间，出行前建议查看北海文旅当周活动表。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百年骑楼《升平—1876》开埠光影秀与银滩冰雕艺术剧场夜间演艺",
+      "intro_short_en": "Evening 'Shengping 1876' arcade light-dance show & Silver Beach ice-art theatre.",
+      "intro_long_zh": "依托第一批国家级夜间文化和旅游消费集聚区北海老城与银滩演艺新空间，夜间推出以1876年近代开埠史为背景的骑楼街头光影实景演出《升平—1876》、非遗醒狮音乐快闪，以及银滩冰境纳凉馆先锋舞剧《融》。",
+      "intro_long_en": "Anchoring Beihai's National Nighttime Culture and Tourism Consumption Zone, evening programming features the open-air arcade light-and-dance production 'Shengping 1876' along historic Zhuhai Road alongside the avant-garde ice-sculpture dance theatre 'Rong' at Silver Beach.",
+      "booking": "none",
+      "booking_channel_zh": "街区户外快闪演艺免费观赏；银滩冰境纳凉馆剧目于现场或北海旅游集团官方渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_p15_shang_palace",
+      "city": "beihai",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "北海香格里拉香宫",
+      "name_en": "Shang Palace, Shangri-La Beihai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西北海市茶亭路33号北海香格里拉2楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shangri-la.com/cn/beihai/shangrila/dining/restaurants/shang-palace/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "北海香格里拉在茶亭路33号。香宫位于酒店二楼。",
+      "intro_long_en": "Shang Palace is on the hotel's second floor and serves Cantonese and Hunan cuisine.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_p15_wanda_nike",
+      "city": "beihai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "北海万达广场耐克店",
+      "name_en": "Nike at Beihai Wanda Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北海市银海区广东南路225号万达广场3楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nike.com/retail/s/%E5%B9%BF%E8%A5%BF%E5%A3%AE%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%8C%97%E6%B5%B7%E5%B8%82%E7%99%BE%E4%B8%BD%E5%8C%97%E6%B5%B7%E4%B8%87%E8%BE%BE%E5%B9%BF%E5%9C%BASP-SIS",
+      "sources": [
+        "https://www.nike.com/retail/s/%E5%B9%BF%E8%A5%BF%E5%A3%AE%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%8C%97%E6%B5%B7%E5%B8%82%E7%99%BE%E4%B8%BD%E5%8C%97%E6%B5%B7%E4%B8%87%E8%BE%BE%E5%B9%BF%E5%9C%BASP-SIS"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "未核当前营业、库存、支付方式或外语服务。",
+      "subcategory": "sportswear",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "广东南路万达广场三楼",
+      "intro_short_en": "Level 3 of Wanda Plaza on Guangdong South Road",
+      "intro_long_zh": "北海万达广场耐克店位于北海市银海区广东南路225号万达广场3楼。",
+      "intro_long_en": "Nike at Beihai Wanda Plaza is listed at Level 3 of Wanda Plaza on Guangdong South Road.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_peoples_hospital",
+      "city": "beihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "北海市人民医院（三级甲等公立医院导航）",
+      "name_en": "Beihai People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "北海市人民医院和平路院区",
+        "北海市人民医院银滩院区"
+      ],
+      "aliases_en": [
+        "People's Hospital of Beihai"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区和平路83号（本部）及银海区银滩院区",
+      "address_en": "No. 83 Heping Road, Haicheng District (Main Campus) & Yintan Campus, Beihai, Guangxi",
+      "address_source": "official",
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-gov-open-doc/1023FP/450503/10008800633/202512/1d3c881e-ce1d-4c70-bd5e-2faac798e3ad.pdf",
+        "https://en.nhc.gov.cn/2019-03/19/c_74703.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "涠洲岛上医疗条件有限，如在海岛遇急重症须遵现场医护与海事救援协调转运陆地三甲医院；本条不含任何诊疗建议。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北海核心公立三甲综合医院与海上紧急救援医院导航（急救直拨120）",
+      "intro_short_en": "Beihai's flagship Grade-3A public & maritime emergency hospital; dial 120.",
+      "intro_long_zh": "北海市人民医院本部位于海城区和平路83号（另设银海区银滩院区），为国家公立三级甲等综合医院，承担北海市区、银滩及涠洲岛转运旅客的急危重症与海上医学救援保障。外籍旅客持护照挂号，急救请直拨120。",
+      "intro_long_en": "Headquartered at No. 83 Heping Road in Haicheng District (with an additional Yintan Campus near Silver Beach and the Weizhou ferry port), Beihai People's Hospital is a Grade-3A public general hospital handling urban and maritime emergencies. Present a passport to register; dial 120 in emergencies.",
+      "services_zh": "公立三甲综合医院（和平路本部/银滩院区）24小时急诊与门诊挂号导航（急救120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_shell_horn_carving_craft",
+      "city": "beihai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "北海国家级非遗贝雕与合浦角雕技艺展销体验馆",
+      "name_en": "Beihai National ICH Shell Carving & Hepu Horn Carving Craft Gallery",
+      "aliases_zh": [
+        "北海贝雕博物馆文创展厅",
+        "北海贝雕非遗工坊"
+      ],
+      "aliases_en": [
+        "Beihai Shell-Carving Heritage Gallery"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区北部湾贝雕文化产业园及非遗文创展销区",
+      "address_en": "Beibu Gulf Shell-Carving Cultural Park & ICH Retail Area, Haicheng District, Beihai",
+      "address_source": null,
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20251026/8aec84317c244089bc7278749a32c534/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严禁在非正规渠道购买砗磲、红珊瑚或玳瑁等国家保护海洋生物制品，正规贝雕工坊仅采用合规贝壳原料。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "第五批国家级非遗“北海贝雕”与“合浦角雕”传统海洋工艺文创馆",
+      "intro_short_en": "National ICH gallery showcasing Beihai shell-carving & Hepu horn-carving art.",
+      "intro_long_zh": "北海贝雕与合浦角雕双双列入第五批国家级非物质文化遗产代表性项目名录，巧妙融合国画构图与玉雕镶嵌技法，利用北部湾天然贝壳色泽纹理创作螺钿摆件、贝雕画与便携海洋文创饰品，是极具海丝文化辨识度的非遗手信。",
+      "intro_long_en": "Both inscribed in China's fifth batch of National Intangible Cultural Heritage in 2021, Beihai shell carving and Hepu horn carving blend traditional Chinese painting composition with jade-like relief techniques, offering intricate mother-of-pearl plaques, jewelry boxes, and Maritime Silk Road keepsakes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_yintan_three_halls_promenade",
+      "city": "beihai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "北海银滩“三馆一滩”滨海商业与文创休闲带（海境时尚馆）",
+      "name_en": "Beihai Silver Beach 'Three Halls' Coastal Lifestyle & Creative Quarter",
+      "aliases_zh": [
+        "银滩海境时尚馆",
+        "北海银滩潮雕广场商业文创区"
+      ],
+      "aliases_en": [
+        "Silver Beach Haijing Lifestyle & Retail Complex"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区北海银滩国家旅游度假区滨海休闲商业带",
+      "address_en": "Coastal Leisure Promenade, Silver Beach National Tourist Resort, Yinhai District, Beihai",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/202411/t20241112_956222.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "部分主题场馆（如奇境海洋馆、冰境纳凉馆）实行独立购票，商业文创与海边公共休闲区可自由逛购。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北海旅游集团银滩国企滨海文创、海边书屋与亲海装备商业综合带",
+      "intro_short_en": "State-operated coastal creative retail, seaside bookstore & beach-gear complex.",
+      "intro_long_zh": "由北海旅游集团统筹升级的银滩“三馆一滩”新业态商业带，涵盖海境时尚馆、海边图书馆、海洋主题文创店及日间亲海运动装备零售空间，管理规范透明，方便游客在银滩度假期间采购防晒玩海用品与北海城市主题文创。",
+      "intro_long_en": "Developed by state-owned Beihai Tourism Group along Silver Beach Resort, the Haijing Lifestyle Pavilion and coastal promenade integrate seaside bookstores, marine-themed creative gift shops, and beachwear/watersports outfitters under standardized resort management.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bh_beihai_yintan_visitor_center",
+      "city": "beihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "北海银滩国家旅游度假区游客服务中心（行李寄存与景区综合服务）",
+      "name_en": "Beihai Silver Beach National Resort Official Visitor & Luggage Center",
+      "aliases_zh": [
+        "北海银滩游客中心"
+      ],
+      "aliases_en": [
+        "Silver Beach Visitor Service Center Beihai"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区银滩中路北海银滩景区主入口游客服务中心",
+      "address_en": "Main Entrance Visitor Center, Yintan Middle Road, Yinhai District, Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/202411/t20241112_956222.htm",
+        "https://www.gx.chinanews.com.cn/sh/2026-06-11/detail-ihffhxiw7354096.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请仅在景区划定的安全泳区内下海戏水，遇台风或高浪警示旗悬挂期间严禁下海。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "银滩主入口官方游客中心，提供储物行李寄存、冲淡指引与电瓶车接驳",
+      "intro_short_en": "Official Silver Beach entrance visitor center offering lockers, showers & shuttles.",
+      "intro_long_zh": "位于银滩国家旅游度假区主入口的官方游客服务中心，为赶赴下午涠洲岛船班或晚间高铁的过渡旅客提供行李箱及随身储物寄存、淡水冲淋区导引、滨海观光车票务、医务应急点与实时风浪潮汐安全提示。",
+      "intro_long_en": "Positioned at the main entrance to Beihai Silver Beach National Tourist Resort, this official visitor center provides baggage and beach-locker storage, freshwater shower guidance, coastal shuttle tickets, first-aid assistance, and real-time tide and swim-safety advisories.",
+      "services_zh": "大件行李与储物柜寄存、冲淡淋浴导引、海岸观光车接驳、应急医疗点与潮汐安全咨询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_bh_crocodile_mountain",
       "city": "beihai",
       "category": "attraction",

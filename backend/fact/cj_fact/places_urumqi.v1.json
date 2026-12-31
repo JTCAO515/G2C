@@ -476,7 +476,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.87,
+          "lng": 87.618167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q138629553",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1272,6 +1283,237 @@
       }
     },
     {
+      "id": "pl_urc_urumqi_w29h_jianglai",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "疆来城城市候机厅",
+      "name_en": "Jianglaicheng City Terminal",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "乌鲁木齐市大巴扎步行街二期疆来城城市候机厅",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202507/13051d5235804a5fb42a31cb1e454b96.shtml",
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202506/73d803d9c7294b33a17b34064e9f351a.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "2025 年 7 月市政府资料可确认候机厅开业和地点，6 月筹备稿提及拟提供值机及托运。营业状态、承运航司和当天截点均需另核。英文名为检索译写。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到大巴扎二期疆来城城市候机厅，先确认本航班能否办理托运。",
+      "intro_short_en": "Ask the Grand Bazaar city terminal whether it accepts your flight and bags.",
+      "intro_long_zh": "乌鲁木齐市政府资料记载疆来城城市候机厅在大巴扎步行街二期启用。先问是否仍提供城市值机、本航班能否托运及当天截点。地面接驳和中转微旅行另询。",
+      "intro_long_en": "The city reported a terminal opening at Grand Bazaar phase two. Check whether city check-in is running, whether your flight accepts bags there and when it closes. Ask separately about transport and transit tours.",
+      "services_zh": "城市候机厅。值机、托运资格及当日办理时段均须向服务方确认。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_w29h_oversize_rest",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "乌鲁木齐天山国际机场超大件托运区休闲区",
+      "name_en": "Urumqi Airport Oversize Baggage Rest Area",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "乌鲁木齐天山国际机场出发厅国内及国际超大件行李托运区域",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202508/7cbec1e09a6b4188864b196629c14cab.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大件托运区可坐下休息并给手机充电。",
+      "intro_short_en": "Rest and charge a phone in the oversize bag drop area.",
+      "intro_long_zh": "大件托运区可坐下休息并给手机充电。出发厅休闲桌有USB和无线充电，零售柜扫码购买饮品。全天运作说明仅指零售柜。",
+      "intro_long_en": "Rest and charge a phone in the oversize bag drop area. Find USB and wireless charging at the tables. Only the retail cabinets are listed as 24-hour.",
+      "services_zh": "大件托运区可坐下休息并给手机充电。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_w29h_shared_chair",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "乌鲁木齐天山国际机场残疾人辅助器具服务点",
+      "name_en": "Urumqi Airport Assistive Equipment Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "乌鲁木齐天山国际机场出发厅残疾人辅助器具服务点",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xinjiang.gov.cn/xinjiang/dzdt/202612/63898ebe0dfb46afa8dc564615d1dab1.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出发厅有免费共享轮椅，面向残疾及行动不便旅客。",
+      "intro_short_en": "Free shared wheelchairs are available for eligible travellers in departures.",
+      "intro_long_zh": "出发厅有免费共享轮椅，面向残疾及行动不便旅客。启用时配20辆，可现场取用或在航站楼入口、停车楼、交通中心的一键呼叫点请工作人员协助。归还及余量另核。",
+      "intro_long_en": "The departures equipment point opened with 20 shared wheelchairs for travellers with disabilities or reduced mobility. Borrow one free on site or request assistance at a call point by the terminal entrances, parking building or transport centre. Confirm availability and return arrangements.",
+      "services_zh": "出发厅有免费共享轮椅，面向残疾及行动不便旅客。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_w29t_airport_tr",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "乌鲁木齐机场国内转国际机场中转柜台",
+      "name_en": "Urumqi Airport International Transfer Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "乌鲁木齐天山国际机场进港到达厅10号行李转盘对面S03至S04",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wlmq.gov.cn/wlmqs/c119052/202505/d12dd338a5fd4cbfb4742092cc907562.shtml",
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202505/d12dd338a5fd4cbfb4742092cc907562.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "机场中转柜台可问国际衔接，须核航线。",
+      "intro_short_en": "Ask about international connections and eligible routes.",
+      "intro_long_zh": "乌鲁木齐国内转国际非一票到底旅客可询机场中转柜台。启用公告列初期重点保障国航莫斯科和第比利斯航线，须核实当前受理航线。",
+      "intro_long_en": "Ask about domestic-to-international transfers on separate tickets. The launch notice prioritised Air China flights to Moscow and Tbilisi. Confirm current route eligibility.",
+      "services_zh": "机场中转柜台可问国际衔接，须核航线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_w29t_cz_tr",
+      "city": "urumqi",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "乌鲁木齐机场国内转国际南航专属柜台",
+      "name_en": "Urumqi China Southern International Transfer Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "乌鲁木齐天山国际机场进港到达厅10号行李转盘对面S01至S02",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wlmq.gov.cn/wlmqs/c119052/202505/d12dd338a5fd4cbfb4742092cc907562.shtml",
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202505/d12dd338a5fd4cbfb4742092cc907562.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "非一票到底旅客可问南航国际段值机。",
+      "intro_short_en": "Ask about China Southern onward check-in on separate tickets.",
+      "intro_long_zh": "非一票到底旅客可问南航国际段值机。请按现场指引核实服务。",
+      "intro_long_en": "Ask about China Southern onward check-in on separate tickets. Confirm service on site.",
+      "services_zh": "非一票到底旅客可问南航国际段值机。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_urc_urumqi_w7f_kin",
       "city": "urumqi",
       "category": "food",
@@ -1420,7 +1662,18 @@
       "services_zh": "三级甲等综合医院官方门户挂号导引、涉外与中亚方向医疗机构导航及120急救提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.838768,
+          "lng": 87.584215
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5452250",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

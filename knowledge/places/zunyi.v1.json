@@ -592,7 +592,18 @@
         "Book 'Zunyi' on 12306 English for downtown/Hailongtun; book 'Zunyinan' (Zunyi South) if heading straight to Wujiang Village.",
         "No rail lines reach Chishui Danxia, Maotai Town, or Shuanghe Cave—transfer to intercity coaches at the adjacent bus hub or pre-arrange a private car."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.667447,
+          "lng": 106.945045
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30487996",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -935,6 +946,601 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_1935_cultural_commercial_block",
+      "city": "zunyi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "遵义1935文化商业街区（毗邻遵义会议会址的非遗文创集市与休闲街）",
+      "name_en": "Zunyi 1935 Cultural & Commercial Block (Craft Market beside Conference Site)",
+      "aliases_zh": [
+        "1935街区",
+        "红花岗1935欢庆广场文创街"
+      ],
+      "aliases_en": [
+        "1935 Cultural Block Zunyi"
+      ],
+      "address_zh": "贵州省遵义市红花岗区老城街道子尹路与纪念公园毗邻片区（遵义1935街区）",
+      "address_en": "Ziyin Road & Memorial Park Area (adjacent to Zunyi Conference Site), Honghuagang District, Zunyi",
+      "address_source": null,
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gz/202305/t20230506_943584.htm",
+        "https://yp.gov.cn/contents/2025/04/27/receive-678f1cfe-1f17-4466-9c42-a8f2cdfd9c37.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "参观完遵义会议纪念馆步行数分钟即达，适合一站式选购正规遵义文创、遵义辣椒制品与湄潭翠芽茶礼。",
+      "subcategory": "cultural_shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "紧邻遵义会议会址的黔北民居风貌商街，荟萃非遗手作与潮流文创市集",
+      "intro_short_en": "Qianbei-style open-air craft & tea shopping block beside Zunyi Conference Site.",
+      "intro_long_zh": "坐落于红花岗老城核心区，与遵义会议会址、红军街和湘江古道无缝相连。街区采用青瓦坡顶黔北传统建筑肌理，汇聚非遗手工艺坊、红色主题文创集市、遵义高山名茶与黔北风物伴手礼店，晚间常态开展露天音乐会与文创夜市。",
+      "intro_long_en": "Set right next to the historic Zunyi Conference Site and Xiangjiang River promenade in Honghuagang District, the Qianbei-style 1935 Cultural Block gathers intangible-heritage craft boutiques, creative souvenir markets, Zunyi mountain-tea shops, and lively evening plaza concerts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_chishui_bamboo_weaving_craft",
+      "city": "zunyi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "赤水竹编国家级/省级非遗传承产学研基地与竹艺文创馆",
+      "name_en": "Chishui Bamboo-Weaving ICH Craft Base & Cultural Design Store",
+      "aliases_zh": [
+        "赤水牵手竹艺非遗工坊",
+        "赤水细丝竹编茶具与包袋文创坊"
+      ],
+      "aliases_en": [
+        "Chishui Fine Bamboo-Weaving Heritage Studios Zunyi"
+      ],
+      "address_zh": "贵州省遵义市赤水市大同镇及赤水城区非遗竹编工坊展销片区",
+      "address_en": "Datong Town & Chishui Urban Bamboo-Weaving ICH Studio Quarter, Chishui, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "赤水市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.stdaily.com/web/gdxw/2024-12/28/content_280053.html",
+        "https://wlt.xinjiang.gov.cn/wlt/hydt/201611/436cdd0195cd4b699867a512590fbfc6.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "经高温蒸煮防霉处理的正规工坊竹编茶具与手提包耐用防虫，携带入境欧美澳前请保留原厂商业包装与购物凭证备查。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "楠竹剖丝如发的“赤水竹编”非遗工坊，展销瓷胎竹扣杯与时尚竹编包",
+      "intro_short_en": "Chishui fine-filament bamboo-weaving ICH studios crafting porcelain-bamboo cups & bags.",
+      "intro_long_zh": "遵义赤水坐拥百万亩竹海，明末清初流传至今的“赤水竹编”经刮青、破竹、拉丝等20余道工序，可将1厘米宽竹片剖作细如发丝的柔韧竹篾。在非遗传承人创立的产学研基地与文创展厅，传统技艺融合现代工业设计化作瓷胎竹编保温杯、时尚竹编手包、灯饰与竹丝字画，轻盈耐携。",
+      "intro_long_en": "Set amid Chishui's vast bamboo forests in northern Zunyi, centuries-old Chishui bamboo weaving splits a single centimeter of moso bamboo into hair-thin filaments across 20+ hand steps, producing featherlight bamboo-wrapped porcelain tea tumblers, designer handbags, lamps, and woven silk-like artworks.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_chishui_danxia_visitor_center",
+      "city": "zunyi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "赤水全域旅游游客服务中心（世界自然遗产赤水丹霞集散、寄存与直通车枢纽）",
+      "name_en": "Chishui All-for-One Tourism Visitor Service Center (UNESCO Danxia Shuttle Hub)",
+      "aliases_zh": [
+        "赤水游客中心",
+        "赤水丹霞旅游区集散中心"
+      ],
+      "aliases_en": [
+        "Chishui Danxia Visitor Distribution & Baggage Storage Center"
+      ],
+      "address_zh": "贵州省遵义市赤水市赤水大道门户区（赤水游客服务中心）",
+      "address_en": "Chishui Avenue Gateway Area (Chishui Visitor Service Center), Chishui, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "赤水市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xinjiang.gov.cn/wlt/hydt/201611/436cdd0195cd4b699867a512590fbfc6.shtml",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gz/202305/t20230506_943584.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "赤水丹霞景区入城总集散与交通换乘大厅，可统筹安排前往各大瀑布与古镇的观光接驳。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "世界自然遗产赤水丹霞总门户，一站式联通大瀑布、佛光岩直通车与存包",
+      "intro_short_en": "Gateway visitor hub for UNESCO Chishui Danxia shuttles, tickets & baggage storage.",
+      "intro_long_zh": "赤水丹霞世界自然遗产包含赤水大瀑布、佛光岩、燕子岩、四洞沟及丙安古镇等多个相距数十公里的山谷景点。高标准建设的赤水游客服务中心作为全国全域旅游标杆集散枢纽，一站式整合外籍护照联票办理、大件行李寄存、各子景区旅游直通车换乘与车辆租赁咨询服务。",
+      "intro_long_en": "Because UNESCO-listed Chishui Danxia's highlights—Great Waterfall, Foguangyan, Sidonggou, and Bing'an Ancient Town—are spread across separate mountain valleys, the flagship Chishui Visitor Service Center provides one-stop passport combo-ticketing, luggage storage, and direct scenic shuttle transfers.",
+      "services_zh": "赤水丹霞多景区联票护照核验、景区旅游直通车换乘、大件行李寄存与全域旅游咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_grand_theatre",
+      "city": "zunyi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "遵义大剧院（新蒲新区市级旗舰交响乐与歌剧舞剧演出中心）",
+      "name_en": "Zunyi Grand Theatre",
+      "aliases_zh": [
+        "遵义市大剧院"
+      ],
+      "aliases_en": [
+        "Zunyi Municipal Grand Theater"
+      ],
+      "address_zh": "贵州省遵义市新蒲新区奥体路与长征大道片区（遵义大剧院）",
+      "address_en": "Aoti Road & Changzheng Avenue Cultural Core, Xinpu New Area, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://news.yongzhou.gov.cn/mixmedia/content/WS6ad9bbd7e4b0af5cef2631b0.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于新蒲新区（介于老城区与新舟机场之间），从老城会址打车前往请预留约25-35分钟车程。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新蒲新区市级最高规格现代大剧院，常年上演国家级交响乐与精品舞剧",
+      "intro_short_en": "Zunyi's flagship performing-arts complex in Xinpu New Area hosting symphonies & dramas.",
+      "intro_long_zh": "坐落于遵义新蒲新区行政文化中轴线上的遵义大剧院，是黔北地区建筑规模最大、舞台声学设备最完善的市级专业剧场群，常年承办大型原创民族交响音乐会、国内外巡演芭蕾舞剧、现代话剧以及贵州花灯戏、矮人舞等非遗舞台精品。",
+      "intro_long_en": "Positioned on the civic cultural axis of Zunyi's Xinpu New Area, Zunyi Grand Theatre is northern Guizhou's premier performing-arts complex, presenting national orchestral tours, dance dramas, chamber concerts, and regional Qianbei lantern-opera productions.",
+      "booking": "recommended",
+      "booking_channel_zh": "遵义大剧院官方票务小程序或剧院售票中心实名选座购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_medical_university_hospital",
+      "city": "zunyi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "遵义医科大学附属医院（贵州省首家三级甲等公立综合医院导航）",
+      "name_en": "Affiliated Hospital of Zunyi Medical University (Grade-3A Public Hospital)",
+      "aliases_zh": [
+        "遵医附院",
+        "原大连医学院附属医院南迁院"
+      ],
+      "aliases_en": [
+        "Zunyi Medical University Affiliated Hospital"
+      ],
+      "address_zh": "贵州省遵义市汇川区大连路149号",
+      "address_en": "No. 149 Dalian Road, Huichuan District, Zunyi, Guizhou",
+      "address_source": "official",
+      "district_zh": "汇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00289",
+        "https://www.gzxw.gov.cn/tsal/29982"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于汇川区大连路149号的三甲公立综合医院（电话0851-28608228），仅提供公开院址与就医指引，危急请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院当日公示为准",
+      "hours_source": null,
+      "intro_short_zh": "贵州省首家国家三级甲等公立综合医院与区域医疗中心（急救拨120）",
+      "intro_short_en": "Guizhou's first Grade-3A public general hospital on Dalian Rd, Zunyi; dial 120 in crisis.",
+      "intro_long_zh": "遵义医科大学附属医院前身为大连医学院附属医院（1969年支援三线建设举院南迁遵义），院址位于汇川区大连路149号（联系电话0852-8608228 / 0851-28608228），系贵州省首家国家三级甲等综合医院及省级区域医疗中心，医疗实力辐射黔北渝南。本条目仅作非临床就医导航，急救请直拨120。",
+      "intro_long_en": "Relocated from Dalian Medical College in 1969 to 149 Dalian Road in Huichuan District, the Affiliated Hospital of Zunyi Medical University is Guizhou Province's very first Grade-3A public general hospital and a flagship regional trauma and emergency center. Strictly non-clinical navigation; dial 120 for emergencies.",
+      "services_zh": "贵州首家三级甲等公立医院24小时急诊与综合门诊就医导航（大连路149号）；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_moutai_airport_passenger_service",
+      "city": "zunyi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "遵义茅台机场旅客服务中心（仁怀赤水河谷空港问询、失物招领与行李服务）",
+      "name_en": "Zunyi Maotai Airport (WMT) Passenger Service, Inquiry & Baggage Desk",
+      "aliases_zh": [
+        "仁怀茅台机场旅客问询台",
+        "WMT机场地面旅客服务中心"
+      ],
+      "aliases_en": [
+        "Zunyi Maotai Airport Passenger Assistance Counter"
+      ],
+      "address_zh": "贵州省遵义市仁怀市高大坪镇遵义茅台机场航站楼旅客服务区",
+      "address_en": "Terminal Passenger Service Area, Zunyi Maotai Airport (WMT), Gaodaping, Renhuai, Zunyi",
+      "address_source": null,
+      "district_zh": "仁怀市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://airport.moutai.com.cn/",
+      "sources": [
+        "https://airport.moutai.com.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "关键防走错机场提示：去遵义会议会址优先飞新舟机场（ZYI），去茅台镇与赤水河谷优先飞茅台机场（WMT）；白酒严禁随身登机，53度酱酒托运每人限2瓶（总量不超1000ml，须原厂未拆封合规包装）。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随遵义茅台机场当日进出港航班时段开放",
+      "hours_source": null,
+      "intro_short_zh": "遵义西部仁怀“茅台机场（WMT）”旅客问询、酒水合规托运指引与接驳台",
+      "intro_short_en": "Passenger inquiry, liquor check-in packing rules & shuttle desk at Maotai Airport.",
+      "intro_long_zh": "遵义拥有新舟（ZYI）与茅台（WMT）两座民航机场，极易令外来游客混淆。位于仁怀市的遵义茅台机场（WMT）是前往茅台镇中国酒文化城及赤水丹霞世界自然遗产的便捷西部门户，航站楼旅客服务中心提供双机场防走错核对、酱香白酒民航限量合规托运打包指导、失物招领及茅台镇/仁怀市区专线大巴引导。",
+      "intro_long_en": "Zunyi is served by two separate airports—Xinzhou (ZYI) near downtown and Maotai Airport (WMT) in Renhuai near Maotai Town and the Chishui River Valley. The WMT Terminal Passenger Service Desk assists travelers with flight inquiries, CAAC-compliant checked-liquor packaging rules, lost-and-found, and shuttle buses.",
+      "services_zh": "双机场防混淆问询、茅台镇与仁怀机场大巴引导、失物招领及民航白酒托运限量规范指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_p15_garden_grille_bar",
+      "city": "zunyi",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "贵州茅台镇希尔顿花园酒店 The Garden Grille and Bar",
+      "name_en": "The Garden Grille and Bar, Hilton Garden Inn Guizhou Maotai Town",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵州省遵义市仁怀市茅台镇河滨路98号贵州茅台镇希尔顿花园酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/dining/",
+        "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "酒店在遵义市仁怀市茅台镇河滨路98号。The Garden Grille and Bar 除自助早餐外还列有单点菜单。",
+      "intro_long_en": "The Garden Grille and Bar lists an à la carte menu as well as a breakfast buffet.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_w37s_longines_guomao",
+      "city": "zunyi",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表零售店盛时表行遵义国贸春天购物中心尚时表行",
+      "name_en": "Longines Prime Time Zunyi Guomao",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "遵义市汇川区珠海路国贸春天购物中心一楼名表浪琴专柜",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "汇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/zh-mo/store/id/xy-zunyi-guomao-chuntian-with-time-zunyi-1324409"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国贸春天一楼浪琴专柜。",
+      "intro_short_en": "Longines counter on level one of Guomao.",
+      "intro_long_zh": "国贸春天一楼浪琴专柜。品牌列更换电池和表链。",
+      "intro_long_en": "Longines counter on level one of Guomao. Battery and bracelet replacement are listed.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_w89r_bocxinpu",
+      "city": "zunyi",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行遵义市新蒲府前路支行",
+      "name_en": "Bank of China Zunyi Xinpu Fuqian Road Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "遵义市新蒲新区金科新蒲天都11栋一层1-12号至1-16号门面",
+      "address_en": "Units 1-12 to 1-16, Building 11, Jinke Xinpu Tiandu, Xinpu, Zunyi",
+      "address_source": "official",
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/800/802/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "网点目录列新蒲府前路支行，按楼栋定位。",
+      "intro_short_en": "Bank branch listed at Jinke Xinpu Tiandu.",
+      "intro_long_zh": "网点目录列新蒲府前路支行，按楼栋定位。先核可办业务和证件。",
+      "intro_long_en": "Bank branch listed at Jinke Xinpu Tiandu. Check service and ID requirements first.",
+      "services_zh": "网点目录列新蒲府前路支行，按楼栋定位。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_w89r_teasea",
+      "city": "zunyi",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "湄潭中国茶海景区",
+      "name_en": "China Tea Sea Scenic Area, Meitan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "遵义市湄潭县永兴镇、复兴镇境内中国茶海景区",
+      "address_en": "China Tea Sea Scenic Area, Yongxing and Fuxing towns, Meitan County, Zunyi",
+      "address_source": null,
+      "district_zh": "湄潭县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yp.gov.cn/contents/2025/01/13/receive-dffe1d04-9f31-4d3d-9077-7259729af047.html",
+        "https://www.yp.gov.cn/contents/2024/10/05/receive-2093fa8a-f619-4371-ad26-b7fc3967dcc8.html",
+        "https://www.forestry.gov.cn/c/www/dfdt/555710.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "湄潭中国茶海景区可登观海楼看茶园。",
+      "intro_short_en": "View the tea gardens from Guanhai Tower in Meitan.",
+      "intro_long_zh": "中国茶海景区位于湄潭县永兴镇、复兴镇境内。文旅报道介绍登观海楼赏茶园，学茶艺则是在景区附近一家茶庄。具体茶庄及当日活动需另问。",
+      "intro_long_en": "China Tea Sea Scenic Area spans Yongxing and Fuxing towns in Meitan County. The travel report describes views from Guanhai Tower and a tea ceremony lesson at a nearby tea house. Check the venue and availability separately.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_weida_zhuanzhe_theatre",
+      "city": "zunyi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "伟大转折剧场（大型长征文化全景水舞台沉浸式演艺《伟大转折》）",
+      "name_en": "Great Turning Point Theatre ('The Great Turning Point' Immersive Show)",
+      "aliases_zh": [
+        "《伟大转折》实景沉浸式演艺",
+        "凤凰山文化广场伟大转折剧场"
+      ],
+      "aliases_en": [
+        "Weida Zhuanzhe Immersive Stage Show Zunyi"
+      ],
+      "address_zh": "贵州省遵义市红花岗区凤凰山麓凤凰山文化广场（伟大转折剧场，近遵义会议会址）",
+      "address_en": "Fenghuangshan Cultural Square, Foot of Mt. Fenghuang, Honghuagang District, Zunyi",
+      "address_source": null,
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qstheory.cn/20260614/8bf2af7fba00476d82482316c202969f/c.html",
+        "https://www.81.cn/yw_208727/16364650.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与贵阳长征数字艺术馆“红飘带”并称贵州红色演艺双璧；建议开演前30分钟抵场安检，前排近水舞台注意防轻微水雾。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "距遵义会议会址步行即达，已连演超2190场的66分钟水舞台长征沉浸大秀",
+      "intro_short_en": "Acclaimed 66-minute indoor water-stage historical drama near Zunyi Conference Site.",
+      "intro_long_zh": "坐落于遵义市红花岗区凤凰山脚的伟大转折剧场，距遵义会议会址步行仅十余分钟。驻场大型真人实景沉浸式演艺《伟大转折》（截至2026年6月已上演逾2194场）在约66分钟内融合巨型机械水舞台、真实水爆倾泻、戏剧与舞蹈，震撼再现血战湘江、遵义会议与四渡赤水历史风云。",
+      "intro_long_en": "Located at Fenghuangshan Cultural Square a short walk from the Zunyi Conference Site, the Great Turning Point Theatre has staged over 2,190 performances (as of June 2026) of its 66-minute indoor immersive epic—combining dynamic mechanical stages, cascading water effects, and acrobatics to dramatize the 1935 Long March.",
+      "booking": "recommended",
+      "booking_channel_zh": "“伟大转折演艺”官方微信小程序或凤凰山文化广场剧场售票厅实名选座",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zunyi_zunyi_wuyue_plaza",
+      "city": "zunyi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "遵义吾悦广场（红花岗新蒲连接带大型现代城市商业综合体）",
+      "name_en": "Zunyi Wuyue Plaza",
+      "aliases_zh": [
+        "遵义新城吾悦广场"
+      ],
+      "aliases_en": [
+        "Wuyue Plaza Zunyi"
+      ],
+      "address_zh": "贵州省遵义市红花岗区共青大道片区（遵义吾悦广场）",
+      "address_en": "Gongqing Avenue Commercial Area, Honghuagang District, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2025/04/27/receive-678f1cfe-1f17-4466-9c42-a8f2cdfd9c37.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若在遵义选购酱香型白酒，建议在大型商超官方直营专柜或茅台镇正规酒庄购买，切勿轻信街边散装“内部特供酒”。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "近高铁遵义站的大型现代购物中心，集成连锁商超、品牌服饰与市集",
+      "intro_short_en": "Major modern shopping mall near Zunyi HSR Station for brand retail, groceries & dining.",
+      "intro_long_zh": "位于遵义市红花岗区共青大道商圈的大型城市商业综合体，毗邻高铁遵义站片区，常作为遵义市文商旅促消费活动主阵地。场内汇集国内外运动户外服饰、大型精品超市、数码生活零售及黔味连锁餐饮，满足一站式现代购物补给需求。",
+      "intro_long_en": "Conveniently situated along Gongqing Avenue within quick reach of Zunyi High-Speed Railway Station, Zunyi Wuyue Plaza is a full-service modern shopping complex offering brand-name apparel, outdoor travel supplies, a large supermarket, and municipal festival pop-up markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     }
   ]

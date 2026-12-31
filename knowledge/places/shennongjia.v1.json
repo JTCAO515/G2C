@@ -1,0 +1,603 @@
+{
+  "version": "g2c-places.1",
+  "city": "shennongjia",
+  "places": [
+    {
+      "id": "pl_shennongjia_crowne_plaza",
+      "city": "shennongjia",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "神农架皇冠假日酒店",
+      "name_en": "Crowne Plaza Shennongjia",
+      "aliases_zh": [
+        "神农架红坪皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Shennongjia by IHG"
+      ],
+      "address_zh": "湖北省神农架林区红坪镇（近神农架国际滑雪场、天燕景区与神农顶北麓森林带）",
+      "address_en": "Hongping Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/cn/zh/shennongjia/hpgsh/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/cn/zh/shennongjia/hpgsh/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/shennongjia/hpgsh/hoteldetail"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意地理分布：酒店位于安静的“红坪镇”（非热闹餐饮镇木鱼镇，距木鱼镇车程约45-50分钟），适合自驾/包车旅客或冬季专程滑雪度假客。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "隐于红坪原始山林间的神农架唯一IHG国际五星度假酒店",
+      "intro_short_en": "Shennongjia's sole international-chain five-star mountain resort (IHG)",
+      "intro_long_zh": "神农架过去长期缺乏国际酒店集团覆盖，神农架皇冠假日酒店落户海拔约1,600-1,700米的红坪镇静谧森林山谷（红坪画廊腹地），填补了国际标准化高端接待空白：盛夏室外均温仅约20℃清凉无比，秋季推窗即是漫山红叶彩林，冬季更是距离神农架国际滑雪场最近的高星国际酒店，配备全屋地暖、室内恒温泳池及顺畅的IHG涉外礼宾服务。",
+      "intro_long_en": "Set inside a tranquil forested valley in Hongping Town (~1,650 m elevation), Crowne Plaza Shennongjia is the forestry district's premier international-brand resort—delivering IHG five-star comfort, indoor heated pool, underfloor winter heating, foreign credit-card support, naturally cool 20°C summer air, and prime access to Shennongjia International Ski Resort and Tianyan.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_dajiuhu_wetland",
+      "city": "shennongjia",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大九湖国家湿地公园（高山冰川盆地九湖晨雾奇观）",
+      "name_en": "Dajiuhu National Alpine Wetland Park (Nine-Lake Morning Mist Basin)",
+      "aliases_zh": [
+        "神农架大九湖",
+        "大九湖坪阡晨雾"
+      ],
+      "aliases_en": [
+        "Dajiuhu Wetland Shennongjia"
+      ],
+      "address_zh": "湖北省神农架林区九湖镇（所有车辆一律停在景区外“坪阡古镇换乘中心”，统一换乘环保小火车+景交进湖）",
+      "address_en": "Pingqian Ancient Town Transfer Center, Jiuhu Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1509/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1509/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1509/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【核心住宿动线秘籍】木鱼镇翻越神农顶到大九湖坪阡古镇单程盘山近70公里（需2小时）：第一天从木鱼镇边玩神农顶边往西开，傍晚住进坪阡古镇，第二天06:00起床刷大九湖晨雾，绝不走冤枉回头路！",
+      "subcategory": "park",
+      "hours_zh": "旺季清晨晨雾专班约06:00-06:30即在坪阡发车，常规运营至17:30（淡季约07:30-17:00，以坪阡换乘站当日排班为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "门票已含在神农架六大景区联票内（单买门票约100元）；必在坪阡古镇换乘中心另购大九湖专用换乘车+复古小火车联票约70元/人",
+        "booking_url": null
+      },
+      "intro_short_zh": "群山环抱的海拔1,730米高山草甸九串明镜湖泊，破晓乳白晨雾飘荡湖面与梅花鹿剪…",
+      "intro_short_en": "Nine interconnected subalpine lakes at 1,730 m famous for ethereal dawn mist",
+      "intro_long_zh": "深藏于神农架最西端群山环抱的封闭岩溶盆地中，9个天然高山湖泊由一条蜿蜒溪流串珠成链，四周草甸平坦辽阔，故有“高山平原”之称。每当夏秋晴朗破晓（06:30-08:30），冷暖温差令2号湖至5号湖水面升腾起轻纱般流动的乳白晨雾，阳光刺破山脊洒向水草孤树与鹿苑梅花鹿群，随手一拍即是《国家地理》封面质感。沿平整环湖木栈道从2号湖漫步至4、5、6号湖全无爬坡负担。",
+      "intro_long_en": "Cradled inside a 1,730-meter mountain basin on Shennongjia's western flank, Dajiuhu strings nine mirror-still alpine lakes across lush subalpine peat meadows. Stay overnight just outside the gate in Pingqian Ancient Town so you can board the 06:00–06:30 first shuttle: watching golden dawn light pierce ribbons of morning mist drifting across Lakes No. 2 through No. 5 alongside sika deer is Central China's most magical nature photography moment.",
+      "visit_minutes": 240,
+      "best_time_zh": "清晨06:30-08:30看晨雾（09:30太阳升高后雾气完全散尽！）；若从木鱼镇当天早上才出发（山路需2小时）必定错过晨雾，务必头晚住坪阡古镇！",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_guanmenshan",
+      "city": "shennongjia",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "官门山生态科普景区（悬崖中华土蜂箱群、大熊猫馆与大鲵馆）",
+      "name_en": "Guanmenshan Eco-Science Scenic Area (Cliffside Beehives, Giant Pandas & Biodiversity Halls)",
+      "aliases_zh": [
+        "神农架官门山",
+        "官门山悬崖蜂箱"
+      ],
+      "aliases_en": [
+        "GuanmenshanCliffside Beehives"
+      ],
+      "address_zh": "湖北省神农架林区木鱼镇官门山（紧邻木鱼镇南侧仅约3-5公里，车程约8分钟）",
+      "address_en": "3 km south of Muyu Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1509/"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml",
+      "sources": [
+        "https://whc.unesco.org/en/list/1509/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "悬崖蜂箱观景栈道下方拍照完全安全，但请勿喷涂浓烈甜香型香水以免吸引零星工蜂靠近。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 95,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在神农架六大景区联票内（单购门票参考约95元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "紧贴木鱼镇的8公里峡谷自然博物馆：垂直岩壁密密麻麻悬挂数百只木制“悬崖蜂箱”",
+      "intro_short_en": "An 8 km canyon right beside Muyu Town famed for hundreds of wooden beehives suspended acr…",
+      "intro_long_zh": "两座险峰在峡口对峙如门，故名官门山。沿着长达8公里的清澈石槽河峡谷，浓缩了神农架逾两千种珍稀植物与生物多样性展馆群：最震撼海外摄影师的奇观是垂直90度的万丈灰白绝壁上，错落悬挂着数百只传统原木“中华蜜蜂悬崖蜂箱”（保护神农架本土中蜂免受黑熊等天敌侵扰）；峡谷深处还生活着移居神农架高山凉爽森林的大熊猫以及世界最大两栖动物中国大鲵（娃娃鱼）科普馆。",
+      "intro_long_en": "Starting just minutes outside Muyu Town, Guanmenshan winds 8 km up a cool stream canyon showcasing Shennongjia's UNESCO biodiversity. Its most photographed spectacle is the Bee Wall—hundreds of traditional wooden beehives bolted horizontally across a sheer vertical limestone cliff to protect native Chinese honeybees—alongside uncrowded forest enclosures housing giant pandas and massive Chinese giant salamanders.",
+      "visit_minutes": 150,
+      "best_time_zh": "抵达木鱼镇首日下午半日轻松游览（大熊猫上午及午后14:00-15:30进食竹子时最活跃）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_hongping_airport",
+      "city": "shennongjia",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "神农架红坪机场（HPG·华中最高海拔云端林海机场）",
+      "name_en": "Shennongjia Hongping Airport (HPG — Central China's Highest Plateau Forest Airport)",
+      "aliases_zh": [
+        "红坪机场",
+        "神农架机场"
+      ],
+      "aliases_en": [
+        "Shennongjia Airport",
+        "Shennongjia Airport HPG"
+      ],
+      "address_zh": "湖北省神农架林区红坪镇阳日湾（海拔2,580米山顶，距木鱼镇约50公里、距神农顶景区极近）",
+      "address_en": "Hongping Town (~2,580 m elevation), Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://news.hubeidaily.net/pc/c_1747201.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://news.hubeidaily.net/pc/c_1747201.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "落地后务必直接搭乘停在出口的航班配套机场大巴，因为海拔2580米山顶平时很难临时叫到空载网约车。",
+      "hub_type": "airport",
+      "code": "HPG",
+      "terminals": null,
+      "to_city_zh": [
+        "每个落地航班均配对接机场大巴发往木鱼镇（约1-1.2小时）或松柏镇，距红坪皇冠假日酒店约25-30分钟车程"
+      ],
+      "to_city_en": [
+        "Flight-synced airport shuttle buses connect to Muyu Town (~1–1.2h) and Songbai Town; ~25–30 min by car to Crowne Plaza Shennongjia"
+      ],
+      "foreigner_tips_zh": [
+        "海拔2,580米停机坪气温比武汉/广州低12-15℃，下飞机前请在机舱内先穿好防风外套"
+      ],
+      "foreigner_tips_en": [
+        "At 2,580 m elevation, the tarmac is 12–15°C cooler than Wuhan or Guangzhou—keep a jacket in your cabin bag; for wider schedule reliability, high-speed rail via Wuhan/Yichang is recommended"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_muyu_tourism_transfer_center",
+      "city": "shennongjia",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "木鱼旅游集散换乘中心（六景联票护照核验与景区大巴总站）",
+      "name_en": "Muyu Town Tourist Transfer & 6-Park Pass Service Center",
+      "aliases_zh": [
+        "木鱼客运站与景区换乘中心",
+        "神农架木鱼游客中心"
+      ],
+      "aliases_en": [
+        "Muyu Scenic Bus Terminal & Visitor Center"
+      ],
+      "address_zh": "湖北省神农架林区木鱼镇迎宾大道核心段（楚林路交汇附近）",
+      "address_en": "Central Yingbin Ave, Muyu Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "2-4人同行若想随停随拍，也可由酒店前台协助预订木鱼镇正规营运牌照包车（包车同样可开进神农顶公路，仅大九湖段须在坪阡统一换小火车）。",
+      "subcategory": "visitor_center",
+      "hours_zh": "07:00-18:00（早间发往神农顶与大九湖班车多集中在07:30-08:30发班，切勿睡懒觉错过早班车！）",
+      "hours_source": null,
+      "intro_short_zh": "非自驾游客玩转神农架的核心中枢：外宾护照人工办理六景联票",
+      "intro_short_en": "Essential logistics hub in central Muyu Town for car-free international visitors: staffed…",
+      "intro_long_zh": "神农架各核心景区分散在百余公里高山公路沿线且林区无滴滴随叫随到网约车，木鱼旅游集散换乘中心为不租车自驾的海外游客提供了完整的官方大巴网络：抵达当日在此接收来自“兴山高铁站”的808路城际公交或宜昌东站长途巴士，在窗口凭护照办妥5天有效六景联票，次日早07:30在此登上开往神农顶与大九湖坪阡古镇的景区换乘大巴（突发医疗应急可拨打120联系木鱼镇急救点或松柏林区人民医院，非诊疗信息）。",
+      "intro_long_en": "Because Shennongjia's six UNESCO park zones stretch across more than 100 km of mountain highways with no casual ride-hailing coverage, car-free travelers rely on Muyu Town's central transfer hub. Here you arrive on Bus 808 from Xingshan HSR Station, register your physical passport for the 5-day 6-Park Pass, and catch 07:30 morning tourist buses up to Shennongding and Dajiuhu (dial 120 for local medical emergency dispatch).",
+      "services_zh": "外籍护照六景联票人工办理、神农顶/大九湖景区大巴换乘、兴山高铁站808专线接驳与游客咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_railway_station",
+      "city": "shennongjia",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "神农架站（郑渝高铁·新华镇林区站，附“兴山站”木鱼镇捷径对比）",
+      "name_en": "Shennongjia High-Speed Railway Station (Zhengzhou–Chongqing HSR, plus Xingshan Shortcut Tip)",
+      "aliases_zh": [
+        "神农架高铁站"
+      ],
+      "aliases_en": [
+        "Shennongjia HSR Station"
+      ],
+      "address_zh": "湖北省神农架林区新华镇龙潭垭村（注意：去木鱼镇/神农顶，买到邻站“兴山站”往往车程更短更快！）",
+      "address_en": "Longtanya Village, Xinhua Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://news.hubeidaily.net/pc/c_1747201.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "“兴山进（玩木鱼+神农顶）→ 坪阡住（看大九湖晨雾）→ 巴东出（坐高铁直达重庆）”是全网最丝滑的神农架高铁穿越走法！",
+      "hub_type": "rail",
+      "code": "SNJ",
+      "terminals": null,
+      "to_city_zh": [
+        "神农架站出站客运枢纽配对接高铁时刻的旅游专线巴士发往松柏镇、红坪镇及木鱼镇（至木鱼镇车程约1.5-2小时）",
+        "【更优捷径】若首晚住木鱼镇，12306直接买到郑渝高铁“兴山站”，出站换乘808路城际公交（约20-25元）仅约1小时直抵木鱼镇！"
+      ],
+      "to_city_en": [
+        "Station shuttle buses connect to Songbai, Hongping (Crowne Plaza / Ski Resort), and Muyu Town (~1.5–2h mountain drive)",
+        "PRO SHORTCUT: If your hotel is in Muyu Town, book your 12306 train one stop south to 'Xingshan Station' instead—Bus 808 outside Xingshan reaches Muyu Town in just ~1 hour!"
+      ],
+      "foreigner_tips_zh": [
+        "郑渝高铁时速350公里：武汉汉口至神农架/兴山最快仅约2小时15分，郑州东约3小时，重庆北至兴山/巴东最快仅约2小时！完美实现“进站兴山（游木鱼神农顶）→ 西穿大九湖 → 从巴东站出站坐高铁去重庆”完全不走回头路！"
+      ],
+      "foreigner_tips_en": [
+        "350 km/h bullet trains connect Wuhan (~2.2h), Zhengzhou (~3h), and Chongqing North (~2h). Best zero-backtrack traverse: arrive at Xingshan Station -> Muyu & Shennongding -> Dajiuhu -> depart west from Badong Station to Chongqing!"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_shennong_altar",
+      "city": "shennongjia",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "神农坛风景区（华夏始祖炎帝祭坛与1200年铁坚杉王）",
+      "name_en": "Shennong Altar Scenic Area (Emperor Yan Ancestral Altar & 1,200-Year King Fir)",
+      "aliases_zh": [
+        "神农祭坛",
+        "千年杉王"
+      ],
+      "aliases_en": [
+        "Altar of Shennong"
+      ],
+      "address_zh": "湖北省神农架林区木鱼镇小当阳村（209国道旁，距木鱼镇南约6公里）",
+      "address_en": "Xiaodangyang Village along Highway G209, Muyu Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "243级台阶较宽缓，不愿爬高者即便在广场下方远观神农雕像与参观千年杉王亦很轻松。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 55,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在神农架六大景区联票内（单购门票参考约55元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "解读“神农搭架采百草”地名渊源的人文图腾地标：牛首人身巨型大地神农雕像与需六人…",
+      "intro_short_en": "Cultural gateway honoring mythical herbalist Emperor Shennong—whose bamboo-scaffold legen…",
+      "intro_long_zh": "“神农架”之名源于上古传说中华夏农耕与本草医药始祖炎帝神农氏在此架木为梯、遍尝百草救民疾苦。神农祭坛依青山而筑，踏过243级象征节气的石阶，高21米、宽35米的赭红色牛首人身神农巨塑双目微闭，与青山大地融为一体；祭坛下方古植物园内矗立着一株树龄逾1,200年、高36米、胸围需六名成人手拉手方能合抱的活文物“千年铁坚杉王”。",
+      "intro_long_en": "Explaining the ancient legend behind Shennongjia's name ('Shennong's Ladder,' where mythical herbalist-emperor Shennong built wooden scaffolds up sheer cliffs to gather healing plants), this hillside sanctuary features a monumental 21 m-tall earth-toned ox-horned statue of Shennong overlooking surrounding peaks, plus a 36 m-tall, 1,200-year-old Chinese fir requiring six adults to encircle.",
+      "visit_minutes": 60,
+      "best_time_zh": "从宜昌/兴山高铁站方向进入木鱼镇途中顺路打卡约1小时即可，与天生桥无缝串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_shennongding",
+      "city": "shennongjia",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "神农顶风景区（海拔3106.2米“华中屋脊”与大龙潭金丝猴生态区）",
+      "name_en": "Shennongding Scenic Area ('Roof of Central China' 3,106 m & Golden Snub-Nosed Monkey Habitat)",
+      "aliases_zh": [
+        "神农顶",
+        "神农谷",
+        "板壁岩与大龙潭金丝猴基地"
+      ],
+      "aliases_en": [
+        "Shennong Peak",
+        "Dalongtan Golden Monkey Base"
+      ],
+      "address_zh": "湖北省神农架林区木鱼镇与红坪镇交界核心保护区（木鱼镇酒壶坪入口进入，距木鱼镇约25公里）",
+      "address_en": "Jiuhuping Entrance above Muyu Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1509/",
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1509/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1509/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "神农谷U形谷底环线栈道若走全程长达4公里上下台阶极陡（耗时3小时+），普通游客在观景平台俯拍云海石林即可，留存体力去大九湖！",
+      "subcategory": "park",
+      "hours_zh": "旺季（4月-10月）约07:30-17:30；淡季（11月-次年3月）约08:00-17:00（冬季高海拔冰雪大雾天可能临时封闭山顶公路）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 299,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“神农架景区”官方公众号或木鱼游客中心凭护照实名购票（强烈推荐买5日有效“六大景区联票”：旺季299元/淡季特惠约159元",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界自然遗产核心王牌：登海拔3,106.2米“华中第一峰”",
+      "intro_short_en": "Heart of UNESCO-listed Hubei Shennongjia: soar to Central China's highest 3,106.2 m subal…",
+      "intro_long_zh": "神农架是中国唯一以“林区”命名的行政区，也是拥有UNESCO世界自然遗产、世界生物圈保护区与世界地质公园“三冠王”荣誉的生态秘境。神农顶景区沿着海拔2,200米至3,106.2米的壮美天路攀升，沿途浓缩了小龙潭野生动物救护科普站（可近距离观察蓝面金毛的珍稀国宝神农架川金丝猴）、原始冷杉飞瀑“金猴岭”、云雾翻涌深不见底的石林峡谷“神农谷”，以及传闻“野人”出没的高山箭竹奇石草甸“板壁岩”。",
+      "intro_long_en": "Crowned with triple UNESCO designations (World Natural Heritage, Biosphere Reserve, and Global Geopark), Shennongding climbs across subalpine fir forests and bamboo meadows to Central China's highest summit zone (3,106.2 m). Stops along the ridge road include Xiaolongtan Wildlife Rescue Station—where visitors reliably observe endangered blue-faced golden snub-nosed monkeys—primordial Golden Monkey Ridge waterfalls",
+      "visit_minutes": 300,
+      "best_time_zh": "5-6月万亩高山杜鹃花海铺满3000米山脊，10月金秋层林尽染；山顶气温比山下木鱼镇低10-12℃，盛夏也必带防风冲锋衣！",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_tianshengqiao",
+      "city": "shennongjia",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天生桥风景区（亿年溶洞穿山飞瀑与幽谷苔藓栈道）",
+      "name_en": "Tianshengqiao Natural Bridge Scenic Area (Cave-Piercing Waterfall & Moss Gorge)",
+      "aliases_zh": [
+        "神农架天生桥",
+        "老君山彩旗河天生桥"
+      ],
+      "aliases_en": [
+        "Tiansheng Bridge Shennongjia"
+      ],
+      "address_zh": "湖北省神农架林区木鱼镇老君山下彩旗村（209国道旁，紧邻神农坛以南约5公里）",
+      "address_en": "Caiqi Village along Highway G209, Muyu Town, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从兴山高铁站坐接驳车进木鱼镇途中就会路过天生桥与神农坛大门口。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 55,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在神农架六大景区联票内（单购门票参考约55元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "发源于老君山的黄岩河激流穿洞破崖倾泻成瀑，沿绿野仙踪般青苔兰花木栈道轻松环游仅…",
+      "intro_short_en": "An effortless 90-minute mossy rainforest loop where a mountain river blasts straight thro…",
+      "intro_long_zh": "位于老君山脚下海拔约1,200米的幽深溪谷中。发源于高山的黄岩河在此冲穿亿万年石灰岩山体，造就了一座高约17米的巨型天然石拱穿洞，激流自洞腹呼啸喷涌跌落深潭，水雾弥漫彩虹时现。沿着悬于碧绿潭水与百年青苔巨石之上的原木环形栈道漫步，两侧野生兰草藤蔓垂挂、巴人石磨水车转动，不费吹灰之力即可享受神农架最清凉的负氧离子森林浴。",
+      "intro_long_en": "Often rated by visitors as Shennongjia's easiest and prettiest short walk, Tianshengqiao begins where the rushing Huangyan River bursts directly through a 17-meter natural limestone cave bridge into misty emerald pools. Shaded timber boardwalks trace mossy boulders, wild orchids, and traditional watermills on a gentle 1.5-hour loop minutes south of Shennong Altar.",
+      "visit_minutes": 90,
+      "best_time_zh": "从兴山高铁站抵达神农架的第一站（恰好在兴山→木鱼镇必经路口！），或盛夏正午避暑漫步",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_shennongjia_tianyan_rainbow_bridge",
+      "city": "shennongjia",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "天燕旅游区（海拔2200米燕子垭云端“飞虹桥”与金丝燕洞）",
+      "name_en": "Tianyan Scenic Area (Swallow Pass Cloud-Spanning Rainbow Bridge & Swallow Cave)",
+      "aliases_zh": [
+        "神农架天燕景区",
+        "燕子垭彩虹桥"
+      ],
+      "aliases_en": [
+        "Tianyan Rainbow Bridge Shennongjia"
+      ],
+      "address_zh": "湖北省神农架林区红坪镇（209国道松柏镇至木鱼镇之间，紧邻红坪机场方向）",
+      "address_en": "Hongping Town along Highway G209, Shennongjia Forestry District, Hubei",
+      "address_source": null,
+      "district_zh": "神农架林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34978&curId=10",
+        "https://wlt.hubei.gov.cn/bmdt/ztzl/mzyj/202304/t20230420_4631832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若从武当山自驾/包车南下神农架，或从郑渝高铁“神农架站（新华镇）”进木鱼镇，天燕景区正好顺路刷完。",
+      "subcategory": "landmark",
+      "hours_zh": "08:00-17:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 45,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在神农架六大景区联票内（单购门票参考约45元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "横跨海拔2,200米两座悬崖绝顶的亚洲高海拔钢拱景观桥“飞虹桥”",
+      "intro_short_en": "Walk across a dramatic steel arch 'Rainbow Bridge' suspended 2,200 meters high between tw…",
+      "intro_long_zh": "位于林区北部红坪镇燕子垭与天门垭一带，最具代表性的视觉地标是凌空飞架于海拔2,200余米两座陡峭峰顶之间的橙红色钢结构拱桥——“飞虹桥（彩虹桥）”：站在桥心远眺原始冷杉林海与翻滚云涛气势磅礴；穿过幽暗深邃、终年栖息着成群短嘴金丝燕的高山溶洞“燕子洞”，刚好形成一条约1.5小时不走回头路的云端奇险环线。",
+      "intro_long_en": "Positioned along northern Shennongjia's G209 corridor in Hongping Town (en route from Wudangshan or Shennongjia HSR Station toward Muyu Town), Tianyan's showstopper is the soaring Rainbow Bridge spanning a dizzying 2,200-meter gap between twin crags, paired with misty karst Swallow Cave inhabited by thousands of mountain swiftlets.",
+      "visit_minutes": 100,
+      "best_time_zh": "雨后初晴云雾穿过飞虹桥底时最具视觉冲击力；燕子洞内较暗微滑注意脚下",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

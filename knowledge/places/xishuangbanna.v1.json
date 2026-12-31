@@ -1054,6 +1054,417 @@
       }
     },
     {
+      "id": "pl_xsbn_xishuangbanna_dai_brocade_barkcloth_craft",
+      "city": "xishuangbanna",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西双版纳傣族织锦与基诺族砍刀布国家级非遗织染文创坊",
+      "name_en": "Xishuangbanna Dai Brocade & Jino Bark-Pattern Cloth ICH Textile Studios",
+      "aliases_zh": [
+        "景洪傣锦非遗工坊",
+        "曼掌村/景洪非遗傣锦与砍刀布手作店"
+      ],
+      "aliases_en": [
+        "Dai Brocade Weaving & Jino Handwoven Textile Workshops"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市城区非遗工坊及勐养曼掌传统手工传习片区",
+      "address_en": "Jinghong Urban ICH Studios & Mengyang Manzhang Craft Village Zone, Xishuangbanna",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14495/",
+        "https://ynswtzb.gov.cn/info/28317",
+        "https://www.nationalreading.gov.cn/ydzg/jyjl/202609/t20260929_1010436.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯棉麻丝手工织锦与工厂机印化纤布手感及背面挑线纹理差异明显，建议在挂牌非遗工坊选购。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗木机“傣族织锦”与基诺族砍刀布手作包袋、茶席文创工坊",
+      "intro_short_en": "National ICH wooden-loom Dai brocade & Jino handwoven textile studios for bags & runners.",
+      "intro_long_zh": "西双版纳全州已建成各级非遗工坊106家、传习馆所59处。其中列入国家级非物质文化遗产的“傣族织锦技艺”以古老木制斜织机挑织孔雀、白象与菩提叶吉祥几何图腾，联合基诺族非遗砍刀布改良推出时尚手提包、披肩与茶席旗，成为兼具雨林审美与公平贸易温度的热门伴手礼。",
+      "intro_long_en": "Across Xishuangbanna's network of 106 accredited intangible-heritage workshops, artisans weave National Intangible Cultural Heritage Dai brocade on traditional wooden looms with peacock, elephant, and bodhi-leaf motifs—crafting lightweight table runners, shawls, and Jino cloth tote bags.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_dai_slow_wheel_pottery",
+      "city": "xishuangbanna",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "景洪傣族慢轮制陶国家级非遗传习所与手作陶器工坊",
+      "name_en": "Jinghong Dai Slow-Wheel Pottery National ICH Workshops",
+      "aliases_zh": [
+        "曼斗/橄榄坝傣陶非遗工坊",
+        "西双版纳傣族慢轮制陶体验馆"
+      ],
+      "aliases_en": [
+        "Xishuangbanna Dai Slow-Wheel Earthenware Studios"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市曼斗村及勐罕镇傣陶非遗传习工坊片区",
+      "address_en": "Mandou Village & Menghan Town Dai Pottery ICH Studio Quarter, Jinghong, Xishuangbanna",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14265/",
+        "https://www.jhs.gov.cn/xwzx/jhyw/20147257.html",
+        "https://ynswtzb.gov.cn/info/28317"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "现场体验拉坯泥塑若需烧制，一般需数日阴干入窑，行程紧凑旅客可直接选购现成陶艺茶器或留址邮寄。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "亮相2026伦敦工艺周的首批国家级非遗“傣族慢轮制陶”手作与茶器坊",
+      "intro_short_en": "National ICH Dai slow-wheel pottery studios featured at London Craft Week 2026.",
+      "intro_long_zh": "拥有四千余年新石器遗风的西双版纳“傣族慢轮制陶技艺”列入第一批国家级非物质文化遗产名录，并于2026年亮相英国伦敦工艺周。在景洪澜沧江畔曼斗村与勐罕镇传习工坊，匠人以鹅卵石抵内壁、有纹木拍敲击外坯成型，所制素烧茶罐、花器与手作陶杯质朴温润，支持成品邮寄。",
+      "intro_long_en": "Preserving a 4,000-year-old Neolithic potting method and showcased at London Craft Week 2026, National Intangible Heritage Dai slow-wheel pottery is shaped with river stones and carved wooden paddles in Jinghong's riverside studios into breathable Pu'er tea caddies and handcrafted cups.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_jhg_airport_luggage_express",
+      "city": "xishuangbanna",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "西双版纳嘎洒国际机场顺丰行李打包寄存寄递点与安检自助快递柜",
+      "name_en": "Xishuangbanna Gasa Airport SF Luggage Storage, Packing & Security Drop-Locker",
+      "aliases_zh": [
+        "嘎洒机场出发层行李寄存寄递点",
+        "西双版纳机场安检口自助快递柜"
+      ],
+      "aliases_en": [
+        "JHG Airport Departures Baggage Storage & Prohibited-Item Express Kiosk"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒国际机场航站楼出发层及安检口通道",
+      "address_en": "Departures Level & Security Checkpoints, Gasa Int'l Airport (JHG), Jinghong, Xishuangbanna",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yn.spb.gov.cn/ynsyzglj/c100057/c100061/202508/144fea0c650644cc90502d99eaca8a56.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "嘎洒国际机场出发层行李寄存与安检口自助寄递服务，锂电池、充电宝及打火机等禁寄品不可放入快递柜。",
+      "subcategory": "luggage",
+      "hours_zh": "随嘎洒国际机场当日出港航班保障时段运行",
+      "hours_source": null,
+      "intro_short_zh": "嘎洒机场出发层行李打包寄存点及安检口随身限带物品自助快递柜",
+      "intro_short_en": "JHG Airport departures luggage storage/packing desk & security express lockers.",
+      "intro_long_zh": "经西双版纳州邮政管理局指导升级，西双版纳嘎洒国际机场在航站楼出发层设有专门的行李打包、临时寄存与伴手礼寄递服务点；同时自2025年5月起在机场大厅安检口及快速安检通道旁布设自助快递柜，方便旅客现场一键寄回超量化妆品或禁带随身物品，免于弃置损失。",
+      "intro_long_en": "Upgraded under Yunnan Postal Administration guidance, Xishuangbanna Gasa International Airport (JHG) operates a dedicated departures-level luggage storage, wrapping, and souvenir-shipping desk alongside self-service express lockers right at the security checkpoints (added May 2025) for mailing carry-on-restricted items.",
+      "services_zh": "航站楼出发层行李寄存、打包托运寄递及安检口限带随身物品自助寄回服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_lancang_river_night_cruise",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "澜沧江·湄公河风光游船夜游（景洪港国家级水运口岸旅游码头）",
+      "name_en": "Lancang–Mekong River Sightseeing Night Cruise (Jinghong Port Pier)",
+      "aliases_zh": [
+        "景洪港澜沧江游船夜游",
+        "风情澜沧江水上观光演艺游轮"
+      ],
+      "aliases_en": [
+        "Lancang River Evening Boat Cruise Jinghong"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市江北/江南景洪港国家级水运口岸旅游客运码头",
+      "address_en": "Jinghong Port Tourist Passenger Pier, Lancang Riverfront, Jinghong, Xishuangbanna",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jhs.gov.cn/zsj/fdzdgknr/zsxm/500000533.html",
+        "https://www.ynrd.gov.cn/html/2024/rendayaowen_0325/27072.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "澜沧江夜游游船须遵守水运口岸实名安检规定，登船请带好护照原件并留意救生指引。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "自景洪港起航夜游“一江连六国”澜沧江两岸璀璨灯火与傣泰歌舞游船",
+      "intro_short_en": "Evening sightseeing & ethnic dance cruise on the Lancang River from Jinghong Port.",
+      "intro_long_zh": "依托国家级水运口岸景洪港与澜沧江—湄公河国际黄金水道起点，澜沧江观光游船在晚风中穿行于西双版纳大桥、黎明之城与告庄西双景两岸流光溢彩的热带天际线之间，甲板配套傣族孔雀舞与澜湄六国风情互动演艺，与岸上曼听公园及星光夜市形成水陆错位体验。",
+      "intro_long_en": "Departing from national-level Jinghong Port at the gateway of the Lancang–Mekong international waterway, evening sightseeing boats glide past Jinghong's illuminated bridges and palm-lined riverbanks while staging Dai peacock dances and Mekong six-nation music aboard.",
+      "booking": "recommended",
+      "booking_channel_zh": "景洪港旅游客运码头官方售票大厅或正规船务小程序实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_mengbalanaxi_show",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《勐巴拉娜西》大型傣族与雨林世居民族歌舞秀",
+      "name_en": "'Mengbalanaxi' Rainforest Multi-Ethnic Song & Dance Show",
+      "aliases_zh": [
+        "勐巴拉娜西歌舞表演",
+        "勐巴拉娜西超级歌舞秀"
+      ],
+      "aliases_en": [
+        "Mengbalanaxi Ethnic Performance Jinghong"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市城区演艺剧场（以票面演出场馆为准）",
+      "address_en": "Jinghong Urban Cultural Performance Venue, Jinghong, Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jhs.gov.cn/xwzx/jhyw/20146964.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请通过正规售票渠道明码购票，拒绝低价团强制捆绑自费套餐。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中老铁路入境游热门打卡的《勐巴拉娜西》雨林多民族原生态歌舞晚会",
+      "intro_short_en": "Signature indoor ethnic dance show celebrating Xishuangbanna's rainforest peoples.",
+      "intro_long_zh": "“勐巴拉娜西”在傣语中意为神奇美丽的乐土。作为景洪市政府跨境游报道中老挝及东盟入境旅客青睐的经典夜间演艺，《勐巴拉娜西》歌舞秀以浓郁热带雨林舞美串联傣族宫廷舞、章哈唱曲、哈尼族僾尼竹筒舞与基诺大鼓舞，一站式展现西双版纳世居民族艺术魅力。",
+      "intro_long_en": "Named after the ancient Dai phrase for a 'wondrous paradise' and popular among cross-border travelers arriving via the China–Laos Railway, the Mengbalanaxi evening show brings together royal Dai court dances, Hani bamboo-percussion rhythms, and Jino drum dances.",
+      "booking": "recommended",
+      "booking_channel_zh": "演艺剧场现场售票窗口或官方合作文旅票务渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_prefecture_hospital",
+      "city": "xishuangbanna",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "西双版纳傣族自治州人民医院（全州唯一三级甲等公立综合医院导航）",
+      "name_en": "Xishuangbanna Prefecture People's Hospital (Grade-3A Public Hospital)",
+      "aliases_zh": [
+        "西双版纳州人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Xishuangbanna Dai Autonomous Prefecture"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市嘎兰南路4号",
+      "address_en": "No. 4 Galan South Road, Jinghong, Xishuangbanna, Yunnan",
+      "address_source": "official",
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=03229"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于景洪市嘎兰南路4号的三甲公立综合医院，仅提供公开院址与急诊联络信息，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院现场公示为准",
+      "hours_source": null,
+      "intro_short_zh": "西双版纳全州唯一三级甲等公立综合医院导航（急救直拨120）",
+      "intro_short_en": "Xishuangbanna's sole Grade-3A public general hospital in Jinghong; dial 120 in crisis.",
+      "intro_long_zh": "西双版纳傣族自治州人民医院始建于1952年，位于景洪市中心嘎兰南路4号（联系电话0691-2146283），开放床位1000余张，是全州唯一集医疗、紧急救援与教学科研为一体的国家三级甲等公立综合医院，辐射澜湄跨境区域。本条目仅作非临床就医导航，危急重症请直拨120。",
+      "intro_long_en": "Founded in 1952 at 4 Galan South Road in central Jinghong (0691-2146283), Xishuangbanna Prefecture People's Hospital is the prefecture's sole 1,000-bed Grade-3A public general and emergency hospital serving both domestic travelers and visitors across the China–Laos–Myanmar–Thailand border corridor. Dial 120 for emergencies.",
+      "services_zh": "全州唯一三级甲等公立医院24小时急诊与热带急症就医导航（0691-2146283）；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_rail_crossborder_tourist_desk",
+      "city": "xishuangbanna",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "西双版纳站（景洪）跨境旅客换乘咨询与全域景区直通车服务中心",
+      "name_en": "Xishuangbanna HSR Station Tourist Transit & Cross-Border Inquiry Center",
+      "aliases_zh": [
+        "西双版纳站旅游集散咨询点",
+        "景洪高铁站景区直通车换乘站"
+      ],
+      "aliases_en": [
+        "Xishuangbanna Station Scenic Shuttle & International Traveler Desk"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市西双版纳站出站广场综合旅游换乘服务区",
+      "address_en": "Arrivals Plaza Tourist Transit Zone, Xishuangbanna Railway Station, Jinghong, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jhs.gov.cn/xwzx/jhyw/20146964.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jhs.gov.cn/xwzx/jhyw/20146964.html",
+        "https://www.xsbn.gov.cn/zfxxgk/zcwj/qtwj/xzf/12984578.html?device=pc"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "西双版纳站站内跨境旅游咨询与换乘帮扶点，可了解中老铁路联程与市区接驳信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随中老铁路西双版纳站列车到发时段运行",
+      "hours_source": null,
+      "intro_short_zh": "中老铁路景洪西双版纳站出站直达植物园、野象谷等景区的旅游集散中心",
+      "intro_short_en": "Tourist shuttle & cross-border traveler inquiry hub outside Xishuangbanna HSR Station.",
+      "intro_long_zh": "西双版纳各大核心景区（中科院勐仑热带植物园距市区约1小时、望天树约2小时、野象谷约45分钟）分布较广。位于景洪市区西双版纳站出站广场的综合旅游换乘服务区，为搭乘中老铁路抵景洪的东盟免签团及各国自由行旅客提供正规景区直通巴士、市区接驳与多语旅游引导。",
+      "intro_long_en": "Because Xishuangbanna's top rainforest attractions—such as XTBG Botanical Garden, Wild Elephant Valley, and Wangtianshu—lie 45 to 120 minutes outside Jinghong, this official arrivals transit center at Xishuangbanna Railway Station connects China–Laos Railway passengers to licensed scenic shuttle buses.",
+      "services_zh": "中老铁路景洪出站景区直通巴士换乘、东盟及240小时过境旅客旅游问询与正规出租引导",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_sunac_mall_public_brand",
+      "city": "xishuangbanna",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "景洪融创茂购物中心与“西双版纳区域公共品牌”官方伴手礼形象店",
+      "name_en": "Jinghong Sunac Mall & Xishuangbanna Official Public-Brand Gift Flagship",
+      "aliases_zh": [
+        "西双版纳融创茂",
+        "西双版纳文创伴手礼中心融创茂形象店"
+      ],
+      "aliases_en": [
+        "Sunac Mall Xishuangbanna Regional Public Brand Store"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒旅游度假区融创茂商业广场",
+      "address_en": "Sunac Mall Commercial Plaza, Gasa Resort Zone, Jinghong, Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xsbn.gov.cn/xsbnscjdglj/xxgk/jyta/13007406.html",
+        "https://www.xsbn.gov.cn/zfxxgk/zcwj/qtwj/xzf/12984578.html?device=pc"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "室内空调商业综合体，适合午后高温时段避暑及选购官方授权的普洱茶与民族文创伴手礼。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景洪大型空调商业综合体，内设州官方授权“西双版纳区域公共品牌形象店”",
+      "intro_short_en": "Modern Jinghong mall housing Xishuangbanna's official regional public-brand store.",
+      "intro_long_zh": "坐落于景洪市嘎洒度假区的融创茂是西双版纳核心现代化商业综合体。商场内设有“西双版纳文创伴手礼中心·区域公共品牌形象店”，集中展销经品质溯源授权的普洱茶、热带农特产与民族文创，与露天告庄星光夜市形成室内放心购物互补。",
+      "intro_long_en": "Located in Jinghong's Gasa Resort District, Sunac Mall combines air-conditioned modern retail and supermarkets with the government-authorized 'Xishuangbanna Regional Public-Brand Flagship Store' certified by the prefecture's Market Supervision Administration in 2026 for authentic Pu'er tea and cultural gifts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_xsbn_xishuangbanna_w25a_jino",
       "city": "xishuangbanna",
       "category": "experience",
@@ -1102,6 +1513,105 @@
       }
     },
     {
+      "id": "pl_xsbn_xishuangbanna_w29a_ethnic",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "西双版纳傣族自治州民族博物馆",
+      "name_en": "Xishuangbanna Ethnic Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省西双版纳傣族自治州景洪市庄尖路（西双版纳旅游度假区）",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xsbn.gov.cn/lfw/fdzdgknr/ggwhfw/ggwhfwjg/520002397.html",
+        "https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景洪市旅游度假区内的州民族博物馆。",
+      "intro_short_en": "The prefectural ethnic museum in Jinghong’s resort area.",
+      "intro_long_zh": "景洪市旅游度假区内的州民族博物馆。州文旅局指引乘4路到玖沐雨林站，下车向东步行300米。",
+      "intro_long_en": "The prefectural ethnic museum in Jinghong’s resort area. The tourism bureau suggests bus 4 to Jiumu Yulin and a 300 m walk east.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_w37a_xsculture",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "西双版纳州文化馆",
+      "name_en": "Xishuangbanna Cultural Centre",
+      "aliases_zh": [
+        "西双版纳州美术馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "景洪市民航路43号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xsbn.gov.cn/lfw/fdzdgknr/ggwhfw/ggwhfwjg/520002398.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景洪市的州文化馆兼美术馆。",
+      "intro_short_en": "A cultural centre and art gallery in Jinghong.",
+      "intro_long_zh": "州文旅局列西双版纳州文化馆兼州美术馆、州非遗保护中心，办公地址为景洪市民航路43号。具体展览地址及入口另核。",
+      "intro_long_en": "The prefectural cultural centre also serves as the art gallery and intangible heritage centre. The listed office is at 43 Minhang Road, Jinghong. Confirm exhibition locations and entrances separately.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_xsbn_xishuangbanna_w7r_mohan_jinhua",
       "city": "xishuangbanna",
       "category": "service",
@@ -1147,6 +1657,56 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_w88t_xiang_chinese",
+      "city": "xishuangbanna",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "西双版纳融创皇冠假日度假酒店祥中餐厅",
+      "name_en": "Xiang Chinese Restaurant at Crowne Plaza Xishuangbanna",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省西双版纳州景洪市融创国际度假区迎宾路88号西双版纳融创皇冠假日度假酒店",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/cn/zh/jinghong/jhgxb/hoteldetail/dining",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/jinghong/jhgxb/hoteldetail/dining",
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/jinghong/jhgxb/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "chinese",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "度假酒店内主打滇菜和本地风味的中餐厅。",
+      "intro_short_en": "The resort’s Chinese restaurant features local and Yunnan cooking.",
+      "intro_long_zh": "度假酒店内主打滇菜和本地风味的中餐厅。餐饮页列午晚餐，并介绍粤菜。请按餐厅名称核实当日菜单。",
+      "intro_long_en": "The resort’s Chinese restaurant features local and Yunnan cooking. The dining page also mentions Cantonese food and lists lunch and dinner. Check the menu for the day.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

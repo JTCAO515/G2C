@@ -454,6 +454,459 @@
       }
     },
     {
+      "id": "pl_langzhong_langzhong_ancient_city_visitor_center",
+      "city": "langzhong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "阆中古城官方游客中心（一桥北街入口联票办理、观光车与行李寄存大厅）",
+      "name_en": "Langzhong Ancient City Official Visitor Center (Combo Pass & Luggage Storage)",
+      "aliases_zh": [
+        "阆中古城游客服务中心",
+        "阆中古城威德牌坊/状元坊游客中心"
+      ],
+      "aliases_en": [
+        "Langzhong 5A Ancient City Visitor & Baggage Center"
+      ],
+      "address_zh": "四川省南充市阆中市阆水中路与状元街入口片区（阆中古城官方游客中心）",
+      "address_en": "Langshui Middle Rd & Zhuangyuan Gate Plaza, Langzhong Ancient City, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35065&curId=10"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202402/t20240205_951190.html",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35065&curId=10"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "阆中古城核心保护区全为千年青石板街巷且禁行机动车，乘兰渝铁路过境半日游旅客务必先将拉杆箱寄存于游客中心。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "阆中古城5A主入口官方游客大厅，提供六景一票通护照核验与大件行李寄存",
+      "intro_short_en": "Official 5A Langzhong Ancient City entrance hall for 6-site passes & luggage storage.",
+      "intro_long_zh": "位于古城北门户状元坊/一桥头片区的阆中古城官方游客中心，集中提供汉桓侯祠（张飞庙）、清代四川贡院、川北道署、华光楼、中天楼等核心古迹联票的外籍护照人工办理、官方讲解员预约、古城电瓶观光车换乘及大件拉杆箱寄存。",
+      "intro_long_en": "Positioned at the northern gateway to 5A-rated Langzhong Ancient City, this official visitor hall provides foreign-passport issuance for the all-in-one heritage combo ticket (covering Zhang Fei Temple, Imperial Exam Hall, Chuanbei Daoshu, and towers), guided-tour bookings, electric shuttle transfers, and large-luggage storage.",
+      "services_zh": "古城核心景点一票通护照人工办理、大件行李寄存、官方人工/电子讲解与电瓶车接驳",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_luoxia_hong_grand_theatre",
+      "city": "langzhong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "阆中市落下闳大剧院（大型实景文旅演艺《阆苑传奇》驻场剧场）",
+      "name_en": "Luoxia Hong Grand Theatre ('Legend of Langyuan' Live Cultural Show)",
+      "aliases_zh": [
+        "落下闳大剧院",
+        "《阆苑传奇》演艺剧院"
+      ],
+      "aliases_en": [
+        "Langzhong Luoxia Hong Theatre & Langyuan Legend Show"
+      ],
+      "address_zh": "四川省南充市阆中市沙溪街道落下闳大道文旅演艺片区（落下闳大剧院）",
+      "address_en": "Luoxia Hong Avenue Cultural Zone, Shaxi Subdistrict, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sctyzx.gov.cn/nc/202507/54317312.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202402/t20240205_951190.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "每年腊月至正月“阆中古城过大年”春节文化活动季期间演出与非遗展演场次最为密集，建议提前预订。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "以“春节老人”落下闳命名的大剧院，驻演大型三国与春节文化秀《阆苑传奇》",
+      "intro_short_en": "Modern indoor theatre named after astronomer Luoxia Hong, staging 'Legend of Langyuan'.",
+      "intro_long_zh": "为纪念西汉编制《太初历》确立正月初一为岁首的阆中先贤落下闳而建，落下闳大剧院驻场演出由知名文旅团队打造的大型室内舞台秀《阆苑传奇》，利用巨幕机械水舞台重现落下闳观星定春节、张飞镇阆中及千年科举奇观。",
+      "intro_long_en": "Named after Western Han astronomer Luoxia Hong—the Langzhong native who compiled the Taichu Calendar establishing Chinese New Year—this modern indoor theatre hosts the multimedia stage spectacle 'Legend of Langyuan', dramatizing Spring Festival origins, Three Kingdoms history, and imperial-exam lore.",
+      "booking": "recommended",
+      "booking_channel_zh": "“阆苑传奇”/落下闳大剧院官方微信公众号或剧院售票大厅按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_nanjinguan_night_live_show",
+      "city": "langzhong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南津关古镇（《蜀道盛世》/《客来阆中》嘉陵江畔移动实景夜游演艺）",
+      "name_en": "Nanjinguan Ancient Town ('Prosperous Shu Road / Guests Come to Langzhong' Night Show)",
+      "aliases_zh": [
+        "南津关古镇移动实景夜游演出",
+        "嘉陵江夜游与南津关演艺"
+      ],
+      "aliases_en": [
+        "Nanjinguan Riverside Promenade Night Show Langzhong"
+      ],
+      "address_zh": "四川省南充市阆中市锦屏山麓南津关古镇（与阆中古城华光楼隔嘉陵江浮桥相接）",
+      "address_en": "Nanjinguan Ancient Town (Across Jialing River Footbridge from Huaguang Tower), Langzhong",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sctyzx.gov.cn/nc/202507/54317312.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可购买“嘉陵江夜游船+南津关实景演出”联票，从古城华光楼码头乘船看两岸灯光秀直抵南津关看剧最为顺畅。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "与华光楼隔嘉陵江相望的古关隘街巷行进式实景夜游大秀《蜀道盛世》",
+      "intro_short_en": "Promenade live night performance across Jialing River framed by illuminated Langzhong.",
+      "intro_long_zh": "位于嘉陵江南岸、锦屏山脚下的南津关古镇自古为古蜀道水陆要津。入夜后依托狭长古街巷、以对岸万家灯火的阆中古城与嘉陵江面为天然天幕，上演大型移动实景演出《蜀道盛世》（《客来阆中》升级剧目），可联动嘉陵江夜游画舫体验。",
+      "intro_long_en": "Positioned on the south bank of the Jialing River directly opposite Huaguang Tower, historic Nanjinguan Pass comes alive after dark with the roving open-air spectacle 'Prosperous Shu Road'—guiding audiences along stepped stone lanes with Sichuan acrobatics and folk dances against the glowing panorama of Langzhong Ancient City.",
+      "booking": "recommended",
+      "booking_channel_zh": "“阆中古城”官方旅游公众号/小程序、华光楼游船码头或南津关古镇入口售票处购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_p15_neidong_boc",
+      "city": "langzhong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行阆中内东街支行",
+      "name_en": "Bank of China Langzhong Neidong Street Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "阆中市保宁镇内东街3号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/789/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/778/789/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "保宁镇内东街3号",
+      "intro_short_en": "3 Neidong Street, Baoning Town",
+      "intro_long_zh": "中国银行阆中内东街支行位于阆中市保宁镇内东街3号。",
+      "intro_long_en": "Bank of China Langzhong Neidong Street Branch is listed at 3 Neidong Street, Baoning Town.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_peoples_hospital",
+      "city": "langzhong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "阆中市人民医院（三级公立综合医院急诊与就医导航）",
+      "name_en": "Langzhong People's Hospital (Tertiary Public General Hospital Navigation)",
+      "aliases_zh": [
+        "阆中市人民医院七里院区与古城院区"
+      ],
+      "aliases_en": [
+        "People's Hospital of Langzhong"
+      ],
+      "address_zh": "四川省南充市阆中市七里新区巴都大道主院区及保宁街道古城院区",
+      "address_en": "Badu Avenue Qili Main Campus & Baoning Ancient-City Campus, Langzhong, Nanchong",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nhc.gov.cn/mohwsbwstjxxzx/s8553/202107/ea48a7b7004f4809bda20e3c59708b88/files/1740021826743_87761.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院位置与急诊挂号指引，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "覆盖古城与七里新区的阆中龙头三级公立医院门急诊导航（急救120）",
+      "intro_short_en": "Langzhong's primary tertiary public general hospital (dual campuses); dial 120.",
+      "intro_long_zh": "阆中市人民医院为阆中市域龙头三级公立综合性医院，同时运营保宁老城院区（方便古城住客就近就诊）与七里新区现代化主院区（靠近阆中动车站），提供24小时急诊救治通道。外籍旅客请携护照挂号，紧急救护直拨120。",
+      "intro_long_en": "Recognized in National Health Commission hospital listings, Langzhong People's Hospital is the city's flagship tertiary public general hospital operating both a Baoning Old-Town Campus beside Langzhong Ancient City and a modern Qili New-Area Main Campus near Langzhong Railway Station. Bring your passport; dial 120 in emergencies.",
+      "services_zh": "三级公立综合医院（古城/七里双院区）24小时急诊通道与门诊护照挂号导航（急救120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_silk_carpet_ich_workshop",
+      "city": "langzhong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "国家级非遗“阆中丝毯织造技艺”博物馆与丝绸文创工坊",
+      "name_en": "Langzhong Silk Carpet National ICH Museum & Weaving Boutique",
+      "aliases_zh": [
+        "阆中丝毯文化创意产业园展厅",
+        "阆中手工丝毯非遗馆"
+      ],
+      "aliases_en": [
+        "Langzhong Hand-Knotted Silk Carpet Heritage Gallery"
+      ],
+      "address_zh": "四川省南充市阆中市七里新区丝毯文化产业园及阆中古城非遗直营展馆",
+      "address_en": "Qili Silk Carpet Cultural Park & Langzhong Ancient City Direct Gallery, Langzhong",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sctyzx.gov.cn/nc/202406/54307097.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "高道数纯蚕丝手工丝毯单价较高，选购收藏级丝毯请认准国家级非遗保护单位官方出品证书并可办理国际快递托运。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "第四批国家级非遗“阆中丝毯”纯手工桑蚕丝编织观摩与丝绸文创展馆",
+      "intro_short_en": "Fourth-batch National ICH hand-knotted mulberry-silk carpet workshop & silk gift gallery.",
+      "intro_long_zh": "阆中栽桑缫丝历史逾千年，“阆中丝毯织造技艺”列入第四批国家级非物质文化遗产名录，以天然桑蚕丝手工编织高道数艺术挂毯享誉国际市场。工坊与古城直营馆开放手工织机观摩，并提供便携装框小丝毯画与真丝文创伴手礼。",
+      "intro_long_en": "Inscribed in China's fourth batch of National Intangible Cultural Heritage, Langzhong Silk Carpet Weaving crafts ultra-high-knot-density tapestries from pure Sichuan mulberry silk—renowned internationally as 'oriental soft gold'. Visitors can watch master weavers at upright looms and purchase compact framed silk-tapestry art or mulberry-silk scarves.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_station_airport_shuttle_desk",
+      "city": "langzhong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "阆中站与阆中古城机场旅游专线换乘及站区便民行李服务点",
+      "name_en": "Langzhong Railway Station & Gucheng Airport Tourist Shuttle & Luggage Desk",
+      "aliases_zh": [
+        "阆中动车站古城旅游公交与旅客服务台"
+      ],
+      "aliases_en": [
+        "Langzhong Rail-Airport Ancient City Shuttle & Baggage Assistance"
+      ],
+      "address_zh": "四川省南充市阆中市江南街道阆中站出站换乘广场（联动阆中古城机场巴士接驳线）",
+      "address_en": "Exit Transfer Plaza, Langzhong Railway Station, Jiangnan Subdistrict, Langzhong",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.sctyzx.gov.cn/nc/202507/54317312.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "春节文化节与五一国庆高峰期古城周边道路易拥堵，从阆中站出站直接选乘官方古城旅游公交专线最为稳妥。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "兰渝铁路阆中站跨江直达阆中古城的旅游公交专线换乘与站区便民服务点",
+      "intro_short_en": "Official tourist bus transfer & traveler inquiry hub outside Langzhong Railway Station.",
+      "intro_long_zh": "阆中站与阆中古城仅隔嘉陵江相望（车程约10–15分钟），出站广场配套直达阆中古城游客中心、南津关古镇及通航不久的阆中古城机场（LZG）的公交与机场专线换乘站台、正规出租车候客通道及站区便民问询寄存指引。",
+      "intro_long_en": "Located just across the Jialing River (~10-15 minutes) from Langzhong Ancient City on the Lanzhou-Chongqing Railway (~2 hours by bullet train from Chengdu or Chongqing), Langzhong Station's forecourt transfer hub provides direct tourist buses to the Ancient City Visitor Center, shuttle links to Langzhong Gucheng Airport (LZG), and traveler storage guidance.",
+      "services_zh": "动车出站跨江直达阆中古城旅游公交专线、阆中古城机场巴士衔接及旅客问询寄存引导",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_wang_shadow_puppet_museum_shop",
+      "city": "langzhong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "阆中王皮影博物馆与国家级非遗川北皮影雕镂工坊",
+      "name_en": "Langzhong Wang Shadow Puppetry Museum & North-Sichuan ICH Carving Studio",
+      "aliases_zh": [
+        "川北王皮影艺术博物馆文创馆",
+        "王彪川北皮影非遗工坊"
+      ],
+      "aliases_en": [
+        "Wang Shadow Puppetry Heritage Workshop & Shop Langzhong"
+      ],
+      "address_zh": "四川省南充市阆中市阆中古城学道街/北街文化片区（阆中王皮影博物馆）",
+      "address_en": "Ancient City Historic Quarter, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sctyzx.gov.cn/nc/202507/54317312.html",
+        "https://ipr.mofcom.gov.cn/article/gnxw/fwzwhyc/202302/1976286.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "三国张飞、关羽题材手工牛皮装框皮影轻薄扁平，无液体与生鲜限制，是外籍旅客带回国的绝佳阆中非遗礼物。",
+      "subcategory": "cultural_creative",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "传承350年的人类非遗“川北王皮影”博物馆、戏台互动与牛皮雕镂手信坊",
+      "intro_short_en": "UNESCO-listed North-Sichuan Wang Shadow Puppetry museum, stage & carved oxhide gifts.",
+      "intro_long_zh": "始创于清康熙年间的阆中“川北王皮影”历经七代传承并载入联合国人类非遗体系。位于阆中古城内的王皮影博物馆不仅每日定时上演传统折子皮影戏、开放幕后亲自操纵皮影杆体验，更设匠人工坊直售手工雕刻设色黄牛皮三国张飞皮影画框。",
+      "intro_long_en": "Passed down through seven generations since the early Qing Dynasty and inscribed on UNESCO's Intangible Cultural Heritage list as part of Chinese Shadow Puppetry, Langzhong's Wang Shadow Puppetry Museum combines antique displays, daily backstage puppet-manipulation experiences, and framed hand-carved oxhide Three Kingdoms shadow figures.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_langzhong_langzhong_zhangfei_beef_flagship",
+      "city": "langzhong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "四川老字号张飞牛肉官方直营旗舰店（国家地理标志特产手信）",
+      "name_en": "Zhang Fei Beef Official Heritage Flagship Store (Geographical Indication Gift)",
+      "aliases_zh": [
+        "阆中张飞牛肉直营总店",
+        "张飞牛肉传统文化街区专卖"
+      ],
+      "aliases_en": [
+        "Langzhong Zhang Fei Spiced Beef Official Specialty Store"
+      ],
+      "address_zh": "四川省南充市阆中市阆中古城西街/武庙街老字号商业片区（张飞牛肉官方直营门店）",
+      "address_en": "West Street & Wumiao Street Heritage Quarter, Langzhong Ancient City, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "阆中市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.12371.gov.cn/web/article/1438690116053434368/web/content_1438690116053434368.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "肉制品受绝大多数国家与地区（如欧美、澳新、日韩、港澳台）入境海关检疫严格限制，境外旅客建议在境内旅途中品尝，跨国手信改选阆中丝毯或王皮影！",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "“面黑心红”的国家地理标志名产张飞牛肉官方老字号直营伴手礼店",
+      "intro_short_en": "Official heritage flagship of Geographical-Indication 'Zhang Fei' spiced beef gifts.",
+      "intro_long_zh": "因三国名将张飞镇守阆中7年得名的“张飞牛肉”为国家地理标志保护产品与中华老字号，采用天然香料腌卤风干制成外皮墨黑、切开玫瑰红亮的紧实牛肉。古城官方直营旗舰店提供多口味真空小袋与三国脸谱文创礼盒。",
+      "intro_long_en": "Named after Three Kingdoms general Zhang Fei—who garrisoned Langzhong for seven years—China Time-Honored 'Zhang Fei Beef' is a Geographical Indication specialty famed for its ink-dark spiced crust and ruby-red tender interior, sold in vacuum-sealed Three Kingdoms gift boxes at official flagship shops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_langzhong_railway_station",
       "city": "langzhong",
       "category": "hub",

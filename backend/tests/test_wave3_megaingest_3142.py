@@ -243,7 +243,8 @@ def test_wave3_places_do_not_collide_with_reminder_known_names_checker():
     local_reminder_read.known_names.cache_clear()
     try:
         known = local_reminder_read.known_names()
-        assert 'KIN' not in known
+        for banned_short in ('KIN', 'TEN', 'LLB', 'ENH', 'OHE', 'LZY', 'HPG', 'WDS', 'YIH', 'HSN', 'JIU', 'LFQ', 'ZHY'):
+            assert banned_short not in known, f'bare short alias {banned_short!r} leaked into known_names()'
         cases = json.loads((REPO_ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_text(encoding='utf-8'))['cases']
         for c in cases:
             fixed = reminder_text.template(

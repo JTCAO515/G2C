@@ -3,6 +3,206 @@
   "city": "datong",
   "places": [
     {
+      "id": "pl_dt_datong_ancient_city_copper_taxfree_zone",
+      "city": "datong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "大同古城鼓楼—华严商圈（大同铜器非遗与离境退税消费片区）",
+      "name_en": "Datong Ancient City Drum Tower-Huayan Commercial & Copperware Quarter",
+      "aliases_zh": [
+        "大同铜器老字号与鼓楼商业街",
+        "华严寺文化商业街区"
+      ],
+      "aliases_en": [
+        "Datong Copperware & Drum Tower Heritage Shopping Street"
+      ],
+      "address_zh": "山西省大同市平城区大同古城大西街、鼓楼东街商业片区",
+      "address_en": "Daxi Street & Drum Tower East Street Commercial Area, Pingcheng District, Datong",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14745/",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购拟申请离境退税的商品前，请先认准门店门口悬挂的官方“退税商店 TAX FREE”标识并出示护照确认。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大同古城核心老字号商业街，主打大同手工紫铜器非遗与大同黄花特产",
+      "intro_short_en": "Central ancient-city shopping district famed for handcrafted Datong copperware & gifts.",
+      "intro_long_zh": "串联华严寺广场与鼓楼的大同古城核心商业片区，汇集传统手工紫铜器名店（铜茶具、微缩铜火锅、錾刻工艺摆件）、大同黄花与沙棘原浆特产专卖，并覆盖山西离境退税服务网络中的古城文旅消费商户。",
+      "intro_long_en": "Linking Huayan Temple Plaza and the Drum Tower in central Pingcheng District, this historic shopping corridor specializes in handcrafted Datong red-copper teapots, miniature hotpots, and local daylily gifts, supported by Datong's expanding Departure Tax Refund merchant network.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_dongnanyi_historic_block",
+      "city": "datong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "大同古城东南邑历史文化街区（非遗工坊与文创买手聚落）",
+      "name_en": "Datong Dongnanyi Historic & Cultural Block (ICH & Designer Boutiques)",
+      "aliases_zh": [
+        "东南邑历史文化街区",
+        "大同东南邑文创街区"
+      ],
+      "aliases_en": [
+        "Dongnanyi Heritage Quarter Datong"
+      ],
+      "address_zh": "山西省大同市平城区大同古城东南隅历史街巷片区（东南邑历史文化街区）",
+      "address_en": "Southeast Corner of Datong Ancient City, Pingcheng District, Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2026/11-09/10728861.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于平城区古城墙内，步行可达善化寺与南城墙，适合傍晚散步并选购非遗文创。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大同古城里坊院落焕新的潮流文创、古建周边与非遗主理人商业街区",
+      "intro_short_en": "Revitalized courtyard quarter inside Datong Ancient City for ICH crafts & design shops.",
+      "intro_long_zh": "坐落于大同古城东南隅的东南邑历史文化街区，完整保留传统里坊院落肌理，引入广灵剪纸手作铺、北魏云冈与辽金古建主题设计买手店、独立书屋及艺术展览空间，夜间消费活跃，是选购高审美大同文创伴手礼的首选地。",
+      "intro_long_en": "Nestled in the southeast quadrant of Datong Ancient City, Dongnanyi Historic Cultural Block preserves traditional courtyard alleys reimagined with independent designer boutiques, Yungang and Liao-Jin architectural souvenir shops, paper-cutting studios, and evening art spaces.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_grand_theatre",
+      "city": "datong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大同大剧院",
+      "name_en": "Datong Grand Theatre",
+      "aliases_zh": [
+        "大同市大剧院"
+      ],
+      "aliases_en": [
+        "Datong Municipal Grand Theater"
+      ],
+      "address_zh": "山西省大同市平城区御东新区文瀛湖文化艺术片区（大同大剧院）",
+      "address_en": "Yudong New Area Cultural Center District, Pingcheng District, Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sx/201204/t20120411_779144.htm",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sx/202512/t20251224_963855.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非演出时段内部剧场不对散客开放参观，请提前在线确认当晚剧目与开演时间。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "御东新区地标级现代表演艺术殿堂，常演交响乐、舞剧与晋北地方戏曲",
+      "intro_short_en": "Landmark performing-arts theatre in Yudong New Area staging concerts & Shanxi opera.",
+      "intro_long_zh": "大同大剧院与大同市博物馆、美术馆共同构成御东新区现代文化建筑群，拥有专业歌剧厅与音乐厅，全年引进国内外交响乐团、民族舞剧及晋剧、耍孩儿等地方非遗戏曲演出，为冬季寒冷夜晚提供高品质室内艺术观演选择。",
+      "intro_long_en": "Anchoring Datong's Yudong cultural plaza beside Datong Museum, Datong Grand Theatre houses modern opera and concert halls presenting touring symphonies, Chinese dance dramas, and northern Shanxi regional operas throughout all four seasons.",
+      "booking": "required",
+      "booking_channel_zh": "大同大剧院官方微信公众号/保利票务或剧院售票窗口购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_guangling_papercut_museum_shop",
+      "city": "datong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "广灵染色剪纸国家级非遗艺术展销馆（大同非遗手信代表）",
+      "name_en": "Guangling Colored Paper-Cutting National ICH Art Gallery & Shop",
+      "aliases_zh": [
+        "中国广灵剪纸文化艺术博物馆展销厅",
+        "大同广灵剪纸非遗专营店"
+      ],
+      "aliases_en": [
+        "Guangling Paper-Cut Heritage Gallery Datong"
+      ],
+      "address_zh": "山西省大同市广灵县剪纸产业园区及平城区大同古城非遗专营门店",
+      "address_en": "Guangling Paper-Cut Cultural Park & Datong Ancient City ICH Stores, Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "广灵县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/13935.html",
+        "https://www.ihchina.cn/project_details/9820.html",
+        "https://www.chinanews.com.cn/cj/2026/11-09/10728861.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "平城区大同古城东南邑与鼓楼街区均设正规广灵剪纸直营工坊门店，无需专程远赴广灵县亦可购得正版作品。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "首批国家级非遗“广灵染色剪纸”刀刻点染艺术馆与便携装裱伴手礼",
+      "intro_short_en": "First-batch National ICH Guangling polychrome knife-carved paper-cut art boutiques.",
+      "intro_long_zh": "大同广灵染色剪纸列入第一批国家级非物质文化遗产名录，不同于普通单色剪刀剪纸，采用特制刻刀在多层宣纸上精雕细刻并配以明艳酒精品色立体点染，题材涵盖云冈飞天、九龙壁与晋北民俗，册页礼盒轻便易携。",
+      "intro_long_en": "Inscribed in China's first batch of National Intangible Cultural Heritage, Datong's Guangling Colored Paper-Cutting uses precision engraving knives on Xuan rice paper followed by vivid multi-tone hand-tinting, producing featherlight framed folios of Yungang Apsaras and Nine-Dragon Screen motifs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_dt_datong_museum",
       "city": "datong",
       "category": "attraction",
@@ -30,14 +230,15 @@
       },
       "official_url": null,
       "sources": [
-        "https://govt.chinadaily.com.cn/s/202305/29/WS64740bca498ea274927bbefd/datong-museum.html"
+        "https://govt.chinadaily.com.cn/s/202305/29/WS64740bca498ea274927bbefd/datong-museum.html",
+        "https://www.dt.gov.cn/dtszf/bumdtku/202608/79a41d18c80c41f8ab978eddfc4b443d.shtml"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
       "notes": "ADR-0018 免费公立博物馆（partner_links: false）；距大同南站约15分钟车程，可安排在抵达或离开大同当天顺路参观。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00-17:00（16:00-16:30停止入馆）；周一闭馆（法定节假日除外）",
-      "hours_source": null,
+      "hours_zh": "本馆常规周二至周日09:00–17:00，16:30停止入馆。周一闭馆，法定节假日和临时调整另核。",
+      "hours_source": "https://www.dt.gov.cn/dtszf/bumdtku/202608/79a41d18c80c41f8ab978eddfc4b443d.shtml",
       "ticket": {
         "booking": "required",
         "passport_required": true,
@@ -72,6 +273,110 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dt_datong_prince_dai_palace_show",
+      "city": "datong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大同代王府景区（《如梦大同》大型明藩王府实景演艺与夜游）",
+      "name_en": "Prince Dai's Palace ('Dream of Datong' Ming Royal Live Show & Night Tour)",
+      "aliases_zh": [
+        "明代王府实景演艺",
+        "代王府大明百戏与千灯夜游"
+      ],
+      "aliases_en": [
+        "Daiwangfu Palace Live Performance Datong"
+      ],
+      "address_zh": "山西省大同市平城区大同古城东城墙内和阳街北侧（代王府景区）",
+      "address_en": "North of Heyang Street inside Ancient City Wall, Pingcheng District, Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/sh/2026/04-27/10611555.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与大同九龙壁隔和阳街相望，可安排下午游览九龙壁后傍晚入府观看夜场演艺。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "九龙壁畔明代藩王府恢弘建筑群，上演《如梦大同》行浸式实景夜秀",
+      "intro_short_en": "Grand Ming royal palace complex staging the immersive 'Dream of Datong' night show.",
+      "intro_long_zh": "位于大同古城九龙壁正北侧的代王府，按明代初代王朱桂王府中轴殿宇规制复原，依托层进式琉璃宫阙庭院推出行浸式大型实景演艺《如梦大同》、大明百戏园民俗杂技与夜间千灯火壶光影秀，是大同古城夜间演艺地标。",
+      "intro_long_en": "Rising directly opposite Datong's famed Nine-Dragon Screen, the reconstructed Ming-dynasty Prince Dai's Palace stages 'Dream of Datong'—a multi-courtyard promenade drama—alongside Ming acrobatics and lantern-lit evening light spectacles amid glazed-tile royal halls.",
+      "booking": "recommended",
+      "booking_channel_zh": "“大同代王府”官方微信公众号/小程序或代王府景区售票处预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_south_hsr_scenic_shuttle_desk",
+      "city": "datong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大同南站高铁旅游集散服务点（云冈石窟/悬空寺直通接驳与行李寄存）",
+      "name_en": "Datong South HSR Tourist Service Point (Yungang/Hanging Temple Shuttles & Lockers)",
+      "aliases_zh": [
+        "大同南站旅游直通车咨询与智能寄存区"
+      ],
+      "aliases_en": [
+        "Datong South HSR Scenic Bus & Luggage Locker Zone"
+      ],
+      "address_zh": "山西省大同市平城区开源街东延大同南站出站换乘大厅（独立于大同综合客运中心楼宇）",
+      "address_en": "Arrivals Transfer Concourse, Datong South HSR Station, Pingcheng District, Datong",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2025/12-31/10543718.shtml",
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于高铁大同南站出站层，提供行李寄存与景区直通车咨询服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大同南高铁站出站层智能行李寄存与云冈/悬空寺/应县木塔直通车服务台",
+      "intro_short_en": "Arrivals-level luggage lockers & Yungang/Hanging Temple shuttle desk at Datong South HSR.",
+      "intro_long_zh": "随着大张高铁与集大原高铁在大同南站交汇，北京最快约100分钟直抵大同。大同南站出站换乘层内布设自助行李寄存柜与全域旅游咨询服务台，指引当日往返旅客快速衔接云冈石窟、浑源悬空寺及应县木塔官方旅游直通专线。",
+      "intro_long_en": "Serving bullet trains arriving in ~100 minutes from Beijing via the Datong-Zhangjiakou and Jining-Datong-Yuanping HSR lines, Datong South Station's arrivals concourse provides self-service baggage lockers and an official tourist desk guiding travelers onto direct coaches for Yungang Grottoes, Hanging Temple, and Yingxian Wooden Pagoda.",
+      "services_zh": "高铁出站层自助行李寄存柜、云冈石窟/悬空寺/应县木塔官方旅游专线导引与问询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -148,6 +453,57 @@
       }
     },
     {
+      "id": "pl_dt_datong_third_peoples_hospital",
+      "city": "datong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大同市第三人民医院（三级甲等公立医院导航）",
+      "name_en": "Datong No. 3 People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "大同三医院",
+        "山西医科大学附属大同第三医院"
+      ],
+      "aliases_en": [
+        "The Third People's Hospital of Datong"
+      ],
+      "address_zh": "山西省大同市平城区文昌街43号",
+      "address_en": "No. 43 Wenchang Street, Pingcheng District, Datong, Shanxi",
+      "address_source": "official",
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://dtssyy.com/",
+      "sources": [
+        "https://dtssyy.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院就医地址与急诊联络方式，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大同主城平城区龙头公立三甲综合医院门急诊导航（急救直拨120）",
+      "intro_short_en": "Flagship Grade-3A public general hospital in central Pingcheng; dial 120.",
+      "intro_long_zh": "大同市第三人民医院位于平城区文昌街43号（紧邻大同古城西侧，距离古城酒店区极近），为大型公立三级甲等综合医院。医院查询电话0352-5556114 / 0352-2298710，门诊部电话0352-5556011；突发急危重症请直拨120。",
+      "intro_long_en": "Located at No. 43 Wenchang Street in central Pingcheng District just outside Datong Ancient City, Datong No. 3 People's Hospital is a major Grade-3A public general hospital. Inquiries: 0352-5556114 / 0352-2298710; outpatient desk: 0352-5556011. Present your passport to register; dial 120 in emergencies.",
+      "services_zh": "公立三甲综合医院24小时急诊与门诊挂号导航（咨询0352-5556114；急救直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_dt_datong_w25s_yungang_post",
       "city": "datong",
       "category": "shopping",
@@ -188,6 +544,482 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_care",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心爱心驿站",
+      "name_en": "Datong Passenger Assistance Post",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心二楼爱心驿站",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "特殊旅客可询便民协助。",
+      "intro_short_en": "Ask about assistance for passengers with special needs.",
+      "intro_long_zh": "特殊旅客可询便民协助。请按现场指引核实服务。",
+      "intro_long_en": "Ask about assistance for passengers with special needs. Confirm service on site.",
+      "services_zh": "特殊旅客可询便民协助。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_coach_ticket",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心人工售票窗口",
+      "name_en": "Datong Coach Ticket Window",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心人工售票窗口",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "自助机购入的客车票可向人工窗口问退改。",
+      "intro_short_en": "Ask staffed sales about changes to machine-bought coach tickets.",
+      "intro_long_zh": "自助机购入的客车票可向人工窗口问退改。请按现场指引核实服务。",
+      "intro_long_en": "Ask staffed sales about changes to machine-bought coach tickets. Confirm service on site.",
+      "services_zh": "自助机购入的客车票可向人工窗口问退改。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_county",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心县区公交站台",
+      "name_en": "Datong County Bus Platform",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心公交上客区5号站台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+        "https://www.dt.gov.cn/dtszf/bmdt/202410/eb088d23d0a246ac8d7a2865a95bf5d4.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "县区公交看5号站台，先核目的地。",
+      "intro_short_en": "Check platform 5 for county buses and confirm the destination.",
+      "intro_long_zh": "县区公交看5号站台，先核目的地。请按现场指引核实服务。",
+      "intro_long_en": "Check platform 5 for county buses and confirm the destination. Confirm service on site.",
+      "services_zh": "县区公交看5号站台，先核目的地。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_mother",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心妈咪小屋",
+      "name_en": "Datong Nursing Room",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心二楼妈咪小屋",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "带婴儿转车可询母婴空间。",
+      "intro_short_en": "Ask about the nursing room on level 2.",
+      "intro_long_zh": "带婴儿转车可询母婴空间。请按现场指引核实服务。",
+      "intro_long_en": "Ask about the nursing room on level 2. Confirm service on site.",
+      "services_zh": "带婴儿转车可询母婴空间。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_rent",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心公交旅汽租车服务台",
+      "name_en": "Datong Travel Vehicle Rental Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心负一层公交旅汽租车服务台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可在负一层询旅游用车服务。",
+      "intro_short_en": "Ask about tourist vehicle rental on B1.",
+      "intro_long_zh": "可在负一层询旅游用车服务。请按现场指引核实服务。",
+      "intro_long_en": "Ask about tourist vehicle rental on B1. Confirm service on site.",
+      "services_zh": "可在负一层询旅游用车服务。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_ride",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心网约车上客区",
+      "name_en": "Datong App Ride Pickup",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心二层停车场",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/tzggnr/202611/c7f834f1a8614762aa27aa2fc08d3314.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/tzggnr/202611/c7f834f1a8614762aa27aa2fc08d3314.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大同南站出站沿橙色线向西，按分区候车。",
+      "intro_short_en": "Follow the orange line west from Datong South to level 2.",
+      "intro_long_zh": "大同南站出站沿橙色线向西，按分区候车。请按现场指引核实服务。",
+      "intro_long_en": "Follow the orange line west from Datong South to level 2. Confirm service on site.",
+      "services_zh": "大同南站出站沿橙色线向西，按分区候车。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w37t_urban",
+      "city": "datong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大同综合客运中心市区公交站台",
+      "name_en": "Datong Urban Bus Platforms",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同综合客运中心公交上客区1至4号站台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+        "https://www.dt.gov.cn/dtszf/bmdt/202412/0ab1bf490ed849a3b733504fedf4de64.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市区车按电子屏找站台，可查往大同站的66路。",
+      "intro_short_en": "Check the display for city routes including bus 66 to Datong Station.",
+      "intro_long_zh": "市区车按电子屏找站台，可查往大同站的66路。请按现场指引核实服务。",
+      "intro_long_en": "Check the display for city routes including bus 66 to Datong Station. Confirm service on site.",
+      "services_zh": "市区车按电子屏找站台，可查往大同站的66路。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w87h_waizui",
+      "city": "datong",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "歪嘴叔餐饮店",
+      "name_en": "Waizuishu Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同市大同经济技术开发区永泰南路西侧光明佳苑4号楼1至2层8号商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://kfq.dt.gov.cn/dtjjjskfqz/gsgg/202612/ae377706c5f94d10828676bb1f4deaa2.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "光明佳苑4号楼的餐饮门店。",
+      "intro_short_en": "A restaurant in Building 4 of Guangming Jiayuan.",
+      "intro_long_zh": "光明佳苑4号楼的餐饮门店。大同经开区2026年11月餐饮事项公示列该店在永泰南路西侧，商铺编号为8号。菜单与营业时间另询。",
+      "intro_long_en": "The November 2026 district record lists shop 8 on floors 1–2 of Building 4, Guangming Jiayuan, west of Yongtai South Road. Confirm current operation.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_w87h_yunzhong",
+      "city": "datong",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "大同古城云中梨园",
+      "name_en": "Yunzhong Liyuan, Datong Old Town",
+      "aliases_zh": [
+        "云中梨园"
+      ],
+      "aliases_en": [],
+      "address_zh": "大同市大同古城云路街云中梨园",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.dt.gov.cn/dtszf/zxgb/202604/35ea959764384ef7b3e3b96dc0194711.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "云路街公共文化空间，曾列戏曲演出计划。",
+      "intro_short_en": "A Yunlu Street venue listed for local opera.",
+      "intro_long_zh": "大同市2026年五一活动方案列云路街云中梨园为惠民演出地点，计划展示北路梆子等。当前演出另查。",
+      "intro_long_en": "Datong’s May 2026 programme listed local opera at Yunzhong Liyuan on Yunlu Street. Check current performances.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dt_datong_yungang_airport_port_desk",
+      "city": "datong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大同云冈国际机场航空口岸旅客问询与行李服务柜台",
+      "name_en": "Datong Yungang International Airport Port Inquiry & Baggage Desk",
+      "aliases_zh": [
+        "大同云冈机场问询与行李寄存处"
+      ],
+      "aliases_en": [
+        "DAT Airport Passenger Service & Luggage Counter"
+      ],
+      "address_zh": "山西省大同市云州区倍加造镇大同云冈国际机场T2国内/T1国际航站楼大厅",
+      "address_en": "T2 Domestic & T1 International Terminals, Datong Yungang International Airport (DAT)",
+      "address_source": null,
+      "district_zh": "云州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinanews.com.cn/cj/2026/12-04/10742637.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2026/12-04/10742637.shtml",
+        "https://www.nia.gov.cn/n741435/n1194535/n1689182/n1689239/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "山西省过境免签允许停留区域含大同、太原等规定市域，入境时请向边检核实具体允许跨市活动范围。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "适用240小时过境免签的大同国际航空口岸问询与航站楼行李服务柜台",
+      "intro_short_en": "240-hour visa-free transit port guidance & terminal baggage service at DAT Airport.",
+      "intro_long_zh": "大同云冈国际机场（DAT）作为晋北正式对外开放国际航空口岸及240小时过境免签适用口岸，常态化执飞香港、首尔、曼谷等航线，航站楼内设有旅客综合问询台、随身与大件行李寄存打包处及直达大同古城机场巴士引导。",
+      "intro_long_en": "Approved under China's 240-hour visa-free transit policy with direct flights connecting Hong Kong, Seoul, Bangkok, and Ulaanbaatar, Datong Yungang International Airport (DAT) provides terminal inquiry desks, baggage storage and wrapping services, and shuttle bus guidance into Datong Ancient City.",
+      "services_zh": "国际及地区航线口岸240小时过境免签通关咨询、航站楼旅客问询、行李寄存与机场巴士接驳",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

@@ -1228,7 +1228,18 @@
         "Trains from Nanjing may serve either Yangzhou Station (west) or Yangzhou East (east)—pick western Yangzhou Station if staying at Shangri-La or heading straight to Slender West Lake.",
         "Allow 30–35 min by taxi between the two stations; always bring your physical booking passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.3919,
+          "lng": 119.345
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11076190",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1279,13 +1290,74 @@
       "services_zh": "公立三级甲等综合医院地址导航、实名挂号指引、公开电话0514-87373012及120急救提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.40371,
+          "lng": 119.460696
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11076178",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_subei_hospital); 国家卫健委脑防委大数据平台(ncmi.cn)核实三级甲等、南通西路98号地址与0514-87373012电话；严格非诊疗"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_w89a_qingyunxuan",
+      "city": "yangzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "晴云轩中餐厅",
+      "name_en": "Qingyunxuan at Crowne Plaza Yangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省扬州市广陵区文昌东路3号扬州皇冠假日酒店三层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/yangzhou/nkgcp/hoteldetail",
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/yangzhou/nkgcp/hoteldetail/dining"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州皇冠假日酒店的淮扬菜餐厅。",
+      "intro_short_en": "A Huaiyang restaurant at Crowne Plaza Yangzhou.",
+      "intro_long_zh": "扬州皇冠假日酒店的淮扬菜餐厅。酒店餐饮页列出晴云轩中餐厅及楼层，具体餐期和预约要求请另核。",
+      "intro_long_en": "A Huaiyang restaurant at Crowne Plaza Yangzhou. The hotel lists the restaurant and floor. Check meal times and booking requirements.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

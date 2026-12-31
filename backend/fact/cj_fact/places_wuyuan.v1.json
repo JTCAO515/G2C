@@ -178,13 +178,676 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.2419,
+          "lng": 117.872
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15944401",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_green_tea_geographical_center",
+      "city": "wuyuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "婺源绿茶（人类非遗制作技艺与国家级出口茶叶示范区）品牌直营中心",
+      "name_en": "Wuyuan Green Tea (UNESCO ICH & Export-Grade Organic Tea) Direct Stores",
+      "aliases_zh": [
+        "婺源仙枝与皇菊名茶直营店",
+        "婺源有机绿茶展销中心"
+      ],
+      "aliases_en": [
+        "Wuyuan UNESCO Heritage Green Tea & Royal Chrysanthemum Flagship"
+      ],
+      "address_zh": "江西省上饶市婺源县紫阳镇茶博城及官方品牌直营专卖片区",
+      "address_en": "Ziyang Town Tea Trade Plaza & Authorized Brand Direct Zone, Wuyuan, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jxwy.gov.cn/wyxccyfzzx/ccyxx/202506/c5cf5e6f32174229a9574cf0a5c236be.shtml",
+        "https://www.jxwy.gov.cn/jxwy/wygk/202002/50c2e3a65f864145be62a3d667636de7.shtml",
+        "https://www.jxwy.gov.cn/jxwy/mytc/xqtitle_list_tt.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购出口欧盟标准有机认证密封茶罐，品质稳定且更易通过各国入境食品查验。",
+      "subcategory": "tea_specialty",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "人类非遗“婺源绿茶”与国家级出口质量安全示范区有机茗茶直营中心",
+      "intro_short_en": "UNESCO-listed Wuyuan organic green tea & royal chrysanthemum certified retail hub.",
+      "intro_long_zh": "唐代《茶经》即载婺源产茶，近代更被美国《茶叶全书》赞为中国绿茶品质最优者；“婺源绿茶制作技艺”已入选联合国教科文组织人类非物质文化遗产代表作名录，全县获评国家级出口茶叶质量安全示范区。在紫阳镇正规龙头茶企直营馆可放心选购符合出口农残标准的有机婺源绿茶与皇菊伴手礼。",
+      "intro_long_en": "Inscribed on UNESCO's Intangible Cultural Heritage list and certified as a National Export Tea Quality and Safety Demonstration Zone supplying organic teas to Europe and North America, Wuyuan's authorized brand stores in Ziyang Town offer sealed, pesticide-tested alpine green tea and golden royal chrysanthemum.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_huangling_visitor_center",
+      "city": "wuyuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "婺源篁岭景区游客服务中心（索道换乘、行李寄存与涉外支付服务点）",
+      "name_en": "Wuyuan Huangling Scenic Area Visitor Service Center (Cableway & Luggage Hub)",
+      "aliases_zh": [
+        "篁岭古村山下游客中心",
+        "篁岭A索/B索游客服务中心"
+      ],
+      "aliases_en": [
+        "Huangling Village Foothill Visitor & Baggage Storage Center"
+      ],
+      "address_zh": "江西省上饶市婺源县江湾镇篁岭景区山脚A索/B索游客服务中心",
+      "address_en": "Foothill Cableway A/B Visitor Service Center, Huangling Scenic Area, Jiangwan Town, Wuyuan",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://zrzyt.hunan.gov.cn/xxgk/gzdt/zhxw_1/202305/t20230508_29332321.html",
+          "https://www.jxwy.gov.cn/wyxzrzyj/zwdt/202312/cb38dee85cb149cbaf9dddf7c9e92ff1.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jxwy.gov.cn/wyxzrzyj/zwdt/202312/cb38dee85cb149cbaf9dddf7c9e92ff1.shtml",
+        "https://zrzyt.hunan.gov.cn/xxgk/gzdt/zhxw_1/202305/t20230508_29332321.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "篁岭山脚索道游客中心，办理索道购票核验、行李寄存及上下山接驳指引。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "世界最佳旅游乡村篁岭山脚索道换乘大厅，提供大件行李寄存与涉外票务",
+      "intro_short_en": "Foothill cableway visitor center for Huangling Village with luggage storage.",
+      "intro_long_zh": "篁岭获评联合国世界旅游组织“最佳旅游乡村”，因古村坐落于陡峭山崖需乘索道上下，山脚经过扩建升级的游客服务中心为中外游客提供外籍护照人工购验票、大件拉杆箱免费/自助寄存、山上晒秋美宿住客专属行李托运办理及入境游客支付便利服务，免除提箱登崖之苦。",
+      "intro_long_en": "Because UN-recognized Huangling Village perches high on a steep hillside reached by cableway, its expanded foothill Visitor Service Center handles passport cableway-ticket verification, large-suitcase storage for day visitors, luggage transfer for resort guests, and international visitor payment assistance.",
+      "services_zh": "上山索道套票护照核验、非住店散客大件行李寄存、山上民宿行李托运与涉外支付咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_ich_hall_huiju_opera",
+      "city": "wuyuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "婺源非物质文化遗产展示馆与徽剧、傩舞传习展演空间",
+      "name_en": "Wuyuan Intangible Cultural Heritage Exhibition Hall & Huiju Opera Center",
+      "aliases_zh": [
+        "婺源非遗展示馆",
+        "婺源徽剧传习所展演厅"
+      ],
+      "aliases_en": [
+        "Wuyuan ICH Gallery & Huiju / Nuo Dance Heritage Stage"
+      ],
+      "address_zh": "江西省上饶市婺源县紫阳镇公共文化中心片区（婺源非物质文化遗产展示馆）",
+      "address_en": "Ziyang Town Public Cultural Center Area, Wuyuan, Shangrao, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jxwy.gov.cn/jxwy/xzfwj/202412/af83170196df40ab82fec7eaa9bf2837.shtml",
+        "https://www.jxwy.gov.cn/jxwy/wygk/202002/50c2e3a65f864145be62a3d667636de7.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "馆内常态展陈免费开放，徽剧活态戏曲专场多在文化和自然遗产日及节庆期间排期演出。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "官方免费开放的徽州生态保护区非遗馆，呈现国家级非遗婺源徽剧与傩舞",
+      "intro_short_en": "Free municipal ICH gallery showcasing National Heritage Huiju Opera & Nuo dance.",
+      "intro_long_zh": "婺源全境纳入国家级徽州文化生态保护区，拥有婺源徽剧、婺源傩舞、徽州三雕等6项国家级非遗。婺源非物质文化遗产展示馆按县政府文件向公众免费开放，并与县徽剧传习所协同开展传统戏曲折子戏、古傩面具舞、抬阁与豆腐架等非遗活态展演，与婺源博物馆历史文物展陈互补。",
+      "intro_long_en": "Part of the National Huizhou Cultural Ecology Protection Zone, Wuyuan's municipal Intangible Cultural Heritage Exhibition Hall opens free of charge under county policy and collaborates with the Huiju Opera Institute to showcase Wuyuan Huiju Opera (a precursor to Peking Opera) and ancient masked Nuo dances.",
+      "booking": "none",
+      "booking_channel_zh": "依据县政府文件免费向公众开放（惠民展演场次以现场公告为准）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_jialu_oil_paper_umbrella",
+      "city": "wuyuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "婺源甲路纸伞国家级非遗传承工坊（古法桐油皮纸伞手作伴手礼）",
+      "name_en": "Wuyuan Jialu Oil-Paper Umbrella National ICH Workshops",
+      "aliases_zh": [
+        "甲路传统油纸伞工坊",
+        "婺源甲路伞非遗体验店"
+      ],
+      "aliases_en": [
+        "Jialu Handmade Oil-Paper Umbrella Studios Wuyuan"
+      ],
+      "address_zh": "江西省上饶市婺源县赋春镇甲路片区及县城非遗工坊直营店",
+      "address_en": "Jialu Area (Fuchun Town) & County Direct ICH Umbrella Shops, Wuyuan, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/23770/",
+        "https://www.jxwy.gov.cn/jxwy/mytc/xqtitle_list_tt.shtml",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jx/202603/t20260303_964883.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "甲路传统油纸伞非遗工坊与展销点，长柄油纸伞乘机建议装入硬纸筒办理行李托运。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "素有“景德镇的瓷器甲路的伞”美誉的国家级非遗手工桐油纸伞工坊",
+      "intro_short_en": "National ICH Jialu handmade tung-oil paper umbrella workshops with custom painting.",
+      "intro_long_zh": "民间素有“景德镇的瓷器甲路的伞”之谚，“甲路纸伞制作技艺”已列入国家级非物质文化遗产名录。匠人严选本地老毛竹削骨、野生皮纸糊面、天然熟桐油涂刷，经数十道纯手工工序制成，晴雨相宜且伞面吸墨性强，游客可在工坊现场体验手绘伞面并选购便携精装纸伞伴手礼。",
+      "intro_long_en": "Celebrated in the classic proverb 'Jingdezhen's porcelain, Jialu's umbrellas', National Intangible Cultural Heritage Jialu oil-paper umbrellas are handcrafted from aged bamboo ribs, mulberry bark paper, and boiled tung oil—allowing visitors to paint custom motifs or buy travel-sized umbrellas.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_p15_tianjie_shifu",
+      "city": "wuyuan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "婺源篁岭景区天街食府",
+      "name_en": "Tianjie Shifu, Wuyuan Huangling",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江西省上饶市婺源县婺源篁岭景区天街北头",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wyhl.cc/wzhl/mstj/detail2023-08-26-2.html",
+        "https://www.wyhl.cc/lyzx/rmhd/detail2026-12-24-530.html",
+        "https://www.wyhl.cc/site/wyhl/lyzx/rmhd/detail2026-04-23-474.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "婺源篁岭景区天街北头的餐厅。",
+      "intro_short_en": "A restaurant at the north end of Tianjie in Huangling.",
+      "intro_long_zh": "篁岭景区的餐饮页列天街食府在天街北头，共三层。2026年景区资料再次介绍该店，节庆村宴与每日供应要分开核实。",
+      "intro_long_en": "Huangling lists Tianjie Restaurant at the north end of Tianjie Street, across three floors. Check current service separately from festival banquets.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_p15_wuyuan_boc",
+      "city": "wuyuan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行婺源支行",
+      "name_en": "Bank of China Wuyuan Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上饶市婺源县紫阳镇东溪路1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/596/602/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/596/602/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "紫阳镇东溪路1号",
+      "intro_short_en": "1 Dongxi Road, Ziyang Town",
+      "intro_long_zh": "中国银行婺源支行位于上饶市婺源县紫阳镇东溪路1号。",
+      "intro_long_en": "Bank of China Wuyuan Branch is listed at 1 Dongxi Road, Ziyang Town.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_peoples_hospital",
+      "city": "wuyuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "婺源县人民医院（公立二级甲等综合医院24小时急诊与就医导航）",
+      "name_en": "Wuyuan County People's Hospital (Grade-2A Public Hospital Navigation)",
+      "aliases_zh": [
+        "婺源人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Wuyuan County"
+      ],
+      "address_zh": "江西省上饶市婺源县紫阳镇城区院区（婺源县人民医院）",
+      "address_en": "Ziyang Town Urban Campus, Wuyuan County, Shangrao, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jxwy.gov.cn/jxwy/xnyljg/201507/695f9501fd8c4b73852259bbad135432.shtml",
+        "https://www.srlz.gov.cn/a/gexianshixinxigongkai/mouyuanxian/xunshixuncha/2020/1015/6723.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "婺源县二级甲等公立综合医院，仅提供公开院址与急诊联络信息，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院当日公示为准",
+      "hours_source": null,
+      "intro_short_zh": "婺源县核心公立二级甲等综合医院24小时急诊导航（急救直拨120）",
+      "intro_short_en": "Wuyuan's main county-level Grade-2A public general hospital; dial 120 in emergencies.",
+      "intro_long_zh": "婺源县人民医院位于县城紫阳镇，为集急诊急救、医疗护理与预防保健为一体的全县核心公立二级甲等综合医院，距离高铁婺源站仅十余分钟车程，承担全县东线、北线各古村景区突发伤病转诊救治。本条目仅供非临床急诊就医导航，危急重症请立即直拨120。",
+      "intro_long_en": "Located in the county seat of Ziyang Town near Wuyuan HSR Station, Wuyuan County People's Hospital is the county's primary Grade-2A public general hospital and emergency trauma center serving travelers visiting surrounding ancient villages. Strictly non-clinical navigation; carry your passport and dial 120 in crisis.",
+      "services_zh": "县级核心公立二级甲等医院24小时急诊与综合门诊就医导航；危急重症直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_she_inkstone_longwei_craft",
+      "city": "wuyuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "婺源龙尾砚（国家级非遗歙砚制作技艺）传承工坊与砚文化展销区",
+      "name_en": "Wuyuan Longwei (She) Inkstone National ICH Carving Studios",
+      "aliases_zh": [
+        "婺源歙砚非遗工坊",
+        "龙尾砚文化展销街区"
+      ],
+      "aliases_en": [
+        "Wuyuan She Inkstone & Longwei Slate Carving Galleries"
+      ],
+      "address_zh": "江西省上饶市婺源县紫阳镇砚山路砚文化片区及溪头乡龙尾山产区工坊",
+      "address_en": "Yanshan Rd Inkstone Quarter (Ziyang Town) & Longwei Mt Studios, Wuyuan, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/15656/",
+        "https://www.jxwy.gov.cn/jxwy/mytc/xqtitle_list_tt.shtml",
+        "https://www.jxwy.gov.cn/jxwy/xzfwj/202412/af83170196df40ab82fec7eaa9bf2837.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "天然板岩砚台密度较高，航空旅客建议选购轻巧“掌心随身砚”或茶盘小件并做好防震包装。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中国四大名砚“歙砚（龙尾砚）”原石核心产地与国家级非遗雕刻展销坊",
+      "intro_short_en": "Origin studios of China's famed She (Longwei) Inkstones, a first-batch National ICH craft.",
+      "intro_long_zh": "中国四大传统名砚之一的“歙砚”又称“龙尾砚”，因原石产自古隶徽州府的江西婺源县溪头乡龙尾山而得名，“歙砚制作技艺”于2006年列入首批国家级非物质文化遗产名录。婺源县城砚文化街区与传承人工坊集中展示眉纹、金星、罗纹等天然砚石雕琢技艺，提供带收藏证书的正规掌上文房伴手礼。",
+      "intro_long_en": "One of China's Four Famous Inkstones, the She Inkstone (Longwei Inkstone) takes its stone directly from Longwei Mountain in Wuyuan County and was inscribed on China's first National Intangible Cultural Heritage list in 2006. Certified studios in Ziyang Town offer hand-carved golden-star and eyebrow-grain inkstones.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_village_shuttle_distribution_center",
+      "city": "wuyuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "婺源全域旅游集散与古村落班线客运换乘中心",
+      "name_en": "Wuyuan All-for-One Tourism Distribution & Rural Village Bus Center",
+      "aliases_zh": [
+        "婺源站旅游集散客运中心",
+        "婺源东线北线景区直通车换乘站"
+      ],
+      "aliases_en": [
+        "Wuyuan HSR Tourist Shuttle & Village Bus Hub"
+      ],
+      "address_zh": "江西省上饶市婺源县紫阳镇婺源站站前广场及县城客运旅游集散换乘区",
+      "address_en": "Wuyuan HSR Station Forecourt & County Tourist Bus Terminal, Ziyang Town, Wuyuan",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100050/202611/a52b3b91e6314295bc8f9cd877199b7e.shtml",
+        "https://www.jxwy.gov.cn/jxwy/wygk/202002/50c2e3a65f864145be62a3d667636de7.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "3–4月油菜花旺季及11月石城赏枫季建议尽早抵达，搭乘早班景区直通车避开拥堵。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "衔接高铁婺源站与东线、北线十余座徽州古村落的官方旅游大巴集散中心",
+      "intro_short_en": "Official tourist bus hub linking Wuyuan HSR Station to East & North Route villages.",
+      "intro_long_zh": "婺源各核心古村落分布在方圆数十公里的山乡，无地铁覆盖。依托合福与杭昌双高铁交汇的婺源站及县城旅游集散体系，官方开行直达篁岭、江湾、李坑（东线）及清华彩虹桥、思溪延村（北线）的城乡旅游班线并提供全县联票咨询与旅游联合执法维权指引，严防黑车宰客。",
+      "intro_long_en": "Because Wuyuan's famed Huizhou villages are scattered across rural valleys along the East Route (Likeng, Jiangwan, Huangling) and North Route (Sixi Yancun, Rainbow Bridge), this official tourist bus hub outside Wuyuan HSR Station dispatches direct village shuttles and offers multi-village pass guidance.",
+      "services_zh": "东线与北线古村落景区直通班车换乘、全县景区通票咨询与涉旅维权引导",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_w41a_kaoshui",
+      "city": "wuyuan",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "考水有机茶园",
+      "name_en": "Kaoshui Organic Tea Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "紫阳镇考水村",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "紫阳镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gjcr.moa.gov.cn/cty/202005/t20200519_6344515.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "考水村的茶园体验点。",
+      "intro_short_en": "A tea garden in Kaoshui village.",
+      "intro_long_zh": "2020年资料介绍，考水村的茶园体验点。农业农村部线路介绍采茶和制茶体验，时节与接待另核。请核实当前馆址与活动安排。",
+      "intro_long_en": "The 2020 guide describes this location. A tea garden in Kaoshui village. The ministry itinerary mentions picking and processing. Check seasonal availability. Confirm current access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_w41a_linsheng",
+      "city": "wuyuan",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "林生有机茶文化生态研学基地",
+      "name_en": "Linsheng Organic Tea Education Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江西省婺源县赋春镇，S304省道旁",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "赋春镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gjcr.moa.gov.cn/cty/202005/t20200519_6344515.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "赋春镇茶文化研学基地。",
+      "intro_short_en": "A tea education centre in Fuchun.",
+      "intro_long_zh": "2020年资料介绍，赋春镇茶文化研学基地。基地设茶艺表演厅和手工制茶厅，先问散客是否可参加。请核实当前馆址与活动安排。",
+      "intro_long_en": "The 2020 guide describes this location. A tea education centre in Fuchun. The site has tea performance and manual processing halls. Ask about individual access. Confirm current access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_w41s_youfu",
+      "city": "wuyuan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "有福同乐文创店",
+      "name_en": "Youfu Tongle Gift Shop",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "婺源县弦高城·西湖凼街区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jx/202603/t20260303_964883.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西湖凼街区的地方文化文创店。",
+      "intro_short_en": "Local cultural gifts in Xihudang.",
+      "intro_long_zh": "西湖凼街区的地方文化文创店。文旅部介绍店内有实用型文创。",
+      "intro_long_en": "Local cultural gifts in Xihudang. The ministry mentions practical local designs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wy_wuyuan_xiangao_city_night_tour",
+      "city": "wuyuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "婺源弦高城（西湖凼徽商老街非遗夜游与天坑图书馆）",
+      "name_en": "Wuyuan Xiangao Ancient City (Xihudang Night Tour & Sinkhole Library)",
+      "aliases_zh": [
+        "弦高古城西湖凼文旅街区",
+        "弦高城天坑图书馆"
+      ],
+      "aliases_en": [
+        "Xiangao Cultural Block & Tiankeng Library Wuyuan"
+      ],
+      "address_zh": "江西省上饶市婺源县紫阳镇老城区弦高城·西湖凼文旅街区",
+      "address_en": "Xiangao City · Xihudang Cultural Block, Old Downtown Ziyang Town, Wuyuan, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nationalreading.gov.cn/ydkj/202609/t20260902_1006547.html",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100050/202611/a52b3b91e6314295bc8f9cd877199b7e.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "重要实查排雷：鉴于婺源县法院2025年10月已裁定原翼天文旅及梦里老家艺术团合并破产清算，本库精选2025-2026年官方重点运营的弦高城夜游作为可靠推荐，并与既有婺女洲度假区区分。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2025-2026年走红的徽商古街非遗夜游新地标与仿生岩壁“天坑图书馆”",
+      "intro_short_en": "Revitalized Huizhou merchant night-tour quarter featuring the viral Sinkhole Library.",
+      "intro_long_zh": "婺源县古称弦高镇，2025至2026年全新落成的弦高城·西湖凼文旅街区在保留粉墙黛瓦徽派肌理基础上，常态化呈现板龙灯、鱼灯巡游与徽州庙会非遗夜游，并坐拥隐身山林岩壁间的仿生建筑奇观“天坑图书馆”，与城郊婺女洲度假区形成“一古一新”县城双夜游核心。",
+      "intro_long_en": "Reviving Wuyuan's historic town name Xiangao, the newly opened Xiangao City · Xihudang cultural quarter blends restored Huizhou merchant lanes, evening fish-lantern parades, and folk temple fairs with the viral biomimetic 'Sinkhole Library' nestled into forested rock walls.",
+      "booking": "none",
+      "booking_channel_zh": "历史文化街区开放式游览（部分内部展馆或消费体验按现场公示）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     }
   ]

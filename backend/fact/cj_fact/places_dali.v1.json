@@ -600,6 +600,105 @@
       }
     },
     {
+      "id": "pl_dl_dali_w33s_oldtown_post",
+      "city": "dali",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "大理古城主题邮局",
+      "name_en": "Dali Old Town Themed Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大理市大理古城内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2601/87332-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "古城邮局有白族扎染图案明信片。",
+      "intro_short_en": "Bai tie-dye designs on postcards in Dali Old Town.",
+      "intro_long_zh": "古城邮局有白族扎染图案明信片。还有瓦猫冰箱贴，拓印体验不定期。",
+      "intro_long_en": "Bai tie-dye designs on postcards in Dali Old Town. Ask about cat magnets. Printmaking sessions are occasional.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dl_dali_w86f_changjie",
+      "city": "dali",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "大理洱海天域英迪格酒店长街｜邻里餐厅",
+      "name_en": "The Market Neighbourhood Cafe",
+      "aliases_zh": [
+        "长街邻里餐厅",
+        "长街·邻里餐厅"
+      ],
+      "aliases_en": [
+        "Changjie Neighborhood Restaurant"
+      ],
+      "address_zh": "滨海大道015号酒店一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihg.com/hotelindigo/hotels/cn/zh/dali/dlude/hoteldetail/dining",
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/cn/zh/dali/dlude/hoteldetail/dining",
+        "https://www.ihg.com/hotelindigo/hotels/cn/zh/dali/dlude/hoteldetail/directions",
+        "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail/dining"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "核对地点名称及当前服务。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "餐厅借鉴白族三月街元素，官网介绍自助晚餐。",
+      "intro_short_en": "The restaurant draws on the Bai March Fair and lists buffet dinners.",
+      "intro_long_zh": "餐厅借鉴白族三月街元素，官网介绍自助晚餐。出发前请核对现场开放及服务条件。",
+      "intro_long_en": "The restaurant draws on the Bai March Fair and lists buffet dinners. Check current access and service details before visiting.",
+      "cuisine_zh": "全日制餐厅",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_dl_dali_xiaguan_tuocha_museum",
       "city": "dali",
       "category": "shopping",

@@ -1585,9 +1585,9 @@
       "name_en": "Jinjiang Theatre Centre",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "晋江市世纪大道晋江戏剧中心",
+      "address_zh": "晋江市世纪大道391号晋江戏剧中心",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": "晋江市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1598,7 +1598,8 @@
       },
       "official_url": null,
       "sources": [
-        "https://www.jinjiang.gov.cn/xxgk/zdxxgk/ggwhty/ggwhtyss/202012/t20201211_2477096.htm"
+        "https://www.jinjiang.gov.cn/xxgk/zdxxgk/ggwhty/ggwhtyss/202012/t20201211_2477096.htm",
+        "https://www.jinjiang.gov.cn/szf/jgsz/jgzn/202103/t20210327_2532627.htm"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1876,6 +1877,257 @@
       }
     },
     {
+      "id": "pl_qz_quanzhou_w29h_west_street",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泉州西街游客服务中心",
+      "name_en": "Quanzhou West Street Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泉州市鲤城区西街游客服务中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+        "https://www.quanzhou.gov.cn/lyb/lyxw/201911/t20191105_1936408.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西街游客中心列免费行李寄存，中心内有公厕。",
+      "intro_short_en": "West Street Visitor Centre lists free baggage storage and a public toilet.",
+      "intro_long_zh": "泉州国资委2025年答复列西街游客中心免费寄存。市政府2019年导引列中心内公厕。出发前确认现时位置、开放情况和取件时限。",
+      "intro_long_en": "The 2025 city response lists free baggage storage at West Street Visitor Centre. A 2019 guide lists a public toilet inside. Check current access and collection times.",
+      "services_zh": "西街游客中心列免费行李寄存，中心内有公厕。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w33f_aqin",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "水门啊琴姐饮品店（中山中路）",
+      "name_en": "Aqin Drink Shop Zhongshan Middle Road",
+      "aliases_zh": [
+        "水门啊琴姐饮品店"
+      ],
+      "aliases_en": [],
+      "address_zh": "中山中路133号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "美食专题列蜜水石花膏，同品牌列两处地址。",
+      "intro_short_en": "The city guide lists seaweed jelly with sweet syrup at two addresses.",
+      "intro_long_zh": "美食专题列蜜水石花膏，同品牌列两处地址。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The guide lists 蜜水石花膏 (seaweed jelly with sweet syrup) at 133 Zhongshan Middle Road and 16 Shuimen Lane. Check the shop and syrup ingredients before ordering.",
+      "cuisine_zh": "泉州石花膏",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w33f_lvdao",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "绿岛海鲜酒楼",
+      "name_en": "Lüdao Seafood Restaurant",
+      "aliases_zh": [
+        "绿岛海鲜酒楼（九二路）"
+      ],
+      "aliases_en": [],
+      "address_zh": "石狮市九二路447-451号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "石狮市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "美食专题列绿岛白萝卜饭，介绍萝卜与海味同煮。",
+      "intro_short_en": "The city guide pairs white radish rice with seafood at this restaurant.",
+      "intro_long_zh": "九二路绿岛海鲜酒楼列绿岛白萝卜饭，萝卜与猪肉、香菇、海蛎、虾干同煮。另有绿岛国际酒店，请核对门牌及当日供应。",
+      "intro_long_en": "At the Jiuer Road seafood restaurant ask for 绿岛白萝卜饭. The guide lists pork, mushrooms, oysters and dried shrimp cooked with radish and rice. Check this branch and the actual ingredients.",
+      "cuisine_zh": "泉州焖饭",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w33f_lvdaohotel",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "绿岛国际酒店餐饮",
+      "name_en": "Lüdao International Hotel Dining",
+      "aliases_zh": [
+        "绿岛国际酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "石狮市八七路1247号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "石狮市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉州美食专题列花雕酒醉河田鸡，地址为酒店。",
+      "intro_short_en": "The guide lists Hetian chicken with Huadiao wine at the hotel.",
+      "intro_long_zh": "泉州美食专题列花雕酒醉河田鸡，地址为酒店。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The guide lists 花雕酒醉河田鸡 (Hetian chicken with Huadiao wine) at Lüdao International Hotel, 1247 Baqi Road. Check availability before visiting.",
+      "cuisine_zh": "闽南炖鸡",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w33f_yuanfeng",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "远风泰国菜餐厅",
+      "name_en": "Yuanfeng Thai Restaurant",
+      "aliases_zh": [
+        "远风泰国菜"
+      ],
+      "aliases_en": [],
+      "address_zh": "鲤城区庄府巷22号泉州酒店东晖楼1楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202608/t20260812_3318709.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202608/t20260812_3318709.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "鲤城寻味南洋路线的侨味正餐站点，位于东晖楼。",
+      "intro_short_en": "A Thai restaurant in the East Hui building on the Nanyang dining route.",
+      "intro_long_zh": "鲤城寻味南洋路线的侨味正餐站点，位于东晖楼。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "A Thai restaurant in the East Hui building on the Nanyang dining route. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "泰国菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_qz_quanzhou_w7t_maritime_silk_road_locker",
       "city": "quanzhou",
       "category": "service",
@@ -1967,6 +2219,49 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w88s_longines_world",
+      "city": "quanzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表零售店盛时表行泉州中骏世界城店",
+      "name_en": "Longines Quanzhou Zhongjun World City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泉州市丰泽区安吉南路869号中骏世界城一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/prime-time-qz-zhongjun-world-city-store-quanzhou-1686673"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中骏世界城一楼浪琴店。",
+      "intro_short_en": "Longines shop on level one of Zhongjun World City.",
+      "intro_long_zh": "中骏世界城一楼浪琴店。品牌列电池及表链更换。",
+      "intro_long_en": "Longines shop on level one of Zhongjun World City. Battery and bracelet replacement are listed.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

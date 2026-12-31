@@ -185,6 +185,455 @@
       }
     },
     {
+      "id": "pl_wn_weinan_central_hospital",
+      "city": "weinan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "渭南市中心医院（三级甲等公立综合医院急诊与就医导航）",
+      "name_en": "Weinan Central Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "渭南中心医院"
+      ],
+      "aliases_en": [
+        "Central Hospital of Weinan"
+      ],
+      "address_zh": "陕西省渭南市临渭区胜利大街中段",
+      "address_en": "Middle Section of Shengli Street, Linwei District, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "临渭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ccgp-shaanxi.gov.cn/freecms/site/shaanxi/ggxx/info/2026/8a69c504a064b73401a07b3c650a6bea.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意：渭南主城区距华山景区约55公里（高铁1站约15分钟）；在华山山上或山脚遇突发急症请直拨120或景区救援电话就近送医。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院现场排班为准",
+      "hours_source": null,
+      "intro_short_zh": "关中东部核心三级甲等公立综合医院24小时急诊导航（急救拨120）",
+      "intro_short_en": "Eastern Guanzhong's flagship Grade-3A municipal hospital in Weinan; dial 120 in crisis.",
+      "intro_long_zh": "渭南市中心医院坐落于渭南市临渭区胜利大街中段，是关中东部地区规模与医疗设备最完备的市级公立三级甲等综合医院，承担区域急危重症与创伤综合救治。本条目仅提供公开院址与非临床急诊出行参考，不含任何诊疗或用药建议；紧急救护请直拨120。",
+      "intro_long_en": "Located on the middle section of Shengli Street in Linwei District, Weinan Central Hospital is eastern Guanzhong's flagship Grade-3A municipal public general hospital for major trauma and 24-hour emergency care. Strictly non-clinical navigation; bring your passport and dial 120 for emergencies.",
+      "services_zh": "市级三级甲等公立医院24小时急诊与综合门诊就医地址导航；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_grand_theatre",
+      "city": "weinan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "渭南大剧院（市级核心交响乐与秦腔传统戏剧演艺殿堂）",
+      "name_en": "Weinan Grand Theatre",
+      "aliases_zh": [
+        "渭南市文化艺术中心大剧院"
+      ],
+      "aliases_en": [
+        "Weinan Municipal Grand Theater"
+      ],
+      "address_zh": "陕西省渭南市临渭区朝阳大街与三贤路片区（渭南大剧院）",
+      "address_en": "Chaoyang Street & Sanxian Road Cultural Complex, Linwei District, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "临渭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/bnsj/ggwhs/201903/t20190329_840031.html",
+        "https://www.mct.gov.cn/whzx/bnsj/ggwhs/201903/t20190329_840141.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "按当期演出排期开放入场，部分公益惠民剧目支持凭有效身份证件预约观演。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "渭南市核心公共大剧院，常年上演交响音乐会与秦腔、同州梆子大戏",
+      "intro_short_en": "Weinan's flagship municipal theatre staging symphony concerts & Qinqiang regional operas.",
+      "intro_long_zh": "作为渭南市创建国家公共文化服务体系示范区的标志性专业剧场，渭南大剧院常年由市演艺集团及国内外院团轮番献演大型交响音乐会、古典秦腔本戏及东府特色迷胡、碗碗腔调演，为停留渭南主城的游客提供高品质夜间剧场艺术体验。",
+      "intro_long_en": "Built as the centerpiece venue of Weinan's National Public Cultural Service Demonstration Zone, Weinan Grand Theatre regularly hosts symphony concerts, touring stage productions, and traditional Shaanxi Qinqiang and eastern Guanzhong regional operas.",
+      "booking": "recommended",
+      "booking_channel_zh": "渭南大剧院官方票务窗口或文化惠民演出公告指定渠道领/购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_huashan_visitor_center_lounge",
+      "city": "weinan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "华山游客中心（生态广场进山换乘总枢纽、行李寄存与暖心警务会客厅）",
+      "name_en": "Mount Huashan Visitor Center (Shuttle Hub, Baggage Storage & Tourist Police Lounge)",
+      "aliases_zh": [
+        "华山生态广场游客中心",
+        "华山游客中心暖心警务会客厅"
+      ],
+      "aliases_en": [
+        "Huashan Eco-Plaza Visitor Center & Baggage Storage"
+      ],
+      "address_zh": "陕西省渭南市华阴市莲花山路华山生态广场（华山游客中心）",
+      "address_en": "Huashan Eco-Plaza, Lianhuashan Road, Huayin, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://chinapeace.gov.cn/chinapeace/c100063/2024-12/17/content_12759741.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "华山生态广场游客中心综合大厅，提供票务咨询、行李寄存与景区警务救助服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "华山索道进山官方换乘总站，集成护照购票、行李寄存与暖心警务会客厅",
+      "intro_short_en": "Mount Huashan main shuttle hub with passport ticketing, baggage storage & police.",
+      "intro_long_zh": "位于华阴市生态广场的华山游客中心是搭乘西峰太华索道、北峰三特索道进山摆渡车的唯一官方集散枢纽，提供外籍游客护照人工核验购票及大件行李寄存服务。大厅及山上西峰同步设有官方“暖心警务会客厅”，免费提供饮水、Wi-Fi、应急雨衣、急救医药箱与涉外遗失报警求助。",
+      "intro_long_en": "Anchored at Huashan Eco-Plaza, Mount Huashan Visitor Center is the mandatory departure terminal for scenic shuttle buses to the West and North Peak cableways. It offers passport ticket desks, luggage storage, and an official 'Warm-Heart Tourist Police Lounge' equipped with free Wi-Fi, water, raincoats, first-aid kits, and lost-item help.",
+      "services_zh": "索道进山摆渡车总站、护照实名购票、行李寄存及暖心警务会客厅（免费热水/Wi-Fi/急救箱/涉外求助）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_huayin_peoples_hospital",
+      "city": "weinan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "华阴市人民医院（华山景区山脚最近县市级公立综合医院导航）",
+      "name_en": "Huayin People's Hospital (Nearest Public Hospital to Mount Huashan)",
+      "aliases_zh": [
+        "华阴人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Huayin (Mount Huashan Emergency Backup)"
+      ],
+      "address_zh": "陕西省渭南市华阴市太华南路城区院区（近西岳华山景区山脚）",
+      "address_en": "Taihua South Road Urban Area (near Mount Huashan Foothills), Huayin, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.tl.gov.cn/openness/OpennessContent/show/1108956.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "华阴市二级甲等公立综合医院，登山途中遇险请同时拨打华山景区应急救援电话与120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放",
+      "hours_source": null,
+      "intro_short_zh": "距西岳华山山脚最近的华阴市公立综合医院24小时急诊导航（拨120）",
+      "intro_short_en": "Nearest municipal public hospital right at the foot of Mount Huashan; dial 120 in crisis.",
+      "intro_long_zh": "华阴市人民医院为渭南市卫健委县域医共体核心公立综合医院（二级甲等），坐落于华山脚下华阴市太华南路城区，距离玉泉院、华山游客中心及华山北站仅数分钟车程，是登山游客出现运动损伤、体力透支或突发疾病时最近的公立急诊医疗点；危急重症请直拨120。",
+      "intro_long_en": "Positioned on Taihua South Road in Huayin just minutes from Yuquan Temple, Huashan Visitor Center, and Huashan North HSR Station, Huayin People's Hospital (Grade-2A public hospital) is the closest 24-hour emergency facility for Mount Huashan hikers. Strictly non-clinical navigation; dial 120 in crisis.",
+      "services_zh": "华山景区山脚最近公立综合医院24小时急诊与登山意外就近就医导航；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_huazhou_shadow_carving_craft",
+      "city": "weinan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "华州皮影国家级非遗手工牛皮雕刻与文创工坊",
+      "name_en": "Huazhou Shadow-Puppet Carving National ICH Handicraft Studios",
+      "aliases_zh": [
+        "华县皮影雕刻非遗伴手礼坊",
+        "渭南华州汪氏推皮刀皮影手作"
+      ],
+      "aliases_en": [
+        "Huazhou Leather Shadow-Puppet Craft Galleries"
+      ],
+      "address_zh": "陕西省渭南市华州区及渭南城区非遗皮影雕刻工坊展销片区",
+      "address_en": "Huazhou District & Weinan Urban Shadow-Puppet ICH Studio Zone, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/13401/",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sx_9787/202207/t20220713_934636.html",
+        "https://www.cnipa.gov.cn/art/2025/4/30/art_55_199460.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "辨伪要点：手工推皮刀雕刻边缘温润立体且牛皮透光呈琥珀色，激光烧刻常带焦黑边痕，建议在挂牌非遗工坊选购。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "人类非遗代表作“华州皮影”秦川黄牛皮手工推皮刀镂刻艺术伴手礼",
+      "intro_short_en": "UNESCO-recognized Huazhou hand-carved oxhide shadow-puppet art frames & souvenirs.",
+      "intro_long_zh": "渭南华州（古华县）是中国皮影艺术重要发祥地，“华县皮影戏”列入首批国家级非物质文化遗产并入选人类非遗代表作名录。华州皮影雕刻严选秦川黄牛皮，经刮制、潮皮、推皮刀24道工序精雕细镂、敷彩罩清漆制成，装框摆件与皮影书签是享誉海外的陕西国礼级非遗纪念品。",
+      "intro_long_en": "Originating in Weinan's Huazhou District and part of UNESCO's Representative List of Chinese Shadow Puppetry, Huazhou leather shadow figures are hand-chiseled from translucent Qinchuan oxhide through 24 meticulous steps into framed collector pieces and travel-ready bookmarks.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_huazhou_shadow_culture_park",
+      "city": "weinan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "华州皮影文化园（张桥村传统碗碗腔皮影戏实景展演基地）",
+      "name_en": "Huazhou Shadow Puppetry Cultural Park (Live Wanwanqiang Shadow Plays)",
+      "aliases_zh": [
+        "华州区张桥村皮影文化园"
+      ],
+      "aliases_en": [
+        "Huazhou Shadow Play Heritage Park Weinan"
+      ],
+      "address_zh": "陕西省渭南市华州区柳枝镇张桥村（G310沿线华州皮影文化园，近少华山）",
+      "address_en": "Zhangqiao Village, Liuzhi Town, Huazhou District, Weinan, Shaanxi (near Mt. Shaohua)",
+      "address_source": null,
+      "district_zh": "华州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ndrc.gov.cn/fggz/nyncjj/njxx/201901/t20190127_1143838.html",
+        "https://www.ihchina.cn/project_details/13401/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "主打国家级非遗华州碗碗腔皮影戏演艺与雕刻展示，演出场次请以景区当日安排为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "近距离观赏“五人忙”古法碗碗腔皮影戏与后台绝活的华州非遗文化园",
+      "intro_short_en": "Live five-artisan Wanwanqiang leather shadow-puppetry performances in Huazhou District.",
+      "intro_long_zh": "位于渭南市华州区张桥村（紧邻少华山），由国家发改委作为文旅乡村振兴典型报道。园区常态化由老艺人以传统“五人忙”班底（签手、前声、月琴、碗琴、板胡锣鼓默契配合）现场演绎委婉细腻的碗碗腔经典折子戏，与豪迈粗犷的华阴老腔共同构成关中东府双绝。",
+      "intro_long_en": "Featured by China's NDRC in Zhangqiao Village near Mount Shaohua, Huazhou Shadow Puppetry Cultural Park stages authentic 'Five-Artisan Ensemble' Wanwanqiang shadow plays, letting visitors watch delicate oxhide puppetry and bronze-bowl percussion both in front of and behind the illuminated screen.",
+      "booking": "recommended",
+      "booking_channel_zh": "园区现场购票观演；专场点戏或团队研学请提前预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_w86r_bochuayin",
+      "city": "weinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行华阴市支行",
+      "name_en": "Bank of China Huayin Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "华阴市东岳路交通小区商住楼",
+      "address_en": "Jiaotong Residential Complex, Dongyue Road, Huayin",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/834/839/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "银行官方名录列华阴市支行，位于东岳路交通小区。",
+      "intro_short_en": "The bank lists its Huayin branch at Jiaotong on Dongyue Road.",
+      "intro_long_zh": "银行官方名录列华阴市支行，位于东岳路交通小区。先确认所需业务及护照要求。",
+      "intro_long_en": "The bank lists its Huayin branch at Jiaotong on Dongyue Road. Check service and passport requirements first.",
+      "services_zh": "银行官方名录列华阴市支行，位于东岳路交通小区。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_wanda_plaza_cultural_space",
+      "city": "weinan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "渭南万达广场（高新区核心商圈与嵌入式非遗文化展销空间）",
+      "name_en": "Weinan Wanda Plaza (High-Tech Zone Mall & Embedded ICH Space)",
+      "aliases_zh": [
+        "渭南高新万达广场"
+      ],
+      "aliases_en": [
+        "Wanda Plaza Weinan"
+      ],
+      "address_zh": "陕西省渭南市高新技术产业开发区核心商圈（渭南万达广场）",
+      "address_en": "High-Tech Industrial Development Zone Core Commercial Area, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "临渭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sx_9787/202603/t20260318_965028.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "适合由西安—渭南—华山走廊停靠渭南市区的旅客一站式采购户外物资与东府非遗文创。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "文旅部推介的渭南高新区旗舰购物中心，内嵌非遗传承与文创展销空间",
+      "intro_short_en": "Flagship Weinan mall highlighted by MCT for its embedded ICH theater & craft retail space.",
+      "intro_long_zh": "坐落于渭南高新区核心地段的渭南万达广场，不仅是集合运动户外品牌、连锁商超与餐饮的现代商业地标，更被文化和旅游部列为2026年“公共文化嵌入商圈”典型案例——商场三楼打造的新型文化空间常态化集结东府非遗传承、微型非遗剧场与地方文创产品展销。",
+      "intro_long_en": "Located in Weinan's High-Tech Zone and featured by China's Ministry of Culture and Tourism in March 2026 as a model of culture-embedded retail, Weinan Wanda Plaza pairs brand-name shopping and outdoor-gear supplies with a 3rd-floor cultural hub offering local intangible-heritage crafts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wn_weinan_wuyue_plaza",
+      "city": "weinan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "渭南吾悦广场（智慧市监示范大型城市商业综合体）",
+      "name_en": "Weinan Wuyue Plaza",
+      "aliases_zh": [
+        "渭南新城吾悦广场"
+      ],
+      "aliases_en": [
+        "Wuyue Plaza Weinan"
+      ],
+      "address_zh": "陕西省渭南市临渭区仓程路片区（渭南吾悦广场）",
+      "address_en": "Cangcheng Road Commercial Area, Linwei District, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "临渭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://snamr.shaanxi.gov.cn/sy/gzdt/sxdt/202611/t20261102_3708741.html",
+        "https://www.szzg.gov.cn/2025/fhdt/zbsi/wn/202503/t20250327_4995834.htm",
+        "https://www.cnipa.gov.cn/art/2025/4/30/art_55_199460.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "商场内设有市场监管便民服务驿站，消费保障规范透明。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "临渭主城区大型购物中心，配备智慧市场监管驿站与品质零售餐饮",
+      "intro_short_en": "Major Linwei District shopping center featuring smart consumer-protection & brand retail.",
+      "intro_long_zh": "位于渭南市临渭区主城核心商圈的大型商业综合体，率先落地“AI市监数智人”市场监管服务驿站与“互联网+明厨亮灶”监管示范，并多次承办“陕西好商标”与渭南地理标志名优特产展销活动，为旅客提供监管透明、明码标价的现代商超零售与消费维权便利。",
+      "intro_long_en": "A flagship urban shopping mall in Weinan's Linwei District, Wuyue Plaza hosts a pioneering municipal smart consumer-supervision station, 'transparent kitchen' dining oversight, brand retail, supermarkets, and regular showcases of certified Shaanxi geographical-indication specialties.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_wn_xiyue_temple",
       "city": "weinan",
       "category": "attraction",

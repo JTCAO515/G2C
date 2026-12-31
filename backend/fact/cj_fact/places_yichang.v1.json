@@ -1,0 +1,892 @@
+{
+  "version": "g2c-places.1",
+  "city": "yichang",
+  "places": [
+    {
+      "id": "pl_yichang_central_peoples_hospital",
+      "city": "yichang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "宜昌市中心人民医院（应急医疗联络点）",
+      "name_en": "Yichang Central People's Hospital (Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "三峡大学第一临床医学院",
+        "宜昌中心医院江北院区"
+      ],
+      "aliases_en": [
+        "First Clinical Medical College of China Three Gorges University"
+      ],
+      "address_zh": "湖北省宜昌市伍家岗区夷陵大道183号（紧邻三峡游客中心与万达商圈）",
+      "address_en": "183 Yiling Ave, Wujiagang District, Yichang, Hubei",
+      "address_source": "official",
+      "district_zh": "伍家岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00217&type="
+        ]
+      },
+      "official_url": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00217&type=",
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00217&type="
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立三甲医院公开地址与急救联络电话（120 / 0717-6484621），实际诊疗请遵医嘱；建议外籍游客由酒店礼宾或游轮领队协助翻译沟通。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开咨询总机参考：0717-6484621 / 0717-6483495）",
+      "hours_source": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00217&type=",
+      "intro_short_zh": "毗邻三峡游客中心的三甲综合医院，为长江游轮抵离及三峡行程旅客提供24小时公开急…",
+      "intro_short_en": "Major Grade-3A public general hospital 5 minutes from the Three Gorges cruise terminal",
+      "intro_long_zh": "位于伍家岗区夷陵大道183号，是宜昌及三峡库区规模最大的公立三级甲等综合性医院之一，距离沿江大道三峡游客中心及皇冠假日酒店车程仅约5分钟。外籍旅客在长江游轮上下船或峡谷徒步期间如遇突发外伤或急症，可拨打120或凭本人护照原件前往该院急诊部就诊。本条目仅提供公开官方地址与联络方式，一切医学评估与处置均须遵从执业医师现场诊断。",
+      "intro_long_en": "Located at 183 Yiling Avenue in Wujiagang District—just five minutes by taxi from the Three Gorges Tourist Center and Crowne Plaza—Yichang Central People's Hospital is the region's primary Grade-3A public hospital with 24-hour emergency care. Bring your physical passport and travel insurance details; call 120 for ambulance dispatch (public switchboard: +86 717 648 4621). Listed strictly as public emergency contact info with zero clinical advice.",
+      "services_zh": "24小时公立三甲急诊救治与突发伤病医疗应急联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_crowne_plaza",
+      "city": "yichang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "宜昌富力皇冠假日酒店",
+      "name_en": "Crowne Plaza Yichang",
+      "aliases_zh": [
+        "宜昌皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Yichang by IHG"
+      ],
+      "address_zh": "湖北省宜昌市伍家岗区沿江大道142号（三峡游客中心与万达广场正旁）",
+      "address_en": "142 Yanjiang Ave, Wujiagang District, Yichang, Hubei",
+      "address_source": "official",
+      "district_zh": "伍家岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/yichang/yihry/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/yichang/yihry/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/yichang/yihry/hoteldetail"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "预订高层江景房视野最佳；早07:30赶“两坝一峡”早班船的住客步行下楼即可检票登船。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "紧邻三峡游客中心九码头的IHG一线江景国际酒店，步行即可集合登船",
+      "intro_short_en": "IHG's riverfront flagship right beside the Three Gorges Tourist Center (Pier 9)",
+      "intro_long_zh": "地处伍家岗区沿江大道142号核心滨江带，高楼层江景房可饱览万里长江与夷陵长江大桥壮阔风光。酒店与三峡游客中心（长江过夜豪华游轮大巴摆渡集合点及“两坝一峡”早班游船始发港）及万达广场近在咫尺，距宜昌东站约15-20分钟车程，配备英语前台、国际信用卡结算与室内恒温泳池，是欧美及东南亚游轮客人在宜昌过渡住宿的黄金枢纽酒店。",
+      "intro_long_en": "Commanding sweeping Yangtze River views at 142 Yanjiang Avenue in Wujiagang District, Crowne Plaza Yichang sits right next door to Wanda Plaza and the Three Gorges Tourist Center—the mandatory check-in and shuttle hub for Chongqing–Yichang luxury river cruises and morning Two Dams & One Gorge boats. International credit cards and English front-desk support make pre- or post-cruise stays effortless.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_east_station",
+      "city": "yichang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "宜昌东站",
+      "name_en": "Yichang East Railway Station",
+      "aliases_zh": [
+        "宜昌高铁站",
+        "宜昌东火车站"
+      ],
+      "aliases_en": [
+        "Yichangdong Railway Station",
+        "Yichang East HSR Station"
+      ],
+      "address_zh": "湖北省宜昌市伍家岗区城东大道",
+      "address_en": "Chengdong Ave, Wujiagang District, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "伍家岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "宜昌东站距国家一级馆宜昌博物馆仅约10分钟车程，候车超过2.5小时可顺路寄存行李前往参观。",
+      "hub_type": "rail",
+      "code": "HAN",
+      "terminals": null,
+      "to_city_zh": [
+        "出站左转步行即达宜昌汽车客运中心，可乘三峡大坝景区直通大巴或长阳清江画廊班车",
+        "打车前往沿江大道三峡游客中心（九码头登船处）约15-20分钟（约25-35元），或乘B1/B9路BRT快速公交直达"
+      ],
+      "to_city_en": [
+        "Walk left from the exit plaza to Yichang Coach Terminal for direct tourist buses to Three Gorges Dam and Qingjiang Gallery",
+        "Taxi to Three Gorges Tourist Center (Pier 9 cruise hub) takes ~15–20 min (~25–35 CNY), or ride BRT bus B1/B9"
+      ],
+      "foreigner_tips_zh": [
+        "持外国护照直接走人工检票/实名核验通道刷护照进出站",
+        "部分重庆—宜昌豪华长江游轮公司在宜昌东站出站口设有免费或付费接驳柜台，预订游轮时请核实接送点"
+      ],
+      "foreigner_tips_en": [
+        "Use the staffed manual verification lane with your physical passport to enter and exit the platforms",
+        "Many Yangtze luxury cruise operators run dedicated shuttle counters outside Yichang East exits to Maoping Port or Pier 9"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_jiefang_road_pedestrian_street",
+      "city": "yichang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "解放路步行街商圈",
+      "name_en": "Jiefang Road Pedestrian Shopping Street",
+      "aliases_zh": [
+        "宜昌解放路",
+        "解放路国贸大洋商圈"
+      ],
+      "aliases_en": [
+        "Jiefang Lu Pedestrian Street"
+      ],
+      "address_zh": "湖北省宜昌市西陵区解放路（西邻滨江公园、南接陶珠路）",
+      "address_en": "Jiefang Rd, Xiling District (between Binjiang Park and Yiling Ave), Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "西陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://news.hubeidaily.net/pc/782562.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://news.hubeidaily.net/pc/782562.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大型百货超市收银台多支持银联及支付宝/微信外卡支付。",
+      "subcategory": "shopping_street",
+      "hours_zh": "街区24小时开放，商场与品牌门店通常10:00-22:00营业",
+      "hours_source": null,
+      "intro_short_zh": "紧邻长江滨江公园的宜昌传统商业中心，逛街补给后步行2分钟即转入陶珠路夜市与江畔…",
+      "intro_short_en": "Downtown Xiling's classic pedestrian shopping district steps from Yangtze Binjiang Park a…",
+      "intro_long_zh": "位于西陵区老城中心，与陶珠路夜市垂直交汇、向西步行过街即达绿树成荫的滨江公园。街区汇集大型百货商超、户外运动品牌店与湖北特产专营柜台，适合登长江游轮前采购户外防雨装备、秭归脐橙糕点、宜昌宜红茶（中国三大传统出口工夫红茶之一）及日常旅行补给。",
+      "intro_long_en": "Anchoring old downtown Xiling District just one block inland from Yangtze Binjiang Park, Jiefang Road Pedestrian Street links department stores, outdoor gear shops, and local specialty counters—handy for picking up rain gear before a cruise or Yihong black tea souvenirs, then strolling straight into Taozhu Road for dinner.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_le_meridien_sanxia",
+      "city": "yichang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "宜昌三峡艾美酒店",
+      "name_en": "Le Méridien Yichang Sanxia",
+      "aliases_zh": [
+        "宜昌艾美酒店"
+      ],
+      "aliases_en": [
+        "Le Meridien Yichang Sanxia"
+      ],
+      "address_zh": "湖北省宜昌市西陵区西坝庙咀路66号（近葛洲坝与长江三江交汇半岛）",
+      "address_en": "66 Miaozui Rd, Xiba Island, Xiling District, Yichang, Hubei",
+      "address_source": "official",
+      "district_zh": "西陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/yihsm-le-meridien-yichang-sanxia/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/yihsm-le-meridien-yichang-sanxia/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/yihsm-le-meridien-yichang-sanxia/overview/",
+        "https://all.accor.com/a/en/destination/city/hotels-yichang-v5741.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若偏好紧邻三峡游客中心步行的雅高系备选，可参考沿江大道的宜昌外滩美爵酒店（Grand Mercure Yichang Waitan）。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "万豪旗下坐落于长江西坝半岛的法式美学酒店，近观葛洲坝水利枢纽",
+      "intro_short_en": "Marriott's contemporary design hotel on Xiba Island overlooking the Yangtze and Gezhouba…",
+      "intro_long_zh": "坐落于宜昌西陵区长江江心西坝岛半岛之上，环抱开阔江湾与葛洲坝船闸景观，闹中取静。酒店延续艾美品牌现代法式艺术与峡江山水融合的设计语言，具备完善的万豪国际涉外接待标准、双语礼宾及外卡受理能力；驱车约10分钟即可跨桥抵达西陵区解放路步行街、陶珠路夜市与铁路坝小吃街。",
+      "intro_long_en": "Positioned on scenic Xiba Island where the Yangtze splits beside Gezhouba Dam, Le Méridien Yichang Sanxia pairs Marriott Bonvoy international standards and French-inspired contemporary interiors with serene riverfront views—just a 10-minute taxi ride from downtown Xiling's Taozhu Road and Tieluba food streets.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_museum",
+      "city": "yichang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "宜昌博物馆",
+      "name_en": "Yichang Museum",
+      "aliases_zh": [
+        "宜昌市博物馆新馆"
+      ],
+      "aliases_en": [
+        "Yichang Municipal Museum"
+      ],
+      "address_zh": "湖北省宜昌市伍家岗区柏临河路（求索众创中心旁）",
+      "address_en": "Bolinhe Rd, Wujiagang District, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "伍家岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ycbwg.com/"
+        ]
+      },
+      "official_url": "https://ycbwg.com/",
+      "sources": [
+        "https://ycbwg.com/",
+        "https://www.yichang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "馆内空间宏大（共四层主要展区），距宜昌东站极近，是高铁抵离当日衔接最顺畅的市内文化地标。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00或16:30停止入馆，周一闭馆，法定节假日以馆方公告为准）",
+      "hours_source": "https://ycbwg.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "宜昌博物馆官方微信公众号/官网免费实名预约，外籍游客可凭护照原件在入口服务中心登记入馆",
+        "booking_url": "https://ycbwg.com/"
+      },
+      "intro_short_zh": "以“历史之窗”为建筑造型的国家一级博物馆，系统呈现三峡远古地质、巴楚青铜器与老…",
+      "intro_short_en": "A National First-Class Museum near Yichang East Station showcasing Three Gorges geology",
+      "intro_long_zh": "坐落于伍家岗区柏临河生态廊道旁，建筑外形犹如矗立峡江畔的“历史之窗”，是读懂长江三峡文明脉络的最佳起点。馆内拥有《远古西陵》《巴楚夷陵》《千载峡州》《近代宜昌》《风情三峡》及古生物化石、数字魔墙等丰富常设展厅，镇馆藏品涵盖战国“楚季宝钟”、秦王卑命铜钟与长阳人化石文化遗存，并复原了民国宜昌老街风貌。",
+      "intro_long_en": "Designed as a monumental 'Window of History' just 10 minutes from Yichang East HSR Station, this National First-Class Museum traces the Three Gorges region from paleontological fossils and Warring States Ba-Chu bronze bells to Tujia folklore and 19th-century Yangtze treaty-port street life. Admission is free with passport registration.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午开馆后或返程乘宜昌东站高铁前预留2小时顺路参观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_qingjiang_gallery",
+      "city": "yichang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "清江画廊旅游度假区",
+      "name_en": "Qingjiang Gallery Scenic Area",
+      "aliases_zh": [
+        "长阳清江画廊",
+        "八百里清江画廊"
+      ],
+      "aliases_en": [
+        "Qingjiang River Gallery",
+        "Changyang Qingjiang Gallery"
+      ],
+      "address_zh": "湖北省宜昌市长阳土家族自治县龙舟坪镇晒鼓坪村（清江画廊旅游专用码头）",
+      "address_en": "Shaiguping Village, Longzhouping Town, Changyang Tujia Autonomous County, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "长阳土家族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qjhlw.com/"
+        ]
+      },
+      "official_url": "https://www.qjhlw.com/",
+      "sources": [
+        "https://www.qjhlw.com/",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=hubei&type=0"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "宜昌东站汽车客运中心每日有前往长阳清江画廊的班车；游船航行期间甲板风大，春秋季建议备薄防风外套。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:30（A线/B线游船按当日班次发船，通常14:30后停止当日长线发船，以码头公示为准）",
+      "hours_source": "https://www.qjhlw.com/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 145,
+        "closed_weekdays": [],
+        "booking_channel_zh": "清江画廊官方渠道或宜昌东站客运中心旅游专线购“门票+游船票”联票（A线圣境游含船票参考约140-155元）",
+        "booking_url": "https://www.qjhlw.com/"
+      },
+      "intro_short_zh": "素有“八百里清江美如画”盛誉的5A喀斯特碧水峡谷",
+      "intro_short_en": "An emerald 5A karst fjord southwest of Yichang explored by sightseeing boat past sheer li…",
+      "intro_long_zh": "位于长阳土家族自治县隔河岩水电站库区，江水澄澈碧绿如翡翠，两岸喀斯特峰峦倒映水中，被赞为“三百里长阳似画廊”。经典A线（圣境游）乘仿古画舫船观赏倒影峡、天下第一大天然石佛，并登巴人发祥圣地武落钟离山俯瞰群岛与碧湾；B线（影画游）则侧重倒影峡与仙人寨轻徒步。从宜昌东站旁汽车客运中心有直达长阳及景区的班车或旅游直通车。",
+      "intro_long_en": "Set along the emerald reservoir of the Qingjiang River in Changyang Tujia Autonomous County (~1–1.5 hours from downtown Yichang), this 5A scenic area is explored primarily by traditional-style excursion boats. Classic Route A sails through Reflection Gorge to Wuluo Zhongli Mountain—revered in Tujia heritage as the birthplace of the ancient Ba people—offering sweeping summit views over jade islands and limestone cliffs.",
+      "visit_minutes": 270,
+      "best_time_zh": "4-11月水色碧绿温润，雨后初晴云雾缠绕峰腰最具山水画意境；务必赶上午头班游船",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_quyuan_hometown",
+      "city": "yichang",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "屈原故里文化旅游区",
+      "name_en": "Qu Yuan Hometown Cultural Tourism Area",
+      "aliases_zh": [
+        "秭归屈原故里",
+        "屈原祠"
+      ],
+      "aliases_en": [
+        "Hometown of Qu Yuan",
+        "Qu Yuan Temple Zigui"
+      ],
+      "address_zh": "湖北省宜昌市秭归县茅坪镇平湖大道（三峡大坝上游右岸正对面）",
+      "address_en": "Pinghu Ave, Maoping Town, Zigui County, Yichang, Hubei (directly facing the Three Gorges Dam)",
+      "address_source": null,
+      "district_zh": "秭归县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34979&curId=10"
+        ]
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34979&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34979&curId=10",
+        "https://www.yichang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从秭归茅坪港出发或抵达的长江过夜豪华游轮旅客（多由三峡游客中心统一大巴摆渡至茅坪港）步行或短驳即可抵达。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:30（17:00停止入园，夜场随端午或节假日专项开放以公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或主流旅游平台购票（成人挂牌参考约80元，常与三峡大坝组合一日游）",
+        "booking_url": null
+      },
+      "intro_short_zh": "与三峡大坝隔江正对的楚辞文化与端午非遗圣地，集中复建三峡库区迁建古祠牌坊。",
+      "intro_short_en": "A hillside cultural complex in Zigui directly facing the upstream wall of the Three Gorge…",
+      "intro_long_zh": "坐落于秭归县茅坪镇凤凰山，与雄伟的三峡大坝隔高峡平湖正面相望。园区完整迁建保护了原三峡库区淹没线以下的屈原祠、峡江古民居、古戏楼与清代石牌坊群，系统展示世界级非遗“屈原传说”与秭归端午龙舟习俗。因紧邻秭归茅坪游轮母港，这里既是正拍三峡大坝上游全景的黄金机位，也是搭乘重庆—宜昌过夜长江游轮旅客登船前后的最佳顺游点。",
+      "intro_long_en": "Perched on Phoenix Hill in Zigui County right beside Maoping Cruise Port, Qu Yuan Hometown offers the clearest head-on upstream view of the Three Gorges Dam across the reservoir. Inside, relocated Qing-dynasty ancestral halls, stone archways, and folk exhibits celebrate 3rd-century BCE poet Qu Yuan and UNESCO-listed Dragon Boat Festival traditions.",
+      "visit_minutes": 120,
+      "best_time_zh": "农历五月初五端午龙舟节前后民俗最浓；下午顺光拍摄对岸三峡大坝效果最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_sanxia_airport",
+      "city": "yichang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "宜昌三峡国际机场（YIH）",
+      "name_en": "Yichang Sanxia International Airport (YIH)",
+      "aliases_zh": [
+        "三峡机场",
+        "宜昌机场"
+      ],
+      "aliases_en": [
+        "Yichang Three Gorges Airport",
+        "Yichang Airport YIH"
+      ],
+      "address_zh": "湖北省宜昌市猇亭区机场路8号（距宜昌市中心约26公里、距宜昌东站约16公里）",
+      "address_en": "8 Jichang Rd, Xiaoting District, Yichang, Hubei (~26 km from downtown)",
+      "address_source": "official",
+      "district_zh": "猇亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://yichang-airport.com/index/show?id=1"
+        ]
+      },
+      "official_url": "https://yichang-airport.com/index/show?id=1",
+      "sources": [
+        "https://yichang-airport.com/index/show?id=1"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "长江过夜豪华游轮常规在17:00-20:00于三峡游客中心统一发免费摆渡大巴前往秭归茅坪港登船，晚航班落地务必提前联系游轮客服确认。",
+      "hub_type": "airport",
+      "code": "YIH",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "国际及港澳台航站楼",
+          "note_en": "International & Regional Terminal"
+        },
+        {
+          "name": "T2",
+          "note_zh": "国内主航站楼",
+          "note_en": "Domestic Main Terminal"
+        }
+      ],
+      "to_city_zh": [
+        "机场大巴专线串联宜昌东站与市区核心站点（票价参考约20-25元）",
+        "出租车/网约车至宜昌东站约25分钟，至三峡游客中心（九码头）约35-45分钟"
+      ],
+      "to_city_en": [
+        "Airport shuttle buses follow flight arrivals to Yichang East HSR Station and downtown (~20–25 CNY)",
+        "Taxi/ride-hailing to Yichang East Station takes ~25 min; to Three Gorges Tourist Center (Pier 9) takes ~35–45 min"
+      ],
+      "foreigner_tips_zh": [
+        "已升级为航空口岸国际机场，开通北京、上海、广州、深圳、成都及部分东南亚/东亚地区航线（季节航班以航司公告为准）"
+      ],
+      "foreigner_tips_en": [
+        "Upgraded T2 domestic and T1 international terminals connect Beijing, Shanghai, Guangzhou, Shenzhen, Chengdu, and select regional Asian routes"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_taozhu_road_night_market",
+      "city": "yichang",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "陶珠路夜市与长江肥鱼美食街区",
+      "name_en": "Taozhu Road Night Market & Yangtze Feiyu Fish Dining Street",
+      "aliases_zh": [
+        "陶珠路美食街",
+        "宜昌肥鱼一条街"
+      ],
+      "aliases_en": [
+        "Taozhu Road Food Street"
+      ],
+      "address_zh": "湖北省宜昌市西陵区陶珠路（紧邻解放路步行街与滨江公园）",
+      "address_en": "Taozhu Rd, Xiling District (next to Jiefang Rd Pedestrian Street), Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "西陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://news.hubeidaily.net/pc/782562.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://news.hubeidaily.net/pc/782562.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "点肥鱼一般按斤称重现做，建议点餐前确认单价与总重（2人点1.5-2斤左右即够吃），并用微信/支付宝扫码买单。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "正餐馆多为11:00-22:30，夜市大排档可持续至次日凌晨01:00左右",
+      "hours_source": null,
+      "intro_short_zh": "承载老宜昌码头烟火气的美食名街，招牌奶白浓汤“肥鱼炖粉莲藕”无细刺、胶质醇厚。",
+      "intro_short_en": "Historic Xiling food street famed for milky braised Feiyu catfish hotpot with lotus root…",
+      "intro_long_zh": "位于西陵区解放路与沿江大道之间的陶珠路，是宜昌近代商业发祥地与最具代表性的本土餐饮重镇。来到宜昌必尝头牌名菜“肥鱼火锅/肥鱼炖洪湖粉莲藕”——现今合规餐厅均选用清江或生态养殖鮰鱼（肥鱼），鱼肉丰腴滑嫩且几乎无细小肌间刺，慢火熬出乳白浓汤，对不善挑鱼刺的外国旅客也十分友好。入夜后整条街排档云集，烤鱼、油焖大虾与冰镇红糖凉虾极具峡江江湖气。",
+      "intro_long_en": "Running between Jiefang Road and the Yangtze riverfront, historic Taozhu Road is Yichang's liveliest culinary strip. Its signature dish is Feiyu (Chinese longsnout catfish, sustainably farmed under the Yangtze fishing ban) simmered with powdery lotus root into a rich, milky broth—remarkably tender and free of tiny pin bones, making it very approachable for international diners.",
+      "cuisine_zh": "峡江河鲜与鄂西江湖菜",
+      "price_per_person_cny": 85,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_three_gorges_dam",
+      "city": "yichang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三峡大坝旅游区",
+      "name_en": "Three Gorges Dam Tourist Area",
+      "aliases_zh": [
+        "长江三峡大坝",
+        "三峡大坝景区"
+      ],
+      "aliases_en": [
+        "Three Gorges Dam",
+        "Yangtze Three Gorges Dam"
+      ],
+      "address_zh": "湖北省宜昌市夷陵区三斗坪镇江峡大道（游客换乘中心）",
+      "address_en": "Jiangxia Ave, Sandouping Town, Yiling District, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "夷陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinanews.com/cul/2014/09-26/6633591.shtml"
+        ]
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34979&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34979&curId=10",
+        "https://www.yichang.gov.cn/",
+        "https://www.chinanews.com/cul/2014/09-26/6633591.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "景区咨询电话参考：0717-6763498。大坝坝区严格禁飞无人机，安检禁止携带管制刀具及易燃易爆物品；外籍散客若无法在微信端绑定护照，直接持护照原件到游客换乘中心售票大厅人工窗口即可办理。",
+      "subcategory": "landmark",
+      "hours_zh": "旺季（3月1日-12月15日）08:00-17:00；淡季（12月16日-次年2月底）08:30-16:30（以景区当日公告为准）",
+      "hours_source": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34979&curId=10",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 35,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“三峡大坝旅游”官方公众号预约（大陆居民免大门票，必乘景区观光车35元/人；外籍游客凭护照原件走现场接待窗口办理，外宾票价以当日窗口公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界规模最大的水利水电工程，登坛子岭与185平台俯瞰大坝雄姿及双线五级船闸。",
+      "intro_short_en": "The world's largest hydroelectric gravity dam, featuring panoramic overlooks of the main…",
+      "intro_long_zh": "坐落于宜昌夷陵区三斗坪镇西陵峡中段，是全球瞩目的超级水利工程与长江游轮必访核心地标。景区常规开放坛子岭（制高点俯瞰大坝全景与双线五级船闸）、185观景平台（与坝顶等高平视高峡平湖）及南岸截流纪念园（仰视坝体与泄洪巨幕）。外部私家车须在专用公路检查站办证或经宜昌市区三峡游客中心乘景区直通大巴抵达游客换乘中心，安检标准接近机场级别，严禁携带无人机在禁飞区升空。",
+      "intro_long_en": "Spanning the Yangtze River at Sandouping in Yiling District, the Three Gorges Dam is the world's largest hydroelectric engineering landmark and the eastern anchor of Yangtze River cruises. Visitors ride mandatory park shuttles across three main viewing zones: Tanziling Ridge overlooking the five-tier ship locks, the dam-crest-level 185 Platform, and the River Closure Memorial Park downstream",
+      "visit_minutes": 210,
+      "best_time_zh": "春秋季晴朗日上午能见度高；夏季汛期（6-8月）有机会目睹大坝泄洪壮观场面",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_three_gorges_tribe",
+      "city": "yichang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三峡人家风景区",
+      "name_en": "Three Gorges Tribe Scenic Area",
+      "aliases_zh": [
+        "三峡人家",
+        "西陵峡三峡人家"
+      ],
+      "aliases_en": [
+        "Sanxia Renjia",
+        "Tribe of the Three Gorges"
+      ],
+      "address_zh": "湖北省宜昌市夷陵区西陵峡内石牌村（胡金滩码头渡船或王家坪游客中心换乘进入）",
+      "address_en": "Shipai Village, Xiling Gorge, Yiling District, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "夷陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=hubei&type=0"
+        ]
+      },
+      "official_url": "https://www.yichang.gov.cn/",
+      "sources": [
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=hubei&type=0",
+        "https://www.yichang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "山上巴王寨与灯影石步道台阶较陡，可选单程登山索道节省体力；务必留意胡金滩末班返程渡船时刻。",
+      "subcategory": "park",
+      "hours_zh": "旺季（3月-10月）08:00-17:30；淡季（11月-次年2月）08:30-17:30（均约15:00停止售票入园）",
+      "hours_source": "https://www.yichang.gov.cn/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 210,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口、宜昌三峡游客中心专线或主流平台实名购票（大门票约150元，加必选往返换乘车30元与渡船30元合计约210元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "位于两坝之间西陵峡腹地的5A峡江山水画廊，乌篷帆船、龙进溪吊脚楼与巴楚民俗交相…",
+      "intro_short_en": "A preserved stretch of Xiling Gorge between the two dams, celebrated for emerald creeks",
+      "intro_long_zh": "地处三峡大坝与葛洲坝之间的西陵峡核心段，因未被蓄水抬升淹没而完整保存了老三峡急流险滩与峡谷溪涧的原始韵味。核心游览带涵盖翡翠般碧绿的龙进溪（水上人家、溪畔吊脚楼与婚俗表演）、巴王寨及灯影石（山上人家）。从宜昌市区可选择王家坪换乘车加胡金滩渡船进入，亦可从三峡游客中心搭乘直达景区码头的游船专线，省去山路盘旋。",
+      "intro_long_en": "Tucked inside Xiling Gorge between Gezhouba and the Three Gorges Dam, Three Gorges Tribe preserves the dramatic pre-reservoir cliffs and emerald side streams of the old Yangtze. Highlights include Longjin Creek's stilted wooden houses, traditional sailboat scenes, and Bawang Stronghold high on the ridge",
+      "visit_minutes": 270,
+      "best_time_zh": "上午09:30前渡江入园光线柔和，龙进溪水色最为翠绿通透",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_three_gorges_waterfall",
+      "city": "yichang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三峡大瀑布景区",
+      "name_en": "Three Gorges Grand Waterfall Scenic Area",
+      "aliases_zh": [
+        "白果树瀑布",
+        "晓峰三峡大瀑布"
+      ],
+      "aliases_en": [
+        "Baiguoshu Waterfall",
+        "Sanxia Grand Waterfall"
+      ],
+      "address_zh": "湖北省宜昌市夷陵区黄花镇新坪村（宜兴公路旁）",
+      "address_en": "Xinping Village, Huanghua Town, Yiling District, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "夷陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hubei.gov.cn/jmct/jcms/lyjq/hbwajq/202208/t20220829_4283398.shtml"
+        ]
+      },
+      "official_url": "https://www.hubei.gov.cn/jmct/jcms/lyjq/hbwajq/202208/t20220829_4283398.shtml",
+      "sources": [
+        "https://www.hubei.gov.cn/jmct/jcms/lyjq/hbwajq/202208/t20220829_4283398.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "穿瀑段水雾极大，相机与手机务必放入密封防水袋；可由宜昌夷陵广场或东站乘B100转景区公交或包车前往。",
+      "subcategory": "park",
+      "hours_zh": "旺季08:00-17:00（16:30停入）；淡季08:30-16:30（以景区当日水位与公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或线上平台购票（成人门票参考约115元，电瓶观光车往返约20元另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "高102米、宽80米的5A峡谷飞瀑，可披雨衣从轰鸣水幕背后的绝壁栈道刺激“穿瀑…",
+      "intro_short_en": "A 102-meter-tall 5A canyon waterfall north of Yichang where visitors in rain ponchos can…",
+      "intro_long_zh": "原名白果树瀑布，坐落于宜昌夷陵区黄花镇晓峰峡谷深处，距宜昌市区约35-40公里。沿长约3公里的溪谷溯流而上，两侧绝壁苍翠、寒武纪奥陶纪岩层裸露，终点迎面即是高102米、宽80米的三峡大瀑布主瀑。景区最受海外游客欢迎的亮点是披上雨衣与鞋套，踏上主瀑正后方的岩壁穿瀑通道，在震耳欲聋的飞瀑水雾中近距离体验清凉震撼。",
+      "intro_long_en": "Located roughly 40 km north of downtown Yichang in Xiaofeng Valley, this 5A forest canyon builds along a mossy 3 km stream trail to a thunderous 102 m-high, 80 m-wide limestone cascade. Its signature experience is donning a rain poncho and crossing the cliffside walkway carved directly behind the falling water curtain.",
+      "visit_minutes": 180,
+      "best_time_zh": "5-10月丰水期水量充沛、夏日消暑极佳；建议自备高品质防水雨衣、手机防水袋与防滑凉鞋",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_tieluba_snack_street",
+      "city": "yichang",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "铁路坝小吃街（红油包子与冰镇凉虾市井圈）",
+      "name_en": "Tieluba Snack Street (Chili-Oil Buns & Iced Rice-Shrimp Desserts)",
+      "aliases_zh": [
+        "CBD铁路坝夜市",
+        "宜昌铁路坝美食街"
+      ],
+      "aliases_en": [
+        "Tieluba Night Snack Street"
+      ],
+      "address_zh": "湖北省宜昌市西陵区夷陵大道CBD中央商务区旁铁路坝街区",
+      "address_en": "Tieluba Block beside Yiling Ave CBD Shopping Center, Xiling District, Yichang, Hubei",
+      "address_source": null,
+      "district_zh": "西陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://news.hubeidaily.net/pc/782562.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://news.hubeidaily.net/pc/782562.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "特别适合对外国游客科普：“凉虾（Liangxia）”是纯米浆红糖甜品，完全不含虾蟹成分；小吃单价多在3-15元之间。",
+      "subcategory": "street_food",
+      "hours_zh": "早点店06:30起供应“过早”，小吃夜市16:30-23:30最为热闹",
+      "hours_source": null,
+      "intro_short_zh": "一站吃遍宜昌灵魂街头味：红糖米浆“凉虾”、香辣红油牛肉包子、炸萝卜饺子与顶顶糕。",
+      "intro_short_en": "Yichang's buzzing CBD street-food alley for brown-sugar 'cool rice shrimp' jelly",
+      "intro_long_zh": "紧邻西陵区CBD购物中心的铁路坝小吃街，是体验宜昌“巴楚交融”市井小吃密度最高的街区。必尝三样地道风物：一是虽名“凉虾”却不含海鲜、纯以大米浆漏制滑入冰镇红糖桂花水的传统甜饮（对海鲜过敏及素食者完全友好）；二是刚出笼便刷满香辣红油的宜昌红油包子与红油小面；三是外酥里嫩的现炸白萝卜丝虾米弯月形“萝卜饺子”与松软糯米“顶顶糕”。",
+      "intro_long_en": "Tucked beside Yichang's CBD mall in Xiling District, Tieluba Snack Street packs all of the city's beloved street snacks into a walkable neon corridor. Top picks include Liangxia ('cool shrimp'—actually vegetarian rice-batter droplets served in chilled osmanthus brown-sugar syrup, completely shellfish-free), fiery chili-oil beef buns, crescent-shaped crispy fried radish dumplings, and steamed rice cakes.",
+      "cuisine_zh": "宜昌本地街头小吃",
+      "price_per_person_cny": 30,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yichang_two_dams_one_gorge_cruise",
+      "city": "yichang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "“两坝一峡”游轮过闸体验（三峡游客中心九码头核心登船港）",
+      "name_en": "Two Dams and One Gorge Day Cruise & Gezhouba Ship Lock Transit (Three Gorges Tourist Center Pier 9)",
+      "aliases_zh": [
+        "三峡游客中心",
+        "两坝一峡游船",
+        "葛洲坝过船闸游船"
+      ],
+      "aliases_en": [
+        "Three Gorges Tourist Center",
+        "Liangba Yixia Cruise",
+        "Gezhouba Lock Experience"
+      ],
+      "address_zh": "湖北省宜昌市伍家岗区沿江大道142号（三峡游客中心·万达广场对面九码头）",
+      "address_en": "142 Yanjiang Ave (Three Gorges Tourist Center / Pier 9, opposite Wanda Plaza), Wujiagang District, Yichang, Hubei",
+      "address_source": "official",
+      "district_zh": "伍家岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.mct.gov.cn/whzx/qgwhxxlb/hb_7730/202507/t20250715_961164.htm"
+        ]
+      },
+      "official_url": "https://www.yichang.gov.cn/",
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/hb_7730/202507/t20250715_961164.htm",
+        "https://www.yichang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【极重要避坑】重庆—宜昌大型过夜游轮因不频繁过三峡五级船闸，实际停靠在坝上的“秭归茅坪港”，但官方统一集合与免费摆渡车接送点正是此处“三峡游客中心”！请勿自行打车去偏远山路码头，直接按游轮通知在此中心集合最稳妥。",
+      "subcategory": "boat_tour",
+      "hours_zh": "游客中心07:00-20:30；“两坝一峡”早班船一般08:30开航（须07:45-08:15前到厅检票），另有下午“车去船回”班次",
+      "hours_source": null,
+      "intro_short_zh": "在三峡游客中心登船亲历葛洲坝“水涨船高”过船闸震撼奇观",
+      "intro_short_en": "Board at Pier 9's Three Gorges Tourist Center to experience rising inside Gezhouba's mass…",
+      "intro_long_zh": "位于沿江大道142号的三峡游客中心，是宜昌水陆联运的灵魂枢纽——即使没有4天时间搭乘渝宜长线游轮的海外旅客，也可在此用1天时间浓缩体验三峡最精华的“两坝一峡”（葛洲坝、西陵峡、三峡大坝）。最具震撼力的环节是游轮驶入万里长江第一坝——葛洲坝船闸：厚重闸门在身后合拢，江水涌入闸室将整艘多层游轮托举抬升十余米直至与上游江面齐平（“船去车回”为水涨船高，“车去船回”为水落船降）",
+      "intro_long_en": "Located at 142 Yanjiang Avenue opposite Wanda Plaza, the Three Gorges Tourist Center is both the main check-in terminal for multi-day Chongqing–Yichang river cruises and the departure pier for Yichang's signature 'Two Dams and One Gorge' day cruise. Travelers sail directly into the giant Gezhouba Dam ship lock—feeling the multi-deck vessel rise over 10 meters as water fills the chamber—before cruising through the dramatic untouched cliffs of eas…",
+      "booking": "required",
+      "booking_channel_zh": "三峡游客中心现场售票大厅、官方微信公众号或主流OTA提前实名预订（支持护照购票）",
+      "duration_minutes": 480,
+      "language_support": true,
+      "price_cny": 258,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

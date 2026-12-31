@@ -3,6 +3,213 @@
   "city": "chengde",
   "places": [
     {
+      "id": "pl_cde_chengde_central_hospital",
+      "city": "chengde",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "承德市中心医院（三级甲等公立医院导航）",
+      "name_en": "Chengde Central Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "承德医学院第二临床学院",
+        "承德市中心医院双桥院区与双滦院区"
+      ],
+      "aliases_en": [
+        "Central Hospital of Chengde"
+      ],
+      "address_zh": "河北省承德市双桥区广仁大街片区（本部）及双滦区双滦院区",
+      "address_en": "Guangren Street Area, Shuangqiao District (Main Campus) & Shuangluan Campus, Chengde",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nhc.gov.cn/yzygj/c100068/202403/e0328f505bcc47619e464148b2304dc0/files/1732871019315_14550.docx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "承德市区主要三甲公立综合医院，仅提供公开院址与急诊联络方式，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻避暑山庄的市属公立三甲综合医院门急诊导航（急救直拨120）",
+      "intro_short_en": "Municipal Grade-3A public general hospital near Mountain Resort; dial 120.",
+      "intro_long_zh": "承德市中心医院为国家卫健委协作网成员三级甲等综合公立医院，双桥主院区紧邻避暑山庄及外八庙景区带，另设双滦院区覆盖元宝山演艺片区，提供24小时急诊救治通道。外籍旅客请携护照挂号，紧急救护请直拨120。",
+      "intro_long_en": "Listed in China's National Health Commission hospital network, Chengde Central Hospital is a municipal Grade-3A public general hospital with its main Shuangqiao campus close to Mountain Resort and the Eight Outer Temples. Bring your passport for registration; dial 120 for emergency dispatch.",
+      "services_zh": "市属公立三甲综合医院24小时急诊与门诊挂号导航（紧急医疗救援请直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cde_chengde_china_horse_town_show",
+      "city": "chengde",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国马镇旅游度假区（《舞马传奇》大型马文化实景演艺）",
+      "name_en": "China Horse Town Resort ('Legend of Dancing Horses' Equestrian Show)",
+      "aliases_zh": [
+        "丰宁中国马镇舞马世界",
+        "中国马镇马术演艺"
+      ],
+      "aliases_en": [
+        "Fengning China Horse Town & Wuma World"
+      ],
+      "address_zh": "河北省承德市丰宁满族自治县大滩镇京北第一草原片区（中国马镇旅游度假区）",
+      "address_en": "Datan Town Bashang Grassland Area, Fengning Manchu Autonomous County, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "丰宁满族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/heibei/202307/t20230717_945961.html",
+        "https://whly.hebei.gov.cn/c/2019-10-23/558981.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距承德市区车程较远（位于坝上高原），昼夜温差极大，即便盛夏夜场观演亦需备好防风外套。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "丰宁坝上草原马文化演艺度假区，主打大型马术特技秀与夜间篝火狂欢",
+      "intro_short_en": "Bashang grassland horse-culture resort staging equestrian stunt shows & night festivities.",
+      "intro_long_zh": "坐落于承德丰宁大滩镇京北第一草原，中国马镇依托坝上满蒙马背文化打造舞马世界乐园、马文化博物馆与皇家马厩，常态化上演大型实景马术演艺及夜间草原电音篝火盛典，是承德坝上草原游的核心演艺名片。",
+      "intro_long_en": "Set on the Bashang Grasslands in Datan Town of Fengning County, China Horse Town celebrates Manchu and Mongolian equestrian heritage through its Wuma World park, Royal Stables, live stunt-horsemanship productions, and evening grassland bonfire festivals.",
+      "booking": "recommended",
+      "booking_channel_zh": "中国马镇旅游度假区官方微信公众号/小程序或景区售票处预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cde_chengde_dingsheng_yuanbao_street",
+      "city": "chengde",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "鼎盛元宝街（国家级旅游休闲街区）",
+      "name_en": "Dingsheng Yuanbao Street (National Tourism & Leisure Block)",
+      "aliases_zh": [
+        "承德元宝街",
+        "双滦鼎盛皇家文化商业街"
+      ],
+      "aliases_en": [
+        "Yuanbao Cultural & Shopping Street Chengde"
+      ],
+      "address_zh": "河北省承德市双滦区元宝山镇鼎盛文化产业园片区（鼎盛元宝街）",
+      "address_en": "Dingsheng Cultural Industrial Park, Yuanbaoshan Town, Shuangluan District, Chengde",
+      "address_source": null,
+      "district_zh": "双滦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/heibei/202307/t20230704_945593.html",
+        "https://sjfw.mct.gov.cn/site/dataservice/rural?type=138"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "夏秋演艺旺季夜间最为热闹，冬季部分季节性户外摊位营业时间有所缩短。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "元宝山下清代塞外风貌国家级旅游休闲街区，汇集满蒙非遗与皇家文创",
+      "intro_short_en": "Qing-style National Tourism & Leisure Street featuring Manchu crafts & royal gifts.",
+      "intro_long_zh": "位于承德市双滦区元宝山脚下的鼎盛元宝街，获评国家级旅游休闲街区。街区复刻清代塞外皇家行宫市井建筑风貌，引入满族剪纸、布糊画非遗手作铺、鼎盛书画院文创店与承德山珍特产专卖，是夜间逛购与文化休闲核心地标。",
+      "intro_long_en": "Located at the foot of Yuanbao Mountain in Shuangluan District and designated a National Tourism and Leisure Street by China's Ministry of Culture and Tourism, Dingsheng Yuanbao Street recreates Qing-era market architecture filled with Manchu paper-cutting shops, cloth-pasting art studios, and royal souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cde_chengde_grand_theatre",
+      "city": "chengde",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "承德大剧院",
+      "name_en": "Chengde Grand Theatre",
+      "aliases_zh": [
+        "承德市大剧院"
+      ],
+      "aliases_en": [
+        "Chengde Municipal Grand Theater"
+      ],
+      "address_zh": "河北省承德市双桥区开发南区公共文化中心片区（承德大剧院）",
+      "address_en": "South Development Zone Cultural Center Area, Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whly.hebei.gov.cn/c/2026-01-23/584035.html",
+        "https://whly.hebei.gov.cn/c/2025-11-11/583220.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "室内剧场演出与户外实景演出相得益彰，出行前请查阅剧院当月演出排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "承德最高规格室内综合演艺殿堂，四季上演音乐会、话剧与地方戏曲",
+      "intro_short_en": "Chengde's premier year-round indoor performing-arts center for concerts & drama.",
+      "intro_long_zh": "承德大剧院是承德市标志性现代化室内剧院综合体，常态化承办迎新春交响管乐音乐会、中外文化交流演出、传统戏曲与精品舞台剧，在《鼎盛王朝·康熙大典》每年冬春休演季仍持续为市民和游客提供高品质夜间文化观演体验。",
+      "intro_long_en": "Chengde Grand Theatre is the city's flagship modern indoor performing-arts complex, hosting symphony concerts, international cultural showcases, regional operas, and touring stage dramas year-round—especially valuable during the winter off-season when outdoor shows close.",
+      "booking": "required",
+      "booking_channel_zh": "承德大剧院官方票务公众号或剧院售票厅按当期剧目购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_cde_chengde_medical_hospital",
       "city": "chengde",
       "category": "service",
@@ -66,6 +273,58 @@
       }
     },
     {
+      "id": "pl_cde_chengde_mountain_resort_visitor_center",
+      "city": "chengde",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "避暑山庄及周围寺庙景区官方游客服务中心（丽正门/德汇门行李寄存点）",
+      "name_en": "Chengde Mountain Resort Official Visitor & Luggage Storage Center",
+      "aliases_zh": [
+        "避暑山庄游客服务中心",
+        "丽正门游客咨询与行李寄存处"
+      ],
+      "aliases_en": [
+        "Mountain Resort Lizhengmen Visitor Service Center"
+      ],
+      "address_zh": "河北省承德市双桥区丽正门大街避暑山庄主入口游客服务中心片区",
+      "address_en": "Lizhengmen Street Main Entrance Area, Mountain Resort, Shuangqiao District, Chengde",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35065&curId=10",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/heibei/202307/t20230704_945593.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "山庄山区与湖区面积逾560公顷，乘京哈高铁当日往返的旅客强烈建议将拉杆箱寄存于入口游客中心。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "避暑山庄主入口官方游客中心，提供行李寄存、多语种导览租借与票务咨询",
+      "intro_short_en": "Official Mountain Resort entrance center for luggage storage, audio guides & tickets.",
+      "intro_long_zh": "位于避暑山庄正门片区的官方游客服务中心，面向中外游客提供护照购票与联票核验咨询、多语种电子讲解器租赁、婴儿车/轮椅便民借用、大件行李寄存及前往普宁寺、普陀宗乘之庙等外八庙的公交接驳指引。",
+      "intro_long_en": "Positioned at the main entrance to the UNESCO-listed Mountain Resort, this official visitor center provides passport ticketing assistance, multilingual audio-guide rentals, wheelchair/stroller loans, baggage storage for day-trippers from Beijing, and bus transfer guidance to the Eight Outer Temples.",
+      "services_zh": "官方联票护照核验咨询、大件行李寄存、多语种电子导览租赁与外八庙交通接驳指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_cde_chengde_museum",
       "city": "chengde",
       "category": "attraction",
@@ -116,13 +375,177 @@
       "intro_long_en": "Set just northeast of Chengde Mountain Resort near Puning Temple, this modern national first-class museum introduces Qing court life at Rehe, imperial autumn hunts, and multi-ethnic diplomacy through imperial artifacts and Buddhist art. Visit before touring the resort and outer temples for richer historical context. Free admission; real-name booking required (closed Mondays).",
       "visit_minutes": 120,
       "best_time_zh": "上午09:00开馆后或午后高温时段入馆避暑观展，避开周一闭馆日",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.0078,
+          "lng": 117.9446
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q140606519",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_chengde_shangsha_tax_refund",
+      "city": "chengde",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "承德商厦（离境退税定点百货商场）",
+      "name_en": "Chengde Department Store (Departure Tax Refund Mall)",
+      "aliases_zh": [
+        "承德商厦有限公司",
+        "南营子大街承德商厦"
+      ],
+      "aliases_en": [
+        "Chengde Shangsha Shopping Mall"
+      ],
+      "address_zh": "河北省承德市双桥区南营子大街核心商圈（承德商厦）",
+      "address_en": "Nanyingzi Street Core Commercial District, Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whly.hebei.gov.cn/c/2018-07-16/556507.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whly.hebei.gov.cn/c/2018-07-16/556507.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "承德普宁机场为国内支线机场，开具退税单的境外旅客通常在随后的北京首都/大兴等国际口岸离境时完成海关验核与退付。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "紧邻避暑山庄的南营子大街老牌综合百货与河北省备案离境退税商场",
+      "intro_short_en": "Downtown department store near Mountain Resort & registered Hebei tax-refund shop.",
+      "intro_long_zh": "承德商厦坐落于双桥区南营子大街传统商业中心，距离避暑山庄丽正门步行或短途车程即达，列入河北省境外旅客购物离境退税定点商店名录，经营品牌服饰、黄金珠宝、工艺礼品与本地食品百货，支持凭护照开具退税申请单。",
+      "intro_long_en": "Situated in the central Nanyingzi Street shopping district just south of Chengde Mountain Resort, Chengde Department Store is officially listed on Hebei Province's Departure Tax Refund directory, offering apparel, jewelry, handicrafts, and specialty foods eligible for VAT refund paperwork with a passport.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cde_chengde_shuangbai_plaza_tax_refund",
+      "city": "chengde",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "承德双百购物广场（离境退税定点商场）",
+      "name_en": "Chengde Shuangbai Shopping Plaza (Departure Tax Refund Mall)",
+      "aliases_zh": [
+        "双百购物广场",
+        "承德双百购物广场有限公司"
+      ],
+      "aliases_en": [
+        "Shuangbai Shopping Plaza Chengde"
+      ],
+      "address_zh": "河北省承德市双桥区核心商业区（承德双百购物广场）",
+      "address_en": "Central Commercial Area, Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whly.hebei.gov.cn/c/2018-07-16/556507.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whly.hebei.gov.cn/c/2018-07-16/556507.html",
+        "https://hebei.cri.cn/20180502/fb2bf490-b6e9-11b7-e7b4-2be7831f9fd6.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开具《境外旅客购物离境退税申请单》前请向具体专柜确认商品在退税品类范围内并出示本人护照原件。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "双桥主城区大型现代化购物广场与河北省官方备案离境退税商店",
+      "intro_short_en": "Modern downtown shopping plaza in Shuangqiao & certified Hebei tax-refund store.",
+      "intro_long_zh": "承德双百购物广场位于双桥区主城繁华商圈，是承德本地集精品百货、运动户外品牌、生活超市与餐饮配套于一体的核心商业综合体，获批河北省境外旅客离境退税商店资质，便于中外游客一站式选购旅行装备与承德山庄伴手礼。",
+      "intro_long_en": "Located in downtown Shuangqiao District, Chengde Shuangbai Shopping Plaza combines fashion retail, outdoor sportswear, a full-service supermarket carrying local chestnut and almond specialties, and official Hebei Departure Tax Refund eligibility for international shoppers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cde_chengde_south_hsr_tourist_hub",
+      "city": "chengde",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "承德南站旅游咨询与景区公交客运换乘中心",
+      "name_en": "Chengde South HSR Station Tourist Information & Scenic Bus Transfer Hub",
+      "aliases_zh": [
+        "承德南站综合客运换乘枢纽"
+      ],
+      "aliases_en": [
+        "Chengde South Station Bus & Tourist Transfer Center"
+      ],
+      "address_zh": "河北省承德市高新区冯营子镇承德南站出站综合换乘广场",
+      "address_en": "Exit Integrated Transfer Plaza, Chengde South Railway Station, High-Tech Zone, Chengde",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.nra.gov.cn/jglz/sbjg/xksb/xkml/202001/P020220422587504377752.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "承德南站位于城南高新区，距避暑山庄主景区约15公里，请按出站指引牌前往正规公交站台或出租车通道乘车。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "京哈高铁承德南站出站直通避暑山庄与外八庙的公交换乘及旅游服务点",
+      "intro_short_en": "Official bus transfer & tourist inquiry hub outside Chengde South HSR Station.",
+      "intro_long_zh": "京哈高铁承德南站将北京至承德通行压缩至约1小时，站前综合换乘区集中布设直达避暑山庄、外八庙主城区的快线公交、网约车/出租车规范候车通道及旅游问询服务台，为京津冀短途入境旅客提供首站交通与寄存引导。",
+      "intro_long_en": "Serving the 1-hour Beijing-Harbin high-speed rail link from Beijing Chaoyang Station, Chengde South HSR Station's integrated forecourt transfer hub provides express municipal buses to Mountain Resort, regulated taxi queues, and tourist inquiry assistance.",
+      "services_zh": "高铁出站直达避暑山庄公交快线换乘、正规出租车候车引导、旅客问询与便民寄存指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -187,6 +610,49 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_chengde_w41s_longines_double",
+      "city": "chengde",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表零售店北京恒达利源承德双百购物广场店",
+      "name_en": "Longines Chengde Double Hundred",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "承德市双桥区新华路北1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/bj-hengdaliyuan-chengde-double-hundreds-chengde-1322865"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "双百购物广场店列更换表链服务。",
+      "intro_short_en": "The store lists bracelet replacement.",
+      "intro_long_zh": "双百购物广场店可咨询金属表链更换，其他表带须先问门店。",
+      "intro_long_en": "Ask about bracelet replacement at Shuangbai Shopping Plaza. Check other strap types with the store.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

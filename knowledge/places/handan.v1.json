@@ -1,0 +1,780 @@
+{
+  "version": "g2c-places.1",
+  "city": "handan",
+  "places": [
+    {
+      "id": "pl_handan_airport",
+      "city": "handan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "邯郸机场（HDG）",
+      "name_en": "Handan Airport (HDG)",
+      "aliases_zh": [
+        "邯郸马头机场"
+      ],
+      "aliases_en": [
+        "ZBHD"
+      ],
+      "address_zh": "河北省邯郸市冀南新区马头镇机场民航路1号（距市中心西南约11公里）",
+      "address_en": "1 Jichang Minhang Rd, Matou Town, Jinan New Area, Handan, Hebei (~11 km southwest of city center)",
+      "address_source": "official",
+      "district_zh": "冀南新区（邯山区南侧）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202207/20/WS62d7aeb4a3101c3ee7ae000b.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202207/20/WS62d7aeb4a3101c3ee7ae000b.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若所需日期无直飞邯郸HDG航班，次优方案为飞抵郑州新郑机场或石家庄正定机场后转乘京广高铁1小时即达邯郸东站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_cizhou_kiln_futian",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "峰峰磁州窑富田遗址博物馆（彭城古镇古窑群）",
+      "name_en": "Cizhou Kiln Futian Site Museum & Pengcheng Ceramic Town",
+      "aliases_zh": [
+        "磁州窑富田遗址",
+        "彭城磁州窑盐店遗址",
+        "中国磁州窑富田遗址博物馆"
+      ],
+      "aliases_en": [
+        "Pengcheng Cizhou Kiln Sites",
+        "Futian Kiln Site Museum"
+      ],
+      "address_zh": "河北省邯郸市峰峰矿区彭城镇富田村（紧邻彭城磁州窑盐店古窑址与笼盔墙老街）",
+      "address_en": "Futian Village, Pengcheng Town, Fengfeng Mining District, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "峰峰矿区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202008/26/WS5f466352a310675eafc55b1c.html",
+          "https://www.news.cn/expo/20250905/864f590f7a9a4e60808193a30d2c9bb2/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://mus.museum.cn/museum/17caed1f-4e5a-4ada-89bb-ca1e6c28538f",
+        "https://www.news.cn/expo/20250905/864f590f7a9a4e60808193a30d2c9bb2/c.html",
+        "https://www.chinadaily.com.cn/a/202008/26/WS5f466352a310675eafc55b1c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "务必留意11:30-14:30午休闭馆时段，午间可先在彭城镇逛外部免费的“笼盔墙”老巷与陶瓷市集并品尝彭城三下锅。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日分段开放：上午约09:00-11:30、下午约14:30-17:30（午间闭馆休息）；每周一闭馆",
+      "hours_source": "https://mus.museum.cn/museum/17caed1f-4e5a-4ada-89bb-ca1e6c28538f",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "遗址馆现场登记或购微额门票参观（手拉坯与白地黑花绘瓷烧制邮寄体验按件另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "“南有景德，北有彭城”——走进保存完整的元明清巨型馒头窑、踩泥池与陶瓷匣钵垒砌…",
+      "intro_short_en": "Known historically alongside Jingdezhen ('Jingde in the South, Pengcheng in the North')",
+      "intro_long_zh": "磁州窑是中国北方影响最广的宋元民间窑系，以洒脱豪放的“白地黑花（化妆土铁绘）”与诗文婴戏瓷枕享誉世界各大博物馆。位于峰峰矿区的彭城镇是磁州窑唯一千年窑火不断的核心产区，富田遗址与邻近盐店遗址原貌保存着元明清至民国时期的巨型煤烧馒头窑、晾坯房及用废弃耐火匣钵砌成的特色“笼盔墙”街巷，游客更可在匠人指导下提笔勾勒白地黑花瓷盘并烧制寄回。",
+      "intro_long_en": "Celebrated across world museums for expressive black-iron brushwork over white slip ('white-ground black-flower' ware), the Cizhou kiln tradition has burned continuously in Pengcheng Town for over a millennium. At the Futian and Yandian kiln sites, visitors step inside cavernous dome kilns, wander lanes built from stacked cylindrical ceramic saggers, and try painting their own Cizhou motifs under local artisans' guidance.",
+      "visit_minutes": 120,
+      "best_time_zh": "建议上午游北响堂山石窟，午饭后14:30待遗址馆下午开馆时顺路探访彭城古镇（两地车程仅约20分钟）。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_congtai_park",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "丛台公园（武灵丛台）",
+      "name_en": "Congtai Park & Wuling Congtai Terrace",
+      "aliases_zh": [
+        "武灵丛台",
+        "古赵丛台"
+      ],
+      "aliases_en": [
+        "King Wuling's Terrace",
+        "Wu Ling Cong Tai"
+      ],
+      "address_zh": "河北省邯郸市丛台区中华北大街159号",
+      "address_en": "159 Zhonghua North St, Congtai District, Handan, Hebei",
+      "address_source": "official",
+      "district_zh": "丛台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/201110/14/WS5a29f2f5a3101a51ddf8dede.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinadaily.com.cn/a/201110/14/WS5a29f2f5a3101a51ddf8dede.html",
+        "https://govt.chinadaily.com.cn/s/202111/22/WS619b06dc498e6a12c120d132/handan.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与邯郸道历史文化街区（回车巷、学步桥）同处老城中轴，步行即可串联半日游。",
+      "subcategory": "history",
+      "hours_zh": "公园每日免费开放约05:30-21:30（台顶古建筑院落一般日间08:30-17:30开放，以园方公示为准）",
+      "hours_source": "https://www.chinadaily.com.cn/a/201110/14/WS5a29f2f5a3101a51ddf8dede.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式城市历史名园，公园大门票免费",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于2300多年前战国赵武灵王时期的军事歌舞高台",
+      "intro_short_en": "Built over 2,300 years ago by King Wuling of the State of Zhao to review cavalry and cour…",
+      "intro_long_zh": "武灵丛台相传始筑于战国赵武灵王时期（公元前325—前299年），因楼阁连聚成“丛”得名，是赵王检阅“胡服骑射”精锐骑兵与观赏歌舞的皇家台榭，李白、杜甫、白居易皆曾赋诗咏叹。现存高台为明清在古夯土基上重修的三层青砖高台，含武灵馆、回澜亭、据胜亭与七贤祠（纪念廉颇、蔺相如、赵奢等赵国名臣），出公园西门与南侧即可无缝步入邯郸道历史文化街区。",
+      "intro_long_en": "Rising amid willow-lined lakes in central Handan, Wuling Congtai dates back to the Warring States reign of King Wuling of Zhao—famous for adopting nomadic tunic attire and mounted archery. Rebuilt in brick during the Ming and Qing dynasties atop ancient rammed earth, the terrace houses shrines to Zhao heroes like Lin Xiangru and Lian Po and links directly to the Handandao historic pedestrian spine.",
+      "visit_minutes": 90,
+      "best_time_zh": "清晨体验邯郸市民戏曲晨练烟火，或傍晚登台远眺后直接步入紧邻的邯郸道赏夜景。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_east_railway_station",
+      "city": "handan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "邯郸东站（京广高铁冀南枢纽）",
+      "name_en": "Handan East Railway Station (HSR Hub)",
+      "aliases_zh": [
+        "邯郸高铁站",
+        "邯郸东高铁站"
+      ],
+      "aliases_en": [
+        "Handandong Railway Station",
+        "Handan East HSR Station"
+      ],
+      "address_zh": "河北省邯郸市丛台区秦皇大街（人民东路东端）",
+      "address_en": "Qinhuang St (eastern end of Renmin East Rd), Congtai District, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "丛台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意区分东郊高铁站“邯郸东站”与西侧复兴区普速老火车站“邯郸站”，高铁G字头全部停靠邯郸东站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_guangfu_ancient_city",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广府古城景区（杨露禅故居·武禹襄故居·弘济桥）",
+      "name_en": "Guangfu Ancient City (Moated Tai Chi Birthplace & Hongji Bridge)",
+      "aliases_zh": [
+        "永年广府古城",
+        "广平府古城"
+      ],
+      "aliases_en": [
+        "Guangfu Ancient Town",
+        "Yongnian Ancient City"
+      ],
+      "address_zh": "河北省邯郸市永年区广府镇广府古城（距邯郸主城区东北约20公里）",
+      "address_en": "Guangfu Town, Yongnian District, Handan, Hebei (~20 km northeast of downtown Handan)",
+      "address_source": null,
+      "district_zh": "永年区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202605/14/WS6a058d73a310942cc49ac45d.html",
+          "https://govt.chinadaily.com.cn/s/202111/22/WS619b06dc498e6a12c120d132/handan.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20261120/b02a118a45dd4ea59329d1acf579f467/c.html",
+        "https://cn.chinadaily.com.cn/a/202605/14/WS6a058d73a310942cc49ac45d.html",
+        "https://govt.chinadaily.com.cn/s/202111/22/WS619b06dc498e6a12c120d132/handan.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从邯郸东站打车前往广府古城仅约25-30分钟（比从老城区出发更顺路！）；一定不要漏掉东关外的全国重点文保单位弘济桥。",
+      "subcategory": "history",
+      "hours_zh": "古城街巷全天24小时免费开放；城墙及杨露禅故居、武禹襄故居等内部展馆常规约08:30-17:30（夜间偶有护城河光影游船与城墙夜游，以景区当日公告为准）",
+      "hours_source": "https://www.news.cn/local/20261120/b02a118a45dd4ea59329d1acf579f467/c.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城街区免大门票自由进出；城墙、杨露禅故居、武禹襄故居、广平府署等收费景点可在游客中心或现场扫码单购/买多景点联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "被万亩永年洼芦苇荷塘环抱的2600年北方水上孤城，杨式与武式太极拳发源地",
+      "intro_short_en": "A remarkable 2,600-year-old Ming-walled fortress floating inside vast reed wetlands—celeb…",
+      "intro_long_zh": "广府古城始筑于春秋、定型于明代，周长4.5公里的青砖城墙巍然耸立于16.8平方公里的永年洼湿地中央，护城河碧波荷苇环绕，被誉为“北国小江南”。这里是风靡全球的杨式太极拳宗师杨露禅、武式太极拳宗师武禹襄的故里，保留两大家族故居与清代广平府署；出东门约2.5公里处的滏阳河上，更横跨着与赵州安济桥结构同源的敞肩单孔石拱古桥——弘济桥，人少景绝。",
+      "intro_long_en": "Encircled by a 5-km moat and thousands of acres of Yongnian Marsh lotus and reed beds, Guangfu Ancient City is a uniquely preserved 'water fortress of the north.' Beyond walking or cycling atop its intact Ming-dynasty ramparts, visitors explore the former residences of Tai Chi founders Yang Luchan and Wu Yuxiang, then head 2.5 km east to admire Hongji Bridge—an exquisite open-spandrel stone arch bridge cousin to the famed Zhaozhou Bridge.",
+      "visit_minutes": 270,
+      "best_time_zh": "5-10月永年洼芦苇碧荷盈门，清晨看当地人在城墙打太极、傍晚赏护城河落日与夜景灯光秀。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_guangfu_taichi_workshop",
+      "city": "handan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广府古城太极拳晨练观摩与名家非遗研习体验",
+      "name_en": "Guangfu Ancient City Dawn Tai Chi Practice & Lineage Master Workshop",
+      "aliases_zh": [
+        "广府杨式武式太极拳体验",
+        "广府城墙晨练太极"
+      ],
+      "aliases_en": [
+        "Guangfu Taijiquan Experience",
+        "Yang & Wu Style Tai Chi Homeland Practice"
+      ],
+      "address_zh": "河北省邯郸市永年区广府古城南门城墙广场、杨露禅故居及古城内太极拳传习馆",
+      "address_en": "South Gate Rampart Plaza, Yang Luchan Former Residence & Tai Chi Academies inside Guangfu Ancient City, Yongnian District, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "永年区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202107/16/WS60f158d5498e6a12c12033e5/students-use-their-summer-to-practice-tai-chi.html",
+          "https://cn.chinadaily.com.cn/a/202605/14/WS6a058d73a310942cc49ac45d.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202107/16/WS60f158d5498e6a12c12033e5/students-use-their-summer-to-practice-tai-chi.html",
+        "https://cn.chinadaily.com.cn/a/202605/14/WS6a058d73a310942cc49ac45d.html",
+        "https://www.news.cn/local/20261120/b02a118a45dd4ea59329d1acf579f467/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请穿着宽松透气的衣裤与平底软底运动鞋；即便不懂中文，太极缓慢圆融的肢体示范也非常适合外国游客零基础模仿跟练。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "市民与拳师户外晨练通常在06:30-08:30；古城太极研习馆体验课日间09:00-17:30按预约排课",
+      "hours_source": "https://govt.chinadaily.com.cn/s/202107/16/WS60f158d5498e6a12c12033e5/students-use-their-summer-to-practice-tai-chi.html",
+      "intro_short_zh": "在全球习练人数最多的杨式太极拳祖庭，伴着晨雾与万亩荷塘在明代古城墙下跟随宗师传…",
+      "intro_short_en": "Practice Tai Chi at sunrise beside lotus-filled moats and Ming-dynasty ramparts in Guangf…",
+      "intro_long_zh": "当今世界传播最广的杨式太极拳（由广府人杨露禅自清道光年间传入北京发扬光大，并衍生出吴式太极）与儒雅严谨的武式太极拳（广府人武禹襄所创）均诞生于永年广府古城，“无分男女老幼，十人八九习太极”至今仍是这座北方水城的日常风景。海外旅客若在广府或邯郸住上一晚，次日清晨登上古城墙或漫步护城河畔跟随当地拳师呼吸吐纳，或预约一堂杨式/武式非遗传承人八法五步入门课，是极具东方生命哲学的独家记忆。",
+      "intro_long_en": "Yang-style Tai Chi—today the most widely practiced form of Taijiquan on earth—was carried to Beijing in the 19th century by Guangfu native Yang Luchan, while fellow townsman Wu Yuxiang codified Wu-style Tai Chi within these very walls. Joining local practitioners at dawn along the misty moat and Ming ramparts, or booking a private introductory session on Tai Chi breathing and silk-reeling posture at a local lineage academy",
+      "booking": "recommended",
+      "booking_channel_zh": "户外城墙/护城河广场晨练免费随喜跟练；名家传习馆基础呼吸与起势私教体验课可现场或委托酒店/旅行管家提前预约",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_hampton_railway_station",
+      "city": "handan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "邯郸高铁站希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Handan Railway Station",
+      "aliases_zh": [
+        "邯郸东方国际大厦希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton by Hilton Handan East Station"
+      ],
+      "address_zh": "河北省邯郸市丛台区东环路196号东方国际商务中心南楼",
+      "address_en": "South Tower, Oriental International Plaza, 196 Donghuan Rd, Congtai District, Handan, Hebei",
+      "address_source": "official",
+      "district_zh": "丛台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/zh-hans/hotels/hdghnhx-hampton-handan-railway-station/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hans/hotels/hdghnhx-hampton-handan-railway-station/",
+      "sources": [
+        "https://www.hilton.com/zh-hans/hotels/hdghnhx-hampton-handan-railway-station/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "自助洗衣烘干设施对长线跨省旅行者非常实用。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "靠近邯郸东站与市博物馆的希尔顿欢朋连锁酒店，提供标准化的外宾护照入住体验、Se…",
+      "intro_short_en": "A modern, reliable Hampton by Hilton near Handan East HSR Station and Handan Museum",
+      "intro_long_zh": "邯郸高铁站希尔顿欢朋酒店位于丛台区东环路东方国际大厦，2022年开业，兼顾前往邯郸东站乘高铁、北上永年广府古城及西进市博物馆的交通效率。酒店全系配备美国“Hampton Bed”标准舒达双专利床垫、24小时自助洗衣烘衣房、健身房及包含本地风味面食的免费中西热早餐，极适合连线京广高铁多城旅行的海外自由行旅客。",
+      "intro_long_en": "Conveniently located in Congtai District near both Handan East HSR Station and the highway heading north to Guangfu Ancient City, Hampton by Hilton Handan Railway Station delivers consistent international comfort—including signature Serta beds, complimentary hot breakfast, fitness facilities, and guest laundry.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_handandao_historic_block",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "邯郸道历史文化街区（回车巷·学步桥）",
+      "name_en": "Handandao Historic Cultural Block (Huiche Lane & Xuebu Bridge)",
+      "aliases_zh": [
+        "串城街",
+        "回车巷历史文化街区",
+        "学步桥"
+      ],
+      "aliases_en": [
+        "Chuancheng Street",
+        "Idiom Capital Historic Spine",
+        "Carriage-Turning Lane"
+      ],
+      "address_zh": "河北省邯郸市丛台区人民路与城内中街（串城街）南北轴线至北关街沁河学步桥",
+      "address_en": "North–south historic axis along Chengnei Middle St (Handandao) to Xuebu Bridge on Qin River, Congtai District, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "丛台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/politics/20250203/101cb04a96ef404f88d07d2f7a4fd532/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20250203/101cb04a96ef404f88d07d2f7a4fd532/c.html",
+        "https://app.xinhuanet.com/news/article.html?articleId=9610a94e1ee315de07a424b6b1e787a3"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "近年邯郸流行穿“战国袍”在丛台红墙与邯郸道拍照，街区内有多家妆造租赁体验店。",
+      "subcategory": "landmark",
+      "hours_zh": "历史街巷与回车巷、学步桥全天24小时开放（沿街展馆、文创与演出多在10:00-22:00活跃）",
+      "hours_source": "https://www.news.cn/politics/20250203/101cb04a96ef404f88d07d2f7a4fd532/c.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式城市历史街区与古桥遗址，免门票直接游览",
+        "booking_url": null
+      },
+      "intro_short_zh": "贯穿古赵王城南北的千年老街，一步一成语：走过蔺相如礼让廉颇的75米“回车巷”",
+      "intro_short_en": "Handan's revitalized historic spine connecting Warring States idiom landmarks—from narrow…",
+      "intro_long_zh": "邯郸孕育了超过1500条汉语成语典故，邯郸道历史文化街区（原串城街片区）沿战汉至明清古城中轴修旧如旧，南段保留长约75米的幽窄古巷“回车巷”及明万历碑亭（战国赵相蔺相如在此引车避让大将廉颇，成就“将相和”与“负荆请罪”佳话），中段毗邻武灵丛台与秦始皇诞生地纪念处，向北延伸至沁河上的明代多孔石桥“学步桥”。入夜后战国袍旅拍、沉浸式成语实景演艺与冀南小吃灯火通明。",
+      "intro_long_en": "Over 1,500 Chinese four-character idioms originated in ancient Handan. Running past Congtai Park, the restored Handandao Cultural Block links living idiom sites along a lively brick-and-stone pedestrian avenue: visitors step into 75-meter-long Huiche Lane—where Zhao Prime Minister Lin Xiangru famously yielded right-of-way to General Lian Po to preserve national unity—and continue north to the carved stone arches of Xuebu Bridge over the Qin Rive…",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚17:30至夜间21:30华灯亮起、战国袍巡游与街头演艺登场时最具穿越感。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_museum",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "邯郸市博物馆",
+      "name_en": "Handan Museum",
+      "aliases_zh": [
+        "邯郸博物馆新馆"
+      ],
+      "aliases_en": [
+        "Handan Municipal Museum"
+      ],
+      "address_zh": "河北省邯郸市丛台区人民东路399号（滏东大街与人民东路交汇处文化艺术中心西翼，龙湖公园对面）",
+      "address_en": "399 Renmin East Rd (west wing of Cultural Arts Center opposite Longhu Park), Congtai District, Handan, Hebei",
+      "address_source": "official",
+      "district_zh": "丛台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hdmuseum.cn/",
+          "https://govt.chinadaily.com.cn/s/201811/30/WS64488008498ea274927b9013/handan-museum.html"
+        ]
+      },
+      "official_url": "https://www.hdmuseum.cn/",
+      "sources": [
+        "https://www.hdmuseum.cn/",
+        "https://www.hdmuseum.cn/reserve/register/detail/00305",
+        "https://govt.chinadaily.com.cn/s/201811/30/WS64488008498ea274927b9013/handan-museum.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紧邻邯郸丛台温德姆酒店（步行可至），距邯郸东站仅约10-12分钟车程。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-21:00（20:30停止入馆，若遇冬令或临时调整以官网/公众号当日公告为准）；每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.hdmuseum.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，通过“邯郸市博物馆”官网或官方微信公众号实名预约（外籍游客可凭护照原件预约及现场核验入馆）",
+        "booking_url": "https://www.hdmuseum.cn/"
+      },
+      "intro_short_zh": "国家一级博物馆，一站纵览8000年磁山粟作文明、战国赵王陵青铜马、北朝佛像与宋…",
+      "intro_short_en": "A National First-Class Museum showcasing 8,000-year-old Cishan millet pottery",
+      "intro_long_zh": "邯郸市博物馆新馆坐落于人民东路文化艺术中心建筑群内，展陈面积逾1.5万平方米。常设《“甘丹”风华——邯郸历史文化陈列》与《磁州窑瓷器陈列》《方圆世界——中国历代钱币陈列》《邯郸古代石刻艺术陈列》四大重磅专题，从世界最早家鸡与粟作遗存磁山文化、战国赵都邯郸青铜车马器，到响堂山与邺城北朝佛造像、豪放洒脱的磁州窑白地黑花瓷枕，建议作为抵达邯郸后的第一站。",
+      "intro_long_en": "Housed in a monumental modern complex opposite Longhu Park, Handan Museum unpacks three millennia of urban civilization across 15,000 sqm of galleries. Highlights span Neolithic Cishan-culture grain storage vessels, Warring States Zhao bronze horses and weapons, serene 6th-century Buddhist stone sculptures, and bold black-on-white Cizhou stoneware pillows—making it the essential primer before visiting Guangfu, Xiangtangshan, or Yecheng.",
+      "visit_minutes": 150,
+      "best_time_zh": "全年皆宜；由于罕见支持晚间开放至21:00，白天去郊县逛完广府古城或响堂山回城后，晚上来刷博物馆时间利用率极高。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_wahuang_palace",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "娲皇宫景区（悬空娲皇阁·北齐摩崖刻经群）",
+      "name_en": "Wahuang Palace Scenic Area (Cliff-Hanging Pavilion & Northern Qi Sutras)",
+      "aliases_zh": [
+        "涉县娲皇宫",
+        "女娲宫",
+        "吊庙"
+      ],
+      "aliases_en": [
+        "Palace of Nüwa",
+        "Nuwa Temple Shexian"
+      ],
+      "address_zh": "河北省邯郸市涉县索堡镇唐王峧山（凤凰山）",
+      "address_en": "Mount Tangwangjiao (Fenghuang Hill), Suobao Town, Shexian County, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "涉县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/201812/19/WS5ce75af6498e079e68021923/palace-of-nvwa-handan.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/201812/19/WS5ce75af6498e079e68021923/palace-of-nvwa-handan.html",
+        "https://govt.chinadaily.com.cn/s/202111/22/WS619b06dc498e6a12c120d132/handan.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "涉县距邯郸市区约100公里（车程约1.5小时），可与同在涉县的八路军一二九师纪念馆或太行石头古村王金庄串联一日包车游。",
+      "subcategory": "history",
+      "hours_zh": "常规约08:00-18:00（17:30停止入园，冬夏季微调，以景区当日公示为准）",
+      "hours_source": "https://govt.chinadaily.com.cn/s/201812/19/WS5ce75af6498e079e68021923/palace-of-nvwa-handan.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区游客中心或官方微信平台购票（上山可徒步石阶或选乘观光索道）",
+        "booking_url": null
+      },
+      "intro_short_zh": "以八根粗铁链悬系于太行绝壁之上的三层“活楼吊庙”",
+      "intro_short_en": "A breathtaking National 5A cliffside sanctuary in the Taihang Mountains featuring a three…",
+      "intro_long_zh": "娲皇宫坐落于邯郸西部涉县太行山东麓绝壁之上，是中国规模最大、肇建最早的奉祀人文始祖女娲的古建筑群。核心奇观“娲皇阁”凌空托筑于北齐石窟之上，背靠险崖并以八条铁索系于崖顶铁桩，游客登楼时楼体微有弹性颤动，故称“活楼、吊庙”。阁旁摩崖之上镌刻着6部共13.7万余字的北齐佛教石经，书法雄健、字字生风，历史与视觉冲击力极强。",
+      "intro_long_en": "Clinging dramatically to a sheer limestone precipice in Shexian County, Wahuang Palace honors the creator goddess Nüwa on a site first carved under the Northern Qi dynasty (550–577). Its three-story Wahuang Pavilion rests atop rock-cut caves and is anchored directly into the cliff face by eight massive iron chains, beside sheer stone walls inscribed with over 130,000 characters of 6th-century Buddhist scriptures.",
+      "visit_minutes": 180,
+      "best_time_zh": "4-10月太行山翠绿与深秋红叶季风景壮阔（农历三月初一至十八女娲祭典庙会香客极多，喜清静者建议避开庙会高峰）。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_wyndham_congtai",
+      "city": "handan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "邯郸丛台温德姆酒店",
+      "name_en": "Wyndham Handan Congtai",
+      "aliases_zh": [
+        "邯郸温德姆酒店"
+      ],
+      "aliases_en": [
+        "Wyndham Congtai Handan"
+      ],
+      "address_zh": "河北省邯郸市丛台区人民东路510号",
+      "address_en": "510 Renmin East Rd, Congtai District, Handan, Hebei",
+      "address_source": "official",
+      "district_zh": "丛台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wyndhamhotels.com/zh-cn/wyndham/handan-china/wyndham-handan-congtai"
+        ]
+      },
+      "official_url": "https://www.wyndhamhotels.com/zh-cn/wyndham/handan-china/wyndham-handan-congtai",
+      "sources": [
+        "https://www.wyndhamhotels.com/zh-cn/wyndham/handan-china/wyndham-handan-congtai"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "晚上散步即可前往附近的龙湖公园与邯郸市博物馆（周二至周日夜场开至21:00）。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "人民东路中轴上的国际五星品牌旗舰酒店，2022年新近开业",
+      "intro_short_en": "Handan's flagship international 5-star hotel on Renmin East Road (opened 2022)",
+      "intro_long_zh": "邯郸丛台温德姆酒店坐落于丛台区东西主轴人民东路510号，设178间现代宽敞客房及套房，配备中西自助餐厅、大堂酒廊与健身设施。酒店位置极佳：向西步行或起步价即抵国家一级馆邯郸市博物馆、约10分钟抵丛台公园与邯郸道，向东不到10分钟车程即达京广高铁邯郸东站，是国际旅客探索古赵与北朝文化的理想大本营。",
+      "intro_long_en": "Opened in 2022 along Handan's central Renmin East boulevard, Wyndham Handan Congtai offers 178 contemporary rooms and suites, Western and Chinese dining, and seamless foreign-passport check-in—ideally positioned between Handan East HSR Station (under 10 minutes east) and Handan Museum / Congtai Park to the west.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_xiangtangshan_grottoes",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "响堂山石窟（北响堂山·南响堂山及数字展示中心）",
+      "name_en": "Xiangtangshan Grottoes (Northern Qi Imperial Cave Temples)",
+      "aliases_zh": [
+        "北响堂山石窟",
+        "南响堂山石窟",
+        "峰峰响堂山"
+      ],
+      "aliases_en": [
+        "Mount Xiangtang Grottoes",
+        "Xiangtangshan Buddhist Caves"
+      ],
+      "address_zh": "河北省邯郸市峰峰矿区和村镇鼓山（北响堂山景区）及临水镇纸坊村（南响堂山景区）",
+      "address_en": "Mount Gushan, Hecun Town (North Caves) & Linshui Town (South Caves), Fengfeng Mining District, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "峰峰矿区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/201908/16/WS5d5645c2498ebcb1905787d8/xiangtangshan-cave-complex.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/201908/16/WS5d5645c2498ebcb1905787d8/xiangtangshan-cave-complex.html",
+        "https://www.news.cn/tech/20220317/e5159a6ca8d34923b49734e0d465055b/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距邯郸市区西南约40-50分钟车程；先参观山脚数字展示中心和宋砖塔遗迹，再乘景交车或徒步登半山石窟，看懂程度翻倍。",
+      "subcategory": "history",
+      "hours_zh": "常规约08:00-17:30（约16:30-17:00停止售检票，视季节微调，以景区当日公示为准）",
+      "hours_source": "https://govt.chinadaily.com.cn/s/201908/16/WS5d5645c2498ebcb1905787d8/xiangtangshan-cave-complex.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "北响堂山或南响堂山游客中心现场购票（北响堂上山电瓶车可按体力选乘）",
+        "booking_url": null
+      },
+      "intro_short_zh": "北齐高氏皇室倾力开凿的皇家佛教石窟群，承上启下连接魏晋秀骨清像与隋唐丰满圆润",
+      "intro_short_en": "Magnificent 6th-century Northern Qi imperial Buddhist cave temples carved high into Mount…",
+      "intro_long_zh": "响堂山石窟始凿于北齐（550-577年），当时北齐都城邺城（今临漳）与陪都晋阳（今太原）往来必经鼓山，北齐文宣帝高洋遂在此营造皇家石窟与行宫。北响堂山腰绝壁上的大佛洞（北洞）、释迦洞、刻经洞气魄雄浑，中心塔柱覆钵塔形制与《唐邕写经碑》冠绝北朝；山脚响堂山石窟数字展示中心更与芝加哥大学等海外机构学术联动，通过3D扫描复刻使百年前流散欧美博物馆的佛首与原窟造像实现“数字重聚”。",
+      "intro_long_en": "Carved between AD 550 and 577 along the royal corridor linking the Northern Qi capitals of Ye and Jinyang, Xiangtangshan ('Mountain of Echoing Halls') represents the pinnacle of 6th-century Chinese Buddhist sculpture. High on Mount Gushan, the Northern Caves feature monumental central-pillar shrines and deeply incised sutra steles",
+      "visit_minutes": 210,
+      "best_time_zh": "春秋两季登鼓山视野通透，下午斜阳照入半山石窟门楣光影绝美；非常适合与同在峰峰矿区的彭城磁州窑组合成一日游。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_handan_yecheng_archaeological_museum",
+      "city": "handan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "邺城考古博物馆（及铜雀三台遗址公园）",
+      "name_en": "Yecheng Archaeological Museum & Bronze Sparrow Terrace Ruins",
+      "aliases_zh": [
+        "临漳邺城考古博物馆",
+        "北朝佛像考古博物馆",
+        "铜雀三台"
+      ],
+      "aliases_en": [
+        "Ye City Archaeological Museum",
+        "Tongquetai Ruins Park"
+      ],
+      "address_zh": "河北省邯郸市临漳县邺城遗址区（香菜营乡邺镇村一带，毗邻铜雀三台遗址公园）",
+      "address_en": "Yecheng Archaeological Site Zone, Xiangcaiying Township, Linzhang County, Handan, Hebei",
+      "address_source": null,
+      "district_zh": "临漳县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/politics/20240726/d3e9798551ce40c7835b828d59746493/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20240726/d3e9798551ce40c7835b828d59746493/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距邯郸东站向南打车约45-50分钟；临漳县城的邺城博物馆（通史馆）与遗址区的“邺城考古博物馆（佛造像专馆）”是两座不同场馆，看顶级汉白玉佛像请认准“邺城考古博物馆”。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日约09:00-17:30（17:00停止入馆）；每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.news.cn/politics/20240726/d3e9798551ce40c7835b828d59746493/c.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "邺城考古博物馆凭有效身份证件/护照免费登记入馆（不远处铜雀三台遗址公园另行现场购票入园）",
+        "booking_url": null
+      },
+      "intro_short_zh": "六朝古都邺城（曹魏至北齐）原址之上的宝藏考古馆，因集中展出惊艳绝伦的北吴庄窖藏…",
+      "intro_short_en": "Built beside Cao Cao's ancient capital of Ye in Linzhang County",
+      "intro_long_zh": "位于邯郸临漳县的邺城曾先后作为曹魏、后赵、冉魏、前燕、东魏、北齐六朝都城，首创“中轴对称、先规划后建设”的都城范式并深刻影响隋唐长安与日本平城京。邺城考古博物馆珍藏2012年北吴庄佛教造像埋藏坑出土的东魏北齐汉白玉背屏式造像，镂空龙树背光与千年朱金彩绘纤毫毕现，艺术水准与青州龙兴寺造像并称双璧；馆外西侧不远即为曹操建安文学圣地“铜雀三台遗址公园”（现存金凤台夯土台基等遗存）。",
+      "intro_long_en": "For nearly four centuries from Cao Cao's late Han/Cao Wei court through the Northern Qi dynasty, Ye (Yecheng) reigned as North China's political and Buddhist capital—pioneering the symmetrical grid urban plan later adopted by Tang Chang'an. Yecheng Archaeological Museum showcases breathtaking open-work white-marble Buddhist statues retaining original 1,500-year-old gilding and pigment from the 2012 Beiwuzhuang discovery",
+      "visit_minutes": 180,
+      "best_time_zh": "全年周二至周日皆宜，人流极少、观展沉浸感极强；距河南安阳殷墟亦仅半小时车程，极适合邯郸—安阳跨省古都连线。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

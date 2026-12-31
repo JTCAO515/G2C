@@ -34,7 +34,7 @@
 | Shanghai Museum East | Shanghai | Not published | Not published | Tuesday | Official only (0% commission) | 2026-12-15 |
 | Suzhou Museum (Main Branch) | Suzhou | 7 days | 08:00 | Monday | Official only (0% commission) | 2026-12-28 |
 | Humble Administrator's Garden | Suzhou | 7 days | Not published | No regular closure | Official primary | 2026-12-28 |
-| Humble Administrator's Garden Night Tour (Zhuozheng Wenya) | Suzhou | Not published | Not published | Check official notice | Official primary | 2026-12-28 |
+| Humble Administrator's Garden Night Tour (Zhuozheng Wenya) | Suzhou | Not published | Not published | Monday | Official primary | 2026-12-30 |
 | Sanxingdui Museum | Deyang (Guanghan / near Chengdu) | 5 days | 20:00 | No regular closure | Official only (0% commission) | 2026-12-28 |
 | Nanjing Museum | Nanjing | 7 days | 18:00 | Monday | Official only (0% commission) | 2026-12-28 |
 | Sun Yat-sen Mausoleum | Nanjing | Not published | Not published | Monday | Official only (0% commission) | 2026-12-30 |
@@ -53,7 +53,7 @@
 | Potala Palace | Lhasa | Not published | Not published | Monday | Official only (0% commission) | 2026-12-30 |
 | Harbin Ice and Snow World | Harbin | Not published | Not published | No regular closure | Official primary | 2026-12-30 |
 | Summer Palace | Beijing | Not published | Not published | No regular closure | Official primary | 2026-12-30 |
-| Temple of Heaven Park (with Hall of Prayer Combo) | Beijing | Not published | Not published | No regular closure | Official primary | 2026-12-28 |
+| Temple of Heaven Park (with Hall of Prayer Combo) | Beijing | Not published | Not published | No regular closure | Official primary | 2026-12-30 |
 | Lama Temple (Yonghegong) | Beijing | 10 days | 08:00 | No regular closure | Official only (0% commission) | 2026-12-28 |
 | Shanghai Astronomy Museum | Shanghai | 3 days | 09:30 | Monday | Official only (0% commission) | 2026-12-28 |
 | Shanghai Disney Resort | Shanghai | 30 days | Not published | No regular closure | Official primary | 2026-12-28 |

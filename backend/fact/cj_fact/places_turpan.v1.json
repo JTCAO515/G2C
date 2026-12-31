@@ -330,6 +330,210 @@
       }
     },
     {
+      "id": "pl_tp_turpan_grape_valley_ich_bazaar",
+      "city": "turpan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "葡萄沟景区自治区级“非遗集市”（新疆非遗巴扎）",
+      "name_en": "Grape Valley Autonomous-Region ICH Bazaar (Xinjiang Heritage Market)",
+      "aliases_zh": [
+        "葡萄沟非遗集市",
+        "吐鲁番新疆非遗巴扎"
+      ],
+      "aliases_en": [
+        "Grape Valley Intangible Heritage Bazaar Turpan"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区葡萄沟风景区非遗集市展销区",
+      "address_en": "ICH Bazaar Zone, Grape Valley Scenic Area, Gaochang District, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xinjiang.gov.cn/wlt/tzgg/202305/627763f977fe4348b36f879db0d26282.shtml",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106707/202103/34ef07f8d4a24cc586e7c8253e57b178.shtml",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106706/202609/a82df0bcf82c4c7aa6d2f623861deb4f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于葡萄沟景区内的自治区级挂牌非遗手作集市，入内游览需持葡萄沟景区门票。",
+      "subcategory": "ich_bazaar",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新疆首个进景区自治区级非遗集市，展销土陶、花毡与维吾尔刺绣",
+      "intro_short_en": "Xinjiang's pioneering official ICH bazaar showcasing pottery, felt rugs & embroidery.",
+      "intro_long_zh": "列入新疆维吾尔自治区文化和旅游厅官方公示名单的“葡萄沟景区非遗集市”，是新疆首个落户国家5A级景区的常态化非遗巴扎。集市汇聚维吾尔族模制法土陶烧制、传统花毡印染、刺绣、柳编等非遗代表性传承人驻场展示手作技艺并提供正宗非遗伴手礼零售。",
+      "intro_long_en": "Officially accredited by the Xinjiang Department of Culture and Tourism as one of the region's first Intangible Cultural Heritage Bazaars, the Grape Valley ICH Market brings together resident master artisans demonstrating and selling molded Uyghur pottery, printed felt textiles, embroidery, and willow ware.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_grape_valley_visitor_center",
+      "city": "turpan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "葡萄沟国家5A级风景区游客服务中心（票务、摆渡车与防暑驿站）",
+      "name_en": "Grape Valley 5A Scenic Area Visitor Service Center",
+      "aliases_zh": [
+        "葡萄沟游客中心"
+      ],
+      "aliases_en": [
+        "Grape Valley Tourist Information & Shuttle Hub Turpan"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区葡萄沟风景区入口游客服务中心",
+      "address_en": "Main Entrance Visitor Service Center, Grape Valley Scenic Area, Gaochang District, Turpan",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xinjiang.gov.cn/wlt/tzgg/202305/627763f977fe4348b36f879db0d26282.shtml",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106706/202609/a82df0bcf82c4c7aa6d2f623861deb4f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与葡萄沟景区自然观光本体区分，专指入口综合游客中心与区间车换乘枢纽。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家5A级葡萄沟门户服务中心，集成护照购票、区间车换乘与空调避暑",
+      "intro_short_en": "5A Grape Valley entrance visitor hub with ticket desks, shuttles & cooling lounge.",
+      "intro_long_zh": "葡萄沟南北纵深约8公里，夏季谷外日照强烈。位于景区南入口的官方游客服务中心按国家5A级标准设有空调休息大厅、外籍护照人工售票窗口、区间摆渡车始发站、导览咨询台与便民服务设施，也是丝绸之路吐鲁番葡萄节重要游客接待集散枢纽。",
+      "intro_long_en": "Because Grape Valley stretches roughly 8 km north-to-south, its 5A entrance Visitor Service Center serves as an essential air-conditioned gateway providing passport ticketing, valley shuttle-bus boarding, shade-cooled rest lounges, and official sightseeing guidance.",
+      "services_zh": "5A景区护照人工购票、峡谷区间车统一换乘、空调避暑休憩与旅游问询服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_jiaohe_night_tour_show",
+      "city": "turpan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "交河故城《夜游交河》大型沉浸式实景光影诗画演艺",
+      "name_en": "Jiaohe Ruins 'Night Tour of Jiaohe' Immersive Light & Poetry Show",
+      "aliases_zh": [
+        "夜游交河实景演出",
+        "交河故城夜间沉浸演艺"
+      ],
+      "aliases_en": [
+        "Night Tour of Jiaohe Ancient City Live Performance"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区亚尔镇交河故城世界文化遗产景区夜游专线",
+      "address_en": "Night-Tour Route, Jiaohe Ruins UNESCO Site, Ya'er Town, Gaochang District, Turpan",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/xj/202507/t20250722_961324.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "交河故城夜间演艺与光影游览需单独购票，游览时严禁跨越步道触摸或踩踏生土夯筑遗存。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "避开盛夏白昼高温、在千年土筑遗址中行进观赏的《夜游交河》光影诗乐秀",
+      "intro_short_en": "Evening walk-through light, music & poetry performance amid UNESCO Jiaohe Ruins.",
+      "intro_long_zh": "经文化和旅游部报道推介的吐鲁番夜间文旅王牌项目《夜游交河》，在严格保护生土建筑遗产前提下，每晚通过微光投影、边塞唐诗吟诵、十二木卡姆器乐与丝路飞天乐舞活化两千年前车师与安西都护府历史，同时完美避开吐鲁番白昼极端高温，每日限流预约入园。",
+      "intro_long_en": "Featured by China's Ministry of Culture and Tourism, 'Night Tour of Jiaohe' transforms the 2,000-year-old earthen city ruins after sunset with low-impact architectural lighting, Tang frontier poetry, Muqam music, and Silk Road dance—offering a cool, limited-capacity alternative to scorching daytime heat.",
+      "booking": "required",
+      "booking_channel_zh": "交河故城官方微信公众号或游客服务中心实名限量预约夜游专场票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_mulberry_paper_workshop",
+      "city": "turpan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "吐鲁番维吾尔族桑皮纸国家级非遗手工作坊与文创坊",
+      "name_en": "Turpan Uyghur Mulberry-Bark Paper National ICH Craft Studios",
+      "aliases_zh": [
+        "高昌桑皮纸非遗体验坊",
+        "吐鲁番桑皮纸书画文创店"
+      ],
+      "aliases_en": [
+        "Turpan Mulberry Paper Living-Fossil Workshops"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区及鄯善县桑皮纸非遗传承工坊片区",
+      "address_en": "Gaochang District & Shanshan County Mulberry-Paper ICH Studio Zone, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/15652/",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106706/202307/0214ae0bd8a24a32b43af8eb0ea32233.shtml",
+        "https://mx.china-embassy.gov.cn/dshd/202604/t20260425_11899620.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "桑皮纸书签、笔记本与卷轴画重量极轻且不怕挤压，非常适合国际长途背包及航空旅客携带。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "被誉为“纸中活化石”的国家级非遗吐鲁番桑皮纸手作体验与文创工坊",
+      "intro_short_en": "National ICH Uyghur mulberry-bark paper studios offering handmade paper art & lamps.",
+      "intro_long_zh": "吐鲁番“维吾尔族桑皮纸制作技艺”列入第一批国家级非物质文化遗产名录，以桑树内皮经削皮、浸泡、锅煮、捶捣、发酵、抄纸、晾晒制成，防虫耐腐、千年不褪。当地高昌区等非遗工坊不仅开放古法捶捣抄纸体验，还将桑皮纸创新转化为书画卷纸、彩绘装饰画与艺术灯饰。",
+      "intro_long_en": "Inscribed on China's first National Intangible Cultural Heritage list and hailed as a 'living fossil of papermaking', Turpan's Uyghur mulberry-bark paper is hand-beaten and sun-dried from inner mulberry bark into archival calligraphy sheets, painted wall art, and lightweight lanterns.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_tp_turpan_north_station",
       "city": "turpan",
       "category": "hub",
@@ -343,8 +547,8 @@
         "Turpanbei Station",
         "Turpan High-Speed Rail Station"
       ],
-      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区大河沿镇附近（距市区约12公里）",
-      "address_en": "Near Daheyan (~12 km northwest of downtown), Gaochang District, Turpan, Xinjiang",
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区吐鲁番北站（按票面站名核实）",
+      "address_en": "Turpan North Railway Station, Gaochang District, Turpan, Xinjiang. Match the station name on your ticket.",
       "address_source": null,
       "district_zh": "高昌区",
       "nearest_metro": null,
@@ -358,7 +562,8 @@
       },
       "official_url": "https://www.12306.cn/",
       "sources": [
-        "https://www.12306.cn/"
+        "https://www.12306.cn/",
+        "https://www.xinjiang.gov.cn/xinjiang/jhgh/201708/227b862fdee34ba29fc0d98f80705180.shtml"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -375,12 +580,10 @@
         "For day trips from Urumqi, licensed drivers can pick up directly outside Turpan North."
       ],
       "foreigner_tips_zh": [
-        "12306购票务必认准高铁「吐鲁番北站」，不要误买距市区逾45公里、交通不便的普速「吐鲁番站」。",
-        "进出新疆高铁站安检及实名核验较细，请随身携护照原件并预留至少45分钟候车。"
+        "核对车票写的是吐鲁番北站还是吐鲁番站。大河沿镇的吐鲁番站与吐鲁番北站不同。打车时出示票面站名。"
       ],
       "foreigner_tips_en": [
-        "Book 'Turpan North' (HSR), never the distant conventional 'Turpan' station 45 km away.",
-        "Keep your passport handy and arrive at least 45 minutes early for station security checks."
+        "Match the full station name on your ticket. Turpan North (吐鲁番北站) is different from Turpan Station (吐鲁番站) in Daheyan. Show your driver the station name."
       ],
       "location": {
         "wgs84": {
@@ -400,6 +603,257 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tp_turpan_north_station_tourist_hub",
+      "city": "turpan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "吐鲁番北站旅游集散与景区直通接驳服务中心",
+      "name_en": "Turpan North HSR Station Tourist Distribution & Scenic Transfer Desk",
+      "aliases_zh": [
+        "吐鲁番北站游客咨询中心",
+        "吐鲁番高铁站景区旅游专线服务点"
+      ],
+      "aliases_en": [
+        "Turpan North Station Tourist Information & Bus Desk"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区吐鲁番北站出站广场综合旅游服务区",
+      "address_en": "Arrivals Plaza Tourist Service Area, Turpan North HSR Station, Gaochang District, Turpan",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xjdrc.xinjiang.gov.cn/xjfgw/c112381/202510/1f5bbabda03846c0908535bccafb2d0e.shtml",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/xj/202507/t20250722_961324.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "吐鲁番北站出站旅游换乘与正规出行咨询中心，可查询景区班车与合规包车信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随吐鲁番北站动车进出站时段运行",
+      "hours_source": null,
+      "intro_short_zh": "兰新高铁吐鲁番北站出站地面公交、景区接驳与合规包车咨询服务点",
+      "intro_short_en": "Arrivals tourist transit & authorized charter inquiry desk at Turpan North HSR Station.",
+      "intro_long_zh": "吐鲁番北站距离乌鲁木齐高铁仅约1小时，且紧邻交河故城与吐鲁番交河机场。出站广场旅游集散与地面换乘服务区为大批自乌鲁木齐当日往返或过境的中外散客提供公交线路引导、正规营运出租车/一日游包车识别指引与防暑出行咨询，规避站外无证拉客风险。",
+      "intro_long_en": "Just one hour by high-speed rail from Urumqi and minutes from Jiaohe Ruins, the Turpan North Station arrivals tourist desk guides day-trippers and international visitors to municipal buses, metered taxis, and licensed day-charter vehicles while warning against unlicensed touts.",
+      "services_zh": "高铁出站公交与出租车换乘引导、吐鲁番一日游路线咨询及合规营运车辆指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_p15_lvzhou_boc",
+      "city": "turpan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行吐鲁番市绿洲路支行",
+      "name_en": "Bank of China Turpan Lüzhou Road Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吐鲁番市高昌区绿洲中路391号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/875/882/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/875/882/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高昌区绿洲中路391号",
+      "intro_short_en": "391 Lüzhou Middle Road, Gaochang District",
+      "intro_long_zh": "中国银行吐鲁番市绿洲路支行位于吐鲁番市高昌区绿洲中路391号。",
+      "intro_long_en": "Bank of China Turpan Lüzhou Road Branch is listed at 391 Lüzhou Middle Road, Gaochang District.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_peoples_hospital",
+      "city": "turpan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "吐鲁番市人民医院（核心公立综合医院防暑急诊与就医导航）",
+      "name_en": "Turpan People's Hospital (Municipal Public Hospital Navigation)",
+      "aliases_zh": [
+        "吐鲁番人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Turpan"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区示范区院区（吐鲁番市人民医院新院区）",
+      "address_en": "Demonstration New Zone Campus, Gaochang District, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wjw.hunan.gov.cn/wjw/xxgk/gzdt/zyxw_1/202610/t20261020_34085068.html",
+        "https://hn.rednet.cn/content/2019/11/27/6263344.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "审慎如实表述为市级核心公立综合医院；新疆门诊作息与北京时间存在时差习惯（但急诊24小时接诊），携护照原件挂号。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；门诊按新疆作息时段排班",
+      "hours_source": null,
+      "intro_short_zh": "湖南省组团式援疆对口支持的吐鲁番核心公立医院导航（急救拨120）",
+      "intro_short_en": "Turpan's main municipal public hospital backed by Hunan medical teams; dial 120 in crisis.",
+      "intro_long_zh": "吐鲁番市人民医院始建于1978年，在中南大学湘雅医院及湖南省多家三甲医院长期“组团式”医疗援疆支持下迁入高昌区现代化新院区，为全市规模最大的公立综合急救与医疗中心。夏季吐鲁番地表温度极高，如遇重度中暑或突发急症请立即直拨120；本条目仅作非临床导航。",
+      "intro_long_en": "Supported long-term by Xiangya Hospital and Hunan medical-aid teams in its modern Gaochang campus, Turpan People's Hospital is the city's primary public emergency and general hospital. In extreme summer heatstroke or medical emergencies, dial 120 immediately; strictly non-clinical navigation.",
+      "services_zh": "市级核心公立综合医院24小时急诊（含夏季高温中暑急救）与门诊导航；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_raisin_dry_fruit_bazaar",
+      "city": "turpan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "吐鲁番高昌城区干鲜瓜果与葡萄干规范交易巴扎",
+      "name_en": "Turpan Gaochang Regulated Raisin & Dried-Fruit Bazaar",
+      "aliases_zh": [
+        "吐鲁番大巴扎干果交易区",
+        "高昌葡萄干特产市场"
+      ],
+      "aliases_en": [
+        "Turpan Raisin & Dried Fruit Specialty Market"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区老城路及核心商贸巴扎片区",
+      "address_en": "Laocheng Road & Central Bazaar Quarter, Gaochang District, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xjdrc.xinjiang.gov.cn/xjfgw/c112381/202510/1f5bbabda03846c0908535bccafb2d0e.shtml",
+        "https://mx.china-embassy.gov.cn/dshd/202604/t20260425_11899620.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "新疆巴扎传统常用“公斤（1kg）”标价，选购散装干果前请先与商户确认单价单位并复核公平秤；出境旅客请核实目的地海关对干果坚果的检疫限制。",
+      "subcategory": "specialty_market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高昌主城区百余种晾房天然葡萄干、桑葚干与民族织物规范集贸巴扎",
+      "intro_short_en": "Downtown Gaochang bazaar offering dozens of shade-dried Turpan raisin varieties & nuts.",
+      "intro_long_zh": "吐鲁番素以“葡萄之乡”享誉丝路，高昌主城区大型商贸巴扎集中展销当地刺孔晾房自然热风阴干的无核白、香妃红、黑加仑等数十种优质葡萄干及巴旦木、哈密瓜干，配套现场封装邮寄服务，与已收录的青年路餐饮夜市形成日间特产采购互补。",
+      "intro_long_en": "Downtown Gaochang's main dry-goods bazaar showcases Turpan's signature shade-house-dried seedless green, flame-red, and muscat raisins alongside sun-dried mulberries and almonds, with vacuum-sealing and domestic courier shipping counters on site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_tp_turpan_shengdian_silkroad_show",
+      "city": "turpan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《吐鲁番盛典》大型丝路历史与维吾尔民俗歌舞秀",
+      "name_en": "'Turpan Grand Ceremony' Silk Road & Uyghur Folk Dance Spectacular",
+      "aliases_zh": [
+        "吐鲁番盛典演艺",
+        "丝绸之路盛典系列·吐鲁番盛典"
+      ],
+      "aliases_en": [
+        "Turpan Shengdian Cultural Stage Show"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区文化旅游演艺剧场（以当季售票公告剧场为准）",
+      "address_en": "Gaochang District Cultural Performance Theater, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://czt.xinjiang.gov.cn/xjczt/c115019/202408/c6fcf2e030ca4e8e956e28fd6c57d9ec.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "冬季淡季可能停演休整，出行前请核对剧场当季演出场次。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新疆丝路“盛典”系列室内歌舞剧，集中演绎纳孜库姆与高昌丝路传奇",
+      "intro_short_en": "Indoor Silk Road theatrical dance production featuring Turpan Nazikum & Muqam.",
+      "intro_long_zh": "列入新疆官方“旅游+演艺”重点推介矩阵的《吐鲁番盛典》，在恒温舒适的室内剧场空间内，融合高昌丝路商旅历史、坎儿井生命传奇与吐鲁番特有的国家级非遗“纳孜库姆”幽默歌舞、麦西热甫欢庆场面，有效填补吐鲁番酷暑午后与夜间的室内文化娱乐需求。",
+      "intro_long_en": "Highlighted among Xinjiang's signature 'Tourism + Performing Arts' productions, Turpan Grand Ceremony stages vibrant Silk Road history, Karez oasis lore, and exuberant local Nazikum and Meshrep folk dances inside an air-conditioned theater.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧场现场窗口或官方授权旅游演艺票务平台预订",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     }
   ]

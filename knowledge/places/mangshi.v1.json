@@ -1,0 +1,527 @@
+{
+  "version": "g2c-places.1",
+  "city": "mangshi",
+  "places": [
+    {
+      "id": "pl_mangshi_airport_lum",
+      "city": "mangshi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "德宏芒市国际机场（LUM）",
+      "name_en": "Dehong Mangshi International Airport (LUM)",
+      "aliases_zh": [
+        "芒市机场",
+        "德宏芒市机场"
+      ],
+      "aliases_en": [
+        "Mangshi Airport",
+        "LUM Airport"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市风平镇（距芒市广场市中心仅约6.5-7公里）",
+      "address_en": "Fengping Town (~6.5 km southwest of downtown Mangshi Square), Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": null,
+      "district_zh": "芒市风平镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.baoshan.gov.cn/info/23706/9809884.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.baoshan.gov.cn/info/23706/9809884.htm",
+        "https://www.longling.gov.cn/info/5624/100881.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "机场到达出口即可呼叫正规出租车/网约车前往市区，也有发往瑞丽、腾冲方向的城际机场快线商务车可现场咨询。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_baisite_paoluda_food",
+      "city": "mangshi",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "百思特美食城与勐巴娜西小吃圈（泡鲁达·缅甸甩粑粑·鲜榨牛油果汁）",
+      "name_en": "Baisite (Best) Food Court & Mengbanaxi Snack Quarter (Paoluda & Tropical Drinks)",
+      "aliases_zh": [
+        "百思特美食城",
+        "勐巴娜西美食城",
+        "芒市泡鲁达"
+      ],
+      "aliases_en": [
+        "Best Food City Mangshi",
+        "Paoluda Snack Hall"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市斑色路4号（百思特美食城，联动周边勐巴娜西美食街区）",
+      "address_en": "4 Banse Rd (Baisite Food Court) & nearby Mengbanaxi Food Streets, Mangshi, Dehong, Yunnan",
+      "address_source": "official",
+      "district_zh": "芒市中心城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/20261023/86386fe5cc914b719a6755ea5461b23b/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/20261023/86386fe5cc914b719a6755ea5461b23b/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "泡鲁达甜度偏高，点单时可向店家提出“少炼乳”；舂鸡脚默认放本地小米辣极辣，不能吃辣请务必声明“微辣或不放辣”。",
+      "subcategory": "street_food",
+      "hours_zh": "约10:00-23:00（午后下午茶与晚间时段最热闹）",
+      "hours_source": null,
+      "intro_short_zh": "芒市老牌小吃集合地标，一站集齐冰爽椰奶面包干“泡鲁达”、绵密纯牛油果汁、炼乳缅…",
+      "intro_short_en": "Mangshi's legendary open-air snack hall famous for icy coconut-and-rusk Paoluda dessert",
+      "intro_long_zh": "位于斑色路4号的百思特美食城（以及同城齐名的勐巴娜西美食城）浓缩了芒市与缅甸交融的舌尖风情。几乎每桌必点一杯源自缅甸传入德宏的招牌冰品“泡鲁达”——冰镇椰奶与炼乳打底，铺满西米、紫糯米、寒天冻与烤椰丝，顶上斜插一片浸满椰香仍外酥内软的缅甸干面包片；再配上一杯不兑水的浓稠德宏现打牛油果汁、刚出锅淋满炼乳的鸡蛋甩粑粑、甘梅撒粉番石榴与柠檬舂鸡脚，堪称嗜酸甜辣食客的天堂。",
+      "intro_long_en": "Located at 4 Banse Road near Xinwanchang, Baisite Food Court is ground zero for Mangshi's beloved Sino-Burmese snack culture. Order an icy glass of `Paoluda`—sweet coconut milk layered with sago pearls, purple sticky rice, toasted coconut flakes, and a crunchy Burmese toasted bread rusk that soaks up the broth—paired with ultra-thick fresh Dehong avocado juice, flaky condensed-milk `shuaibaba` roti, and fiery lime-pounded chicken feet.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_dai_ancient_town",
+      "city": "mangshi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "芒市傣族古镇（夜游演艺与非遗傣陶傣锦体验区）",
+      "name_en": "Mangshi Dai Ancient Town",
+      "aliases_zh": [
+        "傣族古镇"
+      ],
+      "aliases_en": [
+        "Dai Ancient Town Mangshi"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市金塔大街南段（雷牙让山脚下，近勐焕大金塔上山路）",
+      "address_en": "South Jinta Ave (at the foot of Leiyarang Mountain), Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": null,
+      "district_zh": "芒市城区东南",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/20261023/86386fe5cc914b719a6755ea5461b23b/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/20261023/86386fe5cc914b719a6755ea5461b23b/c.html",
+        "https://www.news.cn/travel/20251223/35bfd2a11d4141f39082d7055cfccf8a/c.html",
+        "https://www.chinadaily.com.cn/a/202304/13/WS6437b7ada31057c47ebb9f76_5.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与勐焕大金塔、银塔处于同一东南动线，安排在同一天傍晚最省交通时间。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "街区全天24小时开放（商户、非遗工坊与夜间歌舞活动集中于17:30-23:00）",
+      "hours_source": null,
+      "intro_short_zh": "依雷牙让山麓而建的傣泰风情夜游街区，汇聚灯笼夜市、篝火“嘎伴光”圆圈舞以及慢轮…",
+      "intro_short_en": "A vibrant open-air Dai cultural quarter at the foot of Leiyarang Mountain featuring lante…",
+      "intro_long_zh": "芒市傣族古镇以传统傣王宫与傣家干栏式飞檐建筑为蓝本打造，是国家级夜间文化和旅游消费集聚区。白天相对清幽，可深入街巷里的非遗展示工坊体验古老的慢轮制陶、彩色傣锦织造与傣银手工；每逢夜幕降临，数千盏暖黄灯笼点亮水系与街巷，广场常设热闹的篝火晚会与“嘎伴光”集体欢舞，游客与当地人手牵手踏鼓起舞，节日感拉满。",
+      "intro_long_en": "Built in classic Dai royal-roof architectural style right below Menghuan Golden and Silver Pagodas, Mangshi Dai Ancient Town transforms into a glowing national night-tourism hub after sunset. Visitors browse tropical street snacks, try slow-wheel Dai pottery and traditional Dai brocade weaving workshops, and join locals in lively evening bonfire `Gabanguang` circle dances.",
+      "booking": "none",
+      "booking_channel_zh": "免门票入园，非遗手作（慢轮傣陶、傣锦体验）、傣装旅拍与餐饮按消费结算",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_dehong_museum",
+      "city": "mangshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "德宏州博物馆",
+      "name_en": "Dehong Prefectural Museum",
+      "aliases_zh": [
+        "德宏傣族景颇族自治州博物馆"
+      ],
+      "aliases_en": [
+        "Dehong Museum"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市金孔雀大街38号（近芒市广场）",
+      "address_en": "38 Jinkongque Ave (near Mangshi Square), Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": "official",
+      "district_zh": "芒市中心城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ynxc.gov.cn/html/2025/whxdfocus_0519/3024438.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/whxdfocus_0519/3024438.html",
+        "https://ynswtzb.gov.cn/info/36735"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "门口金孔雀大街与芒市广场两侧种满高大王棕与大叶榕，是芒市非常有东南亚度假感的骑行和街拍路段。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.ynxc.gov.cn/html/2025/whxdfocus_0519/3024438.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证或护照现场核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "一馆读懂南方丝绸之路（蜀身毒道）、滇缅公路历史以及德宏傣、景颇、阿昌、德昂、傈…",
+      "intro_short_en": "Dehong's free prefectural museum showcasing the ancient Southern Silk Road",
+      "intro_long_zh": "坐落于金孔雀大街的德宏州博物馆紧邻芒市广场，馆舍融合傣族与景颇族建筑符号。馆内系统呈现了距今两千余年经德宏通往缅甸印度的“蜀身毒道”（南方丝绸之路）历史文物、铜壁关热带雨林犀鸟等珍稀生态复原景箱，以及傣族贝叶经与剪纸、景颇族“目瑙纵歌”礼仪服饰、德昂族酸茶与阿昌族户撒刀锻制技艺。",
+      "intro_long_en": "Situated near Mangshi Square on Jinkongque Avenue, Dehong Prefectural Museum introduces the rich crossroads heritage of western Yunnan. Exhibits span ancient Southern Silk Road trade relics, hornbill and tropical rainforest dioramas from Tongbiguan Nature Reserve, palm-leaf Buddhist scriptures, Jingpo Munao Zongge festival regalia, De'ang fermented sour tea, and Achang Husa bladesmithing.",
+      "visit_minutes": 75,
+      "best_time_zh": "适合正午13:00-15:30户外阳光最烈时入馆清凉看展，出馆后步行可至芒市广场拍棕榈大道。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_mengbanaxi_garden",
+      "city": "mangshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "勐巴娜西珍奇园",
+      "name_en": "Mengbanaxi Exotic Botanical & Petrified Wood Garden",
+      "aliases_zh": [
+        "芒市珍奇园"
+      ],
+      "aliases_en": [
+        "Mengbanaxi Exotics Garden",
+        "Mengbanaxi Rare Garden"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市勇罕街29号",
+      "address_en": "29 Yonghan St, Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": "official",
+      "district_zh": "芒市中心城区东南",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ynswtzb.gov.cn/info/36735"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://ynswtzb.gov.cn/info/36735"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "园区绿植极茂密，夏季游览请提前喷涂驱蚊水；园内另藏有周恩来总理纪念亭与多座奇石馆值得细看。",
+      "subcategory": "landmark",
+      "hours_zh": "约08:00-18:30（以景区售票处当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区正门售票窗口或主流旅游平台购票（成人参考票价约40元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "汇集亿万年硅化木树化玉、千年古榕紫薇、巨型根雕与散养孔雀漫步的亚热带奇花异木园…",
+      "intro_short_en": "A lush National 4A subtropical garden in central Mangshi famed for 200-million-year-old j…",
+      "intro_long_zh": "“勐巴娜西”在傣语中意为“神奇、美丽、富饶的地方”。这座国家4A级园林在亚热带三角梅、鸡蛋花与参天古榕掩映下，珍藏着国内罕见的数百吨级远古硅化木与温润通透的树化玉展馆、百年古茶树、千年古苏铁与巨型乌木根雕；草坪与林间小径上更有数十只散养孔雀悠闲踱步，热带边城气息扑面而来。",
+      "intro_long_en": "Named after a Dai phrase meaning 'wondrous and fertile land,' Mengbanaxi Exotic Garden blends a shaded tropical arboretum with museum halls housing massive prehistoric petrified tree trunks and translucent jadeized wood (`shuhuayu`). Visitors stroll beneath towering banyans, bougainvillea archways, and centuries-old cycads while free-roaming peacocks fan their feathers across the lawns.",
+      "visit_minutes": 120,
+      "best_time_zh": "全年繁花不断；上午09:00-11:30光线柔和凉爽、孔雀最活跃，适合避开正午酷热。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_menghuan_golden_pagoda",
+      "city": "mangshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "勐焕大金塔",
+      "name_en": "Menghuan Grand Golden Pagoda",
+      "aliases_zh": [
+        "芒市大金塔",
+        "雷牙让山大金塔"
+      ],
+      "aliases_en": [
+        "Menghuan Shwedagon Pagoda",
+        "Menghuan Golden Pagoda"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市仙池路雷牙让山顶（孔雀湖畔，距市中心约4-5公里）",
+      "address_en": "Summit of Leiyarang Mountain, Xianchi Rd, Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": null,
+      "district_zh": "芒市城区东南（雷牙让山）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202408/12/WS66b96a86a3104e74fddb97d5_3.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202408/12/WS66b96a86a3104e74fddb97d5_3.html",
+        "https://www.news.cn/travel/20251223/35bfd2a11d4141f39082d7055cfccf8a/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从大金塔侧门步行数分钟即可抵达隔壁勐焕银塔，强烈建议“先金塔、后银塔看日落与夜景”串联游览。",
+      "subcategory": "landmark",
+      "hours_zh": "约08:00-22:00（傍晚亮灯后夜景尤为金碧辉煌，以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口或主流旅游平台购票（成人参考票价40元；与隔壁勐焕银塔分属两个独立售票口）",
+        "booking_url": null
+      },
+      "intro_short_zh": "矗立于雷牙让山之巅的76米亚洲标志性空心南传佛教大金塔，金顶钟铎随风清响",
+      "intro_short_en": "Crowning Leiyarang Mountain, this gleaming 76-meter hollow Dai Theravada Buddhist golden…",
+      "intro_long_zh": "芒市傣语古称“勐焕”（意为“黎明之城”），高约76米的勐焕大金塔巍峨屹立于城东南孔雀湖畔的雷牙让山巅，被誉为中国第一金佛塔及亚洲代表性空心佛塔。八角攒尖式的金色塔身四周环绕着16座小塔与迦楼罗、白象、金鸡阿鸾瑞兽雕塑，既承载着当地傣族信众虔诚的南传佛教信仰，也是登高饱览芒市城市全景与晚霞的头号地标。",
+      "intro_long_en": "Mangshi's ancient Dai name, Menghuan, means 'City of Dawn,' and its 76-meter Menghuan Grand Golden Pagoda gleams atop Leiyarang Mountain as China's premier hollow Theravada Buddhist stupa. Framed by mythical Naga serpents, white elephants, and chimes swaying in the tropical breeze, its hilltop terrace offers panoramic views over the palm-lined Mangshi valley.",
+      "visit_minutes": 90,
+      "best_time_zh": "16:30-19:30入园最佳，可一次收获夕阳暖金光影与入夜亮灯后的璀璨金塔夜景；4月中旬泼水节期间朝拜氛围最盛。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_menghuan_silver_pagoda",
+      "city": "mangshi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "勐焕银塔",
+      "name_en": "Menghuan Silver Pagoda",
+      "aliases_zh": [
+        "芒市大银塔",
+        "勐焕大银塔"
+      ],
+      "aliases_en": [
+        "Mangshi Silver Pagoda"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市仙池路58号雷牙让山顶（紧邻勐焕大金塔）",
+      "address_en": "58 Xianchi Rd, Leiyarang Mountain, Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": "official",
+      "district_zh": "芒市城区东南（雷牙让山）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202501/10/WS6780b802498eec7e1f72cef8/discover-the-menghuan-silver-pagoda-in-mangshi.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202501/10/WS6780b802498eec7e1f72cef8/discover-the-menghuan-silver-pagoda-in-mangshi.html",
+        "https://www.news.cn/travel/20251223/35bfd2a11d4141f39082d7055cfccf8a/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "山顶晚间下山高峰期网约车可能需要排队等候10-15分钟，也可顺坡下山前往山脚下的傣族古镇用餐夜游。",
+      "subcategory": "landmark",
+      "hours_zh": "约08:00-22:30（约22:00停止入场，以景区现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口购票或主流旅游平台购买（成人参考票价40元，亦可购买金银双塔组合联票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "与大金塔交相辉映的纯白圣洁佛塔，素雅银白塔林与天空之镜观景台在晚霞与月色下宛如…",
+      "intro_short_en": "A serene, snow-white and silver-filigree Buddhist pagoda complex beside the Golden Pagoda…",
+      "intro_long_zh": "勐焕银塔与勐焕大金塔同处雷牙让山巅，如果说大金塔尽显华贵庄严，通体纯白辅以精湛傣族银饰雕花的勐焕银塔则呈现空灵素净的圣洁美学。由于采用实心塔身结构，园区环绕主塔布局了层次分明的白色小塔群、月亮花环与开阔观景露台，傍晚粉紫色晚霞映衬白塔、远处芒市万家灯火渐次亮起时极具视觉震撼力。",
+      "intro_long_en": "Standing just across the ridge from the Golden Pagoda atop Leiyarang Mountain, Menghuan Silver Pagoda contrasts dazzling gold with pure white masonry and delicate Dai silverwork motifs. Surrounded by concentric white spire courts and west-facing viewing terraces, it is Mangshi's premier vantage point for golden-hour sunsets and twilight city lights.",
+      "visit_minutes": 90,
+      "best_time_zh": "日落前1小时至天黑亮灯时段（约17:30-20:00）；晴天午后白色塔面反光极强，务必佩戴墨镜与做好防晒。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_north_bus_terminal",
+      "city": "mangshi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "芒市汽车客运北站（大瑞铁路保山站公铁联运与腾冲瑞丽换乘枢纽）",
+      "name_en": "Mangshi North Bus Terminal (Baoshan HSR-to-Bus Overland Transfer Hub)",
+      "aliases_zh": [
+        "芒市客运北站",
+        "芒市保山高铁接驳客运站"
+      ],
+      "aliases_en": [
+        "Mangshi North Coach Station",
+        "Mangshi Overland Bus Hub"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市团结大街118号（去往瑞丽方向短途班车亦常停靠城南三棵树客运站）",
+      "address_en": "118 Tuanjie Ave, Mangshi, Dehong Prefecture, Yunnan",
+      "address_source": "official",
+      "district_zh": "芒市城区北侧",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ynrd.gov.cn/html/2026/szyw2025_0305/4044863.html?show=2025new",
+          "https://yn.chinadaily.com.cn/a/202304/03/WS642a88c5a3102ada8b2369be.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynrd.gov.cn/html/2026/szyw2025_0305/4044863.html?show=2025new",
+        "https://yn.chinadaily.com.cn/a/202304/03/WS642a88c5a3102ada8b2369be.html",
+        "https://www.longyang.gov.cn/info/16315/14152469.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前往中缅边境瑞丽或畹町时沿途可能遇边防例行查验，外籍旅客请随身携带有效护照与签证原件（勿放在托运行李箱底）以便配合核验。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mangshi_xinwanchang_night_market",
+      "city": "mangshi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "新玩厂夜市文创街区",
+      "name_en": "Xinwanchang ('Funny Factory') Creative Quarter & Night Market",
+      "aliases_zh": [
+        "新玩厂",
+        "芒市新玩厂夜市"
+      ],
+      "aliases_en": [
+        "Xinwanchang Night Market",
+        "Funny Factory Mangshi"
+      ],
+      "address_zh": "云南省德宏傣族景颇族自治州芒市阔时路与斑色路交汇片区（原1956年芒市机械厂旧址）",
+      "address_en": "Near Kuoshi Rd & Banse Rd (former 1956 Mangshi Machinery Factory site), Mangshi, Dehong, Yunnan",
+      "address_source": null,
+      "district_zh": "芒市中心城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/20261023/86386fe5cc914b719a6755ea5461b23b/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/20261023/86386fe5cc914b719a6755ea5461b23b/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "“芒市”标志性大字打卡墙就在新玩厂街区内，傍晚蓝调时刻刚亮灯时拍照排队较少。",
+      "subcategory": "show",
+      "hours_zh": "园区全天开放（夜市小吃摊、酒吧与Livehouse主要于18:30-次日00:30营业）",
+      "hours_source": null,
+      "intro_short_zh": "由1956年老机械厂红砖车间改造的复古霓虹潮流夜市",
+      "intro_short_en": "Mangshi's trendiest retro-industrial night market converted from a 1956 machinery factory…",
+      "intro_long_zh": "如果说傣族古镇主打传统民族风情，位于市中心的“新玩厂”则是芒市最具年轻活力的复古工业风夜生活主场。街区完整保留了1956年芒市机械厂斑驳的红砖锯齿厂房，挂满极具东南亚街头感的复古霓虹灯牌与“芒市”大字涂鸦墙，数百家摊位与店铺囊括了傣味烧烤、酸木瓜蘸辣椒热带鲜切水果、泰式奶茶、缅甸小吃以及驻唱Livehouse。",
+      "intro_long_en": "Housed inside the red-brick workshops of the 1956 Mangshi Machinery Factory in central Mangshi, Xinwanchang pairs nostalgic industrial architecture and bold 'Mangshi' graffiti walls with hundreds of sizzling night-market stalls. Evening crowds graze on lemongrass grilled pork, chili-dusted tropical fruits, Myanmar milk tea, craft beer, and indie live-music sets.",
+      "booking": "none",
+      "booking_channel_zh": "免费开放街区，各摊位普遍支持移动支付",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

@@ -62,6 +62,840 @@
       }
     },
     {
+      "id": "pl_anshun_anshun_batik_retail_workshops",
+      "city": "anshun",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "安顺国家级非遗苗族与布依族蜡染手工文创工坊街区",
+      "name_en": "Anshun National ICH Batik Artisan Retail & Creative Studios",
+      "aliases_zh": [
+        "安顺蜡染非遗文创专卖工坊",
+        "西秀区蜡染手工艺品集市"
+      ],
+      "aliases_en": [
+        "Anshun Traditional Indigo Batik Craft Shops"
+      ],
+      "address_zh": "贵州省安顺市西秀区儒林路与历史文化街区非遗蜡染工坊展销片区",
+      "address_en": "Rulin Road & Historic District Batik Artisan Retail Zone, Xixiu District, Anshun",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14301.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gz/202303/t20230323_940860.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "天然植物蓝靛织物首次洗涤可能有轻微浮色，属正常工艺特征，建议冷水单独手洗。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "首批国家级非遗“东方第一染”天然蓝靛手工冰纹蜡染文创专营",
+      "intro_short_en": "First-batch National ICH hand-drawn indigo batik textiles & craft boutiques.",
+      "intro_long_zh": "安顺素有“蜡染之乡”美誉，安顺蜡染技艺列入第一批国家级非物质文化遗产名录。城区非遗工坊坚持铜刀点蜡与植物蓝靛浸染工艺，呈现独特天然冰纹肌理，提供茶席、丝巾、帆布包等便携现代文创，辨识度极高。",
+      "intro_long_en": "Celebrated as China's 'Hometown of Batik' and inscribed in the first batch of National Intangible Cultural Heritage, Anshun's artisan batik boutiques craft copper-knife beeswax designs dyed in natural indigo, producing one-of-a-kind 'ice-crackle' scarves, bags, and table runners.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_guomao_shopping_center",
+      "city": "anshun",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "安顺新大十字国贸百货商圈",
+      "name_en": "Anshun Xindashizi Guomao Department Store Commercial Hub",
+      "aliases_zh": [
+        "安顺国贸购物中心",
+        "新大十字国贸百货"
+      ],
+      "aliases_en": [
+        "Guomao Mall Anshun"
+      ],
+      "address_zh": "贵州省安顺市西秀区中华南路与中华东路交汇新大十字商圈（国贸百货）",
+      "address_en": "Xindashizi Commercial Hub, Zhonghua South & East Rd Area, Xixiu District, Anshun",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=ACD1A0ECEC497BD3070819FB147AD63A"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时段以商场现场公示为准；支付以微信、支付宝、银联卡及人民币现金最为顺畅。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安顺主城新大十字核心综合百货商圈，便于旅途装备与伴手礼补给",
+      "intro_short_en": "Core downtown department store hub at Xindashizi for travel gear & gifts.",
+      "intro_long_zh": "坐落于安顺市西秀区新大十字核心商业地段，以国贸百货等主力零售业态为核心，涵盖品牌服饰、户外防雨用品、商超日用及贵州名茶特产专柜，紧邻顾府街与安顺文庙，是主城区最成熟的现代购物补给节点。",
+      "intro_long_en": "Anchored by Guomao Department Store at the Xindashizi intersection in central Xixiu District, this downtown commercial hub offers apparel, rain gear for waterfall excursions, supermarket essentials, and Guizhou tea gift counters within walking distance of Gufu Street.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_huangguoshu_night_tour",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "夜游黄果树（大瀑布沉浸式光影民俗夜游）",
+      "name_en": "Huangguoshu Waterfall Immersive Light & Folk Night Tour",
+      "aliases_zh": [
+        "黄果树大瀑布夜游"
+      ],
+      "aliases_en": [
+        "Night Tour of Huangguoshu Waterfall"
+      ],
+      "address_zh": "贵州省安顺市黄果树旅游区大瀑布景区（夜游检票入口）",
+      "address_en": "Great Waterfall Scenic Zone, Huangguoshu Tourism Area, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "镇宁布依族苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cul/2024/10-22/10305663.shtml",
+        "https://gz.cri.cn/2025-04-25/a345da40-2265-6b52-2314-e968398a675e.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "峡谷水雾较大且夜间台阶湿滑，建议穿着防滑鞋并备好轻便雨衣。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "5A峡谷大瀑布沉浸式光影与布依民俗真人演艺夜游",
+      "intro_short_en": "Immersive canyon projection & Bouyei folk live-performance night tour at the falls.",
+      "intro_long_zh": "全国首个以5A级自然峡谷大瀑布为载体的沉浸式光影夜游项目，运用山体投影、雾森光束与布依族铜鼓歌舞真人互动演艺，串联“千彩映水”等光影主题区，展现与日间截然不同的夜间飞瀑奇观，实行独立夜场票制。",
+      "intro_long_en": "China's first immersive light-and-performance night tour set inside a 5A natural waterfall canyon, combining cliffside projection mapping, mist lighting, and live Bouyei bronze-drum folk performances around Huangguoshu Great Waterfall under a separate evening ticket.",
+      "booking": "required",
+      "booking_channel_zh": "官方“安旅通”微信/支付宝小程序实名预约夜游专属门票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_huangguoshu_visitor_center",
+      "city": "anshun",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黄果树景区票务游客服务中心（护照换票与行李寄存点）",
+      "name_en": "Huangguoshu Scenic Area Visitor Service Center (Passport Desk & Luggage)",
+      "aliases_zh": [
+        "黄果树新城票务中心游客服务大厅"
+      ],
+      "aliases_en": [
+        "Huangguoshu Official Visitor & Luggage Storage Center"
+      ],
+      "address_zh": "贵州省安顺市黄果树旅游区迎宾大道票务及游客集散服务中心",
+      "address_en": "Yingbin Avenue Ticket & Visitor Service Center, Huangguoshu Tourism Area, Anshun",
+      "address_source": null,
+      "district_zh": "镇宁布依族苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35065&curId=10",
+        "https://gz.cri.cn/2025-04-25/a345da40-2265-6b52-2314-e968398a675e.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "黄果树三大子景点间相距数公里，强烈建议将拉杆箱寄存于总游客中心后再乘景区观光车入园。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "黄果树官方总集散大厅，提供护照实名票务核验、观光车换乘与行李寄存",
+      "intro_short_en": "Main Huangguoshu visitor center for passport ticket check, shuttles & luggage.",
+      "intro_long_zh": "黄果树景区游客服务中心是游览大瀑布、天星桥与陡坡塘三大片区的官方总入口，设有外籍护照人工核验综合服务窗口、景区环保观光车总发车区及大厅智能/大件行李寄存服务，方便当日高铁往返旅客寄存行李箱轻装游览。",
+      "intro_long_en": "Serving as the central gateway to Great Waterfall, Tianxingqiao, and Doupotang zones, Huangguoshu Visitor Service Center houses dedicated service desks for foreign passport ticket activation, unified eco-bus boarding, and luggage storage lockers for day-trippers.",
+      "services_zh": "护照人工票务实名绑定、三大景点观光车统一换乘、大件与智能柜行李寄存及咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_p15_guomao_nike",
+      "city": "anshun",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "安顺国贸购物中心耐克运动店",
+      "name_en": "Nike Sport at Anshun Guomao Shopping Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "安顺市西秀区塔山路国贸购物中心负1楼NK",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nike.com/retail/s/POUSHENG%E8%B4%B5%E5%B7%9E%E5%AE%89%E9%A1%BA%E5%B8%82%E8%A5%BF%E8%B7%AF%E5%9B%BD%E8%B4%B8NIKE%20SPORT-M",
+      "sources": [
+        "https://www.nike.com/retail/s/POUSHENG%E8%B4%B5%E5%B7%9E%E5%AE%89%E9%A1%BA%E5%B8%82%E8%A5%BF%E8%B7%AF%E5%9B%BD%E8%B4%B8NIKE%20SPORT-M"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "与一楼Kicks Lounge分开识别，未核营业及库存。",
+      "subcategory": "sportswear",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "塔山路国贸购物中心负1楼NK",
+      "intro_short_en": "NK on B1 of Guomao Shopping Centre on Tashan Road",
+      "intro_long_zh": "安顺国贸购物中心耐克运动店位于安顺市西秀区塔山路国贸购物中心负1楼NK。",
+      "intro_long_en": "Nike Sport at Anshun Guomao Shopping Centre is listed at NK on B1 of Guomao Shopping Centre on Tashan Road.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_p15_huangguoshu_boc",
+      "city": "anshun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行安顺市黄果树大街支行",
+      "name_en": "Bank of China Anshun Huangguoshu Avenue Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "安顺市西秀区黄果树大街北侧人和苑5、6、7、8幢1层48及49号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/800/803/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/800/803/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "黄果树大街北侧人和苑一层",
+      "intro_short_en": "Level 1 of Renheyuan, north side of Huangguoshu Avenue",
+      "intro_long_zh": "中国银行安顺市黄果树大街支行位于安顺市西秀区黄果树大街北侧人和苑5、6、7、8幢1层48及49号。",
+      "intro_long_en": "Bank of China Anshun Huangguoshu Avenue Branch is listed at Level 1 of Renheyuan, north side of Huangguoshu Avenue.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_peoples_hospital",
+      "city": "anshun",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "安顺市人民医院（三级甲等公立医院导航）",
+      "name_en": "Anshun People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "安顺市人民医院黄果树大街总院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Anshun City"
+      ],
+      "address_zh": "贵州省安顺市西秀区黄果树大街片区（安顺市人民医院新院区）",
+      "address_en": "Huangguoshu Avenue Area, Xixiu District, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nhc.gov.cn/yzygj/c100068/202403/e0328f505bcc47619e464148b2304dc0/files/1732871019315_14550.docx",
+        "https://www.gz.gov.cn/xw/zwlb/bmdt/swsjkwyh/content/post_9115254.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开地址与急诊联络方式，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安顺市龙头公立三级甲等综合医院急诊与挂号导航（急救直拨120）",
+      "intro_short_en": "Anshun's flagship Grade-3A public general hospital navigation; dial 120.",
+      "intro_long_zh": "安顺市人民医院坐落于西秀区黄果树大街主干道片区，为安顺市综合实力领先的公立三级甲等综合医院及区域急危重症救治中心。外籍旅客可持护照至门诊或24小时急诊部登记挂号，紧急救护请直接拨打120。",
+      "intro_long_en": "Located along Huangguoshu Avenue in Xixiu District, Anshun People's Hospital is the city's leading Grade-3A public general hospital and regional emergency referral center. International travelers must present a valid passport for registration; dial 120 for emergency ambulance aid.",
+      "services_zh": "公立三级甲等综合医院24小时急诊与门诊挂号导航（紧急医疗救援直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w37a_batik",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "安顺蜡染博物馆",
+      "name_en": "Anshun Batik Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "安顺经开区南航路",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南航路的蜡染专题博物馆。",
+      "intro_short_en": "A batik museum on Nanhang Road.",
+      "intro_long_zh": "南航路的蜡染专题博物馆。二楼设动手体验馆，查询当期接待和材料安排。",
+      "intro_long_en": "A batik museum on Nanhang Road. The second floor has a hands-on space. Ask about sessions and materials.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w37a_carver",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "屯雕工作室",
+      "name_en": "Tunpu Carving Studio",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "旧州西街",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html",
+        "https://www.yp.gov.cn/contents/2026/12/18/receive-0982b74e-ae7c-4b4b-bbe4-0cb8bfd70b99.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "旧州西街的地戏木雕工作室。",
+      "intro_short_en": "A Dixi woodcarving studio on Jiuzhou West Street.",
+      "intro_long_zh": "旧州西街的地戏木雕工作室。传承人鲍波开设过面具彩绘课，先问当期安排。",
+      "intro_long_en": "A Dixi woodcarving studio on Jiuzhou West Street. Carver Bao Bo has offered mask painting. Check current sessions first.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w37a_dixi",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "天龙屯堡演武堂",
+      "name_en": "Tianlong Tunpu Yanwu Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "天龙屯堡",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "平坝区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天龙屯堡内的地戏演出场所。",
+      "intro_short_en": "A Dixi performance hall in Tianlong Tunpu.",
+      "intro_long_zh": "天龙屯堡内的地戏演出场所。演武堂旁另有体验馆，观演和学习招式分别确认。",
+      "intro_long_en": "A Dixi performance hall in Tianlong Tunpu. A nearby venue offers hands-on activities. Confirm performance and practice separately.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w37a_jiuzhou",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "旧州古镇非遗体验馆",
+      "name_en": "Jiuzhou Heritage Experience Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "旧州古镇",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西秀区旧州古镇的手工体验馆。",
+      "intro_short_en": "A heritage workshop venue in Jiuzhou Old Town.",
+      "intro_long_zh": "西秀区旧州古镇的手工体验馆。体验内容包括传统造纸、活字拓印和刺绣，项目另核。",
+      "intro_long_en": "A heritage workshop venue in Jiuzhou Old Town. Activities include papermaking, movable type printing and embroidery.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w37a_mask",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "屯堡木缘阁",
+      "name_en": "Tunpu Muyuan Pavilion",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "安顺古城黉学坝路16号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安顺古城的地戏面具彩绘体验点。",
+      "intro_short_en": "A Dixi mask painting venue in Anshun Old Town.",
+      "intro_long_zh": "安顺古城的地戏面具彩绘体验点。本地称面具为脸子，按黉学坝路门牌查找。",
+      "intro_long_en": "A Dixi mask painting venue in Anshun Old Town. Ask for lianzi, the local term for the masks, on Hongxueba Road.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w37a_nuo",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "傩雕体验馆",
+      "name_en": "Jiuzhou Nuo Carving Experience Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "旧州古镇",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "旧州古镇的傩雕体验场所。",
+      "intro_short_en": "A Nuo carving venue in Jiuzhou Old Town.",
+      "intro_long_zh": "旧州古镇的傩雕体验场所。介绍列出地戏身段与唱腔学习，需先确认课程。",
+      "intro_long_en": "A Nuo carving venue in Jiuzhou Old Town. The guide mentions Dixi movement and singing. Verify lessons first.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_w89s_youxi",
+      "city": "anshun",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "安顺古城有戏茶馆",
+      "name_en": "Youxi Teahouse Anshun",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "安顺市安顺古城儒林路104号安顺记忆馆内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gzxw.gov.cn/xdhnc/31906",
+        "https://gzas.wenming.cn/myzas/202608/t20260805_9318973.html",
+        "https://gzas.wenming.cn/myzas/202502/t20250228_8836144.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "安顺文明网两条链接从 HTTPS 跳转至 HTTP，另有贵州宣传网的历史说书报道。请向场馆核对实际服务。",
+      "subcategory": "teahouse",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "位于安顺记忆馆内的有戏茶馆。",
+      "intro_short_en": "Youxi Teahouse inside the Anshun Memory Museum.",
+      "intro_long_zh": "前往儒林路104号安顺记忆馆，在馆内询问有戏茶馆。公开报道曾介绍屯堡商贾故事，具体场次和茶馆营业请向馆方核实。",
+      "intro_long_en": "Ask for Youxi Teahouse inside the Anshun Memory Museum at 104 Rulin Road. Local coverage described stories about Tunpu merchants. Check any performances and opening times with the venue.",
+      "cuisine_zh": "茶饮",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_west_station_transfer_hub",
+      "city": "anshun",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "安顺西站旅游直通车集散与旅客换乘服务中心",
+      "name_en": "Anshun West HSR Station Tourist Shuttle & Transfer Service Center",
+      "aliases_zh": [
+        "安顺西客运枢纽站旅游直通车中心",
+        "安顺西站景区换乘中心"
+      ],
+      "aliases_en": [
+        "Anshun West Station Huangguoshu Shuttle Hub"
+      ],
+      "address_zh": "贵州省安顺市经济技术开发区幺铺镇安顺西站出站综合客运换乘区",
+      "address_en": "Exit Integrated Passenger Transfer Zone, Anshun West Railway Station, Anshun",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/sh/2025/07-30/10456321.shtml",
+        "https://www.chinanews.com.cn/m/cj/2016/12-21/8101013.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请认准站内官方标识引导前往客运枢纽售票厅乘车，切勿轻信站外广场私人拉客承诺的“免票带入园”。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安顺西高铁出站零换乘直达黄果树与龙宫的官方旅游直通车集散点",
+      "intro_short_en": "Zero-transfer official shuttle bus center linking Anshun West HSR to Huangguoshu.",
+      "intro_long_zh": "依托沪昆高铁与安六高铁安顺西站建设的出站综合旅游换乘服务区，开行直达黄果树大瀑布、龙宫及天龙屯堡等核心景区的官方县际班线与景区直通车，提供现场购票、路线问询及大客流延时接驳保障，避免出站黑车揽客。",
+      "intro_long_en": "Integrated directly outside the arrivals hall of Anshun West High-Speed Railway Station, this official tourist transport center operates direct shuttle buses to Huangguoshu Waterfall and Longgong Caves, offering ticket counters and travel inquiries for safe, seamless transfers.",
+      "services_zh": "高铁出站“零换乘”黄果树/龙宫官方旅游直通车购票、县际班线接驳与问询服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_zaihui_xiyou_show",
+      "city": "anshun",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《再回西游》大型实景仙幻剧（陡坡塘夜游演艺）",
+      "name_en": "Back to Journey to the West Live Outdoor Fantasy Show (Doupotang)",
+      "aliases_zh": [
+        "黄果树陡坡塘《再回西游》实景演出"
+      ],
+      "aliases_en": [
+        "Zaihui Xiyou Live Show Huangguoshu"
+      ],
+      "address_zh": "贵州省安顺市黄果树旅游区陡坡塘瀑布景区实景演艺区",
+      "address_en": "Doupotang Waterfall Scenic Zone, Huangguoshu Tourism Area, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "镇宁布依族苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gz.cri.cn/2025-04-25/a345da40-2265-6b52-2314-e968398a675e.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "演出全程户外步行观演结合看台观赏，对白为中文但视觉特效直观，外籍观众亦易理解。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "86版《西游记》陡坡塘瀑布取景地大型全息山水实景夜游剧",
+      "intro_short_en": "Holographic outdoor night show staged at the iconic Doupotang Waterfall.",
+      "intro_long_zh": "《再回西游》以1986版电视剧《西游记》片尾曲取景地陡坡塘瀑布为天然山水舞台，融合裸眼全息影像、机械威亚与真人沉浸式走位演艺，重构经典西游名场面，与大瀑布夜游共同构成黄果树“白+黑”双核夜间演艺体验。",
+      "intro_long_en": "Staged directly at Doupotang Waterfall—famous as the filming backdrop of the 1986 TV classic 'Journey to the West'—this outdoor night production blends naked-eye holographic projection, aerial wirework, and roving live actors along the illuminated riverbanks.",
+      "booking": "required",
+      "booking_channel_zh": "官方“安旅通”小程序预约《再回西游》夜场演出票（护照旅客至综合窗口换票）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_anshun_anshun_zhenning_bobotang_craft",
+      "city": "anshun",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "镇宁波波糖非遗传统糕点展销工坊",
+      "name_en": "Zhenning Bobotang Crisp Candy Heritage Specialty Shops",
+      "aliases_zh": [
+        "安顺波波糖非遗伴手礼专营",
+        "镇宁刘氏波波糖老字号"
+      ],
+      "aliases_en": [
+        "Anshun Bobotang Sesame Crisp Candy"
+      ],
+      "address_zh": "贵州省安顺市镇宁布依族苗族自治县及西秀区新大十字特产商业片区",
+      "address_en": "Zhenning Autonomous County & Xindashizi Specialty Retail Area, Xixiu District, Anshun",
+      "address_source": null,
+      "district_zh": "镇宁布依族苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/18777.html",
+        "https://www.chinanews.com.cn/cul/2024/09-30/10295650.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "含芝麻及花生/坚果配料品种，过敏体质旅客购买前请核对包装配料表。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安顺代表性非遗传统酥糖伴手礼，千层拉糖香酥化渣",
+      "intro_short_en": "Anshun's signature intangible-heritage sesame malt crisp pastry souvenir.",
+      "intro_long_zh": "镇宁波波糖制作工艺载入中国非物质文化遗产保护体系，以手工熬制饴糖反复拉伸折叠包裹熟芝麻末，形成丝细如发、香甜酥脆的传统名点。正规品牌直营专柜提供独立真空小包装，便于海内外游客随身携带作伴手礼。",
+      "intro_long_en": "Recognized on China's intangible cultural heritage lists, Zhenning Bobotang is Anshun's signature traditional confection crafted by hand-pulling maltose into gossamer layers around roasted sesame. Licensed heritage shops sell moisture-sealed gift boxes ideal for travelers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_anshun_baling_river_bridge",
       "city": "anshun",
       "category": "attraction",
@@ -478,7 +1312,8 @@
       },
       "official_url": null,
       "sources": [
-        "https://www.news.cn/20240716/6641b515d0c540b49da31f3a02ab162d/c.html"
+        "https://www.news.cn/20240716/6641b515d0c540b49da31f3a02ab162d/c.html",
+        "https://zhuanti.mct.gov.cn/mmyghcyt2023/dcxc/detail/5028.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -494,8 +1329,8 @@
         "booking_channel_zh": "古镇主要街巷免费免预约进入（镇内个别小型纪念馆或院落视当日公示收费）",
         "booking_url": null
       },
-      "intro_short_zh": "明代安顺州治所旧址与600年屯堡水乡古镇，兼具江淮建筑韵味与特色美食。",
-      "intro_short_en": "Tranquil 600-year-old former prefectural seat blending Jianghuai timber architecture.",
+      "intro_short_zh": "安顺州曾设治于此，明成化年间移治安顺城。",
+      "intro_short_en": "The Yuan-era prefectural seat moved from Jiuzhou to Anshun during the Ming dynasty.",
       "intro_long_zh": "位于安顺市区以东约30公里的西秀区旧州镇，历史上曾为安顺州旧治，是国家4A级旅游景区与黔中屯堡文化重镇。古镇完好保留东、西、南、北四条青石板老街与雕花木构院落，呈现出江南江淮民居与喀斯特田园交融的清幽画卷，镇内散落城隍庙、万寿宫及多处古驿道遗迹，并常有安顺地戏巡游。",
       "intro_long_en": "Roughly 30 km east of downtown Anshun, Jiuzhou Ancient Town once served as the historic seat of Anshun Prefecture and remains one of the region's most peaceful 4A Tunpu settlements. Four well-preserved flagstone streets lined with carved Jianghuai-style timber facades, old temples, and quiet teahouses create a serene small-town rhythm—especially enjoyable over a leisurely lunch of local spicy chicken or traditional Tunpu dishes.",
       "visit_minutes": 120,
@@ -776,8 +1611,8 @@
         "Yunfeng Eight Villages",
         "Yunshantun & Benzhai"
       ],
-      "address_zh": "贵州省安顺市西秀区七眼桥镇（云山屯、本寨等村落，距安顺市区约18公里）",
-      "address_en": "Qiyanqiao Town (Yunshantun & Benzhai villages), Xixiu District, Anshun, Guizhou (approx. 18 km south of downtown)",
+      "address_zh": "贵州省安顺市西秀区七眼桥镇云峰屯堡（云山屯、本寨等村寨）",
+      "address_en": "Yunfeng Tunpu, Qiyanqiao Town, Xixiu District, Anshun, Guizhou",
       "address_source": null,
       "district_zh": "西秀区",
       "nearest_metro": null,
@@ -790,7 +1625,8 @@
       "official_url": null,
       "sources": [
         "https://www.ihchina.cn/news_1_details/10658.html",
-        "https://www.news.cn/2023-12/12/c_1130021853.htm"
+        "https://www.news.cn/2023-12/12/c_1130021853.htm",
+        "https://zhuanti.mct.gov.cn/mmyghcyt2023/dcxc/detail/5028.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -808,8 +1644,8 @@
       },
       "intro_short_zh": "保存极完整的“石头堡垒”明代军屯八寨集群，云山屯屯门与本寨碉楼尽显原生态古风。",
       "intro_short_en": "Quiet, remarkably intact cluster of Ming stone fortress villages (Yunshantun & Benzhai).",
-      "intro_long_zh": "坐落于安顺西秀区七眼桥镇、距市区约18公里，由云山屯、本寨等八座相互呼应的明代军屯村寨组成。相比旅游开发较成熟的天龙屯堡，云峰屯堡商业气息明显更淡，完整保留着“石头的墙、石头的房、石头的瓦、石头的巷”的原始军事堡垒质感：云山屯依山踞险、前后屯门与古戏楼遗迹分明，本寨则以高耸的明清石砌碉楼与垂花门雕饰闻名。",
-      "intro_long_en": "Located 18 km from downtown Anshun in Qiyanqiao Town, Yunfeng Tunpu encompasses eight interconnected Ming-era garrison settlements, anchored by hillside Yunshantun and watchtower-studded Benzhai. Noticeably quieter and less commercialized than Tianlong Tunpu, its fortified stone gates, lookout towers, stone-tiled courtyards, and quiet flagstone lanes let you experience 600 years of living military-settler heritage at an unhurried pace.",
+      "intro_long_zh": "云峰屯堡包括多个村寨，云山屯和本寨都是其中的参观点。约车时说清要去的村寨，再核实当前入口。",
+      "intro_long_en": "Yunfeng Tunpu is a group of villages, including Yunshantun and Benzhai. Tell your driver which village you want to visit and check its current entrance.",
       "visit_minutes": 150,
       "best_time_zh": "春秋晴朗上午或午后漫步，避开正午顶光拍摄石砌碉楼与巷弄层次",
       "location": null,
