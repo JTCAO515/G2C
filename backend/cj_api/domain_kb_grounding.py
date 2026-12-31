@@ -37,6 +37,7 @@ import logging
 import os
 from pathlib import Path
 import re
+import threading
 from types import MappingProxyType
 from typing import Any
 import unicodedata
@@ -1555,6 +1556,7 @@ def _validate_explicit_domains(domains: Any) -> tuple[str, ...]:
 # ---------------------------------------------------------------------------
 
 _INVERTED_INDEX_CACHE_MAX = 8
+_INVERTED_INDEX_LOCK = threading.Lock()
 _INVERTED_INDEX_CACHE: dict[tuple[str, str], '_GroundInvertedIndex'] = {}
 
 
@@ -1578,7 +1580,11 @@ class _GroundInvertedIndex:
 
 def clear_grounding_index_cache() -> None:
     """Clear the lightweight grounding inverted index cache (useful in isolated tests)."""
-    _INVERTED_INDEX_CACHE.clear()
+    with _INVERTED_INDEX_LOCK:
+        _INVERTED_INDEX_CACHE.clear()
+
+
+dk._register_cache_clear_hook(clear_grounding_index_cache)
 
 
 def _detect_consular_entry(rec: dk.IndexedEntry) -> bool:
@@ -1646,14 +1652,18 @@ def _get_inverted_index(root: str | Path | None) -> _GroundInvertedIndex:
     kb = dk.load_domain_kb(root=root)
     cache_key = (str(kb.root), kb.corpus_sha256)
     cached = _INVERTED_INDEX_CACHE.get(cache_key)
-    if cached is not None:
+    if cached is not None and cached.kb is kb:
         return cached
-    inv = _build_inverted_index(kb)
-    if len(_INVERTED_INDEX_CACHE) >= _INVERTED_INDEX_CACHE_MAX:
-        oldest_key = next(iter(_INVERTED_INDEX_CACHE))
-        _INVERTED_INDEX_CACHE.pop(oldest_key, None)
-    _INVERTED_INDEX_CACHE[cache_key] = inv
-    return inv
+    with _INVERTED_INDEX_LOCK:
+        cached = _INVERTED_INDEX_CACHE.get(cache_key)
+        if cached is not None and cached.kb is kb:
+            return cached
+        inv = _build_inverted_index(kb)
+        if len(_INVERTED_INDEX_CACHE) >= _INVERTED_INDEX_CACHE_MAX:
+            oldest_key = next(iter(_INVERTED_INDEX_CACHE))
+            _INVERTED_INDEX_CACHE.pop(oldest_key, None)
+        _INVERTED_INDEX_CACHE[cache_key] = inv
+        return inv
 
 
 def _safety_kind_mask(inv: _GroundInvertedIndex, kind: str) -> int:

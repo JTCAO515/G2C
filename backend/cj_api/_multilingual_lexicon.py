@@ -14,11 +14,11 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
-from functools import lru_cache
 import json
 from pathlib import Path
 import re
 import sys
+import threading
 from types import MappingProxyType
 from typing import Any, Callable, Mapping
 import unicodedata
@@ -28,6 +28,9 @@ PRIMARY_LEXICON_PATH = DATA_DIR / 'china_travel_8lang_synonyms.v1.json'
 SUPPLEMENT_LEXICON_PATH = DATA_DIR / 'china_travel_8lang_supplement.v1.json'
 
 FOREIGN_LANGS: tuple[str, ...] = ('ko', 'ru', 'ja', 'de', 'fr', 'es')
+MAX_FOREIGN_QUERY_CHARS = 512
+MAX_FOREIGN_TOKENS = 64
+MAX_GERMAN_DECOMPOUND_LEN = 64
 
 _ASCII_TOKEN_RE = re.compile(r'[a-z0-9]+')
 _CJK_RUN_RE = re.compile(r'[\u4e00-\u9fff]+')
@@ -38,8 +41,10 @@ _KATAKANA_RUN_RE = re.compile(r'[\u30a1-\u30f6ー]+')
 _LATIN_WORD_RE = re.compile(r'[a-zäöüßéèêëàâùûîïôçñáíóú]+')
 _FR_ELISION_HINT_RE = re.compile(r"\b(?:j|l|d|qu|n|s|c)['’]")
 _MULTI_SPACE_RE = re.compile(r'\s+')
-_SPLIT_FOREIGN_RE = re.compile(r'[\s,.;:!?¿¡()\[\]\"\'«»„“”/|+~·—–]+')
-_FIRST_TOKEN_SPLIT_RE = re.compile(r'[\s\-]+')
+# Unified token/phrase delimiter: splits on whitespace, hyphens, apostrophes, and punctuation so
+# hyphenated/apostrophe phrases (e.g. 'такс-фри', 'hong-kong', 'terrakotta-armee', "porte d'embarquement")
+# and French elisions ("l'aéroport") share one exact canonical token boundary at build and query time.
+_SPLIT_FOREIGN_RE = re.compile(r"[\s\-_,.;:!?¿¡()\[\]\"'«»„“”/|+~·—–]+")
 
 # High-frequency Chinese functional bigrams that add noise and latency without topical signal.
 ZH_STOP_BIGRAMS: frozenset[str] = frozenset((
@@ -79,10 +84,15 @@ _ES_MARKERS: frozenset[str] = frozenset((
     'cuál', 'porque', 'aquí', 'voy', 'vamos', 'necesito', 'sirve', 'esta', 'este', 'eso', 'cuando',
 ))
 
-# Homograph disambiguation guards (prevents false triggers like German 'fahre' -> 'fähre', Korean '다리' -> 'dali').
+# Homograph disambiguation guards (prevents false triggers like Korean '지난'->jinan, '무한'->wuhan,
+# '호주'->huzhou, '구강'->jiujiang, Russian 'дали'->dali, 'сред'->wednesday, 'остр'->island, German 'fahre'->fähre).
 _BLOCKED_SURFACES: Mapping[str, frozenset[str]] = MappingProxyType({
-    'ko': frozenset(('다리', '소주', '지난', '차')),
-    'ru': frozenset(('час', 'часы', 'часов')),
+    'ko': frozenset((
+        '다리', '소주', '지난', '차',
+        '무한', '구강', '호주', '저장', '오진', '유방', '개봉', '대리',
+        '신장', '서장', '진화', '금화', '건수', '회화', '이리',
+    )),
+    'ru': frozenset(('час', 'часы', 'часов', 'дали', 'среди', 'сред', 'остр')),
     'de': frozenset(('fahre', 'fahren', 'uhr', 'uhrzeit', 'alt', 'bar', 'art', 'tag', 'ort', 'rot', 'gut', 'tor')),
     'fr': frozenset(('est', 'son', 'par', 'pas', 'car', 'air', 'bar', 'art', 'mer', 'vue', 'van', 'lac', 'ile')),
     'es': frozenset((
@@ -313,7 +323,6 @@ class MultilingualLexicon:
     ko_particles: tuple[str, ...]
     ru_suffixes: tuple[str, ...]
     ru_invariant_cities: Mapping[str, str]
-    fr_elisions: tuple[str, ...]
     exact_map: Mapping[str, Mapping[str, LexPayload]]
     phrase_by_first: Mapping[str, Mapping[str, tuple[tuple[str, LexPayload], ...]]]
     ru_stem_map: Mapping[str, LexPayload]
@@ -434,8 +443,15 @@ def _kata_to_romaji(text: str) -> str:
     return ''.join(out)
 
 
-@lru_cache(maxsize=1)
-def load_multilingual_lexicon() -> MultilingualLexicon:
+_LEXICON_LOCK = threading.Lock()
+_LEXICON_CACHE: MultilingualLexicon | None = None
+
+
+def _normalize_phrase_tokens(ns: str) -> tuple[str, ...]:
+    return tuple(t for t in _SPLIT_FOREIGN_RE.split(ns) if t)
+
+
+def _build_multilingual_lexicon() -> MultilingualLexicon:
     """Load, validate, index, and deeply freeze the 8-language lexicon + supplement."""
     # Load supplement first, extract compact tables, and release full JSON before loading #KB68
     # so both raw JSON object trees are never resident in memory simultaneously.
@@ -471,11 +487,12 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
         key=lambda x: -len(x),
     ))
     ru_suffixes = tuple(morph['russian_ru']['inflection_suffixes_longest_first'])
+    blocked_ru = _BLOCKED_SURFACES['ru']
     ru_invariant_cities = MappingProxyType({
-        str(k): sys.intern(str(v))
+        norm_surface(str(k)): sys.intern(str(v))
         for k, v in morph['russian_ru']['invariant_city_stems'].items()
+        if norm_surface(str(k)) not in blocked_ru
     })
-    fr_elisions = tuple(morph['romance_germanic_fr_de_es']['french_elision_prefixes'])
 
     exact_map: dict[str, dict[str, LexPayload]] = {lg: {} for lg in FOREIGN_LANGS}
     phrase_map: dict[str, dict[str, LexPayload]] = {lg: {} for lg in FOREIGN_LANGS}
@@ -503,7 +520,8 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
         ns = norm_surface(surface)
         if not ns or len(ns) < 2:
             return
-        if ns in _BLOCKED_SURFACES.get(lang, ()):
+        blocked_lg = _BLOCKED_SURFACES.get(lang, ())
+        if ns in blocked_lg:
             return
         if ns.isascii() and ns in latin_stops:
             return
@@ -512,20 +530,31 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
             if overwrite or ns not in exact_map['ja']:
                 exact_map['ja'][ns] = payload
             return
-        if ' ' in ns or '-' in ns:
-            if overwrite or ns not in phrase_map[lang]:
-                phrase_map[lang][ns] = payload
-        else:
-            if overwrite or ns not in exact_map[lang]:
-                exact_map[lang][ns] = payload
+        toks = _normalize_phrase_tokens(ns)
+        if not toks:
+            return
+        if len(toks) >= 2:
+            phr_key = ' '.join(toks)
+            if overwrite or phr_key not in phrase_map[lang]:
+                phrase_map[lang][phr_key] = payload
             if lang in ('fr', 'es'):
-                fl = fold_latin_accents(ns)
-                if fl != ns and len(fl) >= 4 and fl not in _BLOCKED_SURFACES.get(lang, ()):
+                fl_phr = fold_latin_accents(phr_key)
+                if fl_phr != phr_key and (overwrite or fl_phr not in phrase_map[lang]):
+                    phrase_map[lang][fl_phr] = payload
+        else:
+            tok = toks[0]
+            if len(tok) < 2 or tok in blocked_lg or (tok.isascii() and tok in latin_stops):
+                return
+            if overwrite or tok not in exact_map[lang]:
+                exact_map[lang][tok] = payload
+            if lang in ('fr', 'es'):
+                fl = fold_latin_accents(tok)
+                if fl != tok and len(fl) >= 4 and fl not in blocked_lg:
                     if overwrite or fl not in exact_map[lang]:
                         exact_map[lang][fl] = payload
-            if lang == 'ru' and _CYRILLIC_RE.search(ns):
-                for st in _ru_candidate_stems(ns, ru_suffixes)[1:]:
-                    if len(st) >= 4 and (overwrite or st not in ru_stem_map):
+            if lang == 'ru' and _CYRILLIC_RE.search(tok):
+                for st in _ru_candidate_stems(tok, ru_suffixes)[1:]:
+                    if len(st) >= 4 and st not in blocked_ru and (overwrite or st not in ru_stem_map):
                         ru_stem_map[st] = payload
 
     # Priority 1: #KB68 cities_100 (emit canonical EN only — avoids EN+ZH double-counting in BM25F!)
@@ -538,7 +567,7 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
                 _register(lg, str(alias), payload, overwrite=True)
         for st in c.get('ru_stems', ()):
             ns = norm_surface(str(st))
-            if len(ns) >= 3:
+            if len(ns) >= 3 and ns not in blocked_ru:
                 ru_stem_map[ns] = payload
 
     # Priority 2: Supplement extra cities & provinces (incl. 43 R17 cities)
@@ -593,7 +622,7 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
         for lg in FOREIGN_LANGS:
             for alias in pt[lg]:
                 ns = norm_surface(str(alias))
-                if ' ' in ns or '-' in ns:
+                if len(_normalize_phrase_tokens(ns)) >= 2:
                     _register(lg, str(alias), p_multi, overwrite=False)
                 elif len(ns) >= 3:
                     _register(lg, str(alias), p_single, overwrite=False)
@@ -604,7 +633,7 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
     for lg in FOREIGN_LANGS:
         buckets: dict[str, list[tuple[str, LexPayload]]] = defaultdict(list)
         for phr, payload in phrase_map[lg].items():
-            first = _FIRST_TOKEN_SPLIT_RE.split(phr, maxsplit=1)[0]
+            first = phr.split(' ', 1)[0]
             if first:
                 buckets[first].append((phr, payload))
         phrase_by_first[lg] = MappingProxyType({
@@ -629,7 +658,6 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
         ko_particles=ko_particles,
         ru_suffixes=ru_suffixes,
         ru_invariant_cities=ru_invariant_cities,
-        fr_elisions=fr_elisions,
         exact_map=MappingProxyType({lg: MappingProxyType(m) for lg, m in exact_map.items()}),
         phrase_by_first=MappingProxyType(phrase_by_first),
         ru_stem_map=MappingProxyType(ru_stem_map),
@@ -638,9 +666,26 @@ def load_multilingual_lexicon() -> MultilingualLexicon:
     )
 
 
+def load_multilingual_lexicon() -> MultilingualLexicon:
+    """Thread-safe double-checked loader for the deeply frozen 8-language lexicon."""
+    global _LEXICON_CACHE
+    cached = _LEXICON_CACHE
+    if cached is not None:
+        return cached
+    with _LEXICON_LOCK:
+        cached = _LEXICON_CACHE
+        if cached is not None:
+            return cached
+        built = _build_multilingual_lexicon()
+        _LEXICON_CACHE = built
+        return built
+
+
 def clear_multilingual_lexicon_cache() -> None:
     """Clear the frozen multilingual lexicon cache (useful in isolated tests)."""
-    load_multilingual_lexicon.cache_clear()
+    global _LEXICON_CACHE
+    with _LEXICON_LOCK:
+        _LEXICON_CACHE = None
 
 
 def fold_traditional_to_simplified(text: str, lex: MultilingualLexicon | None = None) -> str:
@@ -779,8 +824,8 @@ def _decompound_german(
     lex: MultilingualLexicon,
     kb_vocab_has: Callable[[str], bool],
 ) -> list[str]:
-    """Bounded O(len) German compound noun decomposer."""
-    if len(word) < 8:
+    """Bounded O(len) German compound noun decomposer (hard length cap prevents CPU abuse)."""
+    if len(word) < 8 or len(word) > MAX_GERMAN_DECOMPOUND_LEN:
         return []
     de_map = lex.exact_map['de']
     stop_de = lex.stop_by_lang['de']
@@ -820,9 +865,13 @@ def expand_foreign_query(
 ) -> ForeignQueryExpansion:
     """Expand a foreign-language query (`ko/ru/ja/de/fr/es`) into weighted canonical KB terms."""
     active = load_multilingual_lexicon() if lex is None else lex
+    # Defensive hard input ceiling (prevents O(L^2) CPU stall even when called directly).
+    if len(query) > MAX_FOREIGN_QUERY_CHARS:
+        query = query[:MAX_FOREIGN_QUERY_CHARS]
     q = norm_surface(query)
     stop_en = active.stop_en
     lang_stops = active.stop_by_lang.get(lang, frozenset())
+    blocked_lg = _BLOCKED_SURFACES.get(lang, frozenset())
 
     en_weights: dict[str, float] = {}
     zh_weights: dict[str, float] = {}
@@ -854,9 +903,13 @@ def expand_foreign_query(
         return kb_df_fn(tok) > 0
 
     # 1. Preserve genuine raw English / proper noun / brand / code tokens in the query.
+    seen_ascii: set[str] = set()
     for tok in _ASCII_TOKEN_RE.findall(normalize_ascii_fn(query)):
-        if tok in stop_en or tok in lang_stops:
+        if tok in seen_ascii or tok in stop_en or tok in lang_stops:
             continue
+        seen_ascii.add(tok)
+        if len(seen_ascii) > MAX_FOREIGN_TOKENS:
+            break
         if len(tok) < 2 and not tok.isdigit():
             continue
         df = kb_df_fn(tok)
@@ -902,8 +955,10 @@ def expand_foreign_query(
                     break
             if not matched:
                 i += 1
+        seen_kata: set[str] = set()
         for krun in _KATAKANA_RUN_RE.findall(query):
-            if len(krun) >= 3:
+            if len(krun) >= 3 and krun not in seen_kata:
+                seen_kata.add(krun)
                 rom = _kata_to_romaji(krun)
                 if len(rom) >= 4 and rom in kb_title_meta_vocab and rom not in stop_en:
                     _add_en(rom, 1.25)
@@ -912,22 +967,37 @@ def expand_foreign_query(
         exact_ko = active.exact_map['ko']
         phrase_ko = active.phrase_by_first['ko']
         ko_max = active.ko_max_len
-        raw_toks = _SPLIT_FOREIGN_RE.split(q)
-        for tok in raw_toks:
-            if not tok or tok in lang_stops:
+        q_toks = _normalize_phrase_tokens(q)
+        q_spaced = ' ' + ' '.join(q_toks) + ' ' if q_toks else ''
+        seen_toks: set[str] = set()
+        seen_phrase_heads: set[str] = set()
+        for tok in q_toks:
+            if tok in seen_toks:
                 continue
+            seen_toks.add(tok)
+            if len(seen_toks) > MAX_FOREIGN_TOKENS:
+                break
             cands, head_en = _strip_korean_token(tok, active)
-            for ht in head_en:
-                _add_en(ht, 1.00)
+            # Multi-word phrase check runs even if head token is a stopword/blocked bare homograph
+            # (e.g. '윈난 다리'), deduped per head token to guarantee O(L) worst-case runtime.
             for c in cands:
+                if c in seen_phrase_heads:
+                    continue
+                seen_phrase_heads.add(c)
                 phrs = phrase_ko.get(c)
                 if phrs:
                     for phr, payload in phrs:
-                        if phr in q:
+                        if f' {phr}' in q_spaced:
                             _absorb(payload, 1.25)
                             break
+            if tok in lang_stops or tok in blocked_lg:
+                continue
+            for ht in head_en:
+                _add_en(ht, 1.00)
             matched_dict = False
             for c in cands:
+                if c in blocked_lg:
+                    continue
                 payload = exact_ko.get(c)
                 if payload is not None:
                     _absorb(payload, 1.10)
@@ -935,6 +1005,8 @@ def expand_foreign_query(
                     break
             if not matched_dict:
                 for c in cands:
+                    if c in blocked_lg:
+                        continue
                     py_hits = pinyin_ko_rev.get(c)
                     if py_hits:
                         for py_tok in py_hits[:2]:
@@ -945,8 +1017,14 @@ def expand_foreign_query(
                                 matched_dict = True
                         if matched_dict:
                             break
-            if not matched_dict and _HANGUL_RE.search(tok) and len(cands[-1]) >= 2:
-                rom = _hangul_to_roman(cands[-1])
+            base_ko = cands[-1]
+            if (
+                not matched_dict
+                and base_ko not in blocked_lg
+                and _HANGUL_RE.search(tok)
+                and len(base_ko) >= 2
+            ):
+                rom = _hangul_to_roman(base_ko)
                 if len(rom) >= 4 and rom in kb_title_meta_vocab and rom not in stop_en:
                     _add_en(rom, 1.25)
                     matched_dict = True
@@ -957,6 +1035,8 @@ def expand_foreign_query(
                     hit_sub = False
                     for ln in range(min(ko_max, nt - i), 1, -1):
                         sub = tok[i : i + ln]
+                        if sub in blocked_lg:
+                            continue
                         sub_payload = exact_ko.get(sub) if _HANGUL_RE.search(sub) else None
                         if sub_payload is not None:
                             _absorb(sub_payload, 1.00)
@@ -980,18 +1060,31 @@ def expand_foreign_query(
         ru_stem_map = active.ru_stem_map
         ru_inv_cities = active.ru_invariant_cities
         ru_suffixes = active.ru_suffixes
-        raw_toks = _SPLIT_FOREIGN_RE.split(q)
-        for tok in raw_toks:
-            if not tok or tok in lang_stops:
+        q_toks = _normalize_phrase_tokens(q)
+        q_spaced = ' ' + ' '.join(q_toks) + ' ' if q_toks else ''
+        seen_toks = set()
+        seen_phrase_heads = set()
+        for tok in q_toks:
+            if tok in seen_toks:
                 continue
+            seen_toks.add(tok)
+            if len(seen_toks) > MAX_FOREIGN_TOKENS:
+                break
             stems = _ru_candidate_stems(tok, ru_suffixes)
+            # Check multi-word/hyphenated phrases BEFORE stopword/homograph skip so phrases like
+            # 'такс-фри', 'по-английски', 'город дали', and 'дали юньнань' remain reachable.
             for st in stems:
+                if st in seen_phrase_heads:
+                    continue
+                seen_phrase_heads.add(st)
                 phrs = phrase_ru.get(st)
                 if phrs:
                     for phr, payload in phrs:
-                        if phr in q:
+                        if f' {phr}' in q_spaced:
                             _absorb(payload, 1.25)
                             break
+            if tok in lang_stops or tok in blocked_lg:
+                continue
             matched_ru = False
             exact_p = exact_ru.get(tok)
             if exact_p is not None:
@@ -999,6 +1092,8 @@ def expand_foreign_query(
                 matched_ru = True
             else:
                 for st in stems:
+                    if st in blocked_lg or st in lang_stops:
+                        continue
                     p = exact_ru.get(st)
                     if p is not None:
                         _absorb(p, 1.05)
@@ -1019,7 +1114,11 @@ def expand_foreign_query(
                         break
             if not matched_ru and _CYRILLIC_RE.search(tok):
                 for st in stems:
+                    if st in blocked_lg or st in lang_stops:
+                        continue
                     pk = _ru_phonetic_key(st)
+                    if pk in blocked_lg:
+                        continue
                     py_hits = pinyin_ru_rev.get(pk)
                     if py_hits:
                         for py_tok in py_hits[:2]:
@@ -1030,6 +1129,8 @@ def expand_foreign_query(
                         break
             if not matched_ru and _CYRILLIC_RE.search(tok) and len(tok) >= 4:
                 for st in stems:
+                    if st in blocked_lg or st in lang_stops:
+                        continue
                     lat = _cyr_to_latin(st)
                     if (
                         len(lat) >= 4
@@ -1042,24 +1143,30 @@ def expand_foreign_query(
     else:  # de, fr, es
         exact_lg = active.exact_map[lang]
         phrase_lg = active.phrase_by_first[lang]
-        fr_elisions = active.fr_elisions
-        raw_toks = _SPLIT_FOREIGN_RE.split(q)
-        for tok in raw_toks:
-            if not tok:
+        q_toks = _normalize_phrase_tokens(q)
+        q_spaced = ' ' + ' '.join(q_toks) + ' ' if q_toks else ''
+        q_spaced_folded = fold_latin_accents(q_spaced) if lang in ('fr', 'es') else q_spaced
+        seen_toks = set()
+        seen_phrase_heads = set()
+        for tok in q_toks:
+            if tok in seen_toks:
                 continue
-            if lang == 'fr':
-                for el in fr_elisions:
-                    if tok.startswith(el) and len(tok) > len(el) + 1:
-                        tok = tok[len(el) :]
-                        break
-            if not tok or tok in lang_stops:
+            seen_toks.add(tok)
+            if len(seen_toks) > MAX_FOREIGN_TOKENS:
+                break
+            head_cands = (tok, fold_latin_accents(tok)) if lang in ('fr', 'es') else (tok,)
+            for hc in head_cands:
+                if hc in seen_phrase_heads:
+                    continue
+                seen_phrase_heads.add(hc)
+                phrs = phrase_lg.get(hc)
+                if phrs:
+                    for phr, payload in phrs:
+                        if f' {phr}' in q_spaced or (lang in ('fr', 'es') and f' {phr}' in q_spaced_folded):
+                            _absorb(payload, 1.25)
+                            break
+            if tok in lang_stops or tok in blocked_lg:
                 continue
-            phrs = phrase_lg.get(tok)
-            if phrs:
-                for phr, payload in phrs:
-                    if phr in q:
-                        _absorb(payload, 1.25)
-                        break
             matched_lat = False
             exact_p = exact_lg.get(tok)
             if exact_p is not None:
@@ -1068,28 +1175,35 @@ def expand_foreign_query(
             else:
                 if lang in ('fr', 'es'):
                     fl = fold_latin_accents(tok)
-                    fp = exact_lg.get(fl)
-                    if fp is not None:
-                        _absorb(fp, 1.05)
-                        matched_lat = True
+                    if fl not in blocked_lg:
+                        fp = exact_lg.get(fl)
+                        if fp is not None:
+                            _absorb(fp, 1.05)
+                            matched_lat = True
                 if not matched_lat and len(tok) >= 5:
                     sufs = ('es', 'en', 'er', 'em', 's', 'n', 'e') if lang == 'de' else ('es', 's', 'e', 'r')
                     for suf in sufs:
                         if tok.endswith(suf) and len(tok) - len(suf) >= 4:
                             base = tok[: -len(suf)]
+                            if base in blocked_lg:
+                                continue
                             bp = exact_lg.get(base)
                             if bp is not None:
                                 _absorb(bp, 1.00)
                                 matched_lat = True
                                 break
                             if lang in ('fr', 'es'):
-                                fbp = exact_lg.get(fold_latin_accents(base))
-                                if fbp is not None:
-                                    _absorb(fbp, 1.00)
-                                    matched_lat = True
-                                    break
-                if not matched_lat and lang == 'de' and len(tok) >= 8:
+                                fbase = fold_latin_accents(base)
+                                if fbase not in blocked_lg:
+                                    fbp = exact_lg.get(fbase)
+                                    if fbp is not None:
+                                        _absorb(fbp, 1.00)
+                                        matched_lat = True
+                                        break
+                if not matched_lat and lang == 'de' and 8 <= len(tok) <= MAX_GERMAN_DECOMPOUND_LEN:
                     for part in _decompound_german(tok, active, _vocab_has):
+                        if part in blocked_lg:
+                            continue
                         pp = exact_lg.get(part)
                         if pp is not None:
                             _absorb(pp, 1.00)

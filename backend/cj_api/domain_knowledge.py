@@ -34,8 +34,9 @@ import math
 from pathlib import Path
 import re
 import sys
+import threading
 from types import MappingProxyType
-from typing import Any, Iterable, Mapping
+from typing import Any, Callable, Iterable, Mapping
 import unicodedata
 from zoneinfo import ZoneInfo
 
@@ -344,7 +345,6 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
 }
 
 _APOSTROPHE_IN_WORD_RE = re.compile(r"(?<=[a-z0-9])['’](?=[a-z0-9])")
-_SPLIT_TOKEN_RE = re.compile(r'[\s,，、;；/|·]+')
 _ASCII_TOKEN_RE = re.compile(r'[a-z0-9]+')
 _CJK_RUN_RE = re.compile(r'[\u4e00-\u9fff]+')
 _TAG_SPLIT_RE = re.compile(r'[._\-\s/]+')
@@ -717,9 +717,18 @@ class _CompactSearchIndex:
 
 
 _SEARCH_INDEX_CACHE_MAX = 8
+_SEARCH_INDEX_LOCK = threading.Lock()
 _SEARCH_INDEX_CACHE: dict[tuple[str, str], _CompactSearchIndex] = {}
+_CACHE_CLEAR_HOOKS: list[Callable[[], None]] = []
 _SPAN_LEN_BITS = 20
 _SPAN_LEN_MASK = (1 << _SPAN_LEN_BITS) - 1
+
+
+def _register_cache_clear_hook(hook: Callable[[], None]) -> None:
+    """Register a downstream cache clear callback invoked by `clear_domain_kb_cache()`."""
+    with _SEARCH_INDEX_LOCK:
+        if hook not in _CACHE_CLEAR_HOOKS:
+            _CACHE_CLEAR_HOOKS.append(hook)
 
 
 def _iter_set_bits(mask: int) -> Iterable[int]:
@@ -954,18 +963,26 @@ def _get_search_index(kb: DomainKnowledgeBase) -> _CompactSearchIndex:
     cached = _SEARCH_INDEX_CACHE.get(cache_key)
     if cached is not None:
         return cached
-    built = _build_compact_search_index(kb)
-    if len(_SEARCH_INDEX_CACHE) >= _SEARCH_INDEX_CACHE_MAX:
-        oldest = next(iter(_SEARCH_INDEX_CACHE))
-        _SEARCH_INDEX_CACHE.pop(oldest, None)
-    _SEARCH_INDEX_CACHE[cache_key] = built
-    return built
+    with _SEARCH_INDEX_LOCK:
+        cached = _SEARCH_INDEX_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+        built = _build_compact_search_index(kb)
+        if len(_SEARCH_INDEX_CACHE) >= _SEARCH_INDEX_CACHE_MAX:
+            oldest = next(iter(_SEARCH_INDEX_CACHE))
+            _SEARCH_INDEX_CACHE.pop(oldest, None)
+        _SEARCH_INDEX_CACHE[cache_key] = built
+        return built
 
 
 def clear_domain_kb_cache() -> None:
-    """Clear the read-only domain KB and search index caches (useful in isolated tests)."""
+    """Clear the read-only domain KB, search index, and registered downstream caches."""
     _load_domain_kb_cached.cache_clear()
-    _SEARCH_INDEX_CACHE.clear()
+    with _SEARCH_INDEX_LOCK:
+        _SEARCH_INDEX_CACHE.clear()
+        hooks = tuple(_CACHE_CLEAR_HOOKS)
+    for hook in hooks:
+        hook()
 
 
 def load_domain_kb(root: str | Path | None = None, *, verify_index: bool = True) -> DomainKnowledgeBase:
@@ -1038,139 +1055,6 @@ def _match_city(
     return False, 0.0
 
 
-def _compile_query(query: str) -> tuple[str, re.Pattern[str] | None, tuple[str, ...], tuple[str, ...]]:
-    """Compile bounded bilingual query terms (ASCII exact-word tokens + CJK runs/bigrams)."""
-    normalized = re.sub(r'\s+', ' ', _normalize_ascii_text(query.strip()))
-    if not normalized:
-        return '', None, (), ()
-
-    has_cjk = _CJK_RUN_RE.search(normalized) is not None
-    phrase_pattern: re.Pattern[str] | None = None
-    if not has_cjk and (' ' in normalized or '-' in normalized):
-        phrase_pattern = re.compile(r'(?<![a-z0-9])' + re.escape(normalized) + r'(?![a-z0-9])')
-
-    ascii_terms: list[str] = []
-    seen_ascii: set[str] = set()
-    cjk_terms: list[str] = []
-    seen_cjk: set[str] = set()
-
-    def _total_terms() -> int:
-        return len(ascii_terms) + len(cjk_terms)
-
-    segments = [seg for seg in _SPLIT_TOKEN_RE.split(normalized) if seg]
-    for seg in segments:
-        if _total_terms() >= MAX_QUERY_TERMS:
-            break
-        for tok in _ASCII_TOKEN_RE.findall(seg):
-            if _total_terms() >= MAX_QUERY_TERMS:
-                break
-            if tok in _ENGLISH_STOP_WORDS:
-                continue
-            if len(tok) < 2 and not tok.isdigit():
-                continue
-            if tok not in seen_ascii:
-                seen_ascii.add(tok)
-                ascii_terms.append(tok)
-        for cjk_run in _CJK_RUN_RE.findall(seg):
-            if _total_terms() >= MAX_QUERY_TERMS:
-                break
-            if len(cjk_run) >= 2:
-                if cjk_run not in seen_cjk:
-                    seen_cjk.add(cjk_run)
-                    cjk_terms.append(cjk_run)
-                if len(cjk_run) > 2:
-                    for i in range(len(cjk_run) - 1):
-                        if _total_terms() >= MAX_QUERY_TERMS:
-                            break
-                        bigram = cjk_run[i : i + 2]
-                        if bigram not in seen_cjk:
-                            seen_cjk.add(bigram)
-                            cjk_terms.append(bigram)
-            elif len(segments) == 1 and cjk_run not in seen_cjk:
-                seen_cjk.add(cjk_run)
-                cjk_terms.append(cjk_run)
-
-    return normalized, phrase_pattern, tuple(ascii_terms), tuple(cjk_terms)
-
-
-def _score_query(
-    rec: IndexedEntry,
-    normalized_query: str,
-    phrase_pattern: re.Pattern[str] | None,
-    ascii_terms: tuple[str, ...],
-    cjk_terms: tuple[str, ...],
-) -> float:
-    if not normalized_query or (not ascii_terms and not cjk_terms):
-        return 0.0
-
-    score = 0.0
-    # Full phrase exact match (word-bounded for pure ASCII multi-word queries; direct for CJK).
-    if phrase_pattern is not None:
-        if phrase_pattern.search(rec.title_blob):
-            score += 30.0
-        if phrase_pattern.search(rec.meta_blob):
-            score += 18.0
-        if phrase_pattern.search(rec.summary_blob):
-            score += 16.0
-        if phrase_pattern.search(rec.body_blob):
-            score += 8.0
-    elif cjk_terms:
-        if normalized_query in rec.title_blob:
-            score += 30.0
-        if normalized_query in rec.meta_blob:
-            score += 18.0
-        if normalized_query in rec.summary_blob:
-            score += 16.0
-        if normalized_query in rec.body_blob:
-            score += 8.0
-
-    matched_terms = 0
-    total_terms = len(ascii_terms) + len(cjk_terms)
-
-    for term in ascii_terms:
-        variants = _ascii_token_variants(term)
-        weight = 1.5 if len(term) >= 3 else 1.0
-        hit = False
-        if any(v in rec.title_tokens for v in variants):
-            score += 7.0 * weight
-            hit = True
-        if any(v in rec.meta_tokens for v in variants):
-            score += 4.5 * weight
-            hit = True
-        if any(v in rec.summary_tokens for v in variants):
-            score += 4.0 * weight
-            hit = True
-        if any(v in rec.body_tokens for v in variants):
-            score += 2.0 * weight
-            hit = True
-        if hit:
-            matched_terms += 1
-
-    for term in cjk_terms:
-        weight = 1.5 if len(term) >= 3 else 1.0
-        hit = False
-        if term in rec.title_blob:
-            score += 7.0 * weight
-            hit = True
-        if term in rec.meta_blob:
-            score += 4.5 * weight
-            hit = True
-        if term in rec.summary_blob:
-            score += 4.0 * weight
-            hit = True
-        if term in rec.body_blob:
-            score += 2.0 * weight
-            hit = True
-        if hit:
-            matched_terms += 1
-
-    if matched_terms == 0:
-        return score
-    coverage = matched_terms / total_terms
-    score += coverage * 10.0
-    return score
-
-
 def _resolve_city_masks(
     sidx: _CompactSearchIndex,
     city_filter: str,
@@ -1235,7 +1119,10 @@ def _prepare_bm25_query(
             if w.isascii() and (_df(w) > 0 or _df(mlex.stem_english_token(w)) > 0)
         )
         if known_hits == 0 or (len(probe_words) >= 2 and known_hits * 2 < len(probe_words)):
-            probe_toks = [t for t in mlex._SPLIT_FOREIGN_RE.split(q_low) if len(t) >= 3]
+            q_toks = mlex._normalize_phrase_tokens(q_low)
+            q_spaced = ' ' + ' '.join(q_toks) + ' ' if q_toks else ''
+            q_spaced_folded = mlex.fold_latin_accents(q_spaced)
+            probe_toks = [t for t in q_toks if len(t) >= 3]
             best_lg = 'en'
             best_score = 0
             for cand_lg in ('fr', 'de', 'es'):
@@ -1245,7 +1132,10 @@ def _prepare_bm25_query(
                 for pt in probe_toks:
                     if pt in ex_m or (cand_lg in ('fr', 'es') and mlex.fold_latin_accents(pt) in ex_m):
                         hits_lg += 1
-                    elif pt in ph_m and any(phr in q_low for phr, _ in ph_m[pt]):
+                    elif pt in ph_m and any(
+                        f' {phr}' in q_spaced or (cand_lg in ('fr', 'es') and f' {phr}' in q_spaced_folded)
+                        for phr, _ in ph_m[pt]
+                    ):
                         hits_lg += 2
                 if hits_lg > best_score:
                     best_score = hits_lg
@@ -1477,8 +1367,10 @@ def _score_bm25f_query(
         if not mask:
             continue
         raw_bc = mask.bit_count()
-        use_tms_only = raw_bc > 450
-        scan_mask = mask
+        scoped_mask = mask if is_full_scope else (mask & scope_mask)
+        if not scoped_mask:
+            continue
+        use_tms_only = scoped_mask.bit_count() > 450
         if use_tms_only:
             tm_mask = -1
             for ch in term:
@@ -1486,9 +1378,9 @@ def _score_bm25f_query(
                 tm_mask = m if tm_mask == -1 else (tm_mask & m)
                 if not tm_mask:
                     break
-            scan_mask = tm_mask
-        if not is_full_scope:
-            scan_mask &= scope_mask
+            scan_mask = tm_mask if is_full_scope else (tm_mask & scope_mask)
+        else:
+            scan_mask = scoped_mask
         if not scan_mask:
             continue
 

@@ -19,7 +19,7 @@
     "ko",
     "ru"
   ],
-  "target_integration": "backend/cj_api/domain_knowledge.py ([B114-Recall-KoRu])",
+  "target_integration": "backend/cj_api/domain_knowledge.py (multilingual retrieval)",
   "compliance": {
     "adr_0018_zero_commission_official_only": true,
     "non_clinical_medical_redline": true,
@@ -700,16 +700,16 @@
       ],
       "ko": [
         "다리시",
-        "대리",
+        "다리고성",
         "윈난 다리",
         "운남 대리"
       ],
       "ru": [
-        "дали"
+        "город дали",
+        "дали юньнань",
+        "старый город дали"
       ],
-      "ru_stems": [
-        "дали"
-      ],
+      "ru_stems": [],
       "ja": [
         "大理",
         "ダリ"
@@ -25121,7 +25121,6 @@
         "цзюхуашан": "chizhou",
         "чунцин": "chongqing",
         "чунцзо": "chongzuo",
-        "дали": "dali",
         "далян": "dalian",
         "даочэн": "daocheng",
         "ядин": "daocheng",
@@ -25355,7 +25354,7 @@
     {
       "id": "lexicon.morphology_stem_rules.ko_ru_zero_cost_stemmer",
       "scope": "morphology_stem_rules",
-      "description": "Deterministic zero-dependency Korean postposition stripping, Russian case-ending & ё->е stem normalization, Japanese unspaced longest-match, and homograph disambiguation guards for [B114-Recall-KoRu].",
+      "description": "Deterministic zero-dependency Korean postposition stripping, Russian case-ending & ё->е stem normalization, Japanese unspaced longest-match, and homograph disambiguation guards.",
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30",
       "sources": [
