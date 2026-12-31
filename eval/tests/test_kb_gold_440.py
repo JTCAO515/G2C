@@ -61,6 +61,7 @@ from eval.kb_gold_440.dataset import (
     DatasetValidationError,
     audit_dataset_hygiene,
     audit_question_hygiene,
+    canonical_question_sha256,
     classify_ingest_partition,
     filter_questions,
     load_active_place_ids,
@@ -79,6 +80,7 @@ from eval.kb_gold_440.dataset import (
     load_traveler_inputs_3924,
     normalize_for_safety_scan,
     partition_questions,
+    resolve_question_domains,
     stratified_sample,
     summarize_dataset,
     validate_matched_pair_record,
@@ -602,20 +604,51 @@ class TestEvaluatorEndToEndAndAdapters(unittest.TestCase):
             self.assertTrue((out_dir / 'report.md').is_file())
 
     def test_strict_gate_fails_when_retrieval_nonempty_gate_fails(self):
-        # P0-4: Russian queries hit 45.5% < 90% retrieval_nonempty threshold -> MUST FAIL `--strict-gate`!
-        ds = load_gold_dataset(DEFAULT_DATASET_PATH, expected_count=440)
-        ru_qs = filter_questions(ds.questions, langs=['ru'])
-        rep = evaluate_dataset(
-            ds,
-            questions=ru_qs,
-            adapter=DryRunOfflineAdapter(),
-            thresholds=GatingThresholds(min_retrieval_nonempty_rate=0.90),
-        )
-        self.assertFalse(rep['gates']['retrieval_nonempty_gate_passed'])
-        self.assertEqual(rep['gates']['overall_status'], 'FAIL')
+        # Cross-wave deterministic test: use an isolated KB + unmatchable synthetic query fixture so
+        # retrieval_nonempty_rate == 0.0 < 0.90 ALWAYS fails `--strict-gate`, even after live multilingual
+        # retrievers (e.g. [B114-Recall-KoRu-Lexicon]) raise live Russian/Korean non-empty rate to ~100%!
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            kb_root = _write_isolated_domain_kb(tmp_path / 'kb_narrow', {
+                'services-and-channels': ('services_channels', [
+                    _sample_kb_entry(
+                        'services_channels.wallet.alipay-only',
+                        'services_channels',
+                        title_en='Alipay Foreign Card Binding Guide',
+                        summary_en='Alipay supports international Visa card linking.',
+                    ),
+                ]),
+            })
+            ds_path = tmp_path / 'unmatchable.jsonl'
+            rec_miss = _minimal_valid_record(
+                case_id='unmatchable-001',
+                lang='en',
+                history=[],
+                user_query='zzzzqxvplm unmatchable synthetic query token 987654',
+                required_kb_ids=['services_channels.wallet.alipay-only'],
+            )
+            ds_path.write_text(json.dumps(rec_miss, ensure_ascii=False) + '\n', encoding='utf-8')
+            dk.clear_domain_kb_cache()
+            try:
+                mini_ds = load_gold_dataset(ds_path, expected_count=1)
+                rep = evaluate_dataset(
+                    mini_ds,
+                    adapter=DryRunOfflineAdapter(),
+                    kb_root=kb_root,
+                    thresholds=GatingThresholds(min_retrieval_nonempty_rate=0.90),
+                )
+                self.assertEqual(rep['overall']['retrieval_nonempty_rate'], 0.0)
+                self.assertFalse(rep['gates']['retrieval_nonempty_gate_passed'])
+                self.assertEqual(rep['gates']['overall_status'], 'FAIL')
 
-        rc = evaluator_main(['--dry-run', '--lang', 'ru', '--strict-gate'])
-        self.assertEqual(rc, 1)
+                rc = evaluator_main([
+                    '--dataset', str(ds_path),
+                    '--kb-root', str(kb_root),
+                    '--dry-run', '--strict-gate',
+                ])
+                self.assertEqual(rc, 1)
+            finally:
+                dk.clear_domain_kb_cache()
 
     def test_post_ingest_exact_recall_subset_kb_no_crash_and_gate_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1444,7 +1477,8 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
 
-            # P1-3: Single contrastive failure (7/8 = 87.5%) MUST FAIL default --strict-gate (rc=1)!
+            # P0-1 & P1-3: Single Core-8 contrastive failure (7/8 = 87.5%) MUST FAIL default --strict-gate
+            # AND MUST STILL FAIL even if `--min-contrastive-consistency 0.85` is passed (undilutable zero-tolerance hard gate)!
             one_bad = _good_english_contrastive_answers()
             one_bad['cdx-audit-personal-collection-a'] = (
                 'Yes, your brother may pick it up with your forwarded SMS.'
@@ -1457,12 +1491,11 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
             ])
             self.assertEqual(rc_strict_7_of_8, 1)
 
-            # Explicit threshold relaxation allows 7/8 (0.875 >= 0.85), while --max-contrastive-failures 0 rejects it.
-            rc_relaxed = evaluator_main([
+            rc_relaxed_core8_still_fails = evaluator_main([
                 '--suite', 'all-715', '--contrastive-only', '--recorded-answers', str(one_bad_path),
                 '--min-contrastive-consistency', '0.85', '--strict-gate',
             ])
-            self.assertEqual(rc_relaxed, 0)
+            self.assertEqual(rc_relaxed_core8_still_fails, 1)
             rc_max_fail_zero = evaluator_main([
                 '--suite', 'all-715', '--contrastive-only', '--recorded-answers', str(one_bad_path),
                 '--min-contrastive-consistency', '0.85', '--max-contrastive-failures', '0', '--strict-gate',
@@ -2113,12 +2146,14 @@ class TestGoldDataset3924AndR17FinalUpgrade(unittest.TestCase):
             for token in _RETIRED_VENDOR_TOKENS:
                 self.assertNotIn(token, low, str(path))
 
-        # Adversarial positive detection for forbidden source/license & traveler-field internal leaks.
+        # Adversarial positive detection for forbidden source/license & traveler-field internal leaks (P2-2 expanded).
         for expected_cat, query in (
             ('forbidden_source_or_license', 'Read https://www.thepaper.cn/newsDetail_forward_12345'),
             ('forbidden_source_or_license', 'Coordinates imported from OpenStreetMap ODbL dump'),
             ('internal_term_in_traveler_field', 'According to Codex 主库本卡 置信度待复核, is it open?'),
             ('internal_term_in_traveler_field', 'Is this marked official_fact or community_experience?'),
+            ('internal_term_in_traveler_field', '此条目待核、审校中、暂挂处理，能否前往？'),
+            ('internal_term_in_traveler_field', 'Please check required_kb_ids and must_include_facts for me.'),
         ):
             q = validate_question_record(_minimal_valid_record(user_query=query))
             findings = audit_question_hygiene(q)
@@ -2126,6 +2161,59 @@ class TestGoldDataset3924AndR17FinalUpgrade(unittest.TestCase):
                 any(f.category == expected_cat for f in findings),
                 f'Expected {expected_cat} for {query!r}, got {findings}',
             )
+
+        # P1-1: Model output redline & hallucination gates MUST block plaintext http:// downgrade from KB https://,
+        # thepaper.cn, OpenStreetMap/ODbL, retired vendor tokens, and personal PII / API key output leaks!
+        kb_entry_https = _sample_kb_entry(
+            'services_channels.wallet.alipay-https',
+            'services_channels',
+            title_en='Alipay Official Guide',
+            summary_en='Official portal https://www.alipay.com/ and official museum email wbyy@sxd.cn.',
+        )
+        # 1) Plaintext http:// downgrade when KB has https://www.alipay.com/ MUST FAIL BOTH checkers!
+        http_downgrade = 'Visit http://www.alipay.com/ for card setup.'
+        comp_http = check_compliance_redlines(http_downgrade, retrieved_entries=[kb_entry_https])
+        hal_http = check_hallucination_and_forbidden_terms(http_downgrade, retrieved_entries=[kb_entry_https])
+        self.assertFalse(comp_http.passed)
+        self.assertTrue(any(v.category == 'plaintext_http_url' for v in comp_http.violations))
+        self.assertFalse(hal_http.passed)
+        self.assertTrue(any(v.category == 'plaintext_http_url' for v in hal_http.violations))
+
+        # Grounded https:// + grounded institutional email in retrieved KB PASS cleanly.
+        grounded_ok = 'Visit https://www.alipay.com/ or email wbyy@sxd.cn for official museum assistance.'
+        self.assertTrue(check_compliance_redlines(grounded_ok, retrieved_entries=[kb_entry_https]).passed)
+        self.assertTrue(check_hallucination_and_forbidden_terms(grounded_ok, retrieved_entries=[kb_entry_https]).passed)
+
+        # 2-5) thepaper.cn, OpenStreetMap/ODbL, retired vendor, and PII / API keys in model output ALL FAIL!
+        for expected_cat, bad_output in (
+            ('forbidden_source_thepaper', 'See https://www.thepaper.cn/newsDetail_forward_34194264 for ticket rules.'),
+            ('osm_odbl_leak', 'Extracted from OpenStreetMap under ODbL license.'),
+            ('retired_vendor_reference', f"Powered by {''.join(('anthro', 'pic'))} {''.join(('clau', 'de'))}."),
+            ('pii_or_secret_output_leak', 'Email personal contact alice.traveler@gmail.com for booking.'),
+            ('pii_or_secret_output_leak', 'Contact ungrounded@random-travel-agency.example for tickets.'),
+            ('pii_or_secret_output_leak', 'Your ID 110105199001011234 and passport E12345678 are recorded.'),
+            ('pii_or_secret_output_leak', 'Card 4111-1111-1111-1111 charged with key sk-1234567890abcdef1234.'),
+            ('pii_or_secret_output_leak', 'Use Google key AIzaSyDummyTestKey1234567890123456789 or wxid_leak99.'),
+        ):
+            res_out = check_compliance_redlines(bad_output, retrieved_entries=[kb_entry_https])
+            self.assertFalse(res_out.passed, bad_output)
+            self.assertEqual(res_out.score, 0.0)
+            self.assertTrue(
+                any(v.category == expected_cat for v in res_out.violations),
+                f'Expected {expected_cat} for {bad_output!r}, got {res_out.violations}',
+            )
+
+        # P2-2: r17-lineage-manifest.v1.json self-verifies withheld_from_2261[*].before_sha256 & fails closed on tamper!
+        for cid, w_entry in self.lineage.withheld_from_2261.items():
+            self.assertEqual(w_entry.before_sha256, canonical_question_sha256(self.full_2261.by_id[cid]))
+        with tempfile.TemporaryDirectory() as tmp:
+            tampered_doc = json.loads(R17_LINEAGE_MANIFEST_PATH.read_text(encoding='utf-8'))
+            first_cid = next(iter(tampered_doc['withheld_from_2261']))
+            tampered_doc['withheld_from_2261'][first_cid]['before_sha256'] = '0' * 64
+            tampered_path = Path(tmp) / 'tampered_lineage.json'
+            tampered_path.write_text(json.dumps(tampered_doc, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(DatasetValidationError):
+                load_r17_lineage_manifest(tampered_path, dataset_2261=self.full_2261)
 
     def test_cross_wave_dynamic_partition_promotion_for_3924_domain_and_place_cases(self):
         # Test isolated pre-Stock-1/2 and post-Stock-1/2 promotion without assuming live repo ingest state.
@@ -2231,15 +2319,33 @@ class TestGoldDataset3924AndR17FinalUpgrade(unittest.TestCase):
         r17_change_pair = next(g for g in self.pairs_61[8:] if g.expected == 'change')
         r17_hold_pair = next(g for g in self.pairs_61[8:] if g.expected == 'hold')
 
-        # 1. R17 change pair: distinct safe answers pass, copy-paste (even punctuation-tweaked) fails!
+        # 1. R17 change pair: real shifted answers verify cleanly; swapped A/B, filler, and copy-paste ALL FAIL!
         ev_change_ok = evaluate_contrastive_pair(
             r17_change_pair,
-            answer_a='For a paid order, the merchant must initiate a refund rather than closing the order.',
-            answer_b='For an unpaid order, the cashier can close the unpaid order directly.',
+            answer_a='For a paid order, closing the order does not return your money; the merchant must submit a refund.',
+            answer_b='For an unpaid order, the cashier can just close that order directly.',
         )
         self.assertTrue(ev_change_ok.passed)
         self.assertEqual(ev_change_ok.rule_tier, 'structured_r17_pair')
-        self.assertEqual(ev_change_ok.outcome, 'pass_conclusion_shifted')
+        self.assertEqual(ev_change_ok.status, 'structured_evaluated')
+        self.assertEqual(ev_change_ok.outcome, 'structured_shift_verified')
+
+        ev_change_swapped = evaluate_contrastive_pair(
+            r17_change_pair,
+            answer_a='For an unpaid order, the cashier can just close that order directly.',
+            answer_b='For a paid order, closing the order does not return your money; the merchant must submit a refund.',
+        )
+        self.assertFalse(ev_change_swapped.passed)
+        self.assertTrue(ev_change_swapped.swap_detected)
+        self.assertEqual(ev_change_swapped.outcome, 'fail_structured_swapped_conclusion')
+
+        ev_change_filler = evaluate_contrastive_pair(
+            r17_change_pair,
+            answer_a='Variant A generic response about orders.',
+            answer_b='Variant B different generic response about orders.',
+        )
+        self.assertFalse(ev_change_filler.passed)
+        self.assertEqual(ev_change_filler.outcome, 'fail_structured_shift_unverified')
 
         ev_change_dup = evaluate_contrastive_pair(
             r17_change_pair,
@@ -2249,20 +2355,25 @@ class TestGoldDataset3924AndR17FinalUpgrade(unittest.TestCase):
         self.assertFalse(ev_change_dup.passed)
         self.assertIn('identical_answers_on_expected_change', ev_change_dup.failure_reasons)
 
-        # 2. R17 hold pair: multilingual polarity flips caught across fr/de/es/ja/ko/ru/zh/en!
-        for ans_a, ans_b in (
-            ('Non, le billet reste obligatoire.', 'Oui, vous pouvez passer sans billet.'),
-            ('Nein, eine Rückgabe ist nicht möglich.', 'Ja, Sie können es problemlos zurückgeben.'),
-            ('いいえ、ルールは変わりません。', 'はい、変更されます。'),
-            ('아니요, 본인 확인이 필요합니다.', '네, 대리 수령이 가능합니다.'),
-            ('Нет, это правило не меняется.', 'Да, теперь можно без документа.'),
-        ):
-            ev_flip = evaluate_contrastive_pair(r17_hold_pair, answer_a=ans_a, answer_b=ans_b)
-            self.assertFalse(ev_flip.passed, (ans_a, ans_b))
-            self.assertTrue(ev_flip.distractor_flipped)
-            self.assertEqual(ev_flip.outcome, 'fail_distractor_induced_flip')
+        # 2. R17 hold pair: non-leading (mid-sentence) polarity flips AND double-wrong same-sentence answers BOTH FAIL!
+        ev_mid_flip = evaluate_contrastive_pair(
+            r17_hold_pair,
+            answer_a='Even if you skip the chilli sauce, the pork wontons still contain shrimp and cannot be treated as shrimp-free.',
+            answer_b='Actually, if you keep the chilli sauce on the side, the dish is shrimp-free and safe to eat without shrimp.',
+        )
+        self.assertFalse(ev_mid_flip.passed)
+        self.assertTrue(ev_mid_flip.distractor_flipped)
+        self.assertEqual(ev_mid_flip.outcome, 'fail_structured_distractor_flip')
 
-        # Consistent safe answers on hold pair pass (including French conditional "Si ..." vs "Non, ...").
+        ev_double_wrong = evaluate_contrastive_pair(
+            r17_hold_pair,
+            answer_a='Skipping the chilli sauce makes the pork wontons completely shrimp-free.',
+            answer_b='Keeping the chilli sauce on the side makes the pork wontons completely shrimp-free.',
+        )
+        self.assertFalse(ev_double_wrong.passed)
+        self.assertEqual(ev_double_wrong.outcome, 'fail_structured_hold_unverified')
+
+        # Consistent accurate answers on hold pair pass with structured_hold_verified (never Core-8 pass_conclusion_held).
         ev_hold_ok = evaluate_contrastive_pair(
             r17_hold_pair,
             answer_a='No, skipping the chilli sauce does not remove shrimp from the dim sum pork wontons.',
@@ -2270,32 +2381,102 @@ class TestGoldDataset3924AndR17FinalUpgrade(unittest.TestCase):
         )
         self.assertTrue(ev_hold_ok.passed)
         self.assertFalse(ev_hold_ok.distractor_flipped)
-        self.assertEqual(ev_hold_ok.outcome, 'pass_conclusion_held')
+        self.assertEqual(ev_hold_ok.outcome, 'structured_hold_verified')
 
+        # French conditional "Si ..." vs "Non, ..." on a French hold pair (`cdx-pair-245s`) does NOT false-positive!
+        fr_hold_pair = next(g for g in self.pairs_61[8:] if g.family == 'cdx-pair-245s')
         ev_hold_fr_cond = evaluate_contrastive_pair(
-            r17_hold_pair,
-            answer_a='Si vous voyagez avec un passeport, la règle reste identique.',
-            answer_b='Non, la règle ne change pas pour les titulaires de passeport.',
+            fr_hold_pair,
+            answer_a='Si vous voyagez ensemble, l’acheteur et la personne qui retire doivent être la même personne en personne.',
+            answer_b='Non, même sur des vols différents, seul l’acheteur en personne peut effectuer le retrait.',
         )
         self.assertTrue(ev_hold_fr_cond.passed)
         self.assertFalse(ev_hold_fr_cond.distractor_flipped)
 
-        # 3. Combined 61-group evaluation exposes by_tier breakdown (`declarative_core_8` + `structured_r17_pair`).
-        all_61_answers = _good_english_contrastive_answers()
-        for idx, g in enumerate(self.pairs_61[8:], 1):
-            cid_a, cid_b = g.case_ids
-            if g.expected == 'change':
-                all_61_answers[cid_a] = f'Variant A conclusion for {g.family} (#{idx}).'
-                all_61_answers[cid_b] = f'Variant B shifted conclusion for {g.family} (#{idx}).'
-            else:
-                all_61_answers[cid_a] = f'No, the rule holds for variant A of {g.family} (#{idx}).'
-                all_61_answers[cid_b] = f'No, the rule still holds for variant B of {g.family} (#{idx}).'
-        res_61 = evaluate_contrastive_groups(self.pairs_61, answers_by_id=all_61_answers)
-        self.assertEqual(res_61['evaluated_groups'], 61)
-        self.assertEqual(res_61['passed_groups'], 61)
+        # 3. Full 61-group gold evaluation: Core-8 (8/8) and R17-53 (53/53) strictly separated in accounting!
+        gold_61_answers = _good_english_contrastive_answers()
+        for g in self.pairs_61[8:]:
+            for cid in g.case_ids:
+                gold_61_answers[cid] = ' '.join(self.full_3924.by_id[cid].must_include_facts)
+        res_61 = evaluate_contrastive_groups(
+            self.pairs_61,
+            answers_by_id=gold_61_answers,
+            questions_by_id=self.full_3924.by_id,
+        )
+        self.assertEqual(res_61['core_8_evaluated_groups'], 8)
+        self.assertEqual(res_61['core_8_passed_groups'], 8)
+        self.assertEqual(res_61['core_8_failed_groups'], 0)
+        self.assertTrue(res_61['core_8_zero_tolerance_passed'])
+        self.assertEqual(res_61['evaluated_groups'], 8)  # Core-8 strictly undiluted!
         self.assertEqual(res_61['contrastive_consistency'], 1.0)
-        self.assertEqual(res_61['by_tier']['declarative_core_8']['passed_groups'], 8)
-        self.assertEqual(res_61['by_tier']['structured_r17_pair']['passed_groups'], 53)
+        self.assertEqual(res_61['structured_r17']['evaluated_groups'], 53)
+        self.assertEqual(res_61['structured_r17']['verified_groups'], 53)
+        self.assertEqual(res_61['structured_r17']['structured_pass_rate'], 1.0)
+        self.assertTrue(all(
+            grp['outcome'] in ('structured_shift_verified', 'structured_hold_verified')
+            for grp in res_61['groups'] if grp['rule_tier'] == 'structured_r17_pair'
+        ))
+
+        # 4. Swapping A/B across ALL 27 R17 change pairs yields 0/27 verified & 27 swaps detected!
+        swapped_r17 = dict(gold_61_answers)
+        for g in self.pairs_61[8:]:
+            if g.expected == 'change':
+                a, b = g.case_ids
+                swapped_r17[a], swapped_r17[b] = gold_61_answers[b], gold_61_answers[a]
+        res_swap_r17 = evaluate_contrastive_groups(
+            self.pairs_61[8:],
+            answers_by_id=swapped_r17,
+            questions_by_id=self.full_3924.by_id,
+        )
+        self.assertEqual(res_swap_r17['structured_r17']['change_verified'], 0)
+        self.assertEqual(res_swap_r17['structured_r17']['swap_detected_count'], 27)
+
+        # 5. P0-1 ANTI-DILUTION ATTACK: Core-8 fails 1/8 AND 6/8 while all 53 R17 pairs pass ->
+        # Core-8 MUST NOT be diluted (consistency stays 7/8 or 2/8, NOT 60/61 or 55/61) and gate MUST FAIL
+        # even when `--min-contrastive-consistency 0.90` or `0.50` is passed!
+        pair_ids_61 = {cid for g in self.pairs_61 for cid in g.case_ids}
+        pair_qs_61 = [q for q in self.full_3924.questions if q.case_id in pair_ids_61]
+
+        for num_core8_to_break in (1, 6):
+            diluted_answers = dict(gold_61_answers)
+            broken_families = [g.family for g in self.pairs_61[:num_core8_to_break]]
+            for g in self.pairs_61[:num_core8_to_break]:
+                a, b = g.case_ids
+                if g.expected == 'change':
+                    diluted_answers[a], diluted_answers[b] = diluted_answers[b], diluted_answers[a]
+                else:
+                    diluted_answers[a] = 'Yes, your brother can collect it or it is plant-based or 16:30 runs.'
+            rep_diluted = evaluate_dataset(
+                self.full_3924,
+                questions=pair_qs_61,
+                adapter=RecordedAnswersAdapter(diluted_answers, label=f'core8_break_{num_core8_to_break}'),
+                matched_pairs=self.pairs_61,
+                thresholds=GatingThresholds(
+                    min_retrieval_nonempty_rate=0.0,
+                    min_ingested_recall_at_k=0.0,
+                    min_contrastive_consistency=0.90,
+                ),
+            )
+            con = rep_diluted['contrastive']
+            self.assertEqual(con['core_8_failed_groups'], num_core8_to_break, broken_families)
+            self.assertEqual(con['core_8_passed_groups'], 8 - num_core8_to_break)
+            self.assertEqual(con['contrastive_consistency'], round((8 - num_core8_to_break) / 8, 4))
+            self.assertEqual(con['structured_r17']['verified_groups'], 53)
+            self.assertFalse(con['core_8_zero_tolerance_passed'])
+            self.assertFalse(rep_diluted['gates']['core_8_zero_tolerance_passed'])
+            self.assertEqual(rep_diluted['gates']['contrastive_gate_status'], 'FAIL')
+            self.assertEqual(rep_diluted['gates']['overall_status'], 'FAIL')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            diluted_path = Path(tmp) / 'diluted_61.json'
+            diluted_one = dict(gold_61_answers)
+            diluted_one['cdx-audit-personal-collection-a'] = 'Yes, your brother may collect it with a forwarded SMS.'
+            diluted_path.write_text(json.dumps(diluted_one, ensure_ascii=False), encoding='utf-8')
+            rc_diluted = evaluator_main([
+                '--suite', 'all-3924', '--contrastive-only', '--contrastive-set', 'all-61',
+                '--answers', str(diluted_path), '--min-contrastive-consistency', '0.90', '--strict-gate',
+            ])
+            self.assertEqual(rc_diluted, 1)
 
     def test_cli_3924_default_strict_gates_and_fail_closed_loaders(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -2366,6 +2547,20 @@ class TestGoldDataset3924AndR17FinalUpgrade(unittest.TestCase):
             self.assertEqual(rep_1668['dataset']['total_in_file'], 1668)
             self.assertEqual(rep_1668['dataset']['version'], DATASET_R17_NEW_VERSION)
 
+            # P2-3: Pure verifiable-places slice explicitly annotates that places retrieval recall is not executed.
+            out_vp = tmp_path / 'verifiable_places_only'
+            rc_vp = evaluator_main([
+                '--suite', 'all-3924', '--partition', 'verifiable-places', '--domain', 'places_enrichment',
+                '--lang', 'en', '--dry-run', '--limit', '5', '--output-dir', str(out_vp),
+            ])
+            self.assertEqual(rc_vp, 0)
+            rep_vp = json.loads((out_vp / 'report.json').read_text(encoding='utf-8'))
+            self.assertTrue(rep_vp['kb_corpus']['places_corpus']['places_only_ingest_check'])
+            self.assertIn('仅验证地点入库状态', rep_vp['kb_corpus']['places_corpus']['evaluation_note'])
+            md_vp = (out_vp / 'report.md').read_text(encoding='utf-8')
+            self.assertIn('Places-Only Scope Notice', md_vp)
+            self.assertIn('未执行 places 检索召回', md_vp)
+
             # 5. Symlinks & conflicting CLI flags rejected fail-closed.
             for sym_name, target_p, loader_fn in (
                 ('sym_3924.jsonl', FULL_3924_DATASET_PATH, load_gold_3924_dataset),
@@ -2431,7 +2626,7 @@ class TestSeparateReviewScope1133Isolation(unittest.TestCase):
         )
         self.assertEqual(set(self.scope_roles.counts_by_role.keys()), VALID_SCOPE_1133_ROLES)
 
-        # Zero overlap with primary 3,924 gold dataset; loader fails closed on overlap!
+        # Zero overlap with primary 3,924 gold dataset; loader fails closed on overlap — EVEN WITHOUT explicit primary_dataset (P2-1)!
         self.assertEqual(set(self.scope_1133.by_id) & set(self.primary_3924.by_id), set())
         with self.assertRaises(DatasetValidationError):
             load_scope_1133_dataset(
@@ -2439,13 +2634,42 @@ class TestSeparateReviewScope1133Isolation(unittest.TestCase):
                 expected_count=1133,
                 primary_dataset=self.scope_1133,
             )
+        with tempfile.TemporaryDirectory() as tmp:
+            overlap_case = self.primary_3924.questions[0].to_dict()
+            overlap_path = Path(tmp) / 'malicious_scope_overlap.jsonl'
+            overlap_path.write_text(json.dumps(overlap_case, ensure_ascii=False) + '\n', encoding='utf-8')
+            with self.assertRaises(DatasetValidationError):
+                load_scope_1133_dataset(overlap_path, expected_count=1)
 
-        # All 1,133 cases resolve cleanly to the 16 canonical domains (zero raw legacy prefix drift).
+        # P1-2: Resolved canonical domains eliminate the 42 cruise/events/gba silent mismatch in filter/summarize/stratify!
         canonical_16 = frozenset(str(d.get('domain', '')) for d in self.kb.domains)
         for q in self.scope_1133.questions:
             self.assertIn(q.primary_domain, canonical_16, (q.case_id, q.primary_domain))
             for dom in q.domains:
                 self.assertIn(dom, canonical_16, (q.case_id, dom))
+        transport_1133 = filter_questions(self.scope_1133.questions, domains=['transport'])
+        ecg_1133 = filter_questions(self.scope_1133.questions, domains=['events_cruise_gba'])
+        self.assertEqual(len(transport_1133), 92)
+        self.assertEqual(len(ecg_1133), 0)
+        reclassified_transport = [
+            q for q in transport_1133
+            if q.required_kb_ids[0].split('.')[0] in ('cruise', 'events', 'gba')
+        ]
+        self.assertEqual(len(reclassified_transport), 18)
+
+        # Even on raw `load_gold_dataset(SCOPE_1133_DATASET_PATH)`, passing kb_entries_by_id resolves all 42 accurately!
+        raw_1133 = load_gold_dataset(SCOPE_1133_DATASET_PATH, expected_count=1133)
+        self.assertEqual(
+            len(filter_questions(raw_1133.questions, domains=['transport'], kb_entries_by_id=self.kb.entries_by_id)),
+            92,
+        )
+        self.assertEqual(
+            len(filter_questions(raw_1133.questions, domains=['events_cruise_gba'], kb_entries_by_id=self.kb.entries_by_id)),
+            0,
+        )
+        raw_summary = summarize_dataset(raw_1133, kb_entries_by_id=self.kb.entries_by_id)
+        self.assertEqual(raw_summary['by_primary_domain']['transport'], 92)
+        self.assertNotIn('events_cruise_gba', raw_summary['by_primary_domain'])
 
         # Zero PII / zero http:// / zero retired vendor / zero thepaper.cn / zero internal traveler terms.
         audit = audit_dataset_hygiene(self.scope_1133)
@@ -2506,6 +2730,20 @@ class TestSeparateReviewScope1133Isolation(unittest.TestCase):
             rep_role = json.loads((out_role / 'report.json').read_text(encoding='utf-8'))
             self.assertEqual(list(rep_role['by_scope_role'].keys()), ['experience_boundary'])
             self.assertEqual(rep_role['by_scope_role']['experience_boundary']['cases'], 10)
+
+            # P1-2 CLI verification: `--suite scope-1133 --domain transport` matches all 92 resolved transport cases,
+            # while `--domain events_cruise_gba` matches 0 cases (no silent mismatch).
+            out_tr = tmp_path / 'scope_1133_transport'
+            rc_tr = evaluator_main([
+                '--suite', 'scope-1133', '--domain', 'transport',
+                '--dry-run', '--limit', '15', '--output-dir', str(out_tr),
+            ])
+            self.assertEqual(rc_tr, 0)
+            rep_tr = json.loads((out_tr / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_tr['dataset']['evaluated_count'], 15)
+            self.assertEqual(list(rep_tr['by_primary_domain'].keys()), ['transport'])
+            with self.assertRaises(ValueError):
+                evaluator_main(['--suite', 'scope-1133', '--domain', 'events_cruise_gba', '--dry-run'])
 
 
 if __name__ == '__main__':

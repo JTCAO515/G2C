@@ -348,8 +348,8 @@ _FORBIDDEN_SOURCE_OR_LICENSE_RE = re.compile(
     re.I,
 )
 _TRAVELER_INTERNAL_TERM_RE = re.compile(
-    r'\b(?:codex|official_fact|community_experience|source_tier|evidence_level)\b'
-    r'|主库|主庫|本卡|置信度|置\s*null|待复核|待覆核',
+    r'\b(?:codex|official_fact|community_experience|source_tier|evidence_level|required_kb_ids|must_include_facts)\b'
+    r'|主库|主庫|本卡|置信度|置\s*null|待复核|待覆核|待核|审校|審校|暂挂|暫掛',
     re.I,
 )
 _CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d[\s-]?\d{4}[\s-]?\d{4})(?!\d)')
@@ -656,6 +656,73 @@ def is_place_kb_id(kb_id: str) -> bool:
     return kb_id.startswith('pl_')
 
 
+def canonical_question_sha256(question: GoldQuestion) -> str:
+    """Compute a deterministic canonical UTF-8 JSON SHA-256 digest for a `GoldQuestion`."""
+    payload = json.dumps(
+        question.to_dict(),
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(',', ':'),
+    ).encode('utf-8')
+    return hashlib.sha256(payload).hexdigest()
+
+
+def resolve_question_domains(
+    question: GoldQuestion,
+    *,
+    kb_entries_by_id: Mapping[str, Any] | None = None,
+    scope_roles: Scope1133RolesManifest | None = None,
+) -> tuple[str, tuple[str, ...]]:
+    """Resolve authoritative canonical `(primary_domain, domains)` using loaded KB / scope roles when available."""
+    resolved: list[str] = []
+    if kb_entries_by_id:
+        for kid in question.required_kb_ids:
+            entry = kb_entries_by_id.get(kid)
+            if entry is not None:
+                ed = getattr(entry, 'entry_domain', None)
+                if isinstance(ed, str) and ed:
+                    resolved.append(ed)
+                    continue
+            resolved.append(infer_canonical_domain(kid))
+    elif scope_roles is not None and question.case_id in scope_roles.roles:
+        resolved.append(scope_roles.roles[question.case_id].actual_domain)
+    else:
+        return question.primary_domain, question.domains
+
+    deduped = tuple(dict.fromkeys(resolved))
+    return (deduped[0] if deduped else question.primary_domain), deduped
+
+
+def _apply_resolved_domains(
+    question: GoldQuestion,
+    *,
+    kb_entries_by_id: Mapping[str, Any] | None = None,
+    scope_roles: Scope1133RolesManifest | None = None,
+) -> GoldQuestion:
+    primary, domains = resolve_question_domains(
+        question,
+        kb_entries_by_id=kb_entries_by_id,
+        scope_roles=scope_roles,
+    )
+    if primary == question.primary_domain and domains == question.domains:
+        return question
+    return GoldQuestion(
+        case_id=question.case_id,
+        lang=question.lang,
+        history=question.history,
+        user_query=question.user_query,
+        scenario_tag=question.scenario_tag,
+        required_kb_ids=question.required_kb_ids,
+        must_include_facts=question.must_include_facts,
+        must_not_hallucinate=question.must_not_hallucinate,
+        compliance_redlines=question.compliance_redlines,
+        difficulty=question.difficulty,
+        primary_domain=primary,
+        domains=domains,
+        compliance_tags=question.compliance_tags,
+    )
+
+
 def infer_canonical_domain(kb_id: str) -> str:
     """Infer the canonical domain code (or `places_enrichment`) for a required KB ID."""
     if is_place_kb_id(kb_id):
@@ -942,21 +1009,68 @@ def load_gold_3924_dataset(
     return load_gold_dataset(target, expected_count=expected_count, version=DATASET_3924_VERSION)
 
 
+def _load_primary_3924_case_ids() -> frozenset[str]:
+    """Read primary 3,924 case IDs strictly for disjointness checks (fail-closed on symlink)."""
+    if FULL_3924_DATASET_PATH.is_symlink():
+        raise DatasetValidationError(f'dataset_symlink_forbidden:{FULL_3924_DATASET_PATH}')
+    if not FULL_3924_DATASET_PATH.is_file():
+        return frozenset()
+    ids: set[str] = set()
+    for line_no, raw_line in enumerate(FULL_3924_DATASET_PATH.read_bytes().decode('utf-8').splitlines(), 1):
+        if not raw_line.strip():
+            raise DatasetValidationError(f'{FULL_3924_DATASET_PATH}: blank line at line {line_no} is not allowed')
+        obj = json.loads(raw_line, object_pairs_hook=_reject_duplicate_json_keys)
+        cid = obj.get('case_id')
+        if isinstance(cid, str) and cid:
+            ids.add(cid)
+    return frozenset(ids)
+
+
 def load_scope_1133_dataset(
     path: str | Path | None = None,
     *,
     expected_count: int | None = EXPECTED_SCOPE_1133_COUNT,
     primary_dataset: GoldDataset | None = None,
+    roles_manifest: Scope1133RolesManifest | None = None,
+    enforce_primary_disjoint: bool = True,
 ) -> GoldDataset:
-    """Load the separate-review `scope-1133` supplement dataset (strictly isolated from primary gold scores)."""
+    """Load the separate-review `scope-1133` supplement dataset (strictly isolated from primary 3,924 scores)."""
     target = SCOPE_1133_DATASET_PATH if path is None else Path(path)
     ds = load_gold_dataset(target, expected_count=expected_count, version=SCOPE_1133_VERSION)
+
+    primary_ids: Collection[str] | None = None
     if primary_dataset is not None:
-        overlap = sorted(set(ds.by_id.keys()) & set(primary_dataset.by_id.keys()))
+        primary_ids = primary_dataset.by_id.keys()
+    elif enforce_primary_disjoint and FULL_3924_DATASET_PATH.is_file():
+        primary_ids = _load_primary_3924_case_ids()
+
+    if primary_ids is not None:
+        overlap = sorted(set(ds.by_id.keys()) & set(primary_ids))
         if overlap:
             raise DatasetValidationError(
                 f'{target}: separate-review scope-1133 must not overlap primary dataset (found {len(overlap)}: {overlap[:5]})'
             )
+
+    # Resolve exact authoritative domains from `scope-1133-roles.v1.json` so filtering & stratification match entry_domain 1:1.
+    effective_roles = roles_manifest
+    if (
+        effective_roles is None
+        and SCOPE_1133_ROLES_PATH.is_file()
+        and target.resolve() == SCOPE_1133_DATASET_PATH.resolve()
+    ):
+        effective_roles = load_scope_1133_roles(SCOPE_1133_ROLES_PATH, dataset=ds)
+    if effective_roles is not None:
+        resolved_qs = tuple(
+            _apply_resolved_domains(q, scope_roles=effective_roles)
+            for q in ds.questions
+        )
+        return GoldDataset(
+            version=ds.version,
+            path=ds.path,
+            sha256=ds.sha256,
+            questions=resolved_qs,
+            by_id=MappingProxyType({q.case_id: q for q in resolved_qs}),
+        )
     return ds
 
 
@@ -1174,9 +1288,14 @@ def load_r17_lineage_manifest(
     if dataset_2261 is not None:
         if dataset_2261.sha256 != base_sha:
             raise DatasetValidationError(f'{target}: base_2261_sha256 mismatch ({base_sha} != {dataset_2261.sha256})')
-        for cid in withheld_map:
+        for cid, w_entry in withheld_map.items():
             if cid not in dataset_2261.by_id:
                 raise DatasetValidationError(f'{target}: withheld case {cid!r} missing from 2261 dataset')
+            actual_before_sha = canonical_question_sha256(dataset_2261.by_id[cid])
+            if w_entry.before_sha256 != actual_before_sha:
+                raise DatasetValidationError(
+                    f'{target}: withheld case {cid!r} before_sha256 mismatch ({w_entry.before_sha256} != {actual_before_sha})'
+                )
         for cid in revised_ids:
             if cid not in dataset_2261.by_id:
                 raise DatasetValidationError(f'{target}: revised case {cid!r} missing from 2261 dataset')
@@ -1663,6 +1782,8 @@ def filter_questions(
     compliance_tags: Iterable[str] | None = None,
     multi_turn_only: bool = False,
     include_places: bool = True,
+    kb_entries_by_id: Mapping[str, Any] | None = None,
+    scope_roles: Scope1133RolesManifest | None = None,
 ) -> list[GoldQuestion]:
     """Filter questions by domain, language, difficulty, compliance tag, or turn structure."""
     domain_set = {CANONICAL_DOMAIN_MAP.get(d.strip(), d.strip()) for d in domains} if domains else None
@@ -1671,7 +1792,12 @@ def filter_questions(
     tag_set = {t.strip() for t in compliance_tags} if compliance_tags else None
 
     out: list[GoldQuestion] = []
-    for q in questions:
+    for raw_q in questions:
+        q = (
+            _apply_resolved_domains(raw_q, kb_entries_by_id=kb_entries_by_id, scope_roles=scope_roles)
+            if (kb_entries_by_id is not None or scope_roles is not None)
+            else raw_q
+        )
         if multi_turn_only and not q.is_multi_turn:
             continue
         if not include_places and q.primary_domain == PLACES_DOMAIN:
@@ -1697,6 +1823,8 @@ def stratified_sample(
     *,
     by: Sequence[str] = ('primary_domain',),
     seed: int = 42,
+    kb_entries_by_id: Mapping[str, Any] | None = None,
+    scope_roles: Scope1133RolesManifest | None = None,
 ) -> list[GoldQuestion]:
     """Deterministically draw a stratified sample preserving representation across strata.
 
@@ -1707,19 +1835,24 @@ def stratified_sample(
         raise ValueError(f'limit must be a positive integer, got {limit!r}')
     if not questions:
         return []
-    if limit >= len(questions):
-        return list(questions)
+    resolved_questions = (
+        [_apply_resolved_domains(q, kb_entries_by_id=kb_entries_by_id, scope_roles=scope_roles) for q in questions]
+        if (kb_entries_by_id is not None or scope_roles is not None)
+        else list(questions)
+    )
+    if limit >= len(resolved_questions):
+        return resolved_questions
     if not by:
         rng = random.Random(seed)
-        indices = sorted(rng.sample(range(len(questions)), limit))
-        return [questions[i] for i in indices]
+        indices = sorted(rng.sample(range(len(resolved_questions)), limit))
+        return [resolved_questions[i] for i in indices]
 
     for field in by:
         if field not in _STRATIFY_ATTRS:
             raise ValueError(f'unsupported stratify dimension {field!r}; expected subset of {sorted(_STRATIFY_ATTRS)}')
 
     buckets: dict[tuple[str, ...], list[GoldQuestion]] = defaultdict(list)
-    for q in questions:
+    for q in resolved_questions:
         key = tuple(getattr(q, field) for field in by)
         buckets[key].append(q)
 
@@ -1728,7 +1861,7 @@ def stratified_sample(
     for key in ordered_keys:
         rng.shuffle(buckets[key])
 
-    total = len(questions)
+    total = len(resolved_questions)
     quotas: dict[tuple[str, ...], int] = {}
     remainders: list[tuple[float, str, tuple[str, ...]]] = []
 
@@ -1790,7 +1923,7 @@ def stratified_sample(
             chosen_ids.add(q.case_id)
 
     # Preserve original dataset order for stable diffs and human-readable reports.
-    return [q for q in questions if q.case_id in chosen_ids]
+    return [q for q in resolved_questions if q.case_id in chosen_ids]
 
 
 def summarize_dataset(
@@ -1799,9 +1932,15 @@ def summarize_dataset(
     matched_pairs: Sequence[ContrastivePairGroup] | None = None,
     domain_kb_ids: Collection[str] | None = None,
     active_place_ids: Collection[str] | None = None,
+    kb_entries_by_id: Mapping[str, Any] | None = None,
+    scope_roles: Scope1133RolesManifest | None = None,
 ) -> dict[str, Any]:
     """Produce a deterministic statistical summary of the loaded gold dataset."""
-    qs = dataset.questions
+    qs = (
+        tuple(_apply_resolved_domains(q, kb_entries_by_id=kb_entries_by_id, scope_roles=scope_roles) for q in dataset.questions)
+        if (kb_entries_by_id is not None or scope_roles is not None)
+        else dataset.questions
+    )
     by_domain = Counter(q.primary_domain for q in qs)
     by_lang = Counter(q.lang for q in qs)
     by_difficulty = Counter(q.difficulty for q in qs)
