@@ -14,7 +14,7 @@ from . import visual as visual_module
 from .cards import driver_from_evidence, pick_choice_from_decision, save_phrase_hint_from_evidence, steps_from_evidence
 from .compose import compose
 from .context import assemble
-from .facts import collect_cards_and_dropped
+from .facts import collect_cards_and_dropped, collect_domain_grounding
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
@@ -167,7 +167,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         if ports.shows_cards:
             help_cards.append(bridge.to_show_card())
     help_show = tuple(help_cards)
-    cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
+    without_domains = card_domains_to_leave_out(gate)
+    cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=without_domains)
+    cards, grounding_result = collect_domain_grounding(request, state, route, cards, without_domains=without_domains)
+    domain_kb_text = grounding_result.prompt_text if (grounding_result is not None and grounding_result.prompt_text) else None
     # Monotonic risk escalation after real fact cards are injected (Opus §2.3: emission mode follows injected domains).
     post_card_policy = streaming_policy(route, state, gate=gate, cards=cards, visual_input=visual_in)
     if post_card_policy == VERIFY_BEFORE_EMIT:
@@ -218,7 +221,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
         memory_prose=resolved_prose, draft_feasibility=draft_feasibility,
         trip_in_dynamic_tail=trip_in_dynamic_tail, scope_epoch=scope_epoch,
+        domain_kb_text=domain_kb_text,
     )
+    if grounding_result is not None:
+        trace['domain_kb'] = grounding_result.to_trace()
     if scope_epoch is not None:
         trace['scope_epoch'] = scope_epoch
     if resolved_prose is not None:
@@ -405,7 +411,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     )
     _emit_final(ports, reply, policy=policy, outcome=trace.get('outcome', 'answered'),
                 evidence_store=evidence_store)
-    return _finish(ports, request, TurnResult('reply', reply, trace=trace))
+    return _finish(ports, request, TurnResult('reply', reply, trace=trace, grounding_bundle=grounding_result))
 
 
 def _with_blocks(reply, *, evidence_store=None, trace=None, trip_diff=None, inline_actions=(), memory_toasts=(),
