@@ -28,7 +28,7 @@ from .prompt import PROMPT_VERSION
 from .router import route_intent
 from .streaming import (VERIFY_BEFORE_EMIT, block_ready_event, done_event, emit, no_think_admissible,
                         streaming_policy, text_delta_event, turn_risk_level)
-from .switch import decision_enabled, kb_verify_enabled, safety_profile_enabled
+from .switch import decision_enabled, kb_verify_enabled, safety_profile_enabled, tiered_qwen_enabled
 from .data import EvidenceStore, Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
 from . import trip_edit
@@ -264,7 +264,21 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     pending_phrase_hint = None
     while True:
         step_no_think = bool(no_think_on and attempt == 0)
+        routed_model = None
+        if tiered_qwen_enabled():
+            from ..kb_model_router import select_tiered_qwen_model
+            routing_decision = select_tiered_qwen_model(
+                request, state, route,
+                grounding=grounding_result, attempt=attempt, risk_level=risk_level, gate=gate,
+            )
+            routed_model = routing_decision.model_id
+            routing_trace = trace.setdefault('model_routing', {'enabled': True, 'decisions': []})
+            routing_trace['selected_model'] = routing_decision.model_id
+            routing_trace['tier'] = routing_decision.tier
+            routing_trace['reason'] = routing_decision.reason
+            routing_trace['decisions'].append(routing_decision.to_trace())
         draft = run_loop(context, route, ports, request, state, effort=effort, no_think=step_no_think,
+                         model_id=routed_model,
                          calls=trace['calls'], ran=ran,
                          failed=failed, found=found, evidence_store=evidence_store)
         last_model_call = next((c for c in reversed(trace['calls']) if c.get('kind') == 'model'), None)

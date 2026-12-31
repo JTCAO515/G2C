@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "ko",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_bj_wavec1_grand_hyatt_beijing": {
+      "name": "그랜드 하얏트 베이징",
+      "aliases": [
+        "베이징 둥팡 군위에 호텔"
+      ],
+      "intro_short": "왕푸징 오리엔탈 플라자에 위치한 대표 호텔로 자금성까지 도보 이동이 가능합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_park_hyatt_beijing": {
+      "name": "파크 하얏트 베이징",
+      "aliases": [
+        "베이징 파크 하얏트"
+      ],
+      "intro_short": "궈마오 CBD 인타이 센터 고층에 자리한 럭셔리 호텔로 지하철역과 바로 연결됩니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_siji_minfu_gugong": {
+      "name": "쓰지민푸 베이징덕 (고궁점)",
+      "aliases": [
+        "쓰지민푸"
+      ],
+      "intro_short": "자금성 동화문 바로 옆에 있는 인기 베이징덕 전문점으로 바삭한 오리구이가 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_niccolo_chengdu": {
+      "name": "니콜로 청두",
+      "aliases": [
+        "청두 니콜로 호텔"
+      ],
+      "intro_short": "춘시루 IFS 내에 자리해 타이구리와 판다 조형물까지 도보로 이동할 수 있는 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_ritz_carlton_chengdu": {
+      "name": "더 리츠칼튼 청두",
+      "aliases": [
+        "리츠칼튼 청두"
+      ],
+      "intro_short": "톈푸 광장 인근에 위치한 럭셔리 호텔로 24시간 영어 컨시어지 서비스를 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wenshuyuan_xiangyuan_veg": {
+      "name": "원수위안 샹위안 채식당",
+      "aliases": [
+        "문수원 사찰 채식"
+      ],
+      "intro_short": "청두 문수원 경내에 있는 유명한 사찰 채식당으로 맵지 않고 담백한 요리를 선보입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wuhou_halal_huangcheng": {
+      "name": "황청바 할랄 소고기 식당",
+      "aliases": [
+        "황청바 할랄"
+      ],
+      "intro_short": "황청 모스크 인근의 오랜 할랄 소고기 전문점으로 맵지 않은 사천 요리도 주문할 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_abula_halal_cq": {
+      "name": "아불라 할랄 레스토랑 (제팡베이점)",
+      "aliases": [
+        "아불라 할랄"
+      ],
+      "intro_short": "충칭 모스크와 제팡베이 인근의 유명 할랄 식당으로 양고기와 소고기 국수를 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_jw_marriott_cq": {
+      "name": "JW 메리어트 호텔 충칭",
+      "aliases": [
+        "충칭 JW 메리어트"
+      ],
+      "intro_short": "제팡베이 중심에 자리해 훙야둥과 지하철 2호선까지 도보로 이동할 수 있는 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_luohansi_veg": {
+      "name": "뤄한사 사찰 채식당",
+      "aliases": [
+        "나한사 채식"
+      ],
+      "intro_short": "제팡베이 바로 옆 천년 고찰 뤄한사 경내의 고요한 사찰 채식당으로 맵지 않아 편안합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_niccolo_chongqing": {
+      "name": "니콜로 충칭",
+      "aliases": [
+        "충칭 니콜로 호텔"
+      ],
+      "intro_short": "장베이쭈이 IFS 고층에 자리해 래플스 시티와 두 강이 만나는 야경을 감상할 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_peijie_hotpot_jiefangbei": {
+      "name": "페이제 라오훠궈 (제팡베이점)",
+      "aliases": [
+        "페이제 훠궈"
+      ],
+      "intro_short": "제팡베이 핵심 상권의 인기 충칭 훠궈 전문점으로 백탕과 홍탕 반반 냄비를 선택할 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_bing_sheng_zhujiang": {
+      "name": "빙성 핀웨이 (주장신청 플래그십)",
+      "aliases": [
+        "빙성 핀웨이"
+      ],
+      "intro_short": "주장신청의 대표적인 광둥 요리 명가로 바삭한 차슈 구이가 특히 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_four_seasons_gz": {
+      "name": "포시즌스 호텔 광저우",
+      "aliases": [
+        "광저우 포시즌스"
+      ],
+      "intro_short": "광저우 IFC 고층에 자리해 광저우 타워와 화청 광장을 정면으로 조망하는 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_nurbostan_halal_huaisheng": {
+      "name": "누르 보스탄 할랄 식당 (화이성 모스크 인근)",
+      "aliases": [
+        "누르 보스탄 할랄"
+      ],
+      "intro_short": "광저우의 유서 깊은 화이성 모스크 인근 광타루에 위치한 정통 할랄 식당입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_park_hyatt_gz": {
+      "name": "파크 하얏트 광저우",
+      "aliases": [
+        "광저우 파크 하얏트"
+      ],
+      "intro_short": "주장신청역 바로 위에 자리한 럭셔리 호텔로 루프톱 바에서 광저우 타워 전망을 즐길 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_yu_yue_he_fourseasons": {
+      "name": "위웨쉬안 (포시즌스 호텔 광저우)",
+      "aliases": [
+        "위웨쉬안"
+      ],
+      "intro_short": "포시즌스 광저우 71층에 위치한 미쉐린 스타 광둥 레스토랑으로 고층 전망이 뛰어납니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_conrad_hangzhou": {
+      "name": "콘래드 항저우",
+      "aliases": [
+        "항저우 콘래드"
+      ],
+      "intro_short": "첸장신청 래플스 시티 트윈타워 고층에 위치하며 지하철 4호선과 직결되는 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_courtyard_wulin": {
+      "name": "코트야드 바이 메리어트 항저우 우린",
+      "aliases": [
+        "항저우 우린 코트야드"
+      ],
+      "intro_short": "우린 광장에 위치한 합리적인 국제 체인 호텔로 지하철 1호선을 통해 서호 이동이 편리합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_hubin28_hyatt": {
+      "name": "후빈 28 (그랜드 하얏트 항저우)",
+      "aliases": [
+        "후빈 28"
+      ],
+      "intro_short": "서호 변 그랜드 하얏트 내 대표 항저우 요리 레스토랑으로 영어 메뉴와 해외 카드를 지원합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_jw_marriott": {
+      "name": "JW 메리어트 호텔 항저우",
+      "aliases": [
+        "항저우 JW 메리어트"
+      ],
+      "intro_short": "우린 광장 핵심 상권과 대운하 인근에 자리한 럭셔리 호텔로 외국인 응대가 우수합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_qingchun_pumen_veg": {
+      "name": "칭춘푸먼 채식당 (항저우 501점)",
+      "aliases": [
+        "칭춘푸먼"
+      ],
+      "intro_short": "제철 채소와 버섯으로 만든 창의적인 요리로 호평받는 항저우의 인기 채식 레스토랑입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_waipojia_hubin": {
+      "name": "와이포자 (후빈 인타이 in77점)",
+      "aliases": [
+        "외할머니집 항저우"
+      ],
+      "intro_short": "서호 인근 후빈 in77 쇼핑몰 내 가성비 좋은 항저우 가정식 인기 체인 레스토랑입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_yijiaxian_halal": {
+      "name": "이자셴 할랄 식당 (봉황사 인근)",
+      "aliases": [
+        "이자셴 할랄"
+      ],
+      "intro_short": "항저우의 역사적인 봉황사 모스크 인근에 위치한 할랄 식당으로 서호 관광 후 방문하기 좋습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_hilton_nanjing": {
+      "name": "힐튼 난징",
+      "aliases": [
+        "난징 힐튼 호텔"
+      ],
+      "intro_short": "양쯔강 변에 위치한 힐튼 직영 호텔로 영어 프런트와 해외 카드 결제를 지원합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jiangnanzao_shangri_la": {
+      "name": "장난자오 (샹그릴라 난징)",
+      "aliases": [
+        "장난자오"
+      ],
+      "intro_short": "샹그릴라 난징의 대표 화이양 요리 레스토랑으로 영어 메뉴와 해외 카드 결제를 지원합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jimin_si_veg": {
+      "name": "고계명사 바이웨이 자이 채식당",
+      "aliases": [
+        "계명사 사찰 채식"
+      ],
+      "intro_short": "난징 고계명사 경내의 유명한 사찰 채식당으로 채식 국수와 강남식 사찰 요리를 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_maxiangxing_halal": {
+      "name": "마샹싱 할랄 식당",
+      "aliases": [
+        "마샹싱"
+      ],
+      "intro_short": "청나라 시대에 창립된 난징의 대표 할랄 노포로 전통 난징식 할랄 요리로 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_nanjing_dapaidang_deji": {
+      "name": "난징 다파이당 (더지 플라자점)",
+      "aliases": [
+        "난징 다파이당"
+      ],
+      "intro_short": "신제커우 더지 플라자 내 대표 난징 향토 요리 전문점으로 염수오리와 메이링죽이 인기입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_pullman_nanjing_lukou": {
+      "name": "풀만 난징 루커우 에어포트",
+      "aliases": [
+        "난징 공항 풀만"
+      ],
+      "intro_short": "난징 루커우 국제공항 터미널과 바로 연결되는 아코르 계열 호텔로 환승객에게 편리합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_westin_xuanwu": {
+      "name": "더 웨스틴 난징 쉬안우 레이크",
+      "aliases": [
+        "난징 웨스틴"
+      ],
+      "intro_short": "쉬안우 호수와 지하철 1호선 쉬안우먼역 바로 옆에 자리한 외국인 친화적 국제 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_din_tai_fung_xintiandi": {
+      "name": "딘타이펑 (상하이 신톈디 남리점)",
+      "aliases": [
+        "딘타이펑 신톈디"
+      ],
+      "intro_short": "신톈디 남리에 위치한 세계적인 샤오롱바오 명가로 다국어 메뉴와 해외 카드를 지원합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_middle_house_shanghai": {
+      "name": "더 미들 하우스 상하이",
+      "aliases": [
+        "상하이 미들 하우스"
+      ],
+      "intro_short": "난징시루 타이구후이에 자리한 세련된 디자인 럭셔리 부티크 호텔로 3개 노선과 연결됩니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_park_hyatt_shanghai": {
+      "name": "파크 하얏트 상하이",
+      "aliases": [
+        "상하이 파크 하얏트"
+      ],
+      "intro_short": "루자쭈이 상하이 세계금융센터 79~93층에 자리한 초고층 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_deyelou_guanqian": {
+      "name": "더위에러우 (관첸제점)",
+      "aliases": [
+        "득월루 쑤저우"
+      ],
+      "intro_short": "명나라 시대에 창립된 쑤저우 대표 노포로 송서계어 등 전통 쑤저우 요리가 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_hyatt_regency_suzhou": {
+      "name": "하얏트 리젠시 쑤저우",
+      "aliases": [
+        "쑤저우 하얏트"
+      ],
+      "intro_short": "진지호 상권 지하철 1호선 타임스퀘어역과 직결되는 국제 호텔로 외국인 응대가 안정적입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_jin_hai_hua_su_mian": {
+      "name": "진하이하 쑤쇼 (쑤저우 센터점)",
+      "aliases": [
+        "진하이하"
+      ],
+      "intro_short": "진지호 변 쑤저우 센터 몰 내에 위치한 세련된 쑤저우 요리 전문점으로 해외 카드를 지원합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_marriott_suzhou": {
+      "name": "쑤저우 메리어트 호텔",
+      "aliases": [
+        "쑤저우 메리어트"
+      ],
+      "intro_short": "구쑤구 지하철 1호선 라인에 자리해 고전 정원과 핑장루 관광에 편리한 국제 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_niccolo_suzhou": {
+      "name": "니콜로 쑤저우",
+      "aliases": [
+        "쑤저우 니콜로 호텔"
+      ],
+      "intro_short": "쑤저우 IFS 초고층에 자리해 진지호의 파노라마 전망을 감상할 수 있는 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_tongdexing_noodle": {
+      "name": "퉁더싱 쑤저우 국수 (스취안제점)",
+      "aliases": [
+        "퉁더싱"
+      ],
+      "intro_short": "스취안제의 인기 쑤저우식 국수 명가로 아침과 점심 시간에만 영업합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_diandude_futian": {
+      "name": "뎬두더 딤섬 (푸톈 원 애비뉴점)",
+      "aliases": [
+        "뎬두더"
+      ],
+      "intro_short": "푸톈 핵심 상권의 인기 광둥 딤섬 전문점으로 하루 종일 신선한 딤섬을 즐길 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_pamir_halal": {
+      "name": "파미르 신장 할랄 식당 (푸톈점)",
+      "aliases": [
+        "파미르 할랄"
+      ],
+      "intro_short": "푸톈 화창베이 인근의 신장 할랄 식당으로 양꼬치와 볶음밥을 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_park_hyatt_shenzhen": {
+      "name": "파크 하얏트 선전",
+      "aliases": [
+        "선전 파크 하얏트"
+      ],
+      "intro_short": "푸톈 CBD 핑안금융센터 남타워의 럭셔리 호텔로 홍콩행 고속철도 푸톈역까지 도보 거리입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_qingchun_pumen_veg": {
+      "name": "칭춘푸먼 채식당 (선전 완샹톈디점)",
+      "aliases": [
+        "칭춘푸먼 선전"
+      ],
+      "intro_short": "난산 완샹톈디 내 인기 모던 채식 레스토랑으로 외국인 여행객도 편하게 방문할 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_runyuan_siji_coconut": {
+      "name": "룬위안쓰지 코코넛 치킨 훠궈 (완샹톈디점)",
+      "aliases": [
+        "룬위안쓰지"
+      ],
+      "intro_short": "선전 대표 메뉴인 코코넛 워터 치킨 훠궈 전문점으로 맵지 않고 담백해 외국인이 즐기기 좋습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_shangri_la_nanshan": {
+      "name": "샹그릴라 난산 선전",
+      "aliases": [
+        "선전 난산 샹그릴라"
+      ],
+      "intro_short": "선전만 슈퍼 본부 기지에 자리하며 공항 직통 지하철 11호선과 연결되는 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_changan_dapaidang_saga": {
+      "name": "창안 다파이당 (사가 몰점)",
+      "aliases": [
+        "창안 다파이당"
+      ],
+      "intro_short": "샤오자이 사가 몰 내 당나라 테마 산시 요리 전문점으로 사진 메뉴가 있어 주문이 편리합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_daxingshansi_veg": {
+      "name": "다싱산사 사찰 채식당",
+      "aliases": [
+        "대흥선사 채식"
+      ],
+      "intro_short": "샤오자이역 인근 천년 고찰 다싱산사 경내의 고요한 사찰 채식당입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_ritz_carlton_xian": {
+      "name": "더 리츠칼튼 시안",
+      "aliases": [
+        "시안 리츠칼튼"
+      ],
+      "intro_short": "당나라 미학을 현대적으로 재해석한 시안 대표 럭셔리 호텔로 다국어 컨시어지를 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_w_xian": {
+      "name": "W 시안",
+      "aliases": [
+        "시안 W 호텔"
+      ],
+      "intro_short": "취장 호수 변의 트렌디한 럭셔리 호텔로 대당불야성과 대안탑까지 차로 약 10분 거리입니다.",
+      "review_status": "ai_draft"
+    }
+  }
+}

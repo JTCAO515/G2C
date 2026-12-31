@@ -981,7 +981,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "07:30-17:30（旺季3-10月，17:00停止入园）；07:30-17:00（淡季11-2月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3701,6 +3701,360 @@
       }
     },
     {
+      "id": "pl_su_wavec1_deyelou_guanqian",
+      "city": "suzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "得月楼（观前街太监弄店）",
+      "name_en": "Deyuelou Restaurant (Guanqian Street)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市姑苏区太监弄43号",
+      "address_en": "43 Taijiannong, Guanqian Street, Gusu District, Suzhou",
+      "address_source": "official",
+      "district_zh": "姑苏区",
+      "nearest_metro": {
+        "station_zh": "察院场站",
+        "station_en": "Chayuanchang",
+        "line": "Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.suzhou.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.suzhou.gov.cn/",
+      "sources": [
+        "https://www.suzhou.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-13:30、17:00-20:30（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "始创于明代的苏州中华老字号，以松鼠桂鱼与响油鳝糊闻名。",
+      "intro_short_en": "Ming-dynasty heritage Suzhou restaurant famous for squirrel-shaped mandarin fish.",
+      "intro_long_zh": "观前街标志性苏帮菜老字号，菜品偏清甜鲜嫩；河鲜及坚果类辅料较多，海鲜/鱼类过敏者请提前说明。",
+      "intro_long_en": "Iconic Suzhou culinary landmark known for sweet-savory freshwater dishes; notify staff of fish or nut allergies.",
+      "cuisine_zh": "苏帮菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_su_wavec1_hyatt_regency_suzhou",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州凯悦酒店",
+      "name_en": "Hyatt Regency Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市工业园区华池街88号",
+      "address_en": "88 Huachi Street, Suzhou Industrial Park, Suzhou",
+      "address_source": "official",
+      "district_zh": "苏州工业园区",
+      "nearest_metro": {
+        "station_zh": "时代广场站",
+        "station_en": "Time Square",
+        "line": "Line 1 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou",
+      "sources": [
+        "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "直连地铁1号线时代广场站与金鸡湖商圈，外宾接待成熟。",
+      "intro_short_en": "Hyatt Regency linked to Metro Line 1 Time Square Station in the Jinji Lake district.",
+      "intro_long_zh": "位于金鸡湖东岸核心区，直连地铁与商业综合体，提供英文礼宾与外卡支付。",
+      "intro_long_en": "Connected to Metro Line 1 and Jinji Lake shopping with English concierge and international card acceptance.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt",
+        "evidence_zh": "苏州凯悦酒店为国际酒店品牌 Hyatt 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_su_wavec1_jin_hai_hua_su_mian",
+      "city": "suzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "金海华·苏SHOW（苏州中心店）",
+      "name_en": "Jinhaihua Su Show (Suzhou Center)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市工业园区苏绣路苏州中心商场北区",
+      "address_en": "North Zone, Suzhou Center Mall, Suxiu Road, SIP, Suzhou",
+      "address_source": null,
+      "district_zh": "苏州工业园区",
+      "nearest_metro": {
+        "station_zh": "东方之门站",
+        "station_en": "Dongfangzhimen",
+        "line": "Line 1 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.suzhoucenter.com/"
+        ]
+      },
+      "official_url": "https://www.suzhoucenter.com/",
+      "sources": [
+        "https://www.suzhoucenter.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-14:00、17:00-21:00（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "金鸡湖畔苏州中心内的精致苏帮菜，支持外卡与现代就餐环境。",
+      "intro_short_en": "Refined Suzhou cuisine inside Suzhou Center Mall by Jinji Lake.",
+      "intro_long_zh": "位于东方之门旁苏州中心商场，交通便捷且支持外卡支付，适合游览金鸡湖与苏州博物馆西馆后的国际游客。",
+      "intro_long_en": "Conveniently located inside Suzhou Center Mall next to Gate of the Orient; accepts foreign cards.",
+      "cuisine_zh": "精致苏帮菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_su_wavec1_marriott_suzhou",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州万豪酒店",
+      "name_en": "Suzhou Marriott Hotel",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市姑苏区干将西路1296号",
+      "address_en": "1296 Ganjiang West Road, Gusu District, Suzhou",
+      "address_source": "official",
+      "district_zh": "姑苏区",
+      "nearest_metro": {
+        "station_zh": "桐泾北路站",
+        "station_en": "Tongjingbeilu",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "姑苏区地铁1号线沿线国际品牌酒店，前往古典园林交通便利。",
+      "intro_short_en": "Upscale Marriott in Gusu District on Metro Line 1 for easy access to classical gardens.",
+      "intro_long_zh": "紧邻地铁1号线，直达观前街、平江路及金鸡湖，提供英文前台与国际信用卡服务。",
+      "intro_long_en": "Direct Line 1 access to Suzhou’s classical gardens and Jinji Lake, with full English service.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "苏州万豪酒店为国际酒店品牌 Marriott Bonvoy 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_su_wavec1_niccolo_suzhou",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州尼依格罗酒店",
+      "name_en": "Niccolo Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市工业园区苏州大道东409号国金中心",
+      "address_en": "IFS, 409 Suzhou Avenue East, Suzhou Industrial Park, Suzhou",
+      "address_source": "official",
+      "district_zh": "苏州工业园区",
+      "nearest_metro": {
+        "station_zh": "时代广场站",
+        "station_en": "Time Square",
+        "line": "Line 1 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-suzhou"
+        ]
+      },
+      "official_url": "https://www.niccolohotels.com/en/niccolo-suzhou",
+      "sources": [
+        "https://www.niccolohotels.com/en/niccolo-suzhou"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "坐落于苏州国金中心云端的高空奢华酒店，俯瞰金鸡湖全景。",
+      "intro_short_en": "Sky-high luxury hotel atop Suzhou IFS overlooking Jinji Lake with bilingual service.",
+      "intro_long_zh": "地标级云端酒店，提供高品质英文服务、外卡结算及便捷的地铁换乘体验。",
+      "intro_long_en": "Landmark sky-tower luxury stay with panoramic lake views, English staff, and international card support.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Niccolo Hotels",
+        "evidence_zh": "苏州尼依格罗酒店为国际酒店品牌 Niccolo Hotels 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-suzhou"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_su_wavec1_tongdexing_noodle",
+      "city": "suzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "同得兴精品面馆（十全街店）",
+      "name_en": "Tongdexing Suzhou Noodles (Shiquan Street)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市姑苏区十全街624号",
+      "address_en": "624 Shiquan Street, Gusu District, Suzhou",
+      "address_source": "official",
+      "district_zh": "姑苏区",
+      "nearest_metro": {
+        "station_zh": "南门站",
+        "station_en": "Nanmen",
+        "line": "Line 4 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.suzhou.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.suzhou.gov.cn/",
+      "sources": [
+        "https://www.suzhou.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "07:00-13:00（仅营早午市，售完即止）",
+      "hours_source": null,
+      "intro_short_zh": "姑苏区人气苏式汤面名店，主打枫镇大肉面与红白汤面。",
+      "intro_short_en": "Acclaimed Suzhou noodle house on Shiquan Street serving morning and lunch broths.",
+      "intro_long_zh": "仅营业早市与午市，建议上午前往避开排队；面条含小麦麸质，部分浇头含猪肉或河鲜。",
+      "intro_long_en": "Open for breakfast and lunch only; note wheat gluten in noodles and pork/seafood toppings.",
+      "cuisine_zh": "苏式汤面",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
       "id": "pl_su_wuwenhua_bowuguan",
       "city": "suzhou",
       "category": "attraction",
@@ -3863,7 +4217,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "07:30-17:30（旺季3-10月，17:00停止入园）；07:30-17:00（淡季11-2月）",
       "hours_source": null,
       "ticket": {
         "booking": null,

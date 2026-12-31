@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "de",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_gl_chongshan_rice_noodles": {
+      "name": "Chongshan Guilin-Reisnudeln (Zhengyang-Straße)",
+      "aliases": [
+        "Chongshan Guilin"
+      ],
+      "intro_short": "Beliebte Guilin-Reisnudelkette an der Zhengyang-Fußgängerzone für authentische Brühenudeln.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_chunji_roast_goose": {
+      "name": "Chunji Gebratene Gans (Zhongshan-Filiale)",
+      "aliases": [
+        "Chunji Guilin"
+      ],
+      "intro_short": "Guilins bekanntestes Restaurant für knusprig gebratene Gans nahe dem Elefantenrüsselberg.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_kali_mirch_yangshuo": {
+      "name": "Kali Mirch Indisches & Halal-Restaurant (Yangshuo)",
+      "aliases": [
+        "Kali Mirch Yangshuo"
+      ],
+      "intro_short": "Gut bewertetes Halal- und vegetarierfreundliches Restaurant nahe der West Street in Yangshuo.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_lijiang_waterfall_hotel": {
+      "name": "Lijiang Waterfall Hotel Guilin",
+      "aliases": [
+        "Waterfall Hotel Guilin"
+      ],
+      "intro_short": "Fünf-Sterne-Wahrzeichen gegenüber den Sonnen- und Mondpagoden, fußläufig zum Elefantenrüsselberg.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_yangshuo_mountain_retreat": {
+      "name": "Yangshuo Mountain Retreat (Yulong-Fluss)",
+      "aliases": [
+        "Yangshuo Mountain Retreat"
+      ],
+      "intro_short": "Beliebtes Öko-Boutique-Hotel direkt am Yulong-Fluss inmitten der Karstberge mit englischem Service.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_chi_lin_vegetarian": {
+      "name": "Chi Lin Vegetarisches Restaurant (Nan-Lian-Garten)",
+      "aliases": [
+        "Long Men Lou Vegetarisch"
+      ],
+      "intro_short": "Ruhiges buddhistisches vegetarisches Restaurant hinter einem Wasserfall im Nan-Lian-Garten.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_cordis_hong_kong": {
+      "name": "Hotel Cordis Hongkong (Mong Kok)",
+      "aliases": [
+        "Cordis Mong Kok"
+      ],
+      "intro_short": "Fünf-Sterne-Hotel direkt an der MTR Mong Kok und Langham Place, ideal für Kowloon.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_four_seasons_hk": {
+      "name": "Four Seasons Hotel Hongkong",
+      "aliases": [
+        "Four Seasons Central"
+      ],
+      "intro_short": "Luxushotel am Hafen mit direktem Zugang zur IFC Mall und zum Airport Express.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_islamic_centre_canteen": {
+      "name": "Kantine des Islamischen Zentrums (Halal-Dim-Sum)",
+      "aliases": [
+        "Wan Chai Halal Dim Sum"
+      ],
+      "intro_short": "Zertifizierte Halal-Dim-Sum-Kantine in Wan Chai, empfohlen vom Hong Kong Tourism Board.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_tim_ho_wan_fuk_wing": {
+      "name": "Tim Ho Wan Dim Sum (Sham Shui Po)",
+      "aliases": [
+        "Tim Ho Wan Hongkong"
+      ],
+      "intro_short": "Berühmtes Hongkonger Dim-Sum-Haus für gebackene BBQ-Schweinebrötchen mit englischer Speisekarte.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_beilai_shun_halal": {
+      "name": "Halal-Restaurant Beilaishun (Harbin)",
+      "aliases": [
+        "Beilaishun Halal Harbin"
+      ],
+      "intro_short": "Traditionsreiches Halal-Restaurant nahe der Moschee für Lamm-Feuertopf im Winter.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_huamei_western": {
+      "name": "Russisches Restaurant Huamei (Zentralstraße)",
+      "aliases": [
+        "Huamei Harbin"
+      ],
+      "intro_short": "Historisches russisches Restaurant seit 1925 auf der Zentralstraße für Borschtsch und Schmortopf.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_jw_marriott_harbin": {
+      "name": "JW Marriott Hotel Harbin River North",
+      "aliases": [
+        "JW Marriott Harbin"
+      ],
+      "intro_short": "Marriott-Luxushotel im Bezirk Songbei, nur 15–20 Minuten von der Eis- und Schneewelt entfernt.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_laochujia_guobaorou": {
+      "name": "Laochujia (Ursprung des Guobaorou)",
+      "aliases": [
+        "Laochujia Harbin"
+      ],
+      "intro_short": "Hundertjähriges Restaurant der Erfinderfamilie des knusprig-süßsauren Schweinefleischs Guobaorou.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_sofitel_harbin": {
+      "name": "Sofitel Hotel Harbin",
+      "aliases": [
+        "Sofitel Harbin"
+      ],
+      "intro_short": "Internationales Accor-Fünf-Sterne-Hotel mit zuverlässiger Winterheizung und englischem Concierge.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_amayi_naxi": {
+      "name": "Amayi Naxi-Restaurant (Altstadt Lijiang)",
+      "aliases": [
+        "Amayi Lijiang"
+      ],
+      "intro_short": "Traditionelles Naxi-Innenhofrestaurant in der Altstadt mit gepökeltem Rippchen-Hotpot.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_hyatt_jinmao_lijiang": {
+      "name": "Jinmao Hotel Lijiang (Hyatt Unbound Collection)",
+      "aliases": [
+        "Hyatt Jinmao Lijiang"
+      ],
+      "intro_short": "Hyatt-Luxusresort mit direktem Blick auf den Jadedrachen-Schneeberg nahe Shuhe.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_pullman_lijiang": {
+      "name": "Pullman Lijiang Resort & Spa",
+      "aliases": [
+        "Pullman Lijiang"
+      ],
+      "intro_short": "Accor-Villenresort am Eingang der Altstadt Shuhe mit Blick auf den Schneeberg.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yixiang_halal": {
+      "name": "Halal-Restaurant Yixiang (Lijiang)",
+      "aliases": [
+        "Yixiang Halal Lijiang"
+      ],
+      "intro_short": "Verlässliches Halal-Restaurant nahe dem Großen Wasserrad mit Rindfleisch-Hotpot und Pilaw.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yunxueli_naxi": {
+      "name": "Restaurant Yunxueli (Mufu, Altstadt Lijiang)",
+      "aliases": [
+        "Yunxueli Lijiang"
+      ],
+      "intro_short": "Beliebtes Yunnan-Restaurant nahe der Mu-Residenz mit Schneeberg-Fisch und Waldpilzsuppe.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_albergue_1601": {
+      "name": "Portugiesisches Restaurant Albergue 1601",
+      "aliases": [
+        "Albergue 1601 Macau"
+      ],
+      "intro_short": "Klassische portugiesische Küche in einem historischen Innenhof im Viertel São Lázaro.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_loulan_halal": {
+      "name": "Halal-Restaurant Loulan (Macau)",
+      "aliases": [
+        "Loulan Halal Macau"
+      ],
+      "intro_short": "Vom Tourismusamt gelistetes Halal-Restaurant mit Lammspießen, Pilaw und handgezogenen Nudeln.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_mgm_cotai": {
+      "name": "Resort MGM COTAI",
+      "aliases": [
+        "MGM Cotai Macau"
+      ],
+      "intro_short": "Markantes Resort in Cotai mit kostenlosen Shuttles zu Flughafen, Fähren und Grenzübergängen.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_sofitel_macau": {
+      "name": "Sofitel Macau at Ponte 16",
+      "aliases": [
+        "Sofitel Macau"
+      ],
+      "intro_short": "Französisches Fünf-Sterne-Hotel am historischen Zentrum, wenige Gehminuten zum Senado-Platz.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_wong_chi_kei_largo_senado": {
+      "name": "Nudelhaus Wong Chi Kei (Senado-Platz)",
+      "aliases": [
+        "Wong Chi Kei Macau"
+      ],
+      "intro_short": "Traditionelles kantonesisches Nudelhaus seit 1946 direkt am Senado-Platz.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_chuange_fish_dumplings": {
+      "name": "Chuange Fisch-Teigtaschen (MixC Qingdao)",
+      "aliases": [
+        "Chuange Qingdao"
+      ],
+      "intro_short": "Qingdaos bekanntes Fisch-Dumpling-Haus mit Tintenfisch- und Makrelen-Teigtaschen.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_kaihai_seafood": {
+      "name": "Kaihai Meeresfrüchte-Restaurant (Qingdao)",
+      "aliases": [
+        "Kaihai Qingdao"
+      ],
+      "intro_short": "Beliebtes Meeresfrüchte-Lokal mit transparenten Preisen für gebratene Muscheln und Garnelen.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_mgm_qingdao": {
+      "name": "MGM Hotel Qingdao (Laoshan)",
+      "aliases": [
+        "MGM Qingdao"
+      ],
+      "intro_short": "Internationales Luxushotel am Shilaoren-Strand auf dem Weg zum Berg Laoshan.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_tsingtao_1903_bar": {
+      "name": "TSINGTAO 1903 Bierbar (Dengzhou-Straße)",
+      "aliases": [
+        "Tsingtao 1903 Bar"
+      ],
+      "intro_short": "Offizielle Gastro-Bar neben dem Tsingtao-Biermuseum mit unfiltriertem Fassbier.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_westin_qingdao": {
+      "name": "The Westin Qingdao",
+      "aliases": [
+        "Westin Qingdao"
+      ],
+      "intro_short": "Marriott-Fünf-Sterne-Hotel wenige Schritte vom Platz des 4. Mai mit weitem Meerblick.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_diadi_coconut_chicken": {
+      "name": "Diadia Kokosnuss-Hühner-Hotpot (Sanya)",
+      "aliases": [
+        "Diadia Sanya"
+      ],
+      "intro_short": "Sanyas typischer milder Hotpot aus frischem Kokoswasser und Wenchang-Huhn, ganz ohne Schärfe.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_edition_sanya": {
+      "name": "The Sanya EDITION (Haitang Bay)",
+      "aliases": [
+        "Sanya EDITION"
+      ],
+      "intro_short": "Design-Luxusresort von Marriott in der Haitang Bay mit privater Salzwasserlagune nahe dem Duty-Free.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_huixin_halal": {
+      "name": "Halal-Viertel Dorf Huixin (Sanya)",
+      "aliases": [
+        "Huixin Halal Sanya"
+      ],
+      "intro_short": "Historisches Hui-Viertel nahe dem Flughafen mit authentischen Halal-Rindfleischnudeln und Meeresfrüchten.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_mandarin_oriental_sanya": {
+      "name": "Mandarin Oriental, Sanya (Coral Bay)",
+      "aliases": [
+        "Mandarin Oriental Sanya"
+      ],
+      "intro_short": "Exklusives Strandresort an einer 1,2 km langen Privatbucht, nur Minuten von Dadonghai.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_qiongxiangge_hainan": {
+      "name": "Qiongxiangge Hainan-Küche (Sanya Bay)",
+      "aliases": [
+        "Qiongxiangge Sanya"
+      ],
+      "intro_short": "Geschätztes Restaurant für authentische Hainan-Küche mit Wenchang-Huhn und Kokosreis.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_cai_lin_ji_hubuxiang": {
+      "name": "Cai Lin Ji Sesamnudeln (Hubu-Gasse)",
+      "aliases": [
+        "Cai Lin Ji Wuhan"
+      ],
+      "intro_short": "Traditionsmarke für Wuhans berühmte trockene Sesamnudeln (Reganmian) seit 1928.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_guiyuan_vegetarian": {
+      "name": "Vegetarisches Restaurant im Guiyuan-Tempel",
+      "aliases": [
+        "Guiyuan Vegetarisch"
+      ],
+      "intro_short": "Traditionelle buddhistische Tempelküche im historischen Guiyuan-Tempel in Hanyang.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_hujin_chu_cuisine": {
+      "name": "Restaurant Hujin (Hubei-Küche)",
+      "aliases": [
+        "Hujin Wuhan"
+      ],
+      "intro_short": "Etabliertes Wuhaner Restaurant für gedämpften Wuchang-Fisch und Lotuswurzel-Suppe.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_shangri_la_wuhan": {
+      "name": "Shangri-La Hotel Wuhan",
+      "aliases": [
+        "Shangri-La Hankou"
+      ],
+      "intro_short": "Klassisches Fünf-Sterne-Hotel in Hankou direkt am U-Bahn-Knoten Xianggang Road.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_westin_wuhan_wuchang": {
+      "name": "The Westin Wuhan Wuchang",
+      "aliases": [
+        "Westin Wuhan"
+      ],
+      "intro_short": "Marriott-Fünf-Sterne-Hotel am Jangtse, verkehrsgünstig zu Gelber-Kranich-Turm und Museum.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_hualuxe_haicang": {
+      "name": "HUALUXE Xiamen Haicang (IHG)",
+      "aliases": [
+        "HUALUXE Xiamen"
+      ],
+      "intro_short": "IHG-Fünf-Sterne-Hotel am Meer mit Blick auf Gulangyu, nahe dem Songyu-Fähranleger.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_linjia_minnan": {
+      "name": "Linjia Minnan-Küche (Huandao-Straße)",
+      "aliases": [
+        "Linjia Xiamen"
+      ],
+      "intro_short": "Bekanntes Restaurant für authentische Minnan-Küche wie Ingwerente und Austernomelett.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_nanputuo_vegetarian": {
+      "name": "Vegetarisches Restaurant im Nanputuo-Tempel",
+      "aliases": [
+        "Nanputuo Vegetarisch"
+      ],
+      "intro_short": "Historisches buddhistisches Restaurant im Nanputuo-Tempel mit klassischer Tempelküche.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_pan_pacific_xiamen": {
+      "name": "Pan Pacific Hotel Xiamen",
+      "aliases": [
+        "Pan Pacific Xiamen"
+      ],
+      "intro_short": "Internationales Fünf-Sterne-Hotel nahe dem Yundang-See und dem Fährterminal nach Gulangyu.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_yanyu_minnan": {
+      "name": "Yan Yu Fujian-Küche (MixC Xiamen)",
+      "aliases": [
+        "Yan Yu Xiamen"
+      ],
+      "intro_short": "Gehobenes, Michelin-gelistetes Fujian-Restaurant im Einkaufszentrum MixC mit Kartenzahlung.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_fu_zheng_yi_sanxiaguo": {
+      "name": "Fuzhengyi Sanxiaguo (Tianmen-Seilbahn)",
+      "aliases": [
+        "Fuzhengyi Zhangjiajie"
+      ],
+      "intro_short": "Traditionelles Tujia-Sanxiaguo-Restaurant direkt an der Talstation der Tianmen-Seilbahn.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_huatian_hotel": {
+      "name": "Zhangjiajie Huatian Hotel (Stadtzentrum)",
+      "aliases": [
+        "Huatian Hotel Zhangjiajie"
+      ],
+      "intro_short": "Fünf-Sterne-Stadthotel mit schneller Anbindung an Flughafen, Bahnhof und Berg Tianmen.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_muslim_halal_wulingyuan": {
+      "name": "Halal-Restaurant Yilan (Wulingyuan)",
+      "aliases": [
+        "Yilan Halal Zhangjiajie"
+      ],
+      "intro_short": "Verlässliches Halal-Restaurant in Wulingyuan mit Rindfleischnudeln und Pilaw für Parkbesucher.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_qinghe_jinjiang": {
+      "name": "Qinghe Jinjiang International Hotel (Wulingyuan)",
+      "aliases": [
+        "Qinghe Jinjiang Zhangjiajie"
+      ],
+      "intro_short": "Etabliertes Fünf-Sterne-Gartenresort nur 5 Autominuten vom Osttor des Nationalparks.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_tujia_suoxi_shanzhai": {
+      "name": "Suoxi Shanzhai Tujia-Küche (Wulingyuan)",
+      "aliases": [
+        "Suoxi Shanzhai Zhangjiajie"
+      ],
+      "intro_short": "Beliebtes Tujia-Restaurant am Osttor von Wulingyuan, berühmt für Hühnersuppe mit Steinpilzen.",
+      "review_status": "ai_draft"
+    }
+  }
+}

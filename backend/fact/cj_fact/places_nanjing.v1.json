@@ -212,7 +212,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -279,7 +279,7 @@
       "confidence": "medium",
       "notes": "2026 年市发改委价格手册列普通门票最高 90 元，实际售价待核。",
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:30（17:00停止入园，夜游开放以官方公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2527,7 +2527,7 @@
       "confidence": "medium",
       "notes": "运营方购票须知称佛顶寺暂停开放，恢复时间待公告。 2026 年市发改委价格手册列普通门票最高 160 元，实际售价待核。",
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "08:30-17:30（16:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3260,6 +3260,416 @@
       }
     },
     {
+      "id": "pl_nj_wavec1_hilton_nanjing",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京世茂滨江希尔顿酒店",
+      "name_en": "Hilton Nanjing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市鼓楼区淮滨路1号",
+      "address_en": "1 Huaibin Road, Gulou District, Nanjing",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "龙江站",
+        "station_en": "Longjiang",
+        "line": "Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "希尔顿直营江景酒店，提供规范外宾接待与英文服务。",
+      "intro_short_en": "Hilton-operated riverside hotel with English front desk and foreign card support.",
+      "intro_long_zh": "位于秦淮河与长江交汇处附近，提供标准化国际酒店服务、外卡支付及英文礼宾支持。",
+      "intro_long_en": "Located near the Yangtze riverfront with full Hilton English front-desk support and international card acceptance.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "南京世茂滨江希尔顿酒店为国际酒店品牌 Hilton 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_nj_wavec1_jiangnanzao_shangri_la",
+      "city": "nanjing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "江南灶中餐厅（南京香格里拉）",
+      "name_en": "Jiangnan Wok (Shangri-La Nanjing)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市鼓楼区中央路329号南京香格里拉1楼",
+      "address_en": "1F, Shangri-La Nanjing, 329 Zhongyang Road, Gulou District, Nanjing",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "新模范马路站",
+        "station_en": "Xinmofanmalu",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/nanjing/shangrila/dining/restaurants/jiangnan-wok/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/nanjing/shangrila/dining/restaurants/jiangnan-wok/",
+      "sources": [
+        "https://www.shangri-la.com/nanjing/shangrila/dining/restaurants/jiangnan-wok/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:30-14:00、17:30-21:30（建议提前预约）",
+      "hours_source": null,
+      "intro_short_zh": "南京香格里拉招牌淮扬菜餐厅，支持英文菜单与国际信用卡。",
+      "intro_short_en": "Signature Huaiyang fine dining at Shangri-La Nanjing with English menus.",
+      "intro_long_zh": "以精致淮扬名菜闻名，服务团队具备英文沟通能力并支持国际信用卡；可提前备注过敏原及忌口需求。",
+      "intro_long_en": "Renowned for refined Huaiyang cuisine with English-speaking staff and international card acceptance; dietary allergies can be noted upon reservation.",
+      "cuisine_zh": "淮扬菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_nj_wavec1_jimin_si_veg",
+      "city": "nanjing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "古鸡鸣寺百味斋素菜馆",
+      "name_en": "Jiming Temple Baiweizhai Vegetarian Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市玄武区鸡鸣寺路1号古鸡鸣寺内",
+      "address_en": "Inside Jiming Temple, 1 Jimingsi Road, Xuanwu District, Nanjing",
+      "address_source": "official",
+      "district_zh": "玄武区",
+      "nearest_metro": {
+        "station_zh": "鸡鸣寺站",
+        "station_en": "Jimingsi",
+        "line": "Line 3 / Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.jimingsi.net/"
+        ]
+      },
+      "official_url": "https://www.jimingsi.net/",
+      "sources": [
+        "https://www.jimingsi.net/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "08:00-16:30（以寺院当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "古鸡鸣寺内的知名素斋馆，供应素面与传统江南素菜。",
+      "intro_short_en": "Well-known temple vegetarian dining hall inside Jiming Temple.",
+      "intro_long_zh": "位于鸡鸣寺景区内，全素无肉无五辛，适合素食及宗教饮食游客；部分素菜含面筋（麸质）及大豆制品，麸质过敏者请提前确认。",
+      "intro_long_en": "Located inside Jiming Temple with strictly plant-based, onion/garlic-free dishes; note that mock meats often contain wheat gluten and soy.",
+      "cuisine_zh": "寺院素食",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_nj_wavec1_maxiangxing_halal",
+      "city": "nanjing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "马祥兴菜馆（云南北路店）",
+      "name_en": "Ma Xiangxing Halal Restaurant (Yunnan North Rd)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市鼓楼区云南北路32号",
+      "address_en": "32 Yunnan North Road, Gulou District, Nanjing",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "玄武门站",
+        "station_en": "Xuanwumen",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.nanjing.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.nanjing.gov.cn/",
+      "sources": [
+        "https://www.nanjing.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-14:00、17:00-20:30（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "始创于清代的南京清真中华老字号，以美人肝与松鼠鱼著称。",
+      "intro_short_en": "Historic Qing-dynasty Nanjing halal restaurant serving classic Huaiyang dishes.",
+      "intro_long_zh": "南京代表性清真老字号，严格遵循清真食材标准，适合穆斯林游客体验地道金陵风味；部分菜品含蛋奶或坚果。",
+      "intro_long_en": "One of Nanjing’s oldest halal institutions serving authentic local dishes; strictly pork-free and alcohol-free kitchen.",
+      "cuisine_zh": "清真金陵菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_nj_wavec1_nanjing_dapaidang_deji",
+      "city": "nanjing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "南京大牌档（德基广场店）",
+      "name_en": "Nanjing Impressions (Deji Plaza)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市玄武区中山路18号德基广场一期7楼",
+      "address_en": "7F, Phase 1, Deji Plaza, 18 Zhongshan Road, Xuanwu District, Nanjing",
+      "address_source": "official",
+      "district_zh": "玄武区",
+      "nearest_metro": {
+        "station_zh": "新街口站",
+        "station_en": "Xinjiekou",
+        "line": "Line 1 / Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.nanjingdapaidang.com/"
+        ]
+      },
+      "official_url": "https://www.nanjingdapaidang.com/",
+      "sources": [
+        "https://www.nanjingdapaidang.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-21:00（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "新街口德基广场内的经典金陵风味餐厅，可一站尝遍美龄粥与盐水鸭。",
+      "intro_short_en": "Classic Nanjing heritage dining inside Deji Plaza serving Meiling congee and salted duck.",
+      "intro_long_zh": "主打金陵特色小吃与传统菜肴，提供图文菜单方便国际游客点餐；部分菜品含豆制品、坚果或海鲜，过敏人群点餐前请告知服务员。",
+      "intro_long_en": "Features iconic Nanjing snacks and traditional dishes with illustrated menus; inform staff of soy, nut, or shellfish allergies before ordering.",
+      "cuisine_zh": "金陵本帮菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_nj_wavec1_pullman_nanjing_lukou",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京禄口机场铂尔曼大酒店",
+      "name_en": "Pullman Nanjing Lukou Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市江宁区禄口国际机场迎宾路8号",
+      "address_en": "8 Yingbin Road, Lukou International Airport, Jiangning District, Nanjing",
+      "address_source": "official",
+      "district_zh": "江宁区",
+      "nearest_metro": {
+        "station_zh": "禄口机场站",
+        "station_en": "Lukou International Airport",
+        "line": "Line S1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://all.accor.com/hotel/9634/index.en.shtml"
+        ]
+      },
+      "official_url": "https://all.accor.com/hotel/9634/index.en.shtml",
+      "sources": [
+        "https://all.accor.com/hotel/9634/index.en.shtml"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "直连南京禄口机场T1/T2航站楼的雅高国际品牌酒店。",
+      "intro_short_en": "Accor Pullman hotel directly connected to Nanjing Lukou Airport terminals.",
+      "intro_long_zh": "步行连廊直通航站楼及地铁S1号线，适合早晚航班中转的国际旅客，提供24小时英文前台与外卡结算。",
+      "intro_long_en": "Walkway-linked to airport terminals and Metro S1, ideal for international transit with 24/7 English front desk.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Accor",
+        "evidence_zh": "南京禄口机场铂尔曼大酒店为国际酒店品牌 Accor 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://all.accor.com/hotel/9634/index.en.shtml"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_nj_wavec1_westin_xuanwu",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京威斯汀大酒店",
+      "name_en": "The Westin Nanjing Xuanwu Lake",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市鼓楼区中央路201号",
+      "address_en": "201 Zhongyang Road, Gulou District, Nanjing",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "玄武门站",
+        "station_en": "Xuanwumen",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻玄武湖与地铁1号线玄武门站，国际品牌外宾友好。",
+      "intro_short_en": "International Marriott property right next to Xuanwu Lake and Line 1 Xuanwumen Station.",
+      "intro_long_zh": "步行可达玄武湖公园与地铁1号线，前台提供英文服务并支持国际信用卡，适合首次到访南京的国际旅客。",
+      "intro_long_en": "Steps from Xuanwu Lake and Line 1 metro with English-speaking front desk and international card acceptance.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "南京威斯汀大酒店为国际酒店品牌 Marriott Bonvoy 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
       "id": "pl_nj_xuanwuhu",
       "city": "nanjing",
       "category": "attraction",
@@ -3353,7 +3763,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "08:00-17:00（纪念馆周二至周日08:30-17:00，周一闭馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,

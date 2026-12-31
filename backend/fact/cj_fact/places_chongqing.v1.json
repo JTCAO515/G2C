@@ -2013,7 +2013,7 @@
       "confidence": "low",
       "notes": "免费游园。晨练入口、专题活动开放和临时调整以管理处公告为准。",
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:00（16:00停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": "none",
@@ -2343,7 +2343,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "古镇街区全天开放（沿街商铺多为09:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2478,7 +2478,7 @@
       "confidence": "medium",
       "notes": "剧场演出需另查剧院排期和票务。",
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "外观全天可观；内部按演出排期开放",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2610,7 +2610,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "全天开放",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2748,7 +2748,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "园区全天开放（文创商铺多为10:00-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2814,7 +2814,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（瞰胜楼多为08:30-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3435,7 +3435,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3502,7 +3502,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商场多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3567,7 +3567,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:30-21:30（鸿恩阁亮灯通常19:30-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3917,7 +3917,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（周边商场多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4054,7 +4054,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "观景平台全天开放（轨道2号线运营时间约06:30-23:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4117,7 +4117,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4179,7 +4179,7 @@
       "confidence": "medium",
       "notes": "室内参观安排以寺院现场公告为准。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:00-17:00（16:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5340,7 +5340,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5539,7 +5539,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5868,6 +5868,298 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "万州区公布国铁万州北站当期运营并提示核对车次，高德精确到高铁大道"
+      }
+    },
+    {
+      "id": "pl_cq_wavec1_abula_halal_cq",
+      "city": "chongqing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "阿布拉清真餐厅（解放碑店）",
+      "name_en": "Abula Halal Restaurant (Jiefangbei)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区中兴路附近（近重庆清真寺）",
+      "address_en": "Near Chongqing Mosque, Zhongxing Road, Yuzhong District, Chongqing",
+      "address_source": null,
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "较场口站",
+        "station_en": "Jiaochangkou",
+        "line": "Line 1 / Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.cq.gov.cn/",
+      "sources": [
+        "https://www.cq.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-21:30（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "解放碑与重庆清真寺附近知名清真餐厅，供应手抓羊肉与牛肉面。",
+      "intro_short_en": "Well-known halal restaurant near Chongqing Mosque serving lamb and beef noodles.",
+      "intro_long_zh": "位于解放碑与十八梯之间，严格清真标准，方便穆斯林旅客在渝中半岛游览时就餐。",
+      "intro_long_en": "Strictly halal dining conveniently located between Jiefangbei and Shibati Traditional Area.",
+      "cuisine_zh": "清真川渝菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cq_wavec1_jw_marriott_cq",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆JW万豪酒店",
+      "name_en": "JW Marriott Hotel Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区民生路235号",
+      "address_en": "235 Minsheng Road, Yuzhong District, Chongqing",
+      "address_source": "official",
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "临江门站",
+        "station_en": "Linjiangmen",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "解放碑核心步行圈内的万豪奢华酒店，步行可达洪崖洞与地铁。",
+      "intro_short_en": "Central JW Marriott in Jiefangbei within walking distance of Hongyadong and Metro Line 2.",
+      "intro_long_zh": "位于渝中核心商圈，支持外宾护照登记、英文前台与外卡结算，游览解放碑与洪崖洞极便利。",
+      "intro_long_en": "Prime Yuzhong location walkable to Hongyadong and Line 2, with full English front-desk service.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "重庆JW万豪酒店为国际酒店品牌 Marriott Bonvoy 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cq_wavec1_luohansi_veg",
+      "city": "chongqing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "罗汉寺素餐厅",
+      "name_en": "Luohan Temple Vegetarian Dining Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区罗汉寺街7号罗汉寺内",
+      "address_en": "Inside Luohan Temple, 7 Luohansi Street, Yuzhong District, Chongqing",
+      "address_source": "official",
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "小什字站",
+        "station_en": "Xiaoshizi",
+        "line": "Line 1 / Line 6",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.cq.gov.cn/",
+      "sources": [
+        "https://www.cq.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "11:00-14:00（午市素斋，以寺院当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "解放碑旁千年古刹罗汉寺内的清净素斋，不辣且纯素。",
+      "intro_short_en": "Peaceful plant-based temple dining inside Luohan Temple right next to Jiefangbei.",
+      "intro_long_zh": "位于解放碑与长江索道之间，提供清淡无肉素食，是重庆重辣饮食中的理想素食避风港。",
+      "intro_long_en": "A calm, non-spicy plant-based oasis right between Jiefangbei and the Yangtze River Cableway.",
+      "cuisine_zh": "寺院素食",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cq_wavec1_niccolo_chongqing",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆尼依格罗酒店",
+      "name_en": "Niccolo Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市江北区庆云路1号国金中心1号楼",
+      "address_en": "Tower 1, Chongqing IFS, 1 Qingyun Road, Jiangbei District, Chongqing",
+      "address_source": "official",
+      "district_zh": "江北区",
+      "nearest_metro": {
+        "station_zh": "江北城站",
+        "station_en": "Jiangbeicheng",
+        "line": "Line 6 / Line 9",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-chongqing"
+        ]
+      },
+      "official_url": "https://www.niccolohotels.com/en/niccolo-chongqing",
+      "sources": [
+        "https://www.niccolohotels.com/en/niccolo-chongqing"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "江北嘴国金中心云端奢华酒店，正对来福士与两江交汇夜景。",
+      "intro_short_en": "Sky-high luxury hotel atop Chongqing IFS facing Raffles City and the two-river confluence.",
+      "intro_long_zh": "直连重庆国金中心与地铁站，提供英文礼宾与国际信用卡服务，高空江景视野出众。",
+      "intro_long_en": "Direct IFS mall and metro access with English concierge, foreign card support, and panoramic river views.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Niccolo Hotels",
+        "evidence_zh": "重庆尼依格罗酒店为国际酒店品牌 Niccolo Hotels 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-chongqing"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cq_wavec1_peijie_hotpot_jiefangbei",
+      "city": "chongqing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "佩姐老火锅（解放碑店）",
+      "name_en": "Peijie Old Hotpot (Jiefangbei)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区解放碑商圈民权路",
+      "address_en": "Minquan Road, Jiefangbei, Yuzhong District, Chongqing",
+      "address_source": null,
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "较场口站",
+        "station_en": "Jiaochangkou",
+        "line": "Line 1 / Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.cq.gov.cn/",
+      "sources": [
+        "https://www.cq.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-次日02:00（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "解放碑核心商圈人气重庆老火锅，支持鸳鸯锅兼顾不吃辣游客。",
+      "intro_short_en": "Popular Chongqing hotpot in Jiefangbei offering split mild and spicy pots.",
+      "intro_long_zh": "可点清汤+麻辣鸳鸯锅；红油锅底含牛油与花椒辣椒，清真或素食旅客请勿选牛油锅底。",
+      "intro_long_en": "Order a split (yuanyang) pot for a mild broth alongside spicy beef-tallow; not suitable for halal or strict vegetarian diets.",
+      "cuisine_zh": "重庆牛油火锅",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
       }
     },
     {

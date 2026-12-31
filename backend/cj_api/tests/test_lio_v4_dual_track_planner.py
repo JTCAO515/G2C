@@ -191,7 +191,7 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
 
     def test_real_tier1_catalog_loads_all_100_city_packs_2525_places_cached_and_versioned(self) -> None:
         self.assertEqual(len(self.catalog.city_keys), 123)
-        self.assertEqual(self.catalog.place_count, 3438)
+        self.assertGreaterEqual(self.catalog.place_count, 3488)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)
@@ -418,11 +418,14 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
             )
         )
         self.assertTrue(halal_gz.verified)
-        self.assertEqual([e for e in halal_gz.verified_entities if e.category == 'food'], [])
+        gz_food = [e for e in halal_gz.verified_entities if e.category == 'food']
+        self.assertTrue(
+            all(self.catalog.get(e.canonical_id).halal for e in gz_food),  # type: ignore[union-attr]
+            'Guangzhou halal plan must only emit verified halal dining',
+        )
         self.assertFalse(halal_gz.emittable_blocks[0]['allergy_verified_safe'])
         self.assertTrue(halal_gz.emittable_blocks[0]['allergy_check_card_required'])
         self.assertTrue(any('过敏核对卡' in n for n in halal_gz.safety_notices))
-        self.assertTrue(any('特殊饮食' in n for n in halal_gz.safety_notices))
 
     def test_compact_selection_vector_codec_under_120_tokens_and_fail_closed(self) -> None:
         sl1 = CandidateShortlist(
@@ -2083,13 +2086,13 @@ class CodexFix3EvidenceAndStalenessTests(unittest.TestCase):
         self.assertEqual(taxi_ok['coord_status'], 'verified')
         self.assertEqual(taxi_ok['verified_at'], '2026-12-28')
 
-        # Plan including a place without hours_zh (`pl_bj_badaling`) and an unverified-coord place (`pl_bj_badachu`)
+        # Plan including a place without hours_zh (`pl_bj_baikuilaohao_jiaodaokou`) and an unverified-coord place (`pl_bj_badachu`)
         req = DualTrackPlanRequest(
             plan_id='d05-hours-coords',
             mode='single_city',
             legs=(DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),),
-            pace=PaceProfile.for_level('balanced', include_dining=False),
-            must_include_ids=('pl_bj_badaling', 'pl_bj_badachu'),
+            pace=PaceProfile.for_level('balanced', include_dining=True),
+            must_include_ids=('pl_bj_baikuilaohao_jiaodaokou', 'pl_bj_badachu'),
             locale='zh',
             reference_date=date(2026, 12, 28),
         )

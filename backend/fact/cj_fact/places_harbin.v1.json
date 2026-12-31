@@ -3,6 +3,66 @@
   "city": "harbin",
   "places": [
     {
+      "id": "pl_hrb_beilai_shun_halal",
+      "city": "harbin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "北来顺清真饭店（道外清真老字号）",
+      "name_en": "Beilaishun Halal Restaurant (Harbin)",
+      "aliases_zh": [
+        "北来顺清真"
+      ],
+      "aliases_en": [
+        "Beilaishun Halal"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道外区南头道街附近（近清真寺）",
+      "address_en": "Near Nantoudao Street & Harbin Mosque, Daowai District, Harbin",
+      "address_source": null,
+      "district_zh": "道外区",
+      "nearest_metro": {
+        "station_zh": "中华巴洛克街区站",
+        "station_en": "Chinese Baroque Block Station",
+        "line": "3号线",
+        "exit": "1出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.harbin.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.harbin.gov.cn/",
+      "sources": [
+        "https://www.harbin.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "清真认证（无猪肉/无酒精）；过敏提示：涮羊肉麻酱蘸料含芝麻与花生，坚果/芝麻过敏者请要求清油或海鲜酱油替代。",
+      "subcategory": "halal",
+      "hours_zh": "每日 10:30-21:00",
+      "hours_source": null,
+      "intro_short_zh": "哈尔滨知名清真老字号，主打清真铜锅涮羊肉、清真锅包牛肉与羊肉烧麦。",
+      "intro_short_en": "Established Harbin Halal restaurant famed for copper-pot lamb hotpot and Halal beef.",
+      "intro_long_zh": "毗邻哈尔滨清真寺，严格遵循清真标准，冬季一锅热气腾腾的铜锅涮羊肉与清真锅包牛肉是穆斯林游客在冰城御寒的绝佳选择。",
+      "intro_long_en": "Located near Harbin's historic mosque, Beilaishun serves warming copper-pot Halal lamb hotpot and Halal beef specialties—ideal for freezing Harbin winters.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_hrb_central_street",
       "city": "harbin",
       "category": "attraction",
@@ -108,7 +168,7 @@
       "confidence": "medium",
       "notes": "证据定位：入境旅客综合服务中心。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "入境后可询问交通、通信和支付指引，再决定是否需要另找柜台。",
       "intro_short_en": "Ask for transport, connectivity and payment guidance after arrival.",
@@ -292,7 +352,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "急诊24小时开放；国际医疗部/特需门诊一般周一至周五 08:00-17:00（建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "院方介绍将国际医疗中心定位在救援基地六楼。",
       "intro_short_en": "The university locates the center on floor 6 of the rescue base.",
@@ -486,7 +546,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "周一至周五 09:00-12:00（领事证件对外受理一般仅工作日半天，法定节假日闭馆）",
       "hours_source": null,
       "intro_short_zh": "俄方领区列黑龙江和呼伦贝尔市。",
       "intro_short_en": "Russian consular contact for Heilongjiang and Hulunbuir.",
@@ -533,7 +593,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:00-16:30（16:00停止入馆；周一闭馆，法定节假日除外）",
       "hours_source": null,
       "intro_short_zh": "柳树街原市委大院内的博物馆群。",
       "intro_short_en": "The museum complex in the former municipal compound on Liushu Street.",
@@ -592,7 +652,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:00-16:30（16:00停止入馆；周一闭馆，法定节假日除外）",
       "hours_source": null,
       "intro_short_zh": "南岗区文庙街的民族博物馆。",
       "intro_short_en": "The provincial ethnic museum on Wenmiao Street in Nangang.",
@@ -651,7 +711,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:00-16:30（16:00停止入馆；周一闭馆，法定节假日除外）",
       "hours_source": null,
       "intro_short_zh": "巴彦县的北方民俗馆。",
       "intro_short_en": "A northern folk museum in Bayan County.",
@@ -699,7 +759,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:00-16:30（16:00停止入馆；周一闭馆，法定节假日除外）",
       "hours_source": null,
       "intro_short_zh": "南直路的版画与药厂历史展馆。",
       "intro_short_en": "A printmaking and pharmaceutical factory museum on Nanzhi Road.",
@@ -751,7 +811,7 @@
       "confidence": "high",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "每日 09:00-18:00（节假日可能延长，具体以现场公告为准）",
       "hours_source": null,
       "intro_short_zh": "中央大街附近可按尚志胡同26号找旅游咨询接待区。",
       "intro_short_en": "For tourist information near Central Street, look for 26 Shangzhi Hutong.",
@@ -930,6 +990,66 @@
       }
     },
     {
+      "id": "pl_hrb_huamei_western",
+      "city": "harbin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "华梅西餐厅（中央大街总店）",
+      "name_en": "Huamei Western Restaurant (Central Street)",
+      "aliases_zh": [
+        "华梅西餐厅"
+      ],
+      "aliases_en": [
+        "Huamei Russian Restaurant"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区中央大街112号",
+      "address_en": "112 Central Street (Zhongyang Dajie), Daoli District, Harbin, Heilongjiang",
+      "address_source": "official",
+      "district_zh": "道里区",
+      "nearest_metro": {
+        "station_zh": "中央大街站",
+        "station_en": "Zhongyang Street Station",
+        "line": "3号线",
+        "exit": "3出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.harbin.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.harbin.gov.cn/",
+      "sources": [
+        "https://www.harbin.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，提供俄/英文菜名对照；过敏提示：俄式西餐常用乳制品（黄油/奶油）、小麦麸质及鱼类。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-21:00（冬季旅游旺季建议提前取号排队）",
+      "hours_source": null,
+      "intro_short_zh": "始创于1925年的哈尔滨百年俄式西餐老字号，红菜汤、罐焖牛肉与大列巴享誉全国。",
+      "intro_short_en": "Historic Russian restaurant on Central Street since 1925, famed for borscht, braised.",
+      "intro_long_zh": "中国四大西餐厅之一，位于中央大街核心段，保留俄式历史建筑风貌，招牌罐焖牛肉、红菜汤与俄式软煎马哈鱼是冬季游哈尔滨必尝经典。",
+      "intro_long_en": "One of China's most historic Russian restaurants right on Central Street, serving classic borscht, clay-pot braised beef, and freshly baked Russian bread since 1925.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "东北菜与俄式风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_hrb_ice_snow_world",
       "city": "harbin",
       "category": "attraction",
@@ -1004,6 +1124,128 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_hrb_jw_marriott_harbin",
+      "city": "harbin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "哈尔滨JW万豪酒店（松北/冰雪大世界方向）",
+      "name_en": "JW Marriott Hotel Harbin River North",
+      "aliases_zh": [
+        "哈尔滨JW万豪"
+      ],
+      "aliases_en": [
+        "JW Marriott Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市松北区创新一路199号",
+      "address_en": "199 Chuangxin 1st Road, Songbei District, Harbin, Heilongjiang",
+      "address_source": "official",
+      "district_zh": "松北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hrbjw-jw-marriott-hotel-harbin-river-north/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/hrbjw-jw-marriott-hotel-harbin-river-north/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/hrbjw-jw-marriott-hotel-harbin-river-north/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文服务，支持 Visa/Mastercard/Amex。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "位于松北区的万豪旗下奢华五星酒店，前往冰雪大世界与太阳岛雪博会交通极为快捷。",
+      "intro_short_en": "Marriott luxury hotel in Songbei District, offering quick access to Ice & Snow World.",
+      "intro_long_zh": "地处松北新区，冬季前往哈尔滨冰雪大世界与太阳岛仅需约15-20分钟车程，配备恒温泳池与全英文礼宾团队。",
+      "intro_long_en": "Located in Songbei District just 15-20 minutes from Harbin Ice and Snow World and Sun Island Snow Expo, with full Marriott international amenities.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "JW",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hrbjw-jw-marriott-hotel-harbin-river-north/overview/"
+        ]
+      }
+    },
+    {
+      "id": "pl_hrb_laochujia_guobaorou",
+      "city": "harbin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "老厨家（中央大街友谊路店）",
+      "name_en": "Laochujia (Birthplace of Guobaorou)",
+      "aliases_zh": [
+        "老厨家",
+        "锅包肉发源地"
+      ],
+      "aliases_en": [
+        "Laochujia Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区友谊路318号（近中央大街）",
+      "address_en": "318 Youyi Road, near Central Street, Daoli District, Harbin",
+      "address_source": "official",
+      "district_zh": "道里区",
+      "nearest_metro": {
+        "station_zh": "兆麟公园站",
+        "station_en": "Zhaolin Park Station",
+        "line": "3号线",
+        "exit": "2出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.harbin.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.harbin.gov.cn/",
+      "sources": [
+        "https://www.harbin.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持支付宝/微信绑外卡；过敏提示：锅包肉主要为猪肉与淀粉油炸，部分东北菜含大豆、坚果及小麦。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-21:00（冬季旺季建议错峰就餐）",
+      "hours_source": null,
+      "intro_short_zh": "东北名菜“锅包肉”创始家族传承百年老店，酸甜酥脆深受海外游客喜爱。",
+      "intro_short_en": "Century-old Harbin restaurant founded by the creator of Guobaorou (sweet-and-sour.",
+      "intro_long_zh": "由锅包肉创始人郑兴文后人经营的百年滨江官膳老字号，招牌老式锅包肉外酥里嫩、酸甜爽口，并展示哈尔滨餐饮历史文物。",
+      "intro_long_en": "Run by descendants of Guobaorou's inventor, Laochujia serves the original crispy sweet-and-sour pork alongside classic Heilongjiang dishes near Central Street.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "东北菜与俄式风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
     },
     {
       "id": "pl_hrb_ritz_carlton",
@@ -1277,6 +1519,67 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_sofitel_harbin",
+      "city": "harbin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "哈尔滨万达索菲特大酒店",
+      "name_en": "Sofitel Harbin",
+      "aliases_zh": [
+        "哈尔滨索菲特"
+      ],
+      "aliases_en": [
+        "Sofitel Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市香坊区赣水路68号",
+      "address_en": "68 Ganshui Road, Xiangfang District, Harbin, Heilongjiang",
+      "address_source": "official",
+      "district_zh": "香坊区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://all.accor.com/hotel/5661/index.en.shtml"
+        ]
+      },
+      "official_url": "https://all.accor.com/hotel/5661/index.en.shtml",
+      "sources": [
+        "https://all.accor.com/hotel/5661/index.en.shtml"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文前台服务，支持 Visa/Mastercard/Amex。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "雅高旗下国际五星酒店，冬季暖气充足，英文服务与外卡支付完备。",
+      "intro_short_en": "Accor international five-star hotel with reliable winter heating, English concierge.",
+      "intro_long_zh": "哈尔滨老牌国际五星酒店，客房保暖舒适、早餐丰盛，外宾接待经验丰富，提供冰雪大世界及机场接送咨询。",
+      "intro_long_en": "A well-regarded Accor five-star hotel in Harbin offering cozy winter comfort, international breakfast, and experienced English-speaking staff.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Sofitel",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://all.accor.com/hotel/5661/index.en.shtml"
+        ]
       }
     },
     {

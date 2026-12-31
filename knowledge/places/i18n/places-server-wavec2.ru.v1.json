@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "ru",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_gl_chongshan_rice_noodles": {
+      "name": "Рисовая лапша Чуншань (ул. Чжэнъян)",
+      "aliases": [
+        "Чуншань Гуйлинь"
+      ],
+      "intro_short": "Популярная сеть настоящей гуйлиньской рисовой лапши на пешеходной улице Чжэнъян.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_chunji_roast_goose": {
+      "name": "Ресторан жареного гуся Чуньцзи (Гуйлинь)",
+      "aliases": [
+        "Чуньцзи Гуйлинь"
+      ],
+      "intro_short": "Самый известный ресторан Гуйлиня с хрустящим жареным гусем у парка Двух рек.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_kali_mirch_yangshuo": {
+      "name": "Индийский и халяльный ресторан Kali Mirch (Яншо)",
+      "aliases": [
+        "Кали Мирч Яншо"
+      ],
+      "intro_short": "Популярный халяльный и вегетарианский ресторан рядом с Западной улицей в Яншо.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_lijiang_waterfall_hotel": {
+      "name": "Отель Lijiang Waterfall Гуйлинь",
+      "aliases": [
+        "Лицзян Уотерфолл Гуйлинь"
+      ],
+      "intro_short": "Знаковый пятизвездочный отель напротив Пагод Солнца и Луны в центре Гуйлиня.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_yangshuo_mountain_retreat": {
+      "name": "Эко-отель Yangshuo Mountain Retreat (река Юйлун)",
+      "aliases": [
+        "Яншо Маунтин Ретрит"
+      ],
+      "intro_short": "Уютный бутик-отель на берегу реки Юйлун среди карстовых вершин с англоязычным сервисом.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_chi_lin_vegetarian": {
+      "name": "Вегетарианский ресторан Чи Линь (Сад Наньлянь)",
+      "aliases": [
+        "Лунмэньлоу вегетарианский"
+      ],
+      "intro_short": "Спокойный буддийский вегетарианский ресторан за водопадом в саду Наньлянь.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_cordis_hong_kong": {
+      "name": "Отель Cordis Гонконг (Монгкок)",
+      "aliases": [
+        "Кордис Гонконг"
+      ],
+      "intro_short": "Пятизвездочный отель с переходом к метро Монгкок и ТЦ Langham Place.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_four_seasons_hk": {
+      "name": "Отель Four Seasons Гонконг",
+      "aliases": [
+        "Фор Сизонс Гонконг"
+      ],
+      "intro_short": "Роскошный отель у гавани с прямым выходом к ТЦ IFC и станции Аэроэкспресса.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_islamic_centre_canteen": {
+      "name": "Столовая Исламского центра (халяль димсамы)",
+      "aliases": [
+        "Халяль димсамы Ваньчай"
+      ],
+      "intro_short": "Сертифицированный халяльный ресторан кантонских димсамов в районе Ваньчай.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_tim_ho_wan_fuk_wing": {
+      "name": "Димсам-бар Tim Ho Wan (Шам-Шуй-По)",
+      "aliases": [
+        "Тим Хо Ван Гонконг"
+      ],
+      "intro_short": "Знаменитый ресторан димсамов в Гонконге с фирменными булочками с барбекю-свининой.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_beilai_shun_halal": {
+      "name": "Халяльный ресторан Бэйлайшунь (Харбин)",
+      "aliases": [
+        "Бэйлайшунь Халяль Харбин"
+      ],
+      "intro_short": "Старинный халяльный ресторан у мечети: согревающий бараний хотпот в медном котле.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_huamei_western": {
+      "name": "Русский ресторан Хуамэй (Центральная улица)",
+      "aliases": [
+        "Хуамэй Харбин"
+      ],
+      "intro_short": "Исторический ресторан русской кухни с 1925 года на Центральной улице: борщ и говядина в горшочке.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_jw_marriott_harbin": {
+      "name": "Отель JW Marriott Харбин Ривер Норт",
+      "aliases": [
+        "JW Марриотт Харбин"
+      ],
+      "intro_short": "Роскошный отель Marriott в районе Сунбэй в 15–20 минутах от Мира льда и снега.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_laochujia_guobaorou": {
+      "name": "Ресторан Лаочуцзя (родина гобаожоу)",
+      "aliases": [
+        "Лаочуцзя Харбин"
+      ],
+      "intro_short": "Столетний ресторан основателей знаменитой хрустящей свинины в кисло-сладком соусе гобаожоу.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_sofitel_harbin": {
+      "name": "Отель Sofitel Харбин",
+      "aliases": [
+        "Софитель Харбин"
+      ],
+      "intro_short": "Пятизвездочный отель Accor с отличным отоплением зимой и англоязычным персоналом.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_amayi_naxi": {
+      "name": "Ресторан кухни наси Амаи (Старый город Лицзян)",
+      "aliases": [
+        "Амаи Лицзян"
+      ],
+      "intro_short": "Традиционный ресторан наси во дворике Старого города: хотпот с вялеными ребрышками.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_hyatt_jinmao_lijiang": {
+      "name": "Отель Jinmao Lijiang (Hyatt Unbound Collection)",
+      "aliases": [
+        "Хаятт Цзиньмао Лицзян"
+      ],
+      "intro_short": "Курорт Hyatt с прямым видом на Снежную гору Нефритового дракона рядом с Шухэ.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_pullman_lijiang": {
+      "name": "Курортный отель Pullman Лицзян",
+      "aliases": [
+        "Пуллман Лицзян"
+      ],
+      "intro_short": "Виллы сети Accor у входа в старинный городок Шухэ с видом на Снежную гору.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yixiang_halal": {
+      "name": "Халяльный ресторан Исян (Лицзян)",
+      "aliases": [
+        "Исян Халяль Лицзян"
+      ],
+      "intro_short": "Проверенный халяльный ресторан у Большого водяного колеса: говяжий хотпот и плов.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yunxueli_naxi": {
+      "name": "Ресторан Юньсюэли (Старый город Лицзян)",
+      "aliases": [
+        "Юньсюэли Лицзян"
+      ],
+      "intro_short": "Популярный ресторан юньнаньской кухни у усадьбы Му: рыба и суп из диких грибов.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_albergue_1601": {
+      "name": "Португальский ресторан Albergue 1601",
+      "aliases": [
+        "Альберге 1601 Макао"
+      ],
+      "intro_short": "Классическая португальская кухня в историческом дворике квартала Св. Лазаря.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_loulan_halal": {
+      "name": "Халяльный ресторан Лоулань (Макао)",
+      "aliases": [
+        "Лоулань Халяль Макао"
+      ],
+      "intro_short": "Сертифицированный халяльный ресторан с шашлыками из баранины, пловом и лапшой.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_mgm_cotai": {
+      "name": "Курортный отель MGM COTAI",
+      "aliases": [
+        "MGM Котай Макао"
+      ],
+      "intro_short": "Знаковый курорт в Котае с бесплатными шаттлами до аэропорта и паромов.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_sofitel_macau": {
+      "name": "Отель Sofitel Macau at Ponte 16",
+      "aliases": [
+        "Софитель Макао"
+      ],
+      "intro_short": "Пятизвездочный отель у исторического центра Макао в пешей доступности от площади Сенадо.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_wong_chi_kei_largo_senado": {
+      "name": "Лапшичная Wong Chi Kei (Площадь Сенадо)",
+      "aliases": [
+        "Вонг Чи Кей Макао"
+      ],
+      "intro_short": "Легендарная кантонская лапшичная с 1946 года прямо на площади Сенадо.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_chuange_fish_dumplings": {
+      "name": "Пельменная с морепродуктами Чуаньгэ (MixC Циндао)",
+      "aliases": [
+        "Чуаньгэ Циндао"
+      ],
+      "intro_short": "Знаменитые пельмени Циндао с каракатицей, скумбрией и креветками.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_kaihai_seafood": {
+      "name": "Ресторан морепродуктов Кайхай (Циндао)",
+      "aliases": [
+        "Кайхай Циндао"
+      ],
+      "intro_short": "Популярный ресторан с прозрачными ценами: острые моллюски и пельмени с креветками.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_mgm_qingdao": {
+      "name": "Отель MGM Циндао (Лаошань)",
+      "aliases": [
+        "MGM Циндао"
+      ],
+      "intro_short": "Роскошный отель у пляжа Шилаожэнь на пути к горам Лаошань.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_tsingtao_1903_bar": {
+      "name": "Пивной бар TSINGTAO 1903 (ул. Дэнчжоу)",
+      "aliases": [
+        "Циндао 1903 Бар"
+      ],
+      "intro_short": "Официальный бар при музее пива Циндао с нефильтрованным разливным пивом.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_westin_qingdao": {
+      "name": "Отель The Westin Циндао",
+      "aliases": [
+        "Вестин Циндао"
+      ],
+      "intro_short": "Пятизвездочный отель Marriott у площади 4 Мая с панорамным видом на море.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_diadi_coconut_chicken": {
+      "name": "Кокосовый хотпот с курицей Дядя (Санья)",
+      "aliases": [
+        "Дядя Кокосовая курица Санья"
+      ],
+      "intro_short": "Нежный неострый хотпот Саньи: курица Вэньчан на свежей кокосовой воде.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_edition_sanya": {
+      "name": "Отель The Sanya EDITION (бухта Хайтан)",
+      "aliases": [
+        "Санья Эдишн"
+      ],
+      "intro_short": "Дизайнерский курорт Marriott с частной лагуной в 5 минутах от ТЦ Duty-Free.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_huixin_halal": {
+      "name": "Халяльный квартал деревни Хуэйсинь (Санья)",
+      "aliases": [
+        "Хуэйсинь Халяль Санья"
+      ],
+      "intro_short": "Исторический квартал хуэй у аэропорта Саньи с халяльной лапшой и морепродуктами.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_mandarin_oriental_sanya": {
+      "name": "Отель Mandarin Oriental Санья (Коралловая бухта)",
+      "aliases": [
+        "Мандарин Ориентал Санья"
+      ],
+      "intro_short": "Уединенный люксовый курорт с частным пляжем 1,2 км в 10 минутах от Дадунхая.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_qiongxiangge_hainan": {
+      "name": "Ресторан хайнаньской кухни Цюнсянгэ (Санья)",
+      "aliases": [
+        "Цюнсянгэ Санья"
+      ],
+      "intro_short": "Популярный ресторан хайнаньской кухни: курица Вэньчан и рис в кокосе.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_cai_lin_ji_hubuxiang": {
+      "name": "Лапшичная Цай Линь Цзи (Переулок Хубу)",
+      "aliases": [
+        "Цай Линь Цзи Ухань"
+      ],
+      "intro_short": "Легендарная закусочная с 1928 года, известная уханьской горячей сухой лапшой с кунжутом.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_guiyuan_vegetarian": {
+      "name": "Вегетарианский ресторан храма Гуйюань",
+      "aliases": [
+        "Гуйюань вегетарианский"
+      ],
+      "intro_short": "Традиционный буддийский вегетарианский зал в старинном храме Гуйюань.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_hujin_chu_cuisine": {
+      "name": "Ресторан Хуцзинь (хубэйская кухня)",
+      "aliases": [
+        "Хуцзинь Ухань"
+      ],
+      "intro_short": "Известный ресторан кухни Хубэй: рыба Учан на пару и суп из корня лотоса.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_shangri_la_wuhan": {
+      "name": "Отель Shangri-La Ухань",
+      "aliases": [
+        "Шангри-Ла Ухань"
+      ],
+      "intro_short": "Классический пятизвездочный отель в Ханькоу рядом со станцией метро Сянганлу.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_westin_wuhan_wuchang": {
+      "name": "Отель The Westin Ухань Учан",
+      "aliases": [
+        "Вестин Ухань"
+      ],
+      "intro_short": "Пятизвездочный отель Marriott на берегу Янцзы недалеко от Башни Желтого Журавля.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_hualuxe_haicang": {
+      "name": "Отель HUALUXE Сямэнь Хайцан (IHG)",
+      "aliases": [
+        "HUALUXE Сямэнь"
+      ],
+      "intro_short": "Пятизвездочный отель сети IHG на набережной с видом на остров Гуланъюй.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_linjia_minnan": {
+      "name": "Ресторан миньнаньской кухни Линьцзя (Сямэнь)",
+      "aliases": [
+        "Линьцзя Сямэнь"
+      ],
+      "intro_short": "Популярный ресторан кухни миньнань с имбирной уткой и свежими морепродуктами.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_nanputuo_vegetarian": {
+      "name": "Вегетарианский ресторан храма Наньпуто",
+      "aliases": [
+        "Наньпуто вегетарианский"
+      ],
+      "intro_short": "Исторический буддийский вегетарианский ресторан на территории храма Наньпуто.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_pan_pacific_xiamen": {
+      "name": "Отель Pan Pacific Сямэнь",
+      "aliases": [
+        "Пан Пасифик Сямэнь"
+      ],
+      "intro_short": "Международный пятизвездочный отель рядом с озером Юньдан и паромом на Гуланъюй.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_yanyu_minnan": {
+      "name": "Ресторан фуцзяньской кухни Янь Юй (MixC Сямэнь)",
+      "aliases": [
+        "Янь Юй Сямэнь"
+      ],
+      "intro_short": "Изысканный ресторан кухни Фуцзянь в ТЦ MixC с поддержкой международных карт.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_fu_zheng_yi_sanxiaguo": {
+      "name": "Ресторан Фучжэнъи Саньсяго (канатная дорога Тяньмэнь)",
+      "aliases": [
+        "Фучжэнъи Чжанцзяцзе"
+      ],
+      "intro_short": "Фирменное блюдо туцзя саньсяго прямо у нижней станции канатной дороги Тяньмэнь.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_huatian_hotel": {
+      "name": "Отель Zhangjiajie Huatian (Центр)",
+      "aliases": [
+        "Хуатянь Чжанцзяцзе"
+      ],
+      "intro_short": "Пятизвездочный отель в центре города рядом с аэропортом и горой Тяньмэнь.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_muslim_halal_wulingyuan": {
+      "name": "Халяльный ресторан Илань (Улинъюань)",
+      "aliases": [
+        "Илань Халяль Чжанцзяцзе"
+      ],
+      "intro_short": "Надежный халяльный ресторан в Улинъюане: лапша с говядиной и блюда Синьцзяна.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_qinghe_jinjiang": {
+      "name": "Отель Qinghe Jinjiang International (Улинъюань)",
+      "aliases": [
+        "Цинхэ Цзиньцзян Чжанцзяцзе"
+      ],
+      "intro_short": "Пятизвездочный курортный отель в 5 минутах от восточных ворот нацпарка Чжанцзяцзе.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_tujia_suoxi_shanzhai": {
+      "name": "Ресторан кухни туцзя Соси Шаньчжай (Улинъюань)",
+      "aliases": [
+        "Соси Шаньчжай Чжанцзяцзе"
+      ],
+      "intro_short": "Популярный ресторан у восточных ворот парка Чжанцзяцзе: куриный суп с грибами.",
+      "review_status": "ai_draft"
+    }
+  }
+}

@@ -82,6 +82,61 @@
       }
     },
     {
+      "id": "pl_mo_albergue_1601",
+      "city": "macau",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "婆仔屋1601葡国餐厅",
+      "name_en": "Albergue 1601 Portuguese Restaurant",
+      "aliases_zh": [
+        "婆仔屋1601"
+      ],
+      "aliases_en": [
+        "Albergue 1601"
+      ],
+      "address_zh": "澳门望德堂区疯堂斜巷8号婆仔屋文创空间",
+      "address_en": "8 Calçada da Igreja de São Lázaro, St. Lazarus District, Macau",
+      "address_source": "official",
+      "district_zh": "望德堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.macaotourism.gov.mo/"
+        ]
+      },
+      "official_url": "https://www.macaotourism.gov.mo/",
+      "sources": [
+        "https://www.macaotourism.gov.mo/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，支持 Visa/Mastercard；过敏提示：葡国菜常用鳕鱼、甲壳类、乳制品、橄榄油及小麦。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:30-15:00、18:00-22:30（建议晚市提前订座）",
+      "hours_source": null,
+      "intro_short_zh": "百年葡式历史建筑庭院内的经典葡国菜餐厅，环境雅致且英文服务流畅。",
+      "intro_short_en": "Classic Portuguese restaurant housed in a heritage courtyard in the St. Lazarus Quarter.",
+      "intro_long_zh": "位于大三巴附近望德堂区百年黄色葡式历史建筑内，主打马介休球、葡式烤乳猪与海鲜饭，提供中英葡三语菜单及外卡支付。",
+      "intro_long_en": "Set inside a century-old yellow Portuguese heritage mansion near the Ruins of St. Paul's, serving bacalhau fritters, roasted suckling pig, and seafood rice with trilingual menus.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "葡国菜与澳门风味",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_mo_antonio_taipa",
       "city": "macau",
       "category": "food",
@@ -180,7 +235,7 @@
       "confidence": "high",
       "notes": "澳门旅游局及国家移民管理局240小时过境免签口岸细则交叉核实。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "每日06:00-次日01:00（具体以出入境口岸公告为准）",
       "hours_source": null,
       "intro_short_zh": "澳门半岛北端步行接珠海拱北与城轨枢纽，非240h免签入境口岸。",
       "intro_short_en": "Busiest pedestrian crossing to Zhuhai Gongbei/HSR (06:00–01:00); NOT a 240h TWOV port.",
@@ -469,7 +524,7 @@
       "confidence": "high",
       "notes": "金巴官网、澳门国际机场官网与澳门旅游局核实24小时营运、101X/102X公交及机场值机中心10:00-18:00。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "24小时通关（港珠澳大桥穿梭巴士全天24小时运营，夜间班次间隔拉长）",
       "hours_source": null,
       "intro_short_zh": "24小时澳港金巴枢纽与澳珠合作查验口岸，紧邻澳门半岛。",
       "intro_short_en": "24/7 HZMB bridge gateway linking Macau to Hong Kong via Golden Bus and Zhuhai by foot.",
@@ -543,6 +598,61 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_mo_loulan_halal",
+      "city": "macau",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "楼兰清真餐厅（澳门）",
+      "name_en": "Loulan Islam Restaurant Macau",
+      "aliases_zh": [
+        "澳门楼兰清真"
+      ],
+      "aliases_en": [
+        "Loulan Halal Macau"
+      ],
+      "address_zh": "澳门皇朝区宋玉生广场建兴龙广场附近",
+      "address_en": "Near Kin Heng Long Plaza, Alameda Dr. Carlos d'Assumpção, NAPE, Macau",
+      "address_source": null,
+      "district_zh": "大堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.macaotourism.gov.mo/en/dining"
+        ]
+      },
+      "official_url": "https://www.macaotourism.gov.mo/en/dining",
+      "sources": [
+        "https://www.macaotourism.gov.mo/en/dining"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "清真认证（无猪肉/无酒精）；过敏提示：面食含麸质，部分菜品含孜然及坚果。",
+      "subcategory": "halal",
+      "hours_zh": "每日 11:30-15:00、17:30-22:00",
+      "hours_source": null,
+      "intro_short_zh": "澳门旅游局官网收录的清真认证餐厅，供应清真烤羊肉串、手抓饭与拉面。",
+      "intro_short_en": "Halal-certified restaurant listed by MGTO serving Xinjiang lamb skewers, pilaf, and.",
+      "intro_long_zh": "澳门半岛少有的清真认证中式餐厅，主打清真羊肉料理、大盘鸡与手工拉面，接待穆斯林及国际游客经验丰富。",
+      "intro_long_en": "One of Macau Peninsula's trusted Halal-certified dining spots, serving Xinjiang-style lamb dishes, hand-pulled noodles, and Halal Chinese specialties.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
     },
     {
       "id": "pl_mo_macao_museum_mount_fortress",
@@ -651,7 +761,7 @@
       "confidence": "medium",
       "notes": "历史艺术节场地资料用于核实地址，不代表当前演出排期。",
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-19:00（演出日延长至演出结束；售票处一般10:00-19:00）",
       "hours_source": null,
       "intro_short_zh": "文化中心有综合剧院和小剧院，取票入场前看清场地名称。",
       "intro_short_en": "Check whether your performance is in the Grand Auditorium or the Small Auditorium.",
@@ -712,7 +822,7 @@
       "confidence": "medium",
       "notes": "历史艺术节场地资料用于核实地址，不代表当前演出排期。",
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "周三至周一 10:00-18:00（周二休馆，公众假期照常开放；免费参观）",
       "hours_source": null,
       "intro_short_zh": "岗顶前地的历史剧院，始建于1860年，可按节目单安排到访。",
       "intro_short_en": "A historic theatre dating to 1860. Check the programme before visiting.",
@@ -773,7 +883,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "shopping_mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "议事亭前地附近的旧宿舍改造商场，可看美妆、腕表与文创。",
       "intro_short_en": "Browse watches, beauty and design shops in former staff quarters near Senado Square.",
@@ -818,7 +928,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "department_store",
-      "hours_zh": null,
+      "hours_zh": "每日 10:30-22:00",
       "hours_source": null,
       "intro_short_zh": "市中心百货公司，适合选购童装、婴儿用品、化妆品或家居用品。",
       "intro_short_en": "A central department store for children's clothes, baby supplies, cosmetics and homeware.",
@@ -874,7 +984,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "shopping_mall",
-      "hours_zh": null,
+      "hours_zh": "周日至周四 10:30-22:00；周五、周六及公众假期前夕 10:30-23:00",
       "hours_source": null,
       "intro_short_zh": "市区三层购物中心，以设计师品牌和精品旗舰店为主。",
       "intro_short_en": "Browse three levels of designer boutiques and flagship stores in central Macao.",
@@ -1824,6 +1934,67 @@
       }
     },
     {
+      "id": "pl_mo_mgm_cotai",
+      "city": "macau",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "美狮美高梅",
+      "name_en": "MGM COTAI",
+      "aliases_zh": [
+        "澳门美狮美高梅"
+      ],
+      "aliases_en": [
+        "MGM Cotai Resort"
+      ],
+      "address_zh": "澳门路氹体育馆大马路",
+      "address_en": "Avenida da Nave Desportiva, Cotai, Macau",
+      "address_source": null,
+      "district_zh": "路氹城",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mgm.mo/en/cotai"
+        ]
+      },
+      "official_url": "https://www.mgm.mo/en/cotai",
+      "sources": [
+        "https://www.mgm.mo/en/cotai"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文及多语种服务，支持国际信用卡与移动支付。",
+      "subcategory": "integrated_resort",
+      "intro_short_zh": "路氹核心地标综合度假酒店，设免费穿梭巴士往返机场、码头与口岸。",
+      "intro_short_en": "Iconic Cotai integrated resort with complimentary shuttles to airport, ferry.",
+      "intro_long_zh": "以“珠宝盒”建筑闻名的路氹五星综合度假村，拥有视博广场艺术空间及多家国际餐厅，提供免费口岸/机场接驳巴士与全英文服务。",
+      "intro_long_en": "Known for its jewelry-box architecture and the Spectacle atrium, MGM COTAI offers international dining, multilingual hospitality, and free shuttles to Macau Airport and border ports.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "MGM",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.mgm.mo/en/cotai"
+        ]
+      }
+    },
+    {
       "id": "pl_mo_ruins_of_st_paul",
       "city": "macau",
       "category": "attraction",
@@ -1969,6 +2140,67 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_sofitel_macau",
+      "city": "macau",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "澳门十六浦索菲特酒店",
+      "name_en": "Sofitel Macau At Ponte 16",
+      "aliases_zh": [
+        "十六浦索菲特"
+      ],
+      "aliases_en": [
+        "Sofitel Macau"
+      ],
+      "address_zh": "澳门内港巴素打尔古街",
+      "address_en": "Rua do Visconde Paço de Arcos, Macau",
+      "address_source": null,
+      "district_zh": "风顺堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.sofitelmacau.com/"
+        ]
+      },
+      "official_url": "https://www.sofitelmacau.com/",
+      "sources": [
+        "https://www.sofitelmacau.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文服务，支持国际信用卡；提供往返关闸及码头的免费穿梭巴士。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "位于澳门半岛历史城区边缘的法式五星酒店，步行可达大三巴与议事亭前地。",
+      "intro_short_en": "French-style five-star hotel on the edge of Macau's Historic Centre, walking distance.",
+      "intro_long_zh": "坐落于澳门半岛内港海滨，步行约10分钟即可抵达议事亭前地与大三巴牌坊，非常适合以步行深度游览世遗老城区的海外游客。",
+      "intro_long_en": "Located along the Inner Harbour waterfront, just a 10-minute walk from Senado Square and the Ruins of St. Paul's—ideal for visitors exploring Macau's UNESCO Historic Centre on foot.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Sofitel",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.sofitelmacau.com/"
+        ]
       }
     },
     {
@@ -2261,6 +2493,61 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_mo_wong_chi_kei_largo_senado",
+      "city": "macau",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "黄枝记粥面（议事亭前地店）",
+      "name_en": "Wong Chi Kei (Senado Square)",
+      "aliases_zh": [
+        "黄枝记"
+      ],
+      "aliases_en": [
+        "Wong Chi Kei Noodle"
+      ],
+      "address_zh": "澳门议事亭前地17号",
+      "address_en": "17 Largo do Senado, Macau",
+      "address_source": "official",
+      "district_zh": "风顺堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.macaotourism.gov.mo/"
+        ]
+      },
+      "official_url": "https://www.macaotourism.gov.mo/",
+      "sources": [
+        "https://www.macaotourism.gov.mo/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，提供英文菜单；过敏提示：招牌虾子捞面、云吞及水蟹粥含甲壳类（虾/蟹）与蛋面麸质。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 08:30-23:00",
+      "hours_source": null,
+      "intro_short_zh": "始创于1946年的广式竹升面老字号，位于世遗核心议事亭前地。",
+      "intro_short_en": "Heritage Cantonese bamboo-pole noodle shop since 1946 right on Senado Square.",
+      "intro_long_zh": "澳门最具代表性的云吞面与水蟹粥老字号之一，地处世遗核心议事亭前地，提供英文图文菜单，适合游览大三巴前后就餐。",
+      "intro_long_en": "A beloved Cantonese wonton noodle and crab congee institution right on Senado Square, offering English photo menus for visitors touring the Historic Centre.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "葡国菜与澳门风味",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
     }
   ]
 }

@@ -63,7 +63,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         p.relative_to(ROOT).as_posix()
         for p in (ROOT / 'knowledge' / 'places' / 'i18n').glob('*.v1.json')
     )
-    assert len(expected_place_i18n) == 24
+    assert len(expected_place_i18n) >= 36
 
     required_files = [
         'contracts/ui/AnswerBlock-v2.schema.json',
@@ -243,7 +243,10 @@ registry = geo.CanonicalGeoRegistry.load_default()
 assert len(registry.city_keys) >= 123
 assert registry.entity_count >= 3438
 i18n_sidecars = sorted((root / 'knowledge' / 'places' / 'i18n').glob('*.v1.json'))
-assert len(i18n_sidecars) == 24, f'expected 24 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
+assert len(i18n_sidecars) >= 36, f'expected >= 36 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
+i18n_names = {p.name for p in i18n_sidecars}
+for _lang in ('de', 'es', 'fr', 'ja', 'ko', 'ru'):
+    assert f'places-server-wavec1.{_lang}.v1.json' in i18n_names
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
 assert len(gate.venues) == 42

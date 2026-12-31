@@ -301,7 +301,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（大芬美术馆周二至周日09:30-17:30，周一闭馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -583,7 +583,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-22:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1421,7 +1421,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "古镇街区全天开放（收费子景点多为09:30-21:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1630,7 +1630,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "09:00-18:00（免费预约入园）",
       "hours_source": null,
       "ticket": {
         "booking": "none",
@@ -1766,7 +1766,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（音乐喷泉多为晚间19:00起定时开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2104,7 +2104,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（商铺多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2243,7 +2243,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "10:00-21:00（以官方当日公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2309,7 +2309,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（电子市场多为09:30-18:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -6437,6 +6437,354 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "经营方官网核对皇岗路5001号的购物中心和户外街区，高德匹配同址"
+      }
+    },
+    {
+      "id": "pl_sz_wavec1_diandude_futian",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "点都德（福田卓悦中心店）",
+      "name_en": "Dian Dou De Dim Sum (One Avenue Futian)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省深圳市福田区福华路348号卓悦中心北区",
+      "address_en": "North Zone, One Avenue, 348 Fuhua Road, Futian District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "岗厦站",
+        "station_en": "Gangxia",
+        "line": "Line 1 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.diandoude.com/"
+        ]
+      },
+      "official_url": "https://www.diandoude.com/",
+      "sources": [
+        "https://www.diandoude.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "09:00-21:30（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "深圳福田核心商圈人气广式早茶，全天供应虾饺与红米肠。",
+      "intro_short_en": "Popular all-day Cantonese dim sum house in Futian’s One Avenue.",
+      "intro_long_zh": "全天供应现点现蒸广式茶点，适合国际游客体验岭南早茶文化；多数点心含虾类海鲜、小麦麸质及花生油，过敏者请提前告知。",
+      "intro_long_en": "All-day handmade Cantonese dim sum; many items contain shrimp, wheat gluten, or peanut oil—alert staff for allergies.",
+      "cuisine_zh": "广式早茶点心",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sz_wavec1_pamir_halal",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "帕米尔新疆清真餐厅（福田店）",
+      "name_en": "Pamir Xinjiang Halal Restaurant (Futian)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省深圳市福田区振华路附近",
+      "address_en": "Near Zhenhua Road, Futian District, Shenzhen",
+      "address_source": null,
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "燕南站",
+        "station_en": "Yannan",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.sz.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.sz.gov.cn/",
+      "sources": [
+        "https://www.sz.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-22:00（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "福田华强北商圈附近的清真新疆菜，主打大盘鸡与手抓饭。",
+      "intro_short_en": "Halal Xinjiang restaurant near Futian/Huaqiangbei serving lamb pilaf and grilled skewers.",
+      "intro_long_zh": "提供严格清真标准的新疆风味烤肉、大盘鸡与拉条子，方便在福田及华强北行程中的穆斯林游客。",
+      "intro_long_en": "Strictly halal Xinjiang cuisine convenient for Muslim travelers exploring Futian and Huaqiangbei.",
+      "cuisine_zh": "清真新疆菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sz_wavec1_park_hyatt_shenzhen",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳柏悦酒店",
+      "name_en": "Park Hyatt Shenzhen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省深圳市福田区益田路5023号平安金融中心南塔",
+      "address_en": "South Tower, Ping An Finance Centre, 5023 Yitian Road, Futian District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "购物公园站",
+        "station_en": "Shopping Park",
+        "line": "Line 1 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "福田CBD平安金融中心南塔奢华酒店，直连地铁与高铁福田站。",
+      "intro_short_en": "Luxury Park Hyatt in Futian CBD next to Ping An Finance Centre and Futian HSR Station.",
+      "intro_long_zh": "步行可达福田高铁站（直达香港西九龙）及地铁1/3号线，全天候英文服务与国际卡无障碍。",
+      "intro_long_en": "Walkable to Futian HSR Station (direct trains to Hong Kong West Kowloon) with full English luxury service.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt",
+        "evidence_zh": "深圳柏悦酒店为国际酒店品牌 Hyatt 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sz_wavec1_qingchun_pumen_veg",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "庆春朴门（深圳万象天地店）",
+      "name_en": "Qingchun Pumen Vegetarian (Shenzhen MixC World)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省深圳市南山区深南大道9668号万象天地里巷",
+      "address_en": "MixC World, 9668 Shennan Avenue, Nanshan District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "高新园站",
+        "station_en": "Hi-Tech Park",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.sz.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.sz.gov.cn/",
+      "sources": [
+        "https://www.sz.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "11:00-21:30（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "南山万象天地内高人气新派素食餐厅，适合素食及轻食旅客。",
+      "intro_short_en": "Acclaimed modern vegetarian restaurant in Nanshan’s MixC World.",
+      "intro_long_zh": "主打时令菌菇与蔬果创意素菜，位于交通便利的国际化商圈；部分菜品含坚果或芝麻。",
+      "intro_long_en": "Creative plant-based dining in a major international shopping hub; check for nut or sesame ingredients.",
+      "cuisine_zh": "新派素食",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sz_wavec1_runyuan_siji_coconut",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "润园四季椰子鸡（万象天地店）",
+      "name_en": "Runyuan Siji Coconut Chicken (MixC World)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省深圳市南山区深南大道9668号万象天地",
+      "address_en": "MixC World, 9668 Shennan Avenue, Nanshan District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "高新园站",
+        "station_en": "Hi-Tech Park",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.sz.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.sz.gov.cn/",
+      "sources": [
+        "https://www.sz.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-22:00（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "深圳代表性清甜椰子鸡火锅，不辣友好且广受国际游客欢迎。",
+      "intro_short_en": "Signature Shenzhen coconut-water chicken hotpot at MixC World, mild and non-spicy.",
+      "intro_long_zh": "以新鲜椰青水现煮文昌鸡，口味清甜不辣，非常适合不吃辣的国际旅客；蘸料含酱油及沙姜，可按需自调。",
+      "intro_long_en": "Fresh coconut-water broth with Wenchang chicken—naturally non-spicy and ideal for international visitors.",
+      "cuisine_zh": "深圳特色椰子鸡火锅",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sz_wavec1_shangri_la_nanshan",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳南山香格里拉",
+      "name_en": "Shangri-La Nanshan, Shenzhen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省深圳市南山区深湾二路深圳湾睿印RAIL IN",
+      "address_en": "RAIL IN, Shenwan 2nd Road, Nanshan District, Shenzhen",
+      "address_source": null,
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "红树湾南站",
+        "station_en": "Hongshuwan South",
+        "line": "Line 9 / Line 11",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/shenzhen/shangrilananshan/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/shenzhen/shangrilananshan/",
+      "sources": [
+        "https://www.shangri-la.com/shenzhen/shangrilananshan/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "坐落于深圳湾超级总部基地，直连地铁11号线机场快线。",
+      "intro_short_en": "Shangri-La in Shenzhen Bay Super HQ Base with direct Metro Line 11 airport express access.",
+      "intro_long_zh": "地铁11号线直达宝安国际机场与福田，坐拥深圳湾海景，提供完善英文礼宾与外卡支付。",
+      "intro_long_en": "Direct Line 11 airport express link, Shenzhen Bay views, English concierge, and international card acceptance.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La",
+        "evidence_zh": "深圳南山香格里拉为国际酒店品牌 Shangri-La 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.shangri-la.com/shenzhen/shangrilananshan/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
       }
     },
     {

@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 from cj_agent.provider import (
     CompleteUnsettledAnswer, CompleteUnsettledTurn,
+    DASHSCOPE_ALLOWED_MODEL_SET, DASHSCOPE_SUPPLIERS,
     DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,DEEPSEEK_BASE,DEEPSEEK_MODEL,
     M4_NATIVE_TURN_PROFILE_V2,M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED,ProviderUnknown,ProviderFailed,
     dashscope_base_url,resolve_dashscope_answer_model,resolve_dashscope_model,resolve_dashscope_region,
@@ -220,6 +221,9 @@ class ModelInput:
     # #2505 P1-1: optional output dict filled by provider.py with effective {'mode', 'source'} so harness trace
     # matches LIO_THINKING_MODE 100%. Never a serialized cleanup envelope field.
     thinking_out:dict|None=None
+    # [Harness-KB-3] (#2969): optional allowlisted DashScope Qwen model override from tiered router when
+    # CJ_LIO_HARNESS_TIERED_QWEN=1. None preserves existing supplier selection byte-for-byte.
+    model_override:str|None=None
 
 
 def _taxi_destination(data):
@@ -1021,6 +1025,14 @@ class RealTools:
             if system is not None:
                 system = mask_model_text(system)
         answering=self.services.model.supplier_for(turn_profile if native_turn else None)
+        model_override = argument.model_override if native_turn else None
+        if model_override is not None:
+            if not answering.strict_schema or model_override not in DASHSCOPE_ALLOWED_MODEL_SET:
+                raise BudgetUnknown('tiered model override requires allowlisted dashscope model')
+            overridden = DASHSCOPE_SUPPLIERS.get((answering.region, model_override))
+            if overridden is None:
+                raise BudgetUnknown('tiered model override requires allowlisted dashscope model')
+            answering = overridden
         # Apply 28KB UTF-8 history trimming only to multi-turn conversational inputs on 32KB-bounded
         # suppliers, preserving existing 32KB contracts for single-message/structured calls
         # (memory.lio_extract.1, model.lio_intake.9, model.draft, exploration, tasks, discussion_preview).
@@ -1175,6 +1187,7 @@ class RealTools:
                             **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
                             **({'no_think':argument.no_think} if native_turn and argument.no_think is not None else {}),
                             **({'thinking_out':argument.thinking_out} if native_turn and argument.thinking_out is not None else {}),
+                            **({'model_override':model_override} if model_override is not None else {}),
                             usage_out=counts,
                             **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
                             **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),
