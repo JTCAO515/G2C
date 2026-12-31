@@ -1073,7 +1073,7 @@ class TestHarnessV4ToolBridgeAndDualChannel(unittest.TestCase):
         doc = cj_attraction.load_rules()
         self.assertEqual(len(doc['rules']), 90)
         official_rules = [r for r in doc['rules'] if r['official_only']]
-        self.assertEqual(len(official_rules), 40)
+        self.assertEqual(len(official_rules), 42)
 
         for rule in official_rules:
             res = bridge.dispatch(

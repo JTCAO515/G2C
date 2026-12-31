@@ -864,6 +864,30 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         ),
         frozenset(('cstm.org.cn', 'www.cstm.org.cn', 'cstm.cdstm.cn')),
     ),
+    OfficialVenueRule(
+        'chengdu.wuhou-shrine',
+        'Wuhou Shrine Museum',
+        '成都武侯祠博物馆',
+        'https://www.wuhouci.net.cn/pwxx',
+        (
+            '成都武侯祠博物馆', '武侯祠', '成都武侯祠', '武侯祠博物館',
+            'wuhou shrine museum', 'wuhou temple', 'temple of marquis wu',
+            'sanctuaire wuhou', 'храм ухоу', 'templo wuhou', '무후사', 'wuhou-schrein',
+        ),
+        frozenset(('wuhouci.net.cn', 'www.wuhouci.net.cn')),
+    ),
+    OfficialVenueRule(
+        'nanjing.presidential-palace',
+        'Presidential Palace, Nanjing',
+        '南京总统府景区',
+        'https://www.njztf.cn/index.sh',
+        (
+            '南京总统府景区', '南京总统府', '总统府', '南京総統府',
+            'presidential palace, nanjing', 'nanjing presidential palace',
+            'palais presidentiel de nankin', 'президентский дворец в нанкине', 'palacio presidencial de nanjing', '난징 총통부', 'prasidentenpalast nanjing',
+        ),
+        frozenset(('njztf.cn', 'www.njztf.cn')),
+    ),
 )
 
 _GENERIC_GOV_HOSTS = frozenset((
@@ -880,6 +904,7 @@ _GENERIC_GOV_HOSTS = frozenset((
     'cq.gov.cn', 'www.cq.gov.cn',
     'glljsh.com', 'www.glljsh.com',
     'wlt.hlj.gov.cn',
+    'wlj.nanjing.gov.cn',
     'zschina.nanjing.gov.cn',
     'xinhuanet.com', 'www.xinhuanet.com',
     'xhby.net', 'www.xhby.net',

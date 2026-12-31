@@ -879,8 +879,8 @@ function buildAttractionBookingRulesSnapshot() {
     };
   });
 
-  if (officialOnlyCount !== 40) {
-    throw new Error(`Expected 40 official-only attractions under ADR-0018, found ${officialOnlyCount}`);
+  if (officialOnlyCount !== 42) {
+    throw new Error(`Expected 42 official-only attractions under ADR-0018, found ${officialOnlyCount}`);
   }
 
   return {

@@ -244,11 +244,11 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/4,676 entr
   );
   assert.equal(attrSnap.total_rules, 90);
   assert.equal(attrSnap.rules.length, 90);
-  assert.equal(attrSnap.official_only_count, 40);
+  assert.equal(attrSnap.official_only_count, 42);
   const officialOnlyRules = attrSnap.rules.filter(
     (r) => r.official_only === true && r.partner_links === false && r.commercial_policy === 'official_only_zero_commission',
   );
-  assert.equal(officialOnlyRules.length, 40, 'expected exactly 40 ADR-0018 official-only zero-commission attractions');
+  assert.equal(officialOnlyRules.length, 42, 'expected exactly 42 ADR-0018 official-only zero-commission attractions');
 
   const domainsIdx = JSON.parse(
     fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
@@ -298,7 +298,7 @@ test('all 100 city pages and 49 attraction ticket pages render cleanly with ADR-
   const ticketsIdxHtml = fs.readFileSync(path.join(WEB, 'tickets/index.html'), 'utf8');
   assertCleanStaticHtml(ticketsIdxHtml, 'tickets/index.html', `${SITE_URL}/tickets`, titles, descs);
   assert.ok(ticketsIdxHtml.includes('90 verified venues'));
-  assert.ok(ticketsIdxHtml.includes('40 official-only'));
+  assert.ok(ticketsIdxHtml.includes('42 official-only'));
 
   let verifiedOfficialOnlyPages = 0;
   for (const rule of attrSnap.rules) {
@@ -330,7 +330,7 @@ test('all 100 city pages and 49 attraction ticket pages render cleanly with ADR-
       }
     }
   }
-  assert.equal(verifiedOfficialOnlyPages, 40, 'must verify all 40 ADR-0018 official-only venue pages');
+  assert.equal(verifiedOfficialOnlyPages, 42, 'must verify all 42 ADR-0018 official-only venue pages');
 });
 
 test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain JSON/MD streams pass schema & sanitization redlines', () => {
@@ -403,7 +403,7 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     if (slug === 'china-top-49-attractions-foreign-passport-booking') {
       assert.equal(parsed.attractions.length, 90);
       const offOnly = parsed.attractions.filter((a) => a.commercial_policy === 'official_only_zero_commission');
-      assert.equal(offOnly.length, 40);
+      assert.equal(offOnly.length, 42);
       for (const venue of offOnly) {
         assert.equal(venue.official_only, true);
         assert.equal(venue.partner_links, false);

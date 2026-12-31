@@ -792,7 +792,7 @@ class TestLocalFirstFixedOrderKBTools(unittest.TestCase):
             self.assertEqual(len(miss_payload['supported_cities']), 15)
 
     def test_all_30_official_only_venues_enforced_in_bridge(self) -> None:
-        self.assertEqual(len(OFFICIAL_ONLY_RULES), 40)
+        self.assertEqual(len(OFFICIAL_ONLY_RULES), 42)
         for venue in OFFICIAL_ONLY_RULES:
             with self.subTest(venue_id=venue.venue_id):
                 res = kb_bridge.lookup_booking_rule(venue.venue_id, locale='zh', as_of=DAY)

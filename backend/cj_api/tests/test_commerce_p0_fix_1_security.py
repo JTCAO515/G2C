@@ -952,9 +952,9 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
 
     def test_all_10_venues_in_static_fallback_and_merged_ssot(self):
         self.assertTrue(self.EXPECTED_10.issubset(OFFICIAL_ONLY_IDS))
-        self.assertEqual(len(OFFICIAL_ONLY_IDS), 40)
+        self.assertEqual(len(OFFICIAL_ONLY_IDS), 42)
         static_ids = frozenset(r.venue_id for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES)
-        self.assertEqual(len(static_ids), 40)
+        self.assertEqual(len(static_ids), 42)
         self.assertTrue(self.EXPECTED_10.issubset(static_ids))
         self.assertEqual(static_ids, OFFICIAL_ONLY_IDS)
 
@@ -971,11 +971,11 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
             if r.get('partner_links') is False or r.get('official_only') is True
         ]
         ssot_ids = frozenset(r['id'] for r in ssot_exclusive)
-        self.assertEqual(len(ssot_ids), 40)
+        self.assertEqual(len(ssot_ids), 42)
 
-        # 1. Strict SSOT drift guard: static fallback IDs & official URLs must match booking-rules.v1.json 40/40.
+        # 1. Strict SSOT drift guard: static fallback IDs & official URLs must match booking-rules.v1.json 42/42.
         static_by_id = {r.venue_id: r for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES}
-        self.assertEqual(len(affiliate_links._STATIC_OFFICIAL_ONLY_RULES), 40)
+        self.assertEqual(len(affiliate_links._STATIC_OFFICIAL_ONLY_RULES), 42)
         self.assertEqual(frozenset(static_by_id), ssot_ids)
         for ssot_rule in ssot_exclusive:
             vid = ssot_rule['id']
@@ -988,10 +988,10 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
                 msg=f'Generic host leaked in static rule {vid}: {static_rule.official_hosts & affiliate_links._GENERIC_GOV_HOSTS}',
             )
 
-        # 2. Simulate complete cj_fact runtime unavailability -> degraded loader MUST still yield all 40/40 rules.
+        # 2. Simulate complete cj_fact runtime unavailability -> degraded loader MUST still yield all 42/42 rules.
         with mock.patch('cj_fact.attraction.load_rules', side_effect=ImportError('simulated cj_fact unavailable')):
             degraded_rules = affiliate_links._load_official_only_rules()
-        self.assertEqual(len(degraded_rules), 40)
+        self.assertEqual(len(degraded_rules), 42)
         self.assertEqual(frozenset(r.venue_id for r in degraded_rules), ssot_ids)
 
         # 3. Complete 30 venues x 8 languages (en/zh/fr/ja/ru/es/ko/de) matrix verified under degraded static mode.
@@ -1156,6 +1156,14 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
                 'en': 'China Science and Technology Museum', 'zh': '中国科学技术馆', 'fr': 'Musée des sciences et technologies de Chine', 'ja': '中国科学技術館',
                 'ru': 'Китайский музей науки и техники', 'es': 'Museo de Ciencia y Tecnología de China', 'ko': '중국과학기술관', 'de': 'Chinesisches Museum für Wissenschaft und Technik',
             },
+            'chengdu.wuhou-shrine': {
+                'en': 'Wuhou Shrine Museum', 'zh': '成都武侯祠博物馆', 'fr': 'Sanctuaire Wuhou', 'ja': '武侯祠博物館',
+                'ru': 'Храм Ухоу', 'es': 'Templo Wuhou', 'ko': '무후사', 'de': 'Wuhou-Schrein',
+            },
+            'nanjing.presidential-palace': {
+                'en': 'Nanjing Presidential Palace', 'zh': '南京总统府景区', 'fr': 'Palais présidentiel de Nankin', 'ja': '南京総統府',
+                'ru': 'Президентский дворец в Нанкине', 'es': 'Palacio Presidencial de Nanjing', 'ko': '난징 총통부', 'de': 'Präsidentenpalast Nanjing',
+            },
         }
         self.assertEqual(frozenset(matrix_30x8), ssot_ids)
 
@@ -1189,9 +1197,9 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
                     wrapped = f'https://www.trip.com/redirect?url={quote(expected_url, safe="")}'
                     self.assertIsNotNone(match_official_only(destination_url=wrapped), msg=vid)
 
-            # 4. Zero false positives across ALL 50 partner_links=true venues in SSOT + independent branches.
+            # 4. Zero false positives across ALL 48 partner_links=true venues in SSOT + independent branches.
             ssot_non_exclusive = [r for r in doc['rules'] if r.get('partner_links') is True and r.get('official_only') is not True]
-            self.assertEqual(len(ssot_non_exclusive), 50)
+            self.assertEqual(len(ssot_non_exclusive), 48)
             for non_ex in ssot_non_exclusive:
                 non_url = (non_ex.get('official_channel') or {}).get('url')
                 for cand_name in (non_ex['name']['en'], non_ex['name']['zh'], *(non_ex.get('aliases') or ())):
@@ -2564,8 +2572,8 @@ class TestR1P0AndP1RedTeamRegressions(unittest.TestCase):
         from cj_api.commerce.affiliate.links import OFFICIAL_ONLY_RULES, match_official_only
         from cj_fact.attraction import load_rules as load_booking_rules
 
-        # 1. All 40 official-only rules loaded; none of the shared gov/news domains leak into bare official_hosts.
-        self.assertEqual(len(OFFICIAL_ONLY_RULES), 40)
+        # 1. All 42 official-only rules loaded; none of the shared gov/news domains leak into bare official_hosts.
+        self.assertEqual(len(OFFICIAL_ONLY_RULES), 42)
         leaked = {
             'gz.gov.cn', 'www.gz.gov.cn', 'zschina.nanjing.gov.cn',
             'xinhuanet.com', 'www.xinhuanet.com', 'xhby.net', 'www.xhby.net',
@@ -2579,10 +2587,10 @@ class TestR1P0AndP1RedTeamRegressions(unittest.TestCase):
                 msg=f'{rule.venue_id} leaked generic host: {rule.official_hosts & leaked}',
             )
 
-        # 2. Every one of the 40 official-exclusive booking rules is blocked by URL-only AND redirect-encoded URL.
+        # 2. Every one of the 42 official-exclusive booking rules is blocked by URL-only AND redirect-encoded URL.
         doc = load_booking_rules()
         exclusive = [r for r in doc['rules'] if r.get('partner_links') is False]
-        self.assertEqual(len(exclusive), 40)
+        self.assertEqual(len(exclusive), 42)
         for r in exclusive:
             u = r['official_channel']['url']
             self.assertIsNotNone(match_official_only(destination_url=u), msg=f'URL-only bypass: {r["id"]} -> {u}')

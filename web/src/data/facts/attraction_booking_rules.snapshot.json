@@ -5,7 +5,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "total_rules": 90,
-  "official_only_count": 40,
+  "official_only_count": 42,
   "rules": [
     {
       "id": "beijing.palace-museum",
@@ -3216,7 +3216,7 @@
         ],
         "zh": [
           "王墓展区（收费）与王宫展区（免费）须分别通过官方渠道实名分时预约",
-          "入馆当日须携带护照原件至人工通道核验入场"
+          "入馆当日须携带实体护照至人工通道核验入场"
         ]
       },
       "notes": {
@@ -3278,19 +3278,19 @@
         ],
         "zh": [
           "全年逢周二闭馆（非周一闭馆），国家法定节假日除外",
-          "实名制入馆，线上预约或现场窗口购票均须携带护照原件"
+          "实名制入馆，线上预约或现场窗口购票均须携带实体护照"
         ]
       },
       "notes": {
         "en": [
           "Hours: Wed-Mon 09:00-17:30 (last ticket and entry 17:00, clearing 17:15); closed Tuesdays except public holidays",
           "Book via the official WeChat service account (广东民间工艺博物馆服务号) or buy standard CNY 10 tickets at the official on-site window",
-          "State-run folk arts museum; official channel only with zero third-party commission markup"
+          "Public folk arts museum; official channel only with zero third-party commission markup"
         ],
         "zh": [
           "开放时间：周三至周一 09:00-17:30（17:00 停止售票及入场，17:15 清场）；逢周二闭馆（法定节假日除外）",
-          "可通过「广东民间工艺博物馆服务号」官方微信提前预约，或凭护照在现场官方窗口购买原价票（参考 10 元）",
-          "国有博物馆实行官方渠道原价售票，无需通过第三方平台加价购票"
+          "可通过「广东民间工艺博物馆服务号」官方微信提前预约，或凭护照在现场官方窗口购买官方标准价票（参考 10 元）",
+          "国有博物馆实行官方渠道官方标准价售票，无需通过第三方平台加价购票"
         ]
       },
       "official_channel": {
@@ -3336,7 +3336,7 @@
           "Separate tickets or combos apply for Chimelong International Circus and Paradise"
         ],
         "zh": [
-          "实行实名制指定日购票，入园须携带购票所用护照原件核验",
+          "实行实名制指定日购票，入园须携带购票所用实体护照核验",
           "长隆国际大马戏与长隆欢乐世界需单独购票或选择联票"
         ]
       },
@@ -3392,7 +3392,7 @@
           "Outdoor Bubble Tram and Sky Drop may suspend without notice during high winds or lightning"
         ],
         "zh": [
-          "实行分时段实名预约入塔，须凭护照原件在预约时段内检票入场",
+          "实行分时段实名预约入塔，须凭实体护照在预约时段内检票入场",
           "如遇雷雨大风等恶劣天气，塔顶摩天轮及极速云霄等户外游乐将临时停运"
         ]
       },
@@ -3458,7 +3458,7 @@
       "notes": {
         "en": [
           "Hours: Tue-Sun 10:00-18:00 (last entry 17:30); closed Mondays (open on Chinese public holidays, usually closed the first day after)",
-          "State-run free museum; never pay third-party resellers for general admission"
+          "Public free museum; never pay third-party resellers for general admission"
         ],
         "zh": [
           "开放时间：周二至周日 10:00-18:00（17:30 停止入场）；逢周一闭馆（法定节假日正常开放，节后首日通常顺延闭馆）",
@@ -3568,7 +3568,7 @@
           "Visibility depends on weather; check cloud cover before booking sunset slots"
         ],
         "zh": [
-          "登楼须实名安检，请携带护照原件核验入场",
+          "登楼须实名安检，请携带实体护照核验入场",
           "高空视野受云雾天气影响，预订日落或夜场前建议查看当日能见度"
         ]
       },
@@ -3584,17 +3584,17 @@
       },
       "official_channel": {
         "name": {
-          "en": "Free Sky Official Website",
-          "zh": "平安金融中心云际观光层官网"
+          "en": "Shenzhen Municipal Portal — Free Sky Ping An Guide",
+          "zh": "深圳市政府门户·平安金融中心云际观光层介绍"
         },
-        "url": "https://w000007.tabccc.com/home.html"
+        "url": "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html"
       },
       "official_only": false,
       "partner_links": true,
       "commercial_policy": "official_primary_optional_partner",
       "sources": [
-        "https://w000007.tabccc.com/home.html",
-        "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html"
+        "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html",
+        "https://w000007.tabccc.com/home.html"
       ],
       "checked_on": "2027-01-01"
     },
@@ -3738,7 +3738,7 @@
         ],
         "zh": [
           "实行免费实名预约制，可通过四川博物院官网或官方微信公众号使用护照预约",
-          "参观当日须携带护照原件核验入馆"
+          "参观当日须携带实体护照核验入馆"
         ]
       },
       "notes": {
@@ -3802,11 +3802,11 @@
       "notes": {
         "en": [
           "Hours: Cultural Relics Area 09:00-18:00 (last entry 17:00); West Garden 09:00-21:00 (holiday and Temple Fair hours vary)",
-          "Book via wuhouci.net.cn, official WeChat account, or authorized partners"
+          "Official channel only: book via wuhouci.net.cn or the official WeChat account; no third-party ticket agents are authorized"
         ],
         "zh": [
           "开放时间：文物区 09:00-18:00（17:00 停止入馆）；西区园林常规 09:00-21:00（春节大庙会及节假日以公告为准）",
-          "可通过武侯祠官网、官方微信公众号或授权旅游平台提前实名购票"
+          "仅通过成都武侯祠博物馆官网（wuhouci.net.cn）或官方微信公众号实名购票，官方未授权第三方代理"
         ]
       },
       "official_channel": {
@@ -3816,9 +3816,9 @@
         },
         "url": "https://www.wuhouci.net.cn/pwxx"
       },
-      "official_only": false,
-      "partner_links": true,
-      "commercial_policy": "official_primary_optional_partner",
+      "official_only": true,
+      "partner_links": false,
+      "commercial_policy": "official_only_zero_commission",
       "sources": [
         "https://www.wuhouci.net.cn/pwxx",
         "https://www.wuhouci.net.cn/"
@@ -3908,7 +3908,7 @@
         ],
         "zh": [
           "青城山前山实行实名制预约购票（参考 80 元）；青城山后山（参考 20 元）为独立景区须另行购票",
-          "入园须携带护照原件核验或至人工窗口换票"
+          "入园须携带实体护照核验或至人工窗口换票"
         ]
       },
       "notes": {
@@ -3964,7 +3964,7 @@
         ],
         "zh": [
           "登山游山票实行实名分时预约（参考 80 元）；白天/夜游三江游船票需单独购买",
-          "外籍游客须携带护照原件至景区人工窗口核验入园"
+          "外籍游客须携带实体护照至景区人工窗口核验入园"
         ]
       },
       "notes": {
@@ -4080,7 +4080,7 @@
         ],
         "zh": [
           "套票含《宋城千古情》指定场次对号入座演出席位，建议提前预订锁定黄金时段与座位",
-          "入园及换票须携带购票所用护照原件"
+          "入园及换票须携带购票所用实体护照"
         ]
       },
       "notes": {
@@ -4196,18 +4196,18 @@
           "Closed Mondays except Chinese public holidays"
         ],
         "zh": [
-          "实行实名制分时预约购票（参考全价 35 元），入馆须携带护照原件核验",
+          "实行实名制分时预约购票（参考全价 35 元），入馆须携带实体护照核验",
           "逢周一闭馆（国家法定节假日除外）"
         ]
       },
       "notes": {
         "en": [
           "Hours: 1 Mar-14 Oct 08:30-18:00 (last entry 17:00); 15 Oct-end Feb 08:30-17:00 (last entry 16:00); closed Mondays except public holidays",
-          "Book via the official WeChat account, njztf.cn, or authorized platforms; weekend and holiday slots sell out quickly"
+          "Official channel only: book via the Nanjing Presidential Palace official WeChat account or njztf.cn; no third-party ticket agents are authorized and weekend/holiday slots sell out quickly"
         ],
         "zh": [
           "开放时间：3月1日-10月14日 08:30-18:00（17:00 停入）；10月15日-次年2月底 08:30-17:00（16:00 停入）；周一闭馆（法定节假日除外）",
-          "可通过南京总统府官方微信公众号、官网或授权平台提前预约，周末及节假日易售罄"
+          "仅通过南京总统府官方微信公众号或官网（njztf.cn）实名预约，官方未授权第三方代理，周末及节假日易售罄"
         ]
       },
       "official_channel": {
@@ -4217,9 +4217,9 @@
         },
         "url": "https://www.njztf.cn/index.sh"
       },
-      "official_only": false,
-      "partner_links": true,
-      "commercial_policy": "official_primary_optional_partner",
+      "official_only": true,
+      "partner_links": false,
+      "commercial_policy": "official_only_zero_commission",
       "sources": [
         "https://www.njztf.cn/index.sh",
         "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
@@ -4311,7 +4311,7 @@
           "Internal shuttle bus tickets are sold separately inside the scenic area"
         ],
         "zh": [
-          "提前线上预订通常享有优惠价（较当日票更划算），入园须携带护照原件核验",
+          "提前线上预订通常享有优惠价（较当日票更划算），入园须携带实体护照核验",
           "景区内观光摆渡车车票需另行购买"
         ]
       },
@@ -4482,7 +4482,7 @@
         ],
         "zh": [
           "位于玉龙雪山景区内，须购买玉龙雪山进山费（参考 100 元）及景区环保车票（谷内电瓶车自愿另购）",
-          "入园及乘车须携带护照原件核验"
+          "入园及乘车须携带实体护照核验"
         ]
       },
       "notes": {
@@ -4538,7 +4538,7 @@
         ],
         "zh": [
           "实行分时段实名分线预约（A线大索道上快索下、B线快索上大索道下、C线快索往返），务必核对所选线路与时段",
-          "须携带护照原件至对应索道站核验乘车"
+          "须携带实体护照至对应索道站核验乘车"
         ]
       },
       "notes": {
@@ -4596,7 +4596,7 @@
         ],
         "zh": [
           "实行实名制分时预约，B 线含玻璃桥+大峡谷全程（C 线仅含单玻璃桥）",
-          "入园须带护照原件，上玻璃桥禁止携带大型背包与自拍杆等硬物"
+          "入园须带实体护照，上玻璃桥禁止携带大型背包与自拍杆等硬物"
         ]
       },
       "notes": {
@@ -4665,7 +4665,7 @@
         ],
         "zh": [
           "开放时间：周二至周日 09:00-17:00（16:00 停止入馆；本部旧址 09:00-17:30）；逢周一闭馆（法定节假日除外）",
-          "冰雪季（12月-次年2月）预约极其紧俏，请尽早通过官方渠道免费预约并携带护照原件核验"
+          "冰雪季（12月-次年2月）预约极其紧俏，请尽早通过官方渠道免费预约并携带实体护照核验"
         ]
       },
       "official_channel": {
@@ -4721,8 +4721,8 @@
           "Standard tickets include tasting pours of unfiltered and draft beer; book via official WeChat, tsingtaomuseum.com, or authorized platforms with passport"
         ],
         "zh": [
-          "2027 年上半年出行前务必查询官网最新开馆范围与时段公告",
-          "常规门票含原浆与纯生鲜啤品鉴，恢复开放后可通过官方微信、官网或授权平台凭护照购票"
+          "2027 年上半年出行前务必查看官网最新开馆范围与时段公告",
+          "常规门票含生啤与纯生鲜啤品鉴，恢复开放后可通过官方微信、官网或授权平台凭护照购票"
         ]
       },
       "official_channel": {
@@ -4882,7 +4882,7 @@
           "Ferry operations suspend immediately during high winds or rough seas; check morning sea conditions before departure"
         ],
         "zh": [
-          "须实名预约门船联票（参考 144 元），登船检票须携带护照原件",
+          "须实名预约门船联票（参考 144 元），登船检票须携带实体护照",
           "如遇大风或海况不佳，客渡船将临时停航，出发前请确认当日通航公告"
         ]
       },
@@ -4940,7 +4940,7 @@
           "Internal sightseeing shuttle bus is optional and ticketed separately inside the large coastal park"
         ],
         "zh": [
-          "实行实名购票（参考全价 129 元），线上预订或现场窗口购票均须携带护照原件",
+          "实行实名购票（参考全价 129 元），线上预订或现场窗口购票均须携带实体护照",
           "景区面积较大，园内观光车车票可按需另行购买"
         ]
       },
@@ -4997,7 +4997,7 @@
         ],
         "zh": [
           "实行实名制入园，周末及法定节假日建议提前通过「苏州园林旅游」官方渠道或授权平台预订",
-          "检票入园须携带护照原件核验"
+          "检票入园须携带实体护照核验"
         ]
       },
       "notes": {
@@ -5287,7 +5287,7 @@
           "Choose Standard, Crystal (glass floor), or Crystal+ cabin when booking; Tian Tan Buddha outdoor plaza is free"
         ],
         "zh": [
-          "缆车设有定期保养维修停运日，遇强风或台风信号亦会暂停，出行前请查官网实时运行公告",
+          "缆车设有定期保养维修停运日，遇强风或台风信号亦会暂停，出行前请查官网实时营运公告",
           "购票可选标准车厢、水晶车厢（透明底）或全景缆车；天坛大佛户外广场免费参观"
         ]
       },
@@ -5352,7 +5352,7 @@
       "notes": {
         "en": [
           "Hours: Wed-Mon 10:00-18:00 (last admission 17:30); closed Tuesdays (special holiday opening announced on official site)",
-          "Government-run museum operated by Macao Government Tourism Office (MGTO); official channel only"
+          "Public museum operated by Macao Government Tourism Office (MGTO); official channel only"
         ],
         "zh": [
           "开放时间：周三至周一 10:00-18:00（17:30 停止入场）；逢周二休馆（公众假期特别开放安排以官网为准）",
@@ -5401,7 +5401,7 @@
           "Universal Express passes are sold separately and sell out early on holidays"
         ],
         "zh": [
-          "实行实名制指定日购票，入园须携带购票绑定的护照原件核验",
+          "实行实名制指定日购票，入园须携带购票绑定的实体护照核验",
           "优速通（Universal Express）需另行购买，节假日极易售罄"
         ]
       },
@@ -5470,7 +5470,7 @@
         ],
         "zh": [
           "开放时间：周二至周日 09:30-17:00（16:00 停止安检入馆）；每周一闭馆（法定节假日除外），除夕至正月初二闭馆",
-          "位于北京奥林匹克公园内，国家级科技馆仅通过官方渠道原价售票，未授权第三方代理"
+          "位于北京奥林匹克公园内，国家级科技馆仅通过官方渠道官方标准价售票，未授权第三方代理"
         ]
       },
       "official_channel": {
@@ -5516,7 +5516,7 @@
           "Separate ticket tiers cover Two-Sphere (263 m + 259 m glass skywalk) vs Three-Sphere (adds 351 m Space Capsule)"
         ],
         "zh": [
-          "实行实名制预约购票，登塔安检及检票须携带护照原件",
+          "实行实名制预约购票，登塔安检及检票须携带实体护照",
           "门票按球体组合分档（两球含 263 米观光层与 259 米悬空观光廊，三球另含 351 米太空舱）"
         ]
       },

@@ -16,7 +16,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Open Verified Datasets (CC-BY-4.0 · 16 Domains / 4676 Entries · 90 Attractions · 125 Cities)
 - Catalog (HTML + Schema.org/DataCatalog): https://go2china.space/datasets
-- Evidence breakdown: 4328 official_fact (S1/S2) + 348 community_experience (S3) across 441 packs; 90 attraction booking rules (40 official_only_zero_commission); 125 cities / 3438 bilingual places (732 Wikidata CC0-1.0 reference coordinates, zero proprietary map or OSM ODbL coordinates).
+- Evidence breakdown: 4328 official_fact (S1/S2) + 348 community_experience (S3) across 441 packs; 90 attraction booking rules (42 official_only_zero_commission); 125 cities / 3438 bilingual places (732 Wikidata CC0-1.0 reference coordinates, zero proprietary map or OSM ODbL coordinates).
 
 ### 6 Flagship Thematic Open Datasets
 - China 240-Hour Visa-Free Transit (65 Ports) & 50-Country 30-Day Visa-Free Dataset (2026): https://go2china.space/datasets/china-visa-free-240h-65-ports-2026 (JSON: https://go2china.space/datasets/china-visa-free-240h-65-ports-2026.json · MD: https://go2china.space/datasets/china-visa-free-240h-65-ports-2026.md) — 90 country & policy records, verified 2026-12-30
@@ -49,7 +49,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - China Layover Turnback Calculator (6–24h Transit Flash): https://go2china.space/layover (also /zh/layover, /ja/layover, /ko/layover, /fr/layover, /es/layover, /ru/layover, /de/layover, /ar/layover; pure deterministic client-side calculator, $0 backend LLM, zero login, zero PII; covers PVG, PKX, PEK, CAN, TFU & HKG with `latest_turnback = next_departure - 150m - ceil(transfer * 1.35) - 20m`, fail-closed airside lounge/dining pivot for A->CN->A or < 3.5h net window, verified airport luggage storage, 2.5h/4.5h/7h 15-min-radius express micro-routes, ADR-0018 unbundled separate-seller pricing, pure Simplified Chinese terminal driver card, and explicit border-discretion disclaimer)
 - China Sim — 5-Minute China Survival Simulator: https://go2china.space/sim (also /zh/sim, /ja/sim, /ko/sim, /fr/sim, /es/sim, /ru/sim, /de/sim, /ar/sim; pure static client-side state machine, $0 backend LLM, zero login, zero PII; covers Level 1 street breakfast QR pay & RMB 240 > RMB 200 3% fee split, Level 2 12306 foreign passport gate & 5-color car marker, Level 3 all-Chinese table menu Lio lens decode + RMB 8 tea/tissue removal + pure Simplified Chinese BrightFace allergy card, Level 4 ride-hailing Mandarin tail-4 code & plate verification, Level 5 airport instant tax refund Customs clearance & fake NIA arrival card phishing defense, plus 9:16 vertical China Ready Passport Stamp PNG/SVG with ISO/IEC 18004 QR code; Educational Simulation — Not affiliated with Alipay, WeChat, Amap, or 12306)
 - Visa-Free & 240-Hour Transit Checker: https://go2china.space/tools/visa-free-checker (rules checked 2026-12-26; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
-- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2027-01-01; 90 verified venues, 40 official-only zero-commission, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
+- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2027-01-01; 90 verified venues, 42 official-only zero-commission, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
 - Alipay & Weixin Pay Foreign-Card Fee Calculator: https://go2china.space/tools/alipay-wechat-fee-calculator (Weixin Pay Tenpay rule checked 2026-12-26: ≤ RMB 200 waived, > RMB 200 3% of full amount; Alipay live fee unverified here; optional user-entered simulation & pre-trip checklist)
 - China High-Speed Train vs Flight Estimator: https://go2china.space/tools/china-train-vs-flight (door-to-door rail vs flight corridors across major China cities + Hong Kong West Kowloon; zero fabricated fares)
 - Large-Type Chinese Taxi Address Card Generator: https://go2china.space/tools/chinese-taxi-address-card (Simplified Chinese + Pinyin + address + 180-degree flip modal; 100% browser-local with zero-PII warnings)
@@ -238,7 +238,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Zibo (淄博): https://go2china.space/cities/zibo — 11 curated places (7 attractions, 2 hubs, 0 CC0 coords)
 - Zunyi (遵义): https://go2china.space/cities/zunyi — 26 curated places (10 attractions, 2 hubs, 5 CC0 coords)
 
-## 90 verified foreign-passport attraction booking cards (40 official-only zero-commission)
+## 90 verified foreign-passport attraction booking cards (42 official-only zero-commission)
 - The Palace Museum (Beijing): https://go2china.space/tickets/beijing-palace-museum — window: 7, release: 20:00, policy: official_only_zero_commission, checked 2026-12-15
 - National Museum of China (Beijing): https://go2china.space/tickets/beijing-national-museum — window: 7, release: 17:00, policy: official_only_zero_commission, checked 2026-12-26
 - Chairman Mao Memorial Hall (Beijing): https://go2china.space/tickets/beijing-mao-mausoleum — window: 6, release: not published, policy: official_only_zero_commission, checked 2026-12-26
@@ -298,14 +298,14 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Yangtze River Cableway (Chongqing): https://go2china.space/tickets/chongqing-yangtze-river-cableway — window: not published, release: not published, policy: official_primary, checked 2027-01-01
 - Huguang Guild Hall (Chongqing): https://go2china.space/tickets/chongqing-huguang-guild-hall — window: not published, release: not published, policy: official_primary, checked 2027-01-01
 - Sichuan Museum (Chengdu): https://go2china.space/tickets/chengdu-sichuan-museum — window: 7, release: not published, policy: official_only_zero_commission, checked 2027-01-01
-- Wuhou Shrine Museum (Chengdu): https://go2china.space/tickets/chengdu-wuhou-shrine — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Wuhou Shrine Museum (Chengdu): https://go2china.space/tickets/chengdu-wuhou-shrine — window: 7, release: not published, policy: official_only_zero_commission, checked 2027-01-01
 - Du Fu Thatched Cottage (Chengdu): https://go2china.space/tickets/chengdu-du-fu-thatched-cottage — window: not published, release: not published, policy: official_primary, checked 2027-01-01
 - Mount Qingcheng Front Mountain (Chengdu (Dujiangyan)): https://go2china.space/tickets/chengdu-qingcheng-mountain — window: 7, release: not published, policy: official_primary, checked 2027-01-01
 - Leshan Giant Buddha Scenic Area (Leshan): https://go2china.space/tickets/leshan-giant-buddha — window: 7, release: not published, policy: official_primary, checked 2027-01-01
 - West Lake Cruise & Three Pools Mirroring the Moon (Hangzhou): https://go2china.space/tickets/hangzhou-west-lake-cruise — window: not published, release: not published, policy: official_primary, checked 2027-01-01
 - Hangzhou Songcheng & Eternal Love Show (Hangzhou): https://go2china.space/tickets/hangzhou-songcheng-park — window: 30, release: not published, policy: official_primary, checked 2027-01-01
 - China National Silk Museum (Hangzhou): https://go2china.space/tickets/hangzhou-china-national-silk-museum — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
-- Presidential Palace, Nanjing (Nanjing): https://go2china.space/tickets/nanjing-presidential-palace — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Presidential Palace, Nanjing (Nanjing): https://go2china.space/tickets/nanjing-presidential-palace — window: 7, release: not published, policy: official_only_zero_commission, checked 2027-01-01
 - Ming Xiaoling Mausoleum (Nanjing): https://go2china.space/tickets/nanjing-ming-xiaoling-mausoleum — window: not published, release: not published, policy: official_primary, checked 2027-01-01
 - Niushoushan Cultural Tourism Zone (Nanjing): https://go2china.space/tickets/nanjing-niushou-mountain — window: not published, release: not published, policy: official_primary, checked 2027-01-01
 - Elephant Trunk Hill (Guilin): https://go2china.space/tickets/guilin-elephant-trunk-hill — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
@@ -342,7 +342,7 @@ Go2China does not process hotel, train or ride payments directly.
 - High-speed rail tickets: China Railway 12306 or Trip.com
 - Hotel booking and payment: Trip.com
 - Live navigation: Amap
-- All 40 official-only exclusive attractions (Palace Museum, National Museum of China, Shaanxi History Museum, Sanxingdui Museum, Potala Palace, Mogao Caves, etc.): zero ticket commissions under ADR-0018, direct official portal hand-off only.
+- All 42 official-only exclusive attractions (Palace Museum, National Museum of China, Shaanxi History Museum, Sanxingdui Museum, Potala Palace, Mogao Caves, etc.): zero ticket commissions under ADR-0018, direct official portal hand-off only.
 
 ## Verification methodology
 See https://go2china.space/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, Tenpay, State Taxation Administration, CAAC, attraction portals and gov.cn) with recorded verification dates and scheduled review deadlines.

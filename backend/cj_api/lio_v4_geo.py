@@ -963,7 +963,7 @@ _FORBIDDEN_SNIPING_MARKERS: tuple[str, ...] = (
     'skip_the_line_agent', 'guaranteed_ticket_agent', 'third_party_reseller',
 )
 
-_EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 40
+_EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 42
 _PAREN_SUFFIX_RE = re.compile(r'[（(][^）)]{1,24}[）)]\s*$')
 
 # Hosts shared across unrelated government pages or across partner/non-partner museum branches:
@@ -974,6 +974,7 @@ _SHARED_OR_GENERIC_HOSTS: frozenset[str] = frozenset({
     'gov.cn',
     'glljsh.com',
     'wlt.hlj.gov.cn',
+    'wlj.nanjing.gov.cn',
     'shanghaimuseum.cn',
     'shanghaimuseum.net',
     'szmuseum.com',
