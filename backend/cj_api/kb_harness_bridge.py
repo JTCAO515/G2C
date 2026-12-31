@@ -81,6 +81,10 @@ _MULTI_CITY_CLUSTERS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
      ('beijing', 'tianjin')),
     (re.compile(r'\bbeijing[-/\s]+tianjin\b', re.IGNORECASE),
      ('beijing', 'tianjin')),
+    (re.compile(r'京沪|\bbeijing[-/\s]+shanghai\b', re.IGNORECASE),
+     ('beijing', 'shanghai')),
+    (re.compile(r'京广|\bbeijing[-/\s]+guangzhou\b', re.IGNORECASE),
+     ('beijing', 'guangzhou')),
     (re.compile(r'成渝|川渝|\bchengdu[-/\s]+chongqing\b', re.IGNORECASE),
      ('chengdu', 'chongqing')),
     (re.compile(r'沪杭|\bshanghai[-/\s]+hangzhou\b', re.IGNORECASE),
@@ -151,6 +155,26 @@ _FREE_TEXT_SKIP_ALIASES: frozenset[str] = frozenset((
     'car', 'air', 'sin', 'con', 'por', 'sol', 'mar', 'pan', 'paz', 'luz', 'red', 'sur',
     'dos', 'mes', 'dia', 'una', 'las', 'los', 'del', 'ili', 'aba',
 ))
+
+# Generic single-word / ambiguous venue tokens from `top60_venues` that MUST NEVER register as
+# standalone venue triggers (prevents cross-city false positives & wrong AnswerBlock.v2 cards).
+_GENERIC_VENUE_STOPWORDS: frozenset[str] = frozenset((
+    'airport', 'station', 'terminal', 'railway', 'hsr', 'south', 'north', 'west', 'east',
+    'lake', 'garden', 'tower', 'peak', 'tram', 'pearl', 'oriental', 'resort', 'studios',
+    'universal', 'capital', 'disneyland', 'yu', 'hong', 'kong', 'victoria', 'colocation',
+    'museum', 'park', 'palace', 'temple', 'square', 'bridge', 'island', 'ferry', 'gate',
+    'hall', 'center', 'centre', 'city', 'river', 'mountain', 'hill', 'wall', 'cableway',
+    'zoo', 'market', 'street', 'road', 'metro', 'subway', 'train', 'bus', 'port', 'pier',
+    'wharf', 'cruise', 'walk', 'tour', 'show', 'cave', 'caves', 'ruins', 'mausoleum',
+    'memorial', 'university', 'campus', 'canton', 'kowloon', 'tianfu', 'baiyun', 'baoan',
+))
+
+# Non-Hangzhou homonymous West Lakes that must NOT match Hangzhou's bare "西湖" / "West Lake".
+_NON_HANGZHOU_WEST_LAKE_RE = re.compile(
+    r'(?:惠州|福州|颍州|扬州|许昌|潮州|汝南|雷州|桂林|大理)西湖|瘦西湖|'
+    r'\b(?:slender|huizhou|fuzhou|yangzhou|yingzhou)\s+west\s+lake\b',
+    re.IGNORECASE,
+)
 
 # 8-language deictic / local-reference cues that allow Priority ③ fallback to `state.city`.
 # Strictly excludes bare "there" ("Is there WiFi...") and bare "local" ("buy a local SIM") to prevent cross-city leaks.
@@ -355,8 +379,15 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
                         names.append(val.strip())
             for nm in names:
                 nf = unicodedata.normalize('NFC', nm).casefold()
-                if len(nf) >= 2 and nf not in blocked_all:
-                    venue_map.setdefault(nf, (kb_slug, pid, rid))
+                if (
+                    len(nf) < 2
+                    or nf in blocked_all
+                    or nf in _GENERIC_VENUE_STOPWORDS
+                    or nf in alias_to_kb
+                    or (nf.isascii() and len(nf) <= 2)
+                ):
+                    continue
+                venue_map.setdefault(nf, (kb_slug, pid, rid))
 
     # 4. Also index the 49 booking rules for venue -> (city, rule_id) lookup
     try:
@@ -368,7 +399,13 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
             for nm in (rule['name'].get('zh', ''), rule['name'].get('en', ''), *(rule.get('aliases') or ())):
                 if isinstance(nm, str) and len(nm.strip()) >= 2:
                     nf = unicodedata.normalize('NFC', nm.strip()).casefold()
-                    if nf not in venue_map and nf not in blocked_all:
+                    if (
+                        nf not in venue_map
+                        and nf not in blocked_all
+                        and nf not in _GENERIC_VENUE_STOPWORDS
+                        and nf not in alias_to_kb
+                        and not (nf.isascii() and len(nf) <= 2)
+                    ):
                         venue_map[nf] = (kb_slug, None, rid)
     except Exception:
         pass
@@ -588,7 +625,9 @@ def _scan_known_venues(text: str) -> list[tuple[str, str | None, str | None]]:
     if _TAIWAN_GUARD_RE.search(cleaned):
         return []
 
-    folded = cleaned.casefold().replace('’', "'")
+    # Mask non-Hangzhou homonymous West Lakes (e.g. 惠州西湖, 福州西湖, 瘦西湖) so bare 西湖 never misfires.
+    masked_cleaned = _NON_HANGZHOU_WEST_LAKE_RE.sub(' ', cleaned)
+    folded = masked_cleaned.casefold().replace('’', "'")
     tables = _load_geo_lexicon_tables()
     found: list[tuple[str, str | None, str | None]] = []
     seen_keys: set[tuple[str, str | None, str | None]] = set()
@@ -1312,6 +1351,351 @@ def lookup_audio_guide(
 
 
 @dataclass(frozen=True)
+class PreferenceSignals:
+    """Authorized, zero-PII preference & safety tags for deterministic KB reranking.
+
+    Privacy invariant: when `state.memory in ('not_granted', 'withheld')`, `memory_blocked` is True
+    and ALL tag tuples are strictly empty (`()`).
+    """
+    dietary_tags: tuple[str, ...] = ()
+    accessibility_tags: tuple[str, ...] = ()
+    hub_codes: tuple[str, ...] = ()
+    permission_state: str = 'none'
+    memory_blocked: bool = False
+
+    @property
+    def all_tags(self) -> tuple[str, ...]:
+        if self.memory_blocked:
+            return ()
+        return (*self.dietary_tags, *self.accessibility_tags, *self.hub_codes)
+
+
+_MEMORY_BLOCKED_STATES: frozenset[str] = frozenset(('not_granted', 'withheld'))
+_PREF_DIET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('allergen', re.compile(r'allerg|peanut|tree\s*nut|nut_allerg|sesame|shellfish|anaphylax|过敏|花生|坚果|芝麻|海鲜过敏', re.IGNORECASE)),
+    ('halal', re.compile(r'\bhalal\b|\bmuslim\b|清真|穆斯林', re.IGNORECASE)),
+    ('no_pork', re.compile(r'no[_\s-]?pork|pork[- ]?free|不吃猪|无猪|不含猪', re.IGNORECASE)),
+    ('vegan', re.compile(r'\bvegan\b|纯素', re.IGNORECASE)),
+    ('vegetarian', re.compile(r'\bvegetarian\b|\bveggie\b|素食|吃素', re.IGNORECASE)),
+    ('gluten_free', re.compile(r'gluten|celiac|coeliac|麸质|无麸质', re.IGNORECASE)),
+)
+_PREF_ACCESS_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('wheelchair', re.compile(r'wheelchair|step[- ]?free|barrier[- ]?free|轮椅|无障碍', re.IGNORECASE)),
+    ('mobility', re.compile(r'mobility|limited\s+walking|cane|crutch|行动不便|腿脚不便|拄拐', re.IGNORECASE)),
+    ('senior', re.compile(r'\bsenior\b|\belderly\b|\bolder\s+adult|老人|长辈|父母|年长', re.IGNORECASE)),
+    ('stroller', re.compile(r'stroller|pram|buggy|婴儿车|推车', re.IGNORECASE)),
+    ('family_kids', re.compile(r'\bfamily\b|\bkids?\b|\bchild(?:ren)?\b|\btoddler\b|亲子|带娃|孩子|儿童|小孩', re.IGNORECASE)),
+)
+
+# Closed 22-tool domain mapping (Stage 2 spec §2 PR 2; validated against REGISTERED_TOOLS_22).
+_KB_DOMAIN_TOOL_MAP: Mapping[str, tuple[str, ...]] = MappingProxyType({
+    'payments-tax-refund-and-shopping': ('payment-guide', 'currency'),
+    'food-and-allergens': ('menu-order', 'show-cards'),
+    'living-and-expat-ops': ('return-hotel', 'show-cards'),
+    'transport': ('metro-guide', 'transport'),
+    'transit-hubs-and-ports-240h': ('arrival', 'transport'),
+    'attractions-booking-master': ('attraction-booking',),
+    'care-and-wellness': ('local-support',),
+    'policies-and-safety': ('local-support',),
+    'accessibility-senior-and-solo-travel': ('local-support', 'show-cards'),
+    'experiences-nightlife-family': ('picks', 'eat-play'),
+    'corridors-and-decisions': ('roadbook', 'transport'),
+    'events-cruise-gba': ('picks', 'transport'),
+    'winter-ski-and-outdoor': ('picks', 'local-support'),
+    'services-and-channels': ('show-cards',),
+    'sourcing-and-trade-fairs': ('translation', 'payment-guide'),
+})
+_HOTEL_SUBTOPIC_RE = re.compile(r'hotel|check[-_ ]?in|lodging|accommodat|酒店|入住|回酒店', re.IGNORECASE)
+
+
+def _scan_pref_blob(blob: str, diet_out: list[str], access_out: list[str], hub_out: list[str]) -> None:
+    if not blob:
+        return
+    for tag, pat in _PREF_DIET_PATTERNS:
+        if tag not in diet_out and pat.search(blob):
+            diet_out.append(tag)
+    for tag, pat in _PREF_ACCESS_PATTERNS:
+        if tag not in access_out and pat.search(blob):
+            access_out.append(tag)
+    for m in _IATA_RE.finditer(blob):
+        code = m.group(0)
+        if code not in hub_out:
+            hub_out.append(code)
+
+
+def extract_preference_signals(state: Any) -> PreferenceSignals:
+    """Extract authorized zero-PII preference tags from `TurnState` for deterministic KB reranking.
+
+    STRICT ALLOWLIST PRIVACY BOUNDARY (fail-closed):
+    - ONLY `state.memory == 'given'` may read traveler/safety_profile/memory/trip fields.
+    - `state.memory == 'empty'` may ONLY read current-turn explicit `safety_profile` constraints
+      with `source == 'turn'` (never `file` / `history` / `message`, and never `traveler` or `trip`);
+      when none exist, returns `memory_blocked=True`.
+    - `state.memory is None`, `''`, `'not_granted'`, `'withheld'`, `'revoked'`, `'denied'`,
+      or ANY other value fails closed immediately with `memory_blocked=True` and ZERO reads.
+    """
+    if state is None:
+        return PreferenceSignals(permission_state='none', memory_blocked=True)
+    raw_mem = getattr(state, 'memory', None)
+    if not isinstance(raw_mem, str):
+        return PreferenceSignals(permission_state='none', memory_blocked=True)
+    mem_state = raw_mem.strip().lower()
+    if mem_state not in ('given', 'empty'):
+        return PreferenceSignals(permission_state=mem_state or 'none', memory_blocked=True)
+
+    diet_tags: list[str] = []
+    access_tags: list[str] = []
+    hub_codes: list[str] = []
+
+    if mem_state == 'empty':
+        # Only current-turn explicit `source == 'turn'` constraints may be consumed; zero file/history/trip reads.
+        prof = getattr(state, 'safety_profile', None)
+        if prof is not None:
+            for stated in getattr(prof, 'constraints', ()) or ():
+                if getattr(stated, 'source', '') != 'turn':
+                    continue
+                key = str(getattr(stated, 'key', '') or '')
+                if key:
+                    _scan_pref_blob(key, diet_tags, access_tags, hub_codes)
+        if not (diet_tags or access_tags or hub_codes):
+            return PreferenceSignals(permission_state='empty', memory_blocked=True)
+        return PreferenceSignals(
+            dietary_tags=tuple(diet_tags),
+            accessibility_tags=tuple(access_tags),
+            hub_codes=tuple(hub_codes),
+            permission_state='empty',
+            memory_blocked=False,
+        )
+
+    # mem_state == 'given' (explicitly authorized)
+    memory_filtered = bool(getattr(state, 'memory_filtered', False))
+
+    # 1. `state.safety_profile`
+    prof = getattr(state, 'safety_profile', None)
+    if prof is not None:
+        for stated in getattr(prof, 'constraints', ()) or ():
+            key = str(getattr(stated, 'key', '') or '')
+            if key:
+                _scan_pref_blob(key, diet_tags, access_tags, hub_codes)
+
+    # 2. Authorized `state.traveler.entries`
+    if not memory_filtered:
+        traveler = getattr(state, 'traveler', None)
+        for entry in getattr(traveler, 'entries', ()) or ():
+            blob = f"{getattr(entry, 'key', '')} {getattr(entry, 'text', '')}"
+            _scan_pref_blob(blob, diet_tags, access_tags, hub_codes)
+
+    # 3. Authorized `memory_items` / `service_prefs` / `planning_slots`
+    if not memory_filtered:
+        for item in getattr(state, 'memory_items', ()) or ():
+            if isinstance(item, Mapping):
+                blob = f"{item.get('key', '')} {item.get('category', '')} {item.get('value', '')} {item.get('text', '')}"
+            else:
+                blob = f"{getattr(item, 'key', '')} {getattr(item, 'category', '')} {getattr(item, 'text', '')} {getattr(item, 'value', '')}"
+            _scan_pref_blob(blob, diet_tags, access_tags, hub_codes)
+        for obj_name in ('service_prefs', 'planning_slots'):
+            obj = getattr(state, obj_name, None)
+            if obj is not None:
+                if isinstance(obj, Mapping):
+                    blob = ' '.join(f'{k} {v}' for k, v in obj.items() if v)
+                else:
+                    blob = ' '.join(
+                        f'{k} {v}' for k, v in vars(obj).items()
+                        if not k.startswith('_') and v
+                    ) if hasattr(obj, '__dict__') else ''
+                _scan_pref_blob(blob, diet_tags, access_tags, hub_codes)
+
+    # 4. Authorized `state.trip` arrival hub codes (saved / preview lines)
+    trip = getattr(state, 'trip', None)
+    if trip is not None:
+        for line in (*(getattr(trip, 'saved', ()) or ()), *(getattr(trip, 'preview', ()) or ())):
+            if isinstance(line, str) and line:
+                for m in _IATA_RE.finditer(line):
+                    code = m.group(0)
+                    if code not in hub_codes:
+                        hub_codes.append(code)
+
+    return PreferenceSignals(
+        dietary_tags=tuple(diet_tags),
+        accessibility_tags=tuple(access_tags),
+        hub_codes=tuple(hub_codes),
+        permission_state='given',
+        memory_blocked=False,
+    )
+
+
+def map_grounding_tools(
+    grounding: TurnGroundingResult | None,
+    *,
+    max_tools: int = 3,
+) -> tuple[str, ...]:
+    """Deterministically map a TurnGroundingResult onto closed 22-tool chips (<= 3, priority-ordered)."""
+    if grounding is None or not grounding.enabled:
+        return ()
+    tools: list[str] = []
+
+    def _add(t: str) -> None:
+        if t not in tools:
+            tools.append(t)
+
+    # Priority 1: Life-safety & mandatory disclaimers
+    if grounding.requires_nonclinical_disclaimer:
+        _add('local-support')
+    if grounding.requires_allergen_disclaimer:
+        _add('menu-order')
+        _add('show-cards')
+    # Priority 2: Official-only attraction booking & audio guides
+    if grounding.has_official_only or grounding.rule_ids:
+        _add('attraction-booking')
+    if grounding.audio_route_ids:
+        _add('roadbook')
+        _add('picks')
+    # Priority 3: Matched KB blocks' domains & hotel subtopics
+    for blk in grounding.blocks:
+        if _HOTEL_SUBTOPIC_RE.search(f'{blk.entry_id} {blk.subtopic} {blk.title}'):
+            _add('return-hotel')
+            _add('show-cards')
+        for tool_id in _KB_DOMAIN_TOOL_MAP.get(blk.domain, ()):
+            _add(tool_id)
+    # Priority 4: Matched domain list fallback
+    for dom in grounding.matched_domains:
+        for tool_id in _KB_DOMAIN_TOOL_MAP.get(dom, ()):
+            _add(tool_id)
+
+    return tuple(tools[:max(1, min(3, max_tools))])
+
+
+def kb_card_projection_hint(
+    grounding: TurnGroundingResult | None,
+    *,
+    locale: str = 'en',
+) -> str | None:
+    """Cache-safe Section ⑦ text-card separation hint (zero PII, never enters prefix_key())."""
+    if grounding is None or not grounding.enabled:
+        return None
+    has_official_sources = any(
+        blk.is_official and blk.source_tier in ('S1', 'S2') and blk.evidence_level != 'community_experience' and blk.source_urls
+        for blk in grounding.blocks
+    )
+    has_rich_cards = bool(
+        grounding.place_ids
+        or grounding.rule_ids
+        or grounding.has_official_only
+        or grounding.audio_route_ids
+        or has_official_sources
+        or map_grounding_tools(grounding)
+    )
+    if not has_rich_cards:
+        return None
+    if str(locale or '').lower().startswith('zh'):
+        return (
+            '卡片分工提示：本轮回复下方会自动附上核验地点卡、官方渠道来源卡或快捷工具条；'
+            '正文请聚焦 2–4 句核心决策结论与避坑顺序（控制在一屏内），不要重复抄写长网址或整张清单。'
+        )
+    return (
+        'Card separation note: verified place cards, official source link cards, and/or quick tool chips are '
+        'attached automatically below this reply. Keep prose concise (2–4 key decision sentences and pitfall order '
+        'within one screen) without copying long URLs or full lists verbatim.'
+    )
+
+
+def build_kb_evidence_records(
+    grounding: TurnGroundingResult | None,
+    *,
+    locale: str = 'en',
+    as_of: date | datetime | str | None = None,
+) -> dict[str, Any]:
+    """Build structured zero-network KB evidence payload for `EvidenceStore` ingestion in Step 6."""
+    if grounding is None:
+        return {'blocks': (), 'places': (), 'booking_rules': (), 'official_sources': (), 'turn_cities': ()}
+
+    loc = normalize_voice_lens_locale(locale)
+    today = _today_shanghai(as_of)
+
+    block_records: list[dict[str, Any]] = []
+    official_sources: list[tuple[str, str, str]] = []
+    seen_urls: set[str] = set()
+    for blk in grounding.blocks:
+        is_s1_s2 = bool(
+            blk.is_official
+            and blk.source_tier in ('S1', 'S2')
+            and blk.evidence_level != 'community_experience'
+        )
+        urls = tuple(u for u in blk.source_urls if isinstance(u, str) and u.startswith('https://')) if is_s1_s2 else ()
+        block_records.append({
+            'entry_id': blk.entry_id,
+            'domain': blk.domain,
+            'subtopic': blk.subtopic,
+            'title': blk.title,
+            'summary': blk.summary,
+            'actionable_steps': list(blk.actionable_steps),
+            'warnings': list(blk.warnings),
+            'evidence_level': blk.evidence_level,
+            'source_tier': blk.source_tier,
+            'is_official': is_s1_s2,
+            'dual_verified': bool(getattr(blk, 'dual_verified', False)),
+            'checked_on': blk.checked_on,
+            'expires_on': blk.expires_on,
+            'is_expired': blk.is_expired,
+            'official_only': blk.official_only,
+            'requires_allergen_disclaimer': blk.requires_allergen_disclaimer,
+            'requires_nonclinical_disclaimer': blk.requires_nonclinical_disclaimer,
+            'source_urls': list(urls),
+        })
+        if is_s1_s2:
+            for u in urls:
+                if u not in seen_urls:
+                    seen_urls.add(u)
+                    official_sources.append((blk.entry_id, blk.title, u))
+
+    place_records: list[dict[str, Any]] = []
+    seen_pids: set[str] = set()
+    for pid in grounding.place_ids:
+        if pid in seen_pids:
+            continue
+        seen_pids.add(pid)
+        raw_place = resolve_place_by_id(pid)
+        if raw_place is None:
+            continue
+        place_records.append({
+            'place_id': pid,
+            'city': str(raw_place.get('city') or ''),
+            'name_zh': str(raw_place.get('name_zh') or ''),
+            'name_en': str(raw_place.get('name_en') or ''),
+            'address_zh': str(raw_place.get('address_zh') or ''),
+            'hours_zh': raw_place.get('hours_zh'),
+            'official_url': raw_place.get('official_url'),
+        })
+
+    rule_records: list[dict[str, Any]] = []
+    seen_rids: set[str] = set()
+    try:
+        rules_doc = get_booking_rules()
+        rules_by_id = {str(r['id']): r for r in rules_doc.get('rules') or ()}
+        for rid in grounding.rule_ids:
+            if rid in seen_rids or rid not in rules_by_id:
+                continue
+            seen_rids.add(rid)
+            rule = rules_by_id[rid]
+            official_match = match_official_only(venue_id=rid)
+            rule_records.append(
+                _format_booking_rule_record(
+                    rule, doc=rules_doc, official_match=official_match, locale=loc, today=today,
+                )
+            )
+    except Exception:
+        pass
+
+    return {
+        'blocks': tuple(block_records),
+        'places': tuple(place_records),
+        'booking_rules': tuple(rule_records),
+        'official_sources': tuple(official_sources),
+        'turn_cities': tuple(grounding.turn_cities),
+    }
+
+
+@dataclass(frozen=True)
 class TurnGroundingResult:
     """Structured per-turn KB grounding result attached to `TurnResult.grounding_bundle` and `trace['domain_kb']`.
 
@@ -1326,6 +1710,8 @@ class TurnGroundingResult:
     superseded_f1_keys: tuple[str, ...] = ()
     below_threshold_count: int = 0
     skipped_reason: str | None = None
+    preference_rerank_applied: bool = False
+    preference_memory_blocked: bool = False
 
     @property
     def enabled(self) -> bool:
@@ -1387,6 +1773,8 @@ class TurnGroundingResult:
             'has_official_only': self.bundle.has_official_only,
             'truncated': self.bundle.truncated,
             'skipped_reason': self.skipped_reason,
+            'preference_rerank_applied': self.preference_rerank_applied,
+            'preference_memory_blocked': self.preference_memory_blocked,
         }
 
 
@@ -1755,13 +2143,33 @@ def _collect_hit_ids(
     turn_cities: tuple[str, ...],
     blocks: Sequence[dk_grounding.DomainGroundingBlock],
 ) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
-    """Collect structured `(place_ids, rule_ids, audio_route_ids)` in < 1 ms for PR 2 projection."""
+    """Collect structured `(place_ids, rule_ids, audio_route_ids)` in < 1 ms for PR 2 projection.
+
+    When `turn_cities` is non-empty, strictly filters out any out-of-city `place_id` / `rule_id`
+    to prevent cross-city card leaks.
+    """
     place_ids: list[str] = []
     rule_ids: list[str] = []
     audio_route_ids: list[str] = []
+    allowed_cities: frozenset[str] = frozenset(turn_cities)
+
+    def _city_allowed(v_city: str, pid: str | None) -> bool:
+        if not allowed_cities:
+            return True
+        if v_city and v_city not in allowed_cities:
+            return False
+        if pid:
+            raw_place = resolve_place_by_id(pid)
+            if raw_place is not None:
+                p_city = normalize_kb_city_slug(raw_place.get('city'))
+                if p_city and p_city not in allowed_cities:
+                    return False
+        return True
 
     # 1. Venues directly named in request_text (covers 8 languages via top60_venues + 49 booking rules)
-    for _, pid, rid in _scan_known_venues(request_text):
+    for v_city, pid, rid in _scan_known_venues(request_text):
+        if not _city_allowed(v_city, pid):
+            continue
         if pid and pid not in place_ids:
             place_ids.append(pid)
         if rid and rid not in rule_ids:
@@ -1769,8 +2177,10 @@ def _collect_hit_ids(
 
     # 2. Venues referenced by matched Domain KB blocks
     for blk in blocks:
-        if blk.domain in ('booking-rules-and-tickets', 'experiences-and-culture') or blk.official_only:
-            for _, pid, rid in _scan_known_venues(blk.title):
+        if blk.domain in ('booking-rules-and-tickets', 'attractions-booking-master', 'experiences-nightlife-family', 'experiences-and-culture') or blk.official_only:
+            for v_city, pid, rid in _scan_known_venues(blk.title):
+                if not _city_allowed(v_city, pid):
+                    continue
                 if pid and pid not in place_ids:
                     place_ids.append(pid)
                 if rid and rid not in rule_ids:
@@ -1808,6 +2218,7 @@ def build_turn_grounding(
     max_entries: int = DEFAULT_TURN_KB_MAX_ENTRIES,
     max_chars: int = DEFAULT_TURN_KB_MAX_CHARS,
     min_score: float = MIN_GROUNDING_BM25_SCORE,
+    preference_signals: PreferenceSignals | None = None,
     enforce_switch: bool = True,
     env: Mapping[str, str] | None = None,
     root: Path | None = None,
@@ -1866,6 +2277,9 @@ def build_turn_grounding(
                     kept_c.append(c)
             city_hint = ','.join(kept_c) if kept_c else turn_cities[0][:dk_grounding.MAX_CITY_HINT_CHARS]
 
+    pref_memory_blocked = bool(preference_signals is not None and preference_signals.memory_blocked)
+    pref_boost_tags = () if (preference_signals is None or pref_memory_blocked) else preference_signals.all_tags
+
     # Fast path: only over-fetch extra candidates when F-1 dedupe or without_domains exclusion may drop hits.
     need_overfetch = bool(existing_f1_cards or without_domains)
     fetch_entries = min(max_entries + 2, dk_grounding.MAX_ENTRIES_CAP) if need_overfetch else max_entries
@@ -1879,6 +2293,7 @@ def build_turn_grounding(
         max_chars=fetch_chars,
         enforce_switch=False,
         include_expired=True,
+        preference_boost_tags=pref_boost_tags,
         root=root,
     )
 
@@ -1890,6 +2305,8 @@ def build_turn_grounding(
             place_ids=place_ids,
             rule_ids=rule_ids,
             audio_route_ids=audio_route_ids,
+            preference_rerank_applied=False,
+            preference_memory_blocked=pref_memory_blocked,
         )
 
     kb = dk.load_domain_kb(root=root) if existing_f1_cards else None
@@ -1953,4 +2370,6 @@ def build_turn_grounding(
         deduped_entry_ids=tuple(deduped_entry_ids),
         superseded_f1_keys=superseded_f1_keys,
         below_threshold_count=below_threshold_count,
+        preference_rerank_applied=bool(pref_boost_tags and final_bundle.blocks),
+        preference_memory_blocked=pref_memory_blocked,
     )

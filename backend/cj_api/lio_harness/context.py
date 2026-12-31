@@ -350,7 +350,8 @@ def _answer_language_note(locale):
             'Always keep local Chinese place/dish/phrase names alongside your explanation for drivers or staff.')
 
 
-def task_text(request, state, route, safety_lead=False, *, has_memory_prose=False, has_recent_memory=False):
+def task_text(request, state, route, safety_lead=False, *, has_memory_prose=False, has_recent_memory=False,
+              kb_card_hint=None):
     """⑦ (#2654): what to answer now, what is known, what is missing.
 
     It points at the traveler's message by position and never copies it (or a Lio reply, which can repeat it): this
@@ -450,6 +451,8 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
         if decision_enabled():
             from .active_decision import epistemic_separation_rule
             lines.append(epistemic_separation_rule())
+    if kb_card_hint:
+        lines.append(kb_card_hint)
     lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
               'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)
@@ -481,6 +484,7 @@ def assemble(
     trip_in_dynamic_tail=False,
     scope_epoch=None,
     domain_kb_text=None,
+    kb_card_hint=None,
 ):
     traveler, trip = traveler_text(state.traveler), trip_text(state.trip)
     earlier = _effective_earlier(request, state)
@@ -497,7 +501,7 @@ def assemble(
     )
     screen_msg = _untrusted_screen_data_message(request)
     if memory_prose is None:
-        task = task_text(request, state, route, safety_lead)
+        task = task_text(request, state, route, safety_lead, kb_card_hint=kb_card_hint)
         sections = (Section('1', 'system', SYSTEM_PROMPT), Section('2', 'tools', json.dumps(list(tools), ensure_ascii=False)),
                     Section('3', 'traveler', traveler, private=True), Section('4', 'trip', prefix_trip, private=True),
                     Section('5a', 'earlier', earlier, private=True),
@@ -526,6 +530,7 @@ def assemble(
     task = task_text(
         request, state, route, safety_lead,
         has_memory_prose=True, has_recent_memory=recent_msg is not None,
+        kb_card_hint=kb_card_hint,
     )
     tail_trip_prose = _join_parts(trip, prose.trip_text) if trip_in_dynamic_tail else None
     if tail_trip_prose:

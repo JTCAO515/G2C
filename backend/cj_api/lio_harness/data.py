@@ -394,6 +394,33 @@ class EvidenceStore:
         self._verified_places = set()
         self._prices = set()
         self._texts = []
+        self.kb_grounding = None
+        self.kb_blocks = ()
+        self.kb_places = ()
+        self.kb_booking_rules = ()
+        self.kb_turn_cities = ()
+
+    def record_kb_grounding(self, grounding, *, records):
+        """Record Section ⑥ KB grounding blocks, local places, and booking rules for Step 6 verification."""
+        self.kb_grounding = grounding
+        blocks = tuple(records.get('blocks') or ())
+        places = tuple(records.get('places') or ())
+        rules = tuple(records.get('booking_rules') or ())
+        self.kb_blocks = blocks
+        self.kb_places = places
+        self.kb_booking_rules = rules
+        self.kb_turn_cities = tuple(records.get('turn_cities') or ())
+        official_sources = tuple(
+            Source(key, title, url)
+            for key, title, url in (records.get('official_sources') or ())
+            if isinstance(url, str) and url.startswith('https://')
+        )
+        if blocks:
+            self.add('domain_kb_grounding', list(blocks), sources=official_sources)
+        if places:
+            self.add('local_places_kb', list(places))
+        if rules:
+            self.add('local_booking_rules_kb', list(rules))
 
     def add(self, tool_name, raw_evidence, *, sources=()):
         parsed = raw_evidence
@@ -408,6 +435,17 @@ class EvidenceStore:
         self._texts.append(raw_text)
         if parsed is not None:
             self._index_structured(parsed)
+            if tool_name == 'lookup_local_place' and isinstance(parsed, dict):
+                extra_rules = [
+                    p['booking_rule']
+                    for p in (parsed.get('places') or ())
+                    if isinstance(p, dict) and isinstance(p.get('booking_rule'), dict)
+                ]
+                if extra_rules:
+                    existing_ids = {r.get('rule_id') for r in self.kb_booking_rules if isinstance(r, dict)}
+                    added = [r for r in extra_rules if r.get('rule_id') not in existing_ids]
+                    if added:
+                        self.kb_booking_rules = (*self.kb_booking_rules, *added)
 
     def _index_structured(self, node):
         if isinstance(node, list):
