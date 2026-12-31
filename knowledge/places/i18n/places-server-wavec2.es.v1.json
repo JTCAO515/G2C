@@ -76,7 +76,7 @@
       "intro_short": "Comedor cantonés certificado Halal en Wan Chai recomendado por Turismo de Hong Kong.",
       "review_status": "ai_draft"
     },
-    "pl_hk_tim_ho_wan_hk_station": {
+    "pl_hk_tim_ho_wan_fuk_wing": {
       "name": "Tim Ho Wan Dim Sum (Sham Shui Po)",
       "aliases": [
         "Tim Ho Wan Hong Kong"
@@ -196,7 +196,7 @@
       "intro_short": "Hotel francés de cinco estrellas junto al centro histórico, a pie de la Plaza del Senado.",
       "review_status": "ai_draft"
     },
-    "pl_mo_wong_chi_kei_senado_wc2": {
+    "pl_mo_wong_chi_kei_largo_senado": {
       "name": "Fideos Wong Chi Kei (Plaza del Senado)",
       "aliases": [
         "Wong Chi Kei Macao"
@@ -300,7 +300,7 @@
       "intro_short": "Comedor vegetariano budista tradicional dentro del histórico Templo Guiyuan.",
       "review_status": "ai_draft"
     },
-    "pl_wh_lailai_chu_cuisine": {
+    "pl_wh_hujin_chu_cuisine": {
       "name": "Restaurante Hujin (Cocina de Hubei)",
       "aliases": [
         "Hujin Wuhan"
@@ -324,20 +324,20 @@
       "intro_short": "Hotel Marriott cinco estrellas frente al río Yangtsé, cerca de la Torre de la Grulla Amarilla.",
       "review_status": "ai_draft"
     },
+    "pl_xm_hualuxe_haicang": {
+      "name": "Hotel HUALUXE Xiamen Haicang (IHG)",
+      "aliases": [
+        "HUALUXE Xiamen"
+      ],
+      "intro_short": "Hotel IHG de cinco estrellas frente al mar con vistas a Gulangyu, cerca del muelle Songyu.",
+      "review_status": "ai_draft"
+    },
     "pl_xm_linjia_minnan": {
       "name": "Cocina Minnan Linjia (Avenida Huandao)",
       "aliases": [
         "Linjia Xiamen"
       ],
       "intro_short": "Restaurante emblemático de cocina Minnan famoso por su pato al jengibre y tortilla de ostras.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_marriott_haicang": {
-      "name": "Hotel HUALUXE Xiamen Haicang (IHG)",
-      "aliases": [
-        "HUALUXE Xiamen"
-      ],
-      "intro_short": "Hotel IHG de cinco estrellas frente al mar con vistas a Gulangyu, cerca del muelle Songyu.",
       "review_status": "ai_draft"
     },
     "pl_xm_nanputuo_vegetarian": {
@@ -356,7 +356,7 @@
       "intro_short": "Hotel internacional de cinco estrellas cerca del lago Yundang y la terminal de ferris a Gulangyu.",
       "review_status": "ai_draft"
     },
-    "pl_xm_yanyulou_minnan": {
+    "pl_xm_yanyu_minnan": {
       "name": "Yan Yu Cocina de Fujian (MixC Xiamen)",
       "aliases": [
         "Yan Yu Xiamen"
@@ -372,20 +372,20 @@
       "intro_short": "Restaurante típico tujia de sanxiaguo junto a la estación inferior del teleférico Tianmen.",
       "review_status": "ai_draft"
     },
+    "pl_zjj_huatian_hotel": {
+      "name": "Hotel Zhangjiajie Huatian (Centro)",
+      "aliases": [
+        "Huatian Hotel Zhangjiajie"
+      ],
+      "intro_short": "Hotel cinco estrellas en el centro con fácil acceso al aeropuerto y al monte Tianmen.",
+      "review_status": "ai_draft"
+    },
     "pl_zjj_muslim_halal_wulingyuan": {
       "name": "Restaurante Halal Yilan (Wulingyuan)",
       "aliases": [
         "Yilan Halal Zhangjiajie"
       ],
       "intro_short": "Restaurante Halal en Wulingyuan con fideos de ternera y platos de Xinjiang para visitantes.",
-      "review_status": "ai_draft"
-    },
-    "pl_zjj_neodalle_resort": {
-      "name": "Hotel Zhangjiajie Huatian (Centro)",
-      "aliases": [
-        "Huatian Hotel Zhangjiajie"
-      ],
-      "intro_short": "Hotel cinco estrellas en el centro con fácil acceso al aeropuerto y al monte Tianmen.",
       "review_status": "ai_draft"
     },
     "pl_zjj_qinghe_jinjiang": {

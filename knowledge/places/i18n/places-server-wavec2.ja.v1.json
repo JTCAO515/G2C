@@ -76,7 +76,7 @@
       "intro_short": "香港政府観光局推奨のハラル認証広東点心レストラン。英語対応も安心。",
       "review_status": "ai_draft"
     },
-    "pl_hk_tim_ho_wan_hk_station": {
+    "pl_hk_tim_ho_wan_fuk_wing": {
       "name": "添好運（ティム・ホー・ワン）深水埗店",
       "aliases": [
         "ティムホーワン香港"
@@ -196,7 +196,7 @@
       "intro_short": "世界遺産エリア徒歩圏内のフランス系5つ星ホテル。旧市街散策に最適。",
       "review_status": "ai_draft"
     },
-    "pl_mo_wong_chi_kei_senado_wc2": {
+    "pl_mo_wong_chi_kei_largo_senado": {
       "name": "黄枝記（ウォン・チー・ケイ）セナド広場店",
       "aliases": [
         "黄枝記 マカオ"
@@ -300,7 +300,7 @@
       "intro_short": "漢陽の古刹・帰元禅寺境内にある穏やかな仏教精進料理レストラン。",
       "review_status": "ai_draft"
     },
-    "pl_wh_lailai_chu_cuisine": {
+    "pl_wh_hujin_chu_cuisine": {
       "name": "湖錦酒楼（武漢湖北料理）",
       "aliases": [
         "湖錦酒楼 武漢"
@@ -324,20 +324,20 @@
       "intro_short": "長江を一望するマリオット系5つ星ホテル。黄鶴楼や湖北省博物館へ好アクセス。",
       "review_status": "ai_draft"
     },
+    "pl_xm_hualuxe_haicang": {
+      "name": "ホワリュクス・アモイ海滄（IHG）",
+      "aliases": [
+        "アモイ海滄 華邑ホテル"
+      ],
+      "intro_short": "コロンス島を望むIHG系オーシャンビュー5つ星ホテル。嵩嶼埠頭至近。",
+      "review_status": "ai_draft"
+    },
     "pl_xm_linjia_minnan": {
       "name": "臨家閩南菜（環島路店）",
       "aliases": [
         "臨家 アモイ閩南料理"
       ],
       "intro_short": "生姜鴨や牡蠣オムレツなど本格閩南料理で定評のあるアモイの人気店。",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_marriott_haicang": {
-      "name": "ホワリュクス・アモイ海滄（IHG）",
-      "aliases": [
-        "アモイ海滄 華邑ホテル"
-      ],
-      "intro_short": "コロンス島を望むIHG系オーシャンビュー5つ星ホテル。嵩嶼埠頭至近。",
       "review_status": "ai_draft"
     },
     "pl_xm_nanputuo_vegetarian": {
@@ -356,7 +356,7 @@
       "intro_short": "篔簹湖とコロンス島行きフェリー乗り場に近い国際5つ星ホテル。",
       "review_status": "ai_draft"
     },
-    "pl_xm_yanyulou_minnan": {
+    "pl_xm_yanyu_minnan": {
       "name": "宴遇・福建薈館（アモイ万象城店）",
       "aliases": [
         "宴遇 アモイ"
@@ -372,20 +372,20 @@
       "intro_short": "天門山ロープウェイ乗り場すぐの土家族名物「三下鍋」老舗。辛さ調整可能。",
       "review_status": "ai_draft"
     },
+    "pl_zjj_huatian_hotel": {
+      "name": "張家界華天大酒店（市内・天門山エリア）",
+      "aliases": [
+        "張家界華天ホテル"
+      ],
+      "intro_short": "荷花空港・高速鉄道西駅・天門山ロープウェイへのアクセスが良い市内5つ星ホテル。",
+      "review_status": "ai_draft"
+    },
     "pl_zjj_muslim_halal_wulingyuan": {
       "name": "武陵源ハラル伊蘭レストラン",
       "aliases": [
         "武陵源ハラル料理"
       ],
       "intro_short": "張家界国家森林公園の拠点・武陵源にある安心のハラル牛肉麺・新疆料理店。",
-      "review_status": "ai_draft"
-    },
-    "pl_zjj_neodalle_resort": {
-      "name": "張家界華天大酒店（市内・天門山エリア）",
-      "aliases": [
-        "張家界華天ホテル"
-      ],
-      "intro_short": "荷花空港・高速鉄道西駅・天門山ロープウェイへのアクセスが良い市内5つ星ホテル。",
       "review_status": "ai_draft"
     },
     "pl_zjj_qinghe_jinjiang": {

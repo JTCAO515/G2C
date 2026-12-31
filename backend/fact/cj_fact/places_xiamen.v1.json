@@ -750,6 +750,72 @@
       }
     },
     {
+      "id": "pl_xm_hualuxe_haicang",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门海沧融信华邑酒店",
+      "name_en": "HUALUXE Xiamen Haicang",
+      "aliases_zh": [
+        "海沧华邑酒店"
+      ],
+      "aliases_en": [
+        "HUALUXE Xiamen"
+      ],
+      "address_zh": "福建省厦门市海沧区海沧大道滨湖一里208号",
+      "address_en": "208 Binhu Yili, Haicang Avenue, Haicang District, Xiamen",
+      "address_source": "official",
+      "district_zh": "海沧区",
+      "nearest_metro": {
+        "station_zh": "海沧湾公园站",
+        "station_en": "Haicang Bay Park Station",
+        "line": "2号线",
+        "exit": "2出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持 Visa/Mastercard/Amex，IHG 国际标准服务。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "洲际旗下海景五星酒店，直面鼓浪屿与厦门岛天际线，近嵩屿码头。",
+      "intro_short_en": "IHG waterfront five-star hotel overlooking Kulangsu Island and Xiamen's skyline, near.",
+      "intro_long_zh": "洲际酒店集团旗下高端中式美学品牌，坐拥鹭江海景，步行/短途可达嵩屿码头乘船直达鼓浪屿，英文前台与外卡支付完备。",
+      "intro_long_en": "An IHG luxury hotel featuring panoramic views of Kulangsu Island and easy access to Songyu Pier for island ferries, with full English front-desk support.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "HUALUXE",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
+        ]
+      }
+    },
+    {
       "id": "pl_xm_huangzehe_zhongshan",
       "city": "xiamen",
       "category": "food",
@@ -1056,72 +1122,6 @@
       "halal": false,
       "vegetarian_friendly": false,
       "reservation_needed": false
-    },
-    {
-      "id": "pl_xm_marriott_haicang",
-      "city": "xiamen",
-      "category": "hotel",
-      "tier": "main",
-      "name_zh": "厦门海沧融信华邑酒店",
-      "name_en": "HUALUXE Xiamen Haicang",
-      "aliases_zh": [
-        "海沧华邑酒店"
-      ],
-      "aliases_en": [
-        "HUALUXE Xiamen"
-      ],
-      "address_zh": "福建省厦门市海沧区海沧大道滨湖一里208号",
-      "address_en": "208 Binhu Yili, Haicang Avenue, Haicang District, Xiamen",
-      "address_source": "official",
-      "district_zh": "海沧区",
-      "nearest_metro": {
-        "station_zh": "海沧湾公园站",
-        "station_en": "Haicang Bay Park Station",
-        "line": "2号线",
-        "exit": "2出口"
-      },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": true,
-        "english_service": true,
-        "evidence": [
-          "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
-        ]
-      },
-      "official_url": "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail",
-      "sources": [
-        "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
-      ],
-      "checked_on": "2027-01-01",
-      "confidence": "high",
-      "notes": "接待外宾，支持 Visa/Mastercard/Amex，IHG 国际标准服务。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "洲际旗下海景五星酒店，直面鼓浪屿与厦门岛天际线，近嵩屿码头。",
-      "intro_short_en": "IHG waterfront five-star hotel overlooking Kulangsu Island and Xiamen's skyline, near.",
-      "intro_long_zh": "洲际酒店集团旗下高端中式美学品牌，坐拥鹭江海景，步行/短途可达嵩屿码头乘船直达鼓浪屿，英文前台与外卡支付完备。",
-      "intro_long_en": "An IHG luxury hotel featuring panoramic views of Kulangsu Island and easy access to Songyu Pier for island ferries, with full English front-desk support.",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-wavec-2",
-        "reviewed_on": "2027-01-01",
-        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
-      },
-      "star": 5,
-      "price_band": null,
-      "hotel_class": "upscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": true,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
-        "international_brand": "HUALUXE",
-        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
-        "evidence": [
-          "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
-        ]
-      }
     },
     {
       "id": "pl_xm_nanputuo_vegetarian",
@@ -2201,7 +2201,7 @@
       }
     },
     {
-      "id": "pl_xm_yanyulou_minnan",
+      "id": "pl_xm_yanyu_minnan",
       "city": "xiamen",
       "category": "food",
       "tier": "main",

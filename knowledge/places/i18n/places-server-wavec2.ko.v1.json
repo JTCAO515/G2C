@@ -76,7 +76,7 @@
       "intro_short": "홍콩관광청 추천 할랄 인증 광둥식 딤섬 식당으로 무슬림 여행객에게 인기입니다.",
       "review_status": "ai_draft"
     },
-    "pl_hk_tim_ho_wan_hk_station": {
+    "pl_hk_tim_ho_wan_fuk_wing": {
       "name": "팀호완 딤섬 전문점 (삼수이포)",
       "aliases": [
         "팀호완 홍콩"
@@ -196,7 +196,7 @@
       "intro_short": "세나도 광장과 성 바울 성당 유적까지 도보로 이동 가능한 프랑스계 5성급 호텔입니다.",
       "review_status": "ai_draft"
     },
-    "pl_mo_wong_chi_kei_senado_wc2": {
+    "pl_mo_wong_chi_kei_largo_senado": {
       "name": "웡치케이 완탕면 (세나도 광장)",
       "aliases": [
         "황지기 마카오"
@@ -300,7 +300,7 @@
       "intro_short": "우한 한양의 유서 깊은 귀원사 경내에 위치한 전통 사찰 채식당입니다.",
       "review_status": "ai_draft"
     },
-    "pl_wh_lailai_chu_cuisine": {
+    "pl_wh_hujin_chu_cuisine": {
       "name": "후진 레스토랑 (우한 후베이 요리)",
       "aliases": [
         "후진 우한"
@@ -324,20 +324,20 @@
       "intro_short": "양쯔강 전망을 자랑하는 메리어트 5성급 호텔로 황학루와 박물관 접근이 편리합니다.",
       "review_status": "ai_draft"
     },
+    "pl_xm_hualuxe_haicang": {
+      "name": "화럭스 샤먼 하이창 (IHG)",
+      "aliases": [
+        "샤먼 화럭스"
+      ],
+      "intro_short": "구랑위 섬 전망을 갖춘 IHG 5성급 해변 호텔로 쑹위 부두와 가깝습니다.",
+      "review_status": "ai_draft"
+    },
     "pl_xm_linjia_minnan": {
       "name": "린자 민난 요리 (환다오루점)",
       "aliases": [
         "린자 샤먼"
       ],
       "intro_short": "생강 오리구이와 굴전 등 정통 민난 요리로 유명한 샤먼 대표 레스토랑입니다.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_marriott_haicang": {
-      "name": "화럭스 샤먼 하이창 (IHG)",
-      "aliases": [
-        "샤먼 화럭스"
-      ],
-      "intro_short": "구랑위 섬 전망을 갖춘 IHG 5성급 해변 호텔로 쑹위 부두와 가깝습니다.",
       "review_status": "ai_draft"
     },
     "pl_xm_nanputuo_vegetarian": {
@@ -356,7 +356,7 @@
       "intro_short": "윈당 호수와 구랑위 페리 터미널 인근의 국제 5성급 호텔입니다.",
       "review_status": "ai_draft"
     },
-    "pl_xm_yanyulou_minnan": {
+    "pl_xm_yanyu_minnan": {
       "name": "옌위 푸젠 요리 (샤먼 믹스씨)",
       "aliases": [
         "옌위 샤먼"
@@ -372,20 +372,20 @@
       "intro_short": "천문산 케이블카 하부역 바로 옆의 토가족 전통 싼샤궈 전문점입니다.",
       "review_status": "ai_draft"
     },
+    "pl_zjj_huatian_hotel": {
+      "name": "장자제 화톈 호텔 (시내·천문산 방면)",
+      "aliases": [
+        "장자제 화톈"
+      ],
+      "intro_short": "공항, 고속철도역, 천문산 케이블카 이동이 편리한 시내 5성급 호텔입니다.",
+      "review_status": "ai_draft"
+    },
     "pl_zjj_muslim_halal_wulingyuan": {
       "name": "무릉원 이란 할랄 레스토랑",
       "aliases": [
         "무릉원 할랄 식당"
       ],
       "intro_short": "장자제 무릉원 숙박 지구에 위치한 무슬림 친화적 할랄 소고기 국수·볶음 식당입니다.",
-      "review_status": "ai_draft"
-    },
-    "pl_zjj_neodalle_resort": {
-      "name": "장자제 화톈 호텔 (시내·천문산 방면)",
-      "aliases": [
-        "장자제 화톈"
-      ],
-      "intro_short": "공항, 고속철도역, 천문산 케이블카 이동이 편리한 시내 5성급 호텔입니다.",
       "review_status": "ai_draft"
     },
     "pl_zjj_qinghe_jinjiang": {

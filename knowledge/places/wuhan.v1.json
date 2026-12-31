@@ -570,6 +570,66 @@
       }
     },
     {
+      "id": "pl_wh_hujin_chu_cuisine",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "湖锦酒楼（国宾店/江滩周边）",
+      "name_en": "Hujin Restaurant (Wuhan Chu Cuisine)",
+      "aliases_zh": [
+        "湖锦酒楼"
+      ],
+      "aliases_en": [
+        "Hujin Chu Cuisine"
+      ],
+      "address_zh": "湖北省武汉市江汉区新华路特1号",
+      "address_en": "No. 1 Xinhua Road, Jianghan District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "取水楼站",
+        "station_en": "Qushuilou Station",
+        "line": "7号线",
+        "exit": "A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.hubei.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/",
+      "sources": [
+        "https://wlt.hubei.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持微信/支付宝绑外卡；过敏提示：传统鄂菜常含淡水鱼、甲壳类（小龙虾/虾）及大豆酱油，可提前告知免辣或忌口。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:00、17:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "武汉经典鄂菜名店，主打清蒸武昌鱼、排骨藕汤与辣得跳。",
+      "intro_short_en": "Established Wuhan restaurant known for steamed Wuchang bream and lotus root pork rib.",
+      "intro_long_zh": "武汉本地口碑极佳的传统鄂菜酒楼，招牌铫子煨藕汤、清蒸武昌鱼与蒜蓉大虾还原地道荆楚风味，环境宽敞适合结伴用餐。",
+      "intro_long_en": "A beloved local institution showcasing classic Hubei (Chu) cuisine including lotus root soup and steamed Wuchang fish in a comfortable dining setting.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "鄂菜与武汉特色",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_wh_hyatt_optics_valley",
       "city": "wuhan",
       "category": "hotel",
@@ -693,66 +753,6 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
-    },
-    {
-      "id": "pl_wh_lailai_chu_cuisine",
-      "city": "wuhan",
-      "category": "food",
-      "tier": "main",
-      "name_zh": "湖锦酒楼（国宾店/江滩周边）",
-      "name_en": "Hujin Restaurant (Wuhan Chu Cuisine)",
-      "aliases_zh": [
-        "湖锦酒楼"
-      ],
-      "aliases_en": [
-        "Hujin Chu Cuisine"
-      ],
-      "address_zh": "湖北省武汉市江汉区新华路特1号",
-      "address_en": "No. 1 Xinhua Road, Jianghan District, Wuhan, Hubei",
-      "address_source": "official",
-      "district_zh": "江汉区",
-      "nearest_metro": {
-        "station_zh": "取水楼站",
-        "station_en": "Qushuilou Station",
-        "line": "7号线",
-        "exit": "A出口"
-      },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": true,
-        "english_service": false,
-        "evidence": [
-          "https://wlt.hubei.gov.cn/"
-        ]
-      },
-      "official_url": "https://wlt.hubei.gov.cn/",
-      "sources": [
-        "https://wlt.hubei.gov.cn/"
-      ],
-      "checked_on": "2027-01-01",
-      "confidence": "high",
-      "notes": "支持微信/支付宝绑外卡；过敏提示：传统鄂菜常含淡水鱼、甲壳类（小龙虾/虾）及大豆酱油，可提前告知免辣或忌口。",
-      "subcategory": "local_cuisine",
-      "hours_zh": "每日 11:00-14:00、17:00-21:00",
-      "hours_source": null,
-      "intro_short_zh": "武汉经典鄂菜名店，主打清蒸武昌鱼、排骨藕汤与辣得跳。",
-      "intro_short_en": "Established Wuhan restaurant known for steamed Wuchang bream and lotus root pork rib.",
-      "intro_long_zh": "武汉本地口碑极佳的传统鄂菜酒楼，招牌铫子煨藕汤、清蒸武昌鱼与蒜蓉大虾还原地道荆楚风味，环境宽敞适合结伴用餐。",
-      "intro_long_en": "A beloved local institution showcasing classic Hubei (Chu) cuisine including lotus root soup and steamed Wuchang fish in a comfortable dining setting.",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-wavec-2",
-        "reviewed_on": "2027-01-01",
-        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
-      },
-      "cuisine_zh": "鄂菜与武汉特色",
-      "price_per_person_cny": null,
-      "english_menu": false,
-      "halal": false,
-      "vegetarian_friendly": false,
-      "reservation_needed": false
     },
     {
       "id": "pl_wh_lihuangpi_road",

@@ -31555,7 +31555,7 @@
           "coordinates": null
         },
         {
-          "id": "pl_xm_marriott_haicang",
+          "id": "pl_xm_hualuxe_haicang",
           "city": "xiamen",
           "category": "hotel",
           "kind": "international_brand",
@@ -32394,7 +32394,7 @@
           "coordinates": null
         },
         {
-          "id": "pl_xm_yanyulou_minnan",
+          "id": "pl_xm_yanyu_minnan",
           "city": "xiamen",
           "category": "food",
           "kind": "local_cuisine",
@@ -36444,7 +36444,7 @@
             "https://www.qd-metro.com/news/view.php?id=5519"
           ],
           "checked_on": "2026-12-30",
-          "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
+          "hours_zh": "随青岛地铁8号线运营时段开放（约06:15-22:45，具体以青岛地铁首末班车公告为准）",
           "intro_short_en": "Ask the metro service desk for assistance transferring with limited mobility or bags.",
           "intro_short_zh": "转地铁行动不便或行李多，可问站内服务台如何接应。",
           "coordinates": null
@@ -37287,7 +37287,7 @@
           }
         },
         {
-          "id": "pl_zjj_neodalle_resort",
+          "id": "pl_zjj_huatian_hotel",
           "city": "zhangjiajie",
           "category": "hotel",
           "kind": "international_brand",
@@ -40809,7 +40809,7 @@
           }
         },
         {
-          "id": "pl_wh_lailai_chu_cuisine",
+          "id": "pl_wh_hujin_chu_cuisine",
           "city": "wuhan",
           "category": "food",
           "kind": "local_cuisine",
@@ -43994,8 +43994,8 @@
           "category": "food",
           "kind": "local_cuisine",
           "tier": "main",
-          "name_en": "Diadia Coconut Chicken Hotpot (Sanya)",
-          "name_zh": "嗲嗲的椰子鸡（亚龙湾/大东海店）",
+          "name_en": "Diadia Coconut Chicken Hotpot (Yalong Bay Baihuagu)",
+          "name_zh": "嗲嗲的椰子鸡（亚龙湾百花谷店）",
           "subcategory": "local_cuisine",
           "aliases_zh": [
             "嗲嗲的椰子鸡"
@@ -44085,8 +44085,8 @@
           "category": "food",
           "kind": "halal",
           "tier": "main",
-          "name_en": "Huixin Village Halal Dining (Sanya)",
-          "name_zh": "回新村清真美食（三亚凤凰镇）",
+          "name_en": "Huixin Village Halal Food District (Sanya)",
+          "name_zh": "回新村清真美食街区（三亚凤凰镇）",
           "subcategory": "halal",
           "aliases_zh": [
             "三亚回新清真"
@@ -72872,7 +72872,7 @@
             "https://en.nia.gov.cn/n147413/c187308/content.html"
           ],
           "checked_on": "2026-12-29",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "24小时通关（港珠澳大桥穿梭巴士全天24小时运营，建议预留过关与接驳时间）",
           "intro_short_en": "24/7 cross-boundary hub running Golden Shuttle Buses to Macau and Zhuhai (HK$65 day).",
           "intro_short_zh": "24小时跨境陆桥枢纽，金巴日间HK$65直通澳门与珠海。",
           "coordinates": {
@@ -73310,7 +73310,7 @@
           }
         },
         {
-          "id": "pl_hk_tim_ho_wan_sham_shui_po",
+          "id": "pl_hk_tim_ho_wan_fuk_wing",
           "city": "hongkong",
           "category": "food",
           "kind": "local_cuisine",
@@ -73859,7 +73859,7 @@
             "https://www.info.gov.hk/gia/general/202601/22/P2026012200238.htm"
           ],
           "checked_on": "2026-12-30",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "港珠澳大桥香港口岸24小时通关（自助旅客咨询设施全天可用，人工服务以现场公告为准）",
           "intro_short_en": "Find transport information and downloadable maps on the ground floor.",
           "intro_short_zh": "过桥抵港可自助查交通及下载地图。",
           "coordinates": null
@@ -73886,7 +73886,7 @@
             "https://www.info.gov.hk/gia/general/202410/31/P2024103100269.htm"
           ],
           "checked_on": "2026-12-30",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "港珠澳大桥穿梭巴士24小时运营（口岸售票柜位及自助机随班次全天服务）",
           "intro_short_en": "Find a staffed ticket counter and machines in restricted departures.",
           "intro_short_zh": "出境侧设穿梭巴士柜位和自动售票机。",
           "coordinates": null
@@ -74013,7 +74013,7 @@
             "https://www.highspeed.mtr.com.hk/tc/services-facilities/station-facilities.html"
           ],
           "checked_on": "2026-12-29",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "每日06:30-23:30（随香港西九龙站运营时段开放，具体截单以现场寄存柜台公告为准）",
           "intro_short_en": "Use the storage service or self-service lockers near Exit B at ground level.",
           "intro_short_zh": "高铁站地面层B出口附近可寄存行李，也设自助寄存柜。",
           "coordinates": {
@@ -74280,7 +74280,7 @@
             "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html"
           ],
           "checked_on": "2026-12-30",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "每日06:30-23:30（随香港西九龙站运营及口岸通关时段开放）",
           "intro_short_en": "Ask about station facilities and collect ticketing guides.",
           "intro_short_zh": "可问站内设施及取票务说明。",
           "coordinates": null
@@ -74307,7 +74307,7 @@
             "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html"
           ],
           "checked_on": "2026-12-30",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "每日06:30-23:30（随香港西九龙站“一地两检”口岸通关时段开放）",
           "intro_short_en": "Ask about lost items on the south side of B2 before Mainland departure inspection.",
           "intro_short_zh": "抵港旅客可在内地边检查验区前咨询口岸失物。",
           "coordinates": null
@@ -87548,7 +87548,7 @@
             "https://en.nia.gov.cn/n147413/c187308/content.html"
           ],
           "checked_on": "2026-12-29",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "每日06:00-次日01:00（具体以出入境口岸公告为准）",
           "intro_short_en": "Busiest pedestrian crossing to Zhuhai Gongbei/HSR (06:00–01:00); NOT a 240h TWOV port.",
           "intro_short_zh": "澳门半岛北端步行接珠海拱北与城轨枢纽，非240h免签入境口岸。",
           "coordinates": {
@@ -87753,7 +87753,7 @@
             "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao"
           ],
           "checked_on": "2026-12-29",
-          "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+          "hours_zh": "24小时通关（港珠澳大桥穿梭巴士全天24小时运营，夜间班次间隔拉长）",
           "intro_short_en": "24/7 HZMB bridge gateway linking Macau to Hong Kong via Golden Bus and Zhuhai by foot.",
           "intro_short_zh": "24小时澳港金巴枢纽与澳珠合作查验口岸，紧邻澳门半岛。",
           "coordinates": null
@@ -88441,7 +88441,7 @@
           }
         },
         {
-          "id": "pl_mo_wong_chi_kei_senado",
+          "id": "pl_mo_wong_chi_kei_largo_senado",
           "city": "macau",
           "category": "food",
           "kind": "local_cuisine",

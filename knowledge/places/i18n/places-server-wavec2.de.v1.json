@@ -76,7 +76,7 @@
       "intro_short": "Zertifizierte Halal-Dim-Sum-Kantine in Wan Chai, empfohlen vom Hong Kong Tourism Board.",
       "review_status": "ai_draft"
     },
-    "pl_hk_tim_ho_wan_hk_station": {
+    "pl_hk_tim_ho_wan_fuk_wing": {
       "name": "Tim Ho Wan Dim Sum (Sham Shui Po)",
       "aliases": [
         "Tim Ho Wan Hongkong"
@@ -196,7 +196,7 @@
       "intro_short": "Französisches Fünf-Sterne-Hotel am historischen Zentrum, wenige Gehminuten zum Senado-Platz.",
       "review_status": "ai_draft"
     },
-    "pl_mo_wong_chi_kei_senado_wc2": {
+    "pl_mo_wong_chi_kei_largo_senado": {
       "name": "Nudelhaus Wong Chi Kei (Senado-Platz)",
       "aliases": [
         "Wong Chi Kei Macau"
@@ -300,7 +300,7 @@
       "intro_short": "Traditionelle buddhistische Tempelküche im historischen Guiyuan-Tempel in Hanyang.",
       "review_status": "ai_draft"
     },
-    "pl_wh_lailai_chu_cuisine": {
+    "pl_wh_hujin_chu_cuisine": {
       "name": "Restaurant Hujin (Hubei-Küche)",
       "aliases": [
         "Hujin Wuhan"
@@ -324,20 +324,20 @@
       "intro_short": "Marriott-Fünf-Sterne-Hotel am Jangtse, verkehrsgünstig zu Gelber-Kranich-Turm und Museum.",
       "review_status": "ai_draft"
     },
+    "pl_xm_hualuxe_haicang": {
+      "name": "HUALUXE Xiamen Haicang (IHG)",
+      "aliases": [
+        "HUALUXE Xiamen"
+      ],
+      "intro_short": "IHG-Fünf-Sterne-Hotel am Meer mit Blick auf Gulangyu, nahe dem Songyu-Fähranleger.",
+      "review_status": "ai_draft"
+    },
     "pl_xm_linjia_minnan": {
       "name": "Linjia Minnan-Küche (Huandao-Straße)",
       "aliases": [
         "Linjia Xiamen"
       ],
       "intro_short": "Bekanntes Restaurant für authentische Minnan-Küche wie Ingwerente und Austernomelett.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_marriott_haicang": {
-      "name": "HUALUXE Xiamen Haicang (IHG)",
-      "aliases": [
-        "HUALUXE Xiamen"
-      ],
-      "intro_short": "IHG-Fünf-Sterne-Hotel am Meer mit Blick auf Gulangyu, nahe dem Songyu-Fähranleger.",
       "review_status": "ai_draft"
     },
     "pl_xm_nanputuo_vegetarian": {
@@ -356,7 +356,7 @@
       "intro_short": "Internationales Fünf-Sterne-Hotel nahe dem Yundang-See und dem Fährterminal nach Gulangyu.",
       "review_status": "ai_draft"
     },
-    "pl_xm_yanyulou_minnan": {
+    "pl_xm_yanyu_minnan": {
       "name": "Yan Yu Fujian-Küche (MixC Xiamen)",
       "aliases": [
         "Yan Yu Xiamen"
@@ -372,20 +372,20 @@
       "intro_short": "Traditionelles Tujia-Sanxiaguo-Restaurant direkt an der Talstation der Tianmen-Seilbahn.",
       "review_status": "ai_draft"
     },
+    "pl_zjj_huatian_hotel": {
+      "name": "Zhangjiajie Huatian Hotel (Stadtzentrum)",
+      "aliases": [
+        "Huatian Hotel Zhangjiajie"
+      ],
+      "intro_short": "Fünf-Sterne-Stadthotel mit schneller Anbindung an Flughafen, Bahnhof und Berg Tianmen.",
+      "review_status": "ai_draft"
+    },
     "pl_zjj_muslim_halal_wulingyuan": {
       "name": "Halal-Restaurant Yilan (Wulingyuan)",
       "aliases": [
         "Yilan Halal Zhangjiajie"
       ],
       "intro_short": "Verlässliches Halal-Restaurant in Wulingyuan mit Rindfleischnudeln und Pilaw für Parkbesucher.",
-      "review_status": "ai_draft"
-    },
-    "pl_zjj_neodalle_resort": {
-      "name": "Zhangjiajie Huatian Hotel (Stadtzentrum)",
-      "aliases": [
-        "Huatian Hotel Zhangjiajie"
-      ],
-      "intro_short": "Fünf-Sterne-Stadthotel mit schneller Anbindung an Flughafen, Bahnhof und Berg Tianmen.",
       "review_status": "ai_draft"
     },
     "pl_zjj_qinghe_jinjiang": {

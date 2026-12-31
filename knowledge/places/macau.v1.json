@@ -235,7 +235,7 @@
       "confidence": "high",
       "notes": "澳门旅游局及国家移民管理局240小时过境免签口岸细则交叉核实。",
       "subcategory": "visitor_center",
-      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+      "hours_zh": "每日06:00-次日01:00（具体以出入境口岸公告为准）",
       "hours_source": null,
       "intro_short_zh": "澳门半岛北端步行接珠海拱北与城轨枢纽，非240h免签入境口岸。",
       "intro_short_en": "Busiest pedestrian crossing to Zhuhai Gongbei/HSR (06:00–01:00); NOT a 240h TWOV port.",
@@ -524,7 +524,7 @@
       "confidence": "high",
       "notes": "金巴官网、澳门国际机场官网与澳门旅游局核实24小时营运、101X/102X公交及机场值机中心10:00-18:00。",
       "subcategory": "visitor_center",
-      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
+      "hours_zh": "24小时通关（港珠澳大桥穿梭巴士全天24小时运营，夜间班次间隔拉长）",
       "hours_source": null,
       "intro_short_zh": "24小时澳港金巴枢纽与澳珠合作查验口岸，紧邻澳门半岛。",
       "intro_short_en": "24/7 HZMB bridge gateway linking Macau to Hong Kong via Golden Bus and Zhuhai by foot.",
@@ -2495,7 +2495,7 @@
       }
     },
     {
-      "id": "pl_mo_wong_chi_kei_senado_wc2",
+      "id": "pl_mo_wong_chi_kei_largo_senado",
       "city": "macau",
       "category": "food",
       "tier": "main",

@@ -557,62 +557,7 @@
       }
     },
     {
-      "id": "pl_zjj_muslim_halal_wulingyuan",
-      "city": "zhangjiajie",
-      "category": "food",
-      "tier": "main",
-      "name_zh": "武陵源清真伊兰餐厅",
-      "name_en": "Yilan Halal Restaurant (Wulingyuan)",
-      "aliases_zh": [
-        "武陵源清真餐厅"
-      ],
-      "aliases_en": [
-        "Yilan Halal Wulingyuan"
-      ],
-      "address_zh": "湖南省张家界市武陵源区军地坪街道宝峰路附近",
-      "address_en": "Near Baofeng Road, Jundiping, Wulingyuan District, Zhangjiajie",
-      "address_source": null,
-      "district_zh": "武陵源区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": false,
-        "english_service": false,
-        "evidence": [
-          "https://www.zjj.gov.cn/"
-        ]
-      },
-      "official_url": "https://www.zjj.gov.cn/",
-      "sources": [
-        "https://www.zjj.gov.cn/"
-      ],
-      "checked_on": "2027-01-01",
-      "confidence": "high",
-      "notes": "清真餐厅（无猪肉/无酒精）；过敏提示：面食含小麦麸质，部分菜品含坚果或芝麻。",
-      "subcategory": "halal",
-      "hours_zh": "每日 10:30-21:30",
-      "hours_source": null,
-      "intro_short_zh": "张家界国家森林公园武陵源门户正规清真餐厅，供应牛肉拉面、手抓饭与清真炒菜。",
-      "intro_short_en": "Reliable Halal restaurant in Wulingyuan serving beef noodles, pilaf, and Halal.",
-      "intro_long_zh": "位于武陵源核心住宿区，方便游览张家界国家森林公园的穆斯林游客就近享用清真牛肉面、大盘鸡与烤羊肉串。",
-      "intro_long_en": "Conveniently located in Wulingyuan town for Muslim travelers visiting Zhangjiajie National Forest Park, offering Halal beef noodles and Xinjiang-style dishes.",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-wavec-2",
-        "reviewed_on": "2027-01-01",
-        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
-      },
-      "cuisine_zh": "清真料理",
-      "price_per_person_cny": null,
-      "english_menu": false,
-      "halal": true,
-      "vegetarian_friendly": true,
-      "reservation_needed": false
-    },
-    {
-      "id": "pl_zjj_neodalle_resort",
+      "id": "pl_zjj_huatian_hotel",
       "city": "zhangjiajie",
       "category": "hotel",
       "tier": "main",
@@ -671,6 +616,61 @@
           "https://www.zjj.gov.cn/"
         ]
       }
+    },
+    {
+      "id": "pl_zjj_muslim_halal_wulingyuan",
+      "city": "zhangjiajie",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "武陵源清真伊兰餐厅",
+      "name_en": "Yilan Halal Restaurant (Wulingyuan)",
+      "aliases_zh": [
+        "武陵源清真餐厅"
+      ],
+      "aliases_en": [
+        "Yilan Halal Wulingyuan"
+      ],
+      "address_zh": "湖南省张家界市武陵源区军地坪街道宝峰路附近",
+      "address_en": "Near Baofeng Road, Jundiping, Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zjj.gov.cn/",
+      "sources": [
+        "https://www.zjj.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "清真餐厅（无猪肉/无酒精）；过敏提示：面食含小麦麸质，部分菜品含坚果或芝麻。",
+      "subcategory": "halal",
+      "hours_zh": "每日 10:30-21:30",
+      "hours_source": null,
+      "intro_short_zh": "张家界国家森林公园武陵源门户正规清真餐厅，供应牛肉拉面、手抓饭与清真炒菜。",
+      "intro_short_en": "Reliable Halal restaurant in Wulingyuan serving beef noodles, pilaf, and Halal.",
+      "intro_long_zh": "位于武陵源核心住宿区，方便游览张家界国家森林公园的穆斯林游客就近享用清真牛肉面、大盘鸡与烤羊肉串。",
+      "intro_long_en": "Conveniently located in Wulingyuan town for Muslim travelers visiting Zhangjiajie National Forest Park, offering Halal beef noodles and Xinjiang-style dishes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
     },
     {
       "id": "pl_zjj_pullman_dining",
