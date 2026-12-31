@@ -25,10 +25,10 @@ from deploy.build import exported, source_context  # noqa: E402
 class TestAudioGuide15Cities8Lang(unittest.TestCase):
     def test_15_city_corpus_counts_adcodes_schema_and_zero_shift_hk_macau(self):
         corpus = ag.load_kb33_audio_guide_corpus()
-        self.assertEqual(len(corpus.city_packs), 15)
-        self.assertEqual(len(corpus.tours), 39)
-        self.assertEqual(len(corpus.waypoints_by_id), 336)
-        self.assertEqual(len(corpus.geofence_stops), 165)
+        self.assertEqual(len(corpus.city_packs), 18)
+        self.assertEqual(len(corpus.tours), 42)
+        self.assertEqual(len(corpus.waypoints_by_id), 357)
+        self.assertEqual(len(corpus.geofence_stops), 177)
 
         expected = {
             'beijing': ('110000', 5, 40, 18),
@@ -46,6 +46,9 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
             'zhangjiajie': ('430800', 2, 18, 6),
             'lijiang': ('530700', 2, 18, 5),
             'harbin': ('230100', 2, 18, 7),
+            'shenzhen': ('440300', 1, 7, 4),
+            'xiamen': ('350200', 1, 7, 1),
+            'wuhan': ('420100', 1, 7, 7),
         }
         schema_doc = json.loads((ROOT / 'knowledge/audio-guides/schema.json').read_text(encoding='utf-8'))
         validator = jsonschema.Draft202012Validator(schema_doc)
@@ -116,12 +119,12 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
     def test_all_15_cities_flagship_true_8_language_and_secondary_safe_fallback(self):
         corpus = ag.load_kb33_audio_guide_corpus()
         self.assertEqual(set(corpus.i18n_sidecars.keys()), set(ag.FLAGSHIP_I18N_SIDECAR_LOCALES))
-        self.assertEqual(len(ag.FLAGSHIP_8LANG_TOUR_IDS), 15)
+        self.assertEqual(len(ag.FLAGSHIP_8LANG_TOUR_IDS), 18)
         for loc in ag.FLAGSHIP_I18N_SIDECAR_LOCALES:
             sidecar = corpus.i18n_sidecars[loc]
-            self.assertEqual(len(sidecar.tours_by_id), 15)
-            self.assertEqual(len(sidecar.waypoints_by_id), 138)
-            self.assertEqual(len(sidecar.file_digests), 4)
+            self.assertEqual(len(sidecar.tours_by_id), 18)
+            self.assertEqual(len(sidecar.waypoints_by_id), 159)
+            self.assertEqual(len(sidecar.file_digests), 5)
 
         # Every single one of the 15 cities has its flagship tour localized natively in all 8 languages!
         flagship_cities = {corpus.tours_by_id[tid].city for tid in ag.FLAGSHIP_8LANG_TOUR_IDS}
@@ -237,13 +240,13 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
         val_summary = json.loads(completed.stdout)
         self.assertEqual(val_summary['status'], 'PASS')
         self.assertEqual(val_summary['error_count'], 0)
-        self.assertEqual(val_summary['packs_checked'], 15)
-        self.assertEqual(val_summary['i18n_sidecars_checked'], 24)
-        self.assertEqual(val_summary['flagship_8lang_tours'], 15)
-        self.assertEqual(val_summary['total_tours'], 39)
-        self.assertEqual(val_summary['total_waypoints'], 336)
-        self.assertEqual(val_summary['total_localized_flagship_waypoints'], 828)
-        self.assertEqual(val_summary['total_wikidata_cc0_coords'], 165)
+        self.assertEqual(val_summary['packs_checked'], 18)
+        self.assertEqual(val_summary['i18n_sidecars_checked'], 30)
+        self.assertEqual(val_summary['flagship_8lang_tours'], 18)
+        self.assertEqual(val_summary['total_tours'], 42)
+        self.assertEqual(val_summary['total_waypoints'], 357)
+        self.assertEqual(val_summary['total_localized_flagship_waypoints'], 954)
+        self.assertEqual(val_summary['total_wikidata_cc0_coords'], 177)
 
         # Verify ZERO internal codes, ZERO http://, ZERO OTA/commission links across all 8 locales × 39 tours
         internal_re = re.compile(
@@ -252,7 +255,7 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
         )
         for loc in ag.SUPPORTED_AUDIO_GUIDE_LOCALES:
             tours = ag.list_kb33_audio_tours(locale=loc, is_unlocked=True, include_waypoints=True)
-            self.assertEqual(len(tours), 39)
+            self.assertEqual(len(tours), 42)
             for tour in tours:
                 for fld in ('title', 'subtitle', 'ticket_notice', 'commercial_disclosure', 'start_point', 'end_point'):
                     self.assertIsNone(internal_re.search(tour[fld]), f'Leak in {tour["tour_id"]}.{fld} ({loc})')
@@ -340,7 +343,7 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
                     for lang in ag.FLAGSHIP_I18N_SIDECAR_LOCALES
                 ),
             ]
-            self.assertEqual(len(expected_v1), 40)
+            self.assertEqual(len(expected_v1), 49)
             for fname in expected_v1:
                 shutil.copy2(ROOT / 'knowledge/audio-guides' / fname, audio_dir / fname)
             (audio_dir / 'README.md').write_text('non-runtime readme', encoding='utf-8')
@@ -358,14 +361,58 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
                 exported_files,
                 sorted(f'knowledge/audio-guides/{fname}' for fname in expected_v1),
             )
-            # Load full 15-city + 24-sidecar corpus directly from the exported production build context!
+            # Load full 18-city + 30-sidecar corpus directly from the exported production build context!
             exported_corpus = ag.load_kb33_audio_guide_corpus(root=dest / 'knowledge/audio-guides')
-            self.assertEqual(len(exported_corpus.city_packs), 15)
-            self.assertEqual(len(exported_corpus.tours), 39)
-            self.assertEqual(len(exported_corpus.waypoints_by_id), 336)
-            self.assertEqual(len(exported_corpus.geofence_stops), 165)
+            self.assertEqual(len(exported_corpus.city_packs), 18)
+            self.assertEqual(len(exported_corpus.tours), 42)
+            self.assertEqual(len(exported_corpus.waypoints_by_id), 357)
+            self.assertEqual(len(exported_corpus.geofence_stops), 177)
             self.assertEqual(len(exported_corpus.i18n_sidecars), 6)
-            self.assertEqual(len(exported_corpus.i18n_sidecars['de'].waypoints_by_id), 138)
+            self.assertEqual(len(exported_corpus.i18n_sidecars['de'].waypoints_by_id), 159)
+
+    def test_waved1_sz_xm_wh_true_8lang_no_fake_translation_and_cc0_alignment(self):
+        corpus = ag.load_kb33_audio_guide_corpus()
+        waved1_tours = (
+            'tour_sz_futian_civic_bay',
+            'tour_xm_kulangsu_harbour_heritage',
+            'tour_wh_yellow_crane_chu_hankou',
+        )
+        cjk_re = re.compile(r'[\u4e00-\u9fff]')
+        hangul_re = re.compile(r'[\uac00-\ud7af]')
+        kana_re = re.compile(r'[\u3040-\u30ff]')
+        cyrillic_re = re.compile(r'[\u0400-\u04ff]')
+
+        for tid in waved1_tours:
+            en_tour = ag.get_kb33_audio_tour(tid, locale='en', is_unlocked=True)
+            self.assertEqual(len(en_tour['waypoints']), 7)
+            for loc in ('de', 'es', 'fr', 'ja', 'ko', 'ru'):
+                loc_tour = ag.get_kb33_audio_tour(tid, locale=loc, is_unlocked=True)
+                self.assertFalse(loc_tour['is_script_fallback'])
+                for en_wp, loc_wp in zip(en_tour['waypoints'], loc_tour['waypoints']):
+                    script = loc_wp['script']
+                    self.assertNotEqual(script, en_wp['script'])
+                    self.assertGreaterEqual(len(script), 120)
+                    if loc in ('de', 'es', 'fr', 'ru'):
+                        self.assertIsNone(cjk_re.search(script), f'CJK leak in {loc} {loc_wp["waypoint_id"]}')
+                    if loc == 'ja':
+                        self.assertIsNotNone(kana_re.search(script), f'Missing kana in ja {loc_wp["waypoint_id"]}')
+                    if loc == 'ko':
+                        self.assertIsNotNone(hangul_re.search(script), f'Missing hangul in ko {loc_wp["waypoint_id"]}')
+                    if loc == 'ru':
+                        self.assertIsNotNone(cyrillic_re.search(script), f'Missing cyrillic in ru {loc_wp["waypoint_id"]}')
+
+        # Verify all non-null CC0 coordinates in Shenzhen/Xiamen/Wuhan match knowledge/places/*.v1.json
+        for city in ('shenzhen', 'xiamen', 'wuhan'):
+            places_doc = json.loads((ROOT / f'knowledge/places/{city}.v1.json').read_text(encoding='utf-8'))
+            places_list = places_doc.get('places', places_doc.get('entries', []))
+            by_id = {p['id']: p for p in places_list}
+            for wp in corpus.city_packs[city].waypoints:
+                self.assertIn(wp.place_id, by_id)
+                if wp.coordinates is not None:
+                    pl_loc = by_id[wp.place_id]['location']
+                    self.assertAlmostEqual(wp.coordinates.lat, pl_loc['wgs84']['lat'], places=5)
+                    self.assertAlmostEqual(wp.coordinates.lng, pl_loc['wgs84']['lng'], places=5)
+                    self.assertEqual(wp.coordinates.source, f"wikidata:{pl_loc['wikidata_qid']}")
 
 
 if __name__ == '__main__':

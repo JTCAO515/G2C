@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb55-audio-guide-wuhan",
+  "city": "wuhan",
+  "city_zh": "武汉",
+  "city_en": "Wuhan",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Scenic park admissions, museum show tickets, concert tickets, and Wuhan Metro fares are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景区门票、编钟或音乐厅演出票及地铁交通费，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "city": "wuhan",
+      "title_zh": "黄鹤楼、楚韵青铜与汉口老街：两江三镇的千年江湖史诗",
+      "title_en": "Yellow Crane Tower, Chu Bronzes & Historic Hankou Walk",
+      "subtitle_zh": "自武昌蛇山黄鹤楼与长江大桥启程，探访湖北省博曾侯乙编钟、湖北美术馆与东湖绿道，跨江漫步汉口黎黄陂路巴公房子、古德寺，于汉阳琴台月湖收官",
+      "subtitle_en": "Span all Three Towns of Wuhan from Yellow Crane Tower, Hubei Provincial Museum, and East Lake to Hankou's Lihuangpi Road, Gude Temple, and Hanyang's Qintai Concert Hall.",
+      "primary_place_id": "pl_wh_yellow_crane_tower",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含黄鹤楼公园门票、湖北省博编钟演出票、琴台音乐厅演出票及地铁交通费，零第三方合作返佣链接。湖北省博物馆与湖北美术馆免费开放，请通过馆方官方渠道凭护照提前实名预约。",
+      "ticket_notice_en": "Independent GPS audio guide only — Yellow Crane Tower admission, chime-bell show tickets, concert tickets, and metro fares are NOT included, with zero partner links. Hubei Provincial Museum and Hubei Museum of Art are free with advance official passport reservation.",
+      "recommended_duration_min": 240,
+      "walking_distance_km": 5.5,
+      "mobility_mode": "walking_plus_metro",
+      "difficulty": "easy",
+      "waypoint_count": 7,
+      "total_audio_sec": 665,
+      "start_point_zh": "武昌蛇山黄鹤楼公园主楼广场",
+      "start_point_en": "Yellow Crane Tower Park Main Terrace, Snake Hill (Wuchang)",
+      "end_point_zh": "汉阳月湖之畔琴台音乐厅广场",
+      "end_point_en": "Qintai Concert Hall Plaza on Moon Lake (Hanyang)",
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.01_yellow_crane_tower",
+      "waypoint_id": "wp_wh_ych_01",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "yellow_crane_tower_yangtze_poetry",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 1,
+      "place_id": "pl_wh_yellow_crane_tower",
+      "candidate_place_id": null,
+      "title_zh": "黄鹤楼公园：蛇山之巅、唐诗千古绝唱与万里长江第一桥",
+      "title_en": "Yellow Crane Tower: Snake Hill, Tang Poetry & the First Yangtze Bridge",
+      "summary_zh": "登临武昌蛇山之巅的黄鹤楼，俯瞰滚滚长江与一九五七年通车的武汉长江大桥，聆听崔颢与李白留下的千古诗韵与三镇地理格局。",
+      "summary_en": "Ascend Snake Hill to Yellow Crane Tower overlooking the Yangtze River and the 1957 First Yangtze Bridge, tracing Tang poetry and Wuhan's iconic Three Towns geography.",
+      "coordinates": {
+        "lat": 30.546944,
+        "lng": 114.296944,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q462372"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "步入武昌蛇山黄鹤楼公园主楼前广场或登楼西望武汉长江大桥与滚滚江面时收听。",
+      "walking_cue_en": "Stand on the terrace of Yellow Crane Tower atop Snake Hill, looking west toward the double-deck Wuhan Yangtze River Bridge and the sweeping river below.",
+      "script_en": "Welcome to Wuhan—the mighty river crossroads of central China, where the Han River flows into the Yangtze to shape the legendary Three Towns of Wuchang, Hankou, and Hanyang! We begin atop Snake Hill at China's most celebrated riverfront pavilion: Yellow Crane Tower. First erected around 223 CE during the Three Kingdoms era as a military watchtower for Sun Quan's Eastern Wu fleet, the tower was rebuilt again and again across dynasties, becoming a timeless muse for Chinese poetry. In the eighth century, Tang poet Cui Hao stood gazing over these misty waters and wrote that the yellow crane had flown away never to return, leaving white clouds drifting for a thousand years—lines so sublime that even the great poet Li Bai famously set down his brush in admiration! Now look west from the golden-tiled eaves straight down at the steel truss spanning the river below: that is the 1957 Wuhan Yangtze River Bridge, the very first road-and-rail bridge ever built across the Yangtze, linking north and south China into one continuous artery. Watch cargo barges glide beneath its piers while trains rumble across the lower deck, and you instantly grasp Wuhan's nickname as the Thoroughfare of Nine Provinces. From Snake Hill, we head east toward East Lake to uncover the astonishing bronze treasures of the ancient Chu Kingdom at the Hubei Provincial Museum.",
+      "script_zh": "欢迎来到九省通衢的大江大湖之城——武汉！长江与汉水在这里奔涌交汇，造就了武昌、汉口、汉阳鼎足而立的“武汉三镇”壮阔格局。今天我们的旅程，从武昌蛇山之巅的天下江山第一楼——黄鹤楼启程。黄鹤楼始建于三国东吴黄武二年，最初是扼守江防的军事瞭望楼，历代屡毁屡建，更在盛唐化作中国诗歌的巅峰圣地。诗人崔颢登楼写下“昔人已乘黄鹤去，此地空余黄鹤楼”的千古绝唱，连诗仙李白读罢也由衷叹服，留下“眼前有景道不得，崔颢题诗在上头”的佳话。站在飞檐翘角的楼阁上向西远眺，脚下横跨天堑的钢铁巨龙正是一九五七年通车的武汉长江大桥——万里长江第一座公铁两用大桥，上层车水马龙，下层列车轰鸣，一举打通了中国南北陆路大动脉。感受完大江东去的豪迈气魄后，我们将向东前往东湖之畔的湖北省博物馆，探寻两千多年前瑰丽神秘的楚国青铜文明。",
+      "insider_fact_or_story_en": "The current five-story Yellow Crane Tower was completed in 1985 about one kilometer inland from its original riverside cliff site to make room for the 1957 Yangtze River Bridge.",
+      "family_kid_hook_en": "Watch the giant bridge below—cars drive along the top level while long trains zoom right underneath them across the river!",
+      "photo_spot_tip_en": "Shoot from the west balcony of the tower to frame the upturned golden eaves directly against the Yangtze River Bridge and Tortoise Hill.",
+      "applicability": {
+        "who": "All first-time visitors, poetry lovers, and riverfront photographers",
+        "when": "Morning or late afternoon sunset over the Yangtze River",
+        "conditions": [
+          "Accessible via Wuhan Metro Line 5 Simenkou Yellow Crane Tower Station"
+        ],
+        "limitations": [
+          "Audio guide only; Yellow Crane Tower Park admission ticket is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.02_hubei_provincial_museum",
+      "waypoint_id": "wp_wh_ych_02",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "hubei_provincial_museum_chime_bells_goujian",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 2,
+      "place_id": "pl_wh_hubei_provincial_museum",
+      "candidate_place_id": null,
+      "title_zh": "湖北省博物馆：曾侯乙编钟与越王勾践剑的千年楚韵",
+      "title_en": "Hubei Provincial Museum: Marquis Yi's Chime Bells & the Sword of Goujian",
+      "summary_zh": "走进东湖之滨的湖北省博物馆，近距离凝视距今两千四百余年的曾侯乙编钟与寒光依旧的越王勾践剑，领略先秦楚文化巅峰工艺。",
+      "summary_en": "Step inside the Hubei Provincial Museum beside East Lake to marvel at the 2,400-year-old bronze chime bells of Marquis Yi of Zeng and the razor-sharp Sword of Goujian.",
+      "coordinates": {
+        "lat": 30.563889,
+        "lng": 114.358889,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q4391403"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "抵达东湖路湖北省博物馆南馆前广场，准备步入曾侯乙展厅与越王勾践剑专厅时收听。",
+      "walking_cue_en": "Pause on the broad stone forecourt of the Hubei Provincial Museum on Donghu Road before entering the South Hall.",
+      "script_en": "If you visit only one museum in central China, make it the Hubei Provincial Museum! Designed in stately Chu-style symmetry with sweeping eaves and warm stone courtyards, this national treasure house safeguards two of the most famous archaeological discoveries in Chinese history. First, seek out the monumental bronze chime bells of Marquis Yi of Zeng, unearthed in 1978 from a royal tomb dating to 433 BCE. Suspended across a massive three-tiered L-shaped rack, sixty-five bronze bells weigh roughly two and a half tons in total—yet their acoustics are astonishingly sophisticated: each bell produces two distinct musical notes depending on whether it is struck at the center or the side, spanning a full five-octave chromatic scale! Just nearby awaits an equally mesmerizing masterpiece: the Sword of Goujian, forged around 500 BCE for the King of Yue. After resting underground in damp soil for more than two millennia, the bronze blade emerged remarkably free of rust, its dark diamond patterns still razor-crisp and inlaid with turquoise bird-script calligraphy. Together with luminous red-and-black Chu lacquerware, these galleries reveal a southern kingdom that rivaled northern courts in music, metallurgy, and imagination. Step just next door to the Hubei Museum of Art to see how modern Chinese artists respond to this rich heritage.",
+      "script_zh": "如果华中地区只能参观一座博物馆，湖北省博物馆绝对当之无愧！这座汲取楚式高台建筑神韵的宏伟展馆，珍藏着令世界考古界惊叹的两大镇馆之宝。首先映入眼帘的便是出土于一九七八年、距今两千四百余年的曾侯乙编钟。六十五件青铜编钟错落悬挂在三层巨型铜木钟架上，总重约两吨半，更不可思议的是其登峰造极的声学奇迹：每一件编钟敲击正鼓与侧鼓竟能发出两个不同乐音，音域横跨五个八度、十二律齐备，堪称先秦音乐史诗！移步专厅，另一件国宝越王勾践剑静静陈列在柔和灯光下——这把铸于春秋末期的青铜名剑在地下沉睡两千余年，出土时竟几乎毫无锈蚀，菱形暗纹清晰锐利，剑身铭文以鸟篆错金嵌饰，寒光依旧。连同瑰丽浪漫的楚式红黑漆器，整座博物馆将先秦荆楚文明的想象力展现得淋漓尽致。出馆向北步行几步，便是紧邻的湖北美术馆。",
+      "insider_fact_or_story_en": "The museum offers scheduled live chime-bell concerts played on precision replicas in its dedicated performance hall—check official onsite schedules when you arrive.",
+      "family_kid_hook_en": "Each ancient bronze bell can play TWO different musical notes depending on where you tap it—like a giant ancient xylophone made of bronze!",
+      "photo_spot_tip_en": "Photograph the museum's symmetrical Chu-style facade from the central reflecting plaza, and remember flash photography is prohibited inside the galleries.",
+      "applicability": {
+        "who": "History buffs, music lovers, and all Wuhan visitors",
+        "when": "Tuesday to Sunday daytime (closed Mondays except public holidays); reserve early",
+        "conditions": [
+          "Free admission requires advance real-name passport reservation via official museum channels"
+        ],
+        "limitations": [
+          "Audio guide only; chime-bell replica performance tickets are separate and NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.03_hubei_museum_of_art",
+      "waypoint_id": "wp_wh_ych_03",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "hubei_museum_of_art_east_lake_culture",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 3,
+      "place_id": "pl_wh_wuhan_w11h_hubei_art_storage",
+      "candidate_place_id": null,
+      "title_zh": "湖北美术馆：东湖畔的漆艺传承与当代艺术空间",
+      "title_en": "Hubei Museum of Art: Lacquerware Heritage & Contemporary Galleries",
+      "summary_zh": "漫步至与省博相邻的湖北美术馆，欣赏极简明净的现当代展厅，看荆楚千年漆艺传统如何在当代艺术家的创作中焕发新生。",
+      "summary_en": "Stroll next door to the Hubei Museum of Art, where sunlit minimalist galleries bridge Hubei's ancient lacquerware artistry with contemporary Chinese painting and sculpture.",
+      "coordinates": {
+        "lat": 30.5663,
+        "lng": 114.36019,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q124884487"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "从湖北省博物馆步行穿过林荫广场抵达北侧的湖北美术馆正门广场时收听。",
+      "walking_cue_en": "Walk north across the leafy cultural plaza from the Provincial Museum to the clean stone forecourt of the Hubei Museum of Art.",
+      "script_en": "Just a three-minute stroll across the tree-lined plaza from the Hubei Provincial Museum brings you to its quieter, contemporary twin: the Hubei Museum of Art. Opened in 2007, the building trades dark archaeological drama for airy, sunlit stone halls and serene sculpture courtyards overlooking the trees of East Lake. What makes this museum uniquely rooted in Wuhan is its celebrated focus on modern lacquer art. Having just admired two-thousand-year-old red-and-black Chu lacquerware next door, stepping into these galleries lets you witness an unbroken artistic thread: contemporary Hubei artists still harvest natural tree sap, layer mineral pigments, and polish luminous panels that shimmer like abstract landscapes. Alongside lacquerware, rotating exhibitions showcase woodblock prints, oil paintings, and architectural photography capturing Wuhan's bridges, alleys, and ever-changing riverfront. Take a few unhurried minutes in the upper-floor atrium, where warm natural light pours across pale stone walls and quiet benches invite you to reflect on the dialogue between ancient Chu aesthetics and modern Chinese visual art. There is also a convenient visitor bag-storage service right inside the lobby if you want to travel light before heading outdoors. When you step back outside, follow the leafy path east straight onto the scenic waterfront of East Lake Greenway.",
+      "script_zh": "从湖北省博物馆穿过绿树成荫的文化广场，步行不过三分钟，便来到气质温润清雅的湖北美术馆。它落成于二零零七年，与省博的厚重历史感形成巧妙呼应，以开阔通透的采光中庭与静谧雕塑庭院迎接旅人。这里最具荆楚辨识度的特色收藏莫过于现当代漆艺作品。刚刚在隔壁惊叹完两千多年前的楚国红黑漆器，转眼便能在这里看见跨越千年的艺术接力——当代湖北艺术家依然以天然大漆为媒，层层髹涂打磨，将古老工艺转化为极具现代张力的抽象画卷。此外，馆内常设与特展还涵盖版画、油画与城市影像，细腻记录武汉的江桥烟火。大厅内也贴心设有观众寄存处，方便你轻装出行。离开美术馆后，请向东步入水天一色的东湖绿道。",
+      "insider_fact_or_story_en": "Wuhan hosts the Hubei International Lacquer Art Triennial here, drawing master lacquer artists from across Asia and Europe.",
+      "family_kid_hook_en": "Look for paintings made with natural tree sap called lacquer—artists polish dozens of shiny layers until they gleam like mirrors!",
+      "photo_spot_tip_en": "Pause in the sunlit upper atrium where geometric skylights cast crisp diagonal shadows across the pale gallery walls.",
+      "applicability": {
+        "who": "Art lovers, museum hoppers, and travelers seeking a calm gallery break",
+        "when": "Tuesday to Sunday daytime (closed Mondays)",
+        "conditions": [
+          "Free admission with passport registration; adjacent to Hubei Provincial Museum"
+        ],
+        "limitations": [
+          "Audio guide only; check official museum hours before visiting"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.04_east_lake_greenway",
+      "waypoint_id": "wp_wh_ych_04",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "east_lake_scenic_area_and_greenway",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 4,
+      "place_id": "pl_wh_east_lake_greenway",
+      "candidate_place_id": null,
+      "title_zh": "东湖生态旅游风景区（东湖绿道）：百里湖光与楚辞诗意",
+      "title_en": "East Lake Greenway: China's Vast Urban Lake & Chu Poetic Waters",
+      "summary_zh": "步入浩渺无垠的东湖绿道，感受比杭州西湖更为辽阔的城中大湖气象，聆听屈原行吟泽畔的千年传说与武汉“百湖之市”的生态魅力。",
+      "summary_en": "Step onto the car-free East Lake Greenway along one of China's largest urban lakes, where lotus coves and causeways echo the poetic legacy of ancient Chu.",
+      "coordinates": {
+        "lat": 30.566667,
+        "lng": 114.383333,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q845631"
+      },
+      "trigger_radius_m": 75,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "步入东湖绿道湖中道或听涛景区亲水栈道，面向开阔湖面与远处磨山轮廓时收听。",
+      "walking_cue_en": "Step onto the car-free East Lake Greenway along the waterside causeway, looking across the wide expanse of East Lake toward Moshan Hill.",
+      "script_en": "Welcome to the breathing green heart of Wuhan: East Lake! Wuhan is famously called the City of a Hundred Lakes, and East Lake is its sparkling crown jewel—an immense freshwater expanse more than five times the water area of Hangzhou's West Lake. Stretching for over one hundred kilometers along causeways, willow-lined embankments, and wooded peninsulas, the car-free East Lake Greenway has become the city's favorite outdoor living room. Watch cyclists coast along the red-paved bike lanes, swimmers glide through calm morning bays, and families picnic beneath metasequoia trees—the ancient dawn redwoods rediscovered right here in Hubei Province in the 1940s. Across the shimmering water rises Moshan Hill, celebrated for its spring cherry blossoms and Chu-style pavilions honoring Qu Yuan, the fourth-century BCE poet who wandered Hubei's lakesides composing the Songs of Chu. In summer, vast stretches of pink lotus flowers bloom across the quiet coves, while autumn turns the lakeside plane trees and dawn redwoods into glowing ribbons of amber and russet. Take a slow stroll along the water's edge to feel how effortlessly Wuhan balances industrial energy with vast watery tranquility. Next, we cross the Yangtze River by metro into historic Hankou to explore the red-brick lanes of Lihuangpi Road.",
+      "script_zh": "欢迎来到武汉最辽阔的绿色客厅——东湖！武汉素有“百湖之市”的美誉，而东湖正是其中最璀璨的明珠，水域面积足有杭州西湖的五倍多。沿着蜿蜒百余公里的无车东湖绿道漫步，湖风拂面、碧波浩渺，瞬间让人忘却身处千万级人口大都市之中。放眼望去，骑行者在红蓝绿道上轻快穿行，泳客在清澈湖湾劈波斩浪，岸边挺拔的水杉树正是一九四零年代在湖北重新发现的植物“活化石”。隔湖相望的磨山四季皆景，春日樱花如雪，山间楚天台则遥遥致敬两千多年前行吟泽畔的伟大诗人屈原。在湖畔放慢脚步，便能体会武汉既有江湖豪气、又有大湖温润的独特魅力。接下来，我们乘地铁跨越长江进入汉口老城，去黎黄陂路漫步百年欧陆风情街区。",
+      "insider_fact_or_story_en": "The tall feathery dawn redwoods (Metasequoia) lining East Lake's banks were once thought extinct until living specimens were discovered in Hubei Province in the 1940s.",
+      "family_kid_hook_en": "Spot the tall green dawn redwood trees along the shore—dinosaurs used to walk beneath trees just like these millions of years ago!",
+      "photo_spot_tip_en": "Walk out onto the Huzhong Causeway to frame cyclists and willow trees silhouetted against the wide shimmering horizon of East Lake.",
+      "applicability": {
+        "who": "Walkers, cyclists, families, and nature lovers",
+        "when": "Morning or late afternoon; March-April for cherry blossoms and summer for lotus blooms",
+        "conditions": [
+          "East Lake Greenway is free and car-free; shared bicycles and park shuttles are available"
+        ],
+        "limitations": [
+          "Audio guide only; bicycle rentals, lake cruises, and gated botanical gardens are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.05_lihuangpi_road_bagong",
+      "waypoint_id": "wp_wh_ych_05",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "hankou_lihuangpi_road_tea_port_history",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 5,
+      "place_id": "pl_wh_lihuangpi_road",
+      "candidate_place_id": null,
+      "title_zh": "黎黄陂路与巴公房子：万里茶道起点的百年汉口红砖街区",
+      "title_en": "Lihuangpi Road & Bagong House: Historic Hankou's Tea-Port Lanes",
+      "summary_zh": "跨江来到汉口黎黄陂路历史风貌街区，站在三角形红砖地标巴公房子前，重温十九世纪“东方芝加哥”与万里茶道枢纽的繁华往事。",
+      "summary_en": "Cross the Yangtze to Hankou's Lihuangpi Road and triangular red-brick Bagong House, uncovering the 19th-century tea-port era when Hankou linked China's tea hills to Eurasia.",
+      "coordinates": {
+        "lat": 30.588944,
+        "lng": 114.294778,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15914381"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "抵达汉口黎黄陂路与洞庭街交汇处的三角形红砖建筑巴公房子前广场时收听。",
+      "walking_cue_en": "Stand at the corner where Lihuangpi Road meets Dongting Street, facing the iconic triangular red-brick facade of Bagong House.",
+      "script_en": "Crossing the Yangtze from scholarly Wuchang into bustling Hankou feels like stepping into a completely different city—and historically, it was! Welcome to Lihuangpi Road, the heart of Hankou's nineteenth- and early-twentieth-century historic quarter, anchored by the unmistakable triangular red-brick landmark right in front of you: Bagong House. Completed in 1910 by Russian tea magnate J. K. Panoff, this wedge-shaped apartment mansion was born from the golden age of the Great Tea Road. Back then, Hankou stood as the world's foremost brick-tea trading port: tea leaves harvested across Hubei and Hunan were pressed here and shipped both down the Yangtze to Shanghai and overland by caravan across Mongolia and Siberia all the way to Moscow and Europe. Stroll down the plane-tree-shaded pedestrian stretch of Lihuangpi Road and you will pass former banks, consulates, shipping offices, and quiet courtyards now reborn as independent coffee roasteries, bookshops, and galleries. Notice how the warm red brickwork and wrought-iron balconies mingle effortlessly with everyday Wuhan neighborhood life—elders playing chess, sizzling breakfast stalls serving sesame hot dry noodles, and young photographers capturing the corner's timeless geometry. From here, head north to one of China's most astonishing architectural gems: Gude Temple.",
+      "script_zh": "跨过长江，从书卷气十足的武昌来到商埠底蕴深厚的汉口，城市气质瞬间切换！欢迎来到黎黄陂路历史风貌街区，眼前这座宛如巨轮船头的三角形红砖建筑，正是汉口最具辨识度的历史地标——巴公房子。它建成于一九一零年，由俄国茶商巴诺夫兄弟出资兴建，正是“万里茶道”黄金时代的生动见证。彼时的汉口被誉为“东方茶港”，湘鄂山区采摘的新茶在此压制成砖茶，一路顺江东下远销欧美，另一路则经由草原驼队横跨欧亚直抵莫斯科。沿着法国梧桐掩映的黎黄陂路慢行，百年银行、洋行与里份民居如今化作独立咖啡馆、书店与画廊，红砖铁艺阳台下依然保留着最地道的汉口市井烟火——清晨一碗香气扑鼻的热干面、树荫下对弈的老人，让历史建筑真正活在当下。接下来，请继续向北探访建筑风格独步全国的古德寺。",
+      "insider_fact_or_story_en": "Bagong House's distinctive flatiron-style triangular footprint was engineered to fit the acute intersection of Poyang Street and Dongting Street in old Hankou.",
+      "family_kid_hook_en": "Look at the pointed corner of Bagong House—it looks just like the bow of a giant red-brick steamship sailing down the street!",
+      "photo_spot_tip_en": "Stand across the intersection at the pointed corner of Bagong House to capture its dramatic flatiron symmetry framed by plane trees.",
+      "applicability": {
+        "who": "Architecture fans, café hoppers, and history walkers",
+        "when": "Morning for quiet brick-lane light or late afternoon for lively street atmosphere",
+        "conditions": [
+          "Free open pedestrian street; accessible via Wuhan Metro Line 1 or Line 6"
+        ],
+        "limitations": [
+          "Audio guide only; café purchases and private heritage hotel interiors are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.06_gude_temple",
+      "waypoint_id": "wp_wh_ych_06",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "gude_temple_eclectic_buddhist_architecture",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 6,
+      "place_id": "pl_wh_gude_temple",
+      "candidate_place_id": null,
+      "title_zh": "古德寺：藏在汉口巷弄里的世界建筑融汇奇观",
+      "title_en": "Gude Temple: Hankou's Architectural Marvel of East Meets West",
+      "summary_zh": "探访始建于一八七七年的汉口古德寺，仰望圆通宝殿融合哥特式尖券、古罗马柱廊、伊斯兰花窗与缅甸佛塔的举世罕见佛教建筑奇观。",
+      "summary_en": "Discover 1877 Gude Temple tucked inside Hankou's lanes, where Yuantong Hall blends Gothic arches, Roman columns, Islamic lattice windows, and Burmese stupas in one Buddhist sanctuary.",
+      "coordinates": {
+        "lat": 30.62096,
+        "lng": 114.3026,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10913316"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "步入汉口黄浦大街旁的古德寺庭院，面向气势恢宏的圆通宝殿正立面与九座佛塔穹顶时收听。",
+      "walking_cue_en": "Step into the courtyard of Gude Temple in Hankou, pausing in front of the striking white-and-cream facade of Yuantong Hall.",
+      "script_en": "Tucked quietly inside a residential neighborhood of northern Hankou awaits one of the most unexpected architectural wonders in all of China: Gude Temple! If you didn't smell the gentle drift of sandalwood incense, you might wonder for a split second whether you had stepped into a European cathedral or a Burmese pagoda courtyard. Founded in 1877 as a modest Buddhist nunnery and dramatically expanded in the 1920s, its centerpiece Yuantong Hall was inspired by the famous Ananda Temple of Bagan in Myanmar—yet its builders wove together an extraordinary global tapestry of design. Look closely at the facade: pointed Gothic rose windows and arches rise beside Corinthian-style classical columns, Islamic geometric tracery frames the doorways, and nine ornate stupas crown the roof like a celestial lotus. Even the small details tell a story of cultural harmony: lions, elephants, and lotus reliefs appear alongside traditional Chinese Buddhist iconography, reflecting Hankou's cosmopolitan port-city spirit at the dawn of the twentieth century. Please keep your voice soft and dress respectfully while exploring the serene courtyard, as Gude Temple remains an active, living Buddhist sanctuary. For our finale, we cross the Han River to Hanyang's Moon Lake to conclude at Qintai Concert Hall.",
+      "script_zh": "隐匿在汉口老城区居民巷弄深处的古德寺，堪称全中国最令人意想不到的建筑奇观！若非空气中飘来缕缕檀香，初见圆通宝殿的旅人往往会惊叹自己是否瞬间穿越到了欧洲教堂或东南亚佛塔庭院。古德寺始建于清光绪三年（一八七七年），现存核心建筑圆通宝殿落成于上世纪二十年代，整体借鉴缅甸阿难陀寺格局，却大胆融汇了欧亚多种经典建筑语汇：哥特式尖券与玫瑰花窗、古罗马科林斯柱廊、伊斯兰几何纹样与顶部九座莲花佛塔和谐共生，折射出近代汉口作为国际商埠海纳百川的开放气度。细看檐下雕刻，狮子、大象与莲花纹饰相映成趣，别具禅意。古德寺至今仍是一座清净庄严的佛教道场，参观时请轻声慢步、尊重宗教礼仪。接下来，我们跨过汉水前往汉阳月湖之畔的琴台音乐厅，聆听高山流水的千年知音故事。",
+      "insider_fact_or_story_en": "Gude Temple's roof is crowned by nine stupas arranged to symbolize the Buddhist cosmos, with ninety-six lotus petals sculpted around the upper balustrades.",
+      "family_kid_hook_en": "Play architectural detective: can you spot the pointed castle-like arches, the tall round columns, AND the nine pointed towers on the roof all on one building?",
+      "photo_spot_tip_en": "Photograph Yuantong Hall from the corner of the open courtyard to include both the ornate upper stupas and the dramatic Gothic-arched doorway.",
+      "applicability": {
+        "who": "Architecture enthusiasts, cultural explorers, and photographers",
+        "when": "Morning for softer courtyard light and quieter atmosphere",
+        "conditions": [
+          "Active Buddhist temple; modest dress and quiet behavior required"
+        ],
+        "limitations": [
+          "Audio guide only; check official temple opening hours and entry rules before visiting"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.wuhan.yellow_crane_chu_hankou.07_qintai_concert_hall",
+      "waypoint_id": "wp_wh_ych_07",
+      "tour_id": "tour_wh_yellow_crane_chu_hankou",
+      "domain": "audio_guides",
+      "subtopic": "qintai_concert_hall_guqin_zhiyin_heritage",
+      "city": "wuhan",
+      "cities": [
+        "wuhan"
+      ],
+      "order": 7,
+      "place_id": "pl_wh_wuhan_w7a_qintai_concert",
+      "candidate_place_id": null,
+      "title_zh": "琴台音乐厅与月湖知音：从伯牙子期高山流水到江城现代乐章",
+      "title_en": "Qintai Concert Hall & Moon Lake: Ancient Guqin Friendship & Modern Sound",
+      "summary_zh": "在汉阳月湖之畔的琴台音乐厅收官，重温春秋时期俞伯牙与钟子期“高山流水遇知音”的千古佳话，感受武汉三镇古今交响的收尾余韵。",
+      "summary_en": "Conclude beside Hanyang's Moon Lake at Qintai Concert Hall, where contemporary wave-like architecture honors the ancient legend of Boya, Zhong Ziqi, and eternal friendship.",
+      "coordinates": {
+        "lat": 30.56303,
+        "lng": 114.25686,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q124921010"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "抵达汉阳月湖之畔的琴台音乐厅前广场，面向波浪起伏的白色建筑立面与宁静月湖水面时收听。",
+      "walking_cue_en": "Stand on the lakeside plaza of Qintai Concert Hall beside Hanyang's Moon Lake, facing its undulating white facade reflected in the water.",
+      "script_en": "We conclude our Three Towns journey in Hanyang, beside the tranquil waters of Moon Lake, standing before the shimmering white waves of Qintai Concert Hall. Opened in 2009, this internationally acclaimed acoustic venue sits just steps from the Ancient Lute Platform—Guqintai—the legendary birthplace of China's most cherished story of friendship. More than two thousand years ago during the Spring and Autumn period, master guqin player Yu Boya paused his boat right here where the Han River meets the Yangtze and began to play. A local woodcutter named Zhong Ziqi listened in silence and immediately heard the towering mountains and flowing rivers inside Boya's melody—giving the Chinese language the timeless word zhiyin, meaning a kindred spirit who truly understands your music. Look at how the concert hall's billowing white exterior echoes both rolling river waves and plucked zither strings, carrying that ancient musical heritage seamlessly into the twenty-first century. Over one unforgettable day, we have crossed all three of Wuhan's historic towns: Wuchang's Yellow Crane Tower and Chu bronzes, Hankou's red-brick tea lanes and Gude Temple, and Hanyang's lake of music. As twilight softens over Moon Lake and the white concert hall glows against the water, linger for a moment to enjoy the peaceful rhythm of Hanyang. Thank you for discovering Wuhan with Go2China!",
+      "script_zh": "今天横跨武汉三镇的江城史诗，最终在汉阳月湖之畔的琴台音乐厅温柔收官。落成于二零零九年的琴台音乐厅紧邻古琴台，而这里正是中华文化中最动人的友情传说——“高山流水遇知音”的发源地。两千多年前的春秋时期，晋国大夫俞伯牙泛舟途经汉阳江畔，抚琴抒怀，唯独樵夫钟子期听懂了琴声中巍巍高山与洋洋流水的意境；从此，“知音”成为中国人心中最珍贵的灵魂默契。请细看眼前琴台音乐厅起伏舒展的洁白建筑立面，既像月湖泛起的涟漪，又似随风拨动的古琴琴弦，让两千年前的知音佳话在当代交响乐厅中继续回响。回顾这一天：我们登过武昌黄鹤楼、赏过省博楚韵青铜与东湖浩渺碧波，漫步过汉口巴公房子与古德寺，又在汉阳月湖听见江城乐章。感谢您与 Go2China 同行！",
+      "insider_fact_or_story_en": "In Chinese, the word 'zhiyin' (literally 'one who knows the tone')—meaning soulmate or bosom friend—originates directly from the Boya and Zhong Ziqi legend here at Hanyang's Guqintai.",
+      "family_kid_hook_en": "Close your eyes for five seconds by the lake—if you played a song about a tall mountain and a rushing river, do you think your best friend could guess it?",
+      "photo_spot_tip_en": "Capture the white wave-like facade of Qintai Concert Hall reflected cleanly in Moon Lake during late afternoon or blue hour.",
+      "applicability": {
+        "who": "Music lovers, cultural travelers, and visitors completing the Three Towns loop",
+        "when": "Late afternoon or early evening when the concert hall lights up over Moon Lake",
+        "conditions": [
+          "Accessible via Wuhan Metro Line 6 Qintai Station"
+        ],
+        "limitations": [
+          "Audio guide only; concert performance tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.hubei.gov.cn/",
+        "https://www.hbww.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/",
+          "publisher": "Hubei Provincial People's Government",
+          "tier": "S1",
+          "excerpt": "Official Hubei provincial portal covering Yellow Crane Tower, East Lake, and Wuhan's historical riverfront districts."
+        },
+        {
+          "url": "https://www.hbww.org.cn/",
+          "publisher": "Hubei Provincial Museum",
+          "tier": "S1",
+          "excerpt": "Official Hubei Provincial Museum portal detailing the Marquis Yi of Zeng chime bells, Sword of Goujian, and Chu Kingdom bronzes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

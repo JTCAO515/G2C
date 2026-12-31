@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb55-audio-guide-shenzhen",
+  "city": "shenzhen",
+  "city_zh": "深圳",
+  "city_en": "Shenzhen",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Theme park admissions, concert or theatre tickets, and Shenzhen Metro fares are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景区门票、演出票或深圳地铁交通费，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_sz_futian_civic_bay",
+      "city": "shenzhen",
+      "title_zh": "福田城市中轴与深圳文化走廊：从莲花山到后海湾的奇迹之城",
+      "title_en": "Futian Civic Axis & Shenzhen Cultural Corridor Walk",
+      "subtitle_zh": "从矶崎新设计的深圳音乐厅与少年宫启程，登莲花山俯瞰福田天际线，探访两馆与深圳博物馆千年海岸史，再赴华侨城锦绣中华与后海保利剧院收官",
+      "subtitle_en": "Trace Shenzhen from Arata Isozaki's Concert Hall, Children's Palace, and Lianhua Mountain summit to MoCAPE, Shenzhen Museum, Splendid China, and Houhai's Poly Theatre.",
+      "primary_place_id": "pl_sz_shenzhen_concert_hall",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含锦绣中华民俗村门票、音乐厅或保利剧院演出票及地铁交通费，零第三方合作返佣链接。深圳博物馆与两馆常设展免费开放，请通过馆方官方渠道实名预约并携带护照原件。",
+      "ticket_notice_en": "Independent GPS audio guide only — Splendid China admission, performance tickets, and metro fares are NOT included, with zero partner links. Permanent galleries at Shenzhen Museum and MoCAPE are free with official reservation and passport.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 4.8,
+      "mobility_mode": "walking_plus_metro",
+      "difficulty": "easy",
+      "waypoint_count": 7,
+      "total_audio_sec": 665,
+      "start_point_zh": "福田文化广场（深圳音乐厅与少年宫地铁站）",
+      "start_point_en": "Futian Cultural Plaza (Shenzhen Concert Hall & Children's Palace Metro)",
+      "end_point_zh": "南山后海文化广场（深圳保利剧院与深圳湾畔）",
+      "end_point_en": "Houhai Cultural Plaza (Shenzhen Poly Theatre & Shenzhen Bayfront)",
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.01_shenzhen_concert_hall",
+      "waypoint_id": "wp_sz_fcb_01",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "futian_cultural_plaza_concert_hall",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 1,
+      "place_id": "pl_sz_shenzhen_concert_hall",
+      "candidate_place_id": null,
+      "title_zh": "深圳音乐厅与福田文化广场：矶崎新笔下的黄金树与玻璃殿堂",
+      "title_en": "Shenzhen Concert Hall: Arata Isozaki's Golden Tree & Glass Pavilion",
+      "summary_zh": "在福田中心区文化广场启程，仰望建筑大师矶崎新设计的深圳音乐厅与图书馆对称双馆，感受这座年轻移民城市对公共文化空间的慷慨投入。",
+      "summary_en": "Begin on Futian's Civic Cultural Plaza beside Arata Isozaki's Shenzhen Concert Hall, where golden steel trees and luminous glass walls frame the city's symphonic heart.",
+      "coordinates": {
+        "lat": 22.550348,
+        "lng": 114.051862,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q85800789"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "从少年宫地铁站出站步入福田文化广场西侧，面向深圳音乐厅的金色钢结构立柱与弧形玻璃幕墙时收听。",
+      "walking_cue_en": "Stand on the west terrace of Futian Cultural Plaza facing the golden steel-tree columns and curved glass facade of Shenzhen Concert Hall.",
+      "script_en": "Welcome to Shenzhen, a metropolis that transformed from a quiet coastal county of fishing villages and Hakka market towns into one of the world's premier innovation hubs in just over four decades! We begin our journey not inside a tech lab, but on the breezy pedestrian deck of Futian Cultural Plaza, standing before the radiant glass facade of Shenzhen Concert Hall. Designed by Pritzker Prize-winning Japanese architect Arata Isozaki and opened in 2007, this striking building pairs harmoniously with the Shenzhen Library directly across the plaza. Look closely at the bold primary colors woven into the stone and glass—warm ochre yellow, deep terracotta red, and cool slate gray—echoing traditional Chinese five-element symbolism translated into crisp twenty-first-century geometry. Inside the main symphony hall, acoustic engineer Yasuhisa Toyota sculpted a vineyard-style auditorium where every seat wraps around the orchestra, crowned by a gleaming pipe organ with more than four thousand pipes. What makes this plaza truly remarkable is how Shenzhen treats high culture as everyday civic life: on weekend afternoons, office workers, students, and families gather on these broad granite steps for free chamber recitals and outdoor readings. Before we walk across the terrace toward the Children's Palace, take a slow look north toward the green slope of Lianhua Mountain rising right behind the skyline—nature and hyper-modern architecture meet here on one deliberate axis.",
+      "script_zh": "欢迎来到深圳——一座在短短四十余年间，从南海之滨的宁静渔村与客家墟市蝶变为全球科技创新高地的奇迹之城！今天我们的城市导览不从写字楼开始，而是站在清风拂面的福田文化广场平台，面向光影通透的深圳音乐厅启程。这座落成于二零零七年的艺术殿堂由普利兹克建筑奖得主矶崎新主持设计，与广场东侧的深圳图书馆形成优雅对称的双子格局。请细看建筑立面大胆运用的明黄、砖红与灰白石材，建筑师巧妙借用了中国传统五行色彩意象，并用极具现代感的“黄金树”钢结构撑起轻盈的玻璃幕墙。走进音乐厅内部，声学大师丰田泰久打造的“山谷梯田式”演奏厅让每一位听众都被交响乐温柔环抱，厅内更矗立着拥有四千余根音管的巨型管风琴。更动人的是这里的公共气质：每逢周末，年轻工程师、大学生与亲子家庭总爱在广场台阶上免费聆听室内乐演出。稍后请沿着开阔的平台向东步入深圳市少年宫，同时别忘了抬头北望——苍翠的莲花山正稳稳坐落在城市中轴的起点之上。",
+      "insider_fact_or_story_en": "The concert hall's vineyard-style acoustic layout was tuned by Yasuhisa Toyota, the same acoustician behind Los Angeles's Walt Disney Concert Hall and Hamburg's Elbphilharmonie.",
+      "family_kid_hook_en": "Count the giant golden 'steel trees' holding up the roof—they look like futuristic palms sprouting right out of the stone plaza!",
+      "photo_spot_tip_en": "Stand midway between the Concert Hall and Library to frame both symmetrical glass facades with Lianhua Mountain rising in the background.",
+      "applicability": {
+        "who": "All visitors exploring Shenzhen's civic architecture and cultural skyline",
+        "when": "Morning or late afternoon when golden light reflects off the glass facade",
+        "conditions": [
+          "Accessible via Shenzhen Metro Line 3 or Line 4 Children's Palace Station"
+        ],
+        "limitations": [
+          "Audio guide only; concert performance tickets are not included"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.02_childrens_palace",
+      "waypoint_id": "wp_sz_fcb_02",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "shenzhen_childrens_palace_civic_axis",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 2,
+      "place_id": "pl_sz_shenzhen_w7a_childrens_palace",
+      "candidate_place_id": null,
+      "title_zh": "深圳市少年宫：水晶石大厅与年轻城市的未来课堂",
+      "title_en": "Shenzhen Children's Palace: Crystal Hall & the City's Youngest Dreamers",
+      "summary_zh": "行至福田中轴东翼的深圳市少年宫，欣赏极具辨识度的倾斜水晶石造型，了解深圳作为全国平均年龄最年轻一线城市之一的科教氛围。",
+      "summary_en": "Walk east across the civic deck to Shenzhen Children's Palace, whose tilted crystal-prism hall celebrates science, robotics, and the energy of China's youngest major metropolis.",
+      "coordinates": {
+        "lat": 22.55017,
+        "lng": 114.05702,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11153053"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "沿二层连廊向东步行至深圳市少年宫南广场，仰望蓝灰色倾斜玻璃棱柱构成的“水晶石”大厅时收听。",
+      "walking_cue_en": "Walk east along the elevated civic deck to the south plaza of Shenzhen Children's Palace, looking up at the tilted blue-glass Crystal Hall.",
+      "script_en": "Just a five-minute stroll east of the Concert Hall stands one of Shenzhen's most playful civic landmarks: the Shenzhen Children's Palace. Opened in 2004, the complex immediately catches the eye with its dramatic tilted glass prism—nicknamed the Crystal Stone—soaring upward from the granite deck as if a giant mineral crystal had erupted through the urban grid. That sense of upward momentum is no accident. Among China's largest cities, Shenzhen has long boasted one of the youngest average resident ages, driven by waves of engineers, designers, entrepreneurs, and young families arriving from every province across the country. Inside these bright halls, generations of local children have built their first solar-powered rovers, watched astronomy projections inside the planetarium dome, and rehearsed orchestral pieces before heading out into the world. Outside on the sunlit granite terrace, families stroll past shaded pools and sculptural benches while office towers glitter softly beyond the treetops. Step to the southern railing of the elevated walkway and notice how seamlessly pedestrians move between parks, museums, libraries, and metro exits without crossing heavy traffic—a hallmark of Futian's multi-level urban design. From here, we turn north toward the broad green stairs of Lianhua Mountain Park, where the entire central axis unfolds beneath your feet.",
+      "script_zh": "从深圳音乐厅向东漫步不过五分钟，一座充满童趣与未来感的地标便映入眼帘——深圳市少年宫。它于二零零四年正式启用，最引人注目的便是从广场中央斜向破土而出的蓝灰色玻璃棱柱大厅，深圳人亲切地称它为“水晶石”。这份昂扬向上的设计语言，恰好呼应了这座城市最鲜明的底色。在中国所有超大城市中，深圳长期保持着最年轻的人口结构之一，来自五湖四海的工程师、设计师与创业青年在这里安家落户，也让科普教育与公共美育成为城市日常的重要部分。走进水晶石大厅，无数深圳孩子曾在这里亲手组装人生第一台机器人、在球幕影院仰望浩瀚星空，或在剧场里登台排练。站在二层空中连廊南侧远眺，你会发现公园、书城、图书馆与地铁站之间完全实现了人车分流、无缝衔接，这正是福田中心区立体城市规划的精妙之处。接下来请向北走下连廊，踏入草木葱茏的莲花山公园，去俯瞰整条城市中轴线。",
+      "insider_fact_or_story_en": "Futian's elevated second-floor pedestrian deck links the Concert Hall, Library, Book City, and Children's Palace so walkers stay shaded from subtropical rain and sun.",
+      "family_kid_hook_en": "Look up at the giant tilted glass cube—can you imagine a space rocket launching straight out of that crystal prism?",
+      "photo_spot_tip_en": "Shoot from the lower steps looking up at the tilted Crystal Stone prism against clear blue subtropical skies.",
+      "applicability": {
+        "who": "Families, architecture fans, and urban-planning enthusiasts",
+        "when": "Daytime when the glass prism reflects surrounding clouds and greenery",
+        "conditions": [
+          "Direct pedestrian link from Children's Palace Metro Station"
+        ],
+        "limitations": [
+          "Audio guide only; interior science exhibition tickets or reservations are managed separately by the venue"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.03_lianhua_mountain",
+      "waypoint_id": "wp_sz_fcb_03",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "lianhua_mountain_park_skyline_axis",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 3,
+      "place_id": "pl_sz_lianhuashan",
+      "candidate_place_id": null,
+      "title_zh": "莲花山公园山顶广场：站在改革开放地标俯瞰福田天际线",
+      "title_en": "Lianhua Mountain Summit: Reform History & the Futian Skyline Axis",
+      "summary_zh": "沿着林荫步道登上莲花山山顶广场，站在城市中轴制高点南望平安金融中心与市民中心，读懂深圳经济特区四十年巨变的历史坐标。",
+      "summary_en": "Climb the shaded paths of Lianhua Mountain Park to the summit plaza, where sweeping views down Futian's central axis reveal Shenzhen's transformation since 1980.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "沿莲花山南坡林荫步道登顶至山顶广场南侧观景栏杆，面向福田摩天楼群中轴线时收听。",
+      "walking_cue_en": "Reach the southern viewing balustrade at the summit plaza of Lianhua Mountain Park, facing straight down the skyscraper corridor of Futian.",
+      "script_en": "Take a deep breath of warm subtropical air—you have just reached the symbolic vantage point of modern Shenzhen! Although Lianhua Mountain rises just over one hundred meters above sea level, its summit plaza commands one of the most dramatic urban panoramas in Asia. Look straight south along the ruler-straight central axis: the sweeping gull-wing roof of the Civic Center anchors the midground, while the tapering spire of Ping An Finance Centre pierces the sky at nearly six hundred meters beyond it. Right behind you stands the bronze statue of Deng Xiaoping striding forward, honoring the 1980 establishment of the Shenzhen Special Economic Zone and the famous 1992 Southern Tour that accelerated China's opening to global trade and innovation. It is hard to imagine today, watching the shimmering glass towers below, that when the zone was designated in August 1980, much of this basin consisted of rice paddies, lychee orchards, and dusty border roads. Notice also the sheer expanse of green canopy all around you: Shenzhen is nicknamed the City of a Thousand Parks, weaving mangrove wetlands and wooded hills directly into its dense districts. When you are ready, descend the south slope back toward the Civic Center to explore the museum of contemporary art and urban planning.",
+      "script_zh": "深吸一口温润的南国山风——你此刻正站在读懂现代深圳的最佳制高点！莲花山海拔虽仅百余米，山顶广场却拥有亚洲最具视觉冲击力的城市天际线全景之一。顺着笔直的城市中轴线向正南望去：中景是展翅欲飞的深圳市民中心大屋顶，远方则是直插云霄、高达近六百米的平安金融中心塔尖。而在你身后，迈步向前的邓小平铜像静静伫立，铭记着一九八零年深圳经济特区设立与一九九二年南方谈话开启的历史浪潮。望着眼前流光溢彩的摩天楼群，很难想象四十多年前，脚下这片盆地还大多是稻田、荔枝林与宁静的边陲小镇。同时别忽略环绕四周的葱郁绿意：深圳素有“千园之城”的美誉，将山体公园与红树林湿地紧密编织进高密度城区之中。拍完中轴线全景后，请沿南坡林荫道缓缓下山，前往造型前卫的深圳市当代艺术与城市规划馆。",
+      "insider_fact_or_story_en": "Lianhua Mountain's south lawn below the summit is one of Shenzhen's favorite weekend kite-flying meadows, framed by blooming bougainvillea nearly year-round.",
+      "family_kid_hook_en": "Try to spot the tallest needle-shaped skyscraper dead center in the skyline—that is Ping An Finance Centre, more than twice as tall as the Eiffel Tower!",
+      "photo_spot_tip_en": "Arrive thirty minutes before sunset to capture the warm golden hour fading into blue-hour tower lights along the exact north-south axis.",
+      "applicability": {
+        "who": "First-time visitors, history buffs, and skyline photographers",
+        "when": "Early morning or late afternoon sunset for cooler climbs and crisp visibility",
+        "conditions": [
+          "Free public park open daily; paved gentle slope takes 15-20 minutes on foot"
+        ],
+        "limitations": [
+          "Audio guide only; wear sun protection and carry water during humid summer months"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.04_mocape_urban_planning",
+      "waypoint_id": "wp_sz_fcb_04",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "shenzhen_mocape_contemporary_art_planning",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 4,
+      "place_id": "pl_sz_dangdai_yishu_guihua",
+      "candidate_place_id": null,
+      "title_zh": "深圳市当代艺术与城市规划馆：金属云朵里的城市蓝图",
+      "title_en": "MoCAPE: The Metallic Cloud & Shenzhen's Urban Blueprint",
+      "summary_zh": "步入造型前卫的“两馆”中庭，仰望悬空扭转的巨型镜面不锈钢“云”雕塑，透过城市规划展厅看懂一座超大型现代都市如何从零生长。",
+      "summary_en": "Step inside the sculptural MoCAPE atrium to see its swirling mirrored stainless-steel cloud and explore how Shenzhen planned a megacity from coastal marshland.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "步入福中路南侧的深圳市当代艺术与城市规划馆前广场，欣赏流线型钢网玻璃幕墙与中庭“云”结构时收听。",
+      "walking_cue_en": "Pause outside the faceted glass-and-steel facade of the Museum of Contemporary Art and Urban Planning (MoCAPE) on Fuzhong Road.",
+      "script_en": "Descending from Lianhua Mountain, you are greeted by one of the boldest architectural statements in southern China: the Shenzhen Museum of Contemporary Art and Urban Planning, widely known as MoCAPE. Designed by the Austrian firm Coop Himmelb(l)au, the building unites two separate institutions—the Contemporary Art Museum on one side and the Urban Planning Exhibition on the other—under a single dramatic undulating steel-and-glass canopy. Once you step inside the sunlit lobby, look straight up at the colossal mirrored stainless-steel sculpture nicknamed the Cloud, twisting organically through the multi-story atrium and reflecting visitors like a futuristic kaleidoscope. On the urban planning side, detailed architectural models and archival photographs trace how planners laid out Shenzhen's famous polycentric corridor: linking Luohu's early border trade, Futian's financial core, Nanshan's high-tech valleys, and Qianhai's bayfront in a single east-west belt. Even if you only spend forty minutes inside, the contrast between historic 1980s aerial surveys and today's shimmering light-up city model makes Shenzhen's rapid urban evolution immediately tangible and memorable for first-time international visitors. From MoCAPE, walk just south across the civic plaza to the Shenzhen Museum to uncover the deeper centuries of Lingnan and Hakka heritage beneath the skyscrapers.",
+      "script_zh": "走下莲花山南坡，一座极具未来雕塑感的建筑跃然眼前——深圳市当代艺术与城市规划馆，本地人亲切地简称它为“两馆”。建筑由奥地利蓝天组事务所设计，巧妙地将当代艺术馆与城市规划馆两座独立场馆收拢在同一片波浪起伏的钢网玻璃穹顶之下。步入挑高通透的序厅，请务必抬头仰望那座名为“云”的巨型镜面不锈钢雕塑，它如流动的液态金属盘旋在多层中庭之间，将人影与天光折射成科幻大片般的万花筒。在城市规划展厅里，巨幅航拍对比图与精细城市模型清晰勾勒出深圳从罗湖口岸起步、向福田金融中心、南山科技高地与前海湾区一路向西伸展的多中心组团格局。短短几十分钟的参观，便能把一座超大城市从图纸生长为现实的脉络看得清清楚楚。离开两馆后，向南穿过市民广场，我们去深圳博物馆探寻高楼背后的岭南千年历史。",
+      "insider_fact_or_story_en": "The central mirrored 'Cloud' structure inside MoCAPE is not just decorative—it houses bridges, cafes, and exhibition viewpoints spanning both museum wings.",
+      "family_kid_hook_en": "Stand underneath the giant shiny silver Cloud in the lobby and wave—can you spot your own reflection stretching across the curved metal?",
+      "photo_spot_tip_en": "Shoot upward from the ground-floor atrium escalator to capture the spiraling stainless-steel Cloud against the geometric skylight.",
+      "applicability": {
+        "who": "Architecture lovers, design enthusiasts, and curious travelers",
+        "when": "Tuesday to Sunday daytime (check official closure day, typically Monday)",
+        "conditions": [
+          "Free admission to permanent urban planning galleries with official reservation"
+        ],
+        "limitations": [
+          "Audio guide only; special temporary art exhibitions may require separate official tickets"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.05_shenzhen_museum",
+      "waypoint_id": "wp_sz_fcb_05",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "shenzhen_museum_ancient_and_reform_history",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 5,
+      "place_id": "pl_sz_shenzhen_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "深圳博物馆（历史民俗馆）：从咸头岭史前文明到特区风云",
+      "title_en": "Shenzhen Museum: From Prehistoric Coastal Roots to Special Economic Zone",
+      "summary_zh": "走进市民中心东翼的深圳博物馆历史民俗馆，打破“深圳没有历史”的误解，串联七千年史前遗址、广府客家民俗与波澜壮阔的改革开放展厅。",
+      "summary_en": "Explore Shenzhen Museum inside the Civic Center's east wing to discover 7,000 years of coastal archaeology, Hakka and Cantonese folk traditions, and the landmark Reform and Opening-up gallery.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "步入市民中心东翼的深圳博物馆（金田路馆·历史民俗）入口大厅，面向宏伟的彩色玻璃中庭时收听。",
+      "walking_cue_en": "Arrive at the east wing of Shenzhen Civic Center outside the entrance to Shenzhen Museum (History and Folk Culture).",
+      "script_en": "People often joke that Shenzhen has no history because its skyline looks brand new. Step inside the Shenzhen Museum's History and Folk Culture wing, tucked beneath the sweeping eastern wing of the Civic Center, and that myth vanishes within minutes! Archaeologists have uncovered prehistoric settlements right along Shenzhen's coast—most famously at Xiantouling—dating back roughly seven thousand years, where Neolithic communities crafted finely painted pottery and fished the Pearl River estuary. In imperial times, this strategic peninsula was known as Xin'an County, guarding the maritime approaches to Guangzhou and Hong Kong, dotted with walled Hakka villages, salt pans, and coastal watchtowers. The museum's folk-culture galleries bring those Cantonese and Hakka roots vividly to life with reconstructed ancestral halls, lion-dance drums, and traditional wedding sedan chairs. Then walk upstairs into the landmark Reform and Opening-up exhibition: here you will see actual 1980s factory punch-cards, early stock-exchange chalkboards, and the iconic wooden gavel from China's very first land-use auction in 1987. Together, these rooms reveal why Shenzhen feels so fearless—it is a coastal crossroads built on centuries of maritime trade and decades of bold experimentation. Next, hop on the metro westward to OCT for Splendid China Folk Village.",
+      "script_zh": "外地游客常笑称深圳是一座“没有历史的新城”，但只要走进市民中心东翼的深圳博物馆历史民俗馆，这个刻板印象瞬间就会被打破！早在约七千年前，深圳沿海的咸头岭先民便已在此烧制彩陶、耕海牧渔，留下了珠江口地区极为璀璨的新石器时代遗存。明清时期，这片扼守珠江入海口咽喉的土地属新安县管辖，既有繁盛的盐场海防，也孕育了独具特色的广府与客家围屋文化。在民俗展厅里，祠堂木雕、醒狮锣鼓与传统婚嫁仪仗栩栩如生；而步入楼上的改革开放史展厅，历史画风骤然加速——一九八零年代的工厂打卡机、早期股票交易黑板，以及一九八七年敲响新中国土地拍卖第一槌的木槌原件静静陈列其中。古老海洋基因与敢为天下先的拓荒精神在这里交汇。参观完毕后，请乘地铁向西前往华侨城片区，探访锦绣中华民俗村。",
+      "insider_fact_or_story_en": "The 1987 land-auction wooden gavel displayed in the Reform gallery marks a pivotal turning point in China's modern urban real-estate and infrastructure financing.",
+      "family_kid_hook_en": "Look for the colorful Cantonese lion-dance heads and traditional Hakka round-house models in the folk-culture wing!",
+      "photo_spot_tip_en": "Frame the colorful sweeping wing roof of the Civic Center from the south plaza before heading inside.",
+      "applicability": {
+        "who": "History lovers, first-time visitors, and families",
+        "when": "Tuesday to Sunday daytime (closed Mondays except public holidays)",
+        "conditions": [
+          "Free admission via official museum reservation; adjacent to Civic Center Metro Station"
+        ],
+        "limitations": [
+          "Audio guide only; check official museum hours before visiting"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.06_splendid_china_folk_village",
+      "waypoint_id": "wp_sz_fcb_06",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "splendid_china_folk_village_heritage",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 6,
+      "place_id": "pl_sz_splendid_china_folk_village",
+      "candidate_place_id": null,
+      "title_zh": "锦绣中华民俗村：微缩万里山河与多元民族建筑大观",
+      "title_en": "Splendid China Folk Village: China's Landmarks & Living Ethnic Architecture",
+      "summary_zh": "来到华侨城片区的锦绣中华民俗村，在这座创办于一九八九年的中国主题公园先驱里，欣赏精细比例的万里名胜微缩景观与多元民族村寨建筑。",
+      "summary_en": "Visit Splendid China Folk Village in Overseas Chinese Town, a 1989 pioneer of Chinese cultural parks showcasing detailed architectural miniatures and full-scale ethnic village compounds.",
+      "coordinates": {
+        "lat": 22.535,
+        "lng": 113.983611,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3493681"
+      },
+      "trigger_radius_m": 70,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "抵达地铁一号线华侨城站南侧的锦绣中华民俗村主入口广场，面向古雅红墙牌楼时收听。",
+      "walking_cue_en": "Arrive at the main entrance plaza of Splendid China Folk Village just south of OCT Metro Station.",
+      "script_en": "Riding west along Metro Line 1 brings you into Overseas Chinese Town—known locally as OCT—one of Shenzhen's leafiest cultural districts, and home to Splendid China Folk Village. When Splendid China opened in 1989, it became China's very first large-scale cultural theme park, embodying Shenzhen's early ambition to turn tourism and creative design into thriving industries. The park weaves together two complementary worlds. In the Splendid China miniature garden, master artisans recreated dozens of iconic Chinese landmarks—from the Great Wall and Terracotta Warriors to the Potala Palace and classical Suzhou gardens—at intricate scale, complete with miniature ceramic figurines and bonsai landscapes. Adjacent to it, the China Folk Culture Village shifts to full-scale architecture, presenting traditional timber stilt houses, Dai bamboo pavilions, Mongolian yurts, and Hakka earthen tulou built with authentic regional joinery. For international travelers who only have a few days in southern China, walking these shaded lakeside paths offers a lively visual primer on China's vast geographic and ethnic diversity. Throughout the afternoon, folk dancers and musicians perform regional harvest dances and traditional percussion pieces along the village squares, bringing the historic architecture warmly to life. After exploring OCT, ride a few stops southwest to Houhai to conclude our tour beside the shimmering waterfront of Shenzhen Poly Theatre.",
+      "script_zh": "搭乘地铁一号线向西驶入绿树成荫的华侨城片区，便来到了中国文化主题公园的开山之作——锦绣中华民俗村。它创办于一九八九年，见证了深圳在改革开放早期率先探索文旅融合与创意设计的先锋步伐。整座园区由两大板块交织而成：在“锦绣中华”微缩景区，工艺大师按精细比例复刻了万里长城、兵马俑、布达拉宫、莫高窟与苏州园林等数十处中华名胜，连亭台间的陶俑与盆景山水都纤毫毕现；步入紧邻的“中国民俗文化村”，尺度则瞬间切换为真实建筑，苗寨吊脚楼、傣家竹楼、蒙古包与客家土楼依湖而建，展现多民族建筑营造智慧与节庆风情。对于行程紧凑、希望一窥中国广袤山河与多元文化的入境旅人而言，这里是一堂生动直观的立体地理课。游览结束后，请继续向西南前往后海片区，在深圳保利剧院与海滨夜色中为旅程收尾。",
+      "insider_fact_or_story_en": "Opened in November 1989, Splendid China was designed by hundreds of traditional craftspeople and model makers recruited from across China.",
+      "family_kid_hook_en": "See how many famous places you can recognize in the miniature garden—you can walk from the Great Wall to the Terracotta Warriors in less than ten minutes!",
+      "photo_spot_tip_en": "Walk along the lakeside paths in the Folk Village during late afternoon when wooden stilt houses reflect cleanly in the water.",
+      "applicability": {
+        "who": "Families, cultural travelers, and visitors seeking an overview of China's regions",
+        "when": "Afternoon into early evening for cooler shade and evening stage shows",
+        "conditions": [
+          "Directly accessible via Shenzhen Metro Line 1 Overseas Chinese Town (OCT) Station"
+        ],
+        "limitations": [
+          "Audio guide only; park admission tickets are NOT included and must be purchased through official venue channels"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.shenzhen.futian_civic_bay.07_shenzhen_poly_theatre",
+      "waypoint_id": "wp_sz_fcb_07",
+      "tour_id": "tour_sz_futian_civic_bay",
+      "domain": "audio_guides",
+      "subtopic": "shenzhen_poly_theatre_houhai_bayfront",
+      "city": "shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "order": 7,
+      "place_id": "pl_sz_shenzhen_poly_theatre",
+      "candidate_place_id": null,
+      "title_zh": "深圳保利剧院与后海湾畔：水滴建筑与大湾区现代海滨收官",
+      "title_en": "Shenzhen Poly Theatre & Houhai Bay: Water-Drop Architecture on the Bay",
+      "summary_zh": "在南山后海文化广场的深圳保利剧院收官，欣赏宛如巨型水滴浮于水面的建筑造型，远眺深圳湾跨海轮廓，感受粤港澳大湾区的活力脉动。",
+      "summary_en": "Conclude in Nanshan's Houhai district at Shenzhen Poly Theatre, whose shimmering water-drop silhouette sits steps from Shenzhen Bay's breezy coastal skyline.",
+      "coordinates": {
+        "lat": 22.519325,
+        "lng": 113.933781,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q117360792"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "抵达南山后海地铁站东侧的文化广场，面向宛如巨型银白水滴的深圳保利剧院正立面时收听。",
+      "walking_cue_en": "Stand on the Houhai Cultural Plaza facing the sweeping, curved water-drop facade of Shenzhen Poly Theatre.",
+      "script_en": "Welcome to our final stop in Nanshan's vibrant Houhai district: the sweeping, sculptural Shenzhen Poly Theatre! Opened in 2007, the theatre's fluid, faceted exterior was inspired by a giant droplet of water resting gently on a reflecting pool—an apt tribute to Shenzhen's identity as a coastal bay city. Inside, a fifteen-hundred-seat grand auditorium hosts Broadway touring musicals, classical ballet, contemporary Chinese dance drama, and international symphony orchestras throughout the year. Step just a few minutes east of the plaza and you reach the breezy promenades of Shenzhen Bay and Talent Park, where the glassy headquarters of China's leading technology companies rise beside tranquil tidal waters—and on clear days, you can gaze straight across the bay toward the green hills of Hong Kong's New Territories. Think back over everything we have traced today: from Isozaki's Concert Hall and Lianhua Mountain's reform-era vista, through seven thousand years of coastal heritage at Shenzhen Museum, to this glowing bayfront stage. As evening settles over Houhai, warm lights ripple across the reflecting pool and joggers trace the coastal trail beside the calm waters of the Pearl River Delta. Shenzhen is proof that a young city can honor its roots while constantly reinventing the future. Thank you for walking Shenzhen with Go2China!",
+      "script_zh": "欢迎来到南山后海片区，在优雅灵动的深圳保利剧院为今天的深圳文化走廊之旅画上句点！这座落成于二零零七年的艺术殿堂以“海滨水滴”为灵感，流线型的银白立面轻盈浮于浅水池之上，恰如其分地呼应了深圳作为南海湾区城市的海洋气质。剧院内部拥有可容纳一千五百余人的大剧场，常年上演百老汇音乐剧、古典芭蕾、中国原创舞剧与国际交响乐演出。走出文化广场向东漫步数分钟，便是海风习习的深圳湾畔与人才公园——一侧是全球瞩目的科技企业总部大楼群，一侧是白鹭翩飞的滨海栈道，晴朗时更能隔海清晰望见香港新界的青翠山峦。回望今天的旅程：从矶崎新笔下的福田音乐厅、莲花山顶的改革中轴，到深圳博物馆的七千年海岸记忆，再到眼前这座活力四射的大湾区海滨舞台，深圳用四十年光阴证明了创新与人文可以并肩前行。感谢您与 Go2China 同行！",
+      "insider_fact_or_story_en": "From Houhai's waterfront promenade just east of Poly Theatre, walkers can enjoy uninterrupted sunset views across Shenzhen Bay toward Hong Kong.",
+      "family_kid_hook_en": "Look at the theatre's curved shell from the side—does it remind you of a giant silver seashell or a spaceship landing by the sea?",
+      "photo_spot_tip_en": "Capture the illuminated Poly Theatre facade at dusk reflected in its shallow plaza pool, then walk east to Talent Park for the bayfront skyline.",
+      "applicability": {
+        "who": "All travelers concluding a day in Futian and Nanshan",
+        "when": "Late afternoon into evening for sunset bay views and illuminated architecture",
+        "conditions": [
+          "Direct access via Shenzhen Metro Line 2 or Line 11 Houhai Station"
+        ],
+        "limitations": [
+          "Audio guide only; theatre performance tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.sz.gov.cn/en_szgov/",
+        "https://www.shenzhenmuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/",
+          "publisher": "Shenzhen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen municipal portal covering Futian civic architecture, reform-and-opening history, and public cultural venues."
+        },
+        {
+          "url": "https://www.shenzhenmuseum.com/",
+          "publisher": "Shenzhen Museum",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Museum portal detailing exhibitions on Shenzhen's ancient maritime roots and modern Special Economic Zone history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}
