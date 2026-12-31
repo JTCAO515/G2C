@@ -39,6 +39,52 @@ DELINK_ORDERS_SQL = (
 )
 LINKED_ORDERS_SQL = 'SELECT 1 FROM public.cj_commerce_orders WHERE user_id = %s LIMIT 1'
 
+DELINK_WEB_CHECKOUTS_SQL = (
+    "UPDATE public.cj_commerce_web_checkouts "
+    "SET user_id = NULL, client_secret = '[ERASED]', "
+    "erased_at = clock_timestamp(), updated_at = clock_timestamp() "
+    "WHERE user_id = %s"
+)
+LINKED_WEB_CHECKOUTS_SQL = 'SELECT 1 FROM public.cj_commerce_web_checkouts WHERE user_id = %s LIMIT 1'
+
+DELINK_COUPONS_SQL = (
+    "UPDATE public.cj_commerce_coupons "
+    "SET user_id = NULL, erased_at = clock_timestamp(), updated_at = clock_timestamp() "
+    "WHERE user_id = %s"
+)
+LINKED_COUPONS_SQL = 'SELECT 1 FROM public.cj_commerce_coupons WHERE user_id = %s LIMIT 1'
+
+DELINK_ENTITLEMENTS_OWNER_SQL = (
+    "UPDATE public.cj_commerce_entitlements "
+    "SET user_id = NULL, companion_user_id = NULL, "
+    "erased_at = clock_timestamp(), updated_at = clock_timestamp() "
+    "WHERE user_id = %s"
+)
+DELINK_ENTITLEMENTS_COMPANION_SQL = (
+    "UPDATE public.cj_commerce_entitlements "
+    "SET companion_user_id = NULL, companion_erased_at = clock_timestamp(), updated_at = clock_timestamp() "
+    "WHERE companion_user_id = %s"
+)
+LINKED_ENTITLEMENTS_SQL = (
+    'SELECT 1 FROM public.cj_commerce_entitlements WHERE user_id = %s OR companion_user_id = %s LIMIT 1'
+)
+
+DELINK_VOICE_LEDGER_SQL = (
+    "UPDATE public.cj_voice_ledger "
+    "SET account_id = NULL, erased_at = clock_timestamp() "
+    "WHERE account_id = %s"
+)
+LINKED_VOICE_LEDGER_SQL = 'SELECT 1 FROM public.cj_voice_ledger WHERE account_id = %s LIMIT 1'
+
+DELETE_VOICE_LOTS_SQL = 'DELETE FROM public.cj_voice_lots WHERE account_id = %s'
+LINKED_VOICE_LOTS_SQL = 'SELECT 1 FROM public.cj_voice_lots WHERE account_id = %s LIMIT 1'
+
+DELETE_VOICE_SESSIONS_SQL = 'DELETE FROM public.cj_voice_sessions WHERE account_id = %s'
+LINKED_VOICE_SESSIONS_SQL = 'SELECT 1 FROM public.cj_voice_sessions WHERE account_id = %s LIMIT 1'
+
+DELETE_VOICE_WALLETS_SQL = 'DELETE FROM public.cj_voice_wallets WHERE account_id = %s'
+LINKED_VOICE_WALLETS_SQL = 'SELECT 1 FROM public.cj_voice_wallets WHERE account_id = %s LIMIT 1'
+
 # Backward-compatible aliases for callers importing module-level SQL constants.
 DELINK_SQL = DELINK_ORDERS_SQL
 LINKED_SQL = LINKED_ORDERS_SQL
@@ -97,14 +143,36 @@ class CommerceOrdersHook:
             )
             has_deposits = _table_exists(cur, 'public.cj_commerce_experience_deposits')
             has_receipts = _table_exists(cur, 'public.cj_commerce_expense_receipts')
+            has_web_checkouts = _table_exists(cur, 'public.cj_commerce_web_checkouts')
+            has_coupons = _table_exists(cur, 'public.cj_commerce_coupons')
+            has_entitlements = _table_exists(cur, 'public.cj_commerce_entitlements')
+            has_voice_ledger = _table_exists(cur, 'public.cj_voice_ledger')
+            has_voice_lots = _table_exists(cur, 'public.cj_voice_lots')
+            has_voice_sessions = _table_exists(cur, 'public.cj_voice_sessions')
+            has_voice_wallets = _table_exists(cur, 'public.cj_voice_wallets')
 
-            # Fixed lock order: cj_commerce_orders -> cj_commerce_experience_deposits -> cj_commerce_expense_receipts
-            # (matches runtime orders -> deposits lock order, eliminating any theoretical AB-BA deadlock).
+            # Fixed lock order: orders -> deposits -> receipts -> web_checkouts -> coupons ->
+            # entitlements -> voice_lots -> voice_ledger -> voice_sessions -> voice_wallets.
             cur.execute(DELINK_ORDERS_SQL, (self.scope,))
             if has_deposits:
                 cur.execute(DELINK_DEPOSITS_SQL, (self.scope,))
             if has_receipts:
                 cur.execute(DELINK_RECEIPTS_SQL, (self.scope,))
+            if has_web_checkouts:
+                cur.execute(DELINK_WEB_CHECKOUTS_SQL, (self.scope,))
+            if has_coupons:
+                cur.execute(DELINK_COUPONS_SQL, (self.scope,))
+            if has_entitlements:
+                cur.execute(DELINK_ENTITLEMENTS_OWNER_SQL, (self.scope,))
+                cur.execute(DELINK_ENTITLEMENTS_COMPANION_SQL, (self.scope,))
+            if has_voice_lots:
+                cur.execute(DELETE_VOICE_LOTS_SQL, (self.scope,))
+            if has_voice_ledger:
+                cur.execute(DELINK_VOICE_LEDGER_SQL, (self.scope,))
+            if has_voice_sessions:
+                cur.execute(DELETE_VOICE_SESSIONS_SQL, (self.scope,))
+            if has_voice_wallets:
+                cur.execute(DELETE_VOICE_WALLETS_SQL, (self.scope,))
 
             if cur.execute(LINKED_ORDERS_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('commerce orders cleanup unconfirmed')
@@ -112,6 +180,20 @@ class CommerceOrdersHook:
                 raise Denied('commerce experience deposits cleanup unconfirmed')
             if has_receipts and cur.execute(LINKED_RECEIPTS_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('commerce expense receipts cleanup unconfirmed')
+            if has_web_checkouts and cur.execute(LINKED_WEB_CHECKOUTS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('commerce web checkouts cleanup unconfirmed')
+            if has_coupons and cur.execute(LINKED_COUPONS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('commerce coupons cleanup unconfirmed')
+            if has_entitlements and cur.execute(LINKED_ENTITLEMENTS_SQL, (self.scope, self.scope)).fetchone() is not None:
+                raise Denied('commerce entitlements cleanup unconfirmed')
+            if has_voice_lots and cur.execute(LINKED_VOICE_LOTS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('voice lots cleanup unconfirmed')
+            if has_voice_ledger and cur.execute(LINKED_VOICE_LEDGER_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('voice ledger cleanup unconfirmed')
+            if has_voice_sessions and cur.execute(LINKED_VOICE_SESSIONS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('voice sessions cleanup unconfirmed')
+            if has_voice_wallets and cur.execute(LINKED_VOICE_WALLETS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('voice wallets cleanup unconfirmed')
             return record_result(cur, request, 'confirmed')
 
     def reconcile(self, request):

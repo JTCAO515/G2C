@@ -75,6 +75,14 @@ MIGRATION_UNREGISTERED_ALLOWLIST: dict[str, str] = {
     'cj_proactive_preferences': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
     'cj_proactive_events': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
     'cj_proactive_advisories': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
+    'cj_commerce_entitlements': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_commerce_coupons': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_commerce_promo_ledger': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_commerce_web_checkouts': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_voice_wallets': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_voice_ledger': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_voice_lots': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_voice_sessions': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
 }
 
 # Non-content / irreversible fence / bounded cleanup-control / retention-purged tables that intentionally

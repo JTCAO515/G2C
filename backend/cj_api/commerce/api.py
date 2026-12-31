@@ -39,6 +39,7 @@ from .affiliate.links import UnsafeDestinationError, build_affiliate_link
 from .affiliate.router import AffiliateClickRecord, ClickRecorder
 from .coupons import (
     CouponComplianceError,
+    CouponEngineProtocol,
     CouponValidationError,
     MemberCouponEngine,
     forbid_iap_physical_mix,
@@ -66,13 +67,22 @@ from .trip_pass import (
     InMemoryTripPassStore,
     TRIP_PASS_CATALOG,
     TripPassComplianceError,
+    TripPassStore,
     X5cAppleStoreKitJwsVerifier,
 )
 from .web_checkout import (
     WebCheckoutNotConfiguredError,
     WebCheckoutService,
+    WebCheckoutSessionStore,
     WebCheckoutValidationError,
     WebPaymentRail,
+)
+from ..voice_wallet import (
+    InMemoryVoiceWalletService,
+    VoiceWalletCaller,
+    VoiceWalletHttpServices,
+    VoiceWalletPort,
+    register_voice_wallet_routes,
 )
 from ..trip_share import (
     InMemoryTripShareRepository,
@@ -369,12 +379,15 @@ class CommerceServices:
     stripe_client: StripeCheckoutClient | None = None
     airwallex_client: AirwallexHKCheckoutClient | None = None
     apple_jws_verifier: AppleTransactionJwsVerifier | None = None
-    trip_pass_store: InMemoryTripPassStore = field(default_factory=InMemoryTripPassStore)
+    voice_pack_jws_verifier: AppleTransactionJwsVerifier | None = None
+    trip_pass_store: TripPassStore = field(default_factory=InMemoryTripPassStore)
     sourcing_pro_store: InMemorySourcingProStore = field(default_factory=InMemorySourcingProStore)
-    coupon_engine: MemberCouponEngine = field(default_factory=MemberCouponEngine)
+    coupon_engine: CouponEngineProtocol = field(default_factory=MemberCouponEngine)
     handoff_store: WebToAppHandoffStore = field(default_factory=WebToAppHandoffStore)
     trip_share_repo: InMemoryTripShareRepository = field(default_factory=InMemoryTripShareRepository)
+    web_checkout_session_store: WebCheckoutSessionStore | None = None
     web_checkout_service: WebCheckoutService | None = None
+    voice_wallet_service: VoiceWalletPort | None = None
     click_recorder: ClickRecorder | None = None
     capability_registry: CapabilityRegistry = field(default_factory=CapabilityRegistry)
     env_provider: Callable[[], Mapping[str, str]] = field(default_factory=lambda: (lambda: os.environ))
@@ -1693,7 +1706,11 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
         if deposit_repo is not None and order.fulfillment_status is OrderStatus.REFUNDED:
             deposit_repo.cancel_if_unredeemed(order_repo=services.order_repo, order_id=order.order_id, now=now)
-        services.coupon_engine.reverse_redemptions_for_order(order.order_id, now=now)
+        services.coupon_engine.reverse_redemptions_for_order(
+            order.order_id,
+            now=now,
+            caller_user_id=order.user_id,
+        )
         _reverse_order_commissions(
             services.ledger_service,
             order=order,
@@ -2108,6 +2125,26 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         }
 
     # ------------------------------------------------------------------
+    # Build 115 Track A: Single shared VoiceWalletPort instance wired across WebCheckoutService,
+    # Trip Pass Apple IAP sync, and `/v1/voice/wallet/*` HTTP routes so default in-memory setups
+    # never split balances across separate instances.
+    # ------------------------------------------------------------------
+    _existing_wc_wallet = (
+        getattr(services.web_checkout_service, '_voice_wallet_port', None)
+        if services.web_checkout_service is not None
+        else None
+    )
+    shared_voice_wallet: VoiceWalletPort = (
+        services.voice_wallet_service
+        if services.voice_wallet_service is not None
+        else (
+            _existing_wc_wallet
+            if _existing_wc_wallet is not None
+            else InMemoryVoiceWalletService()
+        )
+    )
+
+    # ------------------------------------------------------------------
     # B110-5: Shared WebCheckoutService instance (wired BEFORE stripe_webhook so Stripe HK/US
     # webhooks for `wc_*` web checkout sessions route seamlessly into web_checkout).
     # ------------------------------------------------------------------
@@ -2115,6 +2152,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         trip_pass_store=services.trip_pass_store,
         coupon_engine=services.coupon_engine,
         handoff_store=services.handoff_store,
+        session_store=services.web_checkout_session_store,
+        voice_wallet_port=shared_voice_wallet,
         airwallex_client=services.airwallex_client,
         stripe_client=services.stripe_client,
         order_repo=services.order_repo,
@@ -2400,7 +2439,11 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 elif dep is not None and dep.voucher_status == 'issued' and target is OrderStatus.REFUNDED:
                     deposit_repo.cancel_if_unredeemed(order_repo=services.order_repo, order_id=order.order_id, now=now)
 
-            services.coupon_engine.reverse_redemptions_for_order(order.order_id, now=now)
+            services.coupon_engine.reverse_redemptions_for_order(
+                order.order_id,
+                now=now,
+                caller_user_id=order.user_id,
+            )
             _reverse_order_commissions(
                 services.ledger_service,
                 order=order,
@@ -2764,6 +2807,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         if not (switches.enabled and switches.trip_pass_enabled):
             raise HTTPException(status_code=503, detail='trip_pass_disabled')
         _require_persistent_store_if_multi_worker(services.trip_pass_store, env)
+        _require_persistent_store_if_multi_worker(services.coupon_engine, env)
+        _require_persistent_store_if_multi_worker(shared_voice_wallet, env)
         verifier = services.apple_jws_verifier or X5cAppleStoreKitJwsVerifier.from_env(env)
         if verifier is None:
             raise HTTPException(status_code=503, detail='apple_iap_verifier_not_configured')
@@ -2775,10 +2820,28 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 verified_tx=verified_tx,
             )
             if entitlement.revoked_at is not None:
-                services.coupon_engine.void_unredeemed_for_entitlement(entitlement.entitlement_id, now=now)
+                services.coupon_engine.void_unredeemed_for_entitlement(
+                    entitlement.entitlement_id,
+                    now=now,
+                    caller_user_id=caller.user_id,
+                )
+                shared_voice_wallet.revoke_trip_pass_minutes(
+                    account_id=caller.user_id,
+                    entitlement_id=entitlement.entitlement_id,
+                    apple_transaction_id=verified_tx.transaction_id,
+                    now=now,
+                )
                 coupons = services.coupon_engine.list_for_user(caller.user_id)
             elif entitlement.is_active(now):
                 coupons = services.coupon_engine.issue_for_entitlement(entitlement, now=now)
+                shared_voice_wallet.grant_trip_pass_minutes(
+                    account_id=caller.user_id,
+                    sku_id=entitlement.sku_id,
+                    entitlement_id=entitlement.entitlement_id,
+                    expires_at=entitlement.expires_at,
+                    apple_transaction_id=verified_tx.transaction_id,
+                    now=now,
+                )
             else:
                 coupons = services.coupon_engine.list_for_user(caller.user_id)
         except AppleIapVerifierNotConfiguredError as exc:
@@ -2823,6 +2886,9 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
     @app.get('/v1/commerce/trip-pass/entitlement')
     def get_trip_pass_entitlement(request: Request) -> dict[str, object]:
         caller = _require_caller(services, request)
+        env = services.env_provider()
+        _require_persistent_store_if_multi_worker(services.trip_pass_store, env)
+        _require_persistent_store_if_multi_worker(services.coupon_engine, env)
         now = services.clock()
         active = services.trip_pass_store.active_entitlement_for_user(caller.user_id, now=now)
         coupons = services.coupon_engine.list_for_user(caller.user_id)
@@ -3104,6 +3170,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         _enforce_rate_limit(services, 'handoff_qr', caller.user_id)
         env = services.env_provider()
         _require_persistent_store_if_multi_worker(services.handoff_store, env)
+        _require_persistent_store_if_multi_worker(services.trip_pass_store, env)
+        _require_persistent_store_if_multi_worker(services.coupon_engine, env)
         now = services.clock()
         try:
             record = services.handoff_store.redeem(
@@ -3309,6 +3377,29 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             content=payload,
             headers={'Cache-Control': 'private, no-store'},
         )
+
+    # ------------------------------------------------------------------
+    # Build 115 Track A: Mount Call Lio Voice Minutes Wallet HTTP routes
+    # (fail-closed 503 while CJ_VOICE_WALLET_ENABLED is off).
+    # ------------------------------------------------------------------
+    def _wallet_auth(req: Request) -> VoiceWalletCaller | None:
+        if services.auth_verifier is None:
+            return None
+        identity = services.auth_verifier(req)
+        if identity is None or not identity.user_id:
+            return None
+        return VoiceWalletCaller(account_id=identity.user_id, is_admin=identity.is_admin)
+
+    register_voice_wallet_routes(
+        app,
+        VoiceWalletHttpServices(
+            wallet=shared_voice_wallet,
+            apple_jws_verifier=services.voice_pack_jws_verifier,
+            auth_verifier=_wallet_auth,
+            env_provider=services.env_provider,
+            clock=services.clock,
+        ),
+    )
 
 
 def create_commerce_app(services: CommerceServices) -> FastAPI:
