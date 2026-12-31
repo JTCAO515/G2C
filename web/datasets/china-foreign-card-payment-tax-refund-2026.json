@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
   "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 26,
@@ -338,7 +338,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "海外旅客社区实操经验：防风控锁号、发卡行报备与双App双卡互备策略",
       "title_en": "Traveler Community Tips: Preventing App Blocks, Bank Travel Notices & Dual-App/Dual-Card Backups",
@@ -789,7 +789,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "国务院与中国人民银行外籍来华支付便利化顶层框架（国办发〔2024〕10号及2026最新指南）",
       "title_en": "State Council & PBOC Inbound Visitor Payment Framework (Document No. 10 & 2026 Official Guide)",
@@ -863,7 +863,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京地铁全路网（含首都/大兴机场线）五大卡组织外卡直接拍卡过闸",
       "title_en": "Beijing Subway Full-Network Contactless Tap-to-Ride Across All 5 Major Card Networks",
@@ -930,7 +930,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "成都地铁（2025年7月起）与广州地铁（2025年10月起）全网外卡拍卡过闸实操",
       "title_en": "Chengdu Metro (July 2025) & Guangzhou Metro (October 2025) Contactless Foreign Card Tap-to-Ride",
@@ -1742,7 +1742,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广州白云机场（CAN）扫码快验与深圳宝安机场（SZX，24小时服务）及深圳六大退税口岸",
       "title_en": "Guangzhou Baiyun (CAN) QR Verification & Shenzhen's 24-Hour SZX Airport Plus 6 Tax-Refund Ports",
@@ -1972,13 +1972,13 @@
       "domain": "policies_safety",
       "subtopic": "customs_baggage_cash",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "进出境现金申报红线：人民币 ¥20,000 限额与外币折合 US$5,000 申报",
       "title_en": "China Customs Cash Limits: RMB 20,000 Cap & US$5,000 Foreign Currency Declaration",
@@ -2037,7 +2037,7 @@
       "domain": "policies_safety",
       "subtopic": "customs_tax_refund",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -2110,7 +2110,7 @@
       "domain": "policies_safety",
       "subtopic": "customs_tax_refund",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -2183,7 +2183,7 @@
       "domain": "policies_safety",
       "subtopic": "customs_tax_refund",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",

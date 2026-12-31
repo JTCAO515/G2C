@@ -3,7 +3,7 @@
 > Horaires exacts d’ouverture des ventes (heure de Pékin), fermetures du lundi/mardi et acceptation du passeport sur 49 sites vérifiés.
 
 - Canonical HTML: https://go2china.space/fr/guides/book-china-attractions-foreign-passport
-- Dernière vérification: 2026-12-30
+- Dernière vérification: 2027-01-01
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

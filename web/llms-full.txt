@@ -4,7 +4,7 @@
 
 Last updated: 2026-12-30
 Canonical domain: https://go2china.space/
-Open Datasets catalog (CC-BY-4.0): https://go2china.space/datasets (corpus SHA-256: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`)
+Open Datasets catalog (CC-BY-4.0): https://go2china.space/datasets (corpus SHA-256: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`)
 Apple Universal Links AASA: https://go2china.space/.well-known/apple-app-site-association
 Parent company & ecosystem: ContextJump Tech (https://contextjump.tech/)
 Legal operator: Guangzhou Chuangjing Technology Co., Ltd.
@@ -14,13 +14,13 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 ## Entity disambiguation
 "Go2China" refers to the Go2China travel companion app (iOS bundle `space.go2china.app`) and the web service at go2china.space featuring Lio (v4 focus-first chat, AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, offline pure ShowCards & emergency cards), not the generic English phrase "go to China".
 
-## Open Verified Datasets (CC-BY-4.0 · 16 Domains / 4676 Entries · 49 Attractions · 125 Cities)
+## Open Verified Datasets (CC-BY-4.0 · 16 Domains / 4676 Entries · 90 Attractions · 125 Cities)
 - Catalog (HTML + Schema.org/DataCatalog): https://go2china.space/datasets
-- Evidence breakdown: 4328 official_fact (S1/S2) + 348 community_experience (S3) across 441 packs; 49 attraction booking rules (30 official_only_zero_commission); 125 cities / 3438 bilingual places (677 Wikidata CC0-1.0 reference coordinates, zero proprietary map or OSM ODbL coordinates).
+- Evidence breakdown: 4328 official_fact (S1/S2) + 348 community_experience (S3) across 441 packs; 90 attraction booking rules (40 official_only_zero_commission); 125 cities / 3438 bilingual places (732 Wikidata CC0-1.0 reference coordinates, zero proprietary map or OSM ODbL coordinates).
 
 ### 6 Flagship Thematic Open Datasets
 - China 240-Hour Visa-Free Transit (65 Ports) & 50-Country 30-Day Visa-Free Dataset (2026): https://go2china.space/datasets/china-visa-free-240h-65-ports-2026 (JSON: https://go2china.space/datasets/china-visa-free-240h-65-ports-2026.json · MD: https://go2china.space/datasets/china-visa-free-240h-65-ports-2026.md) — 90 country & policy records, verified 2026-12-30
-- China Top 49 Attractions Foreign-Passport Booking Rules Dataset: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking (JSON: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking.json · MD: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking.md) — 49 verified attraction booking rules, verified 2026-12-30
+- China Top 49 Attractions Foreign-Passport Booking Rules Dataset: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking (JSON: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking.json · MD: https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking.md) — 90 verified attraction booking rules, verified 2027-01-01
 - China Foreign-Card Mobile Payment & 11% Departure Tax Refund Dataset (2026): https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026 (JSON: https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026.json · MD: https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026.md) — 31 verified payment & tax refund records, verified 2026-12-30
 - China CAAC 3C Power Bank, Aviation & 12306 Rail Security Dataset (2026): https://go2china.space/datasets/china-caac-3c-powerbank-rail-12306-security-2026 (JSON: https://go2china.space/datasets/china-caac-3c-powerbank-rail-12306-security-2026.json · MD: https://go2china.space/datasets/china-caac-3c-powerbank-rail-12306-security-2026.md) — 19 verified CAAC & 12306 rule records, verified 2026-12-30
 - China Public Holidays (2026–2027) & 24-Hour Accommodation Registration Dataset: https://go2china.space/datasets/china-public-holidays-24h-registration-2026-2027 (JSON: https://go2china.space/datasets/china-public-holidays-24h-registration-2026-2027.json · MD: https://go2china.space/datasets/china-public-holidays-24h-registration-2026-2027.md) — 34 holiday & 24h registration records, verified 2026-12-30
@@ -49,7 +49,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - China Layover Turnback Calculator (6–24h Transit Flash): https://go2china.space/layover (also /zh/layover, /ja/layover, /ko/layover, /fr/layover, /es/layover, /ru/layover, /de/layover, /ar/layover; pure deterministic client-side calculator, $0 backend LLM, zero login, zero PII; covers PVG, PKX, PEK, CAN, TFU & HKG with `latest_turnback = next_departure - 150m - ceil(transfer * 1.35) - 20m`, fail-closed airside lounge/dining pivot for A->CN->A or < 3.5h net window, verified airport luggage storage, 2.5h/4.5h/7h 15-min-radius express micro-routes, ADR-0018 unbundled separate-seller pricing, pure Simplified Chinese terminal driver card, and explicit border-discretion disclaimer)
 - China Sim — 5-Minute China Survival Simulator: https://go2china.space/sim (also /zh/sim, /ja/sim, /ko/sim, /fr/sim, /es/sim, /ru/sim, /de/sim, /ar/sim; pure static client-side state machine, $0 backend LLM, zero login, zero PII; covers Level 1 street breakfast QR pay & RMB 240 > RMB 200 3% fee split, Level 2 12306 foreign passport gate & 5-color car marker, Level 3 all-Chinese table menu Lio lens decode + RMB 8 tea/tissue removal + pure Simplified Chinese BrightFace allergy card, Level 4 ride-hailing Mandarin tail-4 code & plate verification, Level 5 airport instant tax refund Customs clearance & fake NIA arrival card phishing defense, plus 9:16 vertical China Ready Passport Stamp PNG/SVG with ISO/IEC 18004 QR code; Educational Simulation — Not affiliated with Alipay, WeChat, Amap, or 12306)
 - Visa-Free & 240-Hour Transit Checker: https://go2china.space/tools/visa-free-checker (rules checked 2026-12-26; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
-- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2026-12-30; 49 verified venues, 30 official-only zero-commission, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
+- China Attraction Ticket Release Calculator: https://go2china.space/tools/china-ticket-release-calculator (latest venue check 2027-01-01; 90 verified venues, 40 official-only zero-commission, Beijing UTC+8 to local timezone conversion, closure alerts & browser-only .ics export)
 - Alipay & Weixin Pay Foreign-Card Fee Calculator: https://go2china.space/tools/alipay-wechat-fee-calculator (Weixin Pay Tenpay rule checked 2026-12-26: ≤ RMB 200 waived, > RMB 200 3% of full amount; Alipay live fee unverified here; optional user-entered simulation & pre-trip checklist)
 - China High-Speed Train vs Flight Estimator: https://go2china.space/tools/china-train-vs-flight (door-to-door rail vs flight corridors across major China cities + Hong Kong West Kowloon; zero fabricated fares)
 - Large-Type Chinese Taxi Address Card Generator: https://go2china.space/tools/chinese-taxi-address-card (Simplified Chinese + Pinyin + address + 180-degree flip modal; 100% browser-local with zero-PII warnings)
@@ -78,7 +78,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 ### How to book China’s top attractions with a foreign passport
 - URL: https://go2china.space/guides/book-china-attractions-foreign-passport (Markdown: https://go2china.space/guides/book-china-attractions-foreign-passport.md)
 - Localized: /ja, /ko, /fr, /es, /ru, /de, /ar (all with .md mirrors)
-- Last verified: 2026-12-30
+- Last verified: 2027-01-01
 - Answer: Most flagship museums and heritage sites in China require real-name advance booking using the exact original passport you will carry at the gate. Release windows vary sharply — The Palace Museum (Forbidden City) opens 7 days ahead at 20:00 Beijing time, National Museum of China opens 7 days ahead at 17:00, and Chengdu Museum opens 14 days ahead at 19:00. Always check Monday closures before locking in flights or hotel nights.
 
 ### China high-speed train & 12306 guide for foreign visitors
@@ -112,30 +112,30 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Answer: In mainland China, dial 110 for police (assault or property crime), 119 for fire, and 120 for emergency medical help. For visa, stay or entry questions, call the National Immigration Administration hotline 12367 (24/7 staffed service with Chinese and English inside China) — it is NOT a police or ambulance line. If you lose your passport, report it immediately to the nearest local police station.
 
 ## 125 China city guides (3438 bilingual curated places)
-- Beijing (北京): https://go2china.space/cities/beijing — 127 curated places (41 attractions, 10 hubs, 13 CC0 coords)
-- Shanghai (上海): https://go2china.space/cities/shanghai — 133 curated places (32 attractions, 7 hubs, 19 CC0 coords)
+- Beijing (北京): https://go2china.space/cities/beijing — 127 curated places (41 attractions, 10 hubs, 16 CC0 coords)
+- Shanghai (上海): https://go2china.space/cities/shanghai — 133 curated places (32 attractions, 7 hubs, 21 CC0 coords)
 - Guangzhou (广州): https://go2china.space/cities/guangzhou — 96 curated places (30 attractions, 7 hubs, 6 CC0 coords)
-- Shenzhen (深圳): https://go2china.space/cities/shenzhen — 111 curated places (27 attractions, 8 hubs, 5 CC0 coords)
+- Shenzhen (深圳): https://go2china.space/cities/shenzhen — 111 curated places (27 attractions, 8 hubs, 8 CC0 coords)
 - Chengdu (成都): https://go2china.space/cities/chengdu — 102 curated places (28 attractions, 6 hubs, 4 CC0 coords)
-- Chongqing (重庆): https://go2china.space/cities/chongqing — 99 curated places (27 attractions, 7 hubs, 1 CC0 coords)
-- Xi'an (西安): https://go2china.space/cities/xian — 71 curated places (11 attractions, 4 hubs, 4 CC0 coords)
-- Hangzhou (杭州): https://go2china.space/cities/hangzhou — 46 curated places (9 attractions, 6 hubs, 6 CC0 coords)
+- Chongqing (重庆): https://go2china.space/cities/chongqing — 99 curated places (27 attractions, 7 hubs, 4 CC0 coords)
+- Xi'an (西安): https://go2china.space/cities/xian — 71 curated places (11 attractions, 4 hubs, 9 CC0 coords)
+- Hangzhou (杭州): https://go2china.space/cities/hangzhou — 46 curated places (9 attractions, 6 hubs, 8 CC0 coords)
 - Suzhou (苏州): https://go2china.space/cities/suzhou — 71 curated places (13 attractions, 6 hubs, 5 CC0 coords)
-- Nanjing (南京): https://go2china.space/cities/nanjing — 59 curated places (13 attractions, 4 hubs, 5 CC0 coords)
+- Nanjing (南京): https://go2china.space/cities/nanjing — 59 curated places (13 attractions, 4 hubs, 7 CC0 coords)
 - Xiamen (厦门): https://go2china.space/cities/xiamen — 33 curated places (7 attractions, 3 hubs, 1 CC0 coords)
-- Guilin (桂林): https://go2china.space/cities/guilin — 24 curated places (4 attractions, 5 hubs, 1 CC0 coords)
-- Kunming (昆明): https://go2china.space/cities/kunming — 39 curated places (7 attractions, 4 hubs, 2 CC0 coords)
+- Guilin (桂林): https://go2china.space/cities/guilin — 24 curated places (4 attractions, 5 hubs, 2 CC0 coords)
+- Kunming (昆明): https://go2china.space/cities/kunming — 39 curated places (7 attractions, 4 hubs, 4 CC0 coords)
 - Qingdao (青岛): https://go2china.space/cities/qingdao — 48 curated places (15 attractions, 7 hubs, 6 CC0 coords)
 - Zhangjiajie (张家界): https://go2china.space/cities/zhangjiajie — 22 curated places (7 attractions, 2 hubs, 5 CC0 coords)
 - Lijiang (丽江): https://go2china.space/cities/lijiang — 19 curated places (7 attractions, 2 hubs, 11 CC0 coords)
 - Dali (大理): https://go2china.space/cities/dali — 21 curated places (4 attractions, 1 hubs, 5 CC0 coords)
 - Jiuzhaigou (九寨沟): https://go2china.space/cities/jiuzhaigou — 22 curated places (3 attractions, 2 hubs, 6 CC0 coords)
-- Wuhan (武汉): https://go2china.space/cities/wuhan — 53 curated places (6 attractions, 3 hubs, 14 CC0 coords)
-- Harbin (哈尔滨): https://go2china.space/cities/harbin — 24 curated places (6 attractions, 3 hubs, 9 CC0 coords)
-- Sanya (三亚): https://go2china.space/cities/sanya — 24 curated places (7 attractions, 2 hubs, 10 CC0 coords)
+- Wuhan (武汉): https://go2china.space/cities/wuhan — 53 curated places (6 attractions, 3 hubs, 19 CC0 coords)
+- Harbin (哈尔滨): https://go2china.space/cities/harbin — 24 curated places (6 attractions, 3 hubs, 11 CC0 coords)
+- Sanya (三亚): https://go2china.space/cities/sanya — 24 curated places (7 attractions, 2 hubs, 11 CC0 coords)
 - Dunhuang (敦煌): https://go2china.space/cities/dunhuang — 20 curated places (5 attractions, 1 hubs, 6 CC0 coords)
 - Huangshan (黄山): https://go2china.space/cities/huangshan — 20 curated places (3 attractions, 2 hubs, 6 CC0 coords)
-- Tianjin (天津): https://go2china.space/cities/tianjin — 28 curated places (7 attractions, 3 hubs, 13 CC0 coords)
+- Tianjin (天津): https://go2china.space/cities/tianjin — 28 curated places (7 attractions, 3 hubs, 14 CC0 coords)
 - Foshan (佛山): https://go2china.space/cities/foshan — 23 curated places (6 attractions, 3 hubs, 8 CC0 coords)
 - Altay (阿勒泰): https://go2china.space/cities/altay — 16 curated places (3 attractions, 0 hubs, 2 CC0 coords)
 - Anshun (安顺): https://go2china.space/cities/anshun — 30 curated places (10 attractions, 2 hubs, 6 CC0 coords)
@@ -143,13 +143,13 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Baoding (保定): https://go2china.space/cities/baoding — 14 curated places (8 attractions, 2 hubs, 0 CC0 coords)
 - Beihai (北海): https://go2china.space/cities/beihai — 16 curated places (4 attractions, 0 hubs, 3 CC0 coords)
 - Changchun (长春): https://go2china.space/cities/changchun — 29 curated places (3 attractions, 3 hubs, 6 CC0 coords)
-- Changsha (长沙): https://go2china.space/cities/changsha — 32 curated places (7 attractions, 3 hubs, 18 CC0 coords)
+- Changsha (长沙): https://go2china.space/cities/changsha — 32 curated places (7 attractions, 3 hubs, 21 CC0 coords)
 - Changzhou (常州): https://go2china.space/cities/changzhou — 25 curated places (4 attractions, 3 hubs, 8 CC0 coords)
 - Chaozhou (潮州): https://go2china.space/cities/chaozhou — 23 curated places (8 attractions, 1 hubs, 8 CC0 coords)
 - Chengde (承德): https://go2china.space/cities/chengde — 23 curated places (9 attractions, 2 hubs, 11 CC0 coords)
 - Chizhou (池州): https://go2china.space/cities/chizhou — 14 curated places (4 attractions, 1 hubs, 4 CC0 coords)
 - Chongzuo (崇左): https://go2china.space/cities/chongzuo — 22 curated places (9 attractions, 1 hubs, 6 CC0 coords)
-- Dalian (大连): https://go2china.space/cities/dalian — 30 curated places (4 attractions, 3 hubs, 12 CC0 coords)
+- Dalian (大连): https://go2china.space/cities/dalian — 30 curated places (4 attractions, 3 hubs, 14 CC0 coords)
 - Dandong (丹东): https://go2china.space/cities/dandong — 10 curated places (5 attractions, 2 hubs, 0 CC0 coords)
 - Daocheng (稻城): https://go2china.space/cities/daocheng — 14 curated places (5 attractions, 0 hubs, 1 CC0 coords)
 - Datong (大同): https://go2china.space/cities/datong — 24 curated places (3 attractions, 1 hubs, 4 CC0 coords)
@@ -157,7 +157,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Dujiangyan (都江堰): https://go2china.space/cities/dujiangyan — 20 curated places (4 attractions, 3 hubs, 7 CC0 coords)
 - Enshi (恩施): https://go2china.space/cities/enshi — 10 curated places (4 attractions, 2 hubs, 0 CC0 coords)
 - Fenghuang (凤凰): https://go2china.space/cities/fenghuang — 13 curated places (1 attractions, 1 hubs, 2 CC0 coords)
-- Fuzhou (福州): https://go2china.space/cities/fuzhou — 43 curated places (7 attractions, 3 hubs, 10 CC0 coords)
+- Fuzhou (福州): https://go2china.space/cities/fuzhou — 43 curated places (7 attractions, 3 hubs, 11 CC0 coords)
 - Ganzhou (赣州): https://go2china.space/cities/ganzhou — 35 curated places (10 attractions, 2 hubs, 9 CC0 coords)
 - Guiyang (贵阳): https://go2china.space/cities/guiyang — 23 curated places (2 attractions, 3 hubs, 6 CC0 coords)
 - Haikou (海口): https://go2china.space/cities/haikou — 25 curated places (6 attractions, 3 hubs, 13 CC0 coords)
@@ -165,11 +165,11 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Hefei (合肥): https://go2china.space/cities/hefei — 18 curated places (1 attractions, 1 hubs, 5 CC0 coords)
 - Hezhou (贺州): https://go2china.space/cities/hezhou — 12 curated places (5 attractions, 2 hubs, 0 CC0 coords)
 - Hohhot (呼和浩特): https://go2china.space/cities/hohhot — 17 curated places (0 attractions, 0 hubs, 0 CC0 coords)
-- Hong Kong (香港): https://go2china.space/cities/hongkong — 45 curated places (7 attractions, 3 hubs, 21 CC0 coords)
+- Hong Kong (香港): https://go2china.space/cities/hongkong — 45 curated places (7 attractions, 3 hubs, 22 CC0 coords)
 - Hulunbuir (呼伦贝尔): https://go2china.space/cities/hulunbuir — 18 curated places (5 attractions, 0 hubs, 2 CC0 coords)
 - Jiaxing (嘉兴): https://go2china.space/cities/jiaxing — 25 curated places (4 attractions, 2 hubs, 3 CC0 coords)
 - Jiayuguan (嘉峪关): https://go2china.space/cities/jiayuguan — 21 curated places (9 attractions, 2 hubs, 4 CC0 coords)
-- Jinan (济南): https://go2china.space/cities/jinan — 30 curated places (1 attractions, 1 hubs, 4 CC0 coords)
+- Jinan (济南): https://go2china.space/cities/jinan — 30 curated places (1 attractions, 1 hubs, 7 CC0 coords)
 - Jingdezhen (景德镇): https://go2china.space/cities/jingdezhen — 31 curated places (7 attractions, 2 hubs, 5 CC0 coords)
 - Jiujiang (九江): https://go2china.space/cities/jiujiang — 13 curated places (6 attractions, 2 hubs, 0 CC0 coords)
 - Kaifeng (开封): https://go2china.space/cities/kaifeng — 24 curated places (9 attractions, 2 hubs, 12 CC0 coords)
@@ -182,14 +182,14 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Libo (荔波): https://go2china.space/cities/libo — 9 curated places (5 attractions, 2 hubs, 0 CC0 coords)
 - Linfen (临汾): https://go2china.space/cities/linfen — 12 curated places (6 attractions, 2 hubs, 0 CC0 coords)
 - Luoyang (洛阳): https://go2china.space/cities/luoyang — 26 curated places (9 attractions, 3 hubs, 12 CC0 coords)
-- Macau (澳门): https://go2china.space/cities/macau — 37 curated places (7 attractions, 1 hubs, 17 CC0 coords)
+- Macau (澳门): https://go2china.space/cities/macau — 37 curated places (7 attractions, 1 hubs, 21 CC0 coords)
 - Mangshi (芒市): https://go2china.space/cities/mangshi — 9 curated places (4 attractions, 2 hubs, 0 CC0 coords)
 - Moganshan (莫干山): https://go2china.space/cities/moganshan — 9 curated places (4 attractions, 2 hubs, 0 CC0 coords)
 - Mohe (漠河): https://go2china.space/cities/mohe — 7 curated places (2 attractions, 1 hubs, 0 CC0 coords)
 - Nanchang (南昌): https://go2china.space/cities/nanchang — 19 curated places (1 attractions, 1 hubs, 5 CC0 coords)
 - Nanning (南宁): https://go2china.space/cities/nanning — 25 curated places (2 attractions, 0 hubs, 4 CC0 coords)
 - Nantong (南通): https://go2china.space/cities/nantong — 27 curated places (8 attractions, 3 hubs, 9 CC0 coords)
-- Ningbo (宁波): https://go2china.space/cities/ningbo — 29 curated places (8 attractions, 2 hubs, 13 CC0 coords)
+- Ningbo (宁波): https://go2china.space/cities/ningbo — 29 curated places (8 attractions, 2 hubs, 14 CC0 coords)
 - Nyingchi (林芝): https://go2china.space/cities/nyingchi — 12 curated places (5 attractions, 2 hubs, 0 CC0 coords)
 - Pingyao (平遥): https://go2china.space/cities/pingyao — 22 curated places (8 attractions, 2 hubs, 9 CC0 coords)
 - Pu'er (普洱): https://go2china.space/cities/puer — 12 curated places (5 attractions, 1 hubs, 0 CC0 coords)
@@ -213,7 +213,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Weinan (渭南): https://go2china.space/cities/weinan — 13 curated places (2 attractions, 0 hubs, 2 CC0 coords)
 - Wenzhou (温州): https://go2china.space/cities/wenzhou — 22 curated places (5 attractions, 2 hubs, 6 CC0 coords)
 - Wudangshan (武当山): https://go2china.space/cities/wudangshan — 13 curated places (6 attractions, 2 hubs, 0 CC0 coords)
-- Wuxi (无锡): https://go2china.space/cities/wuxi — 31 curated places (7 attractions, 3 hubs, 15 CC0 coords)
+- Wuxi (无锡): https://go2china.space/cities/wuxi — 31 curated places (7 attractions, 3 hubs, 16 CC0 coords)
 - Wuyishan (武夷山): https://go2china.space/cities/wuyishan — 15 curated places (4 attractions, 0 hubs, 1 CC0 coords)
 - Wuyuan (婺源): https://go2china.space/cities/wuyuan — 16 curated places (2 attractions, 1 hubs, 2 CC0 coords)
 - Xining (西宁): https://go2china.space/cities/xining — 17 curated places (1 attractions, 0 hubs, 1 CC0 coords)
@@ -229,16 +229,16 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Yiwu (义乌): https://go2china.space/cities/yiwu — 24 curated places (3 attractions, 2 hubs, 6 CC0 coords)
 - Zhangye (张掖): https://go2china.space/cities/zhangye — 24 curated places (8 attractions, 1 hubs, 5 CC0 coords)
 - Zhanjiang (湛江): https://go2china.space/cities/zhanjiang — 13 curated places (7 attractions, 3 hubs, 0 CC0 coords)
-- Zhengzhou (郑州): https://go2china.space/cities/zhengzhou — 39 curated places (7 attractions, 3 hubs, 11 CC0 coords)
+- Zhengzhou (郑州): https://go2china.space/cities/zhengzhou — 39 curated places (7 attractions, 3 hubs, 17 CC0 coords)
 - Zhenjiang (镇江): https://go2china.space/cities/zhenjiang — 21 curated places (6 attractions, 0 hubs, 8 CC0 coords)
 - Zhongshan (中山): https://go2china.space/cities/zhongshan — 12 curated places (4 attractions, 3 hubs, 0 CC0 coords)
 - Zhongwei (中卫): https://go2china.space/cities/zhongwei — 10 curated places (3 attractions, 2 hubs, 0 CC0 coords)
 - Zhoushan (舟山): https://go2china.space/cities/zhoushan — 11 curated places (5 attractions, 2 hubs, 0 CC0 coords)
-- Zhuhai (珠海): https://go2china.space/cities/zhuhai — 33 curated places (4 attractions, 2 hubs, 9 CC0 coords)
+- Zhuhai (珠海): https://go2china.space/cities/zhuhai — 33 curated places (4 attractions, 2 hubs, 10 CC0 coords)
 - Zibo (淄博): https://go2china.space/cities/zibo — 11 curated places (7 attractions, 2 hubs, 0 CC0 coords)
 - Zunyi (遵义): https://go2china.space/cities/zunyi — 26 curated places (10 attractions, 2 hubs, 5 CC0 coords)
 
-## 49 verified foreign-passport attraction booking cards (30 official-only zero-commission)
+## 90 verified foreign-passport attraction booking cards (40 official-only zero-commission)
 - The Palace Museum (Beijing): https://go2china.space/tickets/beijing-palace-museum — window: 7, release: 20:00, policy: official_only_zero_commission, checked 2026-12-15
 - National Museum of China (Beijing): https://go2china.space/tickets/beijing-national-museum — window: 7, release: 17:00, policy: official_only_zero_commission, checked 2026-12-26
 - Chairman Mao Memorial Hall (Beijing): https://go2china.space/tickets/beijing-mao-mausoleum — window: 6, release: not published, policy: official_only_zero_commission, checked 2026-12-26
@@ -288,6 +288,47 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Chongqing China Three Gorges Museum (Chongqing): https://go2china.space/tickets/chongqing-three-gorges-museum — window: not published, release: not published, policy: official_only_zero_commission, checked 2026-12-30
 - Dazu Rock Carvings (Chongqing (Dazu)): https://go2china.space/tickets/chongqing-dazu-rock-carvings — window: not published, release: not published, policy: official_primary, checked 2026-12-30
 - Dujiangyan Irrigation System Scenic Area (Chengdu (Dujiangyan)): https://go2china.space/tickets/chengdu-dujiangyan-irrigation-system — window: not published, release: not published, policy: official_primary, checked 2026-12-30
+- Nanyue King Museum (Guangzhou): https://go2china.space/tickets/guangzhou-nanyue-king-museum — window: 7, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Chen Clan Ancestral Hall (Guangzhou): https://go2china.space/tickets/guangzhou-chen-clan-ancestral-hall — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Chimelong Safari Park (Guangzhou): https://go2china.space/tickets/guangzhou-chimelong-safari-park — window: 30, release: not published, policy: official_primary, checked 2027-01-01
+- Canton Tower (Guangzhou): https://go2china.space/tickets/guangzhou-canton-tower — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Shenzhen Museum (Shenzhen): https://go2china.space/tickets/shenzhen-shenzhen-museum — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Shenzhen Museum of Contemporary Art and Urban Planning (Shenzhen): https://go2china.space/tickets/shenzhen-mocape — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Free Sky at Ping An Finance Centre (Shenzhen): https://go2china.space/tickets/shenzhen-free-sky-ping-an — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Yangtze River Cableway (Chongqing): https://go2china.space/tickets/chongqing-yangtze-river-cableway — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Huguang Guild Hall (Chongqing): https://go2china.space/tickets/chongqing-huguang-guild-hall — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Sichuan Museum (Chengdu): https://go2china.space/tickets/chengdu-sichuan-museum — window: 7, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Wuhou Shrine Museum (Chengdu): https://go2china.space/tickets/chengdu-wuhou-shrine — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Du Fu Thatched Cottage (Chengdu): https://go2china.space/tickets/chengdu-du-fu-thatched-cottage — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Mount Qingcheng Front Mountain (Chengdu (Dujiangyan)): https://go2china.space/tickets/chengdu-qingcheng-mountain — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Leshan Giant Buddha Scenic Area (Leshan): https://go2china.space/tickets/leshan-giant-buddha — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- West Lake Cruise & Three Pools Mirroring the Moon (Hangzhou): https://go2china.space/tickets/hangzhou-west-lake-cruise — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Hangzhou Songcheng & Eternal Love Show (Hangzhou): https://go2china.space/tickets/hangzhou-songcheng-park — window: 30, release: not published, policy: official_primary, checked 2027-01-01
+- China National Silk Museum (Hangzhou): https://go2china.space/tickets/hangzhou-china-national-silk-museum — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Presidential Palace, Nanjing (Nanjing): https://go2china.space/tickets/nanjing-presidential-palace — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Ming Xiaoling Mausoleum (Nanjing): https://go2china.space/tickets/nanjing-ming-xiaoling-mausoleum — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Niushoushan Cultural Tourism Zone (Nanjing): https://go2china.space/tickets/nanjing-niushou-mountain — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Elephant Trunk Hill (Guilin): https://go2china.space/tickets/guilin-elephant-trunk-hill — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Solitary Beauty Peak and Jingjiang Princes City (Guilin): https://go2china.space/tickets/guilin-solitary-beauty-peak — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Blue Moon Valley (Baishui River) (Lijiang): https://go2china.space/tickets/lijiang-blue-moon-valley — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Tianmen Mountain National Forest Park (Zhangjiajie): https://go2china.space/tickets/zhangjiajie-tianmen-mountain — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Zhangjiajie Grand Canyon & Glass Bridge (Yuntiandu) (Zhangjiajie): https://go2china.space/tickets/zhangjiajie-grand-canyon-glass-bridge — window: 7, release: not published, policy: official_primary, checked 2027-01-01
+- Exhibition Hall of Evidences of Crime Committed by Unit 731 (Harbin): https://go2china.space/tickets/harbin-unit-731-museum — window: 7, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Tsingtao Beer Museum (Dengzhou Road) (Qingdao): https://go2china.space/tickets/qingdao-tsingtao-beer-museum — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Zhiyin Hao Yangtze Immersive Steamship Show (Wuhan): https://go2china.space/tickets/wuhan-zhiyin-hao — window: 14, release: not published, policy: official_primary, checked 2027-01-01
+- Xiamen Botanical Garden (Xiamen): https://go2china.space/tickets/xiamen-botanical-garden — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Wuzhizhou Island (Sanya): https://go2china.space/tickets/sanya-wuzhizhou-island — window: 14, release: not published, policy: official_primary, checked 2027-01-01
+- Nanshan Cultural Tourism Zone (Sanya): https://go2china.space/tickets/sanya-nanshan-cultural-tourism-zone — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Lingering Garden (Suzhou): https://go2china.space/tickets/suzhou-lingering-garden — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- M+ Museum (Hong Kong): https://go2china.space/tickets/hongkong-m-plus — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Hong Kong Palace Museum (Hong Kong): https://go2china.space/tickets/hongkong-palace-museum — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Victoria Peak, The Peak Tram & Sky Terrace 428 (Hong Kong): https://go2china.space/tickets/hongkong-peak-tram — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Hong Kong Disneyland (Hong Kong): https://go2china.space/tickets/hongkong-disneyland — window: 90, release: not published, policy: official_primary, checked 2027-01-01
+- Tian Tan Buddha & Ngong Ping 360 Cable Car (Hong Kong): https://go2china.space/tickets/hongkong-ngong-ping-360 — window: not published, release: not published, policy: official_primary, checked 2027-01-01
+- Macao Grand Prix Museum (Macau): https://go2china.space/tickets/macau-grand-prix-museum — window: not published, release: not published, policy: official_only_zero_commission, checked 2027-01-01
+- Universal Beijing Resort (Beijing): https://go2china.space/tickets/beijing-universal-resort — window: 30, release: not published, policy: official_primary, checked 2027-01-01
+- China Science and Technology Museum (Beijing): https://go2china.space/tickets/beijing-china-science-technology-museum — window: 7, release: 18:00, policy: official_only_zero_commission, checked 2027-01-01
+- Oriental Pearl Tower (Shanghai): https://go2china.space/tickets/shanghai-oriental-pearl-tower — window: 7, release: not published, policy: official_primary, checked 2027-01-01
 
 ## City decision comparisons
 - Hangzhou vs Suzhou: which should you pick?: https://go2china.space/compare/hangzhou-vs-suzhou — Default pick for a first overnight trip: Hangzhou
@@ -301,7 +342,7 @@ Go2China does not process hotel, train or ride payments directly.
 - High-speed rail tickets: China Railway 12306 or Trip.com
 - Hotel booking and payment: Trip.com
 - Live navigation: Amap
-- All 30 official-only exclusive attractions (Palace Museum, National Museum of China, Shaanxi History Museum, Sanxingdui Museum, Potala Palace, Mogao Caves, etc.): zero ticket commissions under ADR-0018, direct official portal hand-off only.
+- All 40 official-only exclusive attractions (Palace Museum, National Museum of China, Shaanxi History Museum, Sanxingdui Museum, Potala Palace, Mogao Caves, etc.): zero ticket commissions under ADR-0018, direct official portal hand-off only.
 
 ## Verification methodology
 See https://go2china.space/methodology. High-stakes travel guidance links to official primary sources (NIA, 12306, Tenpay, State Taxation Administration, CAAC, attraction portals and gov.cn) with recorded verification dates and scheduled review deadlines.

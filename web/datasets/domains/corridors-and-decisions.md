@@ -7,15 +7,15 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/corridors-and-decisions.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Domain SHA-256**: `9fea94d0c70b9ffda4c7332af6559870358277cbb56c3b35a9687b62b195897b`
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Domain SHA-256**: `6bc565a4f19ba8865edfb23791e672fda3525d1f76a463be087bb4d03a6268da`
 - **Entries**: 107 (7 packs · 88 official_fact · 19 community_experience · S1=82, S2=6, S3=19)
 - **Latest checked**: 2026-12-30
 
 ## Entries (107)
 
 ### Boat hire versus outings under amber rain in Hong Kong (香港水上活动中心租艇与旅程遇黄雨的区别)
-- **ID**: `cdx_a27.corridors_decisions.boat-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.boat-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: With amber rain at 07:00, hire follows the centre’s reporting procedure and staff decide based on local conditions. Outings including course excursions are cancelled. Check safe access with the centre first.
 - **Summary (ZH)**: 上午7时黄雨警告下，租艇项目仍按中心报到规则，由职员视当地天气决定。旅程包括课程内的旅程取消。先确认交通及安全情况再行动。
@@ -28,7 +28,7 @@
   - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1
 
 ### Can another camper take a Tsuen Kam booking? (荃锦营地预报转差，能让朋友顶替吗？)
-- **ID**: `cdx_a27.corridors_decisions.camp-name` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.camp-name` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: Bookings cannot be transferred. The applicant must attend with matching ID. To change the date, pitch or applicant, cancel online or in person at the service office and reapply. Cancelling after 18:00 on the day before arrival may suspend booking privileges for 90 days.
 - **Summary (ZH)**: 名额不能转让，申请人须在营地且姓名与入营证件相符。改日期、营位或申请人须取消原预约再申请，可网上或亲到服务处取消。晚于入营前一天18时取消可能停约90天。
@@ -41,7 +41,7 @@
   - [S1] 香港渔农自然护理署: https://www.camping.gov.hk/tc/notes.php
 
 ### Does a closed Tsuen Kam campsite roll a stay forward? (荃锦营地因风雨关闭后能直接顺延吗？)
-- **ID**: `cdx_a27.corridors_decisions.camp-rebook` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.camp-rebook` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: Red or black rain or cyclone signal 3 or higher closes the campsite for the rest of the day. Leave promptly as instructed. All bookings for that day are cancelled. The site reopens on the second calendar day if safe. Check availability and book again.
 - **Summary (ZH)**: 红雨、黑雨或三号或以上风球触发当天余下时间关闭，按指示尽快离营。当天预约自动取消，须重新预约。营地在安全条件下于第二个历日重开，另核实际开放及余位。
@@ -54,7 +54,7 @@
   - [S1] 香港渔农自然护理署: https://www.camping.gov.hk/tc/notes.php
 
 ### Moving a Zhuhai Chimelong circus visit because of rain (珠海长隆遇雨想把马戏换到明天)
-- **ID**: `cdx_a27.corridors_decisions.circus-switch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.circus-switch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: zhuhai
 - **Summary (EN)**: Regular circus tickets for use from 7 November 2022 cannot be switched directly to another date, guest or showtime. Check show notices first. For a voluntary change verify refund terms and new availability before cancelling and rebooking.
 - **Summary (ZH)**: 2022年11月7日起使用的常规马戏门票预订成功后不能直接改日期、使用人或场次。查有无官方调整。个人变更先核退票条件和新场余位，再退订重买。
@@ -67,7 +67,7 @@
   - [S1] 长隆旅游度假区: https://www.chimelong.com/zh/question/?from=zh-acting-circus
 
 ### HKMO Express coach cancellations in severe rain (港澳快线暴雨时该等通知还是退改？)
-- **ID**: `cdx_a27.corridors_decisions.coach-cancel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.coach-cancel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong, macau
 - **Summary (EN)**: Red or black rain and signal 8 or higher can trigger short-notice coach or stop cancellations. For an actual coach cancellation under this rule, use the original seller within seven working days from that day for a free change or refund.
 - **Summary (ZH)**: 红黑暴雨、八号或以上风球等影响安全时，港澳快线可临时取消班次或站点。确认班车因此取消后，自当日起七个工作天内到原购票地或平台免费改签或退票。
@@ -80,7 +80,7 @@
   - [S1] 港澳快线: https://hkmoexpress.com/announcement/detail?newsId=2
 
 ### Storm warnings before and during an HK Phil concert (港乐开演前与演出途中出现恶劣天气怎么办？)
-- **ID**: `cdx_a27.corridors_decisions.concert-weather` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.concert-weather` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: If a black rain warning or signal 8 or higher is issued three hours before curtain, the concert will not proceed as scheduled. Check HK Phil’s cancellation notices. If black rain or signal 8 starts during the concert, patrons may leave or stay after an announcement. The performance continues.
 - **Summary (ZH)**: 若开演前三小时发出黑雨或八号及以上风球，港乐演出不按原计划举行，请查官网取消通知。演出中才发黑雨或八号风球，现场会宣布可选择离开或留下，演出继续。
@@ -93,7 +93,7 @@
   - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/special-announcement
 
 ### Signal 8 after entering the Hong Kong Palace Museum (香港故宫入馆后升八号风球，弹性票怎么办？)
-- **ID**: `cdx_a27.corridors_decisions.cyclone-used` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.cyclone-used` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: The museum closes immediately on signal 8 or higher during opening hours. All basic tickets for the day and used flexible tickets gain 60 days from that date. Keep the ticket and check reopening before returning within validity.
 - **Summary (ZH)**: 开馆期间升八号或以上风球即闭馆。当天所有基本票及已使用的弹性时段票自受影响日起延长60日。保留原票，核对开放日后在有效期内凭原票入场。
@@ -106,7 +106,7 @@
   - [S1] 香港故宫文化博物馆: https://www.hkpm.org.hk/sc/visit/plan-your-visit
 
 ### Which Guangzhou Chimelong rain options are inside my park? (广州长隆入园后下雨，哪些备选在本园内？)
-- **ID**: `cdx_a27.corridors_decisions.guangzhou-indoor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.guangzhou-indoor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: guangzhou
 - **Summary (EN)**: Safari Park lists koalas and pandas indoors. Birds Park lists the nocturnal and magical creature exhibits. Paradise lists a 4D cinema. Confirm outdoor rides after rain during operating hours.
 - **Summary (ZH)**: 动物世界可先查考拉乐园和熊猫乐园，飞鸟乐园查夜行馆和奇妙精灵馆。欢乐世界另有四维影院等，雨停后在营业时间内再核室外设施。
@@ -119,7 +119,7 @@
   - [S1] 长隆旅游度假区: https://www.chimelong.com/question/
 
 ### A rain closure affecting a Wuhan day trip and hotel (武汉周边暴雨闭园，酒店和门票怎么协商？)
-- **ID**: `cdx_a27.corridors_decisions.hubei-closure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.hubei-closure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: wuhan
 - **Summary (EN)**: Hubei’s tourism department recommends keeping warnings, closure notices, orders and receipts. Ask each provider about unused costs or postponement. If unresolved, seek coordination via 12345 or 12315.
 - **Summary (ZH)**: 湖北文旅厅建议保留预警、闭园公告、订单及支付凭证，向酒店、平台或景区协商未发生费用退款或延期。协商不成可联系12345或12315请求协调。
@@ -132,7 +132,7 @@
   - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/hdjl/lxgs/202609/t20260904_6008044.shtml
 
 ### Rain and a Shiliupu cruise booked through Suishenxing (雨天想退随申行十六铺游船票)
-- **ID**: `cdx_a27.corridors_decisions.pujiang-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.pujiang-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: The Suishenxing FAQ requires day or night cruise tickets to be unused, unactivated and unexpired for refunds. Check order status. The boarding QR uses the pickup code and booking phone number. Missing the boat alone does not establish eligibility.
 - **Summary (ZH)**: 随申行浦江游览日航、夜游退款条件为未使用、未激活、未过期。先核订单状态，预约二维码须以取票码和下单手机号兑换，不能仅凭未上船判断。
@@ -145,7 +145,7 @@
   - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/zsk/20250207/41c7395639a94fee90bc53415e4d6b1d.html
 
 ### Returning to Hong Kong Railway Museum after a cyclone downgrade (香港铁路博物馆风球降级后还值得折返吗？)
-- **ID**: `cdx_a27.corridors_decisions.rail-clearance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.rail-clearance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: After signal 8 or higher clears or drops to 3 or below, service resumes within two hours if conditions permit and at least three hours remain. With less than three hours left the museum stays closed for the day. Check before travelling.
 - **Summary (ZH)**: 八号或以上信号取消或降至三号或以下，距正常闭馆至少三小时且条件允许，才会在两小时内恢复。不足三小时则当天不再开放，核实后再出发。
@@ -158,7 +158,7 @@
   - [S1] 香港文化博物馆: https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html
 
 ### Unused Hong Kong Palace Museum basic tickets during black rain (香港故宫黑雨下的未用基本票)
-- **ID**: `cdx_a27.corridors_decisions.rain-not-used` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `cdx_a27.corridors_decisions.rain-not-used` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: hongkong
 - **Summary (EN)**: Black rain before opening delays access. After opening the museum offers limited indoor service and suspends outdoor activities. Keep the original unused basic ticket for that day. Validity extends 60 days from the affected date. Flexible tickets are excluded.
 - **Summary (ZH)**: 黑雨在开馆前生效则暂不开，开馆后生效则馆内有限服务、户外暂停。未用即日基本票自受影响当日起延长60日，保留原票。弹性时段票不适用。
@@ -420,7 +420,7 @@
 
 ### 30-Day Grand China Panoramic Loop Framework (30-Day Visa-Free / L-Visa Pace) (30 天全景深度中国大环线组合框架（单方面免签 / L 签适用）)
 - **ID**: `corridors.classic.grand-china-30d-loop` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29
-- **Cities**: beijing, xian, chengdu, chongqing, zhangjiajie, guilin, shanghai, hong_kong
+- **Cities**: beijing, xian, chengdu, chongqing, zhangjiajie, guilin, shanghai, hongkong
 - **Summary (EN)**: Maximizes a 30-day visa-free or L-visa stay using an anti-burnout pacing framework (3-4 nights per hub + 1 non-transit recovery/laundry day every 6-7 days): North Imperial (Beijing/Xi'an) -> Southwest Nature (Chengdu/Chongqing/Zhangjiajie) -> Karst South (Guilin/Yangshuo) -> Modern Finale (Shanghai or GBA).
 - **Summary (ZH)**: 充分利用30天免签或旅游签证周期，采用「4大板块+每6-7天插入1天无移动恢复日+3-4晚每站」防倦怠节奏：华北古都（北京/西安）→西南熊猫与奇峰（成都/重庆/张家界）→华南山水（桂林阳朔）→摩登收官（上海+苏杭或大湾区港广深）。
 - **Actionable steps**:
@@ -437,8 +437,8 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1md6xr3/itinerary_advice_for_a_30_day_visit_to_china_from/
 
 ### Greater Bay Area Urban & Cantonese Culinary Corridor: HK – Shenzhen – Guangzhou – Foshan (7–10 Days) (粤港澳大湾区「香港—深圳—广州—佛山（+澳门）」7–10 天都市美食走廊)
-- **ID**: `corridors.classic.greater-bay-area-hk-sz-gz-fs-7-10d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, shenzhen, guangzhou, foshan, macao
+- **ID**: `corridors.classic.greater-bay-area-hk-sz-gz-fs-7-10d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong, shenzhen, guangzhou, foshan, macau
 - **Summary (EN)**: Since Nov 5, 2025, West Kowloon HSR Port, Pazhou Ferry, HZMB, Hengqin, and Zhongshan Ports joined China's 240h TWOV entry list. Combined with West Kowloon co-location clearance (14 min to Futian, 47-60+ min to Guangzhou South) and Guangzhou-Foshan metro links, GBA enables seamless multi-city urban & Cantonese food travel.
 - **Summary (ZH)**: 2025年11月5日起广深港高铁西九龙站口岸、广州琶洲客运港、港珠澳大桥口岸、横琴与中山港正式纳入240小时过境免签入境口岸，配合西九龙「一地两检」（至福田约14分、广州南约47-60分）与广佛地铁无缝衔接，构成全球最密集的跨境多城美食都市圈。
 - **Actionable steps**:
@@ -471,7 +471,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/
 
 ### Jiangnan Water Towns & Yellow Mountain Loop: Shanghai – Suzhou – Hangzhou – Huangshan (8–10 Days) (华东江南水乡与徽派山水「上海—苏州—杭州—黄山/宏村」8–10 天走廊)
-- **ID**: `corridors.classic.jiangnan-shanghai-suzhou-hangzhou-huangshan-8-10d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **ID**: `corridors.classic.jiangnan-shanghai-suzhou-hangzhou-huangshan-8-10d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai, suzhou, hangzhou, huangshan
 - **Summary (EN)**: Consider an eight- to ten-day itinerary through Shanghai, Suzhou, Hangzhou and Huangshan. Historical travel times are not current schedules. Check trains and onward transport for each leg.
 - **Summary (ZH)**: 上海、苏州、杭州和黄山可分段规划8至10天行程。杭黄铁路开通时的最快运行时间仅作历史参考，各段按当日列车及接驳核实。
@@ -488,7 +488,7 @@
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
 ### Winter Ice & Snow Corridor: Beijing – Tianjin – Harbin (+Optional Yabuli/Snow Town) 8–12 Days (冰雪北国冬季走廊「北京—天津—哈尔滨（+亚布力/雪乡可选）」8–12 天)
-- **ID**: `corridors.classic.northeast-winter-beijing-tianjin-harbin-8-12d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `corridors.classic.northeast-winter-beijing-tianjin-harbin-8-12d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: beijing, tianjin, harbin, shenyang
 - **Summary (EN)**: Consider an eight- to twelve-day winter trip to Beijing, Tianjin and Harbin. Check current Beijing–Harbin trains. The announced opening of the 28th Harbin Ice and Snow World was December 16, 2026 at 10:00.
 - **Summary (ZH)**: 冬季可规划北京、天津及哈尔滨8至12天行程。京哈高铁车次和用时以当日列车为准。第二十八届哈尔滨冰雪大世界公告开园时间为2026年12月16日10时。
@@ -504,7 +504,7 @@
   - [S1] 黑龙江省政府: https://www.hlj.gov.cn/hlj/c107856/202601/c00_31907106.shtml
 
 ### Silk Road Hexi Corridor by HSR: Xi'an – Lanzhou – Zhangye – Jiayuguan – Dunhuang (10–14 Days) (丝绸之路河西走廊「西安—兰州—张掖—嘉峪关—敦煌」10–14 天高铁走廊)
-- **ID**: `corridors.classic.silk-road-xian-lanzhou-zhangye-dunhuang-10-14d` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `corridors.classic.silk-road-xian-lanzhou-zhangye-dunhuang-10-14d` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: xian, lanzhou, zhangye, jiayuguan, dunhuang
 - **Summary (EN)**: Follows the Lanzhou-Xinjiang HSR corridor westward in manageable 1.5-3.5h hops across Xi'an, Lanzhou, Zhangye Danxia, Jiayuguan Great Wall, and Dunhuang Mogao Caves—anchored by Dunhuang Academy's 30-day official real-name Class A ticket drop.
 - **Summary (ZH)**: 沿兰新高铁分段西行，把西安兵马俑、兰州黄河牛肉面、张掖七彩丹霞、嘉峪关明长城西端与敦煌莫高窟鸣沙山串成无折返丝路史诗线，莫高窟须提前30天通过敦煌研究院官方渠道实名抢A类正常票。
@@ -524,7 +524,7 @@
   - [S2] China Daily Hong Kong: https://www.chinadailyhk.com/hk/article/621768
 
 ### Suggested 12–16 day Chengdu–Jiuzhaigou–Chongqing–Zhangjiajie itinerary with rail and transfers (成都—九寨沟—重庆—张家界12至16天铁路与接驳行程建议)
-- **ID**: `corridors.classic.southwest-chengdu-chongqing-jiuzhaigou-zjj-12-16d` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `corridors.classic.southwest-chengdu-chongqing-jiuzhaigou-zjj-12-16d` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: chengdu, jiuzhaigou, chongqing, zhangjiajie
 - **Summary (EN)**: Take the Sichuan–Qinghai railway from Chengdu to Huanglongjiuzhai in Chuanzhusi, Songpan. Jiuzhaigou requires onward road transport. High-speed rail connects Chongqing with Zhangjiajie. The inaugural report listed a fastest journey of 2 hours 2 minutes. Check trains, transfers and park reservations for the travel date.
 - **Summary (ZH)**: 成都至黄龙九寨站可乘川青铁路，车站在松潘县川主寺镇，赴九寨沟景区还需地面接驳。重庆至张家界有高铁，开通报道列最快2小时2分。按出行日查询车次、接驳和景区预约。
@@ -547,7 +547,7 @@
   - [S1] 九寨沟景区: https://www.jiuzhai.com/intelligent-service/tickets
 
 ### Suggested 10–14 day Yunnan rail itinerary: Kunming, Dali, Lijiang and Shangri-La (云南昆明—大理—丽江—香格里拉10至14天铁路行程建议)
-- **ID**: `corridors.classic.yunnan-kunming-dali-lijiang-shangrila-10-14d` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `corridors.classic.yunnan-kunming-dali-lijiang-shangrila-10-14d` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: kunming, dali, lijiang, shangrila
 - **Summary (EN)**: Travel by train from Kunming via Dali and Lijiang to Shangri-La. The opening announcement listed a fastest Lijiang–Shangri-La journey of 1 hour 18 minutes. Check current schedules. Consider overnight elevation, rate of ascent and individual response, and allow time for acclimatization.
 - **Summary (ZH)**: 昆明经大理、丽江可乘列车到香格里拉。丽香铁路开通时公布最快1小时18分，按当日车次查询。规划时关注实际过夜海拔、上升速度及个人适应情况，给高海拔行程留出适应时间。
@@ -565,8 +565,8 @@
   - [S1] 国家铁路局转载新华社: https://www.nra.gov.cn/xwzx/xwxx/xwlb/202311/t20231127_343786.shtml
 
 ### Master Decision Tree for 7-, 14-, and 30-Day China Cross-City Itineraries & Visa-Free Windows (7/14/30 天入境中国跨城节奏与免签窗口总决策树)
-- **ID**: `corridors.decision-tree.trip-length-7-14-30d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: beijing, shanghai, xian, chengdu, chongqing, guangzhou, hong_kong, kunming
+- **ID**: `corridors.decision-tree.trip-length-7-14-30d` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: beijing, shanghai, xian, chengdu, chongqing, guangzhou, hongkong, kunming
 - **Summary (EN)**: Matches stay length (<=10 days under 240h TWOV, 10-14 days standard vacation, 15-30 days under 30-day unilateral visa-free or L visa) to optimal city counts, open-jaw gateways, and high-speed rail vs. flight cutoffs.
 - **Summary (ZH)**: 根据旅客停留天数（≤10天/240小时过境免签、10-14天标准假期、15-30天单方面免签或L签）匹配最优城市数量、进出境口岸及高铁与国内航班切换阈值，避免跨城折返与频繁换酒店损耗。
 - **Actionable steps**:
@@ -988,7 +988,7 @@
   - [S1] 西藏自治区文化和旅游厅: https://wlt.xizang.gov.cn/xwzx_69/tzgg/202607/t20260716_550274.html
 
 ### Guangzhou Baiyun (CAN) 12–24h Layover: China Southern Free Transit Hotel & Xiguan / Shamian / Pearl River Route (广州白云 CAN 12–24 小时南航免费中转住宿与西关沙面珠江夜游路线)
-- **ID**: `layover.can.12-24h-xiguan-shamian-pearl-river` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `layover.can.12-24h-xiguan-shamian-pearl-river` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: guangzhou
 - **Summary (EN)**: China Southern confirmed at a Ministry of Culture and Tourism briefing that qualifying overnight international or regional connections in Guangzhou may receive one free night. A 12–24-hour layover is only a planning example. Confirm eligibility and transfers with the airline.
 - **Summary (ZH)**: 南航在文旅部发布会上确认符合隔夜中转政策的广州国际、地区转机旅客可享一晚免费住宿。12至24小时只是行程规划参考，具体资格、住宿与接送请向南航核实。
@@ -1003,7 +1003,7 @@
   - [S1] 文化和旅游部: https://www.mct.gov.cn/vipchat/home/site/2/469/
 
 ### Guangzhou Baiyun transit: earlier tour eligibility and terminal connections (广州白云机场中转：免费半日游旧公告、航站楼接驳与进城时间)
-- **ID**: `layover.can.6-10h-canton-tower-dimsum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **ID**: `layover.can.6-10h-canton-tower-dimsum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: guangzhou
 - **Summary (EN)**: Guangzhou’s 2024 free half-day tour announcement covered international passengers with foreign passports, onward boarding passes and stopovers strictly over eight hours. It departed from T2. Confirm current availability and meeting point. For independent trips, check entry eligibility, flight deadlines and return connections.
 - **Summary (ZH)**: 广州2024年公布的免费半日游面向持外国护照及联程登机牌、中转超过8小时的国际旅客，从T2出发。先核实当日是否开团及集合地。自行进城须具备入境资格并核实航班截止时间和往返交通。
@@ -1021,8 +1021,8 @@
   - [S1] 广州市交通运输局: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/mpost_11132091.html
 
 ### Mainland China layovers: entry eligibility and time available for sightseeing (中国内地国际中转进城：入境条件与实际可用时间)
-- **ID**: `layover.framework.net-time-safety-buffer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
-- **Cities**: shanghai, beijing, guangzhou, chengdu, hong_kong
+- **ID**: `layover.framework.net-time-safety-buffer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, beijing, guangzhou, chengdu, hongkong
 - **Summary (EN)**: Confirm permission to leave the port’s restricted area. For 24-hour visa-free transit, obtain a temporary entry permit from border inspection before leaving. For 240-hour transit, check nationality, onward ticket, port and permitted area. Subtract actual formalities, baggage, travel and return requirements from the layover before deciding.
 - **Summary (ZH)**: 先核实能否离开口岸限定区。按24小时过境免签政策需离开限定区时，应先向口岸边检申请临时入境许可。240小时过境免签另核国籍、联程票、口岸和允许活动范围。用航班间隔扣除实际手续、行李、往返交通及返场所需时间，再决定是否进城。
 - **Actionable steps**:
@@ -1039,8 +1039,8 @@
   - [S1] National Immigration Administration of China (NIA): https://en.nia.gov.cn/n147413/c187308/content.html
 
 ### Hong Kong layover: Ngong Ping, Victoria Harbour and border requirements (香港机场中转游览昂坪或维港及跨境条件)
-- **ID**: `layover.hkg.12-24h-victoria-harbour-and-lantau` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
-- **Cities**: hong_kong, shenzhen
+- **ID**: `layover.hkg.12-24h-victoria-harbour-and-lantau` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: hongkong, shenzhen
 - **Summary (EN)**: Consider Ngong Ping or Victoria Harbour during a Hong Kong layover. Ngong Ping 360 limits cabin baggage to 48 × 34 × 23 cm and 4 kg. A Hong Kong–Shenzhen–Hong Kong trip does not meet the onward destination requirement for 240-hour transit.
 - **Summary (ZH)**: 香港中转可考虑昂坪或维港。昂坪360车厢行李尺寸上限为48×34×23厘米，重量上限4公斤。香港往深圳后直接回香港不符合240小时过境免签前往第三国或地区的条件。
 - **Actionable steps**:
@@ -1056,8 +1056,8 @@
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
 ### Hong Kong (HKG) 6–10h Flash Layover: 24-Min Airport Express + Central & Star Ferry Loop (香港国际机场 HKG 6–10 小时闪电进城路线（机场快线 24 分钟 + 维港天星小轮/中环）)
-- **ID**: `layover.hkg.6-10h-airport-express-central-peak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong
+- **ID**: `layover.hkg.6-10h-airport-express-central-peak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: hongkong
 - **Summary (EN)**: Powered by the 24-min MTR Airport Express to Hong Kong Station (every 10 min) and In-Town Check-in for participating airlines (24h down to 90 min pre-flight), 6-10h HKG layover travelers can comfortably pair Central, the 9-min Star Ferry crossing, and Tsim Sha Tsui promenade.
 - **Summary (ZH)**: 依托全球效率顶尖的港铁机场快线（24分钟直达香港站/中环，22分钟到九龙站，每10分钟一班）与市区预办登机服务（部分航司支持起飞前24小时至90分钟办理），6-10小时中转客可轻松实现维港两岸天星小轮（约9分钟航程）+中环美食或太平山顶单选。
 - **Actionable steps**:
@@ -1075,7 +1075,7 @@
   - [S1] Hong Kong Tourism Board: https://www.discoverhongkong.com/eng/place-to-go/travel.guide-star-ferry-pier.html
 
 ### Beijing Capital (PEK) 12–24h Layover: Official Free 'Beijing Express' Tour vs. Mutianyu Great Wall (北京首都 PEK 12–24 小时官方免费中转游与慕田峪长城双选走廊)
-- **ID**: `layover.pek.12-24h-great-wall-or-city-tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **ID**: `layover.pek.12-24h-great-wall-or-city-tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: beijing
 - **Summary (EN)**: International transit passengers can ask about free Beijing Express tours at PEK. Beijing lists Badaling and a Central Axis half-day tour meeting at the T3 Ctrip counter. Check transport, opening and return times separately for Mutianyu.
 - **Summary (ZH)**: 北京首都机场国际中转旅客可查询北京快线免费中转团。北京服务页列八达岭长城和中轴线半日游，集合点为T3携程柜台。自行前往慕田峪须另核交通、开放和返程时间。
@@ -1091,7 +1091,7 @@
   - [S1] 北京市政府国际服务门户: https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019779.html
 
 ### Beijing Capital (PEK) 6–10h Flash Layover: Capital Airport Express to Dongzhimen & Hutong Loop (北京首都 PEK 6–10 小时闪电进城微路线（首都机场线直达东直门/北新桥胡同圈）)
-- **ID**: `layover.pek.6-10h-capital-express-hutong` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `layover.pek.6-10h-capital-express-hutong` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: Rides the Capital Airport Express (~21-30 min from T2/T3 to Dongzhimen/Beixinqiao, every 10-15 min) straight into Dongcheng's historic hutong belt (Lama Temple, Guozijian, Wudaoying Hutong, Drum Tower)—strictly avoiding the Great Wall or unbooked Forbidden City runs.
 - **Summary (ZH)**: 利用首都机场线（T2约21-25分、T3约30分直达东直门/北新桥，约10-15分一班）直插东城核心胡同带，聚焦雍和宫—国子监—五道营胡同—鼓楼一线，**严禁在6-8小时内硬冲长城或未预约的故宫**。
@@ -1108,7 +1108,7 @@
   - [S3] Reddit r/travel: https://www.reddit.com/r/travel/comments/1xch3gm/12hour_layover_in_beijing_worth_going_out_or/
 
 ### Beijing Daxing (PKX) 12–24h Overnight Transit & Caoqiao City Terminal Strategy (北京大兴 PKX 12–24 小时过夜中转与草桥城市航站楼衔接策略)
-- **ID**: `layover.pkx.12-24h-beijing-overnight-transit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `layover.pkx.12-24h-beijing-overnight-transit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: For 12-24h PKX overnight layovers, match hotel location to onward departure time: stay airside/at PKX for departures before 09:00, or stay along Metro Line 19 / Qianmen for midday+ departures and check Caoqiao City Terminal airline baggage-drop eligibility.
 - **Summary (ZH)**: 12-24小时经PKX过夜中转时，可根据次日起飞时刻二选一住宿带：早班机（<09:00）住PKX航站楼内/大兴机场周边；午后起飞住草桥/前门/天坛沿线，并在次日核查草桥城市航站楼是否支持所乘航司提前托运。
@@ -1124,7 +1124,7 @@
   - [S1] Beijing Municipal Government: https://english.beijing.gov.cn/travellinginbeijing/144hourvisafreetransit/index.html
 
 ### Beijing Daxing (PKX) 8–12h Flash Layover: 19-Min Express to Caoqiao + Temple of Heaven & Qianmen (北京大兴 PKX 8–12 小时闪电进城微路线（大兴机场线 19 分钟 + 天坛/前门南中轴）)
-- **ID**: `layover.pkx.8-12h-daxing-express-temple-of-heaven` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `layover.pkx.8-12h-daxing-express-temple-of-heaven` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing
 - **Summary (EN)**: PKX sits far south of downtown Beijing (~46 km), making <8h city runs risky. For 8-12h layovers, ride the 160 km/h Daxing Airport Express (19 min to Caoqiao) and connect into Beijing's South Central Axis (Temple of Heaven & Qianmen) without crossing the city.
 - **Summary (ZH)**: 大兴国际机场（PKX）位于北京正南远郊（距市中心约46km），6小时内不建议进城；8-12小时中转可乘160 km/h大兴机场线19分钟直抵草桥站，换乘地铁19号线/10号线+8号线直奔北京南中轴（天坛公园+前门大栅栏），顺路不绕城。
@@ -1141,7 +1141,7 @@
   - [S1] Beijing Municipal Government: https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html
 
 ### Shanghai Pudong (PVG) 12–24h Layover: Official Free 'Shanghai Express' Tour & Classic Puxi Circuit (上海浦东 PVG 12–24 小时官方免费中转游与经典浦西深度路线)
-- **ID**: `layover.pvg.12-24h-bund-yuyuan-french-concession` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **ID**: `layover.pvg.12-24h-bund-yuyuan-french-concession` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai
 - **Summary (EN)**: Pudong’s free half-day tours require an international layover of more than eight hours and eligibility to enter China. The 2024 Shanghai Express guide listed transport, English guides, internet and selected admissions. Shanghai still listed three routes in August 2026. Confirm departures, capacity and meeting point. For independent travel, choose the Bund, Yuyuan or Wukang Road if time permits.
 - **Summary (ZH)**: 上海浦东机场免费半日游面向中转超过8小时且符合入境条件的国际旅客。2024年Shanghai Express介绍列交通、英文导览、上网及部分景点门票。2026年8月市政府仍列三条路线。参加前核实场次、名额和集合点。自由行可按可用时间选择外滩、豫园或武康路。
@@ -1158,7 +1158,7 @@
   - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260807/8797f93e18e24e86ad35f46e1202dbea.html
 
 ### Shanghai Pudong (PVG) 6–8h Flash Layover: 8-Minute Maglev + Lujiazui Skyline Loop (上海浦东 PVG 6–8 小时闪电进城微路线（磁浮 8 分钟 + 陆家嘴天际线）)
-- **ID**: `layover.pvg.6-8h-maglev-lujiazui` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `layover.pvg.6-8h-maglev-lujiazui` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: shanghai
 - **Summary (EN)**: Uses the Shanghai Maglev (~8 min PVG to Longyang Road, 07:02-21:42) plus 4 stops on Metro Line 2 to Lujiazui for a traffic-proof 2-3h skyline & waterfront loop without crossing deep into Puxi.
 - **Summary (ZH)**: 利用全球唯一商业高速磁浮列车（PVG至龙阳路约8分钟，运营07:02-21:42）衔接地铁2号线直抵陆家嘴（仅4站），在2-3小时市区净窗口内零堵车打卡上海中心/东方明珠与外滩江景，绝不跨过浦西深逛多点。
@@ -1176,7 +1176,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1v02czc/shanghai_beijing_or_chengdu_as_a_layover/
 
 ### Chengdu Tianfu (TFU) 8–24h Layover: Overcoming the 70 km Distance Trap (Metro Line 18 vs. Jianyang) (成都天府 TFU 8–24 小时「超远机场距离避坑」与进城/简阳分流决策)
-- **ID**: `layover.tfu.8-24h-tianfu-airport-distance-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `layover.tfu.8-24h-tianfu-airport-distance-trap` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: chengdu, jianyang
 - **Summary (EN)**: TFU sits ~65-70 km southeast of downtown Chengdu (much farther than CTU). Avoid downtown on <8-9h layovers—opt for nearby Jianyang town instead; for 12-24h layovers, ride traffic-proof Metro Line 18 Express (~33-35 min to Chengdu South) rather than taxis.
 - **Summary (ZH)**: 成都天府国际机场（TFU）距成都市中心高达约65-70公里（远大于老机场双流CTU），8小时以内严禁强冲市中心；8-10小时可就近游机场旁的简阳老街吃羊肉汤，12-24小时务必首选防堵车的地铁18号线快车（约33-35分抵火车南站）进城打卡宽窄巷子/太古里或次日早看大熊猫。
@@ -1194,7 +1194,7 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1tdnlqf/8h_tfu_layover_chengdu_skipping_downtown/
 
 ### Budget Backpacker vs. Comfort Traveler Decision Tree: Rail Classes & Foreign-Guest Hotel Compliance (穷游背包客 vs 品质舒适客跨城交通舱位与涉外酒店合规选址决策树)
-- **ID**: `persona.budget-vs-comfort.transport-lodging-tree` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `persona.budget-vs-comfort.transport-lodging-tree` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing, shanghai, xian, chengdu, guangzhou, chongqing
 - **Summary (EN)**: Chinese public security authorities have explicitly instructed that hotels nationwide must NOT refuse foreign guests on the pretext of lacking registration capacity (hotels handle lawful ID registration). Budget travelers gain high value from HSR 2nd Class, overnight sleepers, and metro-adjacent midscale chains; comfort travelers can upgrade to 1st/Business Class HSR lounges and prime-location hotels.
 - **Summary (ZH)**: 中国公安部等主管部门已明确规定全国各类旅馆**不得以「不具备涉外资质/无法录入系统」为由拒收境外旅客**（须依法完成外宾住宿登记）；实操中穷游客凭高铁二等座/夕发朝至动卧与近地铁连锁中档酒店即可获得极高性价比，舒适客可升级高铁一等座/商务座（享贵宾候车室）与一线景观/设计酒店。
@@ -1211,7 +1211,7 @@
 
 ### Canton Fair overseas buyer registration and exhibition phases (广交会境外采购商预注册与分期安排)
 - **ID**: `persona.business-buyer.canton-fair-guangzhou` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
-- **Cities**: guangzhou, foshan, shenzhen, hong_kong
+- **Cities**: guangzhou, foshan, shenzhen, hongkong
 - **Summary (EN)**: Check the current Canton Fair registration instructions. The 139th session required advance registration for both new and returning overseas buyers. Guangzhou lists the planned 141st session phases as April 15–19, April 23–27 and May 1–5, 2027.
 - **Summary (ZH)**: 广交会境外采购商须核实当届预注册安排。第139届通知要求新老采购商均提前预注册。广州市商务局公布第141届计划分三期，2027年4月15至19日、4月23至27日、5月1至5日。
 - **Actionable steps**:
@@ -1226,7 +1226,7 @@
   - [S1] 广州市商务局: https://sw.gz.gov.cn/ztzl/hzcj/gjh/141j/content/post_11095863.html
 
 ### Yiwu International Trade City: sourcing and transport checks (义乌国际商贸城五区采购与出行核对)
-- **ID**: `persona.business-buyer.yiwu-futian-market` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **ID**: `persona.business-buyer.yiwu-futian-market` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: yiwu, shanghai, hangzhou
 - **Summary (EN)**: Yiwu International Trade City comprises five connected market districts. Confirm the relevant district, supplier, opening dates and train schedule before travelling.
 - **Summary (ZH)**: 义乌国际商贸城由五个相连的市场区组成。按采购品类确认具体展区和商户，出行前核实营业日期与铁路班次。
@@ -1260,7 +1260,7 @@
 
 ### Severe Food Allergy (Peanut/Tree Nut/Gluten/Shellfish) China Risk Assessment & Safe-Dining Tree (严重食物过敏（花生/坚果/麸质/甲壳类）入境高风险评估与安全就餐决策树)
 - **ID**: `persona.dietary.severe-food-allergies` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29
-- **Cities**: shanghai, beijing, hong_kong, guangzhou
+- **Cities**: shanghai, beijing, hongkong, guangzhou
 - **Summary (EN)**: Community consensus warns that severe food allergies and trace cross-contamination (shared woks, blended peanut oils, wheat in soy sauce) are poorly understood in standard Chinese restaurants. High-risk travelers should favor Hong Kong, Shanghai, and Beijing international hotel kitchens or serviced apartments with cooking facilities and follow a physician-prepared personal safety plan (non-clinical travel guidance only).
 - **Summary (ZH)**: 基于大量海外严重过敏旅客实测共识：中国普通餐饮业对**致命性食物过敏与微量交叉污染（如共用高温炒锅、调和食用油含花生油、酱油含小麦麸质）的行业认知度明显低于欧美**。严重过敏旅客须以极高谨慎度做城市与餐饮取舍：优先香港/上海/北京国际五星酒店及带厨房服务式公寓自炊，出行前务必由本人执业医师评估并制定个人应急预案（本条目仅提供非临床就餐与避险规划）。
 - **Actionable steps**:
@@ -1278,7 +1278,7 @@
 
 ### Vegan & Vegetarian Traveler China Decision Tree: Buddhist Temple Dining & Hidden-Animal-Fat Avoidance (纯素（Vegan）/ 素食旅客中国餐饮避坑与寺庙素斋城市决策树)
 - **ID**: `persona.dietary.vegan-vegetarian-traveler` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29
-- **Cities**: shanghai, beijing, chengdu, hangzhou, xian, hong_kong
+- **Cities**: shanghai, beijing, chengdu, hangzhou, xian, hongkong
 - **Summary (EN)**: China boasts extraordinary Buddhist temple vegetarian cuisine, yet ordinary Chinese restaurants frequently cook vegetables in lard (荤油), oyster sauce, chicken bouillon, or meat broth. Vegans thrive by targeting Buddhist temple dining halls, dedicated Tier-1 vegan spots (via HappyCow / 素食雷达), and explicit Mandarin cards.
 - **Summary (ZH)**: 中国拥有深厚的佛教素斋传统，但普通中餐馆对「吃素」的日常理解常允许猪油（荤油）、鸡精、蚝油、虾皮或肉末提味。纯素旅客最佳策略是锁定「一线城市素食餐厅+千年古刹素斋（如上海玉佛寺/龙华寺、杭州灵隐寺、成都文殊院、北京雍和宫周边）」，配合精准中文饮食卡与素食地图工具。
 - **Actionable steps**:
@@ -1295,8 +1295,8 @@
   - [S3] Reddit r/traveltochinamainland: https://www.reddit.com/r/traveltochinamainland/comments/1td2noj/vegetarian_and_halal_survival_guide_for_china/
 
 ### Zero-Mandarin Digital Readiness & Foreign-Card City Tier Decision Tree (无中文基础与数字基建友好度城市分级及行前支付/交通准备决策树)
-- **ID**: `persona.digital-readiness.pre-departure-vs-cities` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: shanghai, beijing, guangzhou, shenzhen, hong_kong, chengdu, xian
+- **ID**: `persona.digital-readiness.pre-departure-vs-cities` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
+- **Cities**: shanghai, beijing, guangzhou, shenzhen, hongkong, chengdu, xian
 - **Summary (EN)**: China's mobile-first ecosystem rewards pre-trip setup: Beijing and Shanghai metros now support full-network contactless Visa/Mastercard/Amex/JCB tap-and-go, while Alipay and WeChat Pay bind international cards directly with built-in translation mini-programs. Cities split cleanly into three zero-Mandarin readiness tiers.
 - **Summary (ZH)**: 赴华旅行最大摩擦在于当地深度移动化生态（扫码点餐、电子支付与实名预约）：北京地铁与上海地铁已实现全网Visa/Mastercard/Amex/JCB非接外卡拍卡直刷，支付宝与微信支付全面支持境外银行卡绑定与内置翻译小程序；据此将目的地分为「零中文极易（港沪京）→中等（广深成渝西杭苏）→需深度工具/包车准备（偏远山区/丝路/贵州村寨）」三级。
 - **Actionable steps**:
@@ -1313,8 +1313,8 @@
   - [S1] Shanghai Municipal Government: https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html
 
 ### Family-with-Kids China Decision Tree: Pacing, City Picks & Official 12306 Child Ticket Rules (带娃家庭（学龄前/小学生）行程节奏、城市取舍与 12306 儿童票官方规则决策树)
-- **ID**: `persona.family-with-kids.pacing-and-cities` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
-- **Cities**: beijing, chengdu, shanghai, hong_kong, guangzhou
+- **ID**: `persona.family-with-kids.pacing-and-cities` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: beijing, chengdu, shanghai, hongkong, guangzhou
 - **Summary (EN)**: For a two-week family trip, consider two or three bases with time to rest. Rail tickets use age on the travel date. Each ticketed adult may declare one child under 6 traveling free without a separate seat. Extra children or a separate seat require a child discount ticket. Buy a child discount ticket from age 6 to under 14 and full fare from age 14.
 - **Summary (ZH)**: 两周家庭行程可考虑两至三个落脚点，每城留出休息时间。铁路按乘车日年龄计算。每名持票成人可免费带一名未满6岁且不单独占座的儿童，购票时须申明。超额或需单独座位须购儿童优惠票。满6岁未满14岁购儿童优惠票，满14岁购全价票。
 - **Actionable steps**:
@@ -1346,7 +1346,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/
 
 ### 12306 special assistance and Palace Museum wheelchairs (行动不便旅客的12306特殊重点服务和故宫轮椅)
-- **ID**: `persona.seniors-accessibility.pacing-and-cities` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **ID**: `persona.seniors-accessibility.pacing-and-cities` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: shanghai, suzhou, hangzhou, beijing, guilin
 - **Summary (EN)**: 12306 special assistance is for eligible passengers requiring additional care, including mobility aid users. Approved requests include free station wheelchairs and boarding assistance. The Palace Museum visitor service center lists free wheelchairs. Confirm access and return arrangements on site.
 - **Summary (ZH)**: 12306特殊重点旅客预约适用于旅行中依靠辅助器具行动等需特殊照顾者。申请成功后可获站内免费轮椅及协助乘降。故宫观众服务中心列免费轮椅服务，午门通道和归还地点按现场确认。
@@ -1364,7 +1364,7 @@
 
 ### Solo Female Traveler China Decision Tree: Safety Reality, City Ranking & Scam Guardrails (独行女性旅客在华城市优选、夜间安全实况与防坑决策树)
 - **ID**: `persona.solo-female-traveler.safety-and-cities` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29
-- **Cities**: shanghai, beijing, chengdu, hangzhou, guangzhou, hong_kong, xian
+- **Cities**: shanghai, beijing, chengdu, hangzhou, guangzhou, hongkong, xian
 - **Summary (EN)**: Overwhelming consensus across r/solofemaletravellers, r/femaletravelers, and r/chinatravel rates China among the safest destinations globally for solo women—even walking or riding transit late at night in major cities. Key watchouts are classic tea-house/art-gallery tourist scams, unlicensed rural rides, and curious stares/photo requests outside Tier-1 hubs.
 - **Summary (ZH)**: 综合Reddit独行女性社区（r/solofemaletravellers、r/femaletravelers、r/chinatravel）高度一致的实测反馈：中国一线及主流旅游城市夜间治安极佳、暴力犯罪与街头骚扰罕见，独行女性可安心夜游与乘坐地铁；主要需防备的是景区陌生人「喝茶/看画展」高价消费诈骗、偏远山区黑车拼车与非一线城市的围观好奇拍照。
 - **Actionable steps**:
@@ -1381,7 +1381,7 @@
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1oflsay/22hour_layover_in_guangzhou_solo_female_traveler/
 
 ### 240-Hour (10-Day) Visa-Free Transit (TWOV) Multi-Province Routing & Compliance Decision Tree (240 小时（10 天）过境免签旅客跨省走廊设计与合规红线决策树)
-- **ID**: `persona.transit.240h-visa-free-strategy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-15
+- **ID**: `persona.transit.240h-visa-free-strategy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: beijing, shanghai, xian, chengdu, guangzhou, shenzhen, hangzhou, chongqing
 - **Summary (EN)**: China's NIA 240-hour Visa-Free Transit covers 57 nationalities across 65 open ports in 24 provincial-level regions (expanded Nov 5, 2025 to include HK West Kowloon XRL, Pazhou Ferry, HZMB, Hengqin, and Zhongshan), permitting cross-provincial travel up to 10 days from 00:00 the day after entry—strictly requiring confirmed onward tickets to a third country/region (HK/Macao/Taiwan count).
 - **Summary (ZH)**: 中国国家移民管理局240小时过境免签政策已覆盖57国公民、24个省（区、市）共65个对外开放口岸（2025年11月5日新增香港西九龙高铁口岸、广州琶洲客运港、港珠澳大桥、横琴及中山港），允许在24省许可停留区内**跨省联动旅行**最长10天（自入境次日00:00起算），前提是必须持有确定日期与座位的「A国/地区→中国内地→第三国/地区（含港澳台）」联程客票。
@@ -1402,7 +1402,7 @@
 
 ### Autumn (Sep–Nov) China's #1 Prime Travel Window & National Day Split Strategy (秋季（9–11 月）全国第一黄金旅行窗口与国庆切分策略)
 - **ID**: `seasonal.calendar.autumn-sep-nov` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29
-- **Cities**: beijing, xian, shanghai, hangzhou, chengdu, jiuzhaigou, kunming, dunhuang, guangzhou, hong_kong
+- **Cities**: beijing, xian, shanghai, hangzhou, chengdu, jiuzhaigou, kunming, dunhuang, guangzhou, hongkong
 - **Summary (EN)**: Mid-September through mid-November is China's best all-around weather and foliage window (strictly excluding Oct 1-7 National Day Golden Week): crisp skies in Beijing/Xi'an, golden Silk Road, peak autumn foliage in Jiuzhaigou/Sichuan (mid-to-late Oct), and cool comfort across Jiangnan and GBA.
 - **Summary (ZH)**: 9月中旬至11月中旬公认为全中国全年气候最稳、晴天率最高、色彩最惊艳的黄金季（除10月1-7日国庆黄金周外）：北方天高气爽、西北胡杨与丝路绝佳、10月中下旬九寨沟彩林封神、10月下旬起大湾区与华南彻底告别酷暑。
 - **Actionable steps**:
@@ -1455,7 +1455,7 @@
 
 ### Winter (Dec–Feb) North-South Split Matrix: Ice Festival vs. Warm South vs. Off-Peak Imperial Sites (冬季（12–2 月）南北双极分化矩阵（东北冰雪 vs 暖冬避寒 vs 淡季错峰古迹）)
 - **ID**: `seasonal.calendar.winter-dec-feb` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29
-- **Cities**: harbin, beijing, kunming, dali, guangzhou, hong_kong, sanya, xiamen
+- **Cities**: harbin, beijing, kunming, dali, guangzhou, hongkong, sanya, xiamen
 - **Summary (EN)**: Winter splits into three distinct high-value tracks: (1) Northeast Ice & Snow (Harbin/Changbai, late Dec–mid Feb); (2) Warm Southern Sun (Yunnan, GBA, Hainan, Xiamen at ~15-25°C); and (3) Uncrowded off-peak heritage in Beijing/Xi'an/Dunhuang (avoiding Spring Festival/Chunyun).
 - **Summary (ZH)**: 冬季中国呈现清晰三大主题玩法：①12月下旬-2月中旬哈尔滨/长白山极致冰雪季；②云南、大湾区（港深广澳）、海南三亚与厦门15-25°C暖冬避寒；③北京/西安/敦煌淡季门票降价且客流大幅减少（须避开春节及春运高峰）。
 - **Actionable steps**:
@@ -1557,7 +1557,7 @@
   - [S2] China Daily: https://www.chinadaily.com.cn/a/202607/14/WS6a563d57a310986e2b4653bd.html
 
 ### High-Altitude Destinations (Lhasa, Shangri-La, Daocheng Yading, Jiuzhaigou): Gradual Ascent & Descent Safety Tree (高海拔目的地（拉萨/香格里拉/稻城亚丁/九寨沟/玉龙雪山）行程阶梯适应与安全下撤决策树)
-- **ID**: `seasonal.hazard.high-altitude-acclimatization` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `seasonal.hazard.high-altitude-acclimatization` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-28
 - **Cities**: lhasa, shangrila, daocheng, jiuzhaigou, lijiang
 - **Summary (EN)**: Grounded in U.S. CDC Yellow Book, UK NHS, and Hong Kong Travel Health Service guidance: altitude illness can begin above 2,500m regardless of fitness. Rely on gradual sleeping-elevation ascent (<=500m/day above 3,000m), 48h light activity, hydration, avoiding alcohol, and immediate descent + emergency care (120) if severe symptoms arise (non-clinical travel pacing guidance only).
 - **Summary (ZH)**: 依据美国CDC黄皮书、英国NHS与香港卫生署旅游健康服务官方指南：海拔2500米以上即可能出现高原反应（与体能好坏无关），核心防控是「阶梯式抬升过夜海拔」「3000米以上每日睡眠海拔增幅≤500米」「抵高原首48小时轻活动+禁酒+足量补水」，出现严重警示信号时必须立即向低海拔下撤并拨打120就医（本条目仅提供非临床行程与环境适应指引）。
@@ -1575,8 +1575,8 @@
   - [S1] Hong Kong Department of Health Travel Health Service: https://www.travelhealth.gov.hk/english/environmental_health_risk/high_altitude.html
 
 ### Yangtze Meiyu Rainy Season (Jun–Jul) & Coastal Typhoon (Jul–Sep) Warning Tiers & Gear Decision Tree (华东梅雨季（6–7 月）与东南沿海台风季（7–9 月）预警分级与穿衣应急决策树)
-- **ID**: `seasonal.hazard.meiyu-and-typhoon` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
-- **Cities**: shanghai, hangzhou, suzhou, huangshan, guangzhou, shenzhen, hong_kong, xiamen
+- **ID**: `seasonal.hazard.meiyu-and-typhoon` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
+- **Cities**: shanghai, hangzhou, suzhou, huangshan, guangzhou, shenzhen, hongkong, xiamen
 - **Summary (EN)**: China’s meteorological warning system uses blue, yellow, orange and red signals for typhoons and rainstorms. Check separate local emergency response notices and operator updates for cancellations or ticket changes. Follow local safety advice when planning outdoor trips.
 - **Summary (ZH)**: 中国气象局的台风、暴雨预警信号均分蓝、黄、橙、红四级。各地应急响应另看公告，交通停运和退改按运营方通知。华东梅雨与沿海台风季出行时，按当地预警及防御指南安排户外行程。
 - **Actionable steps**:
@@ -1594,7 +1594,7 @@
   - [S1] 中国气象局: https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8
 
 ### North & Northwest China Spring Sandstorms (Mar–May): Official Warnings & Protective Gear Guide (华北与西北春季沙尘（3–5 月）预警应对与防护装备指南)
-- **ID**: `seasonal.hazard.spring-sandstorm-and-aqi` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **ID**: `seasonal.hazard.spring-sandstorm-and-aqi` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-29
 - **Cities**: beijing, xian, lanzhou, zhangye, dunhuang
 - **Summary (EN)**: Check local dust conditions when traveling in northern and northwestern China in spring. China’s sandstorm warning signals are yellow, orange and red. Adjust travel to warnings, visibility and transport notices. Stop outdoor activities at orange and stay sheltered from wind and dust at red. Check forecasts for duration.
 - **Summary (ZH)**: 华北、西北春季出行留意当地沙尘天气。中国气象局沙尘暴预警信号分黄色、橙色、红色三级。按当地预警、能见度及交通公告调整路线。橙色停止露天活动，红色留在防风防尘处。持续时间以实况和预报为准。

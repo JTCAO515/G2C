@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transit-hubs-and-ports-240h.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
-- **Domain SHA-256**: `e42e9b09698d05110921adf93059ae7bdf721540ecac32be0ea69220db1516cd`
+- **Corpus SHA-256**: `b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37`
+- **Domain SHA-256**: `1eeef498ad4652f3b0009a20f10bfd933d63f473a3dae30750615bbc840a1675`
 - **Entries**: 83 (10 packs · 77 official_fact · 6 community_experience · S1=74, S2=3, S3=6)
 - **Latest checked**: 2026-12-30
 
@@ -806,7 +806,7 @@
 
 ### Official Boundary Matrix: Which Land, Rail, and Ferry Ports Allow vs. Exclude 240-Hour Visa-Free Transit (全国陆路/铁路/客运港口岸「能否办理240小时过境免签」官方红黑榜边界速查)
 - **ID**: `transit240h.border.land-border-240h-exclusion-boundary-rule` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: mohan, hong_kong, zhuhai, hekou, pingxiang, horgos, erenhot, manzhouli
+- **Cities**: mohan, hongkong, zhuhai, hekou, pingxiang, horgos, erenhot, manzhouli
 - **Summary (EN)**: China's 65 eligible 240-hour TWOV ports remain predominantly international airports, with only a small, explicitly listed subset of rail, land, and ferry ports included. As of late 2026, key non-air 240h ports include Mohan Railway Port, HK West Kowloon HSR, Hengqin Port, HZMB Port, Guangzhou Pazhou Ferry Terminal, Zhongshan Passenger Port, and designated seaports — whereas Luohu, Futian, Shenzhen Bay, Huanggang, Liantang, Gongbei, Qingmao, Mohan Highway, Hekou, Youyiguan, Pingxiang Rail, Horgos, Alashankou, Erenhot, and Manzhouli are ALL EXCLUDED from 240h TWOV.
 - **Summary (ZH)**: 中国65个240小时过境免签口岸仍以国际机场为主体，仅对极少数指定铁路、陆路与海港口岸开放。截至2026年底，支持240小时过境免签的非航空口岸重点包括：磨憨铁路口岸、广深港高铁西九龙站口岸、横琴口岸、港珠澳大桥口岸、广州琶洲客运港、中山港及指定邮轮/海港口岸；而罗湖、福田、深圳湾、皇岗、莲塘、拱北、青茂、磨憨公路、河口、友谊关、凭祥铁路、霍尔果斯、阿拉山口、二连浩特、满洲里均不支持240小时过境免签入出境！
 - **Actionable steps**:
@@ -856,7 +856,7 @@
 
 ### Dongguan Humen & Guangzhou Pazhou Ferry Terminals to HKIA SkyPier (Including Pazhou's 240h TWOV Entry Status) (东莞虎门与广州琶洲港澳客运口岸直通香港机场海天中转大楼（含琶洲240h过境免签口岸）)
 - **ID**: `transit240h.gba.dongguan-humen-and-gz-pazhou-skypier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: dongguan, guangzhou, hong_kong
+- **Cities**: dongguan, guangzhou, hongkong
 - **Summary (EN)**: Alongside Shekou, Dongguan Humen Ferry Terminal (~90-minute sailing) and downtown Guangzhou Pazhou Ferry Terminal (adjacent to the Canton Fair Complex, ~2-hour sailing) operate direct sea-air ferries to HKIA SkyPier with upstream flight check-in, baggage through-check, and Hong Kong immigration bypass for participating airlines. Crucially, Guangzhou Pazhou Ferry Terminal was added to NIA's 65 eligible 240-hour visa-free transit ports on November 5, 2025 — a major gateway for Canton Fair travelers.
 - **Summary (ZH)**: 除蛇口外，东莞虎门港澳客运码头（航程约90分钟）与毗邻广交会展馆的广州琶洲港澳客运口岸（航程约2小时）均开行直通香港国际机场海天中转大楼（SkyPier）的海空联运快船，支持合作航司上游值机、行李直挂与免香港边检直达登机口。重大利好：广州琶洲客运港口岸已于2025年11月5日正式纳入240小时过境免签65个适用口岸，极大便利广交会及广州中心区国际客商经香港机场水路入出境！
 - **Actionable steps**:
@@ -875,7 +875,7 @@
 
 ### [Community Experience] Greater Bay Area Multi-Border 240h TWOV & SkyPier Routing Pitfalls (【社区实操】港澳+大湾区多口岸串联240h过境与海空联运高频翻车避坑清单)
 - **ID**: `transit240h.gba.hk-macau-transit-routing-pitfalls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
-- **Cities**: hong_kong, macau, shenzhen, zhuhai, guangzhou
+- **Cities**: hongkong, macau, shenzhen, zhuhai, guangzhou
 - **Summary (EN)**: Curated non-official community pitfalls from r/chinatravel, r/Chinavisa, and Wikivoyage for multi-border GBA itineraries: attempting 240h TWOV entry via non-eligible Shenzhen land ports (Luohu/Futian/Shenzhen Bay), forgetting that entering from HK requires exiting to Macao/Taiwan/a foreign country rather than returning to HK, clearing Hong Kong immigration accidentally before a SkyPier ferry, and attempting Qingmao Port with a foreign passport. The community-proven 240h GBA pattern is HK -> West Kowloon/HZMB/Pazhou -> Mainland -> exit via Hengqin/HZMB to Macao or fly out to a third country.
 - **Summary (ZH)**: 汇总海外旅客社区（r/chinatravel、r/Chinavisa、Wikivoyage）在大湾区多口岸串联中的高频实操坑点（非官方规则）：包括误用罗湖/福田/深圳湾等非240h陆路口岸入境、从香港进内地却未订赴澳门/外国联程票导致无法构成第三地区、忘记海天快船必须乘合作航司且不能先过香港入境关、以及在珠海站深夜误走禁外国护照的青茂口岸。合理设计“香港 -> 西九龙/大桥/琶洲 -> 内地 -> 横琴赴澳门或内地飞外国”是社区最稳妥的240h闭环方案。
 - **Actionable steps**:
@@ -891,7 +891,7 @@
 
 ### Entering Mainland China via HK West Kowloon HSR Under 240-Hour Visa-Free Transit (Added Nov 5, 2025) (香港西九龙站口岸240小时过境免签入境实操（2025年11月5日正式新增）)
 - **ID**: `transit240h.gba.hk-west-kowloon-240h-twov-entry-nov2025` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, shenzhen, guangzhou
+- **Cities**: hongkong, shenzhen, guangzhou
 - **Summary (EN)**: Effective November 5, 2025, West Kowloon Station Port joined NIA's 65 designated 240-hour visa-free transit ports. Citizens of the 57 eligible countries departing Hong Kong by high-speed rail may apply at B3 Mainland Port Area foreign inspection counters if holding a confirmed ticket exiting Mainland China within 240 hours to a third country/region OTHER than Hong Kong (e.g., Macao, Taiwan, or an overseas flight). MTR strongly recommends arriving 90–120 minutes before departure.
 - **Summary (ZH)**: 自2025年11月5日起，广深港高铁西九龙站口岸正式纳入国家移民管理局240小时过境免签适用口岸（全国65口岸之一）。符合57国条件的旅客可持护照与240小时内前往第三国/地区（不得返回香港！例如经澳门、台湾或飞往外国）的联程客票，在B3层内地口岸区外国人专窗申办临时入境许可。港铁明确提醒：240h申请须现场审验，强烈建议至少提前90-120分钟到站。
 - **Actionable steps**:
@@ -908,7 +908,7 @@
 
 ### Hong Kong West Kowloon High-Speed Rail Station Co-Location ('One Place, Two Checks'): B1–B4 Clearance Flow and Cutoffs (香港西九龙高铁站「一地两检」完整动线：B1实名检票、B3双边检与截票时限)
 - **ID**: `transit240h.gba.hk-west-kowloon-hsr-colocation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong, shenzhen, guangzhou
+- **Cities**: hongkong, shenzhen, guangzhou
 - **Summary (EN)**: Hong Kong West Kowloon Station operates co-location immigration clearance inside one complex. Departing passengers complete real-name ticket verification at B1 (strictly closes 30 minutes before departure), baggage security at B1, Hong Kong exit and Mainland entry immigration sequentially at B3 (HK Immigration abolished paper arrival/departure cards), then board at B4 via gates opening 15 minutes and closing 5 minutes prior to departure. MTR advises allowing 45–60 minutes (earliest entry 90 min prior), and longer for passport manual lanes or holidays.
 - **Summary (ZH)**: 广深港高铁香港西九龙站实行「一地两检」，离港旅客须在同一站内依次完成B1层实名验证与检票（开车前30分钟截止）、B1行李安检、B3层香港出境与内地入境双边检（香港入境处已全面取消旅客填写出入境申报表），再于B3候车区经开车前15分钟开放、5分钟关闭的检票闸机下至B4层月台登车。港铁建议普通旅客提前45-60分钟（最早可于开车前90分钟办理），持外国护照走人工通道或旺季出行须进一步提早。
 - **Actionable steps**:
@@ -927,7 +927,7 @@
 
 ### HKIA Air Passenger Departure Tax (APDT) Update: Raised to HK$200 (Oct 1, 2025) and Mandatory 28-Day Online Refund via apdtrefund.hk (香港机场离境税（APDT）最新规则：2025年10月起涨至HK$200，海天快船旅客须28天内线上退税)
 - **ID**: `transit240h.gba.hkia-skypier-apdt-hk200-online-refund-2025` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: hong_kong, shenzhen, guangzhou, dongguan
+- **Cities**: hongkong, shenzhen, guangzhou, dongguan
 - **Summary (EN)**: CRITICAL FEE & PROCESS UPDATE: Effective for tickets purchased on or after October 1, 2025, Hong Kong's Air Passenger Departure Tax (APDT) increased from HK$120 to HK$200. Airside SkyPier ferry transfer passengers from Shekou, Humen, Pazhou, Zhongshan, or Macao who never clear Hong Kong immigration remain exempt. As on-site SkyPier cash refund counters have been phased out, eligible passengers whose tickets included APDT must submit claims online via the official platform (apdtrefund.hk) within 28 calendar days of departure.
 - **Summary (ZH)**: 重大税费与退税流程更新：自2025年10月1日起购票的香港飞机乘客离境税（APDT）已由原HK$120调升至HK$200。经蛇口、虎门、琶洲、中山、澳门等快船直抵香港国际机场海天中转大楼（SkyPier）且全程不入境香港的转机旅客依法豁免此税；若机票出票时已预缴该税，因海天现场现金退税柜台已逐步停用转型，合资格旅客须于航班离港日起28个历日内通过香港官方统一线上平台（apdtrefund.hk）提交退税申请。
 - **Actionable steps**:
@@ -944,7 +944,7 @@
 
 ### Hong Kong–Zhuhai–Macao Bridge (HZMB) 24-Hour Shuttle Bus ('Golden Bus'): Fares, Payment Methods, and 240h TWOV Port Status (港珠澳大桥（HZMB）24小时穿梭巴士（金巴）票价支付与240小时过境免签口岸规则)
 - **ID**: `transit240h.gba.hzmb-24h-golden-bus-and-240h-port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: hong_kong, zhuhai, macau
+- **Cities**: hongkong, zhuhai, macau
 - **Summary (EN)**: The HZMB Shuttle Bus ('Golden Bus') runs 24/7 on both Hong Kong–Zhuhai and Hong Kong–Macao routes (5–15 min daytime, 15–30 min overnight). Adult fares are HK$/MOP 65 daytime (06:00–23:59) and HK$/MOP 70 overnight (00:00–05:59) from HK/Macao, or CNY 58 daytime / CNY 63 overnight from Zhuhai (Visa/Mastercard, UnionPay, WeChat/Alipay, and cash accepted at Zhuhai Port). Critically, HZMB Port joined NIA's 65 eligible 240-hour visa-free transit ports on November 5, 2025.
 - **Summary (ZH)**: 港珠澳大桥穿梭巴士（金巴）24小时全天候开行“港珠线”与“港澳线”，日间（06:00-23:59）繁忙5分钟一班、非繁忙10-15分钟一班，夜间（00:00-05:59）15-30分钟一班。票价统一：港澳出发日间HK$/MOP 65、夜间70；珠海出发日间CNY 58、夜间63（珠海口岸支持Visa/Mastercard、银联、微信/支付宝及现金）。尤为关键的是，港珠澳大桥口岸已于2025年11月5日正式纳入240小时过境免签65个适用口岸！
 - **Actionable steps**:
@@ -960,7 +960,7 @@
 
 ### Shenzhen Shekou Cruise Homeport to HKIA SkyPier Ferry: 30-Min Sea-Air Transfer and Upstream Check-In Rules (深圳蛇口邮轮母港直通香港机场海天中转大楼（SkyPier）：30分钟海空联运与上游值机规则)
 - **ID**: `transit240h.gba.shekou-cruise-homeport-skypier-ferry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: shenzhen, hong_kong
+- **Cities**: shenzhen, hongkong
 - **Summary (EN)**: Shenzhen Shekou Cruise Homeport offers the GBA's most frequent and shortest (~30-minute) high-speed ferry directly into Hong Kong International Airport's airside SkyPier Terminal. Passengers flying participating airlines can complete upstream flight check-in, collect boarding passes, and through-check bags to their final destination at Shekou, then transfer straight to HKIA boarding gates without Hong Kong immigration or customs. Inbound HKIA arrivals transferring to Shekou likewise skip Hong Kong immigration while staff transfer baggage airside.
 - **Summary (ZH)**: 深圳蛇口邮轮母港是大湾区航线最密、航程最短（约30分钟）直通香港国际机场海天中转大楼（SkyPier）的快船枢纽。选乘参与“海天联运”合作航司的旅客，可在蛇口码头完成上游预办登机、领取登机牌及托运行李直挂至最终目的地；抵海天中转大楼后无需办理香港出入境及海关手续，乘捷运直达登机口。反向从香港机场落地转船赴蛇口亦免入境香港，由机场中转柜台后台直接提取托运行李送上船。
 - **Actionable steps**:
@@ -978,7 +978,7 @@
 
 ### Shenzhen Bay Port (Co-Location + Metro Line 13) and Liantang / Heung Yuen Wai Port: Hours and Transit Connections (深圳湾口岸（一地两检+地铁13号线全线开通）与莲塘/香园围口岸通关衔接指南)
 - **ID**: `transit240h.gba.sz-bay-colocation-metro13-and-liantang` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: shenzhen, hong_kong
+- **Cities**: shenzhen, hongkong
 - **Summary (EN)**: Shenzhen Bay Port (passenger hours 06:30–24:00) operates co-location clearance, served by Hong Kong bus routes B2P/B3X and — following the Dec 2024 south opening and June 2026 north extension — direct Shenzhen Metro Line 13 right outside the terminal (~100m walk). Liantang / Heung Yuen Wai Port (07:00–22:00) serves eastern Shenzhen via HK bus routes B7/B8 and direct underground Shenzhen Metro Lines 2/8.
 - **Summary (ZH)**: 深圳湾口岸（旅检06:30-24:00）实行「一地两检」，香港侧由B2P/B3X专线巴士衔接屯门与天水围，深圳侧随着地铁13号线南段（2024年12月底）及二期北延段（2026年6月）陆续开通，彻底告别无地铁直达历史，步行约百米即达13号线深圳湾口岸站！莲塘/香园围口岸（07:00-22:00）为深圳东部现代口岸，香港侧乘B7/B8接驳粉岭/大埔/沙田，深圳侧地下直通地铁2/8号线莲塘口岸站。
 - **Actionable steps**:
@@ -995,7 +995,7 @@
 
 ### New Shenzhen Huanggang Port (Opened Oct 12, 2026): 24-Hour Passenger-Only Crossing and Joint Inspection (深圳新皇岗口岸（2026年10月12日新联检大楼启用）：24小时纯旅检与「合作查验、一次放行」)
 - **ID**: `transit240h.gba.sz-huanggang-new-building-24h-oct2026` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: shenzhen, hong_kong
+- **Cities**: shenzhen, hongkong
 - **Summary (EN)**: Shenzhen's flagship 24-hour land crossing, Huanggang Port, underwent a historic overhaul: cargo clearance permanently ceased on December 21, 2025 (becoming passenger-only), and the brand-new Huanggang Joint Inspection Building officially opened at 06:30 on October 12, 2026 (replacing the temporary hall). Operating 24 hours a day, the new complex adopts 'Joint Inspection, One-Time Release' for single-queue clearance, making it the primary overnight HK–Shenzhen land gateway.
 - **Summary (ZH)**: 深港核心24小时口岸皇岗口岸迎来历史性升级：2025年12月21日零时起正式取消货检功能转型为纯旅检口岸；重建后的全新皇岗口岸联检大楼已于2026年10月12日06:30正式启用（原临时旅检楼同步停用）。新口岸继续实行24小时通关，并创新采用「合作查验、一次放行」通关模式，旅客排一次队即可办妥深港双边查验，为深夜跨港/抵深首要陆路通道。
 - **Actionable steps**:
@@ -1012,7 +1012,7 @@
 
 ### Shenzhen Luohu & Futian (Lok Ma Chau Spur Line) Rail Crossings: Hours, MTR East Rail, and Shenzhen Metro Links (深圳罗湖口岸与福田口岸（落马洲支线）：通关时间、东铁线与深圳地铁无缝衔接)
 - **ID**: `transit240h.gba.sz-luohu-and-futian-rail-crossings` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: shenzhen, hong_kong
+- **Cities**: shenzhen, hongkong
 - **Summary (EN)**: Luohu Port (06:30–24:00) and Futian / Lok Ma Chau Spur Line Port (06:30–22:30) are the two passenger-only land crossings directly connected to Hong Kong's MTR East Rail Line and Shenzhen Metro. Luohu connects to Shenzhen Metro Line 1 and Shenzhen Railway Station (Guangzhou–Shenzhen intercity); Futian connects to Shenzhen Metro Lines 4 and 10 (Futian CBD and Shenzhen North HSR). Neither port is a 240-hour TWOV entry port; foreign travelers must hold 30-day/mutual visa-free eligibility or a valid visa.
 - **Summary (ZH)**: 罗湖口岸（06:30-24:00）与福田口岸/落马洲支线（06:30-22:30）是深港间唯一由香港港铁东铁线与深圳地铁直接轨道接驳的两大纯旅检陆路口岸。罗湖衔接深圳地铁1号线及深圳火车站（广深城际），福田衔接深圳地铁4号线与10号线（直抵福田CBD与深圳北高铁站）。两口岸实行两地两检且目前均不在240小时过境免签入境口岸名单内，适用30天免签、互免或持有效签证外籍旅客。
 - **Actionable steps**:
@@ -1251,7 +1251,7 @@
 
 ### Guangdong 144-Hour Visa-Free Policy for Foreign Tour Groups from HK/Macau vs. 240-Hour Solo Transit (港澳外国旅游团入境广东144小时免签政策（与240小时个人过境免签核心对比）)
 - **ID**: `transit240h.policy.guangdong-144h-hk-macau-tour-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: guangzhou, shenzhen, zhuhai, dongguan, foshan, zhongshan, hong_kong, macau
+- **Cities**: guangzhou, shenzhen, zhuhai, dongguan, foshan, zhongshan, hongkong, macau
 - **Summary (EN)**: Ordinary passport holders of countries with diplomatic ties to China traveling via Hong Kong or Macao in a tour group (2+ persons) organized by a legally registered HK/Macao agency may enter the 9 mainland GBA cities or Shantou visa-free for up to 144 hours (6 days), entering and exiting together as a group. Unlike 240-hour solo TWOV, it is not restricted to 57 countries and allows HK -> Guangdong -> HK loops, but forbids independent travel.
 - **Summary (ZH)**: 与中国建交国家的外国公民持普通护照先抵香港或澳门，经港澳合法注册旅行社组团（2人及以上）进入粤港澳大湾区内地9市（广、深、珠、佛、东、中、江、肇、惠）或汕头市，可享144小时（6天）免签“团进团出”。该政策不限57国名单且允许“香港进->广东->回香港”，但必须参团、不得自由行，与240小时个人过境免签定位完全不同。
 - **Actionable steps**:

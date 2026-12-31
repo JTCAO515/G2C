@@ -808,8 +808,8 @@ function buildCitiesPlacesSnapshot() {
 function buildAttractionBookingRulesSnapshot() {
   const canonical = readJson('backend/fact/cj_fact/attraction_booking_rules.v1.json');
   const rawRules = canonical.rules || [];
-  if (rawRules.length !== 49) {
-    throw new Error(`Expected 49 attraction rules in canonical source, found ${rawRules.length}`);
+  if (rawRules.length !== 90) {
+    throw new Error(`Expected 90 attraction rules in canonical source, found ${rawRules.length}`);
   }
 
   let officialOnlyCount = 0;
@@ -879,8 +879,8 @@ function buildAttractionBookingRulesSnapshot() {
     };
   });
 
-  if (officialOnlyCount !== 30) {
-    throw new Error(`Expected 30 official-only attractions under ADR-0018, found ${officialOnlyCount}`);
+  if (officialOnlyCount !== 40) {
+    throw new Error(`Expected 40 official-only attractions under ADR-0018, found ${officialOnlyCount}`);
   }
 
   return {

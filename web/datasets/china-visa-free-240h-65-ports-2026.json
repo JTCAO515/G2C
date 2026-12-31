@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-visa-free-240h-65-ports-2026",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
   "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 28,
@@ -1855,7 +1855,7 @@
         "dongguan",
         "foshan",
         "zhongshan",
-        "hong_kong",
+        "hongkong",
         "macau"
       ],
       "evidence_type": "official_fact",
@@ -2397,7 +2397,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_community_tips",
       "cities": [
-        "national",
+        "nationwide",
         "hongkong",
         "beijing",
         "shanghai",
@@ -2660,7 +2660,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_arrival_card",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -2810,7 +2810,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_stay_overstay",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -2882,7 +2882,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -2970,7 +2970,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -3050,7 +3050,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -3124,7 +3124,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -3180,7 +3180,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_unilateral",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -3255,7 +3255,7 @@
       "domain": "policies_safety",
       "subtopic": "visa_unilateral",
       "cities": [
-        "national"
+        "nationwide"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
