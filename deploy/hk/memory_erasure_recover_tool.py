@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_23_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_24_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -439,7 +439,16 @@ S27_23_SOURCES = {
     'deploy/hk/configuration.py':
         'da91a90e7d734dd24c6b9046aecd18832ace88a212825131c7c85c93633ff897',
 }
-PINNED_SOURCES = S27_23_SOURCES
+# #3304: S27.24 (Refs #2969, 2027-01-01 Harness-KB-3 switch registration):
+#   - deploy/hk/configuration.py registers worker-only default-off switch CJ_LIO_HARNESS_TIERED_QWEN
+#     ('0'/'1', absent = off) in LIO_SWITCHES (zero cleanup, erasure, RLS, or storage-registry change).
+#   - backend/storage-registry.json stays S27_15_REGISTRY_SHA256.
+S27_24_SOURCES = {
+    **S27_23_SOURCES,
+    'deploy/hk/configuration.py':
+        '5e098405d5f9605dc8845fe25f82fe41572fe4a7ef2e854e4101c1ce980ff491',
+}
+PINNED_SOURCES = S27_24_SOURCES
 
 
 class Refused(Exception):
