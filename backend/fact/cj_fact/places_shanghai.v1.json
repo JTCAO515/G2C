@@ -157,7 +157,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:30-17:00（16:00停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -221,7 +221,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -363,7 +363,7 @@
       "confidence": "medium",
       "notes": "coord_status=unverified; public sources diverge by >700m between park centroid and Gate 1 (辰花公路3888号); exact taxi destination blocked until verified.",
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "08:00-17:00（温室16:30停止入馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -496,7 +496,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:30-16:30（16:00停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -646,7 +646,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "08:00-17:00（16:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1533,7 +1533,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "古镇街区全天开放；联票展馆08:00-17:00（16:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1723,7 +1723,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "05:00-18:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1915,7 +1915,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:30-16:00（15:30停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2632,7 +2632,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "05:00-21:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2759,7 +2759,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "园区全天开放；多数画廊周二至周日10:00-18:00（周一多休馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3317,7 +3317,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "古镇街区全天开放（商铺多为09:00-21:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4789,7 +4789,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日10:00-18:00（17:00停止入馆，周一闭馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -6134,7 +6134,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "周二至周六09:00-16:00（15:30停止入馆，周日、周一闭馆，法定节假日除外）",
       "hours_source": null,
       "intro_short_zh": "公益新天地园内的民政专题馆。",
       "intro_short_en": "A civil affairs museum in the Gongyi Xintiandi complex.",
@@ -7096,7 +7096,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:30-16:30（16:00停止入馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7363,7 +7363,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7626,6 +7626,186 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_wavec1_din_tai_fung_xintiandi",
+      "city": "shanghai",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "鼎泰丰（上海新天地店）",
+      "name_en": "Din Tai Fung (Xintiandi)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区兴业路123弄新天地南里2楼",
+      "address_en": "2F, South Block, Xintiandi, Lane 123 Xingye Road, Huangpu District, Shanghai",
+      "address_source": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "一大会址·黄陂南路站",
+        "station_en": "Site of the First CPC National Congress · South Huangpi Road",
+        "line": "Line 1 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.dintaifung.com.cn/"
+        ]
+      },
+      "official_url": "https://www.dintaifung.com.cn/",
+      "sources": [
+        "https://www.dintaifung.com.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-21:30（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "新天地核心商圈国际知名小笼包名店，提供多语菜单与规范外卡服务。",
+      "intro_short_en": "Renowned xiaolongbao house in Xintiandi with multilingual menus and foreign cards.",
+      "intro_long_zh": "服务标准化程度高，提供英文菜单及素食蒸饺选项；含小麦麸质、猪肉或虾仁，过敏者点餐前请核对。",
+      "intro_long_en": "Reliable English menus, foreign card payment, and vegetarian dumpling options; check gluten/shellfish allergens.",
+      "cuisine_zh": "小笼包与江浙点心",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sh_wavec1_middle_house_shanghai",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海镛舍",
+      "name_en": "The Middle House, Shanghai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海市静安区石门一路366号兴业太古汇",
+      "address_en": "366 Shimen No. 1 Road, HKRI Taikoo Hui, Jing'an District, Shanghai",
+      "address_source": "official",
+      "district_zh": "静安区",
+      "nearest_metro": {
+        "station_zh": "南京西路站",
+        "station_en": "West Nanjing Road",
+        "line": "Line 2 / Line 12 / Line 13",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.thehousecollective.com/en/the-middle-house/"
+        ]
+      },
+      "official_url": "https://www.thehousecollective.com/en/the-middle-house/",
+      "sources": [
+        "https://www.thehousecollective.com/en/the-middle-house/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "南京西路兴业太古汇设计感奢华精品酒店，三线地铁交汇。",
+      "intro_short_en": "Design-forward luxury boutique hotel at HKRI Taikoo Hui on West Nanjing Road.",
+      "intro_long_zh": "直连地铁2/12/13号线南京西路站，深受国际设计及商务旅客喜爱，全英文服务与外卡无障碍。",
+      "intro_long_en": "Linked to three metro lines on West Nanjing Road with acclaimed English hospitality and foreign card support.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "The House Collective",
+        "evidence_zh": "上海镛舍为国际酒店品牌 The House Collective 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.thehousecollective.com/en/the-middle-house/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_sh_wavec1_park_hyatt_shanghai",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海柏悦酒店",
+      "name_en": "Park Hyatt Shanghai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海市浦东新区世纪大道100号上海环球金融中心79-93层",
+      "address_en": "79-93F, Shanghai World Financial Center, 100 Century Avenue, Pudong, Shanghai",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": {
+        "station_zh": "陆家嘴站",
+        "station_en": "Lujiazui",
+        "line": "Line 2 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "陆家嘴环球金融中心云端奢华酒店，直连地铁2号线直通虹桥/浦东机场。",
+      "intro_short_en": "Sky-high Park Hyatt in Lujiazui SWFC with Line 2 direct rail to both Shanghai airports.",
+      "intro_long_zh": "俯瞰黄浦江与外滩天际线，提供顶级英文礼宾与国际信用卡无障碍服务。",
+      "intro_long_en": "Panoramic Bund skyline views with polished English service and direct Line 2 airport connectivity.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt",
+        "evidence_zh": "上海柏悦酒店为国际酒店品牌 Hyatt 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
       }
     },
     {

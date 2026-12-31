@@ -6,7 +6,7 @@
   "canonical_attribution": "https://go2china.space/datasets",
   "coordinate_policy": "wikidata_cc0_wgs84_only",
   "city_count": 125,
-  "total_places": 3438,
+  "total_places": 3488,
   "cc0_coordinates_count": 732,
   "cities": [
     {
@@ -14,11 +14,11 @@
       "name_en": "Beijing",
       "name_zh": "北京",
       "counts": {
-        "total": 127,
+        "total": 130,
         "attraction": 41,
-        "food": 15,
+        "food": 16,
         "shopping": 18,
-        "hotel": 6,
+        "hotel": 8,
         "hub": 10,
         "experience": 18,
         "service": 19,
@@ -179,6 +179,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "06:00-18:30（旺季4-10月，18:00停止入园）；06:00-17:30（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -235,6 +236,7 @@
             "https://www.badaling.cn/website/pc/index.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:30-16:30（旺季4-10月）；07:30-16:00（淡季11-3月）；夜长城以官方公告为准",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -341,6 +343,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:00-21:00（旺季4-10月，20:30停止入园）；06:30-20:00（淡季11-3月，院中院周一闭馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -413,6 +416,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "09:00-17:30（旺季4-10月，17:00停止入馆）；09:00-17:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -447,6 +451,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "周二至周日09:00-17:00（16:00停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -631,6 +636,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:00-22:00（园区公共区域全天可观景，场馆内按各自开放时间）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -670,6 +676,7 @@
             "https://japanese.beijing.gov.cn/beijinginfo/culture/culturaltreasures/cityofmuseums/list/202605/t20260512_4647866.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "周三至周日09:00-16:30（16:00停止入馆，周一、周二闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -912,6 +919,7 @@
             "https://yllhj.beijing.gov.cn/ggfw/bjsggml/bjsgymlzb/202611/P020261112546409067643.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "07:30-18:00（旺季4-10月，17:00停止入园）；07:30-17:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -1070,6 +1078,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "08:30-22:00（21:30停止入塔）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -1104,6 +1113,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "06:00-22:00（旺季4-10月，21:00停止入园）；06:00-21:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -1360,6 +1370,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "周二至周日08:30-17:00（16:30停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -1407,6 +1418,7 @@
             "https://www.bjdch.gov.cn/ztzl/zlzw/202511/t20251127_4307836.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:00-21:30（旺季5-10月）；06:00-20:30（淡季11-4月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -1656,6 +1668,7 @@
             "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:00-19:30（旺季4-11月，18:30停止入园）；06:00-19:00（淡季12-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -1705,6 +1718,41 @@
           "hours_zh": "10:30-21:00（以门店公告为准）",
           "intro_short_en": "Heritage Qianmen vegetarian hall specializing in classic Buddhist mock-meat dishes.",
           "intro_short_zh": "前门东大街以仿荤淮扬净素闻名的京城老字号",
+          "coordinates": null
+        },
+        {
+          "id": "pl_bj_wavec1_grand_hyatt_beijing",
+          "city": "beijing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Grand Hyatt Beijing",
+          "name_zh": "北京东方君悦大酒店",
+          "subcategory": "international_brand",
+          "address_zh": "北京市东城区东长安街1号东方广场",
+          "address_en": "1 East Chang An Avenue, Oriental Plaza, Dongcheng District, Beijing",
+          "district_zh": "东城区",
+          "nearest_metro": {
+            "station_zh": "王府井站",
+            "station_en": "Wangfujing",
+            "line": "Line 1 / Line 8",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing",
+          "sources": [
+            "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Landmark Grand Hyatt at Wangfujing Oriental Plaza, walkable to the Forbidden City.",
+          "intro_short_zh": "王府井东方广场核心地标，直连地铁1/8号线，步行可达故宫。",
           "coordinates": null
         },
         {
@@ -1806,6 +1854,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "08:30-17:00（旺季4-10月）；09:00-16:30（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2049,6 +2098,7 @@
             "https://www.bjxch.gov.cn/xxgk/zdly/jgxx/lyscjg/Ajjyxlyjqml.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "10:00-22:00（演出场次以当日官方排期为准）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2117,6 +2167,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "06:00-21:30（旺季4-10月）；06:00-20:30（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2203,6 +2254,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "08:30-17:00（城楼展馆周一闭馆，遗址公园免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2238,6 +2290,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "周二至周日09:00-17:00（15:30停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2281,6 +2334,7 @@
             "https://www.beijing.gov.cn/renwen/bjgk/hrgk/wl/202212/t20221220_2881074.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "07:30-18:00（旺季3-11月）；08:00-17:30（淡季12-2月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2469,6 +2523,41 @@
           }
         },
         {
+          "id": "pl_bj_wavec1_park_hyatt_beijing",
+          "city": "beijing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Park Hyatt Beijing",
+          "name_zh": "北京柏悦酒店",
+          "subcategory": "international_brand",
+          "address_zh": "北京市朝阳区建国门外大街2号银泰中心",
+          "address_en": "2 Jianguomenwai Street, Beijing Yintai Centre, Chaoyang District, Beijing",
+          "district_zh": "朝阳区",
+          "nearest_metro": {
+            "station_zh": "国贸站",
+            "station_en": "Guomao",
+            "line": "Line 1 / Line 10",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing",
+          "sources": [
+            "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Sky-high luxury Park Hyatt atop Beijing Yintai Centre directly linked to Guomao Metro.",
+          "intro_short_zh": "国贸CBD银泰中心高空奢华酒店，直连地铁1/10号线国贸站。",
+          "coordinates": null
+        },
+        {
           "id": "pl_bj_exp_jixiang_jingju",
           "city": "beijing",
           "category": "experience",
@@ -2525,6 +2614,7 @@
             "https://www.pgm.org.cn/pgm/jtlx/201808/6a3b507cd2bc4f448070958fbad2f657.shtml"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "周二至周日08:30-17:00（16:10停止入园，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2596,6 +2686,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "全天开放（沿街商铺多为09:30-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -2661,6 +2752,42 @@
           "checked_on": "2026-11-27",
           "intro_short_en": "Plan a roast-duck meal while walking along Qianmen Street.",
           "intro_short_zh": "逛前门时顺路体验北京挂炉烤鸭。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_bj_wavec1_siji_minfu_gugong",
+          "city": "beijing",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Siji Minfu Roast Duck (Forbidden City)",
+          "name_zh": "四季民福烤鸭店（故宫店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "北京市东城区南池子大街11号",
+          "address_en": "11 Nanchizi Street, Dongcheng District, Beijing",
+          "district_zh": "东城区",
+          "nearest_metro": {
+            "station_zh": "天安门东站",
+            "station_en": "Tiananmen East",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.beijing.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.beijing.gov.cn/",
+          "sources": [
+            "https://www.beijing.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "10:30-21:30（高峰需提前现场或线上取号）",
+          "intro_short_en": "Hugely popular Peking duck restaurant right beside the Forbidden City East Gate.",
+          "intro_short_zh": "紧邻故宫东华门的超高人气北京烤鸭名店，景观位可望故宫角楼。",
           "coordinates": null
         },
         {
@@ -2845,6 +2972,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "06:00-21:30（旺季4-10月，21:00停止入园）；06:00-21:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -3404,6 +3532,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:00-21:30（旺季4-10月，21:00停止入园）；06:30-20:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -3485,6 +3614,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:00-21:00（旺季4-10月，20:30停止入园）；06:30-20:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -3661,6 +3791,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "07:00-19:00（旺季4-10月，17:00停止入园）；07:30-18:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -3784,6 +3915,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "周二至周日09:00-16:00（周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -4028,6 +4160,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "09:00-17:00（16:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -4383,6 +4516,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "06:00-21:30（旺季4-10月，21:00停止入园）；06:00-21:00（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -4460,6 +4594,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "日游09:00-17:00；夜游18:00-22:00（以古北水镇当日公告为准）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -4588,6 +4723,7 @@
             "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "周二至周日09:00-16:30（16:00停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -4606,11 +4742,11 @@
       "name_en": "Shanghai",
       "name_zh": "上海",
       "counts": {
-        "total": 133,
+        "total": 136,
         "attraction": 32,
-        "food": 20,
+        "food": 21,
         "shopping": 16,
-        "hotel": 10,
+        "hotel": 12,
         "hub": 7,
         "experience": 22,
         "service": 26,
@@ -4797,6 +4933,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "06:00-21:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -4843,6 +4980,42 @@
           "checked_on": "2026-11-27",
           "intro_short_en": "A rail-friendly base between Shanghai Railway Station and Hanzhong Road.",
           "intro_short_zh": "靠上海站及汉中路换乘，适合火车到上海的游客。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_sh_wavec1_din_tai_fung_xintiandi",
+          "city": "shanghai",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Din Tai Fung (Xintiandi)",
+          "name_zh": "鼎泰丰（上海新天地店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "上海市黄浦区兴业路123弄新天地南里2楼",
+          "address_en": "2F, South Block, Xintiandi, Lane 123 Xingye Road, Huangpu District, Shanghai",
+          "district_zh": "黄浦区",
+          "nearest_metro": {
+            "station_zh": "一大会址·黄陂南路站",
+            "station_en": "Site of the First CPC National Congress · South Huangpi Road",
+            "line": "Line 1 / Line 14",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.dintaifung.com.cn/"
+            ]
+          },
+          "official_url": "https://www.dintaifung.com.cn/",
+          "sources": [
+            "https://www.dintaifung.com.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:30（以商场及门店当日公告为准）",
+          "intro_short_en": "Renowned xiaolongbao house in Xintiandi with multilingual menus and foreign cards.",
+          "intro_short_zh": "新天地核心商圈国际知名小笼包名店，提供多语菜单与规范外卡服务。",
           "coordinates": null
         },
         {
@@ -5033,6 +5206,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "05:00-18:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -5711,6 +5885,7 @@
             "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "05:00-21:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -5782,6 +5957,7 @@
             "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "园区全天开放；多数画廊周二至周日10:00-18:00（周一多休馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -5979,6 +6155,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_sh_wavec1_park_hyatt_shanghai",
+          "city": "shanghai",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Park Hyatt Shanghai",
+          "name_zh": "上海柏悦酒店",
+          "subcategory": "international_brand",
+          "address_zh": "上海市浦东新区世纪大道100号上海环球金融中心79-93层",
+          "address_en": "79-93F, Shanghai World Financial Center, 100 Century Avenue, Pudong, Shanghai",
+          "district_zh": "浦东新区",
+          "nearest_metro": {
+            "station_zh": "陆家嘴站",
+            "station_en": "Lujiazui",
+            "line": "Line 2 / Line 14",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai",
+          "sources": [
+            "https://www.hyatt.com/park-hyatt/en-US/shaph-park-hyatt-shanghai"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Sky-high Park Hyatt in Lujiazui SWFC with Line 2 direct rail to both Shanghai airports.",
+          "intro_short_zh": "陆家嘴环球金融中心云端奢华酒店，直连地铁2号线直通虹桥/浦东机场。",
+          "coordinates": null
+        },
+        {
           "id": "pl_sh_plaza_66",
           "city": "shanghai",
           "category": "shopping",
@@ -6128,6 +6339,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "古镇街区全天开放（商铺多为09:00-21:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -6232,6 +6444,7 @@
             "https://www.sham.ac.cn/"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "08:30-16:30（16:00停止入馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -6308,6 +6521,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "08:00-17:00（温室16:30停止入馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -6409,6 +6623,7 @@
             "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "周二至周日09:30-16:30（16:00停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -6530,6 +6745,7 @@
             "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
           ],
           "checked_on": "2026-11-28",
+          "hours_zh": "周二至周日10:00-18:00（17:00停止入馆，周一闭馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -7168,6 +7384,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "08:00-17:00（16:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -7471,6 +7688,41 @@
           }
         },
         {
+          "id": "pl_sh_wavec1_middle_house_shanghai",
+          "city": "shanghai",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Middle House, Shanghai",
+          "name_zh": "上海镛舍",
+          "subcategory": "international_brand",
+          "address_zh": "上海市静安区石门一路366号兴业太古汇",
+          "address_en": "366 Shimen No. 1 Road, HKRI Taikoo Hui, Jing'an District, Shanghai",
+          "district_zh": "静安区",
+          "nearest_metro": {
+            "station_zh": "南京西路站",
+            "station_en": "West Nanjing Road",
+            "line": "Line 2 / Line 12 / Line 13",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.thehousecollective.com/en/the-middle-house/"
+            ]
+          },
+          "official_url": "https://www.thehousecollective.com/en/the-middle-house/",
+          "sources": [
+            "https://www.thehousecollective.com/en/the-middle-house/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Design-forward luxury boutique hotel at HKRI Taikoo Hui on West Nanjing Road.",
+          "intro_short_zh": "南京西路兴业太古汇设计感奢华精品酒店，三线地铁交汇。",
+          "coordinates": null
+        },
+        {
           "id": "pl_sh_ritz_carlton_pudong",
           "city": "shanghai",
           "category": "hotel",
@@ -7638,6 +7890,7 @@
             "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -8255,6 +8508,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "周二至周日09:30-16:00（15:30停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -8345,6 +8599,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "古镇街区全天开放；联票展馆08:00-17:00（16:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -8857,6 +9112,7 @@
             "https://mzj.sh.gov.cn/MZ_zhuzhan23_0-2-8/20260909/b8fffa939c9f46feac170f070671d293.html"
           ],
           "checked_on": "2026-12-30",
+          "hours_zh": "周二至周六09:00-16:00（15:30停止入馆，周日、周一闭馆，法定节假日除外）",
           "intro_short_en": "A civil affairs museum in the Gongyi Xintiandi complex.",
           "intro_short_zh": "公益新天地园内的民政专题馆。",
           "coordinates": null
@@ -8940,6 +9196,7 @@
             "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
           ],
           "checked_on": "2026-11-27",
+          "hours_zh": "周二至周日09:30-17:00（16:00停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -9325,11 +9582,11 @@
       "name_en": "Guangzhou",
       "name_zh": "广州",
       "counts": {
-        "total": 96,
+        "total": 101,
         "attraction": 30,
-        "food": 8,
+        "food": 11,
         "shopping": 14,
-        "hotel": 7,
+        "hotel": 9,
         "hub": 7,
         "experience": 16,
         "service": 14,
@@ -9510,6 +9767,7 @@
             "https://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:30-17:30（17:00停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -9546,6 +9804,7 @@
             "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017724.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -9583,6 +9842,42 @@
           "checked_on": "2026-12-02",
           "intro_short_en": "Order small plates in rounds at this traditional Guangzhou teahouse.",
           "intro_short_zh": "在越秀尝传统广州早茶，可从小份点心轮着点。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_gz_wavec1_bing_sheng_zhujiang",
+          "city": "guangzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Bingsheng Pinwei (Zhujiang New Town Flagship)",
+          "name_zh": "炳胜品味（珠江新城旗舰店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "广东省广州市天河区冼村路2号",
+          "address_en": "2 Xiancun Road, Tianhe District, Guangzhou",
+          "district_zh": "天河区",
+          "nearest_metro": {
+            "station_zh": "珠江新城站",
+            "station_en": "Zhujiang New Town",
+            "line": "Line 3 / Line 5",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.bingsheng.com/"
+            ]
+          },
+          "official_url": "https://www.bingsheng.com/",
+          "sources": [
+            "https://www.bingsheng.com/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-15:00、17:00-22:00（以门店当日公告为准）",
+          "intro_short_en": "Celebrated Cantonese flagship in Zhujiang New Town famous for crispy char siu.",
+          "intro_short_zh": "广州珠江新城知名粤菜旗舰，以脆皮叉烧与冷水猪肚著称。",
           "coordinates": null
         },
         {
@@ -9930,6 +10225,7 @@
             "https://www.chimelong.com/gz/birdspark/notice/"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "09:30-18:00（以长隆官方当日公告为准）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -10006,6 +10302,7 @@
             "https://www.chimelong.com/gz/ticket/?from=gz-hotel-chimelong"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "10:00-19:00（周末及节假日多延至21:00，以官方当日公告为准）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -10083,6 +10380,7 @@
             "https://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665070.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-21:00（夜景亮灯通常19:00-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -10166,6 +10464,7 @@
             "https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:00-22:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -10268,6 +10567,7 @@
             "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -10315,6 +10615,41 @@
           "checked_on": "2026-12-02",
           "intro_short_en": "A Fangcun option with Huadiwan station listed on Metro Line 1.",
           "intro_short_zh": "荔湾芳村的福朋，花地湾可乘地铁1号线。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_gz_wavec1_four_seasons_gz",
+          "city": "guangzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Four Seasons Hotel Guangzhou",
+          "name_zh": "广州四季酒店",
+          "subcategory": "international_brand",
+          "address_zh": "广东省广州市天河区珠江西路5号广州国际金融中心",
+          "address_en": "Guangzhou IFC, 5 Zhujiang West Road, Tianhe District, Guangzhou",
+          "district_zh": "天河区",
+          "nearest_metro": {
+            "station_zh": "珠江新城站",
+            "station_en": "Zhujiang New Town",
+            "line": "Line 3 / Line 5",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.fourseasons.com/guangzhou/"
+            ]
+          },
+          "official_url": "https://www.fourseasons.com/guangzhou/",
+          "sources": [
+            "https://www.fourseasons.com/guangzhou/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Iconic sky-high Four Seasons in Guangzhou IFC facing Canton Tower and Huacheng Square.",
+          "intro_short_zh": "广州西塔高空地标奢华酒店，直面广州塔与花城广场。",
           "coordinates": null
         },
         {
@@ -10643,6 +10978,7 @@
             "https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:30-17:30（周一闭园维护，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -11001,6 +11337,7 @@
             "https://www.gzdjy.org/arteducation.html?name=%25E5%258F%2582%25E8%25A7%2582%25E9%25A1%25BB%25E7%259F%25A5&rid=14417"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "外观全天可观；内部参观及演出按官方排期开放",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -11164,6 +11501,7 @@
             "https://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-18:00（16:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -11202,6 +11540,7 @@
             "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（灯光秀与演艺按官方公告）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -11512,6 +11851,42 @@
           "coordinates": null
         },
         {
+          "id": "pl_gz_wavec1_nurbostan_halal_huaisheng",
+          "city": "guangzhou",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Nur Bostan Halal Restaurant (Near Huaisheng Mosque)",
+          "name_zh": "努尔博斯坦清真餐厅（近怀圣寺）",
+          "subcategory": "halal",
+          "address_zh": "广东省广州市越秀区光塔路附近（近怀圣寺）",
+          "address_en": "Near Huaisheng Mosque, Guangta Road, Yuexiu District, Guangzhou",
+          "district_zh": "越秀区",
+          "nearest_metro": {
+            "station_zh": "西门口站",
+            "station_en": "Ximenkou",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.gz.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.gz.gov.cn/",
+          "sources": [
+            "https://www.gz.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-22:00（以门店当日公告为准）",
+          "intro_short_en": "Halal dining along Guangta Road next to Guangzhou’s historic Huaisheng Mosque.",
+          "intro_short_zh": "位于广州千年清真古寺怀圣寺光塔路片区的清真餐厅。",
+          "coordinates": null
+        },
+        {
           "id": "pl_gz_panxijiujia",
           "city": "guangzhou",
           "category": "food",
@@ -11578,6 +11953,41 @@
           "checked_on": "2026-12-02",
           "intro_short_en": "Open walkways connect fashion, electronics and dining at Parc Central.",
           "intro_short_zh": "可沿开放式步道看日常服饰、数码店和餐饮。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_gz_wavec1_park_hyatt_gz",
+          "city": "guangzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Park Hyatt Guangzhou",
+          "name_zh": "广州柏悦酒店",
+          "subcategory": "international_brand",
+          "address_zh": "广东省广州市天河区珠江新城华夏路16号",
+          "address_en": "16 Huaxia Road, Zhujiang New Town, Tianhe District, Guangzhou",
+          "district_zh": "天河区",
+          "nearest_metro": {
+            "station_zh": "珠江新城站",
+            "station_en": "Zhujiang New Town",
+            "line": "Line 3 / Line 5",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou",
+          "sources": [
+            "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Luxury Park Hyatt above Zhujiang New Town Metro with Canton Tower views.",
+          "intro_short_zh": "珠江新城地铁上盖奢华酒店，顶层露台酒吧可俯瞰广州塔。",
           "coordinates": null
         },
         {
@@ -11719,6 +12129,7 @@
             "https://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665100.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "周二至周五08:30-11:30、14:30-17:00；周六日08:30-17:00（周一不对外开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -11765,6 +12176,7 @@
             "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（岛内历史建筑外观全天可游览）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -11859,6 +12271,7 @@
             "https://gzwxb.gov.cn/context/contextId/200738"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -12163,6 +12576,7 @@
             "https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_10604962.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街小店及展览多为10:00-21:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -12203,6 +12617,7 @@
             "https://www.gz.gov.cn/zwgk/zdly/lysc/cyzl/content/mpost_10495827.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "街区全天开放（粤剧艺术博物馆周二至周日09:00-21:00，周一闭馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -12212,6 +12627,42 @@
           },
           "intro_short_en": "Explore narrow lanes and arcades in Guangzhou's old Xiguan area.",
           "intro_short_zh": "在永庆坊走进西关的窄巷和骑楼",
+          "coordinates": null
+        },
+        {
+          "id": "pl_gz_wavec1_yu_yue_he_fourseasons",
+          "city": "guangzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Yu Yue Heen (Four Seasons Hotel Guangzhou)",
+          "name_zh": "愉粤轩（广州四季酒店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "广东省广州市天河区珠江西路5号广州四季酒店71楼",
+          "address_en": "71F, Four Seasons Hotel Guangzhou, 5 Zhujiang West Road, Tianhe District, Guangzhou",
+          "district_zh": "天河区",
+          "nearest_metro": {
+            "station_zh": "珠江新城站",
+            "station_en": "Zhujiang New Town",
+            "line": "Line 3 / Line 5",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.fourseasons.com/guangzhou/dining/restaurants/yu_yue_heen/"
+            ]
+          },
+          "official_url": "https://www.fourseasons.com/guangzhou/dining/restaurants/yu_yue_heen/",
+          "sources": [
+            "https://www.fourseasons.com/guangzhou/dining/restaurants/yu_yue_heen/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:30-14:30、17:30-22:00（需提前预约）",
+          "intro_short_en": "Michelin-starred Cantonese fine dining on 71F of Four Seasons Guangzhou.",
+          "intro_short_zh": "广州IFC 71层米其林星级粤菜餐厅，坐拥广州塔高空景观。",
           "coordinates": null
         },
         {
@@ -12785,11 +13236,11 @@
       "name_en": "Shenzhen",
       "name_zh": "深圳",
       "counts": {
-        "total": 111,
+        "total": 117,
         "attraction": 27,
-        "food": 7,
+        "food": 11,
         "shopping": 15,
-        "hotel": 8,
+        "hotel": 10,
         "hub": 8,
         "experience": 16,
         "service": 30,
@@ -13052,6 +13503,7 @@
             "https://www.lg.gov.cn/bmzz/wtlyj/xxgk/qt/whcyjjkjhzdwhqy/content/post_8335285.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "街区全天开放（大芬美术馆周二至周日09:30-17:30，周一闭馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -13217,6 +13669,42 @@
           "coordinates": null
         },
         {
+          "id": "pl_sz_wavec1_diandude_futian",
+          "city": "shenzhen",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Dian Dou De Dim Sum (One Avenue Futian)",
+          "name_zh": "点都德（福田卓悦中心店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "广东省深圳市福田区福华路348号卓悦中心北区",
+          "address_en": "North Zone, One Avenue, 348 Fuhua Road, Futian District, Shenzhen",
+          "district_zh": "福田区",
+          "nearest_metro": {
+            "station_zh": "岗厦站",
+            "station_en": "Gangxia",
+            "line": "Line 1 / Line 10",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.diandoude.com/"
+            ]
+          },
+          "official_url": "https://www.diandoude.com/",
+          "sources": [
+            "https://www.diandoude.com/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "09:00-21:30（以商场及门店当日公告为准）",
+          "intro_short_en": "Popular all-day Cantonese dim sum house in Futian’s One Avenue.",
+          "intro_short_zh": "深圳福田核心商圈人气广式早茶，全天供应虾饺与红米肠。",
+          "coordinates": null
+        },
+        {
           "id": "pl_sz_dongmen",
           "city": "shenzhen",
           "category": "attraction",
@@ -13251,6 +13739,7 @@
             "https://www.sz.gov.cn//zl/gbm/content/post_12702007.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为10:00-22:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -13589,6 +14078,7 @@
             "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "古镇街区全天开放（收费子景点多为09:30-21:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -13695,6 +14185,7 @@
             "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_11462632.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "09:00-18:00（免费预约入园）",
           "ticket": {
             "booking": "none",
             "passport_required": null,
@@ -13855,6 +14346,7 @@
             "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "街区全天开放（电子市场多为09:30-18:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -14068,6 +14560,7 @@
             "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "街区全天开放（商铺多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -14208,6 +14701,77 @@
           "coordinates": null
         },
         {
+          "id": "pl_sz_wavec1_pamir_halal",
+          "city": "shenzhen",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Pamir Xinjiang Halal Restaurant (Futian)",
+          "name_zh": "帕米尔新疆清真餐厅（福田店）",
+          "subcategory": "halal",
+          "address_zh": "广东省深圳市福田区振华路附近",
+          "address_en": "Near Zhenhua Road, Futian District, Shenzhen",
+          "district_zh": "福田区",
+          "nearest_metro": {
+            "station_zh": "燕南站",
+            "station_en": "Yannan",
+            "line": "Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.sz.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.sz.gov.cn/",
+          "sources": [
+            "https://www.sz.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-22:00（以门店当日公告为准）",
+          "intro_short_en": "Halal Xinjiang restaurant near Futian/Huaqiangbei serving lamb pilaf and grilled skewers.",
+          "intro_short_zh": "福田华强北商圈附近的清真新疆菜，主打大盘鸡与手抓饭。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_sz_wavec1_park_hyatt_shenzhen",
+          "city": "shenzhen",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Park Hyatt Shenzhen",
+          "name_zh": "深圳柏悦酒店",
+          "subcategory": "international_brand",
+          "address_zh": "广东省深圳市福田区益田路5023号平安金融中心南塔",
+          "address_en": "South Tower, Ping An Finance Centre, 5023 Yitian Road, Futian District, Shenzhen",
+          "district_zh": "福田区",
+          "nearest_metro": {
+            "station_zh": "购物公园站",
+            "station_en": "Shopping Park",
+            "line": "Line 1 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen",
+          "sources": [
+            "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Luxury Park Hyatt in Futian CBD next to Ping An Finance Centre and Futian HSR Station.",
+          "intro_short_zh": "福田CBD平安金融中心南塔奢华酒店，直连地铁与高铁福田站。",
+          "coordinates": null
+        },
+        {
           "id": "pl_sz_pinghu",
           "city": "shenzhen",
           "category": "hub",
@@ -14267,6 +14831,78 @@
           "coordinates": null
         },
         {
+          "id": "pl_sz_wavec1_qingchun_pumen_veg",
+          "city": "shenzhen",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Qingchun Pumen Vegetarian (Shenzhen MixC World)",
+          "name_zh": "庆春朴门（深圳万象天地店）",
+          "subcategory": "vegetarian",
+          "address_zh": "广东省深圳市南山区深南大道9668号万象天地里巷",
+          "address_en": "MixC World, 9668 Shennan Avenue, Nanshan District, Shenzhen",
+          "district_zh": "南山区",
+          "nearest_metro": {
+            "station_zh": "高新园站",
+            "station_en": "Hi-Tech Park",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.sz.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.sz.gov.cn/",
+          "sources": [
+            "https://www.sz.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:30（以商场及门店当日公告为准）",
+          "intro_short_en": "Acclaimed modern vegetarian restaurant in Nanshan’s MixC World.",
+          "intro_short_zh": "南山万象天地内高人气新派素食餐厅，适合素食及轻食旅客。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_sz_wavec1_runyuan_siji_coconut",
+          "city": "shenzhen",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Runyuan Siji Coconut Chicken (MixC World)",
+          "name_zh": "润园四季椰子鸡（万象天地店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "广东省深圳市南山区深南大道9668号万象天地",
+          "address_en": "MixC World, 9668 Shennan Avenue, Nanshan District, Shenzhen",
+          "district_zh": "南山区",
+          "nearest_metro": {
+            "station_zh": "高新园站",
+            "station_en": "Hi-Tech Park",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.sz.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.sz.gov.cn/",
+          "sources": [
+            "https://www.sz.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-22:00（以商场及门店当日公告为准）",
+          "intro_short_en": "Signature Shenzhen coconut-water chicken hotpot at MixC World, mild and non-spicy.",
+          "intro_short_zh": "深圳代表性清甜椰子鸡火锅，不辣友好且广受国际游客欢迎。",
+          "coordinates": null
+        },
+        {
           "id": "pl_sz_haishang_shijie",
           "city": "shenzhen",
           "category": "attraction",
@@ -14298,6 +14934,7 @@
             "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（音乐喷泉多为晚间19:00起定时开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -14417,6 +15054,41 @@
           "hours_zh": "周末早餐09:00–11:00；午餐11:00–14:30，晚餐17:30–21:30。",
           "intro_short_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station.",
           "intro_short_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_sz_wavec1_shangri_la_nanshan",
+          "city": "shenzhen",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Nanshan, Shenzhen",
+          "name_zh": "深圳南山香格里拉",
+          "subcategory": "international_brand",
+          "address_zh": "广东省深圳市南山区深湾二路深圳湾睿印RAIL IN",
+          "address_en": "RAIL IN, Shenwan 2nd Road, Nanshan District, Shenzhen",
+          "district_zh": "南山区",
+          "nearest_metro": {
+            "station_zh": "红树湾南站",
+            "station_en": "Hongshuwan South",
+            "line": "Line 9 / Line 11",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.shangri-la.com/shenzhen/shangrilananshan/"
+            ]
+          },
+          "official_url": "https://www.shangri-la.com/shenzhen/shangrilananshan/",
+          "sources": [
+            "https://www.shangri-la.com/shenzhen/shangrilananshan/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Shangri-La in Shenzhen Bay Super HQ Base with direct Metro Line 11 airport express access.",
+          "intro_short_zh": "坐落于深圳湾超级总部基地，直连地铁11号线机场快线。",
           "coordinates": null
         },
         {
@@ -14600,6 +15272,7 @@
             "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "10:00-21:00（以官方当日公告为准）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -16589,11 +17262,11 @@
       "name_en": "Chengdu",
       "name_zh": "成都",
       "counts": {
-        "total": 102,
+        "total": 106,
         "attraction": 28,
-        "food": 15,
+        "food": 17,
         "shopping": 11,
-        "hotel": 7,
+        "hotel": 9,
         "hub": 6,
         "experience": 16,
         "service": 19,
@@ -16630,6 +17303,7 @@
             "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "古镇街区全天开放（刘氏庄园等展馆09:00-17:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -16668,6 +17342,7 @@
             "https://file.gochengdu.cn/file/20230418/72d8a7cf129f5d5027a132a6c7af3d93.pdf"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（夜景亮灯通常19:30-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -17151,6 +17826,7 @@
             "https://www.sctyzx.gov.cn/cd/202610/54322726.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:00-22:00（鹤鸣茶社多为08:00-21:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -17342,6 +18018,7 @@
             "https://www.cdairport.com/en/traffic3.aspx?t=169"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商场多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -17440,6 +18117,7 @@
             "https://www.gochengdu.cn/en/article/column_164618479376578/1155"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-17:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -17611,6 +18289,7 @@
             "https://www.cmgchengdu.com/content.php?cid=38&id=1403"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "园区全天开放（展馆及商铺多为10:00-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -17849,6 +18528,7 @@
             "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为09:30-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18002,6 +18682,42 @@
           "coordinates": null
         },
         {
+          "id": "pl_cd_wavec1_wuhou_halal_huangcheng",
+          "city": "chengdu",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Huangchengba Halal Beef Restaurant (Xiaonan Street)",
+          "name_zh": "皇城坝牛肉馆（清真·小南街店）",
+          "subcategory": "halal",
+          "address_zh": "四川省成都市青羊区小南街附近（近皇城清真寺）",
+          "address_en": "Near Huangcheng Mosque, Xiaonan Street, Qingyang District, Chengdu",
+          "district_zh": "青羊区",
+          "nearest_metro": {
+            "station_zh": "人民公园站",
+            "station_en": "People's Park",
+            "line": "Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.chengdu.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.chengdu.gov.cn/",
+          "sources": [
+            "https://www.chengdu.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:00（以门店当日公告为准）",
+          "intro_short_en": "Long-standing halal beef restaurant near Huangcheng Mosque and People’s Park.",
+          "intro_short_zh": "靠近天府广场与皇城清真寺的老牌清真牛肉馆，主打肺片与粉蒸牛肉。",
+          "coordinates": null
+        },
+        {
           "id": "pl_cd_huanglongxi",
           "city": "chengdu",
           "category": "attraction",
@@ -18027,6 +18743,7 @@
             "https://nynct.sc.gov.cn/nynct/c100664/2022/1/26/d9b0697dd04143ea946895073e46b12a/files/%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%85%BB%E6%AE%96%E6%B0%B4%E5%9F%9F%E6%BB%A9%E6%B6%82%E8%A7%84%E5%88%92%EF%BC%882019-2030%E5%B9%B4%EF%BC%89.pdf"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为09:00-21:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18063,6 +18780,7 @@
             "https://www.forestry.gov.cn/c/www/lcpd/610164.jhtml"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:00-22:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18180,6 +18898,7 @@
             "https://wuhouci.net.cn/bwggg-detail/731693486306238464"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为09:30-22:00，晚间亮灯）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18220,6 +18939,7 @@
             "https://www.cdairport.com/en/traffic3.aspx?t=169"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为09:30-22:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18290,6 +19010,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_cd_wavec1_niccolo_chengdu",
+          "city": "chengdu",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Niccolo Chengdu",
+          "name_zh": "成都尼依格罗酒店",
+          "subcategory": "international_brand",
+          "address_zh": "四川省成都市锦江区红星路三段1号国际金融中心三号楼",
+          "address_en": "Tower 3, IFS, 1 Section 3 Hongxing Road, Jinjiang District, Chengdu",
+          "district_zh": "锦江区",
+          "nearest_metro": {
+            "station_zh": "春熙路站",
+            "station_en": "Chunxi Road",
+            "line": "Line 2 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.niccolohotels.com/en/niccolo-chengdu"
+            ]
+          },
+          "official_url": "https://www.niccolohotels.com/en/niccolo-chengdu",
+          "sources": [
+            "https://www.niccolohotels.com/en/niccolo-chengdu"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Luxury hotel inside Chengdu IFS, steps from the climbing panda landmark and Taikoo Li.",
+          "intro_short_zh": "坐落于春熙路IFS国金中心，步行直达爬墙熊猫与太古里。",
+          "coordinates": null
+        },
+        {
           "id": "pl_cd_qingyanggong",
           "city": "chengdu",
           "category": "attraction",
@@ -18320,6 +19075,7 @@
             "https://www.sctyzx.gov.cn/tzyw/202509/54318826.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-18:00（17:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18761,6 +19517,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_cd_wavec1_ritz_carlton_chengdu",
+          "city": "chengdu",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Ritz-Carlton, Chengdu",
+          "name_zh": "成都富力丽思卡尔顿酒店",
+          "subcategory": "international_brand",
+          "address_zh": "四川省成都市青羊区顺城大街269号",
+          "address_en": "269 Shuncheng Avenue, Qingyang District, Chengdu",
+          "district_zh": "青羊区",
+          "nearest_metro": {
+            "station_zh": "骡马市站",
+            "station_en": "Luomashi",
+            "line": "Line 1 / Line 4",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/"
+            ]
+          },
+          "official_url": "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/",
+          "sources": [
+            "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Luxury Ritz-Carlton near Tianfu Square with 24/7 English concierge service.",
+          "intro_short_zh": "天府广场核心商圈奢华酒店，提供全天候英文礼宾与外卡支持。",
+          "coordinates": null
+        },
+        {
           "id": "pl_cd_tianfujichangzhan",
           "city": "chengdu",
           "category": "hub",
@@ -18812,6 +19603,7 @@
             "https://chengdubg.org.cn/show-116-336-1.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18934,6 +19726,7 @@
             "https://www.sc.gov.cn/10462/10778/10876/2025/3/10/bba509783c2e4067a94900b3a08819cc.shtml"
           ],
           "checked_on": "2026-12-03",
+          "hours_zh": "开放区06:00-21:00；文物保护区08:00-18:00（17:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18975,6 +19768,7 @@
             "https://www.cdairport.com/en/traffic3.aspx?t=169"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-17:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -18984,6 +19778,42 @@
           },
           "intro_short_en": "Explore the Buddhist courtyards of Wenshu Monastery.",
           "intro_short_zh": "从文殊院街巷走进佛寺院落",
+          "coordinates": null
+        },
+        {
+          "id": "pl_cd_wavec1_wenshuyuan_xiangyuan_veg",
+          "city": "chengdu",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Wenshu Monastery Xiangyuan Vegetarian Restaurant",
+          "name_zh": "文殊院香园素斋",
+          "subcategory": "vegetarian",
+          "address_zh": "四川省成都市青羊区文殊院街66号文殊院内",
+          "address_en": "Inside Wenshu Monastery, 66 Wenshuyuan Street, Qingyang District, Chengdu",
+          "district_zh": "青羊区",
+          "nearest_metro": {
+            "station_zh": "文殊院站",
+            "station_en": "Wenshu Monastery",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.chengdu.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.chengdu.gov.cn/",
+          "sources": [
+            "https://www.chengdu.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-14:00、17:00-20:00（以寺院当日公告为准）",
+          "intro_short_en": "Renowned Buddhist vegetarian dining hall inside Wenshu Monastery, non-spicy.",
+          "intro_short_zh": "成都文殊院内知名禅意素斋，提供不辣清淡素菜与盖碗茶体验。",
           "coordinates": null
         },
         {
@@ -20040,17 +20870,53 @@
       "name_en": "Chongqing",
       "name_zh": "重庆",
       "counts": {
-        "total": 99,
+        "total": 104,
         "attraction": 27,
-        "food": 10,
+        "food": 13,
         "shopping": 10,
-        "hotel": 8,
+        "hotel": 10,
         "hub": 7,
         "experience": 12,
         "service": 25,
         "cc0_coordinates": 4
       },
       "places": [
+        {
+          "id": "pl_cq_wavec1_abula_halal_cq",
+          "city": "chongqing",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Abula Halal Restaurant (Jiefangbei)",
+          "name_zh": "阿布拉清真餐厅（解放碑店）",
+          "subcategory": "halal",
+          "address_zh": "重庆市渝中区中兴路附近（近重庆清真寺）",
+          "address_en": "Near Chongqing Mosque, Zhongxing Road, Yuzhong District, Chongqing",
+          "district_zh": "渝中区",
+          "nearest_metro": {
+            "station_zh": "较场口站",
+            "station_en": "Jiaochangkou",
+            "line": "Line 1 / Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.cq.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.cq.gov.cn/",
+          "sources": [
+            "https://www.cq.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:30（以门店当日公告为准）",
+          "intro_short_en": "Well-known halal restaurant near Chongqing Mosque serving lamb and beef noodles.",
+          "intro_short_zh": "解放碑与重庆清真寺附近知名清真餐厅，供应手抓羊肉与牛肉面。",
+          "coordinates": null
+        },
         {
           "id": "pl_cq_baiheliang",
           "city": "chongqing",
@@ -20374,6 +21240,7 @@
             "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202301/t20230112_11493965.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -20432,6 +21299,7 @@
             "https://www.ccqctg.com/www.ccqctg.com/column/1332309517703413760/web/content_1332309517703413760.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "外观全天可观；内部按演出排期开放",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -20847,6 +21715,7 @@
             "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "古镇街区全天开放（沿街商铺多为09:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -20993,6 +21862,7 @@
             "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:00-22:00（瞰胜楼多为08:30-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21102,6 +21972,7 @@
             "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_app.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:00-22:00（免费开放）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21176,6 +22047,7 @@
             "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商场多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21213,6 +22085,7 @@
             "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "06:30-21:30（鸿恩阁亮灯通常19:30-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21436,6 +22309,7 @@
             "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/wwbh/202605/t20260507_15657605.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（周边商场多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21445,6 +22319,41 @@
           },
           "intro_short_en": "Start at the Jiefangbei monument and explore downtown on foot.",
           "intro_short_zh": "从解放碑沿步行街看重庆市中心",
+          "coordinates": null
+        },
+        {
+          "id": "pl_cq_wavec1_jw_marriott_cq",
+          "city": "chongqing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "JW Marriott Hotel Chongqing",
+          "name_zh": "重庆JW万豪酒店",
+          "subcategory": "international_brand",
+          "address_zh": "重庆市渝中区民生路235号",
+          "address_en": "235 Minsheng Road, Yuzhong District, Chongqing",
+          "district_zh": "渝中区",
+          "nearest_metro": {
+            "station_zh": "临江门站",
+            "station_en": "Linjiangmen",
+            "line": "Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/"
+            ]
+          },
+          "official_url": "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/",
+          "sources": [
+            "https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Central JW Marriott in Jiefangbei within walking distance of Hongyadong and Metro Line 2.",
+          "intro_short_zh": "解放碑核心步行圈内的万豪奢华酒店，步行可达洪崖洞与地铁。",
           "coordinates": null
         },
         {
@@ -21478,6 +22387,7 @@
             "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "观景平台全天开放（轨道2号线运营时间约06:30-23:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21546,6 +22456,7 @@
             "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21589,6 +22500,42 @@
           "coordinates": null
         },
         {
+          "id": "pl_cq_wavec1_luohansi_veg",
+          "city": "chongqing",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Luohan Temple Vegetarian Dining Hall",
+          "name_zh": "罗汉寺素餐厅",
+          "subcategory": "vegetarian",
+          "address_zh": "重庆市渝中区罗汉寺街7号罗汉寺内",
+          "address_en": "Inside Luohan Temple, 7 Luohansi Street, Yuzhong District, Chongqing",
+          "district_zh": "渝中区",
+          "nearest_metro": {
+            "station_zh": "小什字站",
+            "station_en": "Xiaoshizi",
+            "line": "Line 1 / Line 6",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.cq.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.cq.gov.cn/",
+          "sources": [
+            "https://www.cq.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-14:00（午市素斋，以寺院当日公告为准）",
+          "intro_short_en": "Peaceful plant-based temple dining inside Luohan Temple right next to Jiefangbei.",
+          "intro_short_zh": "解放碑旁千年古刹罗汉寺内的清净素斋，不辣且纯素。",
+          "coordinates": null
+        },
+        {
           "id": "pl_cq_luohansi",
           "city": "chongqing",
           "category": "attraction",
@@ -21611,6 +22558,7 @@
             "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/zdww/202608/t20260827_15987819.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-17:00（16:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21652,6 +22600,7 @@
             "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164462.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为10:00-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -21702,6 +22651,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_cq_wavec1_niccolo_chongqing",
+          "city": "chongqing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Niccolo Chongqing",
+          "name_zh": "重庆尼依格罗酒店",
+          "subcategory": "international_brand",
+          "address_zh": "重庆市江北区庆云路1号国金中心1号楼",
+          "address_en": "Tower 1, Chongqing IFS, 1 Qingyun Road, Jiangbei District, Chongqing",
+          "district_zh": "江北区",
+          "nearest_metro": {
+            "station_zh": "江北城站",
+            "station_en": "Jiangbeicheng",
+            "line": "Line 6 / Line 9",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.niccolohotels.com/en/niccolo-chongqing"
+            ]
+          },
+          "official_url": "https://www.niccolohotels.com/en/niccolo-chongqing",
+          "sources": [
+            "https://www.niccolohotels.com/en/niccolo-chongqing"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Sky-high luxury hotel atop Chongqing IFS facing Raffles City and the two-river confluence.",
+          "intro_short_zh": "江北嘴国金中心云端奢华酒店，正对来福士与两江交汇夜景。",
+          "coordinates": null
+        },
+        {
           "id": "pl_cq_niccolo_kitchen_cq",
           "city": "chongqing",
           "category": "food",
@@ -21734,6 +22718,42 @@
           "hours_zh": "午餐12:00–14:00；晚餐18:00–22:30",
           "intro_short_en": "Tuscan-inspired pizza and pasta in an open-kitchen dining room.",
           "intro_short_zh": "一道披萨或意面，都能搭成一顿托斯卡纳风味的饭。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_cq_wavec1_peijie_hotpot_jiefangbei",
+          "city": "chongqing",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Peijie Old Hotpot (Jiefangbei)",
+          "name_zh": "佩姐老火锅（解放碑店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "重庆市渝中区解放碑商圈民权路",
+          "address_en": "Minquan Road, Jiefangbei, Yuzhong District, Chongqing",
+          "district_zh": "渝中区",
+          "nearest_metro": {
+            "station_zh": "较场口站",
+            "station_en": "Jiaochangkou",
+            "line": "Line 1 / Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.cq.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.cq.gov.cn/",
+          "sources": [
+            "https://www.cq.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-次日02:00（以门店当日公告为准）",
+          "intro_short_en": "Popular Chongqing hotpot in Jiefangbei offering split mild and spicy pots.",
+          "intro_short_zh": "解放碑核心商圈人气重庆老火锅，支持鸳鸯锅兼顾不吃辣游客。",
           "coordinates": null
         },
         {
@@ -22038,6 +23058,7 @@
             "https://sww.cq.gov.cn/zwgk_247/zfxxgkml/qtfdxx/tzgg/202511/t20251124_15183087.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -22140,6 +23161,7 @@
             "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "园区全天开放（文创商铺多为10:00-21:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -22392,6 +23414,7 @@
             "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13556566.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "09:00-17:00（16:00停止入园）",
           "ticket": {
             "booking": "none",
             "passport_required": null,
@@ -23353,11 +24376,11 @@
       "name_en": "Xi'an",
       "name_zh": "西安",
       "counts": {
-        "total": 71,
+        "total": 75,
         "attraction": 11,
-        "food": 14,
+        "food": 16,
         "shopping": 8,
-        "hotel": 9,
+        "hotel": 11,
         "hub": 4,
         "experience": 8,
         "service": 17,
@@ -23513,6 +24536,42 @@
           "coordinates": null
         },
         {
+          "id": "pl_xa_wavec1_changan_dapaidang_saga",
+          "city": "xian",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Chang'an Impressions (SAGA Mall)",
+          "name_zh": "长安大牌档（赛格国际购物中心店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "陕西省西安市雁塔区长安中路123号赛格国际购物中心6楼",
+          "address_en": "6F, SAGA International Mall, 123 Chang'an Middle Road, Yanta District, Xi'an",
+          "district_zh": "雁塔区",
+          "nearest_metro": {
+            "station_zh": "小寨站",
+            "station_en": "Xiaozhai",
+            "line": "Line 2 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.xa.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.xa.gov.cn/",
+          "sources": [
+            "https://www.xa.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:30（以商场及门店当日公告为准）",
+          "intro_short_en": "Tang-themed Shaanxi restaurant in SAGA Mall serving gourd chicken and local specialties.",
+          "intro_short_zh": "小寨赛格商场内的人气唐风主题陕菜馆，可一站尝遍葫芦鸡与毛笔酥。",
+          "coordinates": null
+        },
+        {
           "id": "pl_xa_daminggong",
           "city": "xian",
           "category": "attraction",
@@ -23545,6 +24604,42 @@
           },
           "intro_short_en": "Get a sense of a Tang palace complex at Daming Palace.",
           "intro_short_zh": "从丹凤门一带认识唐代宫城尺度",
+          "coordinates": null
+        },
+        {
+          "id": "pl_xa_wavec1_daxingshansi_veg",
+          "city": "xian",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Daxingshan Temple Vegetarian Dining",
+          "name_zh": "大兴善寺素斋",
+          "subcategory": "vegetarian",
+          "address_zh": "陕西省西安市雁塔区兴善寺西街55号大兴善寺内",
+          "address_en": "Inside Daxingshan Temple, 55 Xingshansi West Street, Yanta District, Xi'an",
+          "district_zh": "雁塔区",
+          "nearest_metro": {
+            "station_zh": "小寨站",
+            "station_en": "Xiaozhai",
+            "line": "Line 2 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.xa.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.xa.gov.cn/",
+          "sources": [
+            "https://www.xa.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-14:00（以寺院当日公告为准）",
+          "intro_short_en": "Quiet plant-based temple lunch inside historic Daxingshan Temple near Xiaozhai Metro.",
+          "intro_short_zh": "千年密宗祖庭大兴善寺内的清净素斋，紧邻小寨地铁站。",
           "coordinates": null
         },
         {
@@ -23641,6 +24736,7 @@
             "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/2104406003366875138.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "全天开放（晚间演出与亮灯通常19:00-22:30）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -24222,6 +25318,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_xa_wavec1_ritz_carlton_xian",
+          "city": "xian",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Ritz-Carlton, Xi'an",
+          "name_zh": "西安丽思卡尔顿酒店",
+          "subcategory": "international_brand",
+          "address_zh": "陕西省西安市雁塔区科技二路50号",
+          "address_en": "50 Keji 2nd Road, Yanta District, Xi'an",
+          "district_zh": "雁塔区",
+          "nearest_metro": {
+            "station_zh": "科技路站",
+            "station_en": "Kejilu",
+            "line": "Line 3 / Line 6",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/"
+            ]
+          },
+          "official_url": "https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/",
+          "sources": [
+            "https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Flagship luxury Ritz-Carlton in Xi'an Hi-Tech Zone with multilingual concierge.",
+          "intro_short_zh": "高新区旗舰奢华酒店，提供顶级多语礼宾与外宾专属服务。",
+          "coordinates": null
+        },
+        {
           "id": "pl_xa_song_of_everlasting_sorrow",
           "city": "xian",
           "category": "experience",
@@ -24339,6 +25470,41 @@
           "checked_on": "2026-12-02",
           "intro_short_en": "Try beef or lamb paomo near the Bell Tower at Tongshengxiang",
           "intro_short_zh": "到钟楼边的同盛祥吃牛羊肉泡馍",
+          "coordinates": null
+        },
+        {
+          "id": "pl_xa_wavec1_w_xian",
+          "city": "xian",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "W Xi'an",
+          "name_zh": "西安W酒店",
+          "subcategory": "international_brand",
+          "address_zh": "陕西省西安市雁塔区曲江池东路333号",
+          "address_en": "333 Qujiangchi East Road, Yanta District, Xi'an",
+          "district_zh": "雁塔区",
+          "nearest_metro": {
+            "station_zh": "寒窑站",
+            "station_en": "Hanyao",
+            "line": "Line 4",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.marriott.com/en-us/hotels/xiywh-w-xian/overview/"
+            ]
+          },
+          "official_url": "https://www.marriott.com/en-us/hotels/xiywh-w-xian/overview/",
+          "sources": [
+            "https://www.marriott.com/en-us/hotels/xiywh-w-xian/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Design-forward W Hotel by Qujiang Pool near Grand Tang Mall and Giant Wild Goose Pagoda.",
+          "intro_short_zh": "曲江池畔潮流奢华地标酒店，邻近大唐不夜城与大雁塔。",
           "coordinates": null
         },
         {
@@ -25674,17 +26840,53 @@
       "name_en": "Hangzhou",
       "name_zh": "杭州",
       "counts": {
-        "total": 46,
+        "total": 53,
         "attraction": 9,
-        "food": 5,
+        "food": 9,
         "shopping": 5,
-        "hotel": 4,
+        "hotel": 7,
         "hub": 6,
         "experience": 11,
         "service": 6,
         "cc0_coordinates": 8
       },
       "places": [
+        {
+          "id": "pl_hz_wavec1_hubin28_hyatt",
+          "city": "hangzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "28 Hubin Road (Grand Hyatt Hangzhou)",
+          "name_zh": "湖滨28中餐厅（杭州君悦酒店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "浙江省杭州市上城区湖滨路28号杭州君悦酒店1楼",
+          "address_en": "1F, Grand Hyatt Hangzhou, 28 Hubin Road, Shangcheng District, Hangzhou",
+          "district_zh": "上城区",
+          "nearest_metro": {
+            "station_zh": "龙翔桥站",
+            "station_en": "Longxiangqiao",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.hyatt.com/grand-hyatt/en-US/hghgh-grand-hyatt-hangzhou/dining"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/grand-hyatt/en-US/hghgh-grand-hyatt-hangzhou/dining",
+          "sources": [
+            "https://www.hyatt.com/grand-hyatt/en-US/hghgh-grand-hyatt-hangzhou/dining"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:30-14:30、17:30-22:00（建议提前预约）",
+          "intro_short_en": "Signature Hangzhou fine dining at Grand Hyatt by West Lake with English menus.",
+          "intro_short_zh": "西湖畔杭州君悦酒店招牌杭帮菜餐厅，支持英文点餐与外卡支付。",
+          "coordinates": null
+        },
         {
           "id": "pl_hz_liangzhu_yizhi",
           "city": "hangzhou",
@@ -25886,6 +27088,76 @@
           "coordinates": null
         },
         {
+          "id": "pl_hz_wavec1_conrad_hangzhou",
+          "city": "hangzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Conrad Hangzhou",
+          "name_zh": "杭州康莱德酒店",
+          "subcategory": "international_brand",
+          "address_zh": "浙江省杭州市上城区新业路228号来福士中心",
+          "address_en": "Raffles City, 228 Xinye Road, Shangcheng District, Hangzhou",
+          "district_zh": "上城区",
+          "nearest_metro": {
+            "station_zh": "江锦路站",
+            "station_en": "Jiangjin Road",
+            "line": "Line 4",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/"
+            ]
+          },
+          "official_url": "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/",
+          "sources": [
+            "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "High-rise luxury Conrad atop Raffles City in Qianjiang New Town, linked to Metro Line 4.",
+          "intro_short_zh": "钱江新城来福士双子塔高空奢华酒店，直连地铁4号线。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_hz_wavec1_courtyard_wulin",
+          "city": "hangzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Courtyard by Marriott Hangzhou Wulin",
+          "name_zh": "杭州武林万怡酒店",
+          "subcategory": "international_brand",
+          "address_zh": "浙江省杭州市拱墅区湖墅南路28号",
+          "address_en": "28 Hushu South Road, Gongshu District, Hangzhou",
+          "district_zh": "拱墅区",
+          "nearest_metro": {
+            "station_zh": "武林广场站",
+            "station_en": "Wulin Square",
+            "line": "Line 1 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/"
+            ]
+          },
+          "official_url": "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/",
+          "sources": [
+            "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Reliable midscale Marriott option at Wulin Square with easy Line 1 access to West Lake.",
+          "intro_short_zh": "武林广场高性价比国际中高端酒店，步行可达地铁1号线。",
+          "coordinates": null
+        },
+        {
           "id": "pl_hz_four_seasons_westlake",
           "city": "hangzhou",
           "category": "hotel",
@@ -25961,6 +27233,42 @@
           "checked_on": "2026-12-28",
           "intro_short_en": "Lakeside Grand Hyatt steps from West Lake and Hubin promenade",
           "intro_short_zh": "紧邻西湖湖滨步行街的国际品牌五星酒店",
+          "coordinates": null
+        },
+        {
+          "id": "pl_hz_wavec1_waipojia_hubin",
+          "city": "hangzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Grandma's Home (Hubin Yintai in77)",
+          "name_zh": "外婆家（湖滨银泰in77店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "浙江省杭州市上城区延安路258号湖滨银泰in77 C区",
+          "address_en": "Zone C, Hubin Yintai in77, 258 Yan'an Road, Shangcheng District, Hangzhou",
+          "district_zh": "上城区",
+          "nearest_metro": {
+            "station_zh": "龙翔桥站",
+            "station_en": "Longxiangqiao",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.waipojia.com/"
+            ]
+          },
+          "official_url": "https://www.waipojia.com/",
+          "sources": [
+            "https://www.waipojia.com/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:00（以商场及门店当日公告为准）",
+          "intro_short_en": "Popular value-oriented Hangzhou chain at Hubin in77 near West Lake.",
+          "intro_short_zh": "西湖湖滨商圈高性价比杭帮连锁餐厅，支持图文扫码点餐。",
           "coordinates": null
         },
         {
@@ -26271,6 +27579,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_hz_wavec1_jw_marriott",
+          "city": "hangzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "JW Marriott Hotel Hangzhou",
+          "name_zh": "杭州JW万豪酒店",
+          "subcategory": "international_brand",
+          "address_zh": "浙江省杭州市拱墅区湖墅南路28号",
+          "address_en": "28 Hushu South Road, Gongshu District, Hangzhou",
+          "district_zh": "拱墅区",
+          "nearest_metro": {
+            "station_zh": "武林广场站",
+            "station_en": "Wulin Square",
+            "line": "Line 1 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/"
+            ]
+          },
+          "official_url": "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/",
+          "sources": [
+            "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Luxury Marriott hotel in Wulin Square near the Grand Canal with English service.",
+          "intro_short_zh": "位于武林广场核心商圈，邻近京杭大运河，外宾服务完善。",
+          "coordinates": null
+        },
+        {
           "id": "pl_hz_kuiyuanguan_jiefang",
           "city": "hangzhou",
           "category": "food",
@@ -26332,6 +27675,7 @@
             "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web149/site/attach/0/d8337cd8ff9745e8b666c74469072eff.pdf"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-20:00（旺季3-10月，19:30停止入园）；08:00-17:30（淡季11-2月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -26610,6 +27954,42 @@
           "coordinates": null
         },
         {
+          "id": "pl_hz_wavec1_qingchun_pumen_veg",
+          "city": "hangzhou",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Qingchun Pumen Vegetarian (Hangzhou Tower 501)",
+          "name_zh": "庆春朴门（杭州大厦501店）",
+          "subcategory": "vegetarian",
+          "address_zh": "浙江省杭州市上城区景昙路9号西子国际501城市广场2层",
+          "address_en": "2F, 501 City Plaza, 9 Jingtan Road, Shangcheng District, Hangzhou",
+          "district_zh": "上城区",
+          "nearest_metro": {
+            "station_zh": "庆春广场站",
+            "station_en": "Qingchun Square",
+            "line": "Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.hangzhou.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.hangzhou.gov.cn/",
+          "sources": [
+            "https://www.hangzhou.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-14:30、17:00-21:00（以门店当日公告为准）",
+          "intro_short_en": "Acclaimed modern creative vegetarian restaurant in Hangzhou.",
+          "intro_short_zh": "杭州高口碑新派创意素食餐厅，环境雅致且菜品标注清晰。",
+          "coordinates": null
+        },
+        {
           "id": "pl_hz_deshougong",
           "city": "hangzhou",
           "category": "attraction",
@@ -26779,6 +28159,7 @@
             "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785519.shtml"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "07:30-18:30（旺季4-10月，17:30停止入园）；08:00-17:30（淡季11-3月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -26788,6 +28169,42 @@
           },
           "intro_short_en": "Reed beds, ponds and narrow waterways define this Hangzhou wetland",
           "intro_short_zh": "苇荡、池塘和水道交织的杭州湿地",
+          "coordinates": null
+        },
+        {
+          "id": "pl_hz_wavec1_yijiaxian_halal",
+          "city": "hangzhou",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Yijiaxian Halal Restaurant",
+          "name_zh": "伊家鲜清真餐厅（凤凰寺附近）",
+          "subcategory": "halal",
+          "address_zh": "浙江省杭州市上城区中山中路附近（近凤凰寺）",
+          "address_en": "Near Phoenix Mosque, Zhongshan Middle Road, Shangcheng District, Hangzhou",
+          "district_zh": "上城区",
+          "nearest_metro": {
+            "station_zh": "定安路站",
+            "station_en": "Ding'an Road",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.hangzhou.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.hangzhou.gov.cn/",
+          "sources": [
+            "https://www.hangzhou.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:30（以门店当日公告为准）",
+          "intro_short_en": "Halal restaurant near Hangzhou’s historic Phoenix Mosque serving Muslim-friendly dishes.",
+          "intro_short_zh": "靠近杭州历史名刹凤凰寺的清真餐厅，方便穆斯林游客就餐。",
           "coordinates": null
         },
         {
@@ -26901,6 +28318,7 @@
             "https://www.gongshu.gov.cn/col/col1228917/art/2026/art_3c3a7e447f18444eac1db6439a77399d.html"
           ],
           "checked_on": "2026-12-30",
+          "hours_zh": "周二至周日09:00-16:30（16:00停止入馆，周一闭馆，法定节假日除外）",
           "intro_short_en": "An umbrella collection sharing a street number with the blade museum.",
           "intro_short_zh": "油纸伞专题收藏，和刀剪剑博物馆同门牌。",
           "coordinates": null
@@ -27203,11 +28621,11 @@
       "name_en": "Suzhou",
       "name_zh": "苏州",
       "counts": {
-        "total": 71,
+        "total": 77,
         "attraction": 13,
-        "food": 7,
+        "food": 10,
         "shopping": 7,
-        "hotel": 5,
+        "hotel": 8,
         "hub": 6,
         "experience": 17,
         "service": 16,
@@ -27378,6 +28796,7 @@
             "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
           ],
           "checked_on": "2026-12-03",
+          "hours_zh": "07:30-17:30（旺季3-10月，17:00停止入园）；07:30-17:00（淡季11-2月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -27387,6 +28806,42 @@
           },
           "intro_short_en": "Enter from Xiaoxinqiao Lane and explore the gardens on either side of the old house.",
           "intro_short_zh": "从小新桥巷进园，看老宅东西两侧的园景。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_su_wavec1_deyelou_guanqian",
+          "city": "suzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Deyuelou Restaurant (Guanqian Street)",
+          "name_zh": "得月楼（观前街太监弄店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "江苏省苏州市姑苏区太监弄43号",
+          "address_en": "43 Taijiannong, Guanqian Street, Gusu District, Suzhou",
+          "district_zh": "姑苏区",
+          "nearest_metro": {
+            "station_zh": "察院场站",
+            "station_en": "Chayuanchang",
+            "line": "Line 4",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.suzhou.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.suzhou.gov.cn/",
+          "sources": [
+            "https://www.suzhou.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-13:30、17:00-20:30（以门店当日公告为准）",
+          "intro_short_en": "Ming-dynasty heritage Suzhou restaurant famous for squirrel-shaped mandarin fish.",
+          "intro_short_zh": "始创于明代的苏州中华老字号，以松鼠桂鱼与响油鳝糊闻名。",
           "coordinates": null
         },
         {
@@ -27477,6 +28932,7 @@
             "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
           ],
           "checked_on": "2026-12-03",
+          "hours_zh": "07:30-17:30（旺季3-10月，17:00停止入园）；07:30-17:00（淡季11-2月）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -27601,6 +29057,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_su_wavec1_hyatt_regency_suzhou",
+          "city": "suzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hyatt Regency Suzhou",
+          "name_zh": "苏州凯悦酒店",
+          "subcategory": "international_brand",
+          "address_zh": "江苏省苏州市工业园区华池街88号",
+          "address_en": "88 Huachi Street, Suzhou Industrial Park, Suzhou",
+          "district_zh": "苏州工业园区",
+          "nearest_metro": {
+            "station_zh": "时代广场站",
+            "station_en": "Time Square",
+            "line": "Line 1 / Line 8",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou"
+            ]
+          },
+          "official_url": "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou",
+          "sources": [
+            "https://www.hyatt.com/hyatt-regency/en-US/szvhr-hyatt-regency-suzhou"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Hyatt Regency linked to Metro Line 1 Time Square Station in the Jinji Lake district.",
+          "intro_short_zh": "直连地铁1号线时代广场站与金鸡湖商圈，外宾接待成熟。",
+          "coordinates": null
+        },
+        {
           "id": "pl_su_intercontinental",
           "city": "suzhou",
           "category": "hotel",
@@ -27636,6 +29127,42 @@
             "license": "CC0-1.0",
             "wikidata_qid": "Q111406121"
           }
+        },
+        {
+          "id": "pl_su_wavec1_jin_hai_hua_su_mian",
+          "city": "suzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Jinhaihua Su Show (Suzhou Center)",
+          "name_zh": "金海华·苏SHOW（苏州中心店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "江苏省苏州市工业园区苏绣路苏州中心商场北区",
+          "address_en": "North Zone, Suzhou Center Mall, Suxiu Road, SIP, Suzhou",
+          "district_zh": "苏州工业园区",
+          "nearest_metro": {
+            "station_zh": "东方之门站",
+            "station_en": "Dongfangzhimen",
+            "line": "Line 1 / Line 3",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.suzhoucenter.com/"
+            ]
+          },
+          "official_url": "https://www.suzhoucenter.com/",
+          "sources": [
+            "https://www.suzhoucenter.com/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-14:00、17:00-21:00（以商场及门店当日公告为准）",
+          "intro_short_en": "Refined Suzhou cuisine inside Suzhou Center Mall by Jinji Lake.",
+          "intro_short_zh": "金鸡湖畔苏州中心内的精致苏帮菜，支持外卡与现代就餐环境。",
+          "coordinates": null
         },
         {
           "id": "pl_su_exp_kunshan_kunqu_theatre",
@@ -27851,6 +29378,41 @@
           },
           "intro_short_en": "Explore the archaeology of the Wu region beside Baodai Bridge",
           "intro_short_zh": "在宝带桥旁看吴地出土的器物",
+          "coordinates": null
+        },
+        {
+          "id": "pl_su_wavec1_niccolo_suzhou",
+          "city": "suzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Niccolo Suzhou",
+          "name_zh": "苏州尼依格罗酒店",
+          "subcategory": "international_brand",
+          "address_zh": "江苏省苏州市工业园区苏州大道东409号国金中心",
+          "address_en": "IFS, 409 Suzhou Avenue East, Suzhou Industrial Park, Suzhou",
+          "district_zh": "苏州工业园区",
+          "nearest_metro": {
+            "station_zh": "时代广场站",
+            "station_en": "Time Square",
+            "line": "Line 1 / Line 8",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.niccolohotels.com/en/niccolo-suzhou"
+            ]
+          },
+          "official_url": "https://www.niccolohotels.com/en/niccolo-suzhou",
+          "sources": [
+            "https://www.niccolohotels.com/en/niccolo-suzhou"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Sky-high luxury hotel atop Suzhou IFS overlooking Jinji Lake with bilingual service.",
+          "intro_short_zh": "坐落于苏州国金中心云端的高空奢华酒店，俯瞰金鸡湖全景。",
           "coordinates": null
         },
         {
@@ -28159,6 +29721,41 @@
           "coordinates": null
         },
         {
+          "id": "pl_su_wavec1_marriott_suzhou",
+          "city": "suzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Suzhou Marriott Hotel",
+          "name_zh": "苏州万豪酒店",
+          "subcategory": "international_brand",
+          "address_zh": "江苏省苏州市姑苏区干将西路1296号",
+          "address_en": "1296 Ganjiang West Road, Gusu District, Suzhou",
+          "district_zh": "姑苏区",
+          "nearest_metro": {
+            "station_zh": "桐泾北路站",
+            "station_en": "Tongjingbeilu",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/"
+            ]
+          },
+          "official_url": "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/",
+          "sources": [
+            "https://www.marriott.com/en-us/hotels/szvmc-suzhou-marriott-hotel/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Upscale Marriott in Gusu District on Metro Line 1 for easy access to classical gardens.",
+          "intro_short_zh": "姑苏区地铁1号线沿线国际品牌酒店，前往古典园林交通便利。",
+          "coordinates": null
+        },
+        {
           "id": "pl_su_suzhou_bowuguan",
           "city": "suzhou",
           "category": "attraction",
@@ -28452,6 +30049,42 @@
           },
           "intro_short_en": "Follow the path up Tiger Hill past Sword Pool toward Yunyan Temple Pagoda",
           "intro_short_zh": "沿虎丘山路走向云岩寺塔，途中可看剑池",
+          "coordinates": null
+        },
+        {
+          "id": "pl_su_wavec1_tongdexing_noodle",
+          "city": "suzhou",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Tongdexing Suzhou Noodles (Shiquan Street)",
+          "name_zh": "同得兴精品面馆（十全街店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "江苏省苏州市姑苏区十全街624号",
+          "address_en": "624 Shiquan Street, Gusu District, Suzhou",
+          "district_zh": "姑苏区",
+          "nearest_metro": {
+            "station_zh": "南门站",
+            "station_en": "Nanmen",
+            "line": "Line 4 / Line 5",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.suzhou.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.suzhou.gov.cn/",
+          "sources": [
+            "https://www.suzhou.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "07:00-13:00（仅营早午市，售完即止）",
+          "intro_short_en": "Acclaimed Suzhou noodle house on Shiquan Street serving morning and lunch broths.",
+          "intro_short_zh": "姑苏区人气苏式汤面名店，主打枫镇大肉面与红白汤面。",
           "coordinates": null
         },
         {
@@ -29437,11 +31070,11 @@
       "name_en": "Nanjing",
       "name_zh": "南京",
       "counts": {
-        "total": 59,
+        "total": 66,
         "attraction": 13,
-        "food": 2,
+        "food": 6,
         "shopping": 11,
-        "hotel": 5,
+        "hotel": 8,
         "hub": 4,
         "experience": 7,
         "service": 17,
@@ -29712,6 +31345,7 @@
             "https://wlj.nanjing.gov.cn/whyw/202408/t20240820_4744655.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "09:00-17:30（17:00停止入园，夜游开放以官方公告为准）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -29721,6 +31355,41 @@
           },
           "intro_short_en": "Explore the remains and glazed-tile displays at Grand Bao’en Temple",
           "intro_short_zh": "在雨花路看大报恩寺遗址、琉璃构件和塔的展示",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_wavec1_hilton_nanjing",
+          "city": "nanjing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hilton Nanjing",
+          "name_zh": "南京世茂滨江希尔顿酒店",
+          "subcategory": "international_brand",
+          "address_zh": "江苏省南京市鼓楼区淮滨路1号",
+          "address_en": "1 Huaibin Road, Gulou District, Nanjing",
+          "district_zh": "鼓楼区",
+          "nearest_metro": {
+            "station_zh": "龙江站",
+            "station_en": "Longjiang",
+            "line": "Line 4",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/"
+            ]
+          },
+          "official_url": "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/",
+          "sources": [
+            "https://www.hilton.com/en/hotels/nkghihi-hilton-nanjing/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Hilton-operated riverside hotel with English front desk and foreign card support.",
+          "intro_short_zh": "希尔顿直营江景酒店，提供规范外宾接待与英文服务。",
           "coordinates": null
         },
         {
@@ -29767,6 +31436,42 @@
           }
         },
         {
+          "id": "pl_nj_wavec1_jiangnanzao_shangri_la",
+          "city": "nanjing",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Jiangnan Wok (Shangri-La Nanjing)",
+          "name_zh": "江南灶中餐厅（南京香格里拉）",
+          "subcategory": "local_cuisine",
+          "address_zh": "江苏省南京市鼓楼区中央路329号南京香格里拉1楼",
+          "address_en": "1F, Shangri-La Nanjing, 329 Zhongyang Road, Gulou District, Nanjing",
+          "district_zh": "鼓楼区",
+          "nearest_metro": {
+            "station_zh": "新模范马路站",
+            "station_en": "Xinmofanmalu",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.shangri-la.com/nanjing/shangrila/dining/restaurants/jiangnan-wok/"
+            ]
+          },
+          "official_url": "https://www.shangri-la.com/nanjing/shangrila/dining/restaurants/jiangnan-wok/",
+          "sources": [
+            "https://www.shangri-la.com/nanjing/shangrila/dining/restaurants/jiangnan-wok/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:30-14:00、17:30-21:30（建议提前预约）",
+          "intro_short_en": "Signature Huaiyang fine dining at Shangri-La Nanjing with English menus.",
+          "intro_short_zh": "南京香格里拉招牌淮扬菜餐厅，支持英文菜单与国际信用卡。",
+          "coordinates": null
+        },
+        {
           "id": "pl_nj_jiangning_zhizao",
           "city": "nanjing",
           "category": "attraction",
@@ -29807,6 +31512,42 @@
           },
           "intro_short_en": "Explore Qing-era silk production and its links to Nanjing literature",
           "intro_short_zh": "到长江路看清代织造工艺和南京文学里的江宁织造",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_wavec1_jimin_si_veg",
+          "city": "nanjing",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Jiming Temple Baiweizhai Vegetarian Restaurant",
+          "name_zh": "古鸡鸣寺百味斋素菜馆",
+          "subcategory": "vegetarian",
+          "address_zh": "江苏省南京市玄武区鸡鸣寺路1号古鸡鸣寺内",
+          "address_en": "Inside Jiming Temple, 1 Jimingsi Road, Xuanwu District, Nanjing",
+          "district_zh": "玄武区",
+          "nearest_metro": {
+            "station_zh": "鸡鸣寺站",
+            "station_en": "Jimingsi",
+            "line": "Line 3 / Line 4",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.jimingsi.net/"
+            ]
+          },
+          "official_url": "https://www.jimingsi.net/",
+          "sources": [
+            "https://www.jimingsi.net/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "08:00-16:30（以寺院当日公告为准）",
+          "intro_short_en": "Well-known temple vegetarian dining hall inside Jiming Temple.",
+          "intro_short_zh": "古鸡鸣寺内的知名素斋馆，供应素面与传统江南素菜。",
           "coordinates": null
         },
         {
@@ -30001,6 +31742,42 @@
           "checked_on": "2026-12-28",
           "intro_short_en": "Century-old Nanjing icon serving both certified halal and vegetarian fare",
           "intro_short_zh": "百年中华老字号，同时满足清真与金陵素菜需求",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_wavec1_maxiangxing_halal",
+          "city": "nanjing",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Ma Xiangxing Halal Restaurant (Yunnan North Rd)",
+          "name_zh": "马祥兴菜馆（云南北路店）",
+          "subcategory": "halal",
+          "address_zh": "江苏省南京市鼓楼区云南北路32号",
+          "address_en": "32 Yunnan North Road, Gulou District, Nanjing",
+          "district_zh": "鼓楼区",
+          "nearest_metro": {
+            "station_zh": "玄武门站",
+            "station_en": "Xuanwumen",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": false,
+            "english_service": null,
+            "evidence": [
+              "https://www.nanjing.gov.cn/"
+            ]
+          },
+          "official_url": "https://www.nanjing.gov.cn/",
+          "sources": [
+            "https://www.nanjing.gov.cn/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-14:00、17:00-20:30（以门店当日公告为准）",
+          "intro_short_en": "Historic Qing-dynasty Nanjing halal restaurant serving classic Huaiyang dishes.",
+          "intro_short_zh": "始创于清代的南京清真中华老字号，以美人肝与松鼠鱼著称。",
           "coordinates": null
         },
         {
@@ -30208,6 +31985,7 @@
             "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202610/t20261019_6020907.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "周二至周日09:00-17:00（16:30停止入馆，周一闭馆，法定节假日除外）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -30246,6 +32024,42 @@
           "hours_zh": "10:00–22:00，商户活动和影院可能另有时段。",
           "intro_short_en": "Shop and eat at Nanjing ifc Mall near Yuantong station in Hexi.",
           "intro_short_zh": "在河西元通站旁逛国金中心商场。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_wavec1_nanjing_dapaidang_deji",
+          "city": "nanjing",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Nanjing Impressions (Deji Plaza)",
+          "name_zh": "南京大牌档（德基广场店）",
+          "subcategory": "local_cuisine",
+          "address_zh": "江苏省南京市玄武区中山路18号德基广场一期7楼",
+          "address_en": "7F, Phase 1, Deji Plaza, 18 Zhongshan Road, Xuanwu District, Nanjing",
+          "district_zh": "玄武区",
+          "nearest_metro": {
+            "station_zh": "新街口站",
+            "station_en": "Xinjiekou",
+            "line": "Line 1 / Line 2",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": true,
+            "english_service": null,
+            "evidence": [
+              "https://www.nanjingdapaidang.com/"
+            ]
+          },
+          "official_url": "https://www.nanjingdapaidang.com/",
+          "sources": [
+            "https://www.nanjingdapaidang.com/"
+          ],
+          "checked_on": "2027-01-01",
+          "hours_zh": "11:00-21:00（以商场及门店当日公告为准）",
+          "intro_short_en": "Classic Nanjing heritage dining inside Deji Plaza serving Meiling congee and salted duck.",
+          "intro_short_zh": "新街口德基广场内的经典金陵风味餐厅，可一站尝遍美龄粥与盐水鸭。",
           "coordinates": null
         },
         {
@@ -30462,6 +32276,7 @@
             "https://www.niushoushan.net/Notify/2690.html"
           ],
           "checked_on": "2026-12-03",
+          "hours_zh": "08:30-17:30（16:30停止入园）",
           "ticket": {
             "booking": null,
             "passport_required": null,
@@ -30551,6 +32366,41 @@
           },
           "intro_short_en": "Courtyards and gardens trace a chapter of modern Chinese history",
           "intro_short_zh": "院落和花园串起南京一段近代史",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_wavec1_pullman_nanjing_lukou",
+          "city": "nanjing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Pullman Nanjing Lukou Airport",
+          "name_zh": "南京禄口机场铂尔曼大酒店",
+          "subcategory": "international_brand",
+          "address_zh": "江苏省南京市江宁区禄口国际机场迎宾路8号",
+          "address_en": "8 Yingbin Road, Lukou International Airport, Jiangning District, Nanjing",
+          "district_zh": "江宁区",
+          "nearest_metro": {
+            "station_zh": "禄口机场站",
+            "station_en": "Lukou International Airport",
+            "line": "Line S1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://all.accor.com/hotel/9634/index.en.shtml"
+            ]
+          },
+          "official_url": "https://all.accor.com/hotel/9634/index.en.shtml",
+          "sources": [
+            "https://all.accor.com/hotel/9634/index.en.shtml"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "Accor Pullman hotel directly connected to Nanjing Lukou Airport terminals.",
+          "intro_short_zh": "直连南京禄口机场T1/T2航站楼的雅高国际品牌酒店。",
           "coordinates": null
         },
         {
@@ -30726,6 +32576,41 @@
           }
         },
         {
+          "id": "pl_nj_wavec1_westin_xuanwu",
+          "city": "nanjing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Westin Nanjing Xuanwu Lake",
+          "name_zh": "南京威斯汀大酒店",
+          "subcategory": "international_brand",
+          "address_zh": "江苏省南京市鼓楼区中央路201号",
+          "address_en": "201 Zhongyang Road, Gulou District, Nanjing",
+          "district_zh": "鼓楼区",
+          "nearest_metro": {
+            "station_zh": "玄武门站",
+            "station_en": "Xuanwumen",
+            "line": "Line 1",
+            "exit": null
+          },
+          "foreigner_signals": {
+            "english_signage": true,
+            "foreign_cards": true,
+            "english_service": true,
+            "evidence": [
+              "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/"
+            ]
+          },
+          "official_url": "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/",
+          "sources": [
+            "https://www.marriott.com/en-us/hotels/nkgwi-the-westin-nanjing-xuanwu-lake/overview/"
+          ],
+          "checked_on": "2027-01-01",
+          "intro_short_en": "International Marriott property right next to Xuanwu Lake and Line 1 Xuanwumen Station.",
+          "intro_short_zh": "紧邻玄武湖与地铁1号线玄武门站，国际品牌外宾友好。",
+          "coordinates": null
+        },
+        {
           "id": "pl_nj_service_b626d0eebac5",
           "city": "nanjing",
           "category": "service",
@@ -30824,6 +32709,7 @@
             "https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583622.html"
           ],
           "checked_on": "2026-12-02",
+          "hours_zh": "08:00-17:00（纪念馆周二至周日08:30-17:00，周一闭馆）",
           "ticket": {
             "booking": null,
             "passport_required": null,
