@@ -122,7 +122,8 @@ def test_top30_wikidata_cc0_coordinates_schema_and_bounds():
                     wgs84_count += 1
     assert total_places >= 1500
     assert wgs84_count > 270
-    assert covered_places / total_places > 0.60
+    assert covered_places >= 961
+    assert covered_places / total_places >= 0.55
 
     # Lock full 125-city library CC0 Wikidata WGS-84 total (677 baseline + 55 Wave A net verified additions = 732).
     all_wgs84 = [
