@@ -698,7 +698,10 @@
       "pack_id": "kb49-audio-waved2-qdsy-de",
       "file": "audio-waved2-qdsy.de.v1.json",
       "sha256": "ed22b1cbb64c4024cd91b42f05dc2693444dc7de4543fe53ae93c042ae43283f",
-      "tours": 2,
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
       "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
@@ -711,7 +714,10 @@
       "pack_id": "kb49-audio-waved2-qdsy-es",
       "file": "audio-waved2-qdsy.es.v1.json",
       "sha256": "e7c6c0fc0c4071c00808a9fe9ea32d8a1e6ccc54d5d974f133dd54a53a468505",
-      "tours": 2,
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
       "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
@@ -724,7 +730,10 @@
       "pack_id": "kb49-audio-waved2-qdsy-fr",
       "file": "audio-waved2-qdsy.fr.v1.json",
       "sha256": "280957220fff3187c2000a836127f37d80bd2e3b31fcac3b945d93ff52b0b51c",
-      "tours": 2,
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
       "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
@@ -737,7 +746,10 @@
       "pack_id": "kb49-audio-waved2-qdsy-ja",
       "file": "audio-waved2-qdsy.ja.v1.json",
       "sha256": "a83fc665f7cf2aa7797c02fbadbc902eb50cd27b5bc9ddb74f8ea9bea2036ed3",
-      "tours": 2,
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
       "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
@@ -750,7 +762,10 @@
       "pack_id": "kb49-audio-waved2-qdsy-ko",
       "file": "audio-waved2-qdsy.ko.v1.json",
       "sha256": "2cff22b5d2909477512964a73874dbe9353c5eea09715101e707cb5fea6a7327",
-      "tours": 2,
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
       "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
@@ -763,7 +778,10 @@
       "pack_id": "kb49-audio-waved2-qdsy-ru",
       "file": "audio-waved2-qdsy.ru.v1.json",
       "sha256": "08bca9e89781f8009567fc4e361f66716cfd94844dd46351717e5e867ffc9306",
-      "tours": 2,
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
       "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
