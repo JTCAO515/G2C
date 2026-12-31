@@ -87,6 +87,13 @@ TRACK1_TEXT_ONLY_MICRO_USD_PER_SECOND = 30       # $0.0018 / min
 TRACK2_BIDI_MICRO_USD_PER_SECOND = 384           # ~$0.0230 / min (gemini-live-1)
 TRACK2_TRANSLATE_MICRO_USD_PER_SECOND = 634      # ~$0.0380 / min (gemini-4-live-translate conservative upper bound)
 
+# Build 115 Call Lio (qwen-audio-4-live active vs exact half-price standby; gemini-live-1 backup)
+QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND = 600    # $0.0360 / min
+QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND = 300   # $0.0180 / min (exact 50% half-price standby)
+GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND = 384     # ~$0.0230 / min (gemini-live-1)
+GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND = 192    # ~$0.0115 / min (exact 50% standby conservative upper bound)
+CALL_LIO_PER_SESSION_CAP_MICRO_USD = 180_000           # $0.18 default single-call hard circuit breaker
+
 LENS_OCR_FAST_MICRO_USD = 180                    # $0.00018 / call
 LENS_ROI_VLM_MICRO_USD = 550                     # $0.00055 / call
 
@@ -156,6 +163,28 @@ def compute_track2_gemini_micro_usd(
     else:
         rate = TRACK2_BIDI_MICRO_USD_PER_SECOND
     return _ceil_seconds_rate(seconds, rate)
+
+
+def compute_qwen_audio_4_live_micro_usd(
+    *,
+    active_seconds: float | int | Decimal = 0,
+    standby_seconds: float | int | Decimal = 0,
+) -> int:
+    """Compute exact integer micro-USD for ``qwen-audio-4-live`` (active + exact half-price standby)."""
+    active_cost = _ceil_seconds_rate(active_seconds, QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND)
+    standby_cost = _ceil_seconds_rate(standby_seconds, QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND)
+    return active_cost + standby_cost
+
+
+def compute_gemini_live_call_micro_usd(
+    *,
+    active_seconds: float | int | Decimal = 0,
+    standby_seconds: float | int | Decimal = 0,
+) -> int:
+    """Compute exact conservative integer micro-USD for ``gemini-live-1`` Call Lio backup track."""
+    active_cost = _ceil_seconds_rate(active_seconds, GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND)
+    standby_cost = _ceil_seconds_rate(standby_seconds, GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND)
+    return active_cost + standby_cost
 
 
 def compute_lens_enhance_micro_usd(*, path_mode: Literal['ocr_fast', 'roi_vlm'], cache_hit: bool = False) -> int:

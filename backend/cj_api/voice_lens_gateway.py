@@ -30,7 +30,7 @@ from __future__ import annotations
 import base64
 from collections import deque
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import hmac
 import json
@@ -55,12 +55,16 @@ from .voice_lens_config import (
     GEMINI_LIVE_API_VERSION,
     GEMINI_LIVE_BIDI_MODEL,
     GEMINI_LIVE_CONTINUOUS_MODEL,
+    GEMINI_LIVE_DEFAULT_VOICE,
+    GEMINI_LIVE_INTERACTIONS_CREATE_URL,
+    GEMINI_LIVE_INTERACTIONS_WS_URL,
     GEMINI_LIVE_WS_URL,
     GEMINI_MAX_CONTINUOUS_SECONDS,
     GEMINI_ZERO_PCM_PREFIX_MAX_BYTES,
     PROVIDER_DASHSCOPE_CN,
     PROVIDER_DASHSCOPE_SG,
     PROVIDER_GEMINI_LIVE,
+    QWEN_AUDIO_4_LIVE_MODEL,
     QWEN_OMNI_REALTIME_MODEL,
     ROLLOVER_MAX_CONTEXT_TOKENS,
     ROLLOVER_MAX_SECONDS,
@@ -455,8 +459,74 @@ class SlidingWindowRollover:
 # Track 2 Gemini Live v1beta Strict Protocol Policy
 # ---------------------------------------------------------------------------
 
+_LIVE_INTERACTIONS_THINKING_LEVELS: frozenset[str] = frozenset(('minimal', 'low', 'medium', 'high'))
+_BCP47_BY_LOCALE: Mapping[str, str] = {
+    'zh': 'zh-CN',
+    'en': 'en-US',
+    'fr': 'fr-FR',
+    'ja': 'ja-JP',
+    'ru': 'ru-RU',
+    'es': 'es-ES',
+    'ko': 'ko-KR',
+    'de': 'de-DE',
+}
+
+
 class Track2GeminiPolicy:
-    """Enforces Gemini Live v1beta wire safety: MINIMAL thinking, zero-PCM drop, 90s idle close."""
+    """Enforces Gemini Live v1beta wire safety (BidiGenerateContent & Live Interactions WebRTC)."""
+
+    @staticmethod
+    def build_live_interactions_create_payload(
+        *,
+        locale: str,
+        system_instruction: str,
+        tools: Sequence[Mapping[str, object]] = (),
+        thinking_level: str = 'low',
+        voice: str = GEMINI_LIVE_DEFAULT_VOICE,
+    ) -> dict[str, object]:
+        """Build ``POST /v1beta/interactions`` payload for ``gemini-live-1`` direct WebRTC."""
+        assert_provider_allowed(
+            PROVIDER_GEMINI_LIVE,
+            model=GEMINI_LIVE_BIDI_MODEL,
+            host='generativelanguage.googleapis.com',
+        )
+        if type(thinking_level) is not str or thinking_level not in _LIVE_INTERACTIONS_THINKING_LEVELS:
+            raise ValueError('Live Interactions thinking_level must be lowercase minimal|low|medium|high')
+        if type(voice) is not str or not voice.strip() or len(voice.strip()) > 64:
+            raise ValueError('invalid voice name')
+        norm_loc = normalize_voice_lens_locale(locale)
+        bcp47 = _BCP47_BY_LOCALE[norm_loc]
+        return {
+            'api_version': GEMINI_LIVE_API_VERSION,
+            'endpoint': GEMINI_LIVE_INTERACTIONS_CREATE_URL,
+            'ws_url': GEMINI_LIVE_INTERACTIONS_WS_URL,
+            'model': GEMINI_LIVE_BIDI_MODEL,
+            'store': False,
+            'system_instruction': system_instruction,
+            'tools': [dict(tool) for tool in tools],
+            'generation_config': {
+                'thinking_level': thinking_level,
+                # Live Interactions requires speech_config as an array (never a flat object)
+                'speech_config': [{'voice': voice.strip(), 'language': bcp47}],
+            },
+        }
+
+    @staticmethod
+    def build_auth_token_request_payload(
+        *,
+        ttl_seconds: int = 300,
+        now: datetime | None = None,
+    ) -> dict[str, object]:
+        """Build ``POST /v1beta/interactions/{id}/auth_tokens`` payload with short ephemeral TTL."""
+        if type(ttl_seconds) is not int or not (60 <= ttl_seconds <= 1_800):
+            raise ValueError('auth_token ttl_seconds must be an int in [60, 1800]')
+        base_now = datetime.now(timezone.utc) if now is None else now.astimezone(timezone.utc)
+        expire_at = base_now + timedelta(seconds=ttl_seconds)
+        return {
+            'api_version': GEMINI_LIVE_API_VERSION,
+            'expire_time': expire_at.strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'ttl_seconds': ttl_seconds,
+        }
 
     @staticmethod
     def build_setup_payload(
@@ -550,6 +620,43 @@ class ActiveVoiceSession:
         if self.active_track == 'track2_gemini':
             return GEMINI_LIVE_BIDI_MODEL
         return 'apple-speech-analyzer-ios26'
+
+    def build_qwen_live_session_update(
+        self,
+        *,
+        system_instruction: str,
+        tools: Sequence[Mapping[str, object]] = (),
+        standby_after_seconds: int = 30,
+        auto_hangup_seconds: int = 60,
+    ) -> dict[str, object]:
+        """Build DashScope ``qwen-audio-4-live`` (``/api-ws/v1/live``) session configuration frame."""
+        assert_provider_allowed(
+            PROVIDER_DASHSCOPE_CN if self.pool_region == 'cn_mainland' else PROVIDER_DASHSCOPE_SG,
+            model=QWEN_AUDIO_4_LIVE_MODEL,
+        )
+        turn_detection = (
+            {'type': 'semantic_vad', 'eagerness': 'medium', 'interrupt_response': True}
+            if self.vad_mode == 'semantic_vad'
+            else None
+        )
+        return {
+            'type': 'session.update',
+            'session': {
+                'model': QWEN_AUDIO_4_LIVE_MODEL,
+                'modalities': ['text', 'audio'],
+                'input_audio_format': 'pcm16',
+                'output_audio_format': 'pcm24',
+                'turn_detection': turn_detection,
+                'standby_mode': {
+                    'enabled': True,
+                    'silence_threshold_seconds': int(standby_after_seconds),
+                    'billing_rate_multiplier': 0.5,
+                },
+                'auto_hangup_seconds': int(auto_hangup_seconds),
+                'instructions': system_instruction,
+                'tools': [dict(t) for t in tools],
+            },
+        }
 
     def build_qwen_session_update(self, *, rollover_summary: str | None = None) -> dict[str, object]:
         modalities = ['text'] if self.text_only_economy_mode else ['text', 'audio']

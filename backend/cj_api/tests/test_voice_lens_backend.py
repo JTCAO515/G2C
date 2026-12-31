@@ -46,10 +46,13 @@ from cj_api.commerce.pharmacy.bilingual_meds import (
 from cj_api.voice_lens_budget import (
     LENS_OCR_FAST_MICRO_USD,
     PER_SESSION_CAP_MICRO_USD,
+    QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND,
+    QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND,
     SLO_TARGETS,
     VoiceLensBudgetConfig,
     VoiceLensBudgetGuard,
     VoiceLensLatencyTracker,
+    compute_qwen_audio_4_live_micro_usd,
     compute_track1_qwen_micro_usd,
     compute_track2_gemini_micro_usd,
 )
@@ -64,6 +67,7 @@ from cj_api.voice_lens_config import (
     PROVIDER_DASHSCOPE_SG,
     PROVIDER_GEMINI_LIVE,
     PROVIDER_IOS_ON_DEVICE,
+    QWEN_AUDIO_4_LIVE_MODEL,
     QWEN_OMNI_REALTIME_MODEL,
     SWITCH_LIVE_LENS_ENHANCE_ENABLED,
     SWITCH_VOICE_LENS_2_ENABLED,
@@ -71,6 +75,7 @@ from cj_api.voice_lens_config import (
     VoiceLensComplianceError,
     VoiceLensDisabledError,
     assert_provider_allowed,
+    build_qwen_live_ws_url,
     build_qwen_realtime_ws_url,
     is_live_lens_enhance_enabled,
     is_voice_lens_2_enabled,
@@ -1477,6 +1482,50 @@ class TestReviewPR3770AdversarialRegressions(unittest.TestCase):
             KeySlotConfig('dev-1', PROVIDER_IOS_ON_DEVICE, 'sk-dev', 'overseas')
         with self.assertRaises(VoiceLensComplianceError):
             KeySlotConfig('sg-bad-region', PROVIDER_DASHSCOPE_SG, 'sk-sg', 'overseas', region='us-east-1')
+
+    def test_b115_qwen_audio_4_live_upgrade_and_gemini_live_interactions_v1beta(self) -> None:
+        assert_provider_allowed(
+            PROVIDER_DASHSCOPE_SG,
+            model=QWEN_AUDIO_4_LIVE_MODEL,
+            host='dashscope-intl.aliyuncs.com',
+        )
+        assert_provider_allowed(
+            PROVIDER_DASHSCOPE_CN,
+            model=QWEN_AUDIO_4_LIVE_MODEL,
+            host='dashscope.aliyuncs.com',
+        )
+        self.assertEqual(
+            build_qwen_live_ws_url(region='ap-southeast-1'),
+            'wss://dashscope-intl.aliyuncs.com/api-ws/v1/live?model=qwen-audio-4-live',
+        )
+        self.assertEqual(
+            build_qwen_live_ws_url(region='cn-beijing'),
+            'wss://dashscope.aliyuncs.com/api-ws/v1/live?model=qwen-audio-4-live',
+        )
+        self.assertEqual(
+            QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND * 2,
+            QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND,
+        )
+        self.assertEqual(
+            compute_qwen_audio_4_live_micro_usd(active_seconds=30, standby_seconds=30),
+            30 * QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND + 30 * QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND,
+        )
+        payload = Track2GeminiPolicy.build_live_interactions_create_payload(
+            locale='de',
+            system_instruction='Concise grounded travel assistant.',
+            thinking_level='low',
+        )
+        self.assertEqual(payload['api_version'], GEMINI_LIVE_API_VERSION)
+        self.assertEqual(payload['model'], GEMINI_LIVE_BIDI_MODEL)
+        self.assertFalse(payload['store'])
+        self.assertEqual(payload['generation_config']['thinking_level'], 'low')
+        self.assertEqual(payload['generation_config']['speech_config'], [{'voice': 'Fola', 'language': 'de-DE'}])
+        with self.assertRaises(ValueError):
+            Track2GeminiPolicy.build_live_interactions_create_payload(
+                locale='en',
+                system_instruction='test',
+                thinking_level='LOW',
+            )
 
 
 if __name__ == '__main__':
