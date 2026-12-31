@@ -1,0 +1,849 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave39-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f40.food_and_allergens.shitaipair",
+      "tags": [
+        "池州",
+        "Chizhou",
+        "石台葛粉圆子与葛公豆腐",
+        "Shitai local foods"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "池州｜石台葛粉圆子与葛公豆腐",
+      "title_en": "Chizhou · Shitai local foods",
+      "summary_zh": "皖江线路将石台葛粉圆子和石台葛公豆腐分别列出，同列石台一品锅，未提供馅料和汤底。",
+      "summary_en": "The route lists 石台葛粉圆子 (kudzu dumplings), 石台葛公豆腐 (Gegong tofu) and 石台一品锅 (Shitai hot pot). It does not specify the fillings or stock. Ask before choosing a vegetarian dish.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "池州 · 石台葛粉圆子与葛公豆腐",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "仅为线路名录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“圆子有肉馅吗？豆腐用什么汤？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the dumplings meat-filled? What stock is used for the tofu?”",
+        "Show staff in Chinese: \"圆子有肉馅吗？豆腐用什么汤？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为线路名录。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "池州",
+        "venue_or_area_en": "Chizhou",
+        "source_scope": "regional_example",
+        "item_zh": "石台葛粉圆子与葛公豆腐",
+        "item_en": "Shitai local foods",
+        "documented_components_zh": [
+          "皖江线路将石台葛粉圆子和石台葛公豆腐分别列出",
+          "同列石台一品锅，未提供馅料和汤底"
+        ],
+        "show_staff_zh": "圆子有肉馅吗？豆腐用什么汤？",
+        "staff_question_en": "Are the dumplings meat-filled? What stock is used for the tofu?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "圆子有肉馅吗",
+          "豆腐用什么汤"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/ah_detail/455.html",
+          "tier": "S1",
+          "publisher": "文化和旅游部",
+          "excerpt": "皖江线路将石台葛粉圆子和石台葛公豆腐分别列出，同列石台一品锅，未提供馅料和汤底。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.silver-bridge",
+      "tags": [
+        "常州",
+        "Changzhou",
+        "银丝面鲫鱼背",
+        "Silver thread noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "常州｜银丝面鲫鱼背",
+      "title_en": "Changzhou · Silver thread noodles",
+      "summary_zh": "常州传统面碗的鲫鱼背指面微露汤面呈桥形，历史店例列清澈浓汤和多种浇头。",
+      "summary_en": "In the Changzhou account, 鲫鱼背 describes a bridge-shaped row of noodles rising just above the broth. The historic shop served a clear, rich broth with many toppings. Ask what goes into the broth.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "常州 · 银丝面鲫鱼背",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "历史汤底原料未列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这碗汤用鱼、鸡还是骨头熬的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the broth made with fish, chicken or bones?”",
+        "Show staff in Chinese: \"这碗汤用鱼、鸡还是骨头熬的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "历史汤底原料未列。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "常州",
+        "venue_or_area_en": "Changzhou",
+        "source_scope": "regional_example",
+        "item_zh": "银丝面鲫鱼背",
+        "item_en": "Silver thread noodles",
+        "documented_components_zh": [
+          "常州传统面碗的鲫鱼背指面微露汤面呈桥形",
+          "历史店例列清澈浓汤和多种浇头"
+        ],
+        "show_staff_zh": "这碗汤用鱼、鸡还是骨头熬的？",
+        "staff_question_en": "Is the broth made with fish, chicken or bones?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这碗汤用鱼、鸡还是骨头熬的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhonglou.gov.cn/html/czzl/2025/LKHFPNQQ_0901/259193.html",
+          "tier": "S1",
+          "publisher": "常州市钟楼区政府",
+          "excerpt": "常州传统面碗的鲫鱼背指面微露汤面呈桥形，历史店例列清澈浓汤和多种浇头。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.zunyi-soup",
+      "tags": [
+        "遵义",
+        "Zunyi",
+        "遵义羊肉粉",
+        "Lamb rice noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "遵义｜遵义羊肉粉",
+      "title_en": "Zunyi · Lamb rice noodles",
+      "summary_zh": "早餐示例将薄羊肉片放入骨汤，配红油及糊辣椒。",
+      "summary_en": "Thin lamb slices go into bone broth with chilli oil and toasted chilli.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "遵义 · 遵义羊肉粉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "骨种与油脂待核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这锅骨汤用的是什么骨？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which bones are used in the stock?”",
+        "Show staff in Chinese: \"这锅骨汤用的是什么骨？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "骨种与油脂待核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "遵义",
+        "venue_or_area_en": "Zunyi",
+        "source_scope": "regional_example",
+        "item_zh": "遵义羊肉粉",
+        "item_en": "Lamb rice noodles",
+        "documented_components_zh": [
+          "早餐示例将薄羊肉片放入骨汤",
+          "配红油及糊辣椒"
+        ],
+        "show_staff_zh": "这锅骨汤用的是什么骨？",
+        "staff_question_en": "Which bones are used in the stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这锅骨汤用的是什么骨"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.yp.gov.cn/contents/2025/08/30/receive-e1d34a29-d27c-4df0-aa32-528f9a74c46e.html",
+          "tier": "S1",
+          "publisher": "玉屏网",
+          "excerpt": "早餐示例将薄羊肉片放入骨汤，配红油及糊辣椒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.douhua",
+      "tags": [
+        "遵义",
+        "Zunyi",
+        "遵义豆花面",
+        "Tofu noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "遵义｜遵义豆花面",
+      "title_en": "Zunyi · Tofu noodles",
+      "summary_zh": "宽刀碱面铺在嫩豆花上，示例另浇肉臊。",
+      "summary_en": "Wide alkaline noodles sit on soft tofu with a meat topping.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "遵义 · 遵义豆花面",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "肉种未明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“肉臊能不加吗？汤底是素的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you omit the meat topping? Is the broth vegetarian?”",
+        "Show staff in Chinese: \"肉臊能不加吗？汤底是素的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "肉种未明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "遵义",
+        "venue_or_area_en": "Zunyi",
+        "source_scope": "regional_example",
+        "item_zh": "遵义豆花面",
+        "item_en": "Tofu noodles",
+        "documented_components_zh": [
+          "宽刀碱面铺在嫩豆花上",
+          "示例另浇肉臊"
+        ],
+        "show_staff_zh": "肉臊能不加吗？汤底是素的吗？",
+        "staff_question_en": "Can you omit the meat topping? Is the broth vegetarian?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "肉臊能不加吗",
+          "汤底是素的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.yp.gov.cn/contents/2025/08/30/receive-e1d34a29-d27c-4df0-aa32-528f9a74c46e.html",
+          "tier": "S1",
+          "publisher": "玉屏网",
+          "excerpt": "宽刀碱面铺在嫩豆花上，示例另浇肉臊。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.three",
+      "tags": [
+        "泰安",
+        "Tai’an",
+        "泰山三美",
+        "Mount Tai’s three specialties"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泰安｜泰山三美",
+      "title_en": "Tai’an · Mount Tai’s three specialties",
+      "summary_zh": "三美指豆腐、黄芽白菜和泰山泉水，当地豆腐制作采用传统石磨工艺。",
+      "summary_en": "The three specialties are tofu, yellow-heart cabbage and spring water. Local tofu uses traditional stone grinding.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "泰安 · 泰山三美",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "地方物产称谓不等于整锅食材。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这锅三美除了泉水还加高汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this pot also use stock besides spring water?”",
+        "Show staff in Chinese: \"这锅三美除了泉水还加高汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "地方物产称谓不等于整锅食材。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泰安",
+        "venue_or_area_en": "Tai’an",
+        "source_scope": "regional_example",
+        "item_zh": "泰山三美",
+        "item_en": "Mount Tai’s three specialties",
+        "documented_components_zh": [
+          "三美指豆腐、黄芽白菜和泰山泉水",
+          "当地豆腐制作采用传统石磨工艺"
+        ],
+        "show_staff_zh": "这锅三美除了泉水还加高汤吗？",
+        "staff_question_en": "Does this pot also use stock besides spring water?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这锅三美除了泉水还加高汤吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2026/3/23/art_363610_10320998.html",
+          "tier": "S1",
+          "publisher": "泰山风景名胜区管理委员会",
+          "excerpt": "三美指豆腐、黄芽白菜和泰山泉水，当地豆腐制作采用传统石磨工艺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.xiaofan",
+      "tags": [
+        "张掖",
+        "Zhangye",
+        "张掖牛肉小饭",
+        "Zhangye beef xiaofan"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "张掖｜张掖牛肉小饭",
+      "title_en": "Zhangye · Zhangye beef xiaofan",
+      "summary_zh": "牛肉小饭的“小饭”指白面切成的小方块，配粉皮、豆腐和牛骨汤。旧志所述小饭另列红豆及羊肉或猪肉版本。",
+      "summary_en": "Xiaofan here refers to small flour squares, served with starch sheets, tofu and beef bone stock in the beef version. The historical account of xiaofan also mentions red beans and lamb or pork variations.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "张掖 · 张掖牛肉小饭",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "限两种资料所载版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这碗是牛骨汤吗？面块用什么粉？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this beef bone stock? What flour is in the squares?”",
+        "Show staff in Chinese: \"这碗是牛骨汤吗？面块用什么粉？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限两种资料所载版本。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "张掖",
+        "venue_or_area_en": "Zhangye",
+        "source_scope": "regional_example",
+        "item_zh": "张掖牛肉小饭",
+        "item_en": "Zhangye beef xiaofan",
+        "documented_components_zh": [
+          "牛肉小饭用白面小方块、粉皮和豆腐配牛骨汤",
+          "旧志小饭还列红豆及羊肉或猪肉版本"
+        ],
+        "show_staff_zh": "这碗是牛骨汤吗？面块用什么粉？",
+        "staff_question_en": "Is this beef bone stock? What flour is in the squares?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这碗是牛骨汤吗",
+          "面块用什么粉"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/chzy/zyly/mstc/xbzyms/202606/t20260604_1550222_ghb.html",
+          "tier": "S1",
+          "publisher": "张掖市政府",
+          "excerpt": "牛肉小饭用白面小方块、粉皮和豆腐配牛骨汤，旧志小饭还列红豆及羊肉或猪肉版本。"
+        },
+        {
+          "url": "https://www.zhangye.gov.cn/szb/dzdt/gjzy/202110/t20211012_723060.html",
+          "tier": "S1",
+          "publisher": "张掖市史志办",
+          "excerpt": "小饭以小面块等得名，另有红豆、粉皮和牛肉，羊肉、猪肉亦可。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.saozi",
+      "tags": [
+        "张掖",
+        "Zhangye",
+        "张掖臊子面",
+        "Zhangye saozi noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "张掖｜张掖臊子面",
+      "title_en": "Zhangye · Zhangye saozi noodles",
+      "summary_zh": "史志以鸡汤为佳，也列牛汤或猪排骨汤，糖色和水淀粉调汤，豆腐蒸后切片入汤。",
+      "summary_en": "The local record prefers chicken stock and also lists beef or pork rib broth. Caramel colouring gives colour and a starch slurry thickens the broth before steamed tofu slices are added.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "张掖 · 张掖臊子面",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "每店汤种另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这锅汤用鸡、牛还是猪排骨？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this chicken, beef or pork rib broth?”",
+        "Show staff in Chinese: \"这锅汤用鸡、牛还是猪排骨？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "每店汤种另问。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "张掖",
+        "venue_or_area_en": "Zhangye",
+        "source_scope": "regional_example",
+        "item_zh": "张掖臊子面",
+        "item_en": "Zhangye saozi noodles",
+        "documented_components_zh": [
+          "史志以鸡汤为佳，也列牛汤或猪排骨汤",
+          "糖色和水淀粉调汤，豆腐蒸后切片入汤"
+        ],
+        "show_staff_zh": "这锅汤用鸡、牛还是猪排骨？",
+        "staff_question_en": "Is this chicken, beef or pork rib broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这锅汤用鸡、牛还是猪排骨"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/szb/dzdt/gjzy/202110/t20211012_723060.html",
+          "tier": "S1",
+          "publisher": "张掖市史志办",
+          "excerpt": "史志以鸡汤为佳，也列牛汤或猪排骨汤，糖色和水淀粉调汤，豆腐蒸后切片入汤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.ganzhou",
+      "tags": [
+        "张掖",
+        "Zhangye",
+        "甘州臊面",
+        "Ganzhou noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "张掖｜甘州臊面",
+      "title_en": "Zhangye · Ganzhou noodles",
+      "summary_zh": "甘州臊面用菠菜汁和面，汤为鸡汤勾芡，配卤肉片、油炸豆腐丝、卷千子及香菜葱花。绿色面条不能说明汤底为素。",
+      "summary_en": "Spinach juice goes into the dough. The broth is thickened chicken stock served with braised meat, fried tofu strips, rolled qianzi, coriander and scallions. Green noodles do not make the broth vegetarian.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "张掖 · 甘州臊面",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "仅限甘州做法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“面里有菠菜汁吗？卤肉是什么肉？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there spinach juice in the dough? What meat is braised?”",
+        "Show staff in Chinese: \"面里有菠菜汁吗？卤肉是什么肉？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限甘州做法。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "张掖",
+        "venue_or_area_en": "Zhangye",
+        "source_scope": "regional_example",
+        "item_zh": "甘州臊面",
+        "item_en": "Ganzhou noodles",
+        "documented_components_zh": [
+          "甘州示例用菠菜汁和面",
+          "鸡汤勾芡，配卤肉片和油炸豆腐丝"
+        ],
+        "show_staff_zh": "面里有菠菜汁吗？卤肉是什么肉？",
+        "staff_question_en": "Is there spinach juice in the dough? What meat is braised?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "面里有菠菜汁吗",
+          "卤肉是什么肉"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/chzy/zyly/mstc/xbzyms/202509/t20250930_1461666.html",
+          "tier": "S1",
+          "publisher": "张掖市政府",
+          "excerpt": "甘州示例用菠菜汁和面，鸡汤勾芡，配卤肉片和油炸豆腐丝。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.fish",
+      "tags": [
+        "张掖",
+        "Zhangye",
+        "搓鱼子",
+        "Fish-shaped noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "张掖｜搓鱼子",
+      "title_en": "Zhangye · Fish-shaped noodles",
+      "summary_zh": "面团手搓成小鱼形，可汤吃或干吃，列荞麦、青稞和小麦面等版本。",
+      "summary_en": "These hand-rolled fish-shaped noodles can be served dry or in soup. Flours include buckwheat, barley and wheat.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "张掖 · 搓鱼子",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "汤料另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天用哪种面粉？汤里有鱼吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which flour is used today? Does the stock contain fish?”",
+        "Show staff in Chinese: \"今天用哪种面粉？汤里有鱼吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "汤料另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "张掖",
+        "venue_or_area_en": "Zhangye",
+        "source_scope": "regional_example",
+        "item_zh": "搓鱼子",
+        "item_en": "Fish-shaped noodles",
+        "documented_components_zh": [
+          "面团手搓成小鱼形，可汤吃或干吃",
+          "列荞麦、青稞和小麦面等版本"
+        ],
+        "show_staff_zh": "今天用哪种面粉？汤里有鱼吗？",
+        "staff_question_en": "Which flour is used today? Does the stock contain fish?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天用哪种面粉",
+          "汤里有鱼吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/szb/dzdt/gjzy/202110/t20211012_723060.html",
+          "tier": "S1",
+          "publisher": "张掖市史志办",
+          "excerpt": "面团手搓成小鱼形，可汤吃或干吃，列荞麦、青稞和小麦面等版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f40.food_and_allergens.braised-pork",
+      "tags": [
+        "张掖",
+        "Zhangye",
+        "张掖卤猪肉",
+        "Zhangye braised pork"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "张掖｜张掖卤猪肉",
+      "title_en": "Zhangye · Zhangye braised pork",
+      "summary_zh": "地方红卤以鲜鸡汤作底，另加八角、姜片、花椒和糖色。",
+      "summary_en": "The red braising liquid uses fresh chicken stock, star anise, ginger, Sichuan peppercorns, salt and caramel colouring.",
+      "applicability": {
+        "who": "选择早餐的旅客",
+        "when": "下单前",
+        "conditions": [
+          "张掖 · 张掖卤猪肉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不代表全部卤汤。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这锅红卤是鸡汤底吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the red braising liquid made with chicken stock?”",
+        "Show staff in Chinese: \"这锅红卤是鸡汤底吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表全部卤汤。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "张掖",
+        "venue_or_area_en": "Zhangye",
+        "source_scope": "regional_example",
+        "item_zh": "张掖卤猪肉",
+        "item_en": "Zhangye braised pork",
+        "documented_components_zh": [
+          "地方红卤以鲜鸡汤作底",
+          "另加八角、姜片、花椒和糖色"
+        ],
+        "show_staff_zh": "这锅红卤是鸡汤底吗？",
+        "staff_question_en": "Is the red braising liquid made with chicken stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这锅红卤是鸡汤底吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/szb/dzdt/gjzy/202110/t20211012_723060.html",
+          "tier": "S1",
+          "publisher": "张掖市史志办",
+          "excerpt": "地方红卤以鲜鸡汤作底，另加八角、姜片、花椒和糖色。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

@@ -194,6 +194,12 @@ def test_every_known_switch_has_a_validator():
     ('CJ_GUARD_MODEL_BURST=1.5\n','CJ_GUARD_MODEL_BURST'),
     ('CJ_GUARD_MODEL_FAILURES=101\n','CJ_GUARD_MODEL_FAILURES'),
     ('CJ_GUARD_MODEL_OPEN_SECONDS=0.5\n','CJ_GUARD_MODEL_OPEN_SECONDS'),
+    ('CJ_DASHSCOPE_REGION=us-east-1\n','CJ_DASHSCOPE_REGION'),
+    ('CJ_DASHSCOPE_REGION=cn-shanghai\n','CJ_DASHSCOPE_REGION'),
+    ('CJ_DASHSCOPE_MODEL=deepseek-flash\n','CJ_DASHSCOPE_MODEL'),
+    ('CJ_DASHSCOPE_MODEL=qwen-turbo\n','CJ_DASHSCOPE_MODEL'),
+    ('CJ_DASHSCOPE_ANSWER_MODEL=claude-3-5-sonnet\n','CJ_DASHSCOPE_ANSWER_MODEL'),
+    ('CJ_DASHSCOPE_ANSWER_MODEL=gpt-4o\n','CJ_DASHSCOPE_ANSWER_MODEL'),
 ])
 def test_invalid_values_refused_in_read_check_and_apply_preserving_previous(tmp_path,line,expected_name):
     valid_path=write(tmp_path,'CJ_LIO_MEMORY_GUARD=on\nCJ_GUARD_MODEL_RATE=5.5\nCJ_GUARD_MODEL_BURST=10\n')
@@ -233,13 +239,20 @@ def test_valid_boundary_values_for_special_switches(tmp_path):
         'CJ_GUARD_MODEL_OPEN_SECONDS=600',
         'CJ_LIO_MEMORY_GUARD=off',
         'CJ_LIO_SAFETY_FIRST=0',
+        'CJ_DASHSCOPE_REGION=ap-southeast-1',
+        'CJ_DASHSCOPE_MODEL=qwen4-35b-a3b',
+        'CJ_DASHSCOPE_ANSWER_MODEL=qwen4-max',
     ])+'\n'
     path=write(tmp_path,text)
     api=hot_switches.read('api',path)
     worker=hot_switches.read('worker',path)
     assert api['CJ_API_MAX_INFLIGHT']=='1000' and api['CJ_ME_PROFILE_MIN_AGE']=='18'
+    assert 'CJ_DASHSCOPE_REGION' not in api and 'CJ_DASHSCOPE_ANSWER_MODEL' not in api
     assert worker['CJ_GUARD_MODEL_RATE']=='0.1' and worker['CJ_WORKER_IDLE_BACKOFF_SECONDS']=='5'
     assert worker['CJ_LIO_PERF_STREAM_SUBJECTS_JSON']=='["m4-synthetic-beta-a"]'
+    assert worker['CJ_DASHSCOPE_REGION']=='ap-southeast-1'
+    assert worker['CJ_DASHSCOPE_MODEL']=='qwen4-35b-a3b'
+    assert worker['CJ_DASHSCOPE_ANSWER_MODEL']=='qwen4-max'
 
 
 def test_worker_reexecutes_only_for_a_valid_file(tmp_path,monkeypatch,capfd):

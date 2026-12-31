@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave244-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s244.payments_tax_shopping.invoice-void",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_invoice_void",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "退货冲销发票后申请单是否仍有效",
+      "title_en": "Refund application after returned goods",
+      "summary_zh": "退税申请单开出后，因退货需作废或红字冲销销售发票时，商店须同时作废对应退税申请单。已办理离境退税的发票不得作废或红冲。",
+      "summary_en": "For returned goods, voiding or reversing a sales invoice requires voiding the related refund application. An invoice already used for a completed departure refund cannot be voided or reversed.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "退税商店销售发票处理"
+        ],
+        "limitations": [
+          "不承诺退货或已退税交易可撤销"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核是否已办结离境退税。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the departure refund has been completed."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺退货或已退税交易可撤销"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "退税商店销售发票处理",
+        "details": [
+          "发票作废时申请单同时作废",
+          "不能再用原单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2025/4/7ba18c9199a34f739e8014f54b3260aa369.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "退税申请单开出后，因退货需作废或红字冲销销售发票时，商店须同时作废对应退税申请单。已办理离境退税的发票不得作废或红冲。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "退货冲销发票后申请单是否仍有效",
+        "Refund application after returned goods"
+      ]
+    },
+    {
+      "id": "cdx_s244.payments_tax_shopping.unused-goods",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_unused_goods",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离境退税购物拆封后使用条件",
+      "title_en": "Unused goods at departure",
+      "summary_zh": "上海离境退税指引要求退税物品离境时未启用或消费，由本人随身携带或随行托运离境。",
+      "summary_en": "Shanghai’s guide requires goods to be unused and unconsumed at departure and carried personally or checked on the same trip.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "在沪购物后离境"
+        ],
+        "limitations": [
+          "不把外包装情况作为唯一判断"
+        ]
+      },
+      "actionable_steps_zh": [
+        "携带商品向口岸核实条件。"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility with the goods at the port."
+      ],
+      "pitfalls_or_warnings": [
+        "不把外包装情况作为唯一判断"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "在沪购物后离境",
+        "details": [
+          "退税物品未启用或消费",
+          "须本人随身或随行托运"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/tax/xwdt/ztzl/zcgll/ljts/zchb/201911/t449153.html",
+          "publisher": "上海市税务局",
+          "tier": "S1",
+          "excerpt": "上海离境退税指引要求退税物品离境时未启用或消费，由本人随身携带或随行托运离境。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "离境退税购物拆封后使用条件",
+        "Unused goods at departure"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 The api never calls a model. It asks `ReminderAdvice.lookup` (over the private socket, deploy/hk/reminder_advice_relay)
 for the advice already written for a card. Only after the final authorization check can the API enqueue a miss.
-One background thread asks DeepSeek,
+One background thread asks Alibaba Cloud DashScope Qwen (compatible mode; cn-beijing default or ap-southeast-1),
 once, and keeps the answer only when `reminder_text_writer.write` would show it. The next read of that card finds it.
 
 The worker keys advice by the name-free model request. Only the accepted advice
@@ -26,12 +26,18 @@ from cj_feasibility import reminder_advice, reminder_text as rt, reminder_text_w
 from cj_feasibility.reminders import BEIJING
 from cj_strict_json import reject_duplicates
 from cj_usage.metered_exit import BudgetUnknown
-from cj_usage.reminder_budget import MODEL, ReminderDuplicate, ReminderLimit
+from cj_usage.reminder_budget import DEFAULT_REGION, MODEL, ReminderDuplicate, ReminderLimit, resolve_region
+
+from .voice_lens_config import PROVIDER_DASHSCOPE_CN, PROVIDER_DASHSCOPE_SG, assert_provider_allowed
 
 LOGGER = logging.getLogger(__name__)
 PROMPT_VERSION = 'reminder-advice.1'
-HOST = 'api.deepseek.com'
-TARGET = '/chat/completions'
+REGION_HOSTS = {
+    'cn-beijing': 'dashscope.aliyuncs.com',
+    'ap-southeast-1': 'dashscope-intl.aliyuncs.com',
+}
+HOST = REGION_HOSTS[DEFAULT_REGION]
+TARGET = '/compatible-mode/v1/chat/completions'
 SOCKET_TIMEOUT = 10
 TOTAL_TIMEOUT = 20
 MAX_RESPONSE = 64 * 1024
@@ -42,6 +48,15 @@ MAX_QUEUE = 200
 PAUSE_SECONDS = 600           # after a limit or an unreadable ledger, no call at all for this long
 FAILURES_TO_PAUSE = 3         # calls in a row with no usable reply (each may hold money in the ledger) ...
 FAILURE_PAUSE_SECONDS = 3600  # ... stop all calls for this long
+
+
+def resolve_dashscope_endpoint(region=None, *, environ=None):
+    """Return validated `(region, host)` for DashScope compatible mode, enforcing ADR-0020 allowlist."""
+    resolved = resolve_region(region, environ=environ)
+    host = REGION_HOSTS[resolved]
+    provider = PROVIDER_DASHSCOPE_SG if resolved == 'ap-southeast-1' else PROVIDER_DASHSCOPE_CN
+    assert_provider_allowed(provider, model=MODEL, host=host)
+    return resolved, host
 
 
 def model_request(record, language, name):
@@ -107,23 +122,34 @@ def card_key(record, language, name):
     return hashlib.sha256(local.encode()).hexdigest()
 
 
-class DeepSeekAdvice:
-    """One non-streaming JSON call to DeepSeek Flash, thinking off. `reserve` runs after DNS and TLS and before the
-    request is written, so a call that cannot be sent is not charged."""
+class DashScopeAdvice:
+    """One non-streaming JSON call to Alibaba Cloud DashScope Qwen (`qwen3.8-flash`), thinking off.
+    `reserve` runs after DNS and TLS and before the request is written, so a call that cannot be sent is not charged."""
 
-    def __init__(self, api_key, *, connection=None, total_timeout=TOTAL_TIMEOUT):
+    def __init__(self, api_key, *, region=None, environ=None, connection=None, total_timeout=TOTAL_TIMEOUT):
         if type(api_key) is not str or not api_key:
-            raise ValueError('server-side DeepSeek key required')
+            raise ValueError('server-side DashScope key required')
+        resolved_region, host = resolve_dashscope_endpoint(region, environ=environ)
         self._api_key = api_key
-        self._connection = connection or (lambda: HTTPSConnection(HOST, timeout=SOCKET_TIMEOUT))
+        self._region = resolved_region
+        self._host = host
+        self._connection = connection or (lambda: HTTPSConnection(self._host, timeout=SOCKET_TIMEOUT))
         self._total = total_timeout
+
+    @property
+    def region(self):
+        return self._region
+
+    @property
+    def host(self):
+        return self._host
 
     def generate(self, request, reserve):
         """Return supplier id, usage and text (None for an unfinished generation). Refuse invalid receipts."""
         body = json.dumps(dict(
             model=MODEL, messages=[dict(role='system', content=request['system']), *request['messages']],
             max_tokens=request['max_tokens'], temperature=request['temperature'],
-            response_format={'type': 'json_object'}, thinking={'type': 'disabled'}, stream=False),
+            response_format={'type': 'json_object'}, enable_thinking=False, stream=False),
             ensure_ascii=False).encode()
         connection = self._connection()
         expired = []
@@ -153,7 +179,9 @@ class DeepSeekAdvice:
             data = response.read(MAX_RESPONSE + 1)
             if response.status != 200 or len(data) > MAX_RESPONSE:
                 raise ValueError('unusable reply')
-            reply = json.loads(data, object_pairs_hook=reject_duplicates(ValueError, 'duplicate DeepSeek field'))
+            reply = json.loads(data, object_pairs_hook=reject_duplicates(ValueError, 'duplicate DashScope field'))
+            if 'model' in reply and reply['model'] != MODEL:
+                raise ValueError('unexpected receipt')
             choice, = reply['choices']
             supplier, text = reply['id'], choice['message']['content']
             usage = {k: reply['usage'][k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}

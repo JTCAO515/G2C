@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave92-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t93.transport.qufu_jining",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜高铁站的B1到济宁哪个北站",
+      "title_en": "Which Jining North stop does the B1 serve?",
+      "summary_zh": "曲阜市交通局表中B1配客站点终点为济宁汽车北站。济宁商务车另列门到门服务。",
+      "summary_en": "The B1 stop list ends at Jining North Coach Station. Door-to-door transport is listed separately.",
+      "applicability": {
+        "who": "曲阜高铁旅客",
+        "when": "曲阜高铁站的B1到济宁哪个北站",
+        "conditions": [
+          "曲阜市交通局表中B1配客站点终点为济宁汽车北站"
+        ],
+        "limitations": [
+          "不把汽车北站当铁路济宁北站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对车票上的铁路站名",
+        "向站务员问是否需要另换车"
+      ],
+      "actionable_steps_en": [
+        "Check your rail ticket for the station name",
+        "Ask staff about onward transport"
+      ],
+      "pitfalls_or_warnings": [
+        "不把汽车北站当铁路济宁北站"
+      ],
+      "structured_facts": {
+        "scope": "曲阜市交通局表中B1配客站点终点为济宁汽车北站",
+        "rule": "济宁商务车另列门到门服务"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/24/art_79939_2932266.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "曲阜市交通局表中B1配客站点终点为济宁汽车北站。济宁商务车另列门到门服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜高铁",
+        "济宁汽车北站"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.qufu_jinxiang",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜高铁去金乡怎样辨认上门接送",
+      "title_en": "Door-to-door or coach service to Jinxiang",
+      "summary_zh": "曲阜高铁往金乡列商务车和大型客车两种。只有商务车一栏写门到门接送。",
+      "summary_en": "The operator lists both a business vehicle and a coach to Jinxiang. Only the business vehicle is listed as door-to-door.",
+      "applicability": {
+        "who": "曲阜高铁旅客",
+        "when": "曲阜高铁去金乡怎样辨认上门接送",
+        "conditions": [
+          "曲阜高铁往金乡列商务车和大型客车两种"
+        ],
+        "limitations": [
+          "不承诺任意地址可接送"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票前核实车种",
+        "问清接送地址和时段"
+      ],
+      "actionable_steps_en": [
+        "Check the vehicle type before buying",
+        "Confirm pickup, drop-off and time"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺任意地址可接送"
+      ],
+      "structured_facts": {
+        "scope": "曲阜高铁往金乡列商务车和大型客车两种",
+        "rule": "只有商务车一栏写门到门接送"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/24/art_79939_2932266.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "曲阜高铁往金乡列商务车和大型客车两种。只有商务车一栏写门到门接送。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜高铁",
+        "金乡"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.qufu_consult",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜高铁去宁阳找谁查当天班次",
+      "title_en": "Checking the Ningyang coach from Qufu",
+      "summary_zh": "值班站务员可查配客站点及发车时间。2026年4月表列宁阳线两班。",
+      "summary_en": "Duty staff can check stops and departures. The April 2026 list shows two Ningyang services.",
+      "applicability": {
+        "who": "曲阜高铁客运旅客",
+        "when": "曲阜高铁去宁阳找谁查当天班次",
+        "conditions": [
+          "值班站务员可查配客站点及发车时间"
+        ],
+        "limitations": [
+          "不保证当天班次或余位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问曲阜高铁客运综合服务有限公司值班员",
+        "核对当天余位"
+      ],
+      "actionable_steps_en": [
+        "Ask the Qufu high-speed coach operator’s duty staff",
+        "Check seats for your date"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当天班次或余位"
+      ],
+      "structured_facts": {
+        "scope": "值班站务员可查配客站点及发车时间",
+        "rule": "2026年4月表列宁阳线两班"
+      },
+      "sources": [
+        {
+          "url": "https://dlrk.jining.gov.cn/art/2026/4/22/art_94275_2796963.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "值班站务员可查配客站点及发车时间。"
+        },
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/24/art_79939_2932266.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "2026年4月表列宁阳线两班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜高铁客运",
+        "宁阳"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.qufu_fragile",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜高铁接驳客车能否带易碎品",
+      "title_en": "Fragile items on Qufu’s connecting coaches",
+      "summary_zh": "曲阜高铁客运公司乘车规则第六项列易碎品禁带。包装好也不能自行认定获准携带。",
+      "summary_en": "The coach operator’s sixth rule prohibits fragile items. Packing an item does not establish permission to carry it.",
+      "applicability": {
+        "who": "曲阜高铁客运旅客",
+        "when": "曲阜高铁接驳客车能否带易碎品",
+        "conditions": [
+          "曲阜高铁客运公司乘车规则第六项列易碎品禁带"
+        ],
+        "limitations": [
+          "不把规则推及国铁"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前向承运方说明物品",
+        "若不受理另找合规寄送方式"
+      ],
+      "actionable_steps_en": [
+        "Describe the item to the operator",
+        "Arrange a permitted shipping option if refused"
+      ],
+      "pitfalls_or_warnings": [
+        "不把规则推及国铁"
+      ],
+      "structured_facts": {
+        "scope": "曲阜高铁客运公司乘车规则第六项列易碎品禁带",
+        "rule": "包装好也不能自行认定获准携带"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/24/art_79939_2932266.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "曲阜高铁客运公司乘车规则第六项列易碎品禁带。包装好也不能自行认定获准携带。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜高铁客运",
+        "易碎品"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.jinghong_k1",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "告庄回火车站在泼水广场找临时站台",
+      "title_en": "K1 from Gaozhuang towards the railway station",
+      "summary_zh": "景洪2024年线路表列K1连接火车站和告庄星光夜市。从告庄返火车站方向的泼水广场标为临时站台。",
+      "summary_en": "The 2024 route list connects the railway station and Gaozhuang’s night market. The return stop at Splashing Water Square is marked temporary.",
+      "applicability": {
+        "who": "景洪K1旅客",
+        "when": "告庄回火车站在泼水广场找临时站台",
+        "conditions": [
+          "景洪2024年线路表列K1连接火车站和告庄星光夜市"
+        ],
+        "limitations": [
+          "不保证旧站牌仍在原地"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查当天K1方向",
+        "在现场核对临时站牌"
+      ],
+      "actionable_steps_en": [
+        "Check the direction on the day",
+        "Look for the temporary sign"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证旧站牌仍在原地"
+      ],
+      "structured_facts": {
+        "scope": "景洪2024年线路表列K1连接火车站和告庄星光夜市",
+        "rule": "从告庄返火车站方向的泼水广场标为临时站台"
+      },
+      "sources": [
+        {
+          "url": "https://www.jhs.gov.cn/zfxxgk/ggqsydwxx/ggjt/20128745.html",
+          "publisher": "景洪市人民政府",
+          "tier": "S1",
+          "excerpt": "景洪2024年线路表列K1连接火车站和告庄星光夜市。从告庄返火车站方向的泼水广场标为临时站台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景洪K1",
+        "告庄"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.jinghong_z66",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景洪客运南站去嘎洒机场要看Z66方向",
+      "title_en": "Z66 from Jinghong South Coach Station",
+      "summary_zh": "2024年景洪线路表列Z66从大润发往逸翠庭方向经景洪客运南站。随后经火车站到嘎洒机场。",
+      "summary_en": "The 2024 Z66 list shows the bus towards Yicuiting serving Jinghong South Coach Station, then the railway station and Gasa Airport.",
+      "applicability": {
+        "who": "景洪Z66旅客",
+        "when": "景洪客运南站去嘎洒机场要看Z66方向",
+        "conditions": [
+          "2024年景洪线路表列Z66从大润发往逸翠庭方向经景洪客运南站"
+        ],
+        "limitations": [
+          "不保证旧线路未调整"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对车头方向",
+        "问司机是否仍经机场"
+      ],
+      "actionable_steps_en": [
+        "Check the destination sign",
+        "Ask whether the bus still serves the airport"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证旧线路未调整"
+      ],
+      "structured_facts": {
+        "scope": "2024年景洪线路表列Z66从大润发往逸翠庭方向经景洪客运南站",
+        "rule": "随后经火车站到嘎洒机场"
+      },
+      "sources": [
+        {
+          "url": "https://www.jhs.gov.cn/zfxxgk/ggqsydwxx/ggjt/20128745.html",
+          "publisher": "景洪市人民政府",
+          "tier": "S1",
+          "excerpt": "2024年景洪线路表列Z66从大润发往逸翠庭方向经景洪客运南站。随后经火车站到嘎洒机场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景洪Z66",
+        "景洪客运南站"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.jinghong_forest",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "告庄西双景去森林公园选哪边",
+      "title_en": "Z21 from Gaozhuang to Forest Park",
+      "summary_zh": "景洪2024年线路表列Z21从花卉园往森林公园方向经告庄西双景。该方向下一站为森林公园。",
+      "summary_en": "The 2024 Jinghong route list shows Z21 from Flower Garden towards Forest Park. Forest Park is the next stop after Gaozhuang Xishuangjing in that direction.",
+      "applicability": {
+        "who": "景洪Z21旅客",
+        "when": "告庄西双景去森林公园选哪边",
+        "conditions": [
+          "按景洪2024年线路表，出行前核实当前站牌。"
+        ],
+        "limitations": [
+          "不承诺景区门票或末班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查当天站牌和方向",
+        "上车时向司机确认终点"
+      ],
+      "actionable_steps_en": [
+        "Check the current stop and direction",
+        "Confirm the destination with the driver"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺景区门票或末班"
+      ],
+      "structured_facts": {
+        "scope": "景洪2024年线路表列Z21花卉园往森林公园方向经告庄西双景",
+        "rule": "该方向下一站为森林公园"
+      },
+      "sources": [
+        {
+          "url": "https://www.jhs.gov.cn/zfxxgk/ggqsydwxx/ggjt/20128745.html",
+          "publisher": "景洪市人民政府",
+          "tier": "S1",
+          "excerpt": "景洪线路表列Z21往森林公园方向经告庄西双景。该方向告庄之后是森林公园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景洪Z21",
+        "告庄西双景"
+      ]
+    },
+    {
+      "id": "cdx_t93.transport.jinghong_app",
+      "domain": "transport",
+      "subtopic": "station_links",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景洪公交小程序能不能查附近上车点",
+      "title_en": "Finding bus stops in Jinghong",
+      "summary_zh": "景洪市交通运输局2026年答复确认景洪公交小程序可查附近乘车点及路线。小程序提供线上购票。",
+      "summary_en": "The city transport bureau confirmed in 2026 that the Jinghong Bus mini program shows nearby stops and routes and offers online ticketing.",
+      "applicability": {
+        "who": "景洪公交旅客",
+        "when": "景洪公交小程序能不能查附近上车点",
+        "conditions": [
+          "景洪市交通运输局2026年答复确认景洪公交小程序可查附近乘车点及路线"
+        ],
+        "limitations": [
+          "不保证实时车辆定位或外卡支付"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查附近乘车点",
+        "到站核实方向和发车信息"
+      ],
+      "actionable_steps_en": [
+        "Find nearby stops",
+        "Confirm direction and departures at the stop"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证实时车辆定位或外卡支付"
+      ],
+      "structured_facts": {
+        "scope": "景洪市交通运输局2026年答复确认景洪公交小程序可查附近乘车点及路线",
+        "rule": "小程序提供线上购票"
+      },
+      "sources": [
+        {
+          "url": "https://www.xsbn.gov.cn/ly12345/10000017.html",
+          "publisher": "景洪市交通运输局",
+          "tier": "S1",
+          "excerpt": "景洪市交通运输局2026年答复确认景洪公交小程序可查附近乘车点及路线。小程序提供线上购票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景洪公交",
+        "公交小程序"
+      ]
+    }
+  ]
+}

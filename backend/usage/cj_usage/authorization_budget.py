@@ -45,13 +45,34 @@ MODEL_OUTPUT_PRICE=27
 # Per-token prices (10^-7 CNY) of each fixed M4 supplier, keyed by the receipt's exact
 # (model_id, region, endpoint); any other receipt keeps its full hold. Receipts already in the
 # journal keep the price of the model that answered them.
-# deepseek-flash (JT 2026-12-03, #2299): peak list price read 2026-12-03 from
-# https://api-docs.deepseek.com/zh-cn/quick_start/pricing, input (cache miss) 2 and output 8 CNY per
-# million tokens. Off-peak is half and a cache hit is 0.04; like DashScope, cache and off-peak
-# discounts are not inferred. The page bills total input and output tokens and does not say whether
-# thinking tokens sit inside completion_tokens; the receipt keeps reasoning_tokens for that check.
+#
+# Alibaba Cloud DashScope (2026-12-31 all-Qwen production switch, #2969):
+#   - All M4 DashScope calls force `enable_thinking=False` and enforce `input_bound=32768` bytes
+#     (strictly inside the 0-128K input tier), so non-thinking 0-128K public list prices apply.
+#   - Singapore international (`ap-southeast-1`) USD list prices are converted conservatively at
+#     7.5 CNY/USD rounded up to integer 10^-7 CNY so `public_launch_runtime.py` (7.0 CNY/USD)
+#     never under-counts USD spend against the global daily cost breaker.
+#   - `qwen4-max` matches `lab/lib/pricing.ts:21` (CNY 10 / 30 per 1M tokens; thinking/non-thinking same price).
+#
+# deepseek-flash (JT 2026-12-03, #2299; cold-standby compatibility for historical receipts):
+#   peak list price read 2026-12-03 from https://api-docs.deepseek.com/zh-cn/quick_start/pricing,
+#   input (cache miss) 2 and output 8 CNY per million tokens.
+DASHSCOPE_BEIJING_ENDPOINT='https://dashscope.aliyuncs.com/compatible-mode/v1'
+DASHSCOPE_SINGAPORE_ENDPOINT='https://dashscope-intl.aliyuncs.com/compatible-mode/v1'
 MODEL_PRICES={
-    ('qwen3.8-flash','cn-beijing','https://dashscope.aliyuncs.com/compatible-mode/v1'):(MODEL_INPUT_PRICE,MODEL_OUTPUT_PRICE),
+    # DashScope cn-beijing (CNY per 1M tokens × 10 -> 10^-7 CNY/token)
+    ('qwen3.8-flash','cn-beijing',DASHSCOPE_BEIJING_ENDPOINT):(MODEL_INPUT_PRICE,MODEL_OUTPUT_PRICE),
+    ('qwen-plus','cn-beijing',DASHSCOPE_BEIJING_ENDPOINT):(8,20),
+    ('qwen3.7-plus','cn-beijing',DASHSCOPE_BEIJING_ENDPOINT):(8,20),
+    ('qwen4-35b-a3b','cn-beijing',DASHSCOPE_BEIJING_ENDPOINT):(4,24),
+    ('qwen4-max','cn-beijing',DASHSCOPE_BEIJING_ENDPOINT):(100,300),
+    # DashScope ap-southeast-1 international (USD per 1M tokens × 7.5 ceil × 10 -> 10^-7 CNY/token)
+    ('qwen3.8-flash','ap-southeast-1',DASHSCOPE_SINGAPORE_ENDPOINT):(12,34),
+    ('qwen-plus','ap-southeast-1',DASHSCOPE_SINGAPORE_ENDPOINT):(30,90),
+    ('qwen3.7-plus','ap-southeast-1',DASHSCOPE_SINGAPORE_ENDPOINT):(30,90),
+    ('qwen4-35b-a3b','ap-southeast-1',DASHSCOPE_SINGAPORE_ENDPOINT):(5,27),
+    ('qwen4-max','ap-southeast-1',DASHSCOPE_SINGAPORE_ENDPOINT):(113,338),
+    # Legacy cold-standby compatibility (historical ledger rows & replay tests; disabled in production)
     ('deepseek-flash','cn-mainland','https://api.deepseek.com'):(20,80),
 }
 # Gaode list price, read 2026-12-01 from https://lbs.amap.com/pages/base_service_price and

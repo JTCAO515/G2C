@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave225-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f225.services_channels.xijiang-guide",
+      "domain": "services_channels",
+      "subtopic": "xijiang_guide",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "西江千户苗寨",
+        "Xijiang Miao Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西江千户苗寨｜公众号地图与停车信息",
+      "title_en": "Xijiang Miao Village · WeChat map and parking information",
+      "summary_zh": "2022年报道列西江千户苗寨公众号地图、语音播报及景点介绍。两处停车场余位记录来自景区指挥中心大屏，游客能否手机查看须另核。",
+      "summary_en": "A 2022 report describes the Xijiang Miao Village WeChat map and audio guide. It places availability figures for two car parks on the operations centre’s display. Check whether visitors can see these figures on their phones.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "西江千户苗寨｜公众号地图与停车信息",
+          "公众号介绍列地图与语音播报"
+        ],
+        "limitations": [
+          "停车余位只在景区指挥中心大屏得到确认，公众是否可查及外语覆盖另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这个地图有英语语音吗？",
+        "停车余位只在景区指挥中心大屏得到确认，公众是否可查及外语覆盖另核。"
+      ],
+      "actionable_steps_en": [
+        "Does this map offer English audio?",
+        "The report does not confirm public access to parking counts or English audio. Check parking signs on arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "停车余位只在景区指挥中心大屏得到确认，公众是否可查及外语覆盖另核。"
+      ],
+      "structured_facts": {
+        "scope": "西江千户苗寨｜公众号地图与停车信息",
+        "details": [
+          "公众号介绍列地图与语音播报",
+          "停车余位见于指挥中心大屏，公众号是否提供另核"
+        ],
+        "show_staff_zh": "这个地图有英语语音吗？",
+        "staff_question_en": "Does this map offer English audio?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2022/0823/283908.shtml",
+          "publisher": "铜仁市政府门户网",
+          "excerpt": "公众号里还有地图导览，所有的信息一目了然，各个景点都有远景、近景，还有语音播报与简介。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f225.services_channels.zhaoxing-parking",
+      "domain": "services_channels",
+      "subtopic": "zhaoxing_parking",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "肇兴侗寨",
+        "Zhaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "肇兴侗寨｜自驾到游客服务中心",
+      "title_en": "Zhaoxing · Visitor centre for drivers",
+      "summary_zh": "2024年侗年攻略建议自驾导航至黎平县肇兴侗寨游客服务中心，先停车再去售票大厅。入寨观光车另核。",
+      "summary_en": "The 2024 Dong New Year guide directs drivers to the visitor centre at Zhaoxing Dong Village in Liping County. Park first, then go to the ticket hall. Check current arrangements for the shuttle into the village.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "肇兴侗寨｜自驾到游客服务中心",
+          "自驾定位游客服务中心"
+        ],
+        "limitations": [
+          "资料来自2024年活动交通介绍，仅作位置和服务线索，停车规则另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请问游客服务中心停车场还有车位吗？",
+        "资料来自2024年活动交通介绍，仅作位置和服务线索，停车规则另核。"
+      ],
+      "actionable_steps_en": [
+        "Are there spaces at the visitor centre car park?",
+        "The directions come from a 2024 festival guide. Check current parking and access arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "资料来自2024年活动交通介绍，仅作位置和服务线索，停车规则另核。"
+      ],
+      "structured_facts": {
+        "scope": "肇兴侗寨｜自驾到游客服务中心",
+        "details": [
+          "自驾定位游客服务中心",
+          "先停车再到售票大厅，进寨车票另核"
+        ],
+        "show_staff_zh": "请问游客服务中心停车场还有车位吗？",
+        "staff_question_en": "Are there spaces at the visitor centre car park?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yp.gov.cn/contents/2024/11/29/receive-d1b8a74a-6c56-4310-950d-6c6eee767f65.html",
+          "publisher": "玉屏县政府门户网",
+          "excerpt": "到达肇兴侗寨景区服务中心后需将车停放在停车场，在景区售票大厅购票。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f225.services_channels.qiandongnan-vr",
+      "domain": "services_channels",
+      "subtopic": "qiandongnan_vr",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "黔东南",
+        "Qiandongnan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "黔东南｜先在线看景区全景",
+      "title_en": "Qiandongnan · Online panoramas",
+      "summary_zh": "贵州省文旅厅介绍黔东南景区VR全景应用，可在一码游贵州平台查看线上导览。适合出发前辨认景点。",
+      "summary_en": "Guizhou’s tourism department describes virtual panoramas of Qiandongnan attractions on the Yi Ma You Guizhou platform. Use them to preview sites before visiting.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "黔东南｜先在线看景区全景",
+          "一码游贵州平台介绍黔东南VR全景"
+        ],
+        "limitations": [
+          "仅为数字导览服务，具体景区覆盖及语言须核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这个景点有线上全景介绍吗？",
+        "仅为数字导览服务，具体景区覆盖及语言须核实。"
+      ],
+      "actionable_steps_en": [
+        "Is there an online panorama of this attraction?",
+        "Show staff in Chinese: \"这个景点有线上全景介绍吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅为数字导览服务，具体景区覆盖及语言须核实。"
+      ],
+      "structured_facts": {
+        "scope": "黔东南｜先在线看景区全景",
+        "details": [
+          "一码游贵州平台介绍黔东南VR全景",
+          "具体景点及语种另核"
+        ],
+        "show_staff_zh": "这个景点有线上全景介绍吗？",
+        "staff_question_en": "Is there an online panorama of this attraction?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/preview/whzx/qgwhxxlb/gz/202401/t20240125_950990.htm",
+          "publisher": "文化和旅游部",
+          "excerpt": "贵州推出黔东南州景区VR全景应用，游客可登陆“一码游贵州”平台。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

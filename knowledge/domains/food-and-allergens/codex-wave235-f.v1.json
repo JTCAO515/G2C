@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave235-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f235.food_and_allergens.zhongning-noodle",
+      "domain": "food_and_allergens",
+      "subtopic": "zhongning_noodle",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "中宁蒿子面",
+        "Zhongning haozi noodles"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中宁蒿子面｜面条与浇汤",
+      "title_en": "Zhongning haozi noodles · Dough and broth",
+      "summary_zh": "文旅部2012年报道的中宁蒿子面示范以植物种子和面粉制面，浇汤列羊肉、香油和鸡粉。避食肉类和芝麻时，去掉肉块不足以确认汤底适合。",
+      "summary_en": "A 2012 demonstration of Zhongning haozi noodles used plant seeds and flour. The broth contained lamb, sesame oil and chicken seasoning. Removing meat pieces alone does not establish that the broth is suitable for someone avoiding meat or sesame.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "中宁蒿子面｜面条与浇汤",
+          "示范浇汤含羊肉、鸡粉及香油，去掉肉块不足以排除这些成分"
+        ],
+        "limitations": [
+          "仅限示范做法，不能从名称推断纯素或无麸质，门店配方与交叉接触另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "面条用什么面粉？汤里有羊肉、鸡粉和香油吗？",
+        "仅限示范做法，不能从名称推断纯素或无麸质，门店配方与交叉接触另核。"
+      ],
+      "actionable_steps_en": [
+        "What flour is in the noodles? Does the broth contain lamb, chicken seasoning or sesame oil?",
+        "The demonstration is one example. Ask about ingredients and shared utensils at the restaurant."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限示范做法，不能从名称推断纯素或无麸质，门店配方与交叉接触另核。"
+      ],
+      "structured_facts": {
+        "scope": "中宁蒿子面｜面条与浇汤",
+        "details": [
+          "示范浇汤含羊肉、鸡粉及香油，去掉肉块不足以排除这些成分",
+          "向店家确认汤底是否含肉类或芝麻，以及共用器具"
+        ],
+        "show_staff_zh": "面条用什么面粉？汤里有羊肉、鸡粉和香油吗？",
+        "staff_question_en": "What flour is in the noodles? Does the broth contain lamb, chicken seasoning or sesame oil?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/201205/t20120529_784245.htm",
+          "publisher": "文化和旅游部",
+          "excerpt": "蒿子面是用在宁夏当地生长的一种植物种子和面粉混合制作的面条。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f235.food_and_allergens.goji-juice",
+      "domain": "food_and_allergens",
+      "subtopic": "goji_juice",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "中卫伴手礼",
+        "Zhongwei souvenirs"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中卫伴手礼｜枸杞原浆与干果",
+      "title_en": "Zhongwei souvenirs · Goji pulp and dried fruit",
+      "summary_zh": "宁夏2026年中卫推介活动将枸杞干果和枸杞原浆分别列出，并介绍鲜榨原浆。原浆不是一袋干果，购买时核对包装和配料。",
+      "summary_en": "The 2026 Zhongwei promotion listed dried goji berries separately from pressed goji pulp. Goji pulp is a different product from dried berries. Check the package and ingredients.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "中卫伴手礼｜枸杞原浆与干果",
+          "枸杞原浆与干果是不同产品"
+        ],
+        "limitations": [
+          "中卫推介活动不代表所有店铺在售，配料、成分及携带要求另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这是原浆还是干枸杞？能看看配料表吗？",
+        "中卫推介活动不代表所有店铺在售，配料、成分及携带要求另核。"
+      ],
+      "actionable_steps_en": [
+        "Is this goji pulp or dried fruit? May I see the ingredients?",
+        "Check the actual product and ingredients. These examples do not establish what each shop stocks."
+      ],
+      "pitfalls_or_warnings": [
+        "中卫推介活动不代表所有店铺在售，配料、成分及携带要求另核。"
+      ],
+      "structured_facts": {
+        "scope": "中卫伴手礼｜枸杞原浆与干果",
+        "details": [
+          "枸杞原浆与干果是不同产品",
+          "中卫推介活动列鲜榨原浆，实际成分以包装为准"
+        ],
+        "show_staff_zh": "这是原浆还是干枸杞？能看看配料表吗？",
+        "staff_question_en": "Is this goji pulp or dried fruit? May I see the ingredients?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://12316.nynct.nx.gov.cn/nyyw/9306.jhtml",
+          "publisher": "宁夏三农信息服务平台",
+          "excerpt": "鲜枸杞、枸杞原浆、枸杞保健食品、枸杞膏滋、枸杞养生茶、枸杞休闲食品。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.nxzx.gov.cn/ywbd/202605/t20260507_1111694.html",
+          "publisher": "宁夏回族自治区政协",
+          "tier": "S1",
+          "excerpt": "枸杞干果、锁鲜枸杞、枸杞原浆、枸杞芽茶及各类精深加工产品"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f235.food_and_allergens.goji-label",
+      "domain": "food_and_allergens",
+      "subtopic": "goji_label",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "中宁枸杞",
+        "Zhongning goji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中宁枸杞｜干果包装溯源标识",
+      "title_en": "Zhongning goji · Traceability labels",
+      "summary_zh": "国家林草局2025年5月报道介绍宁夏枸杞、中宁枸杞地理标志及获标企业销售的宁夏产枸杞干果包装溯源标识。",
+      "summary_en": "The forestry authority describes Ningxia and Zhongning goji origin marks. It says authorised sellers’ Ningxia-grown dried fruit packages carry traceability labels.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "中宁枸杞｜干果包装溯源标识",
+          "核对具体包装的地理标志及溯源标识"
+        ],
+        "limitations": [
+          "限获标企业的宁夏产干果，单看店招或宣传图不能判断具体包装。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "能给我看这袋枸杞的产地和溯源标识吗？",
+        "限获标企业的宁夏产干果，单看店招或宣传图不能判断具体包装。"
+      ],
+      "actionable_steps_en": [
+        "May I see the origin and traceability label on this bag?",
+        "Show staff in Chinese: \"能给我看这袋枸杞的产地和溯源标识吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "限获标企业的宁夏产干果，单看店招或宣传图不能判断具体包装。"
+      ],
+      "structured_facts": {
+        "scope": "中宁枸杞｜干果包装溯源标识",
+        "details": [
+          "核对具体包装的地理标志及溯源标识",
+          "获标企业宁夏产干果适用"
+        ],
+        "show_staff_zh": "能给我看这袋枸杞的产地和溯源标识吗？",
+        "staff_question_en": "May I see the origin and traceability label on this bag?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/c/www/gggddt/627090.jhtml",
+          "publisher": "国家林业和草原局",
+          "excerpt": "所有获标企业销售的宁夏产枸杞干果产品包装均需贴溯源标识。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

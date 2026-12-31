@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave250-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s250.payments_tax_shopping.gold-label",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_gold_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京金饰价签按克和按件要看什么",
+      "title_en": "Gold jewellery labels in Beijing",
+      "summary_zh": "北京监管指引列按克销售须标计价单位、当日基础金价和工费。按件销售须列总价、克重、纯度和工费。",
+      "summary_en": "Beijing’s guide distinguishes per-gram pricing, with unit, daily base price and workmanship, from fixed-price items, which list total, weight, purity and workmanship.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "北京购买金饰"
+        ],
+        "limitations": [
+          "不判断真伪或市场最低价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前核实标签和实物。"
+      ],
+      "actionable_steps_en": [
+        "Compare the label with the item before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "不判断真伪或市场最低价"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "北京购买金饰",
+        "details": [
+          "按克列计价单位及当日基础金价",
+          "另看工费"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202604/t20260407_4575174.html",
+          "publisher": "北京市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "北京监管指引列按克销售须标计价单位、当日基础金价和工费。按件销售须列总价、克重、纯度和工费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "北京金饰价签按克和按件要看什么",
+        "Gold jewellery labels in Beijing"
+      ]
+    },
+    {
+      "id": "cdx_s250.payments_tax_shopping.rice-unit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_rice_unit",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三亚市场大米行情按袋还是按斤",
+      "title_en": "Rice price units in Sanya",
+      "summary_zh": "三亚2026年12月28日行情表分别列30斤装大米按袋、优质东北大米按斤报价。比较前先统一计价单位。",
+      "summary_en": "The 28 December 2026 Sanya price table uses per-bag prices for 30-jin packs and per-jin prices for premium northeast rice.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "阅读三亚当日行情表"
+        ],
+        "limitations": [
+          "不代表当前价格或相同品种"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核规格与单位。"
+      ],
+      "actionable_steps_en": [
+        "Compare pack size and units first."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表当前价格或相同品种"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "阅读三亚当日行情表",
+        "details": [
+          "30斤装示例按袋",
+          "优质东北大米按斤"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://fg.sanya.gov.cn/fgwsite/jgjc/202612/fb26d27896344d329bce6462382934b1.shtml",
+          "publisher": "三亚市发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "三亚2026年12月28日行情表分别列30斤装大米按袋、优质东北大米按斤报价。比较前先统一计价单位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "三亚市场大米行情按袋还是按斤",
+        "Rice price units in Sanya"
+      ]
+    }
+  ]
+}

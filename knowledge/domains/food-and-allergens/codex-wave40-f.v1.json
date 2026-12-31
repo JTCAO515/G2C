@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave40-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f41.food_and_allergens.salmon-p1",
+      "tags": [
+        "香港迪士尼芊彩餐厅",
+        "World of Color",
+        "日式味噌三文鱼早餐",
+        "Miso salmon breakfast"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼芊彩餐厅｜日式味噌三文鱼早餐",
+      "title_en": "World of Color · Miso salmon breakfast",
+      "summary_zh": "香港迪士尼探索家度假酒店芊彩餐厅于2026年12月19日至2027年1月3日8:00至11:00列日式味噌三文鱼早餐。配米奇寿司饭、味噌汤、海鲜茶碗蒸及日式渍物。标有蛋、鱼、麸质、花生及坚果、大豆、贝壳类。",
+      "summary_en": "World of Color Restaurant at Disney Explorers Lodge lists its Japanese-style miso-glazed salmon breakfast from 08:00 to 11:00, 19 December 2026 through 3 January 2027. It includes Mickey-shaped sushi rice, miso soup, seafood chawanmushi and pickles. The menu flags eggs, fish, gluten, peanuts and nuts, soybeans and shellfish.",
+      "applicability": {
+        "who": "对照多语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼芊彩餐厅 · 日式味噌三文鱼早餐",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "限2026年12月19日至2027年1月3日早餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“茶碗蒸里有哪些海鲜？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What seafood is in the chawanmushi?”",
+        "Show staff in Chinese: \"茶碗蒸里有哪些海鲜？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年12月19日至2027年1月3日早餐。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼芊彩餐厅",
+        "venue_or_area_en": "World of Color",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "日式味噌三文鱼早餐",
+        "item_en": "Miso salmon breakfast",
+        "documented_components_zh": [
+          "芊彩早餐列米奇寿司饭和味噌汤",
+          "另有海鲜茶碗蒸与日式渍物"
+        ],
+        "show_staff_zh": "茶碗蒸里有哪些海鲜？",
+        "staff_question_en": "What seafood is in the chawanmushi?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "茶碗蒸里有哪些海鲜"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1,
+        "valid_until": "2027-01-03",
+        "verified_date_window": {
+          "event_from": "2026-12-19",
+          "event_through": "2027-01-03",
+          "status_as_of_2026_12_30": "dated"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/restaurant-menu/world-of-color-restaurant.pdf",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "PDF 第1页。芊彩早餐列米奇寿司饭和味噌汤，另有海鲜茶碗蒸与日式渍物。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f41.food_and_allergens.festive-p2",
+      "tags": [
+        "香港迪士尼芊彩餐厅",
+        "World of Color",
+        "喜庆芊彩午餐",
+        "Festive Colorful Lunch"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼芊彩餐厅｜喜庆芊彩午餐",
+      "title_en": "World of Color · Festive Colorful Lunch",
+      "summary_zh": "香港迪士尼探索家度假酒店芊彩餐厅于2026年12月18日至2027年1月3日11:00至15:00供应喜庆芊彩午餐，仅堂食。前菜二选一，配栗子忌廉汤；主菜选鲈鱼鲜虾慕丝卷、圣诞火鸡卷或威灵顿牛柳，另配咖啡或茶。每位328港元另加10%服务费。",
+      "summary_en": "World of Color Restaurant at Disney Explorers Lodge lists Festive Colorful Lunch for dine-in only from 11:00 to 15:00, 18 December 2026 through 3 January 2027. Choose one of two starters, then chestnut cream soup, seabass with shrimp mousse, turkey roulade or Beef Wellington, and coffee or tea. HK$328 per guest plus 10% service.",
+      "applicability": {
+        "who": "对照多语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼芊彩餐厅 · 喜庆芊彩午餐",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "限2026年12月18日至2027年1月3日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "菜单列仅供堂食，想外带可另问其他餐品。",
+        "向工作人员确认：“三款主菜今天都有吗？”"
+      ],
+      "actionable_steps_en": [
+        "This set is dine-in only. Ask about other items for takeaway.",
+        "Ask “Are all three mains available today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年12月18日至2027年1月3日。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼芊彩餐厅",
+        "venue_or_area_en": "World of Color",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "喜庆芊彩午餐",
+        "item_en": "Festive Colorful Lunch",
+        "documented_components_zh": [
+          "前菜二选一，另配栗子忌廉汤",
+          "主菜为鲈鱼虾卷、火鸡卷或威灵顿牛柳三选一，仅堂食"
+        ],
+        "show_staff_zh": "可以换栗子汤吗？",
+        "staff_question_en": "Can I substitute the chestnut soup?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以换栗子汤吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 2,
+        "valid_until": "2027-01-03",
+        "verified_date_window": {
+          "event_from": "2026-12-18",
+          "event_through": "2027-01-03",
+          "status_as_of_2026_12_30": "dated"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/restaurant-menu/world-of-color-restaurant.pdf",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "PDF 第2页。前菜二选一，另配栗子忌廉汤，主菜为鲈鱼虾卷、火鸡卷或威灵顿牛柳三选一，仅堂食。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

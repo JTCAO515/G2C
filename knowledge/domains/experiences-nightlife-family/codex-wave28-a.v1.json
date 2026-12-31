@@ -1,0 +1,833 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave28-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a29.experiences_nightlife_family.video",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "video",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "M+博物馆 拍照与录像",
+      "title_en": "Photography and video at M+",
+      "summary_zh": "私人非商业照片请关闭闪光灯。录像须明确允许，先查标识或问工作人员。",
+      "summary_en": "Turn off flash for personal photographs. Record video only where expressly permitted. Ask staff or check signs first.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "拍照与录像",
+        "conditions": [
+          "M+博物馆 拍照与录像"
+        ],
+        "limitations": [
+          "商业用途须事前安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "私人非商业照片请关闭闪光灯。",
+        "录像须明确允许，先查标识或问工作人员。"
+      ],
+      "actionable_steps_en": [
+        "Turn off flash for personal photographs.",
+        "Record video only where expressly permitted. Ask staff or check signs first."
+      ],
+      "pitfalls_or_warnings": [
+        "商业用途须事前安排。"
+      ],
+      "structured_facts": {
+        "venue_zh": "M+博物馆",
+        "venue_en": "M+",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "M+博物馆 拍照与录像",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "video": "explicit permission"
+      },
+      "sources": [
+        {
+          "url": "https://www.mplus.org.hk/en/frequently-asked-questions/",
+          "publisher": "M+",
+          "tier": "S1",
+          "excerpt": "Video recording is only permitted when specified."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "M+博物馆",
+        "M+"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.camera-bag",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "camera-bag",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫文化博物馆 相机背包尺寸",
+      "title_en": "Camera backpack size at Hong Kong Palace Museum",
+      "summary_zh": "背包适用55×35×20厘米上限，个别展厅另有限制。进展厅把背包背在身前。",
+      "summary_en": "Backpacks have a 55 × 35 × 20 cm limit. Individual spaces may impose other limits. Wear the backpack in front of you.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "相机背包尺寸",
+        "conditions": [
+          "香港故宫文化博物馆 相机背包尺寸"
+        ],
+        "limitations": [
+          "未确认超限包可寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "背包适用55×35×20厘米上限，个别展厅另有限制。",
+        "进展厅把背包背在身前。"
+      ],
+      "actionable_steps_en": [
+        "Backpacks have a 55 × 35 × 20 cm limit. Individual spaces may impose other limits.",
+        "Wear the backpack in front of you."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认超限包可寄存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫文化博物馆 相机背包尺寸",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "max_cm": [
+          55,
+          35,
+          20
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/plan-your-visit",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "请勿携带大于55厘米 x 35厘米x 20厘米的大型物品"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.coach-portraits",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "coach-portraits",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港铁路博物馆 旧车厢人像摄影",
+      "title_en": "Portrait sessions in historical coaches at Hong Kong Railway Museum",
+      "summary_zh": "展厅与历史车厢内不得拍婚纱、毕业或人像及角色扮演照。一般拍照也不要用闪光、照明设备、三脚架或自拍杆。",
+      "summary_en": "No wedding, graduation, portrait or cosplay shoots in the gallery or old coaches. Avoid flash, lighting equipment, tripods and selfie sticks for ordinary photos too.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "旧车厢人像摄影",
+        "conditions": [
+          "香港铁路博物馆 旧车厢人像摄影"
+        ],
+        "limitations": [
+          "不外推到其他场地。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "展厅与历史车厢内不得拍婚纱、毕业或人像及角色扮演照。",
+        "一般拍照也不要用闪光、照明设备、三脚架或自拍杆。"
+      ],
+      "actionable_steps_en": [
+        "No wedding, graduation, portrait or cosplay shoots in the gallery or old coaches.",
+        "Avoid flash, lighting equipment, tripods and selfie sticks for ordinary photos too."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推到其他场地。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港铁路博物馆",
+        "venue_en": "Hong Kong Railway Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港铁路博物馆 旧车厢人像摄影",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "graduation": false,
+        "tripod": false
+      },
+      "sources": [
+        {
+          "url": "https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html",
+          "publisher": "香港文化博物馆",
+          "tier": "S1",
+          "excerpt": "Please do not take wedding, graduation or portrait/cosplay photos"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港铁路博物馆",
+        "Hong Kong Railway Museum"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.race-film",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "race-film",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆 赛车短片取景",
+      "title_en": "Filming racing displays at Macao Grand Prix Museum",
+      "summary_zh": "商业或非参观性质拍摄须先获批准。普通拍照和录像也请勿用闪光灯、自拍杆或脚架。",
+      "summary_en": "Get museum approval for commercial or non-visit filming. Avoid flash, selfie sticks and tripods for visitor photos and videos.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "赛车短片取景",
+        "conditions": [
+          "澳门大赛车博物馆 赛车短片取景"
+        ],
+        "limitations": [
+          "门票不能代替拍摄批准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "商业或非参观性质拍摄须先获批准。",
+        "普通拍照和录像也请勿用闪光灯、自拍杆或脚架。"
+      ],
+      "actionable_steps_en": [
+        "Get museum approval for commercial or non-visit filming.",
+        "Avoid flash, selfie sticks and tripods for visitor photos and videos."
+      ],
+      "pitfalls_or_warnings": [
+        "门票不能代替拍摄批准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆 赛车短片取景",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "approval_required": true
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/visit-notes",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "未经博物馆批准，不得进行商业及非参观性质的拍摄行为"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "澳门大赛车博物馆",
+        "Macao Grand Prix Museum"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.stroller",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "stroller",
+      "cities": [
+        "bozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "博州博物馆 婴儿车借用",
+      "title_en": "Borrowing a stroller at Bortala Museum",
+      "summary_zh": "婴儿车属于轮式工具限制的例外。免费借用请在一楼大厅服务台出示有效证件。",
+      "summary_en": "Strollers are exempt from the wheeled equipment restriction. Show valid ID at the first-floor lobby desk for a free loan.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "婴儿车借用",
+        "conditions": [
+          "博州博物馆 婴儿车借用"
+        ],
+        "limitations": [
+          "余量未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "婴儿车属于轮式工具限制的例外。",
+        "免费借用请在一楼大厅服务台出示有效证件。"
+      ],
+      "actionable_steps_en": [
+        "Strollers are exempt from the wheeled equipment restriction.",
+        "Show valid ID at the first-floor lobby desk for a free loan."
+      ],
+      "pitfalls_or_warnings": [
+        "余量未知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "博州博物馆",
+        "venue_en": "Bortala Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "博州博物馆 婴儿车借用",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_loan": true,
+        "desk": "一楼大厅服务台"
+      },
+      "sources": [
+        {
+          "url": "https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml",
+          "publisher": "博尔塔拉蒙古自治州人民政府",
+          "tier": "S1",
+          "excerpt": "本馆提供轮椅、雨伞、婴儿车的免费借用服务"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "博州博物馆",
+        "Bortala Museum"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.remote",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "remote",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "从化区博物馆 展厅遥控拍摄",
+      "title_en": "Remote photography at Conghua Museum",
+      "summary_zh": "展厅请勿使用遥控设备或自拍杆。拍照时也收起脚架并关闭闪光。",
+      "summary_en": "Avoid remote-control devices and selfie sticks in galleries. Put tripods away and turn off flash as well.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "展厅遥控拍摄",
+        "conditions": [
+          "从化区博物馆 展厅遥控拍摄"
+        ],
+        "limitations": [
+          "不推断许可所有展品拍摄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "展厅请勿使用遥控设备或自拍杆。",
+        "拍照时也收起脚架并关闭闪光。"
+      ],
+      "actionable_steps_en": [
+        "Avoid remote-control devices and selfie sticks in galleries.",
+        "Put tripods away and turn off flash as well."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断许可所有展品拍摄。"
+      ],
+      "structured_facts": {
+        "venue_zh": "从化区博物馆",
+        "venue_en": "Conghua Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "从化区博物馆 展厅遥控拍摄",
+        "notice_date": "2025-03-24",
+        "source_dates": [
+          {
+            "notice_date": "2025-03-24",
+            "page_date": "2025-03-24"
+          }
+        ],
+        "remote": false,
+        "flash": false
+      },
+      "sources": [
+        {
+          "url": "https://www.conghua.gov.cn/zfjg/chqbwg/fwzn/cgzn/content/post_10173386.html",
+          "publisher": "广州市从化区人民政府",
+          "tier": "S1",
+          "excerpt": "自拍杆、遥控设备及其它可能危及展品安全"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "从化区博物馆",
+        "Conghua Museum"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.luohu-sign",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "luohu-sign",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "罗湖区文化馆 普通展览录像",
+      "title_en": "Filming regular exhibitions at Luohu Cultural Centre",
+      "summary_zh": "大部分常规展允许非商业拍照和录像。遇禁止标识须停止拍摄，勿用闪光灯和三脚架。",
+      "summary_en": "Most regular displays allow non-commercial photography and video. Observe no-photo signs and avoid flash and tripods.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "普通展览录像",
+        "conditions": [
+          "罗湖区文化馆 普通展览录像"
+        ],
+        "limitations": [
+          "按现场标识执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大部分常规展允许非商业拍照和录像。",
+        "遇禁止标识须停止拍摄，勿用闪光灯和三脚架。"
+      ],
+      "actionable_steps_en": [
+        "Most regular displays allow non-commercial photography and video.",
+        "Observe no-photo signs and avoid flash and tripods."
+      ],
+      "pitfalls_or_warnings": [
+        "按现场标识执行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "罗湖区文化馆",
+        "venue_en": "Luohu Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "罗湖区文化馆 普通展览录像",
+        "notice_date": "2026-01-05",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-05",
+            "page_date": "2026-01-05"
+          }
+        ],
+        "noncommercial": "most regular exhibitions"
+      },
+      "sources": [
+        {
+          "url": "https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12586457.html",
+          "publisher": "罗湖区文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "大部分常规展览允许非商业目的的拍照、录像"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "罗湖区文化馆",
+        "Luohu Cultural Centre"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.drone",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "drone",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关文物景区 日间航拍",
+      "title_en": "Daytime aerial photography at Jiayuguan Heritage Area",
+      "summary_zh": "日间须知禁止在景区内使用无人机等低慢小航空器拍摄。带孩子游览时须有家长监护。",
+      "summary_en": "Daytime rules prohibit drone and similar low-flying aircraft photography inside the site. Parents must supervise minors on the visit.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "日间航拍",
+        "conditions": [
+          "嘉峪关文物景区 日间航拍"
+        ],
+        "limitations": [
+          "只述日间景区规定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间须知禁止在景区内使用无人机等低慢小航空器拍摄。",
+        "带孩子游览时须有家长监护。"
+      ],
+      "actionable_steps_en": [
+        "Daytime rules prohibit drone and similar low-flying aircraft photography inside the site.",
+        "Parents must supervise minors on the visit."
+      ],
+      "pitfalls_or_warnings": [
+        "只述日间景区规定。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关文物景区",
+        "venue_en": "Jiayuguan Heritage Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关文物景区 日间航拍",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "drone_photography": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "景区区域内禁止无人机等“低慢小”航空器拍摄"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关文物景区",
+        "Jiayuguan Heritage Area"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.garden-photo",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "garden-photo",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "拙政园 园内取景",
+      "title_en": "Garden photography at Humble Administrator’s Garden",
+      "summary_zh": "园内禁止升放无人机，也禁止婚纱摄影。影视拍摄和宣传推广需相关部门批准。",
+      "summary_en": "Drone launches and wedding shoots are prohibited inside the garden. Film, television and promotional work require approval.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "园内取景",
+        "conditions": [
+          "拙政园 园内取景"
+        ],
+        "limitations": [
+          "普通票不授予拍摄许可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "园内禁止升放无人机，也禁止婚纱摄影。",
+        "影视拍摄和宣传推广需相关部门批准。"
+      ],
+      "actionable_steps_en": [
+        "Drone launches and wedding shoots are prohibited inside the garden.",
+        "Film, television and promotional work require approval."
+      ],
+      "pitfalls_or_warnings": [
+        "普通票不授予拍摄许可。"
+      ],
+      "structured_facts": {
+        "venue_zh": "拙政园",
+        "venue_en": "Humble Administrator’s Garden",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "拙政园 园内取景",
+        "notice_date": "2025-08-19",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-19",
+            "page_date": "2025-08-19"
+          }
+        ],
+        "drone": false,
+        "wedding": false
+      },
+      "sources": [
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/ryxz/202407/921e9d7452614019bfabb78a4431a0ed.shtml",
+          "publisher": "苏州市园林局",
+          "tier": "S1",
+          "excerpt": "升放无人机、攀爬古建假山"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "拙政园",
+        "Humble Administrator’s Garden"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.outside-drone",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "outside-drone",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州科技馆 馆外公区与展厅",
+      "title_en": "Outdoor and gallery equipment at Suzhou Science Museum",
+      "summary_zh": "苏州科技馆要求馆内采访、拍摄或馆外公区无人机飞行提前向馆方申报。展厅禁止闪光灯、自拍杆和三脚架。",
+      "summary_en": "Notify Suzhou Science Museum in advance for indoor interviews or filming and for drone flights in outdoor public areas. Flash, selfie sticks and tripods are prohibited in galleries.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "馆外公区与展厅",
+        "conditions": [
+          "苏州科技馆 馆外公区与展厅"
+        ],
+        "limitations": [
+          "申报不等于获准飞行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆内拍摄和馆外公区飞行都先向馆方申报。",
+        "展厅禁止自拍杆、闪光灯和三脚架。"
+      ],
+      "actionable_steps_en": [
+        "Declare indoor filming and outdoor public-area drone flights in advance.",
+        "Do not use selfie sticks, flash or tripods in galleries."
+      ],
+      "pitfalls_or_warnings": [
+        "申报不等于获准飞行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州科技馆",
+        "venue_en": "Suzhou Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州科技馆 馆外公区与展厅",
+        "notice_date": "2026-03-18",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-18",
+            "page_date": "2026-03-18"
+          }
+        ],
+        "outdoor_declaration": true
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml",
+          "publisher": "苏州市人民政府",
+          "tier": "S1",
+          "excerpt": "在馆外公区进行无人机飞行，请提前向馆方申报"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州科技馆",
+        "Suzhou Science Museum"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.live",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "live",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州博物馆本馆 展厅直播器材",
+      "title_en": "Livestream equipment at Suzhou Museum main site",
+      "summary_zh": "展厅内禁止用自拍杆或支架拍照、摄像、直播或录播。馆内展厅所拍影像不得商用。",
+      "summary_en": "Do not use selfie sticks or supports for photos, filming or streams in galleries. Do not use gallery images commercially.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "展厅直播器材",
+        "conditions": [
+          "苏州博物馆本馆 展厅直播器材"
+        ],
+        "limitations": [
+          "不推断手持直播获准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "展厅内禁止用自拍杆或支架拍照、摄像、直播或录播。",
+        "馆内展厅所拍影像不得商用。"
+      ],
+      "actionable_steps_en": [
+        "Do not use selfie sticks or supports for photos, filming or streams in galleries.",
+        "Do not use gallery images commercially."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断手持直播获准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州博物馆本馆 展厅直播器材",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "commercial_use": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "禁止使用自拍杆和支架类摄影器材进行拍照、摄像和自媒体直播、录播"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum main site"
+      ]
+    },
+    {
+      "id": "cdx_a29.experiences_nightlife_family.camera",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "camera",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心 参观携带相机",
+      "title_en": "Cameras on a building visit at Beijing Performing Arts Centre",
+      "summary_zh": "参观可带相机和小便携包，大包不能带入。请勿携带三脚架和反光板，禁用闪光与相关照明设备。",
+      "summary_en": "Visitors can bring a camera and a small bag. Large bags are barred. Leave tripods and reflectors out and avoid flash and lighting equipment.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "参观携带相机",
+        "conditions": [
+          "北京艺术中心 参观携带相机"
+        ],
+        "limitations": [
+          "仅限参观，演出另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观可带相机和小便携包，大包不能带入。",
+        "请勿携带三脚架和反光板，禁用闪光与相关照明设备。"
+      ],
+      "actionable_steps_en": [
+        "Visitors can bring a camera and a small bag. Large bags are barred.",
+        "Leave tripods and reflectors out and avoid flash and lighting equipment."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限参观，演出另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心 参观携带相机",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "small_bag": true,
+        "tripod": false
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "体积较小的便携包可在参观时一并带入剧院"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京艺术中心",
+        "Beijing Performing Arts Centre"
+      ]
+    }
+  ]
+}

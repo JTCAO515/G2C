@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave218-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s218.transport.xiping-links",
+      "domain": "transport",
+      "subtopic": "dongguan_xiping_links",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西平西换地铁要找西平站",
+      "title_en": "Xiping West to Xiping metro",
+      "summary_zh": "广惠城际西平西站衔接东莞地铁2号线西平站。东莞西站则接地铁1号线。",
+      "summary_en": "Xiping West on the intercity railway connects to Xiping on metro line 2. Dongguan West connects to line 1.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "广惠城际换地铁"
+        ],
+        "limitations": [
+          "不混淆东莞西与西平西"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出站按西平及2号线标识走。"
+      ],
+      "actionable_steps_en": [
+        "Follow signs for Xiping and line 2."
+      ],
+      "pitfalls_or_warnings": [
+        "不混淆东莞西与西平西"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "广惠城际换地铁",
+        "details": [
+          "西平西接西平2号线",
+          "东莞西接1号线"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gdjt.dg.gov.cn/xwzx/tpxw/content/mpost_4472271.html",
+          "publisher": "东莞市轨道交通局",
+          "tier": "S1",
+          "excerpt": "广惠城际西平西站衔接东莞地铁2号线西平站。东莞西站则接地铁1号线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "西平西换地铁要找西平站",
+        "Xiping West to Xiping metro"
+      ]
+    },
+    {
+      "id": "cdx_s218.transport.humen-names",
+      "domain": "transport",
+      "subtopic": "dongguan_humen_names",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "虎门北和虎门火车站分属哪条线",
+      "title_en": "Humen interchange names",
+      "summary_zh": "虎门北站为穗深城际站。地铁2号线站名为虎门火车站，广深港高铁用虎门站。",
+      "summary_en": "Humen North serves intercity trains. Metro line 2 uses Humen Railway Station, while the high-speed station is Humen.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "虎门枢纽换乘"
+        ],
+        "limitations": [
+          "不保证具体车次停靠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照票面站名和线路换乘。"
+      ],
+      "actionable_steps_en": [
+        "Check the station name and line against your ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证具体车次停靠"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "虎门枢纽换乘",
+        "details": [
+          "虎门北为穗深城际",
+          "虎门火车站为地铁2号线，虎门站为高铁"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://dgrd.dg.gov.cn/dgrd/gzdt/202308/f6531431846b4aabbe3a527d0d70235f.shtml",
+          "publisher": "东莞人大",
+          "tier": "S1",
+          "excerpt": "虎门北站为穗深城际站。地铁2号线站名为虎门火车站，广深港高铁用虎门站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "虎门北和虎门火车站分属哪条线",
+        "Humen interchange names"
+      ]
+    },
+    {
+      "id": "cdx_s218.transport.civic-levels",
+      "domain": "transport",
+      "subtopic": "dongguan_civic_levels",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "市民中心站两线换乘楼层",
+      "title_en": "Civic Center interchange levels",
+      "summary_zh": "东莞市民中心站地铁2号线在地下二层，1号线在地下三层，可通过垂直电梯、扶梯或楼梯换乘。",
+      "summary_en": "At Civic Center, line 2 is on B2 and line 1 on B3. Lifts, escalators and stairs link them.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "市民中心站内换乘"
+        ],
+        "limitations": [
+          "不保证电梯当前可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对楼层和站台方向。"
+      ],
+      "actionable_steps_en": [
+        "Check the floor and platform direction."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证电梯当前可用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市民中心站内换乘",
+        "details": [
+          "1号线地下三层至2号线地下二层",
+          "有垂直电梯"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gdjt.dg.gov.cn/xwzx/tpxw/content/mpost_4472271.html",
+          "publisher": "东莞市轨道交通局",
+          "tier": "S1",
+          "excerpt": "东莞市民中心站地铁2号线在地下二层，1号线在地下三层，可通过垂直电梯、扶梯或楼梯换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "市民中心站两线换乘楼层",
+        "Civic Center interchange levels"
+      ]
+    },
+    {
+      "id": "cdx_s218.transport.west-airport",
+      "domain": "transport",
+      "subtopic": "dongguan_west_airport",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞西往深圳机场换哪条城际",
+      "title_en": "Dongguan West to Shenzhen Airport",
+      "summary_zh": "东莞西站地铁1号线可接广惠和穗深城际。往深圳宝安机场查穗深方向，另核停站。",
+      "summary_en": "Metro line 1 at Dongguan West connects to the Guanghui and Suishen intercity railways. For Shenzhen Bao’an Airport check Suishen departures and stops.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "东莞西往深圳宝安机场"
+        ],
+        "limitations": [
+          "不保证直达或车程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选车次前核目的站。"
+      ],
+      "actionable_steps_en": [
+        "Check the destination before selecting a train."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证直达或车程"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "东莞西往深圳宝安机场",
+        "details": [
+          "东莞西由1号线接城际",
+          "深圳机场查穗深方向"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gdjt.dg.gov.cn/xwzx/tpxw/content/mpost_4472271.html",
+          "publisher": "东莞市轨道交通局",
+          "tier": "S1",
+          "excerpt": "东莞西站地铁1号线可接广惠和穗深城际。往深圳宝安机场查穗深方向，另核停站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞西往深圳机场换哪条城际",
+        "Dongguan West to Shenzhen Airport"
+      ]
+    }
+  ]
+}

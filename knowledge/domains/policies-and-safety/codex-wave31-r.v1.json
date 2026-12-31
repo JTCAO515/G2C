@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave31-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r32.policies_safety.cz-inperson",
+      "domain": "policies_safety",
+      "subtopic": "紧急证件",
+      "tags": [
+        "紧急证件",
+        "捷克公民",
+        "北京使馆"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "捷克旅客在北京可委托代办临时证件吗",
+      "title_en": "Applying in person for a Czech emergency document",
+      "summary_zh": "捷克驻北京使馆要求先联系并商定到场安排，申请须本人到场。",
+      "summary_en": "Contact the Czech embassy in Beijing first and arrange a personal visit.",
+      "applicability": {
+        "who": "捷克公民",
+        "when": "捷克旅客在北京可委托代办临时证件吗",
+        "conditions": [
+          "捷克驻北京使馆要求先联系并商定到场安排，申请须本人到场。"
+        ],
+        "limitations": [
+          "不接受代交或邮寄证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备身份证明和警方记录。",
+        "「能约一个本人办理的时间吗？」"
+      ],
+      "actionable_steps_en": [
+        "Prepare identity evidence and the police record.",
+        "“Could I arrange an in-person visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不接受代交或邮寄证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先联系使馆约本人到场",
+        "procedure": "不能代办或邮寄"
+      },
+      "sources": [
+        {
+          "url": "https://mzv.gov.cz/beijing/cz/konzularni_informace/konzularni_sluzby_a_informace_pro_obcany/postup_pri_ztrate.html",
+          "publisher": "捷克驻北京使馆",
+          "tier": "S1",
+          "excerpt": "先联络再本人到场，不可代交或邮寄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.cz-id",
+      "domain": "policies_safety",
+      "subtopic": "身份核实",
+      "tags": [
+        "身份核实",
+        "捷克公民",
+        "证件照片"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "捷克护照被盗后如何证明身份",
+      "title_en": "Czech identity evidence after theft",
+      "summary_zh": "捷克驻北京使馆列失效护照或驾照等身份证明，也可由持有效捷克旅行证件的另一公民确认身份。",
+      "summary_en": "The Czech embassy lists an expired passport or driving licence. Another citizen with valid Czech travel papers may confirm identity.",
+      "applicability": {
+        "who": "捷克公民",
+        "when": "捷克护照被盗后如何证明身份",
+        "conditions": [
+          "捷克驻北京使馆列失效护照或驾照等身份证明，也可由持有效捷克旅行证件的另一公民确认身份。"
+        ],
+        "limitations": [
+          "仍须核实身份及国籍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备两张35×45毫米照片及警方盗窃报告。使馆列手续费400捷克克朗，以人民币支付。",
+        "「这份驾照能用于核实身份吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring two 35 by 45 mm photos and the police theft report. The embassy lists a CZK 400 fee payable in RMB.",
+        "“Can this licence help prove my identity?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仍须核实身份及国籍。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "驾照可作身份证明",
+        "procedure": "两张35×45毫米照片及警方报告"
+      },
+      "sources": [
+        {
+          "url": "https://mzv.gov.cz/beijing/cz/konzularni_informace/konzularni_sluzby_a_informace_pro_obcany/postup_pri_ztrate.html",
+          "publisher": "捷克驻北京使馆",
+          "tier": "S1",
+          "excerpt": "可用失效护照、驾照等，持有效捷克旅行证者可确认身份，照片两张。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.cz-return",
+      "domain": "policies_safety",
+      "subtopic": "单次行程",
+      "tags": [
+        "单次行程",
+        "捷克公民",
+        "临时证件"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "捷克临时证件回国后怎样处理",
+      "title_en": "Returning a Czech emergency document",
+      "summary_zh": "捷克驻北京使馆说明替代证件限单次旅程，通常返捷，期限按该行程限制。",
+      "summary_en": "The Czech document is for one journey, normally home, and limited in duration.",
+      "applicability": {
+        "who": "捷克公民",
+        "when": "捷克临时证件回国后怎样处理",
+        "conditions": [
+          "捷克驻北京使馆说明替代证件限单次旅程，通常返捷，期限按该行程限制。"
+        ],
+        "limitations": [
+          "不能据此安排第二次旅行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行程结束交捷克居住地市政机关。",
+        "「这份证件返程后交哪里？」"
+      ],
+      "actionable_steps_en": [
+        "Return it to your municipality in Czechia afterwards.",
+        "“Where do I return this after travel?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此安排第二次旅行。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "限单次通常返捷",
+        "procedure": "回国后交居住地市政机关"
+      },
+      "sources": [
+        {
+          "url": "https://mzv.gov.cz/beijing/cz/konzularni_informace/konzularni_sluzby_a_informace_pro_obcany/postup_pri_ztrate.html",
+          "publisher": "捷克驻北京使馆",
+          "tier": "S1",
+          "excerpt": "单次旅行通常返捷，完成后交居住地市政机关。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.be-ordinary",
+      "domain": "policies_safety",
+      "subtopic": "普通护照",
+      "tags": [
+        "普通护照",
+        "比利时公民",
+        "登记地"
+      ],
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "比利时市镇登记旅客在中国能申请普通护照吗",
+      "title_en": "Belgian passport applications by registration status",
+      "summary_zh": "在比利时市镇登记或未登记者，不能在驻外馆办普通护照，遗失或遭盗可咨询临时护照。",
+      "summary_en": "Municipal registration in Belgium or no registration prevents an ordinary application abroad. Ask about a temporary passport after loss.",
+      "applicability": {
+        "who": "比利时公民",
+        "when": "比利时市镇登记旅客在中国能申请普通护照吗",
+        "conditions": [
+          "在比利时市镇登记或未登记者，不能在驻外馆办普通护照，遗失或遭盗可咨询临时护照。"
+        ],
+        "limitations": [
+          "不保证临时证件可用于转机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "已在另一海外领馆登记者先问原登记馆批准。",
+        "上海领区遗失应向出入境管理部门报失。领馆说明遗失证明可能用于后续中国签证手续。",
+        "「我是市镇登记，能否申请临时护照？」"
+      ],
+      "actionable_steps_en": [
+        "Registration at another post requires its approval for an ordinary passport.",
+        "In the Shanghai district, report the loss to the Exit-Entry Bureau. Chinese visa procedures may require the loss certificate.",
+        "“Can I request a temporary passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证临时证件可用于转机。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市镇登记不能在海外申领普通护照",
+        "procedure": "可询临时护照"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplomatie.belgium.be/en/consular-services/passport",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "比利时市镇登记或无登记不可在国外领馆申请普通护照，另一海外登记馆须批准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.be-photo",
+      "domain": "policies_safety",
+      "subtopic": "临时护照",
+      "tags": [
+        "临时护照",
+        "比利时公民",
+        "照片"
+      ],
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "比利时临时护照照片与身份证明",
+      "title_en": "Belgian temporary passport photo requirements",
+      "summary_zh": "比利时临时护照清单列两张近期白底45×35毫米照片。",
+      "summary_en": "Belgium lists two recent white-background 45 by 35 mm photos.",
+      "applicability": {
+        "who": "比利时公民",
+        "when": "比利时临时护照照片与身份证明",
+        "conditions": [
+          "比利时临时护照清单列两张近期白底45×35毫米照片。"
+        ],
+        "limitations": [
+          "不能保证当场签发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带身份证明及副本、签署的申请表，另备失窃警方报告及副本或遗失表格，按领馆要求缴费。",
+        "「这两张照片尺寸合适吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring proof of identity and a copy, the signed form, a police theft report and copy or the loss form, and the fee.",
+        "“Do these photos meet the size rule?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证当场签发。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "白底两张45×35毫米",
+        "procedure": "身份证明及副本和签署表格"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplomatie.belgium.be/en/consular-services/passport",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "临时护照两张白底45×35毫米，身份文件及副本、签名申请表。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.be-appointment",
+      "domain": "policies_safety",
+      "subtopic": "普通证件预约",
+      "tags": [
+        "普通证件预约",
+        "比利时公民",
+        "生物识别"
+      ],
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "比利时儿童普通护照预约须到场吗",
+      "title_en": "Belgian ordinary passport appointments for children",
+      "summary_zh": "比利时驻华普通护照申请须预约，六岁起本人须出席。",
+      "summary_en": "Ordinary Belgian passport applications require an appointment and attendance from age six.",
+      "applicability": {
+        "who": "比利时公民",
+        "when": "比利时儿童普通护照预约须到场吗",
+        "conditions": [
+          "比利时驻华普通护照申请须预约，六岁起本人须出席。"
+        ],
+        "limitations": [
+          "仅普通护照，不套用临时证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核领馆登记资格并确认时间。",
+        "「孩子需要一起到场吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check registration and confirm the appointment.",
+        "“Does my child need to attend?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅普通护照，不套用临时证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "须预约",
+        "procedure": "六岁起本人到场"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplomatie.belgium.be/en/consular-services/passport",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "普通护照须预约，六岁起本人出席。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.it-return",
+      "domain": "policies_safety",
+      "subtopic": "证件交回",
+      "tags": [
+        "证件交回",
+        "意大利公民",
+        "EU ETD"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "意大利紧急旅行证抵达后交给谁",
+      "title_en": "Returning an Italian EU ETD after arrival",
+      "summary_zh": "意大利驻北京使馆规定EU ETD到达后须交还，与剩余有效期无关。",
+      "summary_en": "Return the Italian EU ETD on arrival even if still valid.",
+      "applicability": {
+        "who": "意大利公民",
+        "when": "意大利紧急旅行证抵达后交给谁",
+        "conditions": [
+          "意大利驻北京使馆规定EU ETD到达后须交还，与剩余有效期无关。"
+        ],
+        "limitations": [
+          "不保证第三国接受该证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵意大利交边检或其他警局，目的地在别国交当地主管领馆。",
+        "「我在哪里交回临时证件？」"
+      ],
+      "actionable_steps_en": [
+        "In Italy use border police or another police station. Elsewhere return it to the competent consular office.",
+        "“Where do I surrender this document?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证第三国接受该证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "到达即须交还",
+        "procedure": "非意大利目的地交主管领馆"
+      },
+      "sources": [
+        {
+          "url": "https://ambpechino.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/emergency-travel-documents-etd/",
+          "publisher": "意大利驻北京使馆",
+          "tier": "S1",
+          "excerpt": "抵达目的地后交还，非意大利目的地交当地主管领馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.it-book",
+      "domain": "policies_safety",
+      "subtopic": "证件预约",
+      "tags": [
+        "证件预约",
+        "意大利公民",
+        "EU ETD"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京意大利使馆紧急证件预约要备机票吗",
+      "title_en": "Booking an Italian EU ETD in Beijing",
+      "summary_zh": "北京领区意大利旅客报失后邮件联系consolare.pechino@esteri.it预约。",
+      "summary_en": "After reporting loss in Beijing's district email consolare.pechino@esteri.it for an appointment.",
+      "applicability": {
+        "who": "意大利公民",
+        "when": "北京意大利使馆紧急证件预约要备机票吗",
+        "conditions": [
+          "北京领区意大利旅客报失后邮件联系consolare.pechino@esteri.it预约。"
+        ],
+        "limitations": [
+          "改程须重新核实证件适配。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备签署的申请表、警方报告、向领事处作出的遗失声明、护照副本或其他身份证明、机票副本及两张白底3.5×4厘米正面照。",
+        "「航班改期了，应该提交哪张票？」"
+      ],
+      "actionable_steps_en": [
+        "Bring the signed application, police report, consular loss declaration, passport copy or other ID, flight ticket copy and two frontal 3.5 by 4 cm photos on a white background.",
+        "“Which ticket should I submit after a change?”"
+      ],
+      "pitfalls_or_warnings": [
+        "改程须重新核实证件适配。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "邮件预约领事处",
+        "procedure": "清单列机票副本与警方报告等"
+      },
+      "sources": [
+        {
+          "url": "https://ambpechino.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/emergency-travel-documents-etd/",
+          "publisher": "意大利驻北京使馆",
+          "tier": "S1",
+          "excerpt": "邮箱预约，清单列机票副本、警方报告、照片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.nl-collect",
+      "domain": "policies_safety",
+      "subtopic": "领证通知",
+      "tags": [
+        "领证通知",
+        "荷兰公民",
+        "laissez-passer"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰紧急通行证回国后要交回吗",
+      "title_en": "Returning a Dutch laissez-passer",
+      "summary_zh": "荷兰驻华机构会在紧急证件可领取时通知。",
+      "summary_en": "The Dutch mission notifies you when the document is ready.",
+      "applicability": {
+        "who": "荷兰公民",
+        "when": "荷兰紧急通行证回国后要交回吗",
+        "conditions": [
+          "荷兰驻华机构会在紧急证件可领取时通知。"
+        ],
+        "limitations": [
+          "不将通知当成出境批准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "持通行证返荷后交给市镇，再申请护照或身份证。",
+        "「请问已可领取了吗？」"
+      ],
+      "actionable_steps_en": [
+        "Back in the Netherlands surrender the laissez-passer to your municipality and apply for a passport or ID.",
+        "“Is it ready for collection?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不将通知当成出境批准。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "使领馆通知领取",
+        "procedure": "返荷交市镇再申请新证"
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰政府 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "通知取件，返荷后将通行证交市镇。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.nl-exit",
+      "domain": "policies_safety",
+      "subtopic": "出境次序",
+      "tags": [
+        "出境次序",
+        "荷兰公民",
+        "出境签证"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰紧急证件还没到能先办出境签证吗",
+      "title_en": "Sequencing a Dutch emergency document and exit visa",
+      "summary_zh": "荷方中国指南要求收到紧急旅行证件后才申请出境签证。",
+      "summary_en": "The Dutch China guide says to apply for an exit visa after receiving the emergency document.",
+      "applicability": {
+        "who": "荷兰公民",
+        "when": "荷兰紧急证件还没到能先办出境签证吗",
+        "conditions": [
+          "荷方中国指南要求收到紧急旅行证件后才申请出境签证。"
+        ],
+        "limitations": [
+          "不保证加急或放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如时间紧，向中方说明理由，可提交已付款机票等佐证。",
+        "「能否按我的行程核实加急申请？」"
+      ],
+      "actionable_steps_en": [
+        "For urgency explain the reason and show evidence such as a paid ticket.",
+        "“Can you review my urgent request?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证加急或放行。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先收到紧急证件",
+        "procedure": "加急可用已付款票佐证"
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰政府 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "领取紧急证件后才可申请出境签证，紧急理由可附已付机票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.uk-change",
+      "domain": "policies_safety",
+      "subtopic": "行程改期",
+      "tags": [
+        "行程改期",
+        "英国公民",
+        "ETD"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国紧急旅行证办完又改了中转国",
+      "title_en": "Changing a UK emergency document itinerary",
+      "summary_zh": "英国紧急旅行证可能印有行程国家和日期。改程可能需要重新申请，若需重办，官网列再次支付125英镑。",
+      "summary_en": "A UK emergency travel document may list the countries and dates. If a change requires a new application, GOV.UK lists another £125 fee.",
+      "applicability": {
+        "who": "英国公民",
+        "when": "英国紧急旅行证办完又改了中转国",
+        "conditions": [
+          "英国紧急旅行证可能印有行程国家和日期。改程可能需要重新申请及再付费。"
+        ],
+        "limitations": [
+          "不承诺改签后可登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向英国机构核对变更，再确认经停地接受情况和签证。",
+        "「我的中转国变了，要重办吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check with UK officials and confirm transit acceptance and visas.",
+        "“Do I need to reapply for a different transit country?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺改签后可登机。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "国家日期可能印在证件上",
+        "procedure": "改程可能重办再付费并核经停国"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport/how-to-apply",
+          "publisher": "英国政府",
+          "tier": "S1",
+          "excerpt": "国家日期可能印在证件上，改程可能需重新申请并再缴费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r32.policies_safety.uk-digital",
+      "domain": "policies_safety",
+      "subtopic": "网上申请",
+      "tags": [
+        "网上申请",
+        "英国公民",
+        "ETD"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国紧急旅行证能上传旧护照照片吗",
+      "title_en": "Photo requirements for a UK emergency document",
+      "summary_zh": "英国网上申请需符合要求的数字证件照，不能用之前护照已用过的照片。",
+      "summary_en": "Use a compliant digital photo not used for a previous passport.",
+      "applicability": {
+        "who": "英国公民",
+        "when": "英国紧急旅行证能上传旧护照照片吗",
+        "conditions": [
+          "英国网上申请需符合要求的数字证件照，不能用之前护照已用过的照片。"
+        ],
+        "limitations": [
+          "不推定中国境内可邮寄或即时出证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备电话、邮箱及借记或信用卡，按通知确认取件或寄递。",
+        "「请确认照片是否符合要求。」"
+      ],
+      "actionable_steps_en": [
+        "Prepare a phone number, email and payment card. Follow collection or delivery instructions.",
+        "“Does this photograph qualify?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定中国境内可邮寄或即时出证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "需未用于旧护照的合规数字照片",
+        "procedure": "电话邮箱和付款卡"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport/how-to-apply",
+          "publisher": "英国政府",
+          "tier": "S1",
+          "excerpt": "数字照片须符合要求且未用于旧护照，另需电话邮箱付款卡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

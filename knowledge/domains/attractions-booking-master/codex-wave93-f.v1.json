@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave93-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f94.booking_rules.sy-winter",
+      "tags": [
+        "沈阳冬季文博",
+        "Shenyang winter museums",
+        "沈阳博物馆冬季入馆",
+        "Shenyang Museum winter entry"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "winter_hours",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳冬季文博｜沈阳博物馆冬季入馆",
+      "title_en": "Shenyang winter museums · Shenyang Museum winter entry",
+      "summary_zh": "2026年10月11日至2027年4月30日9:00开馆、16:30闭馆，16:00停止入馆，周一闭馆但法定节假日除外。",
+      "summary_en": "Winter hours are 09:00–16:30 from 11 October 2026 to 30 April 2027. Last entry is 16:00. Mondays closed except statutory holidays.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "沈阳冬季文博 · 沈阳博物馆冬季入馆",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限冬季公告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天还能入馆吗？”",
+        "限冬季公告。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I still enter today?”",
+        "Show staff in Chinese: \"今天还能入馆吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限冬季公告。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "沈阳冬季文博",
+        "venue_or_area_en": "Shenyang winter museums",
+        "source_scope": "winter_hours",
+        "item_zh": "沈阳博物馆冬季入馆",
+        "item_en": "Shenyang Museum winter entry",
+        "booking_conditions_zh": [
+          "2026年10月11日至2027年4月30日9:00开馆、16:30闭馆",
+          "16:00停止入馆，周一闭馆但法定节假日除外"
+        ],
+        "show_staff_zh": "今天还能入馆吗？",
+        "staff_question_en": "Can I still enter today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html",
+          "tier": "S1",
+          "publisher": "沈阳市政府",
+          "excerpt": "2026年10月11日至2027年4月30日9:00开馆、16:30闭馆，16:00停止入馆，周一闭馆但法定节假日除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.palace-winter",
+      "tags": [
+        "沈阳冬季文博",
+        "Shenyang winter museums",
+        "沈阳故宫冬季售票",
+        "Palace winter ticket sales"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "winter_hours",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳冬季文博｜沈阳故宫冬季售票",
+      "title_en": "Shenyang winter museums · Palace winter ticket sales",
+      "summary_zh": "故宫博物院与故宫文化博物馆冬季安排至2027年4月9日，9:00开馆，15:45停售，16:30闭馆。",
+      "summary_en": "Both palace museums list 09:00 opening, 15:45 ticket cutoff and 16:30 closing through 9 April 2027.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "沈阳冬季文博 · 沈阳故宫冬季售票",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "周一闭馆，法定节假日除外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天还能现场买票吗？”",
+        "周一闭馆，法定节假日除外。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I still buy a ticket today?”",
+        "Show staff in Chinese: \"今天还能现场买票吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "周一闭馆，法定节假日除外。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "沈阳冬季文博",
+        "venue_or_area_en": "Shenyang winter museums",
+        "source_scope": "winter_hours",
+        "item_zh": "沈阳故宫冬季售票",
+        "item_en": "Palace winter ticket sales",
+        "booking_conditions_zh": [
+          "故宫博物院与故宫文化博物馆冬季安排至2027年4月9日",
+          "9:00开馆，15:45停售，16:30闭馆"
+        ],
+        "show_staff_zh": "今天还能现场买票吗？",
+        "staff_question_en": "Can I still buy a ticket today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html",
+          "tier": "S1",
+          "publisher": "沈阳市政府",
+          "excerpt": "故宫博物院与故宫文化博物馆冬季安排至2027年4月9日，9:00开馆，15:45停售，16:30闭馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.war-winter",
+      "tags": [
+        "沈阳冬季文博",
+        "Shenyang winter museums",
+        "九一八与战俘营冬季安排",
+        "History museums winter hours"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "winter_hours",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳冬季文博｜九一八与战俘营冬季安排",
+      "title_en": "Shenyang winter museums · History museums winter hours",
+      "summary_zh": "九一八历史博物馆、二战盟军战俘营旧址陈列馆及北大营营房旧址冬季至2027年4月30日，16:00停止入馆，16:30闭馆。",
+      "summary_en": "The September 18 Museum, Allied POW camp exhibition and Beidaying barracks list winter hours through 30 April 2027, last entry 16:00 and closing 16:30.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "沈阳冬季文博 · 九一八与战俘营冬季安排",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "普通周一闭馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天最后入馆是几点？”",
+        "普通周一闭馆。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When is the last entry today?”",
+        "Show staff in Chinese: \"今天最后入馆是几点？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "普通周一闭馆。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "沈阳冬季文博",
+        "venue_or_area_en": "Shenyang winter museums",
+        "source_scope": "winter_hours",
+        "item_zh": "九一八与战俘营冬季安排",
+        "item_en": "History museums winter hours",
+        "booking_conditions_zh": [
+          "九一八历史博物馆、二战盟军战俘营旧址陈列馆及北大营营房旧址冬季至2027年4月30日",
+          "16:00停止入馆，16:30闭馆"
+        ],
+        "show_staff_zh": "今天最后入馆是几点？",
+        "staff_question_en": "When is the last entry today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html",
+          "tier": "S1",
+          "publisher": "沈阳市政府",
+          "excerpt": "九一八历史博物馆、二战盟军战俘营旧址陈列馆及北大营营房旧址冬季至2027年4月30日，16:00停止入馆，16:30闭馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.court",
+      "tags": [
+        "沈阳冬季文博",
+        "Shenyang winter museums",
+        "战犯法庭旧址修缮",
+        "War crimes tribunal restoration"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "winter_hours",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳冬季文博｜战犯法庭旧址修缮",
+      "title_en": "Shenyang winter museums · War crimes tribunal restoration",
+      "summary_zh": "2026年10月公告列沈阳审判日本战犯法庭旧址陈列馆因文物本体修缮暂停开放，恢复时间另行通知。",
+      "summary_en": "The October 2026 notice says the tribunal exhibition is closed for restoration. Reopening will be announced separately.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "沈阳冬季文博 · 战犯法庭旧址修缮",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "出发前核对复开通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“旧址陈列馆恢复开放了吗？”",
+        "出发前核对复开通知。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has the exhibition reopened?”",
+        "Show staff in Chinese: \"旧址陈列馆恢复开放了吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "出发前核对复开通知。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "沈阳冬季文博",
+        "venue_or_area_en": "Shenyang winter museums",
+        "source_scope": "winter_hours",
+        "item_zh": "战犯法庭旧址修缮",
+        "item_en": "War crimes tribunal restoration",
+        "booking_conditions_zh": [
+          "2026年10月公告列沈阳审判日本战犯法庭旧址陈列馆因文物本体修缮暂停开放",
+          "恢复时间另行通知"
+        ],
+        "show_staff_zh": "旧址陈列馆恢复开放了吗？",
+        "staff_question_en": "Has the exhibition reopened?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html",
+          "tier": "S1",
+          "publisher": "沈阳市政府",
+          "excerpt": "2026年10月公告列沈阳审判日本战犯法庭旧址陈列馆因文物本体修缮暂停开放，恢复时间另行通知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.passport",
+      "tags": [
+        "辽宁省博物馆",
+        "Liaoning Provincial Museum",
+        "辽宁省博物馆护照入馆",
+        "Passport entry"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "辽宁省博物馆｜辽宁省博物馆护照入馆",
+      "title_en": "Liaoning Provincial Museum · Passport entry",
+      "summary_zh": "2024年7月公告列辽宁省博物馆取消普通入馆预约，安检后入馆。持护照的境外游客走专门通道，客流达到峰值暂缓放行。",
+      "summary_en": "The July 2024 notice removed general bookings. Overseas visitors with passports may use a dedicated lane. Entry can pause at capacity. Check current rules.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "辽宁省博物馆 · 辽宁省博物馆护照入馆",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2024年公告，活动另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“持护照去哪个入口？”",
+        "按2024年公告，活动另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which entrance is for passport holders?”",
+        "Show staff in Chinese: \"持护照去哪个入口？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按2024年公告，活动另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "辽宁省博物馆",
+        "venue_or_area_en": "Liaoning Provincial Museum",
+        "source_scope": "museum_entry",
+        "item_zh": "辽宁省博物馆护照入馆",
+        "item_en": "Passport entry",
+        "booking_conditions_zh": [
+          "辽宁省博物馆公告取消普通入馆预约，现场安检入馆",
+          "境外护照游客走专门通道，客流达峰值暂缓放行"
+        ],
+        "show_staff_zh": "持护照去哪个入口？",
+        "staff_question_en": "Which entrance is for passport holders?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://wlgd.shenyang.gov.cn/xxfb/ywbb/202407/t20240723_4705387.html",
+          "tier": "S1",
+          "publisher": "沈阳市文旅局",
+          "excerpt": "辽宁省博物馆公告取消普通入馆预约，现场安检入馆，境外护照游客走专门通道，客流达峰值暂缓放行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.events",
+      "tags": [
+        "辽宁省博物馆",
+        "Liaoning Provincial Museum",
+        "辽博活动预约",
+        "Liaoning Museum activities"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "辽宁省博物馆｜辽博活动预约",
+      "title_en": "Liaoning Provincial Museum · Liaoning Museum activities",
+      "summary_zh": "2024年7月公告列辽博讲堂及儿童体验馆等活动另需报名或预约，无须同时预订博物馆入馆码。",
+      "summary_en": "The July 2024 notice requires separate registration or booking for talks and the Children’s Experience Hall, without a second museum entry booking.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "辽宁省博物馆 · 辽博活动预约",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "项目以当前场次为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“儿童体验馆今天还能报名吗？”",
+        "项目以当前场次为准。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we register for the children’s area today?”",
+        "Show staff in Chinese: \"儿童体验馆今天还能报名吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "项目以当前场次为准。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "辽宁省博物馆",
+        "venue_or_area_en": "Liaoning Provincial Museum",
+        "source_scope": "museum_entry",
+        "item_zh": "辽博活动预约",
+        "item_en": "Liaoning Museum activities",
+        "booking_conditions_zh": [
+          "辽博讲堂及儿童体验馆等活动另需报名或预约",
+          "不需同时预订博物馆入馆码"
+        ],
+        "show_staff_zh": "儿童体验馆今天还能报名吗？",
+        "staff_question_en": "Can we register for the children’s area today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://wlgd.shenyang.gov.cn/xxfb/ywbb/202407/t20240723_4705387.html",
+          "tier": "S1",
+          "publisher": "沈阳市文旅局",
+          "excerpt": "辽博讲堂及儿童体验馆等活动另需报名或预约，不需同时预订博物馆入馆码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.mao",
+      "tags": [
+        "镇江茅以升纪念馆",
+        "Mao Yisheng Memorial",
+        "茅以升纪念馆预约",
+        "Mao Yisheng Memorial booking"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "镇江茅以升纪念馆｜茅以升纪念馆预约",
+      "title_en": "Mao Yisheng Memorial · Mao Yisheng Memorial booking",
+      "summary_zh": "九三学社介绍列镇江丹徒区润扬大桥公园内茅以升纪念馆，双休日及团队参观需预约，周一至周五8:00–11:00及12:00–15:30。社员免费，其他票价另问。",
+      "summary_en": "The memorial in Runyang Bridge Park, Dantu District, requires bookings for weekends and groups. Monday to Friday hours are 08:00–11:00 and 12:00–15:30. Free admission is stated for society members.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "镇江茅以升纪念馆 · 茅以升纪念馆预约",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "2023年场馆资料，现行安排另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“周六怎样预约参观？”",
+        "2023年场馆资料，现行安排另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “How do I book a Saturday visit?”",
+        "Show staff in Chinese: \"周六怎样预约参观？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "2023年场馆资料，现行安排另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "镇江茅以升纪念馆",
+        "venue_or_area_en": "Mao Yisheng Memorial",
+        "source_scope": "museum_entry",
+        "item_zh": "茅以升纪念馆预约",
+        "item_en": "Mao Yisheng Memorial booking",
+        "booking_conditions_zh": [
+          "镇江润扬大桥公园内纪念馆双休日及团队参观需预约",
+          "工作日分8:00至11:00和12:00至15:30"
+        ],
+        "show_staff_zh": "周六怎样预约参观？",
+        "staff_question_en": "How do I book a Saturday visit?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.93.gov.cn/lshm-jyjj/776936.html",
+          "tier": "S1",
+          "publisher": "九三学社中央",
+          "excerpt": "镇江润扬大桥公园内纪念馆双休日及团队参观需预约，工作日分8:00至11:00和12:00至15:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f94.booking_rules.gate",
+      "tags": [
+        "承德避暑山庄",
+        "Chengde Mountain Resort",
+        "避暑山庄出园通道",
+        "Mountain Resort exit gates"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "entrance",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "承德避暑山庄｜避暑山庄出园通道",
+      "title_en": "Chengde Mountain Resort · Mountain Resort exit gates",
+      "summary_zh": "承德2024年10月游览须知列游客从丽正门入园，市民从德汇门或万树园门入园，两者均可走城关门或万树园门出园。当前通道另核。",
+      "summary_en": "The October 2024 notice lists Lizheng Gate for tourists and Dehui or Wanshuyuan for residents. Both may exit via Chengguan or Wanshuyuan. Confirm current access.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "承德避暑山庄 · 避暑山庄出园通道",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2024年游览须知，临时出入口另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在还能从城关门出去吗？”",
+        "按2024年游览须知，临时出入口另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I still exit through Chengguan Gate?”",
+        "Show staff in Chinese: \"现在还能从城关门出去吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按2024年游览须知，临时出入口另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "承德避暑山庄",
+        "venue_or_area_en": "Chengde Mountain Resort",
+        "source_scope": "entrance",
+        "item_zh": "避暑山庄出园通道",
+        "item_en": "Mountain Resort exit gates",
+        "booking_conditions_zh": [
+          "承德通知列游客从丽正门入园，市民从德汇门或万树园门入园",
+          "游客和市民均可由城关门或万树园门出园"
+        ],
+        "show_staff_zh": "现在还能从城关门出去吗？",
+        "staff_question_en": "Can I still exit through Chengguan Gate?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.chengde.gov.cn/art/2024/10/8/art_362_1024578.html",
+          "tier": "S1",
+          "publisher": "承德市政府",
+          "excerpt": "承德通知列游客从丽正门入园，市民从德汇门或万树园门入园，游客和市民均可由城关门或万树园门出园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

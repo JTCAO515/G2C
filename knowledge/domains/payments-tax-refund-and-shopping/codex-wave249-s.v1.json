@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave249-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s249.payments_tax_shopping.lenovo-travel",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_lenovo_travel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "个人联想电脑携带回国联保注册材料",
+      "title_en": "Lenovo warranty registration for carried devices",
+      "summary_zh": "联想个人及家庭全球联保中国页列旅游购机携带回国须备购机凭证、旅行证件照片页及签注或出入境盖章页。",
+      "summary_en": "Lenovo’s China consumer warranty page lists purchase proof and travel document pages showing the photograph and visa or entry and exit stamps for carried devices.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "境外旅游购机本人携带回国"
+        ],
+        "limitations": [
+          "不承诺机型覆盖或维修获准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核设备是否含全球联保。"
+      ],
+      "actionable_steps_en": [
+        "Check whether your model has international coverage."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺机型覆盖或维修获准"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "境外旅游购机本人携带回国",
+        "details": [
+          "购机凭证",
+          "旅行证件照片页和签注或出入境盖章页"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://consumerservice.lenovo.com.cn/iws.html",
+          "publisher": "联想中国",
+          "tier": "S1",
+          "excerpt": "联想个人及家庭全球联保中国页列旅游购机携带回国须备购机凭证、旅行证件照片页及签注或出入境盖章页。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "个人联想电脑携带回国联保注册材料",
+        "Lenovo warranty registration for carried devices"
+      ]
+    },
+    {
+      "id": "cdx_s249.payments_tax_shopping.think-support",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_think_support",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Think境外设备在中国大陆送修范围",
+      "title_en": "Think international hardware service",
+      "summary_zh": "联想Think全球联保说明中国大陆提供送修，范围为硬件，不含软件或捆绑操作系统。",
+      "summary_en": "Think international warranty service in mainland China is carry-in hardware service. Software and bundled operating systems are excluded.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "符合联保条件Think产品"
+        ],
+        "limitations": [
+          "不保证到店可立即维修"
+        ]
+      },
+      "actionable_steps_zh": [
+        "检查机型及大陆注册要求。"
+      ],
+      "actionable_steps_en": [
+        "Check model coverage and registration."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证到店可立即维修"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "符合联保条件Think产品",
+        "details": [
+          "中国大陆联保送修",
+          "不含软件及捆绑系统"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://think.lenovo.com.cn/support/htmls/other/detail_1262079812049.html",
+          "publisher": "联想Think",
+          "tier": "S1",
+          "excerpt": "联想Think全球联保说明中国大陆提供送修，范围为硬件，不含软件或捆绑操作系统。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "Think境外设备在中国大陆送修范围",
+        "Think international hardware service"
+      ]
+    }
+  ]
+}

@@ -694,19 +694,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-06-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
       "update_cadence": "semiannual",
-      "title_zh": "中国海关出境纪念品禁限红线：禁止象牙及濒危物种、文物出境须“火漆印”与许可证",
-      "title_en": "China Customs Export Prohibitions for Souvenirs: Zero Ivory/CITES Wildlife & Mandatory Wax Seal for Antiques",
-      "summary_zh": "依据《中华人民共和国禁止、限制进出境物品表》（海关总署令第43号）、《文物进出境审核管理办法》及CITES公约与《野生动物保护法》，外籍旅客在华购买艺术品、古玩或传统工艺纪念品出境时必须严守两条高压红线：（1）象牙及濒危野生动植物制品（含象牙雕件/字画象牙轴、犀角、穿山甲鳞片、玳瑁、红珊瑚、部分濒危红木与沉香等）除持有国家濒管办合法允许进出口证明书外，绝对禁止携带或邮寄进出境；（2）中国对珍贵文物禁止出境，一般文物（通常涉及1949年以前旧物等法定审核年代标准）限制出境——必须提前经文物进出境审核机构鉴定准许、加盖完好“文物出境火漆标识（火漆印）”并凭《文物出境许可证》交海关验放；建国后制作的现代工艺瓷器/字画复仿制品不属于文物范畴，保留正规发票即可自用合理携带。",
-      "summary_en": "Under GACC Order No. 43 (List of Prohibited and Restricted Articles), the Administrative Measures for Cultural Relics Entry/Exit Review, and CITES regulations, travelers buying souvenirs or art in China must observe two strict export red lines: (1) Ivory and endangered species products (ivory carvings/scroll rollers, rhino horn, pangolin, hawksbill tortoiseshell, protected coral/rosewood, etc.) are strictly prohibited from import/export without a valid CITES permit—violations trigger confiscation and criminal prosecution; (2) Precious cultural relics are banned from export and ordinary antiques/cultural relics are restricted—they MUST be pre-approved by a Cultural Relics Entry-Exit Review Office, stamped with an intact official wax seal (火漆印), and accompanied by a Cultural Relics Export Permit. Modern post-1949 crafts and museum replicas are not cultural relics and can be exported freely in reasonable personal quantities with receipts.",
+      "title_zh": "文物出境审核与象牙、濒危物种制品风险",
+      "title_en": "Cultural relic export review and ivory or protected species restrictions",
+      "summary_zh": "文物出境应先经审核。获准出境的文物由审核机构标明出境标识、发放许可证，海关查验标识后凭许可证放行。中国已停止商业性加工销售象牙及制品。涉及濒危物种材料时先核实适用限制，避免购买或携运。",
+      "summary_en": "Cultural relics require export review. Approved items receive an export mark and permit. Customs checks the mark and releases the item against the permit. China has stopped commercial ivory processing and sales. Check restrictions on protected materials and avoid purchasing or transporting such items.",
       "applicability": {
         "who": "在华逛古玩市场（如潘家园、东台路旧货等）、艺术画廊、中药材店或瓷器工作室的外籍旅客",
         "when": "购买高价值艺术品/古玩前及携带或邮寄离境时",
         "conditions": [
-          "凡商家宣称为“清代/民国/百年老物件”的瓷器、玉器、字画、铜器或旧家具，出境前均须向省级文物进出境审核管理处申请鉴定核验",
-          "海运/空运邮寄或随身托运贵重中药材（如冬虫夏草、野山参、麝香成分制品等）亦受中国海关及目的国动植物检疫双重管制"
+          "拟携带古玩、字画或旧物出境时，先核实是否须经文物出境审核。",
+          "核实材料及目的地限制。"
         ],
         "limitations": [
           "即便某物品在中国合法允许出境（如部分传统草药或食品干货），抵达澳大利亚、新西兰、美国、欧盟等国时仍可能被目的国生物安全海关没收或罚款"
@@ -714,32 +714,26 @@
       },
       "actionable_steps_zh": [
         "绝对不要购买任何宣称含有象牙（包括“古董象牙”或“旧象牙画轴”）、犀角、玳瑁、虎骨、穿山甲、野生红珊瑚或来源不明的濒危动植物原料工艺品。",
-        "如果购买当代景德镇瓷器、现代书画或博物馆官方文创复仿制品，务必要求商家开具明确标注“现代工艺品/当代作品”的正规发票，避免出境海关误判为未经鉴定的文物。",
-        "如确实在合法文物商店购入拟携带出境的一般文物，必须由商店或本人提前送交当地国家文物局授权的文物进出境审核机构鉴定，确认加贴完好火漆印并取得《文物出境许可证》，出境走红色通道交海关查验。"
+        "购买工艺品时留存发票并向审核机构核实是否需办理手续。",
+        "按文物进出境审核机构要求办理审核，获准后凭出境标识和许可证向海关申报。"
       ],
       "actionable_steps_en": [
         "Never buy any item claimed to contain ivory (including 'antique' ivory or scroll rollers), rhino horn, tortoiseshell, pangolin, or uncertified CITES-listed timber/coral/wildlife materials.",
-        "When buying modern Jingdezhen ceramics, contemporary calligraphy, or museum replicas, obtain an official invoice clearly describing the piece as contemporary craft so Customs does not mistake it for an uncertified antique.",
-        "For any genuine antique from a licensed relic dealer, ensure it undergoes official Cultural Relics Entry-Exit Review, receives an intact red wax seal (火漆印) and Export Permit, and is declared in the Red Channel upon exit."
+        "Keep receipts and ask the review authority whether the item requires clearance.",
+        "Seek official review. For approved relics, present the export mark and permit to Customs."
       ],
       "pitfalls_or_warnings": [
-        "切勿轻信古玩摊贩“这是老物件但你塞行李箱里海关看不出来”的怂恿——私带未经鉴定许可的真文物出境涉嫌走私文物罪；而若对方卖的是现代做旧赝品，则属于消费欺诈！",
-        "购买含濒危动植物成分的传统纪念品或贵重中药材不仅违反中国海关出口管制，在欧美澳新入境时也极易触发高额检疫罚款。"
+        "商家标签和发票不能代替法定审核手续。",
+        "涉及受保护动植物制品时核实出入境限制。"
       ],
       "structured_facts": {
-        "ivory_and_cites_ban": "绝对禁止无证贸易、携带或邮寄进出境（查获即没收，情节严重追究刑事责任）",
+        "ivory_and_cites_ban": "中国停止商业性加工销售象牙及制品，另核出入境限制。",
         "precious_cultural_relics_export": "严禁出境",
-        "ordinary_cultural_relics_requirement": "须经文物进出境审核机构鉴定准许、加盖完好火漆标识（火漆印）并持《文物出境许可证》交海关验放",
-        "modern_post_1949_crafts_status": "不属于文物范畴，合理自用可携带出境（建议保留发票，必要时可开具文物复仿制品证明）",
-        "customs_order_reference": "海关总署令第43号《中华人民共和国禁止、限制进出境物品表》"
+        "ordinary_cultural_relics_requirement": "审核获准后由审核机构标明出境标识并发放许可证，海关查验标识后凭许可证放行。",
+        "modern_post_1949_crafts_status": null,
+        "customs_order_reference": null
       },
       "sources": [
-        {
-          "url": "https://www.nhc.gov.cn/bgt/gwywj2/201612/3773cd8b3f1d4d1881ada0c0f47f88d2.shtml",
-          "publisher": "国务院办公厅（国家卫健委政务公开转发：全面停止商业性加工销售象牙及制品通知）",
-          "tier": "S1",
-          "excerpt": "官方明确全面禁止商业性加工销售象牙及制品活动，严禁违法交易与携带。"
-        },
         {
           "url": "https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201204_905298.html",
           "publisher": "中华人民共和国文化和旅游部官网（《文物进出境审核管理办法》）",
@@ -747,10 +741,10 @@
           "excerpt": "法定明确文物出境审核程序、火漆标识（火漆印）加盖、《文物出境许可证》核发及复仿制品区分规则。"
         },
         {
-          "url": "https://npc.chinaport.gov.cn/npcdeclhome/home/pages/notice/%E7%AE%A1%E9%99%90%E7%9B%AE%E5%BD%95.html",
-          "publisher": "中国国际贸易单一窗口（海关总署令第43号管限目录）",
-          "tier": "S1",
-          "excerpt": "正式列明珍贵文物、濒危动植物禁止出境，一般文物、贵重中药材、金银及货币限制出境。"
+          "url": "https://www.forestry.gov.cn/c/www/gwywj/57561.jhtml",
+          "publisher": "国家林业和草原局转载国务院办公厅通知",
+          "excerpt": "自2017年12月31日前全面停止商业性加工销售象牙及制品。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

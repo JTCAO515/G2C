@@ -1,0 +1,851 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave42-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f43.food_and_allergens.sanxian",
+      "tags": [
+        "赣州安远",
+        "Anyuan",
+        "安远三鲜粉",
+        "Anyuan sanxian noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州安远｜安远三鲜粉",
+      "title_en": "Anyuan · Anyuan sanxian noodles",
+      "summary_zh": "安远三鲜为猪小肠、猪肝、猪瘦肉。当地米粉配三鲜浓汤，另有把汤料浇在粉皮丝上的做法。只吃碗里的粉仍会接触猪肉汤。",
+      "summary_en": "The three ingredients are pork intestine, pork liver and lean pork. One version pours the broth and meat over rice sheets. Eating only the noodles from the prepared bowl still exposes them to pork broth.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣州安远 · 安远三鲜粉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "限安远介绍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“三鲜汤已经煮过猪肝和小肠吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has the broth already cooked with pork liver and intestine?”",
+        "Show staff in Chinese: \"三鲜汤已经煮过猪肝和小肠吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限安远介绍。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州安远",
+        "venue_or_area_en": "Anyuan",
+        "source_scope": "regional_example",
+        "item_zh": "安远三鲜粉",
+        "item_en": "Anyuan sanxian noodles",
+        "documented_components_zh": [
+          "安远三鲜为猪小肠、猪肝、猪瘦肉",
+          "当地米粉配三鲜浓汤，另有粉皮丝做法"
+        ],
+        "show_staff_zh": "三鲜汤已经煮过猪肝和小肠吗？",
+        "staff_question_en": "Has the broth already cooked with pork liver and intestine?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "三鲜汤已经煮过猪肝和小肠吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c105130/202003/0b2580a43ef2444bb07555558e73b962.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "安远三鲜为猪小肠、猪肝、猪瘦肉，当地米粉配三鲜浓汤，另有粉皮丝做法。"
+        },
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c111948/202510/130ded96e02b48558fd613f9a8d09208.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "安远三鲜粉用粉皮丝，另列猪肝、小肠和瘦肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.fake-swallow",
+      "tags": [
+        "赣州安远",
+        "Anyuan",
+        "假燕",
+        "Jia yan"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州安远｜假燕",
+      "title_en": "Anyuan · Jia yan",
+      "summary_zh": "假燕形似粉丝，主料为鱼肉、山薯粉和泉水，传统配菜列肉丝、鸡蛋及萝卜，另有猪肉丝、肉丸子、海带等版本。",
+      "summary_en": "The strands use fish, yam starch and spring water. Accompaniments include shredded meat, egg and radish. Other versions include pork strips, meatballs and kelp.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣州安远 · 假燕",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "配菜随版本变动。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份假燕的粉丝有鱼肉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do the strands contain fish?”",
+        "Show staff in Chinese: \"这份假燕的粉丝有鱼肉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "配菜随版本变动。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州安远",
+        "venue_or_area_en": "Anyuan",
+        "source_scope": "regional_example",
+        "item_zh": "假燕",
+        "item_en": "Jia yan",
+        "documented_components_zh": [
+          "形似粉丝，主料为鱼肉、山薯粉和泉水",
+          "传统配菜列肉丝、鸡蛋和萝卜，另有猪肉丝和肉丸子等版本"
+        ],
+        "show_staff_zh": "这份假燕的粉丝有鱼肉吗？",
+        "staff_question_en": "Do the strands contain fish?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份假燕的粉丝有鱼肉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c105130/202003/0b2580a43ef2444bb07555558e73b962.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "主料列鱼肉、山薯粉及泉水，另有猪肉丝、肉丸子和海带等配菜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.niangban",
+      "tags": [
+        "赣州安远",
+        "Anyuan",
+        "客家酿粄",
+        "Stuffed Hakka rice cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州安远｜客家酿粄",
+      "title_en": "Anyuan · Stuffed Hakka rice cakes",
+      "summary_zh": "安远县在客家酿粄起源故事中说用米粉代替面粉，馅料可荤可素。实际粄皮是否混粉需查当批。",
+      "summary_en": "The Anyuan origin story describes rice flour replacing wheat flour. Both meat and vegetarian fillings are mentioned. Check the actual wrapper for other flours.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣州安远 · 客家酿粄",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "现售配比另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这批粄皮掺小麦吗？馅料是素的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the wrapper contain wheat? Is the filling vegetarian?”",
+        "Show staff in Chinese: \"这批粄皮掺小麦吗？馅料是素的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "现售配比另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州安远",
+        "venue_or_area_en": "Anyuan",
+        "source_scope": "regional_example",
+        "item_zh": "客家酿粄",
+        "item_en": "Stuffed Hakka rice cakes",
+        "documented_components_zh": [
+          "传统包皮以米粉替代面粉",
+          "馅料有荤素选择"
+        ],
+        "show_staff_zh": "这批粄皮掺小麦吗？馅料是素的吗？",
+        "staff_question_en": "Does the wrapper contain wheat? Is the filling vegetarian?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这批粄皮掺小麦吗",
+          "馅料是素的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c105130/202003/0b2580a43ef2444bb07555558e73b962.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "传统包皮以米粉替代面粉，馅料有荤素选择。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.pearl",
+      "tags": [
+        "赣州安远",
+        "Anyuan",
+        "圆粉",
+        "Pearl rice noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州安远｜圆粉",
+      "title_en": "Anyuan · Pearl rice noodles",
+      "summary_zh": "安远北部圆粉又称珍珠粉。安远县介绍原文写“晚灿米”，成品呈白色小颗粒，煮熟后透明。具体米种另核。",
+      "summary_en": "In northern Anyuan, yuanfen or pearl noodles are made from rice. The county describes white pearl-like grains that become transparent when cooked. Check the exact rice variety separately.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣州安远 · 圆粉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "只适用该地食品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“珍珠粉是大米做的吗？加了别的粉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this made from rice? Is other starch added?”",
+        "Show staff in Chinese: \"珍珠粉是大米做的吗？加了别的粉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只适用该地食品。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州安远",
+        "venue_or_area_en": "Anyuan",
+        "source_scope": "regional_example",
+        "item_zh": "圆粉",
+        "item_en": "Pearl rice noodles",
+        "documented_components_zh": [
+          "安远北部圆粉又称珍珠粉",
+          "县政府介绍列大米原料，颗粒洁白，煮熟后透明"
+        ],
+        "show_staff_zh": "珍珠粉是大米做的吗？加了别的粉吗？",
+        "staff_question_en": "Is this made from rice? Is other starch added?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "珍珠粉是大米做的吗",
+          "加了别的粉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c105130/202003/0b2580a43ef2444bb07555558e73b962.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "安远北部圆粉又称珍珠粉，原文写晚灿米，颗粒洁白，熟后透明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.tangpi",
+      "tags": [
+        "赣州安远",
+        "Anyuan",
+        "烫皮",
+        "Rice sheets"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州安远｜烫皮",
+      "title_en": "Anyuan · Rice sheets",
+      "summary_zh": "安远烫皮又称粉皮、铁板干，用大米浸泡磨浆蒸制，晒干后可煎炒蒸煮。",
+      "summary_en": "Tangpi is also called fenpi or tieban gan. Rice is soaked, ground and steamed. Dried sheets can be fried, steamed or boiled.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣州安远 · 烫皮",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不推及其他地区粉皮。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“烫皮用什么油煎？加肉汤了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What frying oil is used? Is meat broth added?”",
+        "Show staff in Chinese: \"烫皮用什么油煎？加肉汤了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推及其他地区粉皮。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州安远",
+        "venue_or_area_en": "Anyuan",
+        "source_scope": "regional_example",
+        "item_zh": "烫皮",
+        "item_en": "Rice sheets",
+        "documented_components_zh": [
+          "安远烫皮又称粉皮、铁板干",
+          "用大米浸泡磨浆蒸制，晒干后可煎炒蒸煮"
+        ],
+        "show_staff_zh": "烫皮用什么油煎？加肉汤了吗？",
+        "staff_question_en": "What frying oil is used? Is meat broth added?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "烫皮用什么油煎",
+          "加肉汤了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c105130/202003/0b2580a43ef2444bb07555558e73b962.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "安远烫皮又称粉皮、铁板干，用大米浸泡磨浆蒸制，晒干后可煎炒蒸煮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.loach",
+      "tags": [
+        "赣州安远",
+        "Anyuan",
+        "泥鳅粄",
+        "Loach-shaped snack"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州安远｜泥鳅粄",
+      "title_en": "Anyuan · Loach-shaped rice snack",
+      "summary_zh": "名称来自形状像泥鳅，当地介绍配荤汤，未列鱼肉成分。",
+      "summary_en": "The name refers to the loach-like shape. The local description pairs it with meat broth but does not identify the ingredients of the snack itself. Ask whether it contains fish.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣州安远 · 泥鳅粄",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "汤底肉种另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“粄里有鱼肉吗？汤用什么肉熬？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there fish in the cake? What meat is in the broth?”",
+        "Show staff in Chinese: \"粄里有鱼肉吗？汤用什么肉熬？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "汤底肉种另问。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州安远",
+        "venue_or_area_en": "Anyuan",
+        "source_scope": "regional_example",
+        "item_zh": "泥鳅粄",
+        "item_en": "Loach-shaped snack",
+        "documented_components_zh": [
+          "名称来自形状像泥鳅",
+          "当地介绍配荤汤，未列鱼肉成分"
+        ],
+        "show_staff_zh": "粄里有鱼肉吗？汤用什么肉熬？",
+        "staff_question_en": "Is there fish in the cake? What meat is in the broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "粄里有鱼肉吗",
+          "汤用什么肉熬"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ay.gov.cn/ayzf/c105130/202003/0b2580a43ef2444bb07555558e73b962.shtml",
+          "tier": "S1",
+          "publisher": "安远县政府",
+          "excerpt": "名称来自形状像泥鳅，当地介绍配荤汤，未列鱼肉成分。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.moon",
+      "tags": [
+        "兴国黄隆顺",
+        "Huanglongshun",
+        "四星望月米粉鱼",
+        "Xingguo steamed fish"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "兴国黄隆顺｜四星望月米粉鱼",
+      "title_en": "Huanglongshun · Xingguo steamed fish",
+      "summary_zh": "黄隆顺档案的“月亮”是草鱼配粉干蒸制，鱼片和粉干都拌辣椒酱。卤汁用肉汤、酱油和辣椒酱等煮沸，以薯粉水勾稀芡。",
+      "summary_en": "The centrepiece uses steamed grass carp and rice noodles. Both use chilli paste. The gravy uses meat stock, soy sauce and chilli paste, thickened lightly with a starch slurry.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "兴国黄隆顺 · 四星望月米粉鱼",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "限品牌档案。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“卤汁用什么肉汤？鱼和粉都加辣椒了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What meat stock is in the gravy? Is chilli in both fish and noodles?”",
+        "Show staff in Chinese: \"卤汁用什么肉汤？鱼和粉都加辣椒了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限品牌档案。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "兴国黄隆顺",
+        "venue_or_area_en": "Huanglongshun",
+        "source_scope": "heritage",
+        "item_zh": "四星望月米粉鱼",
+        "item_en": "Xingguo steamed fish",
+        "documented_components_zh": [
+          "黄隆顺档案的月亮是草鱼配粉干蒸制",
+          "鱼片和粉干都用辣椒酱，另以肉汤调卤汁"
+        ],
+        "show_staff_zh": "卤汁用什么肉汤？鱼和粉都加辣椒了吗？",
+        "staff_question_en": "What meat stock is in the gravy? Is chilli in both fish and noodles?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "卤汁用什么肉汤",
+          "鱼和粉都加辣椒了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/49c384d0b71441a9a233594ea0e9061b",
+          "tier": "S1",
+          "publisher": "商务部",
+          "excerpt": "黄隆顺档案的月亮是草鱼配粉干蒸制，鱼片和粉干都用辣椒酱，另以肉汤调卤汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.yilong",
+      "tags": [
+        "常州义隆",
+        "Yilong",
+        "义隆素火腿",
+        "Yilong vegetarian ham"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "常州义隆｜义隆素火腿",
+      "title_en": "Yilong · Yilong vegetarian ham",
+      "summary_zh": "常州义隆以大豆制豆腐皮，加多种配料，卷制捆扎后蒸熟放凉。",
+      "summary_en": "Yilong uses soy bean curd sheets, seasoned, rolled, tied, steamed and cooled.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "常州义隆 · 义隆素火腿",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "调味明细另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“素火腿的调味里有酒或蛋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the seasoning contain wine or egg?”",
+        "Show staff in Chinese: \"素火腿的调味里有酒或蛋吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "调味明细另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "常州义隆",
+        "venue_or_area_en": "Yilong",
+        "source_scope": "heritage",
+        "item_zh": "义隆素火腿",
+        "item_en": "Yilong vegetarian ham",
+        "documented_components_zh": [
+          "常州义隆以大豆制豆腐皮",
+          "加多种配料，卷制捆扎后蒸熟放凉"
+        ],
+        "show_staff_zh": "素火腿的调味里有酒或蛋吗？",
+        "staff_question_en": "Does the seasoning contain wine or egg?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "素火腿的调味里有酒或蛋吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/213c99df0bbc47da8ce4cf858340a294",
+          "tier": "S1",
+          "publisher": "商务部",
+          "excerpt": "常州义隆以大豆制豆腐皮，加多种配料，卷制捆扎后蒸熟放凉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.fried",
+      "tags": [
+        "赣南",
+        "Southern Jiangxi",
+        "炸果子",
+        "Fried New Year snacks"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣南｜炸果子",
+      "title_en": "Southern Jiangxi · Fried New Year snacks",
+      "summary_zh": "赣南炸果子是年节油炸面粉小吃统称，有甜咸两味，形状包括圆形和麻花形。",
+      "summary_en": "This New Year term covers fried flour snacks in sweet and savoury versions, including round and twisted shapes.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣南 · 炸果子",
+          "仅限赣州市档案馆所载赣南年俗，实物配料另核。"
+        ],
+        "limitations": [
+          "仅为年俗记录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“面团用什么粉？炸锅还炸肉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What flour is used? Is meat fried in the same oil?”",
+        "Show staff in Chinese: \"面团用什么粉？炸锅还炸肉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为年俗记录。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣南",
+        "venue_or_area_en": "Southern Jiangxi",
+        "source_scope": "regional_example",
+        "item_zh": "炸果子",
+        "item_en": "Fried New Year snacks",
+        "documented_components_zh": [
+          "赣南炸果子是年节油炸面粉小吃统称",
+          "有甜咸两味，形状包括圆形和麻花形"
+        ],
+        "show_staff_zh": "面团用什么粉？炸锅还炸肉吗？",
+        "staff_question_en": "What flour is used? Is meat fried in the same oil?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "面团用什么粉",
+          "炸锅还炸肉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dag.ganzhou.gov.cn/gzdaj/c102013/202102/297698efb1a346799b614414846feb99.shtml",
+          "tier": "S1",
+          "publisher": "赣州市档案馆",
+          "excerpt": "赣南炸果子是年节油炸面粉小吃统称，有甜咸两味，形状包括圆形和麻花形。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f43.food_and_allergens.cured",
+      "tags": [
+        "赣南",
+        "Southern Jiangxi",
+        "赣南腊货",
+        "Cured foods"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣南｜赣南腊货",
+      "title_en": "Southern Jiangxi · Cured foods",
+      "summary_zh": "赣南年俗列盐腌晒制，除腊肉外还有腊鱼、腊鸡、板鸭和腊牛肉巴。",
+      "summary_en": "The local account describes salt curing and drying, with fish, chicken, duck and beef among the varieties.",
+      "applicability": {
+        "who": "核对招牌菜与地方做法的旅客",
+        "when": "下单前",
+        "conditions": [
+          "赣南 · 赣南腊货",
+          "仅限赣州市档案馆所载赣南年俗，实物配料另核。"
+        ],
+        "limitations": [
+          "具体包装和共线待核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这包腊货是什么肉？和猪肉一起腌吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which meat is in this pack? Is it cured alongside pork?”",
+        "Show staff in Chinese: \"这包腊货是什么肉？和猪肉一起腌吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "具体包装和共线待核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣南",
+        "venue_or_area_en": "Southern Jiangxi",
+        "source_scope": "regional_example",
+        "item_zh": "赣南腊货",
+        "item_en": "Cured foods",
+        "documented_components_zh": [
+          "赣南年俗列盐腌晒制",
+          "除腊肉外还有腊鱼、腊鸡、板鸭和腊牛肉巴"
+        ],
+        "show_staff_zh": "这包腊货是什么肉？和猪肉一起腌吗？",
+        "staff_question_en": "Which meat is in this pack? Is it cured alongside pork?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这包腊货是什么肉",
+          "和猪肉一起腌吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dag.ganzhou.gov.cn/gzdaj/c102013/202102/297698efb1a346799b614414846feb99.shtml",
+          "tier": "S1",
+          "publisher": "赣州市档案馆",
+          "excerpt": "赣南年俗列盐腌晒制，除腊肉外还有腊鱼、腊鸡、板鸭和腊牛肉巴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

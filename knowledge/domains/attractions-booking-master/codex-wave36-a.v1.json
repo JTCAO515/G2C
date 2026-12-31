@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave36-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a37.booking_rules.detian-drive",
+      "domain": "booking_rules",
+      "subtopic": "detian-drive",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德天跨国瀑布 明仕田园转场",
+      "title_en": "Transferring to Mingshi at Detian Waterfall",
+      "summary_zh": "文旅部线路把德天瀑布与明仕田园列为不同景区，车程约60公里。自驾参考约一小时，分别核实预约与回程。",
+      "summary_en": "The ministry lists Detian and Mingshi as separate stops about 60 km apart by road. Allow about an hour to drive and check each booking and return separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "明仕田园转场",
+        "conditions": [
+          "德天跨国瀑布 明仕田园转场"
+        ],
+        "limitations": [
+          "2022线路参考，未核联票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文旅部线路把德天瀑布与明仕田园列为不同景区，车程约60公里。",
+        "自驾参考约一小时，分别核实预约与回程。"
+      ],
+      "actionable_steps_en": [
+        "The ministry lists Detian and Mingshi as separate stops about 60 km apart by road.",
+        "Allow about an hour to drive and check each booking and return separately."
+      ],
+      "pitfalls_or_warnings": [
+        "2022线路参考，未核联票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "德天跨国瀑布",
+        "venue_en": "Detian Waterfall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "德天跨国瀑布 明仕田园转场",
+        "notice_date": "2022-04-25",
+        "source_dates": [
+          {
+            "notice_date": "2022-04-25",
+            "page_date": "2022-04-25"
+          }
+        ],
+        "distance_km": 60
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/guangxi/detail/1523.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "德天瀑布景区距明仕田园景区约60公里"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "德天跨国瀑布",
+        "Detian Waterfall"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.huashan-site",
+      "domain": "booking_rules",
+      "subtopic": "huashan-site",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁明花山景区 凭祥出发区分关楼和岩画",
+      "title_en": "Two destinations from Pingxiang at Ningming Huashan",
+      "summary_zh": "友谊关距凭祥市区约15公里，宁明花山约50公里。去岩画景区按宁明花山查车与游览预约。",
+      "summary_en": "Friendship Pass is about 15 km from Pingxiang. Ningming Huashan is about 50 km away. Check transport and bookings for Ningming Huashan specifically.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "凭祥出发区分关楼和岩画",
+        "conditions": [
+          "宁明花山景区 凭祥出发区分关楼和岩画"
+        ],
+        "limitations": [
+          "不保证游船或联票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "友谊关距凭祥市区约15公里，宁明花山约50公里。",
+        "去岩画景区按宁明花山查车与游览预约。"
+      ],
+      "actionable_steps_en": [
+        "Friendship Pass is about 15 km from Pingxiang. Ningming Huashan is about 50 km away.",
+        "Check transport and bookings for Ningming Huashan specifically."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证游船或联票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "宁明花山景区",
+        "venue_en": "Ningming Huashan",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "宁明花山景区 凭祥出发区分关楼和岩画",
+        "notice_date": "2022-04-25",
+        "source_dates": [
+          {
+            "notice_date": "2022-04-25",
+            "page_date": "2022-04-25"
+          }
+        ],
+        "km": [
+          15,
+          50
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/guangxi/detail/1523.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "凭祥市区距宁明花山景区约50公里"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "宁明花山景区",
+        "Ningming Huashan"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.nishan",
+      "domain": "booking_rules",
+      "subtopic": "nishan",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼山孔庙 孔庙与尼山孔庙",
+      "title_en": "Two Confucius temples at Nishan Confucius Temple",
+      "summary_zh": "尼山孔庙在曲阜东南约28公里的尼山东麓。济宁公示表另列该景点，三孔联票所列七处未含尼山孔庙。",
+      "summary_en": "Nishan Confucius Temple is about 28 km southeast of Qufu. It has its own listing outside the seven sites named in the Three Sites pass.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "孔庙与尼山孔庙",
+        "conditions": [
+          "尼山孔庙 孔庙与尼山孔庙"
+        ],
+        "limitations": [
+          "表未注明最新票价，另核预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尼山孔庙在曲阜东南约28公里的尼山东麓。",
+        "济宁公示表另列该景点，三孔联票所列七处未含尼山孔庙。"
+      ],
+      "actionable_steps_en": [
+        "Nishan Confucius Temple is about 28 km southeast of Qufu.",
+        "It has its own listing outside the seven sites named in the Three Sites pass."
+      ],
+      "pitfalls_or_warnings": [
+        "表未注明最新票价，另核预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "尼山孔庙",
+        "venue_en": "Nishan Confucius Temple",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "尼山孔庙 孔庙与尼山孔庙",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "listed_in_pass": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/attach/0/afb4079803214f1aa30547b7ce4d0d53.pdf#page=2",
+          "publisher": "济宁市人民政府",
+          "tier": "S1",
+          "excerpt": "曲阜市东南约28公里处的尼山东麓"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "尼山孔庙",
+        "Nishan Confucius Temple"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.qufu-lin",
+      "domain": "booking_rules",
+      "subtopic": "qufu-lin",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜三孔 只去孟母林",
+      "title_en": "Visiting Mencius’s mother’s burial site at Qufu Three Confucian Sites",
+      "summary_zh": "公示表列孟母林、少昊陵、颜庙和周公庙免费开放。只去这些点先核各自登记方式，三孔另有单票。",
+      "summary_en": "The published list marks Mengmulin, Shaohao Tomb, Yan Temple and Duke of Zhou Temple as free. Check registration separately. The Three Sites also have single tickets.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "只去孟母林",
+        "conditions": [
+          "曲阜三孔 只去孟母林"
+        ],
+        "limitations": [
+          "未证明免费景区免预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "公示表列孟母林、少昊陵、颜庙和周公庙免费开放。",
+        "只去这些点先核各自登记方式，三孔另有单票。"
+      ],
+      "actionable_steps_en": [
+        "The published list marks Mengmulin, Shaohao Tomb, Yan Temple and Duke of Zhou Temple as free.",
+        "Check registration separately. The Three Sites also have single tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明免费景区免预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "曲阜三孔",
+        "venue_en": "Qufu Three Confucian Sites",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "曲阜三孔 只去孟母林",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_sites": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/attach/0/afb4079803214f1aa30547b7ce4d0d53.pdf#page=2",
+          "publisher": "济宁市人民政府",
+          "tier": "S1",
+          "excerpt": "颜庙、周公庙、少昊陵、孟母林4个景点免费开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "曲阜三孔",
+        "Qufu Three Confucian Sites"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.six-days",
+      "domain": "booking_rules",
+      "subtopic": "six-days",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "嘉峪关关城景区 逢六限量票",
+      "title_en": "Limited winter offer at Jiayuguan Pass",
+      "summary_zh": "至2027年3月31日，每月6日、16日、26日线上限时发关城门票。每日限66张，查官方活动时间和适用日。",
+      "summary_en": "The pass offers limited online tickets on the 6th, 16th and 26th through 31 March 2027. Only 66 tickets per offer day. Verify sale and visit dates.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "逢六限量票",
+        "conditions": [
+          "嘉峪关关城景区 逢六限量票"
+        ],
+        "limitations": [
+          "未列具体开售时刻或观光车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至2027年3月31日，每月6日、16日、26日线上限时发关城门票。",
+        "每日限66张，查官方活动时间和适用日。"
+      ],
+      "actionable_steps_en": [
+        "The pass offers limited online tickets on the 6th, 16th and 26th through 31 March 2027.",
+        "Only 66 tickets per offer day. Verify sale and visit dates."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体开售时刻或观光车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 逢六限量票",
+        "notice_date": "2026-12-01",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-01",
+            "page_date": "2026-12-01"
+          }
+        ],
+        "effective_from": "2026-12-01",
+        "effective_through": "2027-03-31",
+        "daily": 66
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "每月6日、16日、26日，关城景区线上平台限时开启门票秒杀通道"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关关城景区",
+        "Jiayuguan Pass"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.fantawild",
+      "domain": "booking_rules",
+      "subtopic": "fantawild",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "方特丝路神画 春节预售期",
+      "title_en": "Lunar New Year advance sale at Fantawild Silk Road",
+      "summary_zh": "方特丝路神画2027年1月9日至2月5日预售正月初一至十六门票。官方平台列提前购票8.5折，核对场次和日期。",
+      "summary_en": "The advance sale runs 9 January to 5 February 2027 for lunar days one through sixteen. Official channels advertise 15% off. Confirm the selected date.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "春节预售期",
+        "conditions": [
+          "方特丝路神画 春节预售期"
+        ],
+        "limitations": [
+          "不推断关城票适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "方特丝路神画2027年1月9日至2月5日预售正月初一至十六门票。",
+        "官方平台列提前购票8.5折，核对场次和日期。"
+      ],
+      "actionable_steps_en": [
+        "The advance sale runs 9 January to 5 February 2027 for lunar days one through sixteen.",
+        "Official channels advertise 15% off. Confirm the selected date."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断关城票适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "方特丝路神画",
+        "venue_en": "Fantawild Silk Road",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "方特丝路神画 春节预售期",
+        "notice_date": "2026-12-01",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-01",
+            "page_date": "2026-12-01"
+          }
+        ],
+        "effective_from": "2027-01-09",
+        "effective_through": "2027-02-05"
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "2027年1月9日至2月5日"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "方特丝路神画",
+        "Fantawild Silk Road"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.wine-air",
+      "domain": "booking_rules",
+      "subtopic": "wine-air",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫轩葡萄酒庄园 航空到访凭证",
+      "title_en": "Arriving by air at Zixuan Winery",
+      "summary_zh": "嘉峪关冬春惠民公告列航空来嘉游客凭本人乘机凭证免费游览紫轩葡萄酒庄园。公告未明确包含品酒，另核参观日期及预约流程。",
+      "summary_en": "Jiayuguan’s winter and spring promotion offers free winery visits to air arrivals with their own flight proof. It does not confirm tastings. Check dates and booking arrangements.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "航空到访凭证",
+        "conditions": [
+          "紫轩葡萄酒庄园 航空到访凭证"
+        ],
+        "limitations": [
+          "不推断火车票、关城门票或品酒适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "冬航季公告列航空来嘉游客可凭本人乘机凭证免费游览紫轩葡萄酒庄园。",
+        "另核参观日期及预约流程。"
+      ],
+      "actionable_steps_en": [
+        "The winter aviation notice offers free winery visits to air arrivals with their own flight proof.",
+        "Check the visit date and booking procedure separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断火车票、关城门票或品酒适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫轩葡萄酒庄园",
+        "venue_en": "Zixuan Winery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫轩葡萄酒庄园 航空到访凭证",
+        "notice_date": "2026-12-01",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-01",
+            "page_date": "2026-12-01"
+          }
+        ],
+        "proof": "乘机凭证",
+        "reservation": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "凭本人乘机凭证可免费游览紫轩葡萄酒庄园"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reservation"
+      ],
+      "tags": [
+        "紫轩葡萄酒庄园",
+        "Zixuan Winery"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.getu",
+      "domain": "booking_rules",
+      "subtopic": "getu",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫云格凸河风景区 门票交通与游船",
+      "title_en": "Admission and boat fares at Getu River",
+      "summary_zh": "省表列门票50元，观光车全程10元，游船45元。先查所选线路及当天船班。",
+      "summary_en": "The provincial list shows CNY 50 for admission, 10 for the full shuttle and 45 for the boat. Check your chosen route and boat departures first.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "门票交通与游船",
+        "conditions": [
+          "紫云格凸河风景区 门票交通与游船"
+        ],
+        "limitations": [
+          "价格截至2025年12月底，现价另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "省表列门票50元，观光车全程10元，游船45元。",
+        "先查所选线路及当天船班。"
+      ],
+      "actionable_steps_en": [
+        "The provincial list shows CNY 50 for admission, 10 for the full shuttle and 45 for the boat.",
+        "Check your chosen route and boat departures first."
+      ],
+      "pitfalls_or_warnings": [
+        "仅按省级价格清单核对分项，现价另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫云格凸河风景区",
+        "venue_en": "Getu River",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫云格凸河风景区 门票交通与游船",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "price_as_of": null
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2",
+          "publisher": "贵州省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "景区名称 紫云格凸河风景区"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "紫云格凸河风景区",
+        "Getu River"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.driving",
+      "domain": "booking_rules",
+      "subtopic": "driving",
+      "cities": [
+        "urumqi",
+        "kashgar",
+        "turpan",
+        "altay",
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新疆景区自驾 自驾服务费按车辆核算",
+      "title_en": "Vehicle service charges at Xinjiang scenic drives",
+      "summary_zh": "新疆收自驾服务费的4A级及以上景区按车辆核定座位计费。五座及以下上限120元每车，六至七座180元每车，另核准入。",
+      "summary_en": "Participating 4A and higher sites charge by the vehicle’s registered capacity. Caps are CNY 120 for up to five seats and 180 for six or seven. Check access separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "自驾服务费按车辆核算",
+        "conditions": [
+          "新疆景区自驾 自驾服务费按车辆核算"
+        ],
+        "limitations": [
+          "仅自驾服务费，不含门票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "新疆收自驾服务费的4A级及以上景区按车辆核定座位计费。",
+        "五座及以下上限120元每车，六至七座180元每车，另核准入。"
+      ],
+      "actionable_steps_en": [
+        "Participating 4A and higher sites charge by the vehicle’s registered capacity.",
+        "Caps are CNY 120 for up to five seats and 180 for six or seven. Check access separately."
+      ],
+      "pitfalls_or_warnings": [
+        "仅自驾服务费，不含门票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "新疆景区自驾",
+        "venue_en": "Xinjiang scenic drives",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "新疆景区自驾 自驾服务费按车辆核算",
+        "notice_date": "2026-08-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-08",
+            "page_date": "2026-08-08"
+          }
+        ],
+        "max_5": 120,
+        "max_7": 180
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xinjiang.gov.cn/wlt/tzgg/202608/f771af03c6804b4693ba6bb35e57153a.shtml",
+          "publisher": "新疆维吾尔自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "以机动车行驶证核定载人数为准"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "新疆景区自驾",
+        "Xinjiang scenic drives"
+      ]
+    },
+    {
+      "id": "cdx_a37.booking_rules.winter-transport",
+      "domain": "booking_rules",
+      "subtopic": "winter-transport",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "冬游西藏 免票与旅游车",
+      "title_en": "Admission and tourist transport at Winter travel in Tibet",
+      "summary_zh": "2026年10月15日至2027年3月15日，寺庙以外A级景区免门票，开放和预约查各馆公告。有资质旅游运输企业客运费按不高于旺季五成执行。",
+      "summary_en": "From 15 October 2026 to 15 March 2027 non-temple A-rated sites waive admission. Check opening and reservations separately. Qualified tourism operators charge at most half the high-season rate.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免票与旅游车",
+        "conditions": [
+          "冬游西藏 免票与旅游车"
+        ],
+        "limitations": [
+          "不套用至全部交通工具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2026年10月15日至2027年3月15日，寺庙以外A级景区免门票，开放和预约查各馆公告。",
+        "有资质旅游运输企业客运费按不高于旺季五成执行。"
+      ],
+      "actionable_steps_en": [
+        "From 15 October 2026 to 15 March 2027 non-temple A-rated sites waive admission. Check opening and reservations separately.",
+        "Qualified tourism operators charge at most half the high-season rate."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用至全部交通工具。"
+      ],
+      "structured_facts": {
+        "venue_zh": "冬游西藏",
+        "venue_en": "Winter travel in Tibet",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "冬游西藏 免票与旅游车",
+        "notice_date": "2026-09-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-27",
+            "page_date": "2026-09-27"
+          }
+        ],
+        "effective_from": "2026-10-15",
+        "effective_through": "2027-03-15"
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/xwzx_406/bmkx/202609/t20260927_560708.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "具有旅游合法资质的运输企业的客运价格按照不高于旺季价格的50%"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "冬游西藏",
+        "Winter travel in Tibet"
+      ]
+    }
+  ]
+}

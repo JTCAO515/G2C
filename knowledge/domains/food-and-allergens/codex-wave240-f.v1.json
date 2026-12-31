@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave240-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f240.food_and_allergens.song-alert",
+      "domain": "food_and_allergens",
+      "subtopic": "song_alert",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "颂餐厅",
+        "Song"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "颂餐厅｜预订时说明过敏",
+      "title_en": "Song · Dietary requests at booking",
+      "summary_zh": "杭州中心四季酒店颂餐厅建议预订时说明过敏和饮食偏好。餐厅称会在可能的范围内配合，具体做法要向团队核实。",
+      "summary_en": "Song recommends sharing allergies and dietary preferences when booking. The restaurant says it accommodates requests where possible.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "颂餐厅｜预订时说明过敏",
+          "预订时告知过敏或饮食偏好"
+        ],
+        "limitations": [
+          "不承诺定制成功、无过敏原或无交叉接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我们有食物过敏，能先确认原料和共用器具吗？",
+        "不承诺定制成功、无过敏原或无交叉接触。"
+      ],
+      "actionable_steps_en": [
+        "We have a food allergy. Could you check the ingredients and shared equipment?",
+        "Show staff in Chinese: \"我们有食物过敏，能先确认原料和共用器具吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺定制成功、无过敏原或无交叉接触。"
+      ],
+      "structured_facts": {
+        "scope": "颂餐厅｜预订时说明过敏",
+        "details": [
+          "预订时告知过敏或饮食偏好",
+          "只在可行时配合，不保证安全"
+        ],
+        "show_staff_zh": "我们有食物过敏，能先确认原料和共用器具吗？",
+        "staff_question_en": "We have a food allergy. Could you check the ingredients and shared equipment?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhoucentre/dining/restaurants/song/?_s_icmp=far_restaurant_learnmore",
+          "publisher": "杭州中心四季酒店颂餐厅",
+          "excerpt": "We encourage you to inform our team of any dietary preferences or allergies when making your reservation.",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f240.food_and_allergens.prawn-wonton-mark",
+      "domain": "food_and_allergens",
+      "subtopic": "prawn_wonton_mark",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "杭州西子湖四季",
+        "Hangzhou West Lake"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州西子湖四季｜鲜虾馄饨汤过敏原标识",
+      "title_en": "Hangzhou West Lake · Prawn wonton soup codes",
+      "summary_zh": "杭州西子湖四季客房早餐单的鲜虾馄饨汤标为P、A、S、SF，分别指猪肉、葱蒜类、大豆以及甲壳类和贝类食材。汤和馅料的具体成分另问。",
+      "summary_en": "The prawn wonton soup on the in-room breakfast menu is marked P for pork, A for alliums, S for soy and SF for shellfish. Ask which ingredients are in the broth or filling.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "杭州西子湖四季｜鲜虾馄饨汤过敏原标识",
+          "P为猪肉、A为葱蒜类"
+        ],
+        "limitations": [
+          "菜单未列全部成分及分布，不能凭去汤或去馄饨判断安全。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这道汤里的大豆和猪肉分别在哪些部分？",
+        "菜单未列全部成分及分布，不能凭去汤或去馄饨判断安全。"
+      ],
+      "actionable_steps_en": [
+        "Where are soy and pork used in this soup?",
+        "Show staff in Chinese: \"这道汤里的大豆和猪肉分别在哪些部分？\""
+      ],
+      "pitfalls_or_warnings": [
+        "菜单未列全部成分及分布，不能凭去汤或去馄饨判断安全。"
+      ],
+      "structured_facts": {
+        "scope": "杭州西子湖四季｜鲜虾馄饨汤过敏原标识",
+        "details": [
+          "P为猪肉、A为葱蒜类",
+          "S为大豆、SF为甲壳类和贝类食材"
+        ],
+        "show_staff_zh": "这道汤里的大豆和猪肉分别在哪些部分？",
+        "staff_question_en": "Where are soy and pork used in this soup?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-breakfast-menu/",
+          "publisher": "杭州西子湖四季酒店",
+          "excerpt": "Homemade Prawn Wonton Soup (8) (P, A, S, SF)",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave232-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s232.transport.xianfeng-pass",
+      "domain": "transport",
+      "subtopic": "enshi_xianfeng_pass",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "咸丰门票互惠看居住地",
+      "title_en": "Xianfeng admission reciprocity",
+      "summary_zh": "自2026年5月7日起一年内，陕西省汉中市洋县居民可凭本人有效身份证件免咸丰县收费景区门票。所列景区包括唐崖土司城址、坪坝营和唐崖河·黄金洞。",
+      "summary_en": "For one year from 7 May 2026, residents of Yang County in Hanzhong, Shaanxi, can use valid personal ID for free admission to ticketed attractions in Xianfeng County, including the Tangya Tusi Site, Pingbaying and Huangjindong.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "洋县居民赴咸丰"
+        ],
+        "limitations": [
+          "不推断普通游客享有优惠或附加项目免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向景区核实有效证件。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the required ID with the attraction."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断普通游客享有优惠或附加项目免费"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "洋县居民赴咸丰",
+        "details": [
+          "2026年5月7日起一年，面向陕西汉中洋县居民",
+          "唐崖土司城址在列，须凭本人有效身份证件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202605/t20260512_5934612.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "自2026年5月7日起一年内，陕西省汉中市洋县居民可凭本人有效身份证件免咸丰县收费景区门票。所列景区包括唐崖土司城址、坪坝营和唐崖河·黄金洞。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "咸丰门票互惠看居住地",
+        "Xianfeng admission reciprocity"
+      ]
+    },
+    {
+      "id": "cdx_s232.transport.winter-roads",
+      "domain": "transport",
+      "subtopic": "enshi_winter_roads",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施市冬季公路出行查哪些路段",
+      "title_en": "Enshi winter road checks",
+      "summary_zh": "湖北交通厅2026年12月介绍恩施市寒潮预案，国省干线重点查看桥隧出入口、急弯陡坡和背阴长下坡。",
+      "summary_en": "The December 2026 cold-weather report flags bridge and tunnel approaches, sharp bends and shaded downhill stretches on major roads in Enshi.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "冬季自驾"
+        ],
+        "limitations": [
+          "不保证路况或通行状态"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当日道路通告调整行程。"
+      ],
+      "actionable_steps_en": [
+        "Check current road notices before departure."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证路况或通行状态"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "冬季自驾",
+        "details": [
+          "桥隧出入口及急弯陡坡",
+          "背阴长下坡也在排查范围"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hubei.gov.cn/bmdt/szsm/202612/t20261211_6145376.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "湖北交通厅2026年12月介绍恩施市寒潮预案，国省干线重点查看桥隧出入口、急弯陡坡和背阴长下坡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施市冬季公路出行查哪些路段",
+        "Enshi winter road checks"
+      ]
+    }
+  ]
+}

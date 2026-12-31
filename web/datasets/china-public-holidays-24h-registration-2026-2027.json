@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-public-holidays-24h-registration-2026-2027",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
   "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 20,
@@ -25,11 +25,7 @@
     "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
     "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
     "https://www.chinadaily.com.cn/a/202602/21/WS69991d74a310d6866eb39b58.html",
-    "https://english.www.gov.cn/news/202501/28/content_WS67981869c6d0868f4e8ef3b5.html",
-    "https://english.www.gov.cn/news/202602/22/content_WS699a5258c6d00ca5f9a09330.html",
-    "https://www.reddit.com/r/travelchina/comments/1yd4z4d/solo_hijabi_china_9_day_itinerary/",
-    "https://www.reddit.com/r/chinatravel/comments/1ybkf6c/2_weeks_in_china_during_may_holiday/",
-    "https://www.reddit.com/r/travelchina/comments/1lihr09/is_the_golden_week_that_unsurvivable/",
+    "https://www.mot.gov.cn/xinwen/xinwenfabuhui/202601/t20260130_4199352.html",
     "https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/",
     "https://www.chinadaily.com.cn/a/202508/22/WS68a8328da310851ffdb4f9f7.html",
     "https://www.reddit.com/r/travelchina/comments/1yd6bip/itinerary_for_july_august_2027/",
@@ -42,7 +38,7 @@
     "https://www.chinadaily.com.cn/a/202606/23/WS6a39cbf9a310986e2b4614ce.html",
     "https://www.chinadaily.com.cn/a/202608/27/WS6a8f74c4e4b06d4aa055aa68.html",
     "https://www.chinadailyhk.com/hk/article/637629",
-    "https://english.www.gov.cn/news/page_35.html",
+    "https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8",
     "https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
     "https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html",
     "https://en.nia.gov.cn/n147418/n147468/c237295/content.html",
@@ -702,43 +698,38 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
-      "update_cadence": "event_driven",
-      "title_zh": "春运（40 天）与春节假期（9 天）出行红黑榜与反向红利策略",
-      "title_en": "Chunyun (40-Day Travel Rush) & Spring Festival Holiday: Crowd Matrix & Reverse-Flow Strategy",
-      "summary_zh": "春运横跨除夕前约15天至节后约25天（共40天），为全球最大规模跨区域人员流动（2026春节官方9天假：2月15-23日；2027春节官方9天假：2月5-13日）。除夕至初二一线大城街头清静但小餐馆/独立商铺大量歇业，初三起热门旅游地与返程干线全面爆满。",
-      "summary_en": "Chunyun spans ~40 days around Lunar New Year (official 9-day Spring Festival holidays: Feb 15-23, 2026; Feb 5-13, 2027). Big cities quiet down on Eve through Day 2 (many small eateries close), while tourist landmarks and return rail routes surge from Day 3 onward.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "2026及2027年春节假期与出行安排",
+      "title_en": "2026 and 2027 Spring Festival holidays and travel planning",
+      "summary_zh": "春节假期为2026年2月15至23日，2027年2月5至13日，各9天。补班日为2026年2月14日及28日，2027年1月31日及2月14日。2026年春运为2月2日至3月13日，共40天。",
+      "summary_en": "Spring Festival holidays run Feb 15–23, 2026 and Feb 5–13, 2027, 9 days each. Make-up workdays are Feb 14 and 28, 2026 and Jan 31 and Feb 14, 2027. In 2026, the travel rush ran from February 2 to March 13, 40 days.",
       "applicability": {
-        "who": "行程落在1月下旬-3月上旬（农历腊月十五至正月廿五）的入境旅客",
-        "when": "2026年约1月底-3月初（核心2月15-23日）；2027年约1月中旬-2月下旬（核心2月5-13日）",
+        "who": "计划在春运或春节假期出行的旅客。",
+        "when": "2026年2月15至23日，2027年2月5至13日",
         "conditions": [
-          "节前7-10天由「北上广深→中西部/东北」方向火车票一票难求；节后初五-初八反向「中西部→北上广深」一票难求",
-          "除夕夜与大年初一诸多家庭独立餐馆、个体小店歇业，连锁商场、酒店餐厅与便利店正常营业"
+          "按个人行程核实车次、住宿和景点预约。"
         ],
         "limitations": [
-          "具体春运起止40天日期由交通运输部于每年冬季正式公布",
-          "部分博物馆在除夕当天闭馆或提前闭馆（如故宫历年常规除夕闭馆，须以当年公告核实）"
+          "补班安排不能直接推定客流或营业情况。"
         ]
       },
       "actionable_steps_zh": [
-        "黑榜规避：尽量避免在除夕前5天从北上广深乘高铁去成都/重庆/西安/武汉/郑州等劳务返乡大省，亦避免初五至初八返程高峰跨省坐火车。",
-        "红榜反向红利：利用「反向春运」——除夕前逆向飞入上海、北京、广州或深圳，机票往往大幅打折，除夕-初二可感受难得清静的魔都/帝都与庙会年味（餐饮备选大型商场与高星酒店）。",
-        "初三-初七防堵：此阶段国内家庭出游井喷（哈尔滨、三亚、西安、大理、杭州极度拥挤），此时段宜坚守单一城市深度游或逛冷门社区公园。",
-        "抢票纪律：12306提前15天开售瞬间即抢，同步开启官方候补购票，并提前确认目标博物馆除夕/初一开放公告。"
+        "核对休假日期及补班日。",
+        "比较实际车票、房价和景点可预约时段。",
+        "查看当日开放公告及交通调整。"
       ],
       "actionable_steps_en": [
-        "Avoid Peak Flows: Do not book outbound trains from Beijing/Shanghai/Guangzhou toward inland provinces 5-7 days before Eve, nor inbound returns on Days 5-8.",
-        "Leverage Reverse-Chunyun: Flying INTO Beijing, Shanghai, or Guangzhou just before Eve often yields lower fares and unusually calm streets on Eve through Day 2 (plan meals around malls/hotel restaurants as indie shops close).",
-        "Survive Days 3-7: Domestic holidaymakers flood Harbin, Sanya, Xi'an, Dali, and Hangzhou; stay rooted in one hub rather than hopping provinces.",
-        "Booking Discipline: Book rail tickets the minute the 15-day window opens on 12306 and double-check museum Eve/Day 1 closures."
+        "Check official holidays and make-up workdays.",
+        "Compare ticket availability, hotel prices and reservation slots.",
+        "Check opening notices and transport changes."
       ],
       "pitfalls_or_warnings": [
-        "除夕与初一许多街头小馆与地方夜市停业，不要把网红独立老店探店排在除夕和初一。",
-        "春节期间热门旅游城市（三亚/哈尔滨/大理/丽江/西安）酒店价格可较平日上涨2-4倍。"
+        "按具体景点核对开放时间及预约要求。",
+        "节假日不代表所有场所统一营业或休息。"
       ],
       "structured_facts": {
-        "chunyun_duration_days": 40,
         "official_spring_festival_windows": {
           "2026": {
             "holiday": "2026-02-15..2026-02-23",
@@ -757,25 +748,10 @@
             ]
           }
         },
-        "phase_dynamics": {
-          "pre_eve_7d": "Extreme outbound rail shortage from Tier-1 cities",
-          "eve_to_day2": "Quiet Tier-1 streets, many small shops/eateries closed, some museums closed on Eve",
-          "day3_to_day7": "Extreme tourist-site crowding & hotel surge in Harbin/Sanya/Xi'an/Yunnan"
-        }
+        "chunyun_duration_days": 40,
+        "chunyun_2026": "2026-02-02..2026-03-13"
       },
       "sources": [
-        {
-          "url": "https://english.www.gov.cn/news/202501/28/content_WS67981869c6d0868f4e8ef3b5.html",
-          "publisher": "State Council English Portal (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official 40-day Chunyun Spring Festival travel rush transport coordination."
-        },
-        {
-          "url": "https://english.www.gov.cn/news/202602/22/content_WS699a5258c6d00ca5f9a09330.html",
-          "publisher": "State Council English Portal (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "2026 Chunyun record multi-billion cross-regional passenger trips."
-        },
         {
           "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
           "publisher": "Beijing Haidian District Government",
@@ -789,10 +765,10 @@
           "excerpt": "Official 2027 Spring Festival 9-day schedule (Feb 5-13)."
         },
         {
-          "url": "https://www.reddit.com/r/travelchina/comments/1yd4z4d/solo_hijabi_china_9_day_itinerary/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Community consensus warning of Spring Festival rail sell-outs, closed small shops on CNY days, and tourist surges."
+          "url": "https://www.mot.gov.cn/xinwen/xinwenfabuhui/202601/t20260130_4199352.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "2026年春运起止及40天安排。"
         }
       ]
     },
@@ -811,37 +787,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "event_driven",
-      "title_zh": "五一劳动节 5 天连休（5 月 1–5 日）拥挤红黑榜与调休错峰战术",
-      "title_en": "May Day / Labor Day 5-Day Holiday (May 1–5): Crowd Red/Green Matrix & Make-Up Workday Hack",
-      "summary_zh": "2026与2027年五一均为5天官方连休（5月1日-5日，含前后调休补班），因全中国气候最佳叠加5天时长，成为密度不亚于国庆的「人山人海」高峰。杭州西湖、故宫、西安兵马俑、重庆洪崖洞与张家界进入极限预警；紧随其后的调休补班周末（如5月8/9日）客流断崖回落，是绝佳错峰红利。",
-      "summary_en": "Both 2026 and 2027 run 5-day Labor Day breaks (May 1–5). Peak nationwide spring weather drives 'people mountain, people sea' congestion at West Lake, Forbidden City, Terracotta Army, Hongyadong, and Zhangjiajie—while the make-up workday weekend right after (May 8/9) sees crowds plummet.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "2026及2027年劳动节假期与出行安排",
+      "title_en": "2026 and 2027 Labor Day holidays and travel planning",
+      "summary_zh": "劳动节假期为2026年和2027年均为5月1至5日，各5天。补班日为2026年5月9日，2027年5月8日。",
+      "summary_en": "Labor Day holidays run May 1–5 in both 2026 and 2027, 5 days each. Make-up workdays are May 9, 2026 and May 8, 2027.",
       "applicability": {
         "who": "4月底至5月中旬在华旅行的国际旅客",
-        "when": "高危峰段：4月30日下午至5月5日晚（2026补班5月9日周六；2027补班5月8日周六）",
+        "when": "2026年和2027年均为5月1至5日",
         "conditions": [
-          "五一期间周一闭馆规则通常暂停（多数国立博物馆正常开放），但门票开售即秒空",
-          "4月30日傍晚至5月1日上午为出城铁路/高速拥堵极限，5月5日下午为返城极限"
+          "按个人行程核实车次、住宿和景点预约。"
         ],
         "limitations": [
-          "热门网红景区在5月1-4日可能临时实施只出不进限流与外围交通管制"
+          "补班安排不能直接推定客流或营业情况。"
         ]
       },
       "actionable_steps_zh": [
-        "最优解（避峰）：把国际行程错开在4月15-28日或5月6-25日，直接跳过5月1-5日。",
-        "若行程不可避免覆盖5月1-5日：①坚守单一非极端网红城市（如上海/广州冷门艺术区、香港郊野/离岛或二三线小众古镇），绝不在5月1日与5月5日乘跨省高铁；②每天改逛社区公园、现代美术馆或早07:00前先抢占清晨1.5小时空窗。",
-        "调休红利战术：利用补班周六（2026年5月9日 / 2027年5月8日）全国上班族照常办公的特点，把原本人满为患的热门景区排在5月6日-9日畅游。"
+        "核对休假日期及补班日。",
+        "比较实际车票、房价和景点可预约时段。",
+        "查看当日开放公告及交通调整。"
       ],
       "actionable_steps_en": [
-        "Best Strategy: Schedule China travel April 15-28 or May 6-25 to bypass May 1-5 entirely.",
-        "If Locked into May 1-5: Anchor yourself in one city (avoid intercity HSR on Apr 30-May 1 and May 5), trade top-tier icons for local neighborhood parks/museums/malls, or visit open landmarks before 07:00.",
-        "Make-Up Workday Hack: Because domestic workers report to offices on the post-holiday make-up Saturday (May 9, 2026 / May 8, 2027), May 6-9 delivers dramatically lighter queues."
+        "Check official holidays and make-up workdays.",
+        "Compare ticket availability, hotel prices and reservation slots.",
+        "Check opening notices and transport changes."
       ],
       "pitfalls_or_warnings": [
-        "社区强烈劝退带婴幼儿推车或轮椅长辈在5月1-5日挤西湖断桥、洪崖洞、长城或兵马俑，排队与限流极易导致严重疲惫。",
-        "5月1-4日景区周边酒店常较平日涨价1.5-3倍，若必须出行须提前至少4-6周锁房。"
+        "按具体景点核对开放时间及预约要求。",
+        "节假日不代表所有场所统一营业或休息。"
       ],
       "structured_facts": {
         "official_may_day_windows": {
@@ -855,19 +830,7 @@
             "days": 5,
             "makeup_workday": "2027-05-08"
           }
-        },
-        "extreme_crowd_blacklist": [
-          "Hangzhou West Lake",
-          "Beijing Forbidden City & Great Wall",
-          "Xi'an Terracotta Army",
-          "Chongqing Hongyadong",
-          "Zhangjiajie Wulingyuan"
-        ],
-        "lower_stress_alternatives": [
-          "Hong Kong outlying islands/trails",
-          "Shanghai/Guangzhou neighborhood districts & galleries",
-          "Staying fixed in one city without HSR hops"
-        ]
+        }
       },
       "sources": [
         {
@@ -881,12 +844,6 @@
           "publisher": "Beijing Municipal Government",
           "tier": "S1",
           "excerpt": "2027 Labor Day holiday: May 1-5 (5 days), make-up workday Saturday May 8."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1ybkf6c/2_weeks_in_china_during_may_holiday/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Travelers confirm May 1-5 features severe crowds/traffic while make-up workdays immediately afterward bring steep drops in crowds."
         }
       ]
     },
@@ -907,38 +864,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "event_driven",
-      "title_zh": "国庆黄金周（10 月 1–7 日）全年极限拥挤红黑榜与绕峰决策",
-      "title_en": "National Day Golden Week (Oct 1–7): China's Peak Crowd Redline & Survival Playbook",
-      "summary_zh": "10月1日至7日（2026、2027均为7天官假）为中国全年单周旅游拥挤度绝对天花板：全国核心5A景区与高铁站达到设计承载极限、酒店溢价2-4倍、高速公路拥堵。国际旅客头号决策是**尽量绕开10月1-7日**，把黄金秋游落在9月下旬或10月9日之后。",
-      "summary_en": "October 1–7 (official 7-day holiday in both 2026 and 2027) marks China's absolute annual peak for domestic tourism crowding, sold-out trains, 2-4x hotel pricing, and scenic-area capacity caps. Inbound travelers should shift trips to late September or after Oct 8 whenever possible.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "2026及2027年国庆节假期与出行安排",
+      "title_en": "2026 and 2027 National Day holidays and travel planning",
+      "summary_zh": "国庆节假期为2026年和2027年均为10月1至7日，各7天。补班日为2026年9月20日及10月10日，2027年9月26日及10月9日。",
+      "summary_en": "National Day holidays run October 1–7 in both 2026 and 2027, 7 days each. Make-up workdays are Sep 20 and Oct 10, 2026 and Sep 26 and Oct 9, 2027.",
       "applicability": {
         "who": "计划9月底至10月中旬赴华的所有国际旅客",
-        "when": "2026年10月1-7日（补班9月20日、10月10日）；2027年10月1-7日（补班9月26日、10月9日）",
+        "when": "2026年和2027年均为10月1至7日",
         "conditions": [
-          "若假期只能落在10月初，优先将10月1-6日安排在香港/澳门/周边海外国家，10月8日起再入境中国内地",
-          "必须在内地度过国庆者，严守「零跨省移动+避开顶级5A+提前2个月锁房」原则"
+          "按个人行程核实车次、住宿和景点预约。"
         ],
         "limitations": [
-          "10月1日-5日故宫、外滩、西湖、兵马俑、张家界、黄山、九寨沟均处于极限人流与交通管制状态",
-          "10月1日及7日全国高铁票开售数秒内即告售罄"
+          "补班安排不能直接推定客流或营业情况。"
         ]
       },
       "actionable_steps_zh": [
-        "首选方案（错开黄金周）：将入境日期定在10月8日或9日——10月9/10日调休补班后全国景区瞬间恢复空旷，同时完整享受10月全年最佳秋色。",
-        "折中方案（跨境绕峰）：若10月初已放假，10月1-6日先游日本/韩国/新加坡或香港离岛，10月7日晚或8日飞入北京/上海/成都开启内地行程。",
-        "保底生存方案（必须在内地过国庆）：全程锁定单一城市不坐跨省高铁；避开外滩/故宫/西湖等核心地标，改逛城市郊野公园、当代艺术区、小众老街与美食商圈；任何必须去的景点提前卡秒抢实名票。"
+        "核对休假日期及补班日。",
+        "比较实际车票、房价和景点可预约时段。",
+        "查看当日开放公告及交通调整。"
       ],
       "actionable_steps_en": [
-        "Top Choice (Shift Dates): Land Oct 8 or 9—crowds collapse right as domestic workers return for the make-up Saturday, leaving China's best autumn weather nearly crowd-free.",
-        "Split-Region Hack: Spend Oct 1-6 outside the Mainland (e.g., Japan, Korea, or Hong Kong outlying trails), then enter Beijing/Shanghai/Chengdu from Oct 8.",
-        "In-Country Survival Mode: Stay fixed in one city with zero HSR transfers Oct 1-7; skip AAAAA icons for local parks, galleries, and dining neighborhoods; book hotels 6-8 weeks early."
+        "Check official holidays and make-up workdays.",
+        "Compare ticket availability, hotel prices and reservation slots.",
+        "Check opening notices and transport changes."
       ],
       "pitfalls_or_warnings": [
-        "带幼童推车或银发轮椅旅客在10月1-6日切勿强闯外滩、天安门、西湖或兵马俑，极端人流不仅毫无体验且存在挤压疲惫风险。",
-        "国庆期间上海外滩、重庆解放碑等核心夜景带常于傍晚启动地铁飞站（甩站不停）与单向步行管制。"
+        "按具体景点核对开放时间及预约要求。",
+        "节假日不代表所有场所统一营业或休息。"
       ],
       "structured_facts": {
         "official_national_day_windows": {
@@ -958,9 +913,7 @@
               "2027-10-09"
             ]
           }
-        },
-        "crowd_relief_date": "October 8-9 onward",
-        "intercity_rail_risk": "Extreme sell-out on Sep 30 – Oct 2 and Oct 6 – Oct 7"
+        }
       },
       "sources": [
         {
@@ -974,12 +927,6 @@
           "publisher": "Beijing Municipal Government",
           "tier": "S1",
           "excerpt": "Official 2027 National Day Golden Week: Oct 1-7; make-up workdays Sep 26 and Oct 9."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1lihr09/is_the_golden_week_that_unsurvivable/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Community Golden Week survival guidance: stay put in one city, avoid AAAAA landmarks, and shift to neighborhood sights."
         }
       ]
     },
@@ -1247,39 +1194,39 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "华东梅雨季（6–7 月）与东南沿海台风季（7–9 月）预警分级与穿衣应急决策树",
       "title_en": "Yangtze Meiyu Rainy Season (Jun–Jul) & Coastal Typhoon (Jul–Sep) Warning Tiers & Gear Decision Tree",
-      "summary_zh": "中国气象局对台风与暴雨实行蓝→黄→橙→红四级预警（红色最高，对应应急响应IV→I级）。华东6-7月梅雨闷湿连阴雨需备速干防滑装备；东南沿海7-9月遇橙/红色台风预警时，高铁停运、渡轮停航、景区关闭与航班大面积取消属常态，须立刻切室内预案并留足离境弹性。",
-      "summary_en": "China's Meteorological Administration uses a four-tier color warning scale (Blue -> Yellow -> Orange -> Red, Red highest). Meiyu rains soak the Yangtze basin in June–July, while Orange/Red typhoon warnings along Southeast coasts (Jul–Sep) trigger rail suspensions, ferry halts, and flight cancellations.",
+      "summary_zh": "中国气象局的台风、暴雨预警信号均分蓝、黄、橙、红四级。各地应急响应另看公告，交通停运和退改按运营方通知。华东梅雨与沿海台风季出行时，按当地预警及防御指南安排户外行程。",
+      "summary_en": "China’s meteorological warning system uses blue, yellow, orange and red signals for typhoons and rainstorms. Check separate local emergency response notices and operator updates for cancellations or ticket changes. Follow local safety advice when planning outdoor trips.",
       "applicability": {
         "who": "6-9月到访华东（沪苏杭宁黄山）与东南/华南沿海（厦门/广深港/海南）的旅客",
         "when": "梅雨季通常6月中旬-7月中旬；台风高发季7月-9月下旬（偶延至10月）",
         "conditions": [
-          "收到气象台台风/暴雨橙色或红色预警时，严禁前往海滩、山地峡谷（如黄山/武夷山/香港麦理浩径）或出海坐船",
-          "铁路因台风官方停运车次在12306可免手续费全额退票"
+          "按当地防御指南停止受影响的户外或水上活动。",
+          "查询铁路、航司和渡轮实际运营与退改规则。"
         ],
         "limitations": [
-          "香港采用独立的香港天文台风球分级（1/3/8/9/10号风球），挂8号风球时全港公共交通大面积停运、机场航班严峻延误",
-          "每年入梅、出梅日期与台风登陆点高度随机，须临行前72小时持续追踪官方天气预警"
+          "香港另查香港天文台信号及交通公告。",
+          "入梅、出梅和台风影响日期随年份变化。"
         ]
       },
       "actionable_steps_zh": [
-        "预警决策树：蓝色/黄色预警→正常市区行程但改室内备份+紧盯航班/高铁动态；橙色/红色预警（或香港8号及以上风球）→立即取消所有海岛/登山/户外及跨城车船，留守酒店室内待解除。",
-        "高铁与航班应急：12306 App开启消息推送，遇台风前24-48小时可提前免费改签避开登陆时段；国际回程航班如落台风季，尽量前一晚抵达离境枢纽城避免当日动车停运误机。",
+        "收到预警后立即查防御指南。即使蓝色台风预警也要停止露天集体活动和高空等危险作业。遇强风暴雨按当地指引避险。",
+        "关注12306和航司通知，按实际停运及退改规则调整行程。",
         "梅雨防潮穿衣装备：摒弃纯棉牛仔裤与帆布鞋（阴雨极难干透），选速干衣裤+轻薄透气防泼水外套+防滑涉水凉鞋或Gore-Tex徒步鞋+防风折叠伞+手机/护照防水袋。",
-        "室内B计划库：上海（上海博物馆东馆/浦东美术馆/静安商圈）、杭州（中国丝绸博物馆/南宋德寿宫遗址）、广州（广东省博物馆/南越王博物院）、香港（M+/故宫文化博物馆，注意8号风球亦闭馆）。"
+        "室内场所也可能临时关闭，出行前确认开放及交通安全。"
       ],
       "actionable_steps_en": [
-        "Warning Action Tree: Blue/Yellow -> continue urban sightseeing with indoor backups and monitor transit; Orange/Red (or HK Signal 8+) -> cancel all hikes, ferries, beaches, and intercity transfers and shelter indoors.",
-        "Transit Buffer: Enable 12306/airline alerts; arrive in your international departure hub city the night before during typhoon season so a coastal HSR halt cannot strand you.",
+        "Follow the warning’s safety instructions. Even a blue typhoon warning calls for stopping outdoor group activities and hazardous work at heights. Seek shelter as advised during severe weather.",
+        "Check 12306 or airline notices for service and ticket changes.",
         "Meiyu Packing: Skip heavy denim and canvas sneakers (they stay damp); pack quick-dry clothes, breathable rain shell, non-slip waterproof footwear, windproof umbrella, and waterproof pouch for passport/phone.",
-        "Indoor Backups: Pre-save museum/mall alternatives in Shanghai, Hangzhou, Guangzhou, and Hong Kong."
+        "Confirm indoor venues are open and travel is safe before leaving."
       ],
       "pitfalls_or_warnings": [
-        "强降雨及台风过境后24小时内山区仍存在滑坡与落石次生灾害风险，切勿见雨停就立刻进山徒步。",
+        "雨停后仍留意滑坡、落石风险和道路、景区关闭公告。",
         "夏季高温叠加暴雨时室外极闷，厚重不透气塑料雨衣易导致闷热虚脱。"
       ],
       "structured_facts": {
@@ -1289,14 +1236,9 @@
           "Orange (Tier 3)",
           "Red (Tier 4 - Highest)"
         ],
-        "emergency_response_levels_ascending": [
-          "Level IV",
-          "Level III",
-          "Level II",
-          "Level I (Maximum)"
-        ],
         "meiyu_typical_window": "Mid-June to mid-July (Yangtze River basin)",
-        "typhoon_peak_window": "July to September (Southeast & South China coast)"
+        "typhoon_peak_window": "July to September (Southeast & South China coast)",
+        "emergency_response": "Check the separate response notice. No fixed mapping from warning color to response level."
       },
       "sources": [
         {
@@ -1316,6 +1258,12 @@
           "publisher": "China Daily Hong Kong",
           "tier": "S2",
           "excerpt": "Orange/Red typhoon warnings and corresponding emergency response mobilization tiers."
+        },
+        {
+          "url": "https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8",
+          "publisher": "中国气象局",
+          "tier": "S1",
+          "excerpt": "气象灾害预警信号及防御指南列台风、暴雨各四级及对应防御措施。"
         }
       ]
     },
@@ -1333,37 +1281,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "华北与西北春季沙尘（3–5 月）预警应对与防护装备指南",
       "title_en": "North & Northwest China Spring Sandstorms (Mar–May): Official Warnings & Protective Gear Guide",
-      "summary_zh": "受春季冷空气大风横扫戈壁与干旱沙源地影响，3-5月华北（北京/西安）与西北（甘肃敦煌/张掖/新疆/内蒙古）偶发扬沙或沙尘暴，中央气象台同步发布蓝/黄/橙/红四级沙尘预警。沙尘通常随冷锋过境持续1-2天即明显散去，预留室内弹性与基础物理防尘装备即可从容应对。",
-      "summary_en": "Spring cold fronts sweeping arid basins trigger occasional blowing dust or sandstorms across Northwest and North China (Mar–May), tracked via China's 4-tier color warning system. Events typically pass within 1–2 days; basic physical dust protection and indoor schedule flexibility manage disruption cleanly.",
+      "summary_zh": "华北、西北春季出行留意当地沙尘天气。中国气象局沙尘暴预警信号分黄色、橙色、红色三级。按当地预警、能见度及交通公告调整路线。橙色停止露天活动，红色留在防风防尘处。持续时间以实况和预报为准。",
+      "summary_en": "Check local dust conditions when traveling in northern and northwestern China in spring. China’s sandstorm warning signals are yellow, orange and red. Adjust travel to warnings, visibility and transport notices. Stop outdoor activities at orange and stay sheltered from wind and dust at red. Check forecasts for duration.",
       "applicability": {
         "who": "3-5月造访北京、西安及丝路河西走廊（兰州/张掖/嘉峪关/敦煌）的旅客",
-        "when": "3月上旬至5月中旬（以3月下旬-4月最易发）",
+        "when": "春季出发前及旅途中关注当地预警。",
         "conditions": [
           "沙尘天气下戈壁公路能见度骤降，包车赴敦煌雅丹/玉门关或张掖丹霞须听从交警与景区临时管控",
           "本条目仅涉及行程切换与物理防护装备，严守非医疗红线：有基础呼吸道敏感者出发前请咨询本人医生"
         ],
         "limitations": [
-          "沙尘持续时间与强度取决于冷空气路径，一般1-3天内随风转清，非全月持续现象"
+          "沙尘持续时间随天气变化，以预报和现场情况为准。"
         ]
       },
       "actionable_steps_zh": [
-        "行前与当地监测：关注中央气象台/本地气象官方预警与实时AQI，遇沙尘黄色及以上预警立即把长城/鸣沙山/丹霞等纯户外日与博物馆室内日对调。",
-        "物理防尘装备：随身备密合度良好的防颗粒物口罩（如N95/KN95级别）、防风太阳镜或护目镜（避免隐形眼镜进沙磨眼）、防风头巾/冲锋衣帽及高保湿护唇膏。",
-        "器材与交通保护：沙尘日切勿在戈壁户外更换相机镜头以防细沙入传感器；西北荒漠自驾/包车遇沙尘暴降低车速或就近入服务区避险，勿强行赶路。"
+        "关注当地预警和空气质量。黄色预警下对风沙敏感者避免户外活动，橙色停止露天活动，红色留在防风防尘处。",
+        "备妥口罩、护目镜等防尘用品。",
+        "遇低能见度按交通部门指引调整行程，避免强行赶路。"
       ],
       "actionable_steps_en": [
-        "Alert-Driven Swap: Monitor official NMC dust warnings and live AQI; if a Yellow+ sandstorm alert hits, swap open-air days (Great Wall, Mingsha dunes, Danxia) with indoor museums.",
-        "Physical Gear: Carry well-fitted particulate masks (N95/KN95), wrap-around sunglasses/goggles (avoid contact lenses in blowing dust), windproof hood/scarf, and moisturizing lip balm.",
-        "Camera & Road Safety: Never change camera lenses outdoors during dust events; pause desert highway transfers if visibility drops under official advisories."
+        "Monitor local warnings and air quality. People sensitive to dust should avoid going outdoors on yellow. Stop open-air activities on orange and take shelter on red.",
+        "Carry a mask and protective eyewear for dust.",
+        "Follow traffic advisories in low visibility and postpone travel if needed."
       ],
       "pitfalls_or_warnings": [
-        "沙尘天佩戴隐形眼镜易因细尘滞留角膜引发眼部不适，建议改戴框架眼镜加防风镜。",
-        "鸣沙山与雅丹地貌遇强风沙尘可能临时闭园或停飞沙漠观光项目，河西走廊建议预留半天弹性缓冲。"
+        "口罩和护目镜不能替代避险措施。",
+        "按当地公告核对景区关闭和交通调整，预留改期空间。"
       ],
       "structured_facts": {
         "peak_months": [
@@ -1372,28 +1320,28 @@
           5
         ],
         "most_affected_corridors": [
-          "Hexi Silk Road (Dunhuang/Zhangye/Jiayuguan)",
-          "Beijing & North China",
-          "Inner Mongolia / Xinjiang"
+          "Examples: Hexi Corridor, Beijing and northern China, Inner Mongolia and Xinjiang"
         ],
-        "typical_event_duration_days": [
-          1,
-          2
-        ],
-        "medical_disclaimer": "Non-medical travel/gear guidance only; travelers with respiratory conditions should consult their physician prior to departure."
+        "typical_event_duration_days": null,
+        "medical_disclaimer": "Non-medical travel/gear guidance only; travelers with respiratory conditions should consult their physician prior to departure.",
+        "sandstorm_warning_signals": [
+          "Yellow",
+          "Orange",
+          "Red"
+        ]
       },
       "sources": [
         {
           "url": "https://www.chinadaily.com.cn/a/202602/21/WS69991d74a310d6866eb39b58.html",
           "publisher": "China Daily",
           "tier": "S2",
-          "excerpt": "National Meteorological Center issues four-tier color warnings for spring strong winds and sandstorms across Northwest and North China."
+          "excerpt": "2026年2月沙尘天气及应急响应报道，预警信号等级按气象局防御指南。"
         },
         {
-          "url": "https://english.www.gov.cn/news/page_35.html",
-          "publisher": "State Council English Portal (english.www.gov.cn)",
+          "url": "https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8",
+          "publisher": "中国气象局",
           "tier": "S1",
-          "excerpt": "Official government environmental and meteorological news coverage on spring sandstorms and shelterbelt mitigation."
+          "excerpt": "气象灾害预警信号及防御指南第六项明确沙尘暴三级信号及对应措施。"
         }
       ]
     },
@@ -1893,55 +1841,49 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "北上广深及全国外籍住宿登记官方线上自助申报入口汇总",
-      "title_en": "Official Online Self-Registration Portals for Foreigner Accommodation (NIA, Shanghai, Beijing, Guangdong)",
-      "summary_zh": "无需全部跑腿去派出所排队：国家移民管理局已推出“移民局 12367”App/微信及支付宝小程序（s.nia.gov.cn），上海可通过“随申办”国际版及境外人员住宿登记自助申报系统全流程网办，北京可通过北京市公安局网上住宿登记平台（zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/）或“北京公安出入境”微信端办理，广东/深圳亦有省市级政务小程序支持线上申报并下载电子凭证。",
-      "summary_en": "Many major Chinese cities allow foreigners staying in private housing to complete 24-hour residence registration online without visiting a police station: nationwide via the NIA 12367 app/mini-programs, in Shanghai via the Suishenban (随申办) International app/self-help web portal, in Beijing via the Beijing PSB online portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/), and in Guangdong/Shenzhen via provincial digital service mini-programs.",
+      "title_zh": "外国人在中国内地的非旅馆住宿登记渠道",
+      "title_en": "Accommodation registration outside hotels in mainland China",
+      "summary_zh": "自2026年9月21日起，全国推广外国人非旅馆住宿网上登记。入住后24小时内由本人或留宿人办理，可用国家移民管理局政务服务网站、移民局12367应用程序、微信或支付宝小程序，或到居住地公安机关办理。旅馆负责为住客登记。",
+      "summary_en": "Since September 21, 2026, online registration for foreign nationals staying outside hotels is available nationwide. Within 24 hours of arrival, the guest or host can register through the NIA service website, NIA 12367 app, WeChat or Alipay mini-program, or with local police. Hotels register their guests.",
       "applicability": {
-        "who": "居住在支持线上住宿登记城市的私人住宅、出租屋或亲友家中的外籍人士",
-        "when": "入住或再次入境后 24 小时内",
+        "who": "在中国内地旅馆以外住所居住或住宿的外国人及留宿人",
+        "when": "入住后24小时内",
         "conditions": [
-          "须备好清晰护照资料页照片、有效签证/居留许可页照片、最新入境口岸与日期及精确中文门牌地址",
-          "多数地方线上系统需要一个可接收验证码的中国内地手机号"
+          "按所选渠道提示填写身份、入境和住宿信息。",
+          "由本人或留宿人办理。"
         ],
         "limitations": [
-          "免责声明：本条目为公开政务入口整理，不构成法律建议；若线上系统识别失败、地址未入库或审核被退回，仍须在 24 小时内携原件赴属地派出所人工办理",
-          "部分城市或特定类型房屋（如集体宿舍、涉外产权特殊房源）首次登记仍可能要求线下核验"
+          "线上办理和现场登记同等有效，线上遇阻及时联系居住地公安机关。",
+          "旅馆住宿由旅馆办理登记并报送信息。"
         ]
       },
       "actionable_steps_zh": [
         "上海：打开“随申办（Suishenban）”App 切换至 International 英文版，依次进入 Other Services > Accommodation Registration，或经 english.shanghai.gov.cn 进入境外人员住宿登记自助申报系统提交材料并下载电子回执。",
         "北京：访问北京市公安局在线申报平台 `zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/`，或在微信关注“北京公安出入境”> 咨询指南 > 网上住宿登记办理。",
-        "全国及其他试点城市：通过“移民局 12367”App / 微信或支付宝小程序查询本地是否支持线上直报；广东/深圳地区可在“粤省事”等地方公安出入境服务入口办理。",
-        "提交后及时跟进审核状态，确认收到“审核通过”通知并立即保存电子版《临时住宿登记表》PDF。"
+        "全国可用国家移民管理局政务服务网站、移民局12367应用程序、微信或支付宝小程序。也可向居住地公安机关办理。",
+        "按渠道提示确认登记完成，保存可用凭证。若未办妥，及时向居住地公安机关咨询。"
       ],
       "actionable_steps_en": [
         "Shanghai: Open the Suishenban (随申办) app in International mode (Other Services > Accommodation Registration) or access the Self-Help Declaration portal via english.shanghai.gov.cn.",
         "Beijing: Register via the Beijing Municipal PSB portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/) or the '北京公安出入境' official WeChat account under Online Accommodation Registration.",
-        "Nationwide / Guangdong: Check the 'NIA 12367' app/mini-programs (s.nia.gov.cn) or provincial platforms such as Yue Sheng Shi (粤省事) in Guangdong.",
-        "Monitor approval status promptly and save the generated electronic Registration Form PDF; if rejected or unsupported for your address, go to the local police station in person before 24 hours expire."
+        "Nationwide, use the NIA service website, NIA 12367 app, WeChat or Alipay mini-program, or register with local police.",
+        "Confirm completion and keep any available receipt. Contact local police promptly if registration is incomplete."
       ],
       "pitfalls_or_warnings": [
         "切勿以为“提交完线上表单就万事大吉”：如未等审核通过且被系统因照片模糊或门牌号错误退回，未及时重提仍可能构成逾期未登记。",
         "部分系统上传的租房地址须与房产证标准地址一致，填写前先核对房东房产证上的规范门牌号。"
       ],
       "structured_facts": {
-        "national_channel": "NIA 12367 App / WeChat & Alipay Mini-programs",
+        "national_channel": "NIA service website, NIA 12367 App, WeChat or Alipay mini-programs, or local police",
         "shanghai_channel": "Suishenban (随申办) International App & Self-help Declaration System",
         "beijing_portal_url": "https://zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/",
-        "electronic_certificate_generated": true,
+        "electronic_certificate_generated": null,
         "legal_advice_disclaimer": "Informational overview only; not formal legal or immigration advice."
       },
       "sources": [
-        {
-          "url": "https://en.nia.gov.cn/n147413/c196926/content.html",
-          "publisher": "National Immigration Administration (NIA)",
-          "tier": "S1",
-          "excerpt": "Official NIA guide describing online accommodation registration channels including NIA 12367 app and mini-programs."
-        },
         {
           "url": "https://english.shanghai.gov.cn/en-OnlineServices/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html",
           "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
@@ -1959,6 +1901,12 @@
           "publisher": "Shenzhen Pingshan District Government Official Portal",
           "tier": "S1",
           "excerpt": "Official Shenzhen guidance on 24-hour accommodation registration requirements and temporary residence certificate use."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "自2026年9月21日起全国推广非旅馆住宿网上登记，保留线下渠道。"
         }
       ]
     }

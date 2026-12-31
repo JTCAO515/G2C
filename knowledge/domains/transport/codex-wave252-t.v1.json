@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave252-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t252.transport.jn_lost",
+      "domain": "transport",
+      "subtopic": "transit_card_refunds",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南公交普通卡遗失，实名登记和开通挂失要分清",
+      "title_en": "Lost Jinan bus cards and prior registration",
+      "summary_zh": "济南公交集团实体卡挂失需先实名登记并开通功能，普通卡中的M1卡及交通联合卡除外。开通后可通过369出行、公交热线或发售网点挂失，再持登记身份证原件到发售网点申请退款，按挂失生效后余额计算。",
+      "summary_en": "Jinan’s loss service requires prior registration and activation. M1 and China T-Union cards are excluded. Report loss by app, hotline or sales outlet, then bring the registered ID to an outlet. Refunds use the balance when the report takes effect.",
+      "applicability": {
+        "who": "济南公交旅客",
+        "when": "济南公交普通卡遗失，实名登记和开通挂失要分清",
+        "conditions": [
+          "济南公交集团实体卡挂失需先实名登记并开通功能，普通卡中的M1卡及交通联合卡除外"
+        ],
+        "limitations": [
+          "不能把登记等同为已开通，不推定外国护照可代替身份证"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对卡种及开通状态",
+        "尽快挂失并向网点确认退款手续"
+      ],
+      "actionable_steps_en": [
+        "Check card type and activation",
+        "Report the loss promptly and confirm the refund procedure"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把登记等同为已开通，不推定外国护照可代替身份证"
+      ],
+      "structured_facts": {
+        "scope": "济南公交集团实体卡挂失需先实名登记并开通功能，普通卡中的M1卡及交通联合卡除外",
+        "rule": "开通后可通过369出行、公交热线或发售网点挂失，再持登记身份证原件到发售网点申请退款，按挂失生效后余额计算",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_8c1e534c162644c4994f17305d1c437f.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "济南公交集团实体卡挂失需先实名登记并开通功能，普通卡中的M1卡及交通联合卡除外。开通后可通过369出行、公交热线或发售网点挂失，再持登记身份证原件到发售网点申请退款，按挂失生效后余额计算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "济南公交",
+        "实名挂失",
+        "369出行"
+      ]
+    },
+    {
+      "id": "cdx_t252.transport.jn_card_type",
+      "domain": "transport",
+      "subtopic": "transit_card_refunds",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南绿色出行卡挂失后退余额还是补卡",
+      "title_en": "Jinan Green Travel Card replacement after loss",
+      "summary_zh": "济南公交挂失问答列已激活使用的绿色出行卡按挂失生效后剩余有效天数补卡。已使用春秋卡按有效期截止日补卡，普通卡才按实际余额退款。",
+      "summary_en": "Jinan replaces an activated Green Travel Card based on days remaining when loss takes effect. A used Spring and Autumn Card retains the expiry date, while ordinary cards are refunded by balance.",
+      "applicability": {
+        "who": "济南公交旅客",
+        "when": "济南绿色出行卡挂失后退余额还是补卡",
+        "conditions": [
+          "济南公交挂失问答列已激活使用的绿色出行卡按挂失生效后剩余有效天数补卡"
+        ],
+        "limitations": [
+          "不保证未激活卡、其他种类或外国证件可办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认已开通挂失并及时报失",
+        "持登记身份证原件向发售网点申请补卡"
+      ],
+      "actionable_steps_en": [
+        "Check loss protection and report promptly",
+        "Bring the registered ID to a sales outlet for replacement"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证未激活卡、其他种类或外国证件可办理"
+      ],
+      "structured_facts": {
+        "scope": "济南公交挂失问答列已激活使用的绿色出行卡按挂失生效后剩余有效天数补卡",
+        "rule": "已使用春秋卡按有效期截止日补卡，普通卡才按实际余额退款",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_8c1e534c162644c4994f17305d1c437f.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "济南公交挂失问答列已激活使用的绿色出行卡按挂失生效后剩余有效天数补卡。已使用春秋卡按有效期截止日补卡，普通卡才按实际余额退款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "济南公交",
+        "绿色出行卡",
+        "春秋卡"
+      ]
+    }
+  ]
+}

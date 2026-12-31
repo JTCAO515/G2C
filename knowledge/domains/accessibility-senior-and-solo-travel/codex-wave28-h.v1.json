@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave28-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h29.accessibility_senior_solo.dlc-castle-hotel-castle-bath",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "castle_bath",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大连一方城堡豪华精选酒店｜商务中心路线与洗浴",
+      "title_en": "The Castle Hotel, a Luxury Collection Hotel, Dalian — Business centre access and showers",
+      "summary_zh": "公共入口到商务中心有无障碍路线。客房清单另列轮椅可推入式淋浴和移位式淋浴。",
+      "summary_en": "The public entrance has an accessible route to the business centre. Room features separately list roll-in and transfer showers.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "大连一方城堡豪华精选酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "两种淋浴未注明对应房号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "需直接推入时指定前者。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Specify roll-in access if you cannot transfer."
+      ],
+      "pitfalls_or_warnings": [
+        "两种淋浴未注明对应房号。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_dlc_castle_hotel",
+        "name_zh": "大连一方城堡豪华精选酒店",
+        "name_en": "The Castle Hotel, a Luxury Collection Hotel, Dalian",
+        "scope": "property",
+        "route": "business centre",
+        "shower": [
+          "roll-in",
+          "transfer"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/dlclc-the-castle-hotel-a-luxury-collection-hotel-dalian/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "公共入口到商务中心有无障碍路线。客房清单另列轮椅可推入式淋浴和移位式淋浴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "route",
+        "shower"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.fz-westin-valet-vehicle",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "valet_vehicle",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "福州威斯汀酒店｜轮椅驾驶者到店停车",
+      "title_en": "The Westin Fuzhou Minjiang — Valet service for an adapted vehicle",
+      "summary_zh": "酒店列改装供轮椅使用者驾驶的车辆可用代客泊车，另有无障碍厢式车位。泳池入口列无障碍，入水设备为自助升降或坡道。",
+      "summary_en": "Valet service is listed for vehicles adapted for wheelchair drivers, alongside accessible van parking. Pool access lists a self-operated lift or sloped entry.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "福州威斯汀酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "入水设备类型和车位净高需另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "说明车辆改装方式和入水需求。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Describe vehicle modifications and pool access needs."
+      ],
+      "pitfalls_or_warnings": [
+        "入水设备类型和车位净高需另问。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_fz_westin",
+        "name_zh": "福州威斯汀酒店",
+        "name_en": "The Westin Fuzhou Minjiang",
+        "scope": "property",
+        "valet": "adapted vehicles",
+        "van": true,
+        "pool": "lift or slope",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "酒店列改装供轮椅使用者驾驶的车辆可用代客泊车，另有无障碍厢式车位。泳池入口列无障碍，入水设备为自助升降或坡道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "valet",
+        "van",
+        "pool"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.hrb-ritz-carlton-door-and-bath",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "door_and_bath",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "哈尔滨富力丽思卡尔顿酒店｜低位门扣与浴缸扶手",
+      "title_en": "The Ritz-Carlton, Harbin — Lower door fittings and bath rails",
+      "summary_zh": "酒店列低位门镜、门闩和夜间安全扣，另列浴缸扶手和移位式淋浴。",
+      "summary_en": "The hotel lists lowered door viewers, deadbolts and night guards, plus bathtub rails and transfer showers.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "哈尔滨富力丽思卡尔顿酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能凭移位式淋浴断言可推入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "核对门扣高度与淋浴座位。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Check latch height and shower seating."
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭移位式淋浴断言可推入。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hrb_ritz_carlton",
+        "name_zh": "哈尔滨富力丽思卡尔顿酒店",
+        "name_en": "The Ritz-Carlton, Harbin",
+        "scope": "property",
+        "door": [
+          "viewer",
+          "deadbolt",
+          "night guard"
+        ],
+        "bath": "rails and transfer shower",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/hrbrz-the-ritz-carlton-harbin/overview/",
+          "tier": "S1",
+          "publisher": "The Ritz-Carlton",
+          "excerpt": "酒店列低位门镜、门闩和夜间安全扣，另列浴缸扶手和移位式淋浴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "door",
+        "bath"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.st-shantou-marriott-night-lock",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "night_lock",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "汕头国厦万豪酒店｜坐姿能否够到安全扣",
+      "title_en": "Shantou Marriott Hotel — Reaching the night guard",
+      "summary_zh": "房门列低位门闩及夜间安全扣，浴室列防滑扶手和可推入式淋浴。",
+      "summary_en": "Lowered deadbolts and night guards are listed, along with bathroom grab rails and roll-in showers.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "汕头国厦万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未公布门扣高度或淋浴净宽。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "请酒店核对门内操作高度和入口净宽。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Check reach height and clear width."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布门扣高度或淋浴净宽。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_st_shantou_marriott",
+        "name_zh": "汕头国厦万豪酒店",
+        "name_en": "Shantou Marriott Hotel",
+        "scope": "property",
+        "door": [
+          "lowered deadbolt",
+          "lowered guard"
+        ],
+        "shower": "roll-in",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "房门列低位门闩及夜间安全扣，浴室列防滑扶手和可推入式淋浴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "door",
+        "shower"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.st-sheraton-shantou-fitness-vanity",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "fitness_vanity",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "汕头龙光喜来登酒店｜健身房入口与客房洗脸台",
+      "title_en": "Sheraton Shantou Hotel — Gym entry and the guest vanity",
+      "summary_zh": "公共入口通往健身中心列无障碍路线。房内列无障碍洗脸台、可调高度花洒及轮椅高度座便器。",
+      "summary_en": "An accessible route leads to the gym entrance. Room features list accessible vanities, adjustable showers and wheelchair-height toilets.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "汕头龙光喜来登酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列洗脸台下方净空或健身器材适配。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "问洗脸台是否能容下轮椅脚踏板。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Check knee and footrest clearance under the sink."
+      ],
+      "pitfalls_or_warnings": [
+        "未列洗脸台下方净空或健身器材适配。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_st_sheraton_shantou",
+        "name_zh": "汕头龙光喜来登酒店",
+        "name_en": "Sheraton Shantou Hotel",
+        "scope": "property",
+        "route": "gym",
+        "vanity": true,
+        "adjustable_shower": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "公共入口通往健身中心列无障碍路线。房内列无障碍洗脸台、可调高度花洒及轮椅高度座便器。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "route",
+        "vanity",
+        "adjustable_shower"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.tyn-jw-marriott-taiyuan-pool-to-room",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "pool_to_room",
+      "cities": [
+        "taiyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "太原JW万豪酒店｜从泳池回房洗浴",
+      "title_en": "JW Marriott Hotel Taiyuan — Bathroom access after swimming",
+      "summary_zh": "泳池入口列无障碍，下水列自助升降或坡道。房间清单列可调高度手持花洒和轮椅高度座便器。",
+      "summary_en": "The pool entrance is accessible, with a self-operated lift or slope into the water. Room features list adjustable handheld showers and wheelchair-height toilets.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "太原JW万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "入水设备不说明客房淋浴可推入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "分别核实下水设备与浴室门槛。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Check pool entry and shower thresholds separately."
+      ],
+      "pitfalls_or_warnings": [
+        "入水设备不说明客房淋浴可推入。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_tyn_jw_marriott_taiyuan",
+        "name_zh": "太原JW万豪酒店",
+        "name_en": "JW Marriott Hotel Taiyuan",
+        "scope": "property",
+        "pool": "lift or slope",
+        "hand_shower": true,
+        "toilet": "wheelchair height",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/tynjw-jw-marriott-hotel-taiyuan/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "泳池入口列无障碍，下水列自助升降或坡道。房间清单列可调高度手持花洒和轮椅高度座便器。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pool",
+        "hand_shower",
+        "toilet"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.wx-marriott-lihu-van-hearing",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "van_hearing",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "无锡鲁能万豪酒店｜厢式车与听障设备",
+      "title_en": "Wuxi Marriott Hotel Lihu Lake — Van parking and hearing support",
+      "summary_zh": "分店列无障碍厢式车停车位，客房列听障适配房及／或设备包、闪光敲门和低位门镜。",
+      "summary_en": "Accessible van parking is listed. Room features include hearing-accessible rooms and/or kits, flashing knocks and lowered peepholes.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "无锡鲁能万豪酒店（无锡绿发万豪酒店），以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未说明设备包明细和车辆净高。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "报车高并确认设备包是否含所需提醒。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Give vehicle height and check what the kit includes."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明设备包明细和车辆净高。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wx_marriott_lihu",
+        "name_zh": "无锡鲁能万豪酒店（无锡绿发万豪酒店）",
+        "name_en": "Wuxi Marriott Hotel Lihu Lake",
+        "scope": "property",
+        "van": true,
+        "hearing": "room and/or kit",
+        "viewer": "lowered",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "分店列无障碍厢式车停车位，客房列听障适配房及／或设备包、闪光敲门和低位门镜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "van",
+        "hearing",
+        "viewer"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.zz-jw-marriott-reach-shower",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "reach_shower",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "郑州绿地JW万豪酒店｜门镜、插座和淋浴如何一起核实",
+      "title_en": "JW Marriott Hotel Zhengzhou — Checking reach and shower access",
+      "summary_zh": "客房列低位门镜、门闩与插座，同时列可推入和移位两种淋浴。酒店泳池入口有无障碍路线。",
+      "summary_en": "Lowered viewers, deadbolts and sockets are listed, alongside roll-in and transfer showers. The pool entrance has an accessible route.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "郑州绿地JW万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "设施列表不能锁定同一间客房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请酒店确认同一房间具有低位门镜和可推入式淋浴。",
+        "说明不能移位，核对淋浴净宽和门槛，不凭设施清单选房。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel to confirm a lowered peephole and roll-in shower in the same room.",
+        "Explain that you cannot transfer. Verify shower width and threshold before choosing a room."
+      ],
+      "pitfalls_or_warnings": [
+        "设施列表不能锁定同一间客房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zz_jw_marriott",
+        "name_zh": "郑州绿地JW万豪酒店",
+        "name_en": "JW Marriott Hotel Zhengzhou",
+        "scope": "property",
+        "reach": [
+          "viewer",
+          "deadbolt",
+          "socket"
+        ],
+        "shower": [
+          "roll-in",
+          "transfer"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "客房列低位门镜、门闩与插座，同时列可推入和移位两种淋浴。酒店泳池入口有无障碍路线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reach",
+        "shower"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.zuh-st-regis-zhuhai-spa-shower",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "spa_shower",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "珠海瑞吉酒店｜水疗入口和房间门槛",
+      "title_en": "The St. Regis Zhuhai — Spa entrance and bathroom thresholds",
+      "summary_zh": "分店列从公共入口到水疗入口的无障碍路线，另有厢式车无障碍停车。客房列可推入及移位式淋浴、低位夜间安全扣。",
+      "summary_en": "The spa entrance has an accessible route and van-accessible parking is listed. Room features include roll-in and transfer showers and lowered night guards.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "珠海瑞吉酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "到水疗入口不代表更衣区可达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店说明所需的具体配置。",
+        "确认客房淋浴类型和更衣室条件。"
+      ],
+      "actionable_steps_en": [
+        "Tell the hotel which fittings you need.",
+        "Confirm shower type and changing facilities."
+      ],
+      "pitfalls_or_warnings": [
+        "到水疗入口不代表更衣区可达。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zuh_st_regis_zhuhai",
+        "name_zh": "珠海瑞吉酒店",
+        "name_en": "The St. Regis Zhuhai",
+        "scope": "property",
+        "spa": true,
+        "van": true,
+        "shower": [
+          "roll-in",
+          "transfer"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "分店列从公共入口到水疗入口的无障碍路线，另有厢式车无障碍停车。客房列可推入及移位式淋浴、低位夜间安全扣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "spa",
+        "van",
+        "shower"
+      ]
+    },
+    {
+      "id": "cdx_h29.accessibility_senior_solo.disney-bench",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "disney_bench",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港迪士尼度假区酒店｜怎样指定淋浴座椅",
+      "title_en": "Booking an accessible Disney resort room",
+      "summary_zh": "网上预订须选择 Accessible Rooms。可能设施包括宽浴室门、可推入式淋浴、座椅和紧急按钮。可拨 +852 183-0830，未满18岁致电须获父母或监护人同意。",
+      "summary_en": "Select Accessible Rooms online. Possible features include wider bathroom doors, roll-in showers, benches and an emergency button. Call +852 183-0830 with parental or guardian permission if under 18.",
+      "applicability": {
+        "who": "需要无障碍房的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼度假区酒店"
+        ],
+        "limitations": [
+          "可能配置并非每间都有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选无障碍房后逐项确认。",
+        "报酒店和日期核实淋浴座椅。"
+      ],
+      "actionable_steps_en": [
+        "Select the accessible category.",
+        "Confirm the bench for your hotel and dates."
+      ],
+      "pitfalls_or_warnings": [
+        "可能配置并非每间都有。"
+      ],
+      "structured_facts": {
+        "selection": "Accessible Rooms",
+        "optional": [
+          "shower bench",
+          "wider doors",
+          "roll-in shower"
+        ],
+        "minor_call": "permission",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/guest-services/guests-with-disabilities-hotel-services/",
+          "publisher": "Hong Kong Disneyland Resort",
+          "tier": "S1",
+          "excerpt": "预订入口、可能设施及未成年人电话条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "selection",
+        "optional",
+        "minor_call"
+      ]
+    }
+  ]
+}

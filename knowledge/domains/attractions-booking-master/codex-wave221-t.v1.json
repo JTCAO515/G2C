@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave221-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t221.booking_rules.beiji_seniors",
+      "domain": "booking_rules",
+      "subtopic": "ticket_eligibility",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "漠河北极村门票，64岁和65岁如何区分",
+      "title_en": "Beiji Village senior admission at ages 64 and 65",
+      "summary_zh": "大兴安岭行署2026年通知废止北极村2023年票价文件，改按2025年54号批复执行。该批复列普通门票每人次88元，凭有效证件60周岁至未满65周岁半价，65周岁及以上免门票。",
+      "summary_en": "The 2026 notice replaces the old price order with the 2025 ruling. It lists RMB 88 per visit, half price for ages 60 to under 65 and free admission from age 65 with valid documents.",
+      "applicability": {
+        "who": "北极村旅客",
+        "when": "漠河北极村门票，64岁和65岁如何区分",
+        "conditions": [
+          "大兴安岭行署2026年通知废止北极村2023年票价文件，改按2025年54号批复执行"
+        ],
+        "limitations": [
+          "批复未明确外国护照适用性，不能保证优惠或其他收费项目也减免"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在售票处核对本人年龄和证件类型",
+        "持外国护照先问能否用作优惠凭证"
+      ],
+      "actionable_steps_en": [
+        "Check age and document requirements at the ticket office",
+        "Ask whether a foreign passport is accepted for the discount"
+      ],
+      "pitfalls_or_warnings": [
+        "批复未明确外国护照适用性，不能保证优惠或其他收费项目也减免"
+      ],
+      "structured_facts": {
+        "scope": "大兴安岭行署2026年通知废止北极村2023年票价文件，改按2025年54号批复执行",
+        "rule": "该批复列普通门票每人次88元，凭有效证件60周岁至未满65周岁半价，65周岁及以上免门票",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dxal.gov.cn/dxal/c100053/202605/c13_335614.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "大兴安岭行署2026年通知废止北极村2023年票价文件，改按2025年54号批复执行。"
+        },
+        {
+          "url": "https://dxal.gov.cn/dxal/c100053/202507/c13_315213.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "该批复列普通门票每人次88元，凭有效证件60周岁至未满65周岁半价，65周岁及以上免门票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北极村",
+        "Beiji Village",
+        "老年票"
+      ]
+    },
+    {
+      "id": "cdx_t221.booking_rules.bend_child",
+      "domain": "booking_rules",
+      "subtopic": "ticket_eligibility",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "龙江第一湾儿童门票，身高与年龄要同时符合吗",
+      "title_en": "Longjiang First Bend child admission by height or age",
+      "summary_zh": "龙江第一湾门票批复列普通门票每人次50元，身高不超过1.2米的儿童可免门票。另列凭有效证件6周岁及以下儿童免门票，超过6周岁至18周岁凭证半价。",
+      "summary_en": "The First Bend ruling lists admission at RMB 50 per visit. Children up to 1.2 m tall qualify for free entry. A separate age route covers children up to six with valid proof, with half price above six through age 18.",
+      "applicability": {
+        "who": "龙江第一湾旅客",
+        "when": "龙江第一湾儿童门票，身高与年龄要同时符合吗",
+        "conditions": [
+          "龙江第一湾门票批复列普通门票每人次50元，身高不超过1.2米的儿童可免门票"
+        ],
+        "limitations": [
+          "年龄与身高为不同条件，不能保证外国证件或将门票规则推给其他项目"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在售票处说明孩子的年龄和身高",
+        "按年龄申请时先确认接受哪种证件"
+      ],
+      "actionable_steps_en": [
+        "Give the child’s age and height at the ticket window",
+        "Check accepted proof if relying on age"
+      ],
+      "pitfalls_or_warnings": [
+        "年龄与身高为不同条件，不能保证外国证件或将门票规则推给其他项目"
+      ],
+      "structured_facts": {
+        "scope": "龙江第一湾门票批复列普通门票每人次50元，身高不超过1.2米的儿童可免门票",
+        "rule": "另列凭有效证件6周岁及以下儿童免门票，超过6周岁至18周岁凭证半价",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "龙江第一湾门票批复列普通门票每人次50元，身高不超过1.2米的儿童可免门票。另列凭有效证件6周岁及以下儿童免门票，超过6周岁至18周岁凭证半价。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "龙江第一湾",
+        "儿童门票",
+        "First Bend"
+      ]
+    },
+    {
+      "id": "cdx_t221.booking_rules.bend_bus",
+      "domain": "booking_rules",
+      "subtopic": "ticket_eligibility",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "龙江第一湾观光车是否必须跟门票一起买",
+      "title_en": "Can I buy First Bend admission without the sightseeing bus?",
+      "summary_zh": "大兴安岭行署2025年12月批复列龙江第一湾观光车每人次60元，属于自选项目。批复禁止将观光车与门票、游览服务或保险捆绑销售。",
+      "summary_en": "The December 2025 ruling sets the sightseeing bus fare at RMB 60 per person per trip. It is optional and must not be bundled with admission, tours or insurance.",
+      "applicability": {
+        "who": "龙江第一湾旅客",
+        "when": "龙江第一湾观光车是否必须跟门票一起买",
+        "conditions": [
+          "大兴安岭行署2025年12月批复列龙江第一湾观光车每人次60元，属于自选项目"
+        ],
+        "limitations": [
+          "自选不代表任何道路可步行，也不能把景区门票优惠视为车票优惠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向售票处确认各收费项目",
+        "若不乘车，先问当天允许通行的路线"
+      ],
+      "actionable_steps_en": [
+        "Ask the ticket office for separate charges",
+        "If skipping the bus, check which routes are open that day"
+      ],
+      "pitfalls_or_warnings": [
+        "自选不代表任何道路可步行，也不能把景区门票优惠视为车票优惠"
+      ],
+      "structured_facts": {
+        "scope": "大兴安岭行署2025年12月批复列龙江第一湾观光车每人次60元，属于自选项目",
+        "rule": "批复禁止将观光车与门票、游览服务或保险捆绑销售",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dxal.gov.cn/dxal/c100053/202512/c13_325399.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "大兴安岭行署2025年12月批复列龙江第一湾观光车每人次60元，属于自选项目。批复禁止将观光车与门票、游览服务或保险捆绑销售。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "龙江第一湾",
+        "观光车",
+        "sightseeing bus"
+      ]
+    }
+  ]
+}

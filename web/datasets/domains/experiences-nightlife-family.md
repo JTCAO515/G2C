@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/experiences-nightlife-family.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `35f46670ef688ed01e57ba07c7a5f0033fe6a22ddc58b9db7c83f8e16b0b23db`
-- **Entries**: 159 (12 packs · 143 official_fact · 16 community_experience · S1=137, S2=6, S3=16)
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `f3c3aa714c5558196e517fc3a4654992addcb70b81e4b7c6cc5089881977d267`
+- **Entries**: 197 (19 packs · 181 official_fact · 16 community_experience · S1=175, S2=6, S3=16)
 - **Latest checked**: 2026-12-30
 
-## Entries (159)
+## Entries (197)
 
 ### Where can I ask about coats and baby care at Macao Cultural Centre? (澳门文化中心带孩子和外套，入场前找哪些设施？)
 - **ID**: `cdx_a13.experiences_nightlife_family.ccm-foyer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -544,6 +544,84 @@
 - **Sources**:
   - [S1] 河南省科技馆: https://www.hstm.org.cn/audienceService/tickets/index.html
 
+### Mangliang Village — Weaving center or museum? (芒良村｜织锦传习中心与博物馆)
+- **ID**: `cdx_a234.experiences_nightlife_family.jingpo-weaving` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mangshi
+- **Summary (EN)**: The ministry lists the Jingpo museum and the weaving center separately in Mangliang Village. For a weaving demonstration, ask the center whether it is open to visitors and whether booking is needed.
+- **Summary (ZH)**: 文旅部路线将芒良村的景颇族博物馆和景颇族织锦传习中心分列。想看织锦示范时，先问传习中心是否开放、是否要预约。
+- **Actionable steps**:
+  - The ministry lists the Jingpo museum and the weaving center separately in Mangliang Village.
+  - For a weaving demonstration, ask the center whether it is open to visitors and whether booking is needed.
+- **Pitfalls / warnings**:
+  - 未证传习中心与博物馆通票、固定演示或临时体验。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7527.html
+
+### Mangshi Dai Ancient Town — Night market and performance venues (芒市傣族古镇｜夜市和演艺场所如何区分)
+- **ID**: `cdx_a234.experiences_nightlife_family.old-town-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mangshi
+- **Summary (EN)**: The ministry’s route guide places Mangshi Dai Ancient Town northeast of the city. It lists a night market street and a folk culture street. For a performance, ask for the exact venue and that evening’s admission conditions.
+- **Summary (ZH)**: 文旅部线路把芒市傣族古镇列在市区东北郊，街区中有星光夜市街和民俗体验街。若打算看演出，先问具体演艺场所和当晚入场条件。
+- **Actionable steps**:
+  - The ministry’s route guide places Mangshi Dai Ancient Town northeast of the city. It lists a night market street and a folk culture street.
+  - For a performance, ask for the exact venue and that evening’s admission conditions.
+- **Pitfalls / warnings**:
+  - 开放式街区不保证当晚演出、摊位或演出票。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7527.html
+
+### Chudonggua Village — Finding De’ang sour tea traditions (出冬瓜村｜想了解德昂酸茶制作)
+- **ID**: `cdx_a234.experiences_nightlife_family.sour-tea-learning` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mangshi
+- **Summary (EN)**: The ministry’s local guide identifies Chudonggua Village as a place where De’ang sour tea traditions are taught. If you want to make tea yourself, ask whether a hands-on session is available to individuals and how to sign up.
+- **Summary (ZH)**: 文旅部线路将出冬瓜村列为德昂族酸茶技艺传承学习地。想亲手制茶时，先向村内接待点问是否有面向散客的活动及报名方式。
+- **Actionable steps**:
+  - The ministry’s local guide identifies Chudonggua Village as a place where De’ang sour tea traditions are taught.
+  - If you want to make tea yourself, ask whether a hands-on session is available to individuals and how to sign up.
+- **Pitfalls / warnings**:
+  - 仅支持工艺传承地点，未证每天开课、散客资格或费用。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7527.html
+
+### Wuxi Taihu Amusement Park — Adult accompaniment on the roller coaster (无锡太湖欢乐园｜云霄飞车需要成人同乘吗)
+- **ID**: `cdx_a241.experiences_nightlife_family.coaster-height` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuxi
+- **Summary (EN)**: Wuxi Taihu Amusement Park lists adult accompaniment for riders between 1 and 1.4 m on its roller coaster. Before queuing, check the age rules and whether the seat restraint fits. Follow the posted instructions.
+- **Summary (ZH)**: 无锡太湖欢乐园的云霄飞车提示把1至1.4米列为须成人陪同乘坐。排队前向工作人员核年龄和座椅压杆是否能妥善固定。请按现场告示决定能否乘坐。
+- **Actionable steps**:
+  - Wuxi Taihu Amusement Park lists adult accompaniment for riders between 1 and 1.4 m on its roller coaster.
+  - Before queuing, check the age rules and whether the seat restraint fits. Follow the posted instructions.
+- **Pitfalls / warnings**:
+  - 仅适用云霄飞车。成人陪同不保证通过其他乘坐条件。
+- **Sources**:
+  - [S1] 无锡动物园太湖欢乐园: https://wxzoo.com.cn/News_007_d_18550.html
+
+### Shenzhen Children’s Park — Free Traffic Town and other rides (深圳市儿童乐园｜低龄儿童项目与其他设施)
+- **ID**: `cdx_a241.experiences_nightlife_family.shenzhen-traffic-town` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen Children’s Park lists Traffic Town as a free activity for younger children. For other rides, check the Chinese and English queue notices and ask about tickets at the east or northwest entrance.
+- **Summary (ZH)**: 深圳市儿童乐园把交通城列为适合年龄较小儿童的免费项目。想玩其他机械项目时，先看排队区中英文乘客须知，并向东入口或西北入口售票处核票。
+- **Actionable steps**:
+  - Shenzhen Children’s Park lists Traffic Town as a free activity for younger children.
+  - For other rides, check the Chinese and English queue notices and ask about tickets at the east or northwest entrance.
+- **Pitfalls / warnings**:
+  - 只核交通城免费，其他项目收费、适龄和运行状态另核。
+- **Sources**:
+  - [S1] 深圳市城市管理和综合执法局: https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841298.html
+
+### Xuchang Science and Technology Museum — How many children can one adult take in? (许昌市科技馆｜一名成人可带几个孩子)
+- **ID**: `cdx_a241.experiences_nightlife_family.xuchang-supervision` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xuchang
+- **Summary (EN)**: Xuchang Science and Technology Museum requires an adult relative for children under 12. Each adult may accompany up to two such children. For three children under 12, arrange another adult relative and check each visitor’s booking.
+- **Summary (ZH)**: 许昌市科技馆要求未满12岁的孩子由成年亲属陪同，每位成年人最多带两名。若三名孩子均未满12岁，应先安排另一名成年亲属同行，并核每人预约。
+- **Actionable steps**:
+  - Xuchang Science and Technology Museum requires an adult relative for children under 12. Each adult may accompany up to two such children.
+  - For three children under 12, arrange another adult relative and check each visitor’s booking.
+- **Pitfalls / warnings**:
+  - 未说明证件替代或外籍预约方式。馆方不提供看护。
+- **Sources**:
+  - [S1] 许昌市人民政府: https://www.xuchang.gov.cn/zjxc/005010/20260821/1e8537a5-270f-4f69-b86e-0b70f03fa7da.html
+
 ### Collecting Beijing Performing Arts Centre tickets without a working phone (北京艺术中心手机没电如何自取？)
 - **ID**: `cdx_a25.experiences_nightlife_family.bpac-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: beijing
@@ -699,6 +777,292 @@
   - 不套用城市售票网散票规则。
 - **Sources**:
   - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/ticketing-services/ticketing-service-for-subscription-electronic-tickets
+
+### Cameras on a building visit at Beijing Performing Arts Centre (北京艺术中心 参观携带相机)
+- **ID**: `cdx_a29.experiences_nightlife_family.camera` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Visitors can bring a camera and a small bag. Large bags are barred. Leave tripods and reflectors out and avoid flash and lighting equipment.
+- **Summary (ZH)**: 参观可带相机和小便携包，大包不能带入。请勿携带三脚架和反光板，禁用闪光与相关照明设备。
+- **Actionable steps**:
+  - Visitors can bring a camera and a small bag. Large bags are barred.
+  - Leave tripods and reflectors out and avoid flash and lighting equipment.
+- **Pitfalls / warnings**:
+  - 仅限参观，演出另查。
+- **Sources**:
+  - [S1] 北京艺术中心: https://bpac.chncpa.org/cjwt/
+
+### Camera backpack size at Hong Kong Palace Museum (香港故宫文化博物馆 相机背包尺寸)
+- **ID**: `cdx_a29.experiences_nightlife_family.camera-bag` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Backpacks have a 55 × 35 × 20 cm limit. Individual spaces may impose other limits. Wear the backpack in front of you.
+- **Summary (ZH)**: 背包适用55×35×20厘米上限，个别展厅另有限制。进展厅把背包背在身前。
+- **Actionable steps**:
+  - Backpacks have a 55 × 35 × 20 cm limit. Individual spaces may impose other limits.
+  - Wear the backpack in front of you.
+- **Pitfalls / warnings**:
+  - 未确认超限包可寄存。
+- **Sources**:
+  - [S1] 香港故宫文化博物馆: https://www.hkpm.org.hk/sc/visit/plan-your-visit
+
+### Portrait sessions in historical coaches at Hong Kong Railway Museum (香港铁路博物馆 旧车厢人像摄影)
+- **ID**: `cdx_a29.experiences_nightlife_family.coach-portraits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: No wedding, graduation, portrait or cosplay shoots in the gallery or old coaches. Avoid flash, lighting equipment, tripods and selfie sticks for ordinary photos too.
+- **Summary (ZH)**: 展厅与历史车厢内不得拍婚纱、毕业或人像及角色扮演照。一般拍照也不要用闪光、照明设备、三脚架或自拍杆。
+- **Actionable steps**:
+  - No wedding, graduation, portrait or cosplay shoots in the gallery or old coaches.
+  - Avoid flash, lighting equipment, tripods and selfie sticks for ordinary photos too.
+- **Pitfalls / warnings**:
+  - 不外推到其他场地。
+- **Sources**:
+  - [S1] 香港文化博物馆: https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html
+
+### Daytime aerial photography at Jiayuguan Heritage Area (嘉峪关文物景区 日间航拍)
+- **ID**: `cdx_a29.experiences_nightlife_family.drone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: Daytime rules prohibit drone and similar low-flying aircraft photography inside the site. Parents must supervise minors on the visit.
+- **Summary (ZH)**: 日间须知禁止在景区内使用无人机等低慢小航空器拍摄。带孩子游览时须有家长监护。
+- **Actionable steps**:
+  - Daytime rules prohibit drone and similar low-flying aircraft photography inside the site.
+  - Parents must supervise minors on the visit.
+- **Pitfalls / warnings**:
+  - 只述日间景区规定。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html
+
+### Garden photography at Humble Administrator’s Garden (拙政园 园内取景)
+- **ID**: `cdx_a29.experiences_nightlife_family.garden-photo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Drone launches and wedding shoots are prohibited inside the garden. Film, television and promotional work require approval.
+- **Summary (ZH)**: 园内禁止升放无人机，也禁止婚纱摄影。影视拍摄和宣传推广需相关部门批准。
+- **Actionable steps**:
+  - Drone launches and wedding shoots are prohibited inside the garden.
+  - Film, television and promotional work require approval.
+- **Pitfalls / warnings**:
+  - 普通票不授予拍摄许可。
+- **Sources**:
+  - [S1] 苏州市园林局: https://ylj.suzhou.gov.cn/szsylj/ryxz/202407/921e9d7452614019bfabb78a4431a0ed.shtml
+
+### Livestream equipment at Suzhou Museum main site (苏州博物馆本馆 展厅直播器材)
+- **ID**: `cdx_a29.experiences_nightlife_family.live` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Do not use selfie sticks or supports for photos, filming or streams in galleries. Do not use gallery images commercially.
+- **Summary (ZH)**: 展厅内禁止用自拍杆或支架拍照、摄像、直播或录播。馆内展厅所拍影像不得商用。
+- **Actionable steps**:
+  - Do not use selfie sticks or supports for photos, filming or streams in galleries.
+  - Do not use gallery images commercially.
+- **Pitfalls / warnings**:
+  - 不推断手持直播获准。
+- **Sources**:
+  - [S1] 苏州博物馆: https://www.szmuseum.com/News/Index/OpenGuide
+
+### Filming regular exhibitions at Luohu Cultural Centre (罗湖区文化馆 普通展览录像)
+- **ID**: `cdx_a29.experiences_nightlife_family.luohu-sign` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Most regular displays allow non-commercial photography and video. Observe no-photo signs and avoid flash and tripods.
+- **Summary (ZH)**: 大部分常规展允许非商业拍照和录像。遇禁止标识须停止拍摄，勿用闪光灯和三脚架。
+- **Actionable steps**:
+  - Most regular displays allow non-commercial photography and video.
+  - Observe no-photo signs and avoid flash and tripods.
+- **Pitfalls / warnings**:
+  - 按现场标识执行。
+- **Sources**:
+  - [S1] 罗湖区文化广电旅游体育局: https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12586457.html
+
+### Outdoor and gallery equipment at Suzhou Science Museum (苏州科技馆 馆外公区与展厅)
+- **ID**: `cdx_a29.experiences_nightlife_family.outside-drone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Notify Suzhou Science Museum in advance for indoor interviews or filming and for drone flights in outdoor public areas. Flash, selfie sticks and tripods are prohibited in galleries.
+- **Summary (ZH)**: 苏州科技馆要求馆内采访、拍摄或馆外公区无人机飞行提前向馆方申报。展厅禁止闪光灯、自拍杆和三脚架。
+- **Actionable steps**:
+  - Declare indoor filming and outdoor public-area drone flights in advance.
+  - Do not use selfie sticks, flash or tripods in galleries.
+- **Pitfalls / warnings**:
+  - 申报不等于获准飞行。
+- **Sources**:
+  - [S1] 苏州市人民政府: https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml
+
+### Filming racing displays at Macao Grand Prix Museum (澳门大赛车博物馆 赛车短片取景)
+- **ID**: `cdx_a29.experiences_nightlife_family.race-film` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: Get museum approval for commercial or non-visit filming. Avoid flash, selfie sticks and tripods for visitor photos and videos.
+- **Summary (ZH)**: 商业或非参观性质拍摄须先获批准。普通拍照和录像也请勿用闪光灯、自拍杆或脚架。
+- **Actionable steps**:
+  - Get museum approval for commercial or non-visit filming.
+  - Avoid flash, selfie sticks and tripods for visitor photos and videos.
+- **Pitfalls / warnings**:
+  - 门票不能代替拍摄批准。
+- **Sources**:
+  - [S1] 澳门大赛车博物馆: https://mgpm.macaotourism.gov.mo/zh-hans/about/visit-notes
+
+### Remote photography at Conghua Museum (从化区博物馆 展厅遥控拍摄)
+- **ID**: `cdx_a29.experiences_nightlife_family.remote` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Avoid remote-control devices and selfie sticks in galleries. Put tripods away and turn off flash as well.
+- **Summary (ZH)**: 展厅请勿使用遥控设备或自拍杆。拍照时也收起脚架并关闭闪光。
+- **Actionable steps**:
+  - Avoid remote-control devices and selfie sticks in galleries.
+  - Put tripods away and turn off flash as well.
+- **Pitfalls / warnings**:
+  - 不推断许可所有展品拍摄。
+- **Sources**:
+  - [S1] 广州市从化区人民政府: https://www.conghua.gov.cn/zfjg/chqbwg/fwzn/cgzn/content/post_10173386.html
+
+### Borrowing a stroller at Bortala Museum (博州博物馆 婴儿车借用)
+- **ID**: `cdx_a29.experiences_nightlife_family.stroller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: bozhou
+- **Summary (EN)**: Strollers are exempt from the wheeled equipment restriction. Show valid ID at the first-floor lobby desk for a free loan.
+- **Summary (ZH)**: 婴儿车属于轮式工具限制的例外。免费借用请在一楼大厅服务台出示有效证件。
+- **Actionable steps**:
+  - Strollers are exempt from the wheeled equipment restriction.
+  - Show valid ID at the first-floor lobby desk for a free loan.
+- **Pitfalls / warnings**:
+  - 余量未知。
+- **Sources**:
+  - [S1] 博尔塔拉蒙古自治州人民政府: https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml
+
+### Photography and video at M+ (M+博物馆 拍照与录像)
+- **ID**: `cdx_a29.experiences_nightlife_family.video` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Turn off flash for personal photographs. Record video only where expressly permitted. Ask staff or check signs first.
+- **Summary (ZH)**: 私人非商业照片请关闭闪光灯。录像须明确允许，先查标识或问工作人员。
+- **Actionable steps**:
+  - Turn off flash for personal photographs.
+  - Record video only where expressly permitted. Ask staff or check signs first.
+- **Pitfalls / warnings**:
+  - 商业用途须事前安排。
+- **Sources**:
+  - [S1] M+: https://www.mplus.org.hk/en/frequently-asked-questions/
+
+### Admission record on Honghui Road at Changzhou Archives (常州市档案馆 弘汇路入馆登记)
+- **ID**: `cdx_a43.experiences_nightlife_family.archive-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Book 常州市档案馆常州档案文化展 for the free gallery at 26 Honghui Road, block B, floor two. Register with your booking record and pass security.
+- **Summary (ZH)**: 弘汇路26号B座二层展厅免费，预约选常州市档案馆常州档案文化展。到馆凭预约记录登记并安检。
+- **Actionable steps**:
+  - Book the Changzhou archives exhibition for the free gallery at 26 Honghui Road, block B, floor two.
+  - Register with your booking record and pass security.
+- **Pitfalls / warnings**:
+  - 未证截图或替代证件。
+- **Sources**:
+  - [S1] 常州市档案馆: https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19454.html
+
+### Young children and midday break at Changzhou Archives Exhibition Centre (常州市档案博览中心 幼童陪同与午间闭馆)
+- **ID**: `cdx_a43.experiences_nightlife_family.archive-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Young children need a companion and must pass security. Tuesday to Sunday the midday break is 11:30–13:30 and last entry is 16:30.
+- **Summary (ZH)**: 幼童进入展馆须有人陪同，按要求接受安检。周二至周日11:30至13:30午间休息，下午16:30停止进展厅。
+- **Actionable steps**:
+  - Young children need a companion and must pass security.
+  - Tuesday to Sunday the midday break is 11:30–13:30 and last entry is 16:30.
+- **Pitfalls / warnings**:
+  - 年龄界线未列。
+- **Sources**:
+  - [S1] 常州市档案博览中心: https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19455.html
+
+### Online art lessons at Changzhou Cultural Centre (常州市文化馆 线上艺术课)
+- **ID**: `cdx_a43.experiences_nightlife_family.digital-art` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: The centre’s WeChat account lists the 学才艺 digital course library. It includes calligraphy, dance and heritage arts. Check on-site registration separately.
+- **Summary (ZH)**: 常州文化馆公众号列学才艺数字课程库。课程含书法、舞蹈及非遗，现场体验另查报名。
+- **Actionable steps**:
+  - The centre’s WeChat account lists the 学才艺 digital course library.
+  - It includes calligraphy, dance and heritage arts. Check on-site registration separately.
+- **Pitfalls / warnings**:
+  - 不保证外语字幕。
+- **Sources**:
+  - [S1] 常州市文化广电和旅游局: https://wglj.changzhou.gov.cn/html/wgxj/2025/EFABJFDB_0211/89842.html
+
+### Foreign-language signs at Harbin Museum (哈尔滨市博物馆 外文指示与双语展板)
+- **ID**: `cdx_a43.experiences_nightlife_family.dual-labels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: harbin
+- **Summary (EN)**: The museum reports foreign-language signs in public spaces and bilingual display panels. Use the signs for navigation and ask about specific languages and guided tours.
+- **Summary (ZH)**: 馆方介绍列公共区域外文标识和展厅双语解说词。先按现场标识查展厅，具体语言和人工导览另问。
+- **Actionable steps**:
+  - The museum reports foreign-language signs in public spaces and bilingual display panels.
+  - Use the signs for navigation and ask about specific languages and guided tours.
+- **Pitfalls / warnings**:
+  - 不保证每厅或随时有翻译。
+- **Sources**:
+  - [S1] 黑龙江省文化和旅游厅: https://wlt.hlj.gov.cn/wlt/c114164/202505/c00_31844722.shtml
+
+### Industrial archive exhibition booking at Changzhou Archives Exhibition Centre (常州市档案博览中心 工业档案展预约)
+- **ID**: `cdx_a43.experiences_nightlife_family.industrial-book` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Book the free gallery online for building 7, floor two, at Canal No. 5. Select 常州市档案博览中心百年工商档案展. Groups of ten or more book a free tour one day ahead.
+- **Summary (ZH)**: 运河五号创意街区7号楼二层免费展馆须在线预约。选择常州市档案博览中心百年工商档案展，十人起免费讲解需提前一天预约。
+- **Actionable steps**:
+  - Book the free gallery online for building 7, floor two, at Canal No. 5.
+  - Select the business archives exhibition. Groups of ten or more book a free tour one day ahead.
+- **Pitfalls / warnings**:
+  - 不套用弘汇路展厅。
+- **Sources**:
+  - [S1] 常州市档案博览中心: https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19455.html
+
+### After the summer schedule at Harbin Pharma No. 6 Print Museum (哈药六版画博物馆 暑期后周一闭馆)
+- **ID**: `cdx_a43.experiences_nightlife_family.print-week` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: harbin
+- **Summary (EN)**: Regular Monday closures resumed on 31 August 2026. Last entry Tuesday to Sunday is 16:30. Check public holidays separately.
+- **Summary (ZH)**: 2026年8月31日起恢复普通周一闭馆。周二至周日16:30停止入馆，法定假期另查。
+- **Actionable steps**:
+  - Regular Monday closures resumed on 31 August 2026.
+  - Last entry Tuesday to Sunday is 16:30. Check public holidays separately.
+- **Pitfalls / warnings**:
+  - 不沿用暑期周一开放。
+- **Sources**:
+  - [S1] 黑龙江省文化和旅游厅: https://wlt.hlj.gov.cn/wlt/c114169/202608/c00_31970909.shtml
+
+### Tea performance and hands-on processing at Linsheng Tea Education Centre (林生有机茶文化生态研学基地 茶艺观看与手工制茶)
+- **ID**: `cdx_a43.experiences_nightlife_family.tea-rooms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuyuan
+- **Summary (EN)**: The ministry itinerary lists separate performance and tea processing halls in the main building. Ask whether you can join the brewing and processing activities.
+- **Summary (ZH)**: 农业农村部线路将茶艺表演厅和手工制茶厅列为基地综合楼内不同空间。体验游提到功夫泡茶与手工制茶，提前问能否参加。
+- **Actionable steps**:
+  - The ministry itinerary lists separate performance and tea processing halls in the main building.
+  - Ask whether you can join the brewing and processing activities.
+- **Pitfalls / warnings**:
+  - 2020线路介绍，未证当前场次或单项费用。
+- **Sources**:
+  - [S1] 农业农村部茶产业专题: https://gjcr.moa.gov.cn/cty/202005/t20200519_6344515.htm
+
+### Korean folk exhibits at Yanbian Museum (延边博物馆 朝鲜族民俗陈列)
+- **ID**: `cdx_a43.experiences_nightlife_family.yanbian-folk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yanji
+- **Summary (EN)**: The 2017 provincial guide lists Korean folk culture and local archaeological finds among Yanbian Museum’s core displays. It gives 8627 Changbai West Road and bus 28. Check current stops.
+- **Summary (ZH)**: 吉林省文旅厅2017年指南列延边博物馆基本陈列包括朝鲜族民俗和延边出土文物。地址为长白西路8627号，公交28路须核当前停站。
+- **Actionable steps**:
+  - Core displays cover Korean folk culture and local archaeological finds.
+  - The guide gives 8627 Changbai West Road and bus 28.
+- **Pitfalls / warnings**:
+  - 临展与乘车当日另核。
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3117725.html
+
+### Booking a guided tour at Yanbian Museum (延边博物馆 讲解预约咨询)
+- **ID**: `cdx_a43.experiences_nightlife_family.yanbian-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yanji
+- **Summary (EN)**: The provincial guide lists 0433-4311033 and 0433-4311028 for guided visits. Confirm language, availability and current numbers before travelling.
+- **Summary (ZH)**: 省文旅厅指南列讲解预约咨询0433-4311033及0433-4311028。办公电话另列，先问语言、场次及电话是否仍有效。
+- **Actionable steps**:
+  - The provincial guide lists 0433-4311033 and 0433-4311028 for guided visits.
+  - Confirm language, availability and current numbers before travelling.
+- **Pitfalls / warnings**:
+  - 2017指南，未证韩语讲解。
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3117725.html
+
+### Bus access to Tianchi Road at Yanji City Museum (延吉市博物馆 天池路公交到馆)
+- **ID**: `cdx_a43.experiences_nightlife_family.yanji-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yanji
+- **Summary (EN)**: The 2017 provincial guide places Yanji City Museum on Tianchi Road near Jindalai Square. It lists buses 9, 44, 48 and 50. Check current stops before travelling.
+- **Summary (ZH)**: 吉林省文旅厅2017年指南列延吉市博物馆在天池路，毗邻金达莱广场，列9、44、48和50路。出发前确认当前停站。
+- **Actionable steps**:
+  - The city museum is near Jindalai Square on Tianchi Road.
+  - Check routes 9, 44, 48 and 50 for current stops.
+- **Pitfalls / warnings**:
+  - 旧指南未列具体站名。
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3114532.html
 
 ### Are the two January Changsha Symphony concerts at the same venue? (长沙交响乐团1月8日和9日演出在同一地点吗？)
 - **ID**: `cdx_a5.experiences_nightlife_family.changsha-january-venues` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-10
@@ -1020,7 +1384,7 @@
 - **Pitfalls / warnings**:
   - 晚间限制明确针对售票窗口，未说明机器同期是否能取次日票。
 - **Sources**:
-  - [S1] 国家大剧院: https://wticket.chncpa.org/orderDetail.html
+  - [S1] 国家大剧院: https://wticket.chncpa.org/confirm.html?stu=0
 
 ### Can I take luggage or drinks into an NCPA performance? (国家大剧院看演出，大行李和饮料怎么处理？)
 - **ID**: `cdx_a9.experiences_nightlife_family.ncpa-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -1062,6 +1426,110 @@
 - **Sources**:
   - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/en/ticket/mobile_booking.html
   - [S1] 香港康乐及文化事务署: https://www2.lcsd.gov.hk/en/ticket/ticket.html
+
+### Guangfu Ancient Town · Night boat or street visit (广府古城｜护城河夜游和街区参观)
+- **ID**: `cdx_f222.experiences_nightlife_family.guangfu-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: Hebei’s tourism department describes a themed night cruise on the moat. If you plan to walk, check cruise tickets and boarding separately.
+- **Summary (ZH)**: 河北文旅厅介绍的护城河夜游是乘船体验，涉及邯郸千年等主题场景。只安排步行游览时，另问船票和登船安排。
+- **Actionable steps**:
+  - Do I need to book the night cruise separately?
+  - Show staff in Chinese: "护城河夜游要另约船吗？"
+- **Pitfalls / warnings**:
+  - 仅核项目形式，未核当天演出、票价及街区门票是否包含游船。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2025-06-24/581337.html
+
+### Handandao historic district · Red History Gallery (邯郸道｜红色风华馆参观对象)
+- **ID**: `cdx_f222.experiences_nightlife_family.red-hall` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: The local history office describes the Red History Gallery in the Handandao historic district as open to the public. Check whether individual visitors need a reservation.
+- **Summary (ZH)**: 邯郸党史网2025年12月介绍红色风华馆面向公众开放，位于邯郸道历史文化街区，曾接待学习观摩团队。
+- **Actionable steps**:
+  - Can individual visitors enter the gallery today?
+  - Show staff in Chinese: "个人今天能进红色风华馆吗？"
+- **Pitfalls / warnings**:
+  - 公开参观不代表无需预约，散客时段和团队申请须分别确认。
+- **Sources**:
+  - [S1] 邯郸市委党史研究室: https://handandangshi.gov.cn/tuijian/2580.html
+
+### Xiangtangshan · Which cave area to visit (响堂山石窟｜大佛洞应选哪一侧)
+- **ID**: `cdx_f222.experiences_nightlife_family.xiangtag-cave` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: A 2026 travel account distinguishes northern and southern Xiangtangshan. It places the Great Buddha Cave in the northern group. Check which caves are open before choosing your entrance.
+- **Summary (ZH)**: 上海市民政局2026年旅游介绍区分南北响堂，所述大佛洞位于北响堂石窟。选择参观区时要核对北区及具体洞窟开放。
+- **Actionable steps**:
+  - Is the Great Buddha Cave at North Xiangtangshan open today?
+  - Show staff in Chinese: "北响堂大佛洞今天对外开放吗？"
+- **Pitfalls / warnings**:
+  - 仅作参观区辨认，未核两区联票及具体洞窟开放。
+- **Sources**:
+  - [S1] 上海市民政局: https://mzj.sh.gov.cn/lnb-lyxx/20260714/aaee96bc8d384260b6df457be6e920a5.html
+
+### Ning-Meng-Gan pass · Shapotou visit date (柠檬柑联票｜沙坡头游览日期)
+- **ID**: `cdx_f223.experiences_nightlife_family.four-park-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhongwei
+- **Summary (EN)**: The Ning–Meng–Gan pass announced in July 2026 included basic admission to Shapotou. The four sites had separate e-vouchers and independently selectable dates. Check current availability and booking requirements at each site.
+- **Summary (ZH)**: 2026年7月公布的“柠檬柑”四景区联票含沙坡头基础门票。四份电子凭证分别发放，游览日期可分开选。先核实联票是否仍售及各景区预约要求。
+- **Actionable steps**:
+  - Does this Shapotou voucher require a separate reservation?
+  - Check whether the pass is still sold, the booking conditions at each site and any extra charges.
+- **Pitfalls / warnings**:
+  - 只限该联票公布内容，购票前查是否仍售、各景区预约及附加项目。
+- **Sources**:
+  - [S1] 丝绸之路国际文化博览会: https://www.gswbj.gov.cn/a/2026/07/31/29064.html
+
+### Tengger · Jinshahai or Jinsha Island (腾格里金沙海与金沙岛｜沙漠景区名称)
+- **ID**: `cdx_f223.experiences_nightlife_family.jinshahai-island` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhongwei
+- **Summary (EN)**: The Zhongwei itinerary lists Tengger Jinshahai and Jinsha Island separately. Jinshahai is west of Yingyan Road. Check the full venue name when reserving.
+- **Summary (ZH)**: 文旅部中卫线路将腾格里金沙海和金沙岛列作不同停靠点。金沙海在迎闫公路以西，金沙岛另列为景区。
+- **Actionable steps**:
+  - Is my booking for Jinshahai or Jinsha Island?
+  - Show staff in Chinese: "我订的是金沙海，还是金沙岛？"
+- **Pitfalls / warnings**:
+  - 同名近似不能据此混用门票，实际开放和票务另核。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/rxhmxjgn2022/ningxia/detail/2878.html
+
+### Shapotou · Rafts and desert hotels (沙坡头｜羊皮筏子和沙漠酒店分区)
+- **ID**: `cdx_f223.experiences_nightlife_family.river-zone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhongwei
+- **Summary (EN)**: Shapotou has separate Yellow River and Desert zones. Sheepskin rafting and the river zip line are listed in the Yellow River zone. Desert Star Hotel is in the Desert zone.
+- **Summary (ZH)**: 沙坡头分黄河区和沙漠区。文旅部介绍把羊皮筏子、黄河飞索列在黄河区，沙漠星星酒店列在沙漠区。
+- **Actionable steps**:
+  - Which entrance should I use for the sheepskin rafting activity?
+  - Show staff in Chinese: "去羊皮筏子项目应该从哪个入口进去？"
+- **Pitfalls / warnings**:
+  - 仅核体验位置，项目票、内部接驳及天气安排另查。
+- **Sources**:
+  - [S1] 文化和旅游部: https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35116
+
+### Four Seasons Guangzhou · Children’s room breakfast (广州四季酒店｜儿童客房早餐年龄分栏)
+- **ID**: `cdx_f243.experiences_nightlife_family.kids-breakfast` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: The children’s in-room breakfast menu runs from 6 am to 11 am. Use the smaller portions section for ages eight and under and the other section for ages nine to twelve.
+- **Summary (ZH)**: 广州四季酒店客房餐单的儿童早餐为6:00至11:00。8岁及以下看小份栏，9至12岁看另一栏。
+- **Actionable steps**:
+  - Which section is for this age? Can we still order breakfast?
+  - Show staff in Chinese: "孩子这个年龄该看哪栏？现在还能点早餐吗？"
+- **Pitfalls / warnings**:
+  - 按客房菜单选择，餐厅自助收费另核。
+- **Sources**:
+  - [S1] 广州四季酒店: https://www.fourseasons.com/guangzhou/dining/in_room_dining/in_room_dining/in-room-dining-menu/
+
+### Four Seasons Guangzhou · Kids Express for three (广州四季酒店｜儿童快送三份订单)
+- **ID**: `cdx_f243.experiences_nightlife_family.kids-express` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Kids Express runs from 6 am to 11 pm. The menu quotes 15 minutes for delivery but orders of three or more may take longer. Check timing before leaving.
+- **Summary (ZH)**: 客房餐单KIDS Express标6:00至23:00，列出15分钟送达目标，三份或以上可能需要更久。赶车前先确认送餐时间。
+- **Actionable steps**:
+  - How long will three Kids Express meals take now?
+  - Show staff in Chinese: "三份儿童快送餐现在预计多久送到？"
+- **Pitfalls / warnings**:
+  - 快送时段不等于每道早餐的供应时段。
+- **Sources**:
+  - [S1] 广州四季酒店: https://www.fourseasons.com/guangzhou/dining/in_room_dining/in_room_dining/in-room-dining-menu/
 
 ### Enchanted Garden · Holiday eve dinner (香港迪士尼翠乐庭餐厅｜翠乐庭节日前夕晚餐)
 - **ID**: `cdx_f25.experiences_nightlife_family.garden-holiday-dinner` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
@@ -1231,6 +1699,32 @@
   - 免罚不代表已扣款退款无手续费，按确认单核实。
 - **Sources**:
   - [S1] 香港 Udatsu Sushi: https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf
+
+### Chimelong Guangzhou · Snacks at two parks (广州长隆｜欢乐世界与飞鸟乐园的自带午餐)
+- **ID**: `cdx_f251.experiences_nightlife_family.park-bread` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Chimelong Paradise allows food and drinks for personal use, subject to restrictions on items needing heating, preparation, refrigeration or heat retention and strong-smelling foods. Birds Park excludes ordinary food and drink, except baby food and a reasonable amount of drinking water for the visitor.
+- **Summary (ZH)**: 长隆欢乐世界允许自用食品饮料，但限制需加热、加工、冷藏、保温或有刺激性气味的食品等。飞鸟乐园谢绝普通食品和饮料，仅列婴儿食品与本人适量饮用水例外。
+- **Actionable steps**:
+  - Can I bring this ready-to-eat bread into this park?
+  - Show staff in Chinese: "这份常温即食面包可以带进这个园区吗？"
+- **Pitfalls / warnings**:
+  - 入园仍按现场检查，普通食品不可按婴儿食品处理。
+- **Sources**:
+  - [S1] 广州长隆度假区: https://www.chimelong.com/gz/birdspark/notice/
+
+### Chimelong Paradise · Instant noodles (广州长隆欢乐世界｜需冲热水的方便面)
+- **ID**: `cdx_f251.experiences_nightlife_family.park-hot-water` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Chimelong Paradise specifically excludes instant noodles requiring hot water and self-heating foods. The park lists dining and cold-drink outlets. Ask about available options.
+- **Summary (ZH)**: 欢乐世界常见问题明确列出需加热水食用的方便面和自热食品为不得带入的例子。园内设就餐点和冰饮点，可先问现场供应。
+- **Actionable steps**:
+  - Where can I get ready-to-eat food for a child inside the park?
+  - Show staff in Chinese: "园内哪里有适合孩子的即食餐点？"
+- **Pitfalls / warnings**:
+  - 自用或未拆封不能排除加工限制，未核实儿童餐及特殊饮食供应。
+- **Sources**:
+  - [S1] 广州长隆度假区: https://www.chimelong.com/gz/chimelongparadise/question/?open=202
 
 ### Universal Beijing · Does breakfast included mean a character meal? (北京环球酒店订了含早房，就有角色互动吗？)
 - **ID**: `cdx_f7.experiences_nightlife_family.beijing-character-meal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
@@ -1436,56 +1930,56 @@
 - **Sources**:
   - [S1] 珠海横琴长隆海洋王国: https://www.chimelong.com/zh/oceankingdom/notice/
 
-### Beijing 798 Art District Guide: Free Public Grounds, Monday Closures & Metro Line 14/12 Access (北京 798 艺术区游览实操：免费园区与周一画廊闭馆规则、地铁14/12号线接驳)
-- **ID**: `experiences.art.beijing-798-art-district-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Beijing 798 Art Zone: free entry, UCCA hours and metro access (北京798艺术区：园区免费、UCCA开放时段和地铁接驳)
+- **ID**: `experiences.art.beijing-798-art-district-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing
-- **Summary (EN)**: Located at No. 4 Jiuxianqiao Road in Chaoyang District, Beijing's 798 Art District transforms former electronics factories into China's most famous contemporary art enclave. Outdoor streets are free and open daily, but most galleries and flagship institutions (including UCCA) operate Tue–Sun (~10:00–18:00/19:00) and close on Mondays. Access via Metro Line 14 (Wangjing South or Jiangtai) or Line 12 (Gaojiayuan).
-- **Summary (ZH)**: 位于北京市朝阳区酒仙桥路4号的 798 艺术区由原电子工业厂房改造而成，户外园区全天免费开放无需预约，但绝大多数画廊与核心美术馆（含 UCCA 等）营业时间为周二至周日约 10:00–18:00/19:00，**周一普遍闭馆**。公共交通可乘地铁14号线望京南站或将台站，或地铁12号线高家园站步行约15分钟抵达。
+- **Summary (EN)**: The 798·751 zone at 2 and 4 Jiuxianqiao Road is open all day with free entry. Some events and exhibitions may require booking or tickets. UCCA Beijing at No. 4 normally opens Tuesday to Sunday, 10:00–19:00, last entry 18:30. Check special events and other galleries separately.
+- **Summary (ZH)**: 北京798·751园区位于朝阳区酒仙桥路2号、4号，园区全天免费开放。个别活动和展览可能需要预约或购票。UCCA北京位于4号，常规周二至周日10:00–19:00，18:30止入，特展可能调整。其他画廊逐馆核实。
 - **Actionable steps**:
-  - Schedule your visit Tuesday through Sunday (never Monday) and budget 3–4 hours to mix 1–2 major ticketed museums (like UCCA) with free commercial galleries.
-  - Take Beijing Metro Line 14 to Wangjing South (Exit B1) or Jiangtai (Exit A), or Line 12 to Gaojiayuan, followed by a ~15-minute walk or short taxi/shared bike ride.
+  - Check each venue’s opening days. UCCA Beijing normally opens Tuesday through Sunday.
+  - Use Line 14 to Wangjing South or Jiangtai, or Line 12 to Gaojiayuan. Check the walking route to your venue.
   - Check active exhibition dates ahead of time, as individual commercial galleries briefly close between show installations.
-  - Pair 798 with Red Brick Art Museum (a short taxi ride northeast) for a full-day Beijing contemporary art itinerary.
+  - For a second stop at Red Brick Art Museum, check opening hours and transport first.
 - **Pitfalls / warnings**:
-  - 切勿在周一专程前往 798 看展——90% 以上主流美术馆和画廊周一闭馆。
-  - 周末午后主街人流密集且网约车进出酒仙桥路极易拥堵，建议 10:00–11:00 早到避峰。
+  - 园区开放不代表各画廊开放，逐馆查看通知。
+  - 周末可预留步行和交通时间。
 - **Sources**:
   - [S1] UCCA Center for Contemporary Art (Official): https://ucca.org.cn/en/visit/
-  - [S3] Beijing Tourism Guide: https://www.beijingtourism.org/798-art-district-shopping/
+  - [S1] 北京市人民政府英文网: https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563864.html
 
 ### Beijing Architectural & Private Contemporary Museums: Red Brick Art Museum & M WOODS (北京建筑美学与民营当代美术馆：红砖美术馆（冬夏分时）与木木美术馆（M WOODS）)
-- **ID**: `experiences.art.beijing-red-brick-and-mwoods` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `experiences.art.beijing-red-brick-and-mwoods` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing
-- **Summary (EN)**: Beyond core 798 galleries, Beijing's Red Brick Art Museum combines striking red-brick architecture with Chinese-garden courtyard geometry (Summer May–Sep 10:00–18:00; Winter Oct–Apr 10:00–17:30; closed Mondays; standard admission ~120 RMB). Private institution M WOODS typically operates Tue–Sun 11:00–19:00 (closed Mondays), though visitors should confirm active exhibition spaces ahead of time.
-- **Summary (ZH)**: 除 798 核心画廊外，北京朝阳区崔各庄的红砖美术馆以红砖建筑群与传统园林式水景庭院闻名，实行冬夏季分时开放（夏季 5–9 月 10:00–18:00，冬季 10–4 月 10:00–17:30，周一闭馆，常规票约 120 元）；木木美术馆（M WOODS）为知名民营当代艺术机构，常规周二至周日 11:00–19:00 开放，因场馆与展期轮换，行前需核实具体开放空间。
+- **Summary (EN)**: Red Brick Art Museum opens 10:00–18:00 from May 1 to September 30, last entry 17:30, and 10:00–17:30 from October 1 to April 30, last entry 17:00. Closed Mondays except holidays. Visit Beijing lists RMB 120 standard and RMB 100 concession tickets. Beijing’s heritage authority reports that M WOODS opened the Wenyuan 81 community in May 2024. Check current exhibitions and hours.
+- **Summary (ZH)**: 北京红砖美术馆夏季5月1日至9月30日10:00–18:00，17:30止入。冬季10月1日至次年4月30日10:00–17:30，17:00止入。周一闭馆，节假日除外。北京文旅服务页列全价120元，优惠100元。木木艺术博物馆的闻园81号社区于2024年5月开放，当前展期和时段另核。
 - **Actionable steps**:
   - Note Red Brick Art Museum's seasonal schedule: Summer (May 1–Sep 30) 10:00–18:00 (last entry 17:30); Winter (Oct 1–Apr 30) 10:00–17:30 (last entry 17:00); closed Mondays except public holidays.
-  - Purchase Red Brick tickets on-site or via international booking platforms like Trip.com/Klook (~120 RMB standard; ~100 RMB concession for eligible students/seniors 65+ with ID).
+  - Visit Beijing lists RMB 120 standard and RMB 100 for school pupils, visitors with disabilities and seniors over 65 with valid ID. Check current sales channels.
   - Before visiting M WOODS, verify which exhibition spaces are currently open and active show schedules via official channels.
-  - Visit Red Brick Art Museum right after opening at 10:00 AM for quieter architectural photography, then take a short DiDi to 798 Art District for the afternoon.
+  - A morning visit to Red Brick Art Museum can be paired with 798 in the afternoon if both are open.
 - **Pitfalls / warnings**:
-  - 红砖美术馆属网红建筑打卡地，节假日午后圆厅与园林庭院拍照排队严重，且商业人像拍摄通常受限。
+  - 摄影、商业拍摄和展览开放要求按当日现场指引。
   - 冬季 17:00 停止入场，切勿在下午 16:30 后才动身前往。
 - **Sources**:
   - [S2] Beijing Municipal Bureau of Culture and Tourism (VisitBeijing): https://r.visitbeijing.com.cn/museum/641
-  - [S3] MuseumMap: https://museummap.app/museums/27cb80c6-2a24-4002-871c-815ffa4c79a4
+  - [S1] 北京市文物局: https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/yskp/744098666/index.html
+  - [S1] 北京市人民政府英文网: https://english.beijing.gov.cn/beijinginfo/culture/beijingtownscape/galleries/202401/t20240112_3534426.html
 
-### UCCA Center for Contemporary Art (Beijing 798): Hours, Exhibitions & Foreign-Visitor Ticketing (北京 UCCA 尤伦斯当代艺术中心：开放时间、双语导览与外籍现场购票实操)
-- **ID**: `experiences.art.beijing-ucca-contemporary-art` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### UCCA Center for Contemporary Art (Beijing 798): Hours, Exhibitions & Foreign-Visitor Ticketing (北京UCCA尤伦斯当代艺术中心：开放时间及现场购票)
+- **ID**: `experiences.art.beijing-ucca-contemporary-art` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing
-- **Summary (EN)**: Anchored inside Beijing's 798 Art District (No. 4 Jiuxianqiao Road), UCCA Center for Contemporary Art is one of China's premier international contemporary art institutions. It operates Tuesday–Sunday 10:00–19:00 (last entry 18:30) and closes Mondays. Ticket prices vary by exhibition; foreign visitors without local mini-program setups can purchase tickets directly at the front desk using cash or major cards.
-- **Summary (ZH)**: UCCA 尤伦斯当代艺术中心坐落于北京 798 艺术区核心（朝阳区酒仙桥路4号），是中国最具国际影响力的当代艺术机构之一。常规开放时间为周二至周日 10:00–19:00（18:30 停止入场），周一闭馆。票价随当期特展浮动，除官方微信小程序外，外籍旅客可直接在前台使用现金或主流银行卡购票。
+- **Summary (EN)**: UCCA Beijing is at 4 Jiuxianqiao Road in the 798 Art District. Regular hours are Tuesday–Sunday 10:00–19:00, last admission 18:30. Special exhibitions or events may change hours. Buy via the official WeChat account or at the front desk with cash or credit cards. The website does not support international ticket sales.
+- **Summary (ZH)**: UCCA北京位于朝阳区酒仙桥路4号798艺术区。常规周二至周日10:00–19:00，18:30止入，特展或活动可能调整。购票可用官方微信公众号或前台现金、信用卡，官网说明不支持国际售票。
 - **Actionable steps**:
   - Check ucca.org.cn/en/visit/ ahead of time to confirm active exhibitions, pricing, and any installation closures.
-  - If the WeChat mini-program is inconvenient, walk straight to the 1F reception desk to purchase tickets on-site via cash, major cards, or Alipay/WeChat Pay.
-  - Check bulky bags and tripods at the cloakroom and observe no-flash photography rules in galleries.
-  - Browse the UCCA Store on-site for curated contemporary art books and limited-edition artist merchandise.
+  - Use UCCA’s official WeChat account or buy tickets at the front desk with cash or credit cards.
+  - Check cloakroom, photography and tour arrangements with staff.
+  - Check current hours for the UCCA Store.
 - **Pitfalls / warnings**:
   - 周一闭馆且法定节假日或私人活动期间开放时间可能临时调整，切勿未查官网直接前往。
-  - 部分大展最后入场时间为 18:30，请至少预留 90 分钟完整观展。
+  - 常规18:30止入，为观展留出时间。
 - **Sources**:
-  - [S1] UCCA Center for Contemporary Art (Official): https://ucca.org.cn/en/visit/
-  - [S3] e-flux: https://www.e-flux.com/directory/1022/ucca-beijing
+  - [S1] UCCA尤伦斯当代艺术中心: https://ucca.org.cn/en/visit/
 
 ### Chengdu Contemporary Art Museums: Chengdu Art Museum (Tianfu Art Park) & Luxelakes A4 Art Museum (成都专业当代美术馆双选：成都市美术馆（天府艺术公园）与麓湖·A4美术馆)
 - **ID**: `experiences.art.chengdu-art-museum-and-a4` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1521,18 +2015,18 @@
   - [S2] China Radio International (Sichuan): https://sc.cri.cn/20240730/22f33692-d067-bc3a-d4b2-6ce46c5ad977.html
   - [S3] Chengdu-Expat: https://chengdu-expat.com/places/eastern-suburb-memory-chengdu/
 
-### China Contemporary Art Museums Practical Rules for Foreigners: Monday Closures, Passports & Gallery Etiquette (中国当代美术馆外籍访客通用规则：周一闭馆惯例、护照实名核验与展厅礼仪)
-- **ID**: `experiences.art.china-museum-practical-rules-foreigners` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Contemporary art museums in China: booking, ID and last entry by venue (中国当代美术馆参观准备：分馆核实预约、证件与最后入场时间)
+- **ID**: `experiences.art.china-museum-practical-rules-foreigners` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide, beijing, shanghai, guangzhou, shenzhen, chengdu, jingdezhen
-- **Summary (EN)**: Across China, almost all state-run and major private contemporary art museums close on Mondays (except statutory holidays), with last admission 30–60 minutes before closing. Free and real-name venues require foreign visitors to carry their physical passport for ticket verification or staffed entry lanes, while leading contemporary museums (UCCA, West Bund, Long Museum, PSA) typically maintain 1F front-desk ticketing for international visitors.
-- **Summary (ZH)**: 中国绝大多数公立及主流民营当代美术馆遵循“周一闭馆（国家法定节假日除外）”惯例，最后入场时间通常早于闭馆时间 30–60 分钟。免费或实名制场馆普遍要求外籍旅客携带护照原件过闸或走人工通道；民营馆（如 UCCA、龙美术馆、西岸美术馆、PSA 特展）大多保留一楼前台现场购票窗口，方便无本地微信小程序账户的海外旅客。
+- **Summary (EN)**: Check opening days, bookings, ticket channels and ID for each venue and exhibition. Individuals can enter both Guangdong Museum of Art venues after security without booking, normally Tue–Sun 09:00–17:00, last entry 16:30. UCCA Beijing normally opens Tue–Sun 10:00–19:00, last entry 18:30, subject to special events.
+- **Summary (ZH)**: 按馆区和展览确认开放日、预约、购票渠道及证件要求。广东美术馆两个馆区散客免预约，安检后入馆，通常周二至周日9:00–17:00，16:30止入。UCCA北京常规周二至周日10:00–19:00，18:30止入，特展和活动可能调整。
 - **Actionable steps**:
-  - Default Mondays to open-air districts, parks, or rare Monday-open venues (such as Shenzhen SWCAC), keeping Tuesday–Sunday for core museum hopping.
-  - For state-run museums requiring real-name reservations, ask your hotel concierge for help if a Chinese WeChat mini-program rejects foreign phone numbers, and always carry your physical passport for staffed desks.
+  - Check Monday openings before traveling. Guangdong Museum of Art normally closes Mondays except public holidays and special circumstances.
+  - Check venue notices and ask the museum or your hotel concierge about foreign visitor booking options if needed.
   - Check bulky backpacks, wet umbrellas, and drinks at the cloakroom; turn off camera flash and leave tripods/selfie sticks behind.
-  - Take advantage of bilingual Chinese/English wall labels at flagship Beijing, Shanghai, and Shenzhen contemporary museums.
+  - Check for bilingual labels or guides and use translation tools if needed.
 - **Pitfalls / warnings**:
-  - 切勿在临近闭馆前 40 分钟才到达美术馆——多数场馆提前 30–60 分钟即停止售票与验票入场。
+  - 闭馆前可能已停止入场，先核对最后入场时间。
   - 部分大型国际巡展禁止带水瓶和单反专业相机进入展厅，需提前预留安检及寄存时间。
 - **Sources**:
   - [S1] UCCA Center for Contemporary Art (Official): https://ucca.org.cn/en/visit/
@@ -1593,22 +2087,22 @@
   - [S2] Xinhua News Agency: https://english.news.cn/20250919/e83ad176230e47b5bf291e8b5c871f49/c.html
   - [S3] Jingdezhen Trips: https://jingdezhentrips.com/guides/jingdezhen-markets-and-diy
 
-### Shanghai Suzhou Creek Art Axis: M50 Creative Park & Rockbund Art Museum (RAM Free Admission) (上海苏州河艺术带：莫干山路 M50 创意园与外滩美术馆（RAM 永久免费预约）)
-- **ID**: `experiences.art.shanghai-m50-and-rockbund-ram` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Shanghai Suzhou Creek Art Axis: M50 Creative Park & Rockbund Art Museum (RAM Free Admission) (上海M50创意园与外滩美术馆：展览预约和开放时间)
+- **ID**: `experiences.art.shanghai-m50-and-rockbund-ram` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: shanghai
-- **Summary (EN)**: Along Suzhou Creek, two free-access art hubs pair effortlessly: M50 Creative Park (50 Moganshan Road) packs independent galleries and studios inside a former textile mill (free entry; galleries generally Tue–Sun ~10:00–18:00, many closed Mondays), while Rockbund Art Museum (RAM) near the Bund offers permanently free admission to all exhibitions with online timed-entry booking (Wed–Sun 11:00–18:00, Member Tuesdays 12:00–18:00, closed Mondays).
-- **Summary (ZH)**: 沿苏州河可串联上海两处高性价比当代艺术地标：普陀区莫干山路50号 M50 创意园由老纺织厂改造，汇集上百家独立画廊与艺术家工作室，园区及绝大多数画廊免费参观（主流画廊周二至周日约 10:00–18:00，周一多休馆）；苏州河口附近的上海外滩美术馆（RAM）已实行所有展览永久免费开放，仅需提前在线分时预约（周三至周日 11:00–18:00，周二为会员日 12:00–18:00，周一闭馆）。
+- **Summary (EN)**: M50 Creative Park at 50 Moganshan Road houses galleries and studios in a former textile factory. Check each venue. Rockbund Art Museum has offered free exhibitions with online reservation since May 2, 2025. Public hours are Wednesday–Sunday 11:00–18:00, last entry 17:30. Tuesdays 12:00–18:00 are for members only.
+- **Summary (ZH)**: 上海M50创意园位于普陀区莫干山路50号，老纺织厂内有画廊和工作室，展览时间及票务分别核实。外滩美术馆自2025年5月2日起全馆展览免费，提前在线预约。周三至周日11:00–18:00，17:30止入，周二12:00–18:00仅会员。
 - **Actionable steps**:
   - Book a free timed-entry slot for Rockbund Art Museum (RAM) via its official WeChat mini-program ('上海外滩美术馆RAM'); general public hours are Wed–Sun 11:00–18:00 (last entry 17:30; closed Mondays; Tuesdays reserved for members 12:00–18:00).
-  - Explore M50 Creative Park (50 Moganshan Road) between 11:00 and 17:30 Tue–Sun for peak gallery availability—park grounds and nearly all independent galleries are free.
+  - Check exhibition dates and admission rules for individual galleries at M50 Creative Park, 50 Moganshan Road.
   - Combine both into a Suzhou Creek art-and-architecture half-day ending in the historic Rockbund heritage quarter.
 - **Pitfalls / warnings**:
   - 不要在周二前往外滩美术馆（RAM）以为可普通免费入场——周二为 Member Tuesdays（会员日），普通访客请选周三至周日。
-  - 周一 M50 大量画廊闭门，尽量避开周一前往。
+  - M50各展厅开放时间不同，先查目标展览。
 - **Sources**:
-  - [S1] Rockbund Art Museum (Official): https://www.rockbundartmuseum.org/visit
+  - [S1] 上海外滩美术馆: https://www.rockbundartmuseum.org/visit
   - [S1] Shanghai Municipal Government (Official): https://english.shanghai.gov.cn/en-ArtExhibitions/20250507/235d2c8cf82243e6a1033f81fb4f7c73.html
-  - [S3] Shanghai Tourism Guide: https://www.shanghaitourism.org/shanghai-art-scene/
+  - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en-ScenicSpots/20231208/4a9c2830891541c68fb5b3143964eec8.html
 
 ### Power Station of Art (PSA Shanghai): China's First State Contemporary Art Museum & Biennale Venue (上海当代艺术博物馆（PSA）：中国首座公立当代美术馆与上海双年展主场)
 - **ID**: `experiences.art.shanghai-power-station-of-art` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1645,22 +2139,23 @@
   - [S1] West Bund Museum (Official): https://wbmshanghai.com/en/page/Centre-Pompidou-x-West-Bund-Museum-Project
   - [S1] Shanghai Municipal Government (Official): https://english.shanghai.gov.cn/en-ArtCulture-Venues/20261218/3ceb6883173143779fa14bac3cee2079.html
 
-### Shenzhen Pingshan Art Museum (PAM Free Entry) & OCT-LOFT Creative Culture Park (深圳坪山美术馆（PAM 免费免约）与华侨城创意文化园（OCT-LOFT）)
-- **ID**: `experiences.art.shenzhen-pingshan-art-museum-oct-loft` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Shenzhen Pingshan Art Museum and OCT-LOFT (深圳坪山美术馆与华侨城创意文化园)
+- **ID**: `experiences.art.shenzhen-pingshan-art-museum-oct-loft` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: shenzhen
-- **Summary (EN)**: Pingshan Art Museum (PAM) stands out among Shenzhen's public institutions for ambitious contemporary art and architectural exhibitions, offering free walk-in admission Tuesday–Sunday 09:00–17:00 (closed Mondays). Closer to central Shenzhen, OCT-LOFT in Nanshan District converts 1970s factory blocks into leafy design studios, independent bookstores, galleries, and B10 Live.
-- **Summary (ZH)**: 坪山美术馆（PAM）是深圳以高水准建筑设计与先锋当代艺术策展著称的公立美术馆，常规周二至周日 09:00–17:00 开放（周一闭馆），常设及常规当代展免费且一般免预约直接入馆；南山区的华侨城创意文化园（OCT-LOFT）则由上世纪70年代旧厂房改造，汇聚独立设计工作室、艺术书店、画廊与 B10 现场。
+- **Summary (EN)**: Pingshan Art Museum at 4 Huide Road normally opens 09:00–17:00 and closes Mondays except holidays. Shenzhen’s venue guide lists no reservation requirement. OCT-LOFT in Nanshan occupies a former industrial site with Old Heaven Books, B10 Live and art venues. Check each exhibition and event separately.
+- **Summary (ZH)**: 深圳坪山美术馆位于坪山街道汇德路4号，常规9:00–17:00，周一闭馆，节假日除外。深圳市政府场馆页列无需预约。南山区华侨城创意文化园由旧厂区改造，有旧天堂书店、B10现场和美术馆。各展览和演出分别核实票务。
 - **Actionable steps**:
-  - Visit Pingshan Art Museum (PAM) Tue–Sun 09:00–17:00 (closed Mondays); regular contemporary exhibitions are free with no advance reservation required—take Metro Line 14 or a short HSR ride from Shenzhen North to Shenzhen Pingshan Station.
+  - Take Metro Line 14 to Pingshan Center, or transfer from Shenzhen Pingshan Station to the SkyShuttle for Culture Center. Check current exhibitions and fees.
   - Check the official WeChat account (PingshanArtMuseum) before making the cross-city trip to ensure major galleries are not between installations.
-  - Spend a relaxed afternoon in central Nanshan at OCT-LOFT (Metro Line 1 Qiaocheng East / Line 2 Qiaocheng North) browsing design studios, independent cafes, and galleries, optionally staying for an evening gig at B10 Live.
+  - Visit OCT-LOFT’s bookshop and galleries in Nanshan and check B10 Live’s event schedule.
 - **Pitfalls / warnings**:
-  - 坪山美术馆位于深圳东部，从南山蛇口打车单程约 60–90 分钟，务必避开周一和 16:00 以后才启程。
+  - 预留跨区交通时间，核对坪山美术馆闭馆日。
   - 深圳高湿多雨，逛 OCT-LOFT 室外厂房街区建议随身带晴雨伞与防蚊喷雾。
 - **Sources**:
   - [S1] Pingshan District Government of Shenzhen (Official): https://www.szpsq.gov.cn/english/Life/CulturalVenues/content/post_11854276.html
   - [S1] Pingshan District Government of Shenzhen (Official): https://www.szpsq.gov.cn/english/News/WhatisOn/content/post_12276373.html
-  - [S3] Shenzhen Decoded: https://www.shenzhendecoded.com/en/guides/nightlife-shenzhen
+  - [S1] 深圳市人民政府: https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11114637.html
+  - [S1] 南山区人民政府: https://www.szns.gov.cn/xxgk/qzfxxgkml/jqdt/content/post_12777594.html
 
 ### Shenzhen Sea World Culture and Arts Center (Design Society): Architecture, V&A Gallery & Shekou Waterfront (深圳海上世界文化艺术中心（设计互联 SWCAC）：槇文彦建筑、V&A 展馆与蛇口滨海观景)
 - **ID**: `experiences.art.shenzhen-sea-world-culture-arts-center` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1680,18 +2175,18 @@
   - [S2] China Daily: https://global.chinadaily.com.cn/a/201706/20/WS59bbeef4a310ded8ac18e155.html
   - [S3] NowShenzhen: https://nowshenzhen.com/blog/shekou-sea-world-culture-and-arts-center/
 
-### China Science and Technology Museum (Beijing): 18:00 Ticket Drop, Separate Children's Science Park Sessions & Free Under-8/1.3m Rule (北京中国科学技术馆：提前7天 18:00 放票、儿童科学乐园分场单独购票与 8岁/1.3m 免票规则)
-- **ID**: `experiences.family.beijing-china-science-tech-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### China Science and Technology Museum: booking, Main Hall eligibility and Children’s Science Park sessions (北京中国科学技术馆：提前7天18:00订票、主展厅免票资格与儿童科学乐园分场购票)
+- **ID**: `experiences.family.beijing-china-science-tech-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: beijing
-- **Summary (EN)**: Located in Beijing Olympic Park (cstm.cdstm.cn), the China Science and Technology Museum (CSTM) uses strict advance real-name online ticketing with zero on-site cash windows; tickets release **7 days ahead daily at 18:00 (6:00 PM) Beijing time**. The Main Exhibition Hall is **free for children aged 8 and under OR 1.3m and under** (up to 3 free children per paying adult, **mandatory 0-RMB online passport reservation required**). The basement-level **Children's Science Park** requires a **separate dedicated ticket** split into non-interchangeable Morning (09:30–12:50) and Afternoon (13:40–17:00) sessions with a 50-minute midday clearance (12:50–13:40).
-- **Summary (ZH)**: 位于北京奥林匹克公园的中国科学技术馆（官网 cstm.cdstm.cn）是全国亲子互动科普殿堂，全网实行强实名线上预约且**无现场现金购票窗**，门票提前 7 天于每日 **18:00（北京时间）**准点放票。主展厅对 **8周岁（含）以下或身高 1.3 米（含）以下儿童免票**（每位购票成人最多可带 3 名免票儿童，但免票儿童仍须提前线上预约 0 元实名票）；地下一层“儿童科学乐园”须**单独购买专用门票**且严格分上午场（09:30–12:50）与下午场（13:40–17:00，中午 12:50–13:40 清场闭馆）。
+- **Summary (EN)**: Book online under each visitor’s name from 18:00 Beijing time seven days ahead. Main Hall standard admission is RMB 30. Age-based free admission covers Chinese citizens including Hong Kong, Macao and Taiwan residents and foreign permanent residents under 18 or aged 60 and above. Other visitors need a standard ticket unless eligible for a concession or exemption. Book even if free. Children’s Science Park tickets cost RMB 30 per person per session, 09:30–12:50 or 13:40–17:00, with midday clearance.
+- **Summary (ZH)**: 中国科学技术馆实行实名网上订票，最早提前7天18:00预订。主展厅个人普通票30元。年龄免票适用于未满18岁或满60岁的中国公民（含港澳台居民）及取得永久居留权的外国人。其他观众按馆方列明的优惠或免费资格选票，无相应资格需购普通票。免票者也须订票。儿童科学乐园另购30元每人每场，上午09:30–12:50，下午13:40–17:00，中午清场。
 - **Actionable steps**:
-  - Set an alarm for 17:55 CST 7 days ahead and book right at **18:00** exclusively via official channels (cstm.cdstm.cn or official WeChat mini-program '中国科学技术馆')—be sure to reserve 0-RMB passport-linked tickets for free kids (<= age 8 or <= 1.3m).
+  - Book from 18:00 Beijing time seven days ahead through the museum website or official WeChat accounts. Check eligibility and reserve tickets for all visitors, including those entitled to free admission.
   - For kids aged 3–8, book the **Children's Science Park (B1)** separately, choosing either the Morning session (09:30–12:50, check-in cutoff 12:20) or Afternoon session (13:40–17:00, check-in cutoff 16:30); sessions are not interchangeable and clear out 12:50–13:40.
   - Arrive via Olympic Park Metro Station (Line 8 / Line 15) with physical passports for every family member.
   - Pair easily with the adjacent China Intangible Cultural Heritage Museum and Bird's Nest/Water Cube plaza.
 - **Pitfalls / warnings**:
-  - 官方明确不授权第三方代理倒卖，勿信黄牛高价票；同时切勿忘记给 8 岁以下免费儿童预约 0 元实名票！
+  - 馆方未授权第三方售票。主展厅儿童免票须核对身份，未满14岁儿童需成年人陪护，每人最多陪同3名未满14岁儿童。
   - 不要以为买了主展厅门票就能直接进 B1 儿童科学乐园——两张票完全独立，且儿童科学乐园中午强制清场 50 分钟。
 - **Sources**:
   - [S1] China Science and Technology Museum (Official): https://cstm.cdstm.cn/ykfw/yygp/index.html
@@ -1714,17 +2209,17 @@
   - [S1] Chengdu Research Base of Giant Panda Breeding (Official): https://www.panda.org.cn/en/service/ticket/
 
 ### China Attractions Child Ticket Matrix (Height vs. Age Dual Rules) & Carrying Kids' Original Passports (中国亲子景区“身高 vs 年龄”儿童票总对照表与儿童护照随身铁律)
-- **ID**: `experiences.family.china-child-ticket-height-vs-age-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `experiences.family.china-child-ticket-height-vs-age-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
 - **Cities**: nationwide, beijing, shanghai, chengdu, guangzhou, zhuhai
-- **Summary (EN)**: Foreign families in China often trip over China's mix of **age-only** vs. **dual age/height** child ticket rules: China Railway (12306), Shanghai Disney Resort, and Universal Beijing Resort are **strictly age-based** (measured by passport birthdate regardless of height), whereas state museums and panda bases commonly apply **dual 'age OR height' thresholds** (e.g., <= age 6 or <= 1.3m free at Chengdu Panda Base and Shanghai Natural History/Astronomy Museums; <= age 8 or <= 1.3m at Beijing CSTM). Across almost all real-name venues, **even free infants/toddlers need a 0-RMB reservation and must carry their own physical passport**.
-- **Summary (ZH)**: 外籍家长带娃游中国最容易踩坑的是“身高制”与“年龄制”并存的票务差异：高铁 12306、上海迪士尼和北京环球影城已全面实行**纯年龄制**（看护照出生日期，不论孩子多高）；而公立博物馆、熊猫基地与部分传统景区多实行**年龄与身高双轨就宽原则**（如 6岁以下或 1.3m 以下免票，中国科技馆宽至 8岁或 1.3m 以下）。此外，几乎所有实名制场馆即使对幼童免票，也要求**提前预约 0 元票并随身携带孩子本人的实体护照原件**。
+- **Summary (EN)**: Check admission and booking separately. Chengdu Panda Base exempts children under 6 or under 1.3 m from booking with original ID. Panda Valley requires advance booking even for free admission. Check the exact age-six boundary with the Base. CSTM Main Hall eligibility depends on status and age. Book even if free. Universal Beijing standard dated child tickets use age at purchase.
+- **Summary (ZH)**: 不同场馆的儿童票和预约要求要分开核对。成都熊猫基地英文票务页列明未满6岁或身高不足1.3米可凭有效证件原件免预约，熊猫谷连免票儿童也要预约。满6岁边界请向基地核实。中国科技馆主展厅按身份和年龄核定免票，免费观众仍须订票。北京环球普通指定单日儿童票按购买日年龄核算。
 - **Actionable steps**:
-  - Reference key official tiers: China Railway 12306 (<6 free lap-child must be declared, 6–13 discount, 14+ adult); Shanghai Disney & Universal Beijing (<3 free, 3–11 child ticket); Chengdu Panda Base/Valley & Shanghai Natural History/Astronomy (<=6 yrs or <=1.3m free); Beijing CSTM Main Hall (<=8 yrs or <=1.3m free); Chimelong (<1.0m or <3 free, 1.0–1.5m or 3–11 child, transitioning to age verification from Jan 4, 2027).
-  - Remember 'Free != No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
-  - Benefit for tall young kids: at age-based or 'age OR height' venues, showing your child's passport birthdate guarantees the age-eligible tier even if they exceed the Chinese height bar.
+  - Rail age is measured on the travel date. Declare one free child under 6 per ticketed adult with no separate seat. Buy a child discount ticket for extra children or a separate seat, and for ages 6 to under 14. Age 14 and up requires full fare. Shanghai Disney and Universal Beijing list free admission under 3 and child tickets at ages 3–11. Check the date used by each venue.
+  - Eligible children at Chengdu Panda Base need no reservation. Book even free tickets at Panda Valley and CSTM. Check Shanghai Natural History Museum, Shanghai Astronomy Museum and Shanghai Disney separately.
+  - For Chimelong parks, purchases from January 4, 2027 use age on the day of use. Earlier orders retain the original rules. New park tickets are free under 3, child at 3–11 and youth at 12–17. Theaters have no free admission.
   - Keep every family member's physical passport in your daypack every day—never leave kids' passports in the hotel safe.
 - **Pitfalls / warnings**:
-  - 漏给免票娃约 0 元票或漏带孩子护照原件，是在华亲子游被景区/高铁拦在门外的头号原因。
+  - 中国科技馆主展厅未满18岁免票类别限中国公民（含港澳台居民）及取得永久居留权的外国人。其他身份须按实际资格选票。
   - 切勿把“儿童购票年龄门槛”与“过山车安全身高门槛”混淆，游乐项目安全杆只认实测身高。
 - **Sources**:
   - [S1] China Railway 12306 (Official): https://www.12306.cn/en/faq.html
@@ -1732,6 +2227,10 @@
   - [S1] Universal Beijing Resort (Official): https://www.universalbeijingresort.com/en/news/341.html
   - [S1] Chengdu Panda Base (Official): https://www.panda.org.cn/en/service/ticket/
   - [S1] China Science and Technology Museum (Official): https://cstm.cdstm.cn/ykfw/yygp/index.html
+  - [S1] 上海迪士尼度假区: https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2025/08/%E6%96%B0%E9%97%BB%E7%A8%BF-%E8%BF%99%E4%B8%AA%E9%87%91%E7%A7%8B%E5%9C%A8%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E5%BA%A6%E5%81%87%E5%8C%BA%E8%90%8C%E8%81%9A%E8%BE%BE%E8%8F%B2%E6%9C%88%EF%BC%8C%E7%8E%A9%E8%BD%AC%E4%B8%87%E5%9C%A3%E5%AD%A3%EF%BC%8C%E7%95%85%E6%B8%B8%E5%A5%87%E5%A6%99%E5%81%87%E6%9C%9F.pdf
+  - [S1] 成都大熊猫繁育研究基地熊猫谷: https://m.panda.org.cn/en/pandavalley/tickets/
+  - [S1] 长隆度假区: https://www.chimelong.com/zh/zh-park-science/news/3257.html
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html
 
 ### China High-Speed Rail (12306) Official Age-Based Child Ticket Rules & Foreign Passport Boarding (中国高铁（12306）亲子儿童票官方年龄规则：6岁以下免票须申报、6–13岁优惠票与儿童护照人工检票)
 - **ID**: `experiences.family.china-railway-12306-child-tickets` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -1752,12 +2251,12 @@
   - [S1] MTR High Speed Rail (Official): https://www.highspeed.mtr.com.hk/en/ticket/ticket-type.html
 
 ### Dujiangyan Panda Valley: Quieter Forested Alternative, Red Panda Walkthrough & HSR Transit from Chengdu (都江堰熊猫谷：清幽林间替代之选、小熊猫散放区、犀浦城际高铁接驳与推车须知)
-- **ID**: `experiences.family.dujiangyan-panda-valley-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `experiences.family.dujiangyan-panda-valley-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: chengdu, dujiangyan
-- **Summary (EN)**: Operated by the Chengdu Panda Base about 50 km northwest in Dujiangyan, Panda Valley offers a far calmer, shaded mountain-valley setting than the urban Panda Base plus a beloved free-roaming red panda zone. Mandatory advance online real-name booking applies via the official '熊猫谷' WeChat mini-program or Trip.com/Klook (adult 55 RMB; free under age 6 or under 1.3m; physical passport required at turnstiles). Open May–Oct 07:30–18:00 and Nov–Apr 08:00–17:30, easily reached via a ~30-minute HSR train from Chengdu Xipu Station to Dujiangyan plus a short taxi.
-- **Summary (ZH)**: 成都大熊猫繁育研究基地都江堰野放繁育研究中心（俗称“熊猫谷”）距成都市区约 50 公里，游客密度远低于市区熊猫基地，林荫溪谷环境清凉且设有深受小朋友喜爱的小熊猫生态散放区。实行强制线上实名预约（成人 55 元，6岁以下或 1.3m 以下免票），夏季（5–10月）07:30–18:00、冬季（11–4月）08:00–17:30 开放，可从成都犀浦站乘城际动车约 30 分钟抵都江堰站再打车前往。
+- **Summary (EN)**: Operated by the Chengdu Panda Base about 50 km northwest in Dujiangyan, Panda Valley offers a far calmer, shaded mountain-valley setting than the urban Panda Base plus a beloved free-roaming red panda zone. Mandatory advance online real-name booking applies via the official site or Panda Valley WeChat account, including for free admission (full fare RMB 55, half fare RMB 27). Open May–Oct 07:50–17:30 and Nov–Apr 08:10–17:00, easily reached via a ~30-minute HSR train from Chengdu Xipu Station to Dujiangyan plus a short taxi.
+- **Summary (ZH)**: 成都大熊猫繁育研究基地都江堰野放繁育研究中心（俗称“熊猫谷”）距成都市区约 50 公里，游客密度远低于市区熊猫基地，林荫溪谷环境清凉且设有深受小朋友喜爱的小熊猫生态散放区。实行强制线上实名预约（全票55元，半票27元，免票者也须预约），旺季（5–10月）07:50–17:30、淡季（11–4月）08:10–17:00 开放，可从成都犀浦站乘城际动车约 30 分钟抵都江堰站再打车前往。
 - **Actionable steps**:
-  - Book real-name tickets in advance via the official '熊猫谷' WeChat mini-program or Trip.com/Klook (adult 55 RMB) and carry every visitor's original physical passport for turnstile entry.
+  - Use the official website or Panda Valley WeChat account to reserve within the seven-day window for everyone, including free children. Carry original ID, QR codes and concession proof. Enter during the reserved session.
   - Take Chengdu Metro Line 2 to Xipu Station, transfer seamlessly to a ~30-min intercity HSR train to Dujiangyan Station, and take a short DiDi to Panda Valley.
   - Explore the giant panda enclosures first in the morning, then stroll through the red panda walkthrough zone—brief kids strictly not to touch, chase, or feed the animals.
   - Pair the morning visit with nearby Dujiangyan Irrigation System or Mount Qingcheng before taking the evening HSR back to Chengdu.
@@ -1783,22 +2282,22 @@
 - **Sources**:
   - [S1] Chimelong Safari Park Guangzhou (Official): https://www.chimelong.com/gz/safaripark/notice/
 
-### Shanghai Astronomy Museum (Lingang): Competitive 09:30 Ticket Drop, Separate Dome Cinema & Metro Line 16 Transit (上海天文馆（临港）：提前7天 09:30 高难度抢票、球幕影院单独购票与地铁16号线 90 分钟通勤)
-- **ID**: `experiences.family.shanghai-astronomy-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Shanghai Astronomy Museum: opening hours, adult admission and Metro Line 16 (上海天文馆（临港）开放时间、成人门票和地铁接驳)
+- **ID**: `experiences.family.shanghai-astronomy-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: shanghai
-- **Summary (EN)**: Located at 380 Lingang Avenue in Pudong near Dishui Lake, the Shanghai Astronomy Museum is the world's largest planetarium. Open Tue–Sun 09:30–17:00 (last entry 16:00) and **closed Mondays** (unlike the Natural History Museum), it has zero on-site ticket windows: adult tickets (30 RMB) and mandatory 0-RMB free-child reservations (<=1.3m or <=age 6) drop 7 days prior at 09:30 AM CST and sell out within minutes on weekends. The 8K Dome Cinema (~40 RMB) requires a separate timed add-on ticket booked simultaneously. Plan ~75–90 minutes each way from downtown via Metro Line 16.
-- **Summary (ZH)**: 位于浦东新区临港大道380号（近滴水湖）的上海天文馆是全球建筑规模最大的天文馆，周二至周日 09:30–17:00 开放（16:00止入），**周一闭馆**（与自然博物馆不同！）。全网实名预售无现场票窗，成人基础票 30 元，身高 1.3 米以下或 6 周岁以下免票儿童亦须预约；门票提前 7 天 09:30 开抢极易秒空，且馆内 8K 球幕影院（约 40 元）须单独抢购并绑定场次。
+- **Summary (EN)**: Shanghai Astronomy Museum at 380 Lingang Avenue opens 09:30–17:00, last entry 16:00. Closed Mondays except public holidays. Adult admission is RMB 30. Book in advance via the museum mini-program and bring the original ID used to book. Confirm child admission and dome cinema tickets separately.
+- **Summary (ZH)**: 上海天文馆位于浦东新区临港大道380号，9:30至17:00开放，16:00止入，周一闭馆，法定节假日除外。成人票30元。提前通过馆方购票小程序购买，携带购票登记的证件原件。儿童免票及球幕影院另核。
 - **Actionable steps**:
-  - Set an alarm for 09:25 AM CST exactly 7 days ahead and book at 09:30 AM sharp on the official WeChat mini-program using pre-saved passport info for adults (30 RMB), free kids (0 RMB reservation), and optional 8K Dome Cinema add-ons (~40 RMB).
-  - Take Shanghai Metro Line 16 (catch express trains where available) to Dishui Lake Station (Exit 3 or 4) and walk ~700–800m (10–15 min); allow 75–90 minutes each way from central Shanghai.
-  - Bring every visitor's original physical passport for turnstile/staffed-lane verification.
+  - Scan the museum’s booking QR code to access the WeChat mini-program. Check dates, child admission and dome cinema options.
+  - Take Metro Line 16 to Dishui Lake Station and walk about 10 minutes from Exit 3 or 4.
+  - Bring the original ID used for booking.
   - Budget a full day given the long transit, and consider combining with a lakeside walk at Dishui Lake.
 - **Pitfalls / warnings**:
-  - 切勿在未买到门票的情况下长途乘 90 分钟地铁到临港碰运气——现场绝对不售票！
-  - 千万别把球幕影院留到入馆后再买，热门时段开售后几分钟即售罄。
+  - 提前购票，勿预设现场有余票。
+  - 球幕影院的场次、购票安排和价格另核。
 - **Sources**:
-  - [S1] Shanghai Science & Technology Museum Network (Official): https://en.sstm.org.cn/tickets/policy
-  - [S3] Shanghai Tourism Guide: https://www.shanghaitourism.org/shanghai-astronomy-museum/
+  - [S1] 上海市人民政府英文网: https://english.shanghai.gov.cn/en-ShanghaiMust-Experience/20261224/916d139b23244604858a5054a920916a.html
+  - [S1] 上海天文馆: https://www.sstm-sam.org.cn/mooc/docs/qrcode-to-ticket.html
 
 ### Shanghai Disney Resort Family Guide: Age-Based Child Tickets, Stroller Limits (110×80cm, No Wagons), Rider Switch & Baby Care (上海迪士尼度假区亲子实操：按年龄购儿童票（3岁以下免/3–11岁儿童票）、推车尺寸禁令（禁露营车）、童车交换与母婴中心)
 - **ID**: `experiences.family.shanghai-disney-child-stroller-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -1856,25 +2355,27 @@
   - [S3] Reddit (r/travelchina): https://www.reddit.com/r/travelchina/comments/1he1qie/traveling_to_china_in_feb_with_baby/
   - [S3] Reddit (r/travelchina): https://www.reddit.com/r/travelchina/comments/1g7musk/is_shanghai_baby_friendly/
 
-### Universal Beijing Resort Family Guide: Child Ticket Ages (Under 3 / 3–11), Strollers, Child Swap & Mandatory Physical Passports (北京环球度假区亲子全攻略：儿童年龄票（3岁以下免/3–11岁）、推车规则、儿童交替游玩与实体护照硬门槛)
-- **ID**: `experiences.family.universal-beijing-resort-family-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Universal Beijing Resort: child tickets, strollers, child swap and passport checks (北京环球度假区亲子游：儿童票年龄、推车、交替照看与护照核验)
+- **ID**: `experiences.family.universal-beijing-resort-family-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: beijing
-- **Summary (EN)**: Directly served by Beijing Metro Line 7 and Batong Line (Universal Resort Station), Universal Beijing Resort bases child tickets strictly on visit-day age: **under 3 free** (carry ID/passport to verify age) and **ages 3–11 inclusive** eligible for Child Tickets (~25% off standard fares). Under strict ID-linked entry, **every foreign guest must present their original physical passport—photos, copies, and screenshots are refused at turnstiles**. Push-from-behind personal strollers (for accompanied kids aged 7 and under) are allowed while pull-behind wagons/carts are banned; single/double rentals are located just inside Hollywood on the right, and **Child Swap** family waiting areas are offered at height-restricted rides.
-- **Summary (ZH)**: 北京环球度假区（地铁7号线/八通线环球度假区站直达）按入园当日年龄核定儿童票：**3周岁以下免票**（入园须备好护照供查验年龄），**3–11周岁（含）购儿童票**（通常较标准成人票约75折）。所有外籍游客（含儿童）购票绑定护照后，入园闸机**强制查验实体护照原件，照片或复印件一律拒入**。园区支持自备后推式婴儿车（适用7岁及以下随行儿童，严禁拉杆露营拖车）并在好莱坞园区入口右侧提供单/双人推车租借，以及全园主要项目的“儿童交替游玩（Child Swap）”服务。
+- **Summary (EN)**: Directly served by Beijing Metro Line 7 and Batong Line (Universal Resort Station), Universal Beijing Resort uses age on the ticket purchase date for standard dated child tickets and the accompanying guest’s purchase date for free admission: **under 3 free** (carry ID/passport to verify age) and **ages 3–11 inclusive** eligible for Child Tickets (~25% off standard fares). Foreign visitors must present a valid passport. Push-from-behind strollers for accompanying children aged 7 or under are permitted, excluding those with three or fewer wheels. Wagons and carts are prohibited. Rentals are on the right inside the entrance. Ask staff about child swap.
+- **Summary (ZH)**: 北京环球度假区（地铁7号线/八通线环球度假区站直达）普通指定单日票按购票当日年龄核定儿童票（免票幼儿按陪同人购票日计算）：**3周岁以下免票**（入园须备好护照供查验年龄），**3–11周岁（含）购儿童票**（通常较标准成人票约75折）。外籍游客入园须出示有效护照。7岁及以下儿童随行时可带符合规定的后推式童车，拖车、手推货车及三轮或更少轮的童车禁带。入园后右侧有租赁服务，交替照看请问项目工作人员。
 - **Actionable steps**:
-  - Book passport-linked tickets in advance via the Universal Beijing Resort official app/site or authorized partners (under 3 free; 3–11 Child Ticket).
-  - Double-check before leaving your hotel that **every adult and child's original physical passport** is in hand—copies and phone screenshots are strictly rejected at the gate.
-  - Bring only a standard push-from-behind stroller (for accompanied children <= age 7; no pull-behind wagons or utility carts), or rent a single/double stroller just inside the park on the right at Hollywood Rental Service Center.
-  - Ask attraction Team Members for **Child Swap** on height-restricted rides so parents can trade off in a dedicated family waiting room without queueing twice.
+  - Book through the official app, website or an authorized seller. For a standard dated ticket, use age on purchase for ages 3–11. For free admission under 3, use the accompanying guest’s purchase date. Check the product terms around birthdays.
+  - Bring the original valid passport linked to your ticket. If it is lost, ask Guest Services about verification before entering.
+  - Use a push-from-behind stroller with more than three wheels for an accompanying child aged 7 or under on the visit date. Check rentals inside the entrance on the right in Hollywood.
+  - Ask attraction staff or Guest Services about taking turns looking after the child while other family members ride.
   - Use the fully indoor Kung Fu Panda Land of Awesomeness to shelter young kids from Beijing's summer heat or winter wind.
 - **Pitfalls / warnings**:
-  - 绝对红线：忘记带小孩或大人任何一人的实体护照原件，现场即使有护照照片也会被拒绝入园！
-  - 大型推车/露营车与非陪童代步推车将被安检拦截在城市大道外。
+  - 外籍游客须出示有效护照。证件遗失时先联系园方，勿预设可凭照片入园。
+  - 推车须符合园区规定。拖车、货车、童车行李箱及三轮或更少轮的童车禁带。
 - **Sources**:
   - [S1] Universal Beijing Resort (Official): https://www.universalbeijingresort.com/en/news/341.html
   - [S1] Universal Beijing Resort (Official): https://www.universalbeijingresort.com/en/contact/faq
   - [S1] Universal Beijing Resort (Official): https://www.universalbeijingresort.com/en/service/stroller-wheelchair-rental-hollywood
-  - [S3] MyChina Guide: https://mychina.guide/questions/must-i-use-the-same-passport-to-book-and-enter-universal-studios-beijing
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/content/tc
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/faq
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/sites/default/files/doc_fds3hjk3_sdf8n3io_120hfio/2022-06/Guide-for-Rider-Safety-and-Accessibility-CN.pdf
 
 ### Wolong Shenshuping Giant Panda Base (Home of Fu Bao): 1,700m Highland Setting & Chengdu Day-Trip Logistics (卧龙中华大熊猫苑（神树坪基地）：福宝家园、海拔 1,700 米山地环境与包车往返实操)
 - **ID**: `experiences.family.wolong-shenshuping-panda-base` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1896,8 +2397,8 @@
 ### Zhuhai Chimelong Ocean Kingdom & Spaceship Park: Indoor/Outdoor Strategy, 110×80cm Stroller Rules & 2027 Age Transition (珠海横琴长隆海洋王国与长隆飞船乐园：室内外雨热双配、110×80cm 推车红线与 2027 年龄票过渡)
 - **ID**: `experiences.family.zhuhai-chimelong-ocean-kingdom-spaceship` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
 - **Cities**: zhuhai
-- **Summary (EN)**: In Hengqin (Zhuhai, minutes from Macau and connected via Zhuhai Changlong HSR Station), Chimelong pairs expansive outdoor **Ocean Kingdom** (~10:00–21:00; whale shark aquarium and thrill coasters with ride minimums ~90–132 cm) with colossal all-indoor climate-controlled **Chimelong Spaceship Park** (~10:00–18:00; multi-level marine habitats and toddler-friendly rides starting at 70–90 cm—ideal for rain or summer heat). Official rules allow standard strollers **up to 110 cm long × 80 cm wide**, ban camping wagons and ride-on suitcases, and **strictly forbid strollers on escalators** (elevators required). Important: tickets purchased from January 4, 2027 shift primarily to age-based ID verification—carry kids' passports.
-- **Summary (ZH)**: 珠海横琴长隆度假区坐拥室外海洋主题大园“海洋王国”（常规约 10:00–21:00，含鲸鲨馆与大型过山车，游乐身高门槛约 90–132cm）与巨型全室内恒温“长隆飞船乐园”（常规约 10:00–18:00，含室内虎鲸剧场、水族馆与 70–90cm 即可玩的低龄友好设施，是雨天或盛夏绝佳避暑备选）。官方明确允许**尺寸不超过长 110cm × 宽 80cm 的标准婴儿推车**入园，严禁露营拖车、带轮骑行行李箱，**严禁推车上扶梯（必须乘直梯）**。重要更新：2027 年 1 月 4 日起购票将重点实行年龄核验证件标准，务必随身带儿童护照。
+- **Summary (EN)**: Chimelong Spaceship Park lists 10:00–18:00 for December 1–31, 2026. Ocean Kingdom lists 10:00–20:00 on December 30. Check each zone’s hours for your visit. Spaceship Park prohibits strollers over 110 cm long or 80 cm wide and strollers on escalators. Ocean Kingdom has separate rules. Tickets, packages and annual passes bought from January 4, 2027 use age on the day of use. Earlier purchases retain their original criteria. Check ride height and safety requirements separately.
+- **Summary (ZH)**: 横琴长隆飞船乐园2026年12月1日至31日开放10:00–18:00。海洋王国12月30日开放10:00–20:00，实际游玩请核当天各区时段。飞船乐园禁止超出长110厘米、宽80厘米的婴儿推车，推车不得上扶梯。海洋王国另有游园须知。2027年1月4日起购买的票、套票和年卡按使用日年龄核验，此前购买的按原标准。乘坐设施另查身高及安全要求。
 - **Actionable steps**:
   - Match parks to weather and ages: choose fully indoor air-conditioned **Spaceship Park** (~10:00–18:00, gentle rides from 70–90 cm) for toddlers, rainstorms, or summer heat, and **Ocean Kingdom** (~10:00–21:00, rides ~90–132 cm) for full-day outdoor thrills and evening fireworks.
   - Keep personal strollers within **110 cm × 80 cm** (or rent inside); leave camping wagons, ride-on suitcases, and luggage larger than 56×36×23 cm outside; and **always use elevators—never escalators—with strollers**.
@@ -1991,24 +2492,22 @@
 - **Sources**:
   - [S3] China Xian Tour: https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/gao-family-courtyard.html
 
-### Bar & KTV Shill ('Jiu Tuo') Scam Prevention Red Lines & Official Safety Protocol (防酒托/KTV托红线指南：交友软件与街头搭讪高额账单骗局识别与脱身处置)
-- **ID**: `experiences.nightlife.bar-ktv-shill-scam-redlines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Avoiding inflated bills after invitations to bars, tea houses or massage venues (陌生人邀约到酒吧、茶馆或按摩店时防范高额账单)
+- **ID**: `experiences.nightlife.bar-ktv-shill-scam-redlines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing, shanghai, chengdu, nationwide
-- **Summary (EN)**: Official travel advisories from the UK FCDO and U.S. Embassy in China explicitly warn travelers about bar, KTV, and massage shill scams. Typically initiated via dating apps or unsolicited street approaches near tourist strips, a friendly stranger steers you into a specific unmarked bar or private KTV room, orders pricey rounds of drinks and fruit platters, and leaves you facing an exorbitant bill backed by intimidation or card fraud.
-- **Summary (ZH)**: 英国外交部（FCDO）与美国驻华使领馆官方旅行安全提示明确警示外籍旅客防范“酒吧/KTV/按摩店托（酒托）”骗局。典型套路为通过交友软件（如 Tinder）刚匹配的陌生人或在商业街主动搭讪的热情当地人，执意引导你前往某家指定隐蔽酒吧或私密KTV包厢，随后密集点单高价洋酒、果盘或小食，结账时开出数千至数万元人民币天价账单并伴随围堵施压或信用卡盗刷风险。
+- **Summary (EN)**: UK travel advice warns that strangers in tourist areas may invite visitors to a bar, tea house or massage venue, followed by a large bill, threats, violence or credit card fraud. Confirm prices before ordering and contact police if threatened.
+- **Summary (ZH)**: 英国政府旅行安全提示提醒，热门旅游区可能出现陌生人邀约饮酒、饮茶或按摩，随后店家索取高额费用，甚至伴随威胁、暴力和信用卡欺诈。遇到不清楚的收费先询价，遇人身威胁及时报警。
 - **Actionable steps**:
-  - Rule 1 (Choose your own venue): For first-time dating-app meetups or stranger invitations, insist on a brightly lit chain cafe, major mall restaurant, or reputable hotel bar you selected yourself. Walk away immediately if they push a specific hidden bar or KTV.
-  - Rule 2 (Verify prices before ordering): Require a printed menu showing exact per-glass or per-bottle prices before anything is served, and never let a new acquaintance order rounds, fruit platters, or bottles on your tab.
-  - Rule 3 (No private rooms, protect cards): Decline private unmarked rooms, never let staff take your credit card out of sight, and verify the exact payment total before confirming Alipay/WeChat or card PIN.
-  - If trapped: Prioritize physical safety—do not escalate physically or shove cameras in staff faces. Call 110 police immediately. If forced to pay under threat to leave safely, get to safety, file a 110 police report, notify your card issuer immediately for a fraud dispute/chargeback, and log a complaint via 12345.
+  - Choose the venue yourself and decline invitations if uncertain.
+  - Check prices per glass or bottle, service charges and the total before ordering.
+  - Keep your card in sight and check the amount before confirming payment.
+  - Call 110 if threatened. Once safe, retain receipts and ask your card issuer to investigate suspicious charges.
 - **Pitfalls / warnings**:
-  - 高危信号：陌生人英语流利且异常热情、刻意夸赞你的国家、声称刚来本地旅游或只是随便喝一杯、却精准熟门熟路带你拐进二楼/小巷无显眼招牌的酒吧。
-  - 酒托常以“去洗手间”或“接电话”为由在买单前消失，留下高额账单和强壮服务员堵门。
+  - 对方坚持指定地点且不说明费用时，先核实再决定。
+  - 遇威胁优先脱离危险并求助。
 - **Sources**:
   - [S1] UK Foreign, Commonwealth & Development Office (FCDO): https://www.gov.uk/foreign-travel-advice/china/safety-and-security
-  - [S1] U.S. Embassy & Consulates in China (Official): https://china.usembassy-china.org.cn/scams/
-  - [S1] U.S. Department of State (Official): https://travel.state.gov/en/international-travel/travel-advisories/china.html
-  - [S3] Shanghai Tourism Guide: https://www.shanghaitourism.org/shanghai-scams-to-avoid/
+  - [S1] 上海市人民政府英文网: https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html
 
 ### Beijing Hutong & Neighborhood Craft Beer Guide: Great Leap Brewing, Jing-A & Slow Boat (北京胡同四合院与社区精酿啤酒指南：大跃、京A、悠航鲜啤)
 - **ID**: `experiences.nightlife.beijing-hutong-craft-beer` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -2045,22 +2544,20 @@
   - [S2] China Daily: https://www.chinadaily.com.cn/a/202507/19/WS687b18efa310ad07b5d90ce3.html
   - [S3] Beijing Tourism Guide: https://www.beijingtourism.org/beijing-live-music/
 
-### Beijing CBD High-Altitude & Rooftop Bars: Atmosphere (80F) & Migas Mercado Terrace (北京国贸CBD高空观景酒吧：云·酷 Atmosphere（80层）与 Migas Mercado 露台)
-- **ID**: `experiences.nightlife.beijing-rooftop-skyline-lounges` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Atmosphere at China World Summit Wing, Beijing (北京国贸大酒店80层云·酷 Atmosphere)
+- **ID**: `experiences.nightlife.beijing-rooftop-skyline-lounges` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing
-- **Summary (EN)**: Beijing's premier skyline lounges anchor the Guomao CBD: Atmosphere on Level 80 of China World Summit Wing is Beijing's highest bar with panoramic views of the CCTV Tower under a strict smart-casual dress code, while Migas Mercado on Level 7 of China World Mall North Zone offers an expansive open-air rooftop terrace with tapas and DJ nights.
-- **Summary (ZH)**: 北京最具代表性的正规天际线酒吧集中在国贸CBD：国贸大酒店80层的云·酷（Atmosphere）为北京最高室内云端酒吧，可俯瞰央视总部大楼与京城全景，执行商务休闲着装规范；同在国贸商城北区东翼7层的 Migas Mercado 则提供大型露天CBD观景露台与地中海餐酒氛围。
+- **Summary (EN)**: Atmosphere at China World Summit Wing is on Level 80 at 1 Jianguomenwai Avenue, Beijing. It offers skyline views. The hotel requires smart casual attire and prohibits shorts and slippers. Confirm closing time with the hotel.
+- **Summary (ZH)**: 北京国贸大酒店云·酷位于建国门外大街1号80层，提供城市景观。酒店要求商务休闲着装，不穿短裤或拖鞋。营业及收档时间请向酒店确认。
 - **Actionable steps**:
-  - For Atmosphere (Level 80, China World Summit Wing, No. 1 Jianguomenwai Ave, Chaoyang District), dress smart casual (no shorts, sandals, or flip-flops) and reserve window tables ahead for sunset (18:00–20:00).
-  - For an open-air terrace facing the CBD skyline, visit Migas Mercado (Suite NL7003, 7F East Sector, North Zone, China World Mall, No. 1 Jianguomenwai Ave).
-  - Both venues accept major international credit cards as well as Alipay/WeChat Pay with transparent menu pricing.
-  - Arrive via Beijing Metro Line 1 or 10 (Guomao Station), and depart late at night via hotel-doorman taxis or DiDi pick-up at the hotel lobby.
+  - Visit Atmosphere on Level 80 of China World Summit Wing in smart casual dress.
+  - Confirm seating, hours and payment options with the hotel.
+  - Check your return transport before leaving.
 - **Pitfalls / warnings**:
-  - 云·酷 Atmosphere 对着装审查较严，穿着运动短裤或拖鞋会被礼貌拒入。
-  - 国贸商城北区与南区通道复杂，前往 Migas Mercado 请认准“北区东翼7层”标识，避免走错楼宇。
+  - 不要穿短裤或拖鞋。
+  - 官网结束时刻写作12pm，订位时确认实际收档时间。
 - **Sources**:
-  - [S1] Shangri-La Hotels (Official): https://www.shangri-la.com/beijing/chinaworldsummitwing/dining/bars-lounges/atmosphere/
-  - [S3] The Rooftop Guide: https://www.therooftopguide.com/rooftop-bars-in-beijing/migas.html
+  - [S1] 香格里拉酒店: https://www.shangri-la.com/beijing/chinaworldsummitwing/dining/bars-lounges/atmosphere/
 
 ### Chengdu Nightlife Guide: Yulin Road & Little Bar, Jiuyanqiao Riverfront & MAO Livehouse (成都夜生活分层：玉林西路与小酒馆、九眼桥锦江酒吧带及 MAO Livehouse)
 - **ID**: `experiences.nightlife.chengdu-yulin-jiuyanqiao-livehouses` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -2098,22 +2595,22 @@
   - [S2] iChongqing (Chongqing International Communication Center): https://www.ichongqing.info/2025/05/14/chongqings-rooftop-economy-ignites-nighttime-consumption-boom/
   - [S2] iChongqing (Chongqing International Communication Center): https://www.ichongqing.info/2026/01/27/chongqing-expands-nighttime-economy-to-drive-urban-consumption/
 
-### Guangzhou Nightlife: The Roof Bar (Park Hyatt 70F), Party Pier & JZ Club Guangzhou (广州珠江夜生活：柏悦70层悦吧（The Roof Bar）、琶醍啤酒文化区与 JZ Club 广州)
-- **ID**: `experiences.nightlife.guangzhou-pearl-river-rooftops-jazz` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Guangzhou Pearl River evenings: Park Hyatt The Roof Bar and Party Pier (广州珠江夜游：柏悦70层悦吧与琶醍啤酒文化创意艺术区)
+- **ID**: `experiences.nightlife.guangzhou-pearl-river-rooftops-jazz` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: guangzhou
-- **Summary (EN)**: Guangzhou's nightlife centers on the Pearl River and Canton Tower: The Roof Bar on Level 70 of Park Hyatt Guangzhou offers high-altitude cocktails, nightly live bands, and Canton Tower panoramas, while Party Pier along the south bank in Haizhu District (former Pearl River Brewery) hosts walkable riverfront bars and JZ Club Guangzhou.
-- **Summary (ZH)**: 广州夜间体验围绕珠江与广州塔展开：珠江新城广州柏悦酒店70层的悦吧（The Roof Bar）提供高空鸡尾酒、每晚现场乐队与直面广州塔视野；海珠区珠江南岸的琶醍（Party Pier，磨碟沙大街118号）由原珠江啤酒厂改建，聚集连片江景酒吧与啤酒桶造型的 JZ Club 广州。
+- **Summary (EN)**: The Roof Bar on Level 70 of Park Hyatt Guangzhou at 16 Huaxia Road has a terrace overlooking Canton Tower and the Pearl River, with live music. Party Pier in Haizhu occupies the former brewery site. The public district is open all day and free. Check individual venues separately.
+- **Summary (ZH)**: 广州柏悦悦吧在华夏路16号酒店70层，露台可看广州塔和珠江，设现场乐队。海珠区琶醍啤酒文化创意艺术区由原珠江啤酒厂改造，园区免费、全天开放。具体商户另核。
 - **Actionable steps**:
   - For elevated Canton Tower views, visit The Roof Bar at Park Hyatt Guangzhou (70F, 16 Huaxia Road, Zhujiang New Town; drinks Sun–Thu 18:00–01:00, Fri–Sat 18:00–02:00; live band sets Sun–Thu 21:00–00:40, Fri–Sat 21:30–01:10).
-  - For casual riverside bar-hopping and live jazz, head to Party Pier (118 Modiesha Street, Haizhu District), home to open-air river terraces and JZ Club Guangzhou (typically 19:00–02:00).
-  - Pair evening drinks with dinner at nearby Zhujiang New Town malls like IGC before heading up to hotel lounges.
-  - Exit late at night via DiDi from Party Pier's main road entrance or Park Hyatt's porte-cochere.
+  - Visit Party Pier at 118 Modiesha Street in Haizhu. The district is free and open all day. Check individual bar hours and music schedules.
+  - Confirm seating, service charges and payment options.
+  - Check late-night transport before leaving.
 - **Pitfalls / warnings**:
   - 琶醍部分酒吧区临江且周末音乐声较大，结账前核对清楚桌台最低消费与酒水单价。
   - 广州夏季多突发雷阵雨，预订高空或江边露天位时务必确认是否有室内备选席。
 - **Sources**:
   - [S1] Park Hyatt Guangzhou (Official): https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou/dining/the-roof-bar
-  - [S3] Guangzhou Insider: https://guangzhouinsider.info/places/party-pier/
+  - [S1] 广州市海珠区人民政府: https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/yxdk/content/post_10538113.html
 
 ### Hangzhou Nightlife & Closure Alert: Nanshan Road, MAO Livehouse, Midtown Brewery & Permanent Closure of Loopy (杭州夜生活实操与停业避坑：南山路湖畔酒吧、MAO Livehouse、城中啤酒吧及 Loopy 永久停业提示)
 - **ID**: `experiences.nightlife.hangzhou-lakeside-livehouse-loopy-alert` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -2133,15 +2630,15 @@
   - [S3] GoToHangzhou: https://www.gotohangzhou.com/hangzhou-nightlife.aspx
   - [S3] Local China Tours: https://localchinatours.com/travel-guides/hangzhou-beer/
 
-### Late-Night Return to Hotel Safety, DiDi Ride-Hailing, Legal Drinking Age (18) & Emergency Numbers (深夜返程酒店安全、滴滴网约车、法定饮酒年龄与紧急求助电话（110/12345）)
-- **ID**: `experiences.nightlife.late-night-return-didi-drinking-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Late-night return trips, alcohol sales to minors and emergency contacts (夜间返程、未成年人禁售酒类与求助电话（110/12345）)
+- **ID**: `experiences.nightlife.late-night-return-didi-drinking-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide
-- **Summary (EN)**: Violent street crime against tourists in major Chinese cities is rare, but metro networks generally close around 22:30–23:30. Return to your hotel via DiDi (English mini-program inside Alipay/WeChat, featuring trip-sharing and late-night safety prompts) or official metered taxis—never unlicensed black cabs waiting outside clubs. China's legal drinking age is 18 (carry your passport), tipping is not expected, and emergency/dispute numbers are 110 (police) and 12345 (municipal/consumer hotline).
-- **Summary (ZH)**: 中国主要城市夜间街头暴力犯罪率极低，但地铁普遍在 22:30–23:30 停运，深夜返程应优先使用支付宝/微信内置英文版滴滴（DiDi）或正规打表出租车，绝不乘坐酒吧门口主动招揽的无证黑车。中国内地法定饮酒年龄为 18 周岁，酒吧与俱乐部可能查验护照；中国无强制小费文化；遇到紧急人身威胁直接拨打 110，消费纠纷拨打 12345。
+- **Summary (EN)**: Check the last train and use a licensed taxi or ride-hailing service. Verify the plate before boarding. Alcohol sales to people under 18 are prohibited. Sellers must check ID when age is unclear. Dial 110 for police emergencies and 12345 for non-emergency public service requests.
+- **Summary (ZH)**: 深夜返程前查末班车。可选择正规网约车或打表出租车，核对车牌后上车。商家不得向未满18岁者售酒，难以判断年龄时须核验证件。遇人身威胁拨110，非紧急政务服务诉求可咨询12345。
 - **Actionable steps**:
-  - Open the English DiDi mini-program inside Alipay or WeChat, set your hotel's saved Chinese address as destination, verify the license plate before boarding, and enable trip sharing.
-  - Carry your passport for age verification (legal drinking age is 18) and occasional venue/routine ID checks.
-  - Pay the listed bill only—China has no tipping culture (upscale hotel lounges may include an explicit service charge on the printed receipt).
+  - Use a licensed ride service or taxi and verify the license plate before boarding.
+  - Carry your passport for age checks. Alcohol sellers must verify age if uncertain and cannot sell to anyone under 18.
+  - Check the bill and any service charge before paying.
   - Dial 110 directly (no area code) for police emergencies, threats, or unlawful detention; use 12345 for non-emergency consumer and municipal disputes.
 - **Pitfalls / warnings**:
   - 严禁乘坐夜店、Livehouse 或酒吧街门口主动搭讪报价的“黑车”（无顶灯/不打表私家车），此类车辆常漫天要价或绕路。
@@ -2150,8 +2647,7 @@
   - [S1] Shanghai Municipal Government (Official): https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html
   - [S1] Beijing Municipal Government (Official): https://english.beijing.gov.cn/travellinginbeijing/quickguideontravelservices/traveltips/202108/t20210811_2466839.html
   - [S1] State Council of the PRC (Official): https://english.www.gov.cn/policies/latestreleases/202205/16/content_WS62823770c6d02e533532ac27.html
-  - [S3] KrASIA: https://kr-asia.com/ride-hailing-giant-didi-to-roll-out-safety-features-for-drunk-passengers
-  - [S3] SortedChina: https://sortedchina.com/drinking-age-in-china
+  - [S1] 泸西县市场监督管理局: https://www.hhlx.gov.cn/info/2991/493341.htm
 
 ### Booking China Livehouses & Concerts with a Foreign Passport: ShowStart, Damai & Maoyan (中国 Livehouse 与演出外籍护照购票实操：秀动（ShowStart）、大麦与猫眼)
 - **ID**: `experiences.nightlife.livehouse-ticketing-foreign-passports` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -2207,42 +2703,44 @@
   - [S3] Rachel Gouk Shanghai Dining Guide: https://rachelgouk.com/listings/the-jazz-bar-fairmont-peace-hotel/
   - [S3] SmartShanghai: https://www.smartshanghai.com/venue/11890/heyday
 
-### Shenzhen Nightlife: OCT-LOFT B10 Live, OIL Club, Futian Sky Bars (MO Bar / The Attic) & Shekou Sea World (深圳夜生活精选：华侨城 B10 现场、OIL 地下电子乐、福田高空吧（MO Bar/柏悦）与蛇口海上世界)
-- **ID**: `experiences.nightlife.shenzhen-livehouses-rooftops-shekou` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Shenzhen live music and hotel bars: B10, MO Bar, The Attic and Eden Garden (深圳音乐现场与酒店酒吧：B10、MO Bar、The Attic和Eden Garden)
+- **ID**: `experiences.nightlife.shenzhen-livehouses-rooftops-shekou` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: shenzhen
-- **Summary (EN)**: Shenzhen pairs boundary-pushing live music with soaring luxury sky bars: B10 Live in OCT-LOFT leads southern China's indie and jazz scene (hosting the OCT-LOFT Jazz Festival), OIL Club in Futian champions underground electronic music, MO Bar (79F Mandarin Oriental) and The Attic (48F Park Hyatt) deliver Futian CBD skyline cocktails, and Shekou Sea World plus Hilton Shekou's Eden Garden offer relaxed coastal nightlife.
-- **Summary (ZH)**: 深圳夜间文化兼具先锋独立音乐与摩天云端酒吧：南山华侨城创意园内的 B10 现场（B10 Live）是华南顶级独立音乐与爵士音乐节场地；福田车公庙片区的 OIL Club 主打非商业地下电子乐；高端云端小酌可选深业上城79层深圳文华东方 MO Bar 或平安金融中心南塔48层柏悦 The Attic；南山蛇口海上世界及蛇口希尔顿 Eden Garden 则适合国际化海滨微风夜生活。
+- **Summary (EN)**: B10 Live in Nanshan’s OCT-LOFT follows an event schedule. MO Bar on Level 79 of Mandarin Oriental Shenzhen welcomes guests aged 18 and above. The Attic at Park Hyatt Shenzhen opens daily 17:30–02:00. Eden Garden at Hilton Shenzhen Shekou Nanhai offers indoor and outdoor seating.
+- **Summary (ZH)**: 南山华侨城创意文化园的B10现场按演出日程开放。深圳文华东方MO Bar位于79层，限18岁及以上。深圳柏悦The Attic每日17:30至次日2:00。蛇口希尔顿南海酒店Eden Garden设室内外座位。
 - **Actionable steps**:
-  - For indie, experimental, or jazz gigs, check the schedule on b10live.cn or ShowStart, spend the afternoon at OCT-LOFT galleries/cafes, and stay for an evening show at B10 Live.
-  - For non-commercial underground techno/house/bass music, check the lineup at OIL Club near Chegongmiao in Futian District.
-  - For skyline cocktails in Futian, visit MO Bar (79F, Block A, UpperHills, 5001 Huanggang Rd; Sun–Thu 18:00–01:00, Fri–Sat 18:00–02:00) or The Attic at Park Hyatt Shenzhen (48F, 5023 Yitian Rd).
-  - In Shekou (Nanshan), head to Sea World Square for live bands at The Terrace (daily 11:30–02:00) or waterfront cocktails at Eden Garden (Hilton Shenzhen Shekou Nanhai, 1177 Wanghai Rd; Sun–Thu 17:00–00:00, Fri–Sat 17:00–01:00).
+  - Check b10live.cn for events at OCT-LOFT.
+  - MO Bar opens 18:00–01:00 Sunday–Thursday and 18:00–02:00 Friday–Saturday. Check availability.
+  - The Attic is at Park Hyatt Shenzhen, 5023 Yi Tian Road, Futian. Dress smart casual.
+  - Eden Garden at Hilton Shenzhen Shekou Nanhai, 1177 Wanghai Road, opens 17:00–midnight Sunday–Thursday and 17:00–01:00 Friday–Saturday.
 - **Pitfalls / warnings**:
-  - 前往深圳与香港过关当日若需深夜返港，注意多数陆路口岸夜间关闭（皇岗口岸为24小时通关口岸），合理安排饮酒返程时间。
-  - B10 现场与 OIL Club 热门场次常提前售罄，切勿临时到场碰运气。
+  - 跨境返程前核实当天口岸开放和交通安排。
+  - 演出和卡座先核实余量及消费条件。
 - **Sources**:
   - [S1] B10 Live (Official): https://b10live.cn/
-  - [S1] Mandarin Oriental, Shenzhen (Official): https://www.mandarinoriental.com/en/shenzhen/futian/dine/mo-bar
-  - [S1] Park Hyatt Shenzhen (Official): https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining
+  - [S1] 深圳文华东方酒店: https://www.mandarinoriental.com/en/shenzhen/futian/dine/mo-bar
+  - [S1] 深圳柏悦酒店: https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining
   - [S1] Hilton Shenzhen Shekou Nanhai (Official): https://www.hilton.com/en/hotels/szxsshi-hilton-shenzhen-shekou-nanhai/dining/
-  - [S3] NowShenzhen: https://nowshenzhen.com/blog/oil-club-shenzhens-trailblazing-hub-of-electronic-dance-music-and-culture/
+  - [S1] 南山区人民政府: https://www.szns.gov.cn/xxgk/qzfxxgkml/jqdt/content/post_12777594.html
+  - [S1] 深圳蛇口希尔顿南海酒店: https://www.hilton.com/en/hotels/szxsshi-hilton-shenzhen-shekou-nanhai/
 
 ### Buying Chinese Loose-Leaf Tea (50g Liang vs. 500g Jin Trap) & International Customs Rules for Tea Leaves (正规买中国散茶避坑（“两 50g”与“斤 500g”10倍价差）及干茶叶出入境海关须知)
-- **ID**: `experiences.tea.buying-weights-liang-jin-customs-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `experiences.tea.buying-weights-liang-jin-customs-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide, hangzhou, shanghai, chaozhou, guangzhou
-- **Summary (EN)**: When buying loose-leaf tea in China, watch the traditional weight trap: **1 Liang (两) = 50 grams** while **1 Jin (斤) = 500 grams (10 liang)**. Premium teas are often priced per 50g liang so sticker prices look lower—ordering a full jin multiplies the bill tenfold. For international customs (e.g., US USDA APHIS / CBP), dried, processed, commercially packaged pure tea leaves from Camellia sinensis (green, black, oolong, white, Pu'er) are generally permitted in passenger baggage, **provided you declare all agricultural/food products** and avoid herbal blends containing prohibited citrus leaves, fruit pieces, or seeds.
-- **Summary (ZH)**: 在中国茶店购买散装干茶，最大标价陷阱在于传统市制重量单位：**1 两（Liang）= 50 克，1 斤（Jin）= 500 克（即 10 两）**。景区高档茶常按“每两（50克）”标价，若误以为是整斤或整罐价，总价会瞬间暴涨 10 倍。携带中国茶叶出入境方面，美国农业部（USDA APHIS）与海关（CBP）等主流海关通常允许旅客携带商业封装干燥纯茶树叶（Camellia sinensis，含绿茶、红茶、乌龙、白茶、普洱等）入境，但**必须如实向海关申报**，且应避免含柑橘皮、果干、种子或不明草本配料的花果拼配茶。
+- **Summary (EN)**: One standard liang is 50 g and one jin is 500 g or ten liang. Confirm the weight, packaging cost and total before buying. Declare tea and other agricultural products on arrival in the United States. USDA permits products made solely of tea leaves. Check ingredients, packaging and processing for herbal and fruit blends.
+- **Summary (ZH)**: 按市制一两50克，一斤500克（十两）。购买散茶前确认每份克数、包装费和总价。入境美国时须申报茶叶等农产品。美国农业部允许仅含茶树叶的茶，草本或果料混合茶须按具体成分、包装及处理方式另核。
 - **Actionable steps**:
   - Before the shop weighs or seals loose tea, confirm three numbers: (1) whether the displayed price is per liang (50g) or per jin (500g), (2) the exact total RMB for the gram weight you want, and (3) whether tins/gift boxes cost extra.
-  - Choose commercially sealed retail packages clearly labeled as 100% pure tea leaves (Camellia sinensis) rather than unlabeled bulk bags.
-  - Avoid blends containing dried citrus peel (e.g., stuffed tangerine Pu'er / 小青柑), dried fruit, seeds, or unregulated herbal botanicals, which trigger strict agricultural prohibitions in countries like the US and Australia.
-  - Always declare dried tea on arrival customs forms (e.g., US CBP declaration) and keep your receipts—declaring permitted pure tea avoids fines.
+  - Keep the original packaging, ingredient list and receipt to help verify the contents and origin.
+  - For herbal teas containing citrus peel, check USDA conditions for commercially packaged, ready-to-brew products or labeling showing the required heat treatment. Check other ingredients separately.
+  - Declare all agricultural products, including tea, to US customs and follow inspection instructions.
 - **Pitfalls / warnings**:
-  - 小青柑普洱（含柑橘皮）及含水果干/草药的花草茶在部分国家农业检疫中属高风险禁限品，带出国前务必核对目的国检疫规定。
+  - 不同国家和配料的要求不同，出发前查目的地规定。
   - 部分不良茶商在你不注意时直接把高档散茶倒进昂贵礼盒罐称重，切记“未确认总价不让开罐称重”。
 - **Sources**:
   - [S1] USDA APHIS (Official): https://www.aphis.usda.gov/traveling-with-ag-products/coffee-tea-honey-nuts-spices
   - [S1] U.S. Customs and Border Protection (Official): https://www.help.cbp.gov/s/article/Article1124?language=en_US
+  - [S1] 盐城市亭湖区人民政府: https://www.tinghu.gov.cn/art/2023/12/22/art_31891_4125023.html
 
 ### Chaozhou Gongfu Tea Heritage: Phoenix Dancong Oolong, Paifang Street & Zaiyang Tea House (潮州工夫茶非遗体验：凤凰单丛、牌坊街骑楼与载阳茶馆潮剧戏曲)
 - **ID**: `experiences.tea.chaozhou-gongfu-tea-paifang-zaiyang` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -2296,40 +2794,40 @@
   - [S3] TravelPalPal: https://www.travelpalpal.com/city-guides/guangzhou/cantonese-morning-tea
 
 ### Hangzhou West Lake Longjing Tea Culture: China National Tea Museum (Two Campuses), Longjing Village & Meijiawu (杭州西湖龙井茶文化：中国茶叶博物馆（双峰/龙井双馆区）、龙井村与梅家坞实操)
-- **ID**: `experiences.tea.hangzhou-longjing-china-national-tea-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `experiences.tea.hangzhou-longjing-china-national-tea-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: hangzhou
-- **Summary (EN)**: The most authoritative starting point for West Lake Longjing tea culture is the free China National Tea Museum, split across two scenic West Lake hills campuses: Shuangfeng (88 Longjing Road, tea history/utensils) and Longjing (268 Wengjiashan, surrounded by active plantations), open 09:00–16:30 (last entry 16:00). Pair it with free public walks through Longjing Village and Meijiawu Tea Village (1 Meiling South Road). Note a documented source discrepancy on whether the museum's weekly closure falls on Monday or Tuesday—confirm before visiting.
-- **Summary (ZH)**: 体验西湖龙井茶文化最正规的起点是中国茶叶博物馆（免费开放，含双峰馆区·西湖区龙井路88号与龙井馆区·西湖区翁家山268号，开放时间 09:00–16:30，16:00止入），可免费了解制茶工艺与茶具史后再漫步免费开放的龙井村与梅家坞梯田茶园（梅灵南路1号）。注意：不同公开来源对中国茶叶博物馆周闭馆日存在周一 vs 周二的差异记载，行前须以官方当日公告为准。
+- **Summary (EN)**: China National Tea Museum in Hangzhou lists Shuangfeng at 88 Longjing Road and Longjing at 268 Wengjiashan. The museum guide gives 09:00–16:30, closed Tuesdays except holidays. Check current notices, admission fees and last entry before visiting. Consider Longjing Village and Meijiawu tea terraces as well.
+- **Summary (ZH)**: 杭州中国茶叶博物馆双峰馆区位于龙井路88号，龙井馆区位于翁家山268号。馆方参观指南列9:00–16:30，常规周二闭馆，节假日照常开放。出发前核实最新通知、票价和最后入场时间。可顺游龙井村与梅家坞茶园。
 - **Actionable steps**:
-  - Start at the free China National Tea Museum—either Shuangfeng Campus (88 Longjing Rd) or Longjing Campus (268 Wengjiashan), open 09:00–16:30 (last entry 16:00); verify the current weekly closure day (Monday vs. Tuesday) before going.
-  - Walk the public tea-terrace trails of Longjing Village and Meijiawu Tea Village (1 Meiling South Rd) for scenic views at no entry fee.
+  - Choose Shuangfeng (88 Longjing Road) or Longjing (268 Wengjiashan). The museum lists 09:00–16:30 and Tuesday closure except holidays.
+  - Check trail access before walking the tea terraces at Longjing Village and Meijiawu.
   - Before sitting down for tea in village courtyards, confirm exact per-cup/per-person prices on a printed menu rather than accepting unpriced 'private tastings.'
   - If buying West Lake Longjing leaves, favor sealed, clearly labeled packages with explicit gram weights from reputable shops rather than aggressive roadside touts.
 - **Pitfalls / warnings**:
   - 警惕西湖景区内黑车司机或茶村路边大妈热情带路去“自家核心产区茶厂”高价推销所谓明前狮峰龙井，常存在外地绿茶冒充与按两（50克）虚高报价。
-  - 避开未确认闭馆日而在周一或周二扑空中国茶叶博物馆。
+  - 旧英文介绍的周一闭馆及收费信息与馆方现行参观指南的内容不同，参观前核对馆方最新通知。
 - **Sources**:
   - [S1] Hangzhou Municipal Government (eHangzhou Official): https://www.ehangzhou.gov.cn/2024-12/18/c_291997.htm
   - [S1] Hangzhou Municipal Government (eHangzhou Official): https://www.ehangzhou.gov.cn/2020-04/16/c_242794.htm
   - [S2] China Daily (eZhejiang): https://regional.chinadaily.com.cn/ezhejiang/2021-07/19/c_643668.htm
+  - [S1] 中国茶叶博物馆: https://www.teamuseum.cn/mobile/basicIntroduction.htm
 
-### Tea-House & Art-Student Scam ('Cha Tuo') Prevention Red Lines in Beijing, Shanghai & Major Hubs (防高价茶托（Cha Tuo）红线指南：“练英语/美术生茶道体验”经典骗局拆解与反制)
-- **ID**: `experiences.tea.scam-prevention-tea-shill-redlines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Avoiding excessive charges after invitations to tea, bars or massages (陌生人邀约饮茶、酒吧或按摩时怎样防范高额收费？)
+- **ID**: `experiences.tea.scam-prevention-tea-shill-redlines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing, shanghai, chengdu, xian, nationwide
-- **Summary (EN)**: Highlighted in official UK FCDO and U.S. Embassy advisories, the 'Tea Scam' (and its 'Art Student Exhibition' variant) targets solo foreign travelers around Beijing's Tiananmen/Wangfujing, Shanghai's Bund/East Nanjing Road/People's Square/Yu Garden, and busy tourist strips. Friendly strangers posing as local students practicing English invite you to a nearby 'traditional tea ceremony' or 'student gallery,' leading you into a private back room where tiny cups of tea generate bills of hundreds or thousands of dollars backed by intimidation.
-- **Summary (ZH)**: “茶托骗局（Tea Scam）”及其变种“学生画展骗局”是英美使领馆旅行安全指南重点点名的涉外高发消费骗局，高频出现于北京天安门/王府井/前门、上海外滩/南京东路/人民广场/豫园及各大热门步行街。骗子通常以一男一女或两名年轻“英语/艺术专业学生”形象主动搭讪独行外籍旅客，热情邀约去附近“免费或平价传统茶道体验/学生画展”，带入偏僻小茶室包间后按每口或每克开出数百至数千美元天价账单并恐吓结账。
+- **Summary (EN)**: UK travel advice warns that strangers in tourist areas may invite visitors to tea, bars or massages. A large bill may follow, along with threats, violence or card fraud. Choose the venue yourself and confirm how charges are calculated before ordering.
+- **Summary (ZH)**: 英国政府旅行安全指引提醒，热门旅游区可能有人主动邀你去茶馆、酒吧或按摩店，随后索取高额费用，甚至威胁、施暴或进行信用卡欺诈。自行选店，消费前确认计价单位与总价。
 - **Actionable steps**:
-  - Zero-exception rule: If a friendly stranger approaches you on a tourist street speaking good English and suggests going together to a 'nearby tea ceremony,' 'student art show,' or restaurant, say 'No, thank you' and keep walking immediately.
-  - Always choose your own tea house in advance using maps and verified reviews—stick to public museums, established heritage landmarks (e.g., Heming Tea House, Tao Tao Ju), or transparent storefronts.
-  - Never enter a private back room without seeing a printed menu listing exact per-pot or per-person RMB prices before a single cup is poured.
+  - Politely decline invitations from strangers to a specific venue if you feel unsure.
+  - Choose a venue with transparent prices.
+  - Check the rate per pot, cup or person, any extra fees and the total before ordering.
   - If cornered with an exorbitant bill: keep calm, avoid physical escalation, and call 110 police immediately. If coerced into paying by card for your physical safety, report it to 110 once safe, dispute the fraudulent charge with your bank immediately, and report the venue to 12345.
 - **Pitfalls / warnings**:
-  - 经典话术包括：“We are university students visiting from another city, can we take a photo / practice English? Let's go to a traditional tea ceremony together!”
-  - 骗子往往会先假装 AA 付款甚至掏出少量现金迷惑你，随后消失或让你刷卡承担全额天价账单。
+  - 不要仅凭对方的身份介绍判断收费是否可信。
+  - 如受威胁，优先确保人身安全，必要时拨110报警。
 - **Sources**:
   - [S1] UK Foreign, Commonwealth & Development Office (FCDO): https://www.gov.uk/foreign-travel-advice/china/safety-and-security
-  - [S1] U.S. Embassy & Consulates in China (Official): https://china.usembassy-china.org.cn/scams/
-  - [S3] Reddit (r/shanghai): https://www.reddit.com/r/shanghai/comments/11n1pvv/can_anyone_explain_tea_scam_to_me_in_detail_thank/
+  - [S1] 国务院英文网: https://english.www.gov.cn/policies/latestreleases/202205/16/content_WS62823770c6d02e533532ac27.html
 
 ### Shanghai Yu Garden Huxinting Teahouse: Historic Lake Pavilion Ritual & Transparent Menu Tips (上海豫园湖心亭茶楼：百年九曲桥水上亭阁品茶与明码消费策略)
 - **ID**: `experiences.tea.shanghai-huxinting-teahouse-yu-garden` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29

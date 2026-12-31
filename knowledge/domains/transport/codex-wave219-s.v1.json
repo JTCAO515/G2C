@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave219-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s219.transport.station-name",
+      "domain": "transport",
+      "subtopic": "tongren_station_name",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁南站离铜仁市区多远",
+      "title_en": "Tongren South versus downtown",
+      "summary_zh": "玉屏县介绍铜仁南站原名玉屏东站，距玉屏县城约7公里、铜仁市区约50公里。",
+      "summary_en": "Tongren South was formerly Yuping East. It is about 7 km from Yuping town and 50 km from central Tongren.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "沪昆高铁到铜仁南"
+        ],
+        "limitations": [
+          "不推测具体车程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订车核实接站站名。"
+      ],
+      "actionable_steps_en": [
+        "Give the driver the exact station name."
+      ],
+      "pitfalls_or_warnings": [
+        "不推测具体车程"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "沪昆高铁到铜仁南",
+        "details": [
+          "铜仁南原名玉屏东",
+          "距铜仁市区约50公里"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.yp.gov.cn/contents/2025/01/09/receive-52345ed5-92db-4e6f-97c2-e1a14e6cdb80.html",
+          "publisher": "玉屏县政府",
+          "tier": "S1",
+          "excerpt": "玉屏县介绍铜仁南站原名玉屏东站，距玉屏县城约7公里、铜仁市区约50公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁南站离铜仁市区多远",
+        "Tongren South versus downtown"
+      ]
+    },
+    {
+      "id": "cdx_s219.transport.fanjing-gates",
+      "domain": "transport",
+      "subtopic": "tongren_fanjing_gates",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "梵净山东门和西门跨门走",
+      "title_en": "Fanjing Mountain gate transfers",
+      "summary_zh": "2025年景区攻略列江口东门有索道，印江西门为徒步线。铜仁网2024年报道两门间公路约73公里，车程约1小时40分钟。",
+      "summary_en": "The 2025 guide lists a cableway at Jiangkou East Gate and a hiking route from Yinjiang West Gate. A 2024 Tongren report describes a 73 km road journey of about one hour and 40 minutes between the gates.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "不同山门进出"
+        ],
+        "limitations": [
+          "两门间须另核返程，不把山内步道当作门外短程连接。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如计划东门上、西门下，请先确认两门间接驳及车辆取回方式。"
+      ],
+      "actionable_steps_en": [
+        "If you enter at the east gate and leave at the west gate, arrange a return trip to your car first."
+      ],
+      "pitfalls_or_warnings": [
+        "两门间须另核返程，不把山内步道当作门外短程连接。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "不同山门进出",
+        "details": [
+          "江口东门有索道，印江西门为徒步线",
+          "两门间公路约73公里，须另核返程交通"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2025/0929/339830.shtml",
+          "publisher": "梵净山景区",
+          "tier": "S1",
+          "excerpt": "东门有索道，西门为徒步线。"
+        },
+        {
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "url": "https://www.tongren.gov.cn/2024/0720/321559.shtml",
+          "excerpt": "2024年7月代驾报道列东门至西门约73公里，需约1小时40分钟。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "梵净山东门和西门跨门走",
+        "Fanjing Mountain gate transfers"
+      ]
+    },
+    {
+      "id": "cdx_s219.transport.old-coach",
+      "domain": "transport",
+      "subtopic": "tongren_old_coach",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁火车站对面的旧环北站还在吗",
+      "title_en": "Former Huanbei coach terminal",
+      "summary_zh": "铜仁2022年客运调整公告记载，金铜国际原环北客运站关闭，迁至大庆中路铜仁客车站。火车站伍寰家居另列旅游客运站。",
+      "summary_en": "The 2022 notice records the Huanbei terminal move to Tongren Coach Station on Daqing Middle Road. The tourist coach terminal is listed separately.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "按旧指南找客运站"
+        ],
+        "limitations": [
+          "不保证当期线路和售票点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对车票出发站名称和地址。"
+      ],
+      "actionable_steps_en": [
+        "Check the departure name and address on your ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当期线路和售票点"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "按旧指南找客运站",
+        "details": [
+          "旧环北迁至大庆中路",
+          "旅游客运站另列"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2022/0724/281550.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "铜仁2022年客运调整公告记载，金铜国际原环北客运站关闭，迁至大庆中路铜仁客车站。火车站伍寰家居另列旅游客运站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁火车站对面的旧环北站还在吗",
+        "Former Huanbei coach terminal"
+      ]
+    }
+  ]
+}

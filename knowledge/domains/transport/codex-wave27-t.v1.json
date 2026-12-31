@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave27-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t28.transport.waitedit",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "候补生效后换日期",
+      "title_en": "Changing an active waitlist",
+      "summary_zh": "生效的候补需求不能直接改。主动终止未兑现订单原额退预付款，变更须重新操作。",
+      "summary_en": "Active requests cannot be edited. End the unfulfilled order for a full advance refund and submit again.",
+      "applicability": {
+        "who": "12306旅客",
+        "when": "候补生效后换日期",
+        "conditions": [
+          "生效的候补需求不能直接改"
+        ],
+        "limitations": [
+          "不保证队位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核兑现状态",
+        "确认后重提"
+      ],
+      "actionable_steps_en": [
+        "Check status",
+        "Resubmit after cancellation"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证队位"
+      ],
+      "structured_facts": {
+        "scope": "生效的候补需求不能直接改",
+        "rule": "主动终止未兑现订单原额退预付款，变更须重新操作"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "生效的候补需求不能直接改。主动终止未兑现订单原额退预付款，变更须重新操作。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "12306",
+        "候补"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.waitnew",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "新增列车也可能换站",
+      "title_en": "Extra trains and station changes",
+      "summary_zh": "接受新增列车包括恢复发售和临时增开。按区间含同城、时段及席别匹配，超预付额不兑现。",
+      "summary_en": "Extra trains include restored and added services. Matching includes same-city stations, time and class. Fares above the deposit are excluded.",
+      "applicability": {
+        "who": "12306旅客",
+        "when": "新增列车也可能换站",
+        "conditions": [
+          "接受新增列车包括恢复发售和临时增开"
+        ],
+        "limitations": [
+          "不保证同站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认可接受站点",
+        "核出票站"
+      ],
+      "actionable_steps_en": [
+        "Check acceptable stations",
+        "Verify ticketed station"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证同站"
+      ],
+      "structured_facts": {
+        "scope": "接受新增列车包括恢复发售和临时增开",
+        "rule": "按区间含同城、时段及席别匹配，超预付额不兑现"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "接受新增列车包括恢复发售和临时增开。按区间含同城、时段及席别匹配，超预付额不兑现。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "12306",
+        "新增列车"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.waitnotice",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "增开提醒和候补概率",
+      "title_en": "Waitlist notices and estimates",
+      "summary_zh": "同日同发到站含同城增开可通过消息提醒。概率按历史兑现测算，仅供参考。",
+      "summary_en": "Added trains on the same date and route including same-city stations may trigger alerts. Estimates use historical fulfilment.",
+      "applicability": {
+        "who": "12306旅客",
+        "when": "增开提醒和候补概率",
+        "conditions": [
+          "同日同发到站含同城增开可通过消息提醒"
+        ],
+        "limitations": [
+          "不保证出票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开App或微信支付宝通知",
+        "查订单状态"
+      ],
+      "actionable_steps_en": [
+        "Enable app or WeChat or Alipay alerts",
+        "Check order status"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证出票"
+      ],
+      "structured_facts": {
+        "scope": "同日同发到站含同城增开可通过消息提醒",
+        "rule": "概率按历史兑现测算，仅供参考"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/lineUp_toPay.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "同日同发到站含同城增开可通过消息提醒。概率按历史兑现测算，仅供参考。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "12306",
+        "候补通知"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.credit",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "积分到账与补登从哪天算",
+      "title_en": "When to claim missing points",
+      "summary_zh": "会员本人实际乘车到站后5日内自动入账。遗漏按票载开车日期后90日内申请补登。",
+      "summary_en": "Points post within five days of actual arrival. Claim omissions within 90 days after the ticketed departure date.",
+      "applicability": {
+        "who": "铁路畅行旅客",
+        "when": "积分到账与补登从哪天算",
+        "conditions": [
+          "会员本人实际乘车到站后5日内自动入账"
+        ],
+        "limitations": [
+          "不以到账日推补登"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查会员账户",
+        "通过网站或会员窗口申请"
+      ],
+      "actionable_steps_en": [
+        "Check member balance",
+        "Apply online or at a membership desk"
+      ],
+      "pitfalls_or_warnings": [
+        "不以到账日推补登"
+      ],
+      "structured_facts": {
+        "scope": "会员本人实际乘车到站后5日内自动入账",
+        "rule": "遗漏按票载开车日期后90日内申请补登"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4983590.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "会员本人实际乘车到站后5日内自动入账。遗漏按票载开车日期后90日内申请补登。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路畅行",
+        "积分补登"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.expiry",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "年底积分逐笔到期",
+      "title_en": "Individual point expiry",
+      "summary_zh": "积分自入账日起连续12个月有效。逐笔计算，未兑换到期作废。",
+      "summary_en": "Each credit lasts 12 months from posting. Unspent points expire separately.",
+      "applicability": {
+        "who": "铁路畅行旅客",
+        "when": "年底积分逐笔到期",
+        "conditions": [
+          "积分自入账日起连续12个月有效"
+        ],
+        "limitations": [
+          "不保证延期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查铁路会员页",
+        "核即将到期数量"
+      ],
+      "actionable_steps_en": [
+        "Open Rail Membership",
+        "Review expiring points"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证延期"
+      ],
+      "structured_facts": {
+        "scope": "积分自入账日起连续12个月有效",
+        "rule": "逐笔计算，未兑换到期作废"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261228_5022843.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "积分自入账日起连续12个月有效。逐笔计算，未兑换到期作废。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路畅行",
+        "积分有效期"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.gift",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "今天添加家人能否马上兑换",
+      "title_en": "Adding a family beneficiary",
+      "summary_zh": "铁路会员最多添加8位受让人。添加成功满60天生效。",
+      "summary_en": "Members may add up to eight beneficiaries. Activation takes 60 days after successful addition.",
+      "applicability": {
+        "who": "铁路畅行旅客",
+        "when": "今天添加家人能否马上兑换",
+        "conditions": [
+          "铁路会员最多添加8位受让人"
+        ],
+        "limitations": [
+          "不承诺加急"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查生效日",
+        "未生效另购普通票"
+      ],
+      "actionable_steps_en": [
+        "Check activation",
+        "Buy normally if still pending"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺加急"
+      ],
+      "structured_facts": {
+        "scope": "铁路会员最多添加8位受让人",
+        "rule": "添加成功满60天生效"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261228_5022843.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "铁路会员最多添加8位受让人。添加成功满60天生效。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路畅行",
+        "受让人"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.mix",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "积分差一点能补现金吗",
+      "title_en": "Combining points and cash",
+      "summary_zh": "首次累计满10000分后可在标兑车次兑换。每100分抵1元，须全额积分支付。",
+      "summary_en": "First accumulate 10,000 points. Marked trains require full points payment at 100 points per yuan.",
+      "applicability": {
+        "who": "铁路畅行旅客",
+        "when": "积分差一点能补现金吗",
+        "conditions": [
+          "首次累计满10000分后可在标兑车次兑换"
+        ],
+        "limitations": [
+          "不保证有兑换席"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核兑标",
+        "余额不足另选普通票"
+      ],
+      "actionable_steps_en": [
+        "Look for 兑",
+        "Choose a regular ticket if short"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证有兑换席"
+      ],
+      "structured_facts": {
+        "scope": "首次累计满10000分后可在标兑车次兑换",
+        "rule": "每100分抵1元，须全额积分支付"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261228_5022843.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "首次累计满10000分后可在标兑车次兑换。每100分抵1元，须全额积分支付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路畅行",
+        "兑"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.redeem",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "兑换票临时改变目的地",
+      "title_en": "Changing a reward ticket",
+      "summary_zh": "积分兑换票可改签一次并收积分改签费。常规自愿处理不能退票或变更到站。",
+      "summary_en": "A reward ticket permits one change with a points fee. Voluntary refunds and destination changes are excluded.",
+      "applicability": {
+        "who": "铁路畅行旅客",
+        "when": "兑换票临时改变目的地",
+        "conditions": [
+          "积分兑换票可改签一次并收积分改签费"
+        ],
+        "limitations": [
+          "不套普通票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票种",
+        "查同到站替代"
+      ],
+      "actionable_steps_en": [
+        "Verify ticket type",
+        "Check same-destination options"
+      ],
+      "pitfalls_or_warnings": [
+        "不套普通票"
+      ],
+      "structured_facts": {
+        "scope": "积分兑换票可改签一次并收积分改签费",
+        "rule": "常规自愿处理不能退票或变更到站"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260827_4839548.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "积分兑换票可改签一次并收积分改签费。常规自愿处理不能退票或变更到站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路畅行",
+        "兑换车票"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.upgrade",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "积分升席后停运怎么办",
+      "title_en": "Disruption after a points upgrade",
+      "summary_zh": "积分升席新票常规不可改签退票。不可抗力或铁路责任造成无法使用时可退，所用积分返还并重算有效期。",
+      "summary_en": "Upgraded tickets normally exclude changes and refunds. Force majeure or railway fault preventing use permits a refund with points restored and validity reset.",
+      "applicability": {
+        "who": "铁路畅行旅客",
+        "when": "积分升席后停运怎么办",
+        "conditions": [
+          "积分升席新票常规不可改签退票"
+        ],
+        "limitations": [
+          "不承诺到账时刻"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核停运原因",
+        "查积分回账"
+      ],
+      "actionable_steps_en": [
+        "Confirm cause",
+        "Check restored points"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺到账时刻"
+      ],
+      "structured_facts": {
+        "scope": "积分升席新票常规不可改签退票",
+        "rule": "不可抗力或铁路责任造成无法使用时可退，所用积分返还并重算有效期"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260827_4839548.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "积分升席新票常规不可改签退票。不可抗力或铁路责任造成无法使用时可退，所用积分返还并重算有效期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路畅行",
+        "积分升席"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.stop",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "停运票退票以哪天起算",
+      "title_en": "Cancelled train refund window",
+      "summary_zh": "停运票自公布时起至票载乘车日期后30日内可免退票费。公布前买的联程票可在联程开车前一并免退票费退票，分开办按各票规则。",
+      "summary_en": "The cancelled train is refundable without a fee from the notice through 30 days after the ticketed travel date. Connections booked before the notice may be refunded together without a fee before the connecting departure. Separate requests follow individual rules.",
+      "applicability": {
+        "who": "国铁旅客",
+        "when": "停运票退票以哪天起算",
+        "conditions": [
+          "停运票自公布时起至票载乘车日期后30日内可免退票费"
+        ],
+        "limitations": [
+          "不保证后段延长期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核两段状态",
+        "及时申请"
+      ],
+      "actionable_steps_en": [
+        "Check both legs",
+        "Apply promptly"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证后段延长期"
+      ],
+      "structured_facts": {
+        "scope": "停运票自公布时起至票载乘车日期后30日内可免退票费",
+        "rule": "公布前买的联程票可在联程开车前一并免退票费退票，分开办按各票规则"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "停运票自公布时起至票载乘车日期后30日内可免退票费。公布前买的联程票可在联程开车前一并退，分开办按各票规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁",
+        "停运"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.stub",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "只有打印行程单能进站吗",
+      "title_en": "Printed itinerary as proof",
+      "summary_zh": "行程信息提示可下载打印但不能作乘车凭证。普通国铁实名票以购票时使用的有效证件乘车。",
+      "summary_en": "A printed itinerary is for reference. Use the valid ID used for the regular rail booking.",
+      "applicability": {
+        "who": "国铁旅客",
+        "when": "只有打印行程单能进站吗",
+        "conditions": [
+          "行程信息提示可下载打印但不能作乘车凭证"
+        ],
+        "limitations": [
+          "不保证截图通行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票面站名",
+        "带原证件"
+      ],
+      "actionable_steps_en": [
+        "Check station name",
+        "Carry original ID"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证截图通行"
+      ],
+      "structured_facts": {
+        "scope": "行程信息提示可下载打印但不能作乘车凭证",
+        "rule": "普通国铁实名票以购票时使用的有效证件乘车"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "行程信息提示可下载打印但不能作乘车凭证。普通国铁实名票以购票时使用的有效证件乘车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁",
+        "行程信息提示"
+      ]
+    },
+    {
+      "id": "cdx_t28.transport.fees",
+      "domain": "transport",
+      "subtopic": "rail_booking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "改签后补开费用凭证",
+      "title_en": "Proof of rail change fees",
+      "summary_zh": "改签费凭证在办理之日起180日内开具。可凭改签所用有效证件在售票窗口或自动售票机办理。",
+      "summary_en": "Request proof within 180 days of the change using the ID used for that transaction at a ticket window or machine.",
+      "applicability": {
+        "who": "国铁旅客",
+        "when": "改签后补开费用凭证",
+        "conditions": [
+          "改签费凭证在办理之日起180日内开具"
+        ],
+        "limitations": [
+          "不承诺机器识读"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核改签日",
+        "带证件问窗口"
+      ],
+      "actionable_steps_en": [
+        "Check change date",
+        "Visit a window with ID"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺机器识读"
+      ],
+      "structured_facts": {
+        "scope": "改签费凭证在办理之日起180日内开具",
+        "rule": "可凭改签所用有效证件在售票窗口或自动售票机办理"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "改签费凭证在办理之日起180日内开具。可凭改签所用有效证件在售票窗口或自动售票机办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁",
+        "改签费"
+      ]
+    }
+  ]
+}

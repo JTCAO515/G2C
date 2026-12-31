@@ -9,81 +9,71 @@
       "domain": "community_pitfalls",
       "subtopic": "connectivity_esim",
       "cities": [
-        "beijing",
-        "shanghai",
-        "guangzhou",
-        "chengdu"
+        "beijing"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "机场公共 Wi-Fi 验证码\"假联网死锁\"与护照拍照/自助取号机解法",
-      "title_en": "Airport Wi-Fi SMS Captive-Portal Deadlock & Passport Verification Solutions",
-      "summary_zh": "中国内地公共 Wi-Fi 实行实名认证，海外游客连上机场 Wi-Fi 后常停留在认证页（看似满格信号实则断网），且海外手机号经常收不到认证短信。北京大兴（PKX）、北京首都（PEK）、上海浦东/虹桥等国际枢纽均提供护照在线拍照认证或实体护照自助 Wi-Fi 取号机作为免短信替代方案。",
-      "summary_en": "Public Wi-Fi in mainland China requires real-name authentication, leaving newly landed travelers stuck on a captive portal when foreign SIMs fail to receive SMS verification codes. Major hubs (PKX, PEK, PVG, SHA) offer passport-photo portal authentication or physical passport-scanning Wi-Fi credential kiosks as SMS-free alternatives.",
+      "title_zh": "北京大兴机场免费Wi-Fi护照认证",
+      "title_en": "Passport Authentication for Beijing Daxing Airport Wi-Fi",
+      "summary_zh": "北京大兴机场旅客可连接BDIA-FREE-WIFI，在认证页拍摄护照资料页验证。另有自助机、微信快捷登录或手机号认证。北京首都机场也有免费Wi-Fi，具体认证方式现场确认。",
+      "summary_en": "At Beijing Daxing connect to BDIA-FREE-WIFI and photograph the passport data page on the login screen. Kiosk, WeChat and mobile number options are also listed. Beijing Capital offers free Wi-Fi. Confirm its login options on site.",
       "applicability": {
         "who": "未提前开通国际漫游或旅游 eSIM、落地依赖机场免费 Wi-Fi 的海外游客",
         "when": "抵达中国国际机场通关、填报线上入境卡或叫车前",
         "conditions": [
-          "连接机场免费 Wi-Fi 后无法打开网页且国外手机号收不到 OTP 短信",
-          "手机关闭了漫游短信接收或处于纯 Wi-Fi 飞行模式"
+          "在大兴机场按官方页面选择认证方式。"
         ],
         "limitations": [
-          "不同机场及航站楼认证方式有所差异：部分机场支持网页直接拍护照信息页登录，部分需找实体取号机；二三线城市及部分商场/酒店公共 Wi-Fi 仍可能仅支持中国 +86 短信"
+          "具体条件及临时调整请向服务方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "最稳妥方案：出发前购买并安装支持中国内地数据的国际漫游套餐或合规旅游 eSIM，落地开机即联网，完全避开机场 Wi-Fi 认证死锁。",
-        "若需使用北京大兴（BDIA-FREE-WIFI）或上海浦东/虹桥机场免费 Wi-Fi，打开认证页后选择英文界面及\"护照认证（Passport）\"选项，按提示拍摄护照资料页即可快速联网。",
-        "若在北京首都机场（AIRPORT-FREE-WIFI-NEW）等设自助取号机的航站楼，留意行李厅/候机区附近的\"Wi-Fi 取号机\"，扫描实体护照打印临时账号密码登录。",
-        "切勿等到落地连机场 Wi-Fi 才首次注册支付宝、微信或下载高德地图，所有核心应用与验证务必在出发前完成。"
+        "先核对机场和网络名称。",
+        "在大兴按认证页提示拍摄护照资料页。",
+        "无法登录时向问询台核实其他方式。"
       ],
       "actionable_steps_en": [
-        "Best practice: activate an international roaming pass or travel eSIM before flying so you have immediate cellular data upon landing.",
-        "At hubs like Beijing Daxing (BDIA-FREE-WIFI) or Shanghai Pudong/Hongqiao, switch the captive portal to English and choose Passport-photo authentication instead of SMS.",
-        "At airports with credential dispensers (such as Beijing Capital's AIRPORT-FREE-WIFI-NEW kiosks), scan your physical passport to print a temporary username and password slip.",
-        "Never rely on airport Wi-Fi to perform initial Alipay, WeChat, or map app setup—complete all app installations and identity checks before departure."
+        "Verify the airport and network name.",
+        "Follow the Daxing login screen to photograph the passport data page.",
+        "Ask the information desk about alternatives if login fails."
       ],
       "pitfalls_or_warnings": [
-        "部分手机浏览器不会自动弹出认证门户（Captive Portal），可手动访问非加密测试页或打开浏览器重新触发登录页。",
-        "自助 Wi-Fi 取号机分布在到达通廊与行李厅局部位置，落地疲惫时较难寻找，可直接向问询台（Information Desk）求助。"
+        "连接网络后仍须完成认证。",
+        "勿把大兴的方式套用于其他机场。"
       ],
       "structured_facts": {
         "verified_airport_ssids": {
-          "beijing_daxing_pkx": "BDIA-FREE-WIFI (passport-photo portal login)",
-          "beijing_capital_pek": "AIRPORT-FREE-WIFI-NEW (passport-scanning kiosks)"
+          "beijing_daxing_pkx": "BDIA-FREE-WIFI",
+          "beijing_capital_pek": null
         },
         "fallback_methods": [
-          "Passport-photo upload on captive portal",
-          "Physical passport Wi-Fi kiosk printer",
-          "Pre-installed travel eSIM / carrier roaming"
+          "Daxing passport photo",
+          "Daxing kiosk",
+          "Daxing WeChat login"
         ]
       },
       "sources": [
         {
           "url": "https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html",
-          "publisher": "Beijing Municipal Government",
+          "publisher": "北京市政府",
           "tier": "S1",
-          "excerpt": "Official guide confirming Beijing Daxing Airport's BDIA-FREE-WIFI allows foreign visitors to authenticate via passport-page photo upload."
+          "excerpt": "大兴机场SSID及护照拍照、取号机、微信和手机号认证。"
         },
         {
           "url": "https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html",
-          "publisher": "Beijing Municipal Government",
+          "publisher": "北京市政府",
           "tier": "S1",
-          "excerpt": "Official arrival connectivity guide covering airport free Wi-Fi options and mobile access for international visitors."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1rw85eu/the_whole_gettingonlineinchina_thing_is_still_way/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Traveler reports describing SMS verification failures on public Wi-Fi and recommending pre-flight eSIM activation."
+          "excerpt": "北京两座机场均提供免费Wi-Fi。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "beijing_capital_pek_login"
+      ]
     },
     {
       "id": "community_pitfalls.connectivity.carrier-locked-phone-esim-failure",
@@ -364,39 +354,34 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-01",
       "update_cadence": "monthly",
       "title_zh": "支付宝/微信绑外卡单笔超 200 元全额收 3% 手续费及 5,000 美元限额规则",
       "title_en": "Alipay & WeChat Pay 200 RMB Fee Waiver Threshold (3% Full-Amount Fee Above) & $5,000 Limit",
-      "summary_zh": "根据中国人民银行指导及官方公布的便利外籍来华人员支付政策，外籍实名用户绑定国际卡后，单笔交易限额已提升至 5,000 美元、年累计 50,000 美元；单笔 200 元人民币及以下免收平台 3% 国际卡手续费，但单笔超过 200 元（如 201 元）将对整笔金额（而非超出部分）收取 3% 手续费。",
-      "summary_en": "Under People's Bank of China-guided policies, passport-verified international users on Alipay and WeChat Pay have raised limits of $5,000 per transaction and $50,000 annually. Single purchases at or below 200 RMB incur 0% platform fee, whereas any single payment exceeding 200 RMB triggers a 3% international card fee on the ENTIRE transaction amount.",
+      "summary_zh": "商务部2024年指引列支付宝、微信绑定国际银行卡扫码支付，单笔不超过200元免额外手续费，超过时按交易金额3%收取。单笔及年度限额为5000和50000美元。另有优惠时以实际支付页为准。",
+      "summary_en": "The 2024 commerce ministry guide lists no extra service fee on Alipay or WeChat QR payments with linked international cards up to CNY 200. Above that, the fee is 3% of the transaction amount. It lists USD 5,000 per transaction and USD 50,000 annually. Check current offers and the payment screen.",
       "applicability": {
         "who": "通过支付宝或微信支付绑定海外 Visa/Mastercard/JCB/Discover 等银行卡消费的境外游客",
         "when": "全年全国商户扫码与小程序支付",
         "conditions": [
-          "单笔扫码或小程序消费超过 200 元人民币（例如 201 元即按全额 201 元计收 3%）",
-          "已完成护照实名身份认证（未实名账户限额远低于 $5,000）"
+          "适用于支付宝或微信绑定国际银行卡扫码支付。"
         ],
         "limitations": [
-          "两大平台偶尔会面向新绑卡用户推出限时优惠减免活动（如首期日限额免手续费），具体以支付确认页实时显示的费用明细为准；此外发卡行自身的外币交易费（FX fee）另计"
+          "具体条件及临时调整请向服务方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "日常单笔 200 元以下消费（地铁、公交、咖啡、快餐、短途滴滴）放心使用支付宝/微信，平台 0% 手续费。",
-        "遇到 200–400 元的餐厅聚餐或购物账单时，可礼貌询问收银员是否方便分两笔（每笔 ≤ 200 元）扫码支付，社区反馈大多数门店收银员习以为常并愿意配合。",
-        "大额支出（如国际连锁酒店房费、12306 官网/App 购票、大型商场免税购物）优先直接在 POS 机或官方平台输入外币信用卡直刷/直付，避开钱包层 3% 额外加收。",
-        "绑定免境外货币转换费（0% FX fee）的信用卡，避免\"钱包 3% + 发卡行 3%\"双重叠加。"
+        "核实支付方式和账户限额。",
+        "付款前核对平台手续费、优惠及发卡行费用。"
       ],
       "actionable_steps_en": [
-        "Use Alipay/WeChat freely for everyday purchases ≤ 200 RMB (metro, snacks, casual meals, short Didi rides) with 0% wallet fee.",
-        "For restaurant or shop bills slightly above 200 RMB (e.g., 220–380 RMB), politely ask the cashier to split into two separate scans of ≤ 200 RMB—most local cashiers are accustomed to this.",
-        "For major expenses (hotels, direct 12306 rail bookings, upscale retail), pay directly with your physical Visa/Mastercard where accepted to bypass the wallet's 3% fee.",
-        "Link a zero-foreign-transaction-fee card so you don't stack bank FX fees on top of the 3% wallet surcharge."
+        "Check payment method and account limits.",
+        "Review platform fees, offers and issuer charges before paying."
       ],
       "pitfalls_or_warnings": [
-        "最常见误解是以为只对超出 200 元的差额收 3%——实际只要达到 200.01 元即按全额收取 3%。",
-        "支付确认弹窗会清晰列明本次手续费金额，点击输入密码前请瞄一眼核实。"
+        "勿将扫码规则用于所有渠道。",
+        "优惠活动可能有期限及资格限制。"
       ],
       "structured_facts": {
         "fee_waiver_threshold_cny": 200,
@@ -407,26 +392,23 @@
       },
       "sources": [
         {
-          "url": "https://english.www.gov.cn/news/202403/01/content_WS65e1dacdc6d0868f4e8e487b.html",
-          "publisher": "State Council of the People's Republic of China (Gov.cn)",
+          "url": "https://nsd.mofcom.gov.cn/tzyts/art/2024/art_a08888d0b9da42f083b00223edaf1de7.html",
+          "publisher": "商务部",
           "tier": "S1",
-          "excerpt": "Official PBOC announcement raising single-transaction limits to $5,000 and annual limits to $50,000 for overseas visitors on mobile payment platforms."
+          "excerpt": "2024年指引列扫码支付手续费及限额。"
         },
         {
-          "url": "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
-          "publisher": "Beijing Municipal Government",
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/12/12912/post_12912370.html",
+          "publisher": "深圳市口岸办",
           "tier": "S1",
-          "excerpt": "Official guide detailing the 200 RMB fee exemption threshold, 3% fee above 200 RMB, and promotional fee waivers for international card linkages."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1wxb6wk/12306_over_rmb_200_is_3_applicable_when_purchase/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Traveler tips on paying directly by foreign card on 12306 rather than routing over-200 RMB tickets through mobile wallets."
+          "excerpt": "2026年微信支付外卡小额及首次绑定优惠。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "2027_fee_waivers",
+        "wallet_limits"
+      ]
     },
     {
       "id": "community_pitfalls.payment.personal-qr-vs-merchant-qr-rejection",

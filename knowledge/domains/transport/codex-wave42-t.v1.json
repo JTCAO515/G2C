@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave42-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t43.transport.hz_check",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "飞船酒店隔天航班能否预办",
+      "title_en": "Next-day check-in at Chimelong",
+      "summary_zh": "长隆飞船候机楼只办当日航班，排除春秋、九元和中转航班。值机列8时30分至20时，须起飞前至少90分钟到。",
+      "summary_en": "Chimelong handles same-day flights except Spring, 9 Air and connections. The listed window is 08:30–20:00 with at least 90 minutes before departure.",
+      "applicability": {
+        "who": "长隆飞船城市候机楼旅客",
+        "when": "飞船酒店隔天航班能否预办",
+        "conditions": [
+          "长隆飞船候机楼只办当日航班，排除春秋、九元和中转航班"
+        ],
+        "limitations": [
+          "不保证跨日"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查承运人",
+        "核日期"
+      ],
+      "actionable_steps_en": [
+        "Check carrier",
+        "Confirm date"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证跨日"
+      ],
+      "structured_facts": {
+        "scope": "长隆飞船候机楼只办当日航班，排除春秋、九元和中转航班",
+        "rule": "值机列8时30分至20时，须起飞前至少90分钟到"
+      },
+      "sources": [
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3798607.html",
+          "publisher": "横琴粤澳深度合作区",
+          "tier": "S1",
+          "excerpt": "长隆飞船候机楼只办当日航班，排除春秋、九元和中转航班。值机列8时30分至20时，须起飞前至少90分钟到。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "长隆飞船城市候机楼",
+        "值机"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.hz_bag",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "飞船候机楼晚间还能交箱吗",
+      "title_en": "Chimelong evening baggage drop",
+      "summary_zh": "飞船城市候机楼托运列8:30至17:00，值机到20:00。托运另列计划起飞前3小时条件，须有免费额度、包装合格，排除春秋、九元、中转及逾重行李。具体时间边界向柜台核实。",
+      "summary_en": "Bag drop runs from 08:30 to 17:00 and check-in until 20:00. The notice also lists a three-hour condition relative to scheduled departure. Confirm the exact timing. Free allowance and suitable packaging are required. Spring Airlines, 9 Air, connections and excess bags are excluded.",
+      "applicability": {
+        "who": "长隆飞船城市候机楼旅客",
+        "when": "飞船候机楼晚间还能交箱吗",
+        "conditions": [
+          "飞船城市候机楼托运列8时30分至17时，值机到20时"
+        ],
+        "limitations": [
+          "不保证超时受理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核托运时段",
+        "超时问机场柜台"
+      ],
+      "actionable_steps_en": [
+        "Check bag hours",
+        "Ask airport if late"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证超时受理"
+      ],
+      "structured_facts": {
+        "scope": "飞船城市候机楼托运列8时30分至17时，值机到20时",
+        "rule": "托运另列计划起飞前3小时条件，须有免费额度并包装合格，排除逾重及不适用航班"
+      },
+      "sources": [
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3798607.html",
+          "publisher": "横琴粤澳深度合作区",
+          "tier": "S1",
+          "excerpt": "飞船城市候机楼托运列8时30分至17时，值机到20时。托运须有免费额度并包装合格，排除逾重和不适用航班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "长隆飞船城市候机楼",
+        "托运"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.hz_bus",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长隆机场快线与飞船候机楼",
+      "title_en": "Chimelong airport coach pickup",
+      "summary_zh": "飞船候机楼在飞船酒店团队巴士站旁。官方另列企鹅酒店巴士站往金湾、白云及宝安机场快线。",
+      "summary_en": "The terminal is by Spaceship Hotel group buses. The guide lists Penguin Hotel bus station for Jinwan, Baiyun and Bao’an airport coaches.",
+      "applicability": {
+        "who": "横琴长隆旅客",
+        "when": "长隆机场快线与飞船候机楼",
+        "conditions": [
+          "飞船候机楼在飞船酒店团队巴士站旁"
+        ],
+        "limitations": [
+          "不保证发车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核机场名称",
+        "确认上车站"
+      ],
+      "actionable_steps_en": [
+        "Confirm airport",
+        "Verify stop"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证发车"
+      ],
+      "structured_facts": {
+        "scope": "飞船候机楼在飞船酒店团队巴士站旁",
+        "rule": "官方另列企鹅酒店巴士站往金湾、白云及宝安机场快线"
+      },
+      "sources": [
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3798607.html",
+          "publisher": "横琴粤澳深度合作区",
+          "tier": "S1",
+          "excerpt": "飞船候机楼在飞船酒店团队巴士站旁。官方另列企鹅酒店巴士站往金湾、白云及宝安机场快线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "横琴长隆",
+        "企鹅酒店"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.zh_rail",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海站早车与值机柜台时间",
+      "title_en": "Zhuhai coach versus desk hours",
+      "summary_zh": "珠海站候机楼公布营业8至20时。往机场班线公布5至23时，早车不等于柜台已开。",
+      "summary_en": "The terminal lists 08:00–20:00. Airport coaches are listed from 05:00 to 23:00. Early coaches do not imply open counters.",
+      "applicability": {
+        "who": "珠海站城市候机楼旅客",
+        "when": "珠海站早车与值机柜台时间",
+        "conditions": [
+          "珠海站候机楼公布营业8至20时"
+        ],
+        "limitations": [
+          "不保证当日班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查实际班线",
+        "核托运地点"
+      ],
+      "actionable_steps_en": [
+        "Confirm coach",
+        "Verify baggage location"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日班次"
+      ],
+      "structured_facts": {
+        "scope": "珠海站候机楼公布营业8至20时",
+        "rule": "往机场班线公布5至23时，早车不等于柜台已开"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3969792.html",
+          "publisher": "珠海市政府",
+          "tier": "S1",
+          "excerpt": "珠海站候机楼公布营业8至20时。往机场班线公布5至23时，早车不等于柜台已开。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "珠海站城市候机楼",
+        "珠海机场"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.zh_split",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "拱北两个候机楼目的机场不同",
+      "title_en": "Gongbei terminals for different airports",
+      "summary_zh": "深圳机场目录列拱北通大汽车站围基路36号。珠海机场珠海站候机楼在昌盛路9号来魅力口岸城A区一层。",
+      "summary_en": "Shenzhen Airport lists Tongda Coach Station at 36 Weiji Road. Zhuhai Airport uses zone A level 1 at 9 Changsheng Road.",
+      "applicability": {
+        "who": "拱北候机楼旅客",
+        "when": "拱北两个候机楼目的机场不同",
+        "conditions": [
+          "深圳机场目录列拱北通大汽车站围基路36号"
+        ],
+        "limitations": [
+          "不混机场"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核机场全名",
+        "核乘车单"
+      ],
+      "actionable_steps_en": [
+        "Confirm airport",
+        "Check pickup"
+      ],
+      "pitfalls_or_warnings": [
+        "不混机场"
+      ],
+      "structured_facts": {
+        "scope": "深圳机场目录列拱北通大汽车站围基路36号",
+        "rule": "珠海机场珠海站候机楼在昌盛路9号来魅力口岸城A区一层"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳机场目录列拱北通大汽车站围基路36号。"
+        },
+        {
+          "url": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3969792.html",
+          "publisher": "珠海市政府",
+          "tier": "S1",
+          "excerpt": "珠海机场珠海站候机楼在昌盛路9号来魅力口岸城A区一层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "拱北候机楼",
+        "珠海站"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.nc_stop",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "jingdezhen",
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇旧晚班车临时改路",
+      "title_en": "Jingdezhen evening coach change",
+      "summary_zh": "2026年11月15日起公告暂停景德镇往昌北机场18时车次。更新看景德镇出行公众号或咨询0798-8432888。",
+      "summary_en": "The notice suspends the 18:00 Jingdezhen to Changbei departure from 15 November 2026. Check 景德镇出行 or call 0798-8432888.",
+      "applicability": {
+        "who": "景德镇出行旅客",
+        "when": "景德镇旧晚班车临时改路",
+        "conditions": [
+          "2026年11月15日起公告暂停景德镇往昌北机场18时车次"
+        ],
+        "limitations": [
+          "不推永久停运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核方向",
+        "查替代车"
+      ],
+      "actionable_steps_en": [
+        "Check direction",
+        "Find alternatives"
+      ],
+      "pitfalls_or_warnings": [
+        "不推永久停运"
+      ],
+      "structured_facts": {
+        "scope": "2026年11月15日起公告暂停景德镇往昌北机场18时车次",
+        "rule": "更新看景德镇出行公众号或咨询0798-8432888"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zwzx/ztbd/ggqsydw/gzdt/t1112697.shtml",
+          "publisher": "景德镇市政府",
+          "tier": "S1",
+          "excerpt": "2026年11月15日起公告暂停景德镇往昌北机场18时车次。更新看景德镇出行公众号或咨询0798-8432888。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇出行",
+        "昌北机场"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.wh_pre",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "东湖预安检后还要过旅客安检吗",
+      "title_en": "Donghu baggage pre-screening",
+      "summary_zh": "武汉东湖航站楼提供值机、托运和行李预安检。汉口站侧重空铁衔接，行李预安检不能作为旅客免检依据。",
+      "summary_en": "Donghu offers check-in, bag drop and baggage pre-screening. Hankou focuses on rail connections. Follow passenger security instructions at the airport.",
+      "applicability": {
+        "who": "东湖航站楼旅客",
+        "when": "东湖预安检后还要过旅客安检吗",
+        "conditions": [
+          "武汉东湖航站楼提供值机、托运和行李预安检"
+        ],
+        "limitations": [
+          "不承诺免检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核航班受理",
+        "按机场指引"
+      ],
+      "actionable_steps_en": [
+        "Confirm service",
+        "Follow airport directions"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺免检"
+      ],
+      "structured_facts": {
+        "scope": "武汉东湖航站楼提供值机、托运和行李预安检",
+        "rule": "汉口站侧重空铁衔接，行李预安检不能作为旅客免检依据"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202611/t20261102_2872293.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "武汉东湖航站楼提供值机、托运和行李预安检。汉口站侧重空铁衔接，行李预安检不能作为旅客免检依据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "东湖航站楼",
+        "天河机场"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.sz_bags",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳异地候机楼办过值机还要托运吗",
+      "title_en": "Shenzhen through baggage from city terminals",
+      "summary_zh": "深圳机场列中山航空港、江门航空港及部分异地候机楼可办理直挂。已办直挂到机场无需再办托运，只有值机未交箱须另核。",
+      "summary_en": "Zhongshan and Jiangmen air ports and selected city terminals offer through checking. A confirmed through bag needs no repeat drop. Check separately if you only checked in.",
+      "applicability": {
+        "who": "深圳机场旅客",
+        "when": "深圳异地候机楼办过值机还要托运吗",
+        "conditions": [
+          "深圳机场列中山航空港、江门航空港及部分异地候机楼可办理直挂"
+        ],
+        "limitations": [
+          "不保证所有网点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核行李条",
+        "问承运人"
+      ],
+      "actionable_steps_en": [
+        "Review baggage tag",
+        "Ask operator"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有网点"
+      ],
+      "structured_facts": {
+        "scope": "深圳机场列中山航空港、江门航空港及部分异地候机楼可办理直挂",
+        "rule": "已办直挂到机场无需再办托运，只有值机未交箱须另核"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12221290.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳机场列中山航空港、江门航空港及部分异地候机楼可办理直挂。已办直挂到机场无需再办托运，只有值机未交箱须另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳机场",
+        "行李直挂"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.sz_gate",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳国内航班只办手机值机",
+      "title_en": "Shenzhen domestic online check-in",
+      "summary_zh": "深圳机场国内截载公告列计划起飞前38分钟，覆盖值机和托运。无托运行李可在截载前用深圳机场小程序值机，抵达后按指引安检。",
+      "summary_en": "The domestic cutoff is listed as 38 minutes before scheduled departure for check-in and bags. Without checked luggage use the airport mini program before cutoff, then proceed to screening.",
+      "applicability": {
+        "who": "深圳机场旅客",
+        "when": "深圳国内航班只办手机值机",
+        "conditions": [
+          "深圳机场国内截载公告列计划起飞前38分钟，覆盖值机和托运"
+        ],
+        "limitations": [
+          "不保证赶车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核当日截载",
+        "留安检时间"
+      ],
+      "actionable_steps_en": [
+        "Check current cutoff",
+        "Allow screening time"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证赶车"
+      ],
+      "structured_facts": {
+        "scope": "深圳机场国内截载公告列计划起飞前38分钟，覆盖值机和托运",
+        "rule": "无托运行李可在截载前用深圳机场小程序值机，抵达后按指引安检"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12221290.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳机场国内截载公告列计划起飞前38分钟，覆盖值机和托运。无托运行李可在截载前用深圳机场小程序值机，抵达后按指引安检。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳机场",
+        "国内截载"
+      ]
+    },
+    {
+      "id": "cdx_t43.transport.sz_ferry",
+      "domain": "transport",
+      "subtopic": "city_terminal",
+      "cities": [
+        "shenzhen",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门外港候机楼能直接办直挂吗",
+      "title_en": "Macao Outer Harbour service scope",
+      "summary_zh": "深圳机场目录列澳门外港码头离境层E/F柜台。目录仅列网点和联系信息，行李直挂须另向航司确认。",
+      "summary_en": "The Shenzhen Airport directory lists counters E/F on Macao Outer Harbour’s departures level. The listing alone does not establish through baggage service.",
+      "applicability": {
+        "who": "深圳机场旅客",
+        "when": "澳门外港候机楼能直接办直挂吗",
+        "conditions": [
+          "深圳机场目录列澳门外港码头离境层E/F柜台"
+        ],
+        "limitations": [
+          "不保证直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查实际航班",
+        "问托运范围"
+      ],
+      "actionable_steps_en": [
+        "Verify flight",
+        "Ask about bag drop"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证直挂"
+      ],
+      "structured_facts": {
+        "scope": "深圳机场目录列澳门外港码头离境层E/F柜台",
+        "rule": "目录仅列网点和联系信息，行李直挂须另向航司确认"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳机场目录列澳门外港码头离境层E/F柜台。目录仅列网点和联系信息，行李直挂须另向航司确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳机场",
+        "澳门外港码头"
+      ]
+    }
+  ]
+}

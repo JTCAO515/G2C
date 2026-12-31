@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave233-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f233.booking_rules.xijiang-shuttle-price",
+      "domain": "booking_rules",
+      "subtopic": "xijiang_shuttle_price",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "西江千户苗寨",
+        "Xijiang Miao Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西江千户苗寨｜观光车单程和全程",
+      "title_en": "Xijiang Miao Village · Shuttle fare types",
+      "summary_zh": "贵州截至2025年12月底的定价目录列雷山县西江千户苗寨门票90元，观光车单程5元、全程20元。两种车票均不能当作景区门票。",
+      "summary_en": "Guizhou’s December 2025 list for Xijiang Miao Village in Leishan County gives CNY 90 for admission, CNY 5 for one shuttle trip and CNY 20 for the full route. The transport fares are listed separately from admission.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "西江千户苗寨｜观光车单程和全程",
+          "观光车单程5元全程20元"
+        ],
+        "limitations": [
+          "目录截至2025年12月底，具体乘车次数和现价须核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "全程票可以坐哪些区段？",
+        "目录截至2025年12月底，具体乘车次数和现价须核实。"
+      ],
+      "actionable_steps_en": [
+        "Which sections are included in the full-route ticket?",
+        "The list is current to December 2025. Confirm which sections and rides are included and the current fare."
+      ],
+      "pitfalls_or_warnings": [
+        "目录截至2025年12月底，具体乘车次数和现价须核实。"
+      ],
+      "structured_facts": {
+        "scope": "西江千户苗寨｜观光车单程和全程",
+        "details": [
+          "观光车单程5元全程20元",
+          "景区门票另列90元"
+        ],
+        "show_staff_zh": "全程票可以坐哪些区段？",
+        "staff_question_en": "Which sections are included in the full-route ticket?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5",
+          "publisher": "贵州省发展改革委",
+          "excerpt": "西江千户苗寨，门票90元，观光车单程5元、全程20元。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f233.booking_rules.yuntaishan-season",
+      "domain": "booking_rules",
+      "subtopic": "yuntaishan_season",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "施秉云台山",
+        "Shibing Yuntai Mountain"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "施秉云台山｜分季门票",
+      "title_en": "Shibing Yuntai Mountain · Seasonal admission",
+      "summary_zh": "贵州截至2025年12月底的目录列施秉县云台山门票旺季80元、淡季60元，未列分季日期。请按实际到访日确认。",
+      "summary_en": "Guizhou’s December 2025 list gives CNY 80 in peak season and CNY 60 in low season for Yuntai Mountain in Shibing County. It does not define the seasonal dates. Check the fare for your visit.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "施秉云台山｜分季门票",
+          "施秉云台山旺季80元淡季60元"
+        ],
+        "limitations": [
+          "截至2025年12月底目录未列分季起止，不适用于其他省同名景区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "今天是旺季还是淡季票价？",
+        "截至2025年12月底目录未列分季起止，不适用于其他省同名景区。"
+      ],
+      "actionable_steps_en": [
+        "Is today's ticket charged at the peak or low-season rate?",
+        "The December 2025 list does not specify the seasonal dates. Check the rate for your visit to Shibing."
+      ],
+      "pitfalls_or_warnings": [
+        "截至2025年12月底目录未列分季起止，不适用于其他省同名景区。"
+      ],
+      "structured_facts": {
+        "scope": "施秉云台山｜分季门票",
+        "details": [
+          "施秉云台山旺季80元淡季60元",
+          "生效月份另核"
+        ],
+        "show_staff_zh": "今天是旺季还是淡季票价？",
+        "staff_question_en": "Is today's ticket charged at the peak or low-season rate?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5",
+          "publisher": "贵州省发展改革委",
+          "excerpt": "云台山景区 黔东南州 施秉县 旺季80 淡季60。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f233.booking_rules.jiabang-shuttle",
+      "domain": "booking_rules",
+      "subtopic": "jiabang_shuttle",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "加榜梯田",
+        "Jiabang Rice Terraces"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "加榜梯田｜全程车费另列",
+      "title_en": "Jiabang Rice Terraces · Full-route shuttle",
+      "summary_zh": "贵州截至2025年12月底目录列从江县加榜梯田景区门票80元、全程观光车40元。核实所购票种是否含车及现行价格。",
+      "summary_en": "Guizhou’s December 2025 list gives CNY 80 for admission to Jiabang Rice Terraces in Congjiang County and CNY 40 for the full shuttle route. Check the current fare and whether your ticket includes transport.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "加榜梯田｜全程车费另列",
+          "加榜梯田门票80元"
+        ],
+        "limitations": [
+          "仅按截至2025年12月底目录，不推定车票必买或单程价格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我买的票含全程观光车吗？",
+        "仅按截至2025年12月底目录，不推定车票必买或单程价格。"
+      ],
+      "actionable_steps_en": [
+        "Does my ticket include the full shuttle route?",
+        "The December 2025 list does not establish that the shuttle is compulsory. Check the current ticket terms."
+      ],
+      "pitfalls_or_warnings": [
+        "仅按截至2025年12月底目录，不推定车票必买或单程价格。"
+      ],
+      "structured_facts": {
+        "scope": "加榜梯田｜全程车费另列",
+        "details": [
+          "加榜梯田门票80元",
+          "全程观光车另列40元"
+        ],
+        "show_staff_zh": "我买的票含全程观光车吗？",
+        "staff_question_en": "Does my ticket include the full shuttle route?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5",
+          "publisher": "贵州省发展改革委",
+          "excerpt": "加榜梯田景区 黔东南州 从江县 门票80 观光车全程40元/人次。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

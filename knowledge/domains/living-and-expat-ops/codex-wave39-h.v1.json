@@ -1,0 +1,688 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave39-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h40.living_and_expat_ops.xjtu-offsite",
+      "domain": "living_and_expat_ops",
+      "subtopic": "xjtu_offsite",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安交通大学｜校外住宿两项手续",
+      "title_en": "Moving off campus at Xi’an Jiaotong University",
+      "summary_zh": "西安交大要求外住后24小时内在居住地辖区派出所办理临时住宿登记，另在48小时内带校外住宿协议、租房合同、登记表等到国际学生教育与管理办公室事务中心办理。国家移民局说明非旅馆网上登记与现场同效，使用网上记录交学校前先问能否受理。",
+      "summary_en": "Xi’an Jiaotong University directs students to register with local police within 24 hours and provide the agreement, lease and registration form to the student affairs centre within 48 hours. The National Immigration Administration recognises online registration as equivalent to in-person registration. Ask the university whether it accepts the online record for its paperwork.",
+      "applicability": {
+        "who": "对应学校国际学生",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "校内手续不延长公安登记时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先办住宿登记。",
+        "向学校核实材料和窗口时段。"
+      ],
+      "actionable_steps_en": [
+        "Register first.",
+        "Confirm documents and desk hours with the university."
+      ],
+      "pitfalls_or_warnings": [
+        "校内手续不延长公安登记时间。"
+      ],
+      "structured_facts": {
+        "school_hours": 48,
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://sie.xjtu.edu.cn/zxxx/zsgl/gjxszsglgd.htm",
+          "publisher": "西安交通大学",
+          "tier": "S1",
+          "excerpt": "校方要求外住后24小时内到居住地辖区派出所办理临时住宿登记，另在48小时内带校外住宿协议、租房合同、登记表等到国际学生教育与管理办公室事务中心办理。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "school_hours",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.xian-change",
+      "domain": "living_and_expat_ops",
+      "subtopic": "xian_change",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安｜住址改了还是同一张登记表吗",
+      "title_en": "A new address in Xi’an",
+      "summary_zh": "西安交大转列的公安须知要求证件号码、签证种类、停留事由或住址变化时向居住地派出所申报。搬到新址不能沿用旧地址，非旅馆新住所登记须在入住后24小时内办理。",
+      "summary_en": "The police notice reproduced by Xi’an Jiaotong University directs changes of document number, visa type, purpose or address to local police. Register the new non-hotel address within 24 hours of moving in. The old address is insufficient.",
+      "applicability": {
+        "who": "西安居住的外籍人员",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "旅行后回原址的简化条件不能直接套用到新址。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "搬入新址后找新辖区。",
+        "先问电子登记记录如何更新。"
+      ],
+      "actionable_steps_en": [
+        "Use the new jurisdiction after moving.",
+        "Ask how to update your electronic record."
+      ],
+      "pitfalls_or_warnings": [
+        "旅行后回原址的简化条件不能直接套用到新址。"
+      ],
+      "structured_facts": {
+        "change": [
+          "address",
+          "document",
+          "purpose"
+        ],
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://sie.xjtu.edu.cn/rxxz.htm",
+          "publisher": "西安交通大学",
+          "tier": "S1",
+          "excerpt": "西安交大转列的公安须知要求证件号码、签证种类、停留事由或住址变化时向居住地派出所申报变更。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.haining-college",
+      "domain": "living_and_expat_ops",
+      "subtopic": "haining_college",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浙大海宁国际校区｜书院和校外登记地点",
+      "title_en": "Zhejiang University Haining campus and off-campus homes",
+      "summary_zh": "浙大海宁国际校区要求入住书院后24小时内到校区警务室，带本人护照及书院住宿协议。校外非旅馆入住后也须在24小时内登记，校方指引列住所辖区派出所、护照、租房协议和签字盖章的申请表一式三份。",
+      "summary_en": "At Zhejiang University’s Haining campus, register with campus police within 24 hours of moving into a residential college. Bring your passport and residence agreement. Register a non-hotel off-campus address within 24 hours as well. The campus lists local police, a passport, a lease and three signed and stamped application copies.",
+      "applicability": {
+        "who": "浙江大学海宁国际校区学生",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "书院或校外住宿，按校方指南"
+        ],
+        "limitations": [
+          "限海宁国际校区学生。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实住宿类型。",
+        "出门前向校区核对表格版本。"
+      ],
+      "actionable_steps_en": [
+        "Check accommodation type.",
+        "Verify the form version with campus staff."
+      ],
+      "pitfalls_or_warnings": [
+        "限海宁国际校区学生。"
+      ],
+      "structured_facts": {
+        "campus": "police office",
+        "offsite": "local station",
+        "copies": 3,
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.intl.zju.edu.cn/zh-hans/node/17008",
+          "publisher": "浙江大学国际校区",
+          "tier": "S1",
+          "excerpt": "校区要求入住书院后24小时内到校区警务室，带本人护照及书院住宿协议。校外走住所辖区派出所，列护照、租房协议和签字盖章的申请表一式三份。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "campus",
+        "offsite",
+        "copies",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.haining-passport",
+      "domain": "living_and_expat_ops",
+      "subtopic": "haining_passport",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浙大海宁国际校区｜换护照后重新登记",
+      "title_en": "New passport at Zhejiang University’s Haining campus",
+      "summary_zh": "学校要求护照信息变更后拿到新护照24小时内重新办理住宿登记。证件号码或住址变更也列24小时内重新办理。",
+      "summary_en": "The campus asks for fresh registration within 24 hours of receiving a new passport with changed details. A changed document number or address also requires renewed registration within 24 hours.",
+      "applicability": {
+        "who": "对应学校国际学生",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "住宿登记与居留证件换发是两项手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按校内外住处找办理点。",
+        "再向学校核实证件换发手续。"
+      ],
+      "actionable_steps_en": [
+        "Use the appropriate campus or local office.",
+        "Check document replacement separately."
+      ],
+      "pitfalls_or_warnings": [
+        "住宿登记与居留证件换发是两项手续。"
+      ],
+      "structured_facts": {
+        "new_passport_hours": 24,
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.intl.zju.edu.cn/zh-hans/node/17008",
+          "publisher": "浙江大学国际校区",
+          "tier": "S1",
+          "excerpt": "学校要求护照信息变更后拿到新护照24小时内重新办理住宿登记。证件号码或住址变更也列24小时内重新办理。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "new_passport_hours",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.zju-system",
+      "domain": "living_and_expat_ops",
+      "subtopic": "zju_system",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浙江大学｜换住处还要更新校内系统吗",
+      "title_en": "Updating the Zhejiang University system",
+      "summary_zh": "浙大要求国际学生在护照、手机、住址或邮箱变更后尽快更新校内系统，建议24小时内完成。住址变更用校外住宿登记模块。",
+      "summary_en": "Zhejiang University asks international students to update passport, phone, address or email changes promptly, preferably within 24 hours. Use the off-campus accommodation module for an address change.",
+      "applicability": {
+        "who": "对应学校国际学生",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "校内系统更新与公安办理分开。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按新住址办理公安登记。",
+        "同时更新学校系统。"
+      ],
+      "actionable_steps_en": [
+        "Register the new address with police.",
+        "Update the university system as well."
+      ],
+      "pitfalls_or_warnings": [
+        "校内系统更新与公安办理分开。"
+      ],
+      "structured_facts": {
+        "internal": "校外住宿登记",
+        "suggested_hours": 24,
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://iczu.zju.edu.cn/cjwt_76387/list.htm",
+          "publisher": "浙江大学",
+          "tier": "S1",
+          "excerpt": "浙大要求国际学生在护照、手机、住址或邮箱变更后尽快更新校内系统，建议24小时内完成。住址变更用校外住宿登记模块。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "internal",
+        "suggested_hours",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.tjut-stay",
+      "domain": "living_and_expat_ops",
+      "subtopic": "tjut_stay",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天津理工大学｜搬家后向谁取登记单",
+      "title_en": "Tianjin University of Technology registration document",
+      "summary_zh": "天津理工大学校方指引列校内酒店向前台索取登记单。变更至校外非旅馆新址后24小时内办理新住所登记，校方列新址附近派出所。",
+      "summary_en": "Tianjin University of Technology directs on-campus hotel guests to reception for the registration form. After moving to a private address, register the new address within 24 hours. The university lists the local police station.",
+      "applicability": {
+        "who": "对应学校国际学生",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "天津理工大学校内酒店或校外非旅馆住宿变更，按校方指引办理"
+        ],
+        "limitations": [
+          "限该校指南列明情境，不将校内酒店流程套用到宿舍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向新辖区确认手续。",
+        "留存登记单供学校办理相关业务。"
+      ],
+      "actionable_steps_en": [
+        "Check the new jurisdiction.",
+        "Keep the form for university procedures."
+      ],
+      "pitfalls_or_warnings": [
+        "限该校指南列明情境，不将校内酒店流程套用到宿舍。"
+      ],
+      "structured_facts": {
+        "hotel": "reception",
+        "move": "new station",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://chinese.tjut.edu.cn/index/kslj/qz.htm",
+          "publisher": "天津理工大学",
+          "tier": "S1",
+          "excerpt": "校方指引列校内住宿向酒店前台索取登记单。校外变更住宿地址后24小时内到新址附近派出所重新办理。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel",
+        "move",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.cug-student",
+      "domain": "living_and_expat_ops",
+      "subtopic": "cug_student",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国地质大学｜从校园去同学家过夜",
+      "title_en": "Staying with a classmate after living on campus",
+      "summary_zh": "中国地质大学手册列校内住宿按学校指引办理，首次借住同学家另须在入住后24小时内登记。使用国家平台首次办理该地址时请留宿人协助。",
+      "summary_en": "Follow the university’s instructions for campus accommodation. A first stay in a friend’s home requires separate registration within 24 hours of moving in. Ask the host to assist with the first filing at that address on the national platform.",
+      "applicability": {
+        "who": "对应学校国际学生",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "限非旅馆新住所，校内登记不能覆盖同学家。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "与实际留宿人核对地址。",
+        "网上未成功到属地派出所。"
+      ],
+      "actionable_steps_en": [
+        "Check the address with your host.",
+        "Visit local police if online registration fails."
+      ],
+      "pitfalls_or_warnings": [
+        "限非旅馆新住所，校内登记不能覆盖同学家。"
+      ],
+      "structured_facts": {
+        "campus": "school guidance",
+        "host": "first filing",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://iec.cug.edu.cn/info/1063/24431.htm",
+          "publisher": "中国地质大学（武汉）",
+          "tier": "S1",
+          "excerpt": "学校2026年手册区分校园登记与借住他人住所。校内按学校指导办理，首次住在他人住所用国家平台时由留宿人协助。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795784/c1812634/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "网上未成功办理的现场渠道。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "campus",
+        "host",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.foreign-host-doc",
+      "domain": "living_and_expat_ops",
+      "subtopic": "foreign_host_doc",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外籍留宿人｜首次代办住客登记所需材料",
+      "title_en": "A foreign host registering a guest for the first time",
+      "summary_zh": "外国留宿人首次用国家平台登记当前地址，要上传不动产权证书或购房合同。若为配偶住所，另上传婚姻登记证书。 需登记时在入住后24小时内办理。",
+      "summary_en": "For a foreign host’s first filing at the address, upload the property certificate or purchase contract. For a spouse’s home, add the marriage certificate. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "不把内地居民代办步骤直接套用到外国留宿人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选留宿人代为登记。",
+        "无对应材料时向辖区派出所求助。"
+      ],
+      "actionable_steps_en": [
+        "Choose host registration.",
+        "Ask local police if you lack the documents."
+      ],
+      "pitfalls_or_warnings": [
+        "不把内地居民代办步骤直接套用到外国留宿人。"
+      ],
+      "structured_facts": {
+        "host": "foreign",
+        "proof": "ownership or purchase",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1002.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "外国留宿人首次用国家平台登记当前地址，要上传不动产权证书或购房合同。若为配偶住所，另上传婚姻登记证书。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "host",
+        "proof",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.owner-address",
+      "domain": "living_and_expat_ops",
+      "subtopic": "owner_address",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "自有住房｜历史地址可否复用",
+      "title_en": "Reusing a saved address in an owned home",
+      "summary_zh": "持有自有住所的外国人可选本人住所登记。同址再次办理可复用历史地址，无需重复上传首次产权材料。 需登记时在入住后24小时内办理。",
+      "summary_en": "An owner may select registration at their own residence. On repeat registration at the same address, reuse the saved address without uploading ownership documents again. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "历史地址不能代替新址资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先判断旅行返回是否免重登。",
+        "需办理时核对实际地址。"
+      ],
+      "actionable_steps_en": [
+        "Check if the return exemption applies.",
+        "Verify the address if a filing is required."
+      ],
+      "pitfalls_or_warnings": [
+        "历史地址不能代替新址资料。"
+      ],
+      "structured_facts": {
+        "repeat": "same address",
+        "upload_again": false,
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1004.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "持有自有住所的外国人可选本人住所登记。同址再次办理可复用历史地址，无需重复上传首次产权材料。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "repeat",
+        "upload_again",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h40.living_and_expat_ops.duration",
+      "domain": "living_and_expat_ops",
+      "subtopic": "duration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "短住和半年以上｜怎样填住宿时长",
+      "title_en": "Selecting the intended stay length",
+      "summary_zh": "国家平台留宿人表单按计划时长选择。正好一个月选“1个月内（含）”，另列“1至6个月（含）”和“6个月以上”。入住日期按实际年月日填写。",
+      "summary_en": "Choose the planned duration on the host form. For exactly one month select “1个月内（含）”. The other options cover one to six months and over six months. Enter the actual arrival year, month and day.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，按所列身份及办理渠道适用"
+        ],
+        "limitations": [
+          "住宿时长选项不代表停留许可期限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按计划住宿期选择。",
+        "正好一个月按明确含一个月的选项核对。"
+      ],
+      "actionable_steps_en": [
+        "Select the intended stay.",
+        "For exactly one month check the inclusive first option."
+      ],
+      "pitfalls_or_warnings": [
+        "住宿时长选项不代表停留许可期限。"
+      ],
+      "structured_facts": {
+        "duration": "planned",
+        "arrival": "actual",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1002.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "国家平台留宿人表单按计划时长选1个月内含1个月、1至6个月含6个月或6个月以上。入住日期按年月日选择。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "duration",
+        "arrival",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    }
+  ]
+}

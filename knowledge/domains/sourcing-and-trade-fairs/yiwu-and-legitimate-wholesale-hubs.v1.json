@@ -796,18 +796,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "《中华人民共和国知识产权海关保护条例》与品牌授权出口红线（零仿牌合规铁律）",
       "title_en": "PRC Customs IPR Protection Regulations & Trademark Authorization Redlines (Zero-Counterfeit Compliance)",
-      "summary_zh": "根据国务院颁布施行的《中华人民共和国知识产权海关保护条例》，国家严厉禁止侵犯受中国法律保护的商标专用权、著作权和专利权的货物进出口；无论采取一般贸易（0110）、市场采购（1039）还是跨境电商B2B（9710/9810）出口，发货人及其代理均须如实向海关申报知识产权状况。凡涉及生产或出口带有注册商标的品牌/贴牌（OEM）货物，必须取得商标权利人的有效书面授权，并强烈建议权利人提前在海关总署知识产权保护备案系统中将境内生产/出口企业添加为“合法使用人”，防止货物在出口查验时因涉嫌侵权被扣留、没收或追究法律责任。",
-      "summary_en": "Under the Regulations of the PRC on Customs Protection of Intellectual Property Rights, importing or exporting goods that infringe trademarks, copyrights, or patents protected under PRC law is strictly prohibited across all trade modes (0110, 1039, 9710, 9810). Shippers and agents must truthfully declare IP status to China Customs. Any branded or OEM export bearing a registered trademark requires valid written authorization from the rights holder—and rights holders should register their authorized Chinese manufacturers/exporters as 'legitimate users' in China Customs' IPR Filing System to avoid detention, confiscation, fines, or criminal liability.",
+      "summary_zh": "《知识产权海关保护条例》禁止进出口侵犯受中国法律保护的知识产权的货物。收发货人或代理人应合理了解货物知识产权状况。海关要求申报时，应在规定期限内如实申报并提交证明文件。权利人可申请海关备案。",
+      "summary_en": "China prohibits imports and exports of goods infringing protected intellectual property. Consignees, consignors or agents must reasonably ascertain the IP status. When Customs requires a declaration, report accurately and provide documents by the stated deadline. Rights holders may request recordation.",
       "applicability": {
         "who": "在中国各类批发市场、展会或工厂采购成品及开展OEM/ODM贴牌出口的全体境外买家与品牌方",
         "when": "选品下单前、委托贴牌加工前及出口报关全流程",
         "conditions": [
-          "即使境外买家在目的国拥有某商标，若该商标已在中国被第三方在先注册且未获中国权利人授权，在中国口岸出口仍极易触发海关依职权扣留，务必在下单前完成中国商标局（CNIPA）与海关备案检索"
+          "核实中国境内权利及授权范围，按海关具体要求申报。"
         ],
         "limitations": [
           "本条目提供法定海关知识产权合规基础原则，具体跨境贴牌（OEM）侵权认定与在先商标争议须委托具备资质的中国知识产权执业律师评估"
@@ -815,17 +815,17 @@
       },
       "actionable_steps_zh": [
         "严守零假货/零仿牌底线：在义乌、广州、深圳及全国各地市场采购时，绝对拒绝购买任何印有未经授权的国际名牌、动漫卡通IP、影视角色或运动品牌标识的商品（含所谓“原单/尾单”等侵权仿冒品）。",
-        "如采购中国本土合规品牌成品出口或委托中国工厂代工自有品牌（OEM）：在量产前核验该品牌商标在中国的注册状态，并备妥加盖公章/权利人签署的《商标注册证》复印件及《商标使用许可/出口授权书》。",
-        "品牌方拥有中国注册商标且频繁从中国出货的，应在海关总署知识产权海关保护备案系统中主动完成商标备案，并将合作的中国工厂和外贸代理公司录入“合法使用人白名单”，确保口岸查验快速核放。"
+        "采购或贴牌前核实商标权和授权范围，留存必要证明。",
+        "向海关咨询备案及申报要求，按规定提交材料。"
       ],
       "actionable_steps_en": [
         "Enforce a strict zero-counterfeit policy across all wholesale hubs: never purchase goods bearing unauthorized international brand logos, anime/character IPs, or 'replica / factory-overrun' claims.",
-        "For authorized domestic-brand exports or private-label OEM runs, verify trademark registration status in China before production and maintain signed Trademark Registration Certificates and written Export/Manufacturing Authorization Letters.",
-        "If you own a PRC-registered trademark and source regularly from China, record your mark in China Customs' IPR Filing System and whitelist your authorized Chinese factories and export agents as 'legitimate users' for smooth clearance."
+        "Verify trademark rights and permission for sourcing or OEM production. Retain supporting records.",
+        "Ask Customs about recordation and declaration requirements. Submit documents as directed."
       ],
       "pitfalls_or_warnings": [
-        "部分不良档口或中介声称“走1039拼柜或快递包税渠道可以夹带仿牌出境”，这属于严重违法走私/侵权行为——一旦被中国海关或目的国海关查扣，全柜合规货物可能连带延误扣查，且买家将面临货款两空与刑事/行政追责。",
-        "不要忽视外观设计专利和卡通形象著作权侵权（即便未印品牌英文Logo，外形或图案抄袭同样构成侵权被海关查扣）。"
+        "贸易渠道不能免除知识产权合规义务，备案也不保证放行。",
+        "同时核查外观设计专利和图案著作权。"
       ],
       "structured_facts": {
         "governing_regulation_zh": "《中华人民共和国知识产权海关保护条例》",
@@ -834,28 +834,25 @@
           "Copyright and related rights (著作权)",
           "Patent rights (专利权)"
         ],
-        "applies_across_export_modes": [
-          "0110 General Trade",
-          "1039 Market Procurement",
-          "9710 / 9810 Cross-border E-commerce B2B"
-        ],
-        "customs_whitelist_mechanism": "Rights holder registers authorized exporter/factory as 'Legitimate User (合法使用人)' in Customs IPR filing",
+        "applies_across_export_modes": [],
+        "customs_whitelist_mechanism": null,
         "current_customs_ipr_filing_processing_days": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "declaration_rule": "按国家规定，海关要求时在规定期限内申报并提交证明"
       },
       "sources": [
         {
-          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2056",
-          "publisher": "商务部中国保护知识产权网（ipr.mofcom.gov.cn）",
+          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2021",
+          "publisher": "商务部知识产权法规库",
           "tier": "S1",
-          "excerpt": "全文刊载《中华人民共和国知识产权海关保护条例》，明确禁止侵权货物进出口、发货人如实申报义务、海关保护备案及授权许可核验制度。"
+          "excerpt": "条例第5、7条规定申报和备案。"
         },
         {
-          "url": "https://www.cnipa.gov.cn/art/2018/5/9/art_55_126339.html",
-          "publisher": "国家知识产权局官网（cnipa.gov.cn）",
+          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2056",
+          "publisher": "商务部知识产权法规库",
           "tier": "S1",
-          "excerpt": "官方发布展会及商贸流通领域知识产权保护执法与维权机制。"
+          "excerpt": "实施办法第4条列合理了解及海关要求申报时的义务。"
         }
       ],
       "conflicts": [],

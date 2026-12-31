@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave221-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s221.booking_rules.city-tickets",
+      "domain": "booking_rules",
+      "subtopic": "dandong_city_tickets",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "一码游丹东能否直接预约榜单场馆",
+      "title_en": "Dandong booking and listings",
+      "summary_zh": "一码游丹东应用支持景区购票，抗美援朝纪念馆和凤凰山亦列在推荐榜单。榜单收录不等于该馆可在平台预约。",
+      "summary_en": "The app supports attraction ticket sales and lists the memorial museum and Phoenix Mountain in its recommendations. A listing does not establish booking availability.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "使用一码游丹东"
+        ],
+        "limitations": [
+          "不保证场馆可订或护照适用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开具体项目查看售票和证件要求。"
+      ],
+      "actionable_steps_en": [
+        "Check the venue’s booking and document requirements."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证场馆可订或护照适用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "使用一码游丹东",
+        "details": [
+          "一码游丹东支持景区购票",
+          "榜单不能证明该馆可预订"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://whly.ln.gov.cn/whly/gsxw/2025042915510142127/index.shtml",
+          "publisher": "辽宁省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "一码游丹东应用支持景区购票，抗美援朝纪念馆和凤凰山亦列在推荐榜单。榜单收录不等于该馆可在平台预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "一码游丹东能否直接预约榜单场馆",
+        "Dandong booking and listings"
+      ]
+    },
+    {
+      "id": "cdx_s221.booking_rules.gallery-street",
+      "domain": "booking_rules",
+      "subtopic": "dandong_gallery_street",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东群众艺术馆街边展廊与馆内工作室",
+      "title_en": "Dandong street gallery and studios",
+      "summary_zh": "丹东市群众艺术馆七纬路12-1号，临街展示长廊常年展出摄影、书法和美术作品。馆内工作室属于另设免费开放场地。",
+      "summary_en": "The street-facing gallery at 12-1 Qiwei Road displays photography, calligraphy and art. The free indoor studios are separate facilities.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "看群众艺术作品"
+        ],
+        "limitations": [
+          "不保证室内随时开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按临街长廊找展品，体验课另问。"
+      ],
+      "actionable_steps_en": [
+        "Look for the street gallery and ask separately about classes."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证室内随时开放"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "看群众艺术作品",
+        "details": [
+          "七纬路12-1号临街展示长廊",
+          "摄影展廊与室内工作室分开"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://whly.ln.gov.cn/whly/ggfw/whhm/qswhg/6CFDB328C6464B16996259F1FFA4B35D/index.shtml",
+          "publisher": "辽宁省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "丹东市群众艺术馆七纬路12-1号，临街展示长廊常年展出摄影、书法和美术作品。馆内工作室属于另设免费开放场地。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东群众艺术馆街边展廊与馆内工作室",
+        "Dandong street gallery and studios"
+      ]
+    }
+  ]
+}

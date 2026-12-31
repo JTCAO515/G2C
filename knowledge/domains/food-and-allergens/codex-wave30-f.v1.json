@@ -1,0 +1,1033 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave30-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f31.food_and_allergens.laomagong-sweet",
+      "tags": [
+        "汕头商贸集团",
+        "Shantou Trade Group",
+        "老妈宫双烹粽球",
+        "Laomagong sweet filling"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "汕头商贸集团｜老妈宫双烹粽球",
+      "title_en": "Shantou Trade Group · Laomagong sweet filling",
+      "summary_zh": "新关街店报道列豆沙和水晶甜馅外包猪网油，糯米另用猪油和鱼露炒。只吃甜馅也要问油。",
+      "summary_en": "The Xin’guan Street account describes sweet fillings wrapped in pork caul fat. The rice is stir-fried with lard and fish sauce.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "汕头商贸集团 · 老妈宫双烹粽球",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "新关街报道样例，单独甜款待核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“甜馅外面包猪网油吗？糯米用猪油和鱼露炒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the sweet filling wrapped in pork fat? Is the rice fried in lard and fish sauce?”",
+        "Show staff in Chinese: \"甜馅外面包猪网油吗？糯米用猪油和鱼露炒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "新关街报道样例，单独甜款待核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "汕头商贸集团",
+        "venue_or_area_en": "Shantou Trade Group",
+        "source_scope": "published_dish",
+        "item_zh": "老妈宫双烹粽球",
+        "item_en": "Laomagong sweet filling",
+        "documented_components_zh": [
+          "甜馅有猪网油包裹",
+          "糯米用猪油鱼露炒制"
+        ],
+        "show_staff_zh": "甜馅外面包猪网油吗？糯米用猪油和鱼露炒吗？",
+        "staff_question_en": "Is the sweet filling wrapped in pork fat? Is the rice fried in lard and fish sauce?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "甜馅外面包猪网油吗",
+          "糯米用猪油和鱼露炒吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shantou_w29f_laomagong"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/stsgzw/gkmlpt/content/2/2436/mpost_2436024.html",
+          "tier": "S1",
+          "publisher": "汕头市国资委",
+          "excerpt": "甜馅有猪网油包裹，糯米用猪油鱼露炒制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.aixi-sauce",
+      "tags": [
+        "汕头商贸集团",
+        "Shantou Trade Group",
+        "爱西干面",
+        "Aixi dry noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "汕头商贸集团｜爱西干面",
+      "title_en": "Shantou Trade Group · Aixi dry noodles",
+      "summary_zh": "国平路1号总店的两篇介绍均列芝麻酱和猪油，一篇另列沙茶酱及叉烧，另一篇说秘制卤汁和卤瘦肉片。",
+      "summary_en": "Both profiles for 1 Guoping Road mention sesame paste and lard. One lists shacha and char siu, the other house braising sauce and sliced lean meat.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "汕头商贸集团 · 爱西干面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "两例不可合成当日配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天用的是沙茶还是卤汁？猪油和芝麻酱已拌好吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it shacha or braising sauce today? Are lard and sesame paste already mixed in?”",
+        "Show staff in Chinese: \"今天用的是沙茶还是卤汁？猪油和芝麻酱已拌好吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "两例不可合成当日配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "汕头商贸集团",
+        "venue_or_area_en": "Shantou Trade Group",
+        "source_scope": "published_dish",
+        "item_zh": "爱西干面",
+        "item_en": "Aixi dry noodles",
+        "documented_components_zh": [
+          "两篇均有芝麻酱和猪油",
+          "另一酱料分别描述为沙茶和秘制卤汁"
+        ],
+        "show_staff_zh": "今天用的是沙茶还是卤汁？猪油和芝麻酱已拌好吗？",
+        "staff_question_en": "Is it shacha or braising sauce today? Are lard and sesame paste already mixed in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天用的是沙茶还是卤汁",
+          "猪油和芝麻酱已拌好吗"
+        ],
+        "when_zh": "下单前",
+        "document_discrepancy": "两例不可合成当日配方。",
+        "related_place_id": "pl_cdx_shantou_w29f_aixi"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/stsgzw/gkmlpt/content/2/2436/mpost_2436024.html",
+          "tier": "S1",
+          "publisher": "汕头市国资委",
+          "excerpt": "国平路1号总店介绍芝麻酱、沙茶酱、猪油和叉烧薄片。"
+        },
+        {
+          "url": "https://www.shantou.gov.cn/gzw/tpxw/content/post_2520875.html",
+          "tier": "S1",
+          "publisher": "汕头市国资委",
+          "excerpt": "国平路1号的干面另述秘制卤汁、芝麻酱、猪油和卤瘦肉片。"
+        }
+      ],
+      "conflicts": [
+        "两例不可合成当日配方。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.piaoxiang-kueh",
+      "tags": [
+        "汕头商贸集团",
+        "Shantou Trade Group",
+        "飘香小食店粿品",
+        "Piaoxiang rice cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "汕头商贸集团｜飘香小食店粿品",
+      "title_en": "Shantou Trade Group · Piaoxiang rice cakes",
+      "summary_zh": "国平路39号介绍红桃粿偏咸香、鼠壳粿有艾草清苦、笋粿偏鲜甜。名称不能说明馅料或肉油。",
+      "summary_en": "The Guoping Road guide describes savoury red peach cakes, bitter herbal shuke cakes and sweet bamboo shoot cakes. Check filling and fat separately.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "汕头商贸集团 · 飘香小食店粿品",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "只作口味提示，馅料另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“红桃粿和笋粿分别包什么？都用猪油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What fills the red peach and bamboo shoot cakes? Is lard used in either?”",
+        "Show staff in Chinese: \"红桃粿和笋粿分别包什么？都用猪油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只作口味提示，馅料另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "汕头商贸集团",
+        "venue_or_area_en": "Shantou Trade Group",
+        "source_scope": "published_dish",
+        "item_zh": "飘香小食店粿品",
+        "item_en": "Piaoxiang rice cakes",
+        "documented_components_zh": [
+          "红桃粿偏咸香",
+          "鼠壳粿有艾草清苦，笋粿偏鲜甜"
+        ],
+        "show_staff_zh": "红桃粿和笋粿分别包什么？都用猪油吗？",
+        "staff_question_en": "What fills the red peach and bamboo shoot cakes? Is lard used in either?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "红桃粿和笋粿分别包什么",
+          "都用猪油吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shantou_w29f_piaoxiang"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/stsgzw/gkmlpt/content/2/2436/mpost_2436024.html",
+          "tier": "S1",
+          "publisher": "汕头市国资委",
+          "excerpt": "红桃粿偏咸香，鼠壳粿有艾草清苦，笋粿偏鲜甜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.tuoxiang-jerky",
+      "tags": [
+        "汕头商贸集团",
+        "Shantou Trade Group",
+        "鮀香猪肉脯",
+        "Tuoxiang pork jerky"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "汕头商贸集团｜鮀香猪肉脯",
+      "title_en": "Shantou Trade Group · Tuoxiang pork jerky",
+      "summary_zh": "安平路介绍的猪肉脯为炭烤薄片，提到蜜汁。另列烘干烤制腊味和肉松。",
+      "summary_en": "The Anping Road profile describes thin charcoal-grilled pork with a sweet glaze. Cured meats and meat floss appear separately.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "汕头商贸集团 · 鮀香猪肉脯",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "蜜汁不等同完整糖料表。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“猪肉脯的蜜汁里有蜂蜜吗？这是炭烤薄片还是肉松？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the glaze contain honey? Is this grilled pork jerky or meat floss?”",
+        "Show staff in Chinese: \"猪肉脯的蜜汁里有蜂蜜吗？这是炭烤薄片还是肉松？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "蜜汁不等同完整糖料表。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "汕头商贸集团",
+        "venue_or_area_en": "Shantou Trade Group",
+        "source_scope": "published_dish",
+        "item_zh": "鮀香猪肉脯",
+        "item_en": "Tuoxiang pork jerky",
+        "documented_components_zh": [
+          "猪肉脯为炭烤薄片",
+          "描述有蜜汁，蜂蜜配料待核"
+        ],
+        "show_staff_zh": "猪肉脯的蜜汁里有蜂蜜吗？这是炭烤薄片还是肉松？",
+        "staff_question_en": "Does the glaze contain honey? Is this grilled pork jerky or meat floss?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "猪肉脯的蜜汁里有蜂蜜吗",
+          "这是炭烤薄片还是肉松"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shantou_w29f_tuoxiang"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/stsgzw/gkmlpt/content/2/2436/mpost_2436024.html",
+          "tier": "S1",
+          "publisher": "汕头市国资委",
+          "excerpt": "猪肉脯为炭烤薄片，描述有蜜汁，蜂蜜配料待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.wuyuan-sesame",
+      "tags": [
+        "吴苑饼家安远路店",
+        "Wuyuan Bakery",
+        "吴苑蟹壳黄",
+        "Wuyuan flaky pastry"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "吴苑饼家安远路店｜吴苑蟹壳黄",
+      "title_en": "Wuyuan Bakery · Wuyuan flaky pastry",
+      "summary_zh": "安远路店2023年开店报道列甜口芝麻馅和咸口葱香。咸口外皮也有芝麻香描述。蟹壳黄名称不能判断是否含蟹肉，具体配料需另问。",
+      "summary_en": "The 2023 Anyuan Road report describes sweet sesame filling and savoury scallion flavour. It also mentions sesame on the savoury pastry. The name alone does not identify crab content. Check the current ingredients.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "吴苑饼家安远路店 · 吴苑蟹壳黄",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "仅指报道时版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“甜口是芝麻馅吗？咸口有蟹肉或猪油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the sweet filling sesame? Does the savoury one contain crab or lard?”",
+        "Show staff in Chinese: \"甜口是芝麻馅吗？咸口有蟹肉或猪油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指报道时版本。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "吴苑饼家安远路店",
+        "venue_or_area_en": "Wuyuan Bakery",
+        "source_scope": "published_dish",
+        "item_zh": "吴苑蟹壳黄",
+        "item_en": "Wuyuan flaky pastry",
+        "documented_components_zh": [
+          "甜口报道为芝麻馅",
+          "咸口有葱香，蟹肉未核实"
+        ],
+        "show_staff_zh": "甜口是芝麻馅吗？咸口有蟹肉或猪油吗？",
+        "staff_question_en": "Is the sweet filling sesame? Does the savoury one contain crab or lard?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "甜口是芝麻馅吗",
+          "咸口有蟹肉或猪油吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shanghai_w29f_wuyuan"
+      },
+      "sources": [
+        {
+          "url": "https://www.jingan.gov.cn/rmtzx/003008/003008004/20231016/197b72c1-82b3-45c6-9294-355605cdac4f.html",
+          "tier": "S1",
+          "publisher": "上海静安区政府",
+          "excerpt": "甜口报道为芝麻馅，咸口有葱香，蟹肉未核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.guangtou-jelly",
+      "tags": [
+        "虹口光头生煎",
+        "Guangtou Shengjian",
+        "光头生煎",
+        "Guangtou pan-fried buns"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "虹口光头生煎｜光头生煎",
+      "title_en": "Guangtou Shengjian · Guangtou pan-fried buns",
+      "summary_zh": "山阴路介绍的浑水派生煎在肉馅中加肉皮冻。锅贴另列肉馅，未说明是否也有皮冻。",
+      "summary_en": "The Shanyin Road profile describes meat filling with skin jelly in the buns. Potstickers have a meat filling, with no detail on jelly.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "虹口光头生煎 · 光头生煎",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "肉种与皮冻来源另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“皮冻是哪种肉皮做的？锅贴也加吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which skin is used for the jelly? Is it in the potstickers too?”",
+        "Show staff in Chinese: \"皮冻是哪种肉皮做的？锅贴也加吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "肉种与皮冻来源另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "虹口光头生煎",
+        "venue_or_area_en": "Guangtou Shengjian",
+        "source_scope": "published_dish",
+        "item_zh": "光头生煎",
+        "item_en": "Guangtou pan-fried buns",
+        "documented_components_zh": [
+          "生煎肉馅加肉皮冻",
+          "锅贴列肉馅，皮冻待核"
+        ],
+        "show_staff_zh": "皮冻是哪种肉皮做的？锅贴也加吗？",
+        "staff_question_en": "Which skin is used for the jelly? Is it in the potstickers too?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "皮冻是哪种肉皮做的",
+          "锅贴也加吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shanghai_w29f_guangtou"
+      },
+      "sources": [
+        {
+          "url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20240506/c3a278ab-74ed-4033-8e7c-897ea7b037b0.html",
+          "tier": "S1",
+          "publisher": "上海虹口区政府",
+          "excerpt": "生煎肉馅加肉皮冻，锅贴列肉馅，皮冻待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.guoji-noodles",
+      "tags": [
+        "奉贤南桥老店",
+        "Nanqiao, Fengxian",
+        "郭记老重庆印巷小面",
+        "Guoji noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "奉贤南桥老店｜郭记老重庆印巷小面",
+      "title_en": "Nanqiao, Fengxian · Guoji noodles",
+      "summary_zh": "奉贤南中路店列半筋半肉、肥肠等浇头，可问面、粗粉或细粉。粉种和浇头各自核实。",
+      "summary_en": "The Nanzhong Road profile lists tendon and meat or intestine toppings, with noodles or thick and thin fen options.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "奉贤南桥老店 · 郭记老重庆印巷小面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "不推定粉为纯米粉。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“粗粉和细粉分别用什么做的？浇头能单点吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What are the thick and thin noodles made of? Can I choose the topping separately?”",
+        "Show staff in Chinese: \"粗粉和细粉分别用什么做的？浇头能单点吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定粉为纯米粉。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "奉贤南桥老店",
+        "venue_or_area_en": "Nanqiao, Fengxian",
+        "source_scope": "published_dish",
+        "item_zh": "郭记老重庆印巷小面",
+        "item_en": "Guoji noodles",
+        "documented_components_zh": [
+          "面、粗粉和细粉可选",
+          "另列半筋半肉及肥肠等浇头"
+        ],
+        "show_staff_zh": "粗粉和细粉分别用什么做的？浇头能单点吗？",
+        "staff_question_en": "What are the thick and thin noodles made of? Can I choose the topping separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "粗粉和细粉分别用什么做的",
+          "浇头能单点吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shanghai_w29f_guoji"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20251211/be83877df157478cad4a06fd22b49246.html",
+          "tier": "S1",
+          "publisher": "上海市政府（奉贤区政府供稿）",
+          "excerpt": "面、粗粉和细粉可选，另列半筋半肉及肥肠等浇头。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.fengfeng-eggplant",
+      "tags": [
+        "奉贤南桥老店",
+        "Nanqiao, Fengxian",
+        "风凤鱼香茄子煲仔饭",
+        "Fengfeng eggplant claypot rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "奉贤南桥老店｜风凤鱼香茄子煲仔饭",
+      "title_en": "Nanqiao, Fengxian · Fengfeng eggplant claypot rice",
+      "summary_zh": "南桥店指南把鱼香茄子、鱼香肉丝和蚝油鸡丝列为不同饭款。鱼香茄子未列酱料明细。",
+      "summary_en": "The Nanqiao guide lists separate claypot rice options with fish-fragrant eggplant, shredded meat or chicken in oyster sauce. The eggplant sauce is unspecified.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "奉贤南桥老店 · 风凤鱼香茄子煲仔饭",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "名称不足以判断素食。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“鱼香茄子里有肉末、鱼露或蚝油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the eggplant include minced meat, fish sauce or oyster sauce?”",
+        "Show staff in Chinese: \"鱼香茄子里有肉末、鱼露或蚝油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "名称不足以判断素食。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "奉贤南桥老店",
+        "venue_or_area_en": "Nanqiao, Fengxian",
+        "source_scope": "published_dish",
+        "item_zh": "风凤鱼香茄子煲仔饭",
+        "item_en": "Fengfeng eggplant claypot rice",
+        "documented_components_zh": [
+          "鱼香茄子与鱼香肉丝分列",
+          "另列蚝油鸡丝，茄子酱料未知"
+        ],
+        "show_staff_zh": "鱼香茄子里有肉末、鱼露或蚝油吗？",
+        "staff_question_en": "Does the eggplant include minced meat, fish sauce or oyster sauce?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "鱼香茄子里有肉末、鱼露或蚝油吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shanghai_w29f_fengfeng"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20251211/be83877df157478cad4a06fd22b49246.html",
+          "tier": "S1",
+          "publisher": "上海市政府（奉贤区政府供稿）",
+          "excerpt": "鱼香茄子与鱼香肉丝分列，另列蚝油鸡丝，茄子酱料未知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.zhenniu-broth",
+      "tags": [
+        "奉贤南桥老店",
+        "Nanqiao, Fengxian",
+        "真牛花溪米粉",
+        "Zhenniu Huaxi rice noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "奉贤南桥老店｜真牛花溪米粉",
+      "title_en": "Nanqiao, Fengxian · Zhenniu Huaxi rice noodles",
+      "summary_zh": "南奉公路店介绍牛肉汤底，另列牛腱与牛杂等米粉及酸豆角、香菜。",
+      "summary_en": "The Nanfeng Road listing describes beef broth, beef shank and offal variants, pickled long beans and coriander.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "奉贤南桥老店 · 真牛花溪米粉",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未证明可改汤。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“不加牛肉时还是牛肉汤吗？酸豆角和香菜能另放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it still beef broth without meat? Can beans and coriander be served separately?”",
+        "Show staff in Chinese: \"不加牛肉时还是牛肉汤吗？酸豆角和香菜能另放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明可改汤。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "奉贤南桥老店",
+        "venue_or_area_en": "Nanqiao, Fengxian",
+        "source_scope": "published_dish",
+        "item_zh": "真牛花溪米粉",
+        "item_en": "Zhenniu Huaxi rice noodles",
+        "documented_components_zh": [
+          "汤头为牛肉汤",
+          "另列酸豆角、香菜和牛腱或牛杂"
+        ],
+        "show_staff_zh": "不加牛肉时还是牛肉汤吗？酸豆角和香菜能另放吗？",
+        "staff_question_en": "Is it still beef broth without meat? Can beans and coriander be served separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "不加牛肉时还是牛肉汤吗",
+          "酸豆角和香菜能另放吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shanghai_w29f_zhenniu"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20251211/be83877df157478cad4a06fd22b49246.html",
+          "tier": "S1",
+          "publisher": "上海市政府（奉贤区政府供稿）",
+          "excerpt": "汤头为牛肉汤，另列酸豆角、香菜和牛腱或牛杂。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.dongjiang-taro",
+      "tags": [
+        "广州白云",
+        "Baiyun, Guangzhou",
+        "东江渔村太和店叉烧",
+        "Dongjiang char siu"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云｜东江渔村太和店叉烧",
+      "title_en": "Baiyun, Guangzhou · Dongjiang char siu",
+      "summary_zh": "广州太和店介绍用土猪肉焖制，香芋垫底吸收猪肉油脂和酱汁。",
+      "summary_en": "The Taihe profile describes braised pork served over taro that absorbs the fat and sauce.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "广州白云 · 东江渔村太和店叉烧",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "限太和店介绍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“香芋和叉烧是一起做的吗？有没有单独蒸的香芋？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the taro prepared with pork? Is separately steamed taro available?”",
+        "Show staff in Chinese: \"香芋和叉烧是一起做的吗？有没有单独蒸的香芋？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限太和店介绍。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州白云",
+        "venue_or_area_en": "Baiyun, Guangzhou",
+        "source_scope": "published_dish",
+        "item_zh": "东江渔村太和店叉烧",
+        "item_en": "Dongjiang char siu",
+        "documented_components_zh": [
+          "叉烧用猪肉",
+          "香芋垫底接触油脂及酱汁"
+        ],
+        "show_staff_zh": "香芋和叉烧是一起做的吗？有没有单独蒸的香芋？",
+        "staff_question_en": "Is the taro prepared with pork? Is separately steamed taro available?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "香芋和叉烧是一起做的吗",
+          "有没有单独蒸的香芋"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.by.gov.cn/zjby/ms/mstj/content/post_10294647.html",
+          "tier": "S1",
+          "publisher": "广州市白云区政府",
+          "excerpt": "叉烧用猪肉，香芋垫底接触油脂及酱汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.peacock-sauce",
+      "tags": [
+        "广州白云",
+        "Baiyun, Guangzhou",
+        "盆满钵满孔雀开屏",
+        "Peacock rice noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云｜盆满钵满孔雀开屏",
+      "title_en": "Baiyun, Guangzhou · Peacock rice noodles",
+      "summary_zh": "白云山店介绍的五色沙河粉配烧鹅、鲍鱼丝、海参、瑶柱丝和青菜，另可选意式青酱或麻辣花生汁。青酱是否含坚果须另核。",
+      "summary_en": "The Baiyun Mountain profile lists five-colour rice noodles with roast goose, abalone, sea cucumber, dried scallop and greens. Choose between Italian green sauce and spicy peanut dressing. Check the green sauce separately for nuts.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "广州白云 · 盆满钵满孔雀开屏",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "青酱配料与共用勺具未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“青酱里有坚果吗？两种酱共用勺吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the green sauce contain nuts? Do the sauces share a spoon?”",
+        "Show staff in Chinese: \"青酱里有坚果吗？两种酱共用勺吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "青酱配料与共用勺具未知。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州白云",
+        "venue_or_area_en": "Baiyun, Guangzhou",
+        "source_scope": "published_dish",
+        "item_zh": "盆满钵满孔雀开屏",
+        "item_en": "Peacock rice noodles",
+        "documented_components_zh": [
+          "沙河粉配烧鹅鲍鱼丝等",
+          "可选青酱或麻辣花生汁"
+        ],
+        "show_staff_zh": "青酱里有坚果吗？两种酱共用勺吗？",
+        "staff_question_en": "Does the green sauce contain nuts? Do the sauces share a spoon?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "青酱里有坚果吗",
+          "两种酱共用勺吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.by.gov.cn/zjby/ms/mstj/content/post_10294647.html",
+          "tier": "S1",
+          "publisher": "广州市白云区政府",
+          "excerpt": "沙河粉配烧鹅鲍鱼丝等，可选青酱或麻辣花生汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f31.food_and_allergens.yellow-croaker",
+      "tags": [
+        "广州白云",
+        "Baiyun, Guangzhou",
+        "云腿鸡汁蒸小黄鱼",
+        "Yellow croaker with ham and chicken broth"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云｜云腿鸡汁蒸小黄鱼",
+      "title_en": "Baiyun, Guangzhou · Yellow croaker with ham and chicken broth",
+      "summary_zh": "白云区半岛餐饮介绍把猪五花肉剁成肉饼酿入小黄鱼鱼腩，再用云腿汁、鸡汤和花雕酒调蒸汁。同页介绍两家店，逐店核实供应。",
+      "summary_en": "The Baiyun Peninsula profile describes pork belly minced and stuffed into the croaker’s belly. The steaming sauce contains ham jus, chicken stock and Huadiao wine. Check availability at the specific branch.",
+      "applicability": {
+        "who": "查核门店用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "广州白云 · 云腿鸡汁蒸小黄鱼",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "同页双店推介，不能认定两店均有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这家有这道小黄鱼吗？蒸制时用花雕酒、五花肉和鸡汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do you serve this croaker here? Is it steamed with wine, pork belly and chicken stock?”",
+        "Show staff in Chinese: \"这家有这道小黄鱼吗？蒸制时用花雕酒、五花肉和鸡汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "同页双店推介，不能认定两店均有。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州白云",
+        "venue_or_area_en": "Baiyun, Guangzhou",
+        "source_scope": "published_dish",
+        "item_zh": "云腿鸡汁蒸小黄鱼",
+        "item_en": "Yellow croaker with ham and chicken broth",
+        "documented_components_zh": [
+          "列五花肉及云腿汁",
+          "另列鸡汤和花雕酒"
+        ],
+        "show_staff_zh": "这家有这道小黄鱼吗？蒸制时用花雕酒、五花肉和鸡汤吗？",
+        "staff_question_en": "Do you serve this croaker here? Is it steamed with wine, pork belly and chicken stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这家有这道小黄鱼吗",
+          "蒸制时用花雕酒、五花肉和鸡汤吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.by.gov.cn/zjby/ms/mstj/content/post_10294647.html",
+          "tier": "S1",
+          "publisher": "广州市白云区政府",
+          "excerpt": "列五花肉及云腿汁，另列鸡汤和花雕酒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

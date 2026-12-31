@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave91-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s92.transport.wuxi-xinqu",
+      "domain": "transport",
+      "subtopic": "wuxi_service",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡新区站接驳",
+      "title_en": "Wuxi Xinqu rail transfer",
+      "summary_zh": "新区站是无锡新区的高铁站。地铁三号线直连该站。",
+      "summary_en": "Wuxi Xinqu is a high-speed stop in the New District connected to Metro Line 3.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "票面无锡新区站"
+        ],
+        "limitations": [
+          "不套用无锡东站线路"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查车票站名",
+        "核地铁方向"
+      ],
+      "actionable_steps_en": [
+        "Check the station",
+        "Verify direction"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用无锡东站线路"
+      ],
+      "structured_facts": {
+        "scope": "票面无锡新区站",
+        "details": [
+          "新区站是无锡新区的高铁站",
+          "地铁三号线直连该站"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+          "publisher": "无锡市政府英文网",
+          "tier": "S1",
+          "excerpt": "新区站是无锡新区的高铁站。地铁三号线直连该站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无锡新区站接驳",
+        "Wuxi Xinqu rail transfer"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.wuxi-regular",
+      "domain": "transport",
+      "subtopic": "wuxi_service",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡站普速车核对",
+      "title_en": "Conventional trains at Wuxi Station",
+      "summary_zh": "无锡站同时服务高铁和普速列车。可乘地铁一号线或三号线到站。",
+      "summary_en": "Central Wuxi Station serves both high-speed and conventional trains. Use Metro Line 1 or 3.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "去市区的铁路无锡站"
+        ],
+        "limitations": [
+          "不保证具体停靠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核列车编号",
+        "查站名"
+      ],
+      "actionable_steps_en": [
+        "Check train number",
+        "Verify the station"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证具体停靠"
+      ],
+      "structured_facts": {
+        "scope": "去市区的铁路无锡站",
+        "details": [
+          "无锡站同时服务高铁和普速列车",
+          "可乘地铁一号线或三号线到站"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+          "publisher": "无锡市政府英文网",
+          "tier": "S1",
+          "excerpt": "无锡站同时服务高铁和普速列车。可乘地铁一号线或三号线到站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无锡站普速车核对",
+        "Conventional trains at Wuxi Station"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.wuxi-south",
+      "domain": "transport",
+      "subtopic": "wuxi_service",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡火车站南广场进站",
+      "title_en": "Wuxi South Square entrance",
+      "summary_zh": "南广场恢复进站功能。无锡站设南北双广场双进站口。",
+      "summary_en": "The south entrance reopened on 1 July 2026. Wuxi Station has entrances at both squares.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "2026年7月1日起无锡站"
+        ],
+        "limitations": [
+          "不能由进站推断出站开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票面站名",
+        "看现场进站口"
+      ],
+      "actionable_steps_en": [
+        "Check station name",
+        "Follow entrance signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不能由进站推断出站开放"
+      ],
+      "structured_facts": {
+        "scope": "2026年7月1日起无锡站",
+        "details": [
+          "南广场恢复进站功能",
+          "无锡站设南北双广场双进站口"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wuxi.gov.cn/doc/2026/06/30/4797235.shtml",
+          "publisher": "无锡市人民政府",
+          "tier": "S1",
+          "excerpt": "南广场恢复进站功能。无锡站设南北双广场双进站口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无锡火车站南广场进站",
+        "Wuxi South Square entrance"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.wuxi-drop",
+      "domain": "transport",
+      "subtopic": "wuxi_service",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡站南广场送站车道",
+      "title_en": "Wuxi South Square drop-off",
+      "summary_zh": "落客车沿兴源北路自东向西经2号入口进地库。由3号出入口驶出接工运路。",
+      "summary_en": "Approach westbound on Xingyuan North Road, enter the garage at access 2 and leave via access 3 for Gongyun Road.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "车辆送站落客"
+        ],
+        "limitations": [
+          "车辆入口不能作步行入口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核送站方向",
+        "找落客标识"
+      ],
+      "actionable_steps_en": [
+        "Verify approach",
+        "Follow drop-off signs"
+      ],
+      "pitfalls_or_warnings": [
+        "车辆入口不能作步行入口"
+      ],
+      "structured_facts": {
+        "scope": "车辆送站落客",
+        "details": [
+          "落客车沿兴源北路自东向西经2号入口进地库",
+          "由3号出入口驶出接工运路"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wuxi.gov.cn/doc/2026/06/30/4797235.shtml",
+          "publisher": "无锡市人民政府",
+          "tier": "S1",
+          "excerpt": "落客车沿兴源北路自东向西经2号入口进地库。由3号出入口驶出接工运路。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无锡站南广场送站车道",
+        "Wuxi South Square drop-off"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.wuxi-park",
+      "domain": "transport",
+      "subtopic": "wuxi_service",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡南广场私家车停车",
+      "title_en": "Wuxi private car access",
+      "summary_zh": "社会车辆可从兴源北路自西向东经4号出入口右转进入地库。送站落客车辆另走2号入口。",
+      "summary_en": "Private parking uses eastbound Xingyuan North Road and access 4. Drop-off traffic uses access 2.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "自驾停车而非送站落客"
+        ],
+        "limitations": [
+          "不保证停车位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核用途",
+        "看地库标识"
+      ],
+      "actionable_steps_en": [
+        "Check your purpose",
+        "Follow garage signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证停车位"
+      ],
+      "structured_facts": {
+        "scope": "自驾停车而非送站落客",
+        "details": [
+          "社会车辆可从兴源北路自西向东经4号出入口右转进入地库",
+          "送站落客车辆另走2号入口"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wuxi.gov.cn/doc/2026/06/30/4797235.shtml",
+          "publisher": "无锡市人民政府",
+          "tier": "S1",
+          "excerpt": "社会车辆可从兴源北路自西向东经4号出入口右转进入地库。送站落客车辆另走2号入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无锡南广场私家车停车",
+        "Wuxi private car access"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.wuxi-bus",
+      "domain": "transport",
+      "subtopic": "wuxi_service",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡站南广场公交位置",
+      "title_en": "Wuxi South Square buses",
+      "summary_zh": "公交场站位于南广场东侧。常规公交线路保留在地面。",
+      "summary_en": "Regular bus services remain at ground level on the east side of South Square.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "常规地面公交"
+        ],
+        "limitations": [
+          "不推断路线班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核路线",
+        "找东侧站场"
+      ],
+      "actionable_steps_en": [
+        "Check your route",
+        "Find the east bus area"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断路线班次"
+      ],
+      "structured_facts": {
+        "scope": "常规地面公交",
+        "details": [
+          "公交场站位于南广场东侧",
+          "常规公交线路保留在地面"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wuxi.gov.cn/doc/2026/06/30/4797235.shtml",
+          "publisher": "无锡市人民政府",
+          "tier": "S1",
+          "excerpt": "公交场站位于南广场东侧。常规公交线路保留在地面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无锡站南广场公交位置",
+        "Wuxi South Square buses"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.urumqi-through",
+      "domain": "transport",
+      "subtopic": "urumqi_service",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天山机场国内转国际通程通道",
+      "title_en": "Urumqi domestic to international connection",
+      "summary_zh": "专属通道在候机区内部。可在该区域办理海关申报和边检查验。",
+      "summary_en": "The special corridor is inside the waiting area. Eligible passengers complete customs and immigration checks there.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "已办一票到底通程的国内转国际旅客"
+        ],
+        "limitations": [
+          "分票不能直接套用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核通程手续",
+        "按标识转国际"
+      ],
+      "actionable_steps_en": [
+        "Confirm through-check-in",
+        "Follow transfer signs"
+      ],
+      "pitfalls_or_warnings": [
+        "分票不能直接套用"
+      ],
+      "structured_facts": {
+        "scope": "已办一票到底通程的国内转国际旅客",
+        "details": [
+          "专属通道在候机区内部",
+          "可在该区域办理海关申报和边检查验"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202604/857f2dd6898448919e51c939d54a391e.shtml",
+          "publisher": "乌鲁木齐市人民政府",
+          "tier": "S1",
+          "excerpt": "专属通道在候机区内部。可在该区域办理海关申报和边检查验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "天山机场国内转国际通程通道",
+        "Urumqi domestic to international connection"
+      ]
+    },
+    {
+      "id": "cdx_s92.transport.urumqi-gtc",
+      "domain": "transport",
+      "subtopic": "urumqi_service",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天山机场到地铁交通中心",
+      "title_en": "Urumqi airport ground transport centre",
+      "summary_zh": "综合交通中心与航站楼主体相连。可在中心找地铁及地面接驳。",
+      "summary_en": "The transport centre connects to the terminal and serves metro and ground transport.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "天山机场转场后抵达"
+        ],
+        "limitations": [
+          "不推断首末班或站口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找综合交通中心",
+        "核线路"
+      ],
+      "actionable_steps_en": [
+        "Find the transport centre",
+        "Check your route"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断首末班或站口"
+      ],
+      "structured_facts": {
+        "scope": "天山机场转场后抵达",
+        "details": [
+          "综合交通中心与航站楼主体相连",
+          "可在中心找地铁及地面接驳"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202604/857f2dd6898448919e51c939d54a391e.shtml",
+          "publisher": "乌鲁木齐市人民政府",
+          "tier": "S1",
+          "excerpt": "综合交通中心与航站楼主体相连。可在中心找地铁及地面接驳。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "天山机场到地铁交通中心",
+        "Urumqi airport ground transport centre"
+      ]
+    }
+  ]
+}

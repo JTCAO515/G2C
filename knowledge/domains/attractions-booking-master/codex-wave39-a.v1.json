@@ -1,0 +1,700 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave39-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a40.booking_rules.passport-change",
+      "domain": "booking_rules",
+      "subtopic": "passport-change",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "故宫博物院 临时护照与原订票证件",
+      "title_en": "Replacement passport after booking at Palace Museum",
+      "summary_zh": "午门入院须带预约所用有效证件原件，门票对应本人。只有临时护照时，先向故宫官方票务服务核实证件变更后的处理方式。",
+      "summary_en": "Bring the original ID used to book to Meridian Gate. Tickets are personal. If you have only a temporary passport, ask the museum’s ticket service how to proceed before visiting.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "临时护照与原订票证件",
+        "conditions": [
+          "故宫博物院 临时护照与原订票证件"
+        ],
+        "limitations": [
+          "未列临时护照替代或改号流程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对预约所用证件和现有证件是否一致。",
+        "出发前联系故宫官方票务服务，说明只有临时护照。"
+      ],
+      "actionable_steps_en": [
+        "Compare the booking document with the one you now have.",
+        "Contact the museum’s ticket service before visiting and explain that you only have a temporary passport."
+      ],
+      "pitfalls_or_warnings": [
+        "未列临时护照替代或改号流程。"
+      ],
+      "structured_facts": {
+        "venue_zh": "故宫博物院",
+        "venue_en": "Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "故宫博物院 临时护照与原订票证件",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "temporary_passport": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202306/t20230629_3150036.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "午门入馆需持预约所用有效身份证件原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "temporary_passport"
+      ],
+      "tags": [
+        "故宫博物院",
+        "Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.check-failure",
+      "domain": "booking_rules",
+      "subtopic": "check-failure",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "故宫博物院 午门核验疑问",
+      "title_en": "Verification at Meridian Gate at Palace Museum",
+      "summary_zh": "故宫智能闸机具备人脸比对功能，午门进馆须携预约使用的有效证件原件。核验失败时向现场工作人员询问处理方式。",
+      "summary_en": "The Palace Museum’s gates can match faces. At Meridian Gate bring the original ID used for the booking. Ask on-site staff how to proceed if verification fails.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "午门核验疑问",
+        "conditions": [
+          "故宫博物院 午门核验疑问"
+        ],
+        "limitations": [
+          "无保证通过或改证承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "人脸比对用于辅助实名核验，仍须出示预约证件原件。",
+        "核验有疑问时联系现场工作人员处理。"
+      ],
+      "actionable_steps_en": [
+        "Face matching assists identity checks. Keep the original booking document ready.",
+        "Ask staff on site for help if the check fails."
+      ],
+      "pitfalls_or_warnings": [
+        "无保证通过或改证承诺。"
+      ],
+      "structured_facts": {
+        "venue_zh": "故宫博物院",
+        "venue_en": "Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "故宫博物院 午门核验疑问",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "staff_help": null
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202407/t20240712_3743856.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "故宫智能闸机具备人脸识别比对功能，行李可于神武门或东华门领取。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202306/t20230629_3150036.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "午门入馆需持预约所用有效身份证件原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "故宫博物院",
+        "Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.ban-refund",
+      "domain": "booking_rules",
+      "subtopic": "ban-refund",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "故宫博物院 安检禁带物品与退票",
+      "title_en": "Prohibited items and refunds at Palace Museum",
+      "summary_zh": "非管制类禁带物品先听从安检指引，符合标准的可寄存。无法自行妥善处置时馆方协助退票，且不计爽约。",
+      "summary_en": "Follow security instructions for prohibited items other than controlled goods. Storage is available for eligible items. If you cannot make suitable arrangements, the museum assists with a refund without a no-show.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "安检禁带物品与退票",
+        "conditions": [
+          "故宫博物院 安检禁带物品与退票"
+        ],
+        "limitations": [
+          "管制物品按公安处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非管制类禁带物品先听从安检指引，符合标准的可寄存。",
+        "无法自行妥善处置时馆方协助退票，且不计爽约。"
+      ],
+      "actionable_steps_en": [
+        "Follow security instructions for prohibited items other than controlled goods. Storage is available for eligible items.",
+        "If you cannot make suitable arrangements, the museum assists with a refund without a no-show."
+      ],
+      "pitfalls_or_warnings": [
+        "管制物品按公安处理。"
+      ],
+      "structured_facts": {
+        "venue_zh": "故宫博物院",
+        "venue_en": "Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "故宫博物院 安检禁带物品与退票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "assisted_refund": true
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/singles_detail/259831.html",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "对无法自行妥善处置的，故宫博物院将协助办理退票手续"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "故宫博物院",
+        "Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.lost-claim",
+      "domain": "booking_rules",
+      "subtopic": "lost-claim",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "故宫博物院 寄存凭证丢失",
+      "title_en": "Lost baggage receipt at Palace Museum",
+      "summary_zh": "取件须出示有效凭证，遗失后向寄存工作人员说明。馆方可要求核实身份证件和寄存登记，无法核实可能无法交付。",
+      "summary_en": "Show a valid claim receipt. Tell baggage staff if it is missing. Staff may verify identity and storage records. Release depends on successful verification.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "寄存凭证丢失",
+        "conditions": [
+          "故宫博物院 寄存凭证丢失"
+        ],
+        "limitations": [
+          "不保证代领。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取件须出示有效凭证，遗失后向寄存工作人员说明。",
+        "馆方可要求核实身份证件和寄存登记，无法核实可能无法交付。"
+      ],
+      "actionable_steps_en": [
+        "Show a valid claim receipt. Tell baggage staff if it is missing.",
+        "Staff may verify identity and storage records. Release depends on successful verification."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证代领。"
+      ],
+      "structured_facts": {
+        "venue_zh": "故宫博物院",
+        "venue_en": "Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "故宫博物院 寄存凭证丢失",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "claim_check": true
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/singles_detail/259831.html",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "未能出示的，故宫博物院有权要求通过身份证件、寄存登记信息"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "故宫博物院",
+        "Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.contact-limit",
+      "domain": "booking_rules",
+      "subtopic": "contact-limit",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国国家博物馆 常用联系人填错",
+      "title_en": "Incorrect saved contacts at National Museum of China",
+      "summary_zh": "国博预约账号至多添加10位常用联系人。添加后30天内不可变更，填错先向馆方确认，核验信息不符无法入馆。",
+      "summary_en": "A booking account can save up to ten contacts. Changes are blocked for 30 days. Ask the museum about errors before travelling. Mismatched ID prevents entry.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "常用联系人填错",
+        "conditions": [
+          "中国国家博物馆 常用联系人填错"
+        ],
+        "limitations": [
+          "不推断订单可改名。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国博预约账号至多添加10位常用联系人。",
+        "添加后30天内不可变更，填错先向馆方确认，核验信息不符无法入馆。"
+      ],
+      "actionable_steps_en": [
+        "A booking account can save up to ten contacts.",
+        "Changes are blocked for 30 days. Ask the museum about errors before travelling. Mismatched ID prevents entry."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断订单可改名。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国国家博物馆",
+        "venue_en": "National Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国国家博物馆 常用联系人填错",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "contacts": 10,
+        "lock_days": 30
+      },
+      "sources": [
+        {
+          "url": "https://pcticket.chnmuseum.cn/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "至多添加10个常用联系人，且添加后30天内不可变更"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中国国家博物馆",
+        "National Museum of China"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.quota",
+      "domain": "booking_rules",
+      "subtopic": "quota",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国国家博物馆 退票与月度额度",
+      "title_en": "Cancellation and monthly limits at National Museum of China",
+      "summary_zh": "国博同一证件每月最多约四次，每天仅一次。退票仍计入次数，已满四次当月不能再约。",
+      "summary_en": "Each ID allows four bookings per month and one per day. Refunds still count. After four bookings, you cannot book again that month with the same ID.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "退票与月度额度",
+        "conditions": [
+          "中国国家博物馆 退票与月度额度"
+        ],
+        "limitations": [
+          "与未履约次数分别计算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核同一证件本月预约次数。",
+        "已满四次即使退票也不能当月再约。"
+      ],
+      "actionable_steps_en": [
+        "Check this month’s bookings for the same ID.",
+        "After four bookings, even refunded ones, wait until the next month."
+      ],
+      "pitfalls_or_warnings": [
+        "与未履约次数分别计算。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国国家博物馆",
+        "venue_en": "National Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国国家博物馆 退票与月度额度",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "monthly": 4,
+        "refund_counts": true
+      },
+      "sources": [
+        {
+          "url": "https://pcticket.chnmuseum.cn/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "预约后退票仍计入预约次数"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中国国家博物馆",
+        "National Museum of China"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.powerbank",
+      "domain": "booking_rules",
+      "subtopic": "powerbank",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国国家博物馆 充电宝标识",
+      "title_en": "Power bank labels at National Museum of China",
+      "summary_zh": "单个充电宝容量上限20000毫安时，标识模糊或容量未标明不得带入。破损、缠裹或不符标准认证也须提前处理。",
+      "summary_en": "Each power bank is limited to 20,000 mAh. Unclear or missing labels bar entry. Leave damaged, wrapped or non-compliant units outside.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "充电宝标识",
+        "conditions": [
+          "中国国家博物馆 充电宝标识"
+        ],
+        "limitations": [
+          "不推断提供寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "单个充电宝容量上限20000毫安时，标识模糊或容量未标明不得带入。",
+        "破损、缠裹或不符标准认证也须提前处理。"
+      ],
+      "actionable_steps_en": [
+        "Each power bank is limited to 20,000 mAh. Unclear or missing labels bar entry.",
+        "Leave damaged, wrapped or non-compliant units outside."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断提供寄存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国国家博物馆",
+        "venue_en": "National Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国国家博物馆 充电宝标识",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "max_mah": 20000
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn//cg/cgxz/qwxdwpqd/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "单一充电宝容量不超过20000毫安时"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中国国家博物馆",
+        "National Museum of China"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.sprays",
+      "domain": "booking_rules",
+      "subtopic": "sprays",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陕西历史博物馆 随身喷雾与饮料",
+      "title_en": "Spray and drinks at Shaanxi History Museum",
+      "summary_zh": "清单列防晒喷雾和花露水为禁带物品。软硬包装饮料经本人试喝检验后可带入馆区。",
+      "summary_en": "The museum lists sunscreen spray and floral water as prohibited. Packaged drinks can enter the grounds after a tasting check.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "随身喷雾与饮料",
+        "conditions": [
+          "陕西历史博物馆 随身喷雾与饮料"
+        ],
+        "limitations": [
+          "展厅内禁止饮食。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "清单列防晒喷雾和花露水为禁带物品。",
+        "软硬包装饮料经本人试喝检验后可带入馆区。"
+      ],
+      "actionable_steps_en": [
+        "The museum lists sunscreen spray and floral water as prohibited.",
+        "Packaged drinks can enter the grounds after a tasting check."
+      ],
+      "pitfalls_or_warnings": [
+        "展厅内禁止饮食。"
+      ],
+      "structured_facts": {
+        "venue_zh": "陕西历史博物馆",
+        "venue_en": "Shaanxi History Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "陕西历史博物馆 随身喷雾与饮料",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "spray": false,
+        "drink_check": true
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/guide/visit/detail/16043.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "染发剂、防晒喷雾、多种漆类等物品"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "陕西历史博物馆",
+        "Shaanxi History Museum"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.wheels",
+      "domain": "booking_rules",
+      "subtopic": "wheels",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陕西历史博物馆 童车与带座行李箱",
+      "title_en": "Strollers and ride-on luggage at Shaanxi History Museum",
+      "summary_zh": "本人必要使用的婴儿车属代步工具例外。带座行李箱和营地车属带轮装载工具，均列禁带。",
+      "summary_en": "Necessary strollers are exempt from the mobility equipment restriction. Ride-on suitcases and camping wagons are prohibited wheeled carriers.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "童车与带座行李箱",
+        "conditions": [
+          "陕西历史博物馆 童车与带座行李箱"
+        ],
+        "limitations": [
+          "不承诺寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人必要使用的婴儿车属代步工具例外。",
+        "带座行李箱和营地车属带轮装载工具，均列禁带。"
+      ],
+      "actionable_steps_en": [
+        "Necessary strollers are exempt from the mobility equipment restriction.",
+        "Ride-on suitcases and camping wagons are prohibited wheeled carriers."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺寄存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "陕西历史博物馆",
+        "venue_en": "Shaanxi History Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "陕西历史博物馆 童车与带座行李箱",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "stroller": "necessary",
+        "ride_on": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/guide/visit/detail/16043.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "野餐车、营地车、手拖车、带座椅的行李箱"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "陕西历史博物馆",
+        "Shaanxi History Museum"
+      ]
+    },
+    {
+      "id": "cdx_a40.booking_rules.square-contact",
+      "domain": "booking_rules",
+      "subtopic": "square-contact",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天安门地区 预约咨询电话变更",
+      "title_en": "Updated visitor enquiry number at Tiananmen Area",
+      "summary_zh": "自2025年12月30日8时起管委会启用010-65016000，工作时间8至17时。原广场预约服务电话已停用，核验问题可致电咨询。",
+      "summary_en": "The authority’s number is 010-65016000 from 30 December 2025, staffed from 08:00 to 17:00. The previous square booking number was retired. Call for verification questions.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "预约咨询电话变更",
+        "conditions": [
+          "天安门地区 预约咨询电话变更"
+        ],
+        "limitations": [
+          "咨询不代替预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自2025年12月30日8时起管委会启用010-65016000，工作时间8至17时。",
+        "原广场预约服务电话已停用，核验问题可致电咨询。"
+      ],
+      "actionable_steps_en": [
+        "The authority’s number is 010-65016000 from 30 December 2025, staffed from 08:00 to 17:00.",
+        "The previous square booking number was retired. Call for verification questions."
+      ],
+      "pitfalls_or_warnings": [
+        "咨询不代替预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天安门地区",
+        "venue_en": "Tiananmen Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "天安门地区 预约咨询电话变更",
+        "notice_date": "2025-12-22",
+        "source_dates": [
+          {
+            "notice_date": "2025-12-22",
+            "page_date": "2025-12-22"
+          }
+        ],
+        "contact": "010-65016000"
+      },
+      "sources": [
+        {
+          "url": "https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202512/t20251222_4357046.html",
+          "publisher": "北京市人民政府天安门地区管理委员会",
+          "tier": "S1",
+          "excerpt": "对外联系电话将启用新号码010-65016000"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "天安门地区",
+        "Tiananmen Area"
+      ]
+    }
+  ]
+}

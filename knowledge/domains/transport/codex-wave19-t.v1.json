@@ -519,41 +519,41 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "吐鲁番机场换高铁先问连廊通往哪站",
-      "title_en": "Which Turpan station does the airport link serve?",
-      "summary_zh": "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站。设计路线从机场经自动步道至综合交通换乘中心再经地下人行通道进北站。",
-      "summary_en": "The city describes a link to Turpan North via a moving walkway, transfer centre and underground pedestrian passage. Check whether the route is open before relying on it.",
+      "title_zh": "吐鲁番交河机场转乘高铁，连廊项目指向哪座站？",
+      "title_en": "Which station was named in the Turpan Jiaohe Airport rail link project?",
+      "summary_zh": "自治区发展改革委的项目资料提到吐鲁番北站与交河机场的空铁连廊。不能据项目资料确认今天可通行、途中设施或步行时间。到达后先问服务台是哪条开放路线。",
+      "summary_en": "The regional project description names Turpan North and Jiaohe Airport. It does not establish whether a walkway is open today, what landmarks to follow or how long the transfer takes. Ask the arrivals desk about the open route.",
       "applicability": {
-        "who": "机场落地转高铁者",
-        "when": "找北站时",
+        "who": "从吐鲁番交河机场接续高铁的旅客",
+        "when": "核对车票和当天通行路线时",
         "conditions": [
-          "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站"
+          "车票目的站为吐鲁番北站。"
         ],
         "limitations": [
-          "建设资料不证明今日开通状态或步行时间"
+          "项目投入信息不证明现在可步行换乘。"
         ]
       },
       "actionable_steps_zh": [
-        "向到达厅问能否通行",
-        "关闭时问地面替代"
+        "核对车票上的吐鲁番北站全名。",
+        "向到达厅问现在能否经连廊去北站，需要在哪里转弯，若关闭请问地面接驳。"
       ],
       "actionable_steps_en": [
-        "Confirm access at arrivals",
-        "Ask for surface transport if closed"
+        "Check the full station name on the ticket.",
+        "Ask about current access and wayfinding to Turpan North. If the link is closed, ask about a ground transfer."
       ],
       "pitfalls_or_warnings": [
         "建设资料不证明今日开通状态或步行时间"
       ],
       "structured_facts": {
-        "scope": "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站",
-        "rule": "设计路线从机场经自动步道至综合交通换乘中心再经地下人行通道进北站"
+        "scope": "自治区发展改革委介绍的北站与交河机场连廊项目",
+        "rule": "只核到项目所指车站，不保证当日可走或途中设施。"
       },
       "sources": [
         {
-          "url": "https://www.tlf.gov.cn/tlfs/c106219/202209/71542d0cf25044108de4ab69ed4abd1a.shtml",
-          "publisher": "吐鲁番市政府",
+          "url": "https://xjdrc.xinjiang.gov.cn/xjfgw/c108373/202301/8b23f970df5e4aa0964d4d517b49825f.shtml",
+          "publisher": "新疆维吾尔自治区发展和改革委员会",
           "tier": "S1",
-          "excerpt": "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站。设计路线从机场经自动步道至综合交通换乘中心再经地下人行通道进北站。"
+          "excerpt": "对自治区人大代表建议的答复在项目支持情况中并列北站和交河机场的空铁连廊，不涉及当前通行状态。"
         }
       ],
       "conflicts": [],

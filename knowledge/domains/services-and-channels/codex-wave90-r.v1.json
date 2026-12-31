@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave90-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r91.services_channels.cz-time",
+      "domain": "services_channels",
+      "subtopic": "截载",
+      "tags": [
+        "截载",
+        "常州机场旅客",
+        "国际航班"
+      ],
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州出发飞香港按什么时间看截载",
+      "title_en": "Checking the Changzhou cutoff for Hong Kong flights",
+      "summary_zh": "常州机场2026年7月介绍国际及港澳台航班截载为计划起飞前33分钟。",
+      "summary_en": "Changzhou's July 2026 notice lists a cutoff 33 minutes before scheduled departure for international and Hong Kong, Macao and Taiwan flights.",
+      "applicability": {
+        "who": "常州机场旅客",
+        "when": "常州出发飞香港按什么时间看截载",
+        "conditions": [
+          "常州机场2026年7月介绍国际及港澳台航班截载为计划起飞前33分钟。"
+        ],
+        "limitations": [
+          "不作到达机场建议时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向航司核实本班值机和托运截止，预留安检时间。",
+        "「本班的截载时间有变化吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the specific flight and allow security time.",
+        "“Has the cutoff changed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不作到达机场建议时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "公布计划起飞前33分钟",
+        "procedure": "仍查本班要求"
+      },
+      "sources": [
+        {
+          "url": "https://czjc.changzhou.gov.cn/index.php?a=show&c=phone&catid=13427&id=45294",
+          "publisher": "常州奔牛国际机场",
+          "tier": "S1",
+          "excerpt": "2026年7月机场公布国际及港澳台截载时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.cz-store",
+      "domain": "services_channels",
+      "subtopic": "安检暂存",
+      "tags": [
+        "安检暂存",
+        "常州机场旅客",
+        "限制物品"
+      ],
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州安检不能带上机的物品可暂存吗",
+      "title_en": "Storage options at Changzhou security",
+      "summary_zh": "常州奔牛机场列限制随身携带物品可免费暂存30天或代办快递。",
+      "summary_en": "Changzhou lists 30-day free storage or courier assistance for restricted carry-on items.",
+      "applicability": {
+        "who": "常州机场旅客",
+        "when": "常州安检不能带上机的物品可暂存吗",
+        "conditions": [
+          "常州奔牛机场列限制随身携带物品可免费暂存30天或代办快递。"
+        ],
+        "limitations": [
+          "管控品和危险品除外，特殊时期另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向安检核对物品分类和取回方式。",
+        "「这个物品可以暂存吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask security about classification and retrieval.",
+        "“Can this item be stored?”"
+      ],
+      "pitfalls_or_warnings": [
+        "管控品和危险品除外，特殊时期另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "免费暂存30天或代办快递",
+        "procedure": "管控危险品除外"
+      },
+      "sources": [
+        {
+          "url": "https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html",
+          "publisher": "常州奔牛国际机场",
+          "tier": "S1",
+          "excerpt": "服务承诺第十二项列免费暂存、快递和例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.cz-call",
+      "domain": "services_channels",
+      "subtopic": "航班问询",
+      "tags": [
+        "航班问询",
+        "常州机场旅客",
+        "客服热线"
+      ],
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州机场深夜查航班找谁",
+      "title_en": "Late flight enquiries in Changzhou",
+      "summary_zh": "常州机场客服0519-83266000全天提供航班咨询，问询台按航班运行时段服务。",
+      "summary_en": "Changzhou lists 0519-83266000 for flight information around the clock. The desk serves operating hours.",
+      "applicability": {
+        "who": "常州机场旅客",
+        "when": "常州机场深夜查航班找谁",
+        "conditions": [
+          "常州机场客服0519-83266000全天提供航班咨询，问询台按航班运行时段服务。"
+        ],
+        "limitations": [
+          "不保证现场一直开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问今夜航班是否调整。",
+        "「请帮我查航班时间。」"
+      ],
+      "actionable_steps_en": [
+        "Check tonight's flight status.",
+        "“Could you check my flight?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场一直开放。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "热线0519-83266000全天",
+        "procedure": "问询台限航班运行时段"
+      },
+      "sources": [
+        {
+          "url": "https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html",
+          "publisher": "常州奔牛国际机场",
+          "tier": "S1",
+          "excerpt": "客服全天航班信息，问询台在航班运行时段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.hk-kowloon",
+      "domain": "services_channels",
+      "subtopic": "市区值机",
+      "tags": [
+        "市区值机",
+        "香港机场快线旅客",
+        "华航"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中华航空在九龙站能预办登机吗",
+      "title_en": "China Airlines in-town check-in availability at Kowloon and Hong Kong stations",
+      "summary_zh": "港铁列中华航空香港站9:00–18:00，九龙站暂不提供。限指定航司实际承运航班及有效电子旅行证件。",
+      "summary_en": "China Airlines in-town check-in is listed at Hong Kong Station from 09:00 to 18:00, currently unavailable at Kowloon. Eligible flights must be operated by the listed airline and passengers need valid electronic travel documents.",
+      "applicability": {
+        "who": "香港机场快线旅客",
+        "when": "中华航空在九龙站能预办登机吗",
+        "conditions": [
+          "中华航空实际承运航班，旅客持有效电子旅行证件。"
+        ],
+        "limitations": [
+          "其他航司实际承运的共享航班不适用，按本班时段核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实实际承运人、有效电子旅行证件及本班时段。",
+        "「这班可以在香港站办理吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check operating carrier, electronic travel document and flight hours.",
+        "“Is my flight eligible at Hong Kong Station?”"
+      ],
+      "pitfalls_or_warnings": [
+        "其他航司实际承运的共享航班不适用，按本班时段核实。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "九龙暂不提供",
+        "procedure": "香港站9至18点"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html",
+          "publisher": "香港铁路有限公司",
+          "tier": "S1",
+          "excerpt": "中华航空列香港站而九龙未提供，限指定实际承运及电子证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.hk-fare",
+      "domain": "services_channels",
+      "subtopic": "市区值机",
+      "tags": [
+        "市区值机",
+        "香港机场快线旅客",
+        "八达通"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港站市区值机后能换卡进站吗",
+      "title_en": "Using the same payment method after check-in",
+      "summary_zh": "市区预办登机入口已扣全程票价，站台须使用同一张八达通、感应银行卡或同一电子钱包二维码，按规定进站不另收费。",
+      "summary_en": "The in-town check-in entrance charges the full fare. Use the same Octopus, contactless card or wallet QR code to enter the platform without another charge.",
+      "applicability": {
+        "who": "香港机场快线旅客",
+        "when": "香港站市区值机后能换卡进站吗",
+        "conditions": [
+          "在市区预办登机入口扣费后，用同一张卡或同一电子钱包二维码进入站台。"
+        ],
+        "limitations": [
+          "换卡后的扣费结果未列明。使用八达通时两次入闸之间交易记录不得超过九条。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "使用同一张八达通、感应卡或同一电子钱包二维码进站。",
+        "「请问这张卡已扣款了吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use the same Octopus, contactless card or wallet QR code.",
+        "“Was the fare already charged?”"
+      ],
+      "pitfalls_or_warnings": [
+        "换卡后的扣费结果未列明。使用八达通时两次入闸之间交易记录不得超过九条。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "入口已扣全费",
+        "procedure": "站台使用同一张卡或同一电子钱包二维码"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html",
+          "publisher": "香港铁路有限公司",
+          "tier": "S1",
+          "excerpt": "市区值机入口扣全费，站台须使用相同方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.hk-bag",
+      "domain": "services_channels",
+      "subtopic": "行李尺寸",
+      "tags": [
+        "行李尺寸",
+        "香港机场快线旅客",
+        "市区预办登机"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港市区值机大箱子要核哪些尺寸",
+      "title_en": "Oversize baggage at Hong Kong in-town check-in",
+      "summary_zh": "港铁市区预办登机的行李上限为长145、宽100、高85厘米，重量32公斤。限指定航司实际承运航班及有效电子旅行证件。",
+      "summary_en": "MTR in-town check-in limits baggage to 145 cm long, 100 cm wide, 85 cm high and 32 kg. Only eligible flights operated by listed airlines and passengers with valid electronic travel documents qualify.",
+      "applicability": {
+        "who": "香港机场快线旅客",
+        "when": "香港市区值机大箱子要核哪些尺寸",
+        "conditions": [
+          "指定航司实际承运的航班，旅客持有效电子旅行证件。"
+        ],
+        "limitations": [
+          "仅适用于市区预办登机，另核航空公司限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "另问航空公司自身限制。",
+        "「这件箱子可在市区托运吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check airline limits separately.",
+        "“Can I drop this bag here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用于市区预办登机，另核航空公司限制。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "尺寸145×100×85厘米",
+        "procedure": "重量32公斤上限"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html",
+          "publisher": "香港铁路有限公司",
+          "tier": "S1",
+          "excerpt": "列尺寸及重量上限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.hk-police",
+      "domain": "services_channels",
+      "subtopic": "参观动线",
+      "tags": [
+        "参观动线",
+        "香港警队博物馆访客",
+        "甘道"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港警队博物馆下车后还有台阶吗",
+      "title_en": "Bus access to Hong Kong Police Museum",
+      "summary_zh": "警队博物馆建议中环交易广场往山顶方向15号巴士，湾仔峡道站下车。",
+      "summary_en": "Take bus 15 towards the Peak from Central Exchange Square and get off at Wan Chai Gap Road.",
+      "applicability": {
+        "who": "香港警队博物馆访客",
+        "when": "香港警队博物馆下车后还有台阶吗",
+        "conditions": [
+          "警队博物馆建议中环交易广场往山顶方向15号巴士，湾仔峡道站下车。"
+        ],
+        "limitations": [
+          "未确认无障碍替代线路。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆方提醒到馆须上55级楼梯，出行前核实辅助安排。",
+        "「有没有其他可用入口？」"
+      ],
+      "actionable_steps_en": [
+        "The museum notes 55 steps. Ask about access arrangements first.",
+        "“Is there another entrance?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认无障碍替代线路。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "15号巴士湾仔峡道站",
+        "procedure": "须上55级台阶"
+      },
+      "sources": [
+        {
+          "url": "https://www.police.gov.hk/museum/sc/faq.html",
+          "publisher": "香港警务处",
+          "tier": "S1",
+          "excerpt": "馆方列15号巴士站和55级楼梯。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r91.services_channels.hk-resource",
+      "domain": "services_channels",
+      "subtopic": "馆藏查阅",
+      "tags": [
+        "馆藏查阅",
+        "香港文化博物馆访客",
+        "资源中心"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港文化博物馆怎样预约查资料",
+      "title_en": "Booking the Hong Kong Heritage Museum resource centre",
+      "summary_zh": "香港文化博物馆四楼资源中心可阅览历史文化书刊、视听资料及用电脑查馆藏。",
+      "summary_en": "The fourth-floor resource centre provides books, audiovisual material and collection searches.",
+      "applicability": {
+        "who": "香港文化博物馆访客",
+        "when": "香港文化博物馆怎样预约查资料",
+        "conditions": [
+          "香港文化博物馆四楼资源中心可阅览历史文化书刊、视听资料及用电脑查馆藏。"
+        ],
+        "limitations": [
+          "常设展入场不等于资源中心预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨香港本地2180 8185预约。",
+        "「请问资源中心还有预约时段吗？」"
+      ],
+      "actionable_steps_en": [
+        "Book on local number 2180 8185.",
+        "“Can I reserve a visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "常设展入场不等于资源中心预约。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "四楼资源中心",
+        "procedure": "本地2180 8185预约"
+      },
+      "sources": [
+        {
+          "url": "https://www.heritagemuseum.gov.hk/sc/others/faqs.html",
+          "publisher": "香港文化博物馆",
+          "tier": "S1",
+          "excerpt": "四楼资源中心电话预约，列图书及馆藏资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

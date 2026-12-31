@@ -1,0 +1,593 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave42-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h43.accessibility_senior_solo.humble-large",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "humble_large",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "拙政园｜大箱和晚场分开安排",
+      "title_en": "Large luggage and evening plans at Humble Administrator’s Garden",
+      "summary_zh": "拙政园综合服务厅旁免费寄存点列7:30至16:00，可存大件和背包。夜场结束再取会超出公布服务时段，先确认能否提前取件。",
+      "summary_en": "The free storage point beside the service hall accepts large bags and backpacks from 07:30 to 16:00. Collection after an evening visit would fall outside the published hours. Arrange earlier pickup.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "拙政园"
+        ],
+        "limitations": [
+          "不能按夜游时段取件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按夜游时段取件。"
+      ],
+      "structured_facts": {
+        "hours": "07:30–16:00",
+        "large": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "综合服务厅旁的免费寄存点列7:30至16:00，可存大件和背包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hours",
+        "large"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.lingering-side",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "lingering_side",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "留园｜主入口右侧取箱",
+      "title_en": "Meeting at Lingering Garden",
+      "summary_zh": "主入口右侧游客服务站设免费寄存。旺季7:30至17:30，淡季7:30至17:00，介绍列能容纳30件以上。",
+      "summary_en": "Free storage is at the visitor station to the right of the main entrance. Hours are 07:30–17:30 in peak season and 07:30–17:00 off season. The guide lists capacity for at least 30 bags.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "留园"
+        ],
+        "limitations": [
+          "未列季节分界或实时空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "未列季节分界或实时空位。"
+      ],
+      "structured_facts": {
+        "peak": "17:30",
+        "off": "17:00",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "主入口右侧游客服务站设免费寄存。旺季7:30至17:30，淡季7:30至17:00，介绍列能容纳30件以上。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "peak",
+        "off"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.lion-parking",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "lion_parking",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "狮子林｜误把停车场当入口",
+      "title_en": "Lion Grove’s car park storage desk",
+      "summary_zh": "狮子林免费寄存点在停车场游客中心内。旺季7:30至17:00，淡季7:30至16:30。17时已超过淡季服务时间，也到旺季结束时刻，请提前取回。",
+      "summary_en": "Free storage is inside the car park visitor centre. Hours are 07:30–17:00 in peak season and 07:30–16:30 otherwise. At 17:00 the service has ended off season and is at closing time in peak season. Collect earlier.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "狮子林"
+        ],
+        "limitations": [
+          "未列离园后回到停车场的路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "未列离园后回到停车场的路线。"
+      ],
+      "structured_facts": {
+        "location": "停车场游客中心",
+        "off": "16:30",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "免费寄存点在停车场游客中心内。旺季7:30至17:00，淡季7:30至16:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "location",
+        "off"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.master-net",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "master_net",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "网师园｜取包会合在哪侧",
+      "title_en": "Master of the Nets Garden meeting place",
+      "summary_zh": "南门检票口西侧有免费寄存点，另可取游园路线图。旺季7:30至17:30，淡季7:30至17:00。",
+      "summary_en": "Free storage and route maps are available west of the south gate ticket checkpoint. Hours are 07:30–17:30 in peak season and 07:30–17:00 off season.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "网师园"
+        ],
+        "limitations": [
+          "门区位置不证明可逆行过闸。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "门区位置不证明可逆行过闸。"
+      ],
+      "structured_facts": {
+        "gate": "南门检票口西侧",
+        "map": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "南门检票口西侧有免费寄存点，另可取游园路线图。旺季7:30至17:30，淡季7:30至17:00。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gate",
+        "map"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.tiger-two",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tiger_two",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "虎丘｜南门存能否从北门取",
+      "title_en": "Tiger Hill’s two bag checks",
+      "summary_zh": "南门和北门综合服务厅都列免费寄存，服务与景区开放同步。",
+      "summary_en": "Free baggage storage is listed at both the north and south gate service halls during park hours.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "虎丘"
+        ],
+        "limitations": [
+          "两处都有寄存不代表能跨门提取，未列代领。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "两处都有寄存不代表能跨门提取，未列代领。"
+      ],
+      "structured_facts": {
+        "gates": [
+          "南门",
+          "北门"
+        ],
+        "cross_collection": "unconfirmed",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "南门和北门综合服务厅都列免费寄存，服务与景区开放同步。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gates",
+        "cross_collection"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.couple-bags",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "couple_bags",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "耦园｜大件取回的时间",
+      "title_en": "Large bags at Couple’s Retreat Garden",
+      "summary_zh": "耦园游客中心免费寄存支持大件，存取时段列7:30至16:30。17时已超出公布时段，先安排提前取件。",
+      "summary_en": "The visitor centre takes large bags free. Drop-off and collection are listed for 07:30–16:30. At 17:00 the published collection window has ended. Arrange earlier pickup.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "耦园"
+        ],
+        "limitations": [
+          "未列具体尺寸或逾时保管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体尺寸或逾时保管。"
+      ],
+      "structured_facts": {
+        "collection": "07:30–16:30",
+        "large": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "游客中心免费寄存支持大件，存取时段列7:30至16:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "collection",
+        "large"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.shangfang-distinct",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "shangfang_distinct",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上方山｜动物园与森林公园各自取件",
+      "title_en": "Shangfang Mountain zoo and forest park",
+      "summary_zh": "上方山森林动物世界正门检票口免费寄存存取8:30至18:00。国家森林公园游客中心北侧自助柜列寄存7:00至17:30。18时已超出森林公园公布时段，动物世界也正值结束时刻。",
+      "summary_en": "The zoo’s main ticket gate lists free drop-off and pickup from 08:30 to 18:00. Forest park lockers north of the visitor centre list storage from 07:00 to 17:30. At 18:00 the forest park’s published window is over and the zoo’s window ends.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "上方山"
+        ],
+        "limitations": [
+          "不能把动物园取件时间套到森林公园。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把动物园取件时间套到森林公园。"
+      ],
+      "structured_facts": {
+        "zoo": "08:30–18:00",
+        "forest": "07:00–17:30",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "动物世界正门检票口免费寄存存取8:30至18:00。国家森林公园游客中心北侧自助柜列寄存7:00至17:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "zoo",
+        "forest"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.tianping-locker",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tianping_locker",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天平山｜自存柜全天能否入园",
+      "title_en": "Tianping Mountain lockers after hours",
+      "summary_zh": "景区大门口广场有免费自助柜，可按物品大小选格。官网介绍列自存柜24小时可用。",
+      "summary_en": "Free self-service lockers of different sizes are listed as available 24 hours in the main entrance square.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "天平山"
+        ],
+        "limitations": [
+          "未明确最长存期、代领及夜间广场通行，不能推定景区全天开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约好原寄存点会合。",
+        "交件前确认最后取回时间及代领手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree to meet at the deposit point.",
+        "Confirm the last collection and proxy requirements before storing."
+      ],
+      "pitfalls_or_warnings": [
+        "未明确最长存期、代领及夜间广场通行，不能推定景区全天开放。"
+      ],
+      "structured_facts": {
+        "locker": "24h",
+        "max_duration": "unconfirmed",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "景区大门口广场有免费自助柜，可按物品大小选格。官网介绍列自存柜24小时可用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "locker",
+        "max_duration"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.huangshan-delivery",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "huangshan_delivery",
+      "cities": [
+        "huangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "黄山北站｜分头去东门和南门，行李送哪",
+      "title_en": "Routing luggage from Huangshan North",
+      "summary_zh": "黄山北站出站口风雨长廊丰巢柜可扫码下单。项目列南大门、东大门及合作酒店柜到柜配送，目的地扫码取件。",
+      "summary_en": "Scan at the Fengchao lockers on the covered exit walkway at Huangshan North. Listed destinations include the south gate, east gate and partner hotels. Scan to collect.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "黄山北站"
+        ],
+        "limitations": [
+          "未保证跨柜或代领，不按宣传推断当日送达时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下单时核实际目的柜。",
+        "同伴代取前向运营方核验授权方式。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the destination locker.",
+        "Ask the operator about authorised pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "未保证跨柜或代领，不按宣传推断当日送达时刻。"
+      ],
+      "structured_facts": {
+        "destinations": [
+          "south",
+          "east",
+          "partner hotel"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ah.spb.gov.cn/ahsyzglj/c100057/c100061/202609/a501c79d2577478b846fc4306cbbdd47.shtml",
+          "publisher": "安徽省邮政管理局",
+          "tier": "S1",
+          "excerpt": "黄山北站出站口风雨长廊丰巢柜可扫码下单。项目列南大门、东大门及合作酒店柜到柜配送，目的地扫码取件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destinations"
+      ]
+    },
+    {
+      "id": "cdx_h43.accessibility_senior_solo.metro-forward",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "metro_forward",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州地铁｜逛完园林不想折返取箱",
+      "title_en": "Forwarding a bag from a Suzhou Metro locker",
+      "summary_zh": "苏州地铁与顺丰丰巢的服务列存包15分钟后可从订单页发起转寄，目的地包括火车站、机场、酒店或景点。2026年4月报道列36座车站已上线，请确认原订单支持。",
+      "summary_en": "The Suzhou Metro and Fengchao service allows forwarding from the order page 15 minutes after deposit, including to hotels, stations, airports and attractions. The April 2026 report lists 36 participating stations. Check your order for eligibility.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "苏州地铁"
+        ],
+        "limitations": [
+          "不是园林寄存柜通用功能，未承诺代领。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看原订单是否支持转寄。",
+        "核对费用和接收点。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the order supports forwarding.",
+        "Confirm the fee and destination."
+      ],
+      "pitfalls_or_warnings": [
+        "不是园林寄存柜通用功能，未承诺代领。"
+      ],
+      "structured_facts": {
+        "wait_min": 15,
+        "channel": "order",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/bfe4f074355d4df39f3106fbda012167.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "苏州地铁与顺丰丰巢的服务列存包15分钟后可从订单页发起转寄，目的地包括火车站、机场、酒店或景点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wait_min",
+        "channel"
+      ]
+    }
+  ]
+}

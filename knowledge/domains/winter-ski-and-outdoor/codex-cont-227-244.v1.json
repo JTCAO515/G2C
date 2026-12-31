@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-cont-227-244-winter-ski-and-outdoor",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a232.winter_ski_and_outdoor.forest-adventure",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "forest-adventure",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小七孔世遗探险部落｜下雨时询问具体子项目",
+      "title_en": "Xiaoqikong adventure activities — Checking individual activities in wet weather",
+      "summary_zh": "国家林草局刊载的荔波介绍将丛林探险、攀树与水上运动分列在小七孔探险项目中。遇雨先问工作人员具体项目是否开放、集合点是否变化，再决定是否参加。",
+      "summary_en": "The forestry authority’s Libo feature lists forest activities, tree climbing and water sports at Xiaoqikong. In wet weather, ask which activity is running and whether the meeting point changed before deciding to join.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "下雨时询问具体子项目",
+        "conditions": [
+          "小七孔世遗探险部落 下雨时询问具体子项目"
+        ],
+        "limitations": [
+          "报道仅列活动类型，未核天气停运门槛、年龄限制或当日排期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国家林草局刊载的荔波介绍将丛林探险、攀树与水上运动分列在小七孔探险项目中。",
+        "遇雨先问工作人员具体项目是否开放、集合点是否变化，再决定是否参加。"
+      ],
+      "actionable_steps_en": [
+        "The forestry authority’s Libo feature lists forest activities, tree climbing and water sports at Xiaoqikong.",
+        "In wet weather, ask which activity is running and whether the meeting point changed before deciding to join."
+      ],
+      "pitfalls_or_warnings": [
+        "报道仅列活动类型，未核天气停运门槛、年龄限制或当日排期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "小七孔世遗探险部落",
+        "venue_en": "Xiaoqikong adventure activities",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "小七孔世遗探险部落 下雨时询问具体子项目",
+        "notice_date": "2026-06-12",
+        "source_dates": [
+          {
+            "notice_date": "2026-06-12",
+            "page_date": "2026-06-12"
+          }
+        ],
+        "activities": [
+          "丛林探险",
+          "攀树",
+          "水上运动"
+        ],
+        "weather_policy": null
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/zrzryc/20260612/676236.html",
+          "publisher": "国家林业和草原局",
+          "tier": "S1",
+          "excerpt": "整合丛林探险、攀树、水上运动等多元玩法"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "weather_policy"
+      ],
+      "tags": [
+        "小七孔世遗探险部落",
+        "Xiaoqikong adventure activities"
+      ]
+    },
+    {
+      "id": "cdx_a232.winter_ski_and_outdoor.shuichun-river",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "shuichun-river",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荔波樟江风景名胜区｜水春河漂流与小七孔的区别",
+      "title_en": "Libo Zhangjiang Scenic Area — Which area is Shuichun River in?",
+      "summary_zh": "荔波樟江景区介绍把水春河和小七孔列为不同片区。水春河是樟江上游的峡谷。预订漂流前问清项目全名、集合点和当天是否运营。",
+      "summary_en": "Libo’s Zhangjiang Scenic Area description lists Shuichun River and Xiaoqikong as separate sections. Shuichun is a canyon on the upper Zhangjiang. Before booking a rafting trip, verify the product name, meeting point and whether it runs that day.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "水春河漂流与小七孔的区别",
+        "conditions": [
+          "荔波樟江风景名胜区 水春河漂流与小七孔的区别"
+        ],
+        "limitations": [
+          "只核片区及地理位置，未列当前开航、集合点或门票包含范围。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "荔波樟江景区介绍把水春河和小七孔列为不同片区。水春河是樟江上游的峡谷。",
+        "预订漂流前问清项目全名、集合点和当天是否运营。"
+      ],
+      "actionable_steps_en": [
+        "Libo’s Zhangjiang Scenic Area description lists Shuichun River and Xiaoqikong as separate sections. Shuichun is a canyon on the upper Zhangjiang.",
+        "Before booking a rafting trip, verify the product name, meeting point and whether it runs that day."
+      ],
+      "pitfalls_or_warnings": [
+        "只核片区及地理位置，未列当前开航、集合点或门票包含范围。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荔波樟江风景名胜区",
+        "venue_en": "Libo Zhangjiang Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荔波樟江风景名胜区 水春河漂流与小七孔的区别",
+        "notice_date": "2020-11-05",
+        "source_dates": [
+          {
+            "notice_date": "2020-11-05",
+            "page_date": "2020-11-05"
+          }
+        ],
+        "area": "水春河景区",
+        "river": "樟江上游",
+        "other_area": "小七孔景区"
+      },
+      "sources": [
+        {
+          "url": "https://eco.gov.cn/news_info/40421.html",
+          "publisher": "生态中国网",
+          "tier": "S1",
+          "excerpt": "水春河景区是樟江上游长达十三公里的峡谷"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "荔波樟江风景名胜区",
+        "Libo Zhangjiang Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a232.winter_ski_and_outdoor.wolong-endpoint",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "wolong-endpoint",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小七孔卧龙谷｜漂游终点和起点相同吗",
+      "title_en": "Wolong Valley in Xiaoqikong — Planning a pickup after rafting",
+      "summary_zh": "卧龙谷漂游介绍写的是卧龙潭出发，沿溪至鸳鸯湖上湖。请先核实当天是否开放及实际终点。安排接人时，问终点是否能接车以及如何返回起点。",
+      "summary_en": "The Wolong Valley description starts at Wolong Pool and ends at the upper part of Yuanyang Lake. Confirm the operating status and actual endpoint for your date. Before arranging a pickup, ask whether vehicles can reach the endpoint and how to return to the start.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "漂游终点和起点相同吗",
+        "conditions": [
+          "小七孔卧龙谷 漂游终点和起点相同吗"
+        ],
+        "limitations": [
+          "仅指卧龙谷漂游，不能保证回程交通、开航或全天候开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "卧龙谷漂游介绍写的是卧龙潭出发，沿溪至鸳鸯湖上湖。请先核实当天是否开放及实际终点。",
+        "安排接人时，问终点是否能接车以及如何返回起点。"
+      ],
+      "actionable_steps_en": [
+        "The Wolong Valley description starts at Wolong Pool and ends at the upper part of Yuanyang Lake. Confirm the operating status and actual endpoint for your date.",
+        "Before arranging a pickup, ask whether vehicles can reach the endpoint and how to return to the start."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指卧龙谷漂游，不能保证回程交通、开航或全天候开放。"
+      ],
+      "structured_facts": {
+        "venue_zh": "小七孔卧龙谷",
+        "venue_en": "Wolong Valley in Xiaoqikong",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "小七孔卧龙谷 漂游终点和起点相同吗",
+        "notice_date": "2020-11-05",
+        "source_dates": [
+          {
+            "notice_date": "2020-11-05",
+            "page_date": "2020-11-05"
+          }
+        ],
+        "start": "卧龙潭",
+        "destination": "鸳鸯湖上湖",
+        "return": null
+      },
+      "sources": [
+        {
+          "url": "https://eco.gov.cn/news_info/40421.html",
+          "publisher": "生态中国网",
+          "tier": "S1",
+          "excerpt": "从卧龙潭出发沿溪而下直至鸳鸯湖上湖"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "return"
+      ],
+      "tags": [
+        "小七孔卧龙谷",
+        "Wolong Valley in Xiaoqikong"
+      ]
+    },
+    {
+      "id": "cdx_h234.winter_ski_and_outdoor.qishan-event",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "qishan_event",
+      "cities": [
+        "baoding"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "保定七山｜嘉年华研学与夜滑安排怎么核",
+      "title_en": "Baoding Qishan: checking winter activities and night skiing",
+      "summary_zh": "2026至2027雪季河北冰雪运动嘉年华的节点安排将“趣研学”列在保定七山。河北体育局12月报道提到涞源县七山滑雪旅游区雪道升级。",
+      "summary_en": "The 2026–27 Hebei winter sports festival lists an educational event at Qishan in Baoding. Hebei’s sports authority reported upgrades to the ski area in Laiyuan County in December.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "保定七山"
+        ],
+        "limitations": [
+          "全省嘉年华活动介绍不保证七山每天有研学或夜滑，未核到场次日期和开放雪道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向七山核实研学场次、年龄范围及报名方式。",
+        "想夜滑时另问当晚雪道和售票安排。"
+      ],
+      "actionable_steps_en": [
+        "Check the activity date, age requirements and registration with Qishan.",
+        "For night skiing, ask separately which runs and tickets are available that evening."
+      ],
+      "pitfalls_or_warnings": [
+        "全省嘉年华活动介绍不保证七山每天有研学或夜滑，未核到场次日期和开放雪道。"
+      ],
+      "structured_facts": {
+        "season": "2026—2027",
+        "venue": "涞源县七山滑雪旅游区",
+        "activity": "趣研学",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sport.gov.cn/n20001280/n20001265/n20067706/c30158147/content.html",
+          "publisher": "国家体育总局",
+          "tier": "S1",
+          "excerpt": "河北冰雪嘉年华节点安排指明保定七山研学。"
+        },
+        {
+          "url": "https://sport.hebei.gov.cn/faguichanye/2026/1222/32594.html",
+          "publisher": "河北省体育局",
+          "tier": "S1",
+          "excerpt": "报道列涞源县七山滑雪旅游区升级。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "season",
+        "venue",
+        "activity"
+      ],
+      "tags": [
+        "七山滑雪旅游区",
+        "涞源",
+        "Qishan",
+        "Laiyuan"
+      ]
+    }
+  ]
+}

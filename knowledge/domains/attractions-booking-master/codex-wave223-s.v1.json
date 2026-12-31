@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave223-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s223.booking_rules.winter-return",
+      "domain": "booking_rules",
+      "subtopic": "tongren_winter_return",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "梵净山东线冬季往返索道复乘",
+      "title_en": "Fanjing winter cableway repeat rides",
+      "summary_zh": "2026年12月25日至2027年2月28日，春节法定假日除外，实名江口东线往返索道票仅限本人不限次乘坐。复访凭原购票记录和本人有效证件到东线索道下站售票窗口登记、办理换乘手续。",
+      "summary_en": "From 25 December 2026 to 28 February 2027, excluding statutory Spring Festival holidays, the original buyer may reuse a round-trip ticket for the Jiangkou east cableway without a ride limit. Show the purchase record and valid ID at the lower ticket office to register and arrange the transfer.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "2026年12月25日至2027年2月28日，春节法定假日除外",
+        "conditions": [
+          "江口东线往返索道票"
+        ],
+        "limitations": [
+          "限东线索道，单程票不适用，不含景区门票、西线徒步和观光车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当日公告核运行状态。"
+      ],
+      "actionable_steps_en": [
+        "Check the day’s operating notice."
+      ],
+      "pitfalls_or_warnings": [
+        "限东线索道，单程票不适用，不含景区门票、西线徒步和观光车。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "江口东线往返索道票",
+        "details": [
+          "东线实名往返票本人可在活动期不限次复乘",
+          "凭原购票记录及有效证件在下站售票窗口登记并办换乘",
+          "景区门票及观光车另计，单程票不适用"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2026/1226/357815.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "2026年12月25日至2027年2月28日，春节法定假日除外，实名江口东线往返索道票仅限本人不限次乘坐。复访凭原购票记录和本人有效证件到东线索道下站售票窗口登记、办理换乘手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "梵净山东线冬季往返索道复乘",
+        "Fanjing winter cableway repeat rides"
+      ]
+    },
+    {
+      "id": "cdx_s223.booking_rules.gate-ticket",
+      "domain": "booking_rules",
+      "subtopic": "tongren_gate_ticket",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "梵净山改换山门要核票种",
+      "title_en": "Fanjing gate-specific tickets",
+      "summary_zh": "景区2025年指南列东西门门票不通用，从哪个门进山就买该门票。",
+      "summary_en": "The 2025 guide distinguishes tickets for each gate. Buy for the entrance you plan to use.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "更换进山口"
+        ],
+        "limitations": [
+          "不保证原票可改或当日有余票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核订单所列山门及调整条件。"
+      ],
+      "actionable_steps_en": [
+        "Check your gate and change options first."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证原票可改或当日有余票"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "更换进山口",
+        "details": [
+          "东西门票不通用",
+          "按进山口购买对应门票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2025/0929/339830.shtml",
+          "publisher": "梵净山景区",
+          "tier": "S1",
+          "excerpt": "景区2025年指南列东西门门票不通用，从哪个门进山就买该门票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "梵净山改换山门要核票种",
+        "Fanjing gate-specific tickets"
+      ]
+    },
+    {
+      "id": "cdx_s223.booking_rules.museum-reopen",
+      "domain": "booking_rules",
+      "subtopic": "tongren_museum_reopen",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "万山汞矿馆恢复开放后的团体预约",
+      "title_en": "Wanshan mining museum group visits",
+      "summary_zh": "2026年10月27日起恢复开放，周二至周日9至17时，16:30停止入馆。团体参观和研学提前预约。",
+      "summary_en": "The museum reopened on 27 October 2026. Tuesday to Sunday hours are 09:00–17:00, last entry 16:30. Groups and study visits need advance bookings.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "万山镇土坪社区馆"
+        ],
+        "limitations": [
+          "周一闭馆，法定节假日另核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系馆方确认团体时段。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the group slot with the museum."
+      ],
+      "pitfalls_or_warnings": [
+        "周一闭馆，法定节假日另核"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "万山镇土坪社区馆",
+        "details": [
+          "团队提前预约",
+          "16:30停止入馆"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2026/1026/355346.shtml",
+          "publisher": "万山汞矿工业遗产博物馆",
+          "tier": "S1",
+          "excerpt": "2026年10月27日起恢复开放，周二至周日9至17时，16:30停止入馆。团体参观和研学提前预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "万山汞矿馆恢复开放后的团体预约",
+        "Wanshan mining museum group visits"
+      ]
+    }
+  ]
+}

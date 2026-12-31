@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave218-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t218.transport.two_airports",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "普洱的两座机场，去澜沧县城先核哪一个",
+      "title_en": "Pu’er Simao versus Lancang Jingmai Airport",
+      "summary_zh": "云南省交通运输厅介绍普洱市有普洱思茅机场和澜沧景迈机场两座机场。重庆市政府旧航线报道列澜沧景迈机场在澜沧县东回镇，距县城公路约30公里。",
+      "summary_en": "Yunnan’s transport department lists two airports, Pu’er Simao and Lancang Jingmai. An earlier Chongqing route notice puts Lancang Jingmai Airport in Donghui, about 30 km by road from Lancang county town.",
+      "applicability": {
+        "who": "普洱思茅机场旅客",
+        "when": "普洱的两座机场，去澜沧县城先核哪一个",
+        "conditions": [
+          "云南省交通运输厅介绍普洱市有普洱思茅机场和澜沧景迈机场两座机场"
+        ],
+        "limitations": [
+          "距离为旧航线介绍中的约数，不采用其中航班和票价，也不承诺有直达班车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用机票完整机场名确认接机地点",
+        "再问去澜沧县城的地面交通"
+      ],
+      "actionable_steps_en": [
+        "Send the full airport name from your ticket to your driver",
+        "Check onward transport to Lancang town"
+      ],
+      "pitfalls_or_warnings": [
+        "距离为旧航线介绍中的约数，不采用其中航班和票价，也不承诺有直达班车"
+      ],
+      "structured_facts": {
+        "scope": "云南省交通运输厅介绍普洱市有普洱思茅机场和澜沧景迈机场两座机场",
+        "rule": "重庆市政府旧航线报道列澜沧景迈机场在澜沧县东回镇，距县城公路约30公里",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.yn.gov.cn/hdjl/zxft/202504/t20250408_3438107.html",
+          "publisher": "云南省交通运输厅",
+          "tier": "S1",
+          "excerpt": "普洱思茅机场与澜沧景迈机场为两座机场。"
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/201809/t20180914_8655044.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "重庆市政府航线介绍将澜沧景迈机场定位在澜沧县东回镇，距县城公路约30公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "普洱思茅机场",
+        "澜沧景迈机场",
+        "Lancang Jingmai"
+      ]
+    },
+    {
+      "id": "cdx_t218.transport.huimin",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "去景迈山古茶林，到澜沧县城就到了吗",
+      "title_en": "Getting from Lancang town to Jingmai Mountain",
+      "summary_zh": "景迈山古茶林遗产地在普洱市澜沧县惠民镇，涉及景迈村与芒景村。云南宣传网介绍惠民镇距澜沧县城约45公里。",
+      "summary_en": "The tea landscape covers Jingmai and Mangjing villages in Huimin Town, Lancang County. Yunnan’s publicity portal places Huimin about 45 km from the county town.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "去景迈山古茶林，到澜沧县城就到了吗",
+        "conditions": [
+          "景迈山古茶林遗产地在普洱市澜沧县惠民镇，涉及景迈村与芒景村"
+        ],
+        "limitations": [
+          "县城至镇的距离不是到具体古寨的距离，不保证固定接驳"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问住宿方在惠民镇哪个村寨接人",
+        "确认县城到村寨的最后一段交通"
+      ],
+      "actionable_steps_en": [
+        "Ask your host which village in Huimin to meet in",
+        "Arrange the final leg from the county town"
+      ],
+      "pitfalls_or_warnings": [
+        "县城至镇的距离不是到具体古寨的距离，不保证固定接驳"
+      ],
+      "structured_facts": {
+        "scope": "景迈山古茶林遗产地在普洱市澜沧县惠民镇，涉及景迈村与芒景村",
+        "rule": "云南宣传网介绍惠民镇距澜沧县城约45公里",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yncaw.gov.cn/html/2023/nxrnxs_1114/114218.html",
+          "publisher": "云南长安网",
+          "tier": "S1",
+          "excerpt": "景迈山古茶林遗产地在普洱市澜沧县惠民镇，涉及景迈村与芒景村。"
+        },
+        {
+          "url": "https://www.ynxc.gov.cn/html/2023/yunnanlunbotu_1101/512.html",
+          "publisher": "澜沧县融媒体中心",
+          "tier": "S1",
+          "excerpt": "惠民镇距澜沧县城45公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景迈山",
+        "惠民镇",
+        "Jingmai Mountain"
+      ]
+    },
+    {
+      "id": "cdx_t218.transport.ninger",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "中老铁路的宁洱站和普洱站是同一个吗",
+      "title_en": "Ning’er and Pu’er on the China–Laos railway",
+      "summary_zh": "云南省人大通车资料将宁洱站和普洱站列作不同车站。国家发展改革委昆磨段车站清单也分别列出宁洱和普洱。",
+      "summary_en": "The Yunnan opening report and the national development commission’s Kunming–Mohan station list identify Ning’er and Pu’er as distinct stops.",
+      "applicability": {
+        "who": "普洱站旅客",
+        "when": "中老铁路的宁洱站和普洱站是同一个吗",
+        "conditions": [
+          "云南省人大通车资料将宁洱站和普洱站列作不同车站"
+        ],
+        "limitations": [
+          "车站名录不能证明所有列车停靠两站或可以直接换站乘车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把车票中文站名发给接站人",
+        "若选错站，先核对当班停站及改签条件"
+      ],
+      "actionable_steps_en": [
+        "Send the Chinese station name to your pickup driver",
+        "If you chose the wrong stop, check the train’s stops and change rules"
+      ],
+      "pitfalls_or_warnings": [
+        "车站名录不能证明所有列车停靠两站或可以直接换站乘车"
+      ],
+      "structured_facts": {
+        "scope": "云南省人大通车资料将宁洱站和普洱站列作不同车站",
+        "rule": "国家发展改革委昆磨段车站清单也分别列出宁洱和普洱",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ynrd.gov.cn/html/2021/toutiao_1203/15987.html",
+          "publisher": "云南省人大",
+          "tier": "S1",
+          "excerpt": "云南省人大通车资料将宁洱站和普洱站列作不同车站。"
+        },
+        {
+          "url": "https://www.ndrc.gov.cn/xwdt/ztzl/zltl/202207/t20220727_1331507.html",
+          "publisher": "国家发展改革委",
+          "tier": "S1",
+          "excerpt": "国家发展改革委昆磨段车站清单也分别列出宁洱和普洱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "普洱站",
+        "宁洱站",
+        "Ning’er"
+      ]
+    }
+  ]
+}

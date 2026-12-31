@@ -8,61 +8,64 @@
       "id": "transport.metro.alipay-wechat.qr-setup-and-city-switching",
       "domain": "transport",
       "subtopic": "metro_payment",
-      "cities": ["nationwide", "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "hangzhou", "xian"],
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou",
+        "xian"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "支付宝/微信“乘车码”全国跨城切换实操：非付款码、逐城激活与外卡扣款排错",
-      "title_en": "Alipay & WeChat Pay Metro QR Codes: Switching Cities Across China & Foreign Card Troubleshooting",
-      "summary_zh": "外籍旅客无须中国银行卡或本地手机号，只需在入境前用海外手机号注册支付宝或微信支付并绑定境外 Visa/Mastercard/AmEx/JCB/Discover 银行卡（完成护照实名），即可在全国主要城市刷码乘地铁。核心必知：① 进地铁闸机不能刷日常商超付款码，必须打开专属“出行（Transport）”/“乘车码”；② 中国各城市地铁码相互独立，每到一个新城市（如从北京到上海/杭州/西安）必须在出行页面顶部手动切换城市并点击一次“开通/同意协议”（护照与外卡自动复用）；③ 进出站必须使用同一 App 同一乘车码。",
-      "summary_en": "Foreign visitors can ride subways across China using Alipay or WeChat Pay registered with an overseas phone number and linked foreign bank card (Visa/Mastercard/AmEx/JCB/Discover + passport verification). Three essential rules: (1) regular store-payment QR codes will NOT open metro turnstiles—use the dedicated 'Transport (出行)' / 'Ride Code' QR; (2) transit codes are city-specific—each time you arrive in a new city, manually tap the city name at the top of 'Transport' and complete a quick one-time activation (your passport & card carry over automatically); (3) scan the exact same QR code on entry and exit.",
+      "title_zh": "支付宝与微信乘车码的城市开通和地铁进出站",
+      "title_en": "City-specific metro ride codes in Alipay and Weixin",
+      "summary_zh": "部分支付应用与地铁运营方应用支持扫码乘车。支付宝可在出行页选城市并按提示核验身份。上海公共交通乘车码支持支付宝、微信小程序和上海公共交通App，进出站使用同一应用同一账号。外卡扣款能力按当地服务和实际页面核实。",
+      "summary_en": "Some payment and metro apps support QR entry. In Alipay, select a city under Transport and follow verification prompts. Shanghai supports Alipay, Weixin mini-programs and its public transport app. Use the same app and account for entry and exit. Confirm local foreign-card support.",
       "applicability": {
         "who": "跨中国多个城市自由行、乘坐城市地铁与公交的外籍旅客",
-        "when": "全年全国适用",
+        "when": "在支持乘车码的城市乘坐地铁时",
         "conditions": [
-          "强烈建议在启程来华前于境外完成支付宝与微信外卡绑定及护照实名核验，避免落地机场短信验证码延迟",
+          "确认当地乘车码及付款方式可用。",
           "乘车全程须保持手机有电，出站时必须二次扫码计费"
         ],
         "limitations": [
-          "部分城市公交与地铁在“出行”中分属不同标签页（Metro 地铁 vs Bus 公交），上车前须切对标签",
-          "若扣款失败报错“余额不足”，通常是默认扣款顺位指向了 0 余额钱包，须在乘车码设置内改选已绑定的境外银行卡"
+          "各城市支持的应用和扣款方式有差异。",
+          "失败时向站内服务中心咨询。"
         ]
       },
       "actionable_steps_zh": [
-        "行前准备（以支付宝为主、微信为备）：下载 Alipay，用海外手机号注册，进入 Me -> Bank Cards 添加境外 Visa/Mastercard/AmEx/JCB 卡并完成护照认证。",
-        "首次开通某城地铁码：在支付宝首页点击“Transport（出行）”，点顶部城市名选择当前所在城市，切换到“Metro（地铁）”标签，点击同意协议即刻生成本地地铁乘车码。",
-        "跨城切换（关键步骤）：每坐高铁/飞机抵达一座新城市后，在进地铁前先打开支付宝“Transport（出行）”，点击左上角或顶部当前城市名称，下拉切换为新城市并一键激活该城地铁卡，刷新出新二维码。",
-        "过闸实操：将二维码屏幕对准闸机光学扫码口（带二维码图标处）进站，出站时再次打开同一乘车码扫码，系统自动按里程从外卡扣款。",
-        "若扫码被拒或手机没电：检查乘车码内默认扣款方式是否为外卡而非 0 元余额；或直接至站内英文自动售票机/人工客服中心购单程票，或在北京/上海/广州/深圳/成都直接拍境外非接触式信用卡。"
+        "先核实城市支持的应用和付款方式。",
+        "支付宝进入出行，选择城市，按提示完成身份核验并查看地铁乘车码。",
+        "换城市时重新核对当地交通服务。",
+        "进出站用同一应用同一账号的乘车码。",
+        "无法出站时刷新乘车码或向服务中心求助。可向售票处询问单程票。"
       ],
       "actionable_steps_en": [
-        "Set up before departure: install Alipay (and WeChat as backup), register with your international phone number, link your Visa/Mastercard/AmEx/JCB card, and complete passport ID verification.",
-        "Activate your first city: tap 'Transport (出行)' on Alipay's home screen, select your current city, open the 'Metro' tab, and confirm activation to generate your local transit QR.",
-        "Switch cities on arrival: whenever you move to a new city (e.g., Beijing to Hangzhou), tap the city name at the top of 'Transport', pick the new city, and tap 'Activate/Agree'—your card and ID auto-populate.",
-        "Scan in and out: hold the QR code over the optical turnstile scanner at entry and again at exit; distance-based fare charges your linked foreign card automatically.",
-        "Troubleshoot failures: if rejected for 'insufficient balance', change the transit mini-program's default deduction method from the zero-balance wallet to your linked foreign card—or buy a single ticket / tap a foreign contactless card where supported."
+        "Check local apps and payment eligibility.",
+        "In Alipay, open Transport, select the city and complete verification.",
+        "Check local transport support after changing cities.",
+        "Use the same app and account to enter and exit.",
+        "Refresh the code or ask station staff for assistance. Ask about single tickets if needed."
       ],
       "pitfalls_or_warnings": [
-        "最常见新手错误：拿着支付宝首页“收付款（Pay/Receive）”二维码去扫地铁闸机——绝对打不开闸机，必须进入“Transport（出行）”！",
-        "进站刷支付宝、出站误刷微信或信用卡会导致两笔行程均无法闭合，均按全网最高票价扣费。"
+        "使用当地乘车码，核实扣款方式。",
+        "上海要求同一应用同一账号进出站，无法出站时请工作人员处理。"
       ],
       "structured_facts": {
-        "supported_foreign_cards_wallets": ["Visa", "Mastercard", "American Express", "JCB", "Discover"],
-        "chinese_bank_account_required": false,
-        "chinese_phone_required": false,
-        "city_switch_required": true,
+        "supported_foreign_cards_wallets": null,
+        "chinese_bank_account_required": null,
+        "chinese_phone_required": null,
+        "city_switch_required": null,
         "store_pay_qr_works_at_metro": false
       },
       "sources": [
-        {
-          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
-          "publisher": "State Council of the People's Republic of China (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official national payment guide for foreign visitors linking international bank cards to Alipay and WeChat Pay."
-        },
         {
           "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635102.html",
           "publisher": "Beijing Municipal Government Official English Portal",
@@ -70,10 +73,16 @@
           "excerpt": "Official guide for international travelers using Alipay/WeChat Pay Transport QR codes, city selection, and transit options."
         },
         {
-          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/index.html",
-          "publisher": "Shanghai Municipal Government Official English Portal",
-          "tier": "S1",
-          "excerpt": "Shanghai official English app guide covering Alipay, WeChat Pay, and urban mobility QR setup."
+          "url": "https://jtw.sh.gov.cn/zsk/20240424/f502895cea0f46bea5975842cfbfac16.html",
+          "publisher": "上海市交通委",
+          "excerpt": "上海乘车码须使用同一应用同一账号进出站。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/xbhygq/20240419/f418e58dbf39422c87ef71449981bdbe.html",
+          "publisher": "上海市政府",
+          "excerpt": "介绍上海公共交通乘车码支持的平台及外币卡服务。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -83,7 +92,9 @@
       "id": "transport.metro.beijing.foreign-card-tap-and-beijing-pass",
       "domain": "transport",
       "subtopic": "metro_payment",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -162,7 +173,9 @@
       "id": "transport.metro.shanghai.foreign-card-tap-and-shanghai-pass",
       "domain": "transport",
       "subtopic": "metro_payment",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -201,9 +214,26 @@
       "structured_facts": {
         "city": "shanghai",
         "network_coverage": "All 21 rail lines including Shanghai Maglev and Airport Link Line",
-        "supported_contactless_networks": ["Visa", "Mastercard", "American Express", "JCB", "UnionPay"],
-        "technical_requirements": ["Contactless chip", "ODA (Offline Data Authentication)", "Small-amount password-free payment enabled"],
-        "service_center_pos_networks": ["Visa", "Mastercard", "American Express", "JCB", "Discover", "Diners Club"],
+        "supported_contactless_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "UnionPay"
+        ],
+        "technical_requirements": [
+          "Contactless chip",
+          "ODA (Offline Data Authentication)",
+          "Small-amount password-free payment enabled"
+        ],
+        "service_center_pos_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "Discover",
+          "Diners Club"
+        ],
         "alternative_tourist_card": "SHANGHAI PASS"
       },
       "sources": [
@@ -227,7 +257,12 @@
       "id": "transport.metro.other-tier1-cities.foreign-card-rollout-matrix",
       "domain": "transport",
       "subtopic": "metro_payment",
-      "cities": ["guangzhou", "shenzhen", "chengdu", "hangzhou"],
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -267,22 +302,41 @@
         "guangzhou": {
           "direct_foreign_card_tap": true,
           "rollout_date": "2025-10",
-          "networks": ["Visa", "Mastercard", "American Express", "JCB"]
+          "networks": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "JCB"
+          ]
         },
         "shenzhen": {
           "direct_foreign_card_tap": true,
           "rollout_date": "2026-09",
           "coverage": "17 lines, 432 stations + Line 11 business class",
-          "networks": ["Visa", "Mastercard", "American Express", "JCB", "UnionPay"]
+          "networks": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "JCB",
+            "UnionPay"
+          ]
         },
         "chengdu": {
           "direct_foreign_card_tap": true,
           "rollout_date": "2025-07",
-          "networks": ["Visa", "Mastercard", "American Express", "UnionPay"]
+          "networks": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "UnionPay"
+          ]
         },
         "hangzhou": {
           "direct_foreign_card_tap": false,
-          "alternatives": ["Alipay Hangzhou Transport QR", "Apple Pay Hangzhou Transit Card"]
+          "alternatives": [
+            "Alipay Hangzhou Transport QR",
+            "Apple Pay Hangzhou Transit Card"
+          ]
         }
       },
       "sources": [
@@ -324,7 +378,12 @@
       "id": "transport.metro.nationwide.security-check-rules",
       "domain": "transport",
       "subtopic": "metro_security_rules",
-      "cities": ["nationwide", "beijing", "shanghai", "guangzhou"],
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -383,7 +442,16 @@
       "id": "transport.ridehailing.didi.alipay-wechat-english-workflow",
       "domain": "transport",
       "subtopic": "ride_hailing",
-      "cities": ["nationwide", "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "hangzhou", "xian"],
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou",
+        "xian"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -425,7 +493,10 @@
         "不要选择“Taxi（出租车）”选项除非必要——部分传统出租车走计价器叠加平台服务费，快车（Express）一口价/预估价更透明。"
       ],
       "structured_facts": {
-        "recommended_channels": ["Alipay DiDi Travel Mini-Program", "WeChat DiDi Travel Mini-Program"],
+        "recommended_channels": [
+          "Alipay DiDi Travel Mini-Program",
+          "WeChat DiDi Travel Mini-Program"
+        ],
         "english_ui": true,
         "in_app_chat_translation": true,
         "foreign_card_auto_deduction": true,
@@ -452,7 +523,9 @@
       "id": "transport.ridehailing.didi.last-4-digits-verification-protocol",
       "domain": "transport",
       "subtopic": "ride_hailing_etiquette",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -488,7 +561,10 @@
         "若你用海外手机号注册支付宝、来华后手机插了一张新的中国本地 SIM 卡：司机要的依然是**支付宝账号绑定的那个海外手机号后四位**，而不是新插本地 SIM 卡的号码！"
       ],
       "structured_facts": {
-        "driver_phrases_zh": ["手机尾号？ (Shǒujī wěihào?)", "后四位？ (Hòusìwèi?)"],
+        "driver_phrases_zh": [
+          "手机尾号？ (Shǒujī wěihào?)",
+          "后四位？ (Hòusìwèi?)"
+        ],
         "meaning": "Last 4 digits of the phone number registered to the booking account (Alipay/WeChat/DiDi)",
         "is_otp_or_password": false,
         "recommended_workaround": "Show large-font 4-digit screenshot or type into driver's 4-box screen"
@@ -514,70 +590,73 @@
       "id": "transport.crossborder.hk-west-kowloon.hsr-colocation-and-flexitrip",
       "domain": "transport",
       "subtopic": "cross_border_hk_macau",
-      "cities": ["hongkong", "shenzhen", "guangzhou"],
+      "cities": [
+        "hongkong",
+        "shenzhen",
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "广深港高铁·香港西九龙站“一地两检”通关流程、30分钟停检红线与“灵活行（Flexi-trip）”规则",
+      "title_zh": "香港西九龙站一地两检、实名核验与登车闸时间及灵活行",
       "title_en": "Hong Kong West Kowloon HSR: 'Co-Location' (一地两检) Immigration Flow, 30-Min Cutoff & Flexi-Trip Rules",
-      "summary_zh": "香港西九龙站实行“一地两检（Co-location）”，从香港乘高铁北上内地时，必须在西九龙站内依次完成 B1 实名验证安检 -> B3 香港出境边检 -> B3 内地入境边检及海关（外籍旅客须填入境卡并走人工外籍通道）-> B4 站台登车。港铁官网明确规定：西九龙站闸机在开车前 30 分钟准时停检（普通改签须早于发车前 45 分钟），外籍旅客强烈建议提前 60–90 分钟到站！往返福田/深圳北还可使用当日“灵活行（Flexi-trip）”变更（最迟原车开后 1 小时内、新车开前 15 分钟前申请）。",
-      "summary_en": "Hong Kong West Kowloon Station operates under 'Co-location' (一地两检): departing northbound passengers clear B1 ticket/ID verification & security -> B3 Hong Kong exit immigration -> B3 Mainland China entry immigration & customs (foreigners must complete a Mainland Arrival Card and use staffed Foreigner Immigration Lanes) -> B4 platforms. Boarding gates close strictly 30 minutes before departure (general ticket changes require ≥45 min notice)—foreigners should arrive 60–90 minutes early. Journeys between West Kowloon and Futian or Shenzhen North qualify for same-day 'Flexi-trip' (灵活行) changes up to 1 hour post-departure and ≥15 min before the newly chosen train.",
+      "summary_zh": "从香港西九龙站北上，B1实名和车票核验在发车前30分钟停止，随后安检并在B3完成香港出境和内地入境手续。B3登车闸于发车前15分钟开放、前5分钟关闭。福田或深圳北往返西九龙符合条件的车票可办当日灵活行。",
+      "summary_en": "For northbound travel from West Kowloon, B1 identity and ticket checks stop 30 minutes before departure. Clear security and both immigration controls at B3. B3 boarding gates open 15 minutes before departure and close 5 minutes before departure. Eligible Futian or Shenzhen North journeys may use same-day Flexi-trip.",
       "applicability": {
         "who": "往返香港西九龙与深圳（福田/深圳北）、广州及内地各城的高铁旅客",
         "when": "全年适用（周末及香港/内地公众假期 B3 人工边检排队明显延长）",
         "conditions": [
-          "外籍护照通常无法使用 B1 自助实名闸机与 B3 e-道，须全程走人工查验与人工外籍边检通道",
-          "通过 12306 或 MTR 官方渠道购票均与实体护照绑定，无需取纸质车票"
+          "按车票及所用证件选择核验通道，有疑问请工作人员协助。",
+          "按港铁指引出示购票证件或适用的二维码车票。"
         ],
         "limitations": [
-          "切勿把香港西九龙当作内地普通高铁站（提前 5 分钟停检）——西九龙提前 30 分钟停检，迟到即误车！",
+          "留意B1核验和B3登车闸分别截止。",
           "使用 240 小时过境免签经西九龙入境前，务必确认自身国籍、联程机票/船票/车票及西九龙口岸最新政策适用性"
         ]
       },
       "actionable_steps_zh": [
-        "从香港西九龙出发北上：务必提前 60–90 分钟（节假日 2 小时）抵达西九龙站；由机场快线九龙站或港铁柯士甸站步行 10–15 分钟经室内连廊入站。",
-        "B1 票务大堂：携带原件护照前往“人工辅助通道（Staff Assistance Counter）”完成车票实名核验，随后过行李安检。",
-        "B3 离港层一地两检：先过香港出境柜台，随后步行跨越内地口岸区分界线，在排队区领取并填妥《外国人入境卡》（或提前线上填报），进入“外国人（Foreigners）”人工通道办理内地入境手续与海关查验。",
-        "B4 站台层：核对站台电子屏与地面颜色地标候车（切记发车前 30 分钟停检）。",
-        "若往返福田/深圳北临时想改签同日早晚班次：在 12306 App、MTR 票务机或人工柜台使用“灵活行（Flexi-trip）”功能（原车开出后 1 小时内、且距新车发车 ≥15 分钟；但北上仍须预留足够通关时间）。"
+        "预留实名核验、安检和两地边检时间，节假日提前到站。",
+        "在B1按指引出示证件并完成实名和车票核验，随后安检。",
+        "在B3办香港出境、内地入境及海关手续，按适用要求填报入境卡。",
+        "在B3登车闸开放后按指示前往站台，发车前5分钟关闸。",
+        "符合条件的灵活行须于原车开后1小时内且新车发车前至少15分钟办理。普通改签仍可办理且未改签时，先用普通改签。"
       ],
       "actionable_steps_en": [
-        "Arrive at Hong Kong West Kowloon Station 60–90 minutes before departure (2 hours on holidays); connect indoors in 10–15 min from MTR Kowloon (Airport Express) or Austin stations.",
+        "Allow time for identification, security and both border controls. Arrive early on holidays.",
         "On Level B1, bring your original passport to the Staff Assistance Counter if self-service kiosks cannot read it, then pass baggage security.",
-        "On Level B3, clear Hong Kong departure immigration, cross the Mainland Port Area line, fill out a Mainland China Arrival Card, and queue in the staffed Foreigner Immigration Lanes.",
-        "Proceed to Level B4 platforms (remember: gates close strictly 30 minutes before departure).",
-        "For Futian or Shenzhen North trains, apply for same-day 'Flexi-trip' changes via 12306 or station desks up to 1 hour after original departure and ≥15 min before the new train (still leave ample clearance time when departing HK)."
+        "Complete Hong Kong exit and mainland entry formalities at B3. Submit an arrival card if required.",
+        "Use the B3 boarding gate and follow signs to the platform. Gates close 5 minutes before departure.",
+        "For eligible Flexi-trip changes, apply within one hour after the original departure and at least 15 minutes before the new train. Use general alteration first if still available and unused."
       ],
       "pitfalls_or_warnings": [
-        "一旦从香港出发错过 30 分钟停检线，非灵活行长途车票可能作废或仅限严格条件下改签。",
+        "发车前30分钟是B1核验截止，B3登车闸提前5分钟关闭。灵活行申请截止不能代替过关预留时间。",
         "由内地乘高铁南下抵达香港西九龙时，内地出发站不办出境，抵西九龙后在站内一并办理内地出境和香港入境，出站请预留 20–45 分钟。"
       ],
       "structured_facts": {
         "station_zh": "香港西九龙站",
         "border_model": "Co-location (一地两检) inside West Kowloon Station",
         "levels": {
-          "B1": "Ticketing & Real-name Verification (Staff Assistance for foreign passports)",
-          "B3": "Security, HK Exit & Mainland Entry Immigration (Manual Foreigner Lanes + Arrival Card)",
-          "B4": "HSR Platforms"
+          "B1": "Ticket and identity checks followed by security",
+          "B3": "Hong Kong exit, mainland entry and boarding gates",
+          "B4": "Platforms"
         },
-        "gate_cutoff_before_departure_min": 30,
+        "gate_cutoff_before_departure_min": 5,
         "general_ticket_change_cutoff_min": 45,
-        "recommended_arrival_foreigners_min": "60-90",
+        "recommended_arrival_foreigners_min": null,
         "flexi_trip": {
-          "eligible_routes": ["HK West Kowloon <-> Futian", "HK West Kowloon <-> Shenzhen North"],
+          "eligible_routes": [
+            "HK West Kowloon <-> Futian",
+            "HK West Kowloon <-> Shenzhen North"
+          ],
           "application_window": "Up to 1 hour after original train departure and ≥15 min before new train departure"
-        }
+        },
+        "real_name_check_cutoff_before_departure_min": 30,
+        "gate_open_before_departure_min": 15
       },
       "sources": [
-        {
-          "url": "https://www.highspeed.mtr.com.hk/en/guide/process-departure.html",
-          "publisher": "MTR High Speed Rail Official Website",
-          "tier": "S1",
-          "excerpt": "Official Hong Kong West Kowloon departure workflow across B1 ticketing/staff assistance, B3 co-location immigration, and B4 platforms."
-        },
         {
           "url": "https://www.highspeed.mtr.com.hk/en/ticket/after-sales-service-flexi-trip.html",
           "publisher": "MTR High Speed Rail Official Website",
@@ -585,16 +664,16 @@
           "excerpt": "Official Same-day Flexi-trip arrangement rules for journeys between Hong Kong West Kowloon and Futian/Shenzhenbei."
         },
         {
-          "url": "https://www.highspeed.mtr.com.hk/res/pdf/flexi-trip-lazy-pack-en.pdf",
-          "publisher": "MTR High Speed Rail Official Guide PDF",
-          "tier": "S1",
-          "excerpt": "General ticket alteration cutoff (45 minutes before departure from Hong Kong) and Flexi-trip guide."
+          "url": "https://www.highspeed.mtr.com.hk/en/guide/process-departure.html",
+          "publisher": "港铁高速铁路",
+          "excerpt": "B1实名及票务核验、B3两地出入境和登车闸时间。",
+          "tier": "S1"
         },
         {
-          "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/hongkongSYX.html?showTitleBar=false",
-          "publisher": "China Railway 12306 Official Notice",
-          "tier": "S1",
-          "excerpt": "12306 Flexi-trip application window: up to 1 hour after original train departs and up to 15 minutes before the newly selected train departs."
+          "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_11195658.html",
+          "publisher": "深圳市政府",
+          "excerpt": "灵活行适用车次、办理时间及限制。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -604,7 +683,12 @@
       "id": "transport.crossborder.gba-ferries.shekou-skypier-and-tax-refund",
       "domain": "transport",
       "subtopic": "cross_border_hk_macau",
-      "cities": ["shenzhen", "guangzhou", "hongkong", "macau"],
+      "cities": [
+        "shenzhen",
+        "guangzhou",
+        "hongkong",
+        "macau"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -645,7 +729,11 @@
       ],
       "structured_facts": {
         "skypier_air_sea_transfer": {
-          "ports": ["Shenzhen Shekou (~40 min)", "Guangzhou Pazhou", "Macau"],
+          "ports": [
+            "Shenzhen Shekou (~40 min)",
+            "Guangzhou Pazhou",
+            "Macau"
+          ],
           "upstream_checkin_cutoff_min": 60,
           "bypasses_hk_immigration": true,
           "city_entry_allowed": false
@@ -701,7 +789,11 @@
       "id": "transport.crossborder.hzmb.golden-bus-24h-guide",
       "domain": "transport",
       "subtopic": "cross_border_hk_macau",
-      "cities": ["hongkong", "macau", "zhuhai"],
+      "cities": [
+        "hongkong",
+        "macau",
+        "zhuhai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -742,7 +834,10 @@
       "structured_facts": {
         "service_name": "HZMB Shuttle Bus (Golden Bus / 金巴)",
         "operating_hours": "24/7",
-        "routes": ["Hong Kong Port <-> Zhuhai Port", "Hong Kong Port <-> Macau Port"],
+        "routes": [
+          "Hong Kong Port <-> Zhuhai Port",
+          "Hong Kong Port <-> Macau Port"
+        ],
         "headways": {
           "daytime_0600_2359": "5 min (peak) / 10-15 min (off-peak)",
           "nighttime_0000_0559": "15-30 min"
@@ -788,7 +883,10 @@
       "id": "transport.crossborder.shenzhen-hk.land-ports-selection-matrix",
       "domain": "transport",
       "subtopic": "cross_border_hk_macau",
-      "cities": ["shenzhen", "hongkong"],
+      "cities": [
+        "shenzhen",
+        "hongkong"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -797,8 +895,8 @@
       "update_cadence": "monthly",
       "title_zh": "深港 5 大陆路口岸官方通关时间与选型矩阵（皇岗 24 小时、罗湖/福田接港铁、深圳湾一地两检）",
       "title_en": "Shenzhen–Hong Kong 5 Major Land Ports: Official Hours & Best Checkpoint Selection Matrix",
-      "summary_zh": "香港保安局、运输署及深圳市政府官方核实五大深港陆路口岸开放时间与最优场景：① 皇岗口岸（24 小时公路通关，唯一深夜凌晨过关选择）；② 罗湖口岸 / Lo Wu（06:30–24:00，直连港铁东铁线与深圳地铁 1 号线，人流最密）；③ 深圳湾口岸（06:30–24:00，一地两检公路口岸，去南山/前海/深圳机场跨境巴士最顺路）；④ 福田口岸 / Lok Ma Chau Spur Line（06:30–22:30，直连港铁东铁线与深圳地铁 4/10 号线，去福田 CBD/深圳北最便捷）；⑤ 莲塘 / 香园围口岸（07:00–22:00，东部新口岸、人少通关快）。",
-      "summary_en": "Verified via HK Security Bureau, Transport Department, and Shenzhen Municipal Government: (1) Huanggang (24 HOURS, road coaches/shuttles—the ONLY overnight land crossing); (2) Lo Wu / Luohu (06:30–24:00, MTR East Rail <-> SZ Metro Line 1); (3) Shenzhen Bay (06:30–24:00, co-location road checkpoint—best for Nanshan/Qianhai/SZX Airport coaches); (4) Lok Ma Chau Spur Line / Futian (06:30–22:30, MTR East Rail <-> SZ Metro Lines 4 & 10—best for Futian CBD); (5) Heung Yuen Wai / Liantang (07:00–22:00, newer eastern road/pedestrian port with lighter queues).",
+      "summary_zh": "深港五处口岸通常旅客通关时间为皇岗24小时，罗湖和深圳湾06:30至午夜，福田对应的落马洲支线06:30–22:30，莲塘对应的香园围07:00–22:00。2026年12月31日跨年夜有例外，罗湖旅客通关延至2027年1月1日03:00，深圳湾旅客及客车通宵通关。请另查交通班次及证件条件。",
+      "summary_en": "Usual passenger clearance hours are 24 hours at Huanggang, 06:30 to midnight at Lo Wu and Shenzhen Bay, 06:30–22:30 at Lok Ma Chau Spur Line (Futian), and 07:00–22:00 at Heung Yuen Wai (Liantang). On New Year’s Eve 2026, Lo Wu passenger clearance extends to 03:00 on January 1, 2027. Shenzhen Bay stays open overnight for passengers and passenger vehicles. Check transport schedules and document requirements separately.",
       "applicability": {
         "who": "在深圳与香港之间步行、乘地铁或乘跨境巴士陆路通关的所有旅客",
         "when": "全年适用（各口岸关闭时间准点停止入境手续，须提前 30–45 分钟抵达）",
@@ -860,7 +958,12 @@
             "hours": "07:00-22:00",
             "mode": "Road / Pedestrian (buses / vehicles)"
           }
-        ]
+        ],
+        "verified_date_window": {
+          "event_from": "2026-12-31",
+          "event_through": "2027-01-01",
+          "status_as_of_2026_12_30": "future"
+        }
       },
       "sources": [
         {
@@ -889,7 +992,12 @@
       "id": "transport.crossborder-and-urban.reddit-pitfalls-alipay-didi-wkl",
       "domain": "transport",
       "subtopic": "urban_and_border_community_tips",
-      "cities": ["beijing", "shanghai", "hongkong", "shenzhen"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "hongkong",
+        "shenzhen"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",

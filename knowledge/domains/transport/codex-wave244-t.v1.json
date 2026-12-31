@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave244-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t244.transport.purchase_window",
+      "domain": "transport",
+      "subtopic": "booking_error",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "12306买错车站，付款后30分钟内为何仍可能收费",
+      "title_en": "Wrong railway station and the 12306 mistaken-purchase window",
+      "summary_zh": "铁路12306误购服务适用于乘车日为2026年2月2日及以后的境内列车及香港西九龙始发或终到跨境列车，须电子支付或积分支付。线上自助退票须同时满足支付成功30分钟内和开车前至少4小时，每购票人每自然日限一单。改签票、预约及候补购票不适用。",
+      "summary_en": "For travel from 2 February 2026, the 12306 mistaken-purchase option covers eligible domestic and Hong Kong West Kowloon services paid electronically or with points. Request online within 30 minutes of successful payment and at least four hours before departure. One order per buyer per calendar day. Changed, reservation and waitlist purchases are excluded.",
+      "applicability": {
+        "who": "铁路12306旅客",
+        "when": "12306买错车站，付款后30分钟内为何仍可能收费",
+        "conditions": [
+          "铁路12306误购服务适用于乘车日为2026年2月2日及以后的境内列车及香港西九龙始发或终到跨境列车，须电子支付或积分支付"
+        ],
+        "limitations": [
+          "不能把30分钟当作无条件退票或重复免手续费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单类型、支付成功时间及距开车时间",
+        "符合条件时在原订单办理并核对退款"
+      ],
+      "actionable_steps_en": [
+        "Check the order type, payment time and departure time",
+        "If eligible, use the original order and check the refund"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把30分钟当作无条件退票或重复免手续费"
+      ],
+      "structured_facts": {
+        "scope": "铁路12306误购服务适用于乘车日为2026年2月2日及以后的境内列车及香港西九龙始发或终到跨境列车，须电子支付或积分支付",
+        "rule": "线上自助退票须同时满足支付成功30分钟内和开车前至少4小时，每购票人每自然日限一单",
+        "exception": "改签票、预约及候补购票不适用",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260119_4444690.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "铁路12306误购服务适用于乘车日为2026年2月2日及以后的境内列车及香港西九龙始发或终到跨境列车，须电子支付或积分支付。线上自助退票须同时满足支付成功30分钟内和开车前至少4小时，每购票人每自然日限一单。改签票、预约及候补购票不适用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule",
+        "exception"
+      ],
+      "tags": [
+        "铁路12306",
+        "误购",
+        "限时免费退票"
+      ]
+    },
+    {
+      "id": "cdx_t244.transport.counter_error",
+      "domain": "transport",
+      "subtopic": "booking_error",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "火车站窗口买错票，当场发现怎么处理",
+      "title_en": "A purchase mistake at a railway ticket window",
+      "summary_zh": "国铁集团2026年服务说明将线下售票窗口误购与12306平台自助退票分开。窗口误购须当场提出，由工作人员帮助换发新票。",
+      "summary_en": "China Railway distinguishes ticket-window mistakes from online self-service refunds. Report an error at the window immediately and ask staff to issue a corrected ticket.",
+      "applicability": {
+        "who": "铁路售票窗口旅客",
+        "when": "火车站窗口买错票，当场发现怎么处理",
+        "conditions": [
+          "国铁集团2026年服务说明将线下售票窗口误购与12306平台自助退票分开"
+        ],
+        "limitations": [
+          "不保证离开后可换发或一定有目标车次座位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当场向原窗口说明错选车站",
+        "核对新票站名和乘车日期"
+      ],
+      "actionable_steps_en": [
+        "Tell the ticket agent which station was wrong before leaving",
+        "Check the new station and date"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证离开后可换发或一定有目标车次座位"
+      ],
+      "structured_facts": {
+        "scope": "国铁集团2026年服务说明将线下售票窗口误购与12306平台自助退票分开",
+        "rule": "窗口误购须当场提出，由工作人员帮助换发新票",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260119_4444690.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "国铁集团2026年服务说明将线下售票窗口误购与12306平台自助退票分开。窗口误购须当场提出，由工作人员帮助换发新票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路售票窗口",
+        "误购",
+        "当场换票"
+      ]
+    },
+    {
+      "id": "cdx_t244.transport.city_station",
+      "domain": "transport",
+      "subtopic": "booking_error",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同城换发站和跨城变更到站是同一手续吗",
+      "title_en": "Same-city station changes versus changing the destination",
+      "summary_zh": "12306改签说明列一般自愿改签不变更发站和到站，同城车站为例外。另有变更到站改签，须在开车前至少48小时办理。",
+      "summary_en": "Ordinary voluntary ticket changes generally keep both stations, with an exception for same-city stations. A separate destination-change procedure requires at least 48 hours before departure.",
+      "applicability": {
+        "who": "同城车站旅客",
+        "when": "同城换发站和跨城变更到站是同一手续吗",
+        "conditions": [
+          "12306改签说明列一般自愿改签不变更发站和到站，同城车站为例外"
+        ],
+        "limitations": [
+          "同城例外不保证有票或可随意换站进车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认新旧车站是否属于同城范围",
+        "向12306核对可改车次和手续"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether the stations qualify as same-city",
+        "Check available trains and change options with 12306"
+      ],
+      "pitfalls_or_warnings": [
+        "同城例外不保证有票或可随意换站进车"
+      ],
+      "structured_facts": {
+        "scope": "12306改签说明列一般自愿改签不变更发站和到站，同城车站为例外",
+        "rule": "另有变更到站改签，须在开车前至少48小时办理",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/mormhweb/tlxx/201505/t20150512_16624.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "12306改签说明列一般自愿改签不变更发站和到站，同城车站为例外。"
+        },
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/00167601406062349612448a5bdbefe0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "另有变更到站改签，须在开车前至少48小时办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "同城车站",
+        "改签",
+        "变更到站"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave240-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s240.payments_tax_shopping.wallet-refund",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_wallet_refund",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "微信退款处理中原卡冻结的去向",
+      "title_en": "WeChat refund with a frozen bank card",
+      "summary_zh": "微信商户退款指南列退款处理中原卡异常无法原路退时会先尝试微信零钱。零钱账户也已注销时转为退款异常，需商户处理。",
+      "summary_en": "WeChat’s merchant guide says a pending refund that cannot return to a frozen or invalid card may be routed to wallet balance. A closed wallet leads to an exception for the merchant to handle.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "普通支付订单退款处理中且原卡无法入账"
+        ],
+        "limitations": [
+          "不保证零钱到账或境外卡适用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向商户核实退款单状态。"
+      ],
+      "actionable_steps_en": [
+        "Ask the merchant to check the refund status."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证零钱到账或境外卡适用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "普通支付订单退款处理中且原卡无法入账",
+        "details": [
+          "原路失败优先尝试微信零钱",
+          "以实际退款状态为准"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://pay.wechatpay.cn/doc/v3/merchant/4013071031",
+          "publisher": "微信支付商户文档中心",
+          "tier": "S1",
+          "excerpt": "微信商户退款指南列退款处理中原卡异常无法原路退时会先尝试微信零钱。零钱账户也已注销时转为退款异常，需商户处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "微信退款处理中原卡冻结的去向",
+        "WeChat refund with a frozen bank card"
+      ]
+    },
+    {
+      "id": "cdx_s240.payments_tax_shopping.alipay-return",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_alipay_return",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝即时到账批量退款原卡注销",
+      "title_en": "Alipay batch refund after card closure",
+      "summary_zh": "支付宝即时到账批量退款说明中，因银行卡注销等原因充退失败时，买家可按指引提供有效新卡或支付宝账户办理充退转账。",
+      "summary_en": "For Alipay’s instant-payment batch refunds, failed returns after account closure can be redirected through the stated process to a valid new card or Alipay account.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "即时到账批量退款充退失败"
+        ],
+        "limitations": [
+          "不外推所有外卡及交易类型"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从官方渠道确认原退款及账户选项。"
+      ],
+      "actionable_steps_en": [
+        "Check the refund options through official channels."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推所有外卡及交易类型"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "即时到账批量退款充退失败",
+        "details": [
+          "原卡注销造成充退失败",
+          "按指引提供新有效卡或支付宝账户"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.alipay.com/support/help_detail.htm?help_id=489851",
+          "publisher": "支付宝服务大厅",
+          "tier": "S1",
+          "excerpt": "支付宝即时到账批量退款说明中，因银行卡注销等原因充退失败时，买家可按指引提供有效新卡或支付宝账户办理充退转账。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "支付宝即时到账批量退款原卡注销",
+        "Alipay batch refund after card closure"
+      ]
+    }
+  ]
+}

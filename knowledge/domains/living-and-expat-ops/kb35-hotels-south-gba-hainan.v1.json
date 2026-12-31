@@ -1202,8 +1202,8 @@
       "update_cadence": "quarterly",
       "title_zh": "珠海希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Zhuhai — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "珠海希尔顿酒店（官网精确门牌为香洲区南湾南路 2989 号，距湾仔码头约 1 公里/乘渡轮 5 分钟至澳门，距港珠澳大桥约 15 分钟车程）确认 15:00 入住、12:00 退房、最低登记年龄 16 岁（提前离店及延迟退房至 18:00 均收一晚房费含税的 50%）。不设机场班车；明确支持 Visa、MasterCard、Amex、JCB、Diners Club 及银联卡；提供行政酒廊、可确认连通房、无障碍房、婴儿床及付费自助早餐；免费室内自助停车（不含代客泊车、充电桩及免费多次进出权益）；允许 20 公斤以下小型宠物入住（不可退费 ¥408.10，须提前联系锁房）。押金预授权与免费行李寄存细则须电邮 ZUHHI_FO@hilton.com 确认。",
-      "summary_en": "Hilton Zhuhai (official street address: No. 2989 Nanwan South Road, Xiangzhou District; ~1 km from Wanzai Pier for 5-min Macau ferries, ~15 min from HZMB) confirms 15:00 check-in, 12:00 check-out, and minimum registration age 16 on hilton.com (early departure and late check-out up to 18:00 each incur 50% of one night's room and tax). No airport shuttles are offered. Accepts Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay. Features Executive Lounge, confirmed connecting rooms, accessible rooms, baby cots, paid buffet breakfast, complimentary covered self-parking (no valet, EV charging, or in/out privileges), and pet-friendly rooms (<=20 kg, CNY 408.10 non-refundable fee, advance contact required). Deposit and luggage storage details require confirmation via ZUHHI_FO@hilton.com.",
+      "summary_zh": "珠海希尔顿酒店（官网精确门牌为香洲区南湾南路 2989 号）确认 15:00 入住、12:00 退房、最低登记年龄 16 岁（提前离店收一晚房费及税费合计的50%，延迟退房至18:00收房费50%）。不设机场班车；明确支持 Visa、MasterCard、Amex、JCB、Diners Club 及银联卡；提供行政酒廊、可确认连通房、无障碍房、婴儿床及付费自助早餐；免费室内自助停车（不含代客泊车、充电桩及免费多次进出权益）；允许 20 公斤以内小型宠物入住（不可退费 ¥408.10，须提前联系锁房）。押金预授权与免费行李寄存细则须电邮 ZUHHI_FO@hilton.com 确认。员工英语服务未确认。",
+      "summary_en": "Hilton Zhuhai (official street address: No. 2989 Nanwan South Road, Xiangzhou District) confirms 15:00 check-in, 12:00 check-out, and minimum registration age 16 on hilton.com (early departure costs 50% of one night's room and tax, late checkout through 18:00 costs 50% of the room charge). No airport shuttles are offered. Accepts Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay. Features Executive Lounge, confirmed connecting rooms, accessible rooms, baby cots, paid buffet breakfast, complimentary covered self-parking (no valet, EV charging, or in/out privileges), and pet-friendly rooms (<=20 kg, CNY 408.10 non-refundable fee, advance contact required). Deposit and luggage storage details require confirmation via ZUHHI_FO@hilton.com. Staff English is unconfirmed.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1215,14 +1215,14 @@
         ]
       },
       "actionable_steps_zh": [
-        "打车或导航请填写官网完整门牌「珠海市香洲区南湾南路 2989 号」；若经澳门或港珠澳大桥入境，可从湾仔口岸（约 1 公里）或港珠澳大桥珠海口岸（约 15 分钟车程）直接打车到店。",
-        "如需延迟退房或提前离店，请留意官网明示的 50% 房费罚则（延迟退房至 18:00 收半天房费含税）。",
-        "家庭出游可在线锁定 Confirmed Connecting Rooms 并向酒店预约免费婴儿床；携 20 公斤以内宠物入住务必提前致电 +86 756 828 2222 预订限量宠物房。",
+        "打车或导航请填写官网完整门牌「珠海市香洲区南湾南路2989号」。",
+        "如需延迟退房或提前离店，请留意官网明示的 50% 房费罚则（延迟退房至18:00收房费50%）。",
+        "家庭出游可在线锁定 Confirmed Connecting Rooms 并向酒店预约婴儿床；携 20 公斤以内宠物入住务必提前致电 +86 756 828 2222 预订限量宠物房。",
         "自驾住客注意官网注明室内免费停车不享有免费多次进出（in/out privileges）且无 EV 充电桩，出入前请向前台核对单次出场规则。"
       ],
       "actionable_steps_en": [
-        "Use the complete street address (No. 2989 Nanwan South Road, Xiangzhou District) for taxis/navigation; arrive by taxi from Wanzai Pier (~1 km) or HZMB Zhuhai Port (~15 min) as no airport shuttle operates.",
-        "Plan departures carefully—early departure and late check-out up to 18:00 each carry a 50% of one night's room and tax fee.",
+        "Use the complete street address (No. 2989 Nanwan South Road, Xiangzhou District) for taxis or navigation. No airport shuttle operates.",
+        "Plan departures carefully—early departure costs 50% of one night's room and tax, late checkout through 18:00 costs 50% of the room charge.",
         "Book Confirmed Connecting Rooms online and request baby cots ahead; contact +86 756 828 2222 in advance if reserving limited pet-friendly rooms (<=20 kg, CNY 408.10 non-refundable).",
         "If driving, note covered self-parking is complimentary but lacks in/out privileges, valet, and EV charging."
       ],
@@ -1245,7 +1245,7 @@
         "airport_hsr_shuttle": {
           "offered": false,
           "type": "not_offered",
-          "hubs_and_terminals": "No shuttle to Zhuhai Jinwan Airport (ZUH), Hong Kong International Airport (HKG), or Guangzhou Baiyun Airport (CAN); ~1 km from Wanzai Pier (5-min ferry to Macau), ~15 min drive to Hong Kong-Zhuhai-Macao Bridge",
+          "hubs_and_terminals": "No shuttle to ZUH, HKG or CAN",
           "advance_booking_notice": null,
           "fee_summary": null,
           "notes": "Official hilton.com confirms airport shuttles are not available."
@@ -1280,26 +1280,23 @@
         },
         "parking_policy": "Complimentary covered on-site self-parking; valet, EV charging, and in/out privileges are not available.",
         "pet_policy": "Small pets up to 20 kg allowed for a non-refundable fee of CNY 408.10; pet-friendly areas in lobby lounge, Sky Bar, and Chinese restaurant. Pet rooms are limited—contact hotel in advance.",
-        "english_service_signal": true
+        "english_service_signal": null,
+        "early_checkout_fee": "一晚房费与税费合计的50%",
+        "late_checkout_fee": "延迟至18:00收房费50%，税费另核实。",
+        "english_scope": "unspecified"
       },
       "sources": [
         {
           "url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/hotel-info/",
-          "publisher": "Hilton Worldwide",
+          "publisher": "希尔顿",
           "tier": "S1",
-          "excerpt": "Confirms minimum age 16, 50% early/late checkout (up to 6 PM) fees, Visa/MasterCard/Amex/Diners/JCB/UnionPay, and Executive Lounge/amenities."
-        },
-        {
-          "url": "https://www.hilton.com/en-gb/hotels/zuhhihi-hilton-zhuhai/hotel-info/",
-          "publisher": "Hilton Worldwide",
-          "tier": "S1",
-          "excerpt": "Confirms 3:00 PM check-in, 12:00 PM check-out, phone +86 756 828 2222, ZUHHI_FO@hilton.com, no airport shuttle (ZUH/HKG/CAN), free covered self-parking (no valet/EV/in-out), cots available, paid buffet breakfast, connecting/accessible rooms, and pet fee ¥408.10 (<=20 kg)."
+          "excerpt": "政策页列最低年龄16岁、提前离店及延迟退房不同收费口径、宠物限制。"
         },
         {
           "url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/",
           "publisher": "Hilton Worldwide",
           "tier": "S1",
-          "excerpt": "Confirms exact street address No. 2989 Nanwan South Road, Executive Lounge, ~1 km from Wanzai Pier, and ~15 min from HZMB."
+          "excerpt": "官网列南湾南路2989号和酒店联系方式。"
         }
       ],
       "conflicts": [
@@ -1307,7 +1304,9 @@
       ],
       "needs_recheck_fields": [
         "deposit_preauth_policy",
-        "free_luggage_storage"
+        "free_luggage_storage",
+        "late_checkout_tax",
+        "english_service_signal"
       ]
     },
     {
@@ -2915,8 +2914,8 @@
       "update_cadence": "quarterly",
       "title_zh": "广西崇左秘境丽世度假村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "LUX* Chongzuo, Guangxi — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "广西崇左秘境丽世度假村（大新县明仕村明仕河畔，53 间全套房及别墅）官方最新资料手册（2026-07-31 更新）确认入住 15:00、退房 12:00（PDF 原文写作 'Check out: 12 am' 实指正午 12:00），全房型配专属管家、220–240V 万能国际插座、USB 充电口、免费 Wi-Fi 及免费每日补充迷你吧。手册详列家庭入住上限（儿童定义为 3–11 岁，多数丽世套房/别墅最多 3 成人或 2 成人+2 儿童，单卧套房/湖景泳池套房上限 3 成人或 2 成人+1 儿童，加床另收费）、PLAY 儿童俱乐部（3–12 岁）、Current 全日餐厅早餐（07:30–11:00）与 AFLOAT 水上餐厅早餐（09:00–11:00，含素食标识）。官网预订条款确认通过 Planet Payment System 信用卡/借记卡担保；机场接送报价、具体外卡卡种、行李寄存、无障碍房、停车与宠物政策须联系 reservation@luxchongzuo.com 或 +86 771 3696 288 确认。",
-      "summary_en": "LUX* Chongzuo, Guangxi (Mingshi Village, Daxin County; 53 all-suite/villa resort) confirms 15:00 check-in and 12:00 noon check-out (factsheet prints '12 am' meaning noon), universal 220–240V electric sockets, USB ports, daily refilled minibar, and Butler service across all categories in its official factsheet PDF. Room sharing rules define children as ages 3–11 (base rate for 2 adults; paid extra beds; max 3 adults or 2 adults + 2 children in LUX*/Premier/Garden Pool Suites & Villas, or 2 adults + 1 child in One Bedroom/Lake Pool Suites), with PLAY kids club (ages 3–12) and breakfast at Current (07:30–11:00) and AFLOAT (09:00–11:00). Group T&Cs require card guarantee via Planet Payment System. Airport transfer fees from Nanning (NNG), card networks, luggage storage, accessibility, parking, and pet rules require confirmation via reservation@luxchongzuo.com or +86 771 3696 288.",
+      "summary_zh": "广西崇左秘境丽世度假村（大新县明仕村明仕河畔，53 间全套房及别墅）官网单卧套房页列15:00入住、12:00退房，其他房型另核实。全房型配专属管家、220–240V 万能国际插座、USB 充电口、免费 Wi-Fi 及免费每日补充迷你吧。手册详列家庭入住上限（儿童定义为 3–11 岁，多数丽世套房/别墅最多 3 成人或 2 成人+2 儿童，单卧套房/湖景泳池套房上限 3 成人或 2 成人+1 儿童，加床另收费）、PLAY 儿童俱乐部（3–12 岁）、Current 全日餐厅早餐（07:30–11:00）与 AFLOAT 水上餐厅早餐（09:00–11:00，含素食标识）。官网预订条款确认通过 Planet Payment System 信用卡/借记卡担保；机场接送报价、具体外卡卡种、行李寄存、无障碍房、停车与宠物政策须联系 reservation@luxchongzuo.com 或 +86 771 3696 288 确认。",
+      "summary_en": "LUX* Chongzuo, Guangxi (Mingshi Village, Daxin County; 53 all-suite/villa resort) lists 15:00 check-in and 12:00 check-out on the One Bedroom Suite page. Confirm other categories separately. The factsheet lists universal 220–240V electric sockets, USB ports, daily refilled minibar, and Butler service across all categories in its official factsheet PDF. Room sharing rules define children as ages 3–11 (base rate for 2 adults; paid extra beds; max 3 adults or 2 adults + 2 children in LUX*/Premier/Garden Pool Suites & Villas, or 2 adults + 1 child in One Bedroom/Lake Pool Suites), with PLAY kids club (ages 3–12) and breakfast at Current (07:30–11:00) and AFLOAT (09:00–11:00). Group T&Cs require card guarantee via Planet Payment System. Airport transfer fees from Nanning (NNG), card networks, luggage storage, accessibility, parking, and pet rules require confirmation via reservation@luxchongzuo.com or +86 771 3696 288.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -2940,7 +2939,7 @@
         "Use your included suite/villa Butler to book Detian Waterfall LUX* View Lounge half-day trips (09:30–17:00, chargeable) or Pool Villa floating breakfast; rooms include universal 220–240V sockets."
       ],
       "pitfalls_or_warnings": [
-        "官方英文 PDF 手册第 2 页将退房时间误印为 'Check out: 12 am'（实为正午 12:00），出发前请以预订确认单复核退房时刻。",
+        "原记录引用的PDF退房时刻与单卧套房网页表述有差异，订房时核对确认单。",
         "官网在线条款提示：未入住（No-show）或临期取消将从担保卡扣除全额房费；且非套票标准房价默认不含餐食与额外活动（须按预订方案核对早餐包含情况）。",
         "度假村位于边境乡村，夜间无便捷公共交通，务必提前衔接好往返南宁机场或崇左南站的交通。"
       ],
@@ -2953,8 +2952,8 @@
         "address_zh": "广西壮族自治区崇左市大新县明仕村",
         "address_en": "Mingshi Village, Daxin County, Chongzuo, Guangxi, China",
         "phone": "+86 771 3696 288",
-        "check_in_time": "15:00",
-        "check_out_time": "12:00",
+        "check_in_time": null,
+        "check_out_time": null,
         "min_check_in_age": null,
         "airport_hsr_shuttle": {
           "offered": null,
@@ -2991,14 +2990,18 @@
         },
         "parking_policy": null,
         "pet_policy": null,
-        "english_service_signal": true
+        "english_service_signal": null,
+        "one_bedroom_suite_times": {
+          "check_in": "15:00",
+          "check_out": "12:00"
+        }
       },
       "sources": [
         {
           "url": "https://factsheets.theluxcollective.com/LRH/china/luxchongzuo/LUXChongzuo_EN.pdf",
           "publisher": "The Lux Collective (LUX* Resorts & Hotels)",
           "tier": "S1",
-          "excerpt": "Official resort factsheet (updated July 31, 2026) confirms 53 suites/villas, 3 pm check-in / 12 noon check-out, room-sharing caps (child 3–11, 2 adults base rate, extra bed fee), Butler service, universal 220–240V sockets, Current (07:30–11:00) & AFLOAT (09:00–11:00) breakfast, PLAY kids club (3–12), car rental, and NNG arrival hub."
+          "excerpt": "原记录所引手册，退房时间表述待核。"
         },
         {
           "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/contact-us",
@@ -3011,10 +3014,16 @@
           "publisher": "The Lux Collective",
           "tier": "S1",
           "excerpt": "Confirms Planet Payment System card guarantee/prepayment, bank transfer option, and full-stay debit for no-show or last-minute cancellation."
+        },
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/suites-villas/one-bedroom-suite",
+          "publisher": "LUX* Chongzuo",
+          "tier": "S1",
+          "excerpt": "单卧套房页列15:00入住和12:00退房。"
         }
       ],
       "conflicts": [
-        "Official PDF factsheet prints 'Check out: 12 am' on page 2 (apparent typo for 12:00 noon); travelers should reconfirm check-out time on their booking confirmation."
+        "原记录转述PDF为12 am，本次未能读取该PDF。单卧套房页面为12:00，其他房型应向酒店确认。"
       ],
       "needs_recheck_fields": [
         "min_check_in_age",
@@ -3025,7 +3034,10 @@
         "connecting_rooms",
         "executive_lounge",
         "parking_policy",
-        "pet_policy"
+        "pet_policy",
+        "check_in_time",
+        "check_out_time",
+        "english_service_signal"
       ]
     },
     {

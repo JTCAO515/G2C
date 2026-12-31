@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave242-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f242.food_and_allergens.protein-latte",
+      "domain": "food_and_allergens",
+      "subtopic": "protein_latte",
+      "cities": [
+        "nationwide"
+      ],
+      "tags": [
+        "中国内地",
+        "Mainland China",
+        "星巴克高蛋白拿铁PRO",
+        "Starbucks High Protein Latte PRO"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克高蛋白拿铁PRO｜0乳糖牛乳",
+      "title_en": "Starbucks High Protein Latte PRO · Lactose-free milk",
+      "summary_zh": "星巴克中国2026年4月介绍的高蛋白拿铁PRO使用0乳糖牛乳，含原生乳蛋白。要避开牛乳，先问能否换基底及其他配料。",
+      "summary_en": "Starbucks China describes the High Protein Latte PRO as made with lactose-free cow’s milk containing milk protein. Ask about alternatives and other ingredients if avoiding dairy.",
+      "applicability": {
+        "who": "在中国内地安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "星巴克高蛋白拿铁PRO｜0乳糖牛乳",
+          "品牌列0乳糖牛乳"
+        ],
+        "limitations": [
+          "不能由0乳糖推断无奶，换配及共用器具另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这款可以换成植物奶吗？其他配料含牛奶吗？",
+        "不能由0乳糖推断无奶，换配及共用器具另核。"
+      ],
+      "actionable_steps_en": [
+        "Can you use plant milk? Do any other ingredients contain dairy?",
+        "Show staff in Chinese: \"这款可以换成植物奶吗？其他配料含牛奶吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能由0乳糖推断无奶，换配及共用器具另核。"
+      ],
+      "structured_facts": {
+        "scope": "星巴克高蛋白拿铁PRO｜0乳糖牛乳",
+        "details": [
+          "品牌列0乳糖牛乳",
+          "仍含乳蛋白，需另问换配"
+        ],
+        "show_staff_zh": "这款可以换成植物奶吗？其他配料含牛奶吗？",
+        "staff_question_en": "Can you use plant milk? Do any other ingredients contain dairy?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www-static.chinacdn.starbucks.com.cn/about/news/starbucks-high-protein-latte-pro/",
+          "publisher": "星巴克中国",
+          "excerpt": "6.0高蛋白0乳糖牛乳",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f242.food_and_allergens.chocolate-cream",
+      "domain": "food_and_allergens",
+      "subtopic": "chocolate_cream",
+      "cities": [
+        "nationwide"
+      ],
+      "tags": [
+        "中国内地",
+        "Mainland China",
+        "星巴克经典巧克力饮品",
+        "Starbucks Signature Chocolate"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克经典巧克力饮品｜去奶油后的基底",
+      "title_en": "Starbucks Signature Chocolate · Milk under the topping",
+      "summary_zh": "中国菜单把经典巧克力饮品列为热或冷，描述中有蒸奶、巧克力风味酱和稀奶油。去掉顶层奶油仍须核对基底和酱料。",
+      "summary_en": "The Chinese menu lists hot and cold Signature Chocolate and describes steamed milk, chocolate sauce and whipped cream. Check the base and sauce even if skipping the topping.",
+      "applicability": {
+        "who": "在中国内地安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "星巴克经典巧克力饮品｜去奶油后的基底",
+          "介绍另列蒸奶"
+        ],
+        "limitations": [
+          "菜单未列两种温度的完整配方或可替换选项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去掉奶油后，底下用什么奶？巧克力酱含乳吗？",
+        "菜单未列两种温度的完整配方或可替换选项。"
+      ],
+      "actionable_steps_en": [
+        "What milk is in the base without the cream? Does the chocolate sauce contain dairy?",
+        "Show staff in Chinese: \"去掉奶油后，底下用什么奶？巧克力酱含乳吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "菜单未列两种温度的完整配方或可替换选项。"
+      ],
+      "structured_facts": {
+        "scope": "星巴克经典巧克力饮品｜去奶油后的基底",
+        "details": [
+          "介绍另列蒸奶",
+          "巧克力风味酱和改配需确认"
+        ],
+        "show_staff_zh": "去掉奶油后，底下用什么奶？巧克力酱含乳吗？",
+        "staff_question_en": "What milk is in the base without the cream? Does the chocolate sauce contain dairy?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/signature-chocolate-beverage/signature-chocolate-beverage/",
+          "publisher": "星巴克中国",
+          "excerpt": "巧克力风味酱在蒸奶中",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

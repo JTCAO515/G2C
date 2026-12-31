@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave230-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s230.accessibility_senior_solo.park-rental",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "dongguan_park_rental",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞公园无障碍设施和轮椅租借",
+      "title_en": "Dongguan park wheelchair access",
+      "summary_zh": "东莞公园管理办法列公园出入口、主要园路等应设无障碍设施。轮椅及婴儿车租借属于鼓励有条件公园提供的服务。",
+      "summary_en": "Dongguan park rules require accessibility features at entrances and along main paths. Wheelchair and stroller rentals are encouraged where feasible.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "市内公园出行"
+        ],
+        "limitations": [
+          "不保证每园可租"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向具体公园核实租借点。"
+      ],
+      "actionable_steps_en": [
+        "Ask the park where rentals are available."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每园可租"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市内公园出行",
+        "details": [
+          "出入口及主园路应设无障碍设施",
+          "轮椅租借为有条件提供"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dg.gov.cn/zwgk/zfxxgkml/szfbgs/zcwj/gz/content/post_3449969.html",
+          "publisher": "东莞市人民政府",
+          "tier": "S1",
+          "excerpt": "东莞公园管理办法列公园出入口、主要园路等应设无障碍设施。轮椅及婴儿车租借属于鼓励有条件公园提供的服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞公园无障碍设施和轮椅租借",
+        "Dongguan park wheelchair access"
+      ]
+    },
+    {
+      "id": "cdx_s230.accessibility_senior_solo.senior-card",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "dongguan_senior_card",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞敬老卡停发后旧卡还能用吗",
+      "title_en": "Dongguan senior card replacement",
+      "summary_zh": "2026年12月1日起停发传统敬老卡，已持有的有效卡仍可用。失效或遗失不再补发传统卡，符合条件者按社保敬老卡流程申领。",
+      "summary_en": "From 1 December 2026, Dongguan no longer issues traditional senior cards. Valid existing cards remain usable. Eligible applicants replace lost or invalid cards through the social security card process.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "已持传统敬老卡的市民"
+        ],
+        "limitations": [
+          "不推断外国游客具备申领资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "遗失后向民政窗口核办理资格。"
+      ],
+      "actionable_steps_en": [
+        "Confirm replacement eligibility with the local office."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断外国游客具备申领资格"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "已持传统敬老卡的市民",
+        "details": [
+          "有效旧卡继续使用",
+          "遗失不再补传统卡"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mzj.dg.gov.cn/zfxxgkml/qt/tzgg/content/post_4611651.html",
+          "publisher": "东莞市民政局",
+          "tier": "S1",
+          "excerpt": "2026年12月1日起停发传统敬老卡，已持有的有效卡仍可用。失效或遗失不再补发传统卡，符合条件者按社保敬老卡流程申领。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞敬老卡停发后旧卡还能用吗",
+        "Dongguan senior card replacement"
+      ]
+    }
+  ]
+}

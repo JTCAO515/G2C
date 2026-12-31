@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave226-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f226.services_channels.handan-road-help",
+      "domain": "services_channels",
+      "subtopic": "handan_road_help",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "沿着高速看邯郸",
+        "Handan motorway services"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沿着高速看邯郸｜查服务区充电桩",
+      "title_en": "Handan motorway services · Charging status",
+      "summary_zh": "2026年8月平台上线信息列微信小程序沿着高速看邯郸，亦可从邯郸高速公众号的畅游邯郸进入。出行服务列服务区充电桩状态查询。",
+      "summary_en": "Search WeChat for 沿着高速看邯郸 or use the 畅游邯郸 menu in the Handan Expressway account. The travel services section lists service-area charger status.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "沿着高速看邯郸｜查服务区充电桩",
+          "沿着高速看邯郸小程序或邯郸高速菜单"
+        ],
+        "limitations": [
+          "状态供出发前参考，实际空位和兼容性另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这个服务区的充电桩现在能用吗？",
+        "状态供出发前参考，实际空位和兼容性另核。"
+      ],
+      "actionable_steps_en": [
+        "Are the chargers at this service area working now?",
+        "Show staff in Chinese: \"这个服务区的充电桩现在能用吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "状态供出发前参考，实际空位和兼容性另核。"
+      ],
+      "structured_facts": {
+        "scope": "沿着高速看邯郸｜查服务区充电桩",
+        "details": [
+          "沿着高速看邯郸小程序或邯郸高速菜单",
+          "可查服务区充电桩状态"
+        ],
+        "show_staff_zh": "这个服务区的充电桩现在能用吗？",
+        "staff_question_en": "Are the chargers at this service area working now?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtj.xuancheng.gov.cn/News/show/1726441.html",
+          "publisher": "宣城市交通运输局",
+          "excerpt": "用户可在微信直接搜索“沿着高速看邯郸”小程序，也可通过“邯郸高速”微信公众号底部菜单栏“畅游邯郸”进入平台。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f226.services_channels.guide-complaint",
+      "domain": "services_channels",
+      "subtopic": "guide_complaint",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "邯郸旅游",
+        "Handan tours"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "邯郸旅游｜导游强制消费反馈",
+      "title_en": "Handan tours · Reporting forced purchases",
+      "summary_zh": "河北文旅厅2026年3月专项公告列导游违规及强制消费服务电话。邯郸在附件第11项，当前受理时段及范围另核。",
+      "summary_en": "Hebei’s March 2026 notice on guide misconduct and forced shopping lists a local service phone number for Handan at item 11. Check whether the reporting channel is still active.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "邯郸旅游｜导游强制消费反馈",
+          "河北文旅厅专项公告涵盖导游乱象及强制消费"
+        ],
+        "limitations": [
+          "专项公告只作本地渠道线索，当前受理范围与时段另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我想反映旅游购物问题，应该联系哪个窗口？",
+        "专项公告只作本地渠道线索，当前受理范围与时段另核。"
+      ],
+      "actionable_steps_en": [
+        "Which office handles complaints about forced shopping?",
+        "Check whether the special reporting channel is still accepting complaints and when it is staffed."
+      ],
+      "pitfalls_or_warnings": [
+        "专项公告只作本地渠道线索，当前受理范围与时段另核。"
+      ],
+      "structured_facts": {
+        "scope": "邯郸旅游｜导游强制消费反馈",
+        "details": [
+          "河北文旅厅专项公告涵盖导游乱象及强制消费",
+          "附件按市列邯郸项"
+        ],
+        "show_staff_zh": "我想反映旅游购物问题，应该联系哪个窗口？",
+        "staff_question_en": "Which office handles complaints about forced shopping?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2026-03-27/584763.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "社会各界针对以上14个方面问题可以通过设立的服务电话进行反映。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f226.services_channels.handan-guide",
+      "domain": "services_channels",
+      "subtopic": "handan_guide",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "自游邯郸",
+        "Handan visitor guide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "自游邯郸｜查景区导览和车位",
+      "title_en": "Handan visitor guide · Maps and parking",
+      "summary_zh": "河北文旅厅介绍自游邯郸微信小程序提供景区导览、文旅资讯及找车位服务，可在抵达前查目的地。",
+      "summary_en": "The provincial tourism guide identifies the 自游邯郸 WeChat mini program for attraction guides, tourism updates and parking information.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "自游邯郸｜查景区导览和车位",
+          "自游邯郸为微信小程序"
+        ],
+        "limitations": [
+          "平台介绍未核实语言覆盖、每个车位的实时状态或支付方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这个景区有中文导览图吗？",
+        "平台介绍未核实语言覆盖、每个车位的实时状态或支付方式。"
+      ],
+      "actionable_steps_en": [
+        "Is there a Chinese map of this attraction?",
+        "Show staff in Chinese: \"这个景区有中文导览图吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "平台介绍未核实语言覆盖、每个车位的实时状态或支付方式。"
+      ],
+      "structured_facts": {
+        "scope": "自游邯郸｜查景区导览和车位",
+        "details": [
+          "自游邯郸为微信小程序",
+          "介绍列景区导览和找车位"
+        ],
+        "show_staff_zh": "这个景区有中文导览图吗？",
+        "staff_question_en": "Is there a Chinese map of this attraction?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-12-18/583578.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "“自游邯郸”微信小程序可以为游客提供购门票、订酒店、找车位、买文创等服务，以及最新文旅资讯、景区导览等信息。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

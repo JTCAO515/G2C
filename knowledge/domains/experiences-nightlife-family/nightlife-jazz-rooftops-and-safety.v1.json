@@ -199,40 +199,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "北京国贸CBD高空观景酒吧：云·酷 Atmosphere（80层）与 Migas Mercado 露台",
-      "title_en": "Beijing CBD High-Altitude & Rooftop Bars: Atmosphere (80F) & Migas Mercado Terrace",
-      "summary_zh": "北京最具代表性的正规天际线酒吧集中在国贸CBD：国贸大酒店80层的云·酷（Atmosphere）为北京最高室内云端酒吧，可俯瞰央视总部大楼与京城全景，执行商务休闲着装规范；同在国贸商城北区东翼7层的 Migas Mercado 则提供大型露天CBD观景露台与地中海餐酒氛围。",
-      "summary_en": "Beijing's premier skyline lounges anchor the Guomao CBD: Atmosphere on Level 80 of China World Summit Wing is Beijing's highest bar with panoramic views of the CCTV Tower under a strict smart-casual dress code, while Migas Mercado on Level 7 of China World Mall North Zone offers an expansive open-air rooftop terrace with tapas and DJ nights.",
+      "title_zh": "北京国贸大酒店80层云·酷 Atmosphere",
+      "title_en": "Atmosphere at China World Summit Wing, Beijing",
+      "summary_zh": "北京国贸大酒店云·酷位于建国门外大街1号80层，提供城市景观。酒店要求商务休闲着装，不穿短裤或拖鞋。营业及收档时间请向酒店确认。",
+      "summary_en": "Atmosphere at China World Summit Wing is on Level 80 at 1 Jianguomenwai Avenue, Beijing. It offers skyline views. The hotel requires smart casual attire and prohibits shorts and slippers. Confirm closing time with the hotel.",
       "applicability": {
         "who": "注重环境安全、接受高端酒店/商业体价位的外籍商务及休闲旅客",
-        "when": "日落前至午夜；云·酷每日 17:00-00:00，Migas Mercado 每日 11:30 至次日 01:00/02:00",
+        "when": "预约前确认营业时间。",
         "conditions": [
-          "云·酷严格执行 Smart Casual 着装（谢绝短裤、凉鞋与拖鞋）",
-          "周末与日落靠窗位建议提前订座"
+          "商务休闲着装，不穿短裤或拖鞋。",
+          "如想靠窗观景，先询问座位安排。"
         ],
         "limitations": [
-          "高端酒店酒吧普遍加收服务费及税费，具体比例以账单与现场菜单为准",
-          "冬季户外露台受气温与风力限制可能部分关闭"
+          "消费、费用及支付方式按酒店确认。"
         ]
       },
       "actionable_steps_zh": [
-        "前往云·酷 Atmosphere（朝阳区建国门外大街1号国贸大酒店80层）：穿着长裤与包头鞋，避免短裤或人字拖，提前通过酒店官方渠道预约 18:00–20:00 日落靠窗位。",
-        "前往露天露台：选择国贸商城北区东翼7层 NL7003 的 Migas Mercado，春夏秋三季可于傍晚享受户外CBD灯光与餐饮。",
-        "两处均接受国际信用卡（Visa/Mastercard）及绑定国际卡的支付宝/微信支付，且无强迫消费风险。",
-        "地铁1号线/10号线国贸站直达，深夜离开可在国贸大酒店大堂礼宾门前有序排队乘坐正规出租车或网约车。"
+        "前往国贸大酒店80层云·酷，按商务休闲要求着装。",
+        "询问可订座位、营业时段及支付方式。",
+        "离店前核实返程交通。"
       ],
       "actionable_steps_en": [
-        "For Atmosphere (Level 80, China World Summit Wing, No. 1 Jianguomenwai Ave, Chaoyang District), dress smart casual (no shorts, sandals, or flip-flops) and reserve window tables ahead for sunset (18:00–20:00).",
-        "For an open-air terrace facing the CBD skyline, visit Migas Mercado (Suite NL7003, 7F East Sector, North Zone, China World Mall, No. 1 Jianguomenwai Ave).",
-        "Both venues accept major international credit cards as well as Alipay/WeChat Pay with transparent menu pricing.",
-        "Arrive via Beijing Metro Line 1 or 10 (Guomao Station), and depart late at night via hotel-doorman taxis or DiDi pick-up at the hotel lobby."
+        "Visit Atmosphere on Level 80 of China World Summit Wing in smart casual dress.",
+        "Confirm seating, hours and payment options with the hotel.",
+        "Check your return transport before leaving."
       ],
       "pitfalls_or_warnings": [
-        "云·酷 Atmosphere 对着装审查较严，穿着运动短裤或拖鞋会被礼貌拒入。",
-        "国贸商城北区与南区通道复杂，前往 Migas Mercado 请认准“北区东翼7层”标识，避免走错楼宇。"
+        "不要穿短裤或拖鞋。",
+        "官网结束时刻写作12pm，订位时确认实际收档时间。"
       ],
       "structured_facts": {
         "venues": [
@@ -241,40 +238,26 @@
             "name_en": "Atmosphere (China World Summit Wing)",
             "address_zh": "北京市朝阳区建国门外大街1号国贸大酒店80层",
             "address_en": "Level 80, China World Summit Wing, No. 1 Jianguomenwai Avenue, Chaoyang District, Beijing",
-            "hours": "Daily 17:00-00:00",
-            "dress_code": "Smart casual (strictly no shorts, sandals, or flip-flops)",
-            "minimum_spend_cny": null
-          },
-          {
-            "name_zh": "Migas Mercado（国贸商城北区7层）",
-            "name_en": "Migas Mercado",
-            "address_zh": "北京市朝阳区建国门外大街1号国贸商城北区东翼7层NL7003",
-            "address_en": "Suite NL7003, 7F East Sector, North Zone, China World Mall, No. 1 Jianguomenwai Avenue, Chaoyang District, Beijing",
-            "hours": "Sun-Thu 11:30-01:00; Fri-Sat 11:30-02:00",
-            "dress_code": "Casual chic / Smart casual",
+            "hours": null,
+            "dress_code": "Smart casual. No shorts or slippers.",
             "minimum_spend_cny": null
           }
         ],
-        "foreign_cards_accepted": true
+        "foreign_cards_accepted": null
       },
       "sources": [
         {
           "url": "https://www.shangri-la.com/beijing/chinaworldsummitwing/dining/bars-lounges/atmosphere/",
-          "publisher": "Shangri-La Hotels (Official)",
+          "publisher": "香格里拉酒店",
           "tier": "S1",
-          "excerpt": "Atmosphere on Level 80 of China World Summit Wing operates daily 5:00 PM to 12:00 AM with a smart casual dress code prohibiting shorts, sandals, and flip-flops."
-        },
-        {
-          "url": "https://www.therooftopguide.com/rooftop-bars-in-beijing/migas.html",
-          "publisher": "The Rooftop Guide",
-          "tier": "S3",
-          "excerpt": "Migas Mercado on the 7th floor of China World Mall North Zone operates Sun-Thu 11:30-01:00 and Fri-Sat 11:30-02:00 with an expansive CBD rooftop terrace."
+          "excerpt": "云·酷在80层，商务休闲，禁短裤与拖鞋。页面营业结束时刻写12pm。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
         "venues[0].minimum_spend_cny",
-        "venues[1].minimum_spend_cny"
+        "venues[0].hours",
+        "foreign_cards_accepted"
       ]
     },
     {
@@ -490,36 +473,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "广州珠江夜生活：柏悦70层悦吧（The Roof Bar）、琶醍啤酒文化区与 JZ Club 广州",
-      "title_en": "Guangzhou Nightlife: The Roof Bar (Park Hyatt 70F), Party Pier & JZ Club Guangzhou",
-      "summary_zh": "广州夜间体验围绕珠江与广州塔展开：珠江新城广州柏悦酒店70层的悦吧（The Roof Bar）提供高空鸡尾酒、每晚现场乐队与直面广州塔视野；海珠区珠江南岸的琶醍（Party Pier，磨碟沙大街118号）由原珠江啤酒厂改建，聚集连片江景酒吧与啤酒桶造型的 JZ Club 广州。",
-      "summary_en": "Guangzhou's nightlife centers on the Pearl River and Canton Tower: The Roof Bar on Level 70 of Park Hyatt Guangzhou offers high-altitude cocktails, nightly live bands, and Canton Tower panoramas, while Party Pier along the south bank in Haizhu District (former Pearl River Brewery) hosts walkable riverfront bars and JZ Club Guangzhou.",
+      "title_zh": "广州珠江夜游：柏悦70层悦吧与琶醍啤酒文化创意艺术区",
+      "title_en": "Guangzhou Pearl River evenings: Park Hyatt The Roof Bar and Party Pier",
+      "summary_zh": "广州柏悦悦吧在华夏路16号酒店70层，露台可看广州塔和珠江，设现场乐队。海珠区琶醍啤酒文化创意艺术区由原珠江啤酒厂改造，园区免费、全天开放。具体商户另核。",
+      "summary_en": "The Roof Bar on Level 70 of Park Hyatt Guangzhou at 16 Huaxia Road has a terrace overlooking Canton Tower and the Pearl River, with live music. Party Pier in Haizhu occupies the former brewery site. The public district is open all day and free. Check individual venues separately.",
       "applicability": {
         "who": "希望在安全、开阔且视野极佳的江景/高空环境小酌的外籍旅客",
         "when": "全年晚间；柏悦悦吧 18:00 开门，现场乐队通常 21:00/21:30 开始",
         "conditions": [
-          "柏悦70层户外露台受台风或雷雨天气影响可能临时关闭",
-          "琶醍适合傍晚乘海珠有轨电车沿江前往并一路漫步"
+          "悦吧要求商务休闲着装，禁酒店拖鞋及浴袍。",
+          "琶醍园区内各商户时段不同。"
         ],
         "limitations": [
-          "琶醍各独立酒吧营业时间与演期不同，建议现场查看门口酒牌价格再落座",
-          "广州塔本身观景台约 22:30 停止运营，深夜看塔宜在对岸或高空酒店吧"
+          "单独核实商户营业时间、价格和演出情况。",
+          "露台开放安排受天气影响，先确认座位。"
         ]
       },
       "actionable_steps_zh": [
         "高空观塔首选：前往广州柏悦酒店70层 The Roof Bar（天河区珠江新城华夏路16号；饮品周日至周四 18:00–01:00，周五至周六 18:00–02:00；现场乐队周日至周四 21:00–00:40，周五至周六 21:30–01:10）。",
-        "江边微风与爵士：前往海珠区磨碟沙大街118号琶醍啤酒文化创意艺术区（Party Pier），可探访毗邻珠啤博物馆的 JZ Club 广州（通常约 19:00–02:00 营业）及江畔餐吧。",
-        "若想先晚餐再小酌，珠江新城天汇广场 IGC L505/L603 的 Morton's Grille 提供江景露台牛排与酒吧时段（营业至 22:00–23:30）。",
-        "夜间返回可从琶醍主入口或柏悦酒店大堂呼叫滴滴，珠江新城与海珠滨江晚间网约车充足。"
+        "到海珠区磨碟沙大街118号琶醍，公共园区全天免费，具体酒吧和音乐场次另核。",
+        "核实座位安排、服务费和支付方式。",
+        "离店前确认夜间返程交通。"
       ],
       "actionable_steps_en": [
         "For elevated Canton Tower views, visit The Roof Bar at Park Hyatt Guangzhou (70F, 16 Huaxia Road, Zhujiang New Town; drinks Sun–Thu 18:00–01:00, Fri–Sat 18:00–02:00; live band sets Sun–Thu 21:00–00:40, Fri–Sat 21:30–01:10).",
-        "For casual riverside bar-hopping and live jazz, head to Party Pier (118 Modiesha Street, Haizhu District), home to open-air river terraces and JZ Club Guangzhou (typically 19:00–02:00).",
-        "Pair evening drinks with dinner at nearby Zhujiang New Town malls like IGC before heading up to hotel lounges.",
-        "Exit late at night via DiDi from Party Pier's main road entrance or Park Hyatt's porte-cochere."
+        "Visit Party Pier at 118 Modiesha Street in Haizhu. The district is free and open all day. Check individual bar hours and music schedules.",
+        "Confirm seating, service charges and payment options.",
+        "Check late-night transport before leaving."
       ],
       "pitfalls_or_warnings": [
         "琶醍部分酒吧区临江且周末音乐声较大，结账前核对清楚桌台最低消费与酒水单价。",
@@ -535,14 +518,14 @@
             "hours": "Sun-Thu 18:00-01:00; Fri-Sat 18:00-02:00 (snacks 18:00-24:00; live band Sun-Thu 21:00-00:40, Fri-Sat 21:30-01:10)"
           },
           {
-            "name_zh": "琶醍啤酒文化创意艺术区 & JZ Club 广州",
-            "name_en": "Party Pier & JZ Club Guangzhou",
+            "name_zh": "琶醍啤酒文化创意艺术区",
+            "name_en": "Party Pier",
             "address_zh": "广州市海珠区磨碟沙大街118号",
             "address_en": "118 Modiesha Street, Haizhu District, Guangzhou",
-            "hours": "JZ Club typically 19:00-02:00; waterfront strip active evening to late night"
+            "hours": "Outdoor district open all day. Check individual venues."
           }
         ],
-        "foreign_cards_accepted_at_hotel_bars": true
+        "foreign_cards_accepted_at_hotel_bars": null
       },
       "sources": [
         {
@@ -552,15 +535,15 @@
           "excerpt": "Official hours for The Roof Bar on 70F: beverages Sun-Thu 18:00-01:00, Fri-Sat 18:00-02:00; live band Sun-Thu 21:00-00:40, Fri-Sat 21:30-01:10."
         },
         {
-          "url": "https://guangzhouinsider.info/places/party-pier/",
-          "publisher": "Guangzhou Insider",
-          "tier": "S3",
-          "excerpt": "Covers Party Pier on the Pearl River south bank built around the historic Pearl River Brewery site with Canton Tower views."
+          "url": "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/yxdk/content/post_10538113.html",
+          "publisher": "广州市海珠区人民政府",
+          "tier": "S1",
+          "excerpt": "琶醍旧厂区改造，全天免费，地址为磨碟沙大街118号。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "venues[1].hours"
+        "foreign_cards_accepted_at_hotel_bars"
       ]
     },
     {
@@ -573,40 +556,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "深圳夜生活精选：华侨城 B10 现场、OIL 地下电子乐、福田高空吧（MO Bar/柏悦）与蛇口海上世界",
-      "title_en": "Shenzhen Nightlife: OCT-LOFT B10 Live, OIL Club, Futian Sky Bars (MO Bar / The Attic) & Shekou Sea World",
-      "summary_zh": "深圳夜间文化兼具先锋独立音乐与摩天云端酒吧：南山华侨城创意园内的 B10 现场（B10 Live）是华南顶级独立音乐与爵士音乐节场地；福田车公庙片区的 OIL Club 主打非商业地下电子乐；高端云端小酌可选深业上城79层深圳文华东方 MO Bar 或平安金融中心南塔48层柏悦 The Attic；南山蛇口海上世界及蛇口希尔顿 Eden Garden 则适合国际化海滨微风夜生活。",
-      "summary_en": "Shenzhen pairs boundary-pushing live music with soaring luxury sky bars: B10 Live in OCT-LOFT leads southern China's indie and jazz scene (hosting the OCT-LOFT Jazz Festival), OIL Club in Futian champions underground electronic music, MO Bar (79F Mandarin Oriental) and The Attic (48F Park Hyatt) deliver Futian CBD skyline cocktails, and Shekou Sea World plus Hilton Shekou's Eden Garden offer relaxed coastal nightlife.",
+      "title_zh": "深圳音乐现场与酒店酒吧：B10、MO Bar、The Attic和Eden Garden",
+      "title_en": "Shenzhen live music and hotel bars: B10, MO Bar, The Attic and Eden Garden",
+      "summary_zh": "南山华侨城创意文化园的B10现场按演出日程开放。深圳文华东方MO Bar位于79层，限18岁及以上。深圳柏悦The Attic每日17:30至次日2:00。蛇口希尔顿南海酒店Eden Garden设室内外座位。",
+      "summary_en": "B10 Live in Nanshan’s OCT-LOFT follows an event schedule. MO Bar on Level 79 of Mandarin Oriental Shenzhen welcomes guests aged 18 and above. The Attic at Park Hyatt Shenzhen opens daily 17:30–02:00. Eden Garden at Hilton Shenzhen Shekou Nanhai offers indoor and outdoor seating.",
       "applicability": {
-        "who": "对独立音乐、地下电子乐、精调鸡尾酒或海滨露天酒吧感兴趣的外籍旅客",
-        "when": "全年晚间；MO Bar 周日至周四 18:00–01:00、周五至周六 18:00–02:00；Eden Garden 17:00–00:00/01:00",
+        "who": "计划在深圳看演出或前往酒店酒吧的旅客",
+        "when": "按演出日程及酒店营业时间规划。",
         "conditions": [
-          "B10 Live 与 OIL Club 按具体演出/DJ 阵容售票，出行前需先查日程并购票",
-          "MO Bar 窗边/卡座与 The Attic 晚间建议提前订座并遵循商务休闲着装"
+          "B10查看当日演出及购票安排。",
+          "MO Bar限18岁及以上，高脚桌按余位入座，指定沙发及VIP卡座需最低消费及订金。"
         ],
         "limitations": [
-          "B10 并非每晚均有演出，仅在有排期日程时开放入场",
-          "MO Bar 窗边卡座可能设有最低消费，散台一般可 walk-in"
+          "B10按活动安排开放。",
+          "The Attic要求商务休闲着装。"
         ]
       },
       "actionable_steps_zh": [
-        "看独立/爵士现场：先查阅 B10 现场官网（b10live.cn）或秀动排期，下午先逛南山区华侨城创意园（OCT-LOFT）设计书店与画廊，晚间直奔演出。",
-        "听地下电子乐：前往福田区车公庙附近的 OIL Club，行前查好当晚 DJ 排期，避开传统商业拼桌夜店。",
-        "云端鸡尾酒：前往福田区皇岗路5001号深业上城A座79层深圳文华东方 MO Bar（18:00–01:00/02:00），或益田路5023号深圳柏悦48层 The Attic。",
-        "蛇口海滨夜游：乘地铁至海上世界站，在海上世界广场体验 The Terrace（11:30–02:00，通常约 22:00 起有现场乐队）或移步望海路1177号蛇口希尔顿南海酒店 Eden Garden（17:00–00:00/01:00）。"
+        "在B10官网查看演出安排，按日期前往华侨城创意文化园。",
+        "MO Bar周日至周四18:00至次日1:00，周五、周六至次日2:00，先确认座位。",
+        "深圳柏悦The Attic位于福田区益田路5023号酒店内，商务休闲着装。",
+        "蛇口希尔顿南海酒店Eden Garden位于望海路1177号，周日至周四17:00至午夜，周五、周六至次日1:00。"
       ],
       "actionable_steps_en": [
-        "For indie, experimental, or jazz gigs, check the schedule on b10live.cn or ShowStart, spend the afternoon at OCT-LOFT galleries/cafes, and stay for an evening show at B10 Live.",
-        "For non-commercial underground techno/house/bass music, check the lineup at OIL Club near Chegongmiao in Futian District.",
-        "For skyline cocktails in Futian, visit MO Bar (79F, Block A, UpperHills, 5001 Huanggang Rd; Sun–Thu 18:00–01:00, Fri–Sat 18:00–02:00) or The Attic at Park Hyatt Shenzhen (48F, 5023 Yitian Rd).",
-        "In Shekou (Nanshan), head to Sea World Square for live bands at The Terrace (daily 11:30–02:00) or waterfront cocktails at Eden Garden (Hilton Shenzhen Shekou Nanhai, 1177 Wanghai Rd; Sun–Thu 17:00–00:00, Fri–Sat 17:00–01:00)."
+        "Check b10live.cn for events at OCT-LOFT.",
+        "MO Bar opens 18:00–01:00 Sunday–Thursday and 18:00–02:00 Friday–Saturday. Check availability.",
+        "The Attic is at Park Hyatt Shenzhen, 5023 Yi Tian Road, Futian. Dress smart casual.",
+        "Eden Garden at Hilton Shenzhen Shekou Nanhai, 1177 Wanghai Road, opens 17:00–midnight Sunday–Thursday and 17:00–01:00 Friday–Saturday."
       ],
       "pitfalls_or_warnings": [
-        "前往深圳与香港过关当日若需深夜返港，注意多数陆路口岸夜间关闭（皇岗口岸为24小时通关口岸），合理安排饮酒返程时间。",
-        "B10 现场与 OIL Club 热门场次常提前售罄，切勿临时到场碰运气。"
+        "跨境返程前核实当天口岸开放和交通安排。",
+        "演出和卡座先核实余量及消费条件。"
       ],
       "structured_facts": {
         "venues": [
@@ -618,22 +601,18 @@
             "hours": "Event-based schedule"
           },
           {
-            "name_zh": "OIL Club",
-            "name_en": "OIL Club",
-            "district": "Futian District (near Chegongmiao)",
-            "hours": "Event-based late-night club schedule"
-          },
-          {
             "name_zh": "MO Bar（深圳文华东方酒店79层）",
             "name_en": "MO Bar (Mandarin Oriental, Shenzhen)",
-            "address_zh": "深圳市福田区皇岗路5001号深业上城A座79层",
-            "hours": "Sun-Thu 18:00-01:00; Fri-Sat 18:00-02:00"
+            "address_zh": "深圳文华东方酒店79层",
+            "hours": "Sun-Thu 18:00-01:00; Fri-Sat 18:00-02:00",
+            "entry": "18+ only. High-top seats subject to availability. Selected sofas and VIP booths require a minimum spend and deposit."
           },
           {
-            "name_zh": "The Attic（深圳柏悦酒店48层）",
+            "name_zh": "The Attic（深圳柏悦酒店）",
             "name_en": "The Attic (Park Hyatt Shenzhen)",
-            "address_zh": "深圳市福田区益田路5023号48层",
-            "hours": "Evening (confirm seasonal times with hotel)"
+            "address_zh": "深圳市福田区益田路5023号深圳柏悦酒店",
+            "hours": "Daily 17:30–02:00",
+            "dress_code": "Smart casual"
           },
           {
             "name_zh": "Eden Garden（深圳蛇口希尔顿南海酒店）",
@@ -652,15 +631,15 @@
         },
         {
           "url": "https://www.mandarinoriental.com/en/shenzhen/futian/dine/mo-bar",
-          "publisher": "Mandarin Oriental, Shenzhen (Official)",
+          "publisher": "深圳文华东方酒店",
           "tier": "S1",
-          "excerpt": "MO Bar on 79F UpperHills operates Sun-Thu 6:00 PM-1:00 AM and Fri-Sat 6:00 PM-2:00 AM with terrace skyline views."
+          "excerpt": "MO Bar位于79层，18岁及以上，部分座位设最低消费与订金。"
         },
         {
           "url": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
-          "publisher": "Park Hyatt Shenzhen (Official)",
+          "publisher": "深圳柏悦酒店",
           "tier": "S1",
-          "excerpt": "Features The Attic rooftop bar on Level 48 in Futian CBD with smart-casual dress code."
+          "excerpt": "The Attic每日17:30至次日2:00，商务休闲，酒店地址为益田路5023号。"
         },
         {
           "url": "https://www.hilton.com/en/hotels/szxsshi-hilton-shenzhen-shekou-nanhai/dining/",
@@ -669,15 +648,22 @@
           "excerpt": "Eden Garden rooftop lounge overlooks Shenzhen Bay, open Sun-Thu 5:00 PM-12:00 AM and Fri-Sat 5:00 PM-1:00 AM."
         },
         {
-          "url": "https://nowshenzhen.com/blog/oil-club-shenzhens-trailblazing-hub-of-electronic-dance-music-and-culture/",
-          "publisher": "NowShenzhen",
-          "tier": "S3",
-          "excerpt": "Profiles OIL Club in Futian as Shenzhen's pioneering underground electronic music club."
+          "url": "https://www.szns.gov.cn/xxgk/qzfxxgkml/jqdt/content/post_12777594.html",
+          "tier": "S1",
+          "publisher": "南山区人民政府",
+          "excerpt": "华侨城创意文化园内有B10音乐现场。"
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/szxsshi-hilton-shenzhen-shekou-nanhai/",
+          "tier": "S1",
+          "publisher": "深圳蛇口希尔顿南海酒店",
+          "excerpt": "酒店地址为望海路1177号。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "venues[3].hours"
+        "venues[1].minimum_spend_cny",
+        "venues[2].floor"
       ]
     },
     {
@@ -1064,35 +1050,35 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "深夜返程酒店安全、滴滴网约车、法定饮酒年龄与紧急求助电话（110/12345）",
-      "title_en": "Late-Night Return to Hotel Safety, DiDi Ride-Hailing, Legal Drinking Age (18) & Emergency Numbers",
-      "summary_zh": "中国主要城市夜间街头暴力犯罪率极低，但地铁普遍在 22:30–23:30 停运，深夜返程应优先使用支付宝/微信内置英文版滴滴（DiDi）或正规打表出租车，绝不乘坐酒吧门口主动招揽的无证黑车。中国内地法定饮酒年龄为 18 周岁，酒吧与俱乐部可能查验护照；中国无强制小费文化；遇到紧急人身威胁直接拨打 110，消费纠纷拨打 12345。",
-      "summary_en": "Violent street crime against tourists in major Chinese cities is rare, but metro networks generally close around 22:30–23:30. Return to your hotel via DiDi (English mini-program inside Alipay/WeChat, featuring trip-sharing and late-night safety prompts) or official metered taxis—never unlicensed black cabs waiting outside clubs. China's legal drinking age is 18 (carry your passport), tipping is not expected, and emergency/dispute numbers are 110 (police) and 12345 (municipal/consumer hotline).",
+      "title_zh": "夜间返程、未成年人禁售酒类与求助电话（110/12345）",
+      "title_en": "Late-night return trips, alcohol sales to minors and emergency contacts",
+      "summary_zh": "深夜返程前查末班车。可选择正规网约车或打表出租车，核对车牌后上车。商家不得向未满18岁者售酒，难以判断年龄时须核验证件。遇人身威胁拨110，非紧急政务服务诉求可咨询12345。",
+      "summary_en": "Check the last train and use a licensed taxi or ride-hailing service. Verify the plate before boarding. Alcohol sales to people under 18 are prohibited. Sellers must check ID when age is unclear. Dial 110 for police emergencies and 12345 for non-emergency public service requests.",
       "applicability": {
         "who": "所有在华夜间出行及饮酒的外籍旅客",
-        "when": "全年夜间，特别是 22:30 地铁收班后时段",
+        "when": "夜间出行，按当地末班车时间安排返程。",
         "conditions": [
-          "出发前确保手机电量充足并已绑定国际卡至支付宝或微信支付",
-          "随身保存酒店中文名与完整中文地址截图"
+          "出发前检查手机电量和支付方式。",
+          "保存酒店中文名和完整地址。"
         ],
         "limitations": [
-          "酒后切勿骑行共享单车或电动自行车，亦严禁酒后驾车（中国对醉驾实行严厉刑事追责）",
-          "中国对所有受控违禁毒品实行零容忍严厉执法，酒吧夜间切勿接受陌生人递来的不明饮品或物品"
+          "饮酒后避免骑车，切勿酒后驾车。",
+          "不要接受陌生人递来的不明饮品。"
         ]
       },
       "actionable_steps_zh": [
-        "离店前先打开支付宝或微信内的“滴滴出行（DiDi）”英文小程序，直接输入酒店名称或粘贴酒店中文地址下单，核对车牌号再上车，并可开启行程分享功能。",
-        "出门携带护照原件（或按场所要求备好清晰的护照首页电子版+原件），满足18周岁年龄核验及可能的例行证件查验。",
-        "结账时按账单实付即可（五星酒店酒吧账单可能已列明服务费），普通酒吧与 Livehouse 无小费惯例。",
-        "遇人身威胁、限制人身自由或严重敲诈，立即拨打中国全国报警电话 110（免区号直拨，大城市可转接英语接警）；非紧急消费争议可拨打 12345 政务服务便民热线。"
+        "选择正规网约车或出租车，核对车牌后上车。",
+        "备好护照原件。商家不得向未满18岁者售酒，年龄难辨时须查验证件。",
+        "核对账单及服务费后再付款。",
+        "遇人身威胁、限制人身自由或严重敲诈，立即拨110。非紧急消费争议可向12345咨询。"
       ],
       "actionable_steps_en": [
-        "Open the English DiDi mini-program inside Alipay or WeChat, set your hotel's saved Chinese address as destination, verify the license plate before boarding, and enable trip sharing.",
-        "Carry your passport for age verification (legal drinking age is 18) and occasional venue/routine ID checks.",
-        "Pay the listed bill only—China has no tipping culture (upscale hotel lounges may include an explicit service charge on the printed receipt).",
+        "Use a licensed ride service or taxi and verify the license plate before boarding.",
+        "Carry your passport for age checks. Alcohol sellers must verify age if uncertain and cannot sell to anyone under 18.",
+        "Check the bill and any service charge before paying.",
         "Dial 110 directly (no area code) for police emergencies, threats, or unlawful detention; use 12345 for non-emergency consumer and municipal disputes."
       ],
       "pitfalls_or_warnings": [
@@ -1100,8 +1086,6 @@
         "深夜在陌生场所绝不让自己的饮品离开视线，绝不接受陌生人提供的来历不明药片、电子烟或饮品。"
       ],
       "structured_facts": {
-        "legal_drinking_age": 18,
-        "tipping_expected": false,
         "emergency_numbers": {
           "police": "110",
           "ambulance": "120",
@@ -1110,21 +1094,16 @@
           "municipal_consumer_hotline": "12345"
         },
         "recommended_late_night_transport": [
-          "DiDi via Alipay/WeChat English mini-program",
-          "Licensed metered taxis at hotel ranks"
+          "Licensed taxi or ride-hailing service. Verify the plate before boarding."
         ],
-        "didi_late_night_safety_features": [
-          "Trip sharing",
-          "Audio recording option",
-          "Bar-area intoxication safety prompts"
-        ]
+        "alcohol_sales_minimum_age": 18
       },
       "sources": [
         {
           "url": "https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html",
           "publisher": "Shanghai Municipal Government (Official)",
           "tier": "S1",
-          "excerpt": "Official guide to dialing 110 (police), 120 (medical), 119 (fire), and 122 (traffic) directly in China."
+          "excerpt": "Shanghai municipal guide lists 110 police, 119 fire and 120 medical emergency numbers."
         },
         {
           "url": "https://english.beijing.gov.cn/travellinginbeijing/quickguideontravelservices/traveltips/202108/t20210811_2466839.html",
@@ -1139,16 +1118,10 @@
           "excerpt": "Official policy coverage of China's unified 12345 public service hotline for municipal and consumer assistance."
         },
         {
-          "url": "https://kr-asia.com/ride-hailing-giant-didi-to-roll-out-safety-features-for-drunk-passengers",
-          "publisher": "KrASIA",
-          "tier": "S3",
-          "excerpt": "Details DiDi's late-night passenger safety tools including trip sharing and prompts for rides departing bar areas."
-        },
-        {
-          "url": "https://sortedchina.com/drinking-age-in-china",
-          "publisher": "SortedChina",
-          "tier": "S3",
-          "excerpt": "Confirms mainland China's legal drinking age of 18 and ID checks at major-city bars and clubs."
+          "url": "https://www.hhlx.gov.cn/info/2991/493341.htm",
+          "publisher": "泸西县市场监督管理局",
+          "tier": "S1",
+          "excerpt": "2026年12月10日提醒明确禁止向未满18岁者销售酒类，年龄难辨时查验证件。"
         }
       ],
       "conflicts": [],
@@ -1167,58 +1140,54 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "防酒托/KTV托红线指南：交友软件与街头搭讪高额账单骗局识别与脱身处置",
-      "title_en": "Bar & KTV Shill ('Jiu Tuo') Scam Prevention Red Lines & Official Safety Protocol",
-      "summary_zh": "英国外交部（FCDO）与美国驻华使领馆官方旅行安全提示明确警示外籍旅客防范“酒吧/KTV/按摩店托（酒托）”骗局。典型套路为通过交友软件（如 Tinder）刚匹配的陌生人或在商业街主动搭讪的热情当地人，执意引导你前往某家指定隐蔽酒吧或私密KTV包厢，随后密集点单高价洋酒、果盘或小食，结账时开出数千至数万元人民币天价账单并伴随围堵施压或信用卡盗刷风险。",
-      "summary_en": "Official travel advisories from the UK FCDO and U.S. Embassy in China explicitly warn travelers about bar, KTV, and massage shill scams. Typically initiated via dating apps or unsolicited street approaches near tourist strips, a friendly stranger steers you into a specific unmarked bar or private KTV room, orders pricey rounds of drinks and fruit platters, and leaves you facing an exorbitant bill backed by intimidation or card fraud.",
+      "title_zh": "陌生人邀约到酒吧、茶馆或按摩店时防范高额账单",
+      "title_en": "Avoiding inflated bills after invitations to bars, tea houses or massage venues",
+      "summary_zh": "英国政府旅行安全提示提醒，热门旅游区可能出现陌生人邀约饮酒、饮茶或按摩，随后店家索取高额费用，甚至伴随威胁、暴力和信用卡欺诈。遇到不清楚的收费先询价，遇人身威胁及时报警。",
+      "summary_en": "UK travel advice warns that strangers in tourist areas may invite visitors to a bar, tea house or massage venue, followed by a large bill, threats, violence or credit card fraud. Confirm prices before ordering and contact police if threatened.",
       "applicability": {
-        "who": "独自出行或首次来华使用交友软件及逛核心商圈的外籍旅客",
-        "when": "全年傍晚及夜间，高发于北京三里屯/王府井、上海南京东路/人民广场/外滩、成都春熙路等热门商圈",
+        "who": "在热门旅游区接受陌生人邀约的旅客",
+        "when": "遇陌生人引导至指定消费场所时。",
         "conditions": [
-          "陌生人主动搭讪或交友软件首次见面时立即生效",
-          "切勿出于礼貌迁就陌生人指定的陌生消费场所"
+          "未确认价格前可拒绝消费。",
+          "优先选择自己熟悉或已查明价格的场所。"
         ],
         "limitations": [
-          "一旦被多人围堵施压，人身安全永远高于钱财争议，切勿正面肢体冲突"
+          "受威胁时优先保障人身安全，避免肢体冲突。"
         ]
       },
       "actionable_steps_zh": [
-        "铁律一（自选场所）：交友软件首见或陌生人邀约，只去你自己挑选的连锁咖啡馆、大型商场内明亮餐厅或公开口碑酒店大堂吧；若对方坚持去某家“朋友开的/附近很近的隐蔽酒吧或KTV”，立刻终止见面。",
-        "铁律二（先看价单）：入座任何酒吧前，必须拿到印有清晰单价和计量单位（按杯/按瓶）的菜单；未经你本人确认价格，绝不允许同伴代为点酒、加果盘或开整瓶洋酒。",
-        "铁律三（拒绝包厢与交卡）：切勿进入陌生人引导的无窗私密包厢，绝不将实体信用卡交给服务员带离视线刷卡，支付前逐项核对金额。",
-        "受困处置：若已被围堵索要天价账单，保持冷静、不推搡不近距离拍摄激怒对方；直接拨打 110 报警求助（中国警方对涉外强买强卖高度重视）；若人身受威胁被迫刷卡脱身，离开安全后立即报警 110、留存单据并联系发卡行发起欺诈拒付（Chargeback），同时拨打 12345/12315 投诉。"
+        "初次见面可自行选店，若对方坚持前往陌生场所，可拒绝。",
+        "点单前确认每杯、每瓶、服务费及总价。",
+        "核对付款金额，保管好银行卡和支付凭证。",
+        "遇人身威胁拨110。脱险后留存单据，联系发卡行核查可疑交易。"
       ],
       "actionable_steps_en": [
-        "Rule 1 (Choose your own venue): For first-time dating-app meetups or stranger invitations, insist on a brightly lit chain cafe, major mall restaurant, or reputable hotel bar you selected yourself. Walk away immediately if they push a specific hidden bar or KTV.",
-        "Rule 2 (Verify prices before ordering): Require a printed menu showing exact per-glass or per-bottle prices before anything is served, and never let a new acquaintance order rounds, fruit platters, or bottles on your tab.",
-        "Rule 3 (No private rooms, protect cards): Decline private unmarked rooms, never let staff take your credit card out of sight, and verify the exact payment total before confirming Alipay/WeChat or card PIN.",
-        "If trapped: Prioritize physical safety—do not escalate physically or shove cameras in staff faces. Call 110 police immediately. If forced to pay under threat to leave safely, get to safety, file a 110 police report, notify your card issuer immediately for a fraud dispute/chargeback, and log a complaint via 12345."
+        "Choose the venue yourself and decline invitations if uncertain.",
+        "Check prices per glass or bottle, service charges and the total before ordering.",
+        "Keep your card in sight and check the amount before confirming payment.",
+        "Call 110 if threatened. Once safe, retain receipts and ask your card issuer to investigate suspicious charges."
       ],
       "pitfalls_or_warnings": [
-        "高危信号：陌生人英语流利且异常热情、刻意夸赞你的国家、声称刚来本地旅游或只是随便喝一杯、却精准熟门熟路带你拐进二楼/小巷无显眼招牌的酒吧。",
-        "酒托常以“去洗手间”或“接电话”为由在买单前消失，留下高额账单和强壮服务员堵门。"
+        "对方坚持指定地点且不说明费用时，先核实再决定。",
+        "遇威胁优先脱离危险并求助。"
       ],
       "structured_facts": {
         "common_hotspots": [
-          "Beijing: Wangfujing, Tiananmen perimeter, Sanlitun side alleys",
-          "Shanghai: East Nanjing Road, People's Square, The Bund perimeter",
-          "Chengdu: Chunxi Road tourist commercial zone"
+          "Popular tourist areas"
         ],
         "trigger_channels": [
-          "Unsolicited street approach by friendly English-speaking strangers",
-          "Dating apps (e.g., Tinder) steering to specific bars/KTV"
+          "Invitations from strangers to bars, tea houses or massage venues"
         ],
         "emergency_contacts": {
-          "police": "110",
-          "municipal_hotline": "12345"
+          "police": "110"
         },
         "red_flags": [
-          "Stranger insists on a specific unlisted bar or private KTV room",
-          "Menu lacks prices or staff serve drinks/fruit platters without quoting price",
-          "Companion orders multiple expensive items then slips away before the bill"
+          "Unclear prices",
+          "Unexpected large bills",
+          "Threats or card fraud"
         ]
       },
       "sources": [
@@ -1229,22 +1198,10 @@
           "excerpt": "Official UK travel advice warning visitors of bar, tea tasting, and massage scams involving exorbitant bills, intimidation, threats of violence, and credit card fraud."
         },
         {
-          "url": "https://china.usembassy-china.org.cn/scams/",
-          "publisher": "U.S. Embassy & Consulates in China (Official)",
+          "url": "https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html",
           "tier": "S1",
-          "excerpt": "Official consular warning advising travelers to beware of friendly strangers inviting them to bars, restaurants, or tea houses where victims are pressured to pay inflated bills."
-        },
-        {
-          "url": "https://travel.state.gov/en/international-travel/travel-advisories/china.html",
-          "publisher": "U.S. Department of State (Official)",
-          "tier": "S1",
-          "excerpt": "Official U.S. China travel advisory providing general safety and legal guidance for travelers in China."
-        },
-        {
-          "url": "https://www.shanghaitourism.org/shanghai-scams-to-avoid/",
-          "publisher": "Shanghai Tourism Guide",
-          "tier": "S3",
-          "excerpt": "Documents tourist-area scam hotspots around The Bund, East Nanjing Road, People's Square, and Yu Garden."
+          "publisher": "上海市人民政府英文网",
+          "excerpt": "公安报警电话110。"
         }
       ],
       "conflicts": [],

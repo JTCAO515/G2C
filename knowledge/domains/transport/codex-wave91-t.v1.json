@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave91-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t92.transport.yiwu_station",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "义乌站新站房从哪侧进站",
+      "title_en": "Entering Yiwu’s new station building",
+      "summary_zh": "2026年10月9日启用的新站房设南北两侧进站口。车站采取上进下出布局。",
+      "summary_en": "Yiwu’s new building opened on 9 October 2026 with entrances on both sides. Departures are above the arrivals route.",
+      "applicability": {
+        "who": "义乌站旅客",
+        "when": "义乌站新站房从哪侧进站",
+        "conditions": [
+          "2026年10月9日启用的新站房设南北两侧进站口"
+        ],
+        "limitations": [
+          "不指定未经确认的车道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按南北进站标识走",
+        "留意上层候车引导"
+      ],
+      "actionable_steps_en": [
+        "Follow the north or south entrance signs",
+        "Follow departures signs upstairs"
+      ],
+      "pitfalls_or_warnings": [
+        "不指定未经确认的车道"
+      ],
+      "structured_facts": {
+        "scope": "2026年10月9日启用的新站房设南北两侧进站口",
+        "rule": "车站采取上进下出布局"
+      },
+      "sources": [
+        {
+          "url": "https://www.mot.gov.cn/xinwen/tupianxinwen/202610/t20261012_4225696.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "2026年10月9日启用的新站房设南北两侧进站口。车站采取上进下出布局。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "义乌站",
+        "新站房"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.shantou_transfer",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "汕头站下车后转另一趟火车",
+      "title_en": "Changing trains at Shantou Station",
+      "summary_zh": "一期站房指引列站内中转可从站台经楼梯或扶梯向上回候车室。出站去市内交通则沿地下城市通廊往东。",
+      "summary_en": "The phase-one guide directs rail transfers upstairs from the platform to the waiting hall. For city transport, follow the underground passage east.",
+      "applicability": {
+        "who": "汕头站旅客",
+        "when": "汕头站下车后转另一趟火车",
+        "conditions": [
+          "一期站房指引列站内中转可从站台经楼梯或扶梯向上回候车室"
+        ],
+        "limitations": [
+          "不保证所有车票可直接中转"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向站务员确认本次接续能否站内换乘",
+        "按中转指示走"
+      ],
+      "actionable_steps_en": [
+        "Ask staff if your connection qualifies",
+        "Follow the transfer signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有车票可直接中转"
+      ],
+      "structured_facts": {
+        "scope": "一期站房指引列站内中转可从站台经楼梯或扶梯向上回候车室",
+        "rule": "出站去市内交通则沿地下城市通廊往东"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/stsxfj/gkmlpt/content/2/2370/post_2370851.html",
+          "publisher": "汕头市信访局",
+          "tier": "S1",
+          "excerpt": "一期站房指引列站内中转可从站台经楼梯或扶梯向上回候车室。出站去市内交通则沿地下城市通廊往东。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "汕头站",
+        "站内中转"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.shantou_drop",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "汕头站打车送客与出站叫车分流",
+      "title_en": "Taxi drop-off at Shantou Station",
+      "summary_zh": "一期站房设南北两个进站落客平台。出租车和网约车送客在平台即停即走。",
+      "summary_en": "The first-phase building has north and south drop-off platforms. Taxis and ride-hailing cars must move on after dropping off passengers.",
+      "applicability": {
+        "who": "汕头站旅客",
+        "when": "汕头站打车送客与出站叫车分流",
+        "conditions": [
+          "一期站房设南北两个进站落客平台"
+        ],
+        "limitations": [
+          "不把落客区当停车区"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告诉司机是进站乘车",
+        "下车后按进站标识走"
+      ],
+      "actionable_steps_en": [
+        "Tell the driver you are catching a train",
+        "Follow the entrance signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不把落客区当停车区"
+      ],
+      "structured_facts": {
+        "scope": "一期站房设南北两个进站落客平台",
+        "rule": "出租车和网约车送客在平台即停即走"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/stsxfj/gkmlpt/content/2/2370/post_2370851.html",
+          "publisher": "汕头市信访局",
+          "tier": "S1",
+          "excerpt": "一期站房设南北两个进站落客平台。出租车和网约车送客在平台即停即走。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "汕头站",
+        "落客平台"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.shantou_pickup",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "汕头站叫车后不知道司机停在哪里",
+      "title_en": "Finding a booked car at Shantou Station",
+      "summary_zh": "去东广场负二层网约车专用区。车辆入位后看候车区大屏，或在查询机输入车牌查车位。",
+      "summary_en": "Go to the ride-hailing area on B2 of East Square. Once the car has parked, check the display for its bay or enter the license plate at a kiosk.",
+      "applicability": {
+        "who": "汕头站旅客",
+        "when": "汕头站叫车后不知道司机停在哪里",
+        "conditions": [
+          "东广场负二层网约车专用区"
+        ],
+        "limitations": [
+          "不保证司机已入场"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按网约车候车区标识前往东广场负二层",
+        "核对车牌并按车位编号找车"
+      ],
+      "actionable_steps_en": [
+        "Follow signs to the ride-hailing area on B2 of East Square",
+        "Match the plate and follow the bay number"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证司机已入场"
+      ],
+      "structured_facts": {
+        "scope": "东广场负二层网约车专用区",
+        "rule": "车入位后大屏显示车位，查询机可输入车牌"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/cnst/ywdt/bmzx/content/post_2506215.html",
+          "publisher": "汕头市人民政府",
+          "tier": "S1",
+          "excerpt": "网约车停在东广场负二层专用区。"
+        },
+        {
+          "url": "https://www.shantou.gov.cn/cnst/zdly/gyqyxxgk/content/post_2507722.html",
+          "publisher": "汕头市人民政府",
+          "tier": "S1",
+          "excerpt": "车辆入位后可在候车区大屏或查询机按车牌查车位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "汕头站",
+        "网约车"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.shantou_rail_future",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "汕头站二期施工期间能否换粤东城际",
+      "title_en": "Shantou Station and the planned eastern Guangdong link",
+      "summary_zh": "2026年10月市府报道明确东站房已启用。西站房改扩建及粤东城际接入仍属二期建设内容。",
+      "summary_en": "In October 2026 the city reported that the east building was open. The west building and intercity connection were still part of phase two.",
+      "applicability": {
+        "who": "汕头站旅客",
+        "when": "汕头站二期施工期间能否换粤东城际",
+        "conditions": [
+          "2026年10月市府报道明确东站房已启用"
+        ],
+        "limitations": [
+          "不把规划开通当现行班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实出行日是否已有正式开通公告",
+        "未确认前另查地面交通"
+      ],
+      "actionable_steps_en": [
+        "Check for a formal opening announcement",
+        "Plan ground transport until confirmed"
+      ],
+      "pitfalls_or_warnings": [
+        "不把规划开通当现行班次"
+      ],
+      "structured_facts": {
+        "scope": "2026年10月市府报道明确东站房已启用",
+        "rule": "西站房改扩建及粤东城际接入仍属二期建设内容"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/cnst/ywdt/styw/content/post_2574928.html",
+          "publisher": "汕头市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年10月市府报道明确东站房已启用。西站房改扩建及粤东城际接入仍属二期建设内容。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "汕头站",
+        "粤东城际"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.shantou_ferry_bus",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "礐石码头到潮博中心来回在哪等车",
+      "title_en": "Ferry to Chaoshan History and Culture Centre",
+      "summary_zh": "2026年9月公布的潮博专线在礐石轮渡站正门左侧停车场上车。返程候车点在潮博中心正门广场英歌舞雕塑旁。专线按开馆日组织运行。",
+      "summary_en": "The September 2026 guide gives the car park left of Queshi ferry station’s main entrance as the boarding point. Return buses leave by the Yingge sculpture on the museum forecourt. Service depends on opening days.",
+      "applicability": {
+        "who": "广礐轮渡旅客",
+        "when": "礐石码头到潮博中心来回在哪等车",
+        "conditions": [
+          "2026年9月公布的潮博专线在礐石轮渡站正门左侧停车场上车"
+        ],
+        "limitations": [
+          "不承诺节后仍按原班表运行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实当天开馆与专线运行",
+        "提前确认回程车"
+      ],
+      "actionable_steps_en": [
+        "Check opening and bus service for your date",
+        "Confirm your return bus in advance"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺节后仍按原班表运行"
+      ],
+      "structured_facts": {
+        "scope": "2026年9月公布的潮博专线在礐石轮渡站正门左侧停车场上车",
+        "rule": "返程候车点在潮博中心正门广场英歌舞雕塑旁",
+        "exception": "专线按开馆日组织运行"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/gzw/zwgk/gzdt/content/post_2573423.html",
+          "publisher": "汕头市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年9月公布的潮博专线在礐石轮渡站正门左侧停车场上车。返程候车点在潮博中心正门广场英歌舞雕塑旁。专线按开馆日组织运行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule",
+        "exception"
+      ],
+      "tags": [
+        "广礐轮渡",
+        "潮博专线"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.shantou_red_eye",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "shantou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "汕头站深夜到达能否照搬国庆接驳",
+      "title_en": "Late trains and holiday buses at Shantou Station",
+      "summary_zh": "国庆保障公告按夜间动车到站时间和客流安排红眼公交。所列线路从汕头站负一层公交站场直达万象城附近。",
+      "summary_en": "The National Day arrangement matched buses to late trains and demand. It linked the B1 bus area to MixC.",
+      "applicability": {
+        "who": "汕头站旅客",
+        "when": "汕头站深夜到达能否照搬国庆接驳",
+        "conditions": [
+          "国庆保障公告按夜间动车到站时间和客流安排红眼公交"
+        ],
+        "limitations": [
+          "不承诺通宵发车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问当晚是否安排专车",
+        "无接驳时按站内标志找出租车"
+      ],
+      "actionable_steps_en": [
+        "Check if a bus will run that night",
+        "Use the signed taxi area if it will not"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺通宵发车"
+      ],
+      "structured_facts": {
+        "scope": "国庆保障公告按夜间动车到站时间和客流安排红眼公交",
+        "rule": "所列线路从汕头站负一层公交站场直达万象城附近"
+      },
+      "sources": [
+        {
+          "url": "https://www.shantou.gov.cn/jtj/zwgk/gzdt/content/post_2573717.html",
+          "publisher": "汕头市交通运输局",
+          "tier": "S1",
+          "excerpt": "国庆保障公告按夜间动车到站时间和客流安排红眼公交。所列线路从汕头站负一层公交站场直达万象城附近。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "汕头站",
+        "红眼公交"
+      ]
+    },
+    {
+      "id": "cdx_t92.transport.dongzhi_bus",
+      "domain": "transport",
+      "subtopic": "rail_connections",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东至县城往胜利镇与东流镇分开选车",
+      "title_en": "Choosing a bus towards Shengli or Dongliu",
+      "summary_zh": "文旅部线路介绍列东至县城至胜利镇公交专线在楼阁站下车。往东流镇的专线在东流站下车。",
+      "summary_en": "The tourism guide lists Louge as the stop on the Shengli route and Dongliu Station on the Dongliu route.",
+      "applicability": {
+        "who": "池州东至旅客",
+        "when": "东至县城往胜利镇与东流镇分开选车",
+        "conditions": [
+          "文旅部线路介绍列东至县城至胜利镇公交专线在楼阁站下车"
+        ],
+        "limitations": [
+          "不猜班次和车程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认要去的镇",
+        "上车前向司机核实下车站"
+      ],
+      "actionable_steps_en": [
+        "Confirm the town",
+        "Check the stop with the driver before boarding"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜班次和车程"
+      ],
+      "structured_facts": {
+        "scope": "文旅部线路介绍列东至县城至胜利镇公交专线在楼阁站下车",
+        "rule": "往东流镇的专线在东流站下车"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/mmyghcyt2023/hjgn/detail/4988.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部线路介绍列东至县城至胜利镇公交专线在楼阁站下车。往东流镇的专线在东流站下车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "池州东至",
+        "胜利镇"
+      ]
+    }
+  ]
+}

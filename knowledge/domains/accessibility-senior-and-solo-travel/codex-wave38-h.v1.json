@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave38-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h39.accessibility_senior_solo.municipal-holiday",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "municipal_holiday",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泰山景区游客换乘中心｜节假日换乘和索道时段",
+      "title_en": "Holiday shuttle versus cableway hours",
+      "summary_zh": "泰安文旅指南列市政中心东侧生态停车场往中天门专线节假日7:00至16:00，16:30已超时。中天门索道节假日6:30至18:30，另核当天交通。",
+      "summary_en": "The holiday shuttle from the municipal east car park to Zhongtianmen runs 07:00–16:00 in the guide. At 16:30 its published hours have ended. The holiday cableway hours are 06:30–18:30. Check current transport options.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山景区游客换乘中心"
+        ],
+        "limitations": [
+          "非普通工作日承诺，未列末班检票时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核当天是否开线。",
+        "按较早的车辆时段预留时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the date’s service.",
+        "Allow time for the earlier bus cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "非普通工作日承诺，未列末班检票时刻。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_taian_w37h_taian_transfer",
+        "holiday_bus": "07:00–16:00",
+        "holiday_lift": "06:30–18:30",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.taian.gov.cn/art/2026/4/13/art_366266_10312091.html",
+          "publisher": "泰安市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "泰安文旅指南列市政中心东侧生态停车场至中天门专线节假日7:00至16:00。中天门索道节假日6:30至18:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "holiday_bus",
+        "holiday_lift"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.tianping-drive",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tianping_drive",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泰山天平湖游客中心｜自驾接人和高铁接人怎样约",
+      "title_en": "Meeting by car or high-speed rail",
+      "summary_zh": "中心距高铁泰安站约7公里，邻近泰安西、泰安北收费站。公开指南列3474个停车位。",
+      "summary_en": "The centre is around 7 km from Tai’an high-speed station near the west and north toll stations. The guide lists 3,474 parking spaces.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山天平湖游客中心"
+        ],
+        "limitations": [
+          "配置数量不等于空位或无障碍位数量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "约在游客中心而非高铁站。",
+        "自驾先查车位和落客点。"
+      ],
+      "actionable_steps_en": [
+        "Meet at the centre rather than the station.",
+        "Check parking and drop-off."
+      ],
+      "pitfalls_or_warnings": [
+        "配置数量不等于空位或无障碍位数量。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_taian_w37h_tianping",
+        "rail_km": 7,
+        "spaces": 3474,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.taian.gov.cn/art/2026/4/13/art_366352_10312057.html",
+          "publisher": "泰安市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "中心距高铁泰安站约7公里，邻近泰安西、泰安北收费站。公开指南列3474个停车位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "rail_km",
+        "spaces"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.red-stairs",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "red_stairs",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泰山红门游客中心｜徒步路线的台阶负担",
+      "title_en": "Stairs on the Red Gate route",
+      "summary_zh": "红门御道全程约9.5公里，七千多级台阶，少有平路。东御道自上梨园出发，约5公里，四千余级台阶，坡度相对平缓。不能走台阶时应另问乘车路线。",
+      "summary_en": "Red Gate covers about 9.5 km with over 7,000 steps and little level ground. East Imperial Road starts at Shangliyuan and still has over 4,000 steps in about 5 km. If stairs are impossible, ask about vehicle access instead.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山红门游客中心"
+        ],
+        "limitations": [
+          "不把较缓坡度当轮椅路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同行人先评估能否走台阶。",
+        "不能走台阶先查乘车替代。"
+      ],
+      "actionable_steps_en": [
+        "Check whether everyone can manage stairs.",
+        "Ask about transport alternatives."
+      ],
+      "pitfalls_or_warnings": [
+        "不把较缓坡度当轮椅路线。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_taian_w37h_red_gate",
+        "red_km": 9.5,
+        "east_km": 5,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2019/4/28/art_363479_10320190.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "红门御道全程约9.5公里，七千多级台阶，少有平路。东御道自上梨园出发，约5公里，四千余级台阶，坡度相对平缓。"
+        },
+        {
+          "url": "https://whlyj.taian.gov.cn/art/2026/4/13/art_366342_10312047.html",
+          "publisher": "泰安市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "东御道距离、坡度与台阶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "red_km",
+        "east_km"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.sunrise-assist",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "sunrise_assist",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泰山红门游客中心｜夜间观日出专线如何求助",
+      "title_en": "Help on the sunrise shuttle",
+      "summary_zh": "泰山客运介绍VIP观日出专线运营期间在红门游客中心设夜间专项窗口，为长者、儿童及行动不便游客提供乘车引导及优先上下车协助。",
+      "summary_en": "During VIP sunrise shuttle operation, the operator lists a night desk at Red Gate, boarding guidance and priority assistance for older visitors, children and people with limited mobility.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山红门游客中心"
+        ],
+        "limitations": [
+          "2025年服务介绍未保证当前有班次或全程陪同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核专线是否开行。",
+        "带长者时在窗口问下车后步行段。"
+      ],
+      "actionable_steps_en": [
+        "Check if the shuttle runs.",
+        "Ask about walking after alighting."
+      ],
+      "pitfalls_or_warnings": [
+        "2025年服务介绍未保证当前有班次或全程陪同。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_taian_w37h_red_gate",
+        "published_on": "2025-08-01",
+        "desk": "during operation",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2025/8/1/art_48271_10318062.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "泰山客运介绍观日出专线运营期间在红门游客中心设夜间专项窗口，提供乘车引导及优先上下车协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "desk"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.peach-change",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "peach_change",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泰山桃花峪游客中心｜换进山口如何处理原预约",
+      "title_en": "Changing a booked entrance",
+      "summary_zh": "泰山2026年五一提示要求按预约入口和时段入园。换进山口须在原时段截止前通过原渠道退票并重新预约。境外游客须携护照检票。",
+      "summary_en": "Mount Tai’s 2026 May holiday guidance requires the booked entrance and time. To switch entrances, cancel and rebook through the original channel before the original window ends. Overseas visitors need their passport for entry.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山桃花峪游客中心"
+        ],
+        "limitations": [
+          "假期规则仅作操作参考，未保证有余票或免手续费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核桃花峪可预约时段。",
+        "确认改订后再出发。"
+      ],
+      "actionable_steps_en": [
+        "Check available Taohuayu slots.",
+        "Confirm the new booking first."
+      ],
+      "pitfalls_or_warnings": [
+        "假期规则仅作操作参考，未保证有余票或免手续费。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_taian_w37h_peach",
+        "published_on": "2026-04-29",
+        "change": "original channel",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gxq.taian.gov.cn/art/2026/4/29/art_350045_10332904.html",
+          "publisher": "泰安高新区政府",
+          "tier": "S1",
+          "excerpt": "泰山五一提示要求按预约入口和时段入园。行程改变时在原时段截止前通过原渠道退票并重新预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "change"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.three-audio",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "three_audio",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "曲阜三孔景区游客中心｜走累了怎样找休息点",
+      "title_en": "Finding a rest point at the Confucian sites",
+      "summary_zh": "景区公众号底部菜单有AI导游，入园后按定位触发讲解，并提示休息点及卫生间。",
+      "summary_en": "The Three Confucian Sites WeChat account lists an AI guide in its bottom menu. Inside, location-based commentary can identify rest stops and toilets.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "曲阜三孔景区游客中心"
+        ],
+        "limitations": [
+          "未确认境外手机、英语讲解或设备兼容。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在游客中心确认当前入口。",
+        "入园后按提示查附近休息处。"
+      ],
+      "actionable_steps_en": [
+        "Verify your entrance at the centre.",
+        "Check rest points inside."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认境外手机、英语讲解或设备兼容。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_qufu_w37h_three_sites",
+        "channel": "曲阜三孔景区",
+        "feature": "AI导游",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://qfwhjssfq.jining.gov.cn/art/2024/3/28/art_31774_2704678.html",
+          "publisher": "曲阜文化建设示范区推进办公室",
+          "tier": "S1",
+          "excerpt": "景区公众号底部菜单有AI导游，入园后按定位触发讲解，并提示休息点及卫生间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "channel",
+        "feature"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.qufu-volunteer",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "qufu_volunteer",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "曲阜三孔景区游客中心｜三孔节日期间能否暂存物品",
+      "title_en": "Asking about temporary storage in Qufu",
+      "summary_zh": "济宁报道三孔假期服务点有固定岗和流动岗，部分便民项目包括热水和物品寄存。游客中心有志愿者提供路线指引。",
+      "summary_en": "Jining describes both fixed and mobile holiday posts offering services such as hot water and storage. Volunteers gave directions at the visitor centre.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "曲阜三孔景区游客中心"
+        ],
+        "limitations": [
+          "2025年假期报道未明确每一岗都能寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问游客中心当日指定存放处。",
+        "交物前核取件凭据和最后领取时间。"
+      ],
+      "actionable_steps_en": [
+        "Ask where to deposit items that day.",
+        "Confirm receipt and final pickup before handing items over."
+      ],
+      "pitfalls_or_warnings": [
+        "2025年假期报道未明确每一岗都能寄存。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_qufu_w37h_three_sites",
+        "published_on": "2025-10-10",
+        "storage": "confirm designated post",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2025/10/10/art_107378_2915268.html",
+          "publisher": "济宁市政府",
+          "tier": "S1",
+          "excerpt": "济宁报道三孔假期服务点有固定岗和流动岗，部分便民项目包括热水和物品寄存。游客中心有志愿者提供路线指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "storage"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.changfeng-room",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "changfeng_room",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "普陀区长风公园码头旅游咨询服务中心｜码头咨询点具体在哪栋楼",
+      "title_en": "Finding the Changfeng Park Wharf counter",
+      "summary_zh": "长风湾党群服务中心3号楼是码头咨询点所在建筑。普陀文旅活动名单列开放9:00至16:30。",
+      "summary_en": "The wharf information point is in Building 3 of Changfengwan Community Service Centre. The district cultural campaign lists 09:00–16:30.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "普陀区长风公园码头旅游咨询服务中心"
+        ],
+        "limitations": [
+          "活动时段不保证当日开放或登船。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先认半马苏河驿站。",
+        "临近结束时先核柜台当日接待。"
+      ],
+      "actionable_steps_en": [
+        "Look for the Banma Suhe station.",
+        "Check same-day staffing before going late."
+      ],
+      "pitfalls_or_warnings": [
+        "活动时段不保证当日开放或登船。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_shanghai_w37h_changfeng",
+        "published_on": "2026-09-01",
+        "building": 3,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20260901/4d9e6bea53354317aaea2e5a64fd7629.html",
+          "publisher": "上海市政府",
+          "tier": "S1",
+          "excerpt": "长风湾党群服务中心3号楼是码头咨询点所在建筑。普陀文旅活动名单列开放9:00至16:30。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20250617/ed66e1dc2b694844a799f6b81a8c9be7.html",
+          "publisher": "上海市政府",
+          "tier": "S1",
+          "excerpt": "驿站和长风湾党群服务中心3号楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "building"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.changshou-stamp",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "changshou_stamp",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "普陀区长寿路旅游咨询服务中心｜长寿路的集章服务",
+      "title_en": "Souvenir stamps on Changshou Road",
+      "summary_zh": "普陀区旅游服务中心介绍常态集章，列半马苏河套色章和文化主题章，长寿路457号为所列地点之一。",
+      "summary_en": "Putuo lists regular stamping activities including multicolour Suzhou Creek and cultural stamps. The Changshou Road service centre is a listed stop.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "普陀区长寿路旅游咨询服务中心"
+        ],
+        "limitations": [
+          "旧活动介绍不保证特定限量章或库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自备集章本。",
+        "先问当日可用图案。"
+      ],
+      "actionable_steps_en": [
+        "Bring a stamp book.",
+        "Check current designs."
+      ],
+      "pitfalls_or_warnings": [
+        "旧活动介绍不保证特定限量章或库存。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_shanghai_w37h_changshou",
+        "published_on": "2025-06-17",
+        "activity": "souvenir stamping",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20250617/ed66e1dc2b694844a799f6b81a8c9be7.html",
+          "publisher": "上海市政府",
+          "tier": "S1",
+          "excerpt": "普陀区旅游服务中心介绍常态集章，列半马苏河套色章和文化主题章，长寿路457号为所列地点之一。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "activity"
+      ]
+    },
+    {
+      "id": "cdx_h39.accessibility_senior_solo.chenyi-passport",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "chenyi_passport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "外滩陈毅广场旅游咨询服务中心｜文旅护照和旅行证件",
+      "title_en": "The Shanghai souvenir passport",
+      "summary_zh": "陈毅广场咨询中心列为魔都路引文旅护照集章点。该册为文旅纪念品，首批售卖点为两处都市观光服务亭。",
+      "summary_en": "Chen Yi Square is listed as a stamp stop for the Shanghai souvenir passport. The booklet is a collectible initially sold at two sightseeing bus booths.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "外滩陈毅广场旅游咨询服务中心"
+        ],
+        "limitations": [
+          "未列咨询点售册或证件办理服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前确认盖章和购册地点。",
+        "先在售卖点核库存。"
+      ],
+      "actionable_steps_en": [
+        "Check stamp and purchase locations.",
+        "Ask about stock at a sales booth."
+      ],
+      "pitfalls_or_warnings": [
+        "未列咨询点售册或证件办理服务。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_shanghai_w37h_chenyi",
+        "purpose": "souvenir",
+        "sales": "sightseeing booths",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://cmp.whlyj.sh.gov.cn/CMP/tpr_view.ac?id=269c1a91303e40e5819e662d6e6a8871",
+          "publisher": "上海市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "陈毅广场咨询中心列为魔都路引文旅护照集章点。该册为文旅纪念品，首批售卖点为两处都市观光服务亭。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "purpose",
+        "sales"
+      ]
+    }
+  ]
+}

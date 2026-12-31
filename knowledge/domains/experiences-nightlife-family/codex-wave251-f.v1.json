@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave251-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f251.experiences_nightlife_family.park-bread",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "park_bread",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州长隆",
+        "Chimelong Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州长隆｜欢乐世界与飞鸟乐园的自带午餐",
+      "title_en": "Chimelong Guangzhou · Snacks at two parks",
+      "summary_zh": "长隆欢乐世界允许自用食品饮料，但限制需加热、加工、冷藏、保温或有刺激性气味的食品等。飞鸟乐园谢绝普通食品和饮料，仅列婴儿食品与本人适量饮用水例外。",
+      "summary_en": "Chimelong Paradise allows food and drinks for personal use, subject to restrictions on items needing heating, preparation, refrigeration or heat retention and strong-smelling foods. Birds Park excludes ordinary food and drink, except baby food and a reasonable amount of drinking water for the visitor.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州长隆｜欢乐世界与飞鸟乐园的自带午餐",
+          "欢乐世界允许自用食品"
+        ],
+        "limitations": [
+          "入园仍按现场检查，普通食品不可按婴儿食品处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这份常温即食面包可以带进这个园区吗？",
+        "入园仍按现场检查，普通食品不可按婴儿食品处理。"
+      ],
+      "actionable_steps_en": [
+        "Can I bring this ready-to-eat bread into this park?",
+        "Show staff in Chinese: \"这份常温即食面包可以带进这个园区吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "入园仍按现场检查，普通食品不可按婴儿食品处理。"
+      ],
+      "structured_facts": {
+        "scope": "广州长隆｜欢乐世界与飞鸟乐园的自带午餐",
+        "details": [
+          "欢乐世界自用食品须满足食品限制，常温即食面包仍须核气味等条件",
+          "飞鸟乐园谢绝普通食品，例外仅列婴儿食品及本人适量饮用水"
+        ],
+        "show_staff_zh": "这份常温即食面包可以带进这个园区吗？",
+        "staff_question_en": "Can I bring this ready-to-eat bread into this park?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/gz/birdspark/notice/",
+          "publisher": "广州长隆度假区",
+          "excerpt": "游客（观众）可携带供本人食用的食品及饮料进入",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f251.experiences_nightlife_family.park-hot-water",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "park_hot_water",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州长隆欢乐世界",
+        "Chimelong Paradise"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州长隆欢乐世界｜需冲热水的方便面",
+      "title_en": "Chimelong Paradise · Instant noodles",
+      "summary_zh": "欢乐世界常见问题明确列出需加热水食用的方便面和自热食品为不得带入的例子。园内设就餐点和冰饮点，可先问现场供应。",
+      "summary_en": "Chimelong Paradise specifically excludes instant noodles requiring hot water and self-heating foods. The park lists dining and cold-drink outlets. Ask about available options.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州长隆欢乐世界｜需冲热水的方便面",
+          "需加热水食用的方便面列为禁止携入"
+        ],
+        "limitations": [
+          "自用或未拆封不能排除加工限制，未核实儿童餐及特殊饮食供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "园内哪里有适合孩子的即食餐点？",
+        "自用或未拆封不能排除加工限制，未核实儿童餐及特殊饮食供应。"
+      ],
+      "actionable_steps_en": [
+        "Where can I get ready-to-eat food for a child inside the park?",
+        "Show staff in Chinese: \"园内哪里有适合孩子的即食餐点？\""
+      ],
+      "pitfalls_or_warnings": [
+        "自用或未拆封不能排除加工限制，未核实儿童餐及特殊饮食供应。"
+      ],
+      "structured_facts": {
+        "scope": "广州长隆欢乐世界｜需冲热水的方便面",
+        "details": [
+          "需加热水食用的方便面列为禁止携入",
+          "园内有就餐点"
+        ],
+        "show_staff_zh": "园内哪里有适合孩子的即食餐点？",
+        "staff_question_en": "Where can I get ready-to-eat food for a child inside the park?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/gz/chimelongparadise/question/?open=202",
+          "publisher": "广州长隆度假区",
+          "excerpt": "如需加热水食用的方便面及带自热功能的食品等",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

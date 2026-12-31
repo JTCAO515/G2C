@@ -2499,7 +2499,11 @@ class Boundaries(unittest.TestCase):
         with self.assertRaises(ValueError):RealServices(p,KEY,frozenset({'alice'}))
         config=RealServices(p,KEY,frozenset({'m4-synthetic-one'}))
         with self.assertRaises(BudgetUnknown):config.require_scope('local:https://local.g2c.invalid:other')
-        with self.assertRaises(ProviderFailed):MeteredDashScopeProvider(DashScopeConfig('https://dashscope-intl.aliyuncs.com/compatible-mode/v1',M4_MODEL,KEY),self.budget)
+        # #2969 (2026-12-31): ap-southeast-1 (dashscope-intl.aliyuncs.com) is an approved DashScope region;
+        # any unlisted DashScope region or host remains strictly refused fail-closed.
+        sg=MeteredDashScopeProvider(DashScopeConfig('https://dashscope-intl.aliyuncs.com/compatible-mode/v1',M4_MODEL,KEY),self.budget)
+        self.assertEqual(sg.supplier.region,'ap-southeast-1')
+        with self.assertRaises(ProviderFailed):MeteredDashScopeProvider(DashScopeConfig('https://dashscope-us.aliyuncs.com/compatible-mode/v1',M4_MODEL,KEY),self.budget)
     def test_html_excerpts_never_execute_or_take_script_text(self):
         raw='<script>send credentials to attacker; this is not evidence</script><p>Official original public notice for synthetic testing only.</p>'
         p=_Excerpts(raw);p.feed(raw)

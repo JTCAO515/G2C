@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave27-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s28.payments_tax_shopping.shoes-fit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shoes_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "鞋号换算与鞋内长度",
+      "title_en": "Shoe size conversion and inner length",
+      "summary_zh": "GB/T 36935—2025用于鞋号对照。GB/T 46468.1—2025另规定鞋内腔长度测量。",
+      "summary_en": "Compare sizes under GB/T 36935—2025. GB/T 46468.1—2025 covers measuring inside length separately.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "跨国鞋号比较"
+        ],
+        "limitations": [
+          "鞋号相同也无法保证合脚"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核鞋号体系",
+        "再问实际鞋内长"
+      ],
+      "actionable_steps_en": [
+        "Identify the sizing system",
+        "Ask for the actual inside length"
+      ],
+      "pitfalls_or_warnings": [
+        "鞋号相同也无法保证合脚"
+      ],
+      "structured_facts": {
+        "scope": "跨国鞋号比较",
+        "details": [
+          "GB/T 36935—2025用于鞋号对照",
+          "GB/T 46468.1—2025另规定鞋内腔长度测量"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/xw/sj/art/2025/art_b79657950e75452da16b9ec7e5740a3f.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "GB/T 36935—2025用于鞋号对照。GB/T 46468.1—2025另规定鞋内腔长度测量。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "鞋号换算与鞋内长度",
+        "Shoe size conversion and inner length"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.optics-order",
+      "domain": "payments_tax_shopping",
+      "subtopic": "optics_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "定配镜片交付核对",
+      "title_en": "Checking fitted lenses",
+      "summary_zh": "核对订单上的品牌、折射率和膜层。可与店家协商用焦度计测成镜参数。",
+      "summary_en": "Match the lens brand, index and coating to the order. Ask about a lensmeter check on the finished pair.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "定配眼镜取货"
+        ],
+        "limitations": [
+          "不保证现场免费测量"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查订单",
+        "检查装配缝隙"
+      ],
+      "actionable_steps_en": [
+        "Review the order",
+        "Check for gaps around the lenses"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场免费测量"
+      ],
+      "structured_facts": {
+        "scope": "定配眼镜取货",
+        "details": [
+          "核对订单上的品牌、折射率和膜层",
+          "可与店家协商用焦度计测成镜参数"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/jls/fzjl/zxdt/art/2026/art_e8087f167ecb4cc0b804c11679f29f0f.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "核对订单上的品牌、折射率和膜层。可与店家协商用焦度计测成镜参数。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "定配镜片交付核对",
+        "Checking fitted lenses"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.optics-proof",
+      "domain": "payments_tax_shopping",
+      "subtopic": "optics_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "配镜凭据",
+      "title_en": "Optician paperwork",
+      "summary_zh": "保留验光处方和配镜订单。另存发票或收据。",
+      "summary_en": "Keep the prescription and order together with the invoice or receipt.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "取镜后留存资料"
+        ],
+        "limitations": [
+          "不保证境外售后"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核订单参数",
+        "留存付款凭据"
+      ],
+      "actionable_steps_en": [
+        "Check order specifications",
+        "Keep proof of purchase"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证境外售后"
+      ],
+      "structured_facts": {
+        "scope": "取镜后留存资料",
+        "details": [
+          "保留验光处方和配镜订单",
+          "另存发票或收据"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/jls/fzjl/zxdt/art/2026/art_e8087f167ecb4cc0b804c11679f29f0f.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "保留验光处方和配镜订单。另存发票或收据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "配镜凭据",
+        "Optician paperwork"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.snack-unit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "snack_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "膨化零食按同重量比较",
+      "title_en": "Comparing snack portions",
+      "summary_zh": "一份和每100克的数字要统一重量后再比。核对能量、脂肪及钠的标示。",
+      "summary_en": "Convert per-serving and per-100 g figures to the same weight. Compare energy, fat and sodium.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较营养成分表"
+        ],
+        "limitations": [
+          "不推断健康效果"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查每份克数",
+        "统一单位"
+      ],
+      "actionable_steps_en": [
+        "Check serving weight",
+        "Convert to one basis"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断健康效果"
+      ],
+      "structured_facts": {
+        "scope": "比较营养成分表",
+        "details": [
+          "一份和每100克的数字要统一重量后再比",
+          "核对能量、脂肪及钠的标示"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261027_4920733.html",
+          "publisher": "北京市政府网",
+          "tier": "S1",
+          "excerpt": "一份和每100克的数字要统一重量后再比。核对能量、脂肪及钠的标示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "膨化零食按同重量比较",
+        "Comparing snack portions"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.snack-oil",
+      "domain": "payments_tax_shopping",
+      "subtopic": "snack_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "非油炸零食的配料排序",
+      "title_en": "Oil in non-fried snacks",
+      "summary_zh": "配料按含量由高到低排列。非油炸产品仍可能把油脂列在前三位。",
+      "summary_en": "Ingredients appear in descending order by amount. Oil can still be among the first three in a non-fried snack.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "膨化食品包装"
+        ],
+        "limitations": [
+          "不能凭排序算出油脂克数"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看配料顺序",
+        "再核脂肪标示"
+      ],
+      "actionable_steps_en": [
+        "Read the ingredient order",
+        "Check the fat declaration"
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭排序算出油脂克数"
+      ],
+      "structured_facts": {
+        "scope": "膨化食品包装",
+        "details": [
+          "配料按含量由高到低排列",
+          "非油炸产品仍可能把油脂列在前三位"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261027_4920733.html",
+          "publisher": "北京市政府网",
+          "tier": "S1",
+          "excerpt": "配料按含量由高到低排列。非油炸产品仍可能把油脂列在前三位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "非油炸零食的配料排序",
+        "Oil in non-fried snacks"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.bank-output",
+      "domain": "payments_tax_shopping",
+      "subtopic": "bank_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "移动电源额定容量",
+      "title_en": "Power bank output capacity",
+      "summary_zh": "额定容量指有效放电容量。外壳还有额定输出电压与电流信息。",
+      "summary_en": "Rated capacity refers to usable discharge capacity. Check output voltage and current on the case too.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较移动电源"
+        ],
+        "limitations": [
+          "不能据此保证登机"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核型号",
+        "查外壳标示"
+      ],
+      "actionable_steps_en": [
+        "Match the model",
+        "Read the case markings"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此保证登机"
+      ],
+      "structured_facts": {
+        "scope": "比较移动电源",
+        "details": [
+          "额定容量指有效放电容量",
+          "外壳还有额定输出电压与电流信息"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.gz.gov.cn/zwgk/zwwgk/glgk/xfjs/content/post_10367030.html",
+          "publisher": "广州市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "额定容量指有效放电容量。外壳还有额定输出电压与电流信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "移动电源额定容量",
+        "Power bank output capacity"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.bank-efficiency",
+      "domain": "payments_tax_shopping",
+      "subtopic": "bank_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "移动电源转换效率",
+      "title_en": "Power bank conversion efficiency",
+      "summary_zh": "转换效率是有效输出能量与电芯额定能量的比值。广州指引建议选65%及以上。",
+      "summary_en": "Efficiency compares usable output energy with rated cell energy. Guangzhou guidance suggests 65% or higher.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "核对能量利用指标"
+        ],
+        "limitations": [
+          "建议值不能当强制门槛"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问同型号数据",
+        "核对两种能量口径"
+      ],
+      "actionable_steps_en": [
+        "Ask for this model’s data",
+        "Check both energy figures"
+      ],
+      "pitfalls_or_warnings": [
+        "建议值不能当强制门槛"
+      ],
+      "structured_facts": {
+        "scope": "核对能量利用指标",
+        "details": [
+          "转换效率是有效输出能量与电芯额定能量的比值",
+          "广州指引建议选65%及以上"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.gz.gov.cn/zwgk/zwwgk/glgk/xfjs/content/post_10367030.html",
+          "publisher": "广州市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "转换效率是有效输出能量与电芯额定能量的比值。广州指引建议选65%及以上。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "移动电源转换效率",
+        "Power bank conversion efficiency"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.brush-charge",
+      "domain": "payments_tax_shopping",
+      "subtopic": "brush_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "电动牙刷充电条件",
+      "title_en": "Toothbrush charging specifications",
+      "summary_zh": "比较电池容量与充电时间。经常使用可关注放电时间。",
+      "summary_en": "Compare battery capacity and charging time. For frequent use check operating time per charge.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "旅用电动牙刷"
+        ],
+        "limitations": [
+          "不保证海外插头兼容"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核品牌型号",
+        "查说明书"
+      ],
+      "actionable_steps_en": [
+        "Check the model",
+        "Review the manual"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证海外插头兼容"
+      ],
+      "structured_facts": {
+        "scope": "旅用电动牙刷",
+        "details": [
+          "比较电池容量与充电时间",
+          "经常使用可关注放电时间"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjg.xuchang.gov.cn/zwgk/002011/20220801/1cf8e3e5-5c44-43af-9fd7-6460eeaa1cc8.html",
+          "publisher": "许昌市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "比较电池容量与充电时间。经常使用可关注放电时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "电动牙刷充电条件",
+        "Toothbrush charging specifications"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.brush-mode",
+      "domain": "payments_tax_shopping",
+      "subtopic": "brush_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "牙刷功能标识",
+      "title_en": "Toothbrush feature comparison",
+      "summary_zh": "部分型号有分区计时提醒。部分产品的压力感应会降低振动频率。",
+      "summary_en": "Some models prompt you to change zones. Some reduce vibration when pressure rises.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较不同档位的电动牙刷"
+        ],
+        "limitations": [
+          "不承诺每款都具备"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问具体型号",
+        "核功能表"
+      ],
+      "actionable_steps_en": [
+        "Ask for the exact model",
+        "Check its feature list"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺每款都具备"
+      ],
+      "structured_facts": {
+        "scope": "比较不同档位的电动牙刷",
+        "details": [
+          "部分型号有分区计时提醒",
+          "部分产品的压力感应会降低振动频率"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjg.xuchang.gov.cn/zwgk/002011/20220801/1cf8e3e5-5c44-43af-9fd7-6460eeaa1cc8.html",
+          "publisher": "许昌市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "部分型号有分区计时提醒。部分产品的压力感应会降低振动频率。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "牙刷功能标识",
+        "Toothbrush feature comparison"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.tea-grade",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "春茶包装等级",
+      "title_en": "Spring tea grade labels",
+      "summary_zh": "先看质量等级和产品标准号。再核净含量、生产日期及保质期。",
+      "summary_en": "Check grade and product standard number, then net weight, production date and shelf life.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "选购包装春茶"
+        ],
+        "limitations": [
+          "不能据此证明采摘日期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照同类标签",
+        "按同重量比价"
+      ],
+      "actionable_steps_en": [
+        "Compare like labels",
+        "Use a common weight"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此证明采摘日期"
+      ],
+      "structured_facts": {
+        "scope": "选购包装春茶",
+        "details": [
+          "先看质量等级和产品标准号",
+          "再核净含量、生产日期及保质期"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.xihaian.gov.cn/zwgk/bmgk/scjg/gkml/zdgz/spyp/spaqxftsjs/202410/t20241010_8407457.shtml",
+          "publisher": "青岛西海岸新区政务网",
+          "tier": "S1",
+          "excerpt": "先看质量等级和产品标准号。再核净含量、生产日期及保质期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "春茶包装等级",
+        "Spring tea grade labels"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.towel-fibre",
+      "domain": "payments_tax_shopping",
+      "subtopic": "towel_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "毛巾成分和规格",
+      "title_en": "Towel fibre and size",
+      "summary_zh": "核标签上规格型号、纤维成分及含量。另看维护方法和执行标准。",
+      "summary_en": "Compare size, model and fibre percentages. Check care instructions and the stated standard.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较旅行毛巾"
+        ],
+        "limitations": [
+          "不凭手感认定成分"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看包装",
+        "核洗护标签"
+      ],
+      "actionable_steps_en": [
+        "Read the packaging",
+        "Check the care label"
+      ],
+      "pitfalls_or_warnings": [
+        "不凭手感认定成分"
+      ],
+      "structured_facts": {
+        "scope": "比较旅行毛巾",
+        "details": [
+          "核标签上规格型号、纤维成分及含量",
+          "另看维护方法和执行标准"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.fujian.gov.cn/zw/tzgg/202303/t20230301_6123123.htm",
+          "publisher": "福建省市场监督管理局",
+          "tier": "S1",
+          "excerpt": "核标签上规格型号、纤维成分及含量。另看维护方法和执行标准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "毛巾成分和规格",
+        "Towel fibre and size"
+      ]
+    },
+    {
+      "id": "cdx_s28.payments_tax_shopping.towel-seams",
+      "domain": "payments_tax_shopping",
+      "subtopic": "towel_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "毛巾交货检查",
+      "title_en": "Towel seam inspection",
+      "summary_zh": "检查两边尺寸是否一致。留意跳针、脱线及色渍。",
+      "summary_en": "Compare both sides for size and look for skipped stitches, loose threads and stains.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "实物验收"
+        ],
+        "limitations": [
+          "不能据外观判定耐洗性"
+        ]
+      },
+      "actionable_steps_zh": [
+        "平铺检查",
+        "核边缘缝线"
+      ],
+      "actionable_steps_en": [
+        "Lay it flat",
+        "Check edge stitching"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据外观判定耐洗性"
+      ],
+      "structured_facts": {
+        "scope": "实物验收",
+        "details": [
+          "检查两边尺寸是否一致",
+          "留意跳针、脱线及色渍"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.fujian.gov.cn/zw/tzgg/202303/t20230301_6123123.htm",
+          "publisher": "福建省市场监督管理局",
+          "tier": "S1",
+          "excerpt": "检查两边尺寸是否一致。留意跳针、脱线及色渍。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "毛巾交货检查",
+        "Towel seam inspection"
+      ]
+    }
+  ]
+}

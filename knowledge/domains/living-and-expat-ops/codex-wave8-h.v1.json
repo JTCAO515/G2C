@@ -93,8 +93,8 @@
       "update_cadence": "monthly",
       "title_zh": "香港半岛酒店｜第三方订房能否直接享受半岛时间",
       "title_en": "The Peninsula Hong Kong — Checking Peninsula Time eligibility",
-      "summary_zh": "香港半岛在 Peninsula Time 条款中列有不适用日期。适用订单可申请最早 06:00 抵达、最晚 22:00 离开，需至少在抵达前 24 小时告知两端时间。官网、官方预订团队或合作旅行代理渠道才有资格，在线旅行平台、团体及批发订单除外。 香港店列 2026 年 12 月 23 日至 2027 年 1 月 1 日为禁用期。",
-      "summary_en": "Hong Kong is listed in the Peninsula Time blackout calendar. Eligible bookings can request arrival from 6 am and departure up to 10 pm with at least 24 hours’ advance notice of both times. Direct channels and partner travel agents qualify. Online travel agencies, groups and wholesale bookings are excluded. Hong Kong lists December 23, 2026 through January 1, 2027 as blackout dates.",
+      "summary_zh": "香港半岛把2026年12月30日至2027年1月1日列为 Peninsula Time 不适用时段。官网、酒店官方预订团队及合作旅行代理的合资格订单可申请最早06:00到店、最晚22:00退房，需至少提前24小时告知两端时间并等酒店确认。在线旅行平台、团体、批发订单不适用。",
+      "summary_en": "The Peninsula Hong Kong lists 30 December 2026 to 1 January 2027 as blackout dates. Eligible direct or partner-agent bookings may request arrival from 06:00 and departure up to 22:00. Report both times at least 24 hours before arrival and await confirmation. Online travel agency, group and wholesale bookings are excluded.",
       "applicability": {
         "who": "想利用早班机或夜航延长用房时间的住客",
         "when": "比较预订渠道和适用日期时",
@@ -102,7 +102,7 @@
           "按列明香港分店的集团项目条款核查，订单须含该权益。"
         ],
         "limitations": [
-          "时间取决于房型、入住率及酒店确认，临时休息房也非保证。"
+          "香港店日期清单非穷尽。其余日期仍需核对所订房价条款、房型、房态及酒店实际确认。"
         ]
       },
       "actionable_steps_zh": [
@@ -114,7 +114,7 @@
         "Submit both times at least 24 hours ahead and await approval. Neither room availability nor a temporary room is guaranteed."
       ],
       "pitfalls_or_warnings": [
-        "时间取决于房型、入住率及酒店确认，临时休息房也非保证。"
+        "提前通知不能解除日期或渠道限制。不承诺临时休息房或确定的早到晚退时间。"
       ],
       "structured_facts": {
         "place_id": "pl_hk_peninsula_hong_kong",
@@ -133,16 +133,17 @@
         "latest_departure_request": "22:00",
         "availability_required": true,
         "blackout_example": [
-          "2026-12-23",
+          "2026-12-30",
           "2027-01-01"
-        ]
+        ],
+        "blackout_list_exhaustive": false
       },
       "sources": [
         {
           "url": "https://www.peninsula.com/en/global-pages/peninsula-time-terms",
           "publisher": "The Peninsula Hotels",
           "tier": "S1",
-          "excerpt": "集团条款按渠道限定并单列香港禁用日期；早到晚退均须提前通知并视供应而定。香港分店表列2026年12月23日至2027年1月1日不可用。"
+          "excerpt": "集团条款第1至3节和香港分店不适用日期表。2026年12月30日至2027年1月1日这一段不适用，日期表非穷尽。"
         }
       ],
       "conflicts": [],
@@ -155,7 +156,8 @@
         "latest_departure_request",
         "availability_required",
         "scope",
-        "blackout_example"
+        "blackout_example",
+        "structured_facts.blackout_example"
       ]
     },
     {

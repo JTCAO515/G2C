@@ -631,8 +631,8 @@
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 展商能给临时到访客户办展商胸牌吗",
       "title_en": "Can a SEMICON China 2027 booth give a visiting client a staff badge?",
-      "summary_zh": "每9平方米参展面积可申领6张展商胸牌，限合资格展位人员。不得为参观观众申领展商证。不在展位工作的公司员工可申请观众胸牌。搭建工作人员证只在进撤馆期间有效。",
-      "summary_en": "Each nine square meters allows six exhibitor badges for eligible personnel. Exhibitors cannot register visitors as staff. Employees not working the booth can apply as visitors. Setup badges are limited to move-in and move-out.",
+      "summary_zh": "SEMICON China 2027展商手册列每9平方米可申领6张展商胸牌，仅用于符合条件的参展人员。客户须走观众登记，搭建通行证只在进撤馆期间有效。",
+      "summary_en": "The SEMICON China 2027 manual allows six exhibitor badges per nine square metres for eligible staff. A visiting client should register as a visitor. Setup badges are valid only during move-in and move-out.",
       "applicability": {
         "who": "安排短期来访客户、员工及安装人员的展商",
         "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
@@ -705,8 +705,8 @@
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 2027 光地54平方米，押金属于哪档",
       "title_en": "Construction deposit for exactly 54 m² at SEMICON China 2027",
-      "summary_zh": "光地施工押金按展位面积计算。54平方米及以下为5,000元，超过54平方米为10,000元。N1–N5与E6–E7、T0–T6分属不同主场搭建商。",
-      "summary_en": "For raw space the construction deposit is CNY 5,000 up to and including 54 m² and CNY 10,000 above that. N1–N5 have a different official contractor from E6–E7 and T0–T6.",
+      "summary_zh": "SEMICON China 2027光地施工押金按面积计，54平方米及以下5000元，超过54平方米10000元。3月26日16:00起可拆展，须于24:00前完成拆除及清运材料、废弃物，否则可能全扣押金。",
+      "summary_en": "For SEMICON China 2027, raw-space construction deposits are CNY 5,000 for up to 54 m² and CNY 10,000 above that. Dismantling starts at 16:00 on 26 March. Remove all materials and waste by midnight or risk forfeiting the whole deposit.",
       "applicability": {
         "who": "负责光地展位的参展团队",
         "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
@@ -750,12 +750,6 @@
           "publisher": "SEMICON China 2027 参展商手册第二章",
           "tier": "S1",
           "excerpt": "光地押金管理按面积分档并按馆号分配主场搭建商。"
-        },
-        {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第六章",
-          "tier": "S1",
-          "excerpt": "第六章列两档金额。"
         }
       ],
       "conflicts": [],
@@ -931,80 +925,6 @@
       ]
     },
     {
-      "id": "cdx_s11.sourcing_and_trade_fairs.semi-temporary-import",
-      "domain": "sourcing_and_trade_fairs",
-      "subtopic": "sample_logistics",
-      "cities": [
-        "shanghai"
-      ],
-      "evidence_type": "official_fact",
-      "source_tier": "S1",
-      "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
-      "update_cadence": "monthly",
-      "title_zh": "SEMICON China 临时进口样机能展后留给国内买家吗",
-      "title_en": "Can a temporarily imported demo stay with a local buyer after SEMICON China?",
-      "summary_zh": "当届运输手册要求临时进口展品受海关监管并在展后退运出境，不能按该方案入境再改作完税进口。计划留在国内须在发货前向指定运输商确认能否按到港直接完税进口办理。",
-      "summary_en": "The 2027 freight manual requires temporary exhibits to be re-exported. It does not allow conversion under this arrangement after arrival. If the item should stay in China, ask the designated forwarder before shipping about importing it on a duty-paid basis at arrival.",
-      "applicability": {
-        "who": "洽谈向境内客户交付海外样机的参展商",
-        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
-        "conditions": [
-          "按SEMICON China 2027官方展品运输方案实际申报"
-        ],
-        "limitations": [
-          "仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。"
-        ]
-      },
-      "actionable_steps_zh": [
-        "发运前说明最终去向，向上海安普特核实进口方式及买家作为实际收货人的文件要求。",
-        "已临时进口的货物按要求安排回运，未获许可不得出售、遗弃或自行搬走。"
-      ],
-      "actionable_steps_en": [
-        "Before shipping, tell APT the intended disposition and confirm the import route and actual buyer’s consignee documents.",
-        "Arrange re-export for temporary exhibits. Do not sell, abandon or remove them without authorization."
-      ],
-      "pitfalls_or_warnings": [
-        "仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。"
-      ],
-      "structured_facts": {
-        "show": "SEMICON China 2027",
-        "start": "2027-03-24",
-        "end": "2027-03-26",
-        "venue": "上海新国际博览中心",
-        "manual": "2027第四章第15、16项",
-        "temporary_exhibit": "展后退运",
-        "permanent_intent": "发运前个案核实到港完税进口",
-        "forwarder": "上海安普特物流有限公司"
-      },
-      "sources": [
-        {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第一章",
-          "tier": "S1",
-          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
-        },
-        {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第四章",
-          "tier": "S1",
-          "excerpt": "临时与永久进口分列，须事先联系指定物流核对，监管展品展后回运。"
-        }
-      ],
-      "conflicts": [],
-      "needs_recheck_fields": [
-        "show",
-        "start",
-        "end",
-        "venue",
-        "manual",
-        "temporary_exhibit",
-        "permanent_intent",
-        "forwarder"
-      ]
-    },
-    {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-return-crating",
       "domain": "sourcing_and_trade_fairs",
       "subtopic": "sample_logistics",
@@ -1019,8 +939,8 @@
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 展后样机退运，纸箱能重复用吗",
       "title_en": "Repacking samples for return shipment after SEMICON China 2027",
-      "summary_zh": "主办方运输手册对展后退运出境的展品明确提示勿用纸箱。建议准备可重复使用、防水的包装箱，用螺栓固定并在底部加枕木，方便拆装及叉车操作。",
-      "summary_en": "The fair’s freight guide advises against cardboard for exhibits being shipped back overseas. It recommends reusable, waterproof cases secured with bolts and supported on skids for handling.",
+      "summary_zh": "SEMICON China 2027英文运输手册第4章第17项要求退运出境展品不用纸箱，保留可重复使用的防水包装，使用螺栓固定和底部支撑。运输指南另要求避免实木包装，可采用塑料或胶合板箱。",
+      "summary_en": "Section 4, item 17 of the SEMICON China 2027 freight guide rules out cartons for exhibits returning overseas. Keep a reusable waterproof case with bolts and bottom supports. The guide calls for plastic or plywood packaging instead of solid wood.",
       "applicability": {
         "who": "需要退运境外展示样品的商务来宾",
         "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
@@ -1032,12 +952,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "发货前确认回运包装方案，要求运输商核实箱体及装卸条件。",
-        "进馆时留好可复用包装，回运前再核对运输及放行手续。"
+        "请运输商核对原箱材质、底部支撑及固定方式，确认是否可再用。",
+        "保留合规包装，退运前确认装卸、申报与出门单手续。"
       ],
       "actionable_steps_en": [
-        "Agree on outbound and return packaging with the forwarder before dispatch.",
-        "Retain reusable packing at move-in and verify freight and release paperwork before return."
+        "Ask the forwarder to check the material, supports and fasteners before reusing the case.",
+        "Retain compliant packing and confirm handling, customs and release documents before shipment."
       ],
       "pitfalls_or_warnings": [
         "包装建议不代替承运人验收、海关放行或具体货物的出口核验。"
@@ -1052,7 +972,8 @@
           "可复用",
           "防水",
           "螺栓固定",
-          "底部加枕木"
+          "底部支撑",
+          "塑料或胶合板箱，避免实木"
         ]
       },
       "sources": [
@@ -1063,10 +984,10 @@
           "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
         },
         {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第四章",
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921172249_180.pdf",
+          "publisher": "SEMICON China 2027 主办方英文展商手册",
           "tier": "S1",
-          "excerpt": "第四章第17项区分回运外包装材质和便于重复使用装卸的建议。"
+          "excerpt": "Section 4, item 17. No carton shall be used for packaging if the exhibits need to be returned and shipped out of China."
         }
       ],
       "conflicts": [],

@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave91-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f92.booking_rules.night",
+      "tags": [
+        "赣州市文化馆",
+        "Ganzhou Cultural Centre",
+        "夜间开放",
+        "Evening hours"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "venue_hours",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州市文化馆｜夜间开放",
+      "title_en": "Ganzhou Cultural Centre · Evening hours",
+      "summary_zh": "4至10月夜间18:00至21:00，11月至次年3月18:00至20:00，夜间以展厅和排练场地为主。",
+      "summary_en": "Evening hours are 18:00–21:00 April to October and 18:00–20:00 November to March, mainly for exhibitions and rehearsal spaces.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "赣州市文化馆 · 夜间开放",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "临时通知另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今晚展厅几点关闭？”",
+        "临时通知另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When does the gallery close tonight?”",
+        "Show staff in Chinese: \"今晚展厅几点关闭？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "临时通知另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州市文化馆",
+        "venue_or_area_en": "Ganzhou Cultural Centre",
+        "source_scope": "venue_hours",
+        "item_zh": "夜间开放",
+        "item_en": "Evening hours",
+        "booking_conditions_zh": [
+          "4至10月夜间18:00至21:00，11月至次年3月18:00至20:00",
+          "夜间以展厅和排练场地为主"
+        ],
+        "show_staff_zh": "今晚展厅几点关闭？",
+        "staff_question_en": "When does the gallery close tonight?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/c144210/202612/e103d73009a84ce08ca407f5077c547c.shtml",
+          "tier": "S1",
+          "publisher": "赣州市政府",
+          "excerpt": "4至10月夜间18:00至21:00，11月至次年3月18:00至20:00，夜间以展厅和排练场地为主。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.loutil",
+      "tags": [
+        "赣州章贡",
+        "Zhanggong",
+        "楼梯岭会议旧址",
+        "Loutiling meeting site"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "venue_hours",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州章贡｜楼梯岭会议旧址",
+      "title_en": "Zhanggong · Loutiling meeting site",
+      "summary_zh": "2023年章贡教学线路列楼梯岭会议旧址须提前预约，9:00–12:00及15:00–17:00，容量10–40人。",
+      "summary_en": "The 2023 Zhanggong teaching itinerary lists advance booking at Loutiling, 09:00–12:00 and 15:00–17:00, with capacity for 10–40 visitors.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "赣州章贡 · 楼梯岭会议旧址",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "仅据2023年教学线路，当前规则另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“两个人能预约参观吗？”",
+        "人数为容量说明。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can two people book a visit?”",
+        "Show staff in Chinese: \"两个人能预约参观吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "人数为容量说明。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州章贡",
+        "venue_or_area_en": "Zhanggong",
+        "source_scope": "venue_hours",
+        "item_zh": "楼梯岭会议旧址",
+        "item_en": "Loutiling meeting site",
+        "booking_conditions_zh": [
+          "章贡教学线路要求提前预约",
+          "列上午9:00至12:00及下午15:00至17:00，容纳10至40人"
+        ],
+        "show_staff_zh": "两个人能预约参观吗？",
+        "staff_question_en": "Can two people book a visit?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zgq.gov.cn/zgqzf/c115282/202310/e7f03ed84d2740938125359c1c0040e7.shtml",
+          "tier": "S1",
+          "publisher": "章贡区政府",
+          "excerpt": "章贡教学线路要求提前预约，列上午9:00至12:00及下午15:00至17:00，容纳10至40人。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.redflag",
+      "tags": [
+        "赣州章贡",
+        "Zhanggong",
+        "红旗大道63号会议旧址",
+        "Meeting site at 63 Hongqi Avenue"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "venue_hours",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州章贡｜红旗大道63号会议旧址",
+      "title_en": "Zhanggong · Meeting site at 63 Hongqi Avenue",
+      "summary_zh": "2023年章贡教学线路列红旗大道63号赣纺小区内旧址周三至周日8:30–17:30。",
+      "summary_en": "The 2023 Zhanggong teaching itinerary lists Wednesday to Sunday 08:30–17:30 at the meeting site in Ganfang compound, 63 Hongqi Avenue.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "赣州章贡 · 红旗大道63号会议旧址",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "仅据2023年教学线路，当前规则另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天能进赣纺小区参观吗？”",
+        "按公开线路复核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can visitors enter the compound today?”",
+        "Show staff in Chinese: \"今天能进赣纺小区参观吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按公开线路复核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州章贡",
+        "venue_or_area_en": "Zhanggong",
+        "source_scope": "venue_hours",
+        "item_zh": "红旗大道63号会议旧址",
+        "item_en": "Meeting site at 63 Hongqi Avenue",
+        "booking_conditions_zh": [
+          "章贡教学线路列红旗大道63号赣纺小区内",
+          "每周三至周日8:30至17:30"
+        ],
+        "show_staff_zh": "今天能进赣纺小区参观吗？",
+        "staff_question_en": "Can visitors enter the compound today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zgq.gov.cn/zgqzf/c115282/202310/e7f03ed84d2740938125359c1c0040e7.shtml",
+          "tier": "S1",
+          "publisher": "章贡区政府",
+          "excerpt": "章贡教学线路列红旗大道63号赣纺小区内，每周三至周日8:30至17:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.park-memorial",
+      "tags": [
+        "赣州章贡",
+        "Zhanggong",
+        "赣州公园纪念碑",
+        "Ganzhou Park monument"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "venue_hours",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "赣州章贡｜赣州公园纪念碑",
+      "title_en": "Zhanggong · Ganzhou Park monument",
+      "summary_zh": "2023年章贡教学线路列文清路64号赣州公园内的解放十周年纪念碑条目列7:00–23:30。",
+      "summary_en": "The 2023 Zhanggong teaching itinerary lists the Liberation Anniversary Monument inside Ganzhou Park at 64 Wenqing Road, with hours of 07:00–23:30 for the monument entry.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "赣州章贡 · 赣州公园纪念碑",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "仅据2023年教学线路，当前规则另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今晚纪念碑区域开放到几点？”",
+        "限所列纪念碑。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When does the monument area close tonight?”",
+        "Show staff in Chinese: \"今晚纪念碑区域开放到几点？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "纪念碑条目时段不能推断整个公园开放时间。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "赣州章贡",
+        "venue_or_area_en": "Zhanggong",
+        "source_scope": "venue_hours",
+        "item_zh": "赣州公园纪念碑",
+        "item_en": "Ganzhou Park monument",
+        "booking_conditions_zh": [
+          "纪念碑在文清路64号赣州公园内",
+          "2023年线路纪念碑条目列每日7:00至23:30"
+        ],
+        "show_staff_zh": "今晚纪念碑区域开放到几点？",
+        "staff_question_en": "When does the monument area close tonight?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zgq.gov.cn/zgqzf/c115282/202310/e7f03ed84d2740938125359c1c0040e7.shtml",
+          "tier": "S1",
+          "publisher": "章贡区政府",
+          "excerpt": "解放十周年纪念碑位于文清路64号赣州公园，线路列每日7:00至23:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.yanbian-guide",
+      "tags": [
+        "延边州博物馆",
+        "Yanbian Museum",
+        "讲解预约",
+        "Guided visit enquiry"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "延边州博物馆｜讲解预约",
+      "title_en": "Yanbian Museum · Guided visit enquiry",
+      "summary_zh": "吉林文旅旧指南列讲解预约咨询0433-4311033和4311028，办公室电话另列0433-4311007。",
+      "summary_en": "The older guide lists two tour enquiry numbers, 0433-4311033 and 4311028, separately from the office number 0433-4311007.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "延边州博物馆 · 讲解预约",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "2017年指南，现行电话须核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在讲解预约电话还是这个吗？”",
+        "2017年指南，现行电话须核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this still the guided-tour number?”",
+        "Show staff in Chinese: \"现在讲解预约电话还是这个吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "2017年指南，现行电话须核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "延边州博物馆",
+        "venue_or_area_en": "Yanbian Museum",
+        "source_scope": "museum_entry",
+        "item_zh": "讲解预约",
+        "item_en": "Guided visit enquiry",
+        "booking_conditions_zh": [
+          "吉林文旅旧指南列讲解预约咨询0433-4311033和4311028",
+          "办公室电话另列0433-4311007"
+        ],
+        "show_staff_zh": "现在讲解预约电话还是这个吗？",
+        "staff_question_en": "Is this still the guided-tour number?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3117725.html",
+          "tier": "S1",
+          "publisher": "吉林省文化和旅游厅",
+          "excerpt": "吉林文旅旧指南列讲解预约咨询0433-4311033和4311028，办公室电话另列0433-4311007。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.yanji-museum",
+      "tags": [
+        "延吉市博物馆",
+        "Yanji Museum",
+        "延吉市博物馆参观",
+        "Yanji City Museum visit"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "延吉市博物馆｜延吉市博物馆参观",
+      "title_en": "Yanji Museum · Yanji City Museum visit",
+      "summary_zh": "2017年指南列天池路2800号，冬夏均列8:30至16:00及免费。",
+      "summary_en": "The 2017 guide lists 2800 Tianchi Road, free admission and hours of 08:30–16:00 in both seasons.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "延吉市博物馆 · 延吉市博物馆参观",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "历史信息，临行须确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在还是免费参观吗？”",
+        "历史信息，临行须确认。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is admission still free?”",
+        "Show staff in Chinese: \"现在还是免费参观吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "历史信息，临行须确认。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "延吉市博物馆",
+        "venue_or_area_en": "Yanji Museum",
+        "source_scope": "museum_entry",
+        "item_zh": "延吉市博物馆参观",
+        "item_en": "Yanji City Museum visit",
+        "booking_conditions_zh": [
+          "2017年指南列天池路2800号",
+          "冬夏均列8:30至16:00及免费"
+        ],
+        "show_staff_zh": "现在还是免费参观吗？",
+        "staff_question_en": "Is admission still free?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3114532.html",
+          "tier": "S1",
+          "publisher": "吉林省文化和旅游厅",
+          "excerpt": "2017年指南列天池路2800号，冬夏均列8:30至16:00及免费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.hengyu",
+      "tags": [
+        "丽江古城",
+        "Lijiang Old Town",
+        "恒裕公民居博物馆",
+        "Hengyugong residential museum"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "heritage_visit",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江古城｜恒裕公民居博物馆",
+      "title_en": "Lijiang Old Town · Hengyugong residential museum",
+      "summary_zh": "丽江古城五一街恒裕公老宅建于1875年，2010年作为私立民居博物馆免费开放。",
+      "summary_en": "The Hengyugong house on Wuyi Street dates from 1875 and opened as a free private residential museum in 2010.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "丽江古城 · 恒裕公民居博物馆",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "当日入场及活动另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在可以进院参观吗？”",
+        "当日入场及活动另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we visit the courtyard today?”",
+        "Show staff in Chinese: \"现在可以进院参观吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "当日入场及活动另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江古城",
+        "venue_or_area_en": "Lijiang Old Town",
+        "source_scope": "heritage_visit",
+        "item_zh": "恒裕公民居博物馆",
+        "item_en": "Hengyugong residential museum",
+        "booking_conditions_zh": [
+          "丽江古城五一街恒裕公老宅建于1875年",
+          "2010年作为私立民居博物馆免费开放"
+        ],
+        "show_staff_zh": "现在可以进院参观吗？",
+        "staff_question_en": "Can we visit the courtyard today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ynxc.gov.cn/html/2026/ztxc_0319/3032912.html",
+          "tier": "S1",
+          "publisher": "云南省委宣传部",
+          "excerpt": "丽江古城五一街恒裕公老宅建于1875年，2010年作为私立民居博物馆免费开放。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f92.booking_rules.naxi-exhibits",
+      "tags": [
+        "丽江古城",
+        "Lijiang Old Town",
+        "纳西文化传习",
+        "Naxi cultural exhibits"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "heritage_visit",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江古城｜纳西文化传习",
+      "title_en": "Lijiang Old Town · Naxi cultural exhibits",
+      "summary_zh": "2024年报道介绍丽江大研古城天地院的纳西乡村记忆及茶马记忆展厅免费开放，另有传统歌舞及传习培训。",
+      "summary_en": "A 2024 report describes free Rural Naxi Memory and Tea Horse Memory exhibitions at Tiandiyuan in Lijiang Old Town, plus traditional performances and workshops.",
+      "applicability": {
+        "who": "赴当地参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "丽江古城 · 纳西文化传习",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "活动排期未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天两个展厅都开放吗？”",
+        "活动排期未知。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are both exhibits open today?”",
+        "Show staff in Chinese: \"今天两个展厅都开放吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "活动排期未知。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江古城",
+        "venue_or_area_en": "Lijiang Old Town",
+        "source_scope": "heritage_visit",
+        "item_zh": "纳西文化传习",
+        "item_en": "Naxi cultural exhibits",
+        "booking_conditions_zh": [
+          "丽江纳西文化传习协会介绍免费开放纳西乡村记忆及茶马记忆展厅",
+          "另有传统歌舞及传习培训活动"
+        ],
+        "show_staff_zh": "今天两个展厅都开放吗？",
+        "staff_question_en": "Are both exhibits open today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ynxc.gov.cn/html/2024/wenmingshijian_0221/10102.html",
+          "tier": "S1",
+          "publisher": "云南省委宣传部",
+          "excerpt": "丽江纳西文化传习协会介绍免费开放纳西乡村记忆及茶马记忆展厅，另有传统歌舞及传习培训活动。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

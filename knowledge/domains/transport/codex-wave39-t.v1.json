@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave39-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t40.transport.road_id",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "省际班车网上购票后原件何时用",
+      "title_en": "Original ID after online coach purchase",
+      "summary_zh": "一类二类班线实名管理，免票儿童除外，其他范围由省级主管部门确定。实名网购或电话购票提供证件信息，取票及乘车查本人有效原件。",
+      "summary_en": "Class I and II routes require identity checks except free children. Other coverage varies by province. Use original valid ID for collection and boarding.",
+      "applicability": {
+        "who": "道路客运旅客",
+        "when": "省际班车网上购票后原件何时用",
+        "conditions": [
+          "一类二类班线实名管理，免票儿童除外，其他范围由省级主管部门确定"
+        ],
+        "limitations": [
+          "不保证照片有效"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核线路规则",
+        "带购票证件"
+      ],
+      "actionable_steps_en": [
+        "Check route",
+        "Carry original ID"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证照片有效"
+      ],
+      "structured_facts": {
+        "scope": "一类二类班线实名管理，免票儿童除外，其他范围由省级主管部门确定",
+        "rule": "实名网购或电话购票提供证件信息，取票及乘车查本人有效原件"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202312/t20231204_3961964.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "一类二类班线实名管理，免票儿童除外，其他范围由省级主管部门确定。实名网购或电话购票提供证件信息，取票及乘车查本人有效原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "道路客运",
+        "实名取票"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.road_cargo",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "班车行李舱能否单寄物品",
+      "title_en": "Unaccompanied coach cargo",
+      "summary_zh": "客运站受理班车行李舱载货须登记托运人身份并安检或开封验视。物品须符合舱内尺寸和载重，拒检或危及安全不受理。",
+      "summary_en": "Where coach cargo is offered the station records sender identity and screens or inspects contents. Items must fit weight and size limits. Refusal of checks excludes acceptance.",
+      "applicability": {
+        "who": "班车旅客",
+        "when": "班车行李舱能否单寄物品",
+        "conditions": [
+          "客运站受理班车行李舱载货须登记托运人身份并安检或开封验视"
+        ],
+        "limitations": [
+          "不保证承接"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问有无业务",
+        "核包装"
+      ],
+      "actionable_steps_en": [
+        "Check service",
+        "Confirm packing"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证承接"
+      ],
+      "structured_facts": {
+        "scope": "客运站受理班车行李舱载货须登记托运人身份并安检或开封验视",
+        "rule": "物品须符合舱内尺寸和载重，拒检或危及安全不受理"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202312/t20231204_3961964.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "客运站受理班车行李舱载货须登记托运人身份并安检或开封验视。物品须符合舱内尺寸和载重，拒检或危及安全不受理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "班车",
+        "行李舱"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.road_seat",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "客车无下置行李舱怎么办",
+      "title_en": "Coach without a lower hold",
+      "summary_zh": "无下置行李舱或容积不足时可设车内专门行李区。须与座位隔离并采取安全措施，严禁在该区载客。",
+      "summary_en": "A dedicated interior baggage area may be used where the hold is missing or insufficient. It must be separated from seats and cannot carry passengers.",
+      "applicability": {
+        "who": "客运班车旅客",
+        "when": "客车无下置行李舱怎么办",
+        "conditions": [
+          "无下置行李舱或容积不足时可设车内专门行李区"
+        ],
+        "limitations": [
+          "不推定有空位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问工作人员",
+        "按指定区放置"
+      ],
+      "actionable_steps_en": [
+        "Ask crew",
+        "Use designated storage"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定有空位"
+      ],
+      "structured_facts": {
+        "scope": "无下置行李舱或容积不足时可设车内专门行李区",
+        "rule": "须与座位隔离并采取安全措施，严禁在该区载客"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202312/t20231204_3961964.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "无下置行李舱或容积不足时可设车内专门行李区。须与座位隔离并采取安全措施，严禁在该区载客。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "客运班车",
+        "行李堆放区"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.bj_auth",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京代购长途票与乘车证件",
+      "title_en": "Buying a Beijing coach ticket for someone else",
+      "summary_zh": "北京省际客运代购可持乘车人有效证件或复印件购票。实名乘车须本人有效证件原件，复印件不能替代原件。",
+      "summary_en": "For Beijing interprovincial coaches a representative may buy with the passenger’s valid ID or a copy. On a route requiring identity verification, bring the original valid ID to board. A copy alone is insufficient.",
+      "applicability": {
+        "who": "北京省际客运旅客",
+        "when": "北京代购长途票与乘车证件",
+        "conditions": [
+          "北京省际客运代购可持乘车人有效证件或复印件购票"
+        ],
+        "limitations": [
+          "不推及铁路"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购票资料",
+        "本人携原件"
+      ],
+      "actionable_steps_en": [
+        "Check booking",
+        "Carry original"
+      ],
+      "pitfalls_or_warnings": [
+        "不推及铁路"
+      ],
+      "structured_facts": {
+        "scope": "北京省际客运代购可持乘车人有效证件或复印件购票",
+        "rule": "实名乘车须本人有效身份证件原件，复印件不能替代"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202503/t20250317_4036550.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "北京省际客运代购可持乘车人有效证件或复印件购票。乘车须出示有效证件，购票复印件不能保证乘车。"
+        },
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202312/t20231204_3961964.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "实行实名制管理的客运班线及客运站，旅客还应当持有本人有效身份证件原件，配合工作人员查验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北京省际客运",
+        "代购"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.bj_ref",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京网上买的客车票已取票",
+      "title_en": "Beijing coach refund after collection",
+      "summary_zh": "北京省际网付预购未取票可网上退。已取票须到乘车站退票窗口，核购票证件与票面一致。",
+      "summary_en": "Uncollected online prepaid tickets may be refunded online. Collected tickets require the departure station window and matching purchase ID.",
+      "applicability": {
+        "who": "北京省际客运旅客",
+        "when": "北京网上买的客车票已取票",
+        "conditions": [
+          "北京省际网付预购未取票可网上退"
+        ],
+        "limitations": [
+          "不保证免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查取票状态",
+        "核退票时限"
+      ],
+      "actionable_steps_en": [
+        "Check collection",
+        "Verify deadline"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免费"
+      ],
+      "structured_facts": {
+        "scope": "北京省际网付预购未取票可网上退",
+        "rule": "已取票须到乘车站退票窗口，核购票证件与票面一致"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202503/t20250317_4036550.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "北京省际网付预购未取票可网上退。已取票须到乘车站退票窗口，核购票证件与票面一致。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北京省际客运",
+        "退票"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.sz_id",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳班车护照线上与人工购票",
+      "title_en": "Passport sales channels in Shenzhen",
+      "summary_zh": "深圳客运班车人工售票列护照及外国人永久居留身份证。网络电话终端也列这两类，临时乘车身份证明仅列人工清单。",
+      "summary_en": "Shenzhen lists passports and foreign permanent residence cards for staffed and remote sales. Temporary travel proof appears only on the staffed list.",
+      "applicability": {
+        "who": "深圳长途客运旅客",
+        "when": "深圳班车护照线上与人工购票",
+        "conditions": [
+          "深圳客运班车人工售票列护照及外国人永久居留身份证"
+        ],
+        "limitations": [
+          "不保证系统可读"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核证件类型",
+        "遇识读问题问人工"
+      ],
+      "actionable_steps_en": [
+        "Check document",
+        "Ask a clerk"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证系统可读"
+      ],
+      "structured_facts": {
+        "scope": "深圳客运班车人工售票列护照及外国人永久居留身份证",
+        "rule": "网络电话终端也列这两类，临时乘车身份证明仅列人工清单"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/ywzsk/bsl/dlky_275/content/post_12164505.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳客运班车人工售票列护照及外国人永久居留身份证。网络电话终端也列这两类，临时乘车身份证明仅列人工清单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳长途客运",
+        "护照"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.sz_lost",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳长途票遗失去哪个窗口",
+      "title_en": "Lost Shenzhen coach ticket",
+      "summary_zh": "深圳长途客票遗失持有效证件去始发站售票窗口。核实身份后免费补办，按票面日期车次乘车。",
+      "summary_en": "Bring valid ID to the departure station window. Replacement is free after verification. Use the specified date and service.",
+      "applicability": {
+        "who": "深圳长途客运旅客",
+        "when": "深圳长途票遗失去哪个窗口",
+        "conditions": [
+          "深圳长途客票遗失持有效证件去始发站售票窗口"
+        ],
+        "limitations": [
+          "不保证改班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核始发站",
+        "提前办理"
+      ],
+      "actionable_steps_en": [
+        "Confirm station",
+        "Arrive early"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证改班"
+      ],
+      "structured_facts": {
+        "scope": "深圳长途客票遗失持有效证件去始发站售票窗口",
+        "rule": "核实身份后免费补办，按票面日期车次乘车"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/ctkc/index.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳长途客票遗失持有效证件去始发站售票窗口。核实身份后免费补办，按票面日期车次乘车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳长途客运",
+        "补票"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.sz_child",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳小客车儿童优待例外",
+      "title_en": "Shenzhen child fares on small coaches",
+      "summary_zh": "深圳长途班车儿童免费或半价规则排除9座及以下客车。适用班车每成人可带一名不占座且6岁及以下或身高1.2米及以下儿童免费，护照可证明年龄。",
+      "summary_en": "Shenzhen excludes vehicles seating nine or fewer. On eligible coaches one non-seat child per adult aged six or younger or at most 1.2 m may ride free. A passport can establish age.",
+      "applicability": {
+        "who": "深圳长途班车旅客",
+        "when": "深圳小客车儿童优待例外",
+        "conditions": [
+          "深圳长途班车儿童免费或半价规则排除9座及以下客车"
+        ],
+        "limitations": [
+          "不推小车优惠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核座位数",
+        "问承运人"
+      ],
+      "actionable_steps_en": [
+        "Check vehicle size",
+        "Ask operator"
+      ],
+      "pitfalls_or_warnings": [
+        "不推小车优惠"
+      ],
+      "structured_facts": {
+        "scope": "深圳长途班车儿童免费或半价规则排除9座及以下客车",
+        "rule": "适用班车每成人可带一名不占座且6岁及以下或身高1.2米及以下儿童免费，护照可证明年龄"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/ywzsk/bsl/dlky_275/content/post_12675054.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳长途班车儿童免费或半价规则排除9座及以下客车。适用班车每成人可带一名不占座且6岁及以下或身高1.2米及以下儿童免费，护照可证明年龄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳长途班车",
+        "儿童票"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.jn_fee",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南汽车西站退票两小时线",
+      "title_en": "Jinan West coach refund timing",
+      "summary_zh": "济南长途汽车西站退票须知列当日开车两小时前按票面10%，两小时内20%，不足一元按一元。经营者责任免费，车上售票不退改。旅客须知另列改乘须提前两小时办理，临近发车先核是否可改。",
+      "summary_en": "Jinan West lists same-day refund fees of 10% more than two hours before departure and 20% within two hours, minimum one yuan. Operator fault waives fees. Onboard sales are excluded. The passenger notice requires changes at least two hours ahead. Check with the counter.",
+      "applicability": {
+        "who": "济南长途汽车西站旅客",
+        "when": "济南汽车西站退票两小时线",
+        "conditions": [
+          "济南长途汽车西站窗口购票，因个人原因当日退票"
+        ],
+        "limitations": [
+          "改乘另核时限，按现场公示办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核售票方式",
+        "按时联系窗口"
+      ],
+      "actionable_steps_en": [
+        "Check sales channel",
+        "Contact window promptly"
+      ],
+      "pitfalls_or_warnings": [
+        "改乘另核时限，按现场公示办理。"
+      ],
+      "structured_facts": {
+        "scope": "当日个人原因退票，开车两小时前按票面10%，两小时内20%，不足一元按一元",
+        "rule": "经营者责任免费，车上售票不退改，改乘另核时限"
+      },
+      "sources": [
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy12049/art/2025/art_qsy12049_qsy70540.html",
+          "publisher": "济南长途汽车西站",
+          "tier": "S1",
+          "excerpt": "济南长途汽车西站当日退改，开车两小时前按票面10%，两小时内20%，不足一元按一元。经营者责任免费，车上售票不退改。"
+        },
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy12049/art/2025/art_qsy12049_qsy70539.html",
+          "publisher": "济南长途汽车西站",
+          "tier": "S1",
+          "excerpt": "可在该班车开车两小时前办理签证改乘，改乘以一次为限，可办理退票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "济南长途汽车西站",
+        "退改签"
+      ]
+    },
+    {
+      "id": "cdx_t40.transport.jn_bag",
+      "domain": "transport",
+      "subtopic": "coach_ticket",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南汽车西站儿童行李额度",
+      "title_en": "Jinan West coach cabin bags",
+      "summary_zh": "济南汽车西站全票免费随身10公斤，儿童票5公斤。体积不超0.02立方米、长度不超1.8米并放本人座下或行李架。",
+      "summary_en": "Jinan West lists 10 kg per full ticket and 5 kg per child ticket. Keep within 0.02 cubic metres and 1.8 m and use under-seat or rack space.",
+      "applicability": {
+        "who": "济南长途汽车西站旅客",
+        "when": "济南汽车西站儿童行李额度",
+        "conditions": [
+          "济南汽车西站全票免费随身10公斤，儿童票5公斤"
+        ],
+        "limitations": [
+          "不套火车额度"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐票称重",
+        "超限问站方"
+      ],
+      "actionable_steps_en": [
+        "Weigh each bag",
+        "Ask about excess"
+      ],
+      "pitfalls_or_warnings": [
+        "不套火车额度"
+      ],
+      "structured_facts": {
+        "scope": "济南汽车西站全票免费随身10公斤，儿童票5公斤",
+        "rule": "体积不超0.02立方米、长度不超1.8米并放本人座下或行李架"
+      },
+      "sources": [
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy12049/art/2025/art_qsy12049_qsy70539.html",
+          "publisher": "济南长途汽车西站",
+          "tier": "S1",
+          "excerpt": "济南汽车西站全票免费随身10公斤，儿童票5公斤。体积不超0.02立方米、长度不超1.8米并放本人座下或行李架。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "济南长途汽车西站",
+        "随身物品"
+      ]
+    }
+  ]
+}

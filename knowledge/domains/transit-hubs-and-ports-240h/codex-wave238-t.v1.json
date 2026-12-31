@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "codex-wave238-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t238.transit_hubs_240h.ca_ckg",
+      "domain": "transit_hubs_240h",
+      "subtopic": "domestic_international",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国航国内经重庆转布达佩斯，怎样核对通程",
+      "title_en": "Air China through check-in via Chongqing",
+      "summary_zh": "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班。通程在始发站领取两个航段登机牌并将行李托运至终点。",
+      "summary_en": "Air China lists domestic flights connecting at Chongqing to Dubai or Budapest, both sectors operated by Air China. Through check-in means collecting both boarding passes and tagging luggage to the final destination at origin.",
+      "applicability": {
+        "who": "国航通程旅客",
+        "when": "国航国内经重庆转布达佩斯，怎样核对通程",
+        "conditions": [
+          "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班"
+        ],
+        "limitations": [
+          "两段分开出票不能仅凭航司相同认定通程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对两段实际承运人和联程状态",
+        "出发时核对行李牌终点"
+      ],
+      "actionable_steps_en": [
+        "Verify both operators and the through itinerary",
+        "Check the destination on the bag tag"
+      ],
+      "pitfalls_or_warnings": [
+        "两段分开出票不能仅凭航司相同认定通程"
+      ],
+      "structured_facts": {
+        "scope": "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班",
+        "rule": "通程在始发站领取两个航段登机牌并将行李托运至终点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/activity/20240603104157/tcdjypdd/tcdjypdd.html?share=true",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班。通程在始发站领取两个航段登机牌并将行李托运至终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航通程",
+        "重庆江北",
+        "Chongqing"
+      ]
+    },
+    {
+      "id": "cdx_t238.transit_hubs_240h.cz_can_exit",
+      "domain": "transit_hubs_240h",
+      "subtopic": "domestic_international",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航广州国内转国际，转外航能直接免提吗",
+      "title_en": "China Southern domestic to international baggage at Guangzhou",
+      "summary_zh": "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地。转乘外国航空公司航班不在广州免重新托运的常规说明内。",
+      "summary_en": "China Southern describes through baggage requests at the origin for domestic-to-international transfers at Guangzhou. Its no-recheck guidance excludes transfers to foreign airlines.",
+      "applicability": {
+        "who": "南航旅客",
+        "when": "南航广州国内转国际，转外航能直接免提吗",
+        "conditions": [
+          "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地"
+        ],
+        "limitations": [
+          "不能保证转外航直挂或据此推断所有联程均需重托"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问始发柜台行李牌能否开至终点",
+        "转外航时另核提取及托运柜台"
+      ],
+      "actionable_steps_en": [
+        "Ask whether your baggage can be tagged to the final stop",
+        "Confirm collection and check-in separately for a foreign carrier"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证转外航直挂或据此推断所有联程均需重托"
+      ],
+      "structured_facts": {
+        "scope": "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地",
+        "rule": "转乘外国航空公司航班不在广州免重新托运的常规说明内",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/en/tourguide/transit_flow/flightsTwo_hub/luggage_transport/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地。转乘外国航空公司航班不在广州免重新托运的常规说明内。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "广州白云",
+        "Baggage Service"
+      ]
+    },
+    {
+      "id": "cdx_t238.transit_hubs_240h.ca_online",
+      "domain": "transit_hubs_240h",
+      "subtopic": "domestic_international",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国航网上值机完成，分开购票还需要查什么",
+      "title_en": "Air China online check-in with separate bookings",
+      "summary_zh": "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼。有托运行李须及早去机场柜台确认中转是否需提取。",
+      "summary_en": "Air China’s check-in completion page asks passengers to check the arrival and onward departure terminals and confirm baggage collection at the airport counter.",
+      "applicability": {
+        "who": "国航网上值机旅客",
+        "when": "国航网上值机完成，分开购票还需要查什么",
+        "conditions": [
+          "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼"
+        ],
+        "limitations": [
+          "网上值机成功不能证明分开出票已合并或自动直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别核对两张票的航站楼",
+        "到始发柜台出示两段行程确认行李去向"
+      ],
+      "actionable_steps_en": [
+        "Check the terminals on both tickets",
+        "Show both itineraries to the airport counter and confirm your luggage routing"
+      ],
+      "pitfalls_or_warnings": [
+        "网上值机成功不能证明分开出票已合并或自动直挂"
+      ],
+      "structured_facts": {
+        "scope": "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼",
+        "rule": "有托运行李须及早去机场柜台确认中转是否需提取",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://et.airchina.com.cn/cn/service/check-in/connecting/step_4.shtml",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼。有托运行李须及早去机场柜台确认中转是否需提取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航网上值机",
+        "中转",
+        "Air China"
+      ]
+    }
+  ]
+}

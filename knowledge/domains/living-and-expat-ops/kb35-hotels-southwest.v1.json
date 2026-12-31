@@ -668,8 +668,8 @@
       "update_cadence": "quarterly",
       "title_zh": "大理实力希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Dali Resort & Spa — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "希尔顿官网确认：入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供大理机场班车；免费自助停车并配电动车充电桩；官网支付列表明示接受 American Express、MasterCard、China UnionPay 与 Diners Club（未明列 Visa，须行前复核）；设行政酒廊、无障碍客房、婴儿床，但不提供可确约连通房；1 号楼 3 层 Spices 餐厅供应每日早餐（平日 06:30–10:30，周末 06:30–11:00）；允许携带 10 kg 以内小型宠物（不可退费用 ¥350）。押金、行李寄存与成人加床收费未在官网公开。",
-      "summary_en": "Official Hilton pages confirm 15:00 check-in, 12:00 check-out, min age 18, no Dali Airport shuttle, complimentary self-parking with EV charging, accepted cards listed as American Express, MasterCard, China UnionPay, and Diners Club (Visa not explicitly listed on that page — recheck), Executive Lounge, accessible rooms, cribs available, no confirmed connecting rooms, breakfast at Spices (Bldg 1, 3F; 06:30–10:30 weekdays / 06:30–11:00 weekends), and pet-friendly small dogs up to 10 kg (¥350 non-refundable fee). Deposit, luggage storage, and adult extra-bed fees require direct verification.",
+      "summary_zh": "希尔顿官网确认：入住 15:00、退房 12:00、最低入住年龄 18 岁；不提供大理机场班车；免费自助停车并配电动车充电桩；官网支付列表明示接受 American Express、MasterCard、China UnionPay 与 Diners Club（另列Visa）；设行政酒廊、无障碍客房、婴儿床，但不提供可确约连通房；1 号楼 3 层 Spice 餐厅页列每日早餐（平日 06:30–10:30，周末 06:30–11:00）；早餐供应须另核实。允许携带 10 kg 以内小型宠物（不可退费用 ¥350）。押金、行李寄存与成人加床收费未在官网公开。员工英语服务未确认。",
+      "summary_en": "Official Hilton pages confirm 15:00 check-in, 12:00 check-out, min age 18, no Dali Airport shuttle, complimentary self-parking with EV charging, accepted cards listed as American Express, MasterCard, China UnionPay, and Diners Club (Visa also listed), Executive Lounge, accessible rooms, cribs available, no confirmed connecting rooms, breakfast listed at Spice (Bldg 1, 3F; 06:30–10:30 weekdays / 06:30–11:00 weekends), and small pets up to 10 kg (¥350 non-refundable fee). Confirm breakfast due to conflicting pages. Deposit, luggage storage, and adult extra-bed fees require direct verification. Staff English is unconfirmed.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -682,18 +682,18 @@
       },
       "actionable_steps_zh": [
         "酒店不提供大理机场（DLU）班车，抵离机场或大理高铁站请提前安排出租车或网约车；自驾享免费自助停车及电动车充电桩。",
-        "办理入住时间为 15:00（须满 18 岁），如仅持 Visa 卡结账，建议行前致电 +86 872 668 8888 复核 Visa POS 机受理情况并准备 MasterCard/Amex/移动支付备用。",
+        "15:00入住，最低18岁，官网列Visa、MasterCard、Amex、银联及Diners Club。",
         "多口家庭出行注意：官网明确标注不提供可确约连通房（Confirmed connecting rooms: Not available），如需相邻房或婴儿床请尽早致电协调。",
-        "1 号楼 3 层 Spices 餐厅平日早餐 06:30–10:30、周末延至 11:00，不含早房型可在餐厅前台现付；携小型宠物（≤10 kg）须预留 ¥350 不可退清洁费。"
+        "1 号楼 3 层 Spice 餐厅平日早餐 06:30–10:30、周末延至 11:00，餐饮页称可现场付费，先核对实际供应；携小型宠物（≤10 kg）须预留 ¥350 不可退清洁费。"
       ],
       "actionable_steps_en": [
         "Arrange taxi or ride-hailing from Dali Airport (DLU) or Dali Railway Station since no airport shuttle is offered; self-parking and EV charging are complimentary on-site.",
-        "Check in from 15:00 (min age 18). Because Hilton's payment list explicitly cites Amex, MasterCard, UnionPay, and Diners Club without listing Visa, confirm Visa acceptance via +86 872 668 8888 or carry a backup card.",
+        "Check in from 15:00, minimum age 18. Visa, MasterCard, Amex, UnionPay and Diners Club are listed.",
         "Families should note confirmed connecting rooms are not available; request adjacent rooms or cribs in advance.",
-        "Breakfast is served at Spices (Building 1, 3F; 06:30–10:30 weekdays, 06:30–11:00 weekends) with walk-in payment available if excluded from rate; pets up to 10 kg incur a ¥350 non-refundable fee."
+        "Breakfast is served at Spice (Building 1, 3F; 06:30–10:30 weekdays, 06:30–11:00 weekends) subject to confirmation of availability; pets up to 10 kg incur a ¥350 non-refundable fee."
       ],
       "pitfalls_or_warnings": [
-        "希尔顿官网支付卡种列表中列明 Amex/MasterCard/UnionPay/Diners Club，未明文列出 Visa，持 Visa 外宾务必提前核实或备选卡种。",
+        "酒店信息页早餐栏写不可用，餐饮页列早餐时段，须提前确认。",
         "不提供可确约连通房（Confirmed connecting rooms: Not available），家庭结伴订多间房须提前向酒店沟通同层邻近房。",
         "不提供大理机场班车；酒店位于苍山感通寺山麓片区，进出古城及车站需预留车程。"
       ],
@@ -718,20 +718,20 @@
           "notes": "希尔顿官网明确标注不提供大理机场班车（Dali Airport shuttle: Not available）"
         },
         "foreign_cards_accepted": {
-          "visa": null,
+          "visa": true,
           "mastercard": true,
           "amex": true,
           "other_cards": [
             "China UnionPay",
             "Diners Club"
           ],
-          "notes": "希尔顿官网酒店信息页明示接受 American Express、MasterCard、China UnionPay 及 Diners Club；未在该列表明文列出 Visa，须到店前复核"
+          "notes": "希尔顿付款栏列Visa、Amex、银联、Diners Club、MasterCard。"
         },
         "deposit_preauth_policy": null,
         "free_luggage_storage": null,
         "luggage_storage_notes": null,
         "family_extra_bed_policy": "官网明确提供婴儿床（Cribs available）、儿童看护及儿童菜单；成人加床收费与上限未公开，须提前确认。",
-        "breakfast_policy": "每日早餐于1号楼3层 Spices 餐厅供应，工作日 06:30–10:30、周末 06:30–11:00；若所订房价不含早，可于餐厅前台现付购买。",
+        "breakfast_policy": "餐饮页列1号楼3层Spice工作日06:30–10:30、周末06:30–11:00，酒店信息页显示不可用，需确认。",
         "accessible_rooms": {
           "available": true,
           "features": [
@@ -746,34 +746,32 @@
           "access_notes": "官网确认设有行政酒廊，适用于行政房型及合规希尔顿荣誉客会钻卡会员，具体时段须到店核实"
         },
         "parking_policy": "免费自助停车（Complimentary self-parking），配备电动车充电桩。",
-        "pet_policy": "允许携带小型宠物犬（体重上限 10 kg），需缴纳不可退宠物费 ¥350.00。",
-        "english_service_signal": true
+        "pet_policy": "小型宠物上限10公斤，不可退费用350元，宠物种类请核实。",
+        "english_service_signal": null,
+        "english_scope": "unspecified"
       },
       "sources": [
         {
           "url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/hotel-info/",
-          "publisher": "Hilton",
+          "publisher": "希尔顿",
           "tier": "S1",
-          "excerpt": "Phone +86 872 668 8888; check-in 15:00, check-out 12:00; Executive Lounge available; Dali Airport shuttle not available; confirmed connecting rooms not available; complimentary self-parking with EV charging; cribs available; pets allowed up to 10 kg (¥350 non-refundable fee)."
-        },
-        {
-          "url": "https://www.hilton.com/ja/hotels/dlugthi-hilton-dali-resort-and-spa/hotel-info/",
-          "publisher": "Hilton",
-          "tier": "S1",
-          "excerpt": "Minimum age to check-in 18; accepted credit cards listed as American Express, China Union Pay, Diner's Club, and MasterCard; accessible rooms available."
+          "excerpt": "酒店政策列五类卡、宠物费用及早餐不可用。"
         },
         {
           "url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/dining/",
-          "publisher": "Hilton",
+          "publisher": "希尔顿",
           "tier": "S1",
-          "excerpt": "Daily breakfast at Spices (Building 1, 3F): 06:30–10:30 weekdays, 06:30–11:00 weekends; payable at restaurant front desk if not included in rate."
+          "excerpt": "餐饮页列Spice餐厅及早餐时段，未含早可付费。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "酒店信息页早餐栏与餐饮页不一致。"
+      ],
       "needs_recheck_fields": [
         "deposit_preauth_policy",
         "free_luggage_storage",
-        "foreign_cards_accepted.visa"
+        "breakfast_policy",
+        "english_service_signal"
       ]
     },
     {
@@ -1441,8 +1439,8 @@
       "update_cadence": "quarterly",
       "title_zh": "九寨英迪格酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hotel Indigo Jiuzhai — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "IHG 官网确认：入住 15:00（支持延迟退房申请，标准退房时间未在官网直页确认）、最低入住年龄 18 岁；不提供九寨黄龙机场及区域班车；支持 Visa、MasterCard、American Express 与银联；提供免费每日场内自助停车（支持多次进出、配大巴/房车位及电动车充电桩）；提供连通房及无障碍客房/ADA 电梯/坡道车位；1 楼邻里餐厅每日 06:30–10:30 供应含酥油茶等藏羌特色早餐。退房截止时间、押金、行李寄存、加床、行政酒廊及宠物政策须致电 +86-0837-7777700 或致信 res@lnljh.com 确认。",
-      "summary_en": "Official IHG pages confirm 15:00 check-in (late check-out subject to availability; standard check-out time not confirmed directly on S1), min age 18, no airport or local shuttle from JZH, Visa/MasterCard/Amex/UnionPay acceptance, complimentary daily self-parking (in/out privileges, bus/RV spaces, EV charging), connecting rooms, accessible rooms/ADA elevators/curb-ramp accessible parking, and breakfast at Neighbourhood Cafe (1F, 06:30–10:30 featuring Tibetan butter tea and local items). Standard check-out time, deposit, luggage storage, extra beds, executive lounge, and pet policy require confirmation via +86-0837-7777700 or res@lnljh.com.",
+      "summary_zh": "IHG 官网确认：入住 15:00（支持延迟退房申请，标准退房时间未在官网直页确认）、最低入住年龄 18 岁；不提供九寨黄龙机场及区域班车；支持 Visa、MasterCard、American Express 与银联；提供免费每日场内自助停车（支持多次进出、配大巴/房车位及电动车充电桩）；提供连通房及无障碍客房/ADA 电梯/坡道车位；1 楼邻里餐厅每日 06:30–10:30 供应含酥油茶等藏羌特色早餐。官网FAQ说明不提供免费早餐，员工英语服务待核实。退房截止时间、押金、行李寄存、加床、行政酒廊及宠物政策须致电 +86-0837-7777700 或致信 res@lnljh.com 确认。",
+      "summary_en": "Official IHG pages confirm 15:00 check-in (late check-out subject to availability; standard check-out time not confirmed directly on S1), min age 18, no airport or local shuttle from JZH, Visa/MasterCard/Amex/UnionPay acceptance, complimentary daily self-parking (in/out privileges, bus/RV spaces, EV charging), connecting rooms, accessible rooms/ADA elevators/curb-ramp accessible parking, and breakfast at Neighbourhood Cafe (1F, 06:30–10:30 featuring Tibetan butter tea and local items). The FAQ says breakfast is not complimentary. Staff English is unconfirmed. Standard check-out time, deposit, luggage storage, extra beds, executive lounge, and pet policy require confirmation via +86-0837-7777700 or res@lnljh.com.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1503,7 +1501,7 @@
         "free_luggage_storage": null,
         "luggage_storage_notes": null,
         "family_extra_bed_policy": null,
-        "breakfast_policy": "酒店1楼邻里餐厅（Neighbourhood Cafe）每日 06:30–10:30 供应自助早餐及酥油茶等藏羌特色餐点，具体是否含早视房型条款。",
+        "breakfast_policy": "1楼邻里餐厅每日06:30–10:30供应早餐，FAQ明确无免费早餐，房价是否含早另核实。",
         "accessible_rooms": {
           "available": true,
           "features": [
@@ -1521,7 +1519,7 @@
         },
         "parking_policy": "免费每日场内自助停车（支持多次进出），配大巴/货车/房车车位及电动车充电桩。",
         "pet_policy": null,
-        "english_service_signal": true
+        "english_service_signal": null
       },
       "sources": [
         {
@@ -1535,6 +1533,12 @@
           "publisher": "IHG Hotels & Resorts",
           "tier": "S1",
           "excerpt": "Neighbourhood Cafe (Floor 1) serves daily breakfast 6:30 AM – 10:30 AM featuring butter tea, steamed buns, and regional/buffet options."
+        },
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail",
+          "publisher": "IHG九寨英迪格",
+          "tier": "S1",
+          "excerpt": "总览列入住时间和年龄，退房时间栏空白；FAQ称不提供免费早餐。"
         }
       ],
       "conflicts": [],
@@ -1544,7 +1548,8 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "pet_policy",
-        "executive_lounge"
+        "executive_lounge",
+        "english_service_signal"
       ]
     },
     {
@@ -2070,8 +2075,8 @@
       "update_cadence": "quarterly",
       "title_zh": "西双版纳喜来登大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Sheraton Grand Xishuangbanna Hotel — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "万豪官网确认：位于景洪市嘎洒镇（距嘎洒机场约 6 公里，邻近西双版纳站及客运站），电话 +86 691-8991111；入住 15:00、退房 12:00、最低入住年龄 18 岁；场内提供收费区域班车（Local Shuttle，¥100.00）及私人专车/礼宾车服务；接受现金、信用卡及非接触式移动支付（具体外卡卡组织未逐一列明）；免费场内停车配电动车充电桩；全酒店禁烟且禁携宠物；设行政酒廊（Club Lounge，适用行政房/套房）及无障碍客房（可选浴缸或无障碍淋浴间）；盛宴标帜餐厅（Feast）供应餐饮，部分万豪套餐含早。外卡卡组织、押金、行李寄存、加床与连通房须行前核实。",
-      "summary_en": "Official Marriott pages confirm Gasa Town, Jinghong location (~6 km from Gasa Airport, near Xishuangbanna Station & Bus Terminal; phone +86 691-8991111); 15:00 check-in, 12:00 check-out, min age 18; paid on-property Local Shuttle (¥100.00) plus private car/limousine/van services; accepts cash, credit cards (specific foreign card networks not enumerated — recheck), and contactless mobile payments; complimentary on-site parking with EV charging; smoke-free, no pets; Club Lounge access on applicable club rooms/suites; mobility-accessible rooms (tub or roll-in shower); Feast Restaurant on-site with breakfast-inclusive packages available. Card networks, deposit, luggage storage, extra beds, and connecting rooms require direct verification.",
+      "summary_zh": "万豪官网确认：位于景洪市嘎洒镇（交通栏距嘎洒机场约2.5公里，简介另列6公里，邻近西双版纳站及客运站），电话 +86 691-8991111；入住 15:00、退房 12:00、最低入住年龄 18 岁；机场班车须预约，单程100元、往返200元；另有免费替代用车条目和收费区域班车（Local Shuttle，¥100.00）及私人专车/礼宾车服务；接受现金、信用卡及非接触式移动支付（具体外卡卡组织未逐一列明）；免费场内停车配电动车充电桩；全酒店禁烟且禁携宠物；设行政酒廊（Club Lounge，适用行政房/套房）及无障碍客房（可选浴缸或无障碍淋浴间）；盛宴标帜餐厅（Feast）供应餐饮，部分万豪套餐含早。外卡卡组织、押金、行李寄存、加床与连通房须行前核实。员工语言栏列中文、英语，具体班次另核实。",
+      "summary_en": "Official Marriott pages confirm Gasa Town, Jinghong location (2.5 km from Gasa Airport per transport details, versus 6 km in the introduction, near Xishuangbanna Station & Bus Terminal; phone +86 691-8991111); 15:00 check-in, 12:00 check-out, min age 18; reserved airport shuttle (CNY 100 one way, CNY 200 return), separate complimentary alternative and paid Local Shuttle (¥100.00) plus private car/limousine/van services; accepts cash, credit cards (specific foreign card networks not enumerated — recheck), and contactless mobile payments; complimentary on-site parking with EV charging; smoke-free, no pets; Club Lounge access on applicable club rooms/suites; mobility-accessible rooms (tub or roll-in shower); Feast Restaurant on-site with breakfast-inclusive packages available. Card networks, deposit, luggage storage, extra beds, and connecting rooms require direct verification. Staff languages include Chinese and English. Confirm availability for your shift.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -2083,19 +2088,19 @@
         ]
       },
       "actionable_steps_zh": [
-        "酒店位于嘎洒镇温泉旅游片区，距嘎洒机场仅约 6 公里；如需使用场内收费班车（官网标注 Local Shuttle ¥100.00）或预约礼宾专车，请提前致电 +86 691-8991111 确认起终点与班次。",
+        "预约嘎洒机场班车请致电+86 691-8991111转6902，核实免费替代用车的条件及班次。",
         "办理入住 15:00 起（须满 18 岁），到店前请核实前台受理外卡（Visa/Mastercard/Amex）清单及押金预授权标准。",
         "预订行政房或行政套房（Club Suite）及合规万豪旅享家精英会员可享 Club Lounge 行政酒廊礼遇，请确认酒廊开放时间及盛宴餐厅（Feast）早餐权益。",
         "如需无障碍客房（可选无障碍淋浴间或浴缸），预订时直接勾选或致电备注；全酒店禁烟且禁止宠物入内。"
       ],
       "actionable_steps_en": [
-        "Located ~6 km from Gasa Airport; call +86 691-8991111 in advance to verify routes and schedules for the paid Local Shuttle (listed at ¥100.00) or arrange private car/limousine transfers.",
+        "Reserve the airport shuttle at +86 691-8991111 ext. 6902. Confirm alternative vehicle eligibility and schedules.",
         "Check in from 15:00 (min age 18) and confirm specific foreign credit card acceptance and incidental deposit policy before arrival.",
         "Guests in Club-level rooms/suites or eligible Marriott Bonvoy elite members receive Club Lounge access; verify lounge hours and whether breakfast at Feast Restaurant is included.",
         "Select mobility-accessible rooms (roll-in shower or tub) at booking; note the entire property is smoke-free and does not allow pets."
       ],
       "pitfalls_or_warnings": [
-        "万豪官网标明的 Local Shuttle 收费 ¥100.00，并非免费机场班车，且未说明按人或按车计费，务必提前致电确认。",
+        "机场班车、区域班车及免费替代用车分别确认，核实计费单位。",
         "全酒店禁烟、禁携宠物；具体外卡卡组织（Visa/Mastercard/Amex）、押金、免费行李寄存、加床与连通房政策未在官网细化，须行前核实。"
       ],
       "structured_facts": {
@@ -2104,7 +2109,7 @@
         "hotel_name_en": "Sheraton Grand Xishuangbanna Hotel",
         "brand_group": "Marriott (Sheraton)",
         "official_url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/",
-        "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒旅游小镇（距嘎洒机场及高铁站约15分钟）",
+        "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒镇",
         "address_en": "Gasa Town, Jinghong, Xishuangbanna, Yunnan 666109, China",
         "phone": "+86 691-8991111",
         "check_in_time": "15:00",
@@ -2112,11 +2117,11 @@
         "min_check_in_age": 18,
         "airport_hsr_shuttle": {
           "offered": true,
-          "type": "paid_limousine_or_car",
-          "hubs_and_terminals": "西双版纳嘎洒国际机场（JHG，约6公里）、西双版纳高铁站及西双版纳客运站",
-          "advance_booking_notice": "须提前致电 +86 691-8991111 向酒店礼宾部确认班次与预订",
-          "fee_summary": "万豪官网标注提供场内区域班车（Local Shuttle，¥100.00）及私人专车/礼宾车/商务车服务",
-          "notes": "具体接送覆盖站点及单程/往返计费方式须行前向酒店核实"
+          "type": "paid_airport_shuttle",
+          "hubs_and_terminals": "嘎洒机场，交通栏列2.5公里，简介另列6公里。",
+          "advance_booking_notice": "预约电话+86 691-8991111转6902",
+          "fee_summary": "机场班车单程100元、往返200元；区域班车100元。",
+          "notes": "另列免费替代用车，须预约并核实条件。"
         },
         "foreign_cards_accepted": {
           "visa": null,
@@ -2148,14 +2153,15 @@
         },
         "parking_policy": "提供免费场内停车（Complimentary On-Site Parking）及电动车充电桩；全酒店禁烟。",
         "pet_policy": "不允许携带宠物（Pets Not Allowed）。",
-        "english_service_signal": true
+        "english_service_signal": true,
+        "english_scope": "staff"
       },
       "sources": [
         {
           "url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/",
-          "publisher": "Marriott International",
+          "publisher": "万豪",
           "tier": "S1",
-          "excerpt": "Address Gasa Town, Jinghong, Yunnan 666109; phone +86 691-8991111; check-in 3:00 PM, check-out 12:00 PM, min age 18; smoke-free, pets not allowed; complimentary on-site parking & EV chargers; paid Local Shuttle (¥100.00) & private car/limousine/van services; Cash, Credit Cards & contactless mobile payments; Feast Restaurant & breakfast packages."
+          "excerpt": "交通栏和FAQ列机场班车和2.5公里，简介另列约6公里，员工语言中文和英语。"
         },
         {
           "url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/rooms/",
@@ -2165,6 +2171,7 @@
         }
       ],
       "conflicts": [
+        "交通栏与FAQ列2.5公里，简介约6公里。班车与免费替代用车均须预约。",
         "跨库互补说明：同库分店专项卡 cdx_h6.living_and_expat_ops.xsbn-sheraton-grand-xishuangbanna-transfer-options 指出万豪页面同时列出单程 100 元/往返 200 元机场班车与免费替代用车栏目（均须预约），行前须向礼宾确认适用条件。"
       ],
       "needs_recheck_fields": [
@@ -2172,7 +2179,9 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms",
-        "foreign_cards_accepted"
+        "foreign_cards_accepted",
+        "airport_distance",
+        "airport_transfer_eligibility"
       ]
     },
     {

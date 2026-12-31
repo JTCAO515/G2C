@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave220-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t220.booking_rules.dam_free",
+      "domain": "booking_rules",
+      "subtopic": "entry_documents",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三峡大坝免费门票与外国护照预约",
+      "title_en": "Three Gorges Dam admission and passport booking",
+      "summary_zh": "三峡集团免费开放公告明确列中国游客及港澳台同胞、海外侨胞。湖北公安2025年国庆出行提示列提前实名预约和身份证入园。",
+      "summary_en": "The Three Gorges Corporation’s free admission notice covers Chinese visitors, including Hong Kong, Macao and Taiwan residents and overseas Chinese. The 2025 holiday guide describes advance registration and ID card entry.",
+      "applicability": {
+        "who": "三峡大坝旅客",
+        "when": "三峡大坝免费门票与外国护照预约",
+        "conditions": [
+          "三峡集团免费开放公告明确列中国游客及港澳台同胞、海外侨胞"
+        ],
+        "limitations": [
+          "中国身份证说明不能证明外国护照通道，也不能断言外国游客一律免费或收费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向三峡大坝旅游官方渠道确认本人证件的预约方法",
+        "另问门票适用范围及交通费用"
+      ],
+      "actionable_steps_en": [
+        "Ask the official visitor service how to book with your document",
+        "Check admission eligibility and transport charges separately"
+      ],
+      "pitfalls_or_warnings": [
+        "中国身份证说明不能证明外国护照通道，也不能断言外国游客一律免费或收费"
+      ],
+      "structured_facts": {
+        "scope": "三峡集团免费开放公告明确列中国游客及港澳台同胞、海外侨胞",
+        "rule": "湖北公安2025年国庆出行提示列提前实名预约和身份证入园",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://media.ctg.com.cn/sxjt/xwzx55/jtyw44/2024081105201131814/index.html",
+          "publisher": "中国三峡集团",
+          "tier": "S1",
+          "excerpt": "三峡集团免费开放公告明确列中国游客及港澳台同胞、海外侨胞。"
+        },
+        {
+          "url": "https://gat.hubei.gov.cn/bmdt/gayw/202509/t20250929_5782731.shtml",
+          "publisher": "湖北省公安厅",
+          "tier": "S1",
+          "excerpt": "湖北公安2025年国庆出行提示列提前实名预约和身份证入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "三峡大坝",
+        "实名预约",
+        "Three Gorges Dam"
+      ]
+    },
+    {
+      "id": "cdx_t220.booking_rules.museum_last",
+      "domain": "booking_rules",
+      "subtopic": "entry_documents",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌博物馆闭馆时间和最后入场",
+      "title_en": "Yichang Museum closing time and last entry",
+      "summary_zh": "湖北省政府英文馆介列宜昌博物馆普通参观免费，开放时段为9时至17时，入场截至16时。一般周一闭馆，国家法定节假日例外。",
+      "summary_en": "The Hubei visitor guide lists free general admission from 09:00 to 17:00, with entry until 16:00. Mondays are normally closed except on national holidays.",
+      "applicability": {
+        "who": "宜昌博物馆旅客",
+        "when": "宜昌博物馆闭馆时间和最后入场",
+        "conditions": [
+          "湖北省政府英文馆介列宜昌博物馆普通参观免费，开放时段为9时至17时，入场截至16时"
+        ],
+        "limitations": [
+          "早期馆介不保证当日安排或特别展览免票，需复核最新公告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认参观日开放公告",
+        "把到馆时间安排在最后入场前"
+      ],
+      "actionable_steps_en": [
+        "Check the museum notice for your date",
+        "Arrive before the last admission time"
+      ],
+      "pitfalls_or_warnings": [
+        "早期馆介不保证当日安排或特别展览免票，需复核最新公告"
+      ],
+      "structured_facts": {
+        "scope": "湖北省政府英文馆介列宜昌博物馆普通参观免费，开放时段为9时至17时，入场截至16时",
+        "rule": "一般周一闭馆，国家法定节假日例外",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.hubei.gov.cn/culture/facilities/202110/t20211019_3815315.shtml",
+          "publisher": "湖北省人民政府",
+          "tier": "S1",
+          "excerpt": "湖北省政府英文馆介列宜昌博物馆普通参观免费，开放时段为9时至17时，入场截至16时。一般周一闭馆，国家法定节假日例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌博物馆",
+        "Yichang Museum",
+        "停止入馆"
+      ]
+    },
+    {
+      "id": "cdx_t220.booking_rules.museum_cards",
+      "domain": "booking_rules",
+      "subtopic": "entry_documents",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌两馆能否沿用同一电子社保卡入馆流程",
+      "title_en": "Yichang museum and planning exhibition hall card entry",
+      "summary_zh": "湖北人社部门2024年介绍的市民电子社保卡渠道中，宜昌市规划展览馆先通过宜码通城预约再扫码入馆。宜昌博物馆在该渠道可直接扫码，无需预约。",
+      "summary_en": "For local users of the electronic social security card, the 2024 guide describes booking via 宜码通城 before scanning at the planning exhibition hall. Yichang Museum allowed direct scanning without a reservation in that channel.",
+      "applicability": {
+        "who": "宜昌市规划展览馆旅客",
+        "when": "宜昌两馆能否沿用同一电子社保卡入馆流程",
+        "conditions": [
+          "湖北人社部门2024年介绍的市民电子社保卡渠道中，宜昌市规划展览馆先通过宜码通城预约再扫码入馆"
+        ],
+        "limitations": [
+          "市民渠道不代表外国护照可扫码或所有访客免预约"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对场馆名和本人可用证件",
+        "若只有护照，分别询问两馆的游客入场方式"
+      ],
+      "actionable_steps_en": [
+        "Check the venue name and accepted documents",
+        "With a passport only, ask each venue about its visitor procedure"
+      ],
+      "pitfalls_or_warnings": [
+        "市民渠道不代表外国护照可扫码或所有访客免预约"
+      ],
+      "structured_facts": {
+        "scope": "湖北人社部门2024年介绍的市民电子社保卡渠道中，宜昌市规划展览馆先通过宜码通城预约再扫码入馆",
+        "rule": "宜昌博物馆在该渠道可直接扫码，无需预约",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://rst.hubei.gov.cn/bmdt/dtyw/mtjj/202406/t20240611_5233853.shtml",
+          "publisher": "湖北省人力资源和社会保障厅",
+          "tier": "S1",
+          "excerpt": "湖北人社部门2024年介绍的市民电子社保卡渠道中，宜昌市规划展览馆先通过宜码通城预约再扫码入馆。宜昌博物馆在该渠道可直接扫码，无需预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌市规划展览馆",
+        "宜昌博物馆",
+        "电子社保卡"
+      ]
+    }
+  ]
+}

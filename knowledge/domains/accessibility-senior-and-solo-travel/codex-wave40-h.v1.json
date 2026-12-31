@@ -1,0 +1,606 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave40-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h41.accessibility_senior_solo.lake-guardian",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "lake_guardian",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大明湖游船｜65岁能否独自购票",
+      "title_en": "Daming Lake cruises at age 65",
+      "summary_zh": "济南文旅集团列65周岁及以上老人、生活不能自理的残疾人须有监护人陪同才可购票乘船。老年证、残疾证不享船票优惠。",
+      "summary_en": "Daming Lake requires a guardian for passengers aged 65 or older and disabled passengers unable to care for themselves. Senior and disability cards do not discount the boat ticket.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "大明湖游船"
+        ],
+        "limitations": [
+          "限游船，普通同伴能否符合要求先问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核陪同人资格。",
+        "单独确认每人船票。"
+      ],
+      "actionable_steps_en": [
+        "Check guardian eligibility.",
+        "Confirm tickets for each passenger."
+      ],
+      "pitfalls_or_warnings": [
+        "限游船，普通同伴能否符合要求先问。"
+      ],
+      "structured_facts": {
+        "age": 65,
+        "guardian": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html",
+          "publisher": "济南市政府",
+          "tier": "S1",
+          "excerpt": "济南文旅集团列65周岁及以上老人、生活不能自理的残疾人须有监护人陪同才可购票乘船。老年证、残疾证不享船票优惠。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "age",
+        "guardian"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.moat-infant",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "moat_infant",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "护城河游船｜婴儿和幼儿如何计票",
+      "title_en": "Infants and toddlers on the moat cruise",
+      "summary_zh": "每位成人限带一名身高低于1.2米的儿童。该身高段通常办0元船票，问答另列1岁内婴儿无需办0元票。",
+      "summary_en": "Each adult may bring one child under 1.2 m. A zero-price ticket normally applies, with an exception for infants under one year.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "护城河游船"
+        ],
+        "limitations": [
+          "不把免票当作不限人数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报年龄身高。",
+        "满一岁当天向售票处确认。"
+      ],
+      "actionable_steps_en": [
+        "Give age and height.",
+        "Check the exact first birthday with the desk."
+      ],
+      "pitfalls_or_warnings": [
+        "不把免票当作不限人数。"
+      ],
+      "structured_facts": {
+        "limit_per_adult": 1,
+        "free_ticket": "under 1.2m",
+        "infant_exception": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html",
+          "publisher": "济南市政府",
+          "tier": "S1",
+          "excerpt": "每位成人限带一名身高低于1.2米的儿童。该身高段通常办0元船票，问答另列1岁内婴儿无需办0元票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "limit_per_adult",
+        "free_ticket",
+        "infant_exception"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.boat-device",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "boat_device",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "黑虎泉码头｜推车和行李如何安排",
+      "title_en": "Strollers and baggage at Black Tiger Spring",
+      "summary_zh": "护城河黑虎泉码头暂不提供寄存，随身包或行李可带上船。护城河和大明湖的婴儿车、轮椅需现场说明，工作人员按情况协助。",
+      "summary_en": "Black Tiger Spring pier does not currently store luggage. Personal bags may be taken aboard. For a stroller or wheelchair on moat or lake boats, ask staff on site for assistance.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "黑虎泉码头"
+        ],
+        "limitations": [
+          "未保证轮椅直接登船或大件可带。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明设备尺寸和折叠需求。",
+        "上船前问清能否携带及放置位置。"
+      ],
+      "actionable_steps_en": [
+        "Describe the device and folding needs.",
+        "Confirm boarding and stowage beforehand."
+      ],
+      "pitfalls_or_warnings": [
+        "未保证轮椅直接登船或大件可带。"
+      ],
+      "structured_facts": {
+        "storage": false,
+        "device": "ask on site",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html",
+          "publisher": "济南市政府",
+          "tier": "S1",
+          "excerpt": "护城河黑虎泉码头暂不提供寄存，随身包或行李可带上船。护城河和大明湖的婴儿车、轮椅需现场说明，工作人员按情况协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "storage",
+        "device"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.lake-north",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "lake_north",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大明湖北门到南门｜中间要换船吗",
+      "title_en": "From the north to the south gate by boat",
+      "summary_zh": "大明湖正北门和北极阁无乘船点。天气允许时从北门西行至铁公祠码头，乘交通摆渡船经历下亭岛换乘至稼轩祠，再向东步行约5分钟到南门。",
+      "summary_en": "There is no stop at the main north gate or Beiji Pavilion. Weather permitting, walk west to Tiegong Shrine pier, change boats at Lixia Pavilion Island for Jiaxuan Shrine, then walk east about five minutes to the south gate.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "大明湖北门到南门"
+        ],
+        "limitations": [
+          "不保证无台阶换船或直达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问天气与换船条件。",
+        "不能步行时核实末段替代。"
+      ],
+      "actionable_steps_en": [
+        "Check weather and transfers.",
+        "Ask about the final walk if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证无台阶换船或直达。"
+      ],
+      "structured_facts": {
+        "transfer": "历下亭岛",
+        "walk_min": 5,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html",
+          "publisher": "济南市政府",
+          "tier": "S1",
+          "excerpt": "正北门和北极阁没有乘船点。可向西至铁公祠码头，乘交通船经历下亭岛换乘至稼轩祠，向东步行约5分钟到南门。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "transfer",
+        "walk_min"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.xuanwu-audio",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xuanwu_audio",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "玄武湖情侣园｜视障同行者怎样听讲解",
+      "title_en": "Audio guidance in Xuanwu Lake’s accessible garden",
+      "summary_zh": "东岸情侣园内的无障碍花园设环形步道、盲文扶手和座椅。部分植物牌旁有绿色按钮可听语音导览。",
+      "summary_en": "The accessible garden in Lovers’ Garden on the eastern shore has a loop, Braille handrails and seats. Green buttons near some plant signs play audio.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "玄武湖情侣园"
+        ],
+        "limitations": [
+          "不同介绍对步道长度有差异，未核语种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在情侣园找无障碍花园。",
+        "沿扶手到标识牌试用语音。"
+      ],
+      "actionable_steps_en": [
+        "Find the accessible garden first.",
+        "Follow the rails to the audio signs."
+      ],
+      "pitfalls_or_warnings": [
+        "不同介绍对步道长度有差异，未核语种。"
+      ],
+      "structured_facts": {
+        "location": "情侣园",
+        "audio": "green button",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nanjing.gov.cn/zgnjsjb/jrtt/202401/t20240104_4137589.html",
+          "publisher": "南京市政府",
+          "tier": "S1",
+          "excerpt": "东岸情侣园内的无障碍花园设环形步道、盲文扶手和座椅。部分植物牌旁有绿色按钮可听语音导览。"
+        },
+        {
+          "url": "https://www.nanjing.gov.cn/zgnjsjb/jrtt/202305/t20230531_3924407.html",
+          "publisher": "南京市政府",
+          "tier": "S1",
+          "excerpt": "东岸情侣园位置。"
+        },
+        {
+          "url": "https://www.nanjing.gov.cn/msxx/202305/t20230526_5125904.html",
+          "publisher": "南京市政府",
+          "tier": "S1",
+          "excerpt": "植物牌旁绿色按钮和盲文。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "location",
+        "audio"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.xuanwu-family",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xuanwu_family",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "玄武湖｜问路点能否借婴儿车",
+      "title_en": "Where to ask for a stroller at Xuanwu Lake",
+      "summary_zh": "玄武湖两处综合游客中心列轮椅、婴儿车借用、寄存与母婴护理。情侣园、解放门、黄册库另设咨询点。到解放门先问最近可借车和哺乳的综合中心，原文未列这两处中心的具体地址。",
+      "summary_en": "Two full visitor centres list wheelchair and stroller loans, storage and baby care. Jiefang Gate, Lovers’ Garden and Huangceku have separate information points. Ask at Jiefang Gate for the nearest equipped centre. The notice gives no exact addresses for the two centres.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "玄武湖"
+        ],
+        "limitations": [
+          "未保证咨询点有同样设备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在最近咨询点问哪处中心可借。",
+        "借前核归还地点。"
+      ],
+      "actionable_steps_en": [
+        "Ask for the nearest full centre.",
+        "Confirm where to return the stroller."
+      ],
+      "pitfalls_or_warnings": [
+        "未保证咨询点有同样设备。"
+      ],
+      "structured_facts": {
+        "centres": 2,
+        "information_points": 3,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlj.nanjing.gov.cn/whyw/202612/t20261207_6057355.html",
+          "publisher": "南京市文旅局",
+          "tier": "S1",
+          "excerpt": "两处综合游客中心列轮椅、婴儿车借用、寄存与母婴护理。情侣园、解放门、黄册库另设咨询点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "centres",
+        "information_points"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.zhongshan-desk",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "zhongshan_desk",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "钟山｜中山陵商业街入口可借什么",
+      "title_en": "Mobility aids near the Sun Yat-sen Mausoleum",
+      "summary_zh": "钟山游客中心在中山陵商业街入口，列轮椅、童车、拐杖租赁及小件寄存。电话025-85769047，周一列8至17点，周二至周日8至17:30。",
+      "summary_en": "The Zhongshan centre at the commercial street entrance lists wheelchair, stroller and walking stick rentals and small-item storage. Call 025-85769047, Mon 08:00–17:00 or Tue–Sun 08:00–17:30.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "钟山"
+        ],
+        "limitations": [
+          "电话时段不等同景点开放或取件时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先电话问库存和费用。",
+        "核对最晚归还时间。"
+      ],
+      "actionable_steps_en": [
+        "Check availability and price by phone.",
+        "Confirm the return deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "电话时段不等同景点开放或取件时间。"
+      ],
+      "structured_facts": {
+        "phone": "025-85769047",
+        "storage": "small items",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/fwzn/ykzx/202303/t20230310_3859254.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "钟山游客中心在中山陵商业街入口，列轮椅、童车、拐杖租赁及小件寄存。电话025-85769047，周一列8至17点，周二至周日8至17:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "phone",
+        "storage"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.pingjiang-return",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "pingjiang_return",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "平江路｜能否异点还轮椅",
+      "title_en": "Returning a wheelchair on Pingjiang Road",
+      "summary_zh": "首批点为平江路8号南游客咨询点和中张家巷6号党群服务中心。登记个人身份信息后免费借轮椅或童车，点位间可通借通还。",
+      "summary_en": "Initial sites are the south information point at 8 Pingjiang Road and the community centre at 6 Zhongzhangjia Lane. Register identity details for a free wheelchair or stroller loan and return across sites.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "平江路"
+        ],
+        "limitations": [
+          "北游客中心在原文仅列计划增设。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问两处当日开放。",
+        "确认跨点交还时限。"
+      ],
+      "actionable_steps_en": [
+        "Confirm both opening times.",
+        "Check the return deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "北游客中心在原文仅列计划增设。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-10",
+        "cross_return": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gusu.gov.cn/gsq/zwyw/202410/bea44d861f5d4fe58266e241c21c4c09.shtml",
+          "publisher": "苏州市姑苏区政府",
+          "tier": "S1",
+          "excerpt": "首批点为平江路8号南游客咨询点和中张家巷6号党群服务中心。登记个人身份信息后免费借轮椅或童车，点位间可通借通还。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cross_return"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.zhujiajiao-aids",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "zhujiajiao_aids",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "朱家角古镇｜借轮椅与紧急求助分开",
+      "title_en": "Wheelchair rentals and emergency help in Zhujiajiao",
+      "summary_zh": "古镇游客服务中心列轮椅租赁及行李寄存。中心内另设红十字救护站，门口有标识。",
+      "summary_en": "The visitor centre lists wheelchair rental and luggage storage. A separately signed Red Cross first-aid station is inside.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "朱家角古镇"
+        ],
+        "limitations": [
+          "救护站器具不作为游览租赁承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "游览前问租赁柜台。",
+        "需要紧急帮助时辨认救护站标识。"
+      ],
+      "actionable_steps_en": [
+        "Ask at the rental desk.",
+        "Look for the first-aid sign when needed."
+      ],
+      "pitfalls_or_warnings": [
+        "救护站器具不作为游览租赁承诺。"
+      ],
+      "structured_facts": {
+        "published_on": "2022-11-04",
+        "rental": "visitor centre",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.sh.gov.cn/gqfc/20221104/903422ce332e44f58544f7a414983b03.html",
+          "publisher": "上海市文旅局",
+          "tier": "S1",
+          "excerpt": "古镇游客服务中心列轮椅租赁及行李寄存。中心内另设红十字救护站，门口有标识。"
+        },
+        {
+          "url": "https://qpredcross.shqp.gov.cn/qpredcross/tpxw/20221107/1039823.html",
+          "publisher": "青浦区红十字会",
+          "tier": "S1",
+          "excerpt": "救护站设在游客中心内。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rental"
+      ]
+    },
+    {
+      "id": "cdx_h41.accessibility_senior_solo.chenshan-baby",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "chenshan_baby",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "辰山植物园｜需要独立哺乳空间",
+      "title_en": "Private feeding space at Chenshan Botanical Garden",
+      "summary_zh": "松江区介绍改造后的母婴室设独立哺乳位、私密隔帘、婴儿床和恒温饮水设备。",
+      "summary_en": "Songjiang lists private nursing bays with curtains, a cot and temperature-controlled drinking water in the renovated baby care room.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "辰山植物园"
+        ],
+        "limitations": [
+          "未列托管服务或每个入口的房间配置。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入园前问最近母婴室。",
+        "确认设备状态及开放时段。"
+      ],
+      "actionable_steps_en": [
+        "Ask for the nearest baby care room.",
+        "Check availability and opening hours."
+      ],
+      "pitfalls_or_warnings": [
+        "未列托管服务或每个入口的房间配置。"
+      ],
+      "structured_facts": {
+        "feeding": "private bays",
+        "cot": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.songjiang.gov.cn/xwzx/001001/20261125/dd18330f-27a0-41eb-b94e-a14c863ee1c0.html",
+          "publisher": "上海市松江区政府",
+          "tier": "S1",
+          "excerpt": "松江区介绍改造后的母婴室设独立哺乳位、私密隔帘、婴儿床和恒温饮水设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feeding",
+        "cot"
+      ]
+    }
+  ]
+}

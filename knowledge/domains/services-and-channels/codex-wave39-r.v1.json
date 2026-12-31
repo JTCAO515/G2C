@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave39-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r40.services_channels.boc-slip",
+      "domain": "services_channels",
+      "subtopic": "吞卡",
+      "tags": [
+        "吞卡",
+        "中国银行ATM用户",
+        "95566"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "境外卡被中国银行ATM吞了",
+      "title_en": "A foreign card retained by a Bank of China ATM",
+      "summary_zh": "保留吞卡凭条，先联系机具所属机构或95566确认领取时间和流程。",
+      "summary_en": "Keep the slip and ask the responsible branch or 95566 about collection.",
+      "applicability": {
+        "who": "中国银行ATM用户",
+        "when": "境外卡被中国银行ATM吞了",
+        "conditions": [
+          "保留吞卡凭条，先联系机具所属机构或95566确认领取时间和流程。"
+        ],
+        "limitations": [
+          "不保证取回或统一领卡期限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "随后联系发卡行核交易和挂失。",
+        "「请问哪家网点负责这台机具？」"
+      ],
+      "actionable_steps_en": [
+        "Then check transactions and loss reporting with your issuer.",
+        "“Which branch manages this ATM?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证取回或统一领卡期限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "凭条向所属机构或95566核领卡",
+        "procedure": "发卡行核交易"
+      },
+      "sources": [
+        {
+          "url": "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "publisher": "中国银行",
+          "tier": "S1",
+          "excerpt": "境外来宾手册列凭条及所属机构、95566。"
+        },
+        {
+          "url": "https://www.bankofchina.com/custserv/cs7/cs72/201011/t20101126_1216705.html",
+          "publisher": "中国银行",
+          "tier": "S1",
+          "excerpt": "确认吞卡后联系管理行及发卡行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.icbc-desk",
+      "domain": "services_channels",
+      "subtopic": "领卡",
+      "tags": [
+        "领卡",
+        "工行ATM用户",
+        "95588"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "工行吞卡怎样找到所属网点",
+      "title_en": "Finding the ICBC branch responsible for an ATM",
+      "summary_zh": "工行一般指南列吞卡次日起30个自然日内本人持有效身份证件去机具所属网点。",
+      "summary_en": "ICBC's general guide lists 30 calendar days from the next day and personal collection at the responsible branch with valid ID.",
+      "applicability": {
+        "who": "工行ATM用户",
+        "when": "工行吞卡怎样找到所属网点",
+        "conditions": [
+          "工行一般指南列吞卡次日起30个自然日内本人持有效身份证件去机具所属网点。"
+        ],
+        "limitations": [
+          "未证实所有境外卡适用，尽快联系发卡方。",
+          "大连、宁波、青岛、深圳和厦门分行另有独立规定，按当地网点核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨95588转人工问网点及境外卡领回条件。",
+        "「我的卡在海外发行，可以领吗？」"
+      ],
+      "actionable_steps_en": [
+        "Call 95588 for staff to confirm foreign card rules.",
+        "“Can I collect a foreign-issued card?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实所有境外卡适用，尽快联系发卡方。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "95588转人工查所属网点",
+        "procedure": "一般规则次日起30自然日，外卡另核"
+      },
+      "sources": [
+        {
+          "url": "https://wap.icbc.com.cn/icbc/%E7%83%AD%E7%82%B9%E7%AD%94%E7%96%91/%E4%B8%AA%E4%BA%BA%E9%87%91%E8%9E%8D/%E5%A6%82%E4%BD%95%E5%8A%9E%E7%90%86%E8%87%AA%E5%8A%A9%E6%9C%BA%E5%85%B7%E5%90%9E%E5%8D%A1%E4%B8%9A%E5%8A%A1.htm",
+          "publisher": "中国工商银行",
+          "tier": "S1",
+          "excerpt": "次日起30自然日内持有效证件到所属网点，95588人工查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r40.services_channels.anz-phone",
+      "domain": "services_channels",
+      "subtopic": "境外挂失",
+      "tags": [
+        "境外挂失",
+        "新西兰ANZ客户",
+        "Visa Debit"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新西兰ANZ境外挂失按卡种联系",
+      "title_en": "ANZ New Zealand lost card numbers abroad",
+      "summary_zh": "新西兰ANZ卡遗失或被盗应立即取消并申请补卡。境外信用卡拨+64 9 522 3010，Visa Debit或EFTPOS拨+64 4 470 5019。",
+      "summary_en": "Cancel and request replacement promptly. Call +64 9 522 3010 for credit or +64 4 470 5019 for Visa Debit or EFTPOS.",
+      "applicability": {
+        "who": "新西兰ANZ客户",
+        "when": "新西兰ANZ境外挂失按卡种联系",
+        "conditions": [
+          "新西兰ANZ卡遗失或被盗应立即取消并申请补卡。境外信用卡拨+64 9 522 3010，Visa Debit或EFTPOS拨+64 4 470 5019。"
+        ],
+        "limitations": [
+          "仅新西兰ANZ，不保证境外寄卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "也可用goMoney或网银处理。",
+        "「请帮我确认该卡已停用。」"
+      ],
+      "actionable_steps_en": [
+        "Alternatively use goMoney or Internet Banking.",
+        "“Is my card cancelled?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅新西兰ANZ，不保证境外寄卡。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "借记卡+64 4 470 5019",
+        "procedure": "及时取消并申请补卡"
+      },
+      "sources": [
+        {
+          "url": "https://www.anz.co.nz/banking-with-anz/ways-to-bank/guides/cards/",
+          "publisher": "ANZ New Zealand",
+          "tier": "S1",
+          "excerpt": "信用及借记卡分别列境外电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.anz-block",
+      "domain": "services_channels",
+      "subtopic": "临时锁卡",
+      "tags": [
+        "临时锁卡",
+        "新西兰ANZ客户",
+        "goMoney"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "ANZ临时锁卡后确认失窃怎么办",
+      "title_en": "ANZ temporary block versus theft reporting",
+      "summary_zh": "新西兰ANZ临时锁卡适用于暂时找不到的卡，可在找回后解除。",
+      "summary_en": "A temporary ANZ block is reversible for misplaced cards.",
+      "applicability": {
+        "who": "新西兰ANZ客户",
+        "when": "ANZ临时锁卡后确认失窃怎么办",
+        "conditions": [
+          "新西兰ANZ临时锁卡适用于暂时找不到的卡，可在找回后解除。"
+        ],
+        "limitations": [
+          "临时锁定不构成报失。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认丢失或盗窃立即在goMoney或网银报失取消并要求补卡。",
+        "「这张卡已确认被盗，请帮我核实状态。」"
+      ],
+      "actionable_steps_en": [
+        "If stolen or lost, cancel through goMoney or online banking and request replacement.",
+        "“Please check the status of my stolen card.”"
+      ],
+      "pitfalls_or_warnings": [
+        "临时锁定不构成报失。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "临时锁定不等于报失",
+        "procedure": "确认失窃须取消并申请补卡"
+      },
+      "sources": [
+        {
+          "url": "https://www.anz.co.nz/banking-with-anz/ways-to-bank/guides/cards/",
+          "publisher": "ANZ New Zealand",
+          "tier": "S1",
+          "excerpt": "临时锁卡不代表挂失，确认遗失须取消。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.anz-fraud",
+      "domain": "services_channels",
+      "subtopic": "交易异议",
+      "tags": [
+        "交易异议",
+        "新西兰ANZ客户",
+        "异常交易"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新西兰ANZ卡出现陌生交易联系谁",
+      "title_en": "Unrecognised ANZ transactions abroad",
+      "summary_zh": "新西兰ANZ对陌生交易或疑似被骗付款列境外电话+64 4 470 3142，全天接听。",
+      "summary_en": "ANZ New Zealand lists +64 4 470 3142 around the clock for suspicious payments abroad.",
+      "applicability": {
+        "who": "新西兰ANZ客户",
+        "when": "新西兰ANZ卡出现陌生交易联系谁",
+        "conditions": [
+          "新西兰ANZ对陌生交易或疑似被骗付款列境外电话+64 4 470 3142，全天接听。"
+        ],
+        "limitations": [
+          "不承诺退款或索要账号资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立即经官方渠道报告，核实账户及支付情况。",
+        "「我不认识这笔交易，请帮我核实。」"
+      ],
+      "actionable_steps_en": [
+        "Contact the bank immediately.",
+        "“I don't recognise this transaction.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺退款或索要账号资料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "异常交易立即报告",
+        "procedure": "全天境外+64 4 470 3142"
+      },
+      "sources": [
+        {
+          "url": "https://www.anz.co.nz/banking-with-anz/banking-safely/reporting-fraud/report-scam-fraud/",
+          "publisher": "ANZ New Zealand",
+          "tier": "S1",
+          "excerpt": "陌生交易须立即联系，列全天境外专线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.hk-atm",
+      "domain": "services_channels",
+      "subtopic": "吞卡处理",
+      "tags": [
+        "吞卡处理",
+        "香港ATM旅客",
+        "恒生"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港恒生ATM吞了别家卡",
+      "title_en": "A non-Hang Seng card retained in Hong Kong",
+      "summary_zh": "恒生ATM吞卡时，恒生ATM卡或信用卡会补发至登记通讯地址。",
+      "summary_en": "Hang Seng mails replacements for its own retained ATM or credit cards to the registered address.",
+      "applicability": {
+        "who": "香港ATM旅客",
+        "when": "香港恒生ATM吞了别家卡",
+        "conditions": [
+          "恒生ATM吞卡时，恒生ATM卡或信用卡会补发至登记通讯地址。"
+        ],
+        "limitations": [
+          "仅香港恒生，不能推断取回原卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "其他银行发行卡拨香港ATM热线2997 2112并联系原发卡行。",
+        "「我的卡由其他银行发行，如何处理？」"
+      ],
+      "actionable_steps_en": [
+        "For other cards call the Hong Kong ATM hotline 2997 2112 and contact the issuer.",
+        "“How do I report a card from another bank?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅香港恒生，不能推断取回原卡。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "他行卡拨2997 2112",
+        "procedure": "寄新卡规则限恒生自有卡"
+      },
+      "sources": [
+        {
+          "url": "https://www.hangseng.com/personal/banking-services/self-service-banking/self-service-banking-faq/",
+          "publisher": "恒生银行",
+          "tier": "S1",
+          "excerpt": "恒生卡寄新卡，其他行卡找ATM热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.hk-loss",
+      "domain": "services_channels",
+      "subtopic": "遗失报告",
+      "tags": [
+        "遗失报告",
+        "香港恒生持卡人",
+        "ATM卡"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港恒生ATM卡丢失后在哪报告",
+      "title_en": "Reporting a lost Hang Seng ATM card",
+      "summary_zh": "香港恒生ATM卡遗失立即报告，全天热线+852 2836 0838。",
+      "summary_en": "Report a lost Hang Seng ATM card immediately on +852 2836 0838 around the clock.",
+      "applicability": {
+        "who": "香港恒生持卡人",
+        "when": "香港恒生ATM卡丢失后在哪报告",
+        "conditions": [
+          "香港恒生ATM卡遗失立即报告，全天热线+852 2836 0838。"
+        ],
+        "limitations": [
+          "不向聊天提供密码或卡号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "也可在应用卡片管理中选Report & replace lost card。",
+        "「请确认我的挂失申请已受理。」"
+      ],
+      "actionable_steps_en": [
+        "Alternatively use Report & replace lost card in the app.",
+        "“Has my loss report been accepted?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不向聊天提供密码或卡号。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "全天电话+852 2836 0838",
+        "procedure": "应用报失补卡选项"
+      },
+      "sources": [
+        {
+          "url": "https://www.hangseng.com/resources/security/atm-tips/",
+          "publisher": "恒生银行",
+          "tier": "S1",
+          "excerpt": "ATM卡或密码遗失应立即报告，列手机、网银、全天电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.hk-premier",
+      "domain": "services_channels",
+      "subtopic": "紧急热线",
+      "tags": [
+        "紧急热线",
+        "香港汇丰卓越理财客户",
+        "Premier"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港汇丰卓越理财境外紧急电话的语言",
+      "title_en": "HSBC Hong Kong Premier emergency languages",
+      "summary_zh": "香港汇丰列卓越理财美国对方付费紧急电话，英语+1 314 275 6781，普通话+1 314 275 6779，粤语+1 314 275 6775。",
+      "summary_en": "HSBC Hong Kong Premier lists US collect numbers for emergencies. English +1 314 275 6781, Mandarin +1 314 275 6779 and Cantonese +1 314 275 6775.",
+      "applicability": {
+        "who": "香港汇丰卓越理财客户",
+        "when": "香港汇丰卓越理财境外紧急电话的语言",
+        "conditions": [
+          "香港汇丰列卓越理财美国对方付费紧急电话，英语+1 314 275 6781，普通话+1 314 275 6779，粤语+1 314 275 6775。"
+        ],
+        "limitations": [
+          "仅此客户类型，未确认线路可达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认线路支持对方付费呼叫。",
+        "「我想用英语联系紧急服务。」"
+      ],
+      "actionable_steps_en": [
+        "Check collect calling support.",
+        "“I need emergency help in English.”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅此客户类型，未确认线路可达。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "英语+1 314 275 6781",
+        "procedure": "美国对方付费热线"
+      },
+      "sources": [
+        {
+          "url": "https://www.hsbc.com.hk/help/contact/phone-numbers/",
+          "publisher": "香港汇丰",
+          "tier": "S1",
+          "excerpt": "美国对方付费电话分英语、普通话及粤语，全天。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.visa-cash",
+      "domain": "services_channels",
+      "subtopic": "紧急现金",
+      "tags": [
+        "紧急现金",
+        "Visa持卡人",
+        "Visa Customer Care"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Visa卡遗失后紧急现金需要谁批准",
+      "title_en": "Visa emergency cash approval",
+      "summary_zh": "Visa指引列先报失，再通过Visa Customer Care申请紧急现金。",
+      "summary_en": "Report the loss then request emergency cash through Visa Customer Care.",
+      "applicability": {
+        "who": "Visa持卡人",
+        "when": "Visa卡遗失后紧急现金需要谁批准",
+        "conditions": [
+          "Visa指引列先报失，再通过Visa Customer Care申请紧急现金。"
+        ],
+        "limitations": [
+          "不保证批准、金额或当地网点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "等发卡行批准及领取指示，现场出示身份证明。",
+        "「请核实领取地点和所需证件。」"
+      ],
+      "actionable_steps_en": [
+        "Wait for issuer approval and pickup details. Bring ID.",
+        "“What ID do I need at pickup?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证批准、金额或当地网点。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "发卡行批准",
+        "procedure": "按指定地点携身份证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.visa.com/en-us/lost-stolen-card/emergency-cash-disbursement",
+          "publisher": "Visa",
+          "tier": "S1",
+          "excerpt": "报失后申请，发卡行批准，领款出示身份证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r40.services_channels.chase-replace",
+      "domain": "services_channels",
+      "subtopic": "补卡跟进",
+      "tags": [
+        "补卡跟进",
+        "美国Chase持卡人",
+        "Chase Online"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "美国Chase信用卡补卡未收到如何跟进",
+      "title_en": "Following up on a Chase credit card replacement",
+      "summary_zh": "美国Chase信用卡补发超过7个工作日仍未收到，可登录Chase Online，在Reason选Didn’t receive card。",
+      "summary_en": "For a Chase credit card replacement that has not arrived after seven business days, choose Didn’t receive card under Reason in Chase Online.",
+      "applicability": {
+        "who": "美国Chase信用卡持卡人",
+        "when": "Chase补卡未收到如何跟进",
+        "conditions": [
+          "美国Chase信用卡补发申请超过7个工作日仍未收到，按信用卡FAQ登录Chase Online查询。"
+        ],
+        "limitations": [
+          "不推断境外配送时限或保证寄到中国。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "也可拨账单上电话询问。",
+        "「我还没收到补卡，能查配送状态吗？」"
+      ],
+      "actionable_steps_en": [
+        "Alternatively use the number on your statement.",
+        "“Can you check delivery status?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断境外配送时限或保证寄到中国。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "网银Reason选未收到卡",
+        "procedure": "或拨账单电话"
+      },
+      "sources": [
+        {
+          "url": "https://www.chase.com/digital/replace-card",
+          "publisher": "Chase",
+          "tier": "S1",
+          "excerpt": "七工作日后仍未收到可选未收到卡或拨账单电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

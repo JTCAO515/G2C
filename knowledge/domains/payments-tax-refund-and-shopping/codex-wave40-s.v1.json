@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave40-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s41.payments_tax_shopping.invoice-personal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "个人购物普通发票信息",
+      "title_en": "Personal VAT invoice details",
+      "summary_zh": "个人无需提供纳税人识别号、地址电话、开户行及账号。也无需提供相关证件或其他证明材料。",
+      "summary_en": "A personal ordinary VAT invoice requires no taxpayer ID, address, phone or bank details and no supporting certificates.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "个人消费者索取增值税普通发票"
+        ],
+        "limitations": [
+          "离境退税身份核验另办"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明个人消费",
+        "核发票种类"
+      ],
+      "actionable_steps_en": [
+        "State personal use",
+        "Confirm invoice type"
+      ],
+      "pitfalls_or_warnings": [
+        "离境退税身份核验另办"
+      ],
+      "structured_facts": {
+        "scope": "个人消费者索取增值税普通发票",
+        "details": [
+          "个人无需提供纳税人识别号、地址电话、开户行及账号",
+          "也无需提供相关证件或其他证明材料"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202607/t20260716_436105.html",
+          "publisher": "广西壮族自治区税务局",
+          "tier": "S1",
+          "excerpt": "个人无需提供纳税人识别号、地址电话、开户行及账号。也无需提供相关证件或其他证明材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "个人购物普通发票信息",
+        "Personal VAT invoice details"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.invoice-company",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "企业普票识别号",
+      "title_en": "Company ordinary VAT invoice",
+      "summary_zh": "购买方应提供纳税人识别号或统一社会信用代码。卖方在购买方纳税人识别号栏填写。",
+      "summary_en": "Supply the company taxpayer ID or unified social credit code. It goes in the buyer taxpayer ID field.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "企业购买方索取普通增值税发票"
+        ],
+        "limitations": [
+          "境外企业适用条件另核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购买主体",
+        "查对应栏位"
+      ],
+      "actionable_steps_en": [
+        "Check buyer identity",
+        "Review the field"
+      ],
+      "pitfalls_or_warnings": [
+        "境外企业适用条件另核"
+      ],
+      "structured_facts": {
+        "scope": "企业购买方索取普通增值税发票",
+        "details": [
+          "购买方应提供纳税人识别号或统一社会信用代码",
+          "卖方在购买方纳税人识别号栏填写"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202607/t20260716_436105.html",
+          "publisher": "广西壮族自治区税务局",
+          "tier": "S1",
+          "excerpt": "购买方应提供纳税人识别号或统一社会信用代码。卖方在购买方纳税人识别号栏填写。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "企业普票识别号",
+        "Company ordinary VAT invoice"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.invoice-special",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "增值税专票开票资料",
+      "title_en": "Special VAT invoice information",
+      "summary_zh": "购买方名称不得为自然人，需识别号、地址电话和开户行账号。无需另交营业执照等证明。",
+      "summary_en": "A special VAT invoice requires a non-individual buyer name, tax ID, address, phone and bank details. A business licence copy is unnecessary.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "符合条件的增值税纳税人索取专票"
+        ],
+        "limitations": [
+          "不判断抵扣资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购买方资格",
+        "按真实交易提供资料"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility",
+        "Provide accurate details"
+      ],
+      "pitfalls_or_warnings": [
+        "不判断抵扣资格"
+      ],
+      "structured_facts": {
+        "scope": "符合条件的增值税纳税人索取专票",
+        "details": [
+          "购买方名称不得为自然人，需识别号、地址电话和开户行账号",
+          "无需另交营业执照等证明"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202607/t20260716_436105.html",
+          "publisher": "广西壮族自治区税务局",
+          "tier": "S1",
+          "excerpt": "购买方名称不得为自然人，需识别号、地址电话和开户行账号。无需另交营业执照等证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "增值税专票开票资料",
+        "Special VAT invoice information"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.invoice-correction",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "发票品名或税率错误",
+      "title_en": "Correcting invoice errors",
+      "summary_zh": "销售方应及时作废或红冲原发票。按实际业务重新开具正确品名和税率。",
+      "summary_en": "The issuer should void or reverse the original invoice, then reissue it with the correct description and tax rate.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "真实交易发票误填品名或税率"
+        ],
+        "limitations": [
+          "不得自行修改发票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系开票方",
+        "核新票与原订单"
+      ],
+      "actionable_steps_en": [
+        "Contact the issuer",
+        "Match the replacement to the order"
+      ],
+      "pitfalls_or_warnings": [
+        "不得自行修改发票"
+      ],
+      "structured_facts": {
+        "scope": "真实交易发票误填品名或税率",
+        "details": [
+          "销售方应及时作废或红冲原发票",
+          "按实际业务重新开具正确品名和税率"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202606/t480556.html",
+          "publisher": "上海市税务局",
+          "tier": "S1",
+          "excerpt": "销售方应及时作废或红冲原发票。按实际业务重新开具正确品名和税率。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "发票品名或税率错误",
+        "Correcting invoice errors"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.price-service",
+      "domain": "payments_tax_shopping",
+      "subtopic": "price_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "先消费后付的服务清单",
+      "title_en": "Service bill before payment",
+      "summary_zh": "经营者应明码标价并在结算前出具清单。清单列服务项目、价格及总收费金额。",
+      "summary_en": "The provider must display prices and give an itemised statement before payment, including services, prices and total.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "服务先消费后结算"
+        ],
+        "limitations": [
+          "不推断具体收费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核服务明细",
+        "对照总额"
+      ],
+      "actionable_steps_en": [
+        "Check each service",
+        "Match the total"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断具体收费"
+      ],
+      "structured_facts": {
+        "scope": "服务先消费后结算",
+        "details": [
+          "经营者应明码标价并在结算前出具清单",
+          "清单列服务项目、价格及总收费金额"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "经营者应明码标价并在结算前出具清单。清单列服务项目、价格及总收费金额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "先消费后付的服务清单",
+        "Service bill before payment"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.price-tier",
+      "domain": "payments_tax_shopping",
+      "subtopic": "price_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "批量与单件阶梯报价",
+      "title_en": "Tiered retail and bulk offers",
+      "summary_zh": "应显著标明对应商品或服务。不同交易条件及对应价格均应标明。",
+      "summary_en": "Prices must clearly identify the item or service. Each transaction condition must be linked to its price.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "按不同交易条件定价"
+        ],
+        "limitations": [
+          "不保证小额订单享批发价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问数量门槛",
+        "核对应档位"
+      ],
+      "actionable_steps_en": [
+        "Ask about quantity thresholds",
+        "Check the applicable tier"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证小额订单享批发价"
+      ],
+      "structured_facts": {
+        "scope": "按不同交易条件定价",
+        "details": [
+          "应显著标明对应商品或服务",
+          "不同交易条件及对应价格均应标明"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "应显著标明对应商品或服务。不同交易条件及对应价格均应标明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "批量与单件阶梯报价",
+        "Tiered retail and bulk offers"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.price-suggested",
+      "domain": "payments_tax_shopping",
+      "subtopic": "price_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "厂商建议零售价对比",
+      "title_en": "Suggested retail price comparisons",
+      "summary_zh": "应明确标出比较基准为厂商建议零售价。建议价变动应立即更新。",
+      "summary_en": "Identify the comparison price explicitly as the manufacturer’s suggested price and update changes immediately.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "商家以厂商建议零售价作比较"
+        ],
+        "limitations": [
+          "不能认定为店内历史成交价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查价签口径",
+        "问基准来源"
+      ],
+      "actionable_steps_en": [
+        "Check the label",
+        "Ask for the source"
+      ],
+      "pitfalls_or_warnings": [
+        "不能认定为店内历史成交价"
+      ],
+      "structured_facts": {
+        "scope": "商家以厂商建议零售价作比较",
+        "details": [
+          "应明确标出比较基准为厂商建议零售价",
+          "建议价变动应立即更新"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "应明确标出比较基准为厂商建议零售价。建议价变动应立即更新。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "厂商建议零售价对比",
+        "Suggested retail price comparisons"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.price-online",
+      "domain": "payments_tax_shopping",
+      "subtopic": "price_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "网店首页和详情页价格",
+      "title_en": "Online listing and detail prices",
+      "summary_zh": "首页等显著位置标价不得低于详情页标价。公布促销范围和规则须与实际一致。",
+      "summary_en": "Prominent listing prices must not undercut the detail page. Published promotion terms must match actual conditions.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "网络交易同一商品报价"
+        ],
+        "limitations": [
+          "不单凭截图认定欺诈"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核同款规格",
+        "保存页面和结算记录"
+      ],
+      "actionable_steps_en": [
+        "Check the same variant",
+        "Keep listing and checkout records"
+      ],
+      "pitfalls_or_warnings": [
+        "不单凭截图认定欺诈"
+      ],
+      "structured_facts": {
+        "scope": "网络交易同一商品报价",
+        "details": [
+          "首页等显著位置标价不得低于详情页标价",
+          "公布促销范围和规则须与实际一致"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "首页等显著位置标价不得低于详情页标价。公布促销范围和规则须与实际一致。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "网店首页和详情页价格",
+        "Online listing and detail prices"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.delivery-extra",
+      "domain": "payments_tax_shopping",
+      "subtopic": "delivery_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "批量到货多交处理",
+      "title_en": "Excess goods in a bulk order",
+      "summary_zh": "买方可接收或拒收多交部分。接收按约定价格付款，拒收应及时通知卖家。",
+      "summary_en": "The buyer may accept excess goods at the agreed price or reject them and promptly notify the seller.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "适用中国民法典买卖合同"
+        ],
+        "limitations": [
+          "不推定多交为赠品"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核签收数量",
+        "书面确认选择"
+      ],
+      "actionable_steps_en": [
+        "Count delivered goods",
+        "Record your decision"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定多交为赠品"
+      ],
+      "structured_facts": {
+        "scope": "适用中国民法典买卖合同",
+        "details": [
+          "买方可接收或拒收多交部分",
+          "接收按约定价格付款，拒收应及时通知卖家"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "买方可接收或拒收多交部分。接收按约定价格付款，拒收应及时通知卖家。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "批量到货多交处理",
+        "Excess goods in a bulk order"
+      ]
+    },
+    {
+      "id": "cdx_s41.payments_tax_shopping.delivery-batches",
+      "domain": "payments_tax_shopping",
+      "subtopic": "delivery_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "分批交付某批不符",
+      "title_en": "Nonconforming batch delivery",
+      "summary_zh": "若该批无法实现合同目的，可就该批解除。若导致后续批次无法实现合同目的，可涉及该批及后续批次。",
+      "summary_en": "If non-delivery or nonconforming delivery defeats the contract purpose for one batch, the buyer may cancel that batch. If it also defeats the purpose of later batches, the buyer may cancel that batch and the later batches.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "适用中国民法典且某批不交或不符"
+        ],
+        "limitations": [
+          "不自动解除整份订单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核合同目的",
+        "记录批次影响"
+      ],
+      "actionable_steps_en": [
+        "Review contract purpose",
+        "Document affected batches"
+      ],
+      "pitfalls_or_warnings": [
+        "不自动解除整份订单"
+      ],
+      "structured_facts": {
+        "scope": "适用中国民法典且某批不交或不符",
+        "details": [
+          "若该批无法实现合同目的，可就该批解除",
+          "若导致后续批次无法实现合同目的，可涉及该批及后续批次"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "若该批无法实现合同目的，可就该批解除。若导致后续批次无法实现合同目的，可涉及该批及后续批次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "分批交付某批不符",
+        "Nonconforming batch delivery"
+      ]
+    }
+  ]
+}

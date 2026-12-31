@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "domain_sha256": "2eb2b5bca782287958ad79bff097b57b1e7e10eaca6048a7a0b992f80c313b3a",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "domain_sha256": "aad894fa19573e512bd47dbf39ea0d13960a0043c6da8efbf30fdba848d93510",
   "pack_count": 8,
-  "entry_count": 97,
+  "entry_count": 96,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 90,
+    "official_fact": 89,
     "community_experience": 7
   },
   "source_tier_counts": {
-    "S1": 87,
+    "S1": 86,
     "S2": 3,
     "S3": 7
   },
@@ -430,8 +430,8 @@
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 展商能给临时到访客户办展商胸牌吗",
       "title_en": "Can a SEMICON China 2027 booth give a visiting client a staff badge?",
-      "summary_zh": "每9平方米参展面积可申领6张展商胸牌，限合资格展位人员。不得为参观观众申领展商证。不在展位工作的公司员工可申请观众胸牌。搭建工作人员证只在进撤馆期间有效。",
-      "summary_en": "Each nine square meters allows six exhibitor badges for eligible personnel. Exhibitors cannot register visitors as staff. Employees not working the booth can apply as visitors. Setup badges are limited to move-in and move-out.",
+      "summary_zh": "SEMICON China 2027展商手册列每9平方米可申领6张展商胸牌，仅用于符合条件的参展人员。客户须走观众登记，搭建通行证只在进撤馆期间有效。",
+      "summary_en": "The SEMICON China 2027 manual allows six exhibitor badges per nine square metres for eligible staff. A visiting client should register as a visitor. Setup badges are valid only during move-in and move-out.",
       "applicability": {
         "who": "安排短期来访客户、员工及安装人员的展商",
         "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
@@ -700,8 +700,8 @@
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 展后样机退运，纸箱能重复用吗",
       "title_en": "Repacking samples for return shipment after SEMICON China 2027",
-      "summary_zh": "主办方运输手册对展后退运出境的展品明确提示勿用纸箱。建议准备可重复使用、防水的包装箱，用螺栓固定并在底部加枕木，方便拆装及叉车操作。",
-      "summary_en": "The fair’s freight guide advises against cardboard for exhibits being shipped back overseas. It recommends reusable, waterproof cases secured with bolts and supported on skids for handling.",
+      "summary_zh": "SEMICON China 2027英文运输手册第4章第17项要求退运出境展品不用纸箱，保留可重复使用的防水包装，使用螺栓固定和底部支撑。运输指南另要求避免实木包装，可采用塑料或胶合板箱。",
+      "summary_en": "Section 4, item 17 of the SEMICON China 2027 freight guide rules out cartons for exhibits returning overseas. Keep a reusable waterproof case with bolts and bottom supports. The guide calls for plastic or plywood packaging instead of solid wood.",
       "applicability": {
         "who": "需要退运境外展示样品的商务来宾",
         "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
@@ -713,12 +713,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "发货前确认回运包装方案，要求运输商核实箱体及装卸条件。",
-        "进馆时留好可复用包装，回运前再核对运输及放行手续。"
+        "请运输商核对原箱材质、底部支撑及固定方式，确认是否可再用。",
+        "保留合规包装，退运前确认装卸、申报与出门单手续。"
       ],
       "actionable_steps_en": [
-        "Agree on outbound and return packaging with the forwarder before dispatch.",
-        "Retain reusable packing at move-in and verify freight and release paperwork before return."
+        "Ask the forwarder to check the material, supports and fasteners before reusing the case.",
+        "Retain compliant packing and confirm handling, customs and release documents before shipment."
       ],
       "pitfalls_or_warnings": [
         "包装建议不代替承运人验收、海关放行或具体货物的出口核验。"
@@ -733,7 +733,8 @@
           "可复用",
           "防水",
           "螺栓固定",
-          "底部加枕木"
+          "底部支撑",
+          "塑料或胶合板箱，避免实木"
         ]
       },
       "sources": [
@@ -744,10 +745,10 @@
           "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
         },
         {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第四章",
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921172249_180.pdf",
+          "publisher": "SEMICON China 2027 主办方英文展商手册",
           "tier": "S1",
-          "excerpt": "第四章第17项区分回运外包装材质和便于重复使用装卸的建议。"
+          "excerpt": "Section 4, item 17. No carton shall be used for packaging if the exhibits need to be returned and shipped out of China."
         }
       ]
     },
@@ -766,8 +767,8 @@
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 2027 光地54平方米，押金属于哪档",
       "title_en": "Construction deposit for exactly 54 m² at SEMICON China 2027",
-      "summary_zh": "光地施工押金按展位面积计算。54平方米及以下为5,000元，超过54平方米为10,000元。N1–N5与E6–E7、T0–T6分属不同主场搭建商。",
-      "summary_en": "For raw space the construction deposit is CNY 5,000 up to and including 54 m² and CNY 10,000 above that. N1–N5 have a different official contractor from E6–E7 and T0–T6.",
+      "summary_zh": "SEMICON China 2027光地施工押金按面积计，54平方米及以下5000元，超过54平方米10000元。3月26日16:00起可拆展，须于24:00前完成拆除及清运材料、废弃物，否则可能全扣押金。",
+      "summary_en": "For SEMICON China 2027, raw-space construction deposits are CNY 5,000 for up to 54 m² and CNY 10,000 above that. Dismantling starts at 16:00 on 26 March. Remove all materials and waste by midnight or risk forfeiting the whole deposit.",
       "applicability": {
         "who": "负责光地展位的参展团队",
         "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
@@ -811,75 +812,6 @@
           "publisher": "SEMICON China 2027 参展商手册第二章",
           "tier": "S1",
           "excerpt": "光地押金管理按面积分档并按馆号分配主场搭建商。"
-        },
-        {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第六章",
-          "tier": "S1",
-          "excerpt": "第六章列两档金额。"
-        }
-      ]
-    },
-    {
-      "id": "cdx_s11.sourcing_and_trade_fairs.semi-temporary-import",
-      "domain": "sourcing_and_trade_fairs",
-      "subtopic": "sample_logistics",
-      "cities": [
-        "shanghai"
-      ],
-      "evidence_type": "official_fact",
-      "source_tier": "S1",
-      "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
-      "update_cadence": "monthly",
-      "title_zh": "SEMICON China 临时进口样机能展后留给国内买家吗",
-      "title_en": "Can a temporarily imported demo stay with a local buyer after SEMICON China?",
-      "summary_zh": "当届运输手册要求临时进口展品受海关监管并在展后退运出境，不能按该方案入境再改作完税进口。计划留在国内须在发货前向指定运输商确认能否按到港直接完税进口办理。",
-      "summary_en": "The 2027 freight manual requires temporary exhibits to be re-exported. It does not allow conversion under this arrangement after arrival. If the item should stay in China, ask the designated forwarder before shipping about importing it on a duty-paid basis at arrival.",
-      "applicability": {
-        "who": "洽谈向境内客户交付海外样机的参展商",
-        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
-        "conditions": [
-          "按SEMICON China 2027官方展品运输方案实际申报"
-        ],
-        "limitations": [
-          "仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。"
-        ]
-      },
-      "actionable_steps_zh": [
-        "发运前说明最终去向，向上海安普特核实进口方式及买家作为实际收货人的文件要求。",
-        "已临时进口的货物按要求安排回运，未获许可不得出售、遗弃或自行搬走。"
-      ],
-      "actionable_steps_en": [
-        "Before shipping, tell APT the intended disposition and confirm the import route and actual buyer’s consignee documents.",
-        "Arrange re-export for temporary exhibits. Do not sell, abandon or remove them without authorization."
-      ],
-      "pitfalls_or_warnings": [
-        "仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。"
-      ],
-      "structured_facts": {
-        "show": "SEMICON China 2027",
-        "start": "2027-03-24",
-        "end": "2027-03-26",
-        "venue": "上海新国际博览中心",
-        "manual": "2027第四章第15、16项",
-        "temporary_exhibit": "展后退运",
-        "permanent_intent": "发运前个案核实到港完税进口",
-        "forwarder": "上海安普特物流有限公司"
-      },
-      "sources": [
-        {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第一章",
-          "tier": "S1",
-          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
-        },
-        {
-          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf",
-          "publisher": "SEMICON China 2027 参展商手册第四章",
-          "tier": "S1",
-          "excerpt": "临时与永久进口分列，须事先联系指定物流核对，监管展品展后回运。"
         }
       ]
     },
@@ -3357,50 +3289,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "广交会常态化线上平台与展馆现场知识产权/贸易纠纷投诉接待站官方服务",
       "title_en": "Canton Fair Year-Round Online Platform & On-Site IP / Trade Dispute Complaint Center",
-      "summary_zh": "广交会官网（cantonfair.org.cn）除线下展期外已实现全年常态化线上运营，境外采购商可随时检索官方核验参展商、发起供采对接与预约展位洽谈。线下开展期间，广交会在展馆A/B/C/D区均设有“知识产权和贸易纠纷投诉接待站”，由国家及省市知识产权专家和华南国际经济贸易仲裁委员会等调解专家现场进驻，受理当届线下展品涉嫌专利/商标/版权侵权投诉及在广交会签约引发的贸易履约纠纷调解。",
-      "summary_en": "Beyond the physical sessions, the official Canton Fair digital platform (cantonfair.org.cn) operates year-round for verified exhibitor lookup, sourcing requests, and booth appointment scheduling. During physical fairs, the Canton Fair operates dedicated Intellectual Property and Trade Dispute Complaint Centers across Areas A–D staffed by government IP experts and commercial mediation specialists (including SCIA/South China International Economic and Trade Arbitration experts) to process on-site IP infringement complaints and trade-contract mediation.",
+      "summary_zh": "广交会线下展期线上24小时接收知识产权投诉，并设现场接待站。常态化期间线上继续接收。官网另有贸易纠纷入口，现场分区及受理范围须按当届指引核实。",
+      "summary_en": "During physical Canton Fair sessions, IP complaints are accepted online around the clock and desks operate on site. Online submissions continue between sessions. Trade disputes have a separate entry point. Verify the current venue and scope for each complaint.",
       "applicability": {
         "who": "在线寻源、开展现场维权或处理广交会签约履约争议的境外采购商及知识产权权利人",
-        "when": "线上平台及线上知识产权投诉系统全年24小时开放；现场接待站于每届线下展期同步驻场办公",
+        "when": "展期线上24小时接收知识产权投诉，非展期继续接收，现场以当届公告为准",
         "conditions": [
-          "线下知识产权投诉必须由持有效广交会证件的权利人或其已办理“投诉代理人证件”的授权代表，先在线上系统上传材料并携原件到对应展区接待站核验，不接受单纯电话或电邮投诉",
-          "现场知识产权投诉仅受理当届当期展馆内展品、包装或展位展示物涉嫌侵权的争议"
+          "核实投诉主体、材料、时限和渠道。",
+          "区分线上展示与现场展品。"
         ],
         "limitations": [
           "投诉接待站主要依据《广交会涉嫌侵犯知识产权的投诉及处理办法》采取撤展、整改、通报或扣减展位等展会行政/自律措施，涉及经济赔偿诉求仍需通过调解、仲裁或法院诉讼解决"
         ]
       },
       "actionable_steps_zh": [
-        "出发前利用广交会官方线上平台按HS编码或关键词筛选目标供应商，核对其实体展位号并提前预约展期面谈时段，同时可核查企业参展年限与官方认证标签。",
-        "如权利人在展馆现场发现展位陈列涉嫌侵犯中国有效专利、商标或著作权的展品，立即记录准确展位号、展商名称并保留现场证据，通过广交会官网知识产权投诉系统提交《提请投诉书》，随后携带权属证明原件前往所在展区（A/B/C/D区）投诉接待站现场核对。",
-        "如就广交会签约订单产生质量或履约争议，可前往展馆指定区域（如A区、B区）的贸易纠纷投诉工作点申请由进驻调解专家介入调解，展后亦可通过官网渠道向大会反映监控。"
+        "查广交会官网当前投诉指引。",
+        "记录展位、展商和相关材料，按指引提交权属证明。",
+        "贸易纠纷先核实受理范围和指定工作点。"
       ],
       "actionable_steps_en": [
-        "Use cantonfair.org.cn year-round before flying to search exhibitors by keyword or HS code, confirm exact booth numbers, verify participation history, and schedule booth meetings in advance.",
-        "If an IP rights holder spots suspected patent, trademark, or copyright infringement at a booth, record the booth number and exhibitor details, submit the formal complaint via the Canton Fair online IP complaint portal, and present original ownership documents in person at the zone's Complaint Center (Areas A–D).",
-        "For contract or quality disputes arising from Canton Fair orders, seek on-site commercial mediation at the Trade Dispute Complaint desk or lodge a post-fair follow-up via the official Canton Fair portal."
+        "Check current complaint instructions on the official Canton Fair website.",
+        "Record booth and exhibitor details and submit proof of rights as directed.",
+        "Confirm the designated desk and scope for trade disputes."
       ],
       "pitfalls_or_warnings": [
         "切勿在展位现场与展商发生肢体冲突或擅自强行拿走展品作为“证据”，应通过官方投诉接待站按法定程序固证处理。",
-        "拟在中国展馆发起专利或商标投诉的境外品牌方，务必提前备妥经中国国家知识产权局（CNIPA）登记或依法受中国法律保护的有效权属文件，避免仅凭境外单一法域注册证无法满足当场立案条件。"
+        "分区知识产权服务不代表均受理贸易纠纷。"
       ],
       "structured_facts": {
         "official_digital_platform": "https://www.cantonfair.org.cn/",
-        "online_ip_complaint_availability": "24/7 year-round",
-        "on_site_ip_desks_coverage": [
-          "Area A",
-          "Area B",
-          "Area C",
-          "Area D"
-        ],
-        "on_site_mediation_partner": "South China International Economic and Trade Arbitration / official mediation specialists",
-        "phone_or_email_only_ip_complaint_accepted": false,
-        "respondent_objection_window_working_days": 1,
+        "online_ip_complaint_availability": "展期24小时接收，常态化期间继续接收",
+        "on_site_ip_desks_coverage": [],
+        "on_site_mediation_partner": null,
+        "phone_or_email_only_ip_complaint_accepted": null,
+        "respondent_objection_window_working_days": null,
         "on_site_luggage_storage_exact_fee_cny": null,
         "official_only": true,
         "partner_links": false
@@ -3408,21 +3335,9 @@
       "sources": [
         {
           "url": "https://cief.cantonfair.org.cn/cn/exhibitor/CodeofConduct/index.aspx?oid=55705",
-          "publisher": "广交会官网（知识产权保护和贸易纠纷处理专题）",
+          "publisher": "广交会官网",
           "tier": "S1",
-          "excerpt": "官方发布线上24小时知识产权投诉入口及线下A/B/C/D区知识产权和贸易纠纷投诉接待站工作规则。"
-        },
-        {
-          "url": "https://cospub.cantonfair.org.cn/461100754573217792/1728553000373-cd259f2b-254a-45ef-b437-b549efd03475.pdf",
-          "publisher": "广交会官方管理办法PDF（cantonfair.org.cn）",
-          "tier": "S1",
-          "excerpt": "详述现场核对原件、专家进驻研判、撤展整改处罚以及联合调解专家处理广交会签约贸易纠纷的程序。"
-        },
-        {
-          "url": "https://ipr.mofcom.gov.cn/article/gnxw/zfbm/zfbmdf/gd/202310/1981968.html",
-          "publisher": "商务部中国保护知识产权网（ipr.mofcom.gov.cn）",
-          "tier": "S1",
-          "excerpt": "确认国家及省市知识产权局专家驻点广交会投诉接待站提供权威侵权研判支撑。"
+          "excerpt": "知识产权处理规范列线上投诉及线下接待站，另列贸易纠纷入口。"
         }
       ]
     },
@@ -3826,45 +3741,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "珠三角高频商贸验厂轨道走廊：广深港高铁 + 大湾区“四线贯通”公交化城际（广州–佛山–东莞–深圳）",
-      "title_en": "Pearl River Delta Sourcing Rail Corridor: GZ–SZ HSR & GBA Metro-Style Intercity (Guangzhou–Foshan–Dongguan–Shenzhen)",
-      "summary_zh": "珠三角制造业核心带已形成高度密集的高铁+城际“公交化”商贸走廊，使境外买家能以广州或深圳为基地在数日内密集走访四城工厂：（1）广深港高铁高速串联广州南 <-> 虎门（东莞电子/服装/五金/玩具带，约15–20分钟）<-> 深圳北（最快约29–35分钟）<-> 福田（最快约45分钟）；（2）2024年5月26日开通“四线贯通”（广佛南环、佛莞城际衔接佛肇、莞惠，全长258公里39站）并叠加2025年9月29日开通的广州东环/琶莲城际，实现番禺（广州南）/琶洲30分钟直达佛山与东莞中心城区，且支持羊城通/岭南通/交通一卡通随到随走免提前抢票。",
-      "summary_en": "The Pearl River Delta manufacturing belt operates a dense HSR + metro-style intercity rail grid ideal for multi-city factory tours: (1) the Guangzhou–Shenzhen–Hong Kong HSR links Guangzhou South <-> Humen/Dongguan (~15–20 min) <-> Shenzhen North (as fast as ~29–35 min) <-> Futian (~45 min); and (2) the 258km, 39-station GBA Four-Line Intercity network (opened May 26, 2024, linking Zhaoqing–Foshan–Guangzhou–Dongguan–Huizhou) plus the Guangzhou East Ring & Palian Intercity lines (opened Sept 29, 2025) run metro-style 'tap-and-go' trains linking Panyu/Pazhou to Foshan and Dongguan urban cores in ~30 minutes.",
+      "title_zh": "珠三角验厂交通：广东城际四线贯通与广深港高铁",
+      "title_en": "Pearl River Delta Rail Travel: Guangdong Intercity and Guangzhou–Shenzhen–Hong Kong HSR",
+      "summary_zh": "广东城际四线贯通于2024年5月26日开通，开通时为258公里、39站，连接肇庆、佛山、广州、东莞和惠州。前往深圳须另查广深港高铁等线路。广州长隆至佛山西、西平西的快车约30分钟为开通前测算，实际以班次为准。",
+      "summary_en": "The Guangdong four-line intercity service opened on 26 May 2024 with 39 stations over 258 km linking Zhaoqing, Foshan, Guangzhou, Dongguan and Huizhou. Check separate services to Shenzhen, including the Guangzhou–Shenzhen–Hong Kong HSR. The 30-minute estimate from Guangzhou Chimelong to Foshan West or Xiping West was a pre-opening estimate for express trains.",
       "applicability": {
         "who": "在广交会间隙或专项考察期间往返广州、佛山（家具/陶瓷/家电）、东莞（消费电子/模具/玩具/服装）与深圳（硬件研发/华强北）验厂的境外采购商",
-        "when": "全年常规高频开行（广交会期间及周五晚/周日下午高铁票紧张，广深港高铁建议提前通过铁路12306锁定）",
+        "when": "行前核对实际班次和停站",
         "conditions": [
-          "广深港高铁（G/D字头国铁）须持护照原件在官方铁路12306（www.12306.cn）实名购票刷证进站",
-          "广东城际“四线贯通”及广州东环/琶莲城际除12306购票外，亦支持全国交通一卡通、羊城通、岭南通及实名开通的广州地铁城际乘车码免预约刷码随到随走"
+          "广深港高铁和广东城际分别查询购票要求。",
+          "广东城际另有多元支付方式，须先核实证件实名验证。"
         ],
         "limitations": [
-          "珠三角众多制造工厂位于镇街工业区（如顺德龙江/北滘、东莞长安/虎门/塘厦/松山湖、深圳宝安/龙华/坪山），高铁/城际下站后仍须预留25–45分钟网约车或工厂接驳车程"
+          "下站后另查工厂接驳。"
         ]
       },
       "actionable_steps_zh": [
-        "按产业带方向高效串联行程：例——Day 1 广州（琶洲/中大/白马）-> Day 2 乘大湾区城际或广佛地铁赴佛山（乐从家具/禅城陶瓷/顺德家电）-> Day 3 乘广深港高铁或佛莞城际赴东莞（虎门站/西平西站走访长安、松山湖电子模具与玩具厂）-> Day 4 乘高铁17–20分钟直达深圳北/福田（华强北元器件或宝安/龙华硬件工厂），最后经深圳机场或西九龙高铁/蛇口港无缝返港离境。",
-        "购买广深港高铁票务必认准唯一官方渠道中国铁路12306（www.12306.cn / 英文版Railway 12306 App）完成护照核验；搭乘广东城际“站站停/大站快车”时优先查看站台电子屏区分大站快车与普车，节省20分钟以上。",
-        "每日安排实地验厂上限控制在同片区2家（最多3家同镇区），切忌跨市把佛山工厂和深圳坪山工厂排在同一天导致大半时间耗在高速公路。"
+        "按工厂所在镇区选择合适车站，前往深圳另查高铁等线路。",
+        "核对车次、停站、实名购票和换乘要求，区分快车和站站停。",
+        "按实际行程预留验厂与接驳时间。"
       ],
       "actionable_steps_en": [
-        "Sequence PRD factory tours linearly without backtracking: Guangzhou (Canton Fair / textile-apparel hubs) -> Foshan via GBA Intercity/Metro (furniture, ceramics, appliances) -> Dongguan via HSR/Foguan Intercity (molds, electronics, toys, apparel) -> Shenzhen North/Futian (Huaqiangbei & hardware plants), then exit via Shenzhen Airport, Baiyun Airport, or West Kowloon HSR.",
-        "Book G/D-series HSR tickets strictly on official China Railway 12306 (www.12306.cn / Railway 12306 English App) with passport verification; on Guangdong Intercity lines, check platform boards for express ('大站快车') vs. local trains.",
-        "Cap daily visits at 2 factories in the same town/district (building in 30–45 min last-mile rides from HSR stations to industrial parks)."
+        "Choose stations near each factory. Check separate rail options for Shenzhen.",
+        "Verify stops, booking, identification and transfers. Distinguish expresses from local trains.",
+        "Allow time for site visits and local transfers."
       ],
       "pitfalls_or_warnings": [
-        "切勿混淆“广州南站（番禺高铁枢纽，广深港高铁始发）”与“广州东站（天河，广深城际和谐号）”及“广州白云站”，下单预约接站前务必向工厂准确报出车站全称。",
+        "城际番禺站与铁路广州南站相邻，换乘高铁需重新安检。",
         "东莞拥有虎门站、东莞站、东莞南站、东莞东站及城际西平西/松山湖北等多座车站，选站前必须先在地图上核对离目标工厂所在镇区最近的一座。"
       ],
       "structured_facts": {
-        "prd_hsr_fastest_durations": {
-          "guangzhou_south_to_humen_min": "15–20",
-          "guangzhou_south_to_shenzhen_north_min": "29–35",
-          "guangzhou_south_to_futian_min": "approx. 45",
-          "humen_to_shenzhen_north_min": "17–20"
-        },
+        "prd_hsr_fastest_durations": null,
         "gba_four_line_intercity": {
           "opened_date": "2024-05-26",
           "total_length_km": 258,
@@ -3876,7 +3786,8 @@
             "Dongguan",
             "Huizhou"
           ],
-          "boarding_mode": "Metro-style tap-and-go (Transit Card / Lingnan Pass / Metro QR / 12306)"
+          "boarding_mode": "12306或经实名验证的城际支付方式，核实证件支持",
+          "station_count_scope": "开通时"
         },
         "official_rail_booking_portal": "https://www.12306.cn/",
         "current_second_class_exact_fares_cny": null,
@@ -3886,27 +3797,21 @@
       "sources": [
         {
           "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9648821.html",
-          "publisher": "广州市人民政府门户网站（广佛南环/佛莞城际四线贯通官方指引）",
+          "publisher": "广州市政府",
           "tier": "S1",
-          "excerpt": "官方通报2024年5月26日四线贯通运营，全长258公里39座车站，实行“站站停+大站快车”公交化运营与多元刷卡乘车。"
+          "excerpt": "开通前报道列39站、五城、两种票务方式及番禺站换乘。"
         },
         {
-          "url": "https://www.ndrc.gov.cn/wsdwhfz/202510/t20251030_1401266.html",
-          "publisher": "国家发展改革委官网（大湾区轨道交通一体化报道）",
+          "url": "https://www.dg.gov.cn/jjdz/dzyw/content/post_4208080.html",
+          "publisher": "东莞市政府",
           "tier": "S1",
-          "excerpt": "官方总结大湾区城际四线贯通及258公里跨五城公交化轨道走廊建设成果。"
+          "excerpt": "2024年5月26日四线贯通安排及五城范围。"
         },
         {
           "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/mpost_11119830.html",
-          "publisher": "深圳市人民政府门户网站",
+          "publisher": "深圳市政府",
           "tier": "S1",
-          "excerpt": "官方介绍广深港高铁串联广州南、虎门/东莞、深圳北、福田与香港西九龙的高频通勤格局。"
-        },
-        {
-          "url": "https://www.12306.cn/",
-          "publisher": "中国铁路12306官方网站",
-          "tier": "S1",
-          "excerpt": "中国铁路唯一官方时刻查询、实时票价与外籍护照实名购票渠道。"
+          "excerpt": "广深港高铁内地车站清单包含广州南、虎门、深圳北、福田。"
         }
       ]
     },
@@ -4462,19 +4367,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "中国国际高新技术成果交易会（高交会 / CHTF）深圳宝安新馆迁址纠偏与境外买家入场实操",
       "title_en": "China Hi-Tech Fair (CHTF, Shenzhen): Venue Shift to Shenzhen World (Bao'an) & Overseas Buyer Entry Rules",
-      "summary_zh": "被誉为“中国科技第一展”的中国国际高新技术成果交易会（高交会 / CHTF）通常于每年11月中旬在深圳举办，聚焦人工智能与机器人、半导体集成电路、消费电子、储能电池、低空经济、智能制造与高端医疗器械。关键最新纠偏：近年高交会主会场已由旧版攻略常提及的福田深圳会展中心迁至位于宝安区的“深圳国际会展中心（宝安展馆，展城路1号）”，须乘深圳地铁12号线或20号线至“国展站”/“国展北站”直达；外籍及港澳台访客须提前通过唯一官网 chtf.com 预登记，并到南登录大厅人工服务柜台核验护照入场。",
-      "summary_en": "Held annually around mid-November in Shenzhen, the China Hi-Tech Fair (CHTF) showcases AI, robotics, semiconductors, consumer electronics, energy storage/batteries, low-altitude economy, smart manufacturing, and medtech. Critical current-venue correction: CHTF has relocated its main venue from the older Futian Convention Center to Shenzhen World Exhibition & Convention Center (Bao'an, No. 1 Zhancheng Rd), accessible via Shenzhen Metro Lines 12 and 20 ('Guozhan' / 'Guozhanbei' stations). Foreign and HK/Macao/Taiwan visitors must pre-register at chtf.com and complete passport verification at the South Lobby Manual Service Counter.",
+      "summary_zh": "2026年高交会入场须知列深圳国际会展中心（宝安区福海街道和平社区展城路1号），地铁12、20号线国展站和国展北站分别通南、北登录大厅。外籍及港澳台人员入场事务请到观众服务处咨询。下一届须核实公告。",
+      "summary_en": "The 2026 CHTF guide lists Shenzhen World Exhibition & Convention Center at 1 Zhancheng Road, Bao’an. Metro lines 12 and 20 serve Guozhan for the South Lobby and Guozhanbei for the North Lobby. Overseas and Hong Kong, Macao and Taiwan visitors should consult Visitor Services about entry. Confirm the next edition separately.",
       "applicability": {
         "who": "采购消费电子、AI硬件、机器人、新能源储能与工业科技方案的境外科技买家与投资机构",
-        "when": "每年11月中旬（具体每年3–5天展期以官网 chtf.com 公告为准）",
+        "when": "2026届资料供参考，下一届以新公告为准",
         "conditions": [
-          "仅通过高交会唯一官方网站（www.chtf.com）完成实名登记、购票或专业买家预审",
-          "持外国护照、港澳回乡证或台胞证的国际访客，到馆后须携原件前往南登录大厅人工服务柜台办理实名核验入场"
+          "按本届官方入口核对登记及证件要求。",
+          "外籍及港澳台人员向观众服务处咨询。"
         ],
         "limitations": [
           "深圳国际会展中心（宝安）距福田中心区及华强北较远（地铁车程约1小时以上），切勿误按旧攻略预订福田展馆周边并假设步行可达",
@@ -4482,18 +4387,18 @@
         ]
       },
       "actionable_steps_zh": [
-        "出发前务必在唯一官网 www.chtf.com 核实当届准确日期、门票/专业观众免费预登记截止时间及同期“全球采购对接大会”报名入口。",
+        "在主办方网站核实当届展期、场馆、购票和登记要求。",
         "预订酒店与交通时严格认准“深圳国际会展中心（宝安区福海街道展城路1号，英文 Shenzhen World Exhibition & Convention Center）”，紧邻深圳宝安国际机场，便于衔接香港或国际航班。",
-        "乘地铁12号线或20号线至“国展站”（C1/C2口直达南登录大厅）或“国展北站”（直达北登录大厅）；外籍与港澳台访客优先在“国展站”下车直奔南登录大厅人工服务柜台出示护照原件完成核验。"
+        "2026年交通指引列国展站C1/C2通南登录大厅，国展北站C1/C2通北登录大厅。前往观众服务处确认入场。"
       ],
       "actionable_steps_en": [
-        "Confirm current-session dates, free pre-registration deadlines, and Global Sourcing Matchmaking sign-ups strictly on the sole official website (www.chtf.com).",
+        "Check dates, venue, tickets and registration rules on the organizer’s website.",
         "Confirm venue location as Shenzhen World Exhibition & Convention Center (Bao'an, 1 Zhancheng Rd)—near Shenzhen Bao'an International Airport—not the older Futian Convention Center.",
-        "Ride Shenzhen Metro Line 12 or Line 20 to Guozhan Station (Exits C1/C2 directly into the South Lobby) where foreign and HK/Macao/Taiwan visitors complete passport verification at the Manual Service Counter."
+        "The 2026 guide lists exits C1/C2 at Guozhan for the South Lobby and Guozhanbei for the North Lobby. Ask Visitor Services about entry."
       ],
       "pitfalls_or_warnings": [
         "切勿将“深圳会展中心（福田，地铁1/4号线会展中心站）”与“深圳国际会展中心（宝安，地铁12/20号线国展站）”混淆，两座展馆相距约40公里。",
-        "高交会官网明确提示谨防第三方非官方票务或展位网站误导，所有证件与公告均以 www.chtf.com 为准。"
+        "主办方官网有独立预登记入口，按当届链接操作。"
       ],
       "structured_facts": {
         "official_website": "https://www.chtf.com/",
@@ -4504,29 +4409,25 @@
           "Guozhan Station (Lines 12 & 20 — Exits C1/C2 to South Lobby)",
           "Guozhanbei Station (Lines 12 & 20 — North Lobby)"
         ],
-        "foreign_visitor_verification_desk": "South Lobby Manual Service Counter (南登录大厅人工服务柜台)",
+        "foreign_visitor_verification_desk": null,
         "next_edition_exact_dates_and_ticket_price_cny": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "foreign_visitor_information": "2026届观众服务处咨询",
+        "venue_reference_edition": 2026
       },
       "sources": [
         {
           "url": "https://www.chtf.com/",
-          "publisher": "中国国际高新技术成果交易会官方网站（chtf.com）",
+          "publisher": "高交会官网",
           "tier": "S1",
-          "excerpt": "官方主站发布高交会核心科技展区、全球采购对接大会及唯一官方入口提示。"
+          "excerpt": "官网列2026届信息并链接预登记服务。"
         },
         {
           "url": "https://www.chtf.com/canguanzhiyin/ruchangxuzhiX/",
-          "publisher": "高交会官网（入场须知与交通指引）",
+          "publisher": "高交会官网",
           "tier": "S1",
-          "excerpt": "明确展馆为深圳国际会展中心（宝安区展城路1号）、地铁12/20号线国展站/国展北站以及港澳台和外籍国际访客须至南登录大厅人工服务柜台办理入场核验。"
-        },
-        {
-          "url": "https://www.news.cn/tech/20251114/6ed5676e5f9340d9a5a4603c8dbdf21c/c.html",
-          "publisher": "新华网（官方通讯社报道）",
-          "tier": "S2",
-          "excerpt": "官方报道高交会在深圳国际会展中心举办，汇聚AI机器人、半导体、低空经济与高端制造前沿成果。"
+          "excerpt": "2026年入场须知列场馆、地铁出口及外籍人士咨询地点。"
         }
       ]
     },
@@ -4765,43 +4666,43 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "中国义乌国际小商品博览会（义博会）展期、境外采购商免费预注册与商贸城联动攻略",
       "title_en": "China Yiwu International Commodities Fair (Yiwu Fair): Dates, Free Overseas Buyer Registration & Market Linkage",
-      "summary_zh": "中国义乌国际小商品博览会（义博会）固定于每年10月21日–24日在义乌国际博览中心举办（2025年第31届、2026年第32届均在10月21–24日），恰逢广交会秋季一期与二期之间的换展衔接窗口。展会聚焦五金机电、日用消费品、电子电器、工艺礼品、玩具、文化办公与体育休闲等日用消费品源头供应链；境外采购商通过义博会官方英文门户预注册可免费换证入场，并可无缝联动距展馆不远的义乌国际商贸城实体市场同步采购。",
-      "summary_en": "The China Yiwu International Commodities Fair (Yiwu Fair) runs annually October 21–24 at the Yiwu International Expo Center (verified for both the 31st edition in 2025 and 32nd in 2026), neatly overlapping the changeover window between Autumn Canton Fair Phases 1 and 2. Focused on hardware, daily consumer goods, electronics, crafts, toys, stationery, and sporting goods, it offers free admission for pre-registered overseas buyers via en.yiwufair.com and pairs directly with visits to Yiwu International Trade City.",
+      "summary_zh": "官方公告列2025年第31届和2026年第32届义博会均为10月21日至24日，地点为义乌国际博览中心。境外采购商办证页列预登记及免费领取采购商证方式。下一届展期及办证条件另核实。",
+      "summary_en": "The 31st and 32nd Yiwu Fair notices list 21–24 October in 2025 and 2026 respectively at Yiwu International Expo Center. The overseas buyer page describes pre-registration and free badges. Confirm dates and badge conditions for the next edition.",
       "applicability": {
         "who": "采购日用消费品、五金、文体、玩具、礼品及小家电的境外B2B买家与跨境电商选品团队",
-        "when": "每年10月21日–24日（前3日通常为08:30–17:00，末日24日提前至14:00左右闭馆，具体以当届官网公告为准）",
+        "when": "2025与2026届资料，下一届以新公告为准",
         "conditions": [
-          "境外采购商须通过官方入口在线填写护照及企业信息完成预注册，并携带护照原件、名片与确认回执码至展馆境外采购商登记处免费换领贸易证件"
+          "按官网说明准备护照、名片和确认函。"
         ],
         "limitations": [
-          "义博会末日（10月24日）下午多数展商提前撤展，核心商务洽谈应集中安排在10月21日–23日"
+          "末日闭馆时间请查当届公告。"
         ]
       },
       "actionable_steps_zh": [
-        "在规划秋季中国采购行程时，可将“广州广交会一期（10月15–19日）-> 飞/乘高铁赴义乌逛义博会（10月21–24日）及义乌国际商贸城 -> 视需要返回广交会二/三期”串联成高效采购环线。",
-        "出发前访问义博会官方英文门户（en.yiwufair.com）的Overseas Buyer Badge入口在线免费预注册，保存邮件发送的确认回执/二维码。",
-        "抵达义乌国际博览中心后，前往“Overseas Buyers Registration Spot（境外采购商登记处）”出示护照原件、名片和预注册回执码换领免费买家证；若已持有有效广交会采购商证，亦可向现场外商服务台咨询是否适用当届快捷核验通道。",
+        "核对义博会和广交会各自展期后安排行程。",
+        "使用官方办证页预登记，保存确认函。",
+        "向境外采购商登记处出示护照、名片和确认函，持广交会采购商证者按官网指引办理。",
         "预留至少1–2天在义博会前后走访义乌国际商贸城1–5区及2025年新开的全球数贸中心，对比展馆新品与常设档口现货起订量（MOQ）。"
       ],
       "actionable_steps_en": [
-        "Consider linking Autumn Canton Fair Phase 1 (Oct 15–19) with the Yiwu Fair (Oct 21–24) and Yiwu International Trade City in one continuous sourcing loop.",
-        "Pre-register free online at en.yiwufair.com/buyer/badge/ using your passport and company details, and save the confirmation email/QR code.",
-        "At Yiwu International Expo Center, go to the Overseas Buyers Registration Spot with your original passport, business card, and pre-registration receipt to pick up your free trade badge.",
-        "Concentrate booth visits on Oct 21–23 (as booths close early on Oct 24 around 14:00) and budget extra days to cross-check permanent stalls at Yiwu International Trade City."
+        "Check both fairs’ current dates before arranging travel.",
+        "Pre-register via the official badge page and retain the confirmation letter.",
+        "Present your passport, business card and confirmation at the overseas buyer desk. Check the option for Canton Fair badge holders.",
+        "Allow time for visits to Yiwu International Trade City."
       ],
       "pitfalls_or_warnings": [
-        "10月下旬义博会叠加秋季外贸旺季，义乌国际商贸城及博览中心周边酒店房源紧张且价格上涨，务必提前预订。",
-        "切勿在10月24日下午才抵达义博会主会场，展馆通常于14:00左右闭馆撤展。"
+        "确认当届展馆和交通安排。",
+        "不要沿用往届收展时间。"
       ],
       "structured_facts": {
         "official_english_portal": "https://en.yiwufair.com/",
         "official_buyer_badge_page": "https://en.yiwufair.com/buyer/badge/",
-        "annual_fixed_dates": "October 21–24 annually",
+        "annual_fixed_dates": null,
         "verified_editions": [
           "31st Yiwu Fair: 2025-10-21 to 2025-10-24",
           "32nd Yiwu Fair: 2026-10-21 to 2026-10-24"
@@ -4826,10 +4727,10 @@
           "excerpt": "官方公布义博会每年10月21日–24日在义乌国际博览中心举办的展期与展品大类信息。"
         },
         {
-          "url": "https://en.yiwufair.com/Enews/t50312.html",
-          "publisher": "中国义乌国际小商品博览会官网",
+          "url": "https://www.yiwufair.com/attend/xsfw/about/",
+          "publisher": "义博会官网",
           "tier": "S1",
-          "excerpt": "官方提供境外采购商线上登记系统入口及参会服务说明。"
+          "excerpt": "第32届公告列2026年10月21日至24日及义乌国际博览中心。"
         }
       ]
     },
@@ -5197,18 +5098,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "《中华人民共和国知识产权海关保护条例》与品牌授权出口红线（零仿牌合规铁律）",
       "title_en": "PRC Customs IPR Protection Regulations & Trademark Authorization Redlines (Zero-Counterfeit Compliance)",
-      "summary_zh": "根据国务院颁布施行的《中华人民共和国知识产权海关保护条例》，国家严厉禁止侵犯受中国法律保护的商标专用权、著作权和专利权的货物进出口；无论采取一般贸易（0110）、市场采购（1039）还是跨境电商B2B（9710/9810）出口，发货人及其代理均须如实向海关申报知识产权状况。凡涉及生产或出口带有注册商标的品牌/贴牌（OEM）货物，必须取得商标权利人的有效书面授权，并强烈建议权利人提前在海关总署知识产权保护备案系统中将境内生产/出口企业添加为“合法使用人”，防止货物在出口查验时因涉嫌侵权被扣留、没收或追究法律责任。",
-      "summary_en": "Under the Regulations of the PRC on Customs Protection of Intellectual Property Rights, importing or exporting goods that infringe trademarks, copyrights, or patents protected under PRC law is strictly prohibited across all trade modes (0110, 1039, 9710, 9810). Shippers and agents must truthfully declare IP status to China Customs. Any branded or OEM export bearing a registered trademark requires valid written authorization from the rights holder—and rights holders should register their authorized Chinese manufacturers/exporters as 'legitimate users' in China Customs' IPR Filing System to avoid detention, confiscation, fines, or criminal liability.",
+      "summary_zh": "《知识产权海关保护条例》禁止进出口侵犯受中国法律保护的知识产权的货物。收发货人或代理人应合理了解货物知识产权状况。海关要求申报时，应在规定期限内如实申报并提交证明文件。权利人可申请海关备案。",
+      "summary_en": "China prohibits imports and exports of goods infringing protected intellectual property. Consignees, consignors or agents must reasonably ascertain the IP status. When Customs requires a declaration, report accurately and provide documents by the stated deadline. Rights holders may request recordation.",
       "applicability": {
         "who": "在中国各类批发市场、展会或工厂采购成品及开展OEM/ODM贴牌出口的全体境外买家与品牌方",
         "when": "选品下单前、委托贴牌加工前及出口报关全流程",
         "conditions": [
-          "即使境外买家在目的国拥有某商标，若该商标已在中国被第三方在先注册且未获中国权利人授权，在中国口岸出口仍极易触发海关依职权扣留，务必在下单前完成中国商标局（CNIPA）与海关备案检索"
+          "核实中国境内权利及授权范围，按海关具体要求申报。"
         ],
         "limitations": [
           "本条目提供法定海关知识产权合规基础原则，具体跨境贴牌（OEM）侵权认定与在先商标争议须委托具备资质的中国知识产权执业律师评估"
@@ -5216,17 +5117,17 @@
       },
       "actionable_steps_zh": [
         "严守零假货/零仿牌底线：在义乌、广州、深圳及全国各地市场采购时，绝对拒绝购买任何印有未经授权的国际名牌、动漫卡通IP、影视角色或运动品牌标识的商品（含所谓“原单/尾单”等侵权仿冒品）。",
-        "如采购中国本土合规品牌成品出口或委托中国工厂代工自有品牌（OEM）：在量产前核验该品牌商标在中国的注册状态，并备妥加盖公章/权利人签署的《商标注册证》复印件及《商标使用许可/出口授权书》。",
-        "品牌方拥有中国注册商标且频繁从中国出货的，应在海关总署知识产权海关保护备案系统中主动完成商标备案，并将合作的中国工厂和外贸代理公司录入“合法使用人白名单”，确保口岸查验快速核放。"
+        "采购或贴牌前核实商标权和授权范围，留存必要证明。",
+        "向海关咨询备案及申报要求，按规定提交材料。"
       ],
       "actionable_steps_en": [
         "Enforce a strict zero-counterfeit policy across all wholesale hubs: never purchase goods bearing unauthorized international brand logos, anime/character IPs, or 'replica / factory-overrun' claims.",
-        "For authorized domestic-brand exports or private-label OEM runs, verify trademark registration status in China before production and maintain signed Trademark Registration Certificates and written Export/Manufacturing Authorization Letters.",
-        "If you own a PRC-registered trademark and source regularly from China, record your mark in China Customs' IPR Filing System and whitelist your authorized Chinese factories and export agents as 'legitimate users' for smooth clearance."
+        "Verify trademark rights and permission for sourcing or OEM production. Retain supporting records.",
+        "Ask Customs about recordation and declaration requirements. Submit documents as directed."
       ],
       "pitfalls_or_warnings": [
-        "部分不良档口或中介声称“走1039拼柜或快递包税渠道可以夹带仿牌出境”，这属于严重违法走私/侵权行为——一旦被中国海关或目的国海关查扣，全柜合规货物可能连带延误扣查，且买家将面临货款两空与刑事/行政追责。",
-        "不要忽视外观设计专利和卡通形象著作权侵权（即便未印品牌英文Logo，外形或图案抄袭同样构成侵权被海关查扣）。"
+        "贸易渠道不能免除知识产权合规义务，备案也不保证放行。",
+        "同时核查外观设计专利和图案著作权。"
       ],
       "structured_facts": {
         "governing_regulation_zh": "《中华人民共和国知识产权海关保护条例》",
@@ -5235,28 +5136,25 @@
           "Copyright and related rights (著作权)",
           "Patent rights (专利权)"
         ],
-        "applies_across_export_modes": [
-          "0110 General Trade",
-          "1039 Market Procurement",
-          "9710 / 9810 Cross-border E-commerce B2B"
-        ],
-        "customs_whitelist_mechanism": "Rights holder registers authorized exporter/factory as 'Legitimate User (合法使用人)' in Customs IPR filing",
+        "applies_across_export_modes": [],
+        "customs_whitelist_mechanism": null,
         "current_customs_ipr_filing_processing_days": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "declaration_rule": "按国家规定，海关要求时在规定期限内申报并提交证明"
       },
       "sources": [
         {
-          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2056",
-          "publisher": "商务部中国保护知识产权网（ipr.mofcom.gov.cn）",
+          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2021",
+          "publisher": "商务部知识产权法规库",
           "tier": "S1",
-          "excerpt": "全文刊载《中华人民共和国知识产权海关保护条例》，明确禁止侵权货物进出口、发货人如实申报义务、海关保护备案及授权许可核验制度。"
+          "excerpt": "条例第5、7条规定申报和备案。"
         },
         {
-          "url": "https://www.cnipa.gov.cn/art/2018/5/9/art_55_126339.html",
-          "publisher": "国家知识产权局官网（cnipa.gov.cn）",
+          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2056",
+          "publisher": "商务部知识产权法规库",
           "tier": "S1",
-          "excerpt": "官方发布展会及商贸流通领域知识产权保护执法与维权机制。"
+          "excerpt": "实施办法第4条列合理了解及海关要求申报时的义务。"
         }
       ]
     },

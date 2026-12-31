@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave93-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t94.transport.jdz_exit",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇北站出站前先定接人广场",
+      "title_en": "Agree on a plaza before exiting Jingdezhen North",
+      "summary_zh": "南北广场出站后地下区域不互通。交通局指引也提示地面区域不互通。",
+      "summary_en": "The underground areas of the two plazas do not connect after exit. The city also warns that the surface areas are separate.",
+      "applicability": {
+        "who": "景德镇北站旅客",
+        "when": "景德镇北站出站前先定接人广场",
+        "conditions": [
+          "南北广场出站后地下区域不互通"
+        ],
+        "limitations": [
+          "不编造站外连廊"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出闸前确认接车地点",
+        "按通道内墙贴和地贴选方向"
+      ],
+      "actionable_steps_en": [
+        "Agree on a pickup plaza before exit",
+        "Follow the wall and floor signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不编造站外连廊"
+      ],
+      "structured_facts": {
+        "scope": "南北广场出站后地下区域不互通",
+        "rule": "交通局指引也提示地面区域不互通"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zmhd/hygq/t1109860.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "南北广场出站后地下区域不互通。"
+        },
+        {
+          "url": "https://jt.jdz.gov.cn/zwzx/gzdt/t1105982.shtml",
+          "publisher": "景德镇市交通运输局",
+          "tier": "S1",
+          "excerpt": "交通局指引也提示地面区域不互通。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇北站",
+        "南北广场"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.jdz_south_bus",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇北站南广场公交与出租车方向",
+      "title_en": "Buses and taxis at the south plaza",
+      "summary_zh": "南广场出站右转约50米是公交上客区，左转约50米是出租车区。公交指引有中英韩日四语。",
+      "summary_en": "Turn right from the south exit and walk about 50 metres for buses, or left for taxis. Bus signs use Chinese, English, Korean and Japanese.",
+      "applicability": {
+        "who": "景德镇北站旅客",
+        "when": "景德镇北站南广场公交与出租车方向",
+        "conditions": [
+          "南广场出站右转约50米是公交上客区，左转约50米是出租车区"
+        ],
+        "limitations": [
+          "不承诺韩语人工服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先认南广场",
+        "按公交箭头走"
+      ],
+      "actionable_steps_en": [
+        "Check you are at the south plaza",
+        "Follow bus arrows"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺韩语人工服务"
+      ],
+      "structured_facts": {
+        "scope": "南广场出站右转约50米是公交上客区，左转约50米是出租车区",
+        "rule": "公交指引有中英韩日四语"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zmhd/hygq/t1109860.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "南广场出站右转约50米是公交上客区，左转约50米是出租车区。"
+        },
+        {
+          "url": "https://jdz.gov.cn/zwzx/ztbd/ggqsydw/gzdt/t1106391.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "公交指引有中英韩日四语。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇北站",
+        "南广场公交"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.jdz_south_car",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南广场网约车E区与室外上客点",
+      "title_en": "Indoor and outdoor pickup at the south plaza",
+      "summary_zh": "南广场左转到出租车区门口后直行约20米到室内网约车E区。从同一门口直行约50米到室外网约车区。",
+      "summary_en": "Turn left to the taxi area. From its entrance, continue about 20 metres to indoor Zone E or about 50 metres to outdoor ride-hailing pickup.",
+      "applicability": {
+        "who": "景德镇北站旅客",
+        "when": "南广场网约车E区与室外上客点",
+        "conditions": [
+          "南广场左转到出租车区门口后直行约20米到室内网约车E区"
+        ],
+        "limitations": [
+          "不把两个距离相加"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看订单上车点",
+        "到对应区域核对车牌"
+      ],
+      "actionable_steps_en": [
+        "Check the pickup location in your booking",
+        "Match the plate at the correct zone"
+      ],
+      "pitfalls_or_warnings": [
+        "不把两个距离相加"
+      ],
+      "structured_facts": {
+        "scope": "南广场左转到出租车区门口后直行约20米到室内网约车E区",
+        "rule": "从同一门口直行约50米到室外网约车区"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zmhd/hygq/t1109860.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "南广场左转到出租车区门口后直行约20米到室内网约车E区。从同一门口直行约50米到室外网约车区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇北站",
+        "网约车E区"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.jdz_north_bus",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇北站转瑶里客运选北广场",
+      "title_en": "Coach connections to Yaoli from Jingdezhen North",
+      "summary_zh": "北广场出站直走上楼梯到公交和客运驿站上客区。客运指南列瑶里及乐平方向。",
+      "summary_en": "From the north exit, go straight and up the stairs to the bus and coach pickup area. The coach guide lists Yaoli and Leping.",
+      "applicability": {
+        "who": "景德镇北站旅客",
+        "when": "景德镇北站转瑶里客运选北广场",
+        "conditions": [
+          "北广场出站直走上楼梯到公交和客运驿站上客区"
+        ],
+        "limitations": [
+          "不保证具体班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向驿站核对当天客运班次",
+        "确认目的地后候车"
+      ],
+      "actionable_steps_en": [
+        "Check today’s coach services",
+        "Confirm your destination before boarding"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证具体班次"
+      ],
+      "structured_facts": {
+        "scope": "北广场出站直走上楼梯到公交和客运驿站上客区",
+        "rule": "客运指南列瑶里及乐平方向"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zmhd/hygq/t1109860.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "北广场出站直走上楼梯到公交和客运驿站上客区。客运指南列瑶里及乐平方向。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇北站",
+        "客运驿站"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.jdz_bridge",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇北站北广场进站能否到其他检票口",
+      "title_en": "Access to gates from the north plaza",
+      "summary_zh": "北广场进站可到全站检票口。南北候车室通过站内天桥相通。",
+      "summary_en": "The north entrance serves all boarding gates. An internal footbridge links the two waiting halls.",
+      "applicability": {
+        "who": "景德镇北站旅客",
+        "when": "景德镇北站北广场进站能否到其他检票口",
+        "conditions": [
+          "北广场进站可到全站检票口"
+        ],
+        "limitations": [
+          "不把候车区通道当站外道路"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进站安检后看车次检票口",
+        "必要时按天桥指引换候车区"
+      ],
+      "actionable_steps_en": [
+        "Check the gate after security",
+        "Follow the footbridge signs if needed"
+      ],
+      "pitfalls_or_warnings": [
+        "不把候车区通道当站外道路"
+      ],
+      "structured_facts": {
+        "scope": "北广场进站可到全站检票口",
+        "rule": "南北候车室通过站内天桥相通"
+      },
+      "sources": [
+        {
+          "url": "https://jt.jdz.gov.cn/zwzx/gzdt/t1105982.shtml",
+          "publisher": "景德镇市交通运输局",
+          "tier": "S1",
+          "excerpt": "北广场进站可到全站检票口。南北候车室通过站内天桥相通。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇北站",
+        "检票口"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.jdz_bus_bags",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇北站等公交时行李放哪里",
+      "title_en": "Luggage storage near the south plaza bus hub",
+      "summary_zh": "公交运营方介绍南广场公交服务区设行李存放服务。现场有志愿者提供乘车引导。",
+      "summary_en": "The bus operator describes luggage storage and volunteer travel guidance in the south plaza bus area.",
+      "applicability": {
+        "who": "景德镇北站旅客",
+        "when": "景德镇北站等公交时行李放哪里",
+        "conditions": [
+          "公交运营方介绍南广场公交服务区设行李存放服务"
+        ],
+        "limitations": [
+          "不猜寄存时限或免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去公交服务区问寄存位置",
+        "确认取回时间和费用"
+      ],
+      "actionable_steps_en": [
+        "Ask where to store bags",
+        "Check fees and collection times"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜寄存时限或免费"
+      ],
+      "structured_facts": {
+        "scope": "公交运营方介绍南广场公交服务区设行李存放服务",
+        "rule": "现场有志愿者提供乘车引导"
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zwzx/ztbd/ggqsydw/gzdt/t1106391.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "公交运营方介绍南广场公交服务区设行李存放服务。现场有志愿者提供乘车引导。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景德镇北站",
+        "南广场公交服务区"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.xian_courier",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "西安机场T5不能带上机的物品去哪问寄递",
+      "title_en": "Courier counters in Xi’an Airport T5",
+      "summary_zh": "陕西省邮政管理局列T5国内出发二楼有顺丰服务点。国际出发服务点在三楼。",
+      "summary_en": "Shaanxi’s postal authority lists SF Express points on level 2 for domestic departures and level 3 for international departures.",
+      "applicability": {
+        "who": "西安咸阳机场旅客",
+        "when": "西安机场T5不能带上机的物品去哪问寄递",
+        "conditions": [
+          "陕西省邮政管理局列T5国内出发二楼有顺丰服务点"
+        ],
+        "limitations": [
+          "不保证禁带品可寄递"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按航班类型找服务点",
+        "先询问该物品能否寄递"
+      ],
+      "actionable_steps_en": [
+        "Choose the counter for your flight type",
+        "Ask if the item is eligible for shipping"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证禁带品可寄递"
+      ],
+      "structured_facts": {
+        "scope": "陕西省邮政管理局列T5国内出发二楼有顺丰服务点",
+        "rule": "国际出发服务点在三楼"
+      },
+      "sources": [
+        {
+          "url": "https://sn.spb.gov.cn/shanxsyzglj/c104055/c104061/c104062/202503/edc5f9b85d4a414d8fcb73360b4ac084.shtml",
+          "publisher": "陕西省邮政管理局",
+          "tier": "S1",
+          "excerpt": "陕西省邮政管理局列T5国内出发二楼有顺丰服务点。国际出发服务点在三楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "西安咸阳机场",
+        "T5顺丰"
+      ]
+    },
+    {
+      "id": "cdx_t94.transport.fenghuang_rail",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "fenghuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "凤凰古城站下车后磁浮要走多远",
+      "title_en": "Walking from Fenghuanggucheng station to the maglev",
+      "summary_zh": "湖南省政府2026年9月报道列出站至磁浮不到200米。磁浮为另一个交通服务，先确认当日运营。",
+      "summary_en": "A September 2026 provincial report describes a walk of under 200 metres from the railway exit to the maglev. Check service for your date.",
+      "applicability": {
+        "who": "凤凰古城站旅客",
+        "when": "凤凰古城站下车后磁浮要走多远",
+        "conditions": [
+          "湖南省政府2026年9月报道列出站至磁浮不到200米"
+        ],
+        "limitations": [
+          "不保证即时发车或联票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出站找磁浮指示",
+        "问清下一班及下车站"
+      ],
+      "actionable_steps_en": [
+        "Follow the maglev signs",
+        "Confirm the next departure and your stop"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证即时发车或联票"
+      ],
+      "structured_facts": {
+        "scope": "湖南省政府2026年9月报道列出站至磁浮不到200米",
+        "rule": "磁浮为另一个交通服务，先确认当日运营"
+      },
+      "sources": [
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202609/t20260910_34060667.html",
+          "publisher": "湖南省人民政府",
+          "tier": "S1",
+          "excerpt": "湖南省政府2026年9月报道列出站至磁浮不到200米。磁浮为另一个交通服务，先确认当日运营。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "凤凰古城站",
+        "磁浮"
+      ]
+    }
+  ]
+}

@@ -66,67 +66,6 @@
       ]
     },
     {
-      "id": "cdx_t17.transport.yta_clock",
-      "domain": "transport",
-      "subtopic": "airport_bags",
-      "cities": [
-        "yantai"
-      ],
-      "evidence_type": "official_fact",
-      "source_tier": "S1",
-      "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
-      "update_cadence": "monthly",
-      "title_zh": "烟台取寄存行李按出港截载倒推",
-      "title_en": "Collect stored bags before Yantai closes check-in",
-      "summary_zh": "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存。服务从首班出港起飞前一小时至末班出港值机截止，凭寄存凭证提取。",
-      "summary_en": "At Yantai T2 level 3 use pre-screening beside A or oversized baggage. Storage runs from one hour before the first departure until check-in closes for the last departure. Bring the storage receipt.",
-      "applicability": {
-        "who": "离开机场后折返者",
-        "when": "预约返程车前",
-        "conditions": [
-          "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存"
-        ],
-        "limitations": [
-          "末班到达不能延长取件时间"
-        ]
-      },
-      "actionable_steps_zh": [
-        "存好凭证",
-        "查当日末班出港截载，安排更早返程"
-      ],
-      "actionable_steps_en": [
-        "Keep the receipt",
-        "Confirm the last departure cutoff and return earlier"
-      ],
-      "pitfalls_or_warnings": [
-        "末班到达不能延长取件时间"
-      ],
-      "structured_facts": {
-        "scope": "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存",
-        "rule": "服务从首班出港起飞前一小时至末班出港值机截止，凭寄存凭证提取"
-      },
-      "sources": [
-        {
-          "url": "https://www.ytairport.com.cn/index/Article/info.html?cate=16&id=950",
-          "publisher": "烟台蓬莱国际机场",
-          "tier": "S1",
-          "excerpt": "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存。服务从首班出港起飞前一小时至末班出港值机截止，凭寄存凭证提取。"
-        }
-      ],
-      "conflicts": [],
-      "needs_recheck_fields": [
-        "scope",
-        "rule"
-      ],
-      "tags": [
-        "YNT",
-        "行李寄存",
-        "烟台机场"
-      ]
-    },
-    {
       "id": "cdx_t17.transport.yta_contents",
       "domain": "transport",
       "subtopic": "airport_bags",

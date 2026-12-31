@@ -90,13 +90,19 @@ SIGNIN_POOL_MEMORY_OFF='CJ_SIGNIN_POOL_MEMORY_OFF'
 # keeps the code's values. Checked by Runtime.load and read again by every budget check.
 M4_LIMITS=M4_LIMITS_ENV
 ASSEMBLY_CLEANUP={'CJ_SUPABASE_CLEANUP_URI','CJ_BETA_CLEANUP_B64'}
-# JT 2026-12-03 (#2299): optional worker keys for Lio's model supplier. Absent means DashScope
-# (CJ_MODEL_API_KEY, unchanged); CJ_MODEL_PROVIDER=deepseek also needs CJ_DEEPSEEK_API_KEY, which only
-# JT writes. Registered before any value is written, so a rollback target already accepts them.
+# JT 2026-12-31 (#2969): all production AI traffic defaults to Alibaba Cloud DashScope Qwen
+# (CJ_MODEL_PROVIDER defaults to 'dashscope'; CJ_DASHSCOPE_REGION selects 'cn-beijing' or
+# 'ap-southeast-1'; CJ_DASHSCOPE_MODEL and CJ_DASHSCOPE_ANSWER_MODEL select allowlisted Qwen tiers).
+# CJ_MODEL_PROVIDER=deepseek and CJ_DEEPSEEK_API_KEY stay cold-standby compatibility only (disabled in prod).
 # #3031/#3051: api.env only, read once when the cleanup host is assembled (never hot). Absent means off. Registering the
 # name writes nothing; turning it on needs JT's approval and the adoption gate in ACCOUNT-REGISTRY-DRIFT-V1.md.
 CLEANUP_PIN_DESCRIPTIVE_DRIFT='CJ_CLEANUP_PIN_DESCRIPTIVE_DRIFT'
-MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
+DASHSCOPE_ROUTING_SWITCHES=frozenset({
+    'CJ_DASHSCOPE_REGION',
+    'CJ_DASHSCOPE_MODEL',
+    'CJ_DASHSCOPE_ANSWER_MODEL',
+})
+MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})|DASHSCOPE_ROUTING_SWITCHES
 # 58.1 Lio switches (coord/58.1-flags-on.md, ADR-0012): optional keys of both api.env and worker.env so a
 # switch can be written to the process that reads it. Only the names are registered; absent means the
 # default (off). Each module validates its own value when it reads it. A rollback target must already
@@ -193,8 +199,9 @@ LIO_SWITCHES=frozenset({
     # local_reminder_read, cj_feasibility.reminder_text; api only; read on every request; only '1' turns it on; off,
     # the request is answered in TRIP-REMINDERS.1). Registered only: absent stays off.
     'CJ_LIO_TRIP_REMINDER_TEXT',
-    # #2851 (A-7 step 2): the worker writes a reminder card's closing advice with DeepSeek ahead of time and the api's
-    # .2 reply uses it from the worker's cache (api and worker; only '1' turns it on, and only with the switch above).
+    # #2851 (A-7 step 2; 2026-12-31 #2969 switched to Alibaba Cloud DashScope Qwen): the worker writes a reminder
+    # card's closing advice with DashScope Qwen ahead of time and the api's .2 reply uses it from the worker's cache
+    # (api and worker; only '1' turns it on, and only with the switch above).
     'CJ_LIO_TRIP_REMINDER_MODEL',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the

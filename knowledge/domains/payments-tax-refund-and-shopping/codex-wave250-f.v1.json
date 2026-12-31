@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave250-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f250.payments_tax_shopping.lobster-unit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "lobster_unit",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州四季Kumoi",
+        "Kumoi Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季Kumoi｜小型龙虾规格与单只价",
+      "title_en": "Kumoi Guangzhou · Baby lobster per piece",
+      "summary_zh": "Kumoi晚餐单的Baby Lobster规格为250至300克，每只448元。菜单另注明10%服务费及增值税，点餐前问含费合计。",
+      "summary_en": "Kumoi’s dinner menu lists baby lobster at CNY 448 each for 250–300 g. It also notes a 10% service charge and VAT. Ask for the total before ordering.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州四季Kumoi｜小型龙虾规格与单只价",
+          "250至300克规格每只448元"
+        ],
+        "limitations": [
+          "仅为该晚餐单标价，未列税率和当日实际规格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这是每只的价格吗？加服务费和税后一共多少？",
+        "仅为该晚餐单标价，未列税率和当日实际规格。"
+      ],
+      "actionable_steps_en": [
+        "Is this per lobster? What is the total including service and tax?",
+        "Show staff in Chinese: \"这是每只的价格吗？加服务费和税后一共多少？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅为该晚餐单标价，未列税率和当日实际规格。"
+      ],
+      "structured_facts": {
+        "scope": "广州四季Kumoi｜小型龙虾规格与单只价",
+        "details": [
+          "250至300克规格每只448元",
+          "另列10%服务费和增值税"
+        ],
+        "show_staff_zh": "这是每只的价格吗？加服务费和税后一共多少？",
+        "staff_question_en": "Is this per lobster? What is the total including service and tax?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/restaurants/kumoi/a-la-carte/",
+          "publisher": "广州四季酒店Kumoi",
+          "excerpt": "Baby Lobster (250–300 g) CNY 448 each",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f250.payments_tax_shopping.sashimi-portions",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sashimi_portions",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州四季Kumoi",
+        "Kumoi Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季Kumoi｜刺身单点与拼盘件数",
+      "title_en": "Kumoi Guangzhou · Sashimi portion sizes",
+      "summary_zh": "Kumoi晚餐单的刺身及握寿司栏默认三件，另有标明件数的例外。刺身拼盘列9件和18件，寿司拼盘列6件和12件。",
+      "summary_en": "Kumoi’s dinner menu gives three pieces for sashimi and nigiri unless stated otherwise. The sashimi platters list nine or eighteen pieces and the sushi platters six or twelve.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州四季Kumoi｜刺身单点与拼盘件数",
+          "三件为未另注时的默认值"
+        ],
+        "limitations": [
+          "不能从拼盘总件数推断每种鱼的份数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这份刺身拼盘有几件？能告诉我每种鱼有几件吗？",
+        "不能从拼盘总件数推断每种鱼的份数。"
+      ],
+      "actionable_steps_en": [
+        "How many pieces are on this sashimi platter? How many of each fish?",
+        "Show staff in Chinese: \"这份刺身拼盘有几件？能告诉我每种鱼有几件吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能从拼盘总件数推断每种鱼的份数。"
+      ],
+      "structured_facts": {
+        "scope": "广州四季Kumoi｜刺身单点与拼盘件数",
+        "details": [
+          "三件为未另注时的默认值",
+          "刺身拼盘另列9件或18件"
+        ],
+        "show_staff_zh": "这份刺身拼盘有几件？能告诉我每种鱼有几件吗？",
+        "staff_question_en": "How many pieces are on this sashimi platter? How many of each fish?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/restaurants/kumoi/a-la-carte/",
+          "publisher": "广州四季酒店Kumoi",
+          "excerpt": "Three pieces (unless otherwise specified)",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

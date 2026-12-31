@@ -548,45 +548,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "京张高铁1小时直达崇礼（太子城站/崇礼站）、雪场接驳与12306「雪具便利行」规定",
-      "title_en": "Beijing–Zhangjiakou HSR to Chongli (Taizicheng & Chongli Stations) — 1-Hour Rail, Shuttles & 12306 Ski-Onboard Rules",
-      "summary_zh": "京张高铁连通北京北站/清河站与崇礼太子城站（紧邻太舞、云顶）及崇礼站（便捷通往万龙、富龙及县城），最快约1小时直达，是避开周末京礼高速拥堵的首选通道。按国铁规定，动车组普通随身行李长宽高之和上限为130厘米；自2025年12月7日起，国铁北京局在京张高铁G7831—G7838次等指定车次试点上线12306「雪具便利行」（68元/套），支持200厘米以内雪具随车专架存放，超200厘米仍走中铁快运「雪具快运」。",
-      "summary_en": "The Beijing–Zhangjiakou High-Speed Railway links Beijing North and Qinghe Stations to Taizicheng Station (next to Thaiwoo and Genting) and Chongli Station (for Wanlong, Fulong, and Chongli Town) in roughly one hour, bypassing weekend highway congestion. While standard China HSR carry-on bags are capped at 130 cm (L+W+H), starting December 7, 2025 China Railway Beijing Group launched the 12306 'Ski Convenience' (雪具便利行) pilot on designated trains (such as G7831–G7838, 68 CNY/set), allowing packed ski bags up to 200 cm (L+W+H) onboard in dedicated racks; bags exceeding 200 cm must still use China Railway Express checked ski shipping.",
+      "title_zh": "北京至崇礼高铁与雪具便利行、快运尺寸规则",
+      "title_en": "Beijing–Chongli rail travel and ski equipment limits",
+      "summary_zh": "2026至2027雪季，北京北至崇礼指定动车“雪具便利行”每套68元。普通动车组行李三边和不超130厘米，便利行预约雪具三边和不超200厘米。北京五环内至崇礼区的中铁快运雪具产品另限长度不超过200厘米。",
+      "summary_en": "For the 2026–27 season, Ski Convenience on designated Beijing North–Chongli services costs RMB 68 per set. Standard HSR baggage has a 130 cm combined dimension limit. Reserved ski gear may total up to 200 cm. Ski Express between Beijing’s Fifth Ring area and Chongli separately limits length to 200 cm.",
       "applicability": {
         "who": "从北京出发搭乘高铁前往崇礼各大雪场、含自备雪板或轻装出行的境内外旅客",
-        "when": "全年通车，冬季雪季（11月至次年3月底）同步加密滑雪车次、接驳车及开通“雪具便利行”/“雪具快运”",
+        "when": "2026至2027雪季，具体车次和接驳按当日公告。",
         "conditions": [
           "外籍旅客可通过铁路12306英文版APP或授权渠道使用护照实名购票，凭护照原件直接刷证/走人工验证口进站",
           "预约“雪具便利行”须购买带有“雪”字标识的指定车次，并使用硬质雪板包或带内部缓冲材料的软质雪板包（包内仅限雪具）"
         ],
         "limitations": [
           "未预约“雪具便利行”且长宽高之和超过130厘米的成人雪板无法按普通行李免费带进高铁车厢",
-          "“雪具便利行”在开车前10分钟停止受理，开车前1小时前可免费取消退款；周末及节假日车票与雪具席位紧张须尽早锁定"
+          "预约及退款期限以12306当前订单为准。"
         ]
       },
       "actionable_steps_zh": [
-        "选对目标高铁站：前往太舞、云顶优先买至“太子城站”；前往万龙、富龙或崇礼县城优先买至“崇礼站”。",
-        "自备雪板先核尺寸：若雪板包长宽高之和在130至200厘米之间，在铁路12306 APP搜索带“雪”字标识车次，购票后同步勾选并付费预约“雪具便利行”（京张线试点68元/套），乘车当日走专用安检与验票通道将雪具存放于车厢指定雪具架。",
-        "超大雪具或轻装直达：若雪具长宽高之和超过200厘米或不想随身搬运，提前通过12306“雪具快运”或中铁快运95572预约门到门/站到站托运（覆盖北京五环内至崇礼区）。",
-        "无缝换乘接驳车：抵达太子城站或崇礼站后，按出站口标识搭乘各雪场接驳巴士或区域滑雪公交；亦可从首都机场、大兴机场或北京南站乘坐崇礼官方滑雪直通车。"
+        "按雪场当日接驳安排选择太子城站或崇礼站，核对北京出发站和车次。",
+        "在12306购买指定列车后预约雪具便利行。三边和须不超过200厘米，按车站指引安检并放到专用位置。",
+        "超过便利行尺寸先向12306或95572核实托运。快运产品长度不超过200厘米，超长需另询。",
+        "2025年河北文旅厅曾公布首都机场、大兴机场及北京南站至崇礼直通车，核实本季班次和站点。"
       ],
       "actionable_steps_en": [
-        "Pick the right Chongli station: book Taizicheng Station for Thaiwoo and Genting, or Chongli Station for Wanlong, Fulong, and Chongli Town.",
-        "Measure your ski bag before boarding: if L+W+H is between 130 cm and 200 cm, book a train marked with the '雪' (snow) icon on Railway 12306, add the 'Ski Convenience' (雪具便利行, 68 CNY/set pilot on Beijing–Chongli) add-on right after ticketing, and use the dedicated station security lane.",
-        "For ski bags over 200 cm (L+W+H) or hands-free travel, book China Railway Express 'Ski Express' (雪具快运) via 12306 or hotline 95572 (door-to-door service covers within Beijing 5th Ring Road to Chongli).",
-        "Upon arrival at Taizicheng or Chongli Station, board resort shuttles or ski-rack local buses; direct airport-to-Chongli ski buses also run from Beijing Capital, Daxing, and Beijing South Station."
+        "Confirm the resort shuttle and choose Taizicheng or Chongli Station accordingly.",
+        "After booking an eligible train, reserve Ski Convenience on 12306. Combined dimensions must be at most 200 cm. Follow station instructions for inspection and storage.",
+        "Ask 12306 or 95572 about shipping. The Ski Express product limits length to 200 cm. Check other options for longer equipment.",
+        "Hebei’s 2025 announcement listed buses from Beijing Capital Airport, Daxing and Beijing South. Verify this season’s service and stops."
       ],
       "pitfalls_or_warnings": [
         "严禁裸板或无包装雪板进站，也不可在预约“雪具便利行”的雪板包内夹带非雪具个人杂物。",
-        "周五晚北京出京、周日晚崇礼返京的高铁票及“雪具便利行”名额极易售罄，建议提前15天开售即抢。",
+        "提前核对车票及雪具余量，勿照搬旧试点车次。",
         "部分普速雪具快运有特定车次停办限制（如12306公示清河站曾暂停个别车次当日达），下单前务必核对12306实时受理清单。"
       ],
       "structured_facts": {
         "corridor": "北京北站 / 清河站 ⇄ 太子城站 / 崇礼站",
-        "approx_rail_duration_minutes": 60,
+        "approx_rail_duration_minutes": null,
         "standard_hsr_carryon_sum_cm": 130,
         "ski_convenience_pilot_start": "2025-12-07",
         "ski_convenience_pilot_trains": [
@@ -604,7 +604,10 @@
         "ski_express_pickup_zone": "北京五环内、张家口崇礼区",
         "ski_express_hotline": "95572",
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "ski_express_length_limit_cm": 200,
+        "ski_convenience_season": "2026–2027",
+        "ski_convenience_pilot_trains_note": "2025年试点车次，现行以12306为准。"
       },
       "sources": [
         {
@@ -630,10 +633,26 @@
           "publisher": "河北省文化和旅游厅官网",
           "tier": "S1",
           "excerpt": "发布2025—2026雪季北京首都/大兴机场及北京南站至崇礼滑雪直通车开通信息。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261111_4941541.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "2026至2027雪季指定车次、京北至崇礼价格和三边和上限。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "动车组普通随身物品尺寸规定。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "approx_rail_duration_minutes",
+        "current_resort_shuttles",
+        "current_ski_trains"
+      ]
     },
     {
       "id": "ski.resort.changbaishan-wanda-and-huamei",
@@ -741,8 +760,8 @@
       "update_cadence": "seasonal",
       "title_zh": "吉林北大湖滑雪度假区：74条雪道规模、120万人次客流与夜滑/护照实核",
       "title_en": "Beidahu Ski Resort (Jilin City) — 74 Trails, 1.2M Skier Visits, Night Skiing & Foreign Access",
-      "summary_zh": "北大湖滑雪度假区位于吉林省吉林市永吉县北大湖镇，三面环山风小雪厚，是中国单体规模领先的粉雪度假区之一。2025—2026雪季计划开放74条雪道（雪道总面积275公顷），涵盖6条夜滑雪道及4条升级版“超级雪道”，全雪季接待滑雪游客达120.2万人次（同比增长14.48%）。官网为www.beidahu.com，东北居民特惠票须中国身份证实名核验，外籍旅客凭护照原件购常规雪票入场。",
-      "summary_en": "Located in Yongji County, Jilin City, Beidahu Ski Resort is shielded on three sides by mountains for low wind and abundant powder. For the 2025–2026 season, Beidahu planned 74 trails across 275 hectares—including 6 night-ski trails and 4 upgraded 'super trails'—recording 1.202 million skier visits (+14.48% YoY). Official information is hosted at www.beidahu.com; regional Northeast resident discounts require Chinese ID verification, while foreign visitors purchase standard lift tickets with an original passport.",
+      "summary_zh": "吉林北大湖2026–2027雪季于2026年11月28日参加全省开板活动。省文旅厅列雪道81条、索道15条。上季计划74条雪道，接待滑雪游客120.2万人次。请另查当日开放雪道、夜滑时间及对应票种所需证件。",
+      "summary_en": "Beidahu in Jilin joined the provincial 2026–27 season launch on November 28, 2026. The provincial tourism authority lists 81 runs and 15 lifts. The previous season’s plan listed 74 runs, and the resort recorded 1.202 million skier visits that season. Check which runs are open, night skiing hours and required ID for your ticket.",
       "applicability": {
         "who": "追求大面积多雪道刷道、风小温暖粉雪及规模化夜滑体验的中高级与度假滑雪者",
         "when": "每年11月中旬至次年3月底（2025—2026雪季运营至2026年清明前后）",
@@ -784,7 +803,14 @@
         "verified_daily_lift_price_cny": null,
         "verified_airport_shuttle_timetable_2026_2027": null,
         "official_only": false,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": "2026-11-28",
+          "event_through": null,
+          "status_as_of_2026_12_30": "dated"
+        },
+        "runs_2026_2027": 81,
+        "lifts_2026_2027": 15
       },
       "sources": [
         {

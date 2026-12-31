@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave224-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s224.services_channels.station-parcels",
+      "domain": "services_channels",
+      "subtopic": "enshi_station_parcels",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施站寄件盒与行李寄存的区别",
+      "title_en": "Enshi railway station parcel lockers",
+      "summary_zh": "河北省文化和旅游厅2025年5月转载湖北文旅快递服务报道，列恩施站有自助寄件盒，可扫码寄件。",
+      "summary_en": "A May 2025 report published by Hebei’s culture and tourism department lists Enshi station among the locations with self-service parcel drop boxes for QR-based shipping.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "在恩施站寄东西"
+        ],
+        "limitations": [
+          "不保证现场设备、寄存、配送时效"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认当前寄件点和可寄物品。"
+      ],
+      "actionable_steps_en": [
+        "Check the current drop-off location and accepted items."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场设备、寄存、配送时效"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "在恩施站寄东西",
+        "details": [
+          "恩施站有自助寄件报道",
+          "扫码寄件不等于寄存"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "河北省文化和旅游厅",
+          "tier": "S1",
+          "url": "https://whly.hebei.gov.cn/c/2025-05-12/580802.html",
+          "excerpt": "湖北顺丰在恩施站等站设置自助寄件盒，扫码寄件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施站寄件盒与行李寄存的区别",
+        "Enshi railway station parcel lockers"
+      ]
+    },
+    {
+      "id": "cdx_s224.services_channels.hefeng-transfer",
+      "domain": "services_channels",
+      "subtopic": "enshi_hefeng_transfer",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "鹤峰客运站停车换乘屏山专线",
+      "title_en": "Hefeng coach terminal to Pingshan",
+      "summary_zh": "湖北交通部门2026年12月介绍鹤峰县中心客运站旅游集散中心，县城至屏山景区专线已开通，鼓励自驾游客在客运站停车换乘。",
+      "summary_en": "Hubei’s December 2026 report describes a Pingshan shuttle from Hefeng Central Coach Station. Drivers can park there and transfer.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "从鹤峰县城去屏山"
+        ],
+        "limitations": [
+          "不保证车位及当天班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到集散中心核对往返时刻。"
+      ],
+      "actionable_steps_en": [
+        "Check both departure times at the transport centre."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证车位及当天班次"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "从鹤峰县城去屏山",
+        "details": [
+          "鹤峰县中心客运站可停车换乘",
+          "有县城至屏山专线"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hubei.gov.cn/ygj/yw/ywkb/202612/t20261215_6147170.shtml",
+          "publisher": "湖北省道路运输事业发展中心",
+          "tier": "S1",
+          "excerpt": "湖北交通部门2026年12月介绍鹤峰县中心客运站旅游集散中心，县城至屏山景区专线已开通，鼓励自驾游客在客运站停车换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "鹤峰客运站停车换乘屏山专线",
+        "Hefeng coach terminal to Pingshan"
+      ]
+    },
+    {
+      "id": "cdx_s224.services_channels.citizen-office",
+      "domain": "services_channels",
+      "subtopic": "enshi_citizen_office",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施市民之家外国人居留咨询",
+      "title_en": "Enshi residence enquiries",
+      "summary_zh": "湖北公安2022年介绍恩施市民之家三楼公安窗口，行政审批大队业务列外国人居留许可。",
+      "summary_en": "A 2022 Hubei police report lists foreign residence permits among the services of the police unit on level 3 of Enshi Citizen Centre.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "恩施市公安业务咨询"
+        ],
+        "limitations": [
+          "不保证窗口现址或个案资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向市公安部门核实当期受理窗口。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the current counter with local public security."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证窗口现址或个案资格"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "恩施市公安业务咨询",
+        "details": [
+          "旧介绍列市民之家三楼公安窗口",
+          "业务包括外国人居留许可"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gat.hubei.gov.cn/bmdt/ztzl/wqzt/shfgfgg/202205/t20220513_4127098.shtml",
+          "publisher": "湖北省公安厅",
+          "tier": "S1",
+          "excerpt": "湖北公安2022年介绍恩施市民之家三楼公安窗口，行政审批大队业务列外国人居留许可。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施市民之家外国人居留咨询",
+        "Enshi residence enquiries"
+      ]
+    }
+  ]
+}

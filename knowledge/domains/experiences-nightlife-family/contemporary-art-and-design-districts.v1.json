@@ -14,52 +14,52 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "北京 798 艺术区游览实操：免费园区与周一画廊闭馆规则、地铁14/12号线接驳",
-      "title_en": "Beijing 798 Art District Guide: Free Public Grounds, Monday Closures & Metro Line 14/12 Access",
-      "summary_zh": "位于北京市朝阳区酒仙桥路4号的 798 艺术区由原电子工业厂房改造而成，户外园区全天免费开放无需预约，但绝大多数画廊与核心美术馆（含 UCCA 等）营业时间为周二至周日约 10:00–18:00/19:00，**周一普遍闭馆**。公共交通可乘地铁14号线望京南站或将台站，或地铁12号线高家园站步行约15分钟抵达。",
-      "summary_en": "Located at No. 4 Jiuxianqiao Road in Chaoyang District, Beijing's 798 Art District transforms former electronics factories into China's most famous contemporary art enclave. Outdoor streets are free and open daily, but most galleries and flagship institutions (including UCCA) operate Tue–Sun (~10:00–18:00/19:00) and close on Mondays. Access via Metro Line 14 (Wangjing South or Jiangtai) or Line 12 (Gaojiayuan).",
+      "title_zh": "北京798艺术区：园区免费、UCCA开放时段和地铁接驳",
+      "title_en": "Beijing 798 Art Zone: free entry, UCCA hours and metro access",
+      "summary_zh": "北京798·751园区位于朝阳区酒仙桥路2号、4号，园区全天免费开放。个别活动和展览可能需要预约或购票。UCCA北京位于4号，常规周二至周日10:00–19:00，18:30止入，特展可能调整。其他画廊逐馆核实。",
+      "summary_en": "The 798·751 zone at 2 and 4 Jiuxianqiao Road is open all day with free entry. Some events and exhibitions may require booking or tickets. UCCA Beijing at No. 4 normally opens Tuesday to Sunday, 10:00–19:00, last entry 18:30. Check special events and other galleries separately.",
       "applicability": {
         "who": "喜爱当代艺术、工业建筑遗产、独立设计书店与咖啡文化的外籍旅客",
-        "when": "周二至周日 10:00–18:00 为核心看展窗口；严避周一到访",
+        "when": "园区全天开放，展馆各自安排。",
         "conditions": [
-          "进入园区公共街道免费且无需提前预约",
-          "大型特展与头部美术馆需单独购票"
+          "园区免费，活动和展览另核。",
+          "按具体场馆核对预约或门票。"
         ],
         "limitations": [
-          "周一多数重要画廊闭门谢客，仅剩户外建筑与部分商业咖啡馆开放",
-          "从地铁站步行至园区核心约 15–20 分钟，带老人或酷暑寒冬建议出站后打短途网约车"
+          "周一前往先核对目标展馆是否开放。",
+          "从地铁站到目标场馆的步行距离因入口而异。"
         ]
       },
       "actionable_steps_zh": [
-        "排期避开周一：将 798 安排在周二至周日，预留 3–4 小时结合 1–2 个主力付费美术馆（如 UCCA）与免费商业画廊（如佩斯、常青、当代唐人等）。",
-        "地铁接驳：乘北京地铁14号线至望京南站（B1口）或将台站（A口），步行约 15 分钟，或换乘地铁12号线至高家园站；也可直接滴滴定位“798艺术区西门/南门”。",
+        "先选当天开放的展馆。UCCA北京常规周二至周日开放。",
+        "可乘地铁14号线至望京南或将台，或12号线至高家园。按目标展馆查询步行路线。",
         "先看展览日历：由于各画廊布展换展期可能临时闭馆，出发前在官网核对 UCCA 及重点画廊当前展期。",
-        "可将 798 与车程约 15–20 分钟的红砖美术馆（崔各庄）或草场地艺术区串联为东北郊当代艺术一日游。"
+        "如想串联红砖美术馆或草场地，先确认当天开放和交通。"
       ],
       "actionable_steps_en": [
-        "Schedule your visit Tuesday through Sunday (never Monday) and budget 3–4 hours to mix 1–2 major ticketed museums (like UCCA) with free commercial galleries.",
-        "Take Beijing Metro Line 14 to Wangjing South (Exit B1) or Jiangtai (Exit A), or Line 12 to Gaojiayuan, followed by a ~15-minute walk or short taxi/shared bike ride.",
+        "Check each venue’s opening days. UCCA Beijing normally opens Tuesday through Sunday.",
+        "Use Line 14 to Wangjing South or Jiangtai, or Line 12 to Gaojiayuan. Check the walking route to your venue.",
         "Check active exhibition dates ahead of time, as individual commercial galleries briefly close between show installations.",
-        "Pair 798 with Red Brick Art Museum (a short taxi ride northeast) for a full-day Beijing contemporary art itinerary."
+        "For a second stop at Red Brick Art Museum, check opening hours and transport first."
       ],
       "pitfalls_or_warnings": [
-        "切勿在周一专程前往 798 看展——90% 以上主流美术馆和画廊周一闭馆。",
-        "周末午后主街人流密集且网约车进出酒仙桥路极易拥堵，建议 10:00–11:00 早到避峰。"
+        "园区开放不代表各画廊开放，逐馆查看通知。",
+        "周末可预留步行和交通时间。"
       ],
       "structured_facts": {
-        "address_zh": "北京市朝阳区酒仙桥路4号",
-        "address_en": "No. 4 Jiuxianqiao Road, Chaoyang District, Beijing",
+        "address_zh": "北京市朝阳区酒仙桥路2号、4号",
+        "address_en": "2 and 4 Jiuxianqiao Road, Chaoyang District, Beijing",
         "district_entry_fee_cny": 0,
-        "district_hours": "Public outdoor streets open daily; galleries generally Tue-Sun 10:00-18:00/19:00",
+        "district_hours": "All day. Check each venue separately.",
         "closed_weekdays": [
-          "Monday (most galleries and museums)"
+          "UCCA Beijing normally closes Monday."
         ],
         "nearest_metro": [
-          "Line 14 Wangjing South (Exit B1)",
-          "Line 14 Jiangtai (Exit A)",
+          "Line 14 Wangjing South",
+          "Line 14 Jiangtai",
           "Line 12 Gaojiayuan"
         ]
       },
@@ -71,10 +71,10 @@
           "excerpt": "Confirms address at 798 Art District, No. 4 Jiuxianqiao Road, Chaoyang District, Beijing, and Tue-Sun hours (closed Mondays)."
         },
         {
-          "url": "https://www.beijingtourism.org/798-art-district-shopping/",
-          "publisher": "Beijing Tourism Guide",
-          "tier": "S3",
-          "excerpt": "Notes 798 Art District gallery hours (10:00-18:00/19:00), Monday closures, and nearby Line 14/Line 12 metro connections."
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563864.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "798·751园区全天免费，部分展览及活动需预约或购票。"
         }
       ],
       "conflicts": [],
@@ -90,13 +90,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "北京 UCCA 尤伦斯当代艺术中心：开放时间、双语导览与外籍现场购票实操",
+      "title_zh": "北京UCCA尤伦斯当代艺术中心：开放时间及现场购票",
       "title_en": "UCCA Center for Contemporary Art (Beijing 798): Hours, Exhibitions & Foreign-Visitor Ticketing",
-      "summary_zh": "UCCA 尤伦斯当代艺术中心坐落于北京 798 艺术区核心（朝阳区酒仙桥路4号），是中国最具国际影响力的当代艺术机构之一。常规开放时间为周二至周日 10:00–19:00（18:30 停止入场），周一闭馆。票价随当期特展浮动，除官方微信小程序外，外籍旅客可直接在前台使用现金或主流银行卡购票。",
-      "summary_en": "Anchored inside Beijing's 798 Art District (No. 4 Jiuxianqiao Road), UCCA Center for Contemporary Art is one of China's premier international contemporary art institutions. It operates Tuesday–Sunday 10:00–19:00 (last entry 18:30) and closes Mondays. Ticket prices vary by exhibition; foreign visitors without local mini-program setups can purchase tickets directly at the front desk using cash or major cards.",
+      "summary_zh": "UCCA北京位于朝阳区酒仙桥路4号798艺术区。常规周二至周日10:00–19:00，18:30止入，特展或活动可能调整。购票可用官方微信公众号或前台现金、信用卡，官网说明不支持国际售票。",
+      "summary_en": "UCCA Beijing is at 4 Jiuxianqiao Road in the 798 Art District. Regular hours are Tuesday–Sunday 10:00–19:00, last admission 18:30. Special exhibitions or events may change hours. Buy via the official WeChat account or at the front desk with cash or credit cards. The website does not support international ticket sales.",
       "applicability": {
         "who": "关注国际级当代艺术大展与艺术设计文创的外籍旅客",
         "when": "周二至周日 10:00–19:00（18:30 停止入馆）",
@@ -111,19 +111,19 @@
       },
       "actionable_steps_zh": [
         "出发前浏览 UCCA 英文官网（ucca.org.cn/en/visit/）核实当前在展清单、票价及是否处于换展闭厅期。",
-        "若无法顺利在微信小程序购票，直接前往 UCCA 一楼前台窗口购买当日门票（支持现金、银行卡及绑定外卡的支付宝/微信）。",
-        "大件背包与三脚架须在前台寄存，展厅内遵守禁用闪光灯及禁止触碰展品规定。",
-        "观展后可顺访馆内 UCCA Store，选购经策展筛选的中国当代艺术家衍生品与双语艺术画册。"
+        "通过UCCA官方微信公众号购票，或到前台用现金、信用卡购票。",
+        "向馆方核实寄存、摄影及导览服务。",
+        "观展后可查询UCCA Store当日营业情况。"
       ],
       "actionable_steps_en": [
         "Check ucca.org.cn/en/visit/ ahead of time to confirm active exhibitions, pricing, and any installation closures.",
-        "If the WeChat mini-program is inconvenient, walk straight to the 1F reception desk to purchase tickets on-site via cash, major cards, or Alipay/WeChat Pay.",
-        "Check bulky bags and tripods at the cloakroom and observe no-flash photography rules in galleries.",
-        "Browse the UCCA Store on-site for curated contemporary art books and limited-edition artist merchandise."
+        "Use UCCA’s official WeChat account or buy tickets at the front desk with cash or credit cards.",
+        "Check cloakroom, photography and tour arrangements with staff.",
+        "Check current hours for the UCCA Store."
       ],
       "pitfalls_or_warnings": [
         "周一闭馆且法定节假日或私人活动期间开放时间可能临时调整，切勿未查官网直接前往。",
-        "部分大展最后入场时间为 18:30，请至少预留 90 分钟完整观展。"
+        "常规18:30止入，为观展留出时间。"
       ],
       "structured_facts": {
         "official_url": "https://ucca.org.cn/en/visit/",
@@ -135,25 +135,20 @@
         ],
         "ticket_price_cny": null,
         "onsite_foreign_friendly_ticketing": true,
-        "bilingual_signage": true
+        "bilingual_signage": null
       },
       "sources": [
         {
           "url": "https://ucca.org.cn/en/visit/",
-          "publisher": "UCCA Center for Contemporary Art (Official)",
+          "publisher": "UCCA尤伦斯当代艺术中心",
           "tier": "S1",
-          "excerpt": "Official visitor guide listing Tuesday-Sunday 10:00-19:00 hours (last entry 18:30), Monday closure, and address at No. 4 Jiuxianqiao Road, 798 Art District."
-        },
-        {
-          "url": "https://www.e-flux.com/directory/1022/ucca-beijing",
-          "publisher": "e-flux",
-          "tier": "S3",
-          "excerpt": "Institutional directory entry for UCCA Beijing inside 798 Art District."
+          "excerpt": "北京馆常规时段、官方微信购票、前台现金及信用卡。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "ticket_price_cny"
+        "ticket_price_cny",
+        "bilingual_signage"
       ]
     },
     {
@@ -166,39 +161,39 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京建筑美学与民营当代美术馆：红砖美术馆（冬夏分时）与木木美术馆（M WOODS）",
       "title_en": "Beijing Architectural & Private Contemporary Museums: Red Brick Art Museum & M WOODS",
-      "summary_zh": "除 798 核心画廊外，北京朝阳区崔各庄的红砖美术馆以红砖建筑群与传统园林式水景庭院闻名，实行冬夏季分时开放（夏季 5–9 月 10:00–18:00，冬季 10–4 月 10:00–17:30，周一闭馆，常规票约 120 元）；木木美术馆（M WOODS）为知名民营当代艺术机构，常规周二至周日 11:00–19:00 开放，因场馆与展期轮换，行前需核实具体开放空间。",
-      "summary_en": "Beyond core 798 galleries, Beijing's Red Brick Art Museum combines striking red-brick architecture with Chinese-garden courtyard geometry (Summer May–Sep 10:00–18:00; Winter Oct–Apr 10:00–17:30; closed Mondays; standard admission ~120 RMB). Private institution M WOODS typically operates Tue–Sun 11:00–19:00 (closed Mondays), though visitors should confirm active exhibition spaces ahead of time.",
+      "summary_zh": "北京红砖美术馆夏季5月1日至9月30日10:00–18:00，17:30止入。冬季10月1日至次年4月30日10:00–17:30，17:00止入。周一闭馆，节假日除外。北京文旅服务页列全价120元，优惠100元。木木艺术博物馆的闻园81号社区于2024年5月开放，当前展期和时段另核。",
+      "summary_en": "Red Brick Art Museum opens 10:00–18:00 from May 1 to September 30, last entry 17:30, and 10:00–17:30 from October 1 to April 30, last entry 17:00. Closed Mondays except holidays. Visit Beijing lists RMB 120 standard and RMB 100 concession tickets. Beijing’s heritage authority reports that M WOODS opened the Wenyuan 81 community in May 2024. Check current exhibitions and hours.",
       "applicability": {
         "who": "喜爱建筑摄影、园林空间美学与前沿装置艺术的外籍旅客",
-        "when": "周二至周日开放；红砖美术馆春秋晴天庭院光影效果最佳",
+        "when": "红砖美术馆周二至周日，节假日另核。木木按当期公告。",
         "conditions": [
           "红砖美术馆冬季 17:00 即停止入场，务必注意季节时间差",
           "木木美术馆多馆区展期不定时调整，出行前必查开放状态"
         ],
         "limitations": [
-          "红砖美术馆距市中心较远（近地铁15号线马泉营站），与 798 联动打车更省时",
-          "门票及优惠标准可能随特展微调"
+          "红砖美术馆位于朝阳区崔各庄乡何各庄村。",
+          "票价和优惠资格按当期公告。"
         ]
       },
       "actionable_steps_zh": [
         "规划红砖美术馆行程时核对季节闭馆时间：5月1日–9月30日为 10:00–18:00（17:30止入），10月1日–4月30日为 10:00–17:30（17:00止入），周一闭馆。",
-        "门票可现场购买或通过官方微信/国际平台（Trip.com、Klook）提前预订，学生及65岁以上长者享优待票（约100元，须带证件）。",
+        "北京文旅服务页列全价120元。中小学生、残障人士和65岁以上老人持有效证件享100元优惠票，出行前核实购票渠道。",
         "若计划前往 M WOODS（木木美术馆），先在官方平台确认当前开放馆区、特展主题与票价，避开闭馆布展空窗期。",
-        "建议上午游览红砖美术馆（避开午后网红打卡人潮），午后打车前往 798 艺术区继续看展。"
+        "如计划上午参观红砖美术馆、下午去798，先核实两地开放及交通。"
       ],
       "actionable_steps_en": [
         "Note Red Brick Art Museum's seasonal schedule: Summer (May 1–Sep 30) 10:00–18:00 (last entry 17:30); Winter (Oct 1–Apr 30) 10:00–17:30 (last entry 17:00); closed Mondays except public holidays.",
-        "Purchase Red Brick tickets on-site or via international booking platforms like Trip.com/Klook (~120 RMB standard; ~100 RMB concession for eligible students/seniors 65+ with ID).",
+        "Visit Beijing lists RMB 120 standard and RMB 100 for school pupils, visitors with disabilities and seniors over 65 with valid ID. Check current sales channels.",
         "Before visiting M WOODS, verify which exhibition spaces are currently open and active show schedules via official channels.",
-        "Visit Red Brick Art Museum right after opening at 10:00 AM for quieter architectural photography, then take a short DiDi to 798 Art District for the afternoon."
+        "A morning visit to Red Brick Art Museum can be paired with 798 in the afternoon if both are open."
       ],
       "pitfalls_or_warnings": [
-        "红砖美术馆属网红建筑打卡地，节假日午后圆厅与园林庭院拍照排队严重，且商业人像拍摄通常受限。",
+        "摄影、商业拍摄和展览开放要求按当日现场指引。",
         "冬季 17:00 停止入场，切勿在下午 16:30 后才动身前往。"
       ],
       "structured_facts": {
@@ -212,11 +207,10 @@
           "concession_ticket_cny": 100
         },
         "m_woods": {
-          "typical_hours": "Tue-Sun 11:00-19:00",
-          "closed_weekdays": [
-            "Monday"
-          ],
-          "ticket_price_cny": null
+          "typical_hours": null,
+          "closed_weekdays": [],
+          "ticket_price_cny": null,
+          "community": "闻园81号"
         }
       },
       "sources": [
@@ -227,15 +221,23 @@
           "excerpt": "Lists Red Brick Art Museum admission (~120 RMB standard, ~100 RMB discounted for students/seniors 65+) and visitor guidelines."
         },
         {
-          "url": "https://museummap.app/museums/27cb80c6-2a24-4002-871c-815ffa4c79a4",
-          "publisher": "MuseumMap",
-          "tier": "S3",
-          "excerpt": "Documents M WOODS Beijing typical Tue-Sun 11:00-19:00 schedule and notes occasional space/exhibition transitions."
+          "url": "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/yskp/744098666/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "木木艺术博物馆闻园81号社区于2024年5月开放。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/beijinginfo/culture/beijingtownscape/galleries/202401/t20240112_3534426.html",
+          "tier": "S1",
+          "publisher": "北京市人民政府英文网",
+          "excerpt": "红砖美术馆分季开放时段、最后入场和周一闭馆例外。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "m_woods.ticket_price_cny"
+        "m_woods.ticket_price_cny",
+        "m_woods.typical_hours",
+        "m_woods.closed_weekdays"
       ]
     },
     {
@@ -413,38 +415,38 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "上海苏州河艺术带：莫干山路 M50 创意园与外滩美术馆（RAM 永久免费预约）",
+      "title_zh": "上海M50创意园与外滩美术馆：展览预约和开放时间",
       "title_en": "Shanghai Suzhou Creek Art Axis: M50 Creative Park & Rockbund Art Museum (RAM Free Admission)",
-      "summary_zh": "沿苏州河可串联上海两处高性价比当代艺术地标：普陀区莫干山路50号 M50 创意园由老纺织厂改造，汇集上百家独立画廊与艺术家工作室，园区及绝大多数画廊免费参观（主流画廊周二至周日约 10:00–18:00，周一多休馆）；苏州河口附近的上海外滩美术馆（RAM）已实行所有展览永久免费开放，仅需提前在线分时预约（周三至周日 11:00–18:00，周二为会员日 12:00–18:00，周一闭馆）。",
-      "summary_en": "Along Suzhou Creek, two free-access art hubs pair effortlessly: M50 Creative Park (50 Moganshan Road) packs independent galleries and studios inside a former textile mill (free entry; galleries generally Tue–Sun ~10:00–18:00, many closed Mondays), while Rockbund Art Museum (RAM) near the Bund offers permanently free admission to all exhibitions with online timed-entry booking (Wed–Sun 11:00–18:00, Member Tuesdays 12:00–18:00, closed Mondays).",
+      "summary_zh": "上海M50创意园位于普陀区莫干山路50号，老纺织厂内有画廊和工作室，展览时间及票务分别核实。外滩美术馆自2025年5月2日起全馆展览免费，提前在线预约。周三至周日11:00–18:00，17:30止入，周二12:00–18:00仅会员。",
+      "summary_en": "M50 Creative Park at 50 Moganshan Road houses galleries and studios in a former textile factory. Check each venue. Rockbund Art Museum has offered free exhibitions with online reservation since May 2, 2025. Public hours are Wednesday–Sunday 11:00–18:00, last entry 17:30. Tuesdays 12:00–18:00 are for members only.",
       "applicability": {
         "who": "偏好独立画廊、先锋实验艺术与苏州河滨水散步的外籍旅客",
-        "when": "周三至周日为两处同日全开放最佳窗口（注意 RAM 周二为会员专属开放日）",
+        "when": "按外滩美术馆开放日期和M50各画廊展期安排行程。",
         "conditions": [
           "RAM 所有展览免费但须通过官方微信小程序“上海外滩美术馆RAM”提前预约时段",
-          "M50 无需预约直接步入"
+          "M50各馆预约或票务另查。"
         ],
         "limitations": [
-          "M50 个别画廊布展期间大门紧闭属常态，周二至周日午后开门率最高",
-          "RAM 空间精巧，高峰周末未预约可能无法现场候补"
+          "M50画廊各有布展和展览安排。",
+          "外滩美术馆先核实预约余量。"
         ]
       },
       "actionable_steps_zh": [
         "提前在“上海外滩美术馆RAM”微信小程序预约免费参观时段（周三至周日 11:00–18:00，17:30 停止入馆；周一闭馆；周二为会员日）。",
-        "游览 M50 创意园（普陀区莫干山路50号）选周二至周日 11:00–17:30，先浏览涂鸦墙与核心独立画廊（如香格纳、没顶等），绝大多数展厅免费推门即看。",
+        "到莫干山路50号M50创意园，查看具体画廊展期和入场要求。",
         "可将 M50 与天安千树及苏州河滨水步道串联，午后乘车或地铁前往洛克·外滩源参观 RAM 并在历史建筑街区喝咖啡。"
       ],
       "actionable_steps_en": [
         "Book a free timed-entry slot for Rockbund Art Museum (RAM) via its official WeChat mini-program ('上海外滩美术馆RAM'); general public hours are Wed–Sun 11:00–18:00 (last entry 17:30; closed Mondays; Tuesdays reserved for members 12:00–18:00).",
-        "Explore M50 Creative Park (50 Moganshan Road) between 11:00 and 17:30 Tue–Sun for peak gallery availability—park grounds and nearly all independent galleries are free.",
+        "Check exhibition dates and admission rules for individual galleries at M50 Creative Park, 50 Moganshan Road.",
         "Combine both into a Suzhou Creek art-and-architecture half-day ending in the historic Rockbund heritage quarter."
       ],
       "pitfalls_or_warnings": [
         "不要在周二前往外滩美术馆（RAM）以为可普通免费入场——周二为 Member Tuesdays（会员日），普通访客请选周三至周日。",
-        "周一 M50 大量画廊闭门，尽量避开周一前往。"
+        "M50各展厅开放时间不同，先查目标展览。"
       ],
       "structured_facts": {
         "rockbund_art_museum": {
@@ -458,17 +460,17 @@
         },
         "m50_creative_park": {
           "address_zh": "上海市普陀区莫干山路50号",
-          "typical_gallery_hours": "Tue-Sun ~10:00-18:00 (varies by gallery)",
-          "admission_free": true,
-          "reservation_required": false
+          "typical_gallery_hours": null,
+          "admission_free": null,
+          "reservation_required": null
         }
       },
       "sources": [
         {
           "url": "https://www.rockbundartmuseum.org/visit",
-          "publisher": "Rockbund Art Museum (Official)",
+          "publisher": "上海外滩美术馆",
           "tier": "S1",
-          "excerpt": "Official RAM visitor info: Wed-Sun 11:00-18:00 (last entry 17:30), Member Tuesdays 12:00-18:00, permanently free admission with timed-entry reservation."
+          "excerpt": "访客页列2025年5月2日起免费预约、周二会员日与周三至周日开放。"
         },
         {
           "url": "https://english.shanghai.gov.cn/en-ArtExhibitions/20250507/235d2c8cf82243e6a1033f81fb4f7c73.html",
@@ -477,14 +479,19 @@
           "excerpt": "Official Shanghai municipal announcement noting RAM's free admission policy and online booking."
         },
         {
-          "url": "https://www.shanghaitourism.org/shanghai-art-scene/",
-          "publisher": "Shanghai Tourism Guide",
-          "tier": "S3",
-          "excerpt": "Covers M50 Creative Park's converted textile mill galleries, free public access, and typical daytime gallery hours."
+          "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231208/4a9c2830891541c68fb5b3143964eec8.html",
+          "tier": "S1",
+          "publisher": "上海市人民政府",
+          "excerpt": "M50位于莫干山路50号，原纺织厂改建，有画廊及工作室。"
         }
       ],
-      "conflicts": [],
-      "needs_recheck_fields": []
+      "conflicts": [
+        "上海政府2025年5月报道列20时闭馆，馆方访客页现列18时闭馆、17:30止入。"
+      ],
+      "needs_recheck_fields": [
+        "m50_creative_park.typical_gallery_hours",
+        "m50_creative_park.reservation_required"
+      ]
     },
     {
       "id": "experiences.art.shenzhen-sea-world-culture-arts-center",
@@ -574,16 +581,16 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "深圳坪山美术馆（PAM 免费免约）与华侨城创意文化园（OCT-LOFT）",
-      "title_en": "Shenzhen Pingshan Art Museum (PAM Free Entry) & OCT-LOFT Creative Culture Park",
-      "summary_zh": "坪山美术馆（PAM）是深圳以高水准建筑设计与先锋当代艺术策展著称的公立美术馆，常规周二至周日 09:00–17:00 开放（周一闭馆），常设及常规当代展免费且一般免预约直接入馆；南山区的华侨城创意文化园（OCT-LOFT）则由上世纪70年代旧厂房改造，汇聚独立设计工作室、艺术书店、画廊与 B10 现场。",
-      "summary_en": "Pingshan Art Museum (PAM) stands out among Shenzhen's public institutions for ambitious contemporary art and architectural exhibitions, offering free walk-in admission Tuesday–Sunday 09:00–17:00 (closed Mondays). Closer to central Shenzhen, OCT-LOFT in Nanshan District converts 1970s factory blocks into leafy design studios, independent bookstores, galleries, and B10 Live.",
+      "title_zh": "深圳坪山美术馆与华侨城创意文化园",
+      "title_en": "Shenzhen Pingshan Art Museum and OCT-LOFT",
+      "summary_zh": "深圳坪山美术馆位于坪山街道汇德路4号，常规9:00–17:00，周一闭馆，节假日除外。深圳市政府场馆页列无需预约。南山区华侨城创意文化园由旧厂区改造，有旧天堂书店、B10现场和美术馆。各展览和演出分别核实票务。",
+      "summary_en": "Pingshan Art Museum at 4 Huide Road normally opens 09:00–17:00 and closes Mondays except holidays. Shenzhen’s venue guide lists no reservation requirement. OCT-LOFT in Nanshan occupies a former industrial site with Old Heaven Books, B10 Live and art venues. Check each exhibition and event separately.",
       "applicability": {
-        "who": "建筑迷、平面设计爱好者与寻求免费高质量公立当代展的外籍旅客",
-        "when": "坪山美术馆周二至周日 09:00–17:00；OCT-LOFT 户外园区全年开放，店铺画廊多 10:00–21:00",
+        "who": "计划参观深圳艺术场馆和创意街区的旅客",
+        "when": "坪山美术馆常规9:00–17:00，周一闭馆，节假日除外。创意文化园店铺和展馆时段另核。",
         "conditions": [
           "坪山美术馆位于深圳东部坪山区，距福田/南山车程较长，可乘高铁至深圳坪山站或地铁14号线接驳",
           "特展高峰期可先在微信公众号 PingshanArtMuseum 核查公告"
@@ -594,17 +601,17 @@
         ]
       },
       "actionable_steps_zh": [
-        "前往坪山美术馆（PAM）：选周二至周日早间出发，从福田/深圳北站乘高铁至深圳坪山站或乘地铁14号线前往坪山文化聚落，免费免约参观多楼层通高几何展厅。",
+        "可乘地铁14号线至坪山中心站，或从深圳坪山站换乘云巴至文化聚落站，步行至美术馆。",
         "出发前查一眼微信公众号 PingshanArtMuseum，确认无布展换展闭厅。",
-        "在市区安排半日游览南山区华侨城创意文化园（OCT-LOFT，地铁1号线侨城东站/2号线侨城北站），逛旧天堂书店、设计画廊与独立咖啡馆，傍晚可衔接 B10 现场演出。"
+        "逛南山区华侨城创意文化园的书店和画廊，另查B10现场演出安排。"
       ],
       "actionable_steps_en": [
-        "Visit Pingshan Art Museum (PAM) Tue–Sun 09:00–17:00 (closed Mondays); regular contemporary exhibitions are free with no advance reservation required—take Metro Line 14 or a short HSR ride from Shenzhen North to Shenzhen Pingshan Station.",
+        "Take Metro Line 14 to Pingshan Center, or transfer from Shenzhen Pingshan Station to the SkyShuttle for Culture Center. Check current exhibitions and fees.",
         "Check the official WeChat account (PingshanArtMuseum) before making the cross-city trip to ensure major galleries are not between installations.",
-        "Spend a relaxed afternoon in central Nanshan at OCT-LOFT (Metro Line 1 Qiaocheng East / Line 2 Qiaocheng North) browsing design studios, independent cafes, and galleries, optionally staying for an evening gig at B10 Live."
+        "Visit OCT-LOFT’s bookshop and galleries in Nanshan and check B10 Live’s event schedule."
       ],
       "pitfalls_or_warnings": [
-        "坪山美术馆位于深圳东部，从南山蛇口打车单程约 60–90 分钟，务必避开周一和 16:00 以后才启程。",
+        "预留跨区交通时间，核对坪山美术馆闭馆日。",
         "深圳高湿多雨，逛 OCT-LOFT 室外厂房街区建议随身带晴雨伞与防蚊喷雾。"
       ],
       "structured_facts": {
@@ -613,17 +620,18 @@
           "closed_weekdays": [
             "Monday (except public holidays)"
           ],
-          "admission_free": true,
+          "admission_free": null,
           "reservation_required_regular": false,
-          "wechat_official_id": "PingshanArtMuseum"
+          "wechat_official_id": "PingshanArtMuseum",
+          "address_zh": "深圳市坪山区坪山街道汇德路4号"
         },
         "oct_loft": {
           "district": "Nanshan District, Shenzhen",
-          "admission_free": true,
+          "admission_free": null,
           "highlights": [
-            "1970s factory architecture",
-            "Design studios",
-            "Galleries",
+            "Former factories",
+            "Old Heaven Books",
+            "Art venues",
             "B10 Live"
           ]
         }
@@ -642,14 +650,23 @@
           "excerpt": "Confirms free admission without mandatory reservation for regular contemporary exhibitions at Pingshan Art Museum."
         },
         {
-          "url": "https://www.shenzhendecoded.com/en/guides/nightlife-shenzhen",
-          "publisher": "Shenzhen Decoded",
-          "tier": "S3",
-          "excerpt": "Covers OCT-LOFT creative park in Nanshan District and its integration with B10 Live."
+          "url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11114637.html",
+          "tier": "S1",
+          "publisher": "深圳市人民政府",
+          "excerpt": "坪山美术馆地址、开放时间、免预约和接驳信息。"
+        },
+        {
+          "url": "https://www.szns.gov.cn/xxgk/qzfxxgkml/jqdt/content/post_12777594.html",
+          "tier": "S1",
+          "publisher": "南山区人民政府",
+          "excerpt": "华侨城创意文化园旧厂房、旧天堂书店、B10现场及美术馆。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "pingshan_art_museum.admission_free",
+        "oct_loft.admission_free"
+      ]
     },
     {
       "id": "experiences.art.chengdu-eastern-suburb-memory-dongjiao",
@@ -1098,74 +1115,73 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国当代美术馆外籍访客通用规则：周一闭馆惯例、护照实名核验与展厅礼仪",
-      "title_en": "China Contemporary Art Museums Practical Rules for Foreigners: Monday Closures, Passports & Gallery Etiquette",
-      "summary_zh": "中国绝大多数公立及主流民营当代美术馆遵循“周一闭馆（国家法定节假日除外）”惯例，最后入场时间通常早于闭馆时间 30–60 分钟。免费或实名制场馆普遍要求外籍旅客携带护照原件过闸或走人工通道；民营馆（如 UCCA、龙美术馆、西岸美术馆、PSA 特展）大多保留一楼前台现场购票窗口，方便无本地微信小程序账户的海外旅客。",
-      "summary_en": "Across China, almost all state-run and major private contemporary art museums close on Mondays (except statutory holidays), with last admission 30–60 minutes before closing. Free and real-name venues require foreign visitors to carry their physical passport for ticket verification or staffed entry lanes, while leading contemporary museums (UCCA, West Bund, Long Museum, PSA) typically maintain 1F front-desk ticketing for international visitors.",
+      "title_zh": "中国当代美术馆参观准备：分馆核实预约、证件与最后入场时间",
+      "title_en": "Contemporary art museums in China: booking, ID and last entry by venue",
+      "summary_zh": "按馆区和展览确认开放日、预约、购票渠道及证件要求。广东美术馆两个馆区散客免预约，安检后入馆，通常周二至周日9:00–17:00，16:30止入。UCCA北京常规周二至周日10:00–19:00，18:30止入，特展和活动可能调整。",
+      "summary_en": "Check opening days, bookings, ticket channels and ID for each venue and exhibition. Individuals can enter both Guangdong Museum of Art venues after security without booking, normally Tue–Sun 09:00–17:00, last entry 16:30. UCCA Beijing normally opens Tue–Sun 10:00–19:00, last entry 18:30, subject to special events.",
       "applicability": {
         "who": "计划在中国多城市密集参观美术馆与艺术区的外籍旅客",
-        "when": "全年适用（国家法定节假日如春节、五一、国庆期间周一常照常开放并调整换休）",
+        "when": "按馆区核对节日和临时调整。",
         "conditions": [
-          "始终随身携带护照原件（不要仅依赖护照照片）",
-          "入馆须经类似地铁的包袋安检，打火机与大容量液体通常受限"
+          "备好护照原件，核实是否需实名预约。",
+          "遵守馆区安检安排。"
         ],
         "limitations": [
-          "少数场馆采取周二闭馆（如上海自然博物馆），出发前务必逐馆核实闭馆日",
-          "三脚架、自拍杆与闪光灯在绝大多数当代展厅内严格禁止"
+          "展厅摄影、三脚架、自拍杆和寄存要求以现场告示为准。"
         ]
       },
       "actionable_steps_zh": [
-        "做行程表时将“周一”默认分配给户外公园、开放街区（如南山路、东郊记忆户外、T.I.T、老城区漫步）或极少数周一开馆场馆（如深圳海上世界文化艺术中心）。",
-        "前往公立大型美术馆（如广州艺术博物院新馆、PSA 热门展期、成都市美术馆特展）前，先查是否需微信预约；如在线预约系统仅认汉字或遇卡壳，可请下榻酒店礼宾协助或现场携护照至咨询台询问外宾人工通道。",
+        "周一出行先核实开放安排。广东美术馆通常周一闭馆，法定节假日和特殊情况除外。",
+        "先查相应馆区公告。若预约遇到困难，可请酒店礼宾协助或向馆方询问外籍访客购票渠道。",
         "入馆前主动将双肩大包、折叠伞与饮品按提示寄存，关闭相机闪光灯，与当代雕塑及油画保持安全距离。",
-        "善用手机翻译与中英双语展签：北京、上海、深圳头部当代美术馆普遍提供中英文双语展签与英文导览手册。"
+        "查看展厅是否提供双语展签或导览，必要时使用手机翻译。"
       ],
       "actionable_steps_en": [
-        "Default Mondays to open-air districts, parks, or rare Monday-open venues (such as Shenzhen SWCAC), keeping Tuesday–Sunday for core museum hopping.",
-        "For state-run museums requiring real-name reservations, ask your hotel concierge for help if a Chinese WeChat mini-program rejects foreign phone numbers, and always carry your physical passport for staffed desks.",
+        "Check Monday openings before traveling. Guangdong Museum of Art normally closes Mondays except public holidays and special circumstances.",
+        "Check venue notices and ask the museum or your hotel concierge about foreign visitor booking options if needed.",
         "Check bulky backpacks, wet umbrellas, and drinks at the cloakroom; turn off camera flash and leave tripods/selfie sticks behind.",
-        "Take advantage of bilingual Chinese/English wall labels at flagship Beijing, Shanghai, and Shenzhen contemporary museums."
+        "Check for bilingual labels or guides and use translation tools if needed."
       ],
       "pitfalls_or_warnings": [
-        "切勿在临近闭馆前 40 分钟才到达美术馆——多数场馆提前 30–60 分钟即停止售票与验票入场。",
+        "闭馆前可能已停止入场，先核对最后入场时间。",
         "部分大型国际巡展禁止带水瓶和单反专业相机进入展厅，需提前预留安检及寄存时间。"
       ],
       "structured_facts": {
-        "standard_closure_day": "Monday (except statutory holidays; check exceptions like Shanghai Natural History Museum closing Tuesdays)",
-        "last_entry_buffer_minutes": "30-60 minutes before closing",
+        "standard_closure_day": "Check each venue. Guangdong Museum of Art normally closes Monday except holidays and special circumstances.",
+        "last_entry_buffer_minutes": "30 minutes at Guangdong Museum of Art and UCCA Beijing under regular hours.",
         "physical_passport_recommended": true,
         "prohibited_in_galleries": [
-          "Flash photography",
-          "Tripods and selfie sticks",
-          "Food and open beverages",
-          "Bulky luggage/oversized backpacks"
-        ]
+          "Guangdong Museum of Art prohibits food and drinks in galleries. Check each venue’s camera and bag rules."
+        ],
+        "individual_booking": "No reservation for individuals at either Guangdong Museum of Art venue. Check group arrangements separately."
       },
       "sources": [
         {
           "url": "https://ucca.org.cn/en/visit/",
           "publisher": "UCCA Center for Contemporary Art (Official)",
           "tier": "S1",
-          "excerpt": "Illustrates standard Monday closure, 30-minute last-entry cutoff, and front-desk visitor services."
+          "excerpt": "UCCA Beijing visitor hours and last entry, subject to event changes."
         },
         {
           "url": "https://www.powerstationofart.com/visit-and-tickets",
           "publisher": "Power Station of Art (Official)",
           "tier": "S1",
-          "excerpt": "Illustrates Monday closure (except national holidays), 1-hour last-entry cutoff, and 1F desk ticketing."
+          "excerpt": "PSA visit page. Only a script prompt was visible at review, so current ticket arrangements remain unconfirmed."
         },
         {
           "url": "https://www.gdmoa.org/english/Visit_Guide/",
           "publisher": "Guangdong Museum of Art (Official)",
           "tier": "S1",
-          "excerpt": "Illustrates Monday closure, security screening, and 30-minute last-entry policy at major public Chinese art museums."
+          "excerpt": "Guangdong Museum of Art: individuals need no reservation at either venue, security screening required, last entry 16:30 under standard hours."
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "PSA ticketing and entry rules"
+      ]
     }
   ]
 }

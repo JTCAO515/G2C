@@ -448,8 +448,8 @@
       "update_cadence": "monthly",
       "title_zh": "香港城巴离车后报失，记得座位但没有车牌",
       "title_en": "Report a Citybus loss using the deck and seating area",
-      "summary_zh": "城巴 Report Lost 表单可描述路线、方向、下车站、日期、24小时制时间和楼层前中后位置。尽量填写准确，车号不确定时不要猜填。同一事件只交一次。",
-      "summary_en": "Citybus’s Report Lost form records route, direction, alighting stop, date, 24-hour time and the front, middle or rear of each deck. Enter accurate details and avoid guessing a registration. Submit one report per incident.",
+      "summary_zh": "城巴Report Lost表单列日期、24小时制时间、路线、方向、下车站、车号或车牌及遗留位置。准确说明上层后排，车号不确定时不要猜填。同案只提交一次。",
+      "summary_en": "The Citybus Report Lost form asks for the date, 24-hour time, route, direction, stop, fleet or registration number and location. Describe the upper rear deck accurately without guessing a vehicle number. Submit only once per incident.",
       "applicability": {
         "who": "香港城巴乘客",
         "when": "离境后发现物品留在车上",
@@ -461,12 +461,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "从城巴官方表单选择楼层位置和物品类型，填写失主联络方式。",
-        "「我坐上层后排，知道下车站但没有车牌。还可以提供哪些行程信息？」"
+        "核实表单位置选项，在物品详情补充上层后排。",
+        "填写准确联络资料，缺少车号时按实际情况说明。"
       ],
       "actionable_steps_en": [
-        "Use the official form to select the deck area and item type and enter owner contact details.",
-        "“I was at the back upstairs. I know the stop but not the plate. What other trip details can help?”"
+        "Check the location options and describe the upper rear deck in the details.",
+        "Use accurate contact information and explain if you do not know the vehicle number."
       ],
       "pitfalls_or_warnings": [
         "未确认缺少车号时表单一定受理。信息不完整可能影响跟进。"
@@ -484,7 +484,7 @@
           "url": "https://www.citybus.com.hk/onlineform/en/report-lost",
           "publisher": "香港城巴",
           "tier": "S1",
-          "excerpt": "城巴Report Lost表单列日期时间、路线方向、下车站、楼层和前中后位置，要求同案只提交一次。"
+          "excerpt": "表单列遗留位置及行程资料，同案只提交一次。"
         }
       ],
       "conflicts": [],

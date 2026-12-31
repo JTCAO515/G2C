@@ -1,0 +1,526 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave92-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r93.services_channels.shigatse-resumption",
+      "domain": "services_channels",
+      "subtopic": "签发动态",
+      "tags": [
+        "签发动态",
+        "持旧停发通知的游客",
+        "日喀则",
+        "电子边境管理区通行证"
+      ],
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日喀则电子边境通行证停发公告如何核对",
+      "title_en": "Checking the Shigatse electronic border permit suspension",
+      "summary_zh": "国家移民管理局曾自2026年8月28日零时暂停签发前往日喀则的电子边境管理区通行证，后公告自2026年12月10日零时恢复签发。",
+      "summary_en": "The National Immigration Administration suspended electronic border permit issuance for Shigatse from August 28, 2026 and resumed it at midnight at the start of December 10, 2026.",
+      "applicability": {
+        "who": "持旧停发通知的游客",
+        "when": "日喀则电子边境通行证停发公告如何核对",
+        "conditions": [
+          "国家移民管理局曾自2026年8月28日零时暂停签发前往日喀则的电子边境管理区通行证，后公告自2026年12月10日零时恢复签发。"
+        ],
+        "limitations": [
+          "恢复签发不代表口岸、道路或景区恢复开放，也不代表外籍旅客获准进入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向12367报出拟经地点和旅行日期，问最新签发状态及另需核实的手续。",
+        "「请问这条路线今天还需要核对哪些通行限制？」"
+      ],
+      "actionable_steps_en": [
+        "Give 12367 your route and dates and ask about current issuance and further requirements.",
+        "“What restrictions should I check for this route today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "恢复签发不代表口岸、道路或景区恢复开放，也不代表外籍旅客获准进入。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "2026年12月10日零时恢复签发",
+        "procedure": "恢复签发不能推定道路开放"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1797217/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026年8月28日零时起暂停签发前往日喀则的电子边境通行证。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1830815/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026年12月10日零时恢复签发。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787214/c1792376/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "办证事宜可向受理机构或12367咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r93.services_channels.shigatse-counter",
+      "domain": "services_channels",
+      "subtopic": "线下办证",
+      "tags": [
+        "线下办证",
+        "需当面问询的外籍旅客",
+        "桑珠孜区",
+        "日喀则市公安局出入境管理支队"
+      ],
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日喀则边境通行证旧窗口已调整",
+      "title_en": "Where to check in person about a Shigatse border permit",
+      "summary_zh": "日喀则边境管理支队自2026年1月1日起停止受理该证签发，改由市公安局出入境管理支队负责。外国人申请电子边境通行证须到规定的现场窗口。",
+      "summary_en": "Since January 1, 2026 the city police exit-entry division has taken over issuance from the Shigatse border management detachment. Foreign applicants must apply in person at a designated office.",
+      "applicability": {
+        "who": "需当面问询的外籍旅客",
+        "when": "日喀则边境通行证旧窗口已调整",
+        "conditions": [
+          "日喀则边境管理支队自2026年1月1日起停止受理该证签发，改由市公安局出入境管理支队负责。外国人申请电子边境通行证须到规定的现场窗口。"
+        ],
+        "limitations": [
+          "窗口公告未承诺所有护照或路线可办。另核对进藏及涉外区域要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先拨0892-8822240确认能否在桑珠孜区如意环路与文华路交叉口游客服务中心的办证大厅办理。",
+        "「这里今天能受理外籍游客的申请吗？」"
+      ],
+      "actionable_steps_en": [
+        "Call 0892-8822240 to check the hall at the visitor center at Ruyi Ring Road and Wenhua Road in Sangzhuzi.",
+        "“Does this office accept applications from foreign visitors today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "窗口公告未承诺所有护照或路线可办。另核对进藏及涉外区域要求。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "原支队自2026年1月1日起不再受理",
+        "procedure": "市公安局出入境管理支队负责，外国人须现场申请，先电话核实窗口"
+      },
+      "sources": [
+        {
+          "url": "https://rikaze.xzdw.gov.cn/fbt/gsgg_367/202512/t20251230_637524.html",
+          "publisher": "日喀则边境管理支队",
+          "tier": "S1",
+          "excerpt": "自2026年1月1日调整受理单位，列出办证大厅及电话。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787214/c1792376/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "外国人须到县级以上公安机关出入境管理机构或指定派出所现场申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r93.services_channels.shigatse-minor",
+      "domain": "services_channels",
+      "subtopic": "偕行子女",
+      "tags": [
+        "偕行子女",
+        "携未满16岁子女的监护人",
+        "电子边境通行证",
+        "监护证明"
+      ],
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日喀则边境行程带未满16岁孩子如何问办证",
+      "title_en": "Border permit paperwork for a child traveling to Shigatse",
+      "summary_zh": "申请电子边境通行证时，未满16岁孩子只能作为偕行人，由监护人现场申请。需带孩子有效身份证件和监护证明，如出生证明。",
+      "summary_en": "Children under 16 must be included as accompanying travelers in a guardian’s in-person electronic border permit application. Bring the child’s valid ID and proof of guardianship such as a birth certificate.",
+      "applicability": {
+        "who": "携未满16岁子女的监护人",
+        "when": "日喀则边境行程带未满16岁孩子如何问办证",
+        "conditions": [
+          "申请电子边境通行证时，未满16岁孩子只能作为偕行人，由监护人现场申请。需带孩子有效身份证件和监护证明，如出生证明。"
+        ],
+        "limitations": [
+          "仅说明电子边境证申请材料，未确认海外证明形式或路线开放条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向12367说明孩子国籍和路线，核对境外证明的具体要求。",
+        "「这份境外出生证明还需补充什么材料？」"
+      ],
+      "actionable_steps_en": [
+        "Ask 12367 what is required for the child’s nationality, route and overseas documents.",
+        "“What else do I need with this foreign birth certificate?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅说明电子边境证申请材料，未确认海外证明形式或路线开放条件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "不满16岁须作为偕行人由监护人现场申请",
+        "procedure": "孩子有效证件及监护关系证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787214/c1792376/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "签发指南明确未满16岁儿童的偕行身份、证件及监护证明要求。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1830815/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "日喀则电子证已恢复签发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r93.services_channels.yantai-paper",
+      "domain": "services_channels",
+      "subtopic": "离线外语资料",
+      "tags": [
+        "离线外语资料",
+        "在烟外籍旅客",
+        "外籍人士在烟工作生活指南",
+        "纸质版"
+      ],
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "烟台没有网络时哪里问纸质外语指南",
+      "title_en": "Finding Yantai’s foreign resident guide offline",
+      "summary_zh": "烟台2026版外籍人士工作生活指南有中、英、日、韩四种版本，包含出入境管理和通关等内容。纸本免费发放。",
+      "summary_en": "Yantai’s 2026 guide for foreign residents covers immigration and customs in Chinese, English, Japanese and Korean. Printed copies are free.",
+      "applicability": {
+        "who": "在烟外籍旅客",
+        "when": "烟台没有网络时哪里问纸质外语指南",
+        "conditions": [
+          "烟台2026版外籍人士工作生活指南有中、英、日、韩四种版本，包含出入境管理和通关等内容。纸本免费发放。"
+        ],
+        "limitations": [
+          "具体地点库存、现场语言及办理权限未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到出入境口岸、政府涉外服务窗口、四星级以上酒店或4A级以上景区询问。",
+        "「请问这里有英文版指南可以领取吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask at a port of entry, government foreign service desk, hotel rated four stars or higher, or scenic site rated 4A or higher.",
+        "“May I have a copy of the guide in English?”"
+      ],
+      "pitfalls_or_warnings": [
+        "具体地点库存、现场语言及办理权限未确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "2026版有英文、日文等，纸本免费",
+        "procedure": "可在口岸或涉外窗口等指定场所询问"
+      },
+      "sources": [
+        {
+          "url": "https://wb.yantai.gov.cn/col/col1424/art/2026/art_2b1dd4009d1e4fab9121a4334c961b94.html",
+          "publisher": "烟台市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "2026版指南有中英日韩版本，纸质版在涉外窗口、口岸和指定等级酒店及景区等免费发放。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r93.services_channels.yantai-online",
+      "domain": "services_channels",
+      "subtopic": "涉外在线咨询",
+      "tags": [
+        "涉外在线咨询",
+        "在烟外籍人士",
+        "烟台市外籍人士服务中心",
+        "多语种咨询"
+      ],
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "烟台外籍人士线上问路与查指南",
+      "title_en": "Online information and multilingual help in Yantai",
+      "summary_zh": "烟台市外籍人士服务中心微信公众号提供多语种在线咨询及2026版指南。只需查资料时，也可从烟台市政府或市政府外事办公室官网查电子版。",
+      "summary_en": "The Yantai Foreign Nationals Service Center’s official WeChat account offers multilingual online inquiries and the 2026 guide. The city government and its foreign affairs office also publish the guide online.",
+      "applicability": {
+        "who": "在烟外籍人士",
+        "when": "烟台外籍人士线上问路与查指南",
+        "conditions": [
+          "烟台市外籍人士服务中心微信公众号提供多语种在线咨询及2026版指南。只需查资料时，也可从烟台市政府或市政府外事办公室官网查电子版。"
+        ],
+        "limitations": [
+          "在线咨询语种、回复时间与直接受理权限未明确。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官方账号说明所需事项和语言，问应联系哪个受理部门。",
+        "「能用我熟悉的语言告诉我应该去哪个窗口吗？」"
+      ],
+      "actionable_steps_en": [
+        "State your preferred language and ask which office handles your issue.",
+        "“Could you tell me in my preferred language which office I should visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "在线咨询语种、回复时间与直接受理权限未明确。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "外籍人士服务中心微信公众号有多语种咨询",
+        "procedure": "市政府或外事办公室官网可查电子指南"
+      },
+      "sources": [
+        {
+          "url": "https://wb.yantai.gov.cn/col/col1424/art/2026/art_2b1dd4009d1e4fab9121a4334c961b94.html",
+          "publisher": "烟台市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "外事办公布电子版查阅入口及服务中心微信公众号多语种在线咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r93.services_channels.kunming-desk",
+      "domain": "services_channels",
+      "subtopic": "中转问询",
+      "tags": [
+        "中转问询",
+        "在长水机场转机的旅客",
+        "航班动态便民问询岗",
+        "中转安检"
+      ],
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明长水航班延误后先向哪里问中转",
+      "title_en": "Asking about a delayed connection at Kunming Changshui",
+      "summary_zh": "昆明机场2026年暑运总结介绍过航班动态便民问询岗，集中解答航班、托运、中转安检和延误问题。",
+      "summary_en": "Kunming airport’s summer 2026 report describes an information desk for flights, checked bags, transfer security and delays.",
+      "applicability": {
+        "who": "在长水机场转机的旅客",
+        "when": "昆明长水航班延误后先向哪里问中转",
+        "conditions": [
+          "昆明机场2026年暑运总结介绍过航班动态便民问询岗，集中解答航班、托运、中转安检和延误问题。"
+        ],
+        "limitations": [
+          "暑运报道未列全年排班、位置或改签授权。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向现场工作人员询问该岗是否开放，出示两段行程，确认下一步和承运人柜台位置。",
+        "「请问哪里能同时咨询中转安检和行李托运？」"
+      ],
+      "actionable_steps_en": [
+        "Ask staff if the desk is open, show both flight details and check where to find the airline counter.",
+        "“Where can I ask about both transfer security and checked baggage?”"
+      ],
+      "pitfalls_or_warnings": [
+        "暑运报道未列全年排班、位置或改签授权。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "暑运报道列出航班动态便民问询岗",
+        "procedure": "可咨询托运及中转安检，先核实当班"
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.yn.gov.cn/xyxw/202609/t20260904_4144781.html",
+          "publisher": "云南省交通运输厅",
+          "tier": "S1",
+          "excerpt": "2026年暑运总结介绍航班动态便民问询岗可解答托运、中转安检和延误等问题。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r93.services_channels.kunming-ride-phone",
+      "domain": "services_channels",
+      "subtopic": "手机遗失",
+      "tags": [
+        "手机遗失",
+        "网约车上客区旅客",
+        "昆明长水",
+        "停车楼"
+      ],
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明长水停车楼上车前丢手机如何求助",
+      "title_en": "Lost phone at Kunming airport’s ride-hailing pickup area",
+      "summary_zh": "昆明机场曾通报停车楼网约车上客点遗失手机的案例，旅客向公安求助后由停车楼人员配合排查。",
+      "summary_en": "In a 2026 airport report, a traveler who lost a phone at the parking garage pickup area sought police help. Garage staff assisted the police inquiry.",
+      "applicability": {
+        "who": "网约车上客区旅客",
+        "when": "昆明长水停车楼上车前丢手机如何求助",
+        "conditions": [
+          "昆明机场曾通报停车楼网约车上客点遗失手机的案例，旅客向公安求助后由停车楼人员配合排查。"
+        ],
+        "limitations": [
+          "个案不能保证找回或让旅客直接查看监控。车内遗失另向承运平台查询。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向现场人员说明上客点、时间和设备特征，请协助联系机场公安。",
+        "「我可能把手机落在停车楼上客点，能帮我联系机场公安吗？」"
+      ],
+      "actionable_steps_en": [
+        "Give airport staff the pickup location, time and device description and ask for airport police.",
+        "“I may have left my phone at the pickup area. Could you help me reach airport police?”"
+      ],
+      "pitfalls_or_warnings": [
+        "个案不能保证找回或让旅客直接查看监控。车内遗失另向承运平台查询。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "停车楼上客点遗失可向机场公安求助",
+        "procedure": "停车楼监控室按公安协查任务配合，非旅客自行调阅"
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.yn.gov.cn/xyxw/202608/t20260831_3823354.html",
+          "publisher": "昆明长水国际机场",
+          "tier": "S1",
+          "excerpt": "机场2026年暑运案例中旅客向公安求助，停车楼监控室按公安协查任务排查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r93.services_channels.pingyao-feed",
+      "domain": "services_channels",
+      "subtopic": "古城活动查询",
+      "tags": [
+        "古城活动查询",
+        "平遥古城游客",
+        "平遥古城商圈",
+        "平安·逍遥游"
+      ],
+      "cities": [
+        "pingyao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "平遥古城活动短视频从哪里查",
+      "title_en": "Where to check local events in Pingyao Ancient City",
+      "summary_zh": "平遥古城商圈党建中心开设了“平遥古城商圈”官方账号，以短视频介绍古城动态和活动。",
+      "summary_en": "The Pingyao Ancient City commercial district center runs the official 平遥古城商圈 account for short videos about local events and updates.",
+      "applicability": {
+        "who": "平遥古城游客",
+        "when": "平遥古城活动短视频从哪里查",
+        "conditions": [
+          "平遥古城商圈党建中心开设了“平遥古城商圈”官方账号，以短视频介绍古城动态和活动。"
+        ],
+        "limitations": [
+          "2025年介绍未指定订票平台或活动场次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对发布主体与活动日期，再向主办方确认当天安排。",
+        "「请问这段视频里的活动今天还举行吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the publisher and event date, then confirm with the organizer.",
+        "“Is the event in this video still taking place today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "2025年介绍未指定订票平台或活动场次。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可找平遥古城商圈官方账号",
+        "procedure": "短视频介绍动态与活动，需向主办方确认日期"
+      },
+      "sources": [
+        {
+          "url": "https://www.zyshgzb.gov.cn/n1/2025/0717/c460740-40524084.html",
+          "publisher": "中共中央社会工作部",
+          "tier": "S1",
+          "excerpt": "平遥古城商圈党建中心开设官方账号，通过短视频介绍动态和活动。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

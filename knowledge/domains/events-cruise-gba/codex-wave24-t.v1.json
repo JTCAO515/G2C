@@ -717,8 +717,8 @@
       "update_cadence": "monthly",
       "title_zh": "MSC带上船的无人机能否在港口试飞",
       "title_en": "Carrying a drone versus flying it on MSC",
-      "summary_zh": "MSC允许携带无人机但要求妥存舱房，严禁船上使用。船外也须在港区以外且当地允许并具备所需许可方可考虑使用。",
-      "summary_en": "MSC permits carriage with safe cabin storage but prohibits onboard use. Off the ship, consider use only outside port areas where lawful and with all required permissions.",
+      "summary_zh": "MSC允许携带无人机但须妥存舱房，严禁船上使用。船外也须在港区以外，遵守当地规则及许可。海洋礁自然保护区明确禁用。",
+      "summary_en": "MSC allows drones in cabins for safe storage but prohibits onboard use. Off the ship, operation is subject to local permission and must be outside port areas. Use at Ocean Cay Marine Reserve is prohibited.",
       "applicability": {
         "who": "MSC携机旅客",
         "when": "船上及靠港时",
@@ -742,7 +742,7 @@
       ],
       "structured_facts": {
         "scope": "MSC允许携带无人机但要求妥存舱房，严禁船上使用",
-        "rule": "船外也须在港区以外且当地允许并具备所需许可方可考虑使用"
+        "rule": "船外且港区以外，须遵守当地许可；Ocean Cay Marine Reserve 禁用"
       },
       "sources": [
         {

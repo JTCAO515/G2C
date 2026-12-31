@@ -1,0 +1,729 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave31-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t32.transport.hold",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "安检超规品能留一周吗",
+      "title_en": "Temporary station custody",
+      "summary_zh": "安检发现可托运但禁随身或超规格数量的物品可交车站保管。免费保管一般不超过3天，另有约定从约定，逾期可处理。",
+      "summary_en": "Eligible items may be left with station staff. Free custody generally lasts no more than three days unless agreed otherwise. Overdue items may be disposed of.",
+      "applicability": {
+        "who": "铁路安检旅客",
+        "when": "安检超规品能留一周吗",
+        "conditions": [
+          "安检发现可托运但禁随身或超规格数量的物品可交车站保管"
+        ],
+        "limitations": [
+          "不套违禁品"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核物品类别",
+        "确认领取期限"
+      ],
+      "actionable_steps_en": [
+        "Check category",
+        "Confirm collection deadline"
+      ],
+      "pitfalls_or_warnings": [
+        "不套违禁品"
+      ],
+      "structured_facts": {
+        "scope": "安检发现可托运但禁随身或超规格数量的物品可交车站保管",
+        "rule": "免费保管一般不超过3天，另有约定从约定，逾期可处理"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202401/t20240104_3980679.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "安检发现可托运但禁随身或超规格数量的物品可交车站保管。免费保管一般不超过3天，另有约定从约定，逾期可处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路安检",
+        "临时保管"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.return",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "车站不能托运时还有哪些办法",
+      "title_en": "When rail baggage service is unavailable",
+      "summary_zh": "安检发现超规或可托运但禁随身的物品可交送行人带回或自弃。无托运条件的站鼓励提供快递合作，须核实际服务。",
+      "summary_en": "For eligible items have a companion take them back or surrender them. Stations without checking facilities are encouraged to offer courier options.",
+      "applicability": {
+        "who": "铁路安检旅客",
+        "when": "车站不能托运时还有哪些办法",
+        "conditions": [
+          "安检发现超规或可托运但禁随身的物品可交送行人带回或自弃"
+        ],
+        "limitations": [
+          "不保证快递"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问站务",
+        "确认寄递受理"
+      ],
+      "actionable_steps_en": [
+        "Ask station staff",
+        "Verify courier acceptance"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证快递"
+      ],
+      "structured_facts": {
+        "scope": "安检发现超规或可托运但禁随身的物品可交送行人带回或自弃",
+        "rule": "无托运条件的站鼓励提供快递合作，须核实际服务"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202401/t20240104_3980679.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "安检发现超规或可托运但禁随身的物品可交送行人带回或自弃。无托运条件的站鼓励提供快递合作，须核实际服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路安检",
+        "托运"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.onboard",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上车后发现超规物品",
+      "title_en": "Oversized items found onboard",
+      "summary_zh": "列车发现超规格或超数量随身物品应妥善处置。移交前方停车站，不能直接套站内保管流程。",
+      "summary_en": "Onboard staff handle excess items and transfer them to a station ahead. Station custody rules are separate.",
+      "applicability": {
+        "who": "铁路安检旅客",
+        "when": "上车后发现超规物品",
+        "conditions": [
+          "列车发现超规格或超数量随身物品应妥善处置"
+        ],
+        "limitations": [
+          "不保证终点领取"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系乘务员",
+        "核交接站"
+      ],
+      "actionable_steps_en": [
+        "Contact crew",
+        "Confirm handover"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证终点领取"
+      ],
+      "structured_facts": {
+        "scope": "列车发现超规格或超数量随身物品应妥善处置",
+        "rule": "移交前方停车站，不能直接套站内保管流程"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202401/t20240104_3980679.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "列车发现超规格或超数量随身物品应妥善处置。移交前方停车站，不能直接套站内保管流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路安检",
+        "前方停车站"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.screen",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "箱子进不了安检机",
+      "title_en": "Manual inspection for large bags",
+      "summary_zh": "因尺寸、形状或重量无法过机的箱子须在视频监控覆盖场所人工检查。请留在现场配合安检。如检查可疑物品，旅客应在场。",
+      "summary_en": "Items that cannot pass through the scanner because of size, shape or weight require manual inspection in a monitored area. Stay with your bag. Passengers must be present when suspicious items are checked.",
+      "applicability": {
+        "who": "铁路安检旅客",
+        "when": "箱子进不了安检机",
+        "conditions": [
+          "因尺寸形状重量无法通过设备须人工检查"
+        ],
+        "limitations": [
+          "不承诺准运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请安检人员协助",
+        "留在现场"
+      ],
+      "actionable_steps_en": [
+        "Ask security",
+        "Stay present"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺准运"
+      ],
+      "structured_facts": {
+        "scope": "因尺寸形状重量无法通过设备须人工检查",
+        "rule": "人工检查在视频监控覆盖场所进行，检查可疑物品时旅客应在场"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202401/t20240104_3980679.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "因尺寸形状重量无法通过设备须人工检查。人工检查在视频监控覆盖场所进行，旅客应在场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路安检",
+        "人工检查"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.reentry",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "出去取寄存箱要再安检吗",
+      "title_en": "Collecting a bag outside security",
+      "summary_zh": "临时离开已安检区域返回须重新安检。未离开该区域的中转换乘旅客可由铁路决定免重复检查。",
+      "summary_en": "Re-entry requires screening. Transfers staying inside may avoid repeat screening at railway discretion.",
+      "applicability": {
+        "who": "铁路安检旅客",
+        "when": "出去取寄存箱要再安检吗",
+        "conditions": [
+          "临时离开已安检区域返回须重新安检"
+        ],
+        "limitations": [
+          "不保证免检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问寄存点位置",
+        "预留安检时间"
+      ],
+      "actionable_steps_en": [
+        "Locate storage",
+        "Allow screening time"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免检"
+      ],
+      "structured_facts": {
+        "scope": "临时离开已安检区域返回须重新安检",
+        "rule": "未离开该区域的中转换乘旅客可由铁路决定免重复检查"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202401/t20240104_3980679.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "临时离开已安检区域返回须重新安检。未离开该区域的中转换乘旅客可由铁路决定免重复检查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路安检",
+        "换乘"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.chair",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "婴儿车和轮椅过安检",
+      "title_en": "Stroller and wheelchair screening",
+      "summary_zh": "铁路对老幼病残孕旅客提供安检优先服务。不能通过安检仪的婴儿车及轮椅实施人工检查。",
+      "summary_en": "Priority screening serves eligible passengers. Strollers and wheelchairs that cannot fit the scanner receive manual checks.",
+      "applicability": {
+        "who": "铁路安检旅客",
+        "when": "婴儿车和轮椅过安检",
+        "conditions": [
+          "铁路对老幼病残孕旅客提供安检优先服务"
+        ],
+        "limitations": [
+          "不保证免检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "询问优先通道",
+        "配合人工检查"
+      ],
+      "actionable_steps_en": [
+        "Ask about priority",
+        "Cooperate with staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免检"
+      ],
+      "structured_facts": {
+        "scope": "铁路对老幼病残孕旅客提供安检优先服务",
+        "rule": "不能通过安检仪的婴儿车及轮椅实施人工检查"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/jigou/fgs/202401/t20240104_3980679.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "铁路对老幼病残孕旅客提供安检优先服务。不能通过安检仪的婴儿车及轮椅实施人工检查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路安检",
+        "婴儿车"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.rod",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "长杆换乘动车怎样算",
+      "title_en": "Long rods on mixed trains",
+      "summary_zh": "普速杆状物上限200厘米，普通物品三边和160厘米。动车组两类均不超过130厘米，每件不超过20公斤。",
+      "summary_en": "Conventional trains allow rods up to 200 cm and ordinary items up to 160 cm combined. EMUs cap both at 130 cm. Each piece is limited to 20 kg.",
+      "applicability": {
+        "who": "普速旅客",
+        "when": "长杆换乘动车怎样算",
+        "conditions": [
+          "普速杆状物上限200厘米，普通物品三边和160厘米"
+        ],
+        "limitations": [
+          "不保证器材准运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分段测量",
+        "超限另问托运"
+      ],
+      "actionable_steps_en": [
+        "Measure for both legs",
+        "Ask about checking"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证器材准运"
+      ],
+      "structured_facts": {
+        "scope": "普速杆状物上限200厘米，普通物品三边和160厘米",
+        "rule": "动车组两类均不超过130厘米，每件不超过20公斤"
+      },
+      "sources": [
+        {
+          "url": "https://www.bachu.gov.cn/bcx/c107060/202301/853217d784564fe29a0340c2800cf773.shtml",
+          "publisher": "巴楚县政府",
+          "tier": "S1",
+          "excerpt": "普速杆状物上限200厘米，普通物品三边和160厘米。动车组两类均不超过130厘米，每件不超过20公斤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "普速",
+        "动车组",
+        "杆状物"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.water",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "水产食品与小型活物",
+      "title_en": "Seafood and live animals",
+      "summary_zh": "食品用途的鱼虾蟹贝等水产须封闭箱体包装方可随身带。小型活物一般须检疫证明及专门容器并按托运处理。",
+      "summary_en": "Food seafood requires a closed container for carry-on. Small live animals generally require quarantine proof and a specialist container for checking.",
+      "applicability": {
+        "who": "铁路旅客",
+        "when": "水产食品与小型活物",
+        "conditions": [
+          "食品用途的鱼虾蟹贝等水产须封闭箱体包装方可随身带"
+        ],
+        "limitations": [
+          "不保证托运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核用途",
+        "问车站承运条件"
+      ],
+      "actionable_steps_en": [
+        "Check purpose",
+        "Ask the station"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证托运"
+      ],
+      "structured_facts": {
+        "scope": "食品用途的鱼虾蟹贝等水产须封闭箱体包装方可随身带",
+        "rule": "小型活物一般须检疫证明及专门容器并按托运处理"
+      },
+      "sources": [
+        {
+          "url": "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/bumen/ys/202205/t20220527_328270.shtml",
+          "publisher": "国家铁路局",
+          "tier": "S1",
+          "excerpt": "食品用途的鱼虾蟹贝等水产须封闭箱体包装方可随身带。小型活物一般须检疫证明及专门容器并按托运处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路",
+        "水产"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.nail",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "指甲油与去光剂合计",
+      "title_en": "Nail polish and remover",
+      "summary_zh": "铁路指甲油和去光剂累计不超过50毫升。含易燃成分非自喷压力容器香水单瓶不超100毫升且每种一件。",
+      "summary_en": "Polish and remover share a 50 ml limit. For flammable perfume in a non-aerosol container, one container per type is allowed with a capacity of at most 100 ml.",
+      "applicability": {
+        "who": "铁路旅客",
+        "when": "指甲油与去光剂合计",
+        "conditions": [
+          "铁路指甲油和去光剂累计不超过50毫升"
+        ],
+        "limitations": [
+          "不混用限额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分组核量",
+        "超限先处理"
+      ],
+      "actionable_steps_en": [
+        "Check each category",
+        "Remove excess"
+      ],
+      "pitfalls_or_warnings": [
+        "不混用限额"
+      ],
+      "structured_facts": {
+        "scope": "铁路指甲油和去光剂累计不超过50毫升",
+        "rule": "含易燃成分非自喷压力容器香水单瓶不超100毫升且每种一件"
+      },
+      "sources": [
+        {
+          "url": "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/bumen/ys/202205/t20220527_328270.shtml",
+          "publisher": "国家铁路局",
+          "tier": "S1",
+          "excerpt": "铁路指甲油和去光剂累计不超过50毫升。含易燃成分非自喷压力容器香水单瓶不超100毫升且每种一件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路",
+        "指甲油"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.ski",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "密云雪板超过普通尺寸",
+      "title_en": "Ski bags to Miyun",
+      "summary_zh": "2026至2027雪季北京朝阳至密云指定列车购票后在12306预约付费。雪具三边和不超200厘米可同车，超出须托运。",
+      "summary_en": "For the 2026–27 ski season reserve and pay after ticketing on eligible Beijing Chaoyang–Miyun trains. Up to 200 cm combined may travel onboard. Larger sets need checking.",
+      "applicability": {
+        "who": "雪具便利行旅客",
+        "when": "密云雪板超过普通尺寸",
+        "conditions": [
+          "2026至2027雪季北京朝阳至密云指定列车购票后在12306预约付费"
+        ],
+        "limitations": [
+          "不保证名额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查支持车次",
+        "量包装"
+      ],
+      "actionable_steps_en": [
+        "Check trains",
+        "Measure packed gear"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证名额"
+      ],
+      "structured_facts": {
+        "scope": "2026至2027雪季北京朝阳至密云指定列车购票后在12306预约付费",
+        "rule": "雪具三边和不超200厘米可同车，超出须托运"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261111_4941541.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "2026至2027雪季北京朝阳至密云指定列车购票后在12306预约付费。雪具三边和不超200厘米可同车，超出须托运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "雪具便利行",
+        "密云站"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.bike",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京北带车要拆轮吗",
+      "title_en": "Bike packing at Beijing North",
+      "summary_zh": "北京市政府2026年5月20日介绍京张高铁指定G车自行车随身行试点，包装后三边之和大于130厘米须在12306出行服务预约付费。仅限纯人力车，非折叠车拆前轮绑牢，折叠车折叠绑牢，均须装袋，人工验票核车票和服务订单。",
+      "summary_en": "Beijing’s May 2026 guide describes a pilot for eligible G trains on the Beijing–Zhangjiakou line. Human-powered bikes with packed dimensions totalling over 130 cm require a paid reservation through 12306 Travel Services. Remove and secure the front wheel on a non-folding bike or fold and secure a folding one. Bag the bike and present both bookings for manual verification.",
+      "applicability": {
+        "who": "自行车随身行旅客",
+        "when": "北京北带车要拆轮吗",
+        "conditions": [
+          "限指定车次及纯人力自行车，包装后三边和大于130厘米须办理服务。"
+        ],
+        "limitations": [
+          "不推广全线"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在铁路12306出行服务核对日期及支持的车次。",
+        "按车种拆装和装袋，携车票及服务订单走人工验票通道。"
+      ],
+      "actionable_steps_en": [
+        "Check your travel date and eligible trains in 12306 Travel Services.",
+        "Pack the bike as required and show both bookings at the staffed ticket check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推广全线"
+      ],
+      "structured_facts": {
+        "scope": "京张高铁指定G车，包装后三边和大于130厘米的纯人力自行车须在12306出行服务预约付费",
+        "rule": "非折叠车拆前轮绑牢，折叠车折叠绑牢，均须装袋并核验车票及服务订单"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260520_4658391.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "京张高铁指定G车试点须在12306出行服务预约。拆前轮装袋，人工验票核车票及服务订单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "自行车随身行",
+        "京张高铁"
+      ]
+    },
+    {
+      "id": "cdx_t32.transport.bike_return",
+      "domain": "transport",
+      "subtopic": "rail_baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京张自行车装车袋下车后归还",
+      "title_en": "Returning the railway bike bag",
+      "summary_zh": "试点G7831和G7833示例列专用存放处，乘务员协助固定。到站须归还铁路提供的装车袋。",
+      "summary_en": "The pilot examples G7831 and G7833 provide bike spaces with crew assistance. Return the railway bag on arrival.",
+      "applicability": {
+        "who": "自行车随身行旅客",
+        "when": "京张自行车装车袋下车后归还",
+        "conditions": [
+          "试点G7831和G7833示例列专用存放处，乘务员协助固定"
+        ],
+        "limitations": [
+          "不保证现行车次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实际车厢",
+        "到站交还"
+      ],
+      "actionable_steps_en": [
+        "Check carriage",
+        "Return bag"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现行车次"
+      ],
+      "structured_facts": {
+        "scope": "试点G7831和G7833示例列专用存放处，乘务员协助固定",
+        "rule": "到站须归还铁路提供的装车袋"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260520_4658391.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "试点G7831和G7833示例列专用存放处，乘务员协助固定。到站须归还铁路提供的装车袋。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "自行车随身行",
+        "崇礼"
+      ]
+    }
+  ]
+}

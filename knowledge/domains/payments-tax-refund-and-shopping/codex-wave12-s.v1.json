@@ -365,8 +365,8 @@
       "update_cadence": "monthly",
       "title_zh": "武汉几家店分开购物，能一起拿到武商梦时代办理吗",
       "title_en": "Taking several Wuhan forms to Dream Plaza",
-      "summary_zh": "武汉税务明确集中点可以受理本市一般退税商店及即买即退商店开出的申请单。武商梦时代在武昌区武珞路598号一楼A区服务台，可先咨询 027-87490675。",
-      "summary_en": "Central counters can review forms from both ordinary and instant-refund stores in Wuhan. Dream Plaza lists its Zone A service desk on level 1, 598 Wuluo Road, Wuchang. The published contact is 027-87490675.",
+      "summary_zh": "武汉集中退付点可核对本市一般退税商店及即买即退商店开出的申请单。武商梦时代集中退付点在武昌区武珞路598号一楼A区服务台。",
+      "summary_en": "Wuhan’s central refund points can review forms from regular and instant-refund shops in the city. The Dream Plaza desk is in Zone A on level 1, 598 Wuluo Road, Wuchang.",
       "applicability": {
         "who": "在武汉多家退税商店购物、尚未预领的旅客",
         "when": "准备集中申领预付款时",
@@ -392,15 +392,21 @@
         "directory_date": "2025-11-18",
         "network_relisted": "2026-10-08",
         "desk": "武珞路598号1楼A区",
-        "contact": "027-87490675",
+        "contact": null,
         "eligible_forms": "武汉市一般及即买即退商店申请单"
       },
       "sources": [
         {
-          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/W020251118349257656623_ORIGIN.png",
-          "publisher": "武汉税务（武汉市商务局发布的中英退付点表）",
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251119_2679875.shtml",
+          "publisher": "武汉市商务局",
           "tier": "S1",
-          "excerpt": "中英表列五处办理区域和电话。"
+          "excerpt": "武商梦时代一楼A区服务台设即买即退集中退付点。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/tzgg/202506/P020250618714809636452.pdf#page=1",
+          "publisher": "武汉市商务局",
+          "tier": "S1",
+          "excerpt": "武商梦时代项目地址为武珞路598号。"
         },
         {
           "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251118_2679306.shtml",
@@ -412,7 +418,7 @@
           "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
           "publisher": "武汉市商务局",
           "tier": "S1",
-          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
+          "excerpt": "2026年10月仍列五处集中点，需复核实际门店及材料。"
         },
         {
           "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
