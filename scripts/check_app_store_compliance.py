@@ -71,6 +71,10 @@ MIGRATION_UNREGISTERED_ALLOWLIST: dict[str, str] = {
     'cj_live_pulse_summary': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
     'cj_live_pulse_anomalies': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
     'cj_live_pulse_admin_audit': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
+    'cj_proactive_device_tokens': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
+    'cj_proactive_preferences': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
+    'cj_proactive_events': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
+    'cj_proactive_advisories': '0087_proactive_2_0.sql (#2969 staged Proactive 2.0, default off)',
 }
 
 # Non-content / irreversible fence / bounded cleanup-control / retention-purged tables that intentionally

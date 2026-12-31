@@ -1146,11 +1146,8 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
             with pg_suites.cluster('proactive0087', port=55497, role='cj_migrate', root=tmpdir) as cfg:
                 with psycopg.connect(**cfg, autocommit=True) as conn:
                     migrations = migrate.load()
+                    self.assertGreaterEqual(migrations[-1]['version'], 87)
                     migrate.up(conn, migrations, migrations[-1]['version'])
-
-                    # Apply 0087 on top of 0001..0085
-                    with conn.transaction():
-                        conn.execute(MIGRATION_UP.read_text(encoding='utf-8'))
 
                     scope_a = 'local:https://local.g2c.invalid:proactive-a'
                     scope_b = 'local:https://local.g2c.invalid:proactive-b'
@@ -1191,7 +1188,8 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
                             """,
                             (eid_a, scope_a),
                         )
-                        # Zero-PII DB trigger rejects nested snake_case, camelCase, zero-width, Chinese keys & scalar PII values
+                        # Zero-PII DB trigger rejects nested snake_case, camelCase, NFKC fullwidth, spaced/tabbed,
+                        # zero-width, Chinese keys & NFKC/raw scalar PII values
                         for bad_json in (
                             '{"nested":{"room_number":"1208"}}',
                             '{"nested":{"roomNumber":"1208"}}',
@@ -1200,10 +1198,17 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
                             '{"nested":{"fullName":"Jane"}}',
                             '{"nested":{"dob":"1990-01-01"}}',
                             '{"nested":{"房\u200b号":"808"}}',
+                            '{"nested":{"房 号":"808"}}',
+                            '{"nested":{"ｒｏｏｍ ｎｕｍｂｅｒ":"1208"}}',
+                            '{"nested":{"  Passport\\tNumber  ":"E123"}}',
+                            '{"nested":{"Ｐａｓｓｐｏｒｔ\u200b Ｎｏ":"E123"}}',
+                            '{"nested":{"Guest Name":"Jane"}}',
                             '{"note":"contact alice@example.com"}',
+                            '{"note":"ｕｓｅｒ＠ｅｘａｍｐｌｅ．ｃｏｍ"}',
                             '{"note":"LPA:1$smdp.example.com$ABC"}',
                             '{"note":"89860012345678901234"}',
                             '{"note":"call 138-0013-8000"}',
+                            '{"note":"１３８００１３８０００"}',
                         ):
                             with self.assertRaises(psycopg.errors.CheckViolation):
                                 with conn.transaction():

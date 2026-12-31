@@ -220,8 +220,8 @@ BEGIN
         END IF;
     END IF;
 
-    -- Fail-closed Zero-PII check over top-level and nested object keys (camelCase + zero-width normalized)
-    -- and scalar string values (email / LPA / ICCID / CN mobile).
+    -- Fail-closed Zero-PII check over top-level and nested object keys (NFKC + zero-width + whitespace + camelCase)
+    -- and scalar string values (NFKC + zero-width normalized email / LPA / ICCID / CN mobile).
     WITH RECURSIVE nodes(val) AS (
         SELECT NEW.payload_json
         UNION ALL
@@ -241,11 +241,19 @@ BEGIN
         SELECT pg_catalog.lower(
             pg_catalog.regexp_replace(
                 pg_catalog.regexp_replace(
-                    pg_catalog.regexp_replace(
-                        kv.key,
-                        '[[:space:][:cntrl:]\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u034F\u00AD]+',
-                        '',
-                        'g'
+                    pg_catalog.btrim(
+                        pg_catalog.regexp_replace(
+                            pg_catalog.regexp_replace(
+                                pg_catalog.normalize(kv.key, 'NFKC'),
+                                '[\u0001-\u0008\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u034F\u00AD]+',
+                                '',
+                                'g'
+                            ),
+                            '[[:space:]]+',
+                            '_',
+                            'g'
+                        ),
+                        '_'
                     ),
                     '([A-Z]+)([A-Z][a-z])',
                     '\1_\2',
@@ -263,7 +271,7 @@ BEGIN
     SELECT k INTO bad_key
     FROM norm_keys
     WHERE k ~ '(^|[_.-])(passport|passport_no|passport_number|passport_id|national_id|id_number|card_number|credit_card|debit_card|pan|cvv2?|cvc2?|phone|mobile|tel|telephone|email|room_no|room_number|hotel_room|guest_name|full_name|passenger_name|real_name|dob|date_of_birth|birth_date|birthday|pnr|confirmation_code|booking_ref|iccid|imsi|lpa|lpa_payload|allergy|dosage_advice|prescription|private_note|seat_number|coach_number)($|[_.-])'
-       OR k ~ '(房号|房间号|客房号|护照号|身份证号|手机号|联系电话|银行卡号)'
+       OR pg_catalog.replace(k, '_', '') ~ '(房号|房间号|客房号|护照号|身份证号|手机号|联系电话|银行卡号)'
     LIMIT 1;
 
     IF bad_key IS NOT NULL THEN
@@ -289,7 +297,7 @@ BEGIN
     ),
     scalar_vals(v) AS (
         SELECT pg_catalog.regexp_replace(
-            nodes.val #>> '{}',
+            pg_catalog.normalize(nodes.val #>> '{}', 'NFKC'),
             '[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u034F\u00AD]+',
             '',
             'g'
