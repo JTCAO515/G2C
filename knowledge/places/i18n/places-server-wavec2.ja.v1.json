@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "ja",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_gl_chongshan_rice_noodles": {
+      "name": "崇善米粉（正陽歩行街本店）",
+      "aliases": [
+        "崇善米粉 桂林"
+      ],
+      "intro_short": "象鼻山や正陽歩行街すぐの老舗桂林ビーフン店。手軽に本場の味を楽しめます。",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_chunji_roast_goose": {
+      "name": "椿記焼鵝（中山店）",
+      "aliases": [
+        "椿記焼鵝 桂林"
+      ],
+      "intro_short": "パリパリ皮のローストグースで有名な桂林屈指の名店。両江四湖すぐそば。",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_kali_mirch_yangshuo": {
+      "name": "カリ・ミルチ インド＆ハラル料理（陽朔西街）",
+      "aliases": [
+        "陽朔ハラル料理"
+      ],
+      "intro_short": "陽朔西街近くで英語が通じるハラル・ベジタリアン対応の本格インド料理店。",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_lijiang_waterfall_hotel": {
+      "name": "桂林漓江大瀑布飯店",
+      "aliases": [
+        "漓江ウォーターフォールホテル"
+      ],
+      "intro_short": "日月双塔と象鼻山に隣接する桂林中心部のランドマーク5つ星ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_yangshuo_mountain_retreat": {
+      "name": "陽朔マウンテン・リトリート（遇龍河畔）",
+      "aliases": [
+        "陽朔河畔リゾート"
+      ],
+      "intro_short": "遇龍河のカルスト絶景に建つ海外客に人気のエコ・ブティックホテル。英語対応万全。",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_chi_lin_vegetarian": {
+      "name": "志蓮浄苑・龍門楼（精進料理）",
+      "aliases": [
+        "南蓮園池 精進料理"
+      ],
+      "intro_short": "南蓮園池の滝の裏に佇む静謐な中華精進料理店。英語メニューと国際カード対応。",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_cordis_hong_kong": {
+      "name": "コーディス香港（旺角）",
+      "aliases": [
+        "香港コーディスホテル"
+      ],
+      "intro_short": "旺角駅とランガムプレイスに直結する5つ星ホテル。九龍散策や高速鉄道利用に便利。",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_four_seasons_hk": {
+      "name": "フォーシーズンズホテル香港",
+      "aliases": [
+        "香港フォーシーズンズ"
+      ],
+      "intro_short": "香港駅とIFCモールに直結するビクトリア・ハーバー沿いの最高級ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_islamic_centre_canteen": {
+      "name": "イスラムセンター食堂（湾仔ハラル点心）",
+      "aliases": [
+        "湾仔ハラル飲茶"
+      ],
+      "intro_short": "香港政府観光局推奨のハラル認証広東点心レストラン。英語対応も安心。",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_tim_ho_wan_fuk_wing": {
+      "name": "添好運（ティム・ホー・ワン）深水埗店",
+      "aliases": [
+        "ティムホーワン香港"
+      ],
+      "intro_short": "チャーシューメロンパンで名高い香港の本格点心専門店。英語メニューあり。",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_beilai_shun_halal": {
+      "name": "北来順ハラル飯店（ハルビン道外）",
+      "aliases": [
+        "北来順 ハルビン"
+      ],
+      "intro_short": "ハルビン清真寺近くの老舗ハラル店。極寒の冬に温まる銅鍋ラムしゃぶしゃぶが絶品。",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_huamei_western": {
+      "name": "華梅西餐庁（中央大街本店）",
+      "aliases": [
+        "華梅ロシア料理 ハルビン"
+      ],
+      "intro_short": "1925年創業のハルビン老舗ロシア料理店。ボルシチや壺焼きビーフが名物。",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_jw_marriott_harbin": {
+      "name": "JWマリオットホテル・ハルビンリバーノース",
+      "aliases": [
+        "ハルビンJWマリオット"
+      ],
+      "intro_short": "松北区に位置するマリオット最高級ホテル。氷雪大世界や太陽島へ車で約15〜20分。",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_laochujia_guobaorou": {
+      "name": "老厨家（鍋包肉発祥の老舗）",
+      "aliases": [
+        "老厨家 ハルビン"
+      ],
+      "intro_short": "東北名物・鍋包肉（甘酢豚唐揚げ）を生み出した一族が営む百年老舗レストラン。",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_sofitel_harbin": {
+      "name": "ソフィテル・ハルビン",
+      "aliases": [
+        "ハルビン ソフィテル"
+      ],
+      "intro_short": "アコー系国際5つ星ホテル。厳冬期も快適な暖房と英語コンシェルジュを完備。",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_amayi_naxi": {
+      "name": "阿媽意ナシ族料理（麗江大研古城）",
+      "aliases": [
+        "阿媽意 麗江"
+      ],
+      "intro_short": "麗江古城の伝統的な中庭で味わうナシ族の塩漬けスペアリブ鍋と郷土料理。",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_hyatt_jinmao_lijiang": {
+      "name": "金茂ホテル麗江（ハイアット・アンバウンド）",
+      "aliases": [
+        "麗江金茂ハイアット"
+      ],
+      "intro_short": "玉龍雪山を正面に望み束河古鎮に隣接するハイアット系ラグジュアリーリゾート。",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_pullman_lijiang": {
+      "name": "プルマン麗江リゾート＆スパ",
+      "aliases": [
+        "麗江プルマン"
+      ],
+      "intro_short": "束河古鎮入口に佇むアコー系ヴィラ型リゾート。玉龍雪山の絶景と英語対応完備。",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yixiang_halal": {
+      "name": "伊香清真園（麗江ハラル料理）",
+      "aliases": [
+        "麗江ハラルレストラン"
+      ],
+      "intro_short": "古城大水車近くでムスリム旅行者も安心のハラル牛肉鍋・羊串焼き専門店。",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yunxueli_naxi": {
+      "name": "雲雪麗レストラン（麗江古城・木府店）",
+      "aliases": [
+        "雲雪麗 麗江"
+      ],
+      "intro_short": "木府すぐそばの人気雲南料理店。雪山魚と天然キノコの鶏スープが名物。",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_albergue_1601": {
+      "name": "アルベルゲ1601（ポルトガル料理）",
+      "aliases": [
+        "婆仔屋1601 マカオ"
+      ],
+      "intro_short": "築100年の歴史的洋館中庭で楽しむ本格ポルトガル料理。英語対応・国際カード可。",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_loulan_halal": {
+      "name": "楼蘭ハラルレストラン（マカオ）",
+      "aliases": [
+        "マカオ楼蘭イスラム料理"
+      ],
+      "intro_short": "マカオ政府観光局掲載のハラル認証店。ラム串焼きや手打ち麺が好評。",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_mgm_cotai": {
+      "name": "MGMコタイ（マカオ）",
+      "aliases": [
+        "美獅美高梅"
+      ],
+      "intro_short": "コタイ地区の象徴的な統合型リゾート。空港・フェリー・出入境ゲートへの無料シャトル完備。",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_sofitel_macau": {
+      "name": "ソフィテル・マカオ・アット・ポンテ16",
+      "aliases": [
+        "マカオ ソフィテル"
+      ],
+      "intro_short": "世界遺産エリア徒歩圏内のフランス系5つ星ホテル。旧市街散策に最適。",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_wong_chi_kei_largo_senado": {
+      "name": "黄枝記（ウォン・チー・ケイ）セナド広場店",
+      "aliases": [
+        "黄枝記 マカオ"
+      ],
+      "intro_short": "1946年創業の老舗広東竹昇麺と蟹粥の名店。世界遺産のセナド広場すぐ。",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_chuange_fish_dumplings": {
+      "name": "船歌魚水餃子（青島万象城店）",
+      "aliases": [
+        "船歌魚水餃子 青島"
+      ],
+      "intro_short": "イカ・サワラなど青島名物の4色海鮮水餃子で知られる人気レストラン。",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_kaihai_seafood": {
+      "name": "開海・紅島海鮮エビ水餃子（新湛路店）",
+      "aliases": [
+        "開海海鮮 青島"
+      ],
+      "intro_short": "明朗会計で地元に愛される青島海鮮料理店。アサリ炒めや大エビ水餃子が絶品。",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_mgm_qingdao": {
+      "name": "MGM青島（嶗山区）",
+      "aliases": [
+        "青島MGMホテル"
+      ],
+      "intro_short": "石老人ビーチと嶗山方面に近い国際ラグジュアリーリゾートホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_tsingtao_1903_bar": {
+      "name": "TSINGTAO 1903 ビアバー（登州路旗艦店）",
+      "aliases": [
+        "青島ビール1903バー"
+      ],
+      "intro_short": "青島ビール博物館隣の公式ビアバー。新鮮な無濾過生ビールと英語メニューを提供。",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_westin_qingdao": {
+      "name": "ウェスティン青島",
+      "aliases": [
+        "青島ウェスティン"
+      ],
+      "intro_short": "五四広場と地下鉄2・3号線から徒歩圏内の国際5つ星ホテル。高層階からの海景が魅力。",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_diadi_coconut_chicken": {
+      "name": "嗲嗲のココナッツチキン鍋（三亜）",
+      "aliases": [
+        "三亜ココナッツチキン"
+      ],
+      "intro_short": "新鮮な生ココナッツジュースで文昌鶏を煮込む、辛さゼロで爽やかな三亜名物鍋。",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_edition_sanya": {
+      "name": "ザ・三亜エディション（海棠湾）",
+      "aliases": [
+        "三亜エディション"
+      ],
+      "intro_short": "プライベートオーシャンを備えるマリオット系デザインリゾート。免税城至近。",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_huixin_halal": {
+      "name": "回新村ハラルグルメ街（三亜鳳凰鎮）",
+      "aliases": [
+        "三亜回新ハラル"
+      ],
+      "intro_short": "三亜鳳凰空港近くの歴史ある回族エリア。ハラル牛肉麺やハラル海鮮が充実。",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_mandarin_oriental_sanya": {
+      "name": "マンダリン オリエンタル三亜（珊瑚湾）",
+      "aliases": [
+        "三亜マンダリンオリエンタル"
+      ],
+      "intro_short": "1.2kmのプライベートビーチを擁する最高級リゾート。大東海へも車で約10分。",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_qiongxiangge_hainan": {
+      "name": "瓊郷閣・海南料理（三亜湾店）",
+      "aliases": [
+        "瓊郷閣 三亜"
+      ],
+      "intro_short": "文昌鶏やココナッツご飯など本格海南料理で高評価の三亜人気レストラン。",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_cai_lin_ji_hubuxiang": {
+      "name": "蔡林記 熱乾麺（戸部巷旗艦店）",
+      "aliases": [
+        "蔡林記 武漢"
+      ],
+      "intro_short": "1928年創業の武漢名物・熱乾麺（ごまダレ混ぜ麺）の老舗。黄鶴楼徒歩圏内。",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_guiyuan_vegetarian": {
+      "name": "帰元禅寺 素菜館（精進料理）",
+      "aliases": [
+        "帰元寺 精進料理"
+      ],
+      "intro_short": "漢陽の古刹・帰元禅寺境内にある穏やかな仏教精進料理レストラン。",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_hujin_chu_cuisine": {
+      "name": "湖錦酒楼（武漢湖北料理）",
+      "aliases": [
+        "湖錦酒楼 武漢"
+      ],
+      "intro_short": "武昌魚の蒸し物やレンコンと豚スペアリブのスープで有名な武漢の本格湖北料理店。",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_shangri_la_wuhan": {
+      "name": "シャングリ・ラ武漢",
+      "aliases": [
+        "武漢シャングリラ"
+      ],
+      "intro_short": "漢口中心部・香港路駅すぐの老舗国際5つ星ホテル。漢口駅や空港への移動も快適。",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_westin_wuhan_wuchang": {
+      "name": "ウェスティン武漢武昌",
+      "aliases": [
+        "武漢ウェスティン"
+      ],
+      "intro_short": "長江を一望するマリオット系5つ星ホテル。黄鶴楼や湖北省博物館へ好アクセス。",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_hualuxe_haicang": {
+      "name": "ホワリュクス・アモイ海滄（IHG）",
+      "aliases": [
+        "アモイ海滄 華邑ホテル"
+      ],
+      "intro_short": "コロンス島を望むIHG系オーシャンビュー5つ星ホテル。嵩嶼埠頭至近。",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_linjia_minnan": {
+      "name": "臨家閩南菜（環島路店）",
+      "aliases": [
+        "臨家 アモイ閩南料理"
+      ],
+      "intro_short": "生姜鴨や牡蠣オムレツなど本格閩南料理で定評のあるアモイの人気店。",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_nanputuo_vegetarian": {
+      "name": "南普陀寺 素菜館（普照楼）",
+      "aliases": [
+        "南普陀寺 精進料理"
+      ],
+      "intro_short": "南普陀寺境内にある百年以上の歴史を誇る名門仏教精進料理レストラン。",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_pan_pacific_xiamen": {
+      "name": "パンパシフィック・アモイ",
+      "aliases": [
+        "アモイ パンパシフィック"
+      ],
+      "intro_short": "篔簹湖とコロンス島行きフェリー乗り場に近い国際5つ星ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_yanyu_minnan": {
+      "name": "宴遇・福建薈館（アモイ万象城店）",
+      "aliases": [
+        "宴遇 アモイ"
+      ],
+      "intro_short": "ミシュラン選出の洗練された福建料理レストラン。万象城内で国際カード対応。",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_fu_zheng_yi_sanxiaguo": {
+      "name": "富正毅三下鍋（天門山ロープウェイ店）",
+      "aliases": [
+        "富正毅 張家界"
+      ],
+      "intro_short": "天門山ロープウェイ乗り場すぐの土家族名物「三下鍋」老舗。辛さ調整可能。",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_huatian_hotel": {
+      "name": "張家界華天大酒店（市内・天門山エリア）",
+      "aliases": [
+        "張家界華天ホテル"
+      ],
+      "intro_short": "荷花空港・高速鉄道西駅・天門山ロープウェイへのアクセスが良い市内5つ星ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_muslim_halal_wulingyuan": {
+      "name": "武陵源ハラル伊蘭レストラン",
+      "aliases": [
+        "武陵源ハラル料理"
+      ],
+      "intro_short": "張家界国家森林公園の拠点・武陵源にある安心のハラル牛肉麺・新疆料理店。",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_qinghe_jinjiang": {
+      "name": "張家界青和錦江国際ホテル（武陵源）",
+      "aliases": [
+        "青和錦江 張家界"
+      ],
+      "intro_short": "張家界国家森林公園東門から車で約5分の老舗5つ星ガーデンリゾート。",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_tujia_suoxi_shanzhai": {
+      "name": "索渓山寨 土家族料理（武陵源店）",
+      "aliases": [
+        "索渓山寨 張家界"
+      ],
+      "intro_short": "武陵源東門近くの人気土家族料理店。岩耳と地鶏の優しいスープが好評。",
+      "review_status": "ai_draft"
+    }
+  }
+}

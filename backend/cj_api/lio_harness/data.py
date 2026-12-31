@@ -538,6 +538,7 @@ class ModelRequest:
     step: int = 0
     purpose: str = 'answer'  # 'answer' | 'route'
     no_think: bool = False  # #2505: True only when strict allowlist no_think_admissible + CJ_LIO_NO_THINK=1 on attempt 0
+    model_id: str | None = None  # [Harness-KB-3] (#2969): tiered DashScope Qwen override when CJ_LIO_HARNESS_TIERED_QWEN=1
 
 
 @dataclass(frozen=True)

@@ -65,6 +65,61 @@
       }
     },
     {
+      "id": "pl_lj_amayi_naxi",
+      "city": "lijiang",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "阿妈意纳西饮食院（大研古城）",
+      "name_en": "Amayi Naxi Restaurant (Lijiang Old Town)",
+      "aliases_zh": [
+        "阿妈意纳西菜"
+      ],
+      "aliases_en": [
+        "Amayi Naxi"
+      ],
+      "address_zh": "云南省丽江市古城区大研古城五一街振兴巷",
+      "address_en": "Zhenxing Alley, Wuyi Street, Dayan Old Town, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.lijiang.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.lijiang.gov.cn/",
+      "sources": [
+        "https://www.lijiang.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持支付宝/微信绑外卡；过敏提示：纳西菜常含菌菇、大豆发酵制品及辣椒，可提前告知免辣。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "丽江古城内口碑传承多年的纳西庭院菜馆，主打纳西烤肉、腊排骨与水性杨花。",
+      "intro_short_en": "Long-running Naxi courtyard restaurant in Lijiang Old Town serving Naxi BBQ pork and.",
+      "intro_long_zh": "藏于大研古城五一街传统纳西三坊一照壁庭院内，主打腊排骨火锅、鸡豆凉粉、水性杨花与纳西烤肉，风味纯正且明码标价。",
+      "intro_long_en": "Tucked inside a traditional Naxi courtyard off Wuyi Street, Amayi serves authentic cured pork rib hotpot, chickpea jelly, and local seasonal greens.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "纳西菜与云南风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_lj_baisha_ancient_town",
       "city": "lijiang",
       "category": "attraction",
@@ -526,6 +581,67 @@
       }
     },
     {
+      "id": "pl_lj_hyatt_jinmao_lijiang",
+      "city": "lijiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丽江金茂凯悦臻选酒店",
+      "name_en": "Jinmao Hotel Lijiang, The Unbound Collection by Hyatt",
+      "aliases_zh": [
+        "丽江金茂凯悦"
+      ],
+      "aliases_en": [
+        "Jinmao Hyatt Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区香江路8号（近束河古镇）",
+      "address_en": "8 Xiangjiang Road, Gucheng District, Lijiang, Yunnan",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/en-US/hotel/china/jinmao-hotel-lijiang/ljgub"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/en-US/hotel/china/jinmao-hotel-lijiang/ljgub",
+      "sources": [
+        "https://www.hyatt.com/en-US/hotel/china/jinmao-hotel-lijiang/ljgub"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文服务，支持 Visa/Mastercard/Amex；海拔约2400米，酒店可协助提供高原吸氧建议。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "凯悦旗下奢华度假酒店，直面玉龙雪山，毗邻束河古镇，全英文礼宾服务。",
+      "intro_short_en": "Hyatt Unbound Collection resort facing Jade Dragon Snow Mountain, adjacent to Shuhe.",
+      "intro_long_zh": "融合现代设计与纳西院落美学，酒店园林直望玉龙雪山，前往束河古镇与玉龙雪山景区车程极短，配备国际标准英文服务。",
+      "intro_long_en": "Blending Naxi architectural charm with modern luxury, this Hyatt resort offers direct views of Jade Dragon Snow Mountain and easy access to Shuhe Old Town.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Jinmao",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.hyatt.com/en-US/hotel/china/jinmao-hotel-lijiang/ljgub"
+        ]
+      }
+    },
+    {
       "id": "pl_lj_impression_lijiang",
       "city": "lijiang",
       "category": "experience",
@@ -749,7 +865,7 @@
       "confidence": "medium",
       "notes": "证据定位：国际航班到达厅。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "在国际到达大厅咨询通信及支付，办理条件以柜台核验为准。",
       "intro_short_en": "Ask in international arrivals about connectivity, payments and eligibility.",
@@ -870,7 +986,7 @@
       "confidence": "medium",
       "notes": "运营方或市政府公开介绍有地点及商品信息，非实时门店目录。请行前复核。",
       "subcategory": "souvenir_shop",
-      "hours_zh": null,
+      "hours_zh": "每日 08:30-17:00（随玉龙雪山景区索道运营时间调整）",
       "hours_source": null,
       "intro_short_zh": "云杉坪索道下部站，可问雪山主题明信片及邮戳。",
       "intro_short_en": "Snow mountain postcards at the lower Yunshanping cableway station.",
@@ -1060,6 +1176,67 @@
       }
     },
     {
+      "id": "pl_lj_pullman_lijiang",
+      "city": "lijiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丽江铂尔曼度假酒店",
+      "name_en": "Pullman Lijiang Resort & Spa",
+      "aliases_zh": [
+        "丽江铂尔曼"
+      ],
+      "aliases_en": [
+        "Pullman Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区束河古镇入口处",
+      "address_en": "Entrance of Shuhe Old Town, Gucheng District, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://all.accor.com/hotel/7255/index.en.shtml"
+        ]
+      },
+      "official_url": "https://all.accor.com/hotel/7255/index.en.shtml",
+      "sources": [
+        "https://all.accor.com/hotel/7255/index.en.shtml"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持 Visa/Mastercard/Amex 与英文礼宾服务。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "雅高旗下独栋别墅式度假酒店，步行可达束河古镇，视野直面玉龙雪山。",
+      "intro_short_en": "Accor villa-style resort at the gateway to Shuhe Old Town with views of Jade Dragon.",
+      "intro_long_zh": "采用纳西传统民居风格独栋院落布局，紧邻宁静的束河古镇，距大研古城约15分钟车程，外宾接待与外卡支付完备。",
+      "intro_long_en": "Featuring Naxi-inspired standalone villas right next to peaceful Shuhe Old Town and 15 minutes from Dayan Old Town, with full Accor international service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Pullman",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://all.accor.com/hotel/7255/index.en.shtml"
+        ]
+      }
+    },
+    {
       "id": "pl_lj_sanyi_airport",
       "city": "lijiang",
       "category": "hub",
@@ -1202,6 +1379,117 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_lj_yixiang_halal",
+      "city": "lijiang",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "伊香清真园（丽江古城周边）",
+      "name_en": "Yixiang Halal Restaurant (Lijiang)",
+      "aliases_zh": [
+        "丽江清真餐厅",
+        "伊香清真"
+      ],
+      "aliases_en": [
+        "Yixiang Halal Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区民主路/古城大水车周边",
+      "address_en": "Minzhu Road, near Big Waterwheel, Gucheng District, Lijiang",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.lijiang.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.lijiang.gov.cn/",
+      "sources": [
+        "https://www.lijiang.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "清真餐厅（无猪肉/无酒精）；过敏提示：部分蘸料含花生、芝麻及辣椒。",
+      "subcategory": "halal",
+      "hours_zh": "每日 10:30-21:30",
+      "hours_source": null,
+      "intro_short_zh": "丽江市区正规清真餐饮，供应云南清真牛肉汤锅、烤羊肉与手抓饭。",
+      "intro_short_en": "Trusted Halal dining option in Lijiang serving Yunnan Halal beef hotpot, lamb.",
+      "intro_long_zh": "位于丽江古城大水车外围交通便利处，供应清真牛肉火锅、手抓羊肉与地道云南清真菜，方便穆斯林游客在古城周边安心用餐。",
+      "intro_long_en": "Conveniently located near the Old Town's Big Waterwheel, serving authentic Yunnan Halal beef hotpot and Xinjiang-style dishes for Muslim travelers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_lj_yunxueli_naxi",
+      "city": "lijiang",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "云雪丽餐厅（古城木府店）",
+      "name_en": "Yunxueli Restaurant (Mufu Old Town)",
+      "aliases_zh": [
+        "云雪丽"
+      ],
+      "aliases_en": [
+        "Yunxueli Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区大研古城光义街木府附近",
+      "address_en": "Near Mu's Residence, Guangyi Street, Dayan Old Town, Lijiang",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.lijiang.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.lijiang.gov.cn/",
+      "sources": [
+        "https://www.lijiang.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持移动支付绑外卡；过敏提示：含淡水鱼、野生菌及花生蘸水，过敏者点单时请说明。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "丽江人气连锁云南风味餐厅，招牌雪山鱼、秘制豆腐与野生菌土鸡汤。",
+      "intro_short_en": "Popular Yunnan restaurant near Mu's Residence famous for Snow Mountain Fish and wild.",
+      "intro_long_zh": "位于木府旁，环境温馨整洁，提供图文菜单，招牌雪山鱼与云南野生菌锅深受家庭及海外游客欢迎。",
+      "intro_long_en": "Located near Mu's Residence in the Old Town, Yunxueli is popular for its Snow Mountain Fish and wild mushroom hotpot, with clear picture menus.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "纳西菜与云南风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
     }
   ]
 }

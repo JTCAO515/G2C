@@ -455,6 +455,8 @@ class WorkerModel:
         no_think_opt = ({'no_think': bool(getattr(request, 'no_think', False))} if 'no_think' in model_fields else {})
         thinking_out = {}
         thinking_opt = ({'thinking_out': thinking_out} if 'thinking_out' in model_fields else {})
+        model_override = getattr(request, 'model_id', None)
+        model_opt = ({'model_override': model_override} if model_override is not None and 'model_override' in model_fields else {})
         filtered = getattr(provider, 'content_filtered', None)
         # First, as on the old chain, and before the fence below reads them. Added here and not in the harness context, so
         # every call of the turn has them and the turn's own trace never holds them.
@@ -485,7 +487,7 @@ class WorkerModel:
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
             turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
             harness_place_labels=True, reask_settled=empty_reask_enabled(),
-            **({'harness_trip_edit': True} if self.trip_edit else {}), **optional, **named, **no_think_opt, **thinking_opt))
+            **({'harness_trip_edit': True} if self.trip_edit else {}), **optional, **named, **no_think_opt, **thinking_opt, **model_opt))
         text, called = [], False
         try:
             with closing(chunks):

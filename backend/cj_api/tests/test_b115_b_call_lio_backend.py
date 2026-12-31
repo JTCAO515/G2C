@@ -1201,7 +1201,7 @@ class TestHarnessV4ToolBridgeAndDualChannel(unittest.TestCase):
 class Test15CityAudioGuideContextAndSummaryCard(unittest.TestCase):
     def test_all_15_cities_and_8_languages_load_verified_context(self) -> None:
         corpus = load_kb33_audio_guide_corpus()
-        self.assertEqual(len(corpus.city_packs), 15)
+        self.assertEqual(len(corpus.city_packs), 20)
         for city, pack in corpus.city_packs.items():
             tour = pack.tours[0]
             wp = tour.waypoints[0]

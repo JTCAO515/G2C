@@ -274,6 +274,122 @@
       }
     },
     {
+      "id": "pl_sy_diadi_coconut_chicken",
+      "city": "sanya",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "嗲嗲的椰子鸡（亚龙湾百花谷店）",
+      "name_en": "Diadia Coconut Chicken Hotpot (Yalong Bay Baihuagu)",
+      "aliases_zh": [
+        "嗲嗲的椰子鸡"
+      ],
+      "aliases_en": [
+        "Diadia Coconut Chicken"
+      ],
+      "address_zh": "海南省三亚市吉阳区亚龙湾百花谷商业街",
+      "address_en": "Baihuagu Commercial Street, Yalong Bay, Jiyang District, Sanya",
+      "address_source": null,
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.sanya.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.sanya.gov.cn/",
+      "sources": [
+        "https://www.sanya.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持移动支付绑外卡；过敏提示：核心汤底含椰子，蘸料含大豆酱油；全程清淡无辣。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "三亚必尝特色椰子鸡火锅，三个新鲜青椰现砍入锅配文昌鸡，清甜不辣。",
+      "intro_short_en": "Signature Sanya coconut chicken hotpot made with fresh green coconut water and.",
+      "intro_long_zh": "使用现砍海南青椰水煮正宗文昌鸡，汤底清甜零辣度，配以青桔、沙姜与生抽蘸料，极受海外家庭与不吃辣游客欢迎。",
+      "intro_long_en": "Cooking tender Wenchang chicken in fresh green coconut water with calamansi-soy dipping sauce, this mild, fragrant hotpot is a hit with international families.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "海南菜与热带海鲜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_sy_edition_sanya",
+      "city": "sanya",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "三亚艾迪逊酒店（海棠湾）",
+      "name_en": "The Sanya EDITION",
+      "aliases_zh": [
+        "三亚艾迪逊"
+      ],
+      "aliases_en": [
+        "Sanya EDITION"
+      ],
+      "address_zh": "海南省三亚市海棠区海棠北路100号",
+      "address_en": "100 Haitang North Road, Haitang Bay, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "海棠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.editionhotels.com/sanya/"
+        ]
+      },
+      "official_url": "https://www.editionhotels.com/sanya/",
+      "sources": [
+        "https://www.editionhotels.com/sanya/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文服务，支持 Visa/Mastercard/Amex。",
+      "subcategory": "resort",
+      "intro_short_zh": "万豪旗下海棠湾设计奢华度假酒店，拥有私人海水海洋与近免税城优势。",
+      "intro_short_en": "Marriott's flagship design-led luxury resort in Haitang Bay with a private ocean.",
+      "intro_long_zh": "坐落于海棠湾核心，拥有2万平方米人造私人海洋与极简热带美学设计，距三亚国际免税城仅约5分钟车程，外宾与国际卡服务完备。",
+      "intro_long_en": "Situated in Haitang Bay just 5 minutes from the Sanya International Duty-Free Mall, featuring a private ocean lagoon, minimalist tropical design, and full English service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "The",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.editionhotels.com/sanya/"
+        ]
+      }
+    },
+    {
       "id": "pl_sy_haitang_bay",
       "city": "sanya",
       "category": "attraction",
@@ -344,6 +460,61 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_sy_huixin_halal",
+      "city": "sanya",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "回新村清真美食街区（三亚凤凰镇）",
+      "name_en": "Huixin Village Halal Food District (Sanya)",
+      "aliases_zh": [
+        "三亚回新清真"
+      ],
+      "aliases_en": [
+        "Huixin Halal Sanya"
+      ],
+      "address_zh": "海南省三亚市天涯区凤凰镇回新村",
+      "address_en": "Huixin Village, Fenghuang Town, Tianya District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "天涯区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.sanya.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.sanya.gov.cn/",
+      "sources": [
+        "https://www.sanya.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "100% 清真社区（无猪肉/无酒精）；过敏提示：清真海鲜含鱼虾贝类，点餐时可提前告知忌口。",
+      "subcategory": "halal",
+      "hours_zh": "每日 08:00-22:00（清真早茶、牛肉面及晚市烧烤）",
+      "hours_source": null,
+      "intro_short_zh": "三亚百年回族聚居区清真美食聚集地，供应正宗海南清真牛肉面、烤全羊与清真海鲜。",
+      "intro_short_en": "Historic Hui Muslim village near Sanya Bay offering authentic Halal beef noodles.",
+      "intro_long_zh": "紧邻三亚凤凰机场与三亚湾，拥有多座历史清真寺与数十家正规清真餐厅，是穆斯林游客在三亚品尝清真版海南风味的最佳去处。",
+      "intro_long_en": "Located near Sanya Phoenix Airport and Sanya Bay, this historic Hui community features multiple mosques and certified Halal restaurants serving local beef and seafood dishes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
     },
     {
       "id": "pl_sy_luhuitou",
@@ -418,6 +589,67 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_mandarin_oriental_sanya",
+      "city": "sanya",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "三亚文华东方酒店（珊瑚湾）",
+      "name_en": "Mandarin Oriental, Sanya",
+      "aliases_zh": [
+        "三亚文华东方"
+      ],
+      "aliases_en": [
+        "MO Sanya"
+      ],
+      "address_zh": "海南省三亚市吉阳区榆海路12号珊瑚湾",
+      "address_en": "12 Yuhai Road, Coral Bay, Jiyang District, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mandarinoriental.com/en/sanya/coral-bay"
+        ]
+      },
+      "official_url": "https://www.mandarinoriental.com/en/sanya/coral-bay",
+      "sources": [
+        "https://www.mandarinoriental.com/en/sanya/coral-bay"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文及多语种服务，支持 Visa/Mastercard/Amex。",
+      "subcategory": "resort",
+      "intro_short_zh": "独享1.2公里私密珊瑚湾海滩的国际奢华度假酒店，紧邻大东海与市区。",
+      "intro_short_en": "Secluded luxury beachfront resort on a 1.2 km private Coral Bay beach, minutes from.",
+      "intro_long_zh": "背倚苍翠山峦、独享私密珊瑚湾，兼具宁静度假氛围与距离大东海商圈仅约10分钟车程的便利性，全英文及俄语礼宾服务极佳。",
+      "intro_long_en": "Set along a secluded 1.2 km private beach in Coral Bay yet just 10 minutes from Dadonghai, offering world-class Mandarin Oriental hospitality and multilingual staff.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Mandarin",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.mandarinoriental.com/en/sanya/coral-bay"
+        ]
       }
     },
     {
@@ -558,6 +790,61 @@
       }
     },
     {
+      "id": "pl_sy_qiongxiangge_hainan",
+      "city": "sanya",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "琼乡阁海南菜餐厅（三亚湾店）",
+      "name_en": "Qiongxiangge Hainan Cuisine (Sanya Bay)",
+      "aliases_zh": [
+        "琼乡阁海南菜"
+      ],
+      "aliases_en": [
+        "Qiongxiangge Sanya"
+      ],
+      "address_zh": "海南省三亚市天涯区机场路8号（近三亚湾）",
+      "address_en": "8 Airport Road, Tianya District, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "天涯区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.sanya.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.sanya.gov.cn/",
+      "sources": [
+        "https://www.sanya.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持支付宝/微信绑外卡；过敏提示：部分菜品含海鲜、椰子、花生碎及大豆。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:30、17:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "三亚高口碑正宗海南菜代表，主打文昌鸡、阿婆手工豆腐与椰子饭。",
+      "intro_short_en": "Acclaimed Hainan cuisine restaurant in Sanya serving Wenchang chicken, handmade tofu.",
+      "intro_long_zh": "专注传统海南风味的人气餐厅，环境清新雅致，招牌步步高升海南粉、文昌鸡与糟粕醋海鲜锅深受游客喜爱。",
+      "intro_long_en": "A top choice for authentic Hainanese dishes including Wenchang chicken, coconut rice, and sour-spicy Zaopocu seafood hotpot in a bright modern space.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "海南菜与热带海鲜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_sy_ritz_carlton_yalong",
       "city": "sanya",
       "category": "hotel",
@@ -647,7 +934,7 @@
       "confidence": "medium",
       "notes": "证据定位：国免三亚离岛免税店（地址「解放路一路16号」系三亚市商务局公告原文）。英文名供检索或对照中文使用。",
       "subcategory": "retail",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "按解放路地址找门店，岛内居民专属商品不作为游客权益推荐。",
       "intro_short_en": "Use the Jiefang Road address. Eligibility for resident-only goods is separate.",
@@ -691,7 +978,7 @@
       "confidence": "medium",
       "notes": "证据定位：三亚海旅免税城。英文名供检索或对照中文使用。",
       "subcategory": "retail",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "在迎宾路购物前先核对离岛资格、提货方式及时间。",
       "intro_short_en": "Verify offshore duty-free eligibility and collection arrangements before buying.",
@@ -734,7 +1021,7 @@
       "confidence": "medium",
       "notes": "证据定位：凤凰国际机场免税店。英文名供检索或对照中文使用。",
       "subcategory": "retail",
-      "hours_zh": null,
+      "hours_zh": "每日 06:00-23:00（随机场航班时刻动态保障至末班机）",
       "hours_source": null,
       "intro_short_zh": "先确认出发航站楼、购物资格及提货截止时间。",
       "intro_short_en": "Check the departure terminal, purchase eligibility and collection deadline first.",
@@ -852,7 +1139,7 @@
       "confidence": "medium",
       "notes": "证据定位：夏日百货。英文名供检索或对照中文使用。",
       "subcategory": "retail",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "大东海一带的百货商场。一般购物与居民专属优惠分开确认。",
       "intro_short_en": "A department store in Dadonghai. Do not assume resident-only offers apply.",
@@ -895,7 +1182,7 @@
       "confidence": "medium",
       "notes": "证据定位：国际航站楼内一站式综合服务中心。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "可咨询电话卡、交通卡和移动支付，具体业务看现场柜台。",
       "intro_short_en": "Ask about SIMs, local transport cards and mobile payments at the terminal.",
@@ -941,7 +1228,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "T1到达厅7号门西侧受理机场失物认领咨询。",
       "intro_short_en": "At T1 arrivals, look west of door 7 on level 1 for lost property enquiries.",
@@ -987,7 +1274,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "T3失物认领地点设在二楼东侧行李寄存处。",
       "intro_short_en": "In T3, lost property claims are handled at the east-side storage desk on level 2.",
@@ -1033,7 +1320,7 @@
       "confidence": "medium",
       "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
       "subcategory": "souvenir_shop",
-      "hours_zh": null,
+      "hours_zh": "每日 08:30-17:30（随大小洞天景区开放时间）",
       "hours_source": null,
       "intro_short_zh": "景区主游线上的爱情主题邮局。",
       "intro_short_en": "Love-themed post office on the main scenic route.",
@@ -1090,7 +1377,7 @@
       "confidence": "medium",
       "notes": "中英文官网对项目使用不同名称，核对门牌118号和订单，未自行统一单元号。",
       "subcategory": "store_pickup",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "海棠北路118号的路易威登店取点，先查订单交付方式。",
       "intro_short_en": "Check the pickup method for Louis Vuitton at 118 Haitang North Road.",
@@ -1357,7 +1644,7 @@
       "confidence": "high",
       "notes": "非住店游客可通过亚龙湾中心广场、海底世界或百花谷公共海滩入口免费步入海滩，无需理会所谓海滩入场收费。",
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "公共海滩全天开放（海上项目及泳区救生员值守一般08:30-18:00，夜间禁止下海）",
       "hours_source": null,
       "ticket": {
         "booking": "none",

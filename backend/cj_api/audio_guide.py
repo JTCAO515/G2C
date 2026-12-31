@@ -70,6 +70,8 @@ AUDIO_GUIDE_CITIES: tuple[str, ...] = (
     'shenzhen',
     'xiamen',
     'wuhan',
+    'qingdao',
+    'sanya',
 )
 AUDIO_GUIDE_CITY_ADCODES: Mapping[str, str] = MappingProxyType({
     'beijing': '110000',
@@ -90,6 +92,8 @@ AUDIO_GUIDE_CITY_ADCODES: Mapping[str, str] = MappingProxyType({
     'shenzhen': '440300',
     'xiamen': '350200',
     'wuhan': '420100',
+    'qingdao': '370200',
+    'sanya': '460200',
 })
 
 EARTH_RADIUS_METERS = 6_371_000.0
@@ -119,6 +123,8 @@ AudioGuideCity = Literal[
     'shenzhen',
     'xiamen',
     'wuhan',
+    'qingdao',
+    'sanya',
 ]
 CoordinateSystem = Literal['gcj02', 'wgs84']
 TriggerStatus = Literal[
@@ -378,6 +384,8 @@ _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
     'www.lijiang.gov.cn',
     'wlt.hlj.gov.cn',
     'www.hrbicesnow.com',
+    'www.qingdao.gov.cn',
+    'www.visitsanya.com',
 ))
 
 _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS: frozenset[str] = _ALLOWED_OFFICIAL_URL_HOSTS | frozenset((
@@ -465,6 +473,11 @@ _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS: frozenset[str] = _ALLOWED_OFFICIAL_URL_HOST
     'www.harbin.gov.cn',
     'www.hlj.gov.cn',
     'www.news.cn',
+    'www.tsingtaomuseum.com',
+    'www.syluhuitou.com',
+    'park.ylwpark.com',
+    'www.wuzhizhou.com',
+    'www.nanshan.com',
 ))
 
 
@@ -2597,6 +2610,10 @@ FLAGSHIP_I18N_SIDECAR_GROUPS: tuple[tuple[str, frozenset[str]], ...] = (
         'tour_xm_kulangsu_harbour_heritage',
         'tour_wh_yellow_crane_chu_hankou',
     ))),
+    ('audio-waved2-qdsy', frozenset((
+        'tour_qd_old_town_coast',
+        'tour_sy_tropical_coast_culture',
+    ))),
 )
 FLAGSHIP_8LANG_TOUR_IDS: frozenset[str] = frozenset(
     tid for _, group_tours in FLAGSHIP_I18N_SIDECAR_GROUPS for tid in group_tours
@@ -2613,8 +2630,8 @@ TTS_LOCALE_BY_LANGUAGE: Mapping[str, str] = MappingProxyType({
 })
 
 _KB33_WIKIDATA_SOURCE_RE = re.compile(r'^wikidata:Q\d+$')
-_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh)_[a-z0-9_]+$')
-_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh)_[a-z0-9]+_[0-9]{2}$')
+_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$')
+_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9]+_[0-9]{2}$')
 _INTERNAL_CODE_TRAVELER_RE = re.compile(
     r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[123]\b(?![0-9])|合规红线|医疗红线|\(G2C\)|\bCodex\b|主库|本卡|置信度|置\s*null|待复核)',
     re.IGNORECASE,
@@ -2643,6 +2660,10 @@ _KB33_MACHINE_HEADER_KEYS: frozenset[str] = frozenset((
     'candidate_place_id',
     'subtopic',
     'source',
+    'corpus_sha256',
+    'i18n_sha256',
+    'pack_sha256',
+    'sha256',
 ))
 
 _KB33_MANDATORY_OFFICIAL_ONLY_TOURS: frozenset[str] = frozenset((
@@ -2697,6 +2718,30 @@ KB33_TOUR_OFFICIAL_PORTALS: Mapping[str, str] = MappingProxyType({
     'tour_lj_shuhe_tea_horse_road': 'https://www.lijiang.gov.cn/',
     'tour_hrb_central_street_sophia': 'https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml',
     'tour_hrb_songhua_ice_world': 'https://www.hrbicesnow.com/',
+    'tour_qd_old_town_coast': 'https://www.qingdao.gov.cn/yfqd/',
+    'tour_sy_tropical_coast_culture': 'https://www.visitsanya.com/zh/19676.html',
+})
+
+_CITY_NAMES_QINGDAO: Mapping[str, str] = MappingProxyType({
+    'en': 'Qingdao',
+    'zh': '青岛',
+    'fr': 'Qingdao',
+    'ja': '青島',
+    'ru': 'Циндао',
+    'es': 'Qingdao',
+    'ko': '칭다오',
+    'de': 'Qingdao',
+})
+
+_CITY_NAMES_SANYA: Mapping[str, str] = MappingProxyType({
+    'en': 'Sanya',
+    'zh': '三亚',
+    'fr': 'Sanya',
+    'ja': '三亜',
+    'ru': 'Санья',
+    'es': 'Sanya',
+    'ko': '싼야',
+    'de': 'Sanya',
 })
 
 _CITY_NAMES_BY_CITY: Mapping[str, Mapping[str, str]] = MappingProxyType({
@@ -2745,6 +2790,8 @@ _CITY_NAMES_BY_CITY: Mapping[str, Mapping[str, str]] = MappingProxyType({
         'ko': '우한',
         'de': 'Wuhan',
     }),
+    'qingdao': _CITY_NAMES_QINGDAO,
+    'sanya': _CITY_NAMES_SANYA,
 })
 
 KB33_SCRIPT_FALLBACK_NOTICE_I18N: Mapping[str, str] = MappingProxyType({

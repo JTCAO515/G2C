@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "ko",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_gl_chongshan_rice_noodles": {
+      "name": "충산 구이린 쌀국수 (정양 보행가 본점)",
+      "aliases": [
+        "충산 쌀국수"
+      ],
+      "intro_short": "정양 보행가와 상비산 인근에서 정통 구이린 쌀국수를 맛볼 수 있는 노포입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_chunji_roast_goose": {
+      "name": "춘지 거위구이 (구이린 중산점)",
+      "aliases": [
+        "춘지 구이린"
+      ],
+      "intro_short": "바삭한 거위구이로 유명한 구이린 대표 현지 맛집으로 상비산과 가깝습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_kali_mirch_yangshuo": {
+      "name": "칼리 미르치 인도·할랄 레스토랑 (양숴)",
+      "aliases": [
+        "칼리 미르치 양숴"
+      ],
+      "intro_short": "양숴 서가 인근에서 영어 메뉴와 할랄·채식 커리를 제공하는 인기 식당입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_lijiang_waterfall_hotel": {
+      "name": "구이린 리장 워터폴 호텔",
+      "aliases": [
+        "리장 대폭포 호텔"
+      ],
+      "intro_short": "일월쌍탑과 상비산이 도보 거리인 구이린 시내 랜드마크 5성급 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_gl_yangshuo_mountain_retreat": {
+      "name": "양숴 마운틴 리트리트 (위룽강변)",
+      "aliases": [
+        "양숴 마운틴 리트리트"
+      ],
+      "intro_short": "위룽강 카르스트 봉우리 앞에 자리한 영어 친화적 에코 부티크 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_chi_lin_vegetarian": {
+      "name": "치린 채식 레스토랑 (난리안 가든)",
+      "aliases": [
+        "룽먼러우 채식"
+      ],
+      "intro_short": "난리안 가든 폭포 뒤에 자리한 고즈넉한 중식 사찰 채식 레스토랑입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_cordis_hong_kong": {
+      "name": "코디스 홍콩 (몽콕)",
+      "aliases": [
+        "홍콩 코디스 호텔"
+      ],
+      "intro_short": "몽콕역 및 랭함 플레이스와 연결된 5성급 호텔로 구룡 야시장 관광에 최적입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_four_seasons_hk": {
+      "name": "포시즌스 호텔 홍콩",
+      "aliases": [
+        "홍콩 포시즌스"
+      ],
+      "intro_short": "공항철도 홍콩역 및 IFC 몰과 직결된 빅토리아 하버 전망의 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_islamic_centre_canteen": {
+      "name": "이슬람 센터 식당 (완차이 할랄 딤섬)",
+      "aliases": [
+        "완차이 할랄 딤섬"
+      ],
+      "intro_short": "홍콩관광청 추천 할랄 인증 광둥식 딤섬 식당으로 무슬림 여행객에게 인기입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hk_tim_ho_wan_fuk_wing": {
+      "name": "팀호완 딤섬 전문점 (삼수이포)",
+      "aliases": [
+        "팀호완 홍콩"
+      ],
+      "intro_short": "바비큐 포크 번으로 유명한 홍콩 대표 딤섬 맛집으로 영어 메뉴를 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_beilai_shun_halal": {
+      "name": "베이라이순 할랄 식당 (하얼빈)",
+      "aliases": [
+        "베이라이순 하얼빈"
+      ],
+      "intro_short": "하얼빈 모스크 인근의 정통 할랄 노포로 겨울철 구리냄비 양고기 훠궈가 인기입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_huamei_western": {
+      "name": "화메이 러시아 레스토랑 (중앙대가 본점)",
+      "aliases": [
+        "화메이 하얼빈"
+      ],
+      "intro_short": "1925년 문을 연 중앙대가 대표 러시아 레스토랑으로 보르시와 소고기 찜이 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_jw_marriott_harbin": {
+      "name": "JW 메리어트 호텔 하얼빈 리버 노스",
+      "aliases": [
+        "하얼빈 JW 메리어트"
+      ],
+      "intro_short": "빙설대세계와 태양도까지 차로 15~20분 거리인 송베이구 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_laochujia_guobaorou": {
+      "name": "라오추자 (궈바로우 원조 맛집)",
+      "aliases": [
+        "라오추자 하얼빈"
+      ],
+      "intro_short": "하얼빈 궈바로우를 창시한 가문이 운영하는 100년 전통의 동북 요리 노포입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_hrb_sofitel_harbin": {
+      "name": "소피텔 하얼빈",
+      "aliases": [
+        "하얼빈 소피텔"
+      ],
+      "intro_short": "아코르 계열 국제 5성급 호텔로 겨울철 쾌적한 난방과 영어 컨시어지를 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_amayi_naxi": {
+      "name": "아마이 나시족 식당 (리장 고성)",
+      "aliases": [
+        "아마이 리장"
+      ],
+      "intro_short": "리장 고성 전통 가옥에서 나시족 훈제 갈비 전골과 향토 요리를 선보입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_hyatt_jinmao_lijiang": {
+      "name": "진마오 호텔 리장 (하얏트 언바운드)",
+      "aliases": [
+        "리장 진마오 하얏트"
+      ],
+      "intro_short": "옥룡설산 전망과 수허 고진 인접 입지를 갖춘 하얏트 럭셔리 리조트입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_pullman_lijiang": {
+      "name": "풀만 리장 리조트 앤 스파",
+      "aliases": [
+        "리장 풀만"
+      ],
+      "intro_short": "수허 고진 입구에 위치한 아코르 계열 독채 빌라형 리조트입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yixiang_halal": {
+      "name": "이샹 할랄 레스토랑 (리장)",
+      "aliases": [
+        "리장 할랄 식당"
+      ],
+      "intro_short": "리장 고성 대수차 인근에서 할랄 소고기 전골과 양꼬치를 제공하는 식당입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_lj_yunxueli_naxi": {
+      "name": "윈쉐리 레스토랑 (리장 고성 목부점)",
+      "aliases": [
+        "윈쉐리 리장"
+      ],
+      "intro_short": "목부 인근 인기 윈난 요리점으로 설산 생선 요리와 야생 버섯탕이 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_albergue_1601": {
+      "name": "알베르게 1601 포르투갈 레스토랑",
+      "aliases": [
+        "알베르게 1601 마카오"
+      ],
+      "intro_short": "성 라자루스 지구의 유서 깊은 안뜰에서 즐기는 정통 포르투갈 요리 레스토랑입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_loulan_halal": {
+      "name": "러우란 할랄 레스토랑 (마카오)",
+      "aliases": [
+        "마카오 러우란 할랄"
+      ],
+      "intro_short": "마카오 관광청 등록 할랄 인증 식당으로 양꼬치와 수타면을 제공합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_mgm_cotai": {
+      "name": "MGM 코타이 리조트",
+      "aliases": [
+        "마카오 MGM 코타이"
+      ],
+      "intro_short": "공항과 페리 터미널 무료 셔틀을 운영하는 코타이 대표 5성급 복합 리조트입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_sofitel_macau": {
+      "name": "소피텔 마카오 앳 폰테 16",
+      "aliases": [
+        "마카오 소피텔"
+      ],
+      "intro_short": "세나도 광장과 성 바울 성당 유적까지 도보로 이동 가능한 프랑스계 5성급 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_mo_wong_chi_kei_largo_senado": {
+      "name": "웡치케이 완탕면 (세나도 광장)",
+      "aliases": [
+        "황지기 마카오"
+      ],
+      "intro_short": "1946년 문을 연 세나도 광장 대표 광둥식 대나무 완탕면 노포입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_chuange_fish_dumplings": {
+      "name": "촨거 어물 물만두 (칭다오 믹스씨)",
+      "aliases": [
+        "선가어수교 칭다오"
+      ],
+      "intro_short": "오징어·삼치·새우 등 칭다오 특산 해산물 물만두로 유명한 대표 맛집입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_kaihai_seafood": {
+      "name": "카이하이 해산물 레스토랑 (칭다오)",
+      "aliases": [
+        "카이하이 칭다오"
+      ],
+      "intro_short": "투명한 가격의 현지 인기 해산물 맛집으로 바지락 볶음과 새우 물만두가 유명합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_mgm_qingdao": {
+      "name": "MGM 칭다오 호텔 (라오산)",
+      "aliases": [
+        "칭다오 MGM"
+      ],
+      "intro_short": "스라오런 해수욕장과 라오산 관광에 편리한 국제 럭셔리 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_tsingtao_1903_bar": {
+      "name": "칭다오 1903 비어 바 (덩저우루 본점)",
+      "aliases": [
+        "칭다오 1903 바"
+      ],
+      "intro_short": "칭다오 맥주박물관 옆 공식 직영 펍으로 신선한 원장 생맥주를 즐길 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_qd_westin_qingdao": {
+      "name": "더 웨스틴 칭다오",
+      "aliases": [
+        "칭다오 웨스틴"
+      ],
+      "intro_short": "5·4 광장과 지하철 2·3호선 도보 거리의 오션뷰 메리어트 5성급 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_diadi_coconut_chicken": {
+      "name": "디아디아 코코넛 치킨 훠궈 (싼야)",
+      "aliases": [
+        "싼야 코코넛 치킨"
+      ],
+      "intro_short": "신선한 생코코넛 워터에 원창 닭을 끓여내는 담백하고 달콤한 싼야 명물 훠궈입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_edition_sanya": {
+      "name": "더 싼야 에디션 (하이탕 베이)",
+      "aliases": [
+        "싼야 에디션"
+      ],
+      "intro_short": "프라이빗 오션 라군과 면세점 인접 입지를 갖춘 메리어트 디자인 럭셔리 리조트입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_huixin_halal": {
+      "name": "후이신촌 할랄 미식 거리 (싼야)",
+      "aliases": [
+        "싼야 후이신 할랄"
+      ],
+      "intro_short": "싼야 공항 인근 회족 마을로 정통 할랄 소고기 국수와 할랄 해산물을 즐길 수 있습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_mandarin_oriental_sanya": {
+      "name": "만다린 오리엔탈 싼야 (코랄 베이)",
+      "aliases": [
+        "싼야 만다린 오리엔탈"
+      ],
+      "intro_short": "1.2km 프라이빗 비치를 갖춘 럭셔리 리조트로 다둥하이 시내와도 가깝습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_sy_qiongxiangge_hainan": {
+      "name": "충샹거 하이난 요리 (싼야만점)",
+      "aliases": [
+        "충샹거 싼야"
+      ],
+      "intro_short": "원창 치킨과 코코넛 밥 등 정통 하이난 요리로 호평받는 싼야 대표 맛집입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_cai_lin_ji_hubuxiang": {
+      "name": "차이린지 러간몐 (후부샹 본점)",
+      "aliases": [
+        "차이린지 우한"
+      ],
+      "intro_short": "1928년 창업한 우한 대표 참깨 비빔면(러간몐) 노포로 황학루와 가깝습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_guiyuan_vegetarian": {
+      "name": "구이위안 사찰 채식당",
+      "aliases": [
+        "귀원사 채식당"
+      ],
+      "intro_short": "우한 한양의 유서 깊은 귀원사 경내에 위치한 전통 사찰 채식당입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_hujin_chu_cuisine": {
+      "name": "후진 레스토랑 (우한 후베이 요리)",
+      "aliases": [
+        "후진 우한"
+      ],
+      "intro_short": "우창 생선찜과 연근 갈비탕으로 사랑받는 우한 정통 후베이 요리 전문점입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_shangri_la_wuhan": {
+      "name": "샹그릴라 우한",
+      "aliases": [
+        "우한 샹그릴라"
+      ],
+      "intro_short": "한커우 중심지 샹강루역 인근의 클래식 5성급 호텔로 교통이 매우 편리합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_wh_westin_wuhan_wuchang": {
+      "name": "더 웨스틴 우한 우창",
+      "aliases": [
+        "우한 웨스틴"
+      ],
+      "intro_short": "양쯔강 전망을 자랑하는 메리어트 5성급 호텔로 황학루와 박물관 접근이 편리합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_hualuxe_haicang": {
+      "name": "화럭스 샤먼 하이창 (IHG)",
+      "aliases": [
+        "샤먼 화럭스"
+      ],
+      "intro_short": "구랑위 섬 전망을 갖춘 IHG 5성급 해변 호텔로 쑹위 부두와 가깝습니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_linjia_minnan": {
+      "name": "린자 민난 요리 (환다오루점)",
+      "aliases": [
+        "린자 샤먼"
+      ],
+      "intro_short": "생강 오리구이와 굴전 등 정통 민난 요리로 유명한 샤먼 대표 레스토랑입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_nanputuo_vegetarian": {
+      "name": "난푸퉈사 사찰 채식당",
+      "aliases": [
+        "남보타사 채식당"
+      ],
+      "intro_short": "샤먼 남보타사 경내에 위치한 100년 전통의 불교 사찰 채식 레스토랑입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_pan_pacific_xiamen": {
+      "name": "팬 퍼시픽 샤먼 호텔",
+      "aliases": [
+        "샤먼 팬퍼시픽"
+      ],
+      "intro_short": "윈당 호수와 구랑위 페리 터미널 인근의 국제 5성급 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_xm_yanyu_minnan": {
+      "name": "옌위 푸젠 요리 (샤먼 믹스씨)",
+      "aliases": [
+        "옌위 샤먼"
+      ],
+      "intro_short": "미쉐린 선정 모던 푸젠 요리 레스토랑으로 영어 메뉴와 해외 카드를 지원합니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_fu_zheng_yi_sanxiaguo": {
+      "name": "푸정이 싼샤궈 (천문산 케이블카점)",
+      "aliases": [
+        "푸정이 장자제"
+      ],
+      "intro_short": "천문산 케이블카 하부역 바로 옆의 토가족 전통 싼샤궈 전문점입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_huatian_hotel": {
+      "name": "장자제 화톈 호텔 (시내·천문산 방면)",
+      "aliases": [
+        "장자제 화톈"
+      ],
+      "intro_short": "공항, 고속철도역, 천문산 케이블카 이동이 편리한 시내 5성급 호텔입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_muslim_halal_wulingyuan": {
+      "name": "무릉원 이란 할랄 레스토랑",
+      "aliases": [
+        "무릉원 할랄 식당"
+      ],
+      "intro_short": "장자제 무릉원 숙박 지구에 위치한 무슬림 친화적 할랄 소고기 국수·볶음 식당입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_qinghe_jinjiang": {
+      "name": "칭허 진장 인터내셔널 호텔 (무릉원)",
+      "aliases": [
+        "칭허 진장 장자제"
+      ],
+      "intro_short": "장자제 국가삼림공원 동문에서 차로 5분 거리의 5성급 가든 리조트입니다.",
+      "review_status": "ai_draft"
+    },
+    "pl_zjj_tujia_suoxi_shanzhai": {
+      "name": "숴시 산자이 토가족 식당 (무릉원)",
+      "aliases": [
+        "숴시 산자이 장자제"
+      ],
+      "intro_short": "장자제 국가삼림공원 동문 인근의 토가족 민속 식당으로 토종닭탕이 인기입니다.",
+      "review_status": "ai_draft"
+    }
+  }
+}

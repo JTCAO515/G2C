@@ -4,14 +4,14 @@
   "target_engine": "B114",
   "checked_on": "2026-12-30",
   "expires_on": "2027-06-30",
-  "total_cities": 18,
-  "total_tours": 42,
-  "total_waypoints": 357,
-  "total_audio_sec": 38984,
-  "total_audio_min": 649.7,
-  "total_wikidata_cc0_coords": 177,
-  "corpus_sha256": "b411b18a4e09a775fa0d46b68c809dfd510ad1faca2d89289fd11ff59857e7bd",
-  "i18n_sha256": "3283398d1361693be9df2197cd29681f00bde4f1767da2097699e1a359829e80",
+  "total_cities": 20,
+  "total_tours": 44,
+  "total_waypoints": 372,
+  "total_audio_sec": 40484,
+  "total_audio_min": 674.7,
+  "total_wikidata_cc0_coords": 186,
+  "corpus_sha256": "bad73d7499ca777ec2ab90c7848dfa92595f6fa2c533add73dafab1ebe33c05b",
+  "i18n_sha256": "f83ce82c245651ca5cedacd99b2b11534c414c9d815f1c9475a8ec839d6a2562",
   "flagship_8lang_tours": [
     "tour_bj_forbidden_city",
     "tour_sh_bund",
@@ -30,7 +30,9 @@
     "tour_hrb_central_street_sophia",
     "tour_sz_futian_civic_bay",
     "tour_xm_kulangsu_harbour_heritage",
-    "tour_wh_yellow_crane_chu_hankou"
+    "tour_wh_yellow_crane_chu_hankou",
+    "tour_qd_old_town_coast",
+    "tour_sy_tropical_coast_culture"
   ],
   "compliance": {
     "adr_0018_compliant": true,
@@ -333,6 +335,36 @@
       "total_audio_sec": 665,
       "tour_ids": [
         "tour_wh_yellow_crane_chu_hankou"
+      ]
+    },
+    {
+      "city": "qingdao",
+      "city_en": "Qingdao",
+      "city_zh": "青岛",
+      "pack_id": "kb33-audio-guide-qingdao",
+      "file": "qingdao-audio-guide.v1.json",
+      "sha256": "40e4169bb055d07b975c8d462b7e26b958e725ec42387525f21897b6920253ca",
+      "tours": 1,
+      "waypoints": 8,
+      "wikidata_cc0_coords": 3,
+      "total_audio_sec": 800,
+      "tour_ids": [
+        "tour_qd_old_town_coast"
+      ]
+    },
+    {
+      "city": "sanya",
+      "city_en": "Sanya",
+      "city_zh": "三亚",
+      "pack_id": "kb33-audio-guide-sanya",
+      "file": "sanya-audio-guide.v1.json",
+      "sha256": "bb8265e23e63a6a1486fea11e8640c7d7acc9f41e610cae06686900ddb979469",
+      "tours": 1,
+      "waypoints": 7,
+      "wikidata_cc0_coords": 6,
+      "total_audio_sec": 700,
+      "tour_ids": [
+        "tour_sy_tropical_coast_culture"
       ]
     }
   ],
@@ -802,6 +834,90 @@
         "tour_wh_yellow_crane_chu_hankou"
       ],
       "waypoints": 21,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "de",
+      "tts_locale": "de-DE",
+      "pack_id": "kb49-audio-waved2-qdsy-de",
+      "file": "audio-waved2-qdsy.de.v1.json",
+      "sha256": "ed22b1cbb64c4024cd91b42f05dc2693444dc7de4543fe53ae93c042ae43283f",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "es",
+      "tts_locale": "es-ES",
+      "pack_id": "kb49-audio-waved2-qdsy-es",
+      "file": "audio-waved2-qdsy.es.v1.json",
+      "sha256": "e7c6c0fc0c4071c00808a9fe9ea32d8a1e6ccc54d5d974f133dd54a53a468505",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "fr",
+      "tts_locale": "fr-FR",
+      "pack_id": "kb49-audio-waved2-qdsy-fr",
+      "file": "audio-waved2-qdsy.fr.v1.json",
+      "sha256": "280957220fff3187c2000a836127f37d80bd2e3b31fcac3b945d93ff52b0b51c",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ja",
+      "tts_locale": "ja-JP",
+      "pack_id": "kb49-audio-waved2-qdsy-ja",
+      "file": "audio-waved2-qdsy.ja.v1.json",
+      "sha256": "a83fc665f7cf2aa7797c02fbadbc902eb50cd27b5bc9ddb74f8ea9bea2036ed3",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ko",
+      "tts_locale": "ko-KR",
+      "pack_id": "kb49-audio-waved2-qdsy-ko",
+      "file": "audio-waved2-qdsy.ko.v1.json",
+      "sha256": "2cff22b5d2909477512964a73874dbe9353c5eea09715101e707cb5fea6a7327",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ru",
+      "tts_locale": "ru-RU",
+      "pack_id": "kb49-audio-waved2-qdsy-ru",
+      "file": "audio-waved2-qdsy.ru.v1.json",
+      "sha256": "08bca9e89781f8009567fc4e361f66716cfd94844dd46351717e5e867ffc9306",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
     }
