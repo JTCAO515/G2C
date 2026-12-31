@@ -921,11 +921,11 @@ class TestPublicLaunchRuntime(unittest.TestCase):
             async def loop_thread():
                 return {'tid': threading.get_ident()}
 
-            client = TestClient(app)
-            loop_tid = client.get('/loop-thread').json()['tid']
-            headers = {'Authorization': f'Bearer {self.sign("tp-user")}'}
-            self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
-            self.assertEqual(client.post('/v2/account-email-challenges', json={'email': 'tp@example.com'}).status_code, 202)
+            with TestClient(app) as client:
+                loop_tid = client.get('/loop-thread').json()['tid']
+                headers = {'Authorization': f'Bearer {self.sign("tp-user")}'}
+                self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+                self.assertEqual(client.post('/v2/account-email-challenges', json={'email': 'tp@example.com'}).status_code, 202)
             self.assertEqual(set(seen_threads), {'verify', 'check_request', 'check_signup'})
             for name, tid in seen_threads.items():
                 self.assertNotEqual(tid, loop_tid, f'{name} ran on asyncio event loop thread!')

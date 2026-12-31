@@ -684,3 +684,17 @@ def test_p2_1_scoped_high_freq_cjk_searches_body_blob(loaded_kb):
     assert any(h['id'] == target.entry_id for h in hits), (
         f'Scoped search (domain={target.domain_dir}, city={target_city}) missed body-only match {target.entry_id}'
     )
+
+
+def test_traditional_doc_symmetric_t2s_bidirectional_retrieval(loaded_kb):
+    """Traditional Chinese KB entries match both Traditional and Simplified queries without mutating display text."""
+    expected_id = 'cdx_f5.food_and_allergens.hk-nissin-tonkotsu'
+    for query in ('出前一丁 豬骨濃湯 蝦', '出前一丁 猪骨浓汤 虾'):
+        hits = dk.search_domain_entries(query=query, domain='food-and-allergens', as_of='2026-12-30', limit=5)
+        assert hits, f'No hits for {query!r}'
+        top2_ids = [h['id'] for h in hits[:2]]
+        assert expected_id in top2_ids, f'Expected {expected_id} in top-2 for {query!r}, got {[h["id"] for h in hits[:5]]}'
+        matched = next(h for h in hits[:2] if h['id'] == expected_id)
+        # Original Traditional Chinese display text in raw_entry must remain untouched.
+        assert '豬骨濃湯' in matched['title_zh'], f'Display title_zh was unexpectedly mutated: {matched["title_zh"]!r}'
+

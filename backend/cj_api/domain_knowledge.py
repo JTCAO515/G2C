@@ -596,6 +596,7 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
     }
     indexed_entries: list[IndexedEntry] = []
     entries_by_id: dict[str, IndexedEntry] = {}
+    lex = mlex.load_multilingual_lexicon()
 
     for pack in loaded_packs:
         expected_sha = indexed_files.get(pack.rel_path)
@@ -615,17 +616,26 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 pack_domain=pack.domain,
                 pack_id=pack.pack_id,
             )
-            title_blob = _normalize_ascii_text(f"{entry['title_zh']} {entry['title_en']}")
-            summary_blob = _normalize_ascii_text(f"{entry['summary_zh']} {entry['summary_en']}")
-            meta_blob = _normalize_ascii_text(' '.join((
-                eid,
-                pack.domain_dir,
-                pack.domain,
-                entry['domain'],
-                entry['subtopic'],
-                *entry['cities'],
-                *tags,
-            )))
+            title_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(f"{entry['title_zh']} {entry['title_en']}"),
+                lex,
+            )
+            summary_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(f"{entry['summary_zh']} {entry['summary_en']}"),
+                lex,
+            )
+            meta_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(' '.join((
+                    eid,
+                    pack.domain_dir,
+                    pack.domain,
+                    entry['domain'],
+                    entry['subtopic'],
+                    *entry['cities'],
+                    *tags,
+                ))),
+                lex,
+            )
             body_parts: list[str] = [
                 *entry['actionable_steps_zh'],
                 *entry['actionable_steps_en'],
@@ -636,7 +646,10 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 *entry['applicability']['limitations'],
                 *_flatten_json_strings(entry['structured_facts']),
             ]
-            body_blob = _normalize_ascii_text(' '.join(body_parts))
+            body_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(' '.join(body_parts)),
+                lex,
+            )
             rec = IndexedEntry(
                 entry_id=eid,
                 domain_dir=pack.domain_dir,
