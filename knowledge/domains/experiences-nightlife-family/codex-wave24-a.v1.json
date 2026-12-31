@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京艺术中心手机没电如何自取？",
       "title_en": "Collecting Beijing Performing Arts Centre tickets without a working phone",
@@ -74,7 +74,15 @@
       "tags": [
         "北京艺术中心",
         "Beijing Performing Arts Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.bpac-west",
@@ -87,7 +95,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京艺术中心西侧H区停车后怎样走？",
       "title_en": "West garage access to Beijing Performing Arts Centre",
@@ -143,7 +151,15 @@
       "tags": [
         "北京艺术中心",
         "Beijing Performing Arts Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.bpac-opera",
@@ -156,7 +172,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京艺术中心歌剧院提前到达选哪个厅？",
       "title_en": "Early arrival for opera in Beijing’s sub-centre",
@@ -212,7 +228,15 @@
       "tags": [
         "北京艺术中心",
         "Beijing Performing Arts Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.express-transfer",
@@ -225,7 +249,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京环球优速通可以把剩余项目给同行者吗？",
       "title_en": "Can a friend use the rest of my Beijing Universal Express pass?",
@@ -281,7 +305,15 @@
       "tags": [
         "北京环球影城",
         "Universal Studios Beijing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.express-seat",
@@ -294,7 +326,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "单日单次环球优速通包含哪些演出权益？",
       "title_en": "Show access with Beijing’s single-use Universal Express",
@@ -351,7 +383,15 @@
       "tags": [
         "北京环球影城",
         "Universal Studios Beijing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.express-date",
@@ -364,7 +404,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "单日单次环球优速通明天用，今晚能改吗？",
       "title_en": "Changing a single-use Universal Express date the night before",
@@ -421,7 +461,15 @@
       "tags": [
         "北京环球影城",
         "Universal Studios Beijing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.manual-check",
@@ -434,7 +482,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京环球不使用人像比对怎样入园？",
       "title_en": "Manual entry checks at Universal Beijing",
@@ -490,7 +538,15 @@
       "tags": [
         "北京环球影城",
         "Universal Studios Beijing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.phil-return",
@@ -503,7 +559,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港乐中途离席还能回原座吗？",
       "title_en": "Returning after leaving an HK Phil concert",
@@ -559,7 +615,15 @@
       "tags": [
         "香港管弦乐团",
         "Hong Kong Philharmonic Orchestra"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.phil-sub-swap",
@@ -572,7 +636,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港乐电子套票换场的免费次数与期限",
       "title_en": "HK Phil electronic subscription swaps",
@@ -628,7 +692,15 @@
       "tags": [
         "香港管弦乐团",
         "Hong Kong Philharmonic Orchestra"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.mplus-offline",
@@ -641,7 +713,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "M+活动电子票打不开怎么办？",
       "title_en": "When a phone cannot display an M+ event ticket",
@@ -697,7 +769,15 @@
       "tags": [
         "M+博物馆",
         "M+"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.mplus-seating",
@@ -710,7 +790,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "M+活动主办方可以临时调整座位吗？",
       "title_en": "Can M+ change assigned seats?",
@@ -766,7 +846,15 @@
       "tags": [
         "M+博物馆",
         "M+"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a25.experiences_nightlife_family.galaxy-minder",
@@ -779,7 +867,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "银河综艺馆陪护席和无障碍席可当普通连座买吗？",
       "title_en": "Accessible and minder seats at Galaxy Arena",
@@ -835,7 +923,15 @@
       "tags": [
         "银河综艺馆",
         "Galaxy Arena"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

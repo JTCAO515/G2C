@@ -15,7 +15,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "义乌国际商贸城1–5区与2025年新开业全球数贸中心（第六代市场）官方分区品类与营业时间",
       "title_en": "Yiwu International Trade City Districts 1–5 & Global Digital Trade Center (Opened Oct 2025): Categories & Hours",
@@ -92,7 +92,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "next_spring_festival_exact_reopen_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.yiwu.moq-stock-vs-custom-and-pricing-rules",
@@ -159,7 +167,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_standard_moq_by_category"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.yiwu.market-procurement-trade-1039-policy",
@@ -174,7 +183,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "市场采购贸易方式（海关监管代码1039）官方政策：单票15万美元限额、免征不退与合规收结汇",
       "title_en": "China Market Procurement Trade Mode (Customs Code 1039): USD 150k Cap, VAT Exemption & Compliant FX Settlement",
@@ -239,7 +248,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_year_negative_list_full_hs_codes"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.yiwu.foreign-trade-agents-and-consolidation-logistics",
@@ -253,7 +270,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "义乌合规外贸代理资质核验与“宁波舟山港海铁联运（第六港区）+义新欧中欧班列”出海双通道",
       "title_en": "Vetting Legitimate Yiwu Export Agents & Dual Export Corridors: Ningbo-Zhoushan Sea-Rail & Yixinou Rail Express",
@@ -321,7 +338,15 @@
       "needs_recheck_fields": [
         "standard_agency_commission_rate_pct",
         "current_yixinou_transit_days_to_europe"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.guangzhou.zhongda-textile-and-accessories-hub",
@@ -396,7 +421,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_stall_hours_all_buildings"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.guangzhou.baima-shisanhang-original-apparel-hubs",
@@ -467,7 +493,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "baima_verified_daily_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.guangzhou.shiling-huadu-leather-and-luggage-hub",
@@ -546,7 +573,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "shiling_market_exact_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.shenzhen.huaqiangbei-electronics-components-hub",
@@ -630,7 +658,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "individual_mall_holiday_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.hubs.foshan-shunde-furniture-ceramics-appliances",
@@ -707,7 +736,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_cerambath_exact_dates"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.hubs.regional-specialized-clusters-yrd",
@@ -784,7 +814,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_keqiao_expo_exact_dates"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.hubs.anti-counterfeit-ip-compliance-redlines",
@@ -858,7 +889,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_customs_ipr_filing_processing_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.hubs.wholesale-market-floor-negotiation-and-pitfalls",
@@ -930,7 +962,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_dispute_rate_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "延边博物馆 讲解预约咨询",
       "title_en": "Booking a guided tour at Yanbian Museum",
@@ -72,7 +72,15 @@
       "tags": [
         "延边博物馆",
         "Yanbian Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.yanbian-folk",
@@ -85,7 +93,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "延边博物馆 朝鲜族民俗陈列",
       "title_en": "Korean folk exhibits at Yanbian Museum",
@@ -140,7 +148,15 @@
       "tags": [
         "延边博物馆",
         "Yanbian Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.yanji-route",
@@ -153,7 +169,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "延吉市博物馆 天池路公交到馆",
       "title_en": "Bus access to Tianchi Road at Yanji City Museum",
@@ -213,7 +229,15 @@
       "tags": [
         "延吉市博物馆",
         "Yanji City Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.digital-art",
@@ -226,7 +250,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常州市文化馆 线上艺术课",
       "title_en": "Online art lessons at Changzhou Cultural Centre",
@@ -281,7 +305,15 @@
       "tags": [
         "常州市文化馆",
         "Changzhou Cultural Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.industrial-book",
@@ -294,7 +326,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常州市档案博览中心 工业档案展预约",
       "title_en": "Industrial archive exhibition booking at Changzhou Archives Exhibition Centre",
@@ -349,7 +381,15 @@
       "tags": [
         "常州市档案博览中心",
         "Changzhou Archives Exhibition Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.archive-check",
@@ -362,7 +402,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常州市档案馆 弘汇路入馆登记",
       "title_en": "Admission record on Honghui Road at Changzhou Archives",
@@ -417,7 +457,15 @@
       "tags": [
         "常州市档案馆",
         "Changzhou Archives"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.archive-child",
@@ -485,7 +533,8 @@
       "tags": [
         "常州市档案博览中心",
         "Changzhou Archives Exhibition Centre"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.dual-labels",
@@ -498,7 +547,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨市博物馆 外文指示与双语展板",
       "title_en": "Foreign-language signs at Harbin Museum",
@@ -556,7 +605,15 @@
       "tags": [
         "哈尔滨市博物馆",
         "Harbin Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.print-week",
@@ -624,7 +681,8 @@
       "tags": [
         "哈药六版画博物馆",
         "Harbin Pharma No. 6 Print Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a43.experiences_nightlife_family.tea-rooms",
@@ -637,7 +695,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "林生有机茶文化生态研学基地 茶艺观看与手工制茶",
       "title_en": "Tea performance and hands-on processing at Linsheng Tea Education Centre",
@@ -694,7 +752,15 @@
       "tags": [
         "林生有机茶文化生态研学基地",
         "Linsheng Tea Education Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

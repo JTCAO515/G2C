@@ -83,7 +83,8 @@
       "tags": [
         "嘉峪关城市博物馆",
         "Jiayuguan City Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.city-family",
@@ -151,7 +152,8 @@
       "tags": [
         "嘉峪关城市博物馆",
         "Jiayuguan City Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.city-expert",
@@ -222,7 +224,8 @@
       "tags": [
         "嘉峪关城市博物馆",
         "Jiayuguan City Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.wall-booking",
@@ -290,7 +293,8 @@
       "tags": [
         "嘉峪关长城博物馆",
         "Jiayuguan Great Wall Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.confucius-ask",
@@ -358,7 +362,8 @@
       "tags": [
         "孔子博物馆",
         "Confucius Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.confucius-water",
@@ -426,7 +431,8 @@
       "tags": [
         "孔子博物馆",
         "Confucius Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.confucius-crafts",
@@ -494,7 +500,8 @@
       "tags": [
         "孔子博物馆",
         "Confucius Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.old-night",
@@ -562,7 +569,8 @@
       "tags": [
         "安顺古城",
         "Anshun Old Town"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.lanzhou-rooms",
@@ -630,7 +638,8 @@
       "tags": [
         "八路军兰州办事处纪念馆",
         "Lanzhou Office Memorial"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a39.booking_rules.jinghong-evening",
@@ -701,7 +710,8 @@
       "tags": [
         "西双版纳州文化馆",
         "Xishuangbanna Cultural Centre"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

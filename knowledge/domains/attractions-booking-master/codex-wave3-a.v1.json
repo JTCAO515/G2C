@@ -69,7 +69,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.shaanxi-missing-original",
@@ -141,7 +142,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "new_passport_accepted"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.nnhm-family-originals",
@@ -208,7 +210,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.nnhm-missed-admission",
@@ -274,7 +277,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.nnhm-missed-tour",
@@ -341,7 +345,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.shanghai-discovery-late",
@@ -408,7 +413,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.tiantan-phone-verification",
@@ -475,7 +481,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.chengdu-email-counter",
@@ -552,7 +559,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.chimelong-document-correction",
@@ -631,7 +639,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "renewed_passport_admission"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.po-pin-chau-same-day",
@@ -702,7 +711,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.po-pin-chau-party-change",
@@ -773,7 +783,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "changed_passport_accepted"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.king-yin-lei-waitlist",
@@ -851,7 +862,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.water-centre-late",
@@ -928,7 +940,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.jilin-meteorite-alternative",
@@ -1001,7 +1014,8 @@
       "needs_recheck_fields": [
         "passport_eligibility",
         "session_schedule"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.jingdezhen-companion",
@@ -1083,7 +1097,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a4.booking_rules.macau-tea-walk-in",
@@ -1164,7 +1179,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "overseas_eligibility"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

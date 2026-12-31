@@ -1327,7 +1327,18 @@
       "services_zh": "望善楼三楼有无障碍出入口，电梯按钮带凸字。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.2067,
+          "lng": 113.55175
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28416941",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1375,7 +1386,18 @@
       "services_zh": "入口设可移动式斜台，服务台有感应线圈。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.2059,
+          "lng": 113.54516
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28416937",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1513,7 +1535,18 @@
       "services_zh": "第二座一楼B有助听线圈、放大镜和无障碍厕位。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.210552,
+          "lng": 113.540381
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28416943",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1559,7 +1592,18 @@
       "services_zh": "石排湾社区综合大楼六楼有无障碍出入口。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.12851,
+          "lng": 113.56224
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85882877",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳地铁用外卡给孩子买票去哪办",
       "title_en": "Buying a child’s Shenzhen Metro ticket by international card",
@@ -66,7 +66,15 @@
         "深圳地铁",
         "儿童购票",
         "child ticket"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.sz-business",
@@ -79,7 +87,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳11号线商务车厢还要找哪台机器",
       "title_en": "International cards at Shenzhen Line 11 business class",
@@ -132,7 +140,15 @@
         "11号线",
         "商务车厢核准机",
         "business class"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.kmb-party",
@@ -145,7 +161,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港九巴能用一张信用卡连续给同伴付吗",
       "title_en": "Paying for companions on KMB",
@@ -195,7 +211,15 @@
         "九巴",
         "KMB",
         "e-payment"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.kmb-section",
@@ -208,7 +232,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "九巴上车扣了全程，分段优惠在哪里办",
       "title_en": "KMB section fare adjustment after alighting",
@@ -256,7 +280,15 @@
         "九巴",
         "分段收费",
         "section fare"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.kmb-interchange",
@@ -269,7 +301,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "九巴转乘时第二程换钱包会怎样",
       "title_en": "Switching payment methods on a KMB connection",
@@ -319,7 +351,15 @@
         "KMB",
         "龙运A线",
         "interchange"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.citybus-pin",
@@ -332,7 +372,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "城巴借记卡要输密码，车上付不了怎么办",
       "title_en": "PIN-dependent debit cards on Citybus",
@@ -385,7 +425,15 @@
         "城巴",
         "Citybus",
         "offline transit"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.mastercard-timing",
@@ -398,7 +446,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "万事达卡汇率该查哪一天",
       "title_en": "Which date matters for Mastercard conversion?",
@@ -448,7 +496,15 @@
         "Mastercard",
         "万事达卡",
         "换汇"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.monzo-contactless",
@@ -461,7 +517,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "英国 Monzo 连买小件后为什么要插卡",
       "title_en": "Monzo UK asks for a PIN after small purchases",
@@ -514,7 +570,15 @@
         "Monzo UK",
         "contactless",
         "Limits"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.monzo-decline",
@@ -527,7 +591,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Monzo 英国卡店员说失败，App 却扣了钱",
       "title_en": "Merchant decline but Monzo UK shows a charge",
@@ -579,7 +643,15 @@
       "tags": [
         "Monzo UK",
         "declined but charged"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.monzo-proof",
@@ -592,7 +664,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Monzo 英国账户查已退货的款项要交什么",
       "title_en": "Proof for a missing Monzo UK shop refund",
@@ -644,7 +716,15 @@
         "Monzo UK",
         "Something wrong",
         "Get Help"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.monzo-es-arn",
@@ -657,7 +737,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Monzo 西班牙换过卡，退款查哪串号",
       "title_en": "Tracing a Monzo Spain refund after card replacement",
@@ -707,7 +787,15 @@
         "Monzo España",
         "ARN",
         "Acquirer Reference Number"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s24.payments_tax_shopping.wise-review",
@@ -720,7 +808,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Wise 已报告退款问题，到哪跟进",
       "title_en": "Tracking a Wise card dispute after reporting it",
@@ -770,7 +858,15 @@
         "Wise",
         "card dispute",
         "付款争议"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

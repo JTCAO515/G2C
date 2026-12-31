@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳通没有押金单，离深前能只退押金吗",
       "title_en": "Returning a Shenzhen Tong card without a deposit receipt",
@@ -75,7 +75,15 @@
         "card_surrendered",
         "example_counter",
         "lost_card_refundable"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.szt-unreadable",
@@ -88,7 +96,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳通芯片读不出，明天离深能领回余额吗",
       "title_en": "Leaving Shenzhen with an unreadable transit card",
@@ -152,7 +160,15 @@
         "remote_options",
         "damaged_surface_cost_cny",
         "damaged_surface_deposit_return_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.szt-qr-double",
@@ -165,7 +181,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳通乘车码扣了两次，哪些情况会自动退",
       "title_en": "Two Shenzhen Tong ride-code charges for one trip",
@@ -217,7 +233,15 @@
         "rider_caused_multiple_fares",
         "support",
         "posting_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.rail-payment-interrupted",
@@ -230,7 +254,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "12306 付款时断网，卡扣了钱却没票怎么办",
       "title_en": "Payment interrupted on 12306 and no ticket appeared",
@@ -277,7 +301,15 @@
         "debit_check",
         "railway_support",
         "international_card_posting_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.alipay-card-trace",
@@ -339,7 +371,8 @@
         "refund_lookup",
         "listed_time",
         "failed_card_return"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s4.payments_tax_shopping.wise-pos-failure",
@@ -352,7 +385,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Wise 实体卡在店里拍卡失败，App 没记录怎么办",
       "title_en": "A failed tap at a shop with no Wise activity",
@@ -405,7 +438,15 @@
         "activity_path",
         "contactless_path",
         "no_entry"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.wise-merchant-duplicate",
@@ -418,7 +459,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "同一家店只买一次，Wise 出现两笔怎么处理",
       "title_en": "Two Wise entries for one purchase at the same shop",
@@ -473,7 +514,15 @@
         "completed_duplicate_first_contact",
         "pending_disputable",
         "dispute_path"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.apple-pay-last-four",
@@ -486,7 +535,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple Pay 退款时店员说卡号尾数不对",
       "title_en": "The card digits don’t match at an Apple Pay return",
@@ -535,7 +584,15 @@
         "watch",
         "digits_needed_if_requested",
         "refund_destination"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.revolut-uk-pending",
@@ -548,7 +605,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Revolut 英国卡显示 Pending，在哪里查占款解除日期",
       "title_en": "Finding the release date for a pending UK Revolut payment",
@@ -601,7 +658,15 @@
         "lookup",
         "date_kind",
         "outcomes"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.revolut-uk-waiting-funds",
@@ -614,7 +679,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Revolut 英国卡退款写着 Waiting for funds，谁还在处理",
       "title_en": "Who is processing a UK Revolut refund marked Waiting for funds?",
@@ -667,7 +732,15 @@
         "refund_lookup",
         "reference_days_from_merchant_initiation",
         "merchant_reissue_states"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.weixin-visa-escalation",
@@ -680,7 +753,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "在店里用微信付不成，何时找微信，何时找 Visa 发卡行",
       "title_en": "A failed Weixin Pay purchase with a US Visa card: who can check it?",
@@ -740,7 +813,15 @@
       "needs_recheck_fields": [
         "english_hotline",
         "issuer_contact"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.alipay-vs-hk-help",
@@ -817,7 +898,8 @@
       "needs_recheck_fields": [
         "alipay_english",
         "alipayhk"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s4.payments_tax_shopping.tng-china-qr",
@@ -830,7 +912,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "马来西亚 TNG 在中国扫不出商户码，去哪排查",
       "title_en": "Troubleshooting a Malaysian TNG eWallet scan in China",
@@ -888,7 +970,15 @@
         "acceptance",
         "troubleshooting",
         "support"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.csair-no-ticket",
@@ -901,7 +991,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航官网首次付款显示失败，第二次出票却扣了两笔",
       "title_en": "Two charges after a second attempt on China Southern’s website",
@@ -957,7 +1047,15 @@
         "mainland_phone",
         "international_phone",
         "cases"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.csair-card-refund",
@@ -970,7 +1068,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航官网退票通过，外卡为什么还没收到",
       "title_en": "China Southern approved a refund but the credit has not posted",
@@ -1033,7 +1131,15 @@
         "bank_submission_business_days_after_approval",
         "posting_owner",
         "guaranteed_posting_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s4.payments_tax_shopping.shenzhen-hk-dual-purse",
@@ -1041,13 +1147,13 @@
       "subtopic": "transport_deposit",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深港互通行卡能在深圳把两个钱包和购卡费一起退吗",
       "title_en": "Can one Shenzhen counter refund both purses on a cross-border transit card?",
@@ -1098,7 +1204,15 @@
         "purchase_fee_refundable",
         "post_return_reusable",
         "required_order"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

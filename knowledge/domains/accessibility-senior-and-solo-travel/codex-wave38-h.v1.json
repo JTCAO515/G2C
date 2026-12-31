@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "泰山景区游客换乘中心｜节假日换乘和索道时段",
       "title_en": "Holiday shuttle versus cableway hours",
@@ -62,7 +62,15 @@
         "service_point_id",
         "holiday_bus",
         "holiday_lift"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.tianping-drive",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "泰山天平湖游客中心｜自驾接人和高铁接人怎样约",
       "title_en": "Meeting by car or high-speed rail",
@@ -122,7 +130,15 @@
         "service_point_id",
         "rail_km",
         "spaces"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.red-stairs",
@@ -135,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "泰山红门游客中心｜徒步路线的台阶负担",
       "title_en": "Stairs on the Red Gate route",
@@ -188,7 +204,15 @@
         "service_point_id",
         "red_km",
         "east_km"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.sunrise-assist",
@@ -201,7 +225,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "泰山红门游客中心｜夜间观日出专线如何求助",
       "title_en": "Help on the sunrise shuttle",
@@ -247,7 +271,15 @@
       "needs_recheck_fields": [
         "service_point_id",
         "desk"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.peach-change",
@@ -260,7 +292,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "泰山桃花峪游客中心｜换进山口如何处理原预约",
       "title_en": "Changing a booked entrance",
@@ -306,7 +338,15 @@
       "needs_recheck_fields": [
         "service_point_id",
         "change"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.three-audio",
@@ -319,7 +359,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "曲阜三孔景区游客中心｜走累了怎样找休息点",
       "title_en": "Finding a rest point at the Confucian sites",
@@ -366,7 +406,15 @@
         "service_point_id",
         "channel",
         "feature"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.qufu-volunteer",
@@ -379,7 +427,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "曲阜三孔景区游客中心｜三孔节日期间能否暂存物品",
       "title_en": "Asking about temporary storage in Qufu",
@@ -425,7 +473,15 @@
       "needs_recheck_fields": [
         "service_point_id",
         "storage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.changfeng-room",
@@ -438,7 +494,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "普陀区长风公园码头旅游咨询服务中心｜码头咨询点具体在哪栋楼",
       "title_en": "Finding the Changfeng Park Wharf counter",
@@ -490,7 +546,15 @@
       "needs_recheck_fields": [
         "service_point_id",
         "building"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.changshou-stamp",
@@ -503,7 +567,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "普陀区长寿路旅游咨询服务中心｜长寿路的集章服务",
       "title_en": "Souvenir stamps on Changshou Road",
@@ -549,7 +613,15 @@
       "needs_recheck_fields": [
         "service_point_id",
         "activity"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h39.accessibility_senior_solo.chenyi-passport",
@@ -562,7 +634,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "外滩陈毅广场旅游咨询服务中心｜文旅护照和旅行证件",
       "title_en": "The Shanghai souvenir passport",
@@ -609,7 +681,15 @@
         "service_point_id",
         "purpose",
         "sales"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

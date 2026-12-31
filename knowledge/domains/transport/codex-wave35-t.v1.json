@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "旧攻略说郑开城际止于宋城路",
       "title_en": "Kaifeng beyond Songcheng Road",
@@ -64,7 +64,15 @@
         "郑开城际",
         "开封站",
         "宋城路站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.kf_pass",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "郑开城际当日票与开封北高铁",
       "title_en": "Same-day travel on Zhengzhou–Kaifeng",
@@ -125,7 +133,15 @@
       "tags": [
         "郑开城际",
         "郑州东站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.qf_groups",
@@ -139,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜东和曲阜南分别在哪段",
       "title_en": "Qufu East versus South",
@@ -186,7 +202,15 @@
       "tags": [
         "曲阜南站",
         "曲阜东站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.qf_road",
@@ -200,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "济宁开车送曲阜东到哪一侧",
       "title_en": "Driving to Qufu East from Jining",
@@ -247,7 +271,15 @@
       "tags": [
         "崇德大道",
         "曲阜东站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.qf_temple",
@@ -260,7 +292,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜高铁到孔庙南门选哪路",
       "title_en": "Qufu high-speed stop to the Confucius Temple",
@@ -308,7 +340,15 @@
         "曲阜高铁",
         "K01",
         "D09"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.qf_link",
@@ -322,7 +362,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜到济宁北换乘别选济宁东",
       "title_en": "Qufu to Jining North",
@@ -370,7 +410,15 @@
         "曲阜高铁",
         "济宁北站",
         "B1"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.ta_loop",
@@ -383,7 +431,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "泰安两座铁路站之间的环线",
       "title_en": "Tai’an station loop",
@@ -431,7 +479,15 @@
         "泰安站",
         "泰山站",
         "游2路"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.ta_sun",
@@ -444,7 +500,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "泰山站到太阳部落与泰安站不同",
       "title_en": "Two origins for Sun Tribe",
@@ -492,7 +548,15 @@
         "泰山站",
         "太阳部落",
         "游5路"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.lz_rail",
@@ -506,7 +570,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阆中去南充铁路和客运站名",
       "title_en": "Langzhong to Nanchong by rail or coach",
@@ -554,7 +618,15 @@
         "阆中站",
         "阆中客运中心",
         "南充北站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t36.transport.zy_hotel",
@@ -567,7 +639,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "乌江寨内酒店接车先到哪座站",
       "title_en": "Wujiang Village hotel transfer",
@@ -615,7 +687,15 @@
         "遵义南站",
         "乌江寨",
         "西寨口"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍人士中国大陆开立银行借记卡（个人结算账户）官方基本材料与合规核验",
       "title_en": "Opening a Personal RMB Debit Card in Mainland China: Official Materials & KYC Verification",
@@ -87,7 +87,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "standardized_branch_daily_limit_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.banking.account-tiers-and-daily-limits",
@@ -158,7 +166,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "initial_non_counter_limit_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.banking.branch-discretion-and-practical-tips",
@@ -227,7 +236,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "uniform_branch_acceptance_rate"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.tax.183-day-resident-and-full-24h-rule",
@@ -296,7 +306,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.tax.six-year-rule-global-income-exemption",
@@ -366,7 +377,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.tax.non-domiciled-income-sourcing-2019-no35",
@@ -426,7 +438,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.tax.expat-tax-exempt-allowances-extended-2027",
@@ -439,7 +452,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍个人住房/语言训练/子女教育等津补贴免税政策延续至 2027 年 12 月 31 日核实（2023年第29号公告）",
       "title_en": "Expat Tax-Exempt Allowances (Housing, Language, Child Education) Verified Extended Through Dec 31, 2027",
@@ -499,7 +512,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "post_2027_extension_announced"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.tax.annual-iit-reconciliation-and-app",
@@ -512,7 +533,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍个人“个人所得税”APP 大厅注册码开通与年度综合所得汇算（3月1日–6月30日）",
       "title_en": "Personal Income Tax App Registration (Tax Hall Code) & Annual IIT Reconciliation (Mar 1–Jun 30)",
@@ -582,7 +603,15 @@
       "needs_recheck_fields": [
         "refund_account_type",
         "proxy_registration"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.tax.tax-clearance-and-record-certificate",
@@ -651,7 +680,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.repatriation.legal-salary-fx-purchase-and-wire",
@@ -664,7 +694,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍人士合法税后薪酬购汇汇出境外核心规则与必备材料（不占 5 万美元额度）",
       "title_en": "Repatriating Legal After-Tax RMB Salary Abroad: SAFE Rules & Required Documents (Exempt from USD 50k Cap)",
@@ -735,7 +765,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "bank_swift_wire_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.repatriation.cross-border-fintech-and-bank-comparison",
@@ -748,7 +786,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍社区薪酬跨境汇款实操权衡：传统银行柜台 SWIFT 电汇 vs 合规线上持牌汇款通道",
       "title_en": "Expat Community Comparison: Bank Branch SWIFT Wires vs. Licensed Online Payroll Remittance Channels",
@@ -806,7 +844,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_third_party_fee_schedule"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.banking.passport-renewal-bank-kyc-update",
@@ -877,7 +923,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.tax.tax-residency-certificate-and-foreign-credit",
@@ -942,7 +989,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.banking.salary-card-mobile-pay-and-fx-limits-basics",
@@ -1009,7 +1057,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

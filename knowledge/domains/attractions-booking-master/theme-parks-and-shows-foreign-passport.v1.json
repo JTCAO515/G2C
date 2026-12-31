@@ -102,7 +102,8 @@
       "needs_recheck_fields": [
         "tiered_ticket_price_cny_calendar",
         "early_park_entry_pass_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.universal-beijing-resort",
@@ -210,7 +211,8 @@
       "needs_recheck_fields": [
         "tiered_ticket_price_cny_calendar",
         "express_pass_dynamic_pricing"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.hong-kong-disneyland",
@@ -310,7 +312,8 @@
       "needs_recheck_fields": [
         "ticket_price_hkd_by_tier",
         "monthly_closed_wednesdays_calendar"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.guangzhou-chimelong",
@@ -409,7 +412,8 @@
         "ticket_price_cny_by_park",
         "opening_hours_zh",
         "circus_child_ticket_policy"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.zhuhai-chimelong-ocean-kingdom",
@@ -511,7 +515,8 @@
         "ticket_price_cny_by_park",
         "opening_hours_zh",
         "hotel_early_entry_minutes_current"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.harbin-ice-and-snow-world",
@@ -616,7 +621,8 @@
         "2026_2027_season_ticket_price_cny",
         "2026_2027_season_exact_closing_date",
         "super_slide_hourly_drop_times"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.hangzhou-songcheng-romance-show",
@@ -708,7 +714,8 @@
       "needs_recheck_fields": [
         "ticket_price_cny_by_seat_tier",
         "daily_showtimes_seasonal"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.impression-liu-sanjie",
@@ -809,7 +816,8 @@
         "ticket_price_cny_by_seat_tier",
         "winter_annual_maintenance_closure_dates",
         "official_https_booking_url"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.impression-lijiang",
@@ -902,7 +910,8 @@
       "needs_recheck_fields": [
         "ticket_price_cny_standard_vs_vip",
         "seasonal_showtimes_winter_vs_summer"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.song-of-everlasting-sorrow-xian",
@@ -1014,7 +1023,8 @@
         "release_time",
         "window_days",
         "passport_credential_format"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.legoland-shanghai-resort",
@@ -1111,7 +1121,8 @@
       "needs_recheck_fields": [
         "tiered_ticket_price_cny_calendar",
         "early_entry_hotel_perks"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.park_show.hong-kong-ocean-park",
@@ -1211,7 +1222,8 @@
         "ticket_price_hkd_current",
         "monthly_rest_days_calendar",
         "water_world_winter_closure_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

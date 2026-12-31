@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "穿过的衣服能按新衬衫指南直接寄吗",
       "title_en": "Can used travel clothes go as new apparel with UPS?",
@@ -69,7 +69,15 @@
         "UPS",
         "二手私人用品",
         "used personal effects"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ups-watch",
@@ -82,7 +90,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "高价腕表和黄金饰品能塞进UPS衣物箱吗",
       "title_en": "Watches and gold jewelry in a UPS clothing parcel",
@@ -133,7 +141,15 @@
         "UPS",
         "watch",
         "贵金属"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ups-collector",
@@ -146,7 +162,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "收藏邮票能夹在纪念册中走UPS吗",
       "title_en": "Can collectible postage stamps go inside a UPS album?",
@@ -194,7 +210,15 @@
         "UPS",
         "邮票",
         "collectible stamps"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ups-evidence",
@@ -207,7 +231,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "门店买的、网购的和亲友送的，怎么分别证明价值",
       "title_en": "Value evidence for purchases and gifts sent by UPS",
@@ -257,7 +281,15 @@
         "UPS",
         "B类快件",
         "proof of value"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ups-id",
@@ -270,7 +302,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "UPS 个人物品和分运行李的身份材料一样吗",
       "title_en": "Do UPS parcels and unaccompanied luggage use the same ID list?",
@@ -321,7 +353,15 @@
         "UPS",
         "外国护照",
         "分运行李"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ups-bare-suitcase",
@@ -334,7 +374,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "行李箱不装纸箱只贴面单会怎样",
       "title_en": "UPS and a suitcase without a shipping carton",
@@ -388,7 +428,15 @@
         "UPS",
         "行李箱",
         "irregular package"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ems-asia-size",
@@ -401,7 +449,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "同一个23公斤箱子，寄澳大利亚和日本有什么不同",
       "title_en": "Comparing a 23 kg EMS box for Australia and Japan",
@@ -462,7 +510,15 @@
         "国际EMS",
         "Australia",
         "Japan"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ems-hk-macau",
@@ -475,7 +531,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港澳 EMS 长箱和重箱适用同一规格吗",
       "title_en": "Different EMS limits for Hong Kong and Macao",
@@ -537,7 +593,15 @@
         "港澳EMS",
         "Macau",
         "Hong Kong"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.ems-refused",
@@ -550,7 +614,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "收件人拒付费用，EMS能原地保管到我回去吗",
       "title_en": "When an EMS recipient declines charges",
@@ -603,7 +667,15 @@
         "国际EMS",
         "退回",
         "return to sender"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.dhl-tax-payer",
@@ -616,7 +688,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "我付了国际运费，收件人还要付税吗",
       "title_en": "Does paying DHL freight cover import charges?",
@@ -664,7 +736,15 @@
         "DHL Express",
         "DTP",
         "DTU"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.dhl-inspection",
@@ -677,7 +757,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "DHL上门前能把多件易碎礼物封死吗",
       "title_en": "Packing several fragile gifts for DHL pickup",
@@ -725,7 +805,15 @@
         "DHL Express",
         "H型封箱",
         "fragile gifts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_s18.services_channels.dhl-multi-piece",
@@ -738,7 +826,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "一张DHL运单下有三箱，只贴第一箱吗",
       "title_en": "Labeling three DHL boxes under one waybill",
@@ -788,7 +876,15 @@
         "DHL",
         "multi-piece",
         "AWB"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

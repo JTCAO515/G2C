@@ -1746,7 +1746,18 @@
       "services_zh": "儿童医院渝中院区在中山二路，请与两江院区分清。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.555258,
+          "lng": 106.554407
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q43896360",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1795,7 +1806,18 @@
       "services_zh": "友谊路院址可先致电院方双语咨询线核对办事窗口。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.591564,
+          "lng": 106.519519
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30296046",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1842,7 +1864,18 @@
       "services_zh": "渝中院区在临江路，去前核对预约单上的院区。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.559756,
+          "lng": 106.574353
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30254046",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

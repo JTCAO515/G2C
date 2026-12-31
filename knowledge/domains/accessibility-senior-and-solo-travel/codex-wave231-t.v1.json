@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "临汾云丘山带婴儿和老人，哪里问推车",
       "title_en": "Strollers and wheelchairs at Yunqiu Mountain",
@@ -65,7 +65,15 @@
         "云丘山",
         "游客中心",
         "Yunqiu Mountain"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_t231.accessibility_senior_solo.bus_step",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "临汾公交能否降低上车踏步",
       "title_en": "Lower steps on selected Linfen buses",
@@ -128,7 +136,15 @@
         "临汾公交",
         "敬老爱老主题车",
         "低踏步"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_t231.accessibility_senior_solo.quwo_library",
@@ -141,7 +157,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "临汾市图书馆和曲沃县图书馆，哪家列有盲人图书室",
       "title_en": "Which Linfen-area library lists a reading room for blind visitors?",
@@ -191,7 +207,15 @@
         "曲沃县图书馆",
         "盲人图书室",
         "Quwo Library"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

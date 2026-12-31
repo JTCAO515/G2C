@@ -65,7 +65,8 @@
         "宁洱县民族博物馆",
         "普洱民族团结园",
         "游云南"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t222.booking_rules.menglian_id",
@@ -128,7 +129,8 @@
         "孟连县民族历史博物馆",
         "娜允镇",
         "Menglian"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t222.booking_rules.lancang_group",
@@ -191,7 +193,8 @@
         "澜沧县博物馆",
         "葫芦广场",
         "Lancang Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

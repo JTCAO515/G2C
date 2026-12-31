@@ -71,7 +71,8 @@
       "tags": [
         "北京市规划展览馆",
         "Beijing Planning Exhibition Hall"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.bus-days",
@@ -145,7 +146,8 @@
       "tags": [
         "北京公交馆",
         "Beijing Public Transport Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.creek-final",
@@ -214,7 +216,8 @@
       "tags": [
         "苏州河工业文明展示馆",
         "Suzhou Creek Industrial Heritage Gallery"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.han-week",
@@ -283,7 +286,8 @@
       "tags": [
         "北京韩美林艺术馆",
         "Han Meilin Art Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.datong-no-show",
@@ -353,7 +357,8 @@
       "tags": [
         "大同市博物馆总馆",
         "Datong Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.datong-branch",
@@ -421,7 +426,8 @@
       "tags": [
         "大同市博物馆总馆",
         "Datong Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.guide-cancel",
@@ -489,7 +495,8 @@
       "tags": [
         "博州博物馆",
         "Bortala Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.fireboat-holiday",
@@ -561,7 +568,8 @@
       "tags": [
         "葛量洪号灭火轮展览馆",
         "Fireboat Alexander Grantham Exhibition Gallery"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.group-no-show",
@@ -630,7 +638,8 @@
       "tags": [
         "北京天文馆",
         "Beijing Planetarium"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.zhenghong-week",
@@ -699,7 +708,8 @@
       "tags": [
         "正弘博物馆",
         "Zhenghong Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.observatory-week",
@@ -768,7 +778,8 @@
       "tags": [
         "古观象台",
         "Beijing Ancient Observatory"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a32.booking_rules.tianhou-week",
@@ -840,7 +851,8 @@
       "tags": [
         "天后博物馆",
         "Tianhou Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -86,7 +86,8 @@
       "tags": [
         "中国船政文化博物馆",
         "China Shipbuilding Culture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.shipbuilding_midday",
@@ -184,7 +185,8 @@
       "tags": [
         "中国船政文化博物馆",
         "China Shipbuilding Culture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.shipbuilding_school_group",
@@ -271,7 +273,8 @@
       "tags": [
         "中国船政文化博物馆",
         "China Shipbuilding Culture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.mawei_submarine",
@@ -352,7 +355,8 @@
       "tags": [
         "马尾中国船政文化景区",
         "Mawei Shipbuilding Culture Scenic Area"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.lanes_guide_booking",
@@ -421,7 +425,8 @@
       "tags": [
         "三坊七巷",
         "Three Lanes and Seven Alleys"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.gushan_exhibition",
@@ -490,7 +495,8 @@
       "tags": [
         "鼓山旅游景区",
         "Gushan Scenic Area"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.jzg_winter_fare",
@@ -562,7 +568,8 @@
       "tags": [
         "九寨沟景区",
         "Jiuzhaigou Valley"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a93.booking_rules.jzg_no_stay",
@@ -633,7 +640,8 @@
       "tags": [
         "九寨沟景区",
         "Jiuzhaigou Valley"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -11,7 +11,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "nationwide"
       ],
@@ -19,7 +19,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式白切鸡：鸡骨微红断生文化释疑与姜葱蘸碟“压榨花生油”高危致敏解码",
       "title_en": "Cantonese White-Cut Chicken (Báiqiē Jī): Pink-Marrow Doneness Note & Ginger-Scallion Peanut Oil Dip Warning",
@@ -101,7 +101,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.char-siu",
@@ -110,7 +118,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "nationwide"
       ],
@@ -118,7 +126,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "蜜汁叉烧：腌料暗藏南乳酒曲+海鲜酱柱侯酱（大豆麦麸芝麻）+麦芽糖大麦麸质解码",
       "title_en": "Cantonese BBQ Pork (Char Siu / Chāshāo): Hidden Maltose Barley Gluten, Hoisin/Chu Hou Soy-Sesame & Rose Wine Decoding",
@@ -197,7 +205,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.crispy-roast-goose",
@@ -208,13 +224,13 @@
         "shenzhen",
         "foshan",
         "dongguan",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式脆皮烧鹅：鹅腔秘制酱料（柱侯酱大豆麦麸芝麻）与脆皮水麦芽糖及盘底卤黄豆花生解码",
       "title_en": "Cantonese Crispy Roast Goose (Shāo'é): Cavity Chu-Hou Paste (Soy/Wheat/Sesame), Barley Maltose Glaze & Under-Meat Peanut/Soy Trap",
@@ -298,7 +314,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.steamed-grouper",
@@ -316,7 +340,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "清蒸石斑鱼：粤式海鲜极致鲜甜与最后一步“滚烫压榨花生油+蒸鱼豉油麦麸”解码",
       "title_en": "Cantonese Steamed Grouper (Qīngzhēng Shíbānyú): Fresh Sea Fish & Final Sizzling Peanut-Oil / Wheat-Soy Pour Decoding",
@@ -395,7 +419,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.beef-chow-fun",
@@ -405,7 +437,7 @@
         "guangzhou",
         "shenzhen",
         "foshan",
-        "hong_kong",
+        "hongkong",
         "shanghai",
         "nationwide"
       ],
@@ -413,7 +445,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "干炒牛河：大米河粉的“假无麸质”陷阱（老抽蚝油麦麸+花生油/猪油重油镬气）解码",
       "title_en": "Dry-Fried Beef Chow Fun (Gānchǎo Niúhé): Rice-Noodle Gluten Trap (Soy/Oyster Sauce) & Heavy Peanut-Oil/Lard Wok Hei Decoding",
@@ -495,7 +527,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.wonton-noodles",
@@ -504,7 +544,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "macau"
       ],
@@ -512,7 +552,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式鲜虾云吞面：纯鸭蛋竹升小麦面+云吞猪肥膘鲜虾馅+大地鱼虾壳猪骨浓汤解码",
       "title_en": "Cantonese Shrimp Wonton Noodles (Yúntūn Miàn): Duck-Egg Wheat Noodles, Pork-Fat Shrimp Filling & Dried-Flounder/Shrimp/Pork Broth Decoding",
@@ -598,7 +638,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.claypot-cured-meat-rice",
@@ -609,13 +657,13 @@
         "shenzhen",
         "foshan",
         "shunde",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式腊味煲仔饭：腊肠高度玫瑰露酒酒精+煲底刷猪油/花生油锅巴与甜豉油麦麸解码",
       "title_en": "Cantonese Claypot Rice (Làwèi Bāozǎifàn): Rose-Liquor Cured Pork Sausage, Lard/Peanut-Oiled Crispy Crust & Sweet Soy Decoding",
@@ -701,7 +749,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.sweet-sour-pork-pineapple",
@@ -710,7 +766,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "shanghai",
         "beijing",
         "nationwide"
@@ -719,7 +775,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "菠萝咕噜肉：裹全蛋小麦粉炸脆猪肉、花生油炸锅与喼汁大麦鳀鱼隐性致敏解码",
       "title_en": "Cantonese Sweet & Sour Pork (Bōluó Gūlūròu): Egg-Wheat Batter, Peanut-Oil Fryer & Worcestershire Fish/Barley Decoding",
@@ -805,7 +861,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.cantonese.blanched-choy-sum-oyster-sauce",
@@ -814,7 +878,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "nationwide"
       ],
@@ -822,7 +886,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "蚝油白灼菜心：素食/海鲜/麸质/花生四重隐形雷区的“水煮绿叶菜”全解码",
       "title_en": "Blanched Choy Sum (Háoyóu Báizhuó Càixīn): Why 'Boiled Greens' Hides Oyster Shellfish, Wheat Gluten, Soy & Peanut Oil/Lard",
@@ -906,7 +970,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.har-gow",
@@ -915,7 +987,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "shanghai",
         "beijing",
@@ -925,7 +997,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "水晶虾饺皇：半透明“澄面皮”小麦淀粉乳糜泻警示与内馅隐性猪肥膘粒（猪油）解码",
       "title_en": "Crystal Shrimp Dumplings (Har Gow / Xiājiǎo): Wheat-Starch Wrapper Celiac Trap & Hidden Diced Pork Fatback Inside Shrimp Filling",
@@ -1004,7 +1076,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.siu-mai",
@@ -1013,7 +1093,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "shanghai",
         "nationwide"
@@ -1022,7 +1102,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式干蒸烧卖：全蛋碱水小麦黄皮、猪肉+鲜虾双拼内馅与顶层蟹籽/飞鱼籽致敏解码",
       "title_en": "Cantonese Shumai (Siu Mai / Shāomài): Egg-Wheat Yellow Wrapper, Pork-PLUS-Shrimp Filling & Crab/Fish Roe Topping Decoding",
@@ -1103,7 +1183,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.char-siu-bao",
@@ -1112,7 +1200,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "nationwide"
       ],
@@ -1120,7 +1208,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "蚝皇叉烧包：雪白开花面皮揉入熟猪油、内馅浓蚝油贝类与酱油麦麸芝麻解码",
       "title_en": "Steamed BBQ Pork Buns (Char Siu Bao / Chāshāobāo): Lard-Softened Fluffy Wheat Dough & Oyster-Sauce (Shellfish) Pork Glaze Decoding",
@@ -1199,7 +1287,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.cheung-fun-shrimp-char-siu",
@@ -1210,13 +1306,13 @@
         "shenzhen",
         "foshan",
         "zhaoqing",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式肠粉：米浆常掺“小麦澄面”防断（非100%纯米无麸质！）与花生油甜豉油混板交叉解码",
       "title_en": "Cantonese Cheung Fun (Chángfěn): Hidden Wheat Starch in 'Rice' Batter, Peanut Oil Brush & Sweet Soy/Sesame Decoding",
@@ -1295,7 +1391,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.chicken-feet-black-bean",
@@ -1304,7 +1408,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "nationwide"
       ],
@@ -1312,7 +1416,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "豉汁蒸凤爪：蒸笼底暗藏“垫底卤花生”陷阱！麦芽糖炸虎皮与豆豉蚝油柱侯酱全解码",
       "title_en": "Steamed Chicken Feet (Chǐzhī Zhēng Fèngzhuǎ): Hidden Peanuts Under the Claws, Barley Maltose Fry & Soy/Wheat/Oyster Sauce Decoding",
@@ -1398,7 +1502,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.turnip-cake",
@@ -1407,7 +1519,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "shanghai",
         "nationwide"
@@ -1416,7 +1528,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "香煎萝卜糕：名字只写“Turnip Cake”却100%暗藏腊肠猪肉+虾米干贝+花生油猪油的头号伪素点心",
       "title_en": "Cantonese Turnip Cake (Luóbogāo / Lo Bak Go): Top Faux-Vegetarian Dim Sum Trap (Hidden Cured Pork, Dried Shrimp, Scallops & Peanut Oil)",
@@ -1497,7 +1609,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.liushabao-salted-egg-custard",
@@ -1506,7 +1626,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "shanghai",
         "beijing",
         "nationwide"
@@ -1515,7 +1635,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "金沙流沙包：咸鸭蛋黄+黄油淡奶高浓度蛋奶致敏、传统内馅暗掺猪油/吉利丁非素预警及防烫提示",
       "title_en": "Molten Salted-Egg Custard Buns (Liúshābāo): Egg + Dairy Core, Hidden Pork Lard / Gelatin Non-Veg Trap & Scald Warning",
@@ -1600,7 +1720,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.taro-puff-wu-gok",
@@ -1609,14 +1737,14 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "蜂巢芋角：必须靠“高比例熟猪油+小麦澄面”才能炸出蜂窝酥衣的经典暗荤点心解码",
       "title_en": "Honeycomb Taro Puffs (Fēngcháo Yùjiǎo / Wu Gok): Mandatory Pork Lard Pastry Chemistry & Hidden Pork/Shrimp Filling Decoding",
@@ -1702,7 +1830,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.egg-tart",
@@ -1711,7 +1847,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "macau",
         "shanghai",
         "nationwide"
@@ -1720,7 +1856,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "广式酥皮蛋挞：蛋奶素食者与穆斯林极高频误踩的“水油酥皮熟猪油开酥”暗坑解码",
       "title_en": "Cantonese Flaky Egg Tart (Guǎngshì Sūpí Dàntǎ): Hidden Pork Lard in Traditional Flaky Pastry — Major Lacto-Ovo Veg & Halal Trap",
@@ -1797,7 +1933,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.dimsum.glutinous-rice-lotus-leaf",
@@ -1806,7 +1950,7 @@
       "cities": [
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "foshan",
         "nationwide"
       ],
@@ -1814,7 +1958,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "荷叶糯米鸡：名叫“糯米鸡”实则包藏叉烧/腊肠猪肉+虾米瑶柱+咸蛋黄+蚝油麦麸全解码",
       "title_en": "Sticky Rice in Lotus Leaf (Lo Mai Gai / Nuòmǐjī): 'Chicken Rice' Name Hiding Pork Sausage/Char Siu, Dried Shrimp, Salted Egg & Wheat Soy",
@@ -1903,7 +2047,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.chaoshan.beef-hotpot",
@@ -1922,7 +2074,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "潮汕鲜切牛肉火锅：极简低敏牛骨清汤优势 vs 灵魂蘸料“沙茶酱（花生+芝麻+虾米+大地鱼）”特级致敏警报",
       "title_en": "Chaoshan Fresh-Cut Beef Hotpot: Ultra-Clean Beef-Bone Broth vs. Extreme-Risk Shacha Dipping Sauce (Peanut + Sesame + Dried Shrimp + Fish!)",
@@ -2000,7 +2152,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.chaoshan.hand-pounded-beef-balls",
@@ -2011,14 +2171,14 @@
         "chaozhou",
         "shenzhen",
         "guangzhou",
-        "hong_kong",
+        "hongkong",
         "nationwide"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "潮汕手打牛肉丸/牛筋丸：肉馅内部必加“潮汕鱼露（鳀鱼发酵）”隐性鱼类致敏与咬爆烫汁警示",
       "title_en": "Chaoshan Hand-Pounded Beef Balls (Niújīnwán): Hidden Fish Sauce (Finfish!) Inside 100% Beef Meatballs & Squirting Broth Burn Alert",
@@ -2103,7 +2263,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.chaoshan.raw-marinated-crab",
@@ -2120,7 +2288,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "seasonal",
       "title_zh": "潮汕生腌海鲜（膏蟹/血蚶/生虾）：疾控官方高危食源性致病菌寄生虫预警与白酒鱼露生抽致敏解码",
       "title_en": "Chaoshan Raw Marinated Seafood (Shēngyān): Official CDC Vibrio/Parasite High-Risk Advisory & Raw Alcohol/Fish-Sauce/Soy Decoding",
@@ -2203,7 +2371,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.chaoshan.seafood-casserole-congee",
@@ -2220,7 +2396,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "潮汕砂锅海鲜粥：看似只有大米与鲜虾蟹，实藏“一勺花生酱增稠+冬菜鱼露+猪油渣”隐性致敏解码",
       "title_en": "Chaoshan Claypot Seafood Congee (Shāguō Hǎixiānzhōu): Hidden Spoonful of Peanut Butter Thickener, Fish Sauce & Lard Decoding",
@@ -2307,7 +2483,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.chaoshan.braised-goose-lu-e",
@@ -2323,7 +2507,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "潮汕卤水狮头鹅：陈年老卤桶暗藏鱼露/生抽老抽麦麸大豆/猪肥肉同卤与蒜泥白醋蘸碟解码",
       "title_en": "Chaoshan Braised Goose (Lǔshuǐ Shītóu'é): Master-Brine Fish Sauce, Soy/Wheat Gluten, Shared Pork-Belly Vat & Garlic-Vinegar Decoding",
@@ -2409,7 +2593,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.chaoshan.oyster-omelette-haolao",
@@ -2425,7 +2617,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "潮汕蚝烙：看似无麸质鸡蛋生蚝煎饼，实必用“厚熟猪油煎炸+蘸鱼露”的双重隐性解码",
       "title_en": "Chaoshan Crispy Oyster Pancake (Háolào): Mandatory Rendered Pork Lard Pan-Frying & Fermented Fish-Sauce Dip Decoding",
@@ -2511,7 +2703,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.fujian.fotiaoqiang",
@@ -2528,7 +2728,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "佛跳墙：名字有“佛”实为全荤山珍海味大满贯（鲍参翅肚瑶柱鱼虾+猪蹄火腿鹌鹑蛋+高浓度绍兴黄酒）解码",
       "title_en": "Buddha Jumps Over the Wall (Fótiàoqiáng): Despite 'Buddha' in Name, Zero-Veg Luxury Pot Packing Shellfish, Fish, Pork, Egg & Heavy Shaoxing Wine",
@@ -2618,7 +2818,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.fujian.xiamen-shacha-noodles",
@@ -2634,7 +2842,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "厦门沙茶面：整锅橙红浓汤实为“高浓度花生酱+白芝麻+虾米+大地鱼干”熬制的特级花生海鲜致敏炸弹",
       "title_en": "Xiamen Shacha Noodles (Xiàmén Shāchá Miàn): Extreme Peanut + Sesame + Shrimp + Fish Broth Alert & Alkaline Wheat Noodle Decoding",
@@ -2719,7 +2927,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.fujian.minnan-oyster-omelette",
@@ -2734,7 +2950,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "闽南海蛎煎：软糯地瓜粉鸡蛋鲜海蛎、传统熟猪油铁板混煎与厦门甜辣酱麦麸花生风险解码",
       "title_en": "Hokkien Oyster Omelette (Mǐnnán Hǎilìjiān): Chewy Sweet-Potato Starch & Egg, Pork-Lard Griddle & Xiamen Sweet-Chili Sauce Decoding",
@@ -2821,7 +3037,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.fujian.fuzhou-fish-balls",
@@ -2837,7 +3061,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "福州鱼丸：英文只写“Fuzhou Fish Balls”却100%包着“肥瘦猪肉馅”的头号鱼素/清真隐形猪肉炸弹！",
       "title_en": "Fuzhou Fish Balls (Fúzhōu Bāoxīn Yúwán): The #1 Pescatarian/Halal Trap — 'Fish Balls' Stuffed Inside with Seasoned Minced Pork!",
@@ -2923,7 +3147,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_menu.fujian.lychee-pork",
@@ -2939,7 +3171,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-06-28",
+      "expires_on": "2027-12-30",
       "update_cadence": "semiannual",
       "title_zh": "福州荔枝肉：无荔枝却形似荔枝的酸甜炸猪肉、古法“红糟（糯米红曲酒糟酒精）”上色与麦麸酱醋解码",
       "title_en": "Fuzhou Lychee Pork (Fúzhōu Lìzhīròu): Zero-Lychee Carved Crispy Pork, Fermented Red-Wine Lees (Alcohol!) & Wheat-Vinegar Decoding",
@@ -3025,7 +3257,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restaurant_specific_cooking_oil_and_stock_base"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

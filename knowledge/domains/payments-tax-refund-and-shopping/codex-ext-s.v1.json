@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "虹桥机场 T1 过安检后去哪办退税",
       "title_en": "Where to find the refund desk at Hongqiao T1",
@@ -71,7 +71,15 @@
       "needs_recheck_fields": [
         "counter",
         "service_window"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.wusong-cruise-terminals",
@@ -84,7 +92,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "吴淞口邮轮退税去二楼还是三楼",
       "title_en": "Which floor handles refunds at Wusongkou Cruise Port?",
@@ -137,7 +145,15 @@
       "needs_recheck_fields": [
         "counter",
         "service_window"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-port-international-cruise",
@@ -150,7 +166,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上海港国际客运中心退税去哪个大厅、哪个时段",
       "title_en": "Refunds at Shanghai Port International Cruise Terminal",
@@ -206,7 +222,15 @@
       "needs_recheck_fields": [
         "counter",
         "service_window"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-map",
@@ -280,7 +304,8 @@
         "map",
         "pickup",
         "scope"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-lujiazui",
@@ -342,7 +367,8 @@
       "needs_recheck_fields": [
         "local",
         "citywide"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-east-nanjing",
@@ -410,7 +436,8 @@
       "needs_recheck_fields": [
         "citywide",
         "local"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-huaihai",
@@ -475,7 +502,8 @@
       "needs_recheck_fields": [
         "local",
         "citywide"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-yuyuan-metro",
@@ -539,7 +567,8 @@
         "station",
         "counter",
         "coverage"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.sz-lo-wu",
@@ -552,7 +581,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳罗湖口岸出境，退税窗口在哪里",
       "title_en": "Where to handle a refund at Luohu (Lo Wu) Port",
@@ -615,7 +644,15 @@
       "needs_recheck_fields": [
         "floor",
         "counter"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.sz-futian",
@@ -628,7 +665,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳福田口岸出境，退税窗口在哪里",
       "title_en": "Where to handle a refund at Futian Port",
@@ -685,7 +722,15 @@
       "needs_recheck_fields": [
         "floor",
         "counter"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.sz-shenzhen-bay",
@@ -698,7 +743,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳深圳湾口岸出境，退税窗口在哪里",
       "title_en": "Where to handle a refund at Shenzhen Bay Port",
@@ -761,7 +806,15 @@
       "needs_recheck_fields": [
         "floor",
         "counter"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.sz-man-kam-to",
@@ -774,7 +827,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳文锦渡口岸出境，退税窗口在哪里",
       "title_en": "Where to handle a refund at Wenjindu (Man Kam To) Port",
@@ -831,7 +884,15 @@
       "needs_recheck_fields": [
         "floor",
         "counter"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.pek-t2-vs-t3",
@@ -844,7 +905,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "首都机场国际候机区退税，T2 和 T3 分别在几层",
       "title_en": "Beijing Capital refund desks by terminal",
@@ -909,7 +970,15 @@
       "needs_recheck_fields": [
         "airside_floor",
         "listed_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.shanghai-missed-desk",
@@ -922,7 +991,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上海机场已盖海关章却没去退税柜台，离境后还能补吗",
       "title_en": "Missed the Shanghai airport refund desk after Customs clearance?",
@@ -967,7 +1036,15 @@
         "ordinary_claim",
         "possible_exception",
         "tax_help_local"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.nanning-mixc",
@@ -1029,7 +1106,8 @@
       "needs_recheck_fields": [
         "address",
         "counter"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.nanning-pvg-t2",
@@ -1117,7 +1195,8 @@
         "before_bag_drop",
         "agent",
         "qualified_exit_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.nanning-guilin-air",
@@ -1198,7 +1277,8 @@
         "airports",
         "designation_date",
         "qualified_exit_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.nanning-dongxing-road",
@@ -1278,7 +1358,8 @@
         "agent",
         "designation_date",
         "qualified_exit_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.nanning-shekou-sea",
@@ -1358,7 +1439,8 @@
         "address",
         "counter",
         "qualified_exit_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s.payments_tax_shopping.dali-kunming-contact",
@@ -1372,7 +1454,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "大理买的东西到了昆明才想退，联系哪里",
       "title_en": "Starting a Dali return after arriving in Kunming",
@@ -1420,7 +1502,15 @@
         "hotline",
         "purchase_area_codes",
         "app"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.yunnan-cross-district-post",
@@ -1435,7 +1525,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "云南换城市后，能把退货直接留在服务点吗",
       "title_en": "Can you leave a return at a tourist desk in another Yunnan city?",
@@ -1482,7 +1572,15 @@
         "prior_agreement",
         "method",
         "non_defect_postage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.xishuangbanna-tea",
@@ -1495,7 +1593,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "西双版纳买的茶还能申请无理由退货吗",
       "title_en": "Checking tea bought in Xishuangbanna before requesting a return",
@@ -1542,7 +1640,15 @@
         "application_days_from_purchase",
         "excluded_remaining_days_lte",
         "unpackaged_tea_excluded"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.xishuangbanna-receipt",
@@ -1555,7 +1661,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "离开西双版纳只剩购物小票，退货前怎么补发票",
       "title_en": "Only a receipt left after visiting Xishuangbanna?",
@@ -1606,7 +1712,15 @@
         "replacement_issuer",
         "receipt_details",
         "application_days_from_purchase"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.xishuangbanna-approved-mail",
@@ -1619,7 +1733,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "西双版纳退货已获受理，寄件时别漏哪些材料",
       "title_en": "Mailing an accepted Xishuangbanna return",
@@ -1672,7 +1786,15 @@
         "tracking_channel",
         "paper_invoice",
         "invoice_void_or_reversal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s.payments_tax_shopping.nanning-pazhou",
@@ -1751,7 +1873,8 @@
         "counter",
         "agent",
         "qualified_exit_required"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

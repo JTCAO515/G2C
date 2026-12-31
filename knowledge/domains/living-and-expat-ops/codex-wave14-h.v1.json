@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州柏悦凌晨到店该订哪一晚",
       "title_en": "Choosing a room night for a dawn arrival at Park Hyatt Guangzhou",
@@ -62,7 +62,15 @@
         "check_in",
         "guaranteed_hold_until",
         "early_guarantee"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.guaph-named-guest",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州柏悦主住客缺席，能否把房间留给朋友",
       "title_en": "Can a friend take over a Park Hyatt Guangzhou booking",
@@ -122,7 +130,15 @@
         "transferable",
         "primary_guest_must_stay",
         "driving_licence_for_registration"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.guaph-incidentals",
@@ -135,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州柏悦预付后还要留多少额度",
       "title_en": "Planning the incidental hold at Park Hyatt Guangzhou",
@@ -182,7 +198,15 @@
         "per_room_night_cny",
         "stay_cap_cny",
         "release"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.guaph-unused-nights",
@@ -195,7 +219,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州柏悦入住后少住几晚如何计费",
       "title_en": "Shortening a stay at Park Hyatt Guangzhou",
@@ -242,7 +266,15 @@
         "unused_night_percent",
         "nonrefundable_percent",
         "eligible_nights_for_unused"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.four-seasons-gap",
@@ -255,7 +287,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州四季早到不多订一晚，能在哪里等",
       "title_en": "Early arrival alternatives at Four Seasons Guangzhou",
@@ -305,7 +337,15 @@
         "standard_check_in",
         "check_out",
         "alternatives"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.ihg-first-night",
@@ -318,7 +358,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "IHG 迟到一整晚，余下房晚是否还在",
       "title_en": "Missing night one on an IHG booking",
@@ -371,7 +411,15 @@
         "missed_night",
         "typical_penalty",
         "later_nights_at_risk"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.ihg-second-guest",
@@ -384,7 +432,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "IHG 同行人先到，加名字就能领卡吗",
       "title_en": "An IHG second guest arrives first",
@@ -431,7 +479,15 @@
         "adult_name_required",
         "name_alone_authorises",
         "payment_authority_separate"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.ihg-pending",
@@ -444,7 +500,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "IHG 预授权久未恢复先找谁",
       "title_en": "Following up an IHG authorisation hold",
@@ -491,7 +547,15 @@
         "reference_business_days",
         "pending_contact",
         "posted_contact"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.ihg-refund",
@@ -504,7 +568,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "IHG 已取消但没有退款记录",
       "title_en": "Tracing an approved IHG refund",
@@ -549,7 +613,15 @@
         "channel",
         "direct_reference_billing_cycles",
         "third_party_billing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.ihg-points-cash",
@@ -562,7 +634,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "积分加现金取消，为什么现金部分没原路退",
       "title_en": "Cancelling an IHG Points & Cash stay",
@@ -607,7 +679,15 @@
         "channel",
         "cash_to_buy_points_refundable",
         "late_fee_possible"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.ihg-elite-time",
@@ -620,7 +700,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "IHG 会员能直接留到下午两点吗",
       "title_en": "Can an IHG member stay until 2 pm without approval",
@@ -667,7 +747,15 @@
         "request_until",
         "ask",
         "subject_to_availability"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.hilton-key-sharing",
@@ -680,7 +768,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "希尔顿代订人不住，能否发数字钥匙",
       "title_en": "Can an absent Hilton booker share a Digital Key",
@@ -727,7 +815,15 @@
         "max_extra_guests",
         "sharer_must_stay",
         "member_login_required"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.hilton-change",
@@ -740,7 +836,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "希尔顿应用查得到订单为何改不了日期",
       "title_en": "Why a Hilton booking may need another change channel",
@@ -791,7 +887,15 @@
         "app_path",
         "third_party",
         "repricing_possible"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h15.living_and_expat_ops.hilton-incidental",
@@ -804,7 +908,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "希尔顿已付房费，为何还有不同金额待处理",
       "title_en": "A Hilton pending amount differs from the prepaid price",
@@ -854,7 +958,15 @@
         "reference_hours",
         "issuer_delay_possible",
         "incidentals"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

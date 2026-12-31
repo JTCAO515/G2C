@@ -73,7 +73,8 @@
       "tags": [
         "九华山风景区",
         "Mount Jiuhua"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.jiuhua-bus",
@@ -146,7 +147,8 @@
       "tags": [
         "九华山风景区",
         "Mount Jiuhua"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.tiantai-capacity",
@@ -215,7 +217,8 @@
       "tags": [
         "九华山风景区",
         "Mount Jiuhua"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.jiuhua-emergency-refund",
@@ -288,7 +291,8 @@
       "tags": [
         "九华山风景区",
         "Mount Jiuhua"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.huangling-paper",
@@ -359,7 +363,8 @@
       "tags": [
         "婺源篁岭",
         "Huangling Village"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.huangling-activation",
@@ -428,7 +433,8 @@
       "tags": [
         "婺源篁岭",
         "Huangling Village"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.huangling-drift",
@@ -512,7 +518,8 @@
       "tags": [
         "婺源篁岭",
         "Huangling Village"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.huangling-zip",
@@ -581,7 +588,8 @@
       "tags": [
         "婺源篁岭",
         "Huangling Village"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.raft-piers",
@@ -651,7 +659,8 @@
       "tags": [
         "九曲溪竹筏",
         "Nine Bend Stream bamboo raft"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.tongmu-stay",
@@ -720,7 +729,8 @@
       "tags": [
         "武夷山国家公园",
         "Wuyishan National Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.reserve-stream",
@@ -789,7 +799,8 @@
       "tags": [
         "武夷山国家公园",
         "Wuyishan National Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a20.booking_rules.reserve-sampling",
@@ -858,7 +869,8 @@
       "tags": [
         "武夷山国家公园",
         "Wuyishan National Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

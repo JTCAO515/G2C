@@ -624,7 +624,18 @@
       "services_zh": "离境退税海关验核、京津“即买即退”跨城互认核销及1万元以下小额随机抽检无纸化办理",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.124444,
+          "lng": 117.346111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q774669",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

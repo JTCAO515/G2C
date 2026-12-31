@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 深圳万象城自提，付款后可以让朋友拿订单号去吗",
       "title_en": "Can a friend collect an Apple MixC Shenzhen order with its number?",
@@ -78,7 +78,15 @@
         "same_buyer_and_collector",
         "proof",
         "late_pickup"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.apple-reissue",
@@ -91,7 +99,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 网购发票抬头与原订单不符，在哪里改",
       "title_en": "Correcting an Apple online invoice that differs from the order",
@@ -142,7 +150,15 @@
         "reissue_limit",
         "contact",
         "original_return_required"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.apple-partial-credit",
@@ -155,7 +171,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 部分退货后原发票还有效吗",
       "title_en": "Which Apple invoice survives a partial return?",
@@ -203,7 +219,15 @@
         "original_valid_after_return",
         "retained_goods_invoice",
         "company_action"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.apple-card-wallet-time",
@@ -216,7 +240,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳 Apple 网单，外卡直付和 Apple Pay 退款时限一样吗",
       "title_en": "Apple China refunds by international credit card versus Apple Pay",
@@ -265,7 +289,15 @@
         "alipay_wechat_business_days",
         "trigger",
         "express_service_refunded"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.lv-account",
@@ -284,7 +316,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "短期游客在路易威登中国官网下单，能请朋友代付吗",
       "title_en": "Can a friend pay for a mainland Louis Vuitton online order?",
@@ -336,7 +368,15 @@
         "listed_methods_residence",
         "mini_program",
         "excluded"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.lv-collection-exchange",
@@ -355,7 +395,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "昆明或三亚路易威登官网自提，能按普通网购政策换同价包吗",
       "title_en": "Does the usual online exchange policy cover LV pickups in Kunming or Sanya?",
@@ -405,7 +445,15 @@
         "scope",
         "issuer",
         "examples"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.lv-two-invoice-clocks",
@@ -424,7 +472,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "路易威登网购后找不到发票，两个60天各从哪天起算",
       "title_en": "Two different 60-day periods for Louis Vuitton China invoices",
@@ -471,7 +519,15 @@
         "boutique_delivery_request_anchor",
         "days",
         "store_invoice_channel"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.lv-hotel-undelivered",
@@ -490,7 +546,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "路易威登中国官网包裹送到酒店无人签收，何时取消",
       "title_en": "Missed an LV China delivery after leaving your hotel?",
@@ -537,7 +593,15 @@
         "undelivered_days",
         "scope",
         "route"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.nanning-advance-cap",
@@ -601,7 +665,8 @@
         "aggregation",
         "guarantee",
         "departure_days_from_form"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s9.payments_tax_shopping.nanning-counter-vs-store",
@@ -674,7 +739,8 @@
         "desk",
         "store_list_as_of",
         "cross_agent_review_from"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s9.payments_tax_shopping.luohu-boc-payout",
@@ -687,7 +753,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "罗湖口岸和宝安机场中行自助退税，境外卡能收款吗",
       "title_en": "Receiving a refund on a foreign card at Luohu or Shenzhen airport",
@@ -752,7 +818,15 @@
         "card_networks",
         "other",
         "same_original_card_required"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.hengqin-xiaomi-after-sales",
@@ -765,7 +839,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "横琴小米之家线下买手机，能按小米网七日无理由退吗",
       "title_en": "Does Xiaomi’s online change-of-mind rule cover an in-store Hengqin phone?",
@@ -829,7 +903,15 @@
         "website",
         "physical_store_listed_reason",
         "other_channel_proof"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.meilan-bond-mismatch",
@@ -842,7 +924,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "美兰机场担保即提验核，同行人能拿我的票据代办吗",
       "title_en": "Can a companion present my Hainan guaranteed-pickup purchase at Meilan?",
@@ -913,7 +995,15 @@
         "verification",
         "denial_reasons",
         "non_departure_conversion_after_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.hainan-paid-tax-return",
@@ -927,7 +1017,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海南免税品提货后退货，已缴的超额税款找谁退",
       "title_en": "Reclaiming tax paid on excess Hainan goods after a return",
@@ -984,7 +1074,15 @@
         "filing_agent",
         "approval",
         "payment_card"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s9.payments_tax_shopping.hengqin-form-identity",
@@ -997,7 +1095,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "横琴购物后发现退税单是同行人的名字，过关能直接换人吗",
       "title_en": "Wrong traveler on a Hengqin departure refund form",
@@ -1063,7 +1161,15 @@
         "store_checks",
         "agent_checks",
         "on_site_name_change_confirmed"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

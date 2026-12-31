@@ -133,6 +133,44 @@
         "event_driven"
       ]
     },
+    "ttlTier": {
+      "type": "string",
+      "enum": [
+        "volatile_s1",
+        "semi_stable",
+        "evergreen"
+      ]
+    },
+    "ttlGovernance": {
+      "type": "object",
+      "required": [
+        "tier",
+        "policy_days",
+        "original_expires_on",
+        "adjusted_on",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "$ref": "#/$defs/ttlTier"
+        },
+        "policy_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 730
+        },
+        "original_expires_on": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "adjusted_on": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
     "applicability": {
       "type": "object",
       "required": [
@@ -246,6 +284,12 @@
         },
         "dual_verified": {
           "type": "boolean"
+        },
+        "ttl_tier": {
+          "$ref": "#/$defs/ttlTier"
+        },
+        "ttl_governance": {
+          "$ref": "#/$defs/ttlGovernance"
         },
         "evidence_type": {
           "$ref": "#/$defs/evidenceType"

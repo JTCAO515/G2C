@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州长隆入园后下雨，哪些备选在本园内？",
       "title_en": "Which Guangzhou Chimelong rain options are inside my park?",
@@ -78,7 +78,15 @@
       "tags": [
         "广州长隆旅游度假区",
         "Chimelong Guangzhou"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.circus-switch",
@@ -91,7 +99,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "珠海长隆遇雨想把马戏换到明天",
       "title_en": "Moving a Zhuhai Chimelong circus visit because of rain",
@@ -150,7 +158,15 @@
       "tags": [
         "珠海长隆",
         "Chimelong Zhuhai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.pujiang-refund",
@@ -163,7 +179,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "雨天想退随申行十六铺游船票",
       "title_en": "Rain and a Shiliupu cruise booked through Suishenxing",
@@ -223,7 +239,15 @@
       "tags": [
         "十六铺浦江游览",
         "Shiliupu Huangpu River cruises"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.coach-cancel",
@@ -237,7 +261,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港澳快线暴雨时该等通知还是退改？",
       "title_en": "HKMO Express coach cancellations in severe rain",
@@ -294,7 +318,15 @@
       "tags": [
         "港澳快线",
         "HKMO Express"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.hubei-closure",
@@ -307,7 +339,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "武汉周边暴雨闭园，酒店和门票怎么协商？",
       "title_en": "A rain closure affecting a Wuhan day trip and hotel",
@@ -366,7 +398,15 @@
       "tags": [
         "湖北省文旅行程",
         "Travel in Hubei"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.rain-not-used",
@@ -379,7 +419,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港故宫黑雨下的未用基本票",
       "title_en": "Unused Hong Kong Palace Museum basic tickets during black rain",
@@ -436,7 +476,15 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.cyclone-used",
@@ -449,7 +497,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港故宫入馆后升八号风球，弹性票怎么办？",
       "title_en": "Signal 8 after entering the Hong Kong Palace Museum",
@@ -506,7 +554,15 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.rail-clearance",
@@ -519,7 +575,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港铁路博物馆风球降级后还值得折返吗？",
       "title_en": "Returning to Hong Kong Railway Museum after a cyclone downgrade",
@@ -575,7 +631,15 @@
       "tags": [
         "香港铁路博物馆",
         "Hong Kong Railway Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.boat-rental",
@@ -588,7 +652,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港水上活动中心租艇与旅程遇黄雨的区别",
       "title_en": "Boat hire versus outings under amber rain in Hong Kong",
@@ -645,7 +709,15 @@
       "tags": [
         "康文署水上活动中心",
         "LCSD Water Sports Centres"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.camp-rebook",
@@ -658,7 +730,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "荃锦营地因风雨关闭后能直接顺延吗？",
       "title_en": "Does a closed Tsuen Kam campsite roll a stay forward?",
@@ -714,7 +786,15 @@
       "tags": [
         "荃锦营地",
         "Tsuen Kam Campsite"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.camp-name",
@@ -727,7 +807,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "荃锦营地预报转差，能让朋友顶替吗？",
       "title_en": "Can another camper take a Tsuen Kam booking?",
@@ -784,7 +864,15 @@
       "tags": [
         "荃锦营地",
         "Tsuen Kam Campsite"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "cdx_a27.corridors_decisions.concert-weather",
@@ -797,7 +885,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港乐开演前与演出途中出现恶劣天气怎么办？",
       "title_en": "Storm warnings before and during an HK Phil concert",
@@ -853,7 +941,15 @@
       "tags": [
         "香港管弦乐团",
         "Hong Kong Philharmonic Orchestra"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     }
   ]
 }

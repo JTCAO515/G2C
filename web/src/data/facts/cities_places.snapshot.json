@@ -7,7 +7,7 @@
   "coordinate_policy": "wikidata_cc0_wgs84_only",
   "city_count": 125,
   "total_places": 3438,
-  "cc0_coordinates_count": 677,
+  "cc0_coordinates_count": 732,
   "cities": [
     {
       "slug": "beijing",
@@ -22,7 +22,7 @@
         "hub": 10,
         "experience": 18,
         "service": 19,
-        "cc0_coordinates": 13
+        "cc0_coordinates": 16
       },
       "places": [
         {
@@ -3723,7 +3723,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Post office on the east side of the first floor.",
           "intro_short_zh": "展陈大楼一层东侧的主题邮局。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 39.8795,
+              "lng": 116.7108
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q105718642"
+          }
         },
         {
           "id": "pl_bj_beijing_w33r_xinlongze",
@@ -4060,7 +4068,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Look beside the level 3 checkout at Dong’an Market for the tax form kiosk.",
           "intro_short_zh": "东安市场三层收款台旁可找退税自助开单机。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 39.9137,
+              "lng": 116.4057
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q15904270"
+          }
         },
         {
           "id": "pl_bj_beijing_w11f_hongbinlou",
@@ -4095,7 +4111,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The city guide lists braised oxtail and fish tofu alongside the whole-sheep feast.",
           "intro_short_zh": "除全羊席外，市政府指南还列红烧牛尾和鱼豆腐。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 39.926758,
+              "lng": 116.337569
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q11174550"
+          }
         },
         {
           "id": "pl_bj_beijing_w11f_kaorouji",
@@ -4590,7 +4614,7 @@
         "hub": 7,
         "experience": 22,
         "service": 26,
-        "cc0_coordinates": 19
+        "cc0_coordinates": 21
       },
       "places": [
         {
@@ -7436,7 +7460,15 @@
           "hours_zh": "晚间演出及营业时段以和平饭店官网当日排期为准",
           "intro_short_en": "Legendary Bund jazz institution inside Fairmont Peace Hotel featuring classic live sets.",
           "intro_short_zh": "和平饭店内的老牌外滩传奇爵士酒吧",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 31.241171,
+              "lng": 121.484642
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q377875"
+          }
         },
         {
           "id": "pl_sh_ritz_carlton_pudong",
@@ -9099,7 +9131,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The flagship offers crab soup dumplings and sticky rice balls with crab filling.",
           "intro_short_zh": "南京西路总店的蟹粉小笼和蟹粉汤团是两种点心。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 31.232508,
+              "lng": 121.456589
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q15904498"
+          }
         },
         {
           "id": "pl_sh_shanghai_w15a_juyuan_makers",
@@ -12753,7 +12793,7 @@
         "hub": 8,
         "experience": 16,
         "service": 30,
-        "cc0_coordinates": 5
+        "cc0_coordinates": 8
       },
       "places": [
         {
@@ -15845,7 +15885,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Bilingual signs and volunteers for registration and payment support.",
           "intro_short_zh": "设双语导视和志愿服务，可询挂号缴费协助。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.558333,
+              "lng": 114.044444
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q30293608"
+          }
         },
         {
           "id": "pl_sz_shenzhen_w41t_pingshan",
@@ -16008,7 +16056,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Ask the level 4 business center about items found in the terminal or satellite hall.",
           "intro_short_zh": "四层商务中心受理航站楼、卫星厅内失物查询和认领。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.639444,
+              "lng": 113.810833
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q842297"
+          }
         },
         {
           "id": "pl_sz_shenzhen_w33t_bay",
@@ -16145,7 +16201,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The Children’s Palace on Fuzhong Road 1 includes a performance venue.",
           "intro_short_zh": "福中一路2002号的少年宫设有演出空间。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.55017,
+              "lng": 114.05702
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q11153053"
+          }
         },
         {
           "id": "pl_sz_shenzhen_concert_hall",
@@ -19984,7 +20048,7 @@
         "hub": 7,
         "experience": 12,
         "service": 25,
-        "cc0_coordinates": 1
+        "cc0_coordinates": 4
       },
       "places": [
         {
@@ -22394,7 +22458,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Use Zhongshan 2nd Road for Yuzhong, separate from the Liangjiang campus.",
           "intro_short_zh": "儿童医院渝中院区在中山二路，请与两江院区分清。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 29.555258,
+              "lng": 106.554407
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q43896360"
+          }
         },
         {
           "id": "pl_cq_chongqing_department_store",
@@ -23070,7 +23142,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Confirm the right desk for the Youyi Road site by calling the bilingual line.",
           "intro_short_zh": "友谊路院址可先致电院方双语咨询线核对办事窗口。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 29.591564,
+              "lng": 106.519519
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q30296046"
+          }
         },
         {
           "id": "pl_cq_chongqing_w7r_cqmu_second",
@@ -23098,7 +23178,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Check the booking for the Yuzhong campus on Linjiang Road.",
           "intro_short_zh": "渝中院区在临江路，去前核对预约单上的院区。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 29.559756,
+              "lng": 106.574353
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q30254046"
+          }
         },
         {
           "id": "pl_cq_chongqing_w15f_sifang",
@@ -23273,7 +23361,7 @@
         "hub": 4,
         "experience": 8,
         "service": 17,
-        "cc0_coordinates": 4
+        "cc0_coordinates": 9
       },
       "places": [
         {
@@ -24032,7 +24120,15 @@
           "checked_on": "2026-12-28",
           "intro_short_en": "Restored 1953 heritage palace inside Xi'an's City Wall operated by Sofitel Legend.",
           "intro_short_zh": "城墙内1953年历史国宾馆改造的雅高索菲特传奇酒店",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.267124,
+              "lng": 108.954094
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q111405116"
+          }
         },
         {
           "id": "pl_xa_tang_dynasty_palace_show",
@@ -25125,7 +25221,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Bag checks are outside on both sides of the gate towers.",
           "intro_short_zh": "秦汉馆馆外寄存点在阙楼东西两侧。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.41368,
+              "lng": 108.8705
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q109350262"
+          }
         },
         {
           "id": "pl_xa_xian_w33h_qin_desk",
@@ -25151,7 +25255,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Ask about guides straight ahead at the Qin and Han venue entrance.",
           "intro_short_zh": "入口正前方可问讲解服务。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.41368,
+              "lng": 108.8705
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q109350262"
+          }
         },
         {
           "id": "pl_xa_xian_xiy_welcome",
@@ -25290,7 +25402,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Rubbing-themed postcards north of the museum entrance.",
           "intro_short_zh": "碑林出入口北侧有拓片主题邮品。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.255729,
+              "lng": 108.948201
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q641427"
+          }
         },
         {
           "id": "pl_xa_xian_w7r_chanba_immigration",
@@ -25341,7 +25461,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Seasonal cards and stamp books on the city wall.",
           "intro_short_zh": "城墙邮局售四季明信片与集章本。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.253339,
+              "lng": 108.942226
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1334336"
+          }
         },
         {
           "id": "pl_xa_xian_concert_hall",
@@ -25554,7 +25682,7 @@
         "hub": 6,
         "experience": 11,
         "service": 6,
-        "cc0_coordinates": 6
+        "cc0_coordinates": 8
       },
       "places": [
         {
@@ -26864,7 +26992,15 @@
           "hours_zh": "06:30–23:00",
           "intro_short_en": "Find bag storage behind check-in island F, to the right of domestic security in T3.",
           "intro_short_zh": "在T3寄包，走到出发大厅F值机岛末端，靠国内安检通道右侧。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.229444,
+              "lng": 120.434444
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1197691"
+          }
         },
         {
           "id": "pl_hz_hangzhou_hgh_t3_transport",
@@ -26918,7 +27054,15 @@
           "hours_zh": "06:30–23:00",
           "intro_short_en": "Use the dedicated luggage desk at the far end of check-in island Q in T4 departures.",
           "intro_short_zh": "T4有独立行李寄存柜台，认准出发大厅Q值机岛尾部。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.229444,
+              "lng": 120.434444
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1197691"
+          }
         },
         {
           "id": "pl_hz_hangzhou_hangzhou_theatre",
@@ -29301,7 +29445,7 @@
         "hub": 4,
         "experience": 7,
         "service": 17,
-        "cc0_coordinates": 5
+        "cc0_coordinates": 7
       },
       "places": [
         {
@@ -30944,7 +31088,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Ming culture and craft designs at the museum shop at 1 Sifangcheng.",
           "intro_short_zh": "四方城1号的博物馆文创馆，展销明文化与非遗设计。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 32.04718,
+              "lng": 118.83809
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q18110012"
+          }
         },
         {
           "id": "pl_nj_nanjing_nkg_t1_info",
@@ -31156,7 +31308,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Plane tree avenue postcards at the mausoleum post office.",
           "intro_short_zh": "中山陵景区邮局有梧桐大道明信片。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 32.064417,
+              "lng": 118.848269
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1338405"
+          }
         },
         {
           "id": "pl_nj_nanjing_w41h_xuanwu_archive",
@@ -32265,7 +32425,7 @@
         "hub": 5,
         "experience": 5,
         "service": 2,
-        "cc0_coordinates": 1
+        "cc0_coordinates": 2
       },
       "places": [
         {
@@ -32985,7 +33145,15 @@
           "checked_on": "2026-12-29",
           "intro_short_en": "Ask about local payment options before leaving international arrivals.",
           "intro_short_zh": "入境后如需了解移动支付开通方式，可在到达厅附近先咨询。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 25.218056,
+              "lng": 110.039167
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1197688"
+          }
         },
         {
           "id": "pl_gl_guilin_w7f_shang_palace",
@@ -33035,7 +33203,7 @@
         "hub": 4,
         "experience": 2,
         "service": 12,
-        "cc0_coordinates": 2
+        "cc0_coordinates": 4
       },
       "places": [
         {
@@ -33861,7 +34029,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Lao consular contact for Yunnan.",
           "intro_short_zh": "老挝领事咨询，目录所列领区为云南。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 24.97555,
+              "lng": 102.76453
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q137572582"
+          }
         },
         {
           "id": "pl_km_kunming_w29r_vnconsul",
@@ -34048,7 +34224,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Thai consular contact for Yunnan, Hunan and Guizhou.",
           "intro_short_zh": "泰国领事联系点，目录列云南、湖南和贵州。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 25.03918,
+              "lng": 102.70624
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q137572769"
+          }
         },
         {
           "id": "pl_km_kunming_w7f_yun_xiang",
@@ -39163,7 +39347,7 @@
         "hub": 3,
         "experience": 9,
         "service": 16,
-        "cc0_coordinates": 14
+        "cc0_coordinates": 19
       },
       "places": [
         {
@@ -39935,7 +40119,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "WUH T3 departure tax-refund verification and airport Metro luggage lockers.",
           "intro_short_zh": "天河机场T3离境退税海关核验与机场地铁行李寄存",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.77484,
+              "lng": 114.21739
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q601091"
+          }
         },
         {
           "id": "pl_wh_tianhe_airport",
@@ -40466,7 +40658,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Store bags after security and before the galleries. Keep valuables with you.",
           "intro_short_zh": "安检后、进展厅前存放旅行箱或双肩包，贵重物品随身带。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.5663,
+              "lng": 114.36019
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q124884487"
+          }
         },
         {
           "id": "pl_wh_wuhan_w15s_hubei_gallery",
@@ -40901,7 +41101,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The concert hall by Yuehu Lake is at 6 Zhiyin Avenue.",
           "intro_short_zh": "月湖旁的琴台音乐厅在知音大道6号。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.56303,
+              "lng": 114.25686
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q124921010"
+          }
         },
         {
           "id": "pl_wh_wuhan_w11s_skp_refund",
@@ -40958,7 +41166,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "A performance venue at 1012 Jiefang Avenue in Hankou.",
           "intro_short_zh": "汉口解放大道上的演出场馆，门牌为1012号。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.590167,
+              "lng": 114.282139
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q60148908"
+          }
         },
         {
           "id": "pl_wh_wuhan_w15h_hankou_air",
@@ -41009,7 +41225,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Ask about payment options and currency exchange machines here.",
           "intro_short_zh": "机场代表介绍此处可咨询支付和自助兑换设施。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 30.77484,
+              "lng": 114.21739
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q601091"
+          }
         },
         {
           "id": "pl_wh_wuhan_w11s_dream_a",
@@ -41141,7 +41365,7 @@
         "hub": 3,
         "experience": 5,
         "service": 4,
-        "cc0_coordinates": 9
+        "cc0_coordinates": 11
       },
       "places": [
         {
@@ -41878,7 +42102,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The museum complex in the former municipal compound on Liushu Street.",
           "intro_short_zh": "柳树街原市委大院内的博物馆群。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 45.772222,
+              "lng": 126.619444
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q137385813"
+          }
         },
         {
           "id": "pl_hrb_harbin_w33a_prints",
@@ -41982,7 +42214,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The provincial ethnic museum on Wenmiao Street in Nangang.",
           "intro_short_zh": "南岗区文庙街的民族博物馆。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 45.774344,
+              "lng": 126.668869
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q109346579"
+          }
         },
         {
           "id": "pl_hrb_harbin_w11r_hmu_second_imc",
@@ -42124,7 +42364,7 @@
         "hub": 2,
         "experience": 1,
         "service": 3,
-        "cc0_coordinates": 10
+        "cc0_coordinates": 11
       },
       "places": [
         {
@@ -42918,7 +43158,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Love-themed post office on the main scenic route.",
           "intro_short_zh": "景区主游线上的爱情主题邮局。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 18.305,
+              "lng": 109.151667
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q10935027"
+          }
         },
         {
           "id": "pl_sy_sanya_htdf",
@@ -44689,7 +44937,7 @@
         "hub": 3,
         "experience": 3,
         "service": 6,
-        "cc0_coordinates": 13
+        "cc0_coordinates": 14
       },
       "places": [
         {
@@ -45237,7 +45485,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Tianjin airport departure tax-refund port supporting Beijing-Tianjin instant refund.",
           "intro_short_zh": "天津空港离境退税口岸，支持京津“即买即退”跨城互认核验",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 39.124444,
+              "lng": 117.346111
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q774669"
+          }
         },
         {
           "id": "pl_tj_binhai_library",
@@ -51744,7 +52000,7 @@
         "hub": 3,
         "experience": 5,
         "service": 7,
-        "cc0_coordinates": 18
+        "cc0_coordinates": 21
       },
       "places": [
         {
@@ -51881,7 +52137,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Paperless departure tax-refund customs verification & refund desk at CSX.",
           "intro_short_zh": "长沙黄花机场无纸化离境退税海关验核与退付口岸",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 28.196667,
+              "lng": 113.220833
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1330618"
+          }
         },
         {
           "id": "pl_cs_csx",
@@ -52980,7 +53244,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "A multi-hall concert venue on Changsha’s Xinhe Delta.",
           "intro_short_zh": "位于长沙滨江文化园，馆内有多种规模的演出厅。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 28.247637,
+              "lng": 112.986033
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q65640243"
+          }
         },
         {
           "id": "pl_cs_changsha_w15r_huanghua_guest",
@@ -53115,7 +53387,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The complex contains a theatre and an art museum. Check the hall name.",
           "intro_short_zh": "同一中心设有大剧院和艺术馆，观演先核厅名。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 28.199639,
+              "lng": 112.901389
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q41509140"
+          }
         },
         {
           "id": "pl_cs_changsha_w41s_nikon_photo",
@@ -57646,7 +57926,7 @@
         "hub": 3,
         "experience": 3,
         "service": 10,
-        "cc0_coordinates": 12
+        "cc0_coordinates": 14
       },
       "places": [
         {
@@ -58124,7 +58404,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Dalian Airport departure tax-refund verification port and terminal luggage storage.",
           "intro_short_zh": "大连空港离境退税海关验核与代理网点，配套航站楼行李寄存",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 38.965556,
+              "lng": 121.538333
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q965083"
+          }
         },
         {
           "id": "pl_dlc_dalian_dmu_first_hospital",
@@ -58649,7 +58937,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Ask at the Dalian Railway Station exit for payment, ATM and exchange guidance.",
           "intro_short_zh": "在大连站出站口可问人工支付指引、取现及外币兑换。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 38.9225,
+              "lng": 121.62522
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q10938169"
+          }
         },
         {
           "id": "pl_dlc_dalian_w7h_zhoushuizi_welcome",
@@ -63073,7 +63369,7 @@
         "hub": 3,
         "experience": 5,
         "service": 18,
-        "cc0_coordinates": 10
+        "cc0_coordinates": 11
       },
       "places": [
         {
@@ -63310,7 +63606,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "FOC customs tax-refund verification supporting Fujian cross-port instant refund.",
           "intro_short_zh": "长乐机场离境退税海关验核与福建全省“即买即退”互认口岸",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 25.935,
+              "lng": 119.663333
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1350630"
+          }
         },
         {
           "id": "pl_fz_foc",
@@ -70406,7 +70710,7 @@
         "hub": 3,
         "experience": 5,
         "service": 22,
-        "cc0_coordinates": 21
+        "cc0_coordinates": 22
       },
       "places": [
         {
@@ -71865,7 +72169,15 @@
           "checked_on": "2026-12-29",
           "intro_short_en": "Use the storage service or self-service lockers near Exit B at ground level.",
           "intro_short_zh": "高铁站地面层B出口附近可寄存行李，也设自助寄存柜。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.3036,
+              "lng": 114.165
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q2130136"
+          }
         },
         {
           "id": "pl_hk_hongkong_w41t_kt",
@@ -74646,7 +74958,7 @@
         "hub": 1,
         "experience": 3,
         "service": 14,
-        "cc0_coordinates": 4
+        "cc0_coordinates": 7
       },
       "places": [
         {
@@ -74852,7 +75164,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "TNA departure tax-refund port for customs verification & instant-refund clearance.",
           "intro_short_zh": "遥墙国际机场离境退税海关验核与即买即退核销口岸",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 36.857222,
+              "lng": 117.216111
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1378003"
+          }
         },
         {
           "id": "pl_jn_jinan_parc_66",
@@ -74893,7 +75213,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Flagship Quancheng Road mall with 350 stores in Jinan's smart shopping zone.",
           "intro_short_zh": "泉城路旗舰高端购物中心，汇聚350间品牌与首店",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 36.664244,
+              "lng": 117.024146
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q67932970"
+          }
         },
         {
           "id": "pl_jn_jinan_shandong_grand_theatre",
@@ -74931,7 +75259,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Flagship Poly-managed performing arts venue in western Jinan for opera & symphonies.",
           "intro_short_zh": "济南西部标志性省级演艺场馆，常演交响、舞剧与戏曲",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 36.668,
+              "lng": 116.9028
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q139043167"
+          }
         },
         {
           "id": "pl_jn_jinan_shandong_handcraft_center",
@@ -85179,7 +85515,7 @@
         "hub": 1,
         "experience": 4,
         "service": 17,
-        "cc0_coordinates": 17
+        "cc0_coordinates": 21
       },
       "places": [
         {
@@ -86192,7 +86528,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Block 2, 1/F B offers a hearing loop, magnifier and accessible toilet.",
           "intro_short_zh": "第二座一楼B有助听线圈、放大镜和无障碍厕位。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.210552,
+              "lng": 113.540381
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q28416943"
+          }
         },
         {
           "id": "pl_mo_macau_m8",
@@ -86308,7 +86652,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Look for accessible entry and raised lift labels at the library on level three.",
           "intro_short_zh": "望善楼三楼有无障碍出入口，电梯按钮带凸字。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.2067,
+              "lng": 113.55175
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q28416941"
+          }
         },
         {
           "id": "pl_mo_macau_new_yaohan",
@@ -86458,7 +86810,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "A movable ramp is listed at the entrance and a hearing loop at the desk.",
           "intro_short_zh": "入口设可移动式斜台，服务台有感应线圈。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.2059,
+              "lng": 113.54516
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q28416937"
+          }
         },
         {
           "id": "pl_mo_macau_w25h_sao_lourenco",
@@ -86508,7 +86868,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "The sixth-floor library has an accessible entrance.",
           "intro_short_zh": "石排湾社区综合大楼六楼有无障碍出入口。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.12851,
+              "lng": 113.56224
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q85882877"
+          }
         },
         {
           "id": "pl_mo_macau_w21t_taipa_auto",
@@ -90514,7 +90882,7 @@
         "hub": 2,
         "experience": 4,
         "service": 4,
-        "cc0_coordinates": 13
+        "cc0_coordinates": 14
       },
       "places": [
         {
@@ -91016,7 +91384,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Customs tax-refund verification and Bank of Ningbo Commerce payout counter at NGB T2.",
           "intro_short_zh": "栎社机场T2离境退税海关验核与通商银行窗口",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 29.826667,
+              "lng": 121.461944
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q3243622"
+          }
         },
         {
           "id": "pl_nb_ngb",
@@ -110904,7 +111280,7 @@
         "hub": 3,
         "experience": 8,
         "service": 5,
-        "cc0_coordinates": 15
+        "cc0_coordinates": 16
       },
       "places": [
         {
@@ -111814,7 +112190,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Departure tax-refund counter in T1 Int'l Departures plus airport baggage inquiries.",
           "intro_short_zh": "硕放机场T1国际出发离境退税代办点及行李问询服务",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 31.494444,
+              "lng": 120.429444
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q1433255"
+          }
         },
         {
           "id": "pl_wx_wux",
@@ -124907,7 +125291,7 @@
         "hub": 3,
         "experience": 9,
         "service": 8,
-        "cc0_coordinates": 11
+        "cc0_coordinates": 17
       },
       "places": [
         {
@@ -124948,7 +125332,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Flagship luxury mall and first-batch Henan refund-upon-purchase pilot.",
           "intro_short_zh": "郑州高端名品商场与河南首批“即买即退”退税试点",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.758198,
+              "lng": 113.659878
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q62173040"
+          }
         },
         {
           "id": "pl_zz_erqi_memorial_tower",
@@ -125050,7 +125442,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Henan's flagship performing arts center for opera, concerts, and stage drama.",
           "intro_short_zh": "河南省级演艺地标，汇聚戏曲、音乐会与舞台剧",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.771944,
+              "lng": 113.717778
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q11141700"
+          }
         },
         {
           "id": "pl_zz_henan_museum",
@@ -125153,7 +125553,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Grade-3A public hospital navigation in central Zhengzhou; dial 120 in crisis.",
           "intro_short_zh": "国家三甲公立医院院址与急诊导航（危急直拨120）",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.773377,
+              "lng": 113.693832
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q11141632"
+          }
         },
         {
           "id": "pl_zz_hilton_zhengzhou",
@@ -125397,7 +125805,15 @@
           "intro_short_zh": "中国古代四大书院之一、UNESCO遗产#1305，院内藏汉武帝御封千年古柏。",
           "visit_minutes": 90,
           "best_time_zh": "与少林寺安排登封同日游：上午少林寺、下午避人潮来嵩阳书院品古柏与太室山麓清幽",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.455278,
+              "lng": 113.028056
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q49279393"
+          }
         },
         {
           "id": "pl_zz_only_henan_drama",
@@ -125542,7 +125958,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "Huayuan Road trendy mall and Henan instant tax-refund pilot hub.",
           "intro_short_zh": "花园路商圈潮流购物中心与“即买即退”试点网点",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.7969,
+              "lng": 113.6745
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q65081803"
+          }
         },
         {
           "id": "pl_zz_zhengzhou_east_station",
@@ -125861,7 +126285,15 @@
           "checked_on": "2026-12-30",
           "intro_short_en": "CGO T2 departure tax-refund port with bilingual signs and digital QR verification.",
           "intro_short_zh": "新郑机场T2国际出发双语离境退税核验与退付口岸",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 34.519722,
+              "lng": 113.840833
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q2034869"
+          }
         },
         {
           "id": "pl_zz_cgo",
@@ -128728,7 +129160,7 @@
         "hub": 2,
         "experience": 5,
         "service": 13,
-        "cc0_coordinates": 9
+        "cc0_coordinates": 10
       },
       "places": [
         {
@@ -129393,7 +129825,15 @@
           "hours_zh": "当日最早出港航班起飞前90分钟至出港航班结束",
           "intro_short_en": "Official luggage wrapping, storage, and lost-and-found services inside ZUH Terminal 1.",
           "intro_short_zh": "金湾机场T1二楼出发厅官方行李打包寄存与旅客问询失物招领点。",
-          "coordinates": null
+          "coordinates": {
+            "wgs84": {
+              "lat": 22.0105,
+              "lng": 113.3749
+            },
+            "coord_source": "wikidata_cc0",
+            "license": "CC0-1.0",
+            "wikidata_qid": "Q2733031"
+          }
         },
         {
           "id": "pl_zuh_zhuhai_jiuzhou_port_service",

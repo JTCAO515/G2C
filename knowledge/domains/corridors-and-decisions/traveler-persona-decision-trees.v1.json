@@ -12,14 +12,14 @@
         "beijing",
         "chengdu",
         "shanghai",
-        "hong_kong",
+        "hongkong",
         "guangzhou"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "带娃家庭（学龄前/小学生）行程节奏、城市取舍与 12306 儿童票官方规则决策树",
       "title_en": "Family-with-Kids China Decision Tree: Pacing, City Picks & Official 12306 Child Ticket Rules",
@@ -87,7 +87,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "persona.seniors-accessibility.pacing-and-cities",
@@ -104,7 +112,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "行动不便旅客的12306特殊重点服务和故宫轮椅",
       "title_en": "12306 special assistance and Palace Museum wheelchairs",
@@ -178,7 +186,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "persona.dietary.halal-muslim-traveler",
@@ -272,7 +288,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "persona.dietary.vegan-vegetarian-traveler",
@@ -284,7 +301,7 @@
         "chengdu",
         "hangzhou",
         "xian",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
@@ -360,7 +377,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "persona.dietary.severe-food-allergies",
@@ -369,7 +387,7 @@
       "cities": [
         "shanghai",
         "beijing",
-        "hong_kong",
+        "hongkong",
         "guangzhou"
       ],
       "evidence_type": "community_experience",
@@ -442,7 +460,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "persona.solo-female-traveler.safety-and-cities",
@@ -454,7 +473,7 @@
         "chengdu",
         "hangzhou",
         "guangzhou",
-        "hong_kong",
+        "hongkong",
         "xian"
       ],
       "evidence_type": "community_experience",
@@ -524,7 +543,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "persona.business-buyer.canton-fair-guangzhou",
@@ -534,7 +554,7 @@
         "guangzhou",
         "foshan",
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -600,7 +620,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "persona.business-buyer.yiwu-futian-market",
@@ -615,7 +636,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "义乌国际商贸城五区采购与出行核对",
       "title_en": "Yiwu International Trade City: sourcing and transport checks",
@@ -664,7 +685,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "persona.transit.240h-visa-free-strategy",
@@ -684,7 +713,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-15",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "240 小时（10 天）过境免签旅客跨省走廊设计与合规红线决策树",
       "title_en": "240-Hour (10-Day) Visa-Free Transit (TWOV) Multi-Province Routing & Compliance Decision Tree",
@@ -759,7 +788,15 @@
       "needs_recheck_fields": [
         "eligible_countries_count",
         "eligible_ports_count"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "persona.first-timer-vs-repeater.region-matrix",
@@ -845,7 +882,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "persona.budget-vs-comfort.transport-lodging-tree",
@@ -863,7 +901,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "穷游背包客 vs 品质舒适客跨城交通舱位与涉外酒店合规选址决策树",
       "title_en": "Budget Backpacker vs. Comfort Traveler Decision Tree: Rail Classes & Foreign-Guest Hotel Compliance",
@@ -921,7 +959,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "price_ranges_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     },
     {
       "id": "persona.digital-readiness.pre-departure-vs-cities",
@@ -932,7 +978,7 @@
         "beijing",
         "guangzhou",
         "shenzhen",
-        "hong_kong",
+        "hongkong",
         "chengdu",
         "xian"
       ],
@@ -940,7 +986,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "无中文基础与数字基建友好度城市分级及行前支付/交通准备决策树",
       "title_en": "Zero-Mandarin Digital Readiness & Foreign-Card City Tier Decision Tree",
@@ -1044,7 +1090,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+      }
     }
   ]
 }

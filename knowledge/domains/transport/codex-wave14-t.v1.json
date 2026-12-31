@@ -9,13 +9,13 @@
       "domain": "transport",
       "subtopic": "gate_payment",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港铁进闸用手机，能拿同一账户的实体卡出闸吗",
       "title_en": "MTR, can a plastic card finish a phone tap?",
@@ -69,20 +69,28 @@
         "MTR",
         "contactless",
         "感应式银行卡"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.mtr-tst-two-rides",
       "domain": "transport",
       "subtopic": "gate_payment",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "尖沙咀转尖东，为什么显示两程",
       "title_en": "Two fares between Tsim Sha Tsui and East Tsim Sha Tsui",
@@ -144,20 +152,28 @@
         "Tsim Sha Tsui",
         "East Tsim Sha Tsui",
         "尖东"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.mtr-pending",
       "domain": "transport",
       "subtopic": "gate_payment",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港铁显示 0.1 港元待处理，算重复票款吗",
       "title_en": "A pending HK$0.10 after tapping into MTR",
@@ -210,20 +226,28 @@
         "Mastercard",
         "UnionPay",
         "pending transaction"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.mtr-qr-class",
       "domain": "transport",
       "subtopic": "gate_payment",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "没坐东铁头等，为什么二维码仍有附加费",
       "title_en": "First Class left on in a Hong Kong MTR QR code",
@@ -273,21 +297,29 @@
         "东铁线头等",
         "East Rail First Class",
         "QR"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.companion-two-systems",
       "domain": "transport",
       "subtopic": "gate_payment",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港同行码过闸后，深圳也能一部手机扫两人吗",
       "title_en": "One phone for two riders in Hong Kong and Shenzhen",
@@ -341,7 +373,15 @@
         "同行碼",
         "深圳通",
         "companion QR"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.hangzhou-east-transfer",
@@ -354,7 +394,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "杭州东站换 19 号线，为什么出闸扣一次",
       "title_en": "Hangzhou East, why pay at the first exit?",
@@ -409,7 +449,15 @@
         "杭州东站",
         "东广场",
         "Hangzhou East"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.hangzhou-missing-leg",
@@ -422,7 +470,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "杭州乘车码漏记一端，今天去柜台还是明天补登",
       "title_en": "Hangzhou Metro, how to complete a missing gate record",
@@ -472,7 +520,15 @@
         "杭州地铁",
         "漏刷",
         "missing journey"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.hangzhou-gate-error",
@@ -485,7 +541,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "杭州实体单程票闸门没开，是否还能更新",
       "title_en": "Hangzhou, failed entry on a physical single ticket",
@@ -535,7 +591,15 @@
         "杭州地铁",
         "单程票",
         "gate failure"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.shanghai-suishen-mismatch",
@@ -548,7 +612,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "随申码两端切换应用，进站记录找不到",
       "title_en": "Shanghai city travel code missing after switching apps",
@@ -601,7 +665,15 @@
         "随申码",
         "上海城市出行码",
         "Suishen"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.shenzhentong-timeout",
@@ -614,7 +686,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳通扫码被拦，是漏刷还是超时",
       "title_en": "Shenzhen Tong, blocked after a long stay inside",
@@ -670,7 +742,15 @@
         "深圳通",
         "Shenzhen Tong",
         "超时"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.guangzhou-short-fare",
@@ -683,7 +763,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州地铁坐过票面站，补差还是按无票算",
       "title_en": "Guangzhou Metro, overtravel or no valid ticket?",
@@ -733,7 +813,15 @@
         "广州地铁",
         "超程",
         "excess fare"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.fujian-ecard-mode",
@@ -748,7 +836,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "福厦铁路 e 卡通入站刷证，出站能换码吗",
       "title_en": "Fujian railway e-card, switching from ID to QR",
@@ -816,7 +904,15 @@
         "铁路e卡通",
         "福厦高铁",
         "刷证模式"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t15.transport.real-name-ferry-loss",
@@ -829,7 +925,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "实名船票丢了，要重新买一张吗",
       "title_en": "Lost a named ferry ticket, do I need to buy again?",
@@ -879,7 +975,15 @@
         "实名船票",
         "琼州海峡",
         "lost ferry ticket"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

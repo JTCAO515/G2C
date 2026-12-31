@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "宁夏科技馆看穹幕电影，孩子要约座吗？截图能验票吗？",
       "title_en": "Can a child use a screenshot for a Ningxia dome screening?",
@@ -78,7 +78,15 @@
         "穹幕影院",
         "4D影院",
         "dome cinema"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.henan-cinema-gates",
@@ -91,7 +99,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "河南省科技馆晚到五分钟，飞行影院和球幕影院一样吗？",
       "title_en": "Five minutes late in Zhengzhou: flying theatre or dome cinema?",
@@ -166,7 +174,15 @@
         "球幕影院",
         "飞行影院",
         "flying theatre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.henan-cinema-order",
@@ -179,7 +195,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "河南省科技馆约了入馆，家庭六人能一次订电影吗？",
       "title_en": "Can six visitors book one Henan science museum film in one WeChat account?",
@@ -240,7 +256,15 @@
         "特效电影",
         "实名购票",
         "film booking"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.hubei-film-gallery",
@@ -253,7 +277,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "武汉湖北省科技馆影票能进馆吗？儿童展厅也包含吗？",
       "title_en": "Does a Hubei science museum film ticket cover the children’s gallery?",
@@ -314,7 +338,15 @@
         "湖北省科学技术馆",
         "特效影院入口",
         "children’s gallery"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.hubei-child-ticket",
@@ -327,7 +359,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "湖北省科技馆两岁孩子坐家长腿上能免影票吗？",
       "title_en": "Can a two-year-old sit on a lap without a Hubei science museum cinema ticket?",
@@ -390,7 +422,15 @@
         "科普影院",
         "儿童影票",
         "guardian"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.hubei-film-change",
@@ -403,7 +443,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "湖北省科技馆选错电影场次，可以直接改签吗？",
       "title_en": "Can a Hubei science museum screening be rescheduled?",
@@ -464,7 +504,15 @@
         "改签",
         "停映",
         "screening refund"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.huzhou-child",
@@ -477,7 +525,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "湖州大剧院身高不足1.2米一定不能入场吗？",
       "title_en": "Is 120 cm a strict minimum at Huzhou Grand Theatre?",
@@ -537,7 +585,15 @@
         "湖州",
         "儿童剧",
         "child ticket"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.huzhou-interval",
@@ -550,7 +606,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "湖州大剧院迟到还能直接走到原座吗？",
       "title_en": "Can latecomers go straight to their assigned seats in Huzhou?",
@@ -610,7 +666,15 @@
         "幕间",
         "暂离剧院",
         "interval"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.ccm-foyer",
@@ -623,7 +687,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "澳门文化中心带孩子和外套，入场前找哪些设施？",
       "title_en": "Where can I ask about coats and baby care at Macao Cultural Centre?",
@@ -687,7 +751,15 @@
         "衣帽间",
         "育婴室",
         "baby care"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.galaxy-original",
@@ -700,7 +772,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "澳门银河票房取票，没有购票人证件原件怎么办？",
       "title_en": "Can I collect Galaxy Arena tickets without the purchaser’s original ID?",
@@ -771,7 +843,15 @@
         "Galaxy Ticketing",
         "票房取票",
         "My Tickets"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.galaxy-luggage",
@@ -784,7 +864,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "银河综艺馆小登机箱能按背包尺寸进场吗？",
       "title_en": "Does the Galaxy Arena backpack limit allow small suitcases?",
@@ -849,7 +929,15 @@
         "行李箱",
         "婴儿车",
         "large bags"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.galaxy-reentry",
@@ -862,7 +950,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "银河综艺馆临时出去，回场前还要扫票吗？",
       "title_en": "How does a temporary exit affect Galaxy Arena readmission?",
@@ -923,7 +1011,15 @@
         "出场扫描",
         "返场",
         "re-entry"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.galaxy-underage",
@@ -936,7 +1032,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "银河综艺馆儿童有票就能进吗？学生票要带什么？",
       "title_en": "Does a Galaxy Arena ticket override age limits or student checks?",
@@ -1006,7 +1102,15 @@
         "学生票",
         "优惠票",
         "age restriction"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.hkphil-kiosk",
@@ -1019,7 +1123,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港乐演出场地没有售票点，能临开场才买和取吗？",
       "title_en": "What if my HK Phil venue has no ticket outlet or kiosk?",
@@ -1094,7 +1198,15 @@
         "URBTIX",
         "自助售票机",
         "ticket pickup"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.hkphil-lost",
@@ -1107,7 +1219,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港乐城市售票网门票丢了，临开场才去票房来得及吗？",
       "title_en": "Can I wait until showtime to report a lost HK Phil ticket?",
@@ -1169,7 +1281,15 @@
         "URBTIX",
         "遗失门票",
         "lost ticket"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a13.experiences_nightlife_family.hkphil-exchange",
@@ -1182,7 +1302,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "港乐票买错日子，可以去另一场地换同一节目吗？",
       "title_en": "Can I exchange an HK Phil ticket for the same programme at another venue?",
@@ -1259,7 +1379,15 @@
         "换场",
         "URBTIX",
         "ticket exchange"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

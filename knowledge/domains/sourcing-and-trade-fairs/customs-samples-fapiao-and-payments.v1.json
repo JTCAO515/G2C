@@ -81,7 +81,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "specific_commodity_license_threshold_updates"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.customs.ata-carnet-temporary-admission-china",
@@ -156,7 +157,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_ccpit_handling_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.customs.export-declaration-modes-0110-9710-9810-1039",
@@ -169,7 +171,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "中国出口报关四大合规监管代码（0110/1039/9710/9810）与2025年税务总局17号公告严堵“买单出口”",
       "title_en": "China's 4 Compliant Export Modes (0110/1039/9710/9810) & STA 2025 No. 17 Crackdown on 'Buying Export Docs'",
@@ -237,7 +239,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "local_port_ddp_inspection_rate_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.payments.cross-border-b2b-tt-lc-and-fx-compliance",
@@ -250,7 +260,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "境外买家大额采购合规收付款：银行对公电汇（T/T）、信用证（L/C）、跨境人民币结算与严禁非持牌跨境私汇冻结红线",
       "title_en": "Compliant B2B Procurement Payments: Corporate Wire (T/T), L/C, Cross-Border RMB & Anti-Underground-Bank Rules",
@@ -308,7 +318,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "typical_bank_lc_issuance_fee_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.payments.individual-fx-quota-and-cash-carry-limits",
@@ -380,7 +398,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "alipay_wechat_current_intl_card_fee_waiver_cap_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.tax.digital-e-fapiao-shu-dian-piao-basics",
@@ -458,7 +477,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_standard_manufacturing_vat_rate_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.tax.tourist-departure-tax-refund-vs-export-vat-rebate",
@@ -471,7 +491,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "境外旅客离境退税（2025年4月新政：200元起退/2万元现金上限/即买即退）vs 一般贸易出口退税本质区别",
       "title_en": "Tourist Departure Tax Refund (Apr 2025 Upgrade: RMB 200 Min / RMB 20k Cash / Instant Refund) vs. General Trade Export VAT Rebate",
@@ -552,7 +572,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "hs_specific_current_rebate_rate_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "sourcing.contracts.export-agency-agreement-and-entity-verification",
@@ -626,7 +654,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "paid_third_party_credit_report_cost_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.contracts.bilingual-sales-contract-incoterms-and-chop",
@@ -696,7 +725,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "legal_review_fee_benchmark_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.qc.pre-shipment-inspection-aql-and-certifications",
@@ -766,7 +796,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "third_party_psi_man_day_rate_usd"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.payments.scam-prevention-bec-and-deposit-milestones",
@@ -835,7 +866,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_bec_loss_statistics_2026"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "北京大兴机场免费Wi-Fi护照认证",
       "title_en": "Passport Authentication for Beijing Daxing Airport Wi-Fi",
@@ -73,7 +73,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "beijing_capital_pek_login"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.connectivity.carrier-locked-phone-esim-failure",
@@ -86,7 +94,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "运营商锁网机（Carrier-Locked）错买旅游 eSIM 无法激活陷阱",
       "title_en": "Buying a Travel eSIM on a Carrier-Locked Phone That Cannot Activate It",
@@ -142,7 +150,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.connectivity.iphone-regional-esim-hardware-difference",
@@ -155,7 +171,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "中国内地/港澳版手机硬件不支持 eSIM 与国际版双卡漫游设置混淆",
       "title_en": "Mainland/HK Dual-Physical-SIM iPhone Hardware Limits vs. International eSIM Setup",
@@ -201,7 +217,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.connectivity.no-chinese-86-number-app-walls",
@@ -214,7 +238,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "纯流量 eSIM 缺少 +86 手机号：美团外卖、丰巢存包柜与部分小程序受阻",
       "title_en": "Missing +86 Chinese Phone Number Blocking Meituan Delivery, Smart Lockers & Some Mini-Programs",
@@ -276,7 +300,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.payment.foreign-card-bank-fraud-decline",
@@ -342,7 +374,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee",
@@ -408,7 +441,8 @@
       "needs_recheck_fields": [
         "2027_fee_waivers",
         "wallet_limits"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.payment.personal-qr-vs-merchant-qr-rejection",
@@ -421,7 +455,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "街边小摊\"个人收款码\"与个人转账不支持境外信用卡支付报错",
       "title_en": "Personal P2P QR Codes & Small Street Stalls Rejecting Linked Foreign Credit Cards",
@@ -479,7 +513,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.payment.pre-trip-kyc-verification-delay",
@@ -549,7 +591,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.payment.atm-dcc-conversion-and-card-network",
@@ -562,7 +605,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "ATM 取现与刷卡\"动态货币转换（DCC）\"高汇损陷阱及取现银行选择",
       "title_en": "ATM & POS Dynamic Currency Conversion (DCC) Markup Trap & Foreign-Card ATM Selection",
@@ -623,7 +666,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.maps.google-maps-gcj02-gps-offset",
@@ -636,7 +687,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "Google Maps 在中国内地因 GCJ-02 坐标系偏移 100–500 米且路网滞后",
       "title_en": "Google Maps 100–500m GCJ-02 Coordinate Offset & Outdated Transit Data in China",
@@ -698,7 +749,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.maps.english-search-wrong-city-and-didi-pickup",
@@ -711,7 +770,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "高德/百度地图英文拼音搜索\"同名串城\"与机场网约车上车点定位漂移",
       "title_en": "Amap/Baidu English-Search Wrong-City Mismatches & Airport Didi Pickup Pin Drift",
@@ -779,7 +838,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "community_pitfalls.apps.shared-powerbank-deposit-manual-refund",
@@ -792,7 +859,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "共享充电宝无芝麻信用预扣 99 元押金及归还后需手动点\"退押金\"",
       "title_en": "Shared Power Bank 99 RMB Deposit & Manual Refund Trap for Foreign Users",
@@ -845,7 +912,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     }
   ]
 }

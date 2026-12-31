@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "吴淞口预约车接客码谁来办",
       "title_en": "Who arranges a booked pickup at Wusongkou?",
@@ -70,7 +70,15 @@
         "接客码",
         "P1",
         "P4"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.wsk_drop",
@@ -83,7 +91,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "吴淞口送客和返程接客能去同一停车场吗",
       "title_en": "Drop-off versus pickup at Wusongkou",
@@ -138,7 +146,15 @@
         "送客",
         "P2",
         "P3"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.wsk_overnight",
@@ -151,7 +167,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "吴淞口租车过夜和返程取车怎么衔接",
       "title_en": "Overnight parking outside Wusongkou",
@@ -204,7 +220,15 @@
       "tags": [
         "海上世界",
         "吴淞口路60号"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.wsk_customs",
@@ -217,7 +241,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "吴淞口已办入境，少一箱该先找谁",
       "title_en": "After passport control at Wusongkou, a bag is missing",
@@ -265,20 +289,28 @@
         "吴淞口",
         "行李提取",
         "海关"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.kt_taxi",
       "domain": "events_cruise_gba",
       "subtopic": "port_transfer",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "启德平日早上下船排不到出租车怎么办",
       "title_en": "Kai Tak weekday taxi fallback",
@@ -331,20 +363,28 @@
       "tags": [
         "启德邮轮码头",
         "Kai Tak Cruise Terminal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.kt_pier",
       "domain": "events_cruise_gba",
       "subtopic": "port_transfer",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北角乘船去启德邮轮码头要选哪一天",
       "title_en": "Ferry days from North Point to Kai Tak",
@@ -392,20 +432,28 @@
         "启德跑道公园码头",
         "富裕小轮",
         "North Point"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.kt_wk",
       "domain": "events_cruise_gba",
       "subtopic": "port_transfer",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "启德周末下船转西九龙不要倒看首班",
       "title_en": "Weekend 20A departures from Kai Tak to West Kowloon",
@@ -453,20 +501,28 @@
         "启德邮轮码头",
         "20A",
         "香港西九龙"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.kt_locker",
       "domain": "events_cruise_gba",
       "subtopic": "port_transfer",
       "cities": [
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "启德大号柜放不下，哪里另列特大柜",
       "title_en": "Jumbo lockers before a Kai Tak pickup",
@@ -515,7 +571,15 @@
         "Atrium A",
         "Atrium B",
         "Jumbo"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.tj_vehicle",
@@ -528,7 +592,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "东疆离船去景点要预约哪种车辆服务",
       "title_en": "Arranging a vehicle from Tianjin Cruise Home Port",
@@ -576,7 +640,15 @@
         "天津国际邮轮母港",
         "东疆",
         "邮轮旅客专属车辆租赁"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.rci_hold",
@@ -584,13 +656,13 @@
       "subtopic": "port_transfer",
       "cities": [
         "shanghai",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "皇家加勒比安检暂扣后如何找回可领物品",
       "title_en": "Retrieving an item held by Royal Caribbean",
@@ -637,7 +709,15 @@
       "tags": [
         "Royal Caribbean",
         "Prohibited Items Receipt"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.msc_heat",
@@ -645,13 +725,13 @@
       "subtopic": "port_transfer",
       "cities": [
         "shanghai",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "MSC衣物熨斗与直发夹是否一样处理",
       "title_en": "MSC clothes irons versus hair irons",
@@ -699,7 +779,15 @@
         "MSC Cruises",
         "电热器具",
         "邮轮安检"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     },
     {
       "id": "cdx_t25.events_cruise_gba.msc_tender",
@@ -707,13 +795,13 @@
       "subtopic": "port_transfer",
       "cities": [
         "shanghai",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "MSC带上船的无人机能否在港口试飞",
       "title_en": "Carrying a drone versus flying it on MSC",
@@ -761,7 +849,15 @@
         "MSC Cruises",
         "无人机",
         "邮轮安检"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
+      }
     }
   ]
 }
