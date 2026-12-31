@@ -27,6 +27,8 @@ def exported(path):
     if any(part.startswith('.') or part in ('evidence','private-pg','tests','release-tools') for part in path.parts):
         return False
     if path.parts[:2]==('knowledge','places'):
+        if path.parts[:3]==('knowledge','places','i18n'):
+            return len(path.parts)==4 and path.name.endswith('.v1.json')
         return len(path.parts)==3 and (path.name.endswith('.v1.json') or path.name=='city-boxes.amap.json')
     if path.parts[:2]==('knowledge','sourcing'):
         return len(path.parts)==3 and path.name.endswith('.v1.json')

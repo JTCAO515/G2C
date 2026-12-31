@@ -16420,7 +16420,7 @@
           "name_en": "Shenzhen Transport Lost Property Window for Street Taxis",
           "name_zh": "深圳交通失物查询平台巡游出租车受理窗口",
           "subcategory": "visitor_center",
-          "address_zh": "深圳市福田区香蜜湖街道竹子林四路2-7深圳市交通运输局信访接待室",
+          "address_zh": "深圳市福田区香蜜湖街道竹子林四路深圳市交通运输局信访接待室",
           "address_en": "Transport Bureau reception office, Zhuzilin 4th Road, Xiangmihu, Futian, Shenzhen",
           "foreigner_signals": {
             "english_signage": null,
@@ -58848,7 +58848,7 @@
           ],
           "aliases_en": [
             "Dandong Airport",
-            "DDG"
+            "Dandong Airport DDG"
           ],
           "address_zh": "辽宁省丹东市振兴区浪头镇机场大街（市区西南郊，距丹东市中心及丹东站约14公里）",
           "address_en": "Langtou Town (~14 km southwest of central Dandong), Zhenxing District, Dandong, Liaoning",
@@ -64231,7 +64231,7 @@
           "name_en": "Fuzhou Changle Airport Terminal Business Center",
           "name_zh": "福州长乐机场候机楼商务中心",
           "subcategory": "luggage",
-          "address_zh": "福州长乐机场一层8号门麦当劳斜对面商务中心（寄存指引未标楼号）",
+          "address_zh": "福州长乐机场一层8号门麦当劳斜对面商务中心",
           "foreigner_signals": {
             "english_signage": null,
             "foreign_cards": null,
@@ -68265,7 +68265,7 @@
             "邯郸马头机场"
           ],
           "aliases_en": [
-            "ZBHD"
+            "Handan Airport ZBHD"
           ],
           "address_zh": "河北省邯郸市冀南新区马头镇机场民航路1号（距市中心西南约11公里）",
           "address_en": "1 Jichang Minhang Rd, Matou Town, Jinan New Area, Handan, Hebei (~11 km southwest of city center)",

@@ -87,8 +87,11 @@ def test_batch8_dual_verified_39_and_10_venue_adjudications():
 
     qin = by_id['xian.qin-mausoleum-museum']
     assert qin['checked_on'] == '2026-12-26'
-    assert any('未授权第三方平台' in n for n in qin['notes']['zh'])
+    assert qin['official_only'] is False and qin['partner_links'] is True
+    assert any('境外融合服务平台' in n for n in qin['notes']['zh'])
+    assert all('未授权第三方' not in n for n in qin['notes']['zh'])
     assert any('bmy.com.cn' in n for n in qin['notes']['en'])
+    assert all('does not authorize third-party' not in n for n in qin['notes']['en'])
 
 
 def test_kb_audit_fix_49_audited_booking_rule_corrections():

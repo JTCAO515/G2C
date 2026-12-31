@@ -343,6 +343,9 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
   assert.ok(fs.existsSync(catalogPath), 'missing web/datasets/index.html');
   const catalogHtml = fs.readFileSync(catalogPath, 'utf8');
   assertCleanStaticHtml(catalogHtml, catalogRel, `${SITE_URL}/datasets`, titles, descs);
+  assert.ok(catalogHtml.includes('125 Cities'), 'datasets/index.html must show 125 Cities in title');
+  assert.ok(catalogHtml.includes('125 China City Guides'), 'datasets/index.html must show 125 China City Guides CTA');
+  assert.ok(!catalogHtml.includes('100 Cities') && !catalogHtml.includes('100 China City Guides'), 'datasets/index.html must have no residual 100 Cities copy');
 
   const catalogLd = JSON.parse(
     catalogHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1],
@@ -423,6 +426,10 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
       );
       assert.equal(actualPlaces, 3438, 'exported places array must contain all 3,438 places');
       assert.equal(actualCc0, 677, 'exported places array must contain all 677 CC0-1.0 coordinates');
+      // P2-2: Verify visible directory HTML/MD shows 125 cities while preserving SEO slug
+      assert.ok(html.includes('Explore all 125 City Guides'), `${htmlRel}: missing 125 City Guides link`);
+      assert.ok(html.includes('All 125 China cities bilingual places summary'), `${htmlRel}: missing 125 cities table heading`);
+      assert.ok(html.includes('each of the 125 cities'), `${htmlRel}: missing 125 cities FAQ`);
       // P2-3: Ensure JSON-LD FAQ has no raw <slug> angle bracket
       assert.ok(!JSON.stringify(ld).includes('<slug>'), `${htmlRel}: JSON-LD must not contain raw <slug>`);
     }
@@ -597,6 +604,7 @@ test('llms.txt, llms-full.txt, sitemap.xml and GEO Benchmark 120 pass complete o
     assert.ok(txt.includes('49'), `${label} missing 49 attractions`);
     assert.ok(txt.includes('125'), `${label} missing 125 cities`);
     assert.ok(txt.includes('3438'), `${label} missing 3438 places`);
+    assert.ok(!txt.includes('49 attractions & 100 cities'), `${label} must not contain stale "49 attractions & 100 cities"`);
     for (const slug of FLAGSHIP_SLUGS) {
       assert.ok(txt.includes(`/datasets/${slug}`), `${label} missing flagship ${slug}`);
     }

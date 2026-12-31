@@ -13,7 +13,7 @@
 
 > **Scope & compliance notice**: Coordinate provenance lock: only explicitly labeled Wikidata CC0-1.0 WGS84 reference coordinates are published; all other coordinates are intentionally omitted. Unverified ratings and prices are intentionally omitted.
 
-## All 100 China cities bilingual places summary
+## All 125 China cities bilingual places summary
 
 | City | Chinese | Total | Attractions | Hubs | Food/Shop/Hotel | Exp/Service | CC0 coords | Ticket rules |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -123,7 +123,7 @@
 ### Why do only 592 places include coordinates while the rest are null?
 To keep Go2China’s CC-BY-4.0 open datasets 100% legally clean and free of proprietary map or share-alike ODbL restrictions, only explicitly verified Wikidata CC0-1.0 WGS84 reference coordinates are exported.
 
-### How can I browse individual places for each of the 100 cities?
+### How can I browse individual places for each of the 125 cities?
 Every city has a dedicated static SSR page at https://go2china.space/cities/{slug} listing its rail stations, airports, attractions, food, shopping, hotels, experiences and visitor services.
 
 ## Official primary sources (sample)
@@ -171,7 +171,7 @@ Every city has a dedicated static SSR page at https://go2china.space/cities/{slu
 
 ## Interactive Go2China tools & attribution
 
-- [Explore all 100 City Guides](https://go2china.space/cities)
+- [Explore all 125 City Guides](https://go2china.space/cities)
 - [Chinese Taxi Address Card Builder](https://go2china.space/tools/chinese-taxi-address-card)
 - [City Comparisons](https://go2china.space/compare)
 - [All 49 Attraction Ticket Rules](https://go2china.space/tickets)

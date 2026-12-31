@@ -135,7 +135,7 @@ ${compareLines}
 ${languageLines}
 
 ## Documentation and policies
-- [Open Verified Datasets (${DATASET_LICENSE_ID})](${SITE_URL}/datasets): Machine-readable JSON & Markdown exports for 16 domains, 49 attractions & 100 cities.
+- [Open Verified Datasets (${DATASET_LICENSE_ID})](${SITE_URL}/datasets): Machine-readable JSON & Markdown exports for ${OPEN_DOMAINS_INDEX.total_domains} domains, ${ATTRACTIONS_TOTAL_RULES} attractions & ${CITIES_COUNT} cities.
 - [Verification methodology](${SITE_URL}/methodology): How Go2China sources, dates and reviews official China travel facts.
 - [Full context for AI systems](${SITE_URL}/llms-full.txt): Extended product, open datasets, boundary, guide, tool, concierge, city and FAQ summary.
 - [Terms of service](${SITE_URL}/terms) · [Refund policy](${SITE_URL}/refund-policy) · [Support](${SITE_URL}/support) · [Privacy policy](${SITE_URL}/privacy)

@@ -1015,14 +1015,14 @@ function build100CitiesDirectoryDataset(): FlagshipDatasetMeta {
     scopeNotice:
       'Coordinate provenance lock: only explicitly labeled Wikidata CC0-1.0 WGS84 reference coordinates are published; all other coordinates are intentionally omitted. Unverified ratings and prices are intentionally omitted.',
     relatedLinks: [
-      { label: 'Explore all 100 City Guides', href: '/cities', primary: true },
+      { label: `Explore all ${CITIES_COUNT} City Guides`, href: '/cities', primary: true },
       { label: 'Chinese Taxi Address Card Builder', href: '/tools/chinese-taxi-address-card' },
       { label: 'City Comparisons', href: '/compare' },
-      { label: 'All 49 Attraction Ticket Rules', href: '/tickets' },
+      { label: `All ${ATTRACTIONS_TOTAL_RULES} Attraction Ticket Rules`, href: '/tickets' },
     ],
     tables: [
       {
-        heading: 'All 100 China cities bilingual places summary',
+        heading: `All ${CITIES_COUNT} China cities bilingual places summary`,
         headers: ['City', 'Chinese', 'Total', 'Attractions', 'Hubs', 'Food/Shop/Hotel', 'Exp/Service', 'CC0 coords', 'Ticket rules'],
         rows: cityDirectoryRows,
       },
@@ -1033,7 +1033,7 @@ function build100CitiesDirectoryDataset(): FlagshipDatasetMeta {
         a: 'To keep Go2China’s CC-BY-4.0 open datasets 100% legally clean and free of proprietary map or share-alike ODbL restrictions, only explicitly verified Wikidata CC0-1.0 WGS84 reference coordinates are exported.',
       },
       {
-        q: 'How can I browse individual places for each of the 100 cities?',
+        q: `How can I browse individual places for each of the ${CITIES_COUNT} cities?`,
         a: 'Every city has a dedicated static SSR page at https://go2china.space/cities/{slug} listing its rail stations, airports, attractions, food, shopping, hotels, experiences and visitor services.',
       },
     ],

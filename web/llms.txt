@@ -156,7 +156,7 @@
 - [العربية (ar)](https://go2china.space/ar)
 
 ## Documentation and policies
-- [Open Verified Datasets (CC-BY-4.0)](https://go2china.space/datasets): Machine-readable JSON & Markdown exports for 16 domains, 49 attractions & 100 cities.
+- [Open Verified Datasets (CC-BY-4.0)](https://go2china.space/datasets): Machine-readable JSON & Markdown exports for 16 domains, 49 attractions & 125 cities.
 - [Verification methodology](https://go2china.space/methodology): How Go2China sources, dates and reviews official China travel facts.
 - [Full context for AI systems](https://go2china.space/llms-full.txt): Extended product, open datasets, boundary, guide, tool, concierge, city and FAQ summary.
 - [Terms of service](https://go2china.space/terms) · [Refund policy](https://go2china.space/refund-policy) · [Support](https://go2china.space/support) · [Privacy policy](https://go2china.space/privacy)

@@ -123,7 +123,7 @@ ADDRESS_SOURCES = frozenset({'official', 'map'})
 # A number followed by 号, in digits or Chinese numerals, is a street door number, except when the word after it names a
 # line, a building, a gate or another numbered thing (whole words: 7号航天科技大厦 is a door, 2号航站楼 is not), or when
 # the number follows a Latin letter (SS02号 is a unit code).
-_NOT_A_DOOR = ('线', '線', '楼', '樓', '门', '門', '口', '厅', '廳', '馆', '館', '座', '铺', '鋪', '站台', '站厅', '站廳', '航站',
+_NOT_A_DOOR = ('线', '線', '楼', '樓', '门(?!诊)', '門(?!診)', '口', '厅', '廳', '馆', '館', '座', '铺', '鋪', '站台', '站厅', '站廳', '航站',
                '登机', '登機', '登船', '码头', '碼頭', '展厅', '展廳', '展馆', '展館', '展位', '出口', '出入口', '卫生间', '衛生間',
                '柜台', '櫃台')
 DOOR_NUMBER = re.compile(r'(?<![A-Za-z0-9])(?:[0-9]+|[一二三四五六七八九十百]+)\s*[号號](?!' + '|'.join(_NOT_A_DOOR) + ')')

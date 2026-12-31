@@ -4801,7 +4801,7 @@
       "name_en": "Shenzhen Transport Lost Property Window for Street Taxis",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "深圳市福田区香蜜湖街道竹子林四路2-7深圳市交通运输局信访接待室",
+      "address_zh": "深圳市福田区香蜜湖街道竹子林四路深圳市交通运输局信访接待室",
       "address_en": "Transport Bureau reception office, Zhuzilin 4th Road, Xiangmihu, Futian, Shenzhen",
       "address_source": null,
       "district_zh": null,
@@ -4989,7 +4989,7 @@
       "aliases_en": [],
       "address_zh": "深圳市福田区莲花路1120号门诊楼六楼",
       "address_en": "Floor 6, Outpatient Building, 1120 Lianhua Road, Futian, Shenzhen",
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
