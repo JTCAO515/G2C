@@ -243,7 +243,7 @@ def test_the_key_changes_with_what_is_sent_and_not_with_the_trip():
     assert worker.card_key({'kind': 'closed_day'}, language, name) is None
 
 
-# --- the DeepSeek call ---
+# --- the DashScope Qwen call ---
 
 class Connection:
     def __init__(self, status=200, reply=None, events=None):
@@ -264,8 +264,9 @@ class Connection:
         self.events.append('close')
 
 
-REPLY = dict(id='abc', choices=[dict(message=dict(content='{"advice": "x"}'), finish_reason='stop')],
-             usage=dict(prompt_tokens=10, completion_tokens=2, total_tokens=12, prompt_cache_hit_tokens=0))
+REPLY = dict(id='abc', model='qwen3.8-flash',
+             choices=[dict(message=dict(content='{"advice": "x"}'), finish_reason='stop')],
+             usage=dict(prompt_tokens=10, completion_tokens=2, total_tokens=12))
 
 
 @pytest.mark.parametrize('case_id', ['booking-1', 'closed-1', 'last-unverified-1', 'weather-1'])
@@ -275,7 +276,7 @@ REPLY = dict(id='abc', choices=[dict(message=dict(content='{"advice": "x"}'), fi
 def test_worker_never_sends_the_item_name(tmp_path, budget, caplog, capsys, case_id, language, name):
     record = CARDS[f'{case_id}-{language}']['record']
     connection = Connection(reply=REPLY)
-    model = worker.DeepSeekAdvice('secret', connection=lambda: connection)
+    model = worker.DashScopeAdvice('secret', connection=lambda: connection)
     subject = service(tmp_path, budget, model)
     assert subject.lookup([(record, language, name)]) == [None]
     subject.enqueue([(record, language, name)])
@@ -298,14 +299,50 @@ def test_worker_never_sends_the_item_name(tmp_path, budget, caplog, capsys, case
 
 def test_the_call_is_reserved_after_connecting_and_before_sending():
     connection = Connection(reply=REPLY)
-    client = worker.DeepSeekAdvice('secret', connection=lambda: connection)
+    client = worker.DashScopeAdvice('secret', connection=lambda: connection)
+    assert (client.region, client.host) == ('cn-beijing', 'dashscope.aliyuncs.com')
     out = client.generate(worker.model_request(*item()), lambda: connection.events.append('reserve'))
     assert connection.events[:3] == ['connect', 'reserve', 'request']
     assert out == ('abc', dict(prompt_tokens=10, completion_tokens=2, total_tokens=12), '{"advice": "x"}')
     method, target, body, headers = connection.sent
-    assert (method, target, body['model'], body['thinking']) == ('POST', '/chat/completions', 'deepseek-flash',
-                                                                {'type': 'disabled'})
+    assert (method, target, body['model'], body['enable_thinking']) == (
+        'POST', '/compatible-mode/v1/chat/completions', 'qwen3.8-flash', False)
+    assert 'thinking' not in body
     assert body['response_format'] == {'type': 'json_object'} and body['stream'] is False and 'tools' not in body
+
+
+def test_dashscope_region_routing_and_fail_closed_validation(tmp_path, monkeypatch):
+    # Default cn-beijing vs Singapore ap-southeast-1 (aligned with voice_lens_config ADR-0020 allowlist).
+    monkeypatch.delenv('CJ_DASHSCOPE_REGION', raising=False)
+    assert worker.HOST == 'dashscope.aliyuncs.com'
+    assert worker.TARGET == '/compatible-mode/v1/chat/completions'
+    assert (reminder_budget.MODEL, reminder_budget.REGION, reminder_budget.ENDPOINT) == (
+        'qwen3.8-flash', 'cn-beijing', 'https://dashscope.aliyuncs.com/compatible-mode/v1')
+    cn_client = worker.DashScopeAdvice('secret')
+    assert (cn_client.region, cn_client.host) == ('cn-beijing', 'dashscope.aliyuncs.com')
+
+    monkeypatch.setenv('CJ_DASHSCOPE_REGION', 'ap-southeast-1')
+    sg_client = worker.DashScopeAdvice('secret')
+    assert (sg_client.region, sg_client.host) == ('ap-southeast-1', 'dashscope-intl.aliyuncs.com')
+    sg_budget = reminder_budget.ReminderBudget(AuthorizationBudget(tmp_path / 'sg-journal', clock=lambda: LEDGER_NOW))
+    assert (sg_budget.region, sg_budget.endpoint) == (
+        'ap-southeast-1', 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1')
+    attempt = sg_budget.begin('b' * 64)
+    sg_budget.finish(attempt, 'sg-supplier-1', dict(prompt_tokens=300, completion_tokens=20, total_tokens=320))
+    with sg_budget.authorization.connect() as db:
+        _, estimates, _ = authorization_usage(db)
+        row = db.execute("SELECT receipt FROM attempt WHERE id=?", (attempt,)).fetchone()
+    parsed = json.loads(row[0])
+    assert (parsed['model_id'], parsed['region'], parsed['endpoint']) == (
+        'qwen3.8-flash', 'ap-southeast-1', 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1')
+    assert estimates['model'] >= 300 * 12 + 20 * 34
+
+    for bad_region in ('', 'cn-mainland', 'us-east-1', ' cn-beijing ', 'AP-SOUTHEAST-1', 'api.deepseek.com'):
+        monkeypatch.setenv('CJ_DASHSCOPE_REGION', bad_region)
+        with pytest.raises(ValueError, match='CJ_DASHSCOPE_REGION'):
+            worker.DashScopeAdvice('secret')
+        with pytest.raises(ValueError, match='CJ_DASHSCOPE_REGION'):
+            reminder_budget.ReminderBudget(AuthorizationBudget(tmp_path / 'bad-journal', clock=lambda: LEDGER_NOW))
 
 
 def test_a_refused_reservation_sends_nothing():
@@ -314,20 +351,21 @@ def test_a_refused_reservation_sends_nothing():
     def refuse():
         raise reminder_budget.ReminderLimit('no')
     with pytest.raises(reminder_budget.ReminderLimit):
-        worker.DeepSeekAdvice('secret', connection=lambda: connection).generate(worker.model_request(*item()), refuse)
+        worker.DashScopeAdvice('secret', connection=lambda: connection).generate(worker.model_request(*item()), refuse)
     assert 'request' not in connection.events
 
 
 @pytest.mark.parametrize('status,reply', [
     (500, REPLY), (200, {}), (200, dict(REPLY, choices=[])), (200, dict(REPLY, usage={})),
+    (200, dict(REPLY, model='deepseek-flash')),
     (200, dict(REPLY, choices=[dict(message=dict(content=None))])),
     (200, dict(REPLY, choices=[dict(message=dict(content='my key is secret'))])),
 ])
 def test_an_unusable_reply_raises(status, reply):
     connection = Connection(status=status, reply=reply)
     with pytest.raises(ValueError):
-        worker.DeepSeekAdvice('secret', connection=lambda: connection).generate(worker.model_request(*item()),
-                                                                               lambda: None)
+        worker.DashScopeAdvice('secret', connection=lambda: connection).generate(worker.model_request(*item()),
+                                                                                lambda: None)
 
 
 @pytest.mark.parametrize('dribble', [True, False])
@@ -354,7 +392,7 @@ def test_the_total_deadline_ends_a_reply_that_never_finishes(dribble):
     started = time.monotonic()
     try:
         with pytest.raises((ValueError, OSError)):
-            worker.DeepSeekAdvice('secret', connection=lambda: Stuck('unused'), total_timeout=0.5).generate(
+            worker.DashScopeAdvice('secret', connection=lambda: Stuck('unused'), total_timeout=0.5).generate(
                 worker.model_request(*item()), lambda: None)
         assert time.monotonic() - started < 4
     finally:
@@ -365,7 +403,7 @@ def test_the_total_deadline_ends_a_reply_that_never_finishes(dribble):
 
 def test_a_reservation_that_outlasts_the_deadline_sends_nothing():
     connection = Connection(reply=REPLY)
-    client = worker.DeepSeekAdvice('secret', connection=lambda: connection, total_timeout=0.05)
+    client = worker.DashScopeAdvice('secret', connection=lambda: connection, total_timeout=0.05)
     with pytest.raises(ValueError):
         client.generate(worker.model_request(*item()), lambda: time.sleep(0.4))
     assert 'request' not in connection.events
@@ -503,10 +541,34 @@ def test_off_the_worker_builds_nothing():
 
 def test_a_worker_that_cannot_build_the_service_still_starts(capsys):
     def broken(guard):
-        raise KeyError('CJ_DEEPSEEK_API_KEY')
+        raise KeyError('CJ_MODEL_API_KEY')
     with relay.active_reminder_advice(None, environ=ON, factory=broken):
         ran = True
     assert ran and 'ALERT reminder_advice_unavailable error_type=KeyError' in capsys.readouterr().err
+
+
+def test_relay_build_uses_cj_model_api_key_and_dashscope_region(tmp_path, monkeypatch):
+    from cj_usage import authorization_budget as ab
+    journal_root = tmp_path / 'hk-journal'
+    mac = AuthorizationBudget(journal_root, clock=lambda: LEDGER_NOW)
+    with mac.connect() as db:
+        db.execute('UPDATE producer SET identity=?', (ab.HK_PRODUCER,))
+        count, digest = ab.journal_state(db)
+    anchor = tmp_path / 'adoption.json'
+    anchor.write_text(json.dumps(dict(
+        state='ADOPTED', ledger_id=mac.ledger_id, attempt_count=count, attempts_sha256=digest)))
+    monkeypatch.setattr(ab, 'HK_JOURNAL_ROOT', journal_root)
+    monkeypatch.setattr(ab, 'HK_ANCHOR', anchor)
+    monkeypatch.setenv('CJ_M4_BUDGET_PRODUCER', ab.HK_PRODUCER)
+    monkeypatch.delenv('CJ_DEEPSEEK_API_KEY', raising=False)
+    monkeypatch.setenv('CJ_MODEL_API_KEY', 'sk-synthetic-dashscope-reminder-key')
+    monkeypatch.setenv('CJ_DASHSCOPE_REGION', 'ap-southeast-1')
+
+    built = relay.build(lambda: None)
+    assert isinstance(built._model, worker.DashScopeAdvice)
+    assert (built._model.region, built._model.host) == ('ap-southeast-1', 'dashscope-intl.aliyuncs.com')
+    assert (built._budget.region, built._budget.endpoint) == (
+        'ap-southeast-1', 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1')
 
 
 def test_on_the_worker_serves_and_stops():
@@ -708,7 +770,7 @@ def test_official_weather_wording_still_gets_model_advice(case_id):
 def test_incomplete_or_inconsistent_model_receipts_are_not_cached_as_success(tmp_path, budget, reply):
     choice = dict(reply['choices'][0], message=dict(content=json.dumps({'advice': GOOD})))
     conn = Connection(reply=dict(reply, choices=[choice]))
-    subject = service(tmp_path, budget, worker.DeepSeekAdvice('fixture-only', connection=lambda: conn))
+    subject = service(tmp_path, budget, worker.DashScopeAdvice('fixture-only', connection=lambda: conn))
     assert subject.lookup([item()]) == [None]
     subject.enqueue([item()])
     assert subject.work_once()
@@ -743,7 +805,7 @@ def test_a_truncated_response_frame_is_not_advice(monkeypatch):
 
 def test_unfinished_generations_are_metered_and_pause_the_supplier(tmp_path, budget, capsys):
     conn = Connection()
-    subject = service(tmp_path, budget, worker.DeepSeekAdvice('fixture-only', connection=lambda: conn))
+    subject = service(tmp_path, budget, worker.DashScopeAdvice('fixture-only', connection=lambda: conn))
     count = worker.FAILURES_TO_PAUSE
     subject.enqueue([card_on_day(i) for i in range(count + 1)])
     for i in range(count):

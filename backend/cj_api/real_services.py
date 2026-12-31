@@ -24,6 +24,7 @@ from cj_agent.provider import (
     CompleteUnsettledAnswer, CompleteUnsettledTurn,
     DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,DEEPSEEK_BASE,DEEPSEEK_MODEL,
     M4_NATIVE_TURN_PROFILE_V2,M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED,ProviderUnknown,ProviderFailed,
+    dashscope_base_url,resolve_dashscope_answer_model,resolve_dashscope_model,resolve_dashscope_region,
 )
 from cj_agent.worker import ModelMaskFailed, _NEVER_SWALLOWED
 from cj_fact.contract_v1 import decode_query as fact_query
@@ -524,17 +525,30 @@ class RealServices:
         subjects=frozenset(json.loads((Path(auth_dir)/'invited.json').read_text()))
         root=Path.home()/'.local/share/g2c/m4-real-services'
         budget=AuthorizationBudget(root,authorization_guard=authorization_guard,demo=bool(demo_subjects) or account_roster)
-        # JT 2026-12-03 (#2299 option A): CJ_MODEL_PROVIDER=deepseek hands only the free-text STREAM@2
-        # answer turns to DeepSeek Flash (low thinking) on the same journal; every structured call stays
-        # on DashScope. Absent means dashscope.
+        # JT 2026-12-31 (#2969): all production AI traffic defaults to Alibaba Cloud DashScope Qwen
+        # (`CJ_MODEL_PROVIDER` defaults to 'dashscope'; `CJ_DASHSCOPE_REGION` selects 'cn-beijing' or
+        # 'ap-southeast-1'; `CJ_DASHSCOPE_MODEL` / `CJ_DASHSCOPE_ANSWER_MODEL` select allowlisted Qwen tiers).
+        # `CJ_MODEL_PROVIDER=deepseek` stays cold-standby compatibility only (disabled in production).
         supplier=os.environ.get('CJ_MODEL_PROVIDER','dashscope')
         if supplier not in ('dashscope','deepseek'):
             raise ValueError('explicit CJ_MODEL_PROVIDER required: dashscope or deepseek')
-        answer=(MeteredDashScopeProvider(DashScopeConfig(
-            DEEPSEEK_BASE,DEEPSEEK_MODEL,secret('CJ_DEEPSEEK_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
-            if supplier=='deepseek' else None)
+        region=resolve_dashscope_region()
+        base_url=dashscope_base_url(region)
+        primary_model=resolve_dashscope_model()
+        if supplier=='deepseek':
+            if 'CJ_DASHSCOPE_ANSWER_MODEL' in os.environ:
+                raise ValueError('CJ_DASHSCOPE_ANSWER_MODEL cannot be combined with CJ_MODEL_PROVIDER=deepseek')
+            answer=MeteredDashScopeProvider(DashScopeConfig(
+                DEEPSEEK_BASE,DEEPSEEK_MODEL,secret('CJ_DEEPSEEK_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
+            api_key=secret('CJ_MODEL_API_KEY')
+        else:
+            answer_model=resolve_dashscope_answer_model(primary_model=primary_model)
+            api_key=secret('CJ_MODEL_API_KEY')
+            answer=(MeteredDashScopeProvider(DashScopeConfig(
+                base_url,answer_model,api_key,max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
+                if answer_model!=primary_model else None)
         model=MeteredDashScopeProvider(DashScopeConfig(
-            M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget,answer=answer)
+            base_url,primary_model,api_key,max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget,answer=answer)
         return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects,
                    account_roster=account_roster,roster_check=roster_check)
 

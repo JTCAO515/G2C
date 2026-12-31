@@ -27,7 +27,7 @@ import stat
 import unicodedata
 
 from .configuration import (
-    ACCOUNT_ROSTER_SWITCHES,LIO_SWITCHES,PERF_SWITCHES_API,PERF_SWITCHES_WORKER,
+    ACCOUNT_ROSTER_SWITCHES,DASHSCOPE_ROUTING_SWITCHES,LIO_SWITCHES,PERF_SWITCHES_API,PERF_SWITCHES_WORKER,
     PUBLIC_LAUNCH_GUARD_API,PUBLIC_LAUNCH_GUARD_WORKER,
 )
 
@@ -36,11 +36,13 @@ STRUCTURAL=frozenset({'CJ_API_PROCESSES','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL
                       'CJ_BETA_DB_POOL_SIZE_WORKER','CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_SCOPE_CONCURRENCY'})
 HOT={
     'api':(PERF_SWITCHES_API|LIO_SWITCHES|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_API)-STRUCTURAL,
-    'worker':(PERF_SWITCHES_WORKER|LIO_SWITCHES|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_WORKER)-STRUCTURAL,
+    'worker':(PERF_SWITCHES_WORKER|LIO_SWITCHES|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_WORKER|DASHSCOPE_ROUTING_SWITCHES)-STRUCTURAL,
 }
 KNOWN=HOT['api']|HOT['worker']
 
 _LOCALES=frozenset({'zh','en','fr','ja','ru','es','ko'})
+_DASHSCOPE_REGIONS=frozenset({'cn-beijing','ap-southeast-1'})
+_DASHSCOPE_MODELS=frozenset({'qwen3.8-flash','qwen-plus','qwen3.7-plus','qwen4-35b-a3b','qwen4-max'})
 _DEMO_SUBJECT=re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
 
 
@@ -48,6 +50,8 @@ def _zero_one(value):return value in ('0','1')
 def _off_on(value):return value in ('off','on')
 def _pivot_safety(value):return value in ('off','observe','on')
 def _answer_layout(value):return value in ('flat','one-screen')
+def _dashscope_region(value):return value in _DASHSCOPE_REGIONS
+def _dashscope_model(value):return value in _DASHSCOPE_MODELS
 
 
 def _enabled_locales(value):
@@ -147,6 +151,9 @@ _OFF_ON_KEYS=(
 VALUE_VALIDATORS={
     **dict.fromkeys(_ZERO_ONE_KEYS,_zero_one),
     **dict.fromkeys(_OFF_ON_KEYS,_off_on),
+    'CJ_DASHSCOPE_REGION':_dashscope_region,
+    'CJ_DASHSCOPE_MODEL':_dashscope_model,
+    'CJ_DASHSCOPE_ANSWER_MODEL':_dashscope_model,
     'CJ_I18N_PIVOT_SAFETY':_pivot_safety,
     'CJ_I18N_ENABLED_LOCALES':_enabled_locales,
     'CJ_LIO_ANSWER_LAYOUT':_answer_layout,
