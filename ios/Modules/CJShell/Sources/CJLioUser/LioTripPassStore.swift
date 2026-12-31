@@ -224,6 +224,8 @@ public enum LioTripPassCatalogAvailability: Equatable, Sendable {
 public enum LioTripPassNotice: Equatable, Sendable {
     case activated(planID: String, synced: Bool)
     case syncPending(planID: String)
+    case voicePackCredited(packID: String, minutes: Int, synced: Bool)
+    case voicePackSyncPending(packID: String, minutes: Int)
     case alreadyCovered(activePlanID: String)
     case restored
     case nothingToRestore
@@ -232,6 +234,27 @@ public enum LioTripPassNotice: Equatable, Sendable {
     case offlineOrSandboxUnavailable
     case purchaseFailed
     case cancelled
+}
+
+/// Injectable HTTP transport for StoreKit 2 JWS backend verification & Postgres ledger sync.
+public protocol LioTripPassEntitlementSyncTransport: Sendable {
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse)
+}
+
+public struct URLSessionTripPassEntitlementSyncTransport: LioTripPassEntitlementSyncTransport {
+    private let session: URLSession
+
+    public init(session: URLSession = .shared) {
+        self.session = session
+    }
+
+    public func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw URLError(.badServerResponse)
+        }
+        return (data, http)
+    }
 }
 
 /// App-wide StoreKit 2 Trip Pass store managing product fetch, purchase, persistent Transaction.updates
@@ -250,6 +273,10 @@ public final class LioTripPassStore {
     public private(set) var purchasingProductID: String?
     public private(set) var isRestoring: Bool = false
     public private(set) var notice: LioTripPassNotice?
+    /// Cumulative verified voice-pack seconds credited in this session (deduped by Apple `transactionID`).
+    public private(set) var creditedVoiceSecondsFromPacks: Int = 0
+    public private(set) var creditedVoicePackTransactionIDs: Set<String> = []
+    public var onVoicePackCredited: (@MainActor (LioSubscriptionPlans.VoicePack, String) -> Void)?
 
     private let client: LioStoreKitClient
     private let clock: @Sendable () -> Date
@@ -257,6 +284,7 @@ public final class LioTripPassStore {
     @ObservationIgnored nonisolated(unsafe) private var updatesTask: Task<Void, Never>?
     private var knownTransactions: [String: LioStoreKitTransactionRecord] = [:]
     private var syncedTransactionIDs: Set<String> = []
+    private var syncedVoicePackTransactionIDs: Set<String> = []
     private var inFlightTransactionIDs: Set<String> = []
     private var isLoadingCatalog: Bool = false
 
@@ -275,6 +303,61 @@ public final class LioTripPassStore {
         self.entitlementSyncHandler = entitlementSyncHandler
         if entitlementSyncHandler == nil {
             syncedTransactionIDs.removeAll()
+            syncedVoicePackTransactionIDs.removeAll()
+        }
+    }
+
+    /// Builds a fail-closed backend StoreKit 2 JWS verification & Postgres sync handler:
+    /// - Trip Passes -> `POST /v1/commerce/trip-pass/apple-iap/sync`
+    /// - Consumable Voice Packs (`g2c.voice.pack.*`) -> `POST /v1/commerce/voice-wallet/apple-iap/sync`
+    /// Returns `false` (leaving StoreKit transaction unfinished for safe retry) on missing JWS, missing auth, or non-2xx.
+    public static func makeBackendEntitlementSyncHandler(
+        endpoint: URL,
+        bearer: @escaping @Sendable () async -> String?,
+        transport: any LioTripPassEntitlementSyncTransport = URLSessionTripPassEntitlementSyncTransport()
+    ) -> EntitlementSyncHandler {
+        { record in
+            guard record.isVerified,
+                  let jws = record.jwsRepresentation?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !jws.isEmpty else {
+                return false
+            }
+            guard let scheme = endpoint.scheme?.lowercased(),
+                  scheme == "https" || (scheme == "http" && endpoint.host == "127.0.0.1") else {
+                return false
+            }
+            guard let token = await bearer()?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !token.isEmpty else {
+                return false
+            }
+            let isVoicePack = LioSubscriptionPlans.voicePack(forAppleProductID: record.productID) != nil
+            let path = isVoicePack
+                ? "v1/commerce/voice-wallet/apple-iap/sync"
+                : "v1/commerce/trip-pass/apple-iap/sync"
+            let url = endpoint.appendingPathComponent(path)
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            request.timeoutInterval = 10.0
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.setValue("no-store", forHTTPHeaderField: "Cache-Control")
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+            let payload: [String: Any] = [
+                "signed_transaction_info": jws,
+                "transaction_id": record.transactionID,
+                "product_id": record.productID,
+            ]
+            guard let body = try? JSONSerialization.data(withJSONObject: payload) else {
+                return false
+            }
+            request.httpBody = body
+
+            do {
+                let (_, response) = try await transport.send(request)
+                return (200...299).contains(response.statusCode)
+            } catch {
+                return false
+            }
         }
     }
 
@@ -286,18 +369,22 @@ public final class LioTripPassStore {
         productsByID[plan.appleProductID]?.displayPrice ?? plan.priceText
     }
 
+    public func displayPrice(for pack: LioSubscriptionPlans.VoicePack) -> String {
+        productsByID[pack.appleProductID]?.displayPrice ?? pack.priceText
+    }
+
     public var canPurchaseFromStoreKit: Bool {
         catalogAvailability == .liveStoreKit && !productsByID.isEmpty
     }
 
-    /// Loads live StoreKit 2 products and refreshes active entitlements; degrades gracefully when offline or in unconfigured sandbox.
+    /// Loads live StoreKit 2 products (6 Trip Passes + 2 Consumable Voice Packs) and refreshes active entitlements.
     public func loadCatalogAndEntitlements() async {
         guard !isLoadingCatalog else { return }
         isLoadingCatalog = true
         defer { isLoadingCatalog = false }
         catalogAvailability = .loading
         do {
-            let fetched = try await client.fetchProducts(ids: LioSubscriptionPlans.allAppleProductIDs)
+            let fetched = try await client.fetchProducts(ids: LioSubscriptionPlans.allStoreKitProductIDs)
             var map: [String: LioStoreKitProductInfo] = [:]
             for info in fetched {
                 map[info.productID] = info
@@ -374,6 +461,47 @@ public final class LioTripPassStore {
         }
     }
 
+    /// Purchases a StoreKit 2 consumable Call Lio Voice Pack (`g2c.voice.pack.30m` or `g2c.voice.pack.120m`).
+    /// Never calls `finishTransaction` until backend verification & Postgres ledger credit succeeds (when configured).
+    public func purchaseVoicePack(_ pack: LioSubscriptionPlans.VoicePack) async {
+        guard purchasingProductID == nil else { return }
+        guard catalogAvailability == .liveStoreKit else {
+            notice = .offlineOrSandboxUnavailable
+            return
+        }
+        purchasingProductID = pack.appleProductID
+        notice = nil
+        defer { purchasingProductID = nil }
+
+        do {
+            let outcome = try await client.purchase(productID: pack.appleProductID)
+            switch outcome {
+            case .verified(let record):
+                let delivered = await ingestConsumableVoicePack(record, pack: pack, shouldFinishAfterDelivery: true)
+                if entitlementSyncHandler != nil && !delivered {
+                    notice = .voicePackSyncPending(packID: pack.id, minutes: pack.minutes)
+                } else {
+                    notice = .voicePackCredited(
+                        packID: pack.id,
+                        minutes: pack.minutes,
+                        synced: syncedVoicePackTransactionIDs.contains(record.transactionID)
+                    )
+                }
+            case .unverified:
+                notice = .validationFailed
+            case .userCancelled:
+                notice = .cancelled
+            case .pending:
+                notice = .pendingApproval
+            case .productUnavailable:
+                catalogAvailability = .offlineOrSandboxFallback
+                notice = .offlineOrSandboxUnavailable
+            }
+        } catch {
+            notice = .purchaseFailed
+        }
+    }
+
     public func restorePurchases() async {
         guard !isRestoring else { return }
         isRestoring = true
@@ -403,11 +531,56 @@ public final class LioTripPassStore {
     }
 
     @discardableResult
+    private func ingestConsumableVoicePack(
+        _ record: LioStoreKitTransactionRecord,
+        pack: LioSubscriptionPlans.VoicePack,
+        shouldFinishAfterDelivery: Bool
+    ) async -> Bool {
+        guard record.isVerified else { return false }
+        if inFlightTransactionIDs.contains(record.transactionID) {
+            return syncedVoicePackTransactionIDs.contains(record.transactionID)
+        }
+        inFlightTransactionIDs.insert(record.transactionID)
+        defer { inFlightTransactionIDs.remove(record.transactionID) }
+
+        var syncSucceeded = true
+        if let handler = entitlementSyncHandler {
+            syncSucceeded = await handler(record)
+            if syncSucceeded && record.revocationDate == nil {
+                syncedVoicePackTransactionIDs.insert(record.transactionID)
+            } else {
+                syncedVoicePackTransactionIDs.remove(record.transactionID)
+            }
+        }
+
+        if record.revocationDate == nil,
+           syncSucceeded || entitlementSyncHandler == nil,
+           !creditedVoicePackTransactionIDs.contains(record.transactionID) {
+            creditedVoicePackTransactionIDs.insert(record.transactionID)
+            creditedVoiceSecondsFromPacks += pack.seconds
+            onVoicePackCredited?(pack, record.transactionID)
+        }
+
+        // Only finish the consumable transaction AFTER backend verification & ledger credit succeed!
+        if shouldFinishAfterDelivery && syncSucceeded {
+            await client.finishTransaction(id: record.transactionID)
+        }
+        return syncSucceeded
+    }
+
+    @discardableResult
     private func ingestTransaction(
         _ record: LioStoreKitTransactionRecord,
         shouldFinishAfterDelivery: Bool
     ) async -> Bool {
         guard record.isVerified else { return false }
+        if let voicePack = LioSubscriptionPlans.voicePack(forAppleProductID: record.productID) {
+            return await ingestConsumableVoicePack(
+                record,
+                pack: voicePack,
+                shouldFinishAfterDelivery: shouldFinishAfterDelivery
+            )
+        }
         if inFlightTransactionIDs.contains(record.transactionID) {
             return syncedTransactionIDs.contains(record.transactionID)
         }
@@ -522,6 +695,45 @@ public final class LioTripPassStore {
                 es: "\(name) está activo en este dispositivo; la sincronización se reintentará al recuperar conexión.",
                 ru: "Пропуск «\(name)» активен на устройстве; синхронизация аккаунта повторится при подключении к сети.",
                 de: "\(name) ist auf diesem Gerät aktiv; die Kontosynchronisierung wird online automatisch wiederholt."
+            )
+        case .voicePackCredited(let packID, let minutes, let synced):
+            let name = LioSubscriptionPlans.voicePack(forID: packID)?.localizedName(language) ?? "Voice Pack"
+            if synced {
+                return LioSubscriptionPlans.localize(
+                    language,
+                    en: "\(name) credited (+\(minutes) min) and synced to your Call Lio wallet.",
+                    zh: "\(name)已入账（+\(minutes) 分钟）并同步至 Call Lio 语音钱包。",
+                    ja: "\(name)（+\(minutes)分）が Call Lio ウォレットに反映・同期されました。",
+                    ko: "\(name)(+\(minutes)분)이 Call Lio 음성 지갑에 충전 및 동기화되었습니다.",
+                    fr: "\(name) crédité (+\(minutes) min) et synchronisé sur votre portefeuille Call Lio.",
+                    es: "\(name) acreditado (+\(minutes) min) y sincronizado con tu saldo de Call Lio.",
+                    ru: "Пакет «\(name)» зачислен (+\(minutes) мин) и синхронизирован с кошельком Call Lio.",
+                    de: "\(name) gutgeschrieben (+\(minutes) Min.) und mit deinem Call-Lio-Guthaben synchronisiert."
+                )
+            }
+            return LioSubscriptionPlans.localize(
+                language,
+                en: "\(name) credited (+\(minutes) min) on this Apple ID. Sign in to sync across devices.",
+                zh: "\(name)已在本机 Apple ID 入账（+\(minutes) 分钟），登录账号后自动跨端同步。",
+                ja: "\(name)（+\(minutes)分）がこの Apple ID に反映されました。サインインすると同期されます。",
+                ko: "\(name)(+\(minutes)분)이 이 Apple ID에 충전되었습니다. 로그인하면 기기 간 동기화됩니다.",
+                fr: "\(name) crédité (+\(minutes) min) sur cet identifiant Apple. Connectez-vous pour synchroniser.",
+                es: "\(name) acreditado (+\(minutes) min) en este Apple ID. Inicia sesión para sincronizar.",
+                ru: "Пакет «\(name)» зачислен (+\(minutes) мин) для этого Apple ID. Войдите для синхронизации.",
+                de: "\(name) (+\(minutes) Min.) für diese Apple-ID gutgeschrieben. Melde dich zur Synchronisierung an."
+            )
+        case .voicePackSyncPending(let packID, let minutes):
+            let name = LioSubscriptionPlans.voicePack(forID: packID)?.localizedName(language) ?? "Voice Pack"
+            return LioSubscriptionPlans.localize(
+                language,
+                en: "\(name) (+\(minutes) min) purchase confirmed; syncing to your Call Lio balance will retry automatically when online.",
+                zh: "\(name)（+\(minutes) 分钟）购买已确认，联网后将自动完成服务端验签入账（绝不丢单）。",
+                ja: "\(name)（+\(minutes)分）の購入を確認しました。オンライン時にサーバー反映を自動再試行します。",
+                ko: "\(name)(+\(minutes)분) 결제가 확인되었습니다. 온라인 연결 시 서버 반영이 자동으로 재시도됩니다.",
+                fr: "Achat \(name) (+\(minutes) min) confirmé ; la synchronisation avec votre solde reprendra automatiquement en ligne.",
+                es: "Compra de \(name) (+\(minutes) min) confirmada; la sincronización con tu saldo se reintentará al recuperar conexión.",
+                ru: "Покупка «\(name)» (+\(minutes) мин) подтверждена; зачисление на сервер повторится автоматически онлайн.",
+                de: "Kauf von \(name) (+\(minutes) Min.) bestätigt; die Gutschrift auf dem Server wird online automatisch wiederholt."
             )
         case .alreadyCovered(let activePlanID):
             let name = LioSubscriptionPlans.plan(forSKU: activePlanID)?.localizedName(language) ?? "Trip Pass"

@@ -162,6 +162,39 @@ public enum LioAudioGuideData {
         de: "Sprechertext"
     )
 
+    public static let askLioInterruptLabel = LioAudioGuideCopy(
+        en: "Ask Lio",
+        zh: "插话问 Lio",
+        fr: "Demander à Lio",
+        ja: "Lio に質問する",
+        ru: "Спросить Lio",
+        es: "Preguntar a Lio",
+        ko: "Lio에게 질문하기",
+        de: "Lio fragen"
+    )
+
+    public static let askLioInterruptSubtitle = LioAudioGuideCopy(
+        en: "Pause guide · Ask about this stop · Auto-resume after",
+        zh: "暂停预录导览 · 带当前景点插话问 Lio · 挂断自动续播",
+        fr: "Mettre en pause · Question sur cette étape · Reprise auto",
+        ja: "解説を一時停止・このスポットを質問・終了後自動再開",
+        ru: "Пауза гида · Вопрос об этой точке · Автопродолжение",
+        es: "Pausar guía · Preguntar por este punto · Reanudar al colgar",
+        ko: "해설 일시정지 · 현재 지점 질문 · 통화 종료 후 자동 재개",
+        de: "Guide pausieren · Zu diesem Ort fragen · Danach automatisch fortsetzen"
+    )
+
+    public static let askLioAutoResumedNotice = LioAudioGuideCopy(
+        en: "Call ended — your city audio guide resumed automatically.",
+        zh: "通话已结束，已为你自动续播当前景点导览。",
+        fr: "Appel terminé — votre audioguide a repris automatiquement.",
+        ja: "通話が終了し、音声ガイドを自動で再開しました。",
+        ru: "Звонок завершён — аудиогид автоматически продолжил воспроизведение.",
+        es: "Llamada finalizada: la audioguía se reanudó automáticamente.",
+        ko: "통화가 종료되어 오디오 가이드가 자동으로 이어서 재생됩니다.",
+        de: "Anruf beendet — dein Audioguide läuft automatisch weiter."
+    )
+
     public static let chaptersHeading = LioAudioGuideCopy(
         en: "Chapters",
         zh: "导览章节",

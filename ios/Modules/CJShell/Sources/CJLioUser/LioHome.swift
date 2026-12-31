@@ -1064,6 +1064,9 @@ private struct LioHomeBody<MenuContent: View>: View {
     @State private var restoreChatRequest = 0
     @State private var showsProblemNotes = false
     @State private var showsEmergencySupport = false
+    @State private var callLioEngine = LioCallLioEngine()
+    @State private var showsCallLioStage = false
+    @State private var callLioLauncherID = UUID()
     @State private var composerState: LioComposerDraftState
     @State private var replyMarkdownBlockCache = LioReplyMarkdownBlockCache()
     @State private var contextChipStore = LioComposerContextChipStore()
@@ -1645,6 +1648,12 @@ private struct LioHomeBody<MenuContent: View>: View {
         .environment(\.lioMessageDirectory, messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory))
         .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioAttachComposerChip, attachComposerChipHandler)
+        .environment(
+            \.lioCallLioLauncher,
+            LioCallLioLauncherAction(id: callLioLauncherID) { guideContext, resumeGuide in
+                launchCallLio(audioGuideContext: guideContext, onResumeAudioGuide: resumeGuide)
+            }
+        )
         .environment(\.lioReturnHotelModel, returnHotelModel)
         .environment(\.lioReplyMarkdownBlockCache, replyMarkdownBlockCache)
         // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
@@ -1755,6 +1764,33 @@ private struct LioHomeBody<MenuContent: View>: View {
                 .background(LioTheme.paper)
                 .tint(LioTheme.vermilion)
                 .accessibilityIdentifier("lio.chat.recovery")
+            }
+        }
+        .overlay(alignment: .top) {
+            if callLioEngine.stage == .floatingCapsule && !showsCallLioStage {
+                LioCallLioFloatingCapsuleView(engine: callLioEngine, language: language) {
+                    showsCallLioStage = true
+                }
+                .padding(.horizontal, LioGlassMetrics.edge)
+                .padding(.top, LioTheme.Spacing.xs)
+                .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .fullScreenCover(isPresented: $showsCallLioStage) {
+            LioCallLioStageView(
+                engine: callLioEngine,
+                language: language,
+                onOpenSOS: {
+                    showsEmergencySupport = true
+                },
+                onCloseView: {
+                    showsCallLioStage = false
+                }
+            )
+            .sheet(isPresented: $showsEmergencySupport) {
+                LioEmergencySupportSheet(language: language, draftStorage: activeSupportDraft)
+                    .environment(\.lioNearbyService, LioLocalAddressFeature.enabledInBuild ? nearbyService : nil)
+                    .environment(\.lioLocationConsent, LioLocalAddressFeature.enabledInBuild ? locationConsent : nil)
             }
         }
         .overlay(alignment: .topTrailing) {
@@ -2459,6 +2495,12 @@ private struct LioHomeBody<MenuContent: View>: View {
                 }
             )
         }
+        // Build 115 Call Lio: strictly ONE collapsible call summary card settled into the chat stream per call.
+        if !callLioEngine.recentSummaries.isEmpty {
+            ForEach(callLioEngine.recentSummaries) { summary in
+                LioCallLioSummaryCardView(summary: summary, language: language)
+            }
+        }
         // A-8 (#2852): the reminder proposals, off unless the build turns them on.
         if LioReminderChatCards.shows(enabled: LioReminderChatCards.enabledInBuild, hasClient: reminderClient != nil,
                                       timelineLoaded: conversation.hasLoadedTimeline, waitingForReply: pending != nil) {
@@ -2490,6 +2532,7 @@ private struct LioHomeBody<MenuContent: View>: View {
     }
     private var motionPortraitSheetOccluded: Bool {
         showsEmergencySupport
+            || showsCallLioStage
             || showsProblemNotes
             || showsMemoryNotePage
             || blankRecovery != nil
@@ -3081,6 +3124,21 @@ private struct LioHomeBody<MenuContent: View>: View {
         chatLibrary?.continuity?.updateDraft(value, for: chatID)
     }
 
+    private func launchCallLio(
+        audioGuideContext: LioCallLioAudioGuideContext? = nil,
+        onResumeAudioGuide: (@MainActor () -> Void)? = nil
+    ) {
+        composerState.dismissKeyboard()
+        showsCallLioStage = true
+        Task {
+            await callLioEngine.startCall(
+                language: language,
+                audioGuideContext: audioGuideContext,
+                onResumeAudioGuide: onResumeAudioGuide
+            )
+        }
+    }
+
     private func submitComposerMessage(_ outgoing: String) -> Bool {
         if let continuity = chatLibrary?.continuity {
             var sent = false
@@ -3228,6 +3286,9 @@ private struct LioHomeBody<MenuContent: View>: View {
             journeyID: currentJourneyStore?.visibleSnapshot?.journey?.journeyID,
             journeyTripID: currentJourneyStore?.visibleSnapshot?.trip?.tripID
         )
+        let startCallLioAction: (@MainActor () -> Void)? = LioCallLioFeature.isEnabledInBuild ? { @MainActor in
+            launchCallLio()
+        } : nil
         return LioComposerView(
             state: composerState,
             contextChipStore: contextChipStore,
@@ -3251,6 +3312,7 @@ private struct LioHomeBody<MenuContent: View>: View {
             onSend: { outgoing in
                 submitComposerMessage(outgoing)
             },
+            onStartCallLio: startCallLioAction,
             onOpenTool: { tool in
                 if let route = LioRoute(tool: tool) {
                     _ = router.open(route)
@@ -4307,6 +4369,7 @@ struct LioComposerView: View {
     let routableTools: @MainActor () -> Set<LioTool>
     let onDraftChange: @MainActor (String) -> Void
     let onSend: @MainActor (String) -> Bool
+    let onStartCallLio: (@MainActor () -> Void)?
     let onOpenTool: @MainActor (LioTool) -> Void
     let onJumpToLatest: @MainActor () -> Void
     let onSyncTripState: @MainActor () async -> Void
@@ -4341,7 +4404,8 @@ struct LioComposerView: View {
                 settingsOpen: settingsOpen,
                 allowsAIProcessing: allowsAIProcessing,
                 onDraftChange: onDraftChange,
-                onSend: onSend
+                onSend: onSend,
+                onStartCallLio: onStartCallLio
             )
         }
         .overlay(alignment: .topLeading) {
@@ -4593,6 +4657,7 @@ private struct LioComposerInputRow: View {
     let allowsAIProcessing: Bool
     let onDraftChange: @MainActor (String) -> Void
     let onSend: @MainActor (String) -> Bool
+    let onStartCallLio: (@MainActor () -> Void)?
 
     @State private var draft: String
     @FocusState private var typing: Bool
@@ -4613,7 +4678,8 @@ private struct LioComposerInputRow: View {
         settingsOpen: Bool,
         allowsAIProcessing: Bool,
         onDraftChange: @escaping @MainActor (String) -> Void,
-        onSend: @escaping @MainActor (String) -> Bool
+        onSend: @escaping @MainActor (String) -> Bool,
+        onStartCallLio: (@MainActor () -> Void)? = nil
     ) {
         self.state = state
         self.contextChipStore = contextChipStore
@@ -4626,6 +4692,7 @@ private struct LioComposerInputRow: View {
         self.allowsAIProcessing = allowsAIProcessing
         self.onDraftChange = onDraftChange
         self.onSend = onSend
+        self.onStartCallLio = onStartCallLio
         _draft = State(initialValue: state.currentText)
     }
 
@@ -4675,7 +4742,11 @@ private struct LioComposerInputRow: View {
                 }
                 .accessibilityIdentifier("lio.composer")
             if empty {
-                keyboardButton
+                if let onStartCallLio, !selectedBlank, !hasPending, !settingsOpen, allowsAIProcessing {
+                    callLioButton(onStartCallLio)
+                } else {
+                    keyboardButton
+                }
             } else {
                 Button {
                     let outgoing = contextChipStore.composedMessage(
@@ -4836,6 +4907,24 @@ private struct LioComposerInputRow: View {
             ? language.pick(en: "Expanded", zh: "已展开", fr: "Ouvert", ja: "展開済み", ru: "Развёрнуто", es: "Desplegado", ko: "펼쳐짐", de: "Geöffnet")
             : language.pick(en: "Collapsed", zh: "已收起", fr: "Fermé", ja: "折りたたみ済み", ru: "Свёрнуто", es: "Contraído", ko: "접힘", de: "Geschlossen"))
         .accessibilityIdentifier("lio.chat.attachments")
+    }
+
+    private func callLioButton(_ action: @escaping @MainActor () -> Void) -> some View {
+        Button {
+            haptics.play(.selection)
+            typing = false
+            action()
+        } label: {
+            composerRing(filled: true, vermilion: true) {
+                Image(systemName: "waveform")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(LioTheme.onVermilion)
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(!allowsAIProcessing || settingsOpen)
+        .accessibilityLabel(LioCallLioCopy.callLioTitle.text(language))
+        .accessibilityIdentifier("lio.call-lio.start")
     }
 
     private var keyboardButton: some View {

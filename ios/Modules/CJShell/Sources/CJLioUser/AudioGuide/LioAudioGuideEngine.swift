@@ -722,6 +722,8 @@ public final class LioAudioGuideEngine {
     public var lastGeofenceEvaluation: LioAudioGuideGeofenceEvaluation?
     public var noticeCopy: LioAudioGuideCopy?
     public var lastPlaybackSourceWasCachedFile: Bool = false
+    /// True while pre-recorded GPS guide narration was paused specifically for a Call Lio "Ask Lio" interruption.
+    public private(set) var suspendedPlaybackForCallLio: Bool = false
 
     public init(
         packs: [LioAudioGuidePack]? = nil,
@@ -1080,10 +1082,46 @@ public final class LioAudioGuideEngine {
     }
 
     public func stop() {
+        suspendedPlaybackForCallLio = false
         activeDriverMode = .none
         audioFileDriver.stop()
         speechDriver.stop()
         playbackState = .idle
+    }
+
+    /// Pauses active pre-recorded narration and captures the exact `tour_id`, `waypoint_id`, and `place_id`
+    /// handoff context for Call Lio ("Ask Lio" interrupt).
+    public func prepareCallLioInterrupt(language: LioLanguage? = nil) -> LioCallLioAudioGuideContext {
+        let resolvedLang = language ?? activeLanguage
+        let wasPlaying = (playbackState == .playing)
+        if wasPlaying {
+            pause()
+            suspendedPlaybackForCallLio = true
+        } else {
+            suspendedPlaybackForCallLio = false
+        }
+        return LioCallLioAudioGuideContext(
+            tourID: activePack.id,
+            waypointID: activeStop.id,
+            placeID: activeStop.placeID,
+            city: activePack.city,
+            tourTitle: activePack.title.text(resolvedLang),
+            waypointTitle: activeStop.title.text(resolvedLang),
+            wasPlayingBeforeCall: wasPlaying
+        )
+    }
+
+    /// Automatically resumes pre-recorded guide narration if it was paused for Call Lio.
+    @discardableResult
+    public func resumeAfterCallLioIfNeeded() -> Bool {
+        guard suspendedPlaybackForCallLio else { return false }
+        suspendedPlaybackForCallLio = false
+        if playbackState == .paused {
+            resume()
+            noticeCopy = LioAudioGuideData.askLioAutoResumedNotice
+            return true
+        }
+        return false
     }
 
     @discardableResult

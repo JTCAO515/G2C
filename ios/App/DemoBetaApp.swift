@@ -119,6 +119,7 @@ struct DemoBetaRootView: View {
                 .lioReminderScope(trip.messages.lioReminderScope)
                 .lioToolServices(LioToolServices().with(profileSource))
                 .task(id: trip.messages.lioMessageDirectory) {
+                    LioTripPassStore.shared.configure(entitlementSyncHandler: trip.lioStoreKitSyncHandler)
                     LioContentPrewarmer.startBackgroundPrewarm()
                     await profileSource.warm()
                 }
@@ -240,6 +241,7 @@ struct DemoBetaRootView: View {
         .onChange(of: root.accounts.state, initial: true) { _, state in
             switch state {
             case .signedOut, .expired, .rejected:
+                LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
                 LioTravelProfileSource.invalidateMemoryCache()
                 LioLiveActivityRoute.shared.clear()
                 LioVisaStayCountdownStore.clear()
@@ -271,6 +273,7 @@ struct DemoBetaRootView: View {
     }
 
     private func signOut() {
+        LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
         LioTravelProfileSource.invalidateMemoryCache()
         LioLiveActivityRoute.shared.clear()
         LioVisaStayCountdownStore.clear()

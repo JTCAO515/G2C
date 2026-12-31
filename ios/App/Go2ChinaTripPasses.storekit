@@ -17,14 +17,44 @@
       "internalID" : "G2C0001",
       "localizations" : [
         {
-          "description" : "7-day non-renewing Trip Pass with high-limit Lio planning, photo and voice translation, and full travel memory. No auto-renewal.",
+          "description" : "7-day non-renewing Trip Pass with high-limit Lio planning, photo and voice translation, 30 Call Lio voice minutes, and full travel memory. No auto-renewal.",
           "displayName" : "7-Day Sprint Pass",
           "locale" : "en_US"
         },
         {
-          "description" : "7天非自动续期短途通行证：含高额度 Lio 规划、拍照与语音翻译及完整长记忆，到期不自动续费。",
+          "description" : "7天非自动续期短途通行证：含高额度 Lio 规划、拍照与语音翻译、30 分钟 Call Lio 语音时长及完整长记忆，到期不自动续费。",
           "displayName" : "7天短途通行证",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "Pass non renouvelable de 7 jours avec planification Lio, traduction photo et vocale, 30 minutes Call Lio et mémoire complète. Sans renouvellement automatique.",
+          "displayName" : "Pass Sprint 7 jours",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "7日間買い切りパス：高上限のLio旅程作成、写真・音声翻訳、Call Lio 30分音声通話、フル旅程メモリ付き。自動更新なし。",
+          "displayName" : "7日間スプリントパス",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Разовый пропуск на 7 дней: планирование с Lio, фото- и голосовой перевод, 30 минут звонков Call Lio и полная память поездки. Без автопродления.",
+          "displayName" : "Спринт-пропуск 7 дн.",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Pase único de 7 días con planificación Lio de alto límite, traducción de fotos y voz, 30 minutos de Call Lio y memoria completa. Sin renovación automática.",
+          "displayName" : "Pase Sprint 7 días",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "7일 일회성 패스: 고한도 Lio 일정 계획, 사진·음성 번역, Call Lio 음성 30분 및 전체 여행 메모리 제공. 자동 갱신 없음.",
+          "displayName" : "7일 스프린트 패스",
+          "locale" : "ko"
+        },
+        {
+          "description" : "7-Tage-Einmalpass mit Lio-Planung, Foto- und Sprachübersetzung, 30 Call-Lio-Sprachminuten und vollem Reisespeicher. Keine automatische Verlängerung.",
+          "displayName" : "7-Tage-Sprint-Pass",
+          "locale" : "de_DE"
         }
       ],
       "productID" : "space.go2china.app.pass.sprint7d",
@@ -37,14 +67,44 @@
       "internalID" : "G2C0002",
       "localizations" : [
         {
-          "description" : "14-day non-renewing Trip Pass for classic multi-city China itineraries with high-limit Lio chat, photo translation, full memory, and 2 remote assist credits. No auto-renewal.",
+          "description" : "14-day non-renewing Trip Pass for classic multi-city China itineraries with high-limit Lio chat, photo translation, 60 Call Lio voice minutes, full memory, and 2 remote assist credits. No auto-renewal.",
           "displayName" : "14-Day Explorer Pass",
           "locale" : "en_US"
         },
         {
-          "description" : "14天非自动续期主力畅游证：覆盖经典多城行程，含高额度 Lio 对话与拍照翻译、完整长记忆及 2 次轻量远程协助，到期不自动续费。",
+          "description" : "14天非自动续期主力畅游证：覆盖经典多城行程，含高额度 Lio 对话与拍照翻译、60 分钟 Call Lio 语音时长、完整长记忆及 2 次轻量远程协助，到期不自动续费。",
           "displayName" : "14天主力畅游证",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "Pass non renouvelable de 14 jours pour un itinéraire multi-villes : chat Lio, traduction photo, 60 min Call Lio, mémoire complète et 2 aides à distance. Sans renouvellement automatique.",
+          "displayName" : "Pass Explorer 14 jours",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "定番多都市中国旅向け14日間買い切りパス：高上限Lioチャット、写真翻訳、Call Lio 60分音声通話、フルメモリ、2回遠隔サポート付き。自動更新なし。",
+          "displayName" : "14日間エクスプローラーパス",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Разовый пропуск на 14 дней для маршрута по Китаю: чат Lio, фотоперевод, 60 минут Call Lio, полная память и 2 удалённые помощи. Без автопродления.",
+          "displayName" : "Пропуск Explorer 14 дн.",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Pase único de 14 días para rutas clásicas por China con chat Lio, traducción de fotos, 60 minutos de Call Lio, memoria completa y 2 asistencias remotas. Sin renovación automática.",
+          "displayName" : "Pase Explorer 14 días",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "10~14일 중국 다도시 여행용 일회성 패스: 고한도 Lio 대화, 사진 번역, Call Lio 음성 60분, 전체 메모리 및 원격 지원 2회 포함. 자동 갱신 없음.",
+          "displayName" : "14일 익스플로러 패스",
+          "locale" : "ko"
+        },
+        {
+          "description" : "14-Tage-Einmalpass für klassische Chinareisen mit Lio-Chat, Fotoübersetzung, 60 Call-Lio-Sprachminuten, vollem Speicher und 2 Fernhilfe-Einsätzen. Keine automatische Verlängerung.",
+          "displayName" : "14-Tage-Explorer-Pass",
+          "locale" : "de_DE"
         }
       ],
       "productID" : "space.go2china.app.pass.explorer14d",
@@ -57,14 +117,44 @@
       "internalID" : "G2C0003",
       "localizations" : [
         {
-          "description" : "30-day non-renewing Trip Pass for extended visa-free China travel with high-limit Lio planning, translation, full memory, and 3 remote assist credits. No auto-renewal.",
+          "description" : "30-day non-renewing Trip Pass for extended visa-free China travel with high-limit Lio planning, translation, 120 Call Lio voice minutes, full memory, and 3 remote assist credits. No auto-renewal.",
           "displayName" : "30-Day Explorer Pass",
           "locale" : "en_US"
         },
         {
-          "description" : "30天非自动续期深度畅游证：适合长线免签游，含高额度 Lio 规划与翻译、完整长记忆及 3 次轻量远程协助，到期不自动续费。",
+          "description" : "30天非自动续期深度畅游证：适合长线免签游，含高额度 Lio 规划与翻译、120 分钟 Call Lio 语音时长、完整长记忆及 3 次轻量远程协助，到期不自动续费。",
           "displayName" : "30天深度畅游证",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "Pass non renouvelable de 30 jours pour un séjour prolongé sans visa : planification Lio, traduction, 120 min Call Lio, mémoire complète et 3 aides à distance. Sans renouvellement automatique.",
+          "displayName" : "Pass Explorer 30 jours",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "30日間ビザ免除旅向け買い切りパス：高上限Lio計画・翻訳、Call Lio 120分音声通話、フルメモリ、3回遠隔サポート付き。自動更新なし。",
+          "displayName" : "30日間エクスプローラーパス",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Разовый пропуск на 30 дней для безвизового путешествия по Китаю: Lio, перевод, 120 минут Call Lio, полная память и 3 удалённые помощи. Без автопродления.",
+          "displayName" : "Пропуск Explorer 30 дн.",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Pase único de 30 días para estancias prolongadas sin visa con Lio, traducción, 120 minutos de Call Lio, memoria completa y 3 asistencias remotas. Sin renovación automática.",
+          "displayName" : "Pase Explorer 30 días",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "30일 무비자 장기 여행용 일회성 패스: 고한도 Lio 일정·번역, Call Lio 음성 120분, 전체 메모리 및 원격 지원 3회 포함. 자동 갱신 없음.",
+          "displayName" : "30일 익스플로러 패스",
+          "locale" : "ko"
+        },
+        {
+          "description" : "30-Tage-Einmalpass für visumfreie Chinareisen mit Lio-Planung, Übersetzung, 120 Call-Lio-Sprachminuten, vollem Speicher und 3 Fernhilfe-Einsätzen. Keine automatische Verlängerung.",
+          "displayName" : "30-Tage-Explorer-Pass",
+          "locale" : "de_DE"
         }
       ],
       "productID" : "space.go2china.app.pass.explorer30d",
@@ -77,14 +167,44 @@
       "internalID" : "G2C0004",
       "localizations" : [
         {
-          "description" : "14-day non-renewing Duo Trip Pass for 2 travelers sharing an itinerary with separate personal memory and high-limit Lio access. No auto-renewal.",
+          "description" : "14-day non-renewing Duo Trip Pass for 2 travelers sharing an itinerary with separate personal memory, 120 Call Lio voice minutes, and high-limit Lio access. No auto-renewal.",
           "displayName" : "Duo 14-Day Pass",
           "locale" : "en_US"
         },
         {
-          "description" : "双人14天非自动续期同行证：支持 2 位旅伴共同规划并各自保留独立长记忆与高额度 Lio 权益，到期不自动续费。",
+          "description" : "双人14天非自动续期同行证：支持 2 位旅伴共同规划并各自保留独立长记忆、含 120 分钟 Call Lio 语音时长与高额度 Lio 权益，到期不自动续费。",
           "displayName" : "双人14天同行证",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "Pass Duo non renouvelable de 14 jours pour 2 voyageurs : itinéraire partagé, mémoire privée séparée, 120 min Call Lio et accès Lio étendu. Sans renouvellement automatique.",
+          "displayName" : "Pass Duo 14 jours",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "2名様向け14日間買い切りデュオパス：旅程共有、各自独立メモリ、Call Lio 120分音声通話、高上限Lio利用付き。自動更新なし。",
+          "displayName" : "デュオ14日間パス",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Разовый пропуск Duo на 14 дней для 2 путешественников: общий маршрут, отдельная память, 120 минут Call Lio и высокий лимит Lio. Без автопродления.",
+          "displayName" : "Пропуск Duo 14 дн.",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Pase Dúo único de 14 días para 2 viajeros con itinerario compartido, memoria personal separada, 120 minutos de Call Lio y acceso Lio de alto límite. Sin renovación automática.",
+          "displayName" : "Pase Dúo 14 días",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "2인 동행 14일 일회성 패스: 일정 공유, 개별 개인 메모리, Call Lio 음성 120분 및 고한도 Lio 이용 포함. 자동 갱신 없음.",
+          "displayName" : "듀오 14일 패스",
+          "locale" : "ko"
+        },
+        {
+          "description" : "14-Tage-Duo-Einmalpass für 2 Reisende mit gemeinsamem Plan, getrenntem Speicher, 120 Call-Lio-Sprachminuten und hohem Lio-Limit. Keine automatische Verlängerung.",
+          "displayName" : "Duo 14-Tage-Pass",
+          "locale" : "de_DE"
         }
       ],
       "productID" : "space.go2china.app.pass.duo14d",
@@ -97,14 +217,44 @@
       "internalID" : "G2C0005",
       "localizations" : [
         {
-          "description" : "14-day non-renewing Guardian VIP Pass with 24/7 priority human remote support, disruption help, and full digital Trip Pass access. No auto-renewal.",
+          "description" : "14-day non-renewing Guardian VIP Pass with 24/7 priority human remote support, disruption help, 200 Call Lio voice minutes, and full digital Trip Pass access. No auto-renewal.",
           "displayName" : "Guardian VIP Pass",
           "locale" : "en_US"
         },
         {
-          "description" : "14天非自动续期尊享守护证：含全天候优先人工远程支持、延误协调与完整数字通行证权益，到期不自动续费。",
+          "description" : "14天非自动续期尊享守护证：含全天候优先人工远程支持、延误协调、200 分钟 Call Lio 语音时长与完整数字通行证权益，到期不自动续费。",
           "displayName" : "14天尊享守护证",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "Pass Guardian VIP non renouvelable de 14 jours : assistance humaine prioritaire 24h/24, aide aux imprévus, 200 min Call Lio et accès complet. Sans renouvellement automatique.",
+          "displayName" : "Pass Guardian VIP",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "14日間買い切りガーディアンVIPパス：24時間優先の有人リモートサポート、遅延対応、Call Lio 200分音声通話、全パス機能付き。自動更新なし。",
+          "displayName" : "ガーディアンVIPパス",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Разовый VIP-пропуск Guardian на 14 дней: приоритетная поддержка 24/7, помощь при сбоях, 200 минут Call Lio и полный доступ к функциям. Без автопродления.",
+          "displayName" : "Пропуск Guardian VIP",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Pase Guardian VIP único de 14 días con soporte humano prioritario 24/7, ayuda en imprevistos, 200 minutos de Call Lio y acceso digital completo. Sin renovación automática.",
+          "displayName" : "Pase Guardian VIP",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "14일 일회성 가디언 VIP 패스: 24시간 우선 원격 지원, 지연 대응, Call Lio 음성 200분 및 전체 디지털 패스 혜택 포함. 자동 갱신 없음.",
+          "displayName" : "가디언 VIP 패스",
+          "locale" : "ko"
+        },
+        {
+          "description" : "14-Tage-Guardian-VIP-Einmalpass mit bevorzugtem 24/7-Remote-Support, Hilfe bei Störungen, 200 Call-Lio-Sprachminuten und vollem Pass-Zugang. Keine automatische Verlängerung.",
+          "displayName" : "Guardian VIP-Pass",
+          "locale" : "de_DE"
         }
       ],
       "productID" : "space.go2china.app.pass.guardian14d",
@@ -113,7 +263,106 @@
     }
   ],
   "products" : [
-
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "G2CVP30",
+      "localizations" : [
+        {
+          "description" : "One-time consumable top-up adding 30 minutes of Call Lio real-time voice guidance. Valid for 1 year; used after included pass minutes. No auto-renewal.",
+          "displayName" : "Voice Pack 30 (+30 min)",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "一次性消耗型语音时长加购包，增加 30 分钟 Call Lio 实时语音对话时长。有效期 1 年，在免费与通行证赠送时长之后消耗，到期不自动续费。",
+          "displayName" : "语音时长加购包 30 分钟",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "Recharge consommable unique ajoutant 30 minutes d’assistance vocale en direct Call Lio. Valable 1 an, utilisée après les minutes incluses. Sans renouvellement automatique.",
+          "displayName" : "Pack vocal 30 (+30 min)",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "Call Lio のリアルタイム音声ガイドを30分追加する買い切り消費型パック。有効期限1年、付属分の後に消費。自動更新なし。",
+          "displayName" : "音声パック 30（+30分）",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Разовый расходуемый пакет, добавляющий 30 минут голосового общения Call Lio. Действует 1 год, расходуется после бонусных минут пропуска. Без автопродления.",
+          "displayName" : "Пакет минут 30 (+30 мин)",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Recarga consumible única que añade 30 minutos de guía de voz en vivo con Call Lio. Válida 1 año, se usa tras los minutos incluidos. Sin renovación automática.",
+          "displayName" : "Paquete de voz 30 (+30 min)",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "Call Lio 실시간 음성 안내 30분을 추가하는 일회성 소모성 팩입니다. 1년간 유효하며 기본 제공 시간 이후 차감됩니다. 자동 갱신 없음.",
+          "displayName" : "음성 팩 30 (+30분)",
+          "locale" : "ko"
+        },
+        {
+          "description" : "Einmaliges Verbrauchspaket mit 30 zusätzlichen Minuten für Call Lio Echtzeit-Sprachhilfe. 1 Jahr gültig, wird nach enthaltenen Minuten verbraucht. Keine Verlängerung.",
+          "displayName" : "Sprachpaket 30 (+30 Min.)",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "g2c.voice.pack.30m",
+      "referenceName" : "Voice Pack 30 Minutes",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : false,
+      "internalID" : "G2CVP120",
+      "localizations" : [
+        {
+          "description" : "One-time consumable top-up adding 120 minutes of Call Lio real-time voice guidance for multi-city China travel. Valid for 1 year; used after included pass minutes. No auto-renewal.",
+          "displayName" : "Voice Pack 120 (+120 min)",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "一次性消耗型高性价比语音加购包，增加 120 分钟 Call Lio 实时语音对话时长，适合多城深度出行。有效期 1 年，在赠送时长之后消耗，到期不自动续费。",
+          "displayName" : "语音时长加购包 120 分钟",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "Recharge consommable unique ajoutant 120 minutes d’assistance vocale en direct Call Lio pour les séjours multi-villes. Valable 1 an, sans renouvellement automatique.",
+          "displayName" : "Pack vocal 120 (+120 min)",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "多都市の中国旅行に最適な、Call Lio リアルタイム音声ガイド120分追加の買い切り消費型パック。有効期限1年、自動更新なし。",
+          "displayName" : "音声パック 120（+120分）",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Выгодный разовый расходуемый пакет на 120 минут голосового общения Call Lio для поездок по городам Китая. Действует 1 год, без автопродления.",
+          "displayName" : "Пакет минут 120 (+120 мин)",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Recarga consumible única de gran valor que añade 120 minutos de guía de voz en vivo con Call Lio para viajes por varias ciudades. Válida 1 año, sin renovación automática.",
+          "displayName" : "Paquete de voz 120 (+120 min)",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "다도시 중국 여행에 알맞은 Call Lio 실시간 음성 안내 120분 추가 일회성 소모성 팩입니다. 1년간 유효하며 자동 갱신되지 않습니다.",
+          "displayName" : "음성 팩 120 (+120분)",
+          "locale" : "ko"
+        },
+        {
+          "description" : "Einmaliges Verbrauchspaket mit 120 zusätzlichen Minuten für Call Lio Echtzeit-Sprachhilfe auf Reisen durch mehrere Städte. 1 Jahr gültig, keine automatische Verlängerung.",
+          "displayName" : "Sprachpaket 120 (+120 Min.)",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "g2c.voice.pack.120m",
+      "referenceName" : "Voice Pack 120 Minutes",
+      "type" : "Consumable"
+    }
   ],
   "settings" : {
     "_applicationInternalID" : "6740000001",
@@ -161,6 +410,36 @@
           "description" : "适合频繁来华商旅人士的年度会员方案。",
           "displayName" : "Go2China 商旅年卡",
           "locale" : "zh_CN"
+        },
+        {
+          "description" : "Abonnement annuel pour les voyageurs d’affaires réguliers en Chine.",
+          "displayName" : "Go2China Business Annuel",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "中国出張が多いビジネス旅行者向けの年額メンバーシップ。",
+          "displayName" : "Go2China ビジネス年パス",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Годовая подписка для частых деловых поездок в Китай.",
+          "displayName" : "Go2China Бизнес на год",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Membresía anual para viajeros de negocios frecuentes a China.",
+          "displayName" : "Go2China Business Anual",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "중국 출장이 잦은 비즈니스 여행객을 위한 연간 멤버십입니다.",
+          "displayName" : "Go2China 비즈니스 연간",
+          "locale" : "ko"
+        },
+        {
+          "description" : "Jahresmitgliedschaft für häufige Geschäftsreisen nach China.",
+          "displayName" : "Go2China Business Jahrespass",
+          "locale" : "de_DE"
         }
       ],
       "name" : "Go2China Business Annual",
@@ -179,14 +458,44 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Annual auto-renewable pass for frequent China business trips, cross-trip memory, and English expense summary export. Cancel anytime in Apple Settings.",
+              "description" : "Annual auto-renewable pass for frequent China business trips, cross-trip memory, 200 Call Lio voice minutes, and English expense summary export. Cancel anytime in Apple Settings.",
               "displayName" : "China Business Annual",
               "locale" : "en_US"
             },
             {
-              "description" : "高频来华商旅年卡（自动续期）：含全年高额度 Lio、多趟商旅长记忆复用与英文报销清单导出，可随时在 Apple 设置中取消。",
+              "description" : "高频来华商旅年卡（自动续期）：含全年高额度 Lio、200 分钟 Call Lio 语音时长、多趟商旅长记忆复用与英文报销清单导出，可随时在 Apple 设置中取消。",
               "displayName" : "商旅年卡",
               "locale" : "zh_CN"
+            },
+            {
+              "description" : "Pass annuel renouvelable pour voyages d’affaires fréquents en Chine : mémoire multi-séjours, 200 min Call Lio et export de notes de frais en anglais. Annulable dans Réglages Apple.",
+              "displayName" : "Pass Business Annuel",
+              "locale" : "fr_FR"
+            },
+            {
+              "description" : "年複数回の中国出張向け自動更新年パス：複数出張メモリ、Call Lio 200分音声通話、英語経費レポート出力付き。Apple設定からいつでも解約可能。",
+              "displayName" : "中国ビジネス年パス",
+              "locale" : "ja"
+            },
+            {
+              "description" : "Годовой автопродлеваемый пропуск для деловых поездок в Китай: память между поездками, 200 минут Call Lio и экспорт расходов на английском. Отмена в настройках Apple.",
+              "displayName" : "Бизнес-пропуск на год",
+              "locale" : "ru"
+            },
+            {
+              "description" : "Pase anual renovable para viajes de negocios frecuentes a China: memoria entre viajes, 200 minutos de Call Lio y exportación de gastos en inglés. Cancela en Ajustes de Apple.",
+              "displayName" : "Pase Business Anual",
+              "locale" : "es_ES"
+            },
+            {
+              "description" : "연간 다회 중국 출장용 자동 갱신 패스: 다회 출장 메모리, Call Lio 음성 200분, 영문 경비 리포트 내보내기 포함. Apple 설정에서 언제든 해지 가능.",
+              "displayName" : "중국 비즈니스 연간 패스",
+              "locale" : "ko"
+            },
+            {
+              "description" : "Jährlich verlängerbarer Pass für Geschäftsreisen nach China mit Mehrfach-Reisespeicher, 200 Call-Lio-Sprachminuten und englischem Spesenexport. Jederzeit in Apple-Einstellungen kündbar.",
+              "displayName" : "China Business Jahrespass",
+              "locale" : "de_DE"
             }
           ],
           "productID" : "space.go2china.app.pass.business_annual",

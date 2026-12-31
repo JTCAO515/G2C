@@ -17,13 +17,19 @@ public struct LioAudioGuideView: View {
 
     public let language: LioLanguage
     private let engineSource: EngineSource
+    private let callLioEnabled: Bool
+    private let onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
 
     public init(
         language: LioLanguage,
         engine: LioAudioGuideEngine? = nil,
-        entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false)
+        entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
+        callLioEnabled: Bool = LioCallLioFeature.isEnabledInBuild,
+        onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)? = nil
     ) {
         self.language = language
+        self.callLioEnabled = callLioEnabled
+        self.onAskLioInterrupt = onAskLioInterrupt
         if let engine {
             self.engineSource = .external(engine)
         } else {
@@ -34,31 +40,64 @@ public struct LioAudioGuideView: View {
     public var body: some View {
         switch engineSource {
         case .external(let engine):
-            LioAudioGuideContentView(language: language, engine: engine)
+            LioAudioGuideContentView(
+                language: language,
+                engine: engine,
+                callLioEnabled: callLioEnabled,
+                onAskLioInterrupt: onAskLioInterrupt
+            )
         case .owned(let entitlement):
-            LioAudioGuideOwnedHost(language: language, entitlement: entitlement)
+            LioAudioGuideOwnedHost(
+                language: language,
+                entitlement: entitlement,
+                callLioEnabled: callLioEnabled,
+                onAskLioInterrupt: onAskLioInterrupt
+            )
         }
     }
 }
 
 private struct LioAudioGuideOwnedHost: View {
     let language: LioLanguage
+    let callLioEnabled: Bool
+    let onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
     @State private var ownedEngine: LioAudioGuideEngine
 
-    init(language: LioLanguage, entitlement: any LioAudioGuideEntitlementProviding) {
+    init(
+        language: LioLanguage,
+        entitlement: any LioAudioGuideEntitlementProviding,
+        callLioEnabled: Bool,
+        onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
+    ) {
         self.language = language
+        self.callLioEnabled = callLioEnabled
+        self.onAskLioInterrupt = onAskLioInterrupt
         _ownedEngine = State(initialValue: LioAudioGuideEngine(loadDeepToursSynchronously: false, entitlement: entitlement))
     }
 
     var body: some View {
-        LioAudioGuideContentView(language: language, engine: ownedEngine)
+        LioAudioGuideContentView(
+            language: language,
+            engine: ownedEngine,
+            callLioEnabled: callLioEnabled,
+            onAskLioInterrupt: onAskLioInterrupt
+        )
     }
 }
 
 private struct LioAudioGuideContentView: View {
     let language: LioLanguage
     let engine: LioAudioGuideEngine
+    let callLioEnabled: Bool
+    let onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
+    @Environment(\.lioCallLioLauncher) private var callLioLauncher
     @State private var isScriptExpanded = true
+    @State private var standaloneCallEngine: LioCallLioEngine?
+    @State private var showsStandaloneSOS = false
+
+    private var showsAskLioBar: Bool {
+        callLioEnabled || onAskLioInterrupt != nil
+    }
 
     var body: some View {
         ScrollView {
@@ -78,6 +117,27 @@ private struct LioAudioGuideContentView: View {
         }
         .background(LioTheme.paper)
         .foregroundStyle(LioTheme.ink)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if showsAskLioBar {
+                askLioInterruptBar
+            }
+        }
+        .fullScreenCover(isPresented: Binding(
+            get: { standaloneCallEngine != nil },
+            set: { if !$0 { standaloneCallEngine = nil } }
+        )) {
+            if let callEngine = standaloneCallEngine {
+                LioCallLioStageView(
+                    engine: callEngine,
+                    language: language,
+                    onOpenSOS: { showsStandaloneSOS = true },
+                    onCloseView: { standaloneCallEngine = nil }
+                )
+                .sheet(isPresented: $showsStandaloneSOS) {
+                    LioV4OfflineEmergencyCardView(language: language)
+                }
+            }
+        }
         .navigationTitle(LioAudioGuideData.screenTitle.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
@@ -760,6 +820,70 @@ private struct LioAudioGuideContentView: View {
         .padding(LioTheme.Spacing.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+    }
+
+    // MARK: - Persistent Bottom "Ask Lio" Interrupt Entry (Pause Guide -> Call Lio -> Auto-Resume)
+
+    private var askLioInterruptBar: some View {
+        VStack(spacing: 0) {
+            Divider().overlay(LioTheme.hairline)
+            Button {
+                triggerAskLioInterrupt()
+            } label: {
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    Image(systemName: "waveform.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(LioTheme.onVermilion)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: LioAudioGuideData.askLioInterruptLabel.text(language))
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(LioTheme.onVermilion)
+                        Text(verbatim: LioAudioGuideData.askLioInterruptSubtitle.text(language))
+                            .font(.caption)
+                            .foregroundStyle(LioTheme.onVermilion.opacity(0.9))
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(LioTheme.onVermilion)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal, LioTheme.Spacing.md)
+                .padding(.vertical, LioTheme.Spacing.sm)
+                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .background(LioTheme.paper)
+            .accessibilityIdentifier("lio.audioguide.ask-lio")
+        }
+    }
+
+    private func triggerAskLioInterrupt() {
+        let context = engine.prepareCallLioInterrupt(language: language)
+        let resumeHandler: @MainActor () -> Void = {
+            _ = engine.resumeAfterCallLioIfNeeded()
+        }
+        if let onAskLioInterrupt {
+            onAskLioInterrupt(context, resumeHandler)
+        } else if let callLioLauncher {
+            callLioLauncher(audioGuideContext: context, onResumeAudioGuide: resumeHandler)
+        } else {
+            let localEngine = LioCallLioEngine()
+            standaloneCallEngine = localEngine
+            Task {
+                await localEngine.startCall(
+                    language: language,
+                    audioGuideContext: context,
+                    onResumeAudioGuide: resumeHandler
+                )
+            }
+        }
     }
 }
 #endif

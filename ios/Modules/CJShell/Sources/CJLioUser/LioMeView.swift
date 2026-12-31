@@ -706,6 +706,7 @@ struct LioSubscriptionView: View {
                 ForEach(LioSubscriptionPlans.plans) { plan in
                     planCard(plan)
                 }
+                voicePacksSection
                 restoreRow
                 comparison
                 guaranteesCard
@@ -982,6 +983,69 @@ struct LioSubscriptionView: View {
                     .stroke(LioTheme.vermilion, lineWidth: 1.5)
             }
         }
+    }
+
+    private var voicePacksSection: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(verbatim: LioCallLioCopy.voicePackSectionTitle.text(language))
+                .font(.headline)
+                .foregroundStyle(LioTheme.ink)
+            Text(verbatim: LioCallLioCopy.voicePackSectionSubtitle.text(language))
+                .font(.caption)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(LioSubscriptionPlans.voicePacks) { pack in
+                let priceDisplay = store.displayPrice(for: pack)
+                let isPurchasing = store.purchasingProductID == pack.appleProductID
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(verbatim: pack.localizedName(language))
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(LioTheme.ink)
+                        Spacer(minLength: LioTheme.Spacing.xs)
+                        Text(verbatim: priceDisplay)
+                            .font(.headline.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(LioTheme.ink)
+                    }
+                    Text(verbatim: pack.localizedSubtitle(language))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(verbatim: pack.validityLabel(language))
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(LioTheme.jade)
+                    Button {
+                        Task { await store.purchaseVoicePack(pack) }
+                    } label: {
+                        if isPurchasing {
+                            ProgressView()
+                                .frame(maxWidth: .infinity)
+                        } else if store.canPurchaseFromStoreKit {
+                            Text(verbatim: "\(LioCallLioCopy.topUpMinutesButton.text(language)) · \(priceDisplay)")
+                        } else {
+                            Text(language.pick(
+                                en: "Reconnect to purchase",
+                                zh: "联网后即可购买",
+                                fr: "Reconnectez-vous pour acheter",
+                                ja: "再接続して購入",
+                                ru: "Подключитесь для покупки",
+                                es: "Reconéctate para comprar",
+                                ko: "재연결 후 구매",
+                                de: "Zum Kaufen erneut verbinden"
+                            ))
+                        }
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle())
+                    .disabled(isPurchasing || !store.canPurchaseFromStoreKit)
+                    .accessibilityIdentifier("lio.subscription.\(pack.id)")
+                }
+                .padding(LioTheme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            }
+        }
+        .accessibilityIdentifier("lio.subscription.voice-packs")
     }
 
     private var restoreRow: some View {
