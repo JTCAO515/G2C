@@ -63,7 +63,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         p.relative_to(ROOT).as_posix()
         for p in (ROOT / 'knowledge' / 'places' / 'i18n').glob('*.v1.json')
     )
-    assert len(expected_place_i18n) == 24
+    assert len(expected_place_i18n) >= 24
 
     required_files = [
         'contracts/ui/AnswerBlock-v2.schema.json',

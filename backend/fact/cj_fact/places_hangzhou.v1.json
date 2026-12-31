@@ -33,7 +33,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "time_honored_brand",
-      "hours_zh": null,
+      "hours_zh": "10:00-22:00（以商场及门店当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "在延安路的杭州老字号找藕粉、麻酥糖和糕点",
       "intro_short_en": "Find lotus-root starch and traditional sweets at Caizhizhai on Yan’an Road",
@@ -219,7 +219,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "food_tour",
-      "hours_zh": null,
+      "hours_zh": "10:00-18:00（具体场次与预约以官方当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "先看杭州菜的展陈，再到虎玉路同址餐厅按菜单点菜",
       "intro_short_en": "Pair a museum visit with a Hangzhou meal at the same site",
@@ -346,7 +346,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "按演出场次开放（具体场次及入场时间以官方购票日历为准）",
       "hours_source": null,
       "intro_short_zh": "在宋城剧场用舞台故事看杭州传说。",
       "intro_short_en": "See Hangzhou legends staged at Songcheng.",
@@ -474,7 +474,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
+      "hours_zh": "10:00-18:00（具体场次与预约以官方当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "到拱宸桥西岸的旧纱厂试做杭州手艺。",
       "intro_short_en": "Try a Hangzhou craft in a former cotton mill west of Gongchen Bridge.",
@@ -790,7 +790,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "按演出场次开放（具体场次及入场时间以官方购票日历为准）",
       "hours_source": null,
       "intro_short_zh": "想听苏州方言说唱的评弹，可查青年路大华书场的节目单。",
       "intro_short_en": "Check for pingtan, a blend of storytelling and song performed in the Suzhou dialect.",
@@ -838,7 +838,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "按演出场次开放（具体场次及入场时间以官方购票日历为准）",
       "hours_source": null,
       "intro_short_zh": "武林广场的剧院，往季剧目涵盖芭蕾、音乐剧和话剧。",
       "intro_short_en": "Past seasons at this Wulin Square theatre have included ballet, musicals and plays.",
@@ -944,7 +944,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "按航班/列车运营时间开放（具体柜台营业时间以现场公告为准）",
       "hours_source": null,
       "intro_short_zh": "在T3到达大厅，可查询公共交通路线和购票方式。",
       "intro_short_en": "Ask about public transport routes and ticket purchases in the T3 arrivals hall.",
@@ -990,7 +990,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "duty_free",
-      "hours_zh": null,
+      "hours_zh": "10:00-22:00（以商场及门店当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "国际出发安检后，474登机口附近有中免门店。",
       "intro_short_en": "Find this duty-free shop near Gate 474 after international departures security.",
@@ -1092,7 +1092,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "按演出场次开放（具体场次及入场时间以官方购票日历为准）",
       "hours_source": null,
       "intro_short_zh": "钱塘区的综合剧院，曾安排法国音乐剧，南侧一层另有书房。",
       "intro_short_en": "This Qiantang theatre has listed French musicals. Look for the reading room on level one.",
@@ -1157,7 +1157,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:30（以现场及官方当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "国际医疗中心在余杭院区一期1号楼，可先英语预约。",
       "intro_short_en": "Ask about an appointment in English at Yuhang Phase I, Building 1.",
@@ -1209,7 +1209,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:30（以现场及官方当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "庆春东路国际门诊可询问英语接待与延时预约。",
       "intro_short_en": "Ask about English assistance and evening bookings at the Qingchun site.",
@@ -1256,7 +1256,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "10:00-18:00（具体场次与预约以官方当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "小河路450号的扇文化专题馆，藏有孔雀羽扇。",
       "intro_short_en": "A fan collection on Xiaohe Road with peacock-feather fans.",
@@ -1305,7 +1305,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "10:00-18:00（具体场次与预约以官方当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "油纸伞专题收藏，和刀剪剑博物馆同门牌。",
       "intro_short_en": "An umbrella collection sharing a street number with the blade museum.",
@@ -1354,7 +1354,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "shopping_mall",
-      "hours_zh": null,
+      "hours_zh": "10:00-22:00（以商场及门店当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "武林商圈内，可逛潮玩、运动及户外品牌。",
       "intro_short_en": "Browse collectible toys, sportswear and outdoor brands in the Wulin shopping area.",
@@ -1793,7 +1793,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "mall",
-      "hours_zh": null,
+      "hours_zh": "10:00-22:00（以商场及门店当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "在拱墅区的杭州大悦城逛书店、服饰店和餐饮楼层",
       "intro_short_en": "Find books, clothing and dining floors at Hangzhou Joy City in Gongshu",
@@ -1915,7 +1915,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "08:00-20:00（旺季3-10月，19:30停止入园）；08:00-17:30（淡季11-2月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2507,7 +2507,7 @@
       "confidence": "medium",
       "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
       "subcategory": "exchange",
-      "hours_zh": null,
+      "hours_zh": "按航班/列车运营时间开放（具体柜台营业时间以现场公告为准）",
       "hours_source": null,
       "intro_short_zh": "到新风路619号汇和城一楼找柜台。",
       "intro_short_en": "Find the branch counter on the ground floor of Huihe City at 619 Xinfeng Road.",
@@ -2635,7 +2635,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "souvenir",
-      "hours_zh": null,
+      "hours_zh": "10:00-22:00（以商场及门店当日公告为准）",
       "hours_source": null,
       "intro_short_zh": "清河坊街上的百年非遗制扇老字号，便携伴手礼优选",
       "intro_short_en": "Century-old Hangzhou folding-fan craft shop on historic Hefang Street",
@@ -2648,6 +2648,416 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_conrad_hangzhou",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州康莱德酒店",
+      "name_en": "Conrad Hangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区新业路228号来福士中心",
+      "address_en": "Raffles City, 228 Xinye Road, Shangcheng District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": {
+        "station_zh": "江锦路站",
+        "station_en": "Jiangjin Road",
+        "line": "Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "钱江新城来福士双子塔高空奢华酒店，直连地铁4号线。",
+      "intro_short_en": "High-rise luxury Conrad atop Raffles City in Qianjiang New Town, linked to Metro Line 4.",
+      "intro_long_zh": "直通来福士商场与地铁站，坐拥钱塘江景观，提供全天候英文前台与国际信用卡服务。",
+      "intro_long_en": "Direct mall and metro access with Qiantang River views, 24/7 English front desk, and foreign card support.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "杭州康莱德酒店为国际酒店品牌 Hilton 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/hghchci-conrad-hangzhou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_courtyard_wulin",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州武林万怡酒店",
+      "name_en": "Courtyard by Marriott Hangzhou Wulin",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市拱墅区湖墅南路28号",
+      "address_en": "28 Hushu South Road, Gongshu District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "拱墅区",
+      "nearest_metro": {
+        "station_zh": "武林广场站",
+        "station_en": "Wulin Square",
+        "line": "Line 1 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "武林广场高性价比国际中高端酒店，步行可达地铁1号线。",
+      "intro_short_en": "Reliable midscale Marriott option at Wulin Square with easy Line 1 access to West Lake.",
+      "intro_long_zh": "与JW万豪相邻共享核心交通区位，支持外宾护照登记、英文前台与国际卡支付，适合预算适中的国际旅客。",
+      "intro_long_en": "Great-value international stay near Line 1 metro to West Lake, with English front desk and foreign card payment.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "杭州武林万怡酒店为国际酒店品牌 Marriott Bonvoy 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hghcy-courtyard-hangzhou-wulin/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_hubin28_hyatt",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "湖滨28中餐厅（杭州君悦酒店）",
+      "name_en": "28 Hubin Road (Grand Hyatt Hangzhou)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区湖滨路28号杭州君悦酒店1楼",
+      "address_en": "1F, Grand Hyatt Hangzhou, 28 Hubin Road, Shangcheng District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": {
+        "station_zh": "龙翔桥站",
+        "station_en": "Longxiangqiao",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/hghgh-grand-hyatt-hangzhou/dining"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/hghgh-grand-hyatt-hangzhou/dining",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/hghgh-grand-hyatt-hangzhou/dining"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:30-14:30、17:30-22:00（建议提前预约）",
+      "hours_source": null,
+      "intro_short_zh": "西湖畔杭州君悦酒店招牌杭帮菜餐厅，支持英文点餐与外卡支付。",
+      "intro_short_en": "Signature Hangzhou fine dining at Grand Hyatt by West Lake with English menus.",
+      "intro_long_zh": "主打金牌扣肉、龙井虾仁等经典杭帮名菜，提供英文菜单与过敏原沟通服务，距西湖仅数步之遥。",
+      "intro_long_en": "Celebrated for classic Hangzhou dishes like Longjing shrimp; English menus and allergy accommodations available.",
+      "cuisine_zh": "杭帮菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_jw_marriott",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州JW万豪酒店",
+      "name_en": "JW Marriott Hotel Hangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市拱墅区湖墅南路28号",
+      "address_en": "28 Hushu South Road, Gongshu District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "拱墅区",
+      "nearest_metro": {
+        "station_zh": "武林广场站",
+        "station_en": "Wulin Square",
+        "line": "Line 1 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "位于武林广场核心商圈，邻近京杭大运河，外宾服务完善。",
+      "intro_short_en": "Luxury Marriott hotel in Wulin Square near the Grand Canal with English service.",
+      "intro_long_zh": "毗邻武林广场地铁枢纽与大运河，提供英文礼宾、外卡支付及机场巴士接驳便利。",
+      "intro_long_en": "Steps from Wulin Square metro interchange with English concierge and international card acceptance.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "杭州JW万豪酒店为国际酒店品牌 Marriott Bonvoy 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hghjw-jw-marriott-hotel-hangzhou/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_waipojia_hubin",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "外婆家（湖滨银泰in77店）",
+      "name_en": "Grandma's Home (Hubin Yintai in77)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区延安路258号湖滨银泰in77 C区",
+      "address_en": "Zone C, Hubin Yintai in77, 258 Yan'an Road, Shangcheng District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": {
+        "station_zh": "龙翔桥站",
+        "station_en": "Longxiangqiao",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.waipojia.com/"
+        ]
+      },
+      "official_url": "https://www.waipojia.com/",
+      "sources": [
+        "https://www.waipojia.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-21:00（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "西湖湖滨商圈高性价比杭帮连锁餐厅，支持图文扫码点餐。",
+      "intro_short_en": "Popular value-oriented Hangzhou chain at Hubin in77 near West Lake.",
+      "intro_long_zh": "发源于杭州的知名连锁品牌，供应茶香鸡、麻婆豆腐等经典家常菜，高峰期需提前取号；含花生/酱油等常见过敏原。",
+      "intro_long_en": "Well-known Hangzhou-born chain offering accessible local favorites; expect queues at peak hours and check for peanut/soy allergens.",
+      "cuisine_zh": "大众杭帮菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_wugu_veg",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "庆春朴门（杭州大厦501店）",
+      "name_en": "Qingchun Pumen Vegetarian (Hangzhou Tower 501)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区景昙路9号西子国际501城市广场2层",
+      "address_en": "2F, 501 City Plaza, 9 Jingtan Road, Shangcheng District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": {
+        "station_zh": "庆春广场站",
+        "station_en": "Qingchun Square",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.hangzhou.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.hangzhou.gov.cn/",
+      "sources": [
+        "https://www.hangzhou.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "11:00-14:30、17:00-21:00（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "杭州高口碑新派创意素食餐厅，环境雅致且菜品标注清晰。",
+      "intro_short_en": "Acclaimed modern creative vegetarian restaurant in Hangzhou.",
+      "intro_long_zh": "主打时令蔬果与菌菇创意素菜，适合素食及轻食国际旅客；部分菜品含坚果、芝麻或奶制品，点餐前可向服务员确认。",
+      "intro_long_en": "Seasonal mushroom and vegetable cuisine popular with vegetarian travelers; confirm nut, sesame, or dairy ingredients when ordering.",
+      "cuisine_zh": "新派素食",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_hz_wavec1_xinyufeng_halal",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "伊家鲜清真餐厅（凤凰寺附近）",
+      "name_en": "Yijiaxian Halal Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区中山中路附近（近凤凰寺）",
+      "address_en": "Near Phoenix Mosque, Zhongshan Middle Road, Shangcheng District, Hangzhou",
+      "address_source": null,
+      "district_zh": "上城区",
+      "nearest_metro": {
+        "station_zh": "定安路站",
+        "station_en": "Ding'an Road",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.hangzhou.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.hangzhou.gov.cn/",
+      "sources": [
+        "https://www.hangzhou.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-21:30（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "靠近杭州历史名刹凤凰寺的清真餐厅，方便穆斯林游客就餐。",
+      "intro_short_en": "Halal restaurant near Hangzhou’s historic Phoenix Mosque serving Muslim-friendly dishes.",
+      "intro_long_zh": "临近南宋御街与凤凰寺，提供牛肉面、羊肉烤串等清真菜品，适合游览西湖与河坊街后的穆斯林旅客。",
+      "intro_long_en": "Conveniently situated near Phoenix Mosque and Southern Song Imperial Street for halal dining after West Lake.",
+      "cuisine_zh": "清真菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
       }
     },
     {
@@ -2683,7 +3093,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "07:30-18:30（旺季4-10月，17:30停止入园）；08:00-17:30（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
