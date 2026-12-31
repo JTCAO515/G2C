@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Zero-dependency validator for Go2China 11-City 8-Language GPS Audio Guide Corpus.
+"""Zero-dependency validator for Go2China 15-City 8-Language GPS Audio Guide Corpus.
 
 Validates:
   1. JSON structure, duplicate-key rejection, & schema.json Draft 2020-12 completeness
-  2. index.v1.json manifest SHA-256 digests, corpus_sha256 (11 cities), i18n_sha256 (6 flagship sidecars)
-  3. Minimum tour and waypoint coverage across all 11 cities (31 tours / 264 waypoints / 139 CC0 coords)
+  2. index.v1.json manifest SHA-256 digests, corpus_sha256 (15 cities), i18n_sha256 (24 flagship sidecars)
+  3. Minimum tour and waypoint coverage across all 15 cities (39 tours / 336 waypoints / 165 CC0 coords)
   4. All required waypoint fields, types, ranges, engine radius bounds (20..120m), and curation thresholds
   5. Spoken duration alignment (estimated_listen_sec in 90..180, 115..175 wpm EN, 240..800 CJK chars ZH)
-  6. Flagship Top 3 6-language i18n sidecars (de/es/fr/ja/ko/ru): 1:1 alignment across 3 tours & 28 waypoints
-  7. Official HTTPS source URL validity (0 http://, 0 OTA, 0 Wiki, 0 shortlinks, 0 tracking params)
+  6. All 15 cities' flagship 6-language i18n sidecars (de/es/fr/ja/ko/ru across 4 waves = 24 files):
+     1:1 alignment across 15 flagship tours & 138 waypoints (828 localized sidecar waypoints)
+  7. Official HTTPS source URL validity (0 http://, 0 OTA, 0 Wiki, 0 shortlinks, 0 tracking params, 0 thepaper.cn)
   8. Zero duplicate IDs across id / waypoint_id / tour_id and contiguous per-tour order (1..N)
   9. Foreign-key alignment of every non-null place_id against knowledge/places/*.v1.json (incl. yangshuo for guilin)
  10. Strict ADR-0018 compliance & Apple 3.1.1 anti-steering (partner_links=false, ticket_included=false,
      evidence_type='official_fact', official-only venue cross-check vs knowledge/attractions/booking-rules.v1.json)
- 11. Secondary redline & traveler-copy sanitization scan: 0 internal codes (ADR-/B113/B114/KB*/PR #/S1/S2/合规红线/(G2C)),
+ 11. Secondary redline & traveler-copy sanitization scan: 0 internal codes (ADR-/B113/B114/KB*/PR #/S1/S2/合规红线/(G2C)/Codex/主库/本卡/置信度/置 null/待复核),
      0 VPN/GFW, 0 counterfeit/replica goods, 0 clinical medications, 0 real PII, 0 Anthropic/Claude mentions,
      0 ODbL/OSM coordinate provenance, 0 Markdown artifacts in scripts
  12. Coordinate hygiene: null or verified CC0-1.0 Wikidata WGS-84 within China bounds
@@ -45,6 +46,10 @@ ALL_CITIES: tuple[str, ...] = (
     "guilin",
     "hongkong",
     "macau",
+    "nanjing",
+    "zhangjiajie",
+    "lijiang",
+    "harbin",
 )
 
 CITY_MINIMUMS = {
@@ -59,13 +64,52 @@ CITY_MINIMUMS = {
     "guilin": {"tours": 2, "waypoints": 16},
     "hongkong": {"tours": 3, "waypoints": 24},
     "macau": {"tours": 2, "waypoints": 16},
+    "nanjing": {"tours": 2, "waypoints": 16},
+    "zhangjiajie": {"tours": 2, "waypoints": 16},
+    "lijiang": {"tours": 2, "waypoints": 16},
+    "harbin": {"tours": 2, "waypoints": 16},
 }
 
 I18N_SIDECAR_LANGS: tuple[str, ...] = ("de", "es", "fr", "ja", "ko", "ru")
-FLAGSHIP_8LANG_TOURS: tuple[str, ...] = (
-    "tour_bj_forbidden_city",
-    "tour_sh_bund",
-    "tour_xa_terracotta_warriors",
+I18N_SIDECAR_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "audio-flagship-top3",
+        (
+            "tour_bj_forbidden_city",
+            "tour_sh_bund",
+            "tour_xa_terracotta_warriors",
+        ),
+    ),
+    (
+        "audio-cdgzhz-flagship",
+        (
+            "tour_cd_panda_base",
+            "tour_gz_shamian_yongqing",
+            "tour_hz_west_lake",
+            "tour_su_humble_administrator",
+        ),
+    ),
+    (
+        "audio-hkmacqgl-flagship",
+        (
+            "tour_hk_central_peak",
+            "tour_mo_historic_centre",
+            "tour_cq_yuzhong_8d",
+            "tour_gl_li_river_cruise",
+        ),
+    ),
+    (
+        "audio-tier2-flagship",
+        (
+            "tour_nj_zijinshan_ming_republic",
+            "tour_zjj_yuanjiajie_tianzishan",
+            "tour_lj_dayan_unesco_mufu",
+            "tour_hrb_central_street_sophia",
+        ),
+    ),
+)
+FLAGSHIP_8LANG_TOURS: tuple[str, ...] = tuple(
+    tid for _, tids in I18N_SIDECAR_GROUPS for tid in tids
 )
 EXPECTED_TTS_LOCALE = {
     "de": "de-DE",
@@ -95,6 +139,7 @@ ALLOWED_MOBILITY_MODES = frozenset((
     "walking_plus_metro",
     "walking_plus_shuttle",
     "walking_plus_transit",
+    "walking_plus_cableway",
     "ferry_and_walking",
     "river_cruise",
 ))
@@ -140,10 +185,10 @@ REQUIRED_WAYPOINT_FIELDS = (
 
 HTTPS_URL_RE = re.compile(r"^https://[^\s/$.?#][^\s]*$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-WAYPOINT_ID_RE = re.compile(r"^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9]+_[0-9]{2}$")
-TOUR_ID_RE = re.compile(r"^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9_]+$")
+WAYPOINT_ID_RE = re.compile(r"^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9]+_[0-9]{2}$")
+TOUR_ID_RE = re.compile(r"^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$")
 ENTRY_ID_RE = re.compile(
-    r"^audio_guides\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau)\.[a-z0-9_]+\.[0-9]{2}_[a-z0-9_]+$"
+    r"^audio_guides\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau|nanjing|zhangjiajie|lijiang|harbin)\.[a-z0-9_]+\.[0-9]{2}_[a-z0-9_]+$"
 )
 WIKIDATA_SRC_RE = re.compile(r"^wikidata:Q\d+$")
 
@@ -187,6 +232,7 @@ FORBIDDEN_URL_SUBSTRINGS = (
     "amap.com",
     "map.baidu.com",
     "openstreetmap.org",
+    "thepaper.cn",
     "utm_",
     "fbclid=",
     "gclid=",
@@ -229,7 +275,7 @@ REDLINE_TEXT_PATTERNS: dict[str, re.Pattern[str]] = {
 SCRIPT_MARKDOWN_RE = re.compile(r"(\*\*|__|##|```|\[[^\]]+\]\(http)")
 AFFIRMATIVE_TICKET_ZH_RE = re.compile(r"(?<![不无非未])(?<![不无非未]包)含.{0,6}(?:门|联)票")
 INTERNAL_CODE_TRAVELER_RE = re.compile(
-    r"(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))",
+    r"(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[123]\b(?![0-9])|合规红线|医疗红线|\(G2C\)|\bCodex\b|主库|本卡|置信度|置\s*null|待复核)",
     re.IGNORECASE,
 )
 
@@ -618,6 +664,7 @@ def validate_pack(
 def validate_i18n_sidecar(
     path: Path,
     lang: str,
+    expected_tours: tuple[str, ...],
     master_tours: dict[str, dict],
     master_waypoints: dict[str, dict],
     errors: list[str],
@@ -651,8 +698,9 @@ def validate_i18n_sidecar(
     ):
         errors.append(f"{path.name}: invalid compliance block")
 
+    expected_tour_set = set(expected_tours)
     expected_wp_ids = [
-        wid for wid, wp in master_waypoints.items() if wp.get("tour_id") in FLAGSHIP_8LANG_TOURS
+        wid for wid, wp in master_waypoints.items() if wp.get("tour_id") in expected_tour_set
     ]
 
     tours = doc.get("tours")
@@ -667,7 +715,7 @@ def validate_i18n_sidecar(
             errors.append(f"{path.name}: invalid tour item")
             continue
         tid = t.get("tour_id")
-        if tid not in FLAGSHIP_8LANG_TOURS or tid not in master_tours:
+        if tid not in expected_tour_set or tid not in master_tours:
             errors.append(f"{path.name}: unexpected tour_id {tid!r}")
             continue
         seen_tids.append(tid)
@@ -685,8 +733,8 @@ def validate_i18n_sidecar(
         for u in t.get("official_sources", []):
             check_https_url(u, f"{path.name}:{tid}.official_sources", errors)
 
-    if set(seen_tids) != set(FLAGSHIP_8LANG_TOURS) or len(seen_tids) != len(FLAGSHIP_8LANG_TOURS):
-        errors.append(f"{path.name}: tours mismatch expected flagship top3 ({seen_tids})")
+    if set(seen_tids) != expected_tour_set or len(seen_tids) != len(expected_tours):
+        errors.append(f"{path.name}: tours mismatch expected flagship group ({seen_tids} vs {list(expected_tours)})")
 
     seen_wids: list[str] = []
     for wp in waypoints:
@@ -694,13 +742,14 @@ def validate_i18n_sidecar(
             errors.append(f"{path.name}: invalid waypoint item")
             continue
         wid = wp.get("waypoint_id")
-        if wid not in master_waypoints or wp.get("tour_id") not in FLAGSHIP_8LANG_TOURS:
+        if wid not in master_waypoints or wp.get("tour_id") not in expected_tour_set:
             errors.append(f"{path.name}: unexpected waypoint_id {wid!r}")
             continue
         seen_wids.append(wid)
         mwp = master_waypoints[wid]
         if (
-            wp.get("tour_id") != mwp.get("tour_id")
+            wp.get("master_entry_id") != mwp.get("id")
+            or wp.get("tour_id") != mwp.get("tour_id")
             or wp.get("city") != mwp.get("city")
             or wp.get("order") != mwp.get("order")
             or wp.get("estimated_listen_sec") != mwp.get("estimated_listen_sec")
@@ -840,16 +889,18 @@ def main() -> int:
         )
 
     i18n_stats: list[dict] = []
-    for lang in I18N_SIDECAR_LANGS:
-        sidecar_path = target_dir / f"audio-flagship-top3.{lang}.v1.json"
-        if not sidecar_path.exists():
-            errors.append(f"Missing required flagship i18n sidecar: {sidecar_path.name}")
-            continue
-        i18n_stats.append(
-            validate_i18n_sidecar(sidecar_path, lang, master_tours, master_waypoints, errors)
-        )
+    expected_sidecar_count = len(I18N_SIDECAR_GROUPS) * len(I18N_SIDECAR_LANGS)
+    for prefix, expected_tours in I18N_SIDECAR_GROUPS:
+        for lang in I18N_SIDECAR_LANGS:
+            sidecar_path = target_dir / f"{prefix}.{lang}.v1.json"
+            if not sidecar_path.exists():
+                errors.append(f"Missing required flagship i18n sidecar: {sidecar_path.name}")
+                continue
+            i18n_stats.append(
+                validate_i18n_sidecar(sidecar_path, lang, expected_tours, master_tours, master_waypoints, errors)
+            )
 
-    if len(city_stats) == len(ALL_CITIES) and len(i18n_stats) == len(I18N_SIDECAR_LANGS):
+    if len(city_stats) == len(ALL_CITIES) and len(i18n_stats) == expected_sidecar_count:
         validate_index(target_dir, city_stats, i18n_stats, errors)
 
     summary = {
@@ -857,6 +908,7 @@ def main() -> int:
         "target_dir": str(target_dir),
         "packs_checked": len(city_stats),
         "i18n_sidecars_checked": len(i18n_stats),
+        "flagship_8lang_tours": len(FLAGSHIP_8LANG_TOURS),
         "total_tours": sum(s["tours"] for s in city_stats),
         "total_waypoints": sum(s["waypoints"] for s in city_stats),
         "total_localized_flagship_waypoints": sum(s["waypoints"] for s in i18n_stats),
@@ -868,7 +920,11 @@ def main() -> int:
         "city_breakdown": city_stats,
         "i18n_breakdown": i18n_stats,
         "error_count": len(errors),
-        "status": "PASS" if not errors and len(city_stats) == len(ALL_CITIES) and len(i18n_stats) == len(I18N_SIDECAR_LANGS) else "FAIL",
+        "status": (
+            "PASS"
+            if not errors and len(city_stats) == len(ALL_CITIES) and len(i18n_stats) == expected_sidecar_count
+            else "FAIL"
+        ),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if errors:

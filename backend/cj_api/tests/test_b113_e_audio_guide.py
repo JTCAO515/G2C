@@ -37,13 +37,14 @@ class TestB113EAudioGuide(unittest.TestCase):
         )
         self.assertEqual(len(enabled_packs), 6)
 
-    def test_eleven_cities_six_core_packs_and_eight_language_zero_english_fallback(self):
+    def test_fifteen_cities_six_core_packs_and_eight_language_zero_english_fallback(self):
         self.assertEqual(
             ag.AUDIO_GUIDE_CITIES,
             (
                 'beijing', 'shanghai', 'xian',
                 'chengdu', 'guangzhou', 'hangzhou', 'suzhou',
                 'chongqing', 'guilin', 'hongkong', 'macau',
+                'nanjing', 'zhangjiajie', 'lijiang', 'harbin',
             ),
         )
         self.assertEqual(len(ag.AUDIO_GUIDE_PACKS), 6)
@@ -553,15 +554,15 @@ class TestB113EAudioGuide(unittest.TestCase):
                     is_unlocked=bad_unlocked,  # type: ignore[arg-type]
                 )
 
-    def test_kb33_corpus_31_tours_264_waypoints_and_8lang_flagship_with_bilingual_fallback(self):
+    def test_kb33_corpus_39_tours_336_waypoints_and_15_flagship_8lang_with_bilingual_fallback(self):
         corpus = ag.load_kb33_audio_guide_corpus()
-        self.assertEqual(len(corpus.city_packs), 11)
-        self.assertEqual(len(corpus.tours), 31)
-        self.assertEqual(len(corpus.waypoints_by_id), 264)
-        self.assertEqual(len(corpus.geofence_stops), 139)
+        self.assertEqual(len(corpus.city_packs), 15)
+        self.assertEqual(len(corpus.tours), 39)
+        self.assertEqual(len(corpus.waypoints_by_id), 336)
+        self.assertEqual(len(corpus.geofence_stops), 165)
         self.assertEqual(set(corpus.i18n_sidecars.keys()), {'de', 'es', 'fr', 'ja', 'ko', 'ru'})
 
-        # City tour & geofence breakdown across Wave 1/2/3
+        # City tour & geofence breakdown across Wave 1/2/3/4
         self.assertEqual(len(ag.list_kb33_audio_tours(city='beijing')), 5)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='shanghai')), 3)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='xian')), 3)
@@ -573,6 +574,10 @@ class TestB113EAudioGuide(unittest.TestCase):
         self.assertEqual(len(ag.list_kb33_audio_tours(city='guilin')), 2)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='hongkong')), 3)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='macau')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='nanjing')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='zhangjiajie')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='lijiang')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='harbin')), 2)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='beijing')), 18)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='shanghai')), 13)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='xian')), 10)
@@ -596,7 +601,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             ag.build_audio_guide_offline_pack('beijing', enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'true'})
 
         enabled_tours = ag.list_kb33_audio_tours(enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'on'}, locale='ja')
-        self.assertEqual(len(enabled_tours), 31)
+        self.assertEqual(len(enabled_tours), 39)
 
         # 8-language UI copy tables must have ZERO English fallback across all 7 non-EN locales
         non_en = ('zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
@@ -669,10 +674,10 @@ class TestB113EAudioGuide(unittest.TestCase):
             self.assertFalse(wp['partner_links'])
             self.assertFalse(wp['ticket_included'])
 
-        # P0-1: Zero internal engineering codes in traveler-facing copy across all 31 tours & 264 waypoints
+        # P0-1: Zero internal engineering codes in traveler-facing copy across all 39 tours & 336 waypoints
         import re
         internal_code_re = re.compile(
-            r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))',
+            r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[123]\b(?![0-9])|合规红线|医疗红线|\(G2C\)|\bCodex\b|主库|本卡|置信度|置\s*null|待复核)',
             re.IGNORECASE,
         )
         for tour in ag.list_kb33_audio_tours(locale='en', is_unlocked=True, include_waypoints=True):

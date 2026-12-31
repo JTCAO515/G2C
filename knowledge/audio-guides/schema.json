@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://go2china.space/schemas/audio-guide.v1.schema.json",
-  "title": "Go2China GPS Deep City Audio Guide Pack Schema v1 (11 Cities)",
-  "description": "Structured JSON Schema for Go2China 11-city 8-language GPS-triggered city audio guides (Schema B compatible with validate_kb_factory.py). Strictly enforces ADR-0018 compliance (partner_links=false, ticket_included=false), S1 official provenance, zero fabrication, and CC0-only WGS-84 coordinates (or null).",
+  "title": "Go2China GPS Deep City Audio Guide Pack Schema v1 (15 Cities)",
+  "description": "Structured JSON Schema for Go2China 15-city 8-language GPS-triggered city audio guides (Schema B compatible with validate_kb_factory.py). Strictly enforces ADR-0018 compliance (partner_links=false, ticket_included=false), S1 official provenance, zero fabrication, and CC0-only WGS-84 coordinates (or null).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -53,7 +53,11 @@
         "chongqing",
         "guilin",
         "hongkong",
-        "macau"
+        "macau",
+        "nanjing",
+        "zhangjiajie",
+        "lijiang",
+        "harbin"
       ]
     },
     "city_zh": {
@@ -188,7 +192,7 @@
         "official_sources"
       ],
       "properties": {
-        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9_]+$" },
+        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$" },
         "city": {
           "type": "string",
           "enum": [
@@ -202,7 +206,11 @@
             "chongqing",
             "guilin",
             "hongkong",
-            "macau"
+            "macau",
+            "nanjing",
+            "zhangjiajie",
+            "lijiang",
+            "harbin"
           ]
         },
         "title_zh": { "type": "string", "minLength": 4 },
@@ -212,7 +220,7 @@
         "primary_place_id": {
           "oneOf": [
             { "type": "null" },
-            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo)_[a-z0-9_]+$" }
+            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$" }
           ]
         },
         "official_only_venue": { "type": "boolean" },
@@ -230,6 +238,7 @@
             "walking_plus_metro",
             "walking_plus_shuttle",
             "walking_plus_transit",
+            "walking_plus_cableway",
             "ferry_and_walking",
             "river_cruise"
           ]
@@ -290,9 +299,9 @@
         "expires_on"
       ],
       "properties": {
-        "id": { "type": "string", "pattern": "^audio_guides\\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau)\\.[a-z0-9_]+\\.[0-9]{2}_[a-z0-9_]+$" },
-        "waypoint_id": { "type": "string", "pattern": "^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9]+_[0-9]{2}$" },
-        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9_]+$" },
+        "id": { "type": "string", "pattern": "^audio_guides\\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau|nanjing|zhangjiajie|lijiang|harbin)\\.[a-z0-9_]+\\.[0-9]{2}_[a-z0-9_]+$" },
+        "waypoint_id": { "type": "string", "pattern": "^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9]+_[0-9]{2}$" },
+        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$" },
         "domain": { "type": "string", "const": "audio_guides" },
         "subtopic": { "type": "string", "minLength": 2 },
         "city": {
@@ -308,7 +317,11 @@
             "chongqing",
             "guilin",
             "hongkong",
-            "macau"
+            "macau",
+            "nanjing",
+            "zhangjiajie",
+            "lijiang",
+            "harbin"
           ]
         },
         "cities": {
@@ -328,7 +341,11 @@
               "chongqing",
               "guilin",
               "hongkong",
-              "macau"
+              "macau",
+              "nanjing",
+              "zhangjiajie",
+              "lijiang",
+              "harbin"
             ]
           }
         },
@@ -336,13 +353,13 @@
         "place_id": {
           "oneOf": [
             { "type": "null" },
-            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo)_[a-z0-9_]+$" }
+            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$" }
           ]
         },
         "candidate_place_id": {
           "oneOf": [
             { "type": "null" },
-            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo)_[a-z0-9_]+$" }
+            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$" }
           ]
         },
         "title_zh": { "type": "string", "minLength": 2 },

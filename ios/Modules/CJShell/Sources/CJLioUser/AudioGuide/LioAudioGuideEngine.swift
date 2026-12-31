@@ -897,7 +897,7 @@ public final class LioAudioGuideEngine {
         }
     }
 
-    /// Asynchronously hydrates bundled 11-city deep tours off the main thread when initialized deferred.
+    /// Asynchronously hydrates bundled 15-city deep tours off the main thread when initialized deferred.
     public func loadBundledDeepToursIfNeeded() async {
         guard shouldHydrateBundledDeepTours else { return }
         shouldHydrateBundledDeepTours = false
@@ -1015,22 +1015,24 @@ public final class LioAudioGuideEngine {
         }
 
         noticeCopy = nil
-        if let cachedURL = cache.cachedAudioURL(forStopID: stop.id, language: language) {
-            speechDriver.stop()
-            if audioFileDriver.play(url: cachedURL, rate: playbackRate) {
-                activeDriverMode = .audioFile
-                lastPlaybackSourceWasCachedFile = true
-                playbackState = .playing
-                return true
+        let resolvedLang = stop.resolvedScriptLanguage(for: language)
+        let candidateCacheLanguages: [LioLanguage] = resolvedLang == language ? [language] : [language, resolvedLang]
+        for candidateLang in candidateCacheLanguages {
+            if let cachedURL = cache.cachedAudioURL(forStopID: stop.id, language: candidateLang) {
+                speechDriver.stop()
+                if audioFileDriver.play(url: cachedURL, rate: playbackRate) {
+                    activeDriverMode = .audioFile
+                    lastPlaybackSourceWasCachedFile = true
+                    playbackState = .playing
+                    return true
+                }
+                // Cached audio decode/play failed: try fallback language or fall back gracefully to offline voice synthesis.
+                audioFileDriver.stop()
             }
-            // Cached audio decode/play failed: fall back gracefully to offline voice synthesis.
-            audioFileDriver.stop()
-        } else {
-            audioFileDriver.stop()
         }
+        audioFileDriver.stop()
 
         lastPlaybackSourceWasCachedFile = false
-        let resolvedLang = stop.resolvedScriptLanguage(for: language)
         let narrationText = stop.script.text(resolvedLang)
         let voiceID = Self.speechVoiceIdentifier(for: language, stop: stop)
         activeDriverMode = .speech

@@ -1,0 +1,1376 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-nanjing",
+  "city": "nanjing",
+  "city_zh": "南京",
+  "city_en": "Nanjing",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Venue admission tickets, sightseeing shuttles, and Qinhuai riverboat fares are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景区门票、观光车票或秦淮画舫船票，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "city": "nanjing",
+      "title_zh": "紫金山明孝陵与中山陵：六朝龙蟠地理、大明皇陵规制与民国建筑史诗",
+      "title_en": "Purple Mountain: Ming Xiaoling, Six Dynasties & Sun Yat-sen Mausoleum",
+      "subtitle_zh": "从钟山六朝定都格局与明孝陵神道石象路启程，登方城明楼解析未发掘宝顶（墓室不对外开放），再越雪松林拾级 392 级石阶瞻仰中山陵祭堂（墓室不对外开放）与音乐台",
+      "subtitle_en": "Walk Purple Mountain from Six Dynasties Jiankang lore and UNESCO Ming Xiaoling's Sacred Way to Sun Yat-sen Mausoleum's 392 optical steps and Music Stage (tomb chambers closed to public).",
+      "primary_place_id": "pl_nj_mingxiaoling",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含明孝陵门票、音乐台门票或钟山景区观光车票。中山陵陵寝实行免费实名分时预约制，请务必通过钟山风景名胜区官方渠道预约并携带护照原件；严守事实提示：明孝陵地下玄宫从未发掘，中山陵与明孝陵的墓室均不对外开放。",
+      "ticket_notice_en": "Independent GPS audio guide only — Ming Xiaoling, Music Stage, and park shuttle tickets are NOT included, with zero reseller links. Sun Yat-sen Mausoleum requires advance free real-name timed reservation via official Zhongshan Scenic Area channels with your passport; note that tomb chambers at both mausoleums are NOT open to the public.",
+      "recommended_duration_min": 240,
+      "walking_distance_km": 5.6,
+      "mobility_mode": "walking_plus_shuttle",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 996,
+      "start_point_zh": "明孝陵博物馆及大金门入口片区（近苜蓿园地铁站）",
+      "start_point_en": "Ming Xiaoling Museum & Great Golden Gate Area (near Muxuyuan Metro)",
+      "end_point_zh": "中山陵祭堂广场与中山陵音乐台",
+      "end_point_en": "Sun Yat-sen Mausoleum Sacrificial Hall Terrace & Music Stage",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1004/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      ]
+    },
+    {
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "city": "nanjing",
+      "title_zh": "夫子庙秦淮河与科举博物馆：十里烟水、江南贡院与大明城墙密码",
+      "title_en": "Confucius Temple, Qinhuai River & Imperial Exam Museum Walk",
+      "subtitle_zh": "自夫子庙泮池大照壁与大成殿出发，深入江南贡院与中国科举博物馆地下四层宝匣，沿秦淮画舫、文德桥乌衣巷穿行老门东，直抵南京城墙博物馆与大报恩寺琉璃塔",
+      "subtitle_en": "Trace Nanjing's literary heart from Confucius Temple and the subterranean Imperial Examination Museum along the lantern-lit Qinhuai River, Wuyi Alley, and Laomendong to the Ming City Wall and Porcelain Tower.",
+      "primary_place_id": "pl_nj_fuzimiao_qinhuai",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含大成殿、中国科举博物馆、秦淮画舫及大报恩寺遗址公园门票。夫子庙步行街与老门东历史街区全天免费开放；南京城墙博物馆请按馆方官方实名规则预约入馆。",
+      "ticket_notice_en": "Independent GPS audio guide only — admissions to Dacheng Hall, the Imperial Examination Museum of China, Qinhuai painted boats, and Grand Bao'en Temple Heritage Park are NOT included, with zero partner links. Confucius Temple and Laomendong lanes are free public streets.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 4.2,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 9,
+      "total_audio_sec": 994,
+      "start_point_zh": "夫子庙天下文枢坊与秦淮河泮池大照壁",
+      "start_point_en": "Confucius Temple Tianxia Wenshu Archway & Pan Pool Screen Wall",
+      "end_point_zh": "中华门外大报恩寺遗址公园（琉璃塔观景点）",
+      "end_point_en": "Grand Bao'en Temple Heritage Park outside Zhonghua Gate",
+      "official_sources": [
+        "https://www.njiemuseum.com/",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+        "https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html",
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202607/t20260730_5885720.html"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.01_purple_mountain_six_dynasties",
+      "waypoint_id": "wp_nj_zjs_01",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "purple_mountain_six_dynasties_capital_geography",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 1,
+      "place_id": "pl_nj_mingxiaoling",
+      "candidate_place_id": null,
+      "title_zh": "紫金山六朝序幕：钟山龙蟠与十朝都会的山川密码",
+      "title_en": "Purple Mountain Prelude: Coiling Dragon Geography of Six Dynasties",
+      "summary_zh": "在明孝陵博物馆与钟山南麓启程，解读诸葛亮“钟山龙蟠，石头虎踞”的定都地理格局，看懂三国东吴至大明与民国为何皆以紫金山为精神图腾。",
+      "summary_en": "Begin at the southern foot of Purple Mountain to decode the 'Coiling Dragon, Crouching Tiger' topography that anchored Nanjing across the Six Dynasties, Ming Empire, and Republic of China.",
+      "coordinates": {
+        "lat": 32.04718,
+        "lng": 118.83809,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q18110012"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "在苜蓿园地铁站出站步入明孝陵博物馆前广场，抬头仰望北侧苍翠起伏的紫金山主峰轮廓时收听。",
+      "walking_cue_en": "Pause on the open plaza outside the Ming Xiaoling Museum near Muxuyuan Metro, looking north toward the forested ridge of Purple Mountain.",
+      "script_en": "Welcome to Purple Mountain—known in classical Chinese poetry as Zhongshan—the forested granite-and-shale spine rising four hundred forty-eight meters above Nanjing's eastern horizon! Before you step through a single palace gate, look up at how dark pine canopies catch the Yangtze valley mist, tinting the upper ridges violet-gold at dawn and dusk. Few mountains on Earth compress so many turning points of East Asian history onto a single slope. In the third century CE, the strategist Zhuge Liang surveyed Nanjing's terrain and coined an immortal phrase: Zhongshan coils like a dragon in the east, while Stone City crouches like a tiger above the Yangtze in the west. Inspired by that natural fortress, Sun Quan founded the Eastern Wu capital here in 229 CE, launching the illustrious Six Dynasties era when Nanjing—then called Jiankang—stood among the largest, most cosmopolitan metropolises in the medieval world, nurturing calligraphy, Buddhist scholarship, and southern court poetry while northern China fractured. More than a millennium later, in 1368, peasant-born rebel Zhu Yuanzhang chose this very mountain to anchor the founding capital of the Ming Dynasty and build his revolutionary imperial mausoleum. Then in 1929, architects of modern Republican China laid Dr. Sun Yat-sen to rest on the adjacent southern slope. Notice how three distinct epochs—Six Dynasties, Imperial Ming, and Republican China—share one sacred mountain dialogue! Walk northeast toward the Great Golden Gate as we enter the UNESCO-listed Ming Xiaoling complex.",
+      "script_zh": "欢迎来到紫金山——古典诗文里大名鼎鼎的“钟山”！站在钟山南麓的明孝陵博物馆前广场抬头北望，海拔四百四十八米的苍翠山脊在浩荡长江水汽与晨昏阳光折射下常泛起紫金云霞，紫金山正由此得名。放眼全球，极少有一座城市近郊名山能在同一片南坡之上，浓缩如此厚重辉煌的千年历史断代。早在公元三世纪三国风云际会之时，蜀汉名相诸葛亮纵览金陵山川形胜，留下了千古定都名句“钟山龙蟠，石头虎踞，此帝王之宅也”。公元二二九年，东吴大帝孙权在此定都建业，正式开启了东吴、东晋与南朝宋、齐、梁、陈六代相继建都的“六朝”黄金时代——彼时的南京名为建康，是当时世界上人口率先突破百万、文学书画与天文科学最璀璨的国际大都会之一。一千一百余年后的公元一三六八年，布衣起家的明太祖朱元璋定鼎应天府，将开国皇陵明孝陵依钟山龙脉而筑；再到一九二九年，中国民主革命先行者孙中山先生奉安于紧邻东侧的紫金山南坡。六朝风骨、大明礼制与民国气象在此隔空对话！现在请向东北步入大金门，开启世界文化遗产明孝陵之旅。",
+      "insider_fact_or_story_en": "During the Six Dynasties period (222–589 CE), Nanjing—then named Jiankang—grew into one of the first cities on Earth to surpass one million inhabitants while anchoring southern Chinese literature and science.",
+      "family_kid_hook_en": "Challenge kids to imagine Nanjing as two giant mythical guardians: Purple Mountain here in the east is a green sleeping dragon, and the cliffs along the Yangtze River in the west are a crouching tiger!",
+      "photo_spot_tip_en": "Capture the sweeping red walls of the Ming Xiaoling Museum compound against the misty green canopy of Purple Mountain in soft morning light before tour groups arrive.",
+      "applicability": {
+        "who": "All visitors exploring Nanjing's Six Dynasties, Ming, and Republican heritage on Purple Mountain",
+        "when": "Year-round morning or early afternoon; spring plum blossoms and autumn ginkgo/maple foliage are especially scenic",
+        "conditions": [
+          "Accessible via Nanjing Metro Line 2 Muxuyuan Station or Xiamafang Station",
+          "Ming Xiaoling Museum offers free luggage storage and historical models before entering the gated mausoleum"
+        ],
+        "limitations": [
+          "Audio guide only; Ming Xiaoling scenic admission ticket is NOT included and must be purchased via official channels",
+          "Expect 5+ km of walking across paved paths and stone steps; sightseeing shuttles connect Ming Xiaoling and Sun Yat-sen Mausoleum"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1004/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1004/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1004: Imperial Tombs of the Ming and Qing Dynasties, including Ming Xiaoling Mausoleum on Purple Mountain in Nanjing (inscribed 2003 extension)."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhongshan Scenic Area portal covering Ming Xiaoling Mausoleum history, layout, and Six Dynasties Sun Quan Memorial cultural context on Purple Mountain."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official English tour guide for Zhongshan Mountain National Park detailing Muxuyuan entry, Ming Xiaoling, and Sun Yat-sen Mausoleum connections."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.02_dajinmen_sifangcheng_stele",
+      "waypoint_id": "wp_nj_zjs_02",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "dajinmen_sifangcheng_yongle_imperial_stele",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 2,
+      "place_id": "pl_nj_mingxiaoling",
+      "candidate_place_id": null,
+      "title_zh": "大金门与四方城碑楼：永乐大帝立碑与明清皇陵总范本",
+      "title_en": "Great Golden Gate & Sifangcheng: The Colossal Yongle Stele",
+      "summary_zh": "穿过皇陵正门大金门步入四方城，仰望明成祖朱棣为父皇朱元璋所立、通高近九米的巨型神功圣德碑与赑屃石龟，读懂明清皇家陵寝制度的开山之作。",
+      "summary_en": "Pass through the Great Golden Gate into Sifangcheng Pavilion to stand beneath the nearly nine-meter filial stele erected by the Yongle Emperor, the prototype for five centuries of Ming and Qing tombs.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "穿过红墙三券洞的大金门，走进高大厚重的四方城券门内，站在背负巨碑的石兽赑屃正前方收听。",
+      "walking_cue_en": "Walk through the triple-arched crimson Great Golden Gate and enter the vaulted brick pavilion of Sifangcheng, standing right before the giant stone tortoise bearing the tall tablet.",
+      "script_en": "Step beneath the crimson arches of the Great Golden Gate—the ceremonial threshold announcing that you have entered imperial forbidden ground—and walk straight ahead into the towering brick fortress of Sifangcheng, the Square City Pavilion. Tilt your head all the way back! Rising nearly nine meters from floor to dragon-carved crown stands the largest imperial memorial tablet in Nanjing: the Divine Merit and Sacred Virtue Stele, erected in 1413 by the third Ming ruler, the Yongle Emperor Zhu Di. Notice the fierce dragon-headed tortoise supporting that crushing limestone monolith on its shell. This mythical dragon-son is called Bixi, celebrated in Chinese lore for loving heavy burdens and carrying mountains across rivers. Look closely at the calligraphy chiseled into the stone face: two thousand seven hundred forty-six classical characters composed personally by Zhu Di praising his father, founding emperor Zhu Yuanzhang. There is sharp political theater hidden in every stroke! Remember that Zhu Di seized the Ming throne from his nephew in a bitter civil war before moving the imperial capital north to Beijing. Carving an unprecedentedly gigantic monument of filial devotion here in Nanjing proclaimed to the entire empire that he alone was his father's rightful heir—and later when he built the famous Ming Tombs north of Beijing, he copied Sifangcheng's exact architectural blueprint! Though its wooden Ming roof burned down in nineteenth-century warfare, modern heritage engineers restored the timber double-eave roof above the original 600-year-old walls. Exit west now toward the legendary Stone Elephant Road.",
+      "script_zh": "穿过象征皇家陵寝禁地起点的红墙三券洞“大金门”，迎面这座四面开门、气势恢宏的方形砖石建筑便是“四方城”神功圣德碑楼。请走进城门券洞抬头仰望：通高近九米的巨型石碑几乎直抵梁架，这是南京现存体量最庞大的古代皇家碑刻，由明朝第三位皇帝——永乐大帝朱棣于永乐十一年（公元一四一三年）为父皇朱元璋亲手所立！仔细端详碑座下方那尊昂首怒目、似龟非龟的威猛瑞兽，它叫“赑屃”，传说为龙生九子之一，天生好负重、力大无穷能驮三山五岳。再看碑身正面镌刻的二千七百四十六字端庄楷书碑文，由朱棣亲自撰述朱元璋拨乱反正的开国功绩，字里行间藏着极其精妙的政治密码：朱棣通过“靖难之役”从侄子建文帝手中夺取皇位并筹划迁都北京，特意在南京祖陵竖起这座空前绝后的孝道巨碑，正是向天下臣民昭告自己继承大明大统的正统合法性；此后北京明十三陵乃至清代东陵、西陵的碑亭规制，全都以眼前这座四方城为开山总范本！四方城原木构屋顶曾毁于晚清兵燹战火，如今头顶华美的重檐歇山顶是在六百年前原真明代砖墙之上科学复原的文物保护杰作。请从西门步出，踏上最负盛名的石象路神道。",
+      "insider_fact_or_story_en": "Inscribed by UNESCO in 2003 under Imperial Tombs of the Ming and Qing Dynasties, Ming Xiaoling abandoned Tang-Song pyramid mounds and set the master architectural template copied by Beijing's Thirteen Ming Tombs.",
+      "family_kid_hook_en": "Look closely at the giant stone 'turtle' holding the monument—notice its fierce dragon teeth and horns! That is Bixi, one of the Dragon King's nine sons, famous for being the strongest weightlifter in Chinese mythology.",
+      "photo_spot_tip_en": "Stand twenty meters outside one of Sifangcheng's four arched doorways so the dark brick archway acts as a natural picture frame around the sunlit stone tortoise and yellow glazed eaves.",
+      "applicability": {
+        "who": "History lovers, architecture buffs, and families touring Ming Xiaoling Mausoleum",
+        "when": "Open daily during Zhongshan Scenic Area hours; early morning avoids bottlenecks inside the four arches",
+        "conditions": [
+          "Located inside the gated Ming Xiaoling Scenic Area (ticketed zone) or reachable via the southern gate axis",
+          "Flat stone pavement inside Sifangcheng with short stone thresholds"
+        ],
+        "limitations": [
+          "Do not climb onto the Bixi sculpture base or rub the 1413 Ming calligraphy stone surface",
+          "Audio guide only; Ming Xiaoling admission ticket is not included"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1004/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1004/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #1004 confirms Ming Xiaoling's Sifangcheng stele pavilion and curving Sacred Way established the foundational layout for subsequent Ming and Qing imperial mausoleums."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Ming Xiaoling Scenic Area documentation detailing the Great Golden Gate (Dajinmen) and Sifangcheng Divine Merit Stele Pavilion."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.03_shixianglu_sacred_way_sun_quan",
+      "waypoint_id": "wp_nj_zjs_03",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "shixianglu_stone_beasts_and_sun_quan_tomb_curve",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 3,
+      "place_id": "pl_nj_mingxiaoling",
+      "candidate_place_id": null,
+      "title_zh": "石象路神道与梅花山：六百米弯曲神道为何绕开三国孙权墓？",
+      "title_en": "Stone Elephant Sacred Way: Why the Ming Procession Bends Around Sun Quan",
+      "summary_zh": "漫步长 615 米的石象路神道，细数狮、獬豸、骆驼、象、麒麟、马十二对六百岁巨型石兽，揭开朱元璋“孙权也是一条好汉，留着替我看门”的弯曲神道佳话。",
+      "summary_en": "Stroll the 615-meter Stone Elephant Road past twelve pairs of 600-year-old monolith beasts and learn why Ming Xiaoling broke imperial symmetry to curve respectfully around Eastern Wu ruler Sun Quan's hill.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "步入两侧高大银杏、枫香与乌桕掩映的石象路神道，行至重达八十吨的巨型石象雕塑旁驻足收听。",
+      "walking_cue_en": "Walk along the tree-canopied Stone Elephant Road until you reach the colossal carved stone elephants kneeling and standing beside the flagstone avenue.",
+      "script_en": "You are now walking what locals affectionately call the most poetic six hundred fifteen meters in Nanjing: Shixianglu, the Stone Elephant Sacred Way! Every autumn, fiery red maples, golden ginkgoes, and amber Chinese tallow trees turn this fourteenth-century processional avenue into a living tunnel of color. Pause beside the massive stone elephants—each carved from a single block of limestone weighing roughly eighty tons! Altogether, twelve pairs of real and mythical guardians line this stretch in six groups of four, two standing alert on watch and two kneeling at rest so the emperor is protected day and night: lions for royal majesty, unicorn-like xiezhi that pierce corruption, desert camels testifying to vast Silk Road frontiers, colossal elephants symbolizing rock-solid state stability, auspicious qilin, and saddled warhorses. Now look down the road and ask: if Chinese imperial architecture worships razor-straight north-south symmetry, why does Ming Xiaoling's Sacred Way curve dramatically like a winding constellation? Glance south toward the low wooded mound of Plum Blossom Hill! Beneath that hill lies the third-century tomb of Sun Quan, founding emperor of Three Kingdoms Eastern Wu. Historical tradition records that when court engineers offered to level Sun Quan's ancient tomb so the Ming avenue could run arrow-straight, Emperor Zhu Yuanzhang stopped them with a grin, declaring that Sun Quan was a worthy hero too—so let him stay right there to guard the front gate! That single bend wedded feng-shui terrain harmony with cross-dynastic respect, creating a masterpiece unique among China's imperial tombs.",
+      "script_zh": "脚下这段全长六百一十五米的古老神道，被海内外旅人深情誉为南京“最美六百米”——石象路！每逢深秋十一月，百年银杏金黄、枫香似火、乌桕流丹，将六百余岁的皇家神道染成五彩斑斓的时光长廊。请在那尊由整块青石雕凿、重达约八十吨的巨型石象旁停步细看：整条石象路自东向西依序排列着六种共十二对巨型整石瑞兽，每种皆为两立两卧对称分布，寓意昼夜二十四小时轮班护卫帝陵安宁——百兽之王狮子彰显皇权威严，独角神兽獬豸能辨忠奸邪正，双峰骆驼象征大明疆域辽阔通达西域，巨象寓意江山稳固万象清平，瑞兽麒麟昭示盛世仁政，披鞍骏马则铭记朱元璋戎马一生的峥嵘岁月。此时不妨观察脚下神道奇特的平面走向：中国历代帝王陵寝无不追求笔直对称的南北中轴，为何唯独明孝陵神道在此蜿蜒曲折如北斗七星？请望向南侧葱茏秀美的梅花山——山中正是三国东吴大帝孙权的陵寝所在地！史传当年主持建陵的官员曾奏请迁走孙权墓以拉直神道，朱元璋却豁达挥手笑道：“孙权也是一条好汉，留着给我看门吧！”这一顺应山川溪流地形又礼敬前朝英主的巧妙弧线，成就了中国帝陵史上绝无仅有的山水人文杰作。",
+      "insider_fact_or_story_en": "Each of the six beast species along Shixianglu appears in two standing and two kneeling pairs, symbolizing an unbroken 24-hour ceremonial guard shift for the Hongwu Emperor and Empress Ma.",
+      "family_kid_hook_en": "Have kids count all six kinds of stone animals in order—lion, one-horned xiezhi monster, camel, elephant, scaly qilin unicorn, and horse—and spot which two are standing awake while two kneel to rest!",
+      "photo_spot_tip_en": "Use a slight telephoto angle down the curving flagstone lane next to the kneeling elephants so overhanging branches frame the weathered Ming stone sculptures without modern background clutter.",
+      "applicability": {
+        "who": "All visitors, photographers, families, and cultural travelers inside Ming Xiaoling",
+        "when": "Open daily; sunrise to 08:30 offers tranquil stone avenues, especially vivid from late October through November",
+        "conditions": [
+          "Wide level stone-paved path suitable for strollers and leisurely walking",
+          "Connects directly west-to-north into Wengzhong Road"
+        ],
+        "limitations": [
+          "Climbing onto the 600-year-old stone elephants or camels is strictly prohibited by heritage protection law",
+          "Peak November autumn-foliage weekends draw heavy local photography crowds after 09:00"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1004/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1004/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #1004 highlights Ming Xiaoling's serpentine Sacred Way integrated harmoniously with Mount Zhongshan topography and pre-existing historical terrain."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Ming Xiaoling Scenic Area guide describing the 615-meter Stone Elephant Road (Shixianglu), twelve pairs of stone beasts, and adjacent Plum Blossom Hill (Sun Quan tomb area)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.04_wengzhong_road_lingxing_gate",
+      "waypoint_id": "wp_nj_zjs_04",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "wengzhong_stone_officials_and_lingxing_gate",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 4,
+      "place_id": "pl_nj_mingxiaoling",
+      "candidate_place_id": null,
+      "title_zh": "翁仲路与棂星门：大明文臣武将朝班与“前朝后寝”礼制转折",
+      "title_en": "Wengzhong Road & Lingxing Gate: Stone Courtiers on Eternal Watch",
+      "summary_zh": "从石象路北折步入翁仲路，端详头戴朝冠手捧朝笏的文臣与身披锁子甲手握金吾的武将石像，跨越棂星门与金水桥进入明孝陵核心陵宫轴线。",
+      "summary_en": "Turn north onto Wengzhong Road past towering Ming generals in chainmail and civil ministers holding court tablets, then cross Lingxing Gate and Golden Water Bridges onto the inner palace axis.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "在石望柱处向北直角转入笔直的翁仲路，站在八尊高逾三米的文臣武将石像队列中央，面朝北侧红柱白石棂星门收听。",
+      "walking_cue_en": "Turn ninety degrees north past the pair of carved stone pillars onto Wengzhong Road, standing between the eight three-meter-tall stone generals and ministers facing crimson Lingxing Gate.",
+      "script_en": "Notice how the Sacred Way suddenly pivots ninety degrees north between two cloud-carved stone pillars! You have just stepped onto Wengzhong Road, the Avenue of Immortal Courtiers. Why are imperial tomb guardians in China nicknamed Wengzhong? The name honors Ruan Wengzhong, a giant Qin-dynasty border general so feared on the northern frontier that Emperor Qin Shi Huang cast a bronze statue of him to deter raiders even after his death. Here along Zhu Yuanzhang's north-facing approach stand four pairs of over-life-size Ming court figures exceeding three meters tall. Examine the armored military generals first: every interlocking ring of their heavy chainmail coats, gilded helmets, and ceremonial maces is crisply carved in stone, projecting the martial strength that expelled Mongol Yuan rule and reunified fourteenth-century China. Beyond them stand four bearded civil ministers wearing tall ribbed court caps and clasping jade audience tablets respectfully against their chests, embodying Confucian law and civil administration. Together—sword and brush, military defense and civil governance—they attend the Hongwu Emperor's eternal morning audience! Ahead rises the crimson-pillared Lingxing Gate, meaning Gate of the Celestial Star of Agriculture and Literature, reconstructed on its exact Ming stone plinths. Once you cross the stone Golden Water Bridges just beyond Lingxing Gate, the winding spirit road ends and the strict north-south palace-style axis begins—transforming the tomb into a subterranean mirror of the living imperial palace in downtown Nanjing.",
+      "script_zh": "越过一对通体雕满流云盘龙纹的六角石望柱，神道在此骤然向北呈九十度直角转折，眼前豁然展开的便是肃穆庄严的“翁仲路”石人朝班！为什么中国古代帝王陵墓前的石人护卫统称为“翁仲”？这一典故源自秦代身高丈余的边关猛将阮翁仲，他镇守临洮威震匈奴，逝世后秦始皇特意铸其青铜巨像置于咸阳宫司马门外震慑外敌，后世遂以“翁仲”作为帝陵文武石像的专称。请走近细看这八尊身高逾三米、历经六百年风雨洗礼的大明开国勋臣队列：南端前四尊为威风凛凛的武将，两立两跃的仪态沉稳如山，头戴虎头鍪、身披细密锁子甲、双手执金吾铜锤立于胸前，连甲片扣环与护心镜纹饰都雕刻得纤毫毕现，凝结着朱元璋铁骑驱逐蒙元、横扫天下的开国武功；北端后四尊为气度儒雅的文臣，头戴七梁朝冠、身着宽袖祭服、双手恭谨捧持朝笏于胸前，象征辅佐社稷的礼乐典章与文治教化。一武一文、一张一弛，恰如皇城金銮殿外永不散场的庄严早朝！正前方那座白石须弥座红柱牌楼正是原址复建的“棂星门”。跨过棂星门北侧古朴的御河金水石桥，蜿蜒曲折的“导引神道”便宣告结束，正式步入严整对称、仿照皇宫“前朝后寝”格局营造的明孝陵陵宫主轴线！",
+      "insider_fact_or_story_en": "Ming Xiaoling pioneered replacing Tang-Song square burial precincts with a longitudinal 'front court, rear bedchamber' palace layout modeled directly on the living emperor's Forbidden City.",
+      "family_kid_hook_en": "Compare the two teams of stone giants: see if kids can tell the armored knights holding heavy battle maces apart from the scholarly officials holding flat note-tablets to report news to the emperor!",
+      "photo_spot_tip_en": "Crouch slightly along the center flagstones of Wengzhong Road looking north so the two rows of stone generals converge symmetrically toward the crimson pillars of Lingxing Gate.",
+      "applicability": {
+        "who": "Visitors walking the classic south-to-north Sacred Way route into Ming Xiaoling",
+        "when": "Open daily during park hours; late afternoon casts dramatic side-lighting across the carved chainmail armor",
+        "conditions": [
+          "Direct pedestrian link between Stone Elephant Road and the inner Ming Xiaoling palace precinct",
+          "Gentle upslope stone paving crossing the historic Golden Water Bridges"
+        ],
+        "limitations": [
+          "Stone reliefs are over 600 years old and unglazed; avoid touching faces or armor details",
+          "Steps increase north of Golden Water Bridges toward Wenwu Square Gate"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1004/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1004/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #1004 documents Wengzhong Road's Ming stone civil and military officials and the transition to the imperial 'front court, rear chamber' funerary complex."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Ming Xiaoling guide covering Wengzhong Road, Lingxing Gate, and the Golden Water Bridges leading to the main mausoleum courtyard."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.05_minglou_baoding_unexcavated_tomb",
+      "waypoint_id": "wp_nj_zjs_05",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "fangcheng_minglou_baoding_tomb_not_open",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 5,
+      "place_id": "pl_nj_mingxiaoling",
+      "candidate_place_id": null,
+      "title_zh": "方城明楼与独龙阜宝顶：从未发掘的地下玄宫（墓室不对外开放）",
+      "title_en": "Minglou Tower & Baoding Mound: Unexcavated Underground Palace (Tomb Closed)",
+      "summary_zh": "穿过文武方门与孝陵殿柱础遗址，沿隧道登上方城明楼凝望直径约四百米的宝城宝顶——严守权威考古事实：朱元璋与马皇后合葬地宫从未发掘，墓室不对外开放。",
+      "summary_en": "Climb Fangcheng's brick tunnel to Minglou Tower overlooking the 400-meter forested Baoding burial mound, where modern geophysical surveys confirm Zhu Yuanzhang's tomb chamber remains unexcavated and NOT open to the public.",
+      "coordinates": {
+        "lat": 32.060306,
+        "lng": 118.834569,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q28769"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "穿过红墙“文武方门”与孝陵殿巨型石柱础，穿过方城长长的砖砌升仙隧道登上明楼顶层露台，面向北侧刻有“此山明太祖之墓”的宝顶城墙收听。",
+      "walking_cue_en": "Pass Wenwu Square Gate and the massive stone column bases of Xiaoling Hall, walk up the cool vaulted brick tunnel inside Fangcheng, and emerge on Minglou Tower looking north at the forested burial mound.",
+      "script_en": "Passing through the crimson Wenwu Square Gate and across the giant marble column plinths of the former Xiaoling Sacrificial Hall, you climb fifty-four stone steps inside Fangcheng's cool brick-vaulted tunnel—symbolically crossing from the mortal court into the realm of spirits—and emerge high atop Minglou Tower! Look straight north behind the tower wall: rising before you like a dense green hill encircled by massive ashlar battlements is Baoding, the Treasure Mound, roughly four hundred meters in diameter. Look for seven bold characters chiseled into the stone retaining wall right below the pines: This Mountain Is the Tomb of Emperor Ming Taizu! Here we must highlight an essential archaeological and visitor fact: the underground palace tomb chamber of Emperor Zhu Yuanzhang and Empress Ma beneath Baoding has NEVER been excavated and is strictly NOT open to the public. Unlike Beijing's Dingling tomb—opened in the 1950s at heavy conservation cost—Ming Xiaoling remains completely sealed under China's strict non-excavation heritage policy. In the late 1990s and early 2000s, non-invasive magnetic and ground-penetrating geophysical surveys mapped a vast, intact subterranean stone vault hollowed directly into the bedrock of Dulongfu Hill, proving that centuries-old folk legends claiming thirteen identical coffins left thirteen city gates as decoys did not prevent the real emperor from resting undisturbed right here! Never trust unofficial touts claiming secret underground tomb tours. Take in the sweeping view back over Purple Mountain's canopy, then descend east toward the park shuttle or forest boardwalk connecting us to Republican history at Sun Yat-sen Mausoleum.",
+      "script_zh": "穿过红墙黄瓦的文武方门，越过昔日宏大孝陵殿遗留的三层汉白玉须弥座台基与巨型石柱础，我们沿着方城腹地幽深清凉的五十四级砖券礓嚓隧道拾级而上，登临全陵地面制高建筑“明楼”！请走到明楼北侧凭栏后望：眼前这座被厚重条石宝城环抱、直径约四百米的苍翠圆丘，正是独龙阜“宝顶”，下方石壁上赫然镌刻着七个遒劲大字——“此山明太祖之墓”！在此必须为您厘清一条铁律级的权威事实：宝顶下方明太祖朱元璋与马皇后的合葬地下玄宫（墓室）历经六百余年从未被盗掘，也从未进行考古发掘，因此明孝陵墓室根本不对外开放！上世纪九十年代末至本世纪初，文物考古科研团队利用精密磁法与探地雷达等现代无损物探技术，科学证实独龙阜山体岩石深处完好封存着规模宏大、结构严整的地下石质玄宫，既一举揭开了“南京十三座城门同时出殡迷惑盗墓者”民间传说背后的真身所在，也严格贯彻了中国对古代帝王陵寝“不主动发掘”的文物保护最高方针——若在景区外遇到任何所谓“秘密地宫墓室参观”揽客，纯属虚假误导切勿轻信。凭栏回望钟山莽莽松涛后，请顺隧道下楼向东乘坐接驳观光车或沿林荫栈道前往中山陵。",
+      "insider_fact_or_story_en": "Non-invasive geophysical surveys around 2000 confirmed that Ming Xiaoling's underground stone vault remains unplundered and structurally intact beneath Dulongfu Hill—and it remains strictly closed and unexcavated.",
+      "family_kid_hook_en": "Tell kids about the famous 1398 funeral legend: stories said thirteen identical funeral parades marched out of all thirteen Nanjing city gates at once to confuse tomb robbers, while scientists later used harmless radar waves to confirm the real tomb sleeps safely under this pine hill!",
+      "photo_spot_tip_en": "From Minglou Tower's southern balcony, frame the symmetrical triple courtyards of Ming Xiaoling receding southward into a sea of Purple Mountain pines.",
+      "applicability": {
+        "who": "All visitors completing the Ming Xiaoling imperial axis before transferring east to Sun Yat-sen Mausoleum",
+        "when": "Open daily during Ming Xiaoling operating hours",
+        "conditions": [
+          "Steep inclined stone ramp-steps inside Fangcheng tunnel require sturdy non-slip footwear",
+          "East exit near Ming Xiaoling Gate 5/7 connects easily via scenic shuttle or shaded forest walkway toward Sun Yat-sen Mausoleum"
+        ],
+        "limitations": [
+          "Ming Xiaoling underground tomb chamber has NEVER been excavated and is NOT open to the public",
+          "Minglou upper walls have historic stone parapets; supervise children closely on the terrace"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1004/",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1004/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #1004 certifies the intact preservation of Ming Xiaoling's Fangcheng, Minglou, and unexcavated Baoding imperial tumulus."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhongshan Administration page detailing Wenwu Square Gate, Xiaoling Hall ruins, Fangcheng Minglou, and the unexcavated Dulongfu Baoding mound."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.06_boai_archway_pine_avenue",
+      "waypoint_id": "wp_nj_zjs_06",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "sun_yat_sen_mausoleum_boai_arch_lv_yanzhi",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 6,
+      "place_id": null,
+      "candidate_place_id": "pl_nj_zhongshanling",
+      "title_zh": "中山陵博爱坊与墓道雪松：吕彦直的“警世钟”民国建筑宣言",
+      "title_en": "Bo'ai Archway & Cedar Avenue: Lü Yanzhi's Liberty-Bell Blueprint",
+      "summary_zh": "在花岗岩四柱三门“博爱”牌坊前进入中山陵中轴线，了解年仅三十一岁的建筑师吕彦直如何以平面宛如“自由警世钟”的中西合璧设计改写中国近代建筑史。",
+      "summary_en": "Enter Sun Yat-sen Mausoleum beneath the granite Bo'ai ('Universal Fraternity') Archway and discover how 31-year-old architect Lü Yanzhi shaped the entire mountainside into an awakening Liberty Bell.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "通过中山陵预约核验闸机后，站在四柱三楹的白色花岗岩“博爱”牌坊正前方，顺着两侧高耸的雪松陵墓大道仰望山坡收听。",
+      "walking_cue_en": "After passing the timed-entry passport checkpoint, pause before the four-pillar white granite Bo'ai Archway looking straight up the Himalayan cedar avenue toward the blue-roofed mountainside.",
+      "script_en": "Just two kilometers east of Zhu Yuanzhang's fourteenth-century imperial tomb, you stand at the threshold of twentieth-century China's most celebrated civic monument: Sun Yat-sen Mausoleum! Look up at the two gilded characters gleaming on the central lintel of this white Fujian-granite archway: Bo'ai—Universal Love or Fraternity—carved from Dr. Sun Yat-sen's own brush calligraphy. Notice an immediate architectural revolution compared with Ming Xiaoling next door! Instead of hidden curving spirit roads designed to mystify subjects, a wide, open boulevard flanked by towering Himalayan cedars and cypresses rises in crystal-clear symmetry straight up the southern slope of Purple Mountain, inviting citizens forward as equals. When Dr. Sun passed away in March 1925 after leading the revolution that ended over two thousand years of dynastic rule, he asked to be buried here in Nanjing, where the provisional Republic of China had been proclaimed in 1912. An international design competition drew entries from across China and abroad—and first prize was won by a brilliant thirty-one-year-old Cornell-trained Chinese architect named Lü Yanzhi! Tragically, Lü poured every ounce of his life into constructing this granite masterpiece and died of illness at age thirty-five just months before Dr. Sun's state interment in June 1929. Yet his masterstroke lives on: seen from an airplane directly overhead, the plaza, rising stairway, and semicircular wall trace the unmistakable outline of a giant Liberty Bell—symbolizing Dr. Sun's lifelong call to awaken the nation! Walk slowly up the shaded cedar avenue toward the triple-arched Mausoleum Gate.",
+      "script_zh": "从十四世纪的大明皇陵向东仅两公里，我们已步入中国近现代建筑史上最恢宏的纪念丰碑——中山陵！通过免费实名预约闸机后，请抬头仰望眼前这座福建花岗岩四柱三门冲天式牌坊，中门横楣上镌刻着孙中山先生亲笔手书的两个鎏金大字：“博爱”。细心对比刚才的明孝陵，你会瞬间发现一场跨越五百年的空间革命：这里彻底摒弃了封建帝陵神秘幽曲的威慑神道，代之以宽阔敞亮、两侧喜马拉雅雪松与桧柏参天夹道的四百八十米缓坡墓道，以现代公民广场的开放姿态迎接每一位瞻仰者。一九二五年三月，终结两千余年帝制的民主革命先行者孙中山先生在北京逝世，临终遗愿归葬于一九一二年中华民国临时政府诞生地南京紫金山。在面向全球征集陵墓图案的国际竞赛中，年仅三十一岁、毕业于美国康奈尔大学的中国青年建筑师吕彦直一举夺魁！令人扼腕的是，吕彦直为督造陵寝呕心沥血，在一九二九年六月奉安大典前夕英年早逝，年仅三十五岁。若从高空俯瞰全陵平面，博爱广场、墓道石阶与半月形墓垣恰好勾勒出一口宏伟的“警世木铎大钟”，寓意“唤醒民众”！请沿雪松大道向北缓步走向陵门。",
+      "insider_fact_or_story_en": "Cornell-educated architect Lü Yanzhi won the 1925 international design competition at age 31, shaping Sun Yat-sen Mausoleum's aerial floor plan into a giant alarm bell before dying at 35 just prior to its 1929 completion.",
+      "family_kid_hook_en": "Ask kids to picture looking down from a bird's-eye view in the clouds: the curved plaza behind you, the long avenue under your feet, and the round top of the monument form the exact shape of a giant ringing bell!",
+      "photo_spot_tip_en": "Stand centered twenty-five meters south of Bo'ai Archway so its central granite span frames the straight cedar boulevard leading up toward the cobalt-blue roofs on the mountain.",
+      "applicability": {
+        "who": "All visitors to Sun Yat-sen Mausoleum interested in modern Chinese history and architecture",
+        "when": "Open Tuesday–Sunday (typically closed Mondays for conservation except statutory holidays; verify official notice)",
+        "conditions": [
+          "Free admission, but strict real-name timed reservation via official Zhongshan Scenic Area WeChat/portal is mandatory",
+          "Carry the original passport used for booking to pass the entry turnstiles"
+        ],
+        "limitations": [
+          "Audio guide only; park shuttle transfers between Ming Xiaoling and Bo'ai Square require separate shuttle tickets if not walking",
+          "Shaded avenue rises gently before reaching the main 392-step staircase ahead"
+        ]
+      },
+      "official_sources": [
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Sun Yat-sen Mausoleum scenic page covering Lü Yanzhi's bell-shaped master plan, Bo'ai Archway, cedar avenue, and reservation policy."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official English Zhongshan Mountain National Park guide detailing real-name booking and visiting hours for Sun Yat-sen Mausoleum."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official 5A scenic area directory listing Zhongshan Scenic Area – Sun Yat-sen Mausoleum Scenic Zone."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.07_lingmen_stele_pavilion_392_steps",
+      "waypoint_id": "wp_nj_zjs_07",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "lingmen_blue_glazed_tiles_and_392_optical_steps",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 7,
+      "place_id": null,
+      "candidate_place_id": "pl_nj_zhongshanling",
+      "title_zh": "天下为公陵门与 392 级石阶：仰视只见阶、俯视只见台的视觉魔法",
+      "title_en": "Mausoleum Gate & 392 Steps: Blue Glazed Roofs and Optical Engineering",
+      "summary_zh": "穿过“天下为公”陵门与花岗岩碑亭，站上代表二十世纪二十年代三亿九千两百万同胞的 392 级石阶起点，亲身验证“下仰只见石阶、上俯只见平台”的几何光学设计。",
+      "summary_en": "Pass beneath 'The World Belongs to All' at Lingmen Gate and the massive granite Stele Pavilion to test the famous 392-step optical illusion where ascending eyes see only stairs and descending eyes see only terraces.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "穿过蓝色琉璃瓦“天下为公”陵门与碑亭后，站在主石阶最底端抬头仰望直达山顶祭堂的白色花岗岩长阶时收听。",
+      "walking_cue_en": "Walk through the blue-tiled Mausoleum Gate and Stele Pavilion, then pause at the base of the grand staircase looking straight up the sheer wall of white granite steps.",
+      "script_en": "Look at the roof tiles crowning the triple-arched Mausoleum Gate and the open-sided Stele Pavilion right before you: instead of imperial Ming yellow, every roof gleams deep cobalt blue above snow-white granite walls! Lü Yanzhi chose blue glazed tiles and white stone deliberately to echo the blue-sky-and-white-sun emblem of Republican China, symbolizing vast skies, civic purity, and an end to hereditary imperial privilege. Above the central bronze doors shine four gold characters expressing Dr. Sun's highest political ideal from the Book of Rites: Tianxia Weigong—The World Belongs to the Public! Step past the nine-meter granite memorial tablet inside the Stele Pavilion—notice how cleanly it omits verbose imperial eulogies, bearing only twenty-four gilded characters stating when the Chinese Nationalist Party buried President Sun here—and pause at the foot of the grand staircase! From Bo'ai Square up to the Sacrificial Hall terrace, exactly three hundred ninety-two granite steps ascend seventy-three vertical meters, honoring China's estimated population of three hundred ninety-two million citizens when construction began in the 1920s. Now look straight up from where you stand: your eyes see an unbroken, awe-inspiring cascade of pure steps with all ten intermediate landings completely hidden from view! Yet once you reach the top terrace and look back down, every single step vanishes beneath the lip of each landing, leaving only a gentle carpet of flat stone platforms rolling seamlessly into the forest! Pace yourself steadily up the eight upper flights toward the summit plaza.",
+      "script_zh": "来到三券拱门制的“陵门”与重檐攒尖顶“碑亭”前，请先留意屋顶色彩的惊艳变化：明清皇陵独尊明黄琉璃瓦，而中山陵全线采用湛蓝琉璃瓦配纯白花岗岩墙体！吕彦直以青天白日之色寄寓天下苍穹与清廉共和，从建筑色彩上宣告了帝王家天下的终结。陵门正中横额镌刻着孙中山先生毕生推崇的《礼记·礼运》四字箴言——“天下为公”！穿过碑亭内那通高约九米、摒弃繁文缛节仅刻二十四字奉安纪实的巨型花岗石碑，你便站到了整座陵寝最震撼人心的视觉奇观起点。从博爱坊至祭堂大平台，全线共设三百九十二级花岗岩石阶、垂直高差七十三米，象征二十世纪二十年代建陵时中国三亿九千两百万同胞齐心向上的力量。此刻请站在阶底抬头仰望：你会发现十层中间大平台竟在视线里完全隐形，眼前唯有一气呵成、直插云霄的巍峨石阶，令人顿生高山仰止之敬；而当你待会儿登顶回望时，所有陡峭台阶又会被平台边缘巧妙遮蔽，只见平畴层叠、开阔坦荡！这就是吕彦直精准计算坡度与视角的几何光学杰作。请按自己的节奏分段拾级登顶。",
+      "insider_fact_or_story_en": "By alternating steep stair risers with carefully proportioned terrace depths across a 73-meter climb, Lü Yanzhi created a dual optical illusion: an unbroken wall of steps looking up, and a flat cascade of plazas looking down.",
+      "family_kid_hook_en": "Do the famous two-way eye trick with your kids: look up from the bottom right now and try to spot any flat platforms (you cannot!), then remember to turn around at the very top and see all 392 stairs magically disappear!",
+      "photo_spot_tip_en": "Pause on one of the side balustrades halfway up ONLY when turning sideways off the main pedestrian flow, or wait until the top terrace to capture the optical 'vanishing stairs' panorama looking south.",
+      "applicability": {
+        "who": "Visitors ascending the main axis of Sun Yat-sen Mausoleum",
+        "when": "Tuesday–Sunday during reservation slots; early morning slots offer cooler temperatures for climbing 392 steps",
+        "conditions": [
+          "Ten wide landings break the 392 steps into manageable segments with stone railings along the flanks",
+          "Bring drinking water in summer as the white granite reflects strong sunlight"
+        ],
+        "limitations": [
+          "No elevator or escalator exists along the historic monument axis; elderly visitors or those with knee issues should pace slowly",
+          "Sitting across active stairways during peak crowds is discouraged by park marshals"
+        ]
+      },
+      "official_sources": [
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      ],
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Sun Yat-sen Mausoleum architectural overview explaining the blue glazed roofs, Tianxia Weigong Lingmen, Stele Pavilion, and 392 granite steps."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhongshan Mountain National Park visitor guidance for climbing and touring the Sun Yat-sen Mausoleum monument axis."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.08_sacrificial_hall_tomb_closed",
+      "waypoint_id": "wp_nj_zjs_08",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "sacrificial_hall_landowski_statue_tomb_not_open",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 8,
+      "place_id": null,
+      "candidate_place_id": "pl_nj_zhongshanling",
+      "title_zh": "中山陵祭堂与墓室保护规制：瞻仰汉白玉坐像（墓室不对外开放）",
+      "title_en": "Sacrificial Hall Summit: Marble Statue & Closed Rear Tomb Chamber",
+      "summary_zh": "登顶海拔 158 米大平台回望隐形台阶奇观，步入中西合璧宫殿式祭堂瞻仰法国雕塑家保罗·兰多夫斯基创作的汉白玉坐像——严守事实：祭堂后方圆形墓室不对外开放。",
+      "summary_en": "Reach the summit terrace to witness the downward optical terrace effect and enter the Sacrificial Hall to view Paul Landowski's Carrara marble statue, noting strictly that the rear circular tomb chamber is NOT open to the public.",
+      "coordinates": {
+        "lat": 32.064417,
+        "lng": 118.848269,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1338405"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "登上第 392 级石阶到达祭堂前大平台，先转身向南俯瞰台阶隐形奇景，随后在进入祭堂前收听（注意进入祭堂室内须保持肃静并遵守禁拍规定）。",
+      "walking_cue_en": "Reach step 392 on the summit terrace, turn south first to view the vanishing stairs below, and listen here on the plaza before quietly entering the Sacrificial Hall (observe indoor silence and no-photo rules).",
+      "script_en": "Congratulations—you have conquered all three hundred ninety-two steps! Before approaching the grand palace hall behind you, turn straight around toward the south right now: every single stair riser has vanished from sight, leaving a serene cascade of white granite terraces floating out into the green sea of Nanjing! Now face the monumental Sacrificial Hall, thirty meters long and twenty-nine meters high, blending classical Chinese double-hipped blue glazed roofs with reinforced-concrete Western neoclassical arches and twelve black Qingdao-granite columns inside. Above the three bronze portals appear the Three Principles of the People: Nationalism, Democracy, and People's Livelihood. At the center of the hall sits a four-point-six-meter-tall white Italian marble statue of Dr. Sun Yat-sen wearing a traditional long gown and unrolling the Master Plan for National Reconstruction across his lap, sculpted by famed French-Polish master Paul Landowski—the same sculptor behind Rio de Janeiro's Christ the Redeemer! Please note two strict official rules before filing silently indoors: first, remove hats, keep voices silent, and strictly obey indoor no-photography rules inside the Sacrificial Hall; second, be aware of an essential factual boundary—while the Sacrificial Hall is open to reserved visitors, the circular vaulted tomb chamber directly behind those inner bronze doors, where Dr. Sun's recumbent marble figure rests above the underground sarcophagus, is permanently closed for heritage preservation and is NOT open to the public. After filing respectfully around the seated statue and exiting onto the terrace, head southeast down the shaded forest path to our peaceful finale at the Music Stage.",
+      "script_zh": "恭喜你成功登顶全部三百九十二级石阶！在转身迈向祭堂之前，请立刻回首向南俯瞰——刚才陡峭无比的石阶竟在脚下奇迹般全部消失，化作层层相接的白色花岗岩平铺广场，一直延伸进苍莽林海与金陵天际线！现在转身仰望眼前通高二十九米的重檐歇山顶蓝色琉璃瓦“祭堂”：建筑外立面取法中国古典宫殿气象，内部却采用现代钢筋混凝土穹顶与十二根黑色青岛花岗岩巨柱，堪称中西结构融合的巅峰。三座拱门楣上自东向西镌刻着“民族、民权、民生”六个篆书大字；殿堂中央端坐着高四点六米的意大利白色大理石孙中山先生坐像，先生身着长袍马褂、膝上平铺《建国方略》长卷，由世界著名法裔波兰雕塑大师保罗·兰多夫斯基（亦是里约基督像创作者）精心雕琢。入殿瞻仰前请务必谨记两条官方铁律：第一，进入祭堂室内须脱帽肃穆缓行，严禁喧哗与室内拍照摄像；第二，严守客观开放事实——游客可按单向动线瞻仰祭堂坐像，但祭堂后方重门之内安放汉白玉卧像与地下灵柩的圆形“墓室”因空间狭小与文物保护需要，常态化关闭、绝不对外开放！瞻仰完毕步出平台后，请向东南下山前往终点站中山陵音乐台。",
+      "insider_fact_or_story_en": "Sculptor Paul Landowski carved Dr. Sun Yat-sen's 4.6-meter Italian marble seated statue in Paris in 1930—around the exact same years he was modeling Rio de Janeiro's Christ the Redeemer.",
+      "family_kid_hook_en": "Point out the two huge carved stone columns standing on the left and right edges of the top plaza—those are huabiao cloud pillars, covered in swirling stone clouds that make the whole terrace feel like it floats in the sky!",
+      "photo_spot_tip_en": "Take all photos outdoors on the grand summit plaza—both the southward 'vanishing steps' panorama and the cobalt-blue facade of the Sacrificial Hall—before putting your camera away to enter the hall.",
+      "applicability": {
+        "who": "All reserved visitors reaching the summit of Sun Yat-sen Mausoleum",
+        "when": "Tuesday–Sunday within reserved entry window (closed Mondays except statutory holidays)",
+        "conditions": [
+          "One-way respectful circulation inside the Sacrificial Hall guided by on-site attendants",
+          "Photography is permitted outdoors on the summit terrace ONLY, never inside the Sacrificial Hall"
+        ],
+        "limitations": [
+          "The inner circular tomb chamber behind the Sacrificial Hall is permanently closed and NOT open to the public",
+          "Loud talking, hats, and tripods are prohibited inside the Sacrificial Hall"
+        ]
+      },
+      "official_sources": [
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      ],
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Sun Yat-sen Mausoleum documentation confirming the Sacrificial Hall open route, Paul Landowski marble statue, and permanent closure of the rear tomb chamber to the public."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official visitor etiquette and reservation regulations for the Sun Yat-sen Mausoleum Sacrificial Hall."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.zijinshan_ming_republic.09_music_stage_finale",
+      "waypoint_id": "wp_nj_zjs_09",
+      "tour_id": "tour_nj_zijinshan_ming_republic",
+      "domain": "audio_guides",
+      "subtopic": "zhongshan_music_stage_greek_chinese_acoustics",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 9,
+      "place_id": null,
+      "candidate_place_id": "pl_nj_yinyuetai",
+      "title_zh": "中山陵音乐台收官：古希腊剧场声学、江南紫藤廊与白鸽飞舞",
+      "title_en": "Zhongshan Music Stage Finale: Classical Acoustics & Soaring White Doves",
+      "summary_zh": "步入杨廷宝与关颂声于 1932–1933 年设计的露天半圆音乐台，赏析古希腊露天剧场自然声学与中国古典照壁须弥座的绝妙融合，在白鸽飞旋与松涛声中圆满收官。",
+      "summary_en": "Conclude at the 1933 open-air Music Stage designed by Yang Tingbao and Kwan Sung-sing, where ancient Greek amphitheater acoustics meet a Chinese screen-wall stage and flocks of circling white doves.",
+      "coordinates": {
+        "lat": 32.057242,
+        "lng": 118.850242,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7638615"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "从博爱广场东南侧林荫小径步入中山陵音乐台（单独小额检票处），坐在扇形草坪石阶上望向弧形大照壁舞台与盘旋白鸽收听。",
+      "walking_cue_en": "Follow the shaded path southeast of Bo'ai Square into the Music Stage amphitheater (separate small gate ticket) and sit on the semicircular lawn tiers facing the curved white stage wall.",
+      "script_en": "After the solemn grandeur of two monumental mausoleums, breathe out and rest your feet on the sunlit grass tiers of the Zhongshan Music Stage—one of the most graceful East-meets-West architectural gems in all of twentieth-century China! Built between 1932 and 1933 with donations from overseas Chinese communities in San Francisco and designed by pioneering architects Kwan Sung-sing and Yang Tingbao, this open-air amphitheater solves an acoustic puzzle without a single electronic speaker. Look at the fan-shaped lawn sloping gently downward along natural hillside contours like an ancient Greek theater at Epidaurus, ringed at the top by a semicircular concrete pergola draped in purple wisteria vines every April. Now look down at the stage itself: rising behind a crescent lotus pond stands a massive curved screen wall modeled on classical Chinese spirit walls and capped with traditional cloud-scroll reliefs! That concave wall acts as a giant acoustic shell, bouncing unamplified choir voices and orchestral strings evenly across the semicircular water moat to up to three thousand listeners on the lawn. Watch the hundreds of snow-white doves wheeling gracefully over the wisteria colonnade and skimming the crescent pool against Purple Mountain's emerald pines! Over just a few kilometers today, you have walked from third-century Six Dynasties memory and Zhu Yuanzhang's 1381 Ming Sacred Way to Republican China's bold architectural awakening—experiencing firsthand why Nanjing remains China's most atmospheric capital of memory.",
+      "script_zh": "走过两座庄严恢宏的历史陵寝，不妨在中山陵音乐台洒满阳光的扇形草坪石阶上席地小憩，为这趟紫金山历史穿越画上一枚温柔诗意的休止符！这座建于一九三二至一九三三年间、由美国旧金山华侨捐资兴建的露天音乐厅，出自中国建筑界泰斗关颂声与杨廷宝之手，堪称民国中西建筑美学水乳交融的教科书。请环顾四周精妙的声学设计：观众席顺应紫金山天然缓坡辟为古希腊式的半圆形放射状草坪看台，外围环绕一圈紫藤花架回廊，每逢四月紫藤盛放如紫色瀑布；而正下方的舞台却立起一面极具中国古典神韵的巨型圆弧形大照壁，底座为传统须弥座，壁顶雕饰祥云纹，台前更开凿出一弯新月形莲花池！无需任何现代电子扩音设备，圆弧照壁的凹面反射与月牙池的水面声波共振，便能将合唱与弦乐清澈均匀地送入草坪三千名听众耳中。看成群洁白和平鸽振翅掠过照壁飞向钟山苍翠松林——短短半日，你已从六朝建康烟云、大明六百年石象神道一路走入近代中国的建筑觉醒，真正读懂了金陵山水的不朽魂魄。",
+      "insider_fact_or_story_en": "Funded by overseas Chinese donors in San Francisco and completed in 1933, the Music Stage pairs a Greek amphitheater slope with a concave Chinese screen wall and crescent pool that naturally amplify unmic'd music.",
+      "family_kid_hook_en": "Stand near the center radial walkway on the grass lawn while flocks of white doves swoop overhead in wide circles—kids love watching how synchronized the entire flock turns in midair!",
+      "photo_spot_tip_en": "Sit midway up the central grass steps in morning or late-afternoon golden light so soaring white doves pass directly in front of the sunlit white Chinese acoustic wall and green pine backdrop.",
+      "applicability": {
+        "who": "All travelers wrapping up the Purple Mountain tour, families, and architecture admirers",
+        "when": "Open daily during Zhongshan Scenic Area hours; early morning sees the liveliest white-dove flights",
+        "conditions": [
+          "Located 200 meters southeast of Sun Yat-sen Mausoleum's Bo'ai Square",
+          "Separate modest entry ticket required at the Music Stage gate (distinct from free Sun Yat-sen Mausoleum booking)"
+        ],
+        "limitations": [
+          "Audio guide only; Music Stage entry ticket is not included",
+          "Stepped grass tiers can be damp after rain; stone walkways ring the upper wisteria colonnade"
+        ]
+      },
+      "official_sources": [
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      ],
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zsljq/",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhongshan Scenic Area portal covering the Sun Yat-sen Mausoleum cluster and 1933 Music Stage amphitheater."
+        },
+        {
+          "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "publisher": "Nanjing Zhongshan Mountain National Park Administration",
+          "tier": "S1",
+          "excerpt": "Official English Zhongshan Mountain National Park guide listing Music Stage ticketing and shuttle connections back to Metro Line 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.01_tianxia_wenshu_pan_pool",
+      "waypoint_id": "wp_nj_fzm_01",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "fuzimiao_tianxia_wenshu_arch_and_pan_pool_screen_wall",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 1,
+      "place_id": "pl_nj_fuzimiao_qinhuai",
+      "candidate_place_id": null,
+      "title_zh": "天下文枢坊与泮池大照壁：把整条秦淮河化作孔庙泮池的奇思",
+      "title_en": "Tianxia Wenshu Arch & Pan Pool: Turning a River into Confucius's Courtyard",
+      "summary_zh": "站在秦淮河北岸“天下文枢”牌坊下，远眺南岸全长 110 米的双龙戏珠大照壁，看懂古人如何将天然流淌的十里秦淮直接借景为孔庙的半月形“泮池”。",
+      "summary_en": "Stand beneath the 'Literary Pivot of the World' archway on the north bank of the Qinhuai River to see how Nanjing turned a living river into Confucius Temple's Pan Pool facing a 110-meter dragon screen wall.",
+      "coordinates": {
+        "lat": 32.0205,
+        "lng": 118.789,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q835494"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "走到夫子庙正门前的秦淮河北岸石栏边，背靠“天下文枢”大牌坊，面朝对岸长达百余米、嵌有巨型双龙戏珠的黑色瓦顶大照壁收听。",
+      "walking_cue_en": "Stand at the carved stone railing on the north bank of the Qinhuai River directly beneath the Tianxia Wenshu archway, looking across the water at the 110-meter-long dragon screen wall.",
+      "script_en": "Welcome to the glowing cultural heart of old Nanjing, where the gentle inner Qinhuai River bends directly before the Confucius Temple! Look up behind you at the four bold characters inscribed across the stone archway: Tianxia Wenshu—Literary Pivot of the World! Why did Nanjing dare claim the title of China's supreme literary hub? Because right here on this riverbank in 337 CE, the Eastern Jin court founded the Imperial University, launching over sixteen centuries of uninterrupted scholarship, state academies, and imperial examinations along this very bend of water! Now look out across the river in front of you and admire a stroke of urban-planning genius found in no other Confucius temple in China. By ancient ritual rule, every regional temple of Confucius had to dig an artificial crescent-shaped pond in front of its gate called a Pan Pool, symbolizing the classical academy of the State of Lu. When Nanjing's builders laid out Fuzimiao in 1034 during the Northern Song Dynasty—and expanded it under Ming Wanli in 1575—they refused to dig a tiny artificial pond. Instead, they built curved stone embankments right into the living Qinhuai River, turning China's most famous literary waterway into a natural flowing Pan Pool, and erected that colossal one-hundred-ten-meter-long Great Screen Wall on the opposite bank! Watch the two golden dragons playing with pearls across the black-tiled wall mirrored in the water, then turn north toward Lingxing Gate to enter the temple precinct.",
+      "script_zh": "欢迎来到南京千年文脉与市井烟火交汇的心脏——夫子庙秦淮风光带！请先转身抬头，看背后石牌坊上气吞山河的四个大字：“天下文枢”，意即天下文化与学术的枢纽中枢！南京何以敢担此盛名？因为早在公元三三七年东晋咸康三年，朝廷便在秦淮河南北两岸设立最高学府“太学”，此后绵延一千六百余年，从六朝国子学、北宋孔庙学宫到明清江南贡院，这里始终是中国南方读书人梦寐以求的精神圣殿！再回身凭栏望向眼前的秦淮河面，你将看到中国数千座孔庙中独一无二的造园神来之笔：按照古代礼制，地方官学孔庙门前必须人工开凿一弯半月形水池，名为“泮池”，读书人入学便称“入泮”。公元一〇三四年北宋景祐元年扩建南京夫子庙时，匠人们没有拘泥于挖一方死水小池，而是直接以石栏围拢天然流淌的秦淮河弯道作活水泮池，并在明万历三年（公元一五七五年）于南岸筑起眼前这座全长一百一十米的中国最长孔庙大照壁！看双龙戏珠倒映碧波、画舫轻摇穿行其间，这便是唯有金陵才有的大气象。现在请转身向北走向夫子庙棂星门与大成门。",
+      "insider_fact_or_story_en": "Built in 1575 during the Ming Wanli reign, the 110-meter Great Screen Wall across from Confucius Temple is the longest surviving traditional spirit screen wall in China, framing the living Qinhuai River as a natural Pan Pool.",
+      "family_kid_hook_en": "Challenge kids to look across the water at the giant black-roofed wall and spot the two huge golden dragons chasing a glowing pearl—after dark, they light up and dance in the ripples from passing boats!",
+      "photo_spot_tip_en": "Arrive thirty minutes after sunset during blue hour to capture the illuminated 110-meter twin-dragon screen wall, glowing painted riverboats, and stone balustrades reflected cleanly on the Qinhuai River.",
+      "applicability": {
+        "who": "All first-time Nanjing visitors, night-walk photographers, and history travelers",
+        "when": "Pedestrian plaza open 24/7; late afternoon transitions seamlessly from museum visits into evening river lights",
+        "conditions": [
+          "Free open-air riverside plaza reachable via Nanjing Metro Line 3 Fuzimiao Station or Wudingmen Station",
+          "Flat granite paving throughout the pedestrian square"
+        ],
+        "limitations": [
+          "Lantern Festival weeks around Lunar New Year enforce one-way crowd control and free timed-entry reservations for the plaza",
+          "Watch belongings in dense evening riverside photo crowds"
+        ]
+      },
+      "official_sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html"
+      ],
+      "sources": [
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official 5A scenic directory entry for the Confucius Temple – Qinhuai Scenic Belt in Qinhuai District."
+        },
+        {
+          "url": "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+          "publisher": "Nanjing Water Authority",
+          "tier": "S1",
+          "excerpt": "Official Nanjing Water Authority chronicle on the Qinhuai River historic waterway, Pan Pool waterfront, and Confucius Temple cultural belt."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.02_dacheng_hall_temple_school",
+      "waypoint_id": "wp_nj_fzm_02",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "fuzimiao_dacheng_hall_temple_and_academy_tradition",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 2,
+      "place_id": "pl_nj_fuzimiao_qinhuai",
+      "candidate_place_id": null,
+      "title_zh": "夫子庙大成门与大成殿：左学右庙、庙市合一的千年儒学殿堂",
+      "title_en": "Confucius Temple Dacheng Hall: Where State Academy Met Bustling Market",
+      "summary_zh": "在夫子庙六柱石棂星门与大成门前，解读北宋景祐元年（1034 年）“前庙后学”规制与南京独树一帜的“庙市合一”传统，回望礼乐弦歌与秦淮灯火共生的历史。",
+      "summary_en": "Pause outside six-pillared Lingxing Gate and Dacheng Gate to unpack Confucius Temple's 1034 Song-dynasty 'Temple in Front, Academy Behind' design and Nanjing's unique fusion of sacred scholarship with lively festival markets.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "穿过秦淮河北岸广场走近夫子庙六柱石牌坊棂星门与红墙大成门前（可购票入殿或在门前石狮广场驻足），仰望重檐歇山顶收听。",
+      "walking_cue_en": "Step across the north plaza to stand before the six-column carved stone Lingxing Gate and the red-walled Dacheng Gate guarded by stone lions.",
+      "script_en": "Standing before the six-pillared stone Lingxing Gate and the brass-studded crimson portals of Dacheng Gate, look closely at how serene temple eaves rise directly out of a lively, lantern-strung street market! First-time visitors often wonder: isn't a noisy market disrespectful right outside a temple dedicated to China's greatest philosopher, Confucius? In Nanjing, that vibrant pairing—known historically as Miaoshi Heyi, uniting temple, academy, and marketplace—has flourished for nearly a thousand years! When Northern Song statesmen rebuilt the Eastern Jin university grounds into a formal Confucius Temple and Prefectural Academy in 1034 CE, they followed the classical Temple in Front, School Behind layout: students offered ritual music and bows to Confucius inside Dacheng Hall, the Hall of Great Achievement, before marching straight behind it into the Xuegong lecture halls to debate classics and history. Because tens of thousands of ambitious exam candidates poured into Nanjing from all across wealthy Jiangnan every three years, bookbinders, inkstone carvers, brush makers, lantern artisans, and teahouses naturally clustered around the temple courtyards to serve them! Repeatedly ravaged by dynastic wars—including nineteenth-century Taiping conflicts and 1937 wartime bombing—and faithfully reconstructed in traditional Ming-Qing timber style during the 1980s, Dacheng Hall inside houses a massive bronze portrait of Confucius flanked by jade-and-stone panels narrating his life travels. Whether you step inside Dacheng Hall or admire its sweeping upturned eaves from the courtyard gate, walk one hundred fifty meters east along Gongyuan Street next toward China's grandest imperial exam arena!",
+      "script_zh": "来到夫子庙六柱石牌坊“棂星门”与朱红大门钉“大成门”前，许多初访南京的旅人都会好奇：祭祀至圣先师孔子的庄严礼乐圣地，怎么会与热气腾腾的灯彩街市紧紧相依？殊不知在南京，这种名为“庙市合一”的独特城市生态已经延续了近一千年！北宋景祐元年（公元一〇三四年），地方官在东晋太学旧址上正式建起孔庙与应天府学，确立了“前庙后学”的经典规制：前方大成殿以最高礼乐规格供奉孔子与四配十二哲，后方学宫明德堂则是生员研习经史的最高官学课堂。到了明清两代，紧邻东侧的江南贡院每三年开考一次，动辄吸引江南各省上万名举子汇聚秦淮河畔，于是书肆、笔墨砚台铺、刻书坊、花灯摊与茶楼酒肆自然而然环绕孔庙而生，既有朗朗书声又有十里烟火！历史上夫子庙曾屡遭太平天国兵燹与一九三七年战火焚毁，一九八四年按明清官式形制原址重修后，殿内安奉巨幅孔子铜像及三十八幅彩石镶嵌《孔子圣迹图》。无论你是否单独购票入殿参拜，接下来请沿贡院街向东步行百余米，探秘改变无数古人命运的江南贡院与中国科举博物馆！",
+      "insider_fact_or_story_en": "Built over the 337 CE Eastern Jin Imperial University site and formalized in 1034, Nanjing's Fuzimiao uniquely fused 'Temple in Front, Academy Behind' ritual with Jiangnan's busiest book, brush, and lantern market.",
+      "family_kid_hook_en": "Tell kids that Confucius was China's most famous teacher 2,500 years ago—for centuries, students came to this exact gate before big school tests hoping a polite bow to Teacher Kong would help them remember every lesson!",
+      "photo_spot_tip_en": "Frame the carved cloud-pillars of stone Lingxing Gate centered straight onto the red doors and sweeping double-eave roof of Dacheng Gate behind it.",
+      "applicability": {
+        "who": "Cultural travelers and families exploring Confucian heritage along Gongyuan Street",
+        "when": "Exterior square open 24/7; Dacheng Hall interior open daytime into evening (check posted daily last-entry hours)",
+        "conditions": [
+          "Exterior Lingxing Gate and square are free; entering Dacheng Hall courtyard requires a separate modest ticket",
+          "Completely flat pedestrian stroll eastward to Jiangnan Examination Hall"
+        ],
+        "limitations": [
+          "Audio guide only; Dacheng Hall interior ticket is not included",
+          "Avoid commercial fortune-telling or souvenir stalls claiming affiliation with temple rites"
+        ]
+      },
+      "official_sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official municipal directory covering the Confucius Temple architectural complex inside the 5A Confucius Temple – Qinhuai Scenic Belt."
+        },
+        {
+          "url": "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/",
+          "publisher": "Nanjing Municipal People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official Nanjing English cultural venues portal introducing Qinhuai district heritage halls and museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.03_jiangnan_gongyuan_mingyuan_tower",
+      "waypoint_id": "wp_nj_fzm_03",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "jiangnan_examination_hall_20600_exam_cells_mingyuan_tower",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 3,
+      "place_id": null,
+      "candidate_place_id": "pl_nj_keju",
+      "title_zh": "江南贡院与明远楼：两万零六百间巴掌号舍里的九天九夜大考",
+      "title_en": "Jiangnan Examination Hall & Mingyuan Tower: 20,600 Tiny Exam Cells",
+      "summary_zh": "驻足中国古代规模最大的科举考场——江南贡院遗址与明代“明远楼”旁，想象清同治光绪鼎盛期两万零六百余间仅容一人曲腿而睡的号舍如何诞生全中国过半状元。",
+      "summary_en": "Stand beside Ming-dynasty Mingyuan Watchtower at the Jiangnan Examination Hall, China's largest ancient civil-service testing ground, where 20,600 tiny brick cubicles produced more than half of Ming-Qing top scholars.",
+      "coordinates": {
+        "lat": 32.021897,
+        "lng": 118.790381,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q6191673"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "沿贡院街向东走到中国科举博物馆（江南贡院）地面层，站在飞檐四出、倒映方形水池的明远楼及复原科举号舍砖巷旁收听。",
+      "walking_cue_en": "Walk east along Gongyuan Street to the ground-level courtyard of the Jiangnan Examination Hall, pausing before the three-story timber Mingyuan Watchtower mirrored in the square pool.",
+      "script_en": "Stop and gaze across the quiet mirror pool toward that three-story wooden watchtower with upturned eaves: Mingyuan Lou, first built in 1534 during the Ming Jiajing reign, standing at the exact command center of the Jiangnan Examination Hall—the largest civil-service testing arena ever built in premodern human history! Founded in 1168 during the Southern Song Dynasty and expanded dramatically when Ming and Qing wealth concentrated in Jiangsu and Anhui, this sprawling compound reached an astonishing peak of twenty thousand six hundred twenty-four individual brick exam cells by the late Qing Dynasty! Step over to the reconstructed rows of narrow brick cubicles—called Haoshe—and measure the space with your own arms: roughly one point three meters deep and barely a meter wide, with no door and only two wooden planks slotted into wall grooves! By day, the upper plank served as a writing desk and the lower plank as a bench; at night, exhausted candidates slid the upper board down level with the lower one to curl up diagonally and sleep, cooking cold rations over tiny charcoal braziers through three grueling three-day exam sessions lasting nine days and eight nights! Guards perched high atop Mingyuan Watchtower scanned endless lanes of torchlit roofs for smoke signals or cheating notes. Brutal as those cramped cells look, they powered unprecedented social mobility: over half of all top imperial Zhuangyuan laureates across the entire Ming and Qing empires—including painter-poet Tang Bohu and reformer Zhang Jian—emerged from these exact Nanjing lanes! Next, descend the ramp into the subterranean museum.",
+      "script_zh": "请在这泓静谧方池边停步，凝望池水中央倒映的那座三层木构高楼——始建于明嘉靖十三年（公元一五三四年）的“明远楼”！你脚下所踩之地，正是人类古代史上规模最庞大的文官选拔考场——江南贡院的核心遗址。江南贡院始建于南宋乾道四年（公元一一六八年），随着明清两代江南经济文化冠绝全国，考场一路扩建，至清同治、光绪鼎盛时期竟拥有多达两万零六百二十四间单人砖砌“号舍”，外加主考官署、膳房与巡逻望楼，占地逾三十万平方米！请走近旁边按原尺寸复原的砖砌号舍巷弄比划一下：每间号舍深仅四尺、宽仅三尺（不足一点五平方米），正面无门，仅在两侧砖墙凿出上下两道石槽嵌入两块木板——白天一高一低权作书桌与坐凳，夜晚把上板抽下拼平，考生便只能蜷曲双腿斜卧过夜！每逢秋闱乡试，两万学子要在这巴掌大的天地里自备干粮炭炉，连续熬过三场、长达九天八夜的闭卷苦战，而明远楼顶的巡绰官则昼夜俯瞰万千号舍以防舞弊。正是这看似严苛的号舍丛林，托举出明清全国半数以上的状元——唐伯虎、吴敬梓、林则徐、张謇皆曾在此出入！接下来请沿坡道步入地下博物馆。",
+      "insider_fact_or_story_en": "At its late-Qing peak, Nanjing's Jiangnan Examination Hall held 20,624 individual brick cells, and candidates tested here went on to win more than half of all No. 1 Zhuangyuan titles in the Ming and Qing dynasties.",
+      "family_kid_hook_en": "Let kids step beside a replica exam cell and stretch out both arms—imagine writing essays, cooking soup, and sleeping curled up inside a space smaller than a closet for nine whole days without smartphones or doors!",
+      "photo_spot_tip_en": "Stand centered at the edge of the ground-level reflecting pool so the triple eaves of 1534 Mingyuan Watchtower mirror upside-down on the dark water surface like an open inkstone.",
+      "applicability": {
+        "who": "History enthusiasts, educators, students, and international visitors curious about meritocracy's origins",
+        "when": "Museum open daily 09:00–22:00 (verify seasonal last-ticket cutoff on official portal); evening lighting over the pool is dramatic",
+        "conditions": [
+          "Ground-level exterior glimpse of Mingyuan Tower is visible from Gongyuan Street; entering the museum & restored cells requires an official ticket",
+          "National First-Class Museum with bilingual English-Chinese exhibition signage"
+        ],
+        "limitations": [
+          "Audio guide only; Imperial Examination Museum of China admission ticket is NOT included",
+          "Replica brick exam cells have low lintels—mind your head when stepping inside"
+        ]
+      },
+      "official_sources": [
+        "https://www.njiemuseum.com/",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.njiemuseum.com/",
+          "publisher": "Imperial Examination Museum of China (Jiangnan Examination Hall)",
+          "tier": "S1",
+          "excerpt": "Official website of the National First-Class Imperial Examination Museum of China built upon the historic Jiangnan Examination Hall and Mingyuan Watchtower."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Nanjing cultural tourism registry confirming the Jiangnan Examination Hall / Imperial Examination Museum inside the 5A Fuzimiao-Qinhuai Scenic Belt."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.04_imperial_exam_underground_museum",
+      "waypoint_id": "wp_nj_fzm_04",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "keju_museum_subterranean_inkstone_1300_year_meritocracy",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 4,
+      "place_id": null,
+      "candidate_place_id": "pl_nj_keju",
+      "title_zh": "中国科举博物馆地下宝匣：一千三百年科举风云与反作弊黑科技",
+      "title_en": "Imperial Exam Museum Underground Vault: 1,300 Years of Merit & Anti-Cheating",
+      "summary_zh": "顺着竹简瓦墙包裹的环形坡道下潜至地下二十米深处的“墨池宝匣”，纵览隋唐至 1905 年一千三百年科举史、糊名誊录双盲阅卷制，以及启发近代西方文官制度的世界回响。",
+      "summary_en": "Descend twenty meters down a slate-lined ramp beneath the reflecting pool to explore 1,300 years of Keju history, double-blind exam grading, microscopic cheat-vests, and how China's system inspired modern European civil services.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "走上环绕方形水池向下延伸的幽暗石瓦坡道（直至负四层主展厅入口），抬头仰望上方水面天光与四周层叠如古书册的瓦片高墙收听。",
+      "walking_cue_en": "Walk down the dramatic dimly lit ramp descending four stories beneath the reflecting pool, pausing at the bottom atrium to look up twenty meters through stacked grey roof-tile walls toward the sky.",
+      "script_en": "As you walk down this sweeping subterranean ramp twenty meters below street level, pause at the bottom atrium and look straight up! Designed like a buried scholar's inkstone submerged beneath the ground-level pool, the four underground stories wrap you inside towering walls stacked with tens of thousands of grey ceramic roof tiles resembling ancient bound volumes of classical books—symbolizing ten years of solitary midnight study before one moment of glory in the sunshine above! Opened in 2017 as a National First-Class Museum, these galleries chronicle the thirteen-hundred-year arc of China's Keju civil examination system from its birth in the Sui and Tang dynasties until its abolition in 1905. Look closely at two mind-expanding discoveries inside the glass cases. First, compare the desperate ingenuity of cheaters—silk undergarments covered in sixty thousand microscopic ink characters smaller than sesame seeds—against the Song Dynasty's astonishingly modern anti-corruption countermeasures: Huming, sealing every examinee's name under pasted paper, paired with Tenglu, hiring hundreds of red-ink clerks to hand-copy every single exam booklet before graders ever touched it so examiners could not recognize a rich nephew's handwriting! Second, check the final gallery's European archives: seventeenth- and eighteenth-century Jesuit reports and Enlightenment thinkers like Voltaire marveled at China selecting officials by written exam rather than aristocratic bloodline, directly inspiring the nineteenth-century British East India and Whitehall civil-service reforms! Ride the escalator back to daylight and walk southwest to Pan Pool Dock along the Qinhuai River.",
+      "script_zh": "顺着这条深潜入地下二十米的狭长坡道一路下行，请在负四层中庭停步并抬头仰望头顶一方天光！建筑师将整座于二零一七年全面开放的国家一级博物馆设计成一枚沉入墨池底部的千年“科举宝匣”，四周高达四层的巨墙由数万片青灰古瓦层叠砌筑，恰似浩如烟海的经史竹简与线装书册，让你亲身体验古人“十年寒窗无人问，一举成名天下知”的幽深与震撼！展厅完整勾勒了从隋唐创立至一九〇五年清末停废、绵延一千三百年的科举制度长卷。逛展时千万别错过两组最令人拍案叫绝的文物细节：其一是“魔高一尺、道高一丈”的考场攻防战——玻璃柜里既有密密麻麻蝇头小楷抄写数万字的丝绸夹带坎肩与迷你鼠须笔，更有北宋便已成熟的“糊名”与“誊录”双盲防舞弊制度：不仅把考生姓名弥封，还专设数百名书手用朱砂红墨将所有考卷重新誊抄一遍再交考官评阅，彻底杜绝考官凭笔迹认出权贵子弟的可能！其二是尾厅的中西文明互鉴档案：十七至十八世纪耶稣会士与伏尔泰等启蒙思想家将中国“不问门第、唯才是举”的考试选官制译介至欧洲，直接启发了十九世纪英国近代文官制度的建立！乘扶梯重返地面阳光后，请向西南步回秦淮河泮池码头。",
+      "insider_fact_or_story_en": "Northern Song examiners pioneered 'Huming' (sealing examinee names) and 'Tenglu' (red-ink clerks re-copying every essay to mask handwriting)—a double-blind grading system nine centuries ahead of modern standardized tests!",
+      "family_kid_hook_en": "Bring kids up close to the magnifying glass over the 'cheating shirt' display—someone actually wrote tens of thousands of tiny textbook words smaller than grains of rice across a silk vest!",
+      "photo_spot_tip_en": "Stand on the bottom B4 courtyard floor looking diagonally upward so the geometric grey-tile book walls frame the glowing square of open sky twenty meters overhead.",
+      "applicability": {
+        "who": "Museum lovers, families, students, and travelers escaping midday heat or evening chill indoors",
+        "when": "Open daily 09:00–22:00 (one of China's latest-closing national first-class museums; verify daily cutoff at gate)",
+        "conditions": [
+          "Requires official Imperial Examination Museum admission ticket",
+          "Fully climate-controlled underground galleries with elevators and escalators returning to ground level; listen via headphones before or inside quiet zones"
+        ],
+        "limitations": [
+          "Underground concrete walls block satellite GPS signals—tap play manually on B1/B4 as you descend the ramp",
+          "Flash photography on fragile Ming-Qing paper exam scrolls and silk textiles is strictly prohibited"
+        ]
+      },
+      "official_sources": [
+        "https://www.njiemuseum.com/",
+        "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.njiemuseum.com/",
+          "publisher": "Imperial Examination Museum of China",
+          "tier": "S1",
+          "excerpt": "Official portal of the Imperial Examination Museum of China detailing its four-level subterranean 'inkstone treasure box' architecture, permanent galleries, and evening opening hours."
+        },
+        {
+          "url": "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/",
+          "publisher": "Nanjing Municipal People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official municipal English overview of Nanjing's flagship museums including the Imperial Examination Museum in Fuzimiao."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.05_qinhuai_painted_boats_waterway",
+      "waypoint_id": "wp_nj_fzm_05",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "pan_pool_pier_ten_li_qinhuai_painted_boats",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 5,
+      "place_id": "pl_nj_exp_nj_qinhuai_painted_boat",
+      "candidate_place_id": null,
+      "title_zh": "泮池码头与十里秦淮画舫：两千年人工运河与《桃花扇》烟水记忆",
+      "title_en": "Pan Pool Pier & Qinhuai Painted Boats: Two Millennia on the Literary River",
+      "summary_zh": "回到泮池画舫码头，追溯秦始皇“凿方山断长垄”导淮入江的传说与六朝至明清“十里秦淮”内河航道，品味朱自清、俞平伯《桨声灯影里的秦淮河》与《桃花扇》水岸风华。",
+      "summary_en": "Pause by the lantern-hung painted boats at Pan Pool Pier to trace the Inner Qinhuai River from Qin-era canal engineering to Ming-Qing literati dramas like The Peach Blossom Fan and Zhu Ziqing's modern prose.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "从科举博物馆步回泮池北岸画舫游船登船码头旁（无论乘船或沿河岸步行皆宜），望着檐角挂满红灯笼的雕花画舫滑过水面时收听。",
+      "walking_cue_en": "Walk back to the Pan Pool Painted Boat Pier beside the Confucius Temple waterfront, watching red-lanterned wooden riverboats glide across the green water.",
+      "script_en": "Look at the carved wooden riverboats—called Huafang, or painted pleasure barges—gliding past Pan Pool Pier with crimson lanterns swaying from upturned eaves! To understand Nanjing's soul, you need to know how this modest inner river became the most written-about five kilometers of water in Chinese literature: Ten-Li Qinhuai! Legend attributes its very name to China's First Emperor, Qin Shi Huang, whose geomancers allegedly warned in the third century BCE that royal dragon energy was rising around Nanjing, prompting him to cut through Fangshan ridge and divert the Huai tributary straight through the city basin into the Yangtze—hence Qin-Huai! What began as water-transport engineering blossomed across the Six Dynasties, Tang, and Ming-Qing eras into an aristocratic and scholarly canal lined with whitewashed water-pavilions called Hefang. During Ming-Qing examination seasons, thousands of poets, dramatists, musicians, and courtesan-artists gathered aboard painted barges between East Water Gate and West Water Gate. Here late-Ming loyalist scholar Hou Fangyu and celebrated singer Li Xiangjun lived out the tragic romance immortalized in Kong Shangren's 1699 masterpiece opera The Peach Blossom Fan, where drops of blood on a silk fan were painted into spring peach blossoms as the Ming Dynasty collapsed! And in August 1923, modern writers Zhu Ziqing and Yu Pingbo rowed this exact stretch, penning companion essays titled The Qinhuai River in Paddle-Splash and Lantern-Light. Whether you hop an evening inner-river boat or stroll on foot, cross south over nearby Wende Bridge next toward Wuyi Alley!",
+      "script_zh": "来到泮池北岸码头，看一艘艘雕梁画栋、檐角悬满红灯笼的“秦淮画舫”推开碧波缓缓驶出——要想读懂金陵城的骨肉与风情，就一定要弄明白这条宽不过十余米的内河，为何能成为中国文学史上出镜率最高的水道“十里秦淮”！连“秦淮”二字本身都带着传奇色彩：相传公元前三世纪秦始皇东巡会稽途经金陵，望气者称此地有天子王气，遂命人凿断方山引淮水穿城西入长江以泄王气，后人因而称之为“秦淮河”。从东水关入城至西水关出城这短短十华里的内秦淮，自六朝起便是贵族宅邸与商船云集的黄金水道；到了明清两代，两岸鳞次栉比筑起临水挑出的粉墙黛瓦“河房”，每逢乡试放榜或端午灯船盛会，文人雅士、戏曲名伶与昆曲清音彻夜回荡水上。清初戏剧大家孔尚任传世名剧《桃花扇》中，复社才子侯方域与秦淮名伎李香君“借离合之情，写兴亡之感”的家国绝恋，正发生在眼前这片水岸；一九二三年夏夜，朱自清与俞平伯更在此同泛轻舟，写下同名散文双璧《桨声灯影里的秦淮河》！若你计划乘内河画舫夜游，可在官方售票处核实返程航线；若继续徒步，请向东南踏上文德桥前往乌衣巷。",
+      "insider_fact_or_story_en": "In August 1923, modern literary masters Zhu Ziqing and Yu Pingbo shared a wooden boat along this exact stretch and famously published two separate essays under the identical title 'The Qinhuai River in Paddle-Splash and Lantern-Light.'",
+      "family_kid_hook_en": "Point out the dragon-head bows and glowing red lanterns hanging on every passing painted boat—hundreds of years ago before electricity, boatmen floated thousands of lotus-shaped candle lanterns right down this canal during summer festivals!",
+      "photo_spot_tip_en": "Lean slightly over the stone riverside balustrade east of Pan Pool Pier as a lantern-lit painted boat passes Wende Bridge in the background for a classic layered water-town shot.",
+      "applicability": {
+        "who": "Evening strollers, literature lovers, and travelers considering an optional Qinhuai river cruise",
+        "when": "Waterfront promenade open 24/7; painted boats operate daytime and evening routes (evening lantern cruises are most popular)",
+        "conditions": [
+          "Confirm inner-river Confucius Temple route and pier return point at the official Pan Pool ticket booth before boarding any boat",
+          "Audio track works equally well strolling the free riverside stone path without boarding a boat"
+        ],
+        "limitations": [
+          "Audio guide only; Qinhuai painted boat tickets are NOT included",
+          "Boat operations may pause temporarily during heavy rainstorms or water-level flood regulation"
+        ]
+      },
+      "official_sources": [
+        "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+          "publisher": "Nanjing Water Authority",
+          "tier": "S1",
+          "excerpt": "Official Nanjing Water Authority documentation on the Inner Qinhuai River ('Ten-Li Qinhuai') between East and West Water Gates and Pan Pool painted-boat heritage."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Nanjing 5A scenic belt listing encompassing the Qinhuai River waterfront and Confucius Temple precinct."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.06_wende_bridge_wuyi_alley",
+      "waypoint_id": "wp_nj_fzm_06",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "wende_bridge_meridian_and_wuyi_alley_wang_xie_clans",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 6,
+      "place_id": "pl_nj_fuzimiao_qinhuai",
+      "candidate_place_id": null,
+      "title_zh": "文德桥与乌衣巷：“旧时王谢堂前燕”与六朝门阀风流",
+      "title_en": "Wende Bridge & Wuyi Alley: Swallows of the Six Dynasties Aristocracy",
+      "summary_zh": "跨过以“文德分月”传说闻名的文德桥走入南岸乌衣巷，在四言绝唱《乌衣巷》的诞生地追寻东晋王导、谢安两大世家定鼎江南、淝水破敌与王羲之书法的千年回响。",
+      "summary_en": "Cross Wende Bridge onto the south bank and step into Wuyi Alley—Black-Robe Lane—immortalized by Tang poet Liu Yuxi's elegy for the Eastern Jin aristocratic Wang and Xie clans and calligrapher Wang Xizhi.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "踏上泮池东南侧的拱形文德桥俯瞰河心两岸河房，下桥南行数步走进竖有“乌衣巷”题字石碑的青砖古巷口收听。",
+      "walking_cue_en": "Walk across arched Wende Bridge southeast of Pan Pool—pausing briefly at the bridge crest for the classic canal view—then step straight south into the brick entrance of Wuyi Alley.",
+      "script_en": "Pause for ten seconds right on the crest of Wende Bridge—built originally in 1585 during the Ming Dynasty along Nanjing's local solar meridian line, giving rise to the beloved folk legend that on the fifteenth night of the eleventh lunar month, the bridge's shadow splits the moon's reflection in the Qinhuai River into two exact halves! Now step off the southern end of the bridge straight into a modest, grey-brick lane barely a few meters wide: Wuyi Xiang, literally Black-Robe Alley! Every child in China memorizes Tang-dynasty poet Liu Yuxi's four-line masterpiece written right here in the ninth century: Beside Zhuque Bridge wild grasses flower, at Wuyi Alley's mouth the evening sun slants low; swallows that once nested beneath the grand halls of the Wang and Xie mansions now fly into the humble homes of ordinary folk! Who were those legendary Wang and Xie families? In the fourth century CE, when northern invasions drove the Jin imperial court south across the Yangtze to Nanjing, Prime Minister Wang Dao stabilized the fragile regime, his nephew Wang Xizhi revolutionized Chinese calligraphy forever, and statesman Xie An calmly played Go before orchestrating the outnumbered Eastern Jin victory at the Battle of Feishui in 383 CE! Earlier still, Three Kingdoms Wu garrison troops stationed here wore black uniforms—giving Black-Robe Alley its name. Though today's whitewashed lane and small Wang-Xie Memorial Hall are late-twentieth-century reconstructions on the historic site, standing here lets you feel seventeen centuries of rise and fall compressed into twenty-eight poetic syllables. Continue south next toward Laomendong!",
+      "script_zh": "请先在拱形的“文德桥”顶驻足十秒：这座始建于明万历十三年（公元一五八五年）的名桥，不仅拥有俯瞰十里秦淮东西两岸白墙河房的绝佳视野，更因桥身走向契合古代子午线方位，在南京民间流传着每年农历十一月十五子夜桥影将水中明月一分为二的“文德分月”奇谈！走下桥南端，一步便踏入了中国诗歌史上最赫赫有名的百米小巷——乌衣巷！几乎每个中国孩子都能脱口背出唐代大诗人刘禹锡在此写下的千古绝唱：“朱雀桥边野草花，乌衣巷口夕阳斜。旧时王谢堂前燕，飞入寻常百姓家！”为什么一条寻常窄巷能承载如此深沉的历史沧桑？三国东吴时期，驻守此地的禁军将士皆穿黑色军服（乌衣），巷名由此而来；到了四世纪东晋南渡定都建康，辅佐皇室稳住半壁江山的丞相王导、“书圣”王羲之家族，以及在公元三八三年“淝水之战”中谈笑间以八万北府兵大破前秦百万大军的宰相谢安家族，全都聚居在这片秦淮南岸核心区，“王与马，共天下”的六朝门阀风流在此达到顶峰！尽管今日粉墙黛瓦的巷道与王谢古居纪念馆为原址重修复原建筑，但站在夕阳斜照的巷口，一千七百年的兴亡荣辱依然扑面而来。接下来请向南步行约十分钟，进入明城墙脚下的老门东街区。",
+      "insider_fact_or_story_en": "Named after black-uniformed Three Kingdoms Wu guards and later home to Eastern Jin's ruling Wang Dao, calligrapher Wang Xizhi, and victor of Feishui Xie An, Wuyi Alley inspired Tang poet Liu Yuxi's timeless quatrain on impermanence.",
+      "family_kid_hook_en": "Look up under the wooden eaves along Wuyi Alley for swallow motifs and poet Liu Yuxi's verse plaque—ask kids why birds do not care whether a house belongs to a prime minister or an everyday family!",
+      "photo_spot_tip_en": "Stand right at the center crest of Wende Bridge looking east and west down the Qinhuai River—this is the single cleanest symmetry viewpoint over Nanjing's waterside Hefang houses.",
+      "applicability": {
+        "who": "Poetry lovers, Six Dynasties history fans, and walkers linking Confucius Temple south toward Laomendong",
+        "when": "Wende Bridge and Wuyi Alley street are open free 24/7; late afternoon golden slanting sun matches Liu Yuxi's poem literally",
+        "conditions": [
+          "Free public pedestrian bridge and lane; small Wang-Xie Residence exhibition courtyard inside the alley charges a minor optional fee",
+          "Continue south down箍桶巷 (Gutong Alley) for a flat 700-meter walk into Laomendong"
+        ],
+        "limitations": [
+          "Wende Bridge becomes densely packed around 19:00–21:00; pause against the side stone rail rather than blocking center steps",
+          "Today's Wuyi Alley buildings are modern heritage-style reconstructions on the authentic historical site"
+        ]
+      },
+      "official_sources": [
+        "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+          "publisher": "Nanjing Water Authority",
+          "tier": "S1",
+          "excerpt": "Official Qinhuai waterway heritage record covering bridges and historic south-bank alleys along the Confucius Temple reach."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official 5A Confucius Temple – Qinhuai Scenic Belt listing covering Wende Bridge and Wuyi Alley core attractions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.07_laomendong_historic_lanes",
+      "waypoint_id": "wp_nj_fzm_07",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "laomendong_ming_qing_firewalls_chengnan_folk_life",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 7,
+      "place_id": "pl_nj_laomendong",
+      "candidate_place_id": null,
+      "title_zh": "老门东历史街区：箍桶巷、马头墙与最地道的老城南市井肌理",
+      "title_en": "Laomendong Historic Quarter: Barrel-Maker Lanes & Ming-Qing Firewalls",
+      "summary_zh": "穿过老门东石牌坊走进箍桶巷与三条营，在层叠高耸的江南马头墙、青砖小瓦院落与百年城南传统小吃香气中，读懂中华门以东明清商贾匠人的真实生活空间。",
+      "summary_en": "Step beneath Laomendong's carved stone archway into Gutong Alley and Santiaoying to explore stepped Ming-Qing horse-head firewalls, salvaged blue-brick courtyards, and authentic southern Nanjing artisan life.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿箍桶巷向南步入“老门东”浮雕石牌坊下的主街与三条营支巷交汇处，抬头看两侧高出屋面的阶梯状青砖马头墙与远处明城墙垛口收听。",
+      "walking_cue_en": "Walk south down Gutong Alley through the carved stone Laomendong archway to the junction with Santiaoying Lane, looking up at the stepped brick horse-head firewalls rising toward the Ming City Wall.",
+      "script_en": "Notice how the neon bustle of Confucius Temple melts away here into calmer flagstone lanes, weathered grey brick walls, and the unmistakable silhouette of the six-hundred-year-old Ming City Wall rising directly ahead! Welcome to Laomendong—literally Old East of the Gate, named because this entire neighborhood sits just east of Nanjing's mighty southern fortress gate, Zhonghuamen! From the Three Kingdoms through the Ming and Qing dynasties, southern Nanjing—known affectionately to locals as Lao Chengnan—was the beating residential and craft heart of the capital, packed with woodworkers, silk weavers, book printers, and wealthy merchant compounds. Even the street name under your feet tells a craftsman's story: Gutong Xiang means Wooden-Barrel-Maker Alley! Look closely at the tall stepped gables rising higher than the dark tiled roofs between every courtyard house. Those dramatic silhouettes are Matouqiang—horse-head firewalls—engineered across densely packed Ming-Qing wooden neighborhoods to block windblown sparks from jumping roof-to-roof during urban fires, while lending Nanjing's lanes their rhythmic ink-painting skyline. Unlike generic concrete rebuilds, Laomendong's restoration salvaged authentic Ming and Qing grey bricks, carved stone door-drums, and historic scholar residences—including the reconstructed Mustard Seed Garden studio of Qing aesthete Li Yu—while tucking beloved local snack institutions serving duck-blood vermicelli soup, crispy beef potstickers, and osmanthus taro sprouts into shady side alleys like Santiaoying! Follow the lanes straight south to the foot of the Ming City Wall where a striking modern glass-and-ramp museum awaits.",
+      "script_zh": "从游人如织的夫子庙向南步行不过七八百米，喧嚣霓虹便悄然褪去，取而代之的是温润的条石街巷、斑驳青砖院墙，以及正南方赫然横亘天际的六百年大明城墙雉堞！欢迎来到南京本地人最钟爱的老城南缩影——老门东历史文化街区。因地处明代京城正南门聚宝门（今中华门）以东，自古得名“门东”。如果说紫金山代表金陵的帝王气度，夫子庙代表士子文脉，那么老门东承载的便是最鲜活的明清商贾与手艺人烟火：脚下主街名为“箍桶巷”，正是当年木匠箍制木桶水盆的作坊聚集地；两侧支巷“三条营”“骏惠书屋”与清代戏剧造园名家李渔构筑的“芥子园”，更浓缩着城南世家与文人雅趣。请抬头细看民居屋顶两侧高高耸起、呈阶梯状层叠挑出的山墙——那便是江南建筑经典的“马头墙”（又称封火墙），在木构房屋密集的明清老城里既能阻断火灾风势蔓延，又在蓝天白墙间勾勒出灵动的水墨韵律。老门东修缮时大量回收使用明清老青砖、抱鼓石与木雕花窗，三条营一带更藏着鸭血粉丝汤、蒋有记牛肉锅贴、桂花糖芋苗等地道金陵风味。请继续顺箍桶巷南端走到城墙根下，探访南京城墙博物馆！",
+      "insider_fact_or_story_en": "Laomendong ('Old East of Zhonghua Gate') preserves traditional Lao Chengnan lane names like Gutong Xiang (Barrel-Maker Alley) alongside Qing scholar-dramatist Li Yu's famous Mustard Seed Garden.",
+      "family_kid_hook_en": "Spot the bronze street sculptures hidden along Gutong Alley—kids can find life-size bronze children playing hopscotch, buying candied hawthorns, and peeking over old courtyard walls!",
+      "photo_spot_tip_en": "Walk down narrow Santiaoying Lane looking straight toward the towering grey battlements of the 14th-century Ming City Wall rising dramatically directly behind the traditional tiled rooftops.",
+      "applicability": {
+        "who": "Foodies, architecture walkers, and travelers seeking calmer Ming-Qing lanes than central Fuzimiao",
+        "when": "Historic streets open free 24/7; shops, teahouses, and snack stalls typically operate ~09:30–22:00",
+        "conditions": [
+          "Free open-air pedestrian district with level stone slabs and clean public restrooms",
+          "Direct pedestrian connection at its southwestern edge to Nanjing City Wall Museum and Zhonghua Gate"
+        ],
+        "limitations": [
+          "Individual small heritage courtyards like Mustard Seed Garden keep daytime museum hours earlier than evening snack shops",
+          "Popular heritage snack stalls often draw dinner queues between 17:30 and 19:30"
+        ]
+      },
+      "official_sources": [
+        "https://www.njlyw.cn/websitenew/web/ScenicDetail?m=173&c=QH&i=1274",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.njlyw.cn/websitenew/web/ScenicDetail?m=173&c=QH&i=1274",
+          "publisher": "Nanjing Cultural Tourism Information Service Platform",
+          "tier": "S1",
+          "excerpt": "Official Nanjing cultural tourism scenic profile for Laomendong Historic and Cultural District in Qinhuai District."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Nanjing A-grade scenic directory encompassing the Fuzimiao-Qinhuai and Laomendong historic cultural zone."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.08_city_wall_museum_zhonghuamen",
+      "waypoint_id": "wp_nj_fzm_08",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "nanjing_city_wall_museum_brick_accountability_zhonghuamen_barbican",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 8,
+      "place_id": "pl_nj_chengqiang_bowuguan",
+      "candidate_place_id": "pl_nj_zhonghuamen",
+      "title_zh": "南京城墙博物馆与中华门瓮城：三亿五千万块铭文城砖的实名责任制",
+      "title_en": "City Wall Museum & Zhonghua Gate: 350 Million Stamped Bricks & Triple Barbicans",
+      "summary_zh": "在中华门东侧的南京城墙博物馆与四道拱门、二十七座藏兵洞组成的天下第一瓮城前，破译大明城砖上“物勒工名”五级实名追责铭文与冷兵器时代巅峰防御工程。",
+      "summary_en": "Stand between the mirrored glass facade of Nanjing City Wall Museum and Zhonghua Gate's triple-barbican fortress to decode 14th-century quality-control stamps on 350 million bricks and 27 troop-hiding vaults.",
+      "coordinates": {
+        "lat": 32.014686,
+        "lng": 118.776486,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3274892"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "走出老门东西南口来到边营 1 号南京城墙博物馆低矮柔和的夹胶玻璃幕墙外，转身同时望向西侧巍峨的四重城门堡垒“中华门瓮城”收听。",
+      "walking_cue_en": "Emerge at the southwest corner of Laomendong beside 1 Bianying (Nanjing City Wall Museum), where frosted glass mirrors the towering 14th-century battlements of Zhonghua Gate just to the west.",
+      "script_en": "Look at how the sleek, low-profile glass facade of the Nanjing City Wall Museum purposely bows beneath the skyline and mirrors the real six-hundred-year-old stone battlements right beside it! Beginning in 1366, founding Ming emperor Zhu Yuanzhang mobilized twenty-eight years of labor across five southern provinces to wrap Nanjing in the longest surviving brick city wall on Earth—originally stretching thirty-five-point-three kilometers, with over twenty-five kilometers still standing intact today! Step inside the museum's dramatic ramp gallery of seven hundred stacked inscribed bricks—or examine any weathered wall brick outside—and discover the fourteenth-century quality-control innovation that kept these walls standing through six centuries of floods and artillery: real-name brick accountability! Imperial edict required up to five levels of officials—from the provincial governor, prefecture magistrate, and kiln supervisor right down to the individual brickmaker artisan—to stamp their full names into the wet clay before firing! If inspectors struck two bricks together and one cracked instead of ringing like metal, the exact chain of officials named on that brick had to remake the entire batch or face severe punishment. Now look west at colossal Zhonghua Gate—originally named Jubao Men, Gate of Gathered Treasures! Engineered as an impregnable cold-weapon death trap, it stacks three enclosed inner courtyards—called Wengcheng, or jar-shaped barbicans—behind four consecutive arched gates equipped with thousand-kilogram falling portcullises, while twenty-seven vaulted stone caves inside the walls could hide three thousand ambush soldiers! Cross the outer Qinhuai moat bridge south next to our luminous finale.",
+      "script_zh": "看边营一号南京城墙博物馆巧妙压低天际线的漫反射夹胶玻璃幕墙，将身旁六百余岁的巍峨古垣温柔映入镜中！公元一三六六年，尚未正式称帝的朱元璋采纳谋士朱升“高筑墙、广积粮、缓称王”之策，调集长江中下游五省百余府县工匠，历时二十八年筑成全长三十五点三公里的京师城墙，至今仍完好保存逾二十五公里，是全世界现存最长、规模最大的古代砖石城垣！走进博物馆震撼的七百块城砖阵列展厅（或贴近城墙外壁观察），你将亲眼见证它屹立六百年的质量密码——大明“物勒工名”五级实名责任制！朝廷严令每一块重约二十公斤的城砖在入窑烧制前，必须把府州县提调官、司吏、总甲、甲首直至最底层窑匠、造砖人夫的真实姓名悉数模印或刻入砖身；验收时两砖相击必须声如金属清脆、断口密实无孔，一旦碎裂不合格，按砖上人名逐级追责重造！再向西仰望紧邻的“天下第一瓮城”中华门（明代称聚宝门）：整座城堡前后串联四道城门、围合三座封闭“瓮城”，门洞上方暗藏千斤闸槽，城墙腹内更凿有二十七座双层砖石藏兵洞，战时可伏兵三千人实现“关门打狗”的立体歼敌防御！现在请跨过城门南侧外秦淮河长干桥，走向终章大报恩寺琉璃塔。",
+      "insider_fact_or_story_en": "Every batch of Nanjing's 350 million Ming city wall bricks carried stamped names of up to five tiers of officials and brickmakers—an early supply-chain accountability system still legible on bricks 650 years later.",
+      "family_kid_hook_en": "Tell kids Zhonghua Gate was built like a giant castle maze trap: if enemy soldiers broke through Gate One, heavy iron gates slammed shut from above, trapping them in three stone courtyards while 3,000 defenders popped out of 27 hidden wall caves!",
+      "photo_spot_tip_en": "Stand on the plaza between Nanjing City Wall Museum and Zhonghua Gate so the museum's angled glass curtain wall reflects the real Ming battlements side-by-side in a single frame.",
+      "applicability": {
+        "who": "Military history fans, engineering enthusiasts, and walkers finishing the southern Qinhuai corridor",
+        "when": "Exterior castle plaza open daily; verify Nanjing City Wall Museum closed-Monday schedule and Zhonghua Gate rampart hours via official announcements",
+        "conditions": [
+          "Nanjing City Wall Museum (1 Bianying) and Zhonghua Gate fortress sit right beside each other at the southern tip of Laomendong",
+          "Crossing Changgan Bridge straight south over the Outer Qinhuai River leads directly to Grand Bao'en Temple Heritage Park"
+        ],
+        "limitations": [
+          "Audio guide only; Zhonghua Gate rampart climb ticket is separate from Nanjing City Wall Museum entry",
+          "Museum typically closes Mondays (except statutory holidays); check official municipal reservation page before entering"
+        ]
+      },
+      "official_sources": [
+        "https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html",
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202607/t20260730_5885720.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html",
+          "publisher": "Nanjing Municipal Government Discipline & Heritage Chronicle",
+          "tier": "S1",
+          "excerpt": "Official Nanjing government feature on Nanjing City Wall Museum at 1 Bianying beside Zhonghua Gate and the Ming brick-inscription accountability system."
+        },
+        {
+          "url": "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202607/t20260730_5885720.html",
+          "publisher": "Nanjing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal record covering the Zhonghua Gate – Changganli – Grand Bao'en Temple historical corridor."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Nanjing A-grade scenic directory listing Zhonghua Gate Wengcheng within the 5A Confucius Temple – Qinhuai Scenic Belt."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.nanjing.fuzimiao_qinhuai_keju.09_dabaoensi_porcelain_tower_finale",
+      "waypoint_id": "wp_nj_fzm_09",
+      "tour_id": "tour_nj_fuzimiao_qinhuai_keju",
+      "domain": "audio_guides",
+      "subtopic": "grand_baoen_temple_porcelain_pagoda_world_wonder_finale",
+      "city": "nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "order": 9,
+      "place_id": "pl_nj_dabaoensi",
+      "candidate_place_id": null,
+      "title_zh": "大报恩寺遗址与琉璃宝塔收官：安徒生童话里的“中世纪世界奇观”",
+      "title_en": "Grand Bao'en Temple & Porcelain Tower Finale: Nanjing's Lost Wonder Reborn",
+      "summary_zh": "越过外秦淮河抵达雨花路 1 号大报恩寺遗址公园，仰望保护千年地宫的九层轻质玻璃钢构新塔，回溯永乐大帝八十米五彩琉璃塔风靡十七至十九世纪欧洲的传奇历史。",
+      "summary_en": "Cross the Outer Qinhuai River to 1 Yuhua Road to gaze up at the contemporary glass-and-steel pagoda sheltering the ancient underground crypt, recalling how Yongle's 80-meter Porcelain Tower captivated Europe from Nieuhoff to Hans Christian Andersen.",
+      "coordinates": {
+        "lat": 32.011111,
+        "lng": 118.777778,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1063425"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "跨过中华门外长干桥来到雨花路 1 号大报恩寺遗址公园门前广场（在公园外远眺或购票入馆皆可），仰望通体晶莹的九层现代玻璃保护塔收听终章。",
+      "walking_cue_en": "Cross Changgan Bridge south of Zhonghua Gate to the forecourt at 1 Yuhua Road, looking up at the nine-story facet-glass pagoda rising above Grand Bao'en Temple Heritage Park.",
+      "script_en": "Just south of Zhonghua Gate across the Outer Qinhuai River rises a shimmering nine-story octagon of ultra-light steel and structural glass—marking the exact sacred spot where Europeans once celebrated one of the Seven Wonders of the Medieval World: the Porcelain Tower of Nanjing! Long before the Ming Dynasty, Three Kingdoms ruler Sun Quan built Jianchu Temple here in 247 CE—the earliest Buddhist monastery in southern China—followed in 1011 by Northern Song Changgan Temple, whose deep underground reliquary crypt yielded an iron chest, stone casket, and gilded seven-treasure pagoda during landmark archaeological excavations between 2007 and 2010. Then in 1412, the Yongle Emperor mobilized one hundred thousand craftsmen for nineteen years to erect the Grand Bao'en Temple—Temple of Grateful Repayment—honoring the Hongwu Emperor and Empress Ma! Its centerpiece soared nearly eighty meters high across nine octagonal stories clad entirely in luminous five-color glazed porcelain bricks, hung with one hundred fifty-two bronze wind chimes and lit nightly by one hundred forty-four oil lamps! When Dutch envoy Johan Nieuhof sketched it in 1655, porcelain-pagoda mania swept Europe: King Louis XIV echoed its glazed spirit at Versailles' Trianon de Porcelaine, London's Kew Gardens built its Great Pagoda in tribute, and Hans Christian Andersen wrote right into his 1839 fairy tale The Garden of Paradise that he had just flown back from the Porcelain Tower of China where every bell jingled! Tragically blown up during the 1856 Taiping conflict, its surviving glazed archway fragments and millennia-old crypt now rest protected inside this non-load-bearing glass monument—a radiant finale to your journey through Nanjing!",
+      "script_zh": "跨过中华门外秦淮河长干桥，雨花路一号上空矗立着八角九层、通体晶莹剔透的现代玻璃轻质保护塔——你脚下这片长干里土地，正是十七至十九世纪西方世界心驰神往的“中世纪世界七大奇观”之一：大明大报恩寺琉璃宝塔原址！公元二四七年三国孙权在此创建江南最早佛寺建初寺，北宋改建长干寺并瘗埋圣物地宫，本世纪考古出土了轰动全国的宋代铁函与鎏金七宝阿育王塔。永乐十年（一四一二年），明成祖朱棣为报父母朱元璋与马皇后之恩，征调十万工匠历时十九年敕建大报恩寺与高近八十米的九层五彩琉璃塔：全塔不施寸木、遍镶五色琉璃构件，檐悬一百五十二枚铜风铃，入夜点燃一百四十四盏油灯如云端火树银花！一六五五年荷兰使团尼霍夫将其版画带回欧洲，瞬间掀起“中国琉璃塔热”——法国凡尔赛仿建瓷宫、伦敦邱园筑起十层宝塔，安徒生更在《天国花园》里写道：“我刚从中国的瓷塔飞回来，所有铃铛都在叮当作响！”一八五六年古塔不幸毁于太平天国战火，如今这座不压迫千年地宫的轻质玻璃新塔与出土琉璃拱门，正让十里秦淮的璀璨记忆在夜色中永续生辉！",
+      "insider_fact_or_story_en": "Sketched by Dutch envoy Johan Nieuhof in 1655, Yongle's 80-meter glazed Porcelain Tower inspired Versailles' Trianon de Porcelaine, Kew Gardens' Pagoda, and Hans Christian Andersen's 1839 tale 'The Garden of Paradise' before its 1856 destruction.",
+      "family_kid_hook_en": "Tell kids that fairy-tale author Hans Christian Andersen loved Nanjing's glowing Porcelain Tower so much he put the East Wind flying past its 152 jingling bells into one of his famous storybook adventures!",
+      "photo_spot_tip_en": "Capture the illuminated nine-story glass pagoda after dusk either from the heritage park courtyard or looking south straight off the battlements of Zhonghua Gate across the Outer Qinhuai River.",
+      "applicability": {
+        "who": "All travelers completing the Qinhuai-Confucius Temple heritage walk",
+        "when": "Exterior tower view visible free every evening after lighting; Grand Bao'en Temple Heritage Park museum requires daytime/evening ticketed admission (verify daily hours on site)",
+        "conditions": [
+          "Located 300 meters south of Zhonghua Gate across Changgan Bridge, close to Metro Line 1 Zhonghuamen Station and Line 3 Yuhuamen Station",
+          "Museum interior houses authentic excavated Ming glazed-ceramic arch fragments and the Song-Ming underground crypt site"
+        ],
+        "limitations": [
+          "Audio guide only; Grand Bao'en Temple Heritage Park admission ticket is NOT included",
+          "Evening light-show times on the contemporary glass tower vary seasonally per park notices"
+        ]
+      },
+      "official_sources": [
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202607/t20260730_5885720.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202607/t20260730_5885720.html",
+          "publisher": "Nanjing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Nanjing municipal announcement on Grand Bao'en Temple Heritage Park at 1 Yuhua Road outside Zhonghua Gate and its glazed-pagoda archaeological exhibits."
+        },
+        {
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "publisher": "Nanjing Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Nanjing 4A scenic directory entry for Grand Bao'en Temple Heritage Park at 1 Yuhua Road, Qinhuai District."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

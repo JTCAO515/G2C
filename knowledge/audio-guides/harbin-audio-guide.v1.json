@@ -1,0 +1,1382 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-harbin",
+  "city": "harbin",
+  "city_zh": "哈尔滨",
+  "city_en": "Harbin",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Saint Sophia Architectural Art Gallery tickets, Sun Island Snow Expo tickets, Harbin Ice and Snow World tickets, and Metro Line 2 fares are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含圣索菲亚建筑艺术馆门票、太阳岛雪博会门票、哈尔滨冰雪大世界门票及地铁车票，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_hrb_central_street_sophia",
+      "city": "harbin",
+      "title_zh": "圣索菲亚教堂与中央大街：中东铁路记忆与 1.4 公里百年欧陆建筑博物馆",
+      "title_en": "Saint Sophia Cathedral & Central Street: Railway History & European Architecture",
+      "subtitle_zh": "从 1907 年拜占庭红砖绿穹圣索菲亚教堂出发，踏上 1924 年花岗岩面包石铺就的 1.4 公里中央大街，细读松浦洋行巴洛克、马迭尔宾馆新艺术运动、华梅俄侨西餐与防洪纪念塔，直至 1901 年滨洲老江桥",
+      "subtitle_en": "Walk from 1907 Byzantine Saint Sophia Cathedral onto Central Street's 1.4-km granite 'breadstone' promenade, decoding Baroque, Art Nouveau at the 1913 Modern Hotel, Russian émigré bakeries, Flood Control Monument, and the 1901 Chinese Eastern Railway bridge.",
+      "primary_place_id": "pl_hrb_central_street",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含圣索菲亚教堂（哈尔滨市建筑艺术馆）室内展馆门票及沿街餐饮消费。索菲亚广场、中央大街步行街、防洪纪念塔及滨洲铁路桥玻璃栈道均免费开放；冬季室外常低于零下 20℃，手机请贴暖宝宝并善用沿街商场回暖。",
+      "ticket_notice_en": "Independent GPS audio guide only — Saint Sophia indoor gallery tickets and café snacks are NOT included, with zero reseller links. Sophia Square, Central Street, Flood Control Monument, and Binzhou Railway Bridge walkway are free; in -20°C winter weather, attach a warmer pad to your phone battery.",
+      "recommended_duration_min": 180,
+      "walking_distance_km": 3.4,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 9,
+      "total_audio_sec": 993,
+      "start_point_zh": "道里区透笼街圣索菲亚教堂广场",
+      "start_point_en": "Saint Sophia Cathedral Square (Toulong Street, Daoli District)",
+      "end_point_zh": "松花江南岸 1901 年中东铁路滨洲铁路桥（老江桥步行栈道）",
+      "end_point_en": "1901 Binzhou Railway Bridge Pedestrian Heritage Walk on Songhua River",
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ]
+    },
+    {
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "city": "harbin",
+      "title_zh": "松花江采冰文化与冰雪大世界发展史：从 1963 冰灯起源到世界冰雪奇迹",
+      "title_en": "Songhua River Ice Harvesting & Harbin Ice and Snow World History",
+      "subtitle_zh": "自兆麟公园 1963 年中国现代冰灯发祥地与封冻松花江面启程，揭秘头冰开采与隔热窖藏存冰黑科技，乘地铁 2 号线过江串联太阳岛雪博会与 1999 年诞生的哈尔滨冰雪大世界，直击下午四点亮灯奇观",
+      "subtitle_en": "Trace Harbin's winter soul from Zhaolin Park's 1963 ice-lantern birthplace and the frozen Songhua River's December ice harvest across Metro Line 2 to Sun Island Snow Expo and Harbin Ice and Snow World's towering water-welded castles at the 16:00 lighting.",
+      "primary_place_id": "pl_hrb_ice_snow_world",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含太阳岛雪博会门票、哈尔滨冰雪大世界门票或哈尔滨地铁 2 号线车票。松花江冰雪嘉年华江面免费步入；哈尔滨冰雪大世界为冬季限定园区（常规 12 月下旬至次年 2 月下旬开放），务必通过官方渠道凭护照原件实名购票，建议 14:30–15:00 入园兼看日景与 16:00 亮灯。",
+      "ticket_notice_en": "Independent GPS audio guide only — Sun Island Snow Expo, Harbin Ice and Snow World admission, and Metro Line 2 tickets are NOT included, with zero partner links. Ice and Snow World operates seasonally (typically late December to late February); book real-name tickets via official channels with your passport and enter around 15:00 for both daylight ice and the 16:00 illumination.",
+      "recommended_duration_min": 270,
+      "walking_distance_km": 4.5,
+      "mobility_mode": "walking_plus_metro",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 1003,
+      "start_point_zh": "道里区兆麟公园（中国冰灯发源地）与防洪纪念塔松花江冰面",
+      "start_point_en": "Zhaolin Park (1963 Ice Lantern Birthplace) & Frozen Songhua Riverfront",
+      "end_point_zh": "松北区哈尔滨冰雪大世界主塔广场与暖屋观景带（地铁 2 号线直达）",
+      "end_point_en": "Harbin Ice and Snow World Main Tower Plaza (Metro Line 2 Direct)",
+      "official_sources": [
+        "https://ice.hrbicesnow.com/post/index/30",
+        "https://www.hrbicesnow.com/",
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.harbin.central_street_sophia.01_saint_sophia_byzantine_exterior",
+      "waypoint_id": "wp_hrb_cds_01",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "saint_sophia_cathedral_1907_cer_byzantine_onion_dome",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 1,
+      "place_id": "pl_hrb_saint_sophia",
+      "candidate_place_id": null,
+      "title_zh": "圣索菲亚教堂广场：1907 中东铁路记忆与远东最大拜占庭红砖绿穹",
+      "title_en": "Saint Sophia Cathedral Square: 1907 Railway Origins & Emerald Byzantine Dome",
+      "summary_zh": "站在漫天白鸽飞旋的索菲亚广场，仰望通高 53.35 米的清水红砖墙与饱满翠绿“洋葱头”主穹顶，追溯 1898 年中东铁路如何让松花江渔村崛起为东西方碰撞的国际商埠，以及教堂从 1907 木构到 1932 砖石重建的沧桑历程。",
+      "summary_en": "Stand on Sophia Square beneath the 53.35-meter emerald onion dome of Saint Sophia Cathedral to trace how the 1898 Chinese Eastern Railway transformed fishing villages on the Songhua River into a cosmopolitan Eurasian crossroads.",
+      "coordinates": {
+        "lat": 45.76818,
+        "lng": 126.62128,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1632027"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "走出地铁 2 号线尚志大街站步入开阔的索菲亚广场，站在喷泉广场南侧正面仰望红砖清水墙与高耸碧绿洋葱头大穹顶时收听。",
+      "walking_cue_en": "Step onto open Sophia Square in Daoli District and stand facing the towering red-brick facade and emerald-green bulbous dome as white pigeons circle overhead.",
+      "script_en": "Welcome to Harbin—China's legendary Ice City perched at forty-five degrees north latitude, where crisp Siberian winter winds meet more than a century of Eurasian architectural drama! Standing right before your eyes across open Sophia Square rises the unmistakable crown jewel of old Harbin: Saint Sophia Cathedral, soaring fifty-three point three five meters into the clear northern sky! Look closely at the striking visual contrast between its warm, unplastered red-brick masonry walls and that colossal emerald-green bulbous onion dome flanked symmetrically by four smaller tented bell-and-chapel roofs! Why does the largest and best-preserved Byzantine-revival Russian Orthodox church building in all of East Asia stand right in the heart of China's Heilongjiang Province? Rewind the clock to 1898, when construction of the giant T-shaped Chinese Eastern Railway—linking Siberia's Trans-Baikal line straight across Manchuria east to Vladivostok and south to Dalian—transformed scattered Songhua River fishing settlements almost overnight into an international railway metropolis where pioneering Chinese merchants lived alongside tens of thousands of Russian engineers, Polish architects, Jewish classical musicians, and diplomatic consulates from nineteen foreign nations! Originally erected in March 1907 as a modest timber military chapel and soon reinforced in masonry, Saint Sophia was expanded across nine years between 1923 and November 1932 by Russian architect Mikhail Matveyevich Oskolkov into the monumental red-brick sanctuary you behold today! Walk a slow circle around the intricate exterior brickwork first, then step toward the west portal to peek inside Harbin's Architectural Art Gallery!",
+      "script_zh": "欢迎来到北纬四十五度的中国“冰城”与世界“音乐之城”——哈尔滨！站在白鸽盘旋的道里区索菲亚广场中央抬头仰望，眼前这座通高五十三点三五米、清水红砖砌筑、顶托硕大翠绿“洋葱头”穹顶的宏伟建筑，正是哈尔滨最无可替代的城市精神图腾——圣索菲亚教堂！初访东北的海外与南方旅人常会惊叹：为什么在中国黑龙江腹地，会完好耸立着远东地区现存规模最宏大的拜占庭复兴式东正教建筑杰作？答案要拨回一八九八年“中东铁路”（东清铁路）动工兴建的历史拐点：这条连接西伯利亚赤塔至海参崴、并南下大连的“丁”字形跨国钢铁大动脉，其铁路工程局总枢纽恰恰设在松花江南岸的哈尔滨！短短二十年间，昔日散落的松花江晒网渔村（满语“哈尔滨”意为晒渔网之场）骤然崛起为华洋杂处、设立十九国领事馆的国际商埠，大批俄国工程师、波兰与犹太建筑师、音乐家与中国闯关东商贾在此汇聚共生。圣索菲亚教堂最早建于一九〇七年三月，初为沙俄步兵师全木结构随军教堂；一九二三年至一九三二年十一月，由俄籍建筑师奥斯科尔科夫主持历时九年扩建为如今恢宏的巨型红砖殿堂！请先绕广场一周细赏四翼钟楼，再移步西门探秘室内的哈尔滨市建筑艺术馆！",
+      "insider_fact_or_story_en": "Begun as a 1907 wooden church and rebuilt in red brick between 1923 and 1932 under architect M. M. Oskolkov, 53.35-meter Saint Sophia fuses Byzantine cross-dome geometry with traditional 17th-century Russian tented ('shatyor') roofs.",
+      "family_kid_hook_en": "Have kids count the shiny green roofs on top of the red-brick castle: one giant 'onion' dome in the middle surrounded by four smaller pointed fairy-tale tent towers where brass bells once rang across town!",
+      "photo_spot_tip_en": "Shoot from behind the curved steel colonnade on Sophia Square either right after fresh snowfall with white pigeons in flight, or at 16:30 winter blue hour when warm floodlights ignite the red bricks against deep indigo sky.",
+      "applicability": {
+        "who": "All visitors to Harbin, architecture lovers, and winter photographers",
+        "when": "Sophia Square open free 24/7; winter dusk lighting starts early around 16:15–16:30",
+        "conditions": [
+          "Exterior square is completely free and 5 minutes' walk from Metro Line 2 Shangzhidajie Station",
+          "Heated underground shopping passages and square cafés nearby offer quick winter warm-up breaks"
+        ],
+        "limitations": [
+          "Audio guide only; optional indoor Harbin Architectural Art Gallery admission ticket (~20 CNY) is NOT included",
+          "At -20°C in January, bare fingers freeze on metal camera bodies in minutes—wear touchscreen liner gloves under windproof mittens"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang Department of Culture and Tourism landmark guide featuring 1907 Saint Sophia Cathedral (Harbin Architectural Art Gallery) and Central Street."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Harbin municipal historical overview of the city's Chinese Eastern Railway urban development and protected architectural heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.02_saint_sophia_interior_gallery",
+      "waypoint_id": "wp_hrb_cds_02",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "saint_sophia_brick_pendentive_vault_harbin_urban_archive",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 2,
+      "place_id": "pl_hrb_saint_sophia",
+      "candidate_place_id": null,
+      "title_zh": "圣索菲亚建筑艺术馆内景：无柱砖砌穹顶力学与老哈尔滨城市底片",
+      "title_en": "Inside Saint Sophia Art Gallery: Soaring Brick Pendentives & Old Harbin Archives",
+      "summary_zh": "步入现辟为国家重点文保单位“哈尔滨市建筑艺术馆”的教堂室内（或从门廊细察拉丁十字砖雕），仰望直径十米、不用一根钢梁托举的拜占庭帆拱穹顶与十六扇高窗天光，品读百年哈尔滨珍贵老照片与室内乐声场。",
+      "summary_en": "Step inside the Harbin Architectural Art Gallery (or admire its carved west portal) to gaze straight up the ten-meter column-free Byzantine brick dome lit by sixteen clerestory windows and historic 1900s city photographs.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "购票步入圣索菲亚教堂室内展厅正中央仰望斑驳苍穹顶（若不入内则在西侧正门火焰形尖券砖雕拱廊前收听）。",
+      "walking_cue_en": "Stand directly beneath the central rotunda inside Saint Sophia's Architectural Art Gallery—or pause right before the flame-arched brick west portal if viewing from outside.",
+      "script_en": "Whether you step right beneath the soaring central rotunda inside the Harbin Architectural Art Gallery or examine its flame-arched west portal from the open square, look closely at the structural masonry miracle holding over sixty tons of brick dome overhead! Built on a compact east-west Latin-cross floor plan capable of holding up to two thousand standing congregants, the entire central hall has ZERO interior columns blocking the vast open floor! How did 1920s artisans suspend a ten-meter-wide dome more than forty meters above the floor using hand-laid red bricks and lime mortar? They turned to classic sixth-century Byzantine pendentive engineering—curving four massive spherical brick triangles inward from four corner piers to transfer crushing vertical weight smoothly outward into thick buttressed exterior walls, pierced around the upper drum by sixteen tall arched clerestory windows that pour golden northern shafts of sunlight straight through the hall! Notice the intentionally preserved, weathered textures of faded mural traces and exposed brick arches overhead: after spending decades hidden completely out of sight behind tightly packed surrounding apartment and warehouse blocks until Harbin cleared an entire city block in 1997 to unveil Sophia Square and celebrate its designation as a Major National Historical and Cultural Site, conservators kept its honest century-old patina intact as a civic architectural museum and resonant chamber-music concert hall! Browse the black-and-white glass-plate photographs of 1910s tramcars and winter horse sleighs, then walk seven hundred meters west to the southern gateway of Central Street!",
+      "script_zh": "无论你购票走进现辟为“哈尔滨市建筑艺术馆”的室内大厅，还是驻足西侧正门火焰形层叠砖雕尖券门廊前细察，请先领略它最震撼的砖石结构力学奇迹！整座大堂平面呈东西向拉丁十字形，早年可同时容纳两千人站立礼拜，大厅中央竟没有立一根遮挡视线的内柱！二十世纪二十年代的工匠究竟如何仅凭红砖与灰浆，在四十余米高空稳稳托起直径达十米的巨型主穹顶？奥秘全在源于六世纪君士坦丁堡的拜占庭“帆拱（Pendentive）”绝技：四道浑厚承重砖拱在四角向上内收成球面三角形过渡带，将穹顶千钧重力均匀传导至四周厚达米余的外墙墩柱之上，鼓座一圈更环开十六扇瘦高采光长窗，让北国斜阳如神圣光束般倾泻而下！抬头看穹顶内壁刻意保留的斑驳历史肌理与残存彩绘痕迹，背后还有一段城市保护佳话：二十世纪下半叶这座国宝曾被四周密集居民楼与仓库严严实实包裹遮挡数十年，直至一九九六年全国重点文保公布后，哈尔滨市于一九九七年毅然拆迁腾退周边街坊开辟出开阔的索菲亚广场，它才得以重现天日，并凭借高耸穹顶绝佳的混响声学成为弦乐室内音乐厅！浏览完老哈尔滨有轨电车与冬季马爬犁的历史影像后，请向西步行约七百米，直抵中央大街南端经纬街起点！",
+      "insider_fact_or_story_en": "Hidden for decades behind crowded warehouse buildings, Saint Sophia was dramatically revealed in 1997 when Harbin demolished surrounding blocks to create Sophia Square and open the National Key Cultural Relic gallery.",
+      "family_kid_hook_en": "Look straight up to the very top of the round ceiling inside—sixteen tall windows ring the dome like a giant crown of light, and there is not a single pole in the middle holding the roof up!",
+      "photo_spot_tip_en": "Inside the rotunda, point an ultra-wide lens straight vertically upward from the center floor medallion to capture the symmetrical sixteen-window brick drum and brass chandelier.",
+      "applicability": {
+        "who": "Visitors entering the Harbin Architectural Art Gallery or admiring the west brick facade",
+        "when": "Gallery typically open daily ~08:30–21:00 (check daily concert schedule notices at the ticket window)",
+        "conditions": [
+          "Compact single-hall interior takes ~25–35 minutes to explore and doubles as a warm indoor break in winter",
+          "Occasional chamber music performances inside require a concert ticket separate from standard daytime gallery viewing"
+        ],
+        "limitations": [
+          "Audio guide only; indoor gallery ticket is NOT included",
+          "Put camera bag/phone in a sealed coat pocket for 3–5 minutes before entering warm indoor halls from -20°C outdoors so lens glass does not instantly fog with condensation"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural tourism documentation on Saint Sophia Cathedral's conversion and preservation as the Harbin Architectural Art Gallery."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal chronicle of Saint Sophia's 1996 National Key Cultural Relic designation and 1997 plaza conservation project."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.03_central_street_south_gate_breadstones",
+      "waypoint_id": "wp_hrb_cds_03",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "zhongyang_dajie_1900_kitaiskaya_1924_granite_breadstones",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 3,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "中央大街南起点与面包石奇话：一银元一块的 1924 年百年花岗岩路",
+      "title_en": "Central Street South Gate: One-Silver-Dollar Granite 'Breadstones' of 1924",
+      "summary_zh": "在经纬街口踏上全长 1450 米的中央大街南起点，追溯它如何从 1898 年运送铁路枕木的泥泞马车道“中国大街”蜕变为远东第一商街，并低头细看 1924 年竖向深埋、单块造价高达一枚银元的八十万块花岗岩“面包石”。",
+      "summary_en": "Step beneath the Jingwei Street archway onto 1,450-meter Central Street—born in 1898 as muddy railway supply tracks named Kitaiskaya ('Chinese Street') and paved in May 1924 with 870,000 granite blocks shaped like rye bread loaves.",
+      "coordinates": {
+        "lat": 45.769847,
+        "lng": 126.613475,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10875064"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "走到中央大街与经纬街交汇的南端起点铁艺牌楼下，低头用脚尖踩一踩脚下大小如俄式小面包的圆润花岗岩方石路面时收听。",
+      "walking_cue_en": "Pause at the wrought-iron southern gateway of Central Street at Jingwei Street, looking straight down at the rounded rectangular granite paving blocks gleaming underfoot.",
+      "script_en": "Step onto the southern starting line of China's grandest European architectural corridor: Zhongyang Dajie, Central Street, stretching one thousand four hundred fifty meters straight north to the Songhua River! Believe it or not, in 1898 this glamorous boulevard began as a rutted, knee-deep mud swamp where Chinese laborers hauled timber ties and iron rails off Songhua River barges to build the Chinese Eastern Railway station—so Russian settlers simply called the muddy cart track Kitaiskaya Street, meaning Chinese Street, officially renamed Central Street in July 1928! Now look straight down beneath your boots before looking up at a single building, because the true treasure of Central Street lies right under your soles! In May 1924, tired of spring mud swallowing horse carriages and early motorcars, municipal engineer Komtrashok oversaw paving the entire avenue with roughly eight hundred seventy thousand solid granite blocks—each chiseled eighteen centimeters deep straight vertically into a crushed-stone bed with only its ten-by-ten-centimeter rounded crown showing on top! Back in 1924, every single granite block cost one whole silver Mexican or Yuan Shikai dollar—enough to buy a hundred pounds of flour—making this literally a street paved in silver! Because a century of iron carriage wheels and winter snowboots polished their rectangular tops plump and glossy like golden Russian rye loaves, Harbiners affectionately nicknamed them Mianbaoshi—Breadstones! Even at minus thirty degrees Celsius they refuse to crack—follow the Breadstones north toward a dazzling Baroque dome!",
+      "script_zh": "跨入经纬街口的铁艺牌楼，你正式踏上了全长一千四百五十米、北抵松花江防洪纪念塔的百年欧陆风情商业步行街——中央大街！很少有人想到，这条繁华绝伦的大道在一八九八年中东铁路初建时竟是一片低洼泥泞的古河道沼泽：大批闯关东华工赶着马车，将江边码头卸下的枕木与钢轨顺着泥辙运往火车站工地，俄国人初称其为“中国大街”，直至一九二八年七月正式定名“中央大街”！在抬头欣赏两侧洋楼之前，请务必先低头端详脚下最富盛名的“面包石”！二十年代初各国洋行银行云集，春秋融雪泥浆没膝；一九二四年五月，在俄籍工程师科姆特拉肖克设计监理下，全街耗用约八十七万块精琢花岗岩方石铺筑：表面虽仅十厘米见方，实则每一块都像坚固石钉般竖向深埋地下达十八厘米！当年每块方石造价竟高达白花花的一块银元，折合当时几十斤上好白面，堪称“用银元铺出来的大街”！历经百年车轮铁蹄与亿万脚步打磨，花岗岩表面圆润微鼓酷似俄式小面包，且抗得住零下三十度严寒冻胀分毫不裂！顺着百年面包石北行，第一座巴洛克杰作就在眼前！",
+      "insider_fact_or_story_en": "Paved in May 1924 with ~870,000 granite blocks sunk 18 cm vertically into the roadbed at a cost of one silver dollar apiece, Central Street's frost-proof cobblestones earned the local nickname 'Breadstones' (Mianbaoshi).",
+      "family_kid_hook_en": "Have kids look down at the little rectangular granite stones—each stone is actually buried standing tall underground like a giant tooth, and 100 years ago just ONE stone cost enough silver to buy a whole sack of flour!",
+      "photo_spot_tip_en": "Crouch low near the southern archway right after evening lights switch on or after light snow dusting so the glossy 1924 granite Breadstones reflect warm golden storefront lights northward.",
+      "applicability": {
+        "who": "All visitors beginning the classic south-to-north architectural walk up Central Street",
+        "when": "Pedestrian street open free 24/7 (converted into China's first major granite heritage pedestrian mall in June 1997); storefronts open ~09:30–21:30",
+        "conditions": [
+          "100% car-free pedestrian avenue from Jingwei Street all the way north to Flood Control Monument",
+          "Metro Line 2 Zhongyangdajie Station sits right along the mid-section if joining or taking a warm transit hop"
+        ],
+        "limitations": [
+          "Snow-dusted 1924 granite Breadstones get polished and slick in winter—wear deep-lugged anti-slip winter snow boots or ice cleats",
+          "Walk south-to-north so your tour builds naturally toward the frozen Songhua River finale"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism profile of 1.4-km Central Street, its 1900 origins, granite breadstone pavement, and four European architectural styles."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Harbin municipal historical record of Central Street's 1924 granite paving and 1997 pedestrianization."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.04_matsura_baroque_education_bookstore",
+      "waypoint_id": "wp_hrb_cds_04",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "former_matsura_company_1909_baroque_dome_eclecticism",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 4,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "原松浦洋行旧址（教育书店大楼）：1909 巴洛克皇冠穹顶与雕塑立面",
+      "title_en": "Former Matsura Building (1909): Central Street's Showstopping Baroque Crown",
+      "summary_zh": "驻足中央大街 120 号（西五道街口）原松浦洋行五层大楼前，仰望整条街最华丽的巴洛克转角高塔穹顶、爱奥尼克双柱与椭圆形牛眼花环窗，掌握一眼认出“巴洛克风格”的三条现场秘诀。",
+      "summary_en": "Stop at the West 5th Street corner before No. 120 Central Street—built in 1909 as the Matsura Department Store—to master Baroque architecture on sight through its crown dome, paired columns, and sculptural cartouches.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "行至中央大街与西五道街十字路口（原教育书店 / 松浦洋行旧址斜对面），抬头仰望这栋五层转角大楼顶端金碧辉煌的巴洛克塔楼穹顶收听。",
+      "walking_cue_en": "Stand kitty-corner across the West 5th Street intersection looking up at the five-story cream-and-gold corner building crowned by Central Street's grandest Baroque cupola.",
+      "script_en": "Stop right across the West Fifth Street intersection and tilt your head high toward the grandest corner cupola on all of Central Street: Number 120, begun in 1909 and expanded by 1918 as the flagship Matsura Foreign Trading Company—long beloved by generations of modern Harbin readers as the historic Education Bookstore Building! Altogether, more than seventy protected European-style heritage buildings line Central Street's granite blocks, earning this avenue the title Open-Air Museum of Three Centuries of Western Architecture—and this single five-story cream-and-gold landmark teaches your eyes how to spot exuberant seventeenth-century Baroque revival design anywhere in three quick seconds! Clue One: look for dramatic three-dimensional light and shadow rather than a calm, flat wall! Notice how paired white classical columns leap forward from the facade to support deeply recessed balconies and broken curved-and-triangular pediments so low northern winter sun carves theatrical shadows across the plasterwork. Clue Two: scan the windows and rooflines for joyful sculptural abundance—oval bull's-eye dormer windows wrapped in plaster floral garlands, scrolled cartouche shields, and rhythmic stone balustrades! Clue Three: follow the chamfered diagonal street corner straight up to that soaring multi-tiered Baroque crown dome, engineered specifically to command all four directions of the crossroads like a Parisian opera pavilion! Step inside its heated ground-floor bookstore arcade for sixty seconds if winter wind nips your cheeks, then walk two short blocks north to Manchuria's most storied Art Nouveau address: the 1913 Modern Hotel!",
+      "script_zh": "行至西五道街与中央大街交汇十字路口，请退到斜对角停步仰望眼前这栋气派非凡的五层米黄色转角巨厦——中央大街一百二十号“原松浦洋行旧址”（几代哈尔滨人记忆里最亲切的教育书店大楼）！全长一点四公里的中央大街共汇集了七十一栋历史保护欧式与仿欧建筑，涵盖十六世纪文艺复兴至二十世纪初新艺术运动整整三百年的西方建筑史谱系；而始建于一九〇九年的这栋大楼，正是整条街体量最宏大、装饰最华丽的“巴洛克风格（Baroque）”教科书代表作！只需记住三个肉眼识别口诀，你就能瞬间化身建筑行家：第一看“凹凸光影”，巴洛克绝不满足于平铺直叙的墙面，成对排列的古典壁柱与挑出阳台制造出强烈的进退起伏，在北国斜阳下投射出戏剧舞台般的明暗对比；第二看“繁复雕花”，墙面窗楣嵌满打破常规的弧形断山花、椭圆形“牛眼窗”、盾牌纹章与饱满麦穗花环浮雕；第三看“转角皇冠”，设计师在十字街口切角处高高托起一座层叠华美的巴洛克高塔穹顶，统领四方街景宛如巴黎歌剧院一角！若冬日寒风凛冽，不妨推门进一楼暖气门厅回暖片刻；接着继续北行两道街，探访传奇满载的新艺术运动地标——马迭尔宾馆！",
+      "insider_fact_or_story_en": "Completed in 1909 (expanded 1918) as the Matsura Department Store, No. 120 Central Street is the avenue's premier Baroque monument, anchoring 71 protected European-style buildings along the 1.45-km street.",
+      "family_kid_hook_en": "Play 'spot the fancy cake frosting' on this five-story building: have kids find the round oval 'bull's-eye' windows wrapped in stone flower wreaths and the giant royal crown tower sitting right on the corner roof!",
+      "photo_spot_tip_en": "Stand on the opposite diagonal corner of West 5th Street using a 24–35mm lens so both wing facades and the central Baroque corner dome fit symmetrically without severe vertical distortion.",
+      "applicability": {
+        "who": "Architecture fans and all Central Street walkers",
+        "when": "Exterior facade illuminated nightly; afternoon sun lights the western corner reliefs cleanly",
+        "conditions": [
+          "Ground-floor cultural/book retail spaces inside heritage buildings along Central Street double as free heated rest stops in sub-zero winter",
+          "Heritage bronze plaque beside the main doorway summarizes building date and architectural style"
+        ],
+        "limitations": [
+          "Upper floors may operate as active commercial/cultural offices—admire architectural interiors respectfully within public retail floors",
+          "Watch overhead eaves in late winter thaw periods if icicle-clearing cordons are posted"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism architectural guide highlighting Baroque, Renaissance, Eclectic, and Art Nouveau landmarks along Central Street."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Harbin municipal inventory of Grade-I protected historic architecture on Central Street including the 1909 former Matsura Building."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.05_madieer_hotel_art_nouveau_popsicle",
+      "waypoint_id": "wp_hrb_cds_05",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "modern_hotel_1913_art_nouveau_kaspe_subzero_popsicle_ritual",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 5,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "马迭尔宾馆（1913）：新艺术运动曲线美学、民国风云与零下二十度吃冰棍",
+      "title_en": "Modern Hotel (Madieer, 1913): Art Nouveau Curves, Espionage & Sub-Zero Popsicles",
+      "summary_zh": "驻足 1906 年法籍犹太富商约瑟·开斯普创建、1913 年落成的“马迭尔宾馆（Modern）”前，赏析挣脱古典束缚的“新艺术运动”柔美弧窗与铁艺女儿墙，重温 1948 新政协筹备风云，体验哈尔滨零下二十度街头啃无包装奶香冰棍的硬核仪式！",
+      "summary_en": "Stand before Joseph Kaspe's 1913 Modern Hotel—transliterated into Chinese as Madieer—to admire sinuous Art Nouveau wrought iron, recall 20th-century political intrigue, and join Harbin's beloved sub-zero cream-popsicle tradition.",
+      "coordinates": {
+        "lat": 45.771228,
+        "lng": 126.613649,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q110110100"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "走到中央大街 89 号（西七道街至西八道街之间）挂着排队长龙的马迭尔冷饮厅窗口与三层砖红米白“马迭尔宾馆”弧形阳台正下方收听。",
+      "walking_cue_en": "Pause at No. 89 Central Street outside the historic three-story Modern (Madieer) Hotel—right where winter crowds queue in puffy coats at the street window for unwrapped cream popsicles.",
+      "script_en": "You have arrived at the undisputed social, artistic, and historical epicenter of old Harbin: Number 89 Central Street, the legendary Madieer Hotel! Say the Chinese syllables Ma-die-er out loud and you can immediately hear its turn-of-the-century French and Russian root word: Modern! Founded in 1906 and opened in grand palatial style in 1913 by Russian-born French-Jewish entrepreneur Joseph Kaspe and architect S. A. Vensan, this luxury complex—complete with hotel suites, cinema, theater, and winter garden dining room—brought pure Paris-and-Moscow Art Nouveau, known in Russian as Stil Modern, straight to the Songhua plains! Compare its brick-and-cream facade right now against the heavy Baroque columns you passed two blocks back: Art Nouveau threw out stiff ancient Greek pillars completely, replacing them with flowing organic plant-stem curves, softly rounded window arches, sculpted female masks, and sinuous wrought-iron balcony railings bending gracefully like iron vines! Throughout the turbulent 1920s, 1930s, and 1940s, the Modern Hotel hosted everyone from Russian bass Feodor Chaliapin to diplomats, wartime intelligence agents, and—in autumn 1948 inside its upstairs suites—key democratic leaders drafting preparations for the 1949 Chinese People's Political Consultative Conference! And look at that cheerful winter queue beside the ground-floor street window: no winter visit to Harbin counts until you bite into an unwrapped Madieer cream popsicle—churned from milk and egg custard since 1906—outdoors at minus twenty degrees Celsius, where the street air itself is colder than any freezer! Cross diagonally next to 1925 Huamei Western Restaurant!",
+      "script_zh": "如果整条中央大街只选一栋最有故事的灵魂建筑，答案毫无疑问是中央大街八十九号——“马迭尔宾馆”！把“马迭尔”连读一遍，正是百年前法语与俄语“摩登（Modern）”的音译！一九〇六年由犹太富商约瑟·开斯普创建、建筑师文桑设计并于一九一三年落成的这座豪华旅馆，集客房、西餐厅、影院与剧场于一身，曾被誉为远东“小凡尔赛宫”！抬头对比它与松浦洋行截然不同的立面——这是哈尔滨保存最经典的“新艺术运动”建筑杰作：它彻底抛弃古典希腊罗马柱式与三角山花，改用如藤蔓水波般柔美流畅的曲线窗楣、圆润挑台与蜿蜒铸铁护栏，洋溢着二十世纪初挣脱传统的自由浪漫！百年间无数风云在此激荡：国际歌剧巨星夏里亚宾等名流曾在此驻足，一九四八年秋多位民主人士更下榻于此共商新政协筹备大计！再看宾馆一侧排起长龙的外卖小窗——来哈尔滨最硬核的冬日仪式就在这里：在零下二十多度寒风里，买一支连纸包装都省去、装在敞口箱里售卖的百年奶香“马迭尔冰棍”边走边吃，因为冬季大街本身就是天然超级冰柜！接着请移步斜对面的百年俄式老字号华梅西餐厅！",
+      "insider_fact_or_story_en": "Opened in 1913 by Joseph Kaspe in sinuous Art Nouveau ('Stil Modern') style, the Modern (Madieer) Hotel hosted 1948 New CPPCC preparatory delegates and still sells its 1906-recipe unwrapped custard popsicles outdoors at -25°C.",
+      "family_kid_hook_en": "Ask kids where the freezer plug is for the famous Madieer popsicle stand outside—there isn't one in winter, because Harbin's outdoor air is way colder than your kitchen freezer at home!",
+      "photo_spot_tip_en": "Hold a classic pale-yellow Madieer popsicle in the foreground blurred slightly against the curved Art Nouveau wrought-iron balconies and golden dusk lights of the 1913 Modern Hotel.",
+      "applicability": {
+        "who": "Every visitor walking Central Street",
+        "when": "Facade and street popsicle window open daily into late evening; summer evenings often feature free live balcony chamber music on the second-floor terrace",
+        "conditions": [
+          "Look for the official historic Madieer Cold Drinks window directly built into the ground floor of No. 89 Madieer Hotel",
+          "Important sub-zero safety tip: let icy popsicles warm on your lips a second—never press wet tongue directly onto frozen metal spoons or railings!"
+        ],
+        "limitations": [
+          "Audio guide only; popsicles, bakery items, and hotel dining are NOT included and carry zero merchant kickbacks",
+          "Hotel guestroom corridors upstairs are restricted to registered hotel guests"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism guide featuring Madieer Hotel's Art Nouveau architecture and century-old Madieer popsicle heritage on Central Street."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Harbin municipal historical record of the 1913 Modern (Madieer) Hotel and its 1948 revolutionary political history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.06_huamei_1925_russian_culinary_heritage",
+      "waypoint_id": "wp_hrb_cds_06",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "huamei_1925_mars_cafe_dalieba_russian_chinese_culinary_fusion",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 6,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "华梅西餐厅与 1925 俄侨味觉记忆：大列巴、红菜汤与哈尔滨老式西餐史",
+      "title_en": "Huamei 1925 & Russian Émigré Flavors: Giant Dalieba Bread, Kvass & Borscht",
+      "summary_zh": "走过中央大街 112 号始创于 1925 年的“华梅西餐厅”（原俄侨马尔斯西餐茶食店）面包窗口前，闻着桦木炭火三次发酵烘烤的“大列巴”麦香，解码中东铁路如何塑造出中国独树一帜的哈尔滨俄式西餐与格瓦斯饮食文化。",
+      "summary_en": "Pause outside No. 112 Central Street—founded in 1925 as the Russian Mars Café and now Huamei Western Restaurant—where two-kilogram 'Dalieba' sourdough loaves, fermented bread kvass, and Harbin borscht chronicle a century of Eurasian table culture.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "来到马迭尔宾馆斜对面中央大街 112 号“华梅西餐厅”米白色折衷主义门脸与飘出浓郁酸香麦芽味的面包外卖窗前收听。",
+      "walking_cue_en": "Cross diagonally to No. 112 Central Street outside Huamei Western Restaurant, right where the warm aroma of giant round sourdough loaves wafts onto the cobblestones.",
+      "script_en": "Breathe in that warm, nutty aroma of toasted hops, malt, and sourdough drifting across the frosty granite cobblestones outside Number 112 Central Street! Founded in 1925 by Russian entrepreneur Grigoryevitch as the Mars Western Confectionery and Tea Room—and renamed Huamei in the 1950s—this cream-white eclectic three-story landmark stands among China's oldest continuously operating Russian-style Western restaurants! Even if you are not pausing for a full sit-down meal inside its ornate upstairs neo-Baroque and Russian classicist dining halls, peer right through the steaming street-side bakery window to read Harbin's living Eurasian table history in a single glance! Those colossal round loaves as big around as an automobile steering wheel—weighing up to two full kilograms apiece—are called Dalieba, cheerfully combining the Chinese word Da for big with the Russian word Khleb for bread! Introduced over a century ago by Chinese Eastern Railway master bakers so track crews and winter travelers could carry dense, triple-hop-fermented birchwood-baked sourdough that stayed fresh for weeks without molding, Dalieba pairs across Harbin family tables with ruby-red beef-and-cabbage Borscht gently adapted to Chinese palates, smoky Lithuanian-style Churin garlic red sausage, braised beef in clay pots, and sparkling amber Kvass fermented directly from toasted Dalieba crusts! Nowhere else in China did local grandparents grow up spreading butter on Russian sourdough and humming accordion waltzes alongside Northeastern pork dumplings! Continue north up Central Street next to spot stately Renaissance symmetry!",
+      "script_zh": "从马迭尔宾馆斜穿两步来到中央大街一百一十二号“华梅西餐厅”门前，一股浓郁醇厚的啤酒花发酵麦香瞬间钻进鼻腔！这座米白色三层折衷主义建筑的前身，是一九二五年俄国侨民格里戈里耶维奇创办的“马尔斯西餐茶食店”，至今已走过整整一个世纪，是中国北方历史最悠久的俄式西餐活化石之一！即便你此刻不进厅堂正餐，单是透过街边热气腾腾的面包外卖窗，就能一眼读懂中东铁路如何重塑了一座中国城市的味觉基因：你看那一只只直径堪比汽车方向盘、重达四斤的巨型圆形黑麦酸面包，名字极富中俄混血幽默感——“大列巴”（汉语的“大”直接加上俄语面包“Хлеб”的音译“列巴”）！百年前铁路筑路工与远行商旅在严寒野外需要耐储存干粮，俄国面包师遂用酒花三次发酵、硬杂木炭火慢烤出外壳微焦坚硬、内芯酸香紧实的大列巴，切片涂黄油配哈尔滨红肠，放上半个月也不坏；用烤焦的大列巴面包干二次发酵，又酿成了哈尔滨街头人手一瓶的琥珀色气泡饮料“格瓦斯”！再加上用本地甜脆圆白菜与番茄牛尾慢炖改良的哈尔滨“红菜汤”、罐焖牛肉，构成了全中国独一份将俄式家常西餐融入寻常百姓年夜饭的冰城饮食奇观！闻过百年麦香，请继续向北步入文艺复兴建筑群路段！",
+      "insider_fact_or_story_en": "Harbin's iconic 2-kg round 'Dalieba' bread fuses the Chinese word 'Da' (big) with Russian 'Khleb' (bread), while 'Kvass'—a lightly fermented malt-and-bread soda—comes straight from 1900s railway bakery traditions.",
+      "family_kid_hook_en": "Show kids the giant round 'Dalieba' bread loaves in the bakery window—one single loaf is bigger than a basketball and weighs as much as a newborn puppy!",
+      "photo_spot_tip_en": "Capture the vintage gold Cyrillic-and-Chinese signage and warm bakery steam billowing into frosty winter air outside No. 112 Central Street.",
+      "applicability": {
+        "who": "Food history enthusiasts and walkers along mid-Central Street",
+        "when": "Street bakery window opens morning through evening; dining rooms experience peak queues at 11:30–13:30 and 17:00–19:30",
+        "conditions": [
+          "Street-facing bakery window sells takeaway mini-loaves and pastries without waiting for indoor restaurant seating",
+          "Completely flat pedestrian stroll northward"
+        ],
+        "limitations": [
+          "Full 2-kg Dalieba loaves are dense, heavy, and tangy sourdough—try a small sliced portion or pastry roll first if travelling light",
+          "Audio guide only; zero commercial restaurant endorsement or commission"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism guide citing Huamei Western Restaurant and Russian-style culinary traditions along Central Street."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal intangible cultural heritage overview of Harbin's traditional Russian-style bakery and Western culinary history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.07_renaissance_facades_open_air_museum",
+      "waypoint_id": "wp_hrb_cds_07",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "central_street_renaissance_rusticated_stone_four_styles_summary",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 7,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "原妇儿商店与秋林道里分行群：文艺复兴三段式立面与四大建筑流派总检阅",
+      "title_en": "Renaissance Bank & Department Facades: Reading 300 Years of European Style",
+      "summary_zh": "行至中央大街北段原秋林洋行道里分行、原妇儿商店（协和银行旧址）一带，掌握沉稳庄重的“文艺复兴式”粗石底座三段立面特征，一眼贯通中央大街文艺复兴、巴洛克、折衷主义与新艺术运动四大流派。",
+      "summary_en": "Walk Central Street's northern merchant row past former Renaissance-revival bank and trading facades to spot rusticated stone bases and classical pediments—completing your field guide to all four European styles on one avenue.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿中央大街继续向北走过西十道街至西十三道街路段（原妇儿商店 / 原道里秋林商行建筑群前），观察一楼仿厚重粗石块砌筑、二三楼严整对称的文艺复兴立面时收听。",
+      "walking_cue_en": "Stroll north between West 10th and West 13th Streets, looking at the stately symmetrical three-part facades with heavy rusticated ground-floor stonework.",
+      "script_en": "As you stroll north between West Tenth and West Thirteenth Streets toward the river breeze, look closely at the calm, dignified facades of historic trading houses and banks like the former Women and Children's Emporium and the former Daoli Churin Branch—built between 1915 and the 1920s in stately Italian Renaissance Revival style! Notice how instantly different their personality feels compared with Baroque exuberance or Art Nouveau curves: Renaissance Revival craves mathematical calm, horizontal balance, and rock-solid financial trust! Check three unmistakable hallmarks from bottom to top: a heavy ground floor scored horizontally to imitate massive Florentine palazzo stone blocks, a middle piano nobile story of evenly spaced round-arched or triangular-pedimented windows separated by classical pilasters, and a crisp projecting roof cornice crowning the skyline cleanly! Pause right here in the middle of the Breadstones and celebrate what your eyes can now decode effortlessly along this single one-point-four-kilometer street: sixteenth-century Renaissance balance right beside you, seventeenth-century Baroque drama back at Matsura's dome, nineteenth-century Eclecticism freely mixing Classical and Russian motifs at Huamei, and early-twentieth-century Art Nouveau iron vines at the Modern Hotel! Why did exiled Russian and European architects build with such nostalgia here between 1900 and 1930? Because far across Siberia from St. Petersburg, Odessa, and Paris, carving familiar stone cornices onto Manchurian streets rebuilt memories of home! Walk straight out the northern underpass next to meet the mighty Songhua River!",
+      "script_zh": "继续沿着面包石向北走入西十道街至西十三道街路段，道路两侧的原道里秋林洋行旧址、原协和银行（老妇儿商店大楼）等一批建于一九一五年至二十年代的保护建筑，又展现出一种截然不同的庄重沉稳气质——这便是中央大街四大建筑流派中历史渊源最早的“文艺复兴式（Renaissance）”立面！请用刚练就的眼力自下而上观察它的经典“水平三段式”法则：底层墙面刻意用深凹横缝模仿意大利佛罗伦萨宫殿厚重粗犷的“粗面石工”底座，给人稳如泰山的银行信誉感；二三层主体按严格几何对称比例排列半圆拱窗与古典三角窗楣，辅以端庄的科林斯或爱奥尼克壁柱；最顶端则收以简洁有力的水平挑出檐口，绝不堆砌夸张炫技的曲线！站在北段街心回望整条一点四公里的长街，你已在短短半小时步行中，把西方建筑三百年的演化史诗现场检阅了一遍：十六世纪文艺复兴的理性对称、十七世纪巴洛克（松浦洋行）的华丽穹顶、十九世纪折衷主义（华梅西餐厅）的博采众长，直至二十世纪初新艺术运动（马迭尔宾馆）挣脱古典束缚的自然铁艺曲线！当年远离圣彼得堡、巴黎与华沙的各国流亡建筑师们，正是把对故土文明的乡愁一砖一石镌刻在了松花江南岸！穿过前方北端广场，巍峨的防洪纪念塔与万里松花江即将豁然现身！",
+      "insider_fact_or_story_en": "Central Street's 71 historic buildings compress 300 years of European architectural evolution—Renaissance Revival, Baroque, 19th-century Eclecticism, and early-20th-century Art Nouveau—onto a single 1,450-meter granite boulevard.",
+      "family_kid_hook_en": "Turn architecture spotting into a 60-second scavenger hunt on this block: first person to point out a triangle roof over a window (Renaissance!), a curvy iron vine balcony (Art Nouveau!), and a round dome wins!",
+      "photo_spot_tip_en": "Look back south down the center of Central Street from near West 12th Street so rows of warm yellow and cream European cornices converge symmetrically down the granite corridor.",
+      "applicability": {
+        "who": "All walkers approaching the northern riverfront end of Central Street",
+        "when": "Open free 24/7; daytime oblique sun brings out the three-tier Renaissance stonework joints clearest",
+        "conditions": [
+          "Pedestrian underpass at the northern terminus of Central Street leads safely beneath Youyi Road straight onto Flood Control Monument Square without crossing winter traffic",
+          "Heated underground passage shops offer convenient restrooms before stepping onto the windy riverfront"
+        ],
+        "limitations": [
+          "Wind chill increases sharply once you emerge north of Youyi Road onto the open Songhua River bank—zip up collars and pull down earflaps before exiting the underpass",
+          "Underpass stairs can carry tracked-in snow; hold the handrails"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism summary of Central Street's 75 European/imitation-European buildings spanning Renaissance, Baroque, Eclectic, and modern styles."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal architectural heritage protection chronicle of Central Street Historic Cultural Block."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.08_flood_control_monument_stalin_park",
+      "waypoint_id": "wp_hrb_cds_08",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "flood_control_monument_1958_bakish_li_guangyao_songhua_embankment",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 8,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "哈尔滨防洪纪念塔与斯大林公园：1957 抗洪史诗与中苏建筑师合璧丰碑",
+      "title_en": "Flood Control Monument & Stalin Park: The 1958 Greco-Roman Riverfront Beacon",
+      "summary_zh": "步出中央大街最北端人民广场，仰望高 22.5 米、环抱二十根科林斯罗马柱半圆回廊的“防洪胜利纪念塔”，看塔身刻下的 1932 与 1957 历史最高洪水位线，读懂俄裔建筑师巴吉斯与中国建筑师李光耀的联手杰作。",
+      "summary_en": "Emerge at the northern climax of Central Street onto the Songhua River embankment before the 22.5-meter Flood Control Victory Monument, co-designed in 1958 by Harbin-born Russian architect Bakish and Chinese architect Li Guangyao.",
+      "coordinates": null,
+      "trigger_radius_m": 70,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "穿过友谊路地下通道登上中央大街北端终点开阔江畔广场，站在二十根白色古典立柱呈半圆形环抱的“防洪胜利纪念塔”正前方收听。",
+      "walking_cue_en": "Emerge from the Youyi Road pedestrian underpass onto the wide riverside square facing the 22.5-meter cylindrical Flood Control Monument framed by its semicircular Roman colonnade.",
+      "script_en": "Central Street opens dramatically onto the boundless horizon of the Songhua River right at this white granite beacon: the Harbin People's Flood Control Victory Monument, rising twenty-two point five meters above the embankment! Walk close enough to inspect the horizontal water-level lines marked directly on the lower tower base—and shiver at the geography they reveal! Because old Daoli commercial district sat on low alluvial floodplains, whenever late-summer monsoons swelled the Songhua River, raging water stood HIGHER than the streets of Central Street behind you! In 1932 a catastrophic flood inundated downtown Harbin by boat; then in September 1957, when an even higher record crest of one hundred twenty point three zero meters threatened to drown the entire city, hundreds of thousands of citizens and soldiers fought shoulder-to-shoulder day and night raising earth-and-sandbag dikes to save Harbin! Completed on October 1, 1958 in just months to immortalize that triumph, the monument itself is a poignant symbol of Harbin's multicultural soul: it was co-designed by Chinese architect Li Guangyao together with Mikhail Petrovich Bakish—a gifted Russian neoclassical architect born and raised right here in Harbin—pairing heroic socialist-realist bronze reliefs atop the shaft with a graceful semicircular colonnade of twenty seven-meter-tall Corinthian Roman columns! Turn right along tree-lined Stalin Park embankment next for an easy eight-hundred-meter riverside walk east to the very iron bridge that gave birth to modern Harbin!",
+      "script_zh": "走出友谊路地下通道，视野豁然洞开——全长一千四百五十米的中央大街在此与浩瀚的松花江壮丽相拥，正前方拔地二十二点五米高的乳白色圆柱高塔与半圆形罗马柱廊，便是哈尔滨第二座城市徽标：“哈尔滨人民防洪胜利纪念塔”！请走近塔座细看下方清晰标注的几道历史最高洪水位刻度线，你会瞬间倒吸一口凉气：原来你刚刚漫步的繁华道里区中央大街地势极低，一九三二年特大洪水曾冲决堤防，让整条中央大街水深数米、行船渡人；一九五七年九月，松花江再次暴涨至创纪录的一百二十点三零米高水位（江面足足高出身后街道一人多高！），全市数十万市民与子弟兵昼夜死守江堤筑起百里人墙，终于力挽狂澜保住城市安澜！一九五八年十月一日落成的这座纪念塔，更凝结着一段哈尔滨独有的跨国建筑情缘：它由中国第二代建筑大师李光耀与生于哈尔滨、长于哈尔滨的俄裔新古典主义建筑师巴吉斯（M. P. Bakish）联袂设计——下段采用二十根高七米的古罗马科林斯式立柱围成优雅半圆回廊（象征二十年代以来人民不屈的抗洪岁月），塔身浮雕与塔顶工农兵知识分子群像则洋溢着昂扬的时代力量！沿着两侧绿树江堤“斯大林公园”向东漫步约八百米，前方那座横跨大江的钢铁巨桥，正是哈尔滨现代城市诞生的原点！",
+      "insider_fact_or_story_en": "Built in 1958 to commemorate defeating the 120.30-meter 1957 Songhua River flood—higher than nearby Central Street's pavement—the monument was co-designed by Chinese architect Li Guangyao and Harbin-born Russian architect M. P. Bakish.",
+      "family_kid_hook_en": "Find the 1957 high-water mark carved onto the monument base and compare it against your own height—during the big flood, river water outside the levee was higher than people's heads on the street behind you!",
+      "photo_spot_tip_en": "Step inside the curved shadow of the twenty Corinthian columns shooting diagonally upward toward the 22.5-meter tower shaft against bright blue northern sky.",
+      "applicability": {
+        "who": "All visitors completing Central Street and transitioning onto the Songhua River embankment",
+        "when": "Open free 24/7; sunset over the western Songhua River bend bathes the white Corinthian colonnade in rose-gold light",
+        "conditions": [
+          "Free open civic plaza connecting Central Street directly to Stalin Park and the frozen winter Songhua River carnival",
+          "Flat riverside promenade runs straight east ~800 meters along Stalin Park to the 1901 Binzhou Railway Bridge"
+        ],
+        "limitations": [
+          "Exposed riverside wind chill can feel 8–10°C colder than sheltered Central Street—keep scarf/mask over cheeks and nose in winter",
+          "Embankment steps descending onto winter river ice can be slick; use designated nonslip carnival ramps only"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism guide covering Flood Control Monument at the northern end of Central Street and the Songhua River waterfront."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal history of the 1957 Songhua flood defense and 1958 Flood Control Victory Monument."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.central_street_sophia.09_binzhou_1901_railway_bridge_finale",
+      "waypoint_id": "wp_hrb_cds_09",
+      "tour_id": "tour_hrb_central_street_sophia",
+      "domain": "audio_guides",
+      "subtopic": "binzhou_railway_bridge_1901_cer_first_songhua_bridge_finale",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 9,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "1901 滨洲铁路桥（中东铁路老江桥）收官：催生哈尔滨诞生的第一根钢铁脐带",
+      "title_en": "1901 Binzhou Railway Bridge Finale: The Steel Span That Birthed Modern Harbin",
+      "summary_zh": "踏上始建于 1900 年、1901 年通车的松花江第一座跨江大桥“中东铁路松花江大桥（滨洲铁路桥）”步行栈道，触摸铆钉纵横的百年钢铁桁架与透明玻璃观江窗，在高速高铁新桥与百年老桥并肩跨江的时代交响中圆满收官。",
+      "summary_en": "Step onto the riveted steel trusses of the 1901 Binzhou Railway Bridge—the very first bridge ever built across the Songhua River, retired in 2014 as a pedestrian heritage park right alongside its modern high-speed rail successor.",
+      "coordinates": {
+        "lat": 45.785,
+        "lng": 126.618597,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15934729"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "沿斯大林公园江堤东行约十分钟登上鹅黄色铆钉钢桁架“滨洲铁路桥（老江桥）”南端步行入口，透过桥面局部钢化玻璃窗俯瞰江水或厚冰，并侧望旁边疾驰而过的高铁新桥收听终章。",
+      "walking_cue_en": "Walk ten minutes east along the riverside park onto the riveted steel trusses of the 1901 Binzhou Railway Bridge—now a free pedestrian walkway—looking out at the new high-speed rail bridge running parallel beside it.",
+      "script_en": "Reach out a gloved hand and feel the heavy hot-driven iron rivets holding these yellow-grey diamond-lattice steel trusses together high above the Songhua River: you are standing directly on the one-thousand-fifteen-meter steel umbilical cord that brought modern Harbin into existence! Begun in May 1900 and opened to roaring steam locomotives in October 1901 under chief Polish-Russian bridge engineer Stanislaw Kerbedz as the First Songhua River Bridge of the Chinese Eastern Railway—known affectionately to every local Harbin generation simply as Lao Jiangqiao, the Old River Bridge—this nineteen-span granite-pier masterpiece explains WHY Harbin sits right here on the map of Northeast Asia! Railway surveyors selected this exact river crossing where the wide Songhua channel narrowed over solid bedrock, instantly triggering the birth of timber docks, flour mills, railway workshops, Central Street, and Saint Sophia Cathedral just behind your shoulders! For one hundred thirteen unbroken years—through late-Qing imperial twilight, turbulent world wars, and minus-thirty-five-degree Siberian winters—freight and passenger trains rattled faithfully across these European-rolled steel girders until rail operations officially retired in 2014! Rather than scrapping a single historic truss, Harbin conserved the entire 1901 bridge as a free open-air pedestrian railway heritage park inlaid with thick tempered-glass viewing windows looking straight down onto the flowing water or winter ice sheet—while barely sixty meters east, sleek white high-speed bullet trains streak silently across its modern sister rail bridge! Two bridges, two centuries, one indomitable northern river city!",
+      "script_zh": "请伸出手隔着手套触摸身边纵横交错的粗大铁铆钉与菱形钢桁架——你此刻踏上的这座全长一千零一十五米的钢铁巨构，正是孕育并决定了现代哈尔滨地图坐标的“城市出生脐带”：始建于一九〇〇年五月、一九〇一年十月正式通车的“中东铁路松花江第一大桥”（今称滨洲铁路桥，老哈尔滨人代代唤作“老江桥”）！为什么一百二十多年前哈尔滨会在这一湾江岸平地崛起？只因当年波兰裔桥梁总工程师克尔贝兹在此勘测到松花江河床收窄、花岗岩基岩坚实，拍板在此架设全线第一座跨江铁路钢桥——先有了眼前这座十九孔石墩钢梁大桥与造桥码头，才随之诞生了身后的火车站、面粉厂、中央大街与圣索菲亚教堂！从蒸汽机车轰鸣的晚清民国，到抗战烽火与共和国建设岁月，这座钢铁老兵在零下三十度极寒与惊涛骇浪中连续服役整整一百一十三年，直至二零一四年光荣退役！令人欣慰的是，哈尔滨完整保留了百年铆钉钢梁与铁轨枕木，将其改造为免费开放的跨江历史文化步行桥并嵌入透明观江玻璃栈道；而就在东侧仅六十米外，一列列洁白复兴号动车组正呼啸飞越崭新的松花江高铁特大桥！一老一新双桥并肩卧波，为你的百年欧陆哈尔滨之旅奏响最壮阔的收官交响！",
+      "insider_fact_or_story_en": "Engineered by Stanislaw Kerbedz and opened in October 1901 as the first bridge ever built across the Songhua River, the 1,015-meter riveted-steel Binzhou Railway Bridge served trains for 113 years until retiring in 2014 as a free pedestrian park.",
+      "family_kid_hook_en": "Peek straight down through the thick glass windows set right between the old wooden train tracks on the bridge deck—in winter you look down onto giant sheets of white river ice, and right next door real bullet trains zoom past!",
+      "photo_spot_tip_en": "Stand centered inside the repeating X-shaped riveted yellow-grey steel trusses at golden hour for an iconic vanishing-point perspective stretching straight across the Songhua River.",
+      "applicability": {
+        "who": "All travelers concluding the Central Street & Chinese Eastern Railway heritage walk",
+        "when": "Pedestrian bridge deck open free daily; winter sunset and evening truss illumination are spectacular",
+        "conditions": [
+          "Free public pedestrian walkway spanning all 1,015 meters across the Songhua River to Songbei District (you only need to walk 150–250m out onto the south spans for the best views)",
+          "Easy taxi pickup or walk back to Metro Line 2 Renmin Square / Zhongyangdajie stations"
+        ],
+        "limitations": [
+          "Mid-river crosswinds on the open steel deck are fierce in January—do not attempt a full 1-km winter crossing without full face and ear protection",
+          "Glass floor viewing panels can be snow-covered immediately after heavy blizzards"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang cultural tourism guide featuring the historic Chinese Eastern Railway Bridge (Binzhou Railway Bridge) beside Stalin Park and Central Street."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal historical record of the 1901 CER Songhua River Bridge and its preservation as a National Key Cultural Relic pedestrian walkway."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.01_zhaolin_park_1963_ice_lantern_birthplace",
+      "waypoint_id": "wp_hrb_ice_01",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "zhaolin_park_1963_birthplace_of_modern_chinese_ice_lantern_art",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 1,
+      "place_id": "pl_hrb_central_street",
+      "candidate_place_id": null,
+      "title_zh": "兆麟公园冰灯发源地：从松花江渔民“水桶冻冰灯”到 1963 首届冰灯游园会",
+      "title_en": "Zhaolin Park Prelude: How Frozen Water Buckets Sparked a Global Ice Revolution in 1963",
+      "summary_zh": "在紧邻中央大街东侧一街之隔的“兆麟公园”启程，回溯北方渔民农家“水桶冻壳插蜡烛”的古老防风智慧，如何在 1963 年元宵节化作中国第一届现代冰灯游园会，进而点燃 1985 国际冰雪节的星星之火。",
+      "summary_en": "Begin one block east of Central Street at historic Zhaolin Park—where humble fishermen's bucket-frozen candle lanterns blossomed in February 1963 into China's very first modern Ice Lantern Garden Party.",
+      "coordinates": {
+        "lat": 45.775358,
+        "lng": 126.617192,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q9398160"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "站在道里区森林街与友谊路交汇的“兆麟公园”北门中国冰灯艺术发源地纪念标志前（紧邻松花江畔），回望这片孕育哈尔滨冰雪奇迹的摇篮收听。",
+      "walking_cue_en": "Pause at the northern entrance of Zhaolin Park along Youyi Road—just one block east of Central Street's riverfront—where winter ice lanterns first lit up modern China in 1963.",
+      "script_en": "Before you marvel at thirty-meter-tall glowing ice castles across the river at Harbin Ice and Snow World later this afternoon, pause right here at quiet Zhaolin Park just one block east of Central Street—because every single modern ice festival on planet Earth owes a debt to what happened inside these park gates in February 1963! Where did Chinese ice lanterns originally come from? Centuries ago along the frozen Songhua River, winter fishermen and horse-cart drivers needed windproof lanterns that howling minus-thirty-degree blizzards could not blow out. Their ingenious solution cost zero coins: fill a wooden bucket with river water, leave it outdoors for two hours until the outer shell freezes four centimeters thick while the core remains liquid, dump out the unfrozen water center, and pop a burning tallow candle inside that crystal-clear ice cylinder! During the lean winter of early 1963, Harbin municipal leaders and local artists proposed turning bitter sub-zero cold from a hardship into civic joy—mobilizing teachers, sculptors, and park workers in just days to carve over a thousand glowing ice lanterns and miniature pagodas wired with electric bulbs for the First Harbin Ice Lantern Garden Party on Lantern Festival night! Over two hundred fifty thousand bundled-up citizens poured happily through these gates! By January 5, 1985, Zhaolin Park's annual tradition launched the official Harbin International Ice and Snow Festival—still celebrated right here with free classic ice-carving displays every winter! Cross Youyi Road north now onto the frozen Songhua River itself!",
+      "script_zh": "在今天下午过江仰望冰雪大世界数十米高的摩天冰城堡之前，我们一定要先从紧邻中央大街东侧一街之隔的“兆麟公园”开启寻根之旅——因为震撼全球的哈尔滨现代冰雪艺术史，第一粒火种正是一九六三年二月在这座城市公园里点燃的！中国北方最早的民间“冰灯”源于百年前松花江冬捕渔民与赶马车夫的防风智慧：零下三十度暴风雪夜纸糊灯笼一吹就灭，聪明的东北人便打一木桶江水放在院外冻上一两个钟头，待桶壁结出四五厘米厚的透明冰壳而桶心尚未冻透时倒出中间活水，脱模扣出空心冰罩再插进一支蜡烛——任凭八级寒风也吹不灭的晶莹“喂马冰灯”便诞生了！一九六三年元宵节前夕，哈尔滨在简朴岁月中化严寒为欢乐，组织园林工人与美术教师短短数日用桶冻冰与天然江冰雕琢出千余盏内置电灯泡的冰花冰塔，在兆麟公园成功举办“首届哈尔滨冰灯游园会”，吸引二十五万市民扶老携幼涌入赏灯！一九八五年一月五日，首届“中国·哈尔滨国际冰雪节”亦由此盛大启幕，至今每年冬季园内仍免费展出传统冰雕竞赛佳作。现在请向北跨过江堤，亲自踩上冰封千里的松花江面！",
+      "insider_fact_or_story_en": "Evolving from fishermen's windproof bucket-frozen candle shells, Zhaolin Park hosted China's 1st modern Ice Lantern Garden Party in February 1963 and anchored the founding of the Harbin International Ice and Snow Festival on January 5, 1985.",
+      "family_kid_hook_en": "Explain the 200-year-old fisherman's magic trick to kids: freeze a bucket of water halfway, pour the liquid middle out, and boom—you made an unmeltable crystal-ice lantern shield for a candle!",
+      "photo_spot_tip_en": "During January and February, pop ten meters inside Zhaolin Park's free gates to photograph delicate award-winning small-scale crystal ice carvings up close before tackling giant monuments later.",
+      "applicability": {
+        "who": "Travelers curious about the cultural roots of Harbin's ice-lantern tradition before crossing to Sun Island and Ice and Snow World",
+        "when": "Park open free daily; traditional Ice Lantern Art Fair displays inside typically run late December through February",
+        "conditions": [
+          "Located 300 meters east of Flood Control Monument along Youyi Road",
+          "Free park admission provides an intimate contrast to massive Songbei mega-parks"
+        ],
+        "limitations": [
+          "Outside peak winter months (March–November), Zhaolin Park is a leafy urban park without ice sculptures",
+          "Keep hands off delicate competition carvings—warm glove contact melts fine ice filigree"
+        ]
+      },
+      "official_sources": [
+        "https://www.harbin.gov.cn/",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal cultural history chronicling Zhaolin Park's 1963 1st Harbin Ice Lantern Garden Party and 1985 Harbin International Ice and Snow Festival."
+        },
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang winter tourism heritage guide covering Daoli riverfront landmarks and ice-lantern culture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.02_frozen_songhua_river_carnival",
+      "waypoint_id": "wp_hrb_ice_02",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "frozen_songhua_river_meter_thick_ice_sheet_winter_folk_play",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 2,
+      "place_id": "pl_hrb_songhua_ice_carnival",
+      "candidate_place_id": null,
+      "title_zh": "冰封松花江面与冰雪嘉年华：一米厚天然冰盖上的东北冬日狂欢",
+      "title_en": "Walking the Frozen Songhua River: One-Meter-Thick Ice & Winter Folk Games",
+      "summary_zh": "从防洪纪念塔北侧安全栈道步入封冻厚达一米以上的松花江江心（松花江冰雪嘉年华开放区），体验脚踩奔流大江之上的奇妙失重感，认识抽冰尜、爬犁、冰帆与严守安全围栏的江冰铁律。",
+      "summary_en": "Step down the official embankment ramp right onto the frozen Songhua River—locked beneath over a meter of solid winter ice—where spinning wooden 'bingga' ice tops, horse sleighs, and hovercrafts turn a mighty waterway into Harbin's civic playground.",
+      "coordinates": null,
+      "trigger_radius_m": 90,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "由防洪纪念塔北侧官方防滑通道步入围栏以内的“松花江冰雪嘉年华”冰封江面（非冬季冰封期请在江堤防洪塔观景台远眺江面收听）。",
+      "walking_cue_en": "Walk down the official non-slip embankment ramp north of Flood Control Monument directly onto the cordoned Songhua River Ice and Snow Carnival deck (or listen from the river terrace outside mid-winter freeze).",
+      "script_en": "Take one cautious, Penguin-shuffle step forward and pause to let your brain absorb where you are standing: right out on the middle of Manchuria's mighty Songhua River! Every summer, thousand-ton cargo barges and passenger ferries churn across five hundred meters of deep green water right beneath your boots; yet from late November through late February, relentless Siberian cold fronts plummeting between minus twenty and minus thirty-five degrees Celsius lock the entire river beneath a natural sheet of solid blue-white freshwater ice exceeding eighty centimeters to over one full meter thick! For generations of Northeastern kids and grandparents, freeze-up transforms the river into Harbin's ultimate free winter living room: the Songhua River Ice and Snow Carnival! Listen to that sharp whip-crack echoing across the ice: elders are lashing hand-carved wooden spinning tops called Bingga across frictionless glare ice to stay warm! Watch single-blade wooden ice sleds—called Pali—pushed with twin iron picks, alongside snow-tubing chutes and roaring air-cushion hovercrafts! Two non-negotiable local survival rules keep this thrilling playground safe: first, walk with short flat-footed penguin steps knees slightly bent, never hands shoved deep inside coat pockets; second, stay strictly inside the official flagged safety perimeter of the carnival—never wander toward bridge piers, warm outflow pipes, or late-March thawing edges! Next, let us uncover how crews harvest giant blocks of this exact river ice to build an entire glowing city!",
+      "script_zh": "迈着膝盖微曲的小碎步踏下江堤通道，请先低头跺一跺脚下坚如花岗岩的冰层，感受一下令所有南方与热带旅人心跳加速的奇妙时空错位——你此刻正稳稳站立在宽阔浩荡的松花江江心正上方！要知道盛夏时节，你脚下正是碧波滚滚、千吨轮渡穿梭的主航道；而每年十一月下旬至次年二月下旬，西伯利亚寒流将哈尔滨气温推入零下二十至三十五摄氏度，整条松花江便会冻结出厚达八十厘米至一米以上的天然淡水巨型冰盖！对世世代代哈尔滨人而言，封江就意味着全市最大的露天免费游乐场“松花江冰雪嘉年华”正式开张！听冰面上清脆响亮的啪啪鞭声——那是东北大爷正挥鞭抽打飞速旋转的木制陀螺“冰尜（gá）”；再看双铁钎撑滑的传统木“冰爬犁”、冰上自行车、雪圈滑梯与呼啸盘旋的气垫船，把极寒严冬玩出了热气腾腾的生命力！在冰面尽兴畅玩前，请务必牢记两条保命级本地铁律：第一，学“企鹅步”小步平踏重心前倾，双手千万别插在衣兜里以防滑倒摔伤手腕尾椎；第二，严守安全红线——只能在官方插旗围栏核定冰厚的安全园区内活动，绝不可擅自跨越警戒线靠近桥墩暗流、排口或初春三月开江融冰区！接下来，让我们揭秘脚下这层晶莹江冰是如何变身摩天冰城的！",
+      "insider_fact_or_story_en": "Locking beneath 80–100+ cm of solid freshwater ice from December through February, the Songhua River hosts traditional 'Bingga' (whip-spun wooden ice tops) and 'Pali' (iron-pick ice sleds) right off Central Street.",
+      "family_kid_hook_en": "Teach everyone the Harbin 'Penguin Walk' right now: feet turned slightly outward, tiny flat shuffling steps, arms free outside your pockets like penguin flippers so nobody slips on mirror ice!",
+      "photo_spot_tip_en": "Turn south from 100 meters out on the frozen river ice looking back toward the Flood Control Monument and European skyline of Daoli framed behind colorful ice-sled riders.",
+      "applicability": {
+        "who": "Winter travelers and families experiencing Harbin's frozen river culture",
+        "when": "Frozen river surface opens ONLY during official municipal winter ice-safety window (typically late December to mid/late February; strictly stay on the embankment promenade during autumn freeze-up or March spring thaw!)",
+        "conditions": [
+          "Walking onto the public Songhua River Ice and Snow Carnival zone is free; individual rides (hovercraft, snow tubes, ice sleds) are optional pay-per-ride",
+          "Metro Line 2 Renmin Square Station sits right beside Flood Control Monument for immediate subway boarding afterward"
+        ],
+        "limitations": [
+          "NEVER cross outside official carnival safety fences or step onto uninspected river ice in November or March",
+          "Open river wind chill is extreme—limit continuous exposed ice time to 30–40 minutes before warming up"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang Department of Culture and Tourism seasonal safety and operation announcement for the Songhua River Ice and Snow Carnival."
+        },
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official winter guide pairing Central Street and Flood Control Monument with Songhua River ice activities."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.03_songhua_ice_harvesting_summer_storage",
+      "waypoint_id": "wp_hrb_ice_03",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "songhua_river_toubing_ice_harvesting_and_summer_cold_storage_tech",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 3,
+      "place_id": "pl_hrb_songhua_ice_carnival",
+      "candidate_place_id": null,
+      "title_zh": "松花江千年采冰文化揭秘：头冰开江、20 万方晶冰与“盛夏窖藏存冰”黑科技",
+      "title_en": "Secrets of the Songhua Ice Harvest: Why River Ice Beats Factory Ice & Survives Summer",
+      "summary_zh": "在望向松花江上游采冰区的江畔，揭开两个最令全球游客惊奇的造城秘密：为什么人工制冷厂冻不出冰雪大世界的透明大冰砖？上一年冬天采出的十余万立方米天然江冰又是如何熬过 35℃ 盛夏留到初冬抢工建城的？",
+      "summary_en": "Gaze upstream along the Songhua River to unlock two mind-blowing engineering secrets: why artificial factory ice shatters and turns cloudy, and how Harbin stores 100,000+ cubic meters of crystal river ice outdoors right through 35°C summers!",
+      "coordinates": null,
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "从江面缓步走回人民广场地铁站途中，驻足江堤面向宽阔的松花江上游河道，揭晓哈尔滨每年十二月“采冰节”与跨夏存冰的幕后密码。",
+      "walking_cue_en": "Pause along the river embankment looking upstream across the wide frozen Songhua channel as you walk back toward Metro Line 2 Renmin Square Station.",
+      "script_en": "Look upstream across the vast frozen Songhua channel and solve two mysteries that puzzle engineers from around the world! First: with modern refrigeration everywhere, why does Harbin still send hundreds of ice-harvesters—called Caibingren—out onto the bitter minus-twenty-five-degree Songhua River every December with roaring circular ice-saws and iron chisels to cut more than two hundred thousand cubic meters of natural river ice? Because artificial factory ice freezes fast from all sides in still tanks, trapping millions of tiny air bubbles inside the core so blocks turn milky-white and crack under heavy structural loads! Moving Songhua River water, by contrast, freezes slowly top-down over flowing currents that sweep dissolved air bubbles away—producing one-point-six-meter-long, seven-hundred-kilogram blocks of crystal-clear blue-tinted structural glass strong enough to stack forty meters high! Every early December, Harbin's festive Ice-Harvesting Ceremony celebrates hauling out the auspicious First Ice block with drums and river-chant work songs! Now comes Mystery Two: early December river ice is still thickening, yet construction crews must start laying foundations for Ice and Snow World by early December! Where does that early-December building ice come from? From LAST winter's harvest! Every January, crews stack over one hundred thousand cubic meters of peak-winter blocks outdoors in giant insulated mounds wrapped under nine layers of reflective tarps, straw mats, and airtight thermal blankets—preserving over seventy percent unmelted straight through thirty-five-degree-Celsius July heatwaves without electric freezers! Board Metro Line 2 at Renmin Square now—one quick stop under the river to Sun Island!",
+      "script_zh": "走回人民广场站乘地铁过江前，请面向松花江上游解开两个令全球建筑师惊叹的冰城秘密！第一：现代制冷如此发达，为什么哈尔滨每年隆冬仍要出动数百名采冰工，在零下二十五度江风中用圆盘锯与冰镩从松花江开采逾二十万立方米天然江冰？原因在流体与光学纯度！冷库静水速冻会将大量气泡锁在冰心，浑浊泛白且易脆裂；唯有缓缓流动的松花江活水自上而下慢速结冰，水底暗流带走气泡，切出的七百公斤标准大冰砖才像水晶玻璃般澄澈坚固、足以垒起四十米冰塔！每年十二月初震天响的采冰号子与“采头冰”仪式更是入冬盛典！第二个秘密更神奇：十二月初新冰尚薄，而冰雪大世界十二月上旬就得动工筑塔，头批十多万立方米厚冰从哪来？答案竟是“上一年冬天存下来的老冰”！每年一月冰最厚时，工程师预先采出十余万方极品江冰露天堆成冰山，严密覆盖反光隔热布、稻草帘与岩棉被等九层复合保温层，不用一度制冷电，竟让七成以上巨冰安然熬过三十五度盛夏酷暑留作来年基石！现在请进人民广场站乘地铁二号线，一站穿江直达太阳岛！",
+      "insider_fact_or_story_en": "Because flowing river currents sweep air bubbles away to form crystal-clear structural ice, Harbin harvests 200,000+ m³ from the Songhua each winter—and stores over 100,000 m³ outdoors under nine-layer thermal blankets right through 35°C summers for next December's build!",
+      "family_kid_hook_en": "Quiz kids with this brain-teaser: how do you keep 100,000 giant ice blocks from melting outdoors all summer long in July without plugging in a refrigerator? Wrap the whole ice mountain in a nine-layer giant thermos blanket!",
+      "photo_spot_tip_en": "Capture the golden low-angle winter sun glinting across the wide frozen expanse of the Songhua River right before descending into warm Metro Line 2 Renmin Square Station.",
+      "applicability": {
+        "who": "All visitors transferring from Daoli's southern riverfront across the Songhua River to Songbei's snow and ice parks",
+        "when": "Harbin Metro Line 2 operates daily year-round, offering the fastest, warmest sub-river transfer in -25°C winter",
+        "conditions": [
+          "Board Metro Line 2 northbound at Renmin Square Station: 1 stop to Sun Island Station (太阳岛), 2 stops to Ice and Snow World Station (冰雪大世界)",
+          "Use the heated subway ride to unzip your heavy down collar briefly so you do not sweat inside thermal base layers!"
+        ],
+        "limitations": [
+          "Audio guide only; Metro Line 2 fare (payable via Alipay/WeChat transport QR or station ticket machines) is NOT included",
+          "Never visit active industrial upstream ice-quarrying haul zones without official organized event access—heavy cranes and open water cuts operate there"
+        ]
+      },
+      "official_sources": [
+        "https://www.hrbicesnow.com/",
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+        "https://www.harbin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "Harbin Ice and Snow World Co., Ltd.",
+          "tier": "S1",
+          "excerpt": "Official Harbin Ice and Snow World corporate and heritage portal detailing the annual December Songhua River Ice-Harvesting Festival and insulated year-round ice storage technology."
+        },
+        {
+          "url": "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+          "publisher": "People's Government of Heilongjiang Province",
+          "tier": "S1",
+          "excerpt": "Official provincial report on Songhua River natural ice masonry and main-tower topping-out construction at Harbin Ice and Snow World."
+        },
+        {
+          "url": "https://www.harbin.gov.cn/",
+          "publisher": "Harbin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal overview of Harbin's intangible winter ice-harvesting culture and Metro Line 2 winter tourism corridor."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.04_sun_island_snow_expo_physics",
+      "waypoint_id": "wp_hrb_ice_04",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "sun_island_1989_international_snow_sculpture_expo_sintered_snow_physics",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 4,
+      "place_id": "pl_hrb_sun_island_snow_expo",
+      "candidate_place_id": null,
+      "title_zh": "太阳岛国际雪雕艺术博览会：从 1989 雪博会到“白昼看雪、入夜看冰”的美学密码",
+      "title_en": "Sun Island Snow Sculpture Expo: How Powdery Snow Becomes 30-Meter Marble",
+      "summary_zh": "在地铁 2 号线太阳岛站步出，探访始创于 1988–1989 冬的全国雪雕艺术发源地“太阳岛雪博会”，揭开为什么松软天然雪造不出三十米巨型主塑、人工高压制雪“烧结硬化”如何雕出汉白玉质感的大师杰作。",
+      "summary_en": "Step out at Sun Island—home since winter 1988–1989 to China's flagship International Snow Sculpture Art Expo—to learn why natural snowflakes crumble and how high-pressure compacted artificial snow carves like Carrara marble.",
+      "coordinates": {
+        "lat": 45.788611,
+        "lng": 126.585833,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1960102"
+      },
+      "trigger_radius_m": 85,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "在地铁 2 号线太阳岛站出站来到太阳石广场（可购票入雪博会主塑区，或远眺洁白雪雕群与松北湿地林海后继续一站地铁直抵冰雪大世界），在晴日阳光下收听。",
+      "walking_cue_en": "Step out at Metro Line 2 Sun Island Station onto Sun Stone Square—either entering the Snow Expo or pausing at the island gateway before riding one more metro stop west to Ice and Snow World.",
+      "script_en": "Stepping out onto tree-lined Sun Island—named after a traditional Manchu word meaning golden sandflat fish and immortalized across China as a summer resort island since the early twentieth century—you stand at the birthplace of China's monumental snow-carving art! Launched in the winter of 1988 to 1989, the Harbin Sun Island International Snow Sculpture Art Expo paired with ice lanterns across the water to coin Harbin's classic daytime-and-nighttime golden rule: Admire pure white snow sculptures under bright daytime sun on Sun Island; marvel at neon-lit crystal ice castles at dusk in Ice and Snow World! Have you ever tried packing cold dry winter snow into a snowball and watched it crumble like dry sugar? How on Earth do international snow-sculpting masters carve thirty-meter-high, hundred-meter-wide snow symphonies with overhanging wings and delicate eyelashes that stand for two months without collapsing? Here is the materials-science secret: natural fallen snowflakes are too airy and fragile! Instead, snowmakers blast atomized Songhua water through high-pressure snow cannons at sub-zero temperatures to create dense micro-crystals, pack them inside towering wooden timber molds with hydraulic rammers, let pressure-sintering bond every ice grain solid as white chalkstone over several days, then peel the wooden boards away and carve top-down on scaffolding with snow shovels and fine rasps! Hop back onto Metro Line 2 one quick stop west—arrival time around 15:00 puts you right at the gates of Harbin Ice and Snow World!",
+      "script_zh": "从地铁二号线太阳岛站出站，清朗冬日阳光洒在苍松白桦林间——这片二十世纪初便已是中东铁路侨民盛夏避暑胜地的江心沙洲，自一九八八至一九八九年冬创办首届“太阳岛国际雪雕艺术博览会（雪博会）”以来，便确立了哈尔滨经典的“日夜双绝”审美法则：白天在灿烂阳光下看太阳岛纯白圣洁的雪雕光影，傍晚去冰雪大世界看流光溢彩的琉璃冰城！在北方捏过雪球的朋友都知道，零下二十多度的天然干雪松散如白砂糖根本团不紧；那各国雪雕大师如何雕出高达三十余米、长逾百米，连飞扬衣袂与睫毛都悬空不塌的巨型主雪塑？秘密全在“高压制雪烧结术”！大型雪雕绝不用蓬松自然落雪，而是用高压造雪机在严寒中将净水雾化成高密度细微雪晶，分层填入数十米高的巨型木模具箱内机械夯实；静置数日后，雪晶颗粒在高压下发生物理“烧结”重新结晶连成一体，拆模后整块雪坯坚硬细腻堪比汉白玉，雕塑家再自上而下用铁锹与齿刮刀精雕细刻！现在请掐准下午三点前后的黄金时段，乘地铁二号线向西仅坐一站直抵“哈尔滨冰雪大世界”！",
+      "insider_fact_or_story_en": "Founded in winter 1988–1989, Sun Island Snow Expo uses high-pressure machine-made snow compacted inside giant timber formwork so ice-grain sintering hardens the snow mass into carvable chalk-like blocks up to 30+ meters tall.",
+      "family_kid_hook_en": "Tell kids giant snow sculptures are made just like sandcastles at the beach—builders pack super-dense snow inside giant wooden boxes several stories tall, take off the wooden walls, and carve giant snowy dragons and castles from the top down!",
+      "photo_spot_tip_en": "Always photograph pure white snow sculptures under clear blue sky with side sunlight (10:00–14:30) and dial camera exposure compensation +0.7 EV so bright snow stays crisp white rather than dull grey.",
+      "applicability": {
+        "who": "Daytime sculpture admirers pairing Sun Island Snow Expo with afternoon/evening entry into Harbin Ice and Snow World",
+        "when": "Snow Expo operates seasonally ~late December through February (~09:00–17:00 best daylight viewing); outside winter, Sun Island operates as a green wetland park",
+        "conditions": [
+          "Metro Line 2 Sun Island Station sits right at the scenic entrance, only 1 metro stop (3 minutes) east of Ice and Snow World Station",
+          "Wear UV sunglasses on sunny winter days to prevent snow-glare eye fatigue"
+        ],
+        "limitations": [
+          "Audio guide only; Sun Island Snow Expo admission ticket is NOT included (if short on time or arriving after 14:30, listen here during transit and head straight into Ice and Snow World next stop)",
+          "Do not climb snow sculpture plinths"
+        ]
+      },
+      "official_sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml",
+        "https://www.news.cn/local/20251227/4077d12f929d4e6dad4e979ca4a032b3/c.html"
+      ],
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml",
+          "publisher": "Heilongjiang Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang Department of Culture and Tourism visitor guide to Sun Island International Snow Sculpture Art Expo."
+        },
+        {
+          "url": "https://www.news.cn/local/20251227/4077d12f929d4e6dad4e979ca4a032b3/c.html",
+          "publisher": "Xinhua News Agency",
+          "tier": "S2",
+          "excerpt": "Official Xinhua report on the opening, scale, and snow-sculpture craftsmanship of Harbin's Sun Island Snow Expo."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.05_ice_snow_world_1999_millennium_origin",
+      "waypoint_id": "wp_hrb_ice_05",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "harbin_ice_and_snow_world_1999_millennium_founding_million_sqm_evolution",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 5,
+      "place_id": "pl_hrb_ice_snow_world",
+      "candidate_place_id": null,
+      "title_zh": "哈尔滨冰雪大世界入园序幕：从 1999 跨世纪创举到百万平米世界最大冰雪王国",
+      "title_en": "Entering Harbin Ice and Snow World: From 1999 Millennium Boldness to World Record Scale",
+      "summary_zh": "从地铁 2 号线冰雪大世界站直抵检票口踏入园区，回顾 1999 年冬为迎接千禧年如何在松花江荒滩上用十五天奇迹筑起首届冰雪大世界，并历经二十七载成长为吉尼斯认证全球面积最大的百万平方米冰雪主题乐园！",
+      "summary_en": "Pass the passport gates into Harbin Ice and Snow World to hear how an audacious December 1999 millennium celebration on barren Songhua sandbars grew across twenty-seven editions into the world's largest million-square-meter ice metropolis.",
+      "coordinates": {
+        "lat": 45.777949,
+        "lng": 126.556376,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10895490"
+      },
+      "trigger_radius_m": 95,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "在下午 14:30–15:15 之间由地铁 2 号线冰雪大世界站出站验护照入园，迎面第一眼望见晶莹剔透如水晶丛林般的白昼巨型冰建群时收听。",
+      "walking_cue_en": "Scan your passport through the Harbin Ice and Snow World entry plaza around 15:00 in late-afternoon daylight, pausing at your first breathtaking view of towering translucent blue-white ice palaces.",
+      "script_en": "Welcome inside the Guinness World Record holder for the largest ice-and-snow theme park on planet Earth: Harbin Ice and Snow World! Arriving right now in crisp mid-afternoon daylight hands you a visual privilege evening-only visitors miss completely: look at how low northern sunlight pierces straight through meter-thick walls of pure Songhua River ice, turning towering cathedrals, pagodas, and city gates into translucent pale-sapphire crystal! How did Harbin leap from modest park lanterns in 1963 to building an entire million-square-meter metropolis out of three hundred thousand cubic meters of ice and snow every single December? Rewind to autumn 1999, right on the eve of the global year-2000 millennium! Bold Harbin designers asked an audacious question: instead of squeezing small ice sculptures inside downtown Zhaolin Park, what if the entire city mobilized ten thousand builders out onto a vast open Songhua River sandbar to construct a life-size fantasy city of ice ships, mazes, and palaces to welcome the twenty-first century? Skeptics thought freezing winds and sheer scale made it impossible—yet in December 1999, tens of thousands of workers, soldiers, and students labored round the clock to open the First Harbin Ice and Snow World, drawing over a million ecstatic visitors that very first winter! Relocated permanently to its spacious home right here west of Sun Island, every annual edition invents a brand-new architectural layout that will never exist identically twice! Walk straight toward the soaring Main Tower ahead!",
+      "script_zh": "欢迎步入吉尼斯世界纪录认证“全球规模最大的冰雪主题乐园”——哈尔滨冰雪大世界！特意选择下午三点前后的晴朗白昼入园，让你拥有了纯夜场游客绝对错失的视觉特权：快看北国低角度斜阳穿透一米厚的松花江天然冰墙，拔地数十米的冰宫、冰塔与飞檐尚未点亮一盏彩灯，便已在湛蓝天幕下折射出浅蓝宝石与羊脂白玉般的通透质感！从一九六三年兆麟公园小冰灯，哈尔滨究竟如何跨入总占地一百万平方米、总用冰用雪量高达三十万立方米的巨构时代？历史转折点发生在一九九九年冬天：为迎接人类迈入两千年的千禧盛典，哈尔滨人跳出市区公园围墙的束缚，直接在宽阔无垠的松花江沙洲荒滩上调集上万名建设者，用真冰真雪平地筑起一座可登临穿行的全尺寸奇幻冰城！在一九九九年十二月刺骨严寒中，万名冰建工匠昼夜奋战建成首届“哈尔滨冰雪大世界”，单季接待突破百万人次一战成名！此后园区永久定址太阳岛西侧松北现址，历经二十七届迭代升级，每年冬天都由建筑团队推倒重来设计全新主题版图——你眼前的整座水晶帝国，是地球上只存在七十天、绝不重复的孤本艺术！现在请迈向园区中央擎天而立的最高主塔！",
+      "insider_fact_or_story_en": "Born in December 1999 on Songhua River sandbars to celebrate the Year 2000 Millennium, Harbin Ice and Snow World has expanded over 27 editions to ~1,000,000 m² using ~300,000 m³ of ice and snow—rebuilt from a completely new blueprint every winter.",
+      "family_kid_hook_en": "Tell kids they are walking inside a real-life Frozen ice kingdom the size of 140 soccer fields—and every single castle, tower, and wall gets built brand-new in 15 days every December!",
+      "photo_spot_tip_en": "Shoot daylight silhouettes between 15:00 and 15:45 placing the low afternoon sun directly BEHIND translucent ice walls so natural golden sunbeams glow straight through the blue river ice.",
+      "applicability": {
+        "who": "All winter visitors entering Harbin Ice and Snow World",
+        "when": "Seasonal winter opening (~mid/late December to late February, typically 10:00–22:00; entering at 14:30–15:00 captures both crystal daylight and the ~16:00 full illumination)",
+        "conditions": [
+          "Direct indoor exit from Harbin Metro Line 2 Ice and Snow World Station leads straight to the real-name passport entry gates",
+          "Stick an adhesive chemical warmer pad onto the back of your smartphone BEFORE stepping outdoors so -25°C lithium battery drop does not shut your phone off!"
+        ],
+        "limitations": [
+          "Audio guide only; Harbin Ice and Snow World admission ticket (~328 CNY standard adult; verify current season) is NOT included",
+          "Park is closed March through early December (an indoor Four-Seasons Fantasy Ice Pavilion operates separately off-season)"
+        ]
+      },
+      "official_sources": [
+        "https://ice.hrbicesnow.com/post/index/30",
+        "https://www.hrbicesnow.com/",
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://ice.hrbicesnow.com/post/index/30",
+          "publisher": "Harbin Ice and Snow World Official Scenic Portal",
+          "tier": "S1",
+          "excerpt": "Official Harbin Ice and Snow World visitor guide covering seasonal ticketing, passport real-name entry, and Metro Line 2 access."
+        },
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "Harbin Ice and Snow World Co., Ltd.",
+          "tier": "S1",
+          "excerpt": "Official historical chronicle of Harbin Ice and Snow World from its 1999 Millennium founding to its million-square-meter Guinness World Record scale."
+        },
+        {
+          "url": "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+          "publisher": "People's Government of Heilongjiang Province",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang Government announcement on the 27th Harbin Ice and Snow World scale, main tower completion, and opening hours."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.06_main_tower_water_welding_led_engineering",
+      "waypoint_id": "wp_hrb_ice_06",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "ice_tower_masonry_pure_water_freeze_welding_cold_led_lighting",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 6,
+      "place_id": "pl_hrb_ice_snow_world",
+      "candidate_place_id": null,
+      "title_zh": "冰雪之冠主塔工程学：不用一颗铁钉，纯水“浇冻焊接”与冷光源如何筑起四十米高塔？",
+      "title_en": "Main Ice Tower Engineering: Water-Freeze Welding & Cold-LED Architecture",
+      "summary_zh": "仰望园区核心制高点——高达四十余米的巨型冰雪主塔，彻底拆解冰建筑师的两大绝技：零下二十度如何用清水作“水泥砂浆”实现无缝冰块焊接？埋在冰心里的数万米灯带又为何丝毫不融化冰墙？",
+      "summary_en": "Stand beneath the 40-plus-meter centerpiece Main Ice Tower to uncover two structural marvels: how liquid water acts as instant sub-zero 'mortar' welding 700-kg ice blocks stronger than stone, and how cold-cathode LEDs glow inside solid ice without melting a drop.",
+      "coordinates": null,
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "走到全园中心广场最高耸的标志性“主塔”正前方（退后约五十米可收全塔尖），贴近观察旁边任一冰墙砖缝里嵌入的灯槽与冰晶结合面时收听。",
+      "walking_cue_en": "Stand on the central axis plaza facing the soaring 40-meter centerpiece Main Tower, then step close to any nearby ice wall to examine its crystal-welded joints and embedded light grooves.",
+      "script_en": "Stand back fifty paces on the central axis plaza and crane your neck all the way up the park's forty-plus-meter centerpiece Main Tower—soaring as tall as a fifteen-story apartment building and stacked from tens of thousands of cubic meters of pure Songhua River ice! Step close to any nearby ice wall for ten seconds and solve two engineering riddles that baffle first-time visitors! Riddle One: you will not find a single iron nail, concrete mortar joint, or external steel frame holding normal two-story ice walls together—so what glues seven-hundred-kilogram slippery ice blocks into windproof towers? Liquid water! Masons plane every ice block dead-level with razor blades, stack them in staggered bricklayers' bond, and ladle fresh cold water straight into the millimeter-thin seam! At minus twenty degrees Celsius, that thin film of water flash-freezes in seconds, crystallizing the molecules of upper and lower blocks into one monolithic sheet of solid ice stronger at the seam than the block itself! For forty-meter megatowers, inner concealed steel safety cores researched with Harbin Institute of Technology engineers guarantee typhoon-grade wind stability! Riddle Two: how do hundreds of thousands of glowing lights buried INSIDE solid ice walls burn for ten hours every night without melting the ice from within? Early 1960s incandescent bulbs generated heat, followed by fluorescent tubes—today, low-voltage smart LED strips encased inside waterproof silicone channels emit near-zero thermal heat while computer controllers paint sixteen million shifting colors straight through crystal river ice! Head toward the giant Ferris wheel and Super Ice Slide next!",
+      "script_zh": "请退后五十步站在园区中央广场抬头仰望这座直刺苍穹的核心地标——通高逾四十米（足足堪比十五层摩天高楼）、单塔用冰量上万立方米的巨型“冰雪主塔”！不妨走近身旁任一晶莹冰墙贴近细看十秒钟，你就能亲手破译两项令外行惊叹的冰建硬核工程学！第一问：中小型冰城堡不用一颗铁钉、不抹一铲水泥，重达七百公斤的滑溜大冰砖靠什么牢牢粘合抗住塞外狂风？答案竟是最寻常的“清水”！冰建砌筑工先用锋利冰铲将冰砖上下接触面刨得水平如镜、按建筑错缝咬合叠放，随后提桶往毫米级的砖缝里浇入冷水——在零下二十多度的凛冽严寒中，液态水膜在短短数秒内瞬间急冻结晶，把上下冰砖从分子层面牢牢“焊接”成浑然一体的整块巨冰，冻合接缝处的抗拉强度甚至高于冰块本体（而四十余米高的超级主塔内部更由哈尔滨工业大学冰雪结构团队精确计算，隐蔽嵌入高强钢结构安全骨架确保万无一失）！第二问：冰墙内部密密麻麻嵌着数十万米彩灯每晚长明，为何不会把冰墙从内部烤化？早年白炽灯发热较大，如今全园早已升级为全密封防水硅胶冷光源智能 LED 灯带——工作发热近乎为零，在冰块砌筑时预先刨槽埋入冰心，由电脑主控幻化出千万种流光色彩！接着请望向西侧高耸天际的雪花摩天轮与超级大滑梯！",
+      "insider_fact_or_story_en": "Structural engineers from Harbin Institute of Technology pioneer the park's megatower safety standards, pairing sub-zero liquid-water 'freeze-welding' masonry with zero-heat waterproof silicone LED channels milled directly inside every ice block.",
+      "family_kid_hook_en": "Show kids the invisible seams between two huge ice bricks—instead of cement, builders just splash cold water between the bricks and -20°C winter air welds them together tighter than superglue in ten seconds!",
+      "photo_spot_tip_en": "Stand right along the main central plaza axis at 15:50 just before full dusk lighting so you can shoot a dramatic 'before-and-after' pair of the 40-meter Main Tower in pale daylight blue and neon night glory ten minutes apart!",
+      "applicability": {
+        "who": "All visitors exploring the central monumental plaza of Harbin Ice and Snow World",
+        "when": "Seasonal winter hours (15:30–16:30 transitions from structural ice transparency into full LED light-show choreography)",
+        "conditions": [
+          "Wide compacted-snow pedestrian avenues surround the Main Tower with anti-slip grit pathways",
+          "Heated indoor rest pavilions and hot-drink stations ring the perimeter of the central plaza"
+        ],
+        "limitations": [
+          "Visitors are prohibited from climbing un-railed decorative ice plinths or pulling exposed electrical conduit trunks behind walls",
+          "Cold air pools noticeably around dense ice-castle corridors—pop into a heated pavilion every 45 minutes"
+        ]
+      },
+      "official_sources": [
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+        "https://www.hrbicesnow.com/",
+        "https://ice.hrbicesnow.com/post/index/30"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+          "publisher": "People's Government of Heilongjiang Province",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang Government report on the Main Tower structural topping-out and ice-construction engineering at Harbin Ice and Snow World."
+        },
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "Harbin Ice and Snow World Co., Ltd.",
+          "tier": "S1",
+          "excerpt": "Official technical and cultural history of Harbin Ice and Snow World's ice masonry and smart LED cold-lighting systems."
+        },
+        {
+          "url": "https://ice.hrbicesnow.com/post/index/30",
+          "publisher": "Harbin Ice and Snow World Official Scenic Portal",
+          "tier": "S1",
+          "excerpt": "Official visitor guide to main park zones and monument viewing safety."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.07_super_ice_slide_snowflake_ferris_wheel",
+      "waypoint_id": "wp_hrb_ice_07",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "super_ice_slide_500m_chutes_and_120m_snowflake_ferris_wheel",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 7,
+      "place_id": "pl_hrb_ice_snow_world",
+      "candidate_place_id": null,
+      "title_zh": "超级冰滑梯与 120 米雪花摩天轮：五百米纯冰极速俯冲与云端暖舱俯瞰",
+      "title_en": "500-Meter Super Ice Slide & 120-Meter Snowflake Ferris Wheel",
+      "summary_zh": "来到全园人气王“超级大滑梯”与高达 120 米的巨型“雪花摩天轮”脚下，了解二十余条长达五百米的全冰滑道如何每日手工刨光修护，以及恒温加热摩天轮吊厢如何在百米高空纵览松花江两岸夜景（两项体验均随景区入园大票免费开放，按现场规则预约排队）。",
+      "summary_en": "Stand before the park's two blockbuster attractions—the 500-meter multi-lane Super Ice Slide and the 120-meter heated Snowflake Ferris Wheel—both included in park admission via official in-park queue reservation.",
+      "coordinates": null,
+      "trigger_radius_m": 95,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "走到园区西北部高耸入云的 120 米巨型“雪花摩天轮”与欢呼声此起彼伏的“超级大滑梯”终点缓冲区旁收听。",
+      "walking_cue_en": "Walk over to the northwestern thrill zone where sledders shoot out of the 500-meter Super Ice Slide right beneath the towering 120-meter Snowflake Ferris Wheel.",
+      "script_en": "Listen to the shrieks of pure delight echoing out of those polished crystal troughs right in front of you! You are looking at the two most sought-after attractions in all of winter China: the five-hundred-meter-plus Super Ice Slide and the one-hundred-twenty-meter-tall Snowflake Ferris Wheel! Look first at the engineering behind that colossal slide ramp: upgraded in recent seasons to more than twenty parallel chutes carved entirely out of solid river-ice U-channels over five hundred meters long, riders sit atop specially weighted sled boards and rocket down gentle banked turns at exhilarating bobsled speeds while glowing ice arches flash past on both sides! Every single night after closing, dedicated ice-maintenance artisans inspect every meter of all twenty-plus tracks with hand planes and warm-water misting to keep every curve glass-smooth and safely banked! Towering directly overhead turns the giant Snowflake Ferris Wheel—standing one hundred twenty meters tall, equivalent to a forty-story skyscraper, and operating year-round with heated, climate-controlled glass cabins! If you snag an official in-park QR queue slot—remember, BOTH the Super Ice Slide and the Ferris Wheel are included at zero extra charge inside your standard park ticket, so never pay any unauthorized scalper—riding to the top apex hands you a breathtaking aerial panorama across the glowing million-square-meter ice kingdom and the frozen Songhua River back to downtown Harbin! Stroll over next to the quiet mastery of the International Ice Sculpture Competition Zone!",
+      "script_zh": "听耳畔此起彼伏的欢呼尖叫声——你已来到整个中国冬季旅游界当之无愧的“顶流人气双子星”：超长“超级冰滑梯”与高达一百二十米的“雪花摩天轮”脚下！先看眼前宛如数条水晶巨龙顺坡蜿蜒而下的超级冰滑梯：近年全面扩容升级至二十余条并行纯冰滑道，单条滑道全长突破五百米！整条U形滑槽由一块块厚实松花江冰砖精密拼接打磨成微倾护壁弯道，坐上专用防撞滑板从高台俯冲而下，耳边风声呼啸、两侧霓虹冰拱如时空隧道般飞掠而过，足足滑行近一分钟仍意犹未尽！为了保障绝对安全顺滑，每天深夜闭园后，专门的“修道冰匠”都要顶着严寒逐米检查二十多条滑道，用手工推刨与温水补缝将磨损冰面重新抛光如镜！再抬头仰望直插云霄的巨型“雪花摩天轮”：总高达一百二十米（足有四十层摩天楼高！），辐条构成巨大的六瓣雪花灯阵，更贴心的是每一只全景轿厢内部均配备独立恒温暖风空调！特别提醒各位海外与自由行旅客一条重要权益规则：超级冰滑梯与雪花摩天轮均已随冰雪大世界标准入园大票免费开放，入园后只需按官方小程序分时预约领号排队即可体验，切勿轻信任何非官方付费代排！现在请移步静谧精湛的“国际冰雕比赛区”，近距离鉴赏冰雕大师的刀尖绝技！",
+      "insider_fact_or_story_en": "Upgraded to 20+ parallel pure-ice chutes stretching over 500 meters alongside a 120-meter Snowflake Ferris Wheel equipped with heated cabins, both headline rides are included in standard admission via official in-park QR time-slot queuing.",
+      "family_kid_hook_en": "Check the minimum height marker posted at the Super Ice Slide entrance first—while older kids and parents love the 500-meter bobsled rush, younger tots have dozens of gentler mini-ice slides scattered all around the castle plazas with zero wait!",
+      "photo_spot_tip_en": "Step back across the west plaza right as dusk falls so the glowing six-petal LED snowflake pattern across the 120-meter Ferris wheel frames behind the illuminated castle spires.",
+      "applicability": {
+        "who": "Thrill-seekers, aerial photographers, and families inside Harbin Ice and Snow World",
+        "when": "Seasonal winter park hours; in-park QR queue releases fill rapidly right on the hour—check official WeChat mini-program immediately after scanning through the park gate",
+        "conditions": [
+          "Both rides are included free with park entry; Super Ice Slide enforces strict height/age/health safety limits posted at the queue entrance",
+          "Heated indoor waiting corridors cover much of the upgraded Super Ice Slide queue ramp"
+        ],
+        "limitations": [
+          "If Super Ice Slide QR slots are full, enjoy the dozens of open no-wait medium ice slides around the park rather than wasting 2+ hours of precious blue-hour light in standby queues",
+          "Remove loose scarves or dangling camera straps before riding any ice slide"
+        ]
+      },
+      "official_sources": [
+        "https://ice.hrbicesnow.com/post/index/30",
+        "https://www.hrbicesnow.com/",
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://ice.hrbicesnow.com/post/index/30",
+          "publisher": "Harbin Ice and Snow World Official Scenic Portal",
+          "tier": "S1",
+          "excerpt": "Official Harbin Ice and Snow World ride guidelines confirming Super Ice Slide and 120m Snowflake Ferris Wheel inclusion and safety height/health rules."
+        },
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "Harbin Ice and Snow World Co., Ltd.",
+          "tier": "S1",
+          "excerpt": "Official engineering overview of the 120-meter Snowflake Ferris Wheel and 500-meter multi-lane Super Ice Slide."
+        },
+        {
+          "url": "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+          "publisher": "People's Government of Heilongjiang Province",
+          "tier": "S1",
+          "excerpt": "Official provincial highlight of the 27th edition's expanded Super Ice Slide lanes and heated queuing upgrades."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.08_international_ice_carving_craft_cold_safety",
+      "waypoint_id": "wp_hrb_ice_08",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "international_ice_sculpture_competition_chisels_and_arctic_layering_science",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 8,
+      "place_id": "pl_hrb_ice_snow_world",
+      "candidate_place_id": null,
+      "title_zh": "国际冰雕精品赛区与极寒防冻秘籍：扁铲、三角刀上的镂空毫巅艺术",
+      "title_en": "International Ice Sculpture Competition Zone: Chisel Mastery & -25°C Survival",
+      "summary_zh": "驻足汇聚全球数十国顶尖雕塑家的“国际冰雕比赛获奖作品区”，细看没有内嵌灯管的天然冰块如何靠电锯开坯、平铲抛光与三角刀反刻出羽毛花瓣般的悬浮效果，并掌握户外极寒不冻脚、相机不起雾的科学法则。",
+      "summary_en": "Inspect the unlit crystal masterpieces of the International Ice Sculpture Competition Zone—where sculptors from thirty-plus nations carve gossamer feathers and lace out of raw Songhua blocks—alongside battle-tested -25°C warmth & camera protection science.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "走进园区主道旁成排陈列各国参赛国旗铭牌的单体“国际冰雕比赛精品区”，凑近细看完全不嵌入内部彩灯管、纯靠外部投光与冰体镂空雕刻的精致作品时收听。",
+      "walking_cue_en": "Step into the International Ice Sculpture Competition gallery row marked by national-team plaques, looking closely at single-block crystal carvings lit purely from outside rather than embedded tubes.",
+      "script_en": "After towering castles wired with neon LEDs, step closer to these two-meter pedestals lined with plaques from Russia, Canada, Japan, France, Mongolia, and China in the Harbin International Ice Sculpture Competition Zone! Notice immediately what is MISSING inside every single prize-winning sculpture here: zero internal light tubes and zero steel supports! Under strict international competition rules, two-artist teams receive identical raw blocks of bubble-free Songhua River ice and just three sub-zero days to transform solid ice into gravity-defying ballet dancers, galloping horses, or fluttering phoenix feathers thin enough to read through! Look closely at the chisel marks to decode the four-tool sculptor's kit: electric chainsaws rough out bold silhouettes first; razor-sharp flat steel chisels—called Bianchan—shave outer curves glass-clear; V-grooved triangular gouges carve white frosted hairlines inside transparent wings so frosted lines catch light against invisible clear ice; and a quick brush of liquid water fuses delicate outstretched fingers right onto midair! While admiring how sculptors work outdoors for eight hours at minus twenty-five degrees, check your own sub-zero comfort kit right now: wiggle your toes inside wool socks to keep blood flowing, never wear sweat-trapping cotton against bare skin, and remember one golden camera rule before ducking into a warm dumpling hall—seal cold cameras or phones inside a dry zip-bag or deep coat pocket BEFORE crossing the heated doorway so warm humid indoor air condenses on the outside of the bag instead of fogging inside your lens!",
+      "script_zh": "看过了恢宏壮丽的内透彩灯巨型冰堡，请一定放慢脚步走进陈列着中、俄、加、法、日、蒙等数十国参赛队铭牌的“国际冰雕比赛精品区”——真正行家看门道的艺术殿堂就在这里！请凑近半米仔细观察这些两三米高的获奖孤品，你会立刻发现它们与旁边大冰楼最本质的区别：冰体内部绝不埋设一根灯管，也绝不允许暗藏半寸钢筋支架！按照严苛的国际冰雕赛事规则，各国两人一组的大师必须在短短三天极寒户外赛期内，仅用几块无气泡松花江天然原冰完成极限镂空创作！仔细端详冰面刀痕即可看懂冰雕师随身四件套绝技：先用电链锯大刀阔斧切出动态大轮廓；再用宽刃锋利的“平口冰铲”将受光面推刨得如水晶透镜般通透；最绝的是用V形“三角刀”在透明冰翼背面刻划细密白霜纹理——巧妙利用“透明冰隐形、磨砂纹反光”的光学对比，让凤凰翎羽、少女发丝与镂空蕾丝仿佛脱离重力悬浮在夜空之中！同时请动一动雪地靴里的脚趾活血回暖，并牢记进暖屋喝热饮前的摄影铁律：从零下二十五度室外推门进暖气房前，务必先把冰冷相机或裸露镜头塞进密封塑料袋或外套内兜缓冲，防止室内湿暖空气遇到冰冷镜片瞬间凝结水雾！现在请抬头迎接下午四点的梦幻亮灯时刻！",
+      "insider_fact_or_story_en": "Fine art ice sculptors exploit an optical trick inside bubble-free river ice: shaving outer surfaces mirror-clear makes solid supports visually disappear, while V-gouged frosted grooves scatter white light like floating lace in midair!",
+      "family_kid_hook_en": "Look right THROUGH the clear ice base of a competition sculpture—sculptors polish the clear part so smooth it turns almost invisible, making frosted white birds or dragons look like they are floating in midair!",
+      "photo_spot_tip_en": "Position yourself at a 45-degree angle to the ground spotlight illuminating a competition piece against a dark shadow background so every V-chisel feather line blazes bright white without blown highlights.",
+      "applicability": {
+        "who": "Art lovers, photographers, and all winter visitors inside Harbin Ice and Snow World",
+        "when": "International Ice Sculpture Competition typically runs early January right after New Year, leaving finished prize works on display through mid/late February",
+        "conditions": [
+          "Open-air exhibition pedestals allow close 360-degree viewing behind low rope cordons",
+          "Carry a simple Ziploc freezer bag in your coat pocket to protect cameras from condensation whenever ducking into heated restaurants"
+        ],
+        "limitations": [
+          "NEVER touch fragile cantilevered ice wings or fingers—even light pressure snaps thin sub-zero crystal filigree!",
+          "Late-February afternoon sun warms delicate competition pieces slightly faster than massive 1-meter castle walls"
+        ]
+      },
+      "official_sources": [
+        "https://www.hrbicesnow.com/",
+        "https://ice.hrbicesnow.com/post/index/30"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "Harbin Ice and Snow World Co., Ltd.",
+          "tier": "S1",
+          "excerpt": "Official archive of the Harbin International Ice Sculpture Competition hosted annually within Harbin Ice and Snow World."
+        },
+        {
+          "url": "https://ice.hrbicesnow.com/post/index/30",
+          "publisher": "Harbin Ice and Snow World Official Scenic Portal",
+          "tier": "S1",
+          "excerpt": "Official visitor guide covering art sculpture zones and extreme-cold visitor safety tips."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.harbin.songhua_ice_world.09_1600_blue_hour_illumination_ephemeral_finale",
+      "waypoint_id": "wp_hrb_ice_09",
+      "tour_id": "tour_hrb_songhua_ice_world",
+      "domain": "audio_guides",
+      "subtopic": "1600_blue_hour_neon_illumination_heated_shows_spring_return_to_songhua",
+      "city": "harbin",
+      "cities": [
+        "harbin"
+      ],
+      "order": 9,
+      "place_id": "pl_hrb_ice_snow_world",
+      "candidate_place_id": null,
+      "title_zh": "16:00 蓝调亮灯奇观与归江终章：只绚烂七十天、春来复归松花江的生命诗学",
+      "title_en": "16:00 Blue-Hour Illumination Finale: A 70-Day Crystal City Returning to the River",
+      "summary_zh": "在北纬 45 度下午四点至四点半的深蓝天幕下，亲历全园百万平米冰城瞬间万灯齐明的奇幻高潮，体验火热的冰雪大舞台蹦迪与暖屋文化，感悟这座耗冰三十万方的奇迹之城每年春天消融重归松花江的东方浪漫。",
+      "summary_en": "Witness the breathtaking ~16:00 blue-hour moment when a million square meters of crystal towers blaze alive against Harbin's early winter twilight, reflecting on the poetic cycle of an entire city that melts back into the Songhua River every spring.",
+      "coordinates": null,
+      "trigger_radius_m": 95,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "下午 16:00–16:30 蓝调时刻回到开阔的主塔或梦想大舞台视野高处，目睹整座百万平米透明冰城逐一亮起璀璨霓虹彩灯、化作童话琉璃世界时收听终章。",
+      "walking_cue_en": "Stand looking out across the central plaza between 16:00 and 16:30 as Harbin's early northern twilight deepens to cobalt blue and every ice palace across the horizon bursts into glowing color.",
+      "script_en": "Look up across the entire horizon right around four o'clock in the afternoon! Because Harbin sits far north and far east inside China's single Beijing Time Zone, winter sunset arrives right around sixteen hundred hours—handing photographers twenty magical minutes of deep sapphire-blue twilight sky just as hundreds of thousands of embedded LED channels switch on across one million square meters of crystal ice! Watch translucent white-blue towers suddenly ignite from the inside out in waves of emerald, ruby, gold, and violet—turning freezing Siberian air into a glowing fairytale palace city unlike anywhere else on Earth! Hear the bass beat pulsing across the snow from the outdoor Dream Stage, where tens of thousands of bundled-up travelers from every continent bounce shoulder-to-shoulder in joyful sub-zero dance parties led by local MC hosts before warming their hands over steaming ginger tea or hot pot inside heated glass pavilions! As you soak in this unforgettable panorama, reflect on the deepest poetic beauty of everything standing around you tonight: unlike stone pyramids or marble cathedrals built to defy time forever, every single tower, arch, slide, and chandelier here is gloriously ephemeral! After shining for roughly seventy winter nights, when warm March winds return across Manchuria, this entire crystal metropolis is safely dismantled and melts drop by drop straight back into the flowing Songhua River—waiting patiently to freeze and rise anew next winter! Metro Line 2 runs right outside the gate whenever you are ready to head warmly home!",
+      "script_zh": "快抬眼环顾一望无际的天际线——下午四点前后的奇迹时刻到了！因哈尔滨地处中国最东北端却统一使用北京时间，隆冬日落早在下午四点便悄然降临；当苍穹刚染上一抹深邃宝石蓝调，全园百万平方米冰城内预埋的数十万米冷光源灯带骤然同步苏醒！原本素洁的透明冰塔与飞檐琼楼由内而外绽放出祖母绿、琥珀金、霓虹紫与冰晶蓝的璀璨光芒，深蓝暮色与万顷琉璃交辉，整座松北大地瞬间化作梦幻神国！听“梦想大舞台”传来的动感节拍——在主持人领舞下，来自全球各地裹成圆球的数万游客在零下二十多度冰天雪地里并肩欢跳驱寒，跳累了便钻进温暖暖屋捧一杯热姜茶，这就是东北把极寒过成盛大节日的滚烫浪漫！定格最美画面时，不妨体会这座冰城最动人的东方生命哲学：世间建筑多渴望用顽石钢铁对抗时间，唯独这座耗冰雪三十万立方米筑起的倾城奇观坦然拥抱“刹那芳华”——绚烂绽放约七十个冬夜后，当三月春风吹拂东北，整座水晶之城便安全谢幕、化作春水重归母亲河松花江，待来年隆冬再破冰重生！出园即达温暖的地铁二号线，祝你度过难忘的冰城之夜！",
+      "insider_fact_or_story_en": "Because Harbin sits near 126.6°E longitude while running on unified Beijing Time (UTC+8), winter sunset falls around 16:00—creating an iconic 16:00–16:30 cobalt 'blue hour' when all 1,000,000 m² of ice towers blaze alive!",
+      "family_kid_hook_en": "Ask kids where this entire giant ice city goes every spring in March—every single castle melts back into clean river water and swims down the Songhua River until next winter!",
+      "photo_spot_tip_en": "The 20 minutes between 16:10 and 16:30—when twilight sky still holds rich royal-blue color rather than pitch-black night—produces the most balanced, magazine-cover exposures of the illuminated ice castles!",
+      "applicability": {
+        "who": "All visitors experiencing the evening climax of Harbin Ice and Snow World",
+        "when": "16:00–21:30 nightly during the winter season (Metro Line 2 runs direct late-evening trains back to Central Street and Harbin Station)",
+        "conditions": [
+          "Prefer Metro Line 2 right outside the park exit when leaving between 19:30 and 21:30—far faster and warmer than waiting outdoors in long taxi queues!",
+          "Keep phone plugged into a pocket power bank once night temperatures drop below -22°C after sundown"
+        ],
+        "limitations": [
+          "Outdoor temperatures plunge another 5–8°C rapidly within 45 minutes after 16:00 sunset—alternate 30 minutes outdoors with 15 minutes inside heated pavilions",
+          "Park closing date in late February/early March depends strictly on real-time spring temperature safety monitoring; check official daily notices"
+        ]
+      },
+      "official_sources": [
+        "https://ice.hrbicesnow.com/post/index/30",
+        "https://www.hrbicesnow.com/",
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://ice.hrbicesnow.com/post/index/30",
+          "publisher": "Harbin Ice and Snow World Official Scenic Portal",
+          "tier": "S1",
+          "excerpt": "Official Harbin Ice and Snow World evening lighting, Dream Stage entertainment, heated pavilion facilities, and Metro Line 2 exit guidance."
+        },
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "Harbin Ice and Snow World Co., Ltd.",
+          "tier": "S1",
+          "excerpt": "Official seasonal lifecycle documentation of Harbin Ice and Snow World from December harvest to spring dismantling."
+        },
+        {
+          "url": "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+          "publisher": "People's Government of Heilongjiang Province",
+          "tier": "S1",
+          "excerpt": "Official Heilongjiang Government winter tourism announcement detailing daily 10:00–22:00 operation and evening lighting highlights."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}
