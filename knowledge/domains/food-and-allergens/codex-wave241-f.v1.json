@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave241-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f241.food_and_allergens.oleato-variants",
+      "domain": "food_and_allergens",
+      "subtopic": "oleato_variants",
+      "cities": [
+        "shanghai"
+      ],
+      "tags": [
+        "上海",
+        "Shanghai",
+        "星巴克意榄朵",
+        "Starbucks Oleato"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克意榄朵｜燕麦拿铁与咖啡马天尼",
+      "title_en": "Starbucks Oleato · Oat latte and coffee martini",
+      "summary_zh": "星巴克中国2024年发布的意榄朵燕麦拿铁列燕麦奶、浓缩咖啡和橄榄油，未明确标注无酒精。咖啡马天尼明确含伏特加，当时限臻选Bar Mixato酒坊门店供应。",
+      "summary_en": "The 2024 Starbucks China announcement lists oat milk, espresso and olive oil for the Oleato oat latte without an alcohol-free claim. The coffee martini contains vodka and was offered at Reserve Bar Mixato locations.",
+      "applicability": {
+        "who": "在上海安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "星巴克意榄朵｜燕麦拿铁与咖啡马天尼",
+          "燕麦拿铁介绍列燕麦奶、浓缩咖啡和橄榄油"
+        ],
+        "limitations": [
+          "发布时的产品说明不能确认今日供应或完整配料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请问这杯是燕麦拿铁还是咖啡马天尼？有加酒或含酒精的香料吗？",
+        "发布时的产品说明不能确认今日供应或完整配料。"
+      ],
+      "actionable_steps_en": [
+        "Is this the oat latte or the coffee martini? Does it contain alcohol or alcohol-based flavouring?",
+        "Show staff in Chinese: \"请问这杯是燕麦拿铁还是咖啡马天尼？有加酒或含酒精的香料吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "发布时的产品说明不能确认今日供应或完整配料。"
+      ],
+      "structured_facts": {
+        "scope": "星巴克意榄朵｜燕麦拿铁与咖啡马天尼",
+        "details": [
+          "燕麦拿铁介绍列燕麦奶、浓缩咖啡和橄榄油",
+          "介绍未作无酒精保证，需核实当日配方"
+        ],
+        "show_staff_zh": "请问这杯是燕麦拿铁还是咖啡马天尼？有加酒或含酒精的香料吗？",
+        "staff_question_en": "Is this the oat latte or the coffee martini? Does it contain alcohol or alcohol-based flavouring?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/about/news/coffee-meets-olive-oil/",
+          "publisher": "星巴克中国",
+          "excerpt": "浓缩咖啡与伏特加和香草风味",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f241.food_and_allergens.oleato-lemon",
+      "domain": "food_and_allergens",
+      "subtopic": "oleato_lemon",
+      "cities": [
+        "shanghai"
+      ],
+      "tags": [
+        "上海",
+        "Shanghai",
+        "星巴克意榄朵柠香拿铁",
+        "Starbucks Oleato lemon latte"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克意榄朵柠香拿铁｜中国限定版本",
+      "title_en": "Starbucks Oleato lemon latte · China edition",
+      "summary_zh": "星巴克中国2024年发布意榄朵柠香拿铁时称其为中国市场限定特饮，列上海烘焙工坊特别供应。不能据此推定现时任何门店均可购买。",
+      "summary_en": "Starbucks China introduced the Oleato lemon latte as a China-exclusive drink in 2024 and named the Shanghai Roastery as a special outlet. Check whether it is currently available there.",
+      "applicability": {
+        "who": "在上海安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "星巴克意榄朵柠香拿铁｜中国限定版本",
+          "当年发布为中国限定款"
+        ],
+        "limitations": [
+          "其他国家或普通门店的意榄朵菜单不能证明这款有售。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "你们还有意榄朵柠香拿铁吗？",
+        "其他国家或普通门店的意榄朵菜单不能证明这款有售。"
+      ],
+      "actionable_steps_en": [
+        "Do you still serve the Oleato lemon latte?",
+        "Show staff in Chinese: \"你们还有意榄朵柠香拿铁吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "其他国家或普通门店的意榄朵菜单不能证明这款有售。"
+      ],
+      "structured_facts": {
+        "scope": "星巴克意榄朵柠香拿铁｜中国限定版本",
+        "details": [
+          "当年发布为中国限定款",
+          "当时由上海烘焙工坊特别供应"
+        ],
+        "show_staff_zh": "你们还有意榄朵柠香拿铁吗？",
+        "staff_question_en": "Do you still serve the Oleato lemon latte?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/about/news/coffee-meets-olive-oil/",
+          "publisher": "星巴克中国",
+          "excerpt": "中国市场的独家限定特饮",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

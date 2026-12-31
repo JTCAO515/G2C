@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave219-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f219.transport.zhongwei-rail",
+      "domain": "transport",
+      "subtopic": "zhongwei_rail",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "中卫南站",
+        "Zhongwei South"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中卫南站｜往兰州西的高铁站名",
+      "title_en": "Zhongwei South · High-speed rail to Lanzhou West",
+      "summary_zh": "银兰高铁中兰段的端点是中卫南站和兰州西站。中卫南站的“南”字不能省略，车票出发站以订单为准。",
+      "summary_en": "The Zhongwei–Lanzhou high-speed section links Zhongwei South and Lanzhou West. Check the full station name on your booking.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "中卫南站｜往兰州西的高铁站名",
+          "银兰高铁中兰段起自中卫南站"
+        ],
+        "limitations": [
+          "仅核线路端点，列车停站与时刻按当日车票确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请确认我要去中卫南站。",
+        "仅核线路端点，列车停站与时刻按当日车票确认。"
+      ],
+      "actionable_steps_en": [
+        "Please confirm that I need Zhongwei South station.",
+        "Show staff in Chinese: \"请确认我要去中卫南站。\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅核线路端点，列车停站与时刻按当日车票确认。"
+      ],
+      "structured_facts": {
+        "scope": "中卫南站｜往兰州西的高铁站名",
+        "details": [
+          "银兰高铁中兰段起自中卫南站",
+          "接入兰州西站，须核车票全名"
+        ],
+        "show_staff_zh": "请确认我要去中卫南站。",
+        "staff_question_en": "Please confirm that I need Zhongwei South station.",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.lzxq.gov.cn/system/2022/12/30/030690584.shtml",
+          "publisher": "兰州新区政府",
+          "excerpt": "银兰高铁中兰段起自中卫南站，经中卫市、白银市、兰州市，接入兰新高铁兰州西站。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f219.transport.shapotou-village",
+      "domain": "transport",
+      "subtopic": "shapotou_village",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "沙坡头村",
+        "Shapotou Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沙坡头村｜民宿与景区入口",
+      "title_en": "Shapotou Village · Finding the scenic area",
+      "summary_zh": "文旅部中卫线路将沙坡头村与沙坡头旅游景区分别介绍，村庄距景区不足1公里。订民宿时另核实际到达点。",
+      "summary_en": "The tourism guide places Shapotou Village less than a kilometre from the scenic area. Verify where your accommodation and park entrance are separately.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "沙坡头村｜民宿与景区入口",
+          "沙坡头村和景区是两个定位"
+        ],
+        "limitations": [
+          "村庄与景区间的距离不能替代具体民宿到入口的步行距离。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我去沙坡头村的民宿，不是景区售票处。",
+        "村庄与景区间的距离不能替代具体民宿到入口的步行距离。"
+      ],
+      "actionable_steps_en": [
+        "I’m going to a guesthouse in Shapotou Village, not the scenic area ticket office.",
+        "Show staff in Chinese: \"我去沙坡头村的民宿，不是景区售票处。\""
+      ],
+      "pitfalls_or_warnings": [
+        "村庄与景区间的距离不能替代具体民宿到入口的步行距离。"
+      ],
+      "structured_facts": {
+        "scope": "沙坡头村｜民宿与景区入口",
+        "details": [
+          "沙坡头村和景区是两个定位",
+          "文旅部资料列两者相距不足1公里"
+        ],
+        "show_staff_zh": "我去沙坡头村的民宿，不是景区售票处。",
+        "staff_question_en": "I’m going to a guesthouse in Shapotou Village, not the scenic area ticket office.",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3832.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "沙坡头村离沙坡头景区不足1公里。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f219.transport.changtan-road",
+      "domain": "transport",
+      "subtopic": "changtan_road",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "南北长滩",
+        "Changtan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南北长滩｜两村之间的自驾距离",
+      "title_en": "Changtan · Driving between the two villages",
+      "summary_zh": "文旅部2024年线路把南长滩和北长滩列作两个自驾停靠点，两村间参考路程87公里，北长滩一侧可接66号公路。",
+      "summary_en": "The 2024 driving guide treats South and North Changtan as separate stops about 87 km apart. The route connects North Changtan with Road 66.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "南北长滩｜两村之间的自驾距离",
+          "南长滩与北长滩是两个自驾点"
+        ],
+        "limitations": [
+          "仅作自驾里程参考，实时路况和开放情况另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请核对我们要去的是北长滩村。",
+        "仅作自驾里程参考，实时路况和开放情况另核。"
+      ],
+      "actionable_steps_en": [
+        "Please check that we are heading to North Changtan Village.",
+        "Show staff in Chinese: \"请核对我们要去的是北长滩村。\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅作自驾里程参考，实时路况和开放情况另核。"
+      ],
+      "structured_facts": {
+        "scope": "南北长滩｜两村之间的自驾距离",
+        "details": [
+          "南长滩与北长滩是两个自驾点",
+          "线路参考两村间87公里，北长滩接66号公路"
+        ],
+        "show_staff_zh": "请核对我们要去的是北长滩村。",
+        "staff_question_en": "Please check that we are heading to North Changtan Village.",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_shjlzzxc/ningxia/detail/6848.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "南长滩距离北长滩87公里，车程1小时40分钟。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

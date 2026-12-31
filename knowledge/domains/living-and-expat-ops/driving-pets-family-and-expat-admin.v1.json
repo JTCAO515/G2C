@@ -515,45 +515,50 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国双边社会保障协定最新生效名单（13国签署、12国生效含吉尔吉斯斯坦2025年10月生效）与免缴办理",
-      "title_en": "China's Bilateral Social Security Agreements: 12 Active Treaties (Incl. Kyrgyzstan Oct 2025) & Exemption Proof",
-      "summary_zh": "为避免跨国派驻及就业人员在两国双重缴纳社会保险费，截至 2026 年底核实，中国已与 **13 个国家** 正式签署双边社会保障协定，其中 **12 个国家的协定已正式生效实施**：**德国、韩国、丹麦、芬兰、加拿大、瑞士、荷兰、西班牙、卢森堡、日本、塞尔维亚、吉尔吉斯斯坦**（中吉社保协定于 **2025 年 10 月 14 日** 正式生效）；**法国**虽于 2016 年 10 月 31 日签署协定，但截至核实日**尚未正式生效实施**。符合生效协定条件的外籍派遣/就业人员，凭母国社保主管机构出具的《参保证明》（Certificate of Coverage）向中国参保地社保机构备案，即可在协定规定期限内免缴对应险种（多为养老保险，部分协定含失业保险；通常**不含**基本医疗、工伤与生育保险）。",
-      "summary_en": "To prevent double social security taxation, verified as of late 2026, China has signed bilateral social security agreements with **13 countries**, of which **12 are currently in force**: **Germany, South Korea, Denmark, Finland, Canada, Switzerland, Netherlands, Spain, Luxembourg, Japan, Serbia, and Kyrgyzstan** (entered into force **October 14, 2025**). Note an important distinction: although China and **France** signed a bilateral agreement on October 31, 2016, it has **not yet entered into force** as of this check. Eligible nationals/secondees from the 12 active treaty countries may present an official Certificate of Coverage (`参保证明`) issued by their home-country social security agency to the local Chinese social insurance bureau to claim exemption on covered branches (typically pension and, for select treaties, unemployment—almost never exempting medical, work-injury, or maternity insurance).",
+      "title_zh": "双边社会保障协定签署与免缴资格核实",
+      "title_en": "Bilateral Social Security Agreements and Exemption Eligibility",
+      "summary_zh": "人社部2026年11月答问列此前13个签约国，并说明11月6日与奥地利签约，合计14国。签署不等于生效。中吉协定及行政协议于2025年10月14日生效。按参保国、身份和险种核实适用条款。",
+      "summary_en": "In November 2026 the ministry listed 13 previous signatories and the 6 November signing with Austria, totaling 14. Signing does not establish entry into force. The Kyrgyz agreement and administrative protocol took effect on 14 October 2025. Verify coverage by country, worker category and insurance branch.",
       "applicability": {
         "who": "来自上述 12 个已生效双边社保协定国、被母国企业派驻或依法在华就业并持续在母国参保的外籍人员",
         "when": "抵华入职办理中国社保登记时（以及免缴到期前需按协定申请延期时）",
         "conditions": [
-          "必须持有母国法定社保经办机构正式签发的《参保证明》（Certificate of Coverage）原件或官方认可电子件，并向中国用人单位所在地社保机构提交备案审核",
-          "互免险种、适用人群（如仅限派遣人员还是涵盖当地雇佣）以及首次最长免缴期限（常见为 48–72 个月不等）严格因国别协定文本而异，绝不可一概而论"
+          "确认对应协定生效、适用人员、险种及证明要求。"
         ],
         "limitations": [
-          "即使符合双边协定免缴养老/失业保险，外籍员工与中国用人单位通常仍须依法参加中国基本医疗保险、工伤保险和生育保险",
-          "法国籍在华员工及尚未与中国签署/生效社保协定国家（如美国、英国、澳大利亚、新加坡等）的公民，目前不能享受双边社保免缴；本条目不构成法律或薪酬税务意见"
+          "未覆盖险种按属地经办要求办理。仅作政策信息参考，各国协定具体适用条款以人社部正式文本及属地社保经办机构审核为准"
         ]
       },
       "actionable_steps_zh": [
-        "【核对国籍与协定条款】确认本人所属参保国是否位于 12 个已生效协定国名单内（德、韩、丹、芬、加、瑞、荷、西、卢、日、塞、吉），并逐条核对中该双边协定涵盖的人群（派遣人员 vs 本地受雇）与具体免缴险种。",
-        "【向母国社保机构申领《参保证明》】赴华前由母国派出企业向母国法定社保经办机构申请签发对应派驻期限的《参保证明》（Certificate of Coverage）。",
-        "【向中国属地社保机构递交免缴备案】入职后由中国境内雇主 HR 携员工护照、工作许可及母国《参保证明》（按当地要求配中文翻译）向属地社保中心提交免缴登记，获批后当月/次月起免扣对应险种。",
-        "【持续参保未豁免险种并紧盯到期日】对协定未涵盖的医疗、工伤、生育保险依法正常参保；在《参保证明》到期前至少提前 2–3 个月确认是否符合协定延期条件并续办证明。"
+        "确认参保国协定生效及适用身份。",
+        "向参保地主管机构确认参保证明申领方式。",
+        "向中国属地社保经办机构核对材料和免缴期限。",
+        "核实未覆盖险种和续期条件。"
       ],
       "actionable_steps_en": [
-        "[Confirm Active Treaty Coverage] Check whether your home coverage country is among the 12 active treaty states (DE, KR, DK, FI, CA, CH, NL, ES, LU, JP, RS, KG) and verify the exact covered worker categories (secondee vs. local hire) and exempt branches.",
-        "[Obtain Certificate of Coverage Before Relocation] Have your home-country sending employer request an official Certificate of Coverage from your home social security authority covering your assignment dates.",
-        "[File Exemption with Local Chinese Social Security Bureau] Have your PRC employer's HR submit the Certificate of Coverage (with Chinese translation if requested), passport, and work permit details to the local social insurance center.",
-        "[Maintain Non-Exempt Branches & Track Expiry] Continue contributing to non-exempt branches (typically medical, work-injury, and maternity), and apply 2–3 months ahead if requesting a treaty extension before the Certificate expires."
+        "Confirm that the agreement is in force and covers your worker category.",
+        "Ask your social insurance authority about a certificate of coverage.",
+        "Check documents and exemption dates with the local Chinese agency.",
+        "Verify remaining contributions and extension requirements."
       ],
       "pitfalls_or_warnings": [
-        "【常见陈旧攻略纠偏】不少网络文章笼统把“中法社保协定”列入免缴国名单——务必注意中法协定虽于 2016 年签署，但尚未生效实施，不能直接用于免缴！",
-        "部分协定国（如德国、日本、加拿大等）明确区分“母国公司外派人员”与“直接由中国本土公司独立雇佣人员”，后者往往无法取得母国《参保证明》从而不享免缴。"
+        "奥地利和法国签署情况不能直接作为免缴依据。",
+        "派遣和本地就业条件分别核实。"
       ],
       "structured_facts": {
-        "signed_countries_total": 13,
-        "in_force_countries_count": 12,
+        "signed_countries_total": 14,
+        "in_force_countries_count": null,
         "in_force_countries": [
+          "吉尔吉斯斯坦（2025年10月14日生效）"
+        ],
+        "signed_not_yet_in_force": [],
+        "typically_non_exempt_branches": [],
+        "china_outbound_coc_portal": "国家社会保险公共服务平台 (si.12333.gov.cn) / 电子社保卡 / 掌上12333",
+        "disclaimer": "仅作政策信息参考，各国协定具体适用条款以人社部正式文本及属地社保经办机构审核为准",
+        "signed_countries": [
           "德国",
           "韩国",
           "丹麦",
@@ -565,41 +570,32 @@
           "卢森堡",
           "日本",
           "塞尔维亚",
-          "吉尔吉斯斯坦（2025年10月14日生效）"
+          "吉尔吉斯斯坦",
+          "法国",
+          "奥地利"
         ],
-        "signed_not_yet_in_force": [
-          "法国（2016年10月31日签署，截至核实日尚未正式生效）"
-        ],
-        "typically_non_exempt_branches": [
-          "基本医疗保险",
-          "工伤保险",
-          "生育保险"
-        ],
-        "china_outbound_coc_portal": "国家社会保险公共服务平台 (si.12333.gov.cn) / 电子社保卡 / 掌上12333",
-        "disclaimer": "仅作政策信息参考，各国协定具体适用条款以人社部正式文本及属地社保经办机构审核为准"
+        "verified_in_force_examples_only": true
       },
       "sources": [
+        {
+          "url": "https://chinajob.mohrss.gov.cn/c/2026-11-16/642247.shtml",
+          "publisher": "人力资源社会保障部",
+          "tier": "S1",
+          "excerpt": "2026年11月答问列既有13国和新签中奥协定。"
+        },
         {
           "url": "https://kg.china-embassy.gov.cn/zjsbwl/202510/t20251014_11733062.htm",
           "publisher": "中国驻吉尔吉斯斯坦大使馆官网（2025年10月14日）",
           "tier": "S1",
           "excerpt": "官方确认《中华人民共和国政府和吉尔吉斯共和国政府社会保险协定》及实施行政协议于2025年10月14日正式生效。"
-        },
-        {
-          "url": "https://fr.china-embassy.gov.cn/zfjl/201610/t20161031_10028658.htm",
-          "publisher": "中国驻法国大使馆官网",
-          "tier": "S1",
-          "excerpt": "官方记录中法社会保障协定于2016年10月31日在京签署（后续仍待双边国内程序完成正式生效）。"
-        },
-        {
-          "url": "https://www.bjhd.gov.cn/zsk/ldrsjc/shbz/202111/t20211116_4495209.shtml",
-          "publisher": "北京市海淀区人民政府官网（社保知识库）",
-          "tier": "S1",
-          "excerpt": "官方介绍双边社会保障协定《参保证明》互免双重缴费制度与适用原则。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "in_force_countries_count",
+        "in_force_countries",
+        "signed_not_yet_in_force"
+      ]
     },
     {
       "id": "living.family.expat-child-schooling-and-dependent-permits",

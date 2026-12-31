@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave248-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t248.transport.hongqiao_new",
+      "domain": "transport",
+      "subtopic": "rail_air",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海虹桥高铁到达后，东航空铁联运服务站搬到哪里",
+      "title_en": "China Eastern’s new Hongqiao rail-air service desk",
+      "summary_zh": "2026年12月26日7:30起启用虹桥枢纽B1高铁到达东出口外新站，原南北2号出口间中心关闭。每日7:30至22:30可办东航、上航实际承运的两场当日出港航班，次日3时前起飞计入当日。虹桥T2、T1和浦东T1分别提前1.5、2、3.5小时截止。",
+      "summary_en": "From 26 December 2026, the new desk is on B1 outside the east rail arrivals exit. The former centre closed. It serves eligible same-day flights operated by China Eastern and Shanghai Airlines, including departures before 03:00 the next day, from 07:30 to 22:30. Cutoffs are 1.5 hours for Hongqiao T2, two hours for T1 and 3.5 hours for Pudong T1.",
+      "applicability": {
+        "who": "长三角空铁联运服务站旅客",
+        "when": "上海虹桥高铁到达后，东航空铁联运服务站搬到哪里",
+        "conditions": [
+          "2026年12月26日7:30起启用虹桥枢纽B1高铁到达东出口外新站，原南北2号出口间中心关闭"
+        ],
+        "limitations": [
+          "特殊服务旅客和特殊行李另核，浦东行李21:30后不收。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按高铁东出口外B1标识找服务站",
+        "核对实际承运人和出发航站楼"
+      ],
+      "actionable_steps_en": [
+        "Follow B1 signs outside the rail arrivals east exit",
+        "Check the operator and departure terminal"
+      ],
+      "pitfalls_or_warnings": [
+        "特殊服务旅客和特殊行李另核，浦东行李21:30后不收。"
+      ],
+      "structured_facts": {
+        "scope": "2026年12月26日7:30起启用虹桥枢纽B1高铁到达东出口外新站，原南北2号出口间中心关闭",
+        "rule": "每日7:30至22:30可办东航、上航实际承运的两场当日出港航班，次日3时前起飞计入当日。虹桥T2、T1和浦东T1分别提前1.5、2、3.5小时截止",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261224_31142.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "2026年12月26日7:30起启用虹桥枢纽B1高铁到达东出口外新站，原南北2号出口间中心关闭。每日7:30至22:30可办东航、上航实际承运的两场当日出港航班，次日3时前起飞计入当日。虹桥T2、T1和浦东T1分别提前1.5、2、3.5小时截止。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "长三角空铁联运服务站",
+        "虹桥枢纽",
+        "东航"
+      ]
+    },
+    {
+      "id": "cdx_t248.transport.station_night",
+      "domain": "transport",
+      "subtopic": "rail_air",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "新虹桥空铁联运站夜间去浦东T1，国际补托运在哪里",
+      "title_en": "Late baggage drop at Pudong T1 from the new rail-air desk",
+      "summary_zh": "新站对浦东T1航班提前3.5小时截止，21:30后不再收浦东出港行李。符合条件的旅客可在新站值机选座并领夜宵定班线车票，赴浦东T1国内B24或国际H13补托运。",
+      "summary_en": "The new station stops processing Pudong T1 departures 3.5 hours before departure and no longer accepts Pudong bags after 21:30. Eligible travellers may check in and collect a night bus ticket there, then use T1 B24 for domestic or H13 for international bag drop.",
+      "applicability": {
+        "who": "虹桥枢纽B1旅客",
+        "when": "新虹桥空铁联运站夜间去浦东T1，国际补托运在哪里",
+        "conditions": [
+          "新站对浦东T1航班提前3.5小时截止，21:30后不再收浦东出港行李"
+        ],
+        "limitations": [
+          "新站不同于虹桥机场空港通柜台，早期通知的国际K13不能直接套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认新站服务时段和航班截止",
+        "携箱到浦东T1核对补托运柜台"
+      ],
+      "actionable_steps_en": [
+        "Check desk and flight cutoffs",
+        "Take your bag to the designated Pudong T1 counter"
+      ],
+      "pitfalls_or_warnings": [
+        "新站不同于虹桥机场空港通柜台，早期通知的国际K13不能直接套用。"
+      ],
+      "structured_facts": {
+        "scope": "新站对浦东T1航班提前3.5小时截止，21:30后不再收浦东出港行李",
+        "rule": "符合条件的旅客可在新站值机选座并领夜宵定班线车票，赴浦东T1国内B24或国际H13补托运",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261224_31142.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "新站对浦东T1航班提前3.5小时截止，21:30后不再收浦东出港行李。符合条件的旅客可在新站值机选座并领夜宵定班线车票，赴浦东T1国内B24或国际H13补托运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "虹桥枢纽B1",
+        "浦东T1",
+        "东航空铁联运"
+      ]
+    },
+    {
+      "id": "cdx_t248.transport.cz_rail",
+      "domain": "transport",
+      "subtopic": "rail_air",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航空铁联运用护照购票，火车段要带订单号吗",
+      "title_en": "China Southern rail-air tickets with a passport",
+      "summary_zh": "南航空铁联运允许会员登记护照，铁路段非居民身份证购票须凭原证件和订单号码走人工核验通道进出站。航空段由南航客服咨询，铁路段由中国铁路客服咨询。",
+      "summary_en": "China Southern’s rail-air product lists passports. For the rail leg, travellers without a Chinese resident ID need the original booking document and order number at staffed entry and exit lanes. China Railway handles rail enquiries and China Southern handles flight enquiries.",
+      "applicability": {
+        "who": "南航空铁联运旅客",
+        "when": "南航空铁联运用护照购票，火车段要带订单号吗",
+        "conditions": [
+          "南航空铁联运允许会员登记护照，铁路段非居民身份证购票须凭原证件和订单号码走人工核验通道进出站"
+        ],
+        "limitations": [
+          "不能把便捷购票当作自动闸机通行或免核验"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好购票护照与订单号码",
+        "铁路段有疑问先询铁路人员"
+      ],
+      "actionable_steps_en": [
+        "Have your passport and order number ready",
+        "Ask railway staff about the train segment"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把便捷购票当作自动闸机通行或免核验"
+      ],
+      "structured_facts": {
+        "scope": "南航空铁联运允许会员登记护照，铁路段非居民身份证购票须凭原证件和订单号码走人工核验通道进出站",
+        "rule": "航空段由南航客服咨询，铁路段由中国铁路客服咨询",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/product/ktlygz/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航空铁联运允许会员登记护照，铁路段非居民身份证购票须凭原证件和订单号码走人工核验通道进出站。航空段由南航客服咨询，铁路段由中国铁路客服咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航空铁联运",
+        "人工核验",
+        "订单号"
+      ]
+    }
+  ]
+}

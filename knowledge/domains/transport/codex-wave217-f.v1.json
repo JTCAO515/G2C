@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave217-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f217.transport.xijiang-coach",
+      "domain": "transport",
+      "subtopic": "xijiang_coach",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "西江千户苗寨",
+        "Xijiang Miao Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西江千户苗寨｜从凯里南找客车",
+      "title_en": "Xijiang Miao Village · Coaches from Kaili South",
+      "summary_zh": "文旅部2023年黔东南线路列凯里南、凯运司和雷山汽车站为前往雷山县西江千户苗寨的客车乘车点。出发前确认凯里南当日是否可上车。",
+      "summary_en": "The Ministry of Culture and Tourism’s 2023 guide lists Kaili South, Kaiyunsi and Leishan Bus Station as boarding points for Xijiang Miao Village in Leishan County. Check current departures from Kaili South.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "西江千户苗寨｜从凯里南找客车",
+          "凯里南也列为西江客车乘车点"
+        ],
+        "limitations": [
+          "只核乘车点，站内位置、末班与是否直达按当天班次确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去西江的车在凯里南哪里上？",
+        "只核乘车点，站内位置、末班与是否直达按当天班次确认。"
+      ],
+      "actionable_steps_en": [
+        "Where do I board the Xijiang coach at Kaili South?",
+        "Check the exact boarding point, last departure and whether your coach runs directly to the village."
+      ],
+      "pitfalls_or_warnings": [
+        "只核乘车点，站内位置、末班与是否直达按当天班次确认。"
+      ],
+      "structured_facts": {
+        "scope": "西江千户苗寨｜从凯里南找客车",
+        "details": [
+          "凯里南也列为西江客车乘车点",
+          "另有凯运司及雷山汽车站"
+        ],
+        "show_staff_zh": "去西江的车在凯里南哪里上？",
+        "staff_question_en": "Where do I board the Xijiang coach at Kaili South?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3823.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "可以在凯里南、凯运司、雷山汽车站乘坐。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f217.transport.congjiang-zhaoxing",
+      "domain": "transport",
+      "subtopic": "congjiang_zhaoxing",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "肇兴侗寨",
+        "Zhaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "肇兴侗寨｜从江站大巴与游客中心观光车",
+      "title_en": "Zhaoxing · Rail coach and visitor centre shuttles",
+      "summary_zh": "文旅部2023年交通指南列从江高铁站至黎平县肇兴侗寨的大巴运营时间为7:00–19:00，游客中心观光车为24小时。20时抵站应另查当天接驳。",
+      "summary_en": "The 2023 guide lists the coach from Congjiang railway station to Zhaoxing Dong Village in Liping County as running from 07:00 to 19:00. The 24-hour service refers to sightseeing vehicles at the visitor centre. Check connections for a 20:00 arrival.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "肇兴侗寨｜从江站大巴与游客中心观光车",
+          "从江站大巴与景区游客中心观光车分开"
+        ],
+        "limitations": [
+          "时段为线路指南参考，晚到先查实际班次，不能把景区观光车当高铁接驳。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从江站到侗寨今晚还有车吗？",
+        "时段为线路指南参考，晚到先查实际班次，不能把景区观光车当高铁接驳。"
+      ],
+      "actionable_steps_en": [
+        "Is there a shuttle from Congjiang Station to Zhaoxing tonight?",
+        "The visitor centre’s 24-hour service does not cover the railway station. Confirm the last coach before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "时段为线路指南参考，晚到先查实际班次，不能把景区观光车当高铁接驳。"
+      ],
+      "structured_facts": {
+        "scope": "肇兴侗寨｜从江站大巴与游客中心观光车",
+        "details": [
+          "从江站大巴与景区游客中心观光车分开",
+          "2023年指南列车站大巴7:00至19:00，20时到站须另查接驳"
+        ],
+        "show_staff_zh": "从江站到侗寨今晚还有车吗？",
+        "staff_question_en": "Is there a shuttle from Congjiang Station to Zhaoxing tonight?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3823.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "景区游客服务中心观光车均为24小时运营。高铁大巴营运时间：7:00--19:00",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f217.transport.zhenyuan-approach",
+      "domain": "transport",
+      "subtopic": "zhenyuan_approach",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "镇远古城",
+        "Zhenyuan Old Town"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "镇远古城｜凯里黄平机场与三穗站",
+      "title_en": "Zhenyuan Old Town · Airport and railway approaches",
+      "summary_zh": "文旅部2024年以镇远古城为首站的线路列距凯里黄平机场54公里、三穗高铁站41公里，未说明直达车或具体古城入口。",
+      "summary_en": "The ministry’s 2024 itinerary starts at Zhenyuan Old Town and lists distances of 54 km from Kaili Huangping Airport and 41 km from Sansui railway station. It does not identify a direct bus or a specific entrance.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "镇远古城｜凯里黄平机场与三穗站",
+          "交通参考列凯里黄平机场54公里及三穗高铁站41公里"
+        ],
+        "limitations": [
+          "仅为该路线交通参考，不代表有直通班车或固定行车时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从这里到镇远古城要转车吗？",
+        "仅为该路线交通参考，不代表有直通班车或固定行车时间。"
+      ],
+      "actionable_steps_en": [
+        "Do I need to change vehicles for Zhenyuan Old Town?",
+        "These distances are for planning. Check whether there is a direct bus and how long the journey takes."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为该路线交通参考，不代表有直通班车或固定行车时间。"
+      ],
+      "structured_facts": {
+        "scope": "镇远古城｜凯里黄平机场与三穗站",
+        "details": [
+          "交通参考列凯里黄平机场54公里及三穗高铁站41公里",
+          "未列直达车，须另核"
+        ],
+        "show_staff_zh": "从这里到镇远古城要转车吗？",
+        "staff_question_en": "Do I need to change vehicles for Zhenyuan Old Town?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/guizhou/detail/7184.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "距凯里黄平机场54公里，车程约48分钟；距三穗高铁站41公里。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

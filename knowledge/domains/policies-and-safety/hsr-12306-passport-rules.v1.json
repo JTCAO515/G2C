@@ -8,7 +8,9 @@
       "id": "policies_safety.rail.12306-foreign-passport-registration-verification",
       "domain": "policies_safety",
       "subtopic": "rail_12306_verification",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -79,7 +81,9 @@
       "id": "policies_safety.rail.12306-booking-window-payment-and-waitlist",
       "domain": "policies_safety",
       "subtopic": "rail_12306_ticketing",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -119,7 +123,11 @@
       "structured_facts": {
         "advance_sale_days": 15,
         "official_booking_service_fee_cny": 0,
-        "supported_payments": ["Alipay", "WeChat Pay", "Supported international cards (Visa/Mastercard/etc., subject to channel checkout)"],
+        "supported_payments": [
+          "Alipay",
+          "WeChat Pay",
+          "Supported international cards (Visa/Mastercard/etc., subject to channel checkout)"
+        ],
         "official_waitlist_available": true
       },
       "sources": [
@@ -137,13 +145,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["supported_payments"]
+      "needs_recheck_fields": [
+        "supported_payments"
+      ]
     },
     {
       "id": "policies_safety.rail.12306-passport-eticket-gates-and-manual-lane",
       "domain": "policies_safety",
       "subtopic": "rail_12306_boarding",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -207,72 +219,72 @@
       "id": "policies_safety.rail.hsr-checkin-cutoff-and-security-timing",
       "domain": "policies_safety",
       "subtopic": "rail_12306_boarding",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "高铁发车前停止检票时间红线（通常提前 3–5 分钟）与大站安检进站预留",
-      "title_en": "High-Speed Rail Gate Closing Cutoff (Typically 3–5 Minutes Pre-Departure) & Security Buffer",
-      "summary_zh": "中国高铁站均设有类似机场的实名核验与行李 X 光安检环节，且检票闸机在发车前自动严格关闭——绝大多数内地高铁站于发车前 15–20 分钟开始检票，发车前 3–5 分钟停止检票（具体以车站大屏和 12306 订单提示为准，一旦停检闸机锁定且无法重开）。北京南、上海虹桥、广州南、西安北、成都东等超大型枢纽站步行距离长、节假日安检排队久，建议至少提前 40–60 分钟到达车站，常规时段亦应提前至少 30 分钟到站。",
-      "summary_en": "All Chinese railway stations require real-name ID screening and airport-style X-ray baggage security before reaching the waiting hall. Boarding gates typically open 15–20 minutes prior to departure and strictly close 3–5 minutes before departure (exact cutoff varies by station and is displayed on station boards/12306); once gates shut they will not reopen. For mega-hubs such as Beijing South, Shanghai Hongqiao, Guangzhou South, Xi'an North, and Chengdu East, arrive 40–60 minutes ahead (and at least 30 minutes even at quieter stations).",
+      "title_zh": "高铁进站安检和车站检票截止时间",
+      "title_en": "High-speed rail security checks and station boarding cutoffs",
+      "summary_zh": "高铁出行应按车站公告核实实名核验、安检、检票及停止检票时间。提前到站预留安检、步行及候车时间，大型枢纽与节假日宜多留时间。",
+      "summary_en": "Check station notices for identity checks, security screening and boarding deadlines. Allow time for queues and walking, especially at large stations and during holidays.",
       "applicability": {
         "who": "所有在中国内地搭乘高铁、动车或普速列车的旅客",
         "when": "每次乘车及同站换乘前",
         "conditions": [
-          "所有进站行李均须通过 X 光机安检，液体饮料常需开盖试喝或过液检仪",
+          "按车站安排配合实名核验、安检和检票。",
           "须预留从地铁口/落客区步行至人工实名通道、安检口与远端检票口的时间"
         ],
         "limitations": [
           "各车站停检时间存在差异（部分枢纽或跨境西九龙站停检显著更早），必须以 12306 订单提示及车站现场广播大屏为准",
-          "站内快捷换乘（同站不出站转下一趟高铁）常规建议预留至少 20–30 分钟，跨站换乘（如上海站转上海虹桥）须预留 90 分钟以上"
+          "换乘时按车站布局和下一班车的停检时间预留时间。"
         ]
       },
       "actionable_steps_zh": [
-        "普通车站提前 30–45 分钟、超大型枢纽站及周末/节假日提前 45–60 分钟抵达车站落客区。",
+        "出发前核实车站公告，提前到站。大型枢纽或节假日适当增加预留时间。",
         "进候车厅后先看中央大屏或 12306“车站大屏”确认检票口编号（如 A12 / B12）并提前走到检票口人工通道附近等候。",
-        "若不慎赶到检票口时已停止检票，切勿硬闯闸机；立即打开 12306 App 或去售票窗口办理“开车后当日改签”。"
+        "错过检票时向车站工作人员咨询，并在12306或窗口核实该票是否可改签。"
       ],
       "actionable_steps_en": [
-        "Arrive at the station drop-off 30–45 minutes before departure for normal stations and 45–60 minutes ahead for mega-hubs or holidays.",
+        "Check station notices and arrive early, allowing extra time at busy hubs or during holidays.",
         "Check the central departure board or 12306 live station screen for your gate number (e.g., A12/B12) and wait near the manual lane.",
-        "If gates have already closed when you arrive, do not push through turnstiles—immediately use 12306 or a ticket window for a same-day post-departure ticket change."
+        "If boarding has closed, ask station staff or check 12306 for ticket-change eligibility."
       ],
       "pitfalls_or_warnings": [
-        "不要把欧洲“提前 3 分钟冲上站台”的乘车习惯套用到中国高铁——中国高铁站面积庞大且发车前 3–5 分钟闸机彻底锁死。",
+        "发车时刻与停止检票时间有差别，按当次列车和车站公告提前到达检票口。",
         "注意同一城市往往有多个高铁站（如上海站、上海虹桥、上海南、上海松江；北京西、北京南、北京丰台、北京朝阳），出发前务必核对准确站名！"
       ],
       "structured_facts": {
-        "typical_gate_open_minutes_before_departure": "15-20",
-        "typical_gate_close_minutes_before_departure": "3-5",
-        "recommended_arrival_minutes_standard": "30-45",
-        "recommended_arrival_minutes_megahub_or_holiday": "45-60",
-        "airport_style_security_required": true
+        "typical_gate_open_minutes_before_departure": null,
+        "typical_gate_close_minutes_before_departure": null,
+        "recommended_arrival_minutes_standard": null,
+        "recommended_arrival_minutes_megahub_or_holiday": null,
+        "airport_style_security_required": null
       },
       "sources": [
         {
           "url": "https://www.12306.cn/en/faq.html",
-          "publisher": "China Railway 12306 Official English Portal",
-          "tier": "S1",
-          "excerpt": "Official boarding guidance requiring security checks, real-name verification, and arriving ahead of gate closure."
-        },
-        {
-          "url": "https://www.highspeed.mtr.com.hk/en/ticket/ticket-type.html",
-          "publisher": "MTR High Speed Rail (Official Operator)",
-          "tier": "S1",
-          "excerpt": "Official high-speed rail passenger boarding and gate cutoff reference."
+          "publisher": "中国铁路12306",
+          "excerpt": "车票、身份核验及检票的截止时间按车站公告。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["typical_gate_close_minutes_before_departure"]
+      "needs_recheck_fields": [
+        "typical_gate_close_minutes_before_departure"
+      ]
     },
     {
       "id": "policies_safety.rail.12306-refund-fee-tiers",
       "domain": "policies_safety",
       "subtopic": "rail_12306_refund_change",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -336,13 +348,17 @@
       "conflicts": [
         "Secondary portals mention a 30-minute accidental-purchase free cancellation rule when >=4 hours before departure, while standard 12306 FAQ/orderWarmTips lists the four-tier schedule; left as null in structured_facts pending direct S1 verification."
       ],
-      "needs_recheck_fields": ["mistake_30min_free_refund_rule_verified_s1"]
+      "needs_recheck_fields": [
+        "mistake_30min_free_refund_rule_verified_s1"
+      ]
     },
     {
       "id": "policies_safety.rail.12306-ticket-change-reschedule-rules",
       "domain": "policies_safety",
       "subtopic": "rail_12306_refund_change",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -412,7 +428,9 @@
       "id": "policies_safety.rail.hsr-luggage-weight-and-130cm-size-limits",
       "domain": "policies_safety",
       "subtopic": "rail_12306_luggage_prohibited",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -472,7 +490,9 @@
       "id": "policies_safety.rail.nra-prohibited-and-restricted-items-catalog",
       "domain": "policies_safety",
       "subtopic": "rail_12306_luggage_prohibited",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -540,7 +560,11 @@
       "id": "policies_safety.rail.crossborder-hk-west-kowloon-luggage-and-fare-rules",
       "domain": "policies_safety",
       "subtopic": "rail_12306_crossborder_hk",
-      "cities": ["hongkong", "shenzhen", "guangzhou"],
+      "cities": [
+        "hongkong",
+        "shenzhen",
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -604,7 +628,9 @@
       "id": "policies_safety.rail.12306-seat-selection-silent-carriage-and-child-age-rules",
       "domain": "policies_safety",
       "subtopic": "rail_12306_ticketing",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -646,8 +672,14 @@
         "free_child_passport_declaration_required": true,
         "child_discount_age_range": "6-13",
         "full_adult_fare_min_age": 14,
-        "second_class_window_seats": ["A", "F"],
-        "second_class_aisle_seats": ["C", "D"],
+        "second_class_window_seats": [
+          "A",
+          "F"
+        ],
+        "second_class_aisle_seats": [
+          "C",
+          "D"
+        ],
         "silent_carriage_tag": "静",
         "railway_service_hotline": "12306"
       },
@@ -672,7 +704,9 @@
       "id": "policies_safety.rail.community-12306-passport-middle-name-verification-fixes",
       "domain": "policies_safety",
       "subtopic": "rail_12306_community_tips",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -737,7 +771,9 @@
       "id": "policies_safety.rail.community-12306-vs-tripcom-booking-and-boarding",
       "domain": "policies_safety",
       "subtopic": "rail_12306_community_tips",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -798,7 +834,13 @@
       "id": "policies_safety.rail.community-hsr-security-and-station-boarding-tips",
       "domain": "policies_safety",
       "subtopic": "rail_12306_community_tips",
-      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "xian"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "xian"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",

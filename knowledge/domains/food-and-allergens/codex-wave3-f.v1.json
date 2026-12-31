@@ -39,7 +39,7 @@
       "actionable_steps_en": [
         "Apply at least 24 hours before expected departure. Check the code in the confirmation for each Air China-operated flight.",
         "Ask “Is VGML confirmed for this leg? Can you check the bread and sauces for eggs and dairy?”",
-        "我这段订的是纯素餐 VGML 吗？能核对面包和酱料有没有蛋奶吗？"
+        "Show staff in Chinese: \"我这段订的是纯素餐 VGML 吗？能核对面包和酱料有没有蛋奶吗？\""
       ],
       "pitfalls_or_warnings": [
         "餐码描述不等于过敏原隔离措施。",

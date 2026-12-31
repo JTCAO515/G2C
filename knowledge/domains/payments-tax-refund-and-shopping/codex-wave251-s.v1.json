@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave251-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s251.payments_tax_shopping.deal-refund",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_deal_refund",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "美团团购退款入口和进度",
+      "title_en": "Meituan group deal refund tracking",
+      "summary_zh": "支持退款的团购单在已付款订单打开详情，选择申请退款。部分订单可立即到账，其他订单看查看详情中的进度。",
+      "summary_en": "For a refundable group deal, open the paid order and request a refund. Use order details to track progress where the refund is not instant.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "美团支持退款的团购订单"
+        ],
+        "limitations": [
+          "不保证立即到账或所有订单可退"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对原订单退款条件。"
+      ],
+      "actionable_steps_en": [
+        "Check the original order’s refund terms."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证立即到账或所有订单可退"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "美团支持退款的团购订单",
+        "details": [
+          "已付款订单详情申请退款",
+          "查看详情查进度"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://i.meituan.com/help/pay/",
+          "publisher": "美团",
+          "tier": "S1",
+          "excerpt": "支持退款的团购单在已付款订单打开详情，选择申请退款。部分订单可立即到账，其他订单看查看详情中的进度。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "美团团购退款入口和进度",
+        "Meituan group deal refund tracking"
+      ]
+    },
+    {
+      "id": "cdx_s251.payments_tax_shopping.deal-expiry",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_deal_expiry",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "美团团购券过期与现场核销",
+      "title_en": "Meituan voucher expiry",
+      "summary_zh": "美团团购条款列团购券已兑换商品或服务、或有效期限届满后失效。过期券不能凭券要求商户提供服务。",
+      "summary_en": "Meituan’s terms state that a voucher expires after redemption or at the end of validity. An expired voucher cannot be used to demand service.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "美团团购券"
+        ],
+        "limitations": [
+          "不推断过期自动退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看订单的退款条件。"
+      ],
+      "actionable_steps_en": [
+        "Check the order’s refund terms."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断过期自动退款"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "美团团购券",
+        "details": [
+          "有效期届满后失效",
+          "不能凭券要求商户提供服务"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://rules-center.meituan.com/m/detail/guize/1?activeRule=1",
+          "publisher": "美团",
+          "tier": "S1",
+          "excerpt": "美团团购条款列团购券已兑换商品或服务、或有效期限届满后失效。过期券不能凭券要求商户提供服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "美团团购券过期与现场核销",
+        "Meituan voucher expiry"
+      ]
+    }
+  ]
+}

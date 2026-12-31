@@ -14,68 +14,62 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国“清真（Qingzhen）”官方管理框架、标识识别与防“清真泛化”政策实操",
-      "title_en": "China's Official Qingzhen (Halal) Food Governance, Signage Recognition & Anti-Generalization Rules",
-      "summary_zh": "在中国，符合伊斯兰教饮食习俗的食品与餐馆法定统称为“清真”（Qingzhen），由各级人民政府民族宗教事务部门牵头、市场监管等部门协同依地方《清真食品管理条例》监督管理，要求专用原料采购、专器专用与隔离猪肉及其制品。近年各地推行招牌规范化并治理“清真泛化”，部分城市（如北京等地）的合规清真餐馆招牌以规范中文“清真”字样为主，未必悬挂阿拉伯文或新月图案。",
-      "summary_en": "In China, Halal food and restaurants are officially termed 'Qingzhen' (清真) and supervised jointly by local Ethnic and Religious Affairs authorities and Market Regulation administrations under provincial regulations requiring dedicated ingredients, separate cookware, and strict pork exclusion. Following recent signage standardization and anti-generalization policies, legitimate Qingzhen restaurants in cities like Beijing often display standardized Chinese '清真' signs without Arabic script or crescent icons.",
+      "title_zh": "清真餐饮标识与当地管理要求核实",
+      "title_en": "Qingzhen Dining Signs and Local Requirements",
+      "summary_zh": "清真餐饮的标识与管理要求应按所在地核实。北京自2022年6月9日起废止原清真营业标志核发通知等两份文件，不能以旧标志判断门店现状。",
+      "summary_en": "Check local rules for Qingzhen dining. Beijing repealed its former notice on issuing Qingzhen business signs and a related document on 9 June 2022. An old sign alone cannot establish current compliance.",
       "applicability": {
         "who": "赴华穆斯林旅客及需核实清真餐饮资质的外籍游客",
         "when": "全年中国内地各省市就餐与商超选购",
         "conditions": [
-          "各省市法规细则存在地方差异（如陕西、甘肃设有省级《清真食品管理条例》，北京采取民宗与市监协同及规范化商业标识管理）"
+          "按所在地现行规定核实标志及资质。"
         ],
         "limitations": [
-          "中国“清真”法规侧重少数民族饮食习俗保障（不含猪肉及猪油、合规牛羊肉采购与器具隔离），部分大众化清真餐厅可能不完全等同于马来西亚 JAKIM/印尼 MUI 等境外宗教机构细则（如个别门店是否允许自带或售卖酒精需现场核实）"
+          "按个人饮食要求核实肉源、用油、器具及酒类。"
         ]
       },
       "actionable_steps_zh": [
-        "进店先认准店招或店内公示的规范中文“清真”字样及当地主管部门监制/备案标识，切勿只以是否出现阿拉伯文“حلال”或绿色招牌作为唯一判断标准。",
+        "查当地现行要求，向店家询问标识及认证。",
         "若对酒类禁售、屠宰来源有严格要求，入座前直接向店员或店主核实：“请问这里是正宗清真餐厅吗？店内卖酒吗？（Qingzhen ma? Mai jiu ma?）”。",
-        "切勿携带外购非清真食物（尤以猪肉制品为甚）或酒精饮品进入任何清真餐馆，这是中国各地清真管理法规与传统习俗的共同禁忌。"
+        "尊重门店习俗，事先询问外带食物限制。"
       ],
       "actionable_steps_en": [
-        "Look primarily for the Chinese characters '清真' (Qingzhen) on storefronts and displayed compliance plaques rather than relying solely on Arabic script (حلال) or green signboards, which have been standardized in many cities.",
+        "Check current local rules and ask the restaurant about its signs and certification.",
         "If you follow strict standards regarding alcohol exclusion or ritual slaughter sourcing, politely ask staff before ordering: 'Is this a genuine Qingzhen restaurant, and do you serve alcohol?' (请问是正宗清真吗？卖酒吗？).",
-        "Never bring outside non-halal food (especially pork products) or alcohol into a Qingzhen restaurant."
+        "Respect house rules and ask before bringing in outside food."
       ],
       "pitfalls_or_warnings": [
-        "仅凭菜名含“牛肉/羊肉/西北/新疆风味”不可判定为清真餐厅，必须确认“清真”招牌与门店资质。",
-        "部分旅游景区的非清真摊贩可能口头宣称“没有猪肉”，但并不具备清真专用灶具与定点清真肉源。",
-        "不同穆斯林旅客对“店内禁酒”的严格程度不同，商业购物中心内的部分时尚新疆菜/清真品牌可能售卖啤酒，严守教规者须入座前确认。"
+        "牛羊肉菜名、绿色招牌或阿拉伯文均不足以确认清真。",
+        "无猪肉的说明无法确定肉源或器具是否分开。",
+        "向店家确认是否售酒。"
       ],
       "structured_facts": {
         "chinese_halal_term": "清真 (Qīngzhēn)",
         "primary_regulators": [
-          "各级民族宗教事务部门（民委/民宗局）",
-          "市场监督管理部门（SAMR/地方市监局）"
+          "按所在地确认"
         ],
         "key_statutory_requirements": [
-          "严禁猪肉及其制品与非清真油脂",
-          "牛羊肉合规清真渠道采购",
-          "专用加工器具与存储隔离"
+          "按所在地现行规则核实"
         ],
         "arabic_script_always_present": false,
-        "alcohol_free_universally_guaranteed_in_all_chains": false
+        "alcohol_free_universally_guaranteed_in_all_chains": false,
+        "beijing_old_sign_notice_repealed": "2022-06-09"
       },
       "sources": [
         {
-          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/200308/t20030807_134392.html",
-          "publisher": "中华人民共和国司法部（地方清真食品管理政府规章库）",
-          "tier": "S1",
-          "excerpt": "规范清真食品标识审批与监制，严禁伪造、转借或擅自滥用清真标志，禁止携带禁忌食品进入清真场所。"
-        },
-        {
-          "url": "https://mzzjw.beijing.gov.cn/zwgk/2024zcjd/",
+          "url": "https://mzzjw.beijing.gov.cn/zwgk/2024zcjd/202406/t20240605_3704909.html",
           "publisher": "北京市民族宗教事务委员会",
           "tier": "S1",
-          "excerpt": "北京市民族宗教事务部门政策解读与依法规范清真食品经营及商业标识管理公开栏。"
+          "excerpt": "北京市清真营业标志核发通知等两份文件于2022年6月9日起废止。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "local_signage_requirements"
+      ]
     },
     {
       "id": "food_allergens.halal.han-restaurant-shared-wok-and-lard-risk",
@@ -783,65 +777,76 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国高铁（12306）与民航（MOML）清真餐预订实操与备粮策略",
-      "title_en": "Halal Meals on China High-Speed Rail (12306) & Domestic/International Flights (MOML)",
-      "summary_zh": "中国民航主流航司（如国航、南航等）支持在起飞前至少 24 小时免费预订国际标准代码为 **MOML**（Muslim Meal，清真餐）的特殊餐食；中国高铁（动车组）部分车次备有清真冷链盒饭，且 12306 App 支持部分途经大站的网络订餐配送，但车上清真盒饭常库存极少或并非每班次均配备，长途乘车务必提前查看 12306 订餐并随身自备清真干粮。",
-      "summary_en": "Major Chinese airlines (including Air China and China Southern) offer complimentary **MOML** (Muslim Meal) special meals when pre-ordered at least 24 hours before departure. On China High-Speed Rail, select trains stock limited Qingzhen boxed meals and the Railway 12306 app supports en-route station meal delivery on eligible routes, but on-board Halal stock is small and not guaranteed on every train—always pre-check 12306 and pack backup Halal snacks.",
+      "title_zh": "动车组清真餐与国航、南航MOML预订",
+      "title_en": "Halal Train Meals and MOML Requests on Air China and China Southern",
+      "summary_zh": "南航穆斯林餐（MOML）按始发地提前申请。国航特殊餐问答列至少24小时，英文菜单称MOML为无猪肉餐，需另核对清真要求。12306列动车组套餐含清真餐，具体车次供应请问列车工作人员。",
+      "summary_en": "China Southern lists MOML as a Muslim meal with deadlines based on departure location. Air China’s special-meal FAQ gives at least 24 hours and its English menu calls MOML pork-free. Check your halal requirements separately. Railway 12306 lists Qingzhen meals among EMU set meals. Ask train staff about availability.",
       "applicability": {
         "who": "搭乘中国境内/国际航班及中国高铁跨城出行的穆斯林旅客",
-        "when": "航班起飞前 ≥ 24 小时申请；高铁乘车前通过 12306 App 核查当日车次餐食",
+        "when": "按实际承运人、始发地与航班提前核实；乘车前核查餐食",
         "conditions": [
-          "部分廉价航空（无免费餐食）或短途无正餐时段航班可能不提供 MOML 热餐，以航司购票页规则为准",
-          "高铁 12306 互联网订餐通常需在配送站开车前 1 小时左右截止下单"
+          "南航境内始发至少24小时，港澳台及国际始发至少48小时。",
+          "国航实际承运以该航班确认结果为准，外航实际承运的共享航班依外航规则。"
         ],
         "limitations": [
-          "动车组随车清真盒饭数量极有限，严禁等到上车后再临时指望现场购买"
+          "具体航班或车次的供应、费用和库存须另核实。"
         ]
       },
       "actionable_steps_zh": [
-        "乘机：购票后立即（最迟起飞前 24 小时，部分国际航线或外站需 48 小时）通过航司官网、官方 App 或客服申请“穆斯林餐 / 清真餐（MOML）”，登机后向乘务员再次确认座位号与特餐标签。",
-        "乘高铁：打开铁路 12306 App 进入“餐饮·特产”，输入车次与日期查看该车次随车自营餐食及途经车站商家是否有带“清真”标识的餐食可提前预订。",
-        "兜底准备：无论飞短途还是坐 4 小时以上高铁，上车前在出发城市清真店买好馕、牛肉干、清真糕点或自备密封认证零食与水果，车厢提供免费开水。"
+        "南航致电95539，国航在网上订票时申请或联系当地营业部。核实餐名、配料、认证和订餐结果。",
+        "向列车工作人员询问该车次清真套餐供应。",
+        "备好符合个人饮食要求的零食，提前核实携带限制。"
       ],
       "actionable_steps_en": [
-        "Flights: Request MOML (Muslim Meal) via the airline website, app, or hotline at least 24 hours before departure (48 hours on select routes), and reconfirm with cabin crew upon boarding.",
-        "High-Speed Rail: Check the Railway 12306 app's dining section ('餐饮·特产') by train number and date for eligible Qingzhen boxed meals or en-route station delivery.",
-        "Always board trains with backup Halal snacks (naan, verified snacks, whole fruit); hot boiled water dispensers are free in train carriages."
+        "Call China Southern on 95539 or request a special meal when booking with Air China online or through its local office. Verify the meal, ingredients, certification and confirmation.",
+        "Ask train staff about Qingzhen meals on your train.",
+        "Bring suitable backup snacks after checking carriage restrictions."
       ],
       "pitfalls_or_warnings": [
-        "民航 MOML 特殊餐食绝不能在登机后临时向乘务员索要，逾期未申请将无法调配。",
-        "高铁普速列车部分车次设有清真餐席或清真盒饭，但动车组多数班次仅配备少量清真盒饭，易在首轮售卖即告罄。",
+        "无猪肉不等于符合所有清真要求。",
+        "普速列车清真席和动车组餐食是不同服务。",
         "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
         "航司与铁路特殊餐食配餐厨房同样无法保证绝对无坚果/小麦/乳制品交叉污染，严重过敏旅客须提前向航司申报并核对包装配料。"
       ],
       "structured_facts": {
         "airline_special_meal_code": "MOML",
-        "airline_min_advance_hours": 24,
-        "rail_booking_platform": "铁路 12306 App（餐饮·特产）",
-        "onboard_hsr_halal_stock_guaranteed": false
+        "airline_min_advance_hours": null,
+        "rail_booking_platform": "12306餐饮公告，具体供应咨询列车工作人员",
+        "onboard_hsr_halal_stock_guaranteed": false,
+        "airline_cutoffs_hours": {
+          "air_china_faq": 24,
+          "china_southern_mainland": 24,
+          "china_southern_hk_macao_taiwan_international": 48
+        }
       },
       "sources": [
         {
           "url": "https://kyfw.12306.cn/otn/gonggao/dining.html",
-          "publisher": "中国铁路 12306 官网",
+          "publisher": "中国铁路12306",
           "tier": "S1",
-          "excerpt": "官方动车组互联网订餐及车厢餐饮服务公告，说明车次配餐与途经站订餐规则。"
+          "excerpt": "动车组提供包括清真餐的套餐，编挂餐车的普速旅客列车设清真席。"
         },
         {
           "url": "https://www.csair.com/hk/zh/tourguide/flight_service/tour/teshu/",
-          "publisher": "中国南方航空官网",
+          "publisher": "中国南方航空",
           "tier": "S1",
-          "excerpt": "官方特殊餐食说明，列明穆斯林餐（MOML）不含猪肉、猪油及酒精，需在起飞前按规定时限提前预订。"
+          "excerpt": "境内始发提前24小时，港澳台及国际始发提前48小时致电95539咨询订餐；MOML为穆斯林餐。"
         },
         {
-          "url": "https://m.airchina.com/c/invoke/tscs@pg",
-          "publisher": "中国国际航空官网",
+          "url": "https://ru.airchina.com/BR/CN/faq/?FAQ_CATEGORY=Special+Meals",
+          "publisher": "中国国际航空",
           "tier": "S1",
-          "excerpt": "国航官方特殊餐食服务申请入口与清真餐（MOML）预订指引。"
+          "excerpt": "特殊餐一般提前至少24小时预订，外航实际承运的代码共享航班按承运人标准办理。"
+        },
+        {
+          "url": "https://m.airchina.com/c/invoke/bookFoodInstruction@pgenus",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "英文餐食说明将MOML列为Pork-Free Meals。"
         }
       ],
       "conflicts": [],
@@ -859,18 +864,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "quarterly",
       "title_zh": "中国便利店与超市预包装食品清真识标指南（GB 7718 配料表排查猪油、明胶与酒精）",
       "title_en": "Decoding Chinese Convenience Store Labels for Halal Compliance (GB 7718: Lard, Gelatin & Alcohol)",
-      "summary_zh": "中国内地销售的预包装食品均受国家标准 GB 7718 规范，须按加入量递减顺序完整标示“配料表”。但在 7-Eleven、全家、罗森等便利店中，绝大多数本土零食并无国内清真认证，糕点、软糖、酸奶及即食便当常暗藏猪油（猪脂）、食用明胶（多源于猪皮/非清真牛骨）、动物源起酥油及食用酒精/朗姆酒，需逐字核对配料表或选购带国际认证标志的进口商品。",
-      "summary_en": "Under China's GB 7718 standard, all prepackaged foods must list every ingredient in descending order by weight under '配料表'. Because mainstream snacks at 7-Eleven, FamilyMart, and Lawson rarely carry domestic Halal certification, travelers must scan labels for pork/lard (猪肉/猪油/猪脂), gelatin (明胶, typically non-Halal animal origin unless specified plant/fish), unspecified shortening (起酥油), and alcohol/rum (酒精/料酒/朗姆酒), or choose imported snacks bearing JAKIM/MUI logos.",
+      "summary_zh": "购买预包装食品时查看配料表，散装现制食品另向商家询问。GB 7718-2025于2027年3月16日实施，投料不超过2%的配料可不按递减排列，完全挥发或去除的原料可以不列。留意猪油、肉类、明胶、起酥油和酒精，核实来源与清真认证。",
+      "summary_en": "Check the ingredient list on packaged food and ask about unpackaged items. GB 7718-2025 takes effect on 16 March 2027. Ingredients added at 2% or less need not follow descending order, and fully removed or evaporated ingredients may be omitted. Check lard, meat, gelatin, shortening and alcohol, and verify halal certification.",
       "applicability": {
         "who": "在中国商超与便利店购买零食、面包、饮品的外籍穆斯林旅客",
         "when": "全年全国便利店与超市采购",
         "conditions": [
-          "依据 GB 7718 强制配料表标示制度；进口食品外包装依法须贴有合规中文配料标签"
+          "按实际包装核对，现制散装点心另向店员询问。"
         ],
         "limitations": [
           "部分食品添加剂（如单双甘油脂肪酸酯、香精载体）在普通配料表中未必标明动物或植物来源，极严格守戒者应优先选带明确清真标志的商品"
@@ -878,22 +883,22 @@
       },
       "actionable_steps_zh": [
         "用手机拍照翻译（微信扫一扫翻译等）对准包装背面“配料表”，重点排查红线关键词：猪肉、猪油、猪脂、明胶/食用明胶、动物性起酥油、酒精、食用酒精、料酒、朗姆酒、肉松。",
-        "选购软糖、棉花糖、果冻、慕斯与布丁时，若出现“明胶/食用明胶”且未注明植物胶（果胶/琼脂/卡拉胶），建议直接放弃。",
-        "优先前往大型超市进口食品区或清真专区，认准马来西亚 JAKIM、印尼 MUI/BPJPH、中东/土耳其官方清真标志或中国宁夏/新疆/甘肃正规“清真”标识预包装食品。"
+        "出现明胶时核实来源，不能用同一包装上的植物胶名称推断明胶来源。",
+        "向商家核实清真认证机构、适用产品与有效期。"
       ],
       "actionable_steps_en": [
         "Use camera translation on the '配料表' (ingredient list) to scan for red-flag terms: 猪肉 (pork), 猪油/猪脂 (lard), 明胶/食用明胶 (gelatin), 起酥油 (shortening without '植物' vegetable qualifier), 酒精/料酒/朗姆酒 (alcohol/cooking wine/rum), and 肉松 (pork floss).",
-        "Skip gummies, marshmallows, jellies, and mousses listing '明胶' (gelatin) unless explicitly plant-based (果胶 pectin, 琼脂 agar, 卡拉胶 carrageenan).",
-        "Check supermarket import aisles or ethnic Halal grocers for recognized JAKIM, MUI/BPJPH, Turkish/Middle Eastern, or domestic Qingzhen-labeled prepackaged snacks."
+        "Verify gelatin separately. Pectin, agar or carrageenan on the same label does not establish the source of gelatin.",
+        "Verify the issuing body, product scope and validity of halal certification."
       ],
       "pitfalls_or_warnings": [
-        "便利店热柜关东煮（汤底常含猪骨/木鱼花且与猪肉丸同锅煮）、鲜肉包、三明治（常含培根/火腿/蛋黄酱）均非清真。",
-        "看似纯甜味的凤梨酥、老婆饼、桃酥、绿豆糕、鲜花饼与蛋黄酥极常使用猪油起酥。",
-        "预包装食品如含八大类致敏物质，亦须按 GB 7718 核对配料表与致敏物质提示；若在便利店购买现制热食，无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "热柜汤底、肉丸和三明治须核实配料及共用器具。",
+        "甜点也须核实是否使用猪油。",
+        "新版强制致敏提示尚未生效，未见提示不能排除过敏原。预包装食品如含八大类致敏物质，亦须按 GB 7718 核对配料表与致敏物质提示；若在便利店购买现制热食，无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "standard_code": "GB 7718-2025（2027-03-16 正式实施，现行过渡期并行 GB 7718-2011）",
+        "standard_code": "GB 7718-2025（2027-03-16实施）",
         "non_halal_label_keywords_zh": [
           "猪肉",
           "猪油",
@@ -903,34 +908,27 @@
           "食用酒精 / 料酒 / 朗姆酒",
           "肉松 / 火腿 / 培根"
         ],
-        "plant_gelling_safe_terms_zh": [
+        "plant_gelling_safe_terms_zh": [],
+        "recognized_imported_halal_logos": [],
+        "plant_gelling_terms_to_check_zh": [
           "果胶",
           "琼脂",
           "卡拉胶",
           "魔芋粉"
-        ],
-        "recognized_imported_halal_logos": [
-          "JAKIM (Malaysia)",
-          "MUI / BPJPH (Indonesia)",
-          "GCC / Turkish Halal marks"
         ]
       },
       "sources": [
         {
-          "url": "https://www.nhc.gov.cn/sps/c100087/202509/bc824a504ec34c27883da73f14c20d44.shtml",
-          "publisher": "中华人民共和国国家卫生健康委员会",
+          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202610/t20261024_4917258.html",
+          "publisher": "北京市市场监督管理局",
           "tier": "S1",
-          "excerpt": "GB 7718 规范预包装食品必须如实按递减顺序完整标示配料表及强制致敏物质提示。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "解读新版预包装食品标签通则配料表完整标示与八大类致敏物质强制标示要求。"
+          "excerpt": "GB 7718-2025于2027年3月16日实施，投料不超过2%的配料可不按递减顺序排列，完全挥发或去除的原料可不列。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "label_standard_effective_date"
+      ]
     },
     {
       "id": "food_allergens.halal.ordering-phrases-and-allergy-overlap",

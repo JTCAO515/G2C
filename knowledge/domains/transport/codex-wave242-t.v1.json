@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave242-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t242.transport.golf_pack",
+      "domain": "transport",
+      "subtopic": "sports_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "东航托运高尔夫球杆，软包怎样才符合说明",
+      "title_en": "China Eastern golf club packaging",
+      "summary_zh": "东航运动器械说明列高尔夫器具需耐压外包装，可选全硬壳、软硬结合或加厚全软质航空旅行包。球杆须固定防护，空隙需填充。",
+      "summary_en": "China Eastern lists a hard case, hybrid case or padded soft air-travel bag capable of withstanding pressure. Secure and protect the clubs and fill empty space.",
+      "applicability": {
+        "who": "东航旅客",
+        "when": "东航托运高尔夫球杆，软包怎样才符合说明",
+        "conditions": [
+          "东航运动器械说明列高尔夫器具需耐压外包装，可选全硬壳、软硬结合或加厚全软质航空旅行包"
+        ],
+        "limitations": [
+          "不能认为普通薄布袋合格或保证免费收运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先检查球包外层抗压性",
+        "固定球杆并填充空隙后向航司核对额度"
+      ],
+      "actionable_steps_en": [
+        "Check the bag’s resistance to pressure",
+        "Secure the clubs, fill gaps and confirm the allowance"
+      ],
+      "pitfalls_or_warnings": [
+        "不能认为普通薄布袋合格或保证免费收运"
+      ],
+      "structured_facts": {
+        "scope": "东航运动器械说明列高尔夫器具需耐压外包装，可选全硬壳、软硬结合或加厚全软质航空旅行包",
+        "rule": "球杆须固定防护，空隙需填充",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/BaggageService/GeneralProvisions/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航运动器械说明列高尔夫器具需耐压外包装，可选全硬壳、软硬结合或加厚全软质航空旅行包。球杆须固定防护，空隙需填充。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "东航",
+        "高尔夫球杆",
+        "Golf clubs"
+      ]
+    },
+    {
+      "id": "cdx_t242.transport.bike_spring",
+      "domain": "transport",
+      "subtopic": "sports_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "春秋航空自行车能否直接算作托运行李",
+      "title_en": "Spring Airlines bicycle approval",
+      "summary_zh": "春秋航空特殊行李提示列自行车原则上作为货物运输，作为行李须事先取得同意。托运前须完善包装，拆下车轮并牢固绑在车身上。",
+      "summary_en": "Spring Airlines normally treats bicycles as cargo. Bringing one as baggage requires advance approval, proper packaging and wheels removed and secured to the frame.",
+      "applicability": {
+        "who": "春秋航空旅客",
+        "when": "春秋航空自行车能否直接算作托运行李",
+        "conditions": [
+          "春秋航空特殊行李提示列自行车原则上作为货物运输，作为行李须事先取得同意"
+        ],
+        "limitations": [
+          "有行李额不代表无需批准或能够直接收运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票前确认航司是否接受作为行李",
+        "核对包装要求及该票可用额度"
+      ],
+      "actionable_steps_en": [
+        "Confirm baggage acceptance before booking",
+        "Check packing requirements and the ticket allowance"
+      ],
+      "pitfalls_or_warnings": [
+        "有行李额不代表无需批准或能够直接收运"
+      ],
+      "structured_facts": {
+        "scope": "春秋航空特殊行李提示列自行车原则上作为货物运输，作为行李须事先取得同意",
+        "rule": "托运前须完善包装，拆下车轮并牢固绑在车身上",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/special-baggage",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋航空特殊行李提示列自行车原则上作为货物运输，作为行李须事先取得同意。托运前须完善包装，拆下车轮并牢固绑在车身上。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "自行车",
+        "9C"
+      ]
+    },
+    {
+      "id": "cdx_t242.transport.bike_cz",
+      "domain": "transport",
+      "subtopic": "sports_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航国际航班自行车计入免费额度的两个条件",
+      "title_en": "China Southern international bicycle allowance",
+      "summary_zh": "南航自行车须事先沟通并确认运行条件。国际及地区航线除婴儿外，自行车总重不超过23公斤且三边之和不超过158厘米可计入免费行李额。",
+      "summary_en": "China Southern requires advance confirmation. For international and regional services, except for infants, a bicycle up to 23 kg and 158 cm in total dimensions can count toward the allowance.",
+      "applicability": {
+        "who": "南航旅客",
+        "when": "南航国际航班自行车计入免费额度的两个条件",
+        "conditions": [
+          "南航自行车须事先沟通并确认运行条件"
+        ],
+        "limitations": [
+          "计入额度不等于额外免费，不保证超规件收运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "量好包装外尺寸与总重",
+        "向南航确认运输条件及剩余额度"
+      ],
+      "actionable_steps_en": [
+        "Measure the packed bicycle and weigh it",
+        "Check acceptance and remaining allowance with China Southern"
+      ],
+      "pitfalls_or_warnings": [
+        "计入额度不等于额外免费，不保证超规件收运"
+      ],
+      "structured_facts": {
+        "scope": "南航自行车须事先沟通并确认运行条件",
+        "rule": "国际及地区航线除婴儿外，自行车总重不超过23公斤且三边之和不超过158厘米可计入免费行李额",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/baggage/overweight-special.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航自行车须事先沟通并确认运行条件。国际及地区航线除婴儿外，自行车总重不超过23公斤且三边之和不超过158厘米可计入免费行李额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "自行车",
+        "China Southern"
+      ]
+    }
+  ]
+}

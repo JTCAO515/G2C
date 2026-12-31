@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave236-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s236.payments_tax_shopping.native-check",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_native_check",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "微信主扫支付后商户关单能否退款",
+      "title_en": "Paid WeChat QR orders and refunds",
+      "summary_zh": "微信Native主扫交易未支付时可关单。支付成功后需要退回款项时，商户应发起退款，关单不会退回已付款。",
+      "summary_en": "For a WeChat Native QR order, the merchant may close an unpaid order. A successful payment requires a refund request if money is to be returned.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "本人扫描商户微信Native二维码"
+        ],
+        "limitations": [
+          "不把付款码被扫或待处理扣款当作已成功支付"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请商家核对订单状态和退款记录。"
+      ],
+      "actionable_steps_en": [
+        "Ask the merchant to check the order and refund status."
+      ],
+      "pitfalls_or_warnings": [
+        "不把付款码被扫或待处理扣款当作已成功支付"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "本人扫描商户微信Native二维码",
+        "details": [
+          "已支付订单须由商户申请退款",
+          "关单不退已付资金"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://pay.wechatpay.cn/doc/v3/merchant/4054257695",
+          "publisher": "微信支付商户文档中心",
+          "tier": "S1",
+          "excerpt": "微信Native主扫交易未支付时可关单。支付成功后需要退回款项时，商户应发起退款，关单不会退回已付款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "微信主扫支付后商户关单能否退款",
+        "Paid WeChat QR orders and refunds"
+      ]
+    },
+    {
+      "id": "cdx_s236.payments_tax_shopping.hangzhou-dispute",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_hangzhou_dispute",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州放心消费商户交易记录投诉",
+      "title_en": "Hangzhou transaction dispute channel",
+      "summary_zh": "在杭州放心消费商户使用银联工具付款后，可从云闪付交易记录进入一键和解。对处理不满意可升级为行政投诉。",
+      "summary_en": "For eligible Hangzhou merchants, open the UnionPay transaction in Cloud QuickPass and choose 一键和解. Unsatisfactory handling can be escalated to an administrative complaint.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "杭州放心消费商户银联交易"
+        ],
+        "limitations": [
+          "不保证退款或所有商家支持"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查交易详情是否出现入口。"
+      ],
+      "actionable_steps_en": [
+        "Check the transaction for the dispute option."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证退款或所有商家支持"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "杭州放心消费商户银联交易",
+        "details": [
+          "云闪付交易记录有一键和解入口",
+          "处理不满意可升级行政投诉"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.unionpay.com/upowhtml/cn/templates/newInfo-nosub/7885004da382485e8bde5a0ba000fdd3/20260311181942.html",
+          "publisher": "中国银联",
+          "tier": "S1",
+          "excerpt": "在杭州放心消费商户使用银联工具付款后，可从云闪付交易记录进入一键和解。对处理不满意可升级为行政投诉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "杭州放心消费商户交易记录投诉",
+        "Hangzhou transaction dispute channel"
+      ]
+    }
+  ]
+}

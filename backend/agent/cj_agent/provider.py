@@ -209,16 +209,71 @@ class DashScopeProvider:
             raise ProviderUnknown('transport error') from None
 
 
-M4_BASE='https://dashscope.aliyuncs.com/compatible-mode/v1'
+DASHSCOPE_BEIJING_REGION='cn-beijing'
+DASHSCOPE_SINGAPORE_REGION='ap-southeast-1'
+DASHSCOPE_BEIJING_HOST='dashscope.aliyuncs.com'
+DASHSCOPE_SINGAPORE_HOST='dashscope-intl.aliyuncs.com'
+DASHSCOPE_BEIJING_BASE='https://dashscope.aliyuncs.com/compatible-mode/v1'
+DASHSCOPE_SINGAPORE_BASE='https://dashscope-intl.aliyuncs.com/compatible-mode/v1'
+DASHSCOPE_CHAT_TARGET='/compatible-mode/v1/chat/completions'
+DASHSCOPE_REGIONS={
+    DASHSCOPE_BEIJING_REGION:(DASHSCOPE_BEIJING_HOST,DASHSCOPE_BEIJING_BASE),
+    DASHSCOPE_SINGAPORE_REGION:(DASHSCOPE_SINGAPORE_HOST,DASHSCOPE_SINGAPORE_BASE),
+}
+# Allowlisted DashScope Qwen tiers (2026-12-31 all-Qwen production switch, #2969).
+# Production default stays `qwen3.8-flash`; higher tiers are opt-in via CJ_DASHSCOPE_MODEL /
+# CJ_DASHSCOPE_ANSWER_MODEL and fail closed on any unlisted model name.
+DASHSCOPE_ALLOWED_MODELS=(
+    'qwen3.8-flash',
+    'qwen-plus',
+    'qwen3.7-plus',
+    'qwen4-35b-a3b',
+    'qwen4-max',
+)
+DASHSCOPE_ALLOWED_MODEL_SET=frozenset(DASHSCOPE_ALLOWED_MODELS)
+
+M4_BASE=DASHSCOPE_BEIJING_BASE
 M4_MODEL='qwen3.8-flash'
-M4_REGION='cn-beijing'
+M4_REGION=DASHSCOPE_BEIJING_REGION
 M4_REAL_OUTPUT_TOKENS=1536
-# JT 2026-12-03 (#2299 option A): with CJ_MODEL_PROVIDER=deepseek, only the free-text Lio answer turns of
-# MODEL-TOOL-TURN-STREAM@2 go to DeepSeek Flash with low thinking; every strict structured call (intake,
-# drafts, exploration, discussion preview, memory, the named-function V2 turn) stays on DashScope. Read
-# 2026-12-03 from api-docs.deepseek.com: model `deepseek-flash`, OpenAI format at
-# https://api.deepseek.com/chat/completions, thinking switched by `thinking.type` and `reasoning_effort`,
-# `tool_choice` auto/none only while thinking, and a tool round's `reasoning_content` must be sent back.
+
+
+def resolve_dashscope_region(environ=None):
+    """Resolve and strictly validate CJ_DASHSCOPE_REGION (default cn-beijing; fail-closed otherwise)."""
+    source=os.environ if environ is None else environ
+    raw=source.get('CJ_DASHSCOPE_REGION')
+    if raw is None:return M4_REGION
+    if type(raw) is not str or raw not in DASHSCOPE_REGIONS:
+        raise ValueError('explicit CJ_DASHSCOPE_REGION required: cn-beijing or ap-southeast-1')
+    return raw
+
+
+def dashscope_base_url(region):
+    """Return the fixed HTTPS compatible-mode base URL for a validated DashScope region."""
+    if type(region) is not str or region not in DASHSCOPE_REGIONS:
+        raise ValueError('explicit CJ_DASHSCOPE_REGION required: cn-beijing or ap-southeast-1')
+    return DASHSCOPE_REGIONS[region][1]
+
+
+def resolve_dashscope_model(environ=None,*,env_name='CJ_DASHSCOPE_MODEL',default=M4_MODEL):
+    """Resolve and strictly validate an allowlisted DashScope Qwen model name (fail-closed otherwise)."""
+    if type(default) is not str or default not in DASHSCOPE_ALLOWED_MODEL_SET:
+        raise ValueError('explicit allowlisted default DashScope model required')
+    source=os.environ if environ is None else environ
+    raw=source.get(env_name)
+    if raw is None:return default
+    if type(raw) is not str or raw not in DASHSCOPE_ALLOWED_MODEL_SET:
+        raise ValueError('explicit '+env_name+' required: '+', '.join(DASHSCOPE_ALLOWED_MODELS))
+    return raw
+
+
+def resolve_dashscope_answer_model(environ=None,*,primary_model=M4_MODEL):
+    """Resolve CJ_DASHSCOPE_ANSWER_MODEL for STREAM@2 turns (falls back to primary_model when unset)."""
+    return resolve_dashscope_model(environ,env_name='CJ_DASHSCOPE_ANSWER_MODEL',default=primary_model)
+
+
+# Cold-standby DeepSeek compatibility (disabled in production since 2026-12-31 all-Qwen switch;
+# kept only for historical log/receipt replay and explicit non-default cold standby).
 DEEPSEEK_BASE='https://api.deepseek.com'
 DEEPSEEK_MODEL='deepseek-flash'
 DEEPSEEK_REGION='cn-mainland'
@@ -278,21 +333,28 @@ class M4Supplier:
         return dict(thinking=dict(type='enabled'),reasoning_effort=mode)
 
 
+DASHSCOPE_SUPPLIERS={
+    (region,model_id):M4Supplier(
+        'dashscope',base_url,host,DASHSCOPE_CHAT_TARGET,model_id,region,True,0,327680,262144,32768)
+    for region,(host,base_url) in DASHSCOPE_REGIONS.items()
+    for model_id in DASHSCOPE_ALLOWED_MODELS
+}
 M4_SUPPLIERS={
-    'dashscope':M4Supplier('dashscope',M4_BASE,'dashscope.aliyuncs.com','/compatible-mode/v1/chat/completions',
-                           M4_MODEL,M4_REGION,True,0,327680,262144,32768),
-    # One SSE event per token, and thinking streams too: about 300 bytes per event.
+    'dashscope':DASHSCOPE_SUPPLIERS[(M4_REGION,M4_MODEL)],
+    # Cold-standby compatibility only (disabled in production). One SSE event per token, and thinking streams too: about 300 bytes per event.
     'deepseek':M4Supplier('deepseek',DEEPSEEK_BASE,'api.deepseek.com','/chat/completions',
                           DEEPSEEK_MODEL,DEEPSEEK_REGION,False,DEEPSEEK_REASONING_TOKENS,4194304,4194304,262144),
+}
+_FIXED_SUPPLIERS={
+    **{(supplier.base_url,supplier.model_id):supplier for supplier in DASHSCOPE_SUPPLIERS.values()},
+    (M4_SUPPLIERS['deepseek'].base_url,M4_SUPPLIERS['deepseek'].model_id):M4_SUPPLIERS['deepseek'],
 }
 
 
 def m4_supplier(config):
     """The fixed supplier of an exact (base_url, model_id) pair, else None."""
     if type(config) is not DashScopeConfig:return None
-    for supplier in M4_SUPPLIERS.values():
-        if (config.base_url,config.model_id)==(supplier.base_url,supplier.model_id):return supplier
-    return None
+    return _FIXED_SUPPLIERS.get((config.base_url,config.model_id))
 M4_NATIVE_ANSWER_PROFILE='bilingual-json-schema.1'
 M4_NATIVE_TURN_PROFILE='model-tool-turn-function.1'
 M4_TURN_FUNCTION='m4_tool_turn'
@@ -732,23 +794,38 @@ def _bounded_sse_lines(chunks,seconds,bound=262144):
 
 
 class MeteredDashScopeProvider:
-    """M4 fixed supplier (DashScope Beijing, or DeepSeek). Dispatch is installed solely by the registered RUN host.
+    """M4 fixed supplier (DashScope cn-beijing / ap-southeast-1, or cold-standby DeepSeek).
+    Dispatch is installed solely by the registered RUN host.
 
     stream() alone stays closed: an original Meter operation must bind invoke().
     Native function calls are converted to the existing internal tool-turn data.
     Financial billing remains UNKNOWN even when token usage is supplied.
-    A DashScope provider may carry a DeepSeek `answer` provider on the same journal
-    (#2299 option A): only MODEL-TOOL-TURN-STREAM@2 calls are handed to it.
+    A DashScope provider may carry a separate `answer` provider on the same journal for
+    MODEL-TOOL-TURN-STREAM@2 turns: either a different allowlisted DashScope model in the same
+    region (`CJ_DASHSCOPE_ANSWER_MODEL`) or cold-standby DeepSeek (`CJ_MODEL_PROVIDER=deepseek`).
     """
     def __init__(self,config,authorization,*,transport=None,answer=None):
         supplier=m4_supplier(config)
         if (supplier is None
                 or not 1<=config.max_output_tokens<=M4_REAL_OUTPUT_TOKENS or not 0<config.timeout_seconds<=90):
-            raise ProviderFailed('M4 Beijing configuration required')
-        if answer is not None and (not supplier.strict_schema or type(answer) is not MeteredDashScopeProvider
-                or answer.supplier.strict_schema or answer.answer is not None
-                or answer.authorization is not authorization):
-            raise ProviderFailed('M4 DeepSeek answer provider on the same journal required')
+            raise ProviderFailed('M4 fixed supplier configuration required')
+        if answer is not None:
+            same_journal=(
+                supplier.strict_schema
+                and type(answer) is MeteredDashScopeProvider
+                and answer.answer is None
+                and answer.authorization is authorization
+            )
+            valid_deepseek_answer=same_journal and not answer.supplier.strict_schema
+            valid_dashscope_answer=(
+                same_journal
+                and answer.supplier.strict_schema
+                and answer.supplier.region==supplier.region
+                and answer.supplier.base_url==supplier.base_url
+                and answer.supplier.model_id!=supplier.model_id
+            )
+            if not (valid_deepseek_answer or valid_dashscope_answer):
+                raise ProviderFailed('M4 answer provider on the same journal required')
         self.config,self.authorization,self.transport=config,authorization,transport
         self.supplier,self.answer=supplier,answer
         self.calls=0
@@ -818,20 +895,16 @@ class MeteredDashScopeProvider:
         return self.supplier
 
     def invoke(self,messages,system,attempt,**options):
-        """One original model call, by the supplier of its profile (#2299 option A).
+        """One original model call, by the supplier of its profile.
 
-        STREAM@2 free-text answer turns go to the DeepSeek `answer` provider when one
-        is installed; every other call stays here. Same journal attempt, one call,
-        no retry and no fallback.
+        STREAM@2 free-text answer turns go to the installed `answer` provider (either an allowlisted
+        DashScope Qwen tier via `CJ_DASHSCOPE_ANSWER_MODEL` or cold-standby DeepSeek); every other
+        call stays here. Same journal attempt, one call, no retry and no fallback.
         """
         if self.answer is not None and options.get('native_turn_profile')==M4_NATIVE_TURN_BUFFERED:
-            # Only while CJ_LIO_TARGETED_MAX is exactly on (lio_thinking.targeted_max_enabled) may a failed max turn be
-            # retried at low; off, or any other value, the call is the one call it always was.
-            # A caller that names the effort (#2687) gets the same low retry: a named max or high turn that runs out is
-            # asked once more at low instead of ending unknown.
-            # The harness owns the single retry after both receipts have settled. Never stack a
-            # provider-local low retry underneath it (including on a missing DONE or usage).
-            if options.get('reask_settled'):
+            # DashScope answer models always run with enable_thinking=False and never use DeepSeek's
+            # thinking low-retry path. The harness also owns single retries after settled receipts.
+            if self.answer.supplier.strict_schema or options.get('reask_settled'):
                 return self.answer._invoke(messages,system,attempt,**options)
             if os.environ.get('CJ_LIO_TARGETED_MAX')=='1' or options.get('effort') is not None:
                 return self.answer._with_low_retry(messages,system,attempt,**options)

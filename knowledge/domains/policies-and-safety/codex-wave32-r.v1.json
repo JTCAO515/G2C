@@ -1,0 +1,743 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave32-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r33.policies_safety.port-urgent",
+      "domain": "policies_safety",
+      "subtopic": "口岸签证",
+      "tags": [
+        "口岸签证",
+        "紧急商务来访者",
+        "预申报"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "临时商务会议能只带邀请函到机场吗",
+      "title_en": "Checking an urgent business visit before departure",
+      "summary_zh": "普通护照持有人确有紧急商务需要且来不及在驻外馆办妥签证，先向拟入境口岸签证机关核实预申报。",
+      "summary_en": "For urgent business on an ordinary passport when overseas processing cannot be completed in time, ask the intended port authority about advance review.",
+      "applicability": {
+        "who": "紧急商务来访者",
+        "when": "临时商务会议能只带邀请函到机场吗",
+        "conditions": [
+          "普通护照持有人确有紧急商务需要且来不及在驻外馆办妥签证，先向拟入境口岸签证机关核实预申报。"
+        ],
+        "limitations": [
+          "预审不保证获签或入境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备本人有效护照或其他国际旅行证件、说明商务目的、紧急情况及主要行程的邀请函，另备紧急证明。",
+        "「能预审这次来访的材料吗？」"
+      ],
+      "actionable_steps_en": [
+        "Prepare your valid passport or other international travel document, an invitation specifying the purpose, urgency and itinerary, and supporting evidence of the urgency.",
+        "“Can you review these papers in advance?”"
+      ],
+      "pitfalls_or_warnings": [
+        "预审不保证获签或入境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先问拟入境口岸签证机关预申报",
+        "procedure": "邀请函说明紧急事由并另备证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1633724/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "普通护照紧急来华来不及在海外申办可提前预申报，商务邀请函须说明紧急情况等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.port-group",
+      "domain": "policies_safety",
+      "subtopic": "团队签证",
+      "tags": [
+        "团队签证",
+        "外国旅游团",
+        "旅行社"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "两人同行能在口岸自行申请团队签证吗",
+      "title_en": "Group port visa enquiries for two travellers",
+      "summary_zh": "口岸团体旅游签证涉及两人及以上外国旅游团，由负责组织接待的境内旅行社提前申请。",
+      "summary_en": "For a foreign tour group of at least two the organising and receiving Chinese agency applies in advance.",
+      "applicability": {
+        "who": "外国旅游团",
+        "when": "两人同行能在口岸自行申请团队签证吗",
+        "conditions": [
+          "口岸团体旅游签证涉及两人及以上外国旅游团，由负责组织接待的境内旅行社提前申请。"
+        ],
+        "limitations": [
+          "同行人数不能单独证明资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问旅行社是否备好邀请函、名单和接待计划。",
+        "「你们已向哪个口岸提交了吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask about the invitation, roster and reception plan.",
+        "“Which port has received the request?”"
+      ],
+      "pitfalls_or_warnings": [
+        "同行人数不能单独证明资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "境内组接旅行社提前申请",
+        "procedure": "邀请函名单及接待计划"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1633724/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "两人及以上旅游团由境内组接旅行社提前申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.port-change",
+      "domain": "policies_safety",
+      "subtopic": "改期核实",
+      "tags": [
+        "改期核实",
+        "口岸签证申请人",
+        "入境口岸"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "预申报后航班换机场还能沿用吗",
+      "title_en": "A changed airport after port visa pre-filing",
+      "summary_zh": "移民局答问指经批准后从申请签证的口岸入境。",
+      "summary_en": "NIA directs approved travellers to enter at the port of application.",
+      "applicability": {
+        "who": "口岸签证申请人",
+        "when": "预申报后航班换机场还能沿用吗",
+        "conditions": [
+          "移民局答问指经批准后从申请签证的口岸入境。"
+        ],
+        "limitations": [
+          "不推定原预审可跨口岸使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "换机场先对照官方口岸签证机关目录，联系新旧口岸核实材料和申请状态。",
+        "「我改了入境机场，需要重新申报吗？」"
+      ],
+      "actionable_steps_en": [
+        "If the airport changes, contact both authorities through the official directory.",
+        "“Should I file again after the change?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定原预审可跨口岸使用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "获批从申请口岸入境",
+        "procedure": "换机场联系两处核实"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1633724/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "经批准从申请口岸入境。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1633769/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "按口岸列联系方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.port-terminal",
+      "domain": "policies_safety",
+      "subtopic": "口岸咨询",
+      "tags": [
+        "口岸咨询",
+        "白云机场旅客",
+        "T1",
+        "T2"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云临时改航站楼找哪边问口岸签证",
+      "title_en": "Guangzhou port visa contacts by terminal",
+      "summary_zh": "移民局口岸签证目录列广州白云T1电话020-36066622，T2电话020-28232657。",
+      "summary_en": "NIA lists 020-36066622 for Guangzhou T1 and 020-28232657 for T2.",
+      "applicability": {
+        "who": "白云机场旅客",
+        "when": "广州白云临时改航站楼找哪边问口岸签证",
+        "conditions": [
+          "移民局口岸签证目录列广州白云T1电话020-36066622，T2电话020-28232657。"
+        ],
+        "limitations": [
+          "电话仅供咨询，不证明适用或值班时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核到达航站楼和具体受理要求。",
+        "「我将到T2，请确认是否要重新提交。」"
+      ],
+      "actionable_steps_en": [
+        "Confirm arrival terminal and intake conditions.",
+        "“Do I need to resubmit for T2?”"
+      ],
+      "pitfalls_or_warnings": [
+        "电话仅供咨询，不证明适用或值班时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "T1为020-36066622",
+        "procedure": "T2为020-28232657"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1633769/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "白云机场两航站楼分列电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.port-zh",
+      "domain": "policies_safety",
+      "subtopic": "陆路咨询",
+      "tags": [
+        "陆路咨询",
+        "珠海旅客",
+        "拱北",
+        "港珠澳大桥"
+      ],
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "拱北与大桥珠海公路口岸签证咨询",
+      "title_en": "Gongbei and bridge port visa contacts",
+      "summary_zh": "移民局目录列拱北0756-8156512，港珠澳大桥珠海公路口岸0756-8802997。",
+      "summary_en": "NIA lists Gongbei at 0756-8156512 and the bridge road port at 0756-8802997.",
+      "applicability": {
+        "who": "珠海旅客",
+        "when": "拱北与大桥珠海公路口岸签证咨询",
+        "conditions": [
+          "移民局目录列拱北0756-8156512，港珠澳大桥珠海公路口岸0756-8802997。"
+        ],
+        "limitations": [
+          "不推断同城通用或现场签发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明实际入境地点，先核申办条件。",
+        "「我改走大桥，需要重新核实吗？」"
+      ],
+      "actionable_steps_en": [
+        "Give your actual entry point and check requirements.",
+        "“Do I need a new check for the bridge?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断同城通用或现场签发。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "拱北0756-8156512",
+        "procedure": "大桥珠海公路0756-8802997"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1633769/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "拱北、大桥珠海公路口岸分别列电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.port-yanji",
+      "domain": "policies_safety",
+      "subtopic": "机场签证咨询",
+      "tags": [
+        "机场签证咨询",
+        "延吉旅客",
+        "朝阳川"
+      ],
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延吉到达后急事咨询哪个口岸机关",
+      "title_en": "Yanji airport port visa enquiries",
+      "summary_zh": "延吉朝阳川国际机场口岸签证联络电话0433-2242366，长春龙嘉另列15904401182。",
+      "summary_en": "The listed Yanji airport contact is 0433-2242366. Changchun separately lists 15904401182.",
+      "applicability": {
+        "who": "延吉旅客",
+        "when": "延吉到达后急事咨询哪个口岸机关",
+        "conditions": [
+          "延吉朝阳川国际机场口岸签证联络电话0433-2242366，长春龙嘉另列15904401182。"
+        ],
+        "limitations": [
+          "不推定韩语接听或现场获签。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在出发前问实际入境机场的口岸签证机关。",
+        "「我在延吉入境，需要哪些证明？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the arrival port before departure.",
+        "“What evidence is needed for Yanji?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定韩语接听或现场获签。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "延吉朝阳川0433-2242366",
+        "procedure": "长春联络另列"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1633769/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "延吉朝阳川电话与长春龙嘉分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.transit-notice",
+      "domain": "policies_safety",
+      "subtopic": "过境核实",
+      "tags": [
+        "过境核实",
+        "联程旅客",
+        "NIA Notice"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英文旧答复与新过境表不一致查哪里",
+      "title_en": "Checking an older transit reply against current NIA guidance",
+      "summary_zh": "移民局个案答复指向英文网站Notice栏目。中文过境免签政策页列条件和适用范围入口，具体口岸及活动区域请按行程向12367核实。",
+      "summary_en": "The NIA refers visitors to its English Notice section. Check the Chinese transit policy page for the conditions and confirm your ports and permitted areas with 12367.",
+      "applicability": {
+        "who": "联程旅客",
+        "when": "英文旧答复与新过境表不一致查哪里",
+        "conditions": [
+          "移民局答复指向英文网站Notice栏目，现行中文过境免签政策页列适用口岸与活动范围。"
+        ],
+        "limitations": [
+          "旧个案数字不作当前判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向12367说明全程、口岸和证件，境外拨+86 12367。",
+        "「请按我最新行程核实。」"
+      ],
+      "actionable_steps_en": [
+        "Check the full itinerary and document with 12367 or +86 12367 abroad.",
+        "“Could you check my revised route?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧个案数字不作当前判断。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "移民局英文Notice及现行政策页",
+        "procedure": "具体行程可问12367"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=D7ktx9cqPCneoI999%2BYTnQ%3D%3D",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "个案答复指向英文Notice及境外热线。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "现行过境政策栏目列条件及范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.transit-purpose",
+      "domain": "policies_safety",
+      "subtopic": "活动核实",
+      "tags": [
+        "活动核实",
+        "过境旅客",
+        "新闻采访"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "过境停留中加入采访活动怎么办",
+      "title_en": "Adding a reporting assignment to a transit stay",
+      "summary_zh": "移民局过境说明把新闻采访与一般访问分开，需事先办妥签证。",
+      "summary_en": "NIA distinguishes reporting from ordinary visits and requires a visa beforehand.",
+      "applicability": {
+        "who": "过境旅客",
+        "when": "过境停留中加入采访活动怎么办",
+        "conditions": [
+          "移民局过境说明把新闻采访与一般访问分开，需事先办妥签证。"
+        ],
+        "limitations": [
+          "不把采访改称旅游，不作签证类别判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向驻外签证机关说明具体活动，核对证件和行程。",
+        "「这次包含采访，应申请哪类签证？」"
+      ],
+      "actionable_steps_en": [
+        "Describe the assignment to the overseas visa authority.",
+        "“Which visa applies to a reporting assignment?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不把采访改称旅游，不作签证类别判断。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "新闻采访须事先办妥签证",
+        "procedure": "向驻外签证机关核实"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "过境期间新闻采访等需事先办妥签证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.event-check",
+      "domain": "policies_safety",
+      "subtopic": "活动目的",
+      "tags": [
+        "活动目的",
+        "会展访客",
+        "单方面免签"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "去中国参加会展和短期研学需核实什么",
+      "title_en": "Checking event travel with NIA",
+      "summary_zh": "移民局单方面免签问答列体育赛事、会展和研学活动，须核对国籍、有效普通护照及不超过30天等条件。",
+      "summary_en": "NIA lists sporting events, exhibitions and study tours. Check nationality, ordinary passport and the 30-day ceiling.",
+      "applicability": {
+        "who": "会展访客",
+        "when": "去中国参加会展和短期研学需核实什么",
+        "conditions": [
+          "移民局单方面免签问答列体育赛事、会展和研学活动，须核对国籍、有效普通护照及不超过30天等条件。"
+        ],
+        "limitations": [
+          "不凭活动名称断定资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备邀请函及行程材料，涉及学习或工作另问签证机关。",
+        "「这次活动是否属于短期会展？」"
+      ],
+      "actionable_steps_en": [
+        "Take invitations and itinerary evidence. Ask separately about work or study.",
+        "“Does this qualify as an exhibition visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不凭活动名称断定资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "核对普通护照国籍及停留期",
+        "procedure": "备事由证明，工作学习另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "列赛事会展研学等，边检核查目的并建议携相符材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.self-drive",
+      "domain": "policies_safety",
+      "subtopic": "自备车辆",
+      "tags": [
+        "自备车辆",
+        "自驾入境旅客",
+        "口岸"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "自驾入境要问车辆还是只核护照",
+      "title_en": "Checking private vehicle entry separately",
+      "summary_zh": "移民局单方面免签问答列对外国人开放的海陆空口岸，法律法规或双边安排另有规定除外。",
+      "summary_en": "NIA covers ports open to foreigners subject to legal and bilateral exceptions.",
+      "applicability": {
+        "who": "自驾入境旅客",
+        "when": "自驾入境要问车辆还是只核护照",
+        "conditions": [
+          "移民局单方面免签问答列对外国人开放的海陆空口岸，法律法规或双边安排另有规定除外。"
+        ],
+        "limitations": [
+          "不推定车辆获准通行或有驾驶资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自备交通工具另办进出境手续，向拟用口岸分别核实。",
+        "「这座口岸能受理我的车辆手续吗？」"
+      ],
+      "actionable_steps_en": [
+        "Private vehicles need separate entry and exit formalities. Check with the intended port.",
+        "“Can this port handle my vehicle?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定车辆获准通行或有驾驶资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "核对开放口岸及例外",
+        "procedure": "自备车另办手续"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "单方面免签涉及开放口岸例外，自备车辆另办进出境手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.stay-check",
+      "domain": "policies_safety",
+      "subtopic": "停留变更",
+      "tags": [
+        "停留变更",
+        "单方面免签旅客",
+        "停留证件"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "行程变长应在境外办签证还是在华申请",
+      "title_en": "Longer plans before and after visa-free entry",
+      "summary_zh": "按单方面免签问答，原计划超过30天应事先向中国驻外使领馆办相应签证。",
+      "summary_en": "For planned stays over 30 days apply for an appropriate visa before travel.",
+      "applicability": {
+        "who": "单方面免签旅客",
+        "when": "行程变长应在境外办签证还是在华申请",
+        "conditions": [
+          "按单方面免签问答，原计划超过30天应事先向中国驻外使领馆办相应签证。"
+        ],
+        "limitations": [
+          "不保证延期或自动获准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "已免签入境后有正当理由需续留，向公安出入境申请停留证件。",
+        "「我需要核实是否能办理停留证件。」"
+      ],
+      "actionable_steps_en": [
+        "If already admitted visa-free and a legitimate need arises, ask public security exit-entry about a stay permit.",
+        "“Can I apply for a stay permit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证延期或自动获准。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "计划超期先在境外办签证",
+        "procedure": "入境后正当原因向公安出入境申请停留证件"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "原计划超30日事先办签证，入境后正当理由续留申请停留证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r33.policies_safety.hainan-crew",
+      "domain": "policies_safety",
+      "subtopic": "换班出境",
+      "tags": [
+        "换班出境",
+        "外籍船员",
+        "海南港口"
+      ],
+      "cities": [
+        "haikou",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海南外籍船员换班离境找哪一方核实",
+      "title_en": "Checking crew changes at Hainan ports",
+      "summary_zh": "2026年12月18日起，随服务船舶抵达海南开放港口的外籍船员拟在24小时内从海南另一开放口岸换班离境，可凭联程客票或行程证明向边检申办临时入境许可，免办停留证件。",
+      "summary_en": "From 18 December 2026, foreign crew arriving on their service vessel at an open Hainan port and changing crew to depart from another open Hainan port within 24 hours can apply to border inspection for temporary entry permission with onward tickets or itinerary evidence. This procedure exempts them from a separate stay permit.",
+      "applicability": {
+        "who": "外籍船员",
+        "when": "海南外籍船员换班离境找哪一方核实",
+        "conditions": [
+          "2026年12月18日起随服务船舶抵达海南开放港口的外籍船员，拟24小时内从海南另一开放口岸换班离境，可向边检核实临时入境许可。"
+        ],
+        "limitations": [
+          "仅限所列船员换班，不套用普通旅客。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备联程客票或行程证明，核对换班地点及时间。",
+        "「我的换班安排符合这项手续吗？」"
+      ],
+      "actionable_steps_en": [
+        "Present onward tickets or itinerary evidence.",
+        "“Does this crew change qualify?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限所列船员换班，不套用普通旅客。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "海南开放港口外籍船员24小时内异地换班",
+        "procedure": "向边检申办临时入境许可并备行程证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "第三项2026年12月18日起，服务船舶抵达后24小时内异地换班离境，向边检申办临时入境许可。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

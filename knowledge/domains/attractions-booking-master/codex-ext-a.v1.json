@@ -86,33 +86,33 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-01-28",
       "update_cadence": "monthly",
-      "title_zh": "故宫带箱到午门，离开时到哪儿取？",
-      "title_en": "Where to collect a bag checked at the Forbidden City",
-      "summary_zh": "行李箱不能带进故宫。符合寄存条件、经安检收存并办理转运的行李，在午门交存，到北面的神武门领取。",
-      "summary_en": "Suitcases cannot go inside. For bags accepted after screening for gate-to-gate transfer, drop off at Wumen and collect at Shenwumen on the north side.",
+      "title_zh": "故宫行李箱在哪里寄存和领取？",
+      "title_en": "Where to leave and collect a suitcase at the Palace Museum",
+      "summary_zh": "行李箱不能带进故宫。符合标准的行李在端门广场西侧观众服务中心免费寄存。取件点在神武门外广场东侧或东华门外广场北侧，交存时请核对取件凭证和领取点。",
+      "summary_en": "Suitcases cannot enter the Palace Museum. Leave eligible baggage free of charge at the Visitor Service Center on the west side of Duanmen Square. Confirm the pickup point and claim slip at drop-off. Collection points are east of the square outside Shenwumen and north of the square outside Donghuamen.",
       "applicability": {
         "who": "拖箱观众",
         "when": "安检前及规划出口时",
         "conditions": [
-          "仅适用于午门办理的转运行李"
+          "行李箱或20寸及以上行李，须配合二次开箱检查并登记联系信息。"
         ],
         "limitations": [
-          "东华门可还语音导览器，不能据此认定能取转运行李。"
+          "现金、贵重物品、食品、易碎品及危险物品等不可寄存。"
         ]
       },
       "actionable_steps_zh": [
-        "先在午门问箱子能否收存，取出贵重物品，确认取包点。",
-        "如已办转运，离院前按神武门方向走。走到东华门先问工作人员再出门。"
+        "在端门广场西侧观众服务中心办理，保管取件凭证。",
+        "按凭证核实领取点，当日闭馆前取走。4月至10月领取时段09:30–17:10，11月至次年3月09:30–16:40。"
       ],
       "actionable_steps_en": [
-        "Ask at Wumen if staff can accept your case. Keep valuables with you and confirm the collection gate.",
-        "For a transferred bag head to Shenwumen. If at Donghuamen, ask staff before leaving."
+        "Check your bag at the Visitor Service Center west of Duanmen Square. Keep the claim slip.",
+        "Confirm the pickup point and collect before closing that day. Collection hours are 09:30–17:10 in April–October and 09:30–16:40 in November–March."
       ],
       "pitfalls_or_warnings": [
-        "东华门可还语音导览器，不能据此认定能取转运行李。"
+        "青少页列午门至神武门，通用参观须知另列端门及两个领取点，办理时核对凭证。"
       ],
       "structured_facts": {
         "venue_zh": "故宫博物院",
@@ -122,9 +122,11 @@
         "prohibited_inside": [
           "行李箱"
         ],
-        "transfer_dropoff": "午门",
-        "transfer_pickup": "神武门",
-        "acceptance": "安检及存包标准均须满足"
+        "transfer_dropoff": "端门广场西侧观众服务中心内",
+        "transfer_pickup": "神武门外广场东侧或东华门外广场北侧，按凭证确认",
+        "acceptance": "行李箱或20寸及以上行李，二次开箱检查并登记联系信息。",
+        "dropoff_hours": "4月至10月08:30–16:00，11月至次年3月08:30–15:30",
+        "collection_hours": "4月至10月09:30–17:10，11月至次年3月09:30–16:40，当日闭馆前取走。"
       },
       "sources": [
         {
@@ -138,9 +140,17 @@
           "publisher": "故宫博物院青少网站",
           "tier": "S1",
           "excerpt": "午门（南门）为存包处，神武门（北门）为取包处"
+        },
+        {
+          "url": "https://www.dpm.org.cn/singles_detail/259831.html",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "参观须知第三部分列寄存位置、时间、尺寸、禁存物品和凭证要求。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "青少页列午门至神武门。通用参观须知列端门寄存及神武门和东华门外领取。"
+      ],
       "needs_recheck_fields": []
     },
     {

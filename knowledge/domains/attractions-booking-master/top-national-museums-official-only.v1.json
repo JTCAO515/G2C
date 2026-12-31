@@ -117,18 +117,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "河南博物院官方免费实名预约、17:00/14:00分批放票与护照人工通道规则",
-      "title_en": "Henan Museum Official Free Real-Name Booking, 17:00/14:00 Drops & Passport Manual Lane Rules",
-      "summary_zh": "河南博物院常设展免费但须提前通过官方微信公众号或 chnmus.net 实名预约，禁止第三方代约。常规日间票提前3-5天于每日17:00放票；试行延时开放期间（周二至周日延至20:30，19:30停止入馆），17:00-20:30延时票提前2天于每日14:00单独放票。每周一闭馆（法定节假日除外）。外籍旅客凭护照线上预约后须携原件走人工通道核验入馆。",
-      "summary_en": "Henan Museum offers free permanent galleries with mandatory official-only real-name booking via its WeChat account or chnmus.net. Regular slots open 3-5 days ahead at 17:00 CST daily; during trial extended evening hours (until 20:30, last entry 19:30), 17:00-20:30 evening slots open 2 days ahead at 14:00 CST. Closed Mondays (except public holidays). Foreign visitors book with passport details and enter via the manual verification lane with original passports.",
+      "title_zh": "河南博物院日场提前5天17:00放票、延时场待核与护照人工通道",
+      "title_en": "Henan Museum: daytime booking, extended slots and staffed passport verification",
+      "summary_zh": "河南博物院基本陈列免费。常规日场提前5天每日17:00放票，部分优待群体可持证件原件免预约。护照预约者须持原件走人工通道。服务页列16:00–19:30延时段，19:30停检，20:30闭馆。服务页写当天预约，但同时列14:00和16:00，旧试行公告则写提前两天14:00。实际以当日官方预约页为准。",
+      "summary_en": "Henan Museum permanent galleries are free. Regular daytime slots open five days ahead at 17:00. Eligible groups can enter without booking with original documents. Passport holders with reservations use the staffed lane with the original passport. The service page lists extended entry from 16:00 to 19:30, closing at 20:30. It calls for same-day booking but mentions both 14:00 and 16:00. The earlier trial notice listed 14:00 two days ahead. Check the official booking page for the date concerned.",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件/外国人永久居留证观众",
         "when": "周二至周日开放（每周一闭馆，法定节假日除外）",
         "conditions": [
-          "须通过「河南博物院」官方微信公众号或官网 chnmus.net 免费实名预约",
+          "馆方列明70岁以上老年人、残疾人、现役或退役军人、军烈属及消防救援人员持本人证件原件可免预约人工核验。其他散客通过河南博物院公众号或智慧导览小程序实名预约。",
           "外籍护照预约成功后须携带护照原件经人工通道核验入馆"
         ],
         "limitations": [
@@ -137,18 +137,19 @@
         ]
       },
       "actionable_steps_zh": [
-        "提前3-5天于北京时间 17:00 登录「河南博物院」官方微信公众号，选择证件类型为「护照」并填写准确姓名与护照号抢约常设展门票。",
-        "若日间票约满，在试行延时开放期可提前2天于每日 14:00 抢约 17:00-20:30 延时时段。",
+        "【常规日间票】提前5天于北京时间 17:00 登录「河南博物院」官方微信公众号（或智慧导览小程序），选择证件类型「护照」录入实名信息抢约 09:00-12:00 或 12:00-16:00 时段。",
+        "延时段以当日预约页面为准。服务页写当天预约，提及14:00及16:00，旧试行公告为提前两天14:00。",
         "参观当日携预约所用护照原件，按预约时段前往入口人工核验通道入馆。"
       ],
       "actionable_steps_en": [
-        "3-5 days ahead at 17:00 CST, book free admission on the official '河南博物院' WeChat account using 'Passport' as ID type.",
-        "If daytime slots sell out during extended-hours operations, try the 17:00-20:30 evening release at 14:00 CST two days ahead.",
+        "[Regular Daytime Slots] Book 5 days ahead at 17:00 CST via the official '河南博物院' WeChat account/mini-program, selecting Passport as ID type for the 09:00–12:00 or 12:00–16:00 slots.",
+        "Check the official booking page for same-day extended slots. The service page mentions 14:00 and 16:00. The earlier trial notice listed 14:00 two days ahead.",
         "Bring your original passport on the day and use the manual verification lane during your reserved time slot."
       ],
       "pitfalls_or_warnings": [
         "切勿轻信黄牛或第三方平台高价打包票；基础展馆门票严格免费且仅官方发放。",
-        "周一闭馆（法定节假日除外），郑州行程切勿把河南博物院排在周一。"
+        "周一闭馆（法定节假日除外），郑州行程切勿把河南博物院排在周一。",
+        "延时段以当日预约页面为准。服务页写当天预约，提及14:00及16:00，旧试行公告为提前两天14:00。"
       ],
       "structured_facts": {
         "venue_slug": "zhengzhou.henan-museum",
@@ -168,7 +169,7 @@
         "requirement": "required",
         "window_days": 5,
         "release_time": "17:00",
-        "evening_slot_release_time": "14:00",
+        "evening_slot_release_time": null,
         "passport_accepted": true,
         "passport_required": true,
         "passport_entry_mode": "manual_lane_passport_check",
@@ -177,23 +178,29 @@
         ],
         "open_on_public_holidays": true,
         "official_channel": {
-          "name_zh": "河南博物院官网（chnmus.net）/ 微信公众号「河南博物院」",
-          "name_en": "Henan Museum Website (chnmus.net) & Official WeChat '河南博物院'",
+          "name_zh": "河南博物院微信公众号或智慧导览小程序",
+          "name_en": "Henan Museum WeChat account or visitor mini-program",
           "url": "https://www.chnmus.net/ch/service/index.html",
-          "wechat_mini_program": "河南博物院"
+          "wechat_mini_program": "河南博物院智慧导览"
         },
         "official_only": true,
         "partner_links": false,
-        "opening_hours_zh": "周二至周日 09:00-20:30（试行延时，19:30停止入馆；非延时时段通常为09:00-17:00）；周一闭馆（法定节假日除外）",
+        "opening_hours_zh": "周二至周日 09:00-20:30（试行延时开放，19:30停止入馆，20:30闭馆；分09:00-12:00、12:00-16:00、16:00-19:30三时段）；除国家法定节假日外周一闭馆",
         "ticket_price_cny": 0,
-        "validity_days": 1
+        "validity_days": 1,
+        "booking_exceptions_zh": "馆方列明70岁以上老年人、残疾人、现役或退役军人、军烈属及消防救援人员持本人证件原件可免预约人工核验。其他散客通过河南博物院公众号或智慧导览小程序实名预约。",
+        "extended_slot": {
+          "entry": "16:00–19:30",
+          "close": "20:30",
+          "booking": "Same day per service page. Confirm release time on the official booking page."
+        }
       },
       "sources": [
         {
           "url": "https://www.chnmus.net/ch/service/index.html",
           "publisher": "河南博物院官网",
           "tier": "S1",
-          "excerpt": "支持二代身份证、护照、港澳台通行证及外国人永久居留身份证五类有效证件实名预约，护照等非二代证须持原件走人工通道核验。"
+          "excerpt": "服务页个人预约及参观须知列免预约人群、护照原件人工核验、提前5天17时日场、延时当天预约，分别提及14时与16时。"
         },
         {
           "url": "https://www.chnmus.net/ch/information/notice/details.html?id=7400058784204197888",
@@ -206,12 +213,21 @@
           "publisher": "河南博物院官网",
           "tier": "S1",
           "excerpt": "河南博物院官方门户与开闭馆基础信息。"
+        },
+        {
+          "url": "https://www.chnmus.net/ch/information/notice/details.html?id=7200693188112158720",
+          "publisher": "河南博物院官网",
+          "tier": "S1",
+          "excerpt": "2024年5月27日《门票预约系统调整更新运行公告》：2024-05-28起每日放票由0点改为17:00，预约窗口由提前3天改为5天；护照、永居证及港澳台通行证凭原件走人工通道核验。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "延时段以当日预约页面为准。服务页写当天预约，提及14:00及16:00，旧试行公告为提前两天14:00。"
+      ],
       "needs_recheck_fields": [
-        "extended_hours_permanent_vs_trial_status",
-        "window_days_exact_3_vs_5"
+        "extended_hours_release_time_1400_vs_1600",
+        "extended_hours_permanent_status",
+        "window_includes_today"
       ]
     },
     {
@@ -1229,39 +1245,39 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-01-28",
       "update_cadence": "monthly",
-      "title_zh": "布达拉宫官方预约、7天限约一次与外籍护照「入藏函」强制前置规则",
-      "title_en": "Potala Palace Official Booking, 7-Day Frequency Cap & Mandatory Foreign Tibet Travel Permit Rule",
-      "summary_zh": "布达拉宫实行全网官方实名制分时预约（现场不售当日票），官方渠道为微信小程序「布达拉宫票务预订系统」与微信公众号「布达拉宫官方平台」（同一证件7天内限约1次，预售期通常提前3-10天，旺季5-10月极抢手）。对外籍旅客的绝对红线：外籍护照持有者及台湾居民不得在西藏自由行，必须提前至少20-30天通过具涉外资质的西藏旅行社申办纸质《入藏函》（Tibet Travel Permit）并跟团接待，由旅行社协同办理布达拉宫预约；入宫须携护照原件严格按时段安检。",
-      "summary_en": "Potala Palace mandates official-only real-name timed booking via the '布达拉宫票务预订系统' WeChat mini-program (no same-day walk-up sales; 3-10 days advance window; max 1 booking per ID every 7 days). ABSOLUTE FOREIGNER RULE: Foreign passport holders cannot travel independently in Tibet—you MUST arrange a licensed Tibetan travel agency at least 20-30 days ahead to obtain a paper Tibet Travel Permit (TTP) and organized tour, with the agency coordinating your Potala Palace reservation. Carry your original passport for timed entry.",
+      "title_zh": "布达拉宫分时预约与外籍游客、台湾居民入藏手续",
+      "title_en": "Potala Palace timed reservations and Tibet entry arrangements",
+      "summary_zh": "通过布达拉宫官方微信入口实名分时预约。2025年攻略列提前十天内可订，参观日起七天内不可再订。2026年冬季答疑建议提前十天。外籍及台湾游客须由有资质旅行社组团办理入藏函，进藏前核对证件及预约安排。",
+      "summary_en": "Book a timed visit via the official Potala Palace WeChat channel. The 2025 guide lists a ten-day booking window and a seven-day rebooking restriction starting on the visit date. The 2026 winter guide recommends booking ten days ahead. Foreign and Taiwan visitors need an organized trip and a Tibet entry permit arranged through a qualified travel agency.",
       "applicability": {
         "who": "所有参观布达拉宫的游客；外籍护照持有者须严格遵守西藏涉外旅游《入藏函》法规",
         "when": "全年开放（旺季5-10月极紧张；冬季常推出「冬游西藏」免票但仍须官方预约政策，以西藏文旅厅当季公告为准）",
         "conditions": [
-          "外籍旅客必须先通过西藏正规涉外旅行社提交护照及中国签证办理纸质《入藏函》（登机、乘进藏火车、酒店入住及公路卡口均查验原件）",
-          "布达拉宫预约仅认官方系统「布达拉宫票务预订系统」，同一证件7日内限约1次",
-          "参观当日携护照原件严格按预约入宫时段经正门安检进入"
+          "外籍及台湾游客须先核实入藏函、参团及证件要求。",
+          "通过布达拉宫官方票务入口预约，参观日起七日内不能再次订票。",
+          "按预约时段带好有效证件原件及预约二维码，经正门安检入内。"
         ],
         "limitations": [
-          "外籍游客不可自助单独购买布达拉宫门票后自行进藏自由行",
-          "宫殿内部严禁拍照、戴帽、戴墨镜，且参观主殿游览限时通常约1小时"
+          "单独买票不能替代入藏审批和组团安排。",
+          "殿堂内禁止拍照。冬季答疑列部分人群可现场办理次日名额，数量有限。"
         ]
       },
       "actionable_steps_zh": [
-        "外籍旅客务必提前至少20-30天联系具涉外资质的西藏当地正规旅行社，提交有效护照与中国签证（或符合条件的免签入境材料）申办纸质《入藏函》原件。",
-        "确认《入藏函》与进藏行程后，由旅行社按布达拉宫官方系统规则协助锁定参观日期与入宫时段（个人亦须核对护照号与姓名完全准确）。",
-        "参观当日携带护照原件，按预约时段提前抵达布达拉宫安检口核验入内（切勿携带打火机、液体饮料或违规摄影器材）。"
+        "尽早联系有涉外资质的旅行社。山南市文旅局建议外籍游客至少提前15天提交材料。确认签证或免签材料、入藏函形式、进藏交通核验和参团安排。",
+        "按旅行社确认的行程，通过布达拉宫官方微信入口预约，核对证件号与姓名。",
+        "按2025年攻略，提前1小时抵达正门安检口，带好证件原件和预约二维码。"
       ],
       "actionable_steps_en": [
-        "At least 20-30 days before travel, engage a licensed Tibet travel agency to process your paper Tibet Travel Permit (TTP) using your passport and Chinese visa/entry documents.",
-        "Once your TTP and itinerary are set, have the agency coordinate your official Potala Palace timed slot (verifying exact passport name/number match).",
-        "Bring your original passport on visit day, arrive ahead of your strict entry slot, and note that interior photography, hats, liquids, and lighters are prohibited."
+        "Contact a qualified travel agency early. Shannan’s tourism authority recommends that foreign visitors submit documents at least 15 days ahead. Check visa or visa-free documentation, permit format and travel arrangements.",
+        "Confirm your tour and book through the official WeChat channel. Verify the name and identity document number.",
+        "Bring your original ID and booking QR code. The 2025 guide advises arriving at the main security checkpoint one hour early."
       ],
       "pitfalls_or_warnings": [
-        "没有纸质《入藏函》原件，外籍旅客在内地机场值机飞拉萨或进藏火车站检票时将被直接拒绝登机/乘车。",
-        "布达拉宫严禁黄牛高价倒票，官方对同一证件实行7天内限约1次强限制。"
+        "出发前请旅行社确认入藏函及进藏交通所需的文件形式。",
+        "仅使用官方渠道，参观日起七天内不能再次订票。冬季答疑另列退票及爽约限制。"
       ],
       "structured_facts": {
         "venue_slug": "lhasa.potala-palace",
@@ -1280,9 +1296,9 @@
         "requirement": "required",
         "window_days": 10,
         "release_time": null,
-        "passport_accepted": true,
-        "passport_required": true,
-        "passport_entry_mode": "tibet_permit_plus_official_passport_booking",
+        "passport_accepted": null,
+        "passport_required": null,
+        "passport_entry_mode": null,
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "official_channel": {
@@ -1296,14 +1312,27 @@
         "opening_hours_zh": null,
         "ticket_price_cny": null,
         "validity_days": 1,
-        "foreign_prerequisite": "外籍护照持有者须通过西藏正规涉外旅行社提前申办纸质《入藏函》（Tibet Travel Permit）并按团队接待规则参观"
+        "foreign_prerequisite": "外籍及台湾游客通过有资质的旅行社组团办理入藏函，核实证件及入宫预约方式。",
+        "rebooking": "No repeat booking within seven days starting on the visit date per 2025 guide."
       },
       "sources": [
         {
           "url": "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
-          "publisher": "西藏自治区文化和旅游厅官网",
+          "publisher": "西藏自治区文化和旅游厅",
           "tier": "S1",
-          "excerpt": "官方通告明确布达拉宫通过官方小程序「布达拉宫票务预订系统」实名分时预约，现场不售当日票。"
+          "excerpt": "2025年攻略列提前十天内预约，参观日起七天内不可再订，提前一小时到安检口。"
+        },
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202612/t20261211_572983.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2026年冬季答疑建议提前十天预约，列明限定人群次日现场名额及入宫核验要求。"
+        },
+        {
+          "url": "https://www.shannan.gov.cn/zjsn/snly/jzcs/202609/t20260918_176895.html",
+          "tier": "S1",
+          "publisher": "山南市文化和旅游局",
+          "excerpt": "2026年9月进藏证件说明，外籍及台湾游客须由旅行社组团代办入藏函。外籍游客建议至少提前15天提交材料。"
         }
       ],
       "conflicts": [],
@@ -1311,7 +1340,10 @@
         "release_time",
         "winter_tibet_free_ticket_policy_dates",
         "peak_offpeak_ticket_price_cny",
-        "opening_hours_zh"
+        "opening_hours_zh",
+        "passport_accepted",
+        "passport_entry_mode",
+        "permit_document_format"
       ]
     },
     {
@@ -1324,37 +1356,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
       "update_cadence": "monthly",
       "title_zh": "上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则",
       "title_en": "Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon)",
-      "summary_zh": "上海博物馆分设「东馆」（浦东世纪大道1952号）与「人民广场馆」（黄浦人民大道201号），两馆闭馆日与入馆规则截然不同！东馆（10:00-18:00，17:00停入，每周二闭馆）对散客常设展实行免预约，外籍散客直接携带护照原件从B1层东门刷证安检入馆（仅「古代文明探索宫」与「数字馆」需专项预约）；人民广场馆（09:00-17:00，16:00停入，每周一闭馆）在重大特展档期（如2026-07-09至2027-11-14「世界树之巅：美洲古代文明大展」）实行全馆购票参观，须通过官方小程序/官网购票。",
-      "summary_en": "Shanghai Museum operates two distinct campuses with DIFFERENT closed days and rules. East Wing (1952 Century Ave, Pudong; 10:00-18:00, closed TUESDAYS except holidays) offers walk-in free permanent gallery admission—foreign visitors enter via B1 East Gate with original passports (only the Ancient Civilization Exploration Palace & Digital Gallery need special reservations). People's Square Building (201 Renmin Ave; 09:00-17:00, closed MONDAYS) requires paid tickets during blockbuster special exhibitions (e.g., 2026-07-09 to 2027-11-14 Ancient Americas exhibition).",
+      "summary_zh": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
+      "summary_en": "East Wing (1952 Century Avenue) offers walk-in permanent galleries for individuals with original ID at B1 East Gate. Book the Ancient Civilization Exploration Palace and Digital Gallery separately. Regular hours are 10:00–18:00 with last entry at 17:00. From December 23, 2026 to January 3, 2027, closing is 21:00 and last entry 20:00. Check open galleries. Closed Tuesdays except public holidays. People’s Square (201 Renmin Avenue) closes on Mondays except public holidays. Day sessions run 09:00–17:00, last entry 15:00. The World Tree exhibition runs exclusively from July 9, 2026 to November 14, 2027. Tickets are required unless exempt. Exempt visitors present original ID on site.",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件入境旅客",
-        "when": "东馆周三至次周一 10:00-18:00（周二闭馆）；人民广场馆周二至周日 09:00-17:00（周一闭馆）；国定节假日通常照常开放",
+        "when": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
         "conditions": [
-          "东馆散客常设展免预约，携护照原件从B1层东门安检刷证直接入馆",
-          "东馆专项体验馆（探索宫/数字馆）与人民广场馆大展门票须通过官方渠道 reservation.shanghaimuseum.net 或「上海博物馆参观预约」小程序预约购票"
+          "东馆散客基本陈列免预约，持有效证件原件从B1层东门安检入场。",
+          "东馆专项体验通过官方小程序预约。人民广场馆特展另列线上及现场售票。"
         ],
         "limitations": [
-          "两馆闭馆日错开（东馆周二闭馆，人广馆周一闭馆），切勿混淆",
-          "人民广场馆举办重大收费特展期间暂停免费常设展，全馆凭特展票入场（咨询电话 +86-21-60226699）"
+          "两馆闭馆日不同，国定节假日除外。",
+          "人民广场馆每名成人可带两名6周岁及以下免票儿童，残障人士凭有效证件免票。"
         ]
       },
       "actionable_steps_zh": [
-        "看常设中国古代青铜/陶瓷/书画珍品请去浦东「上海博物馆东馆」（周一照常开放、周二闭馆），散客无需预约，直接带护照原件走B1层东门安检入馆。",
-        "如需体验东馆「古代文明探索宫」「数字馆」或参观「人民广场馆」特展（周一闭馆），提前在官方「上海博物馆参观预约」小程序或 reservation.shanghaimuseum.net 实名预约购票。",
+        "东馆散客基本陈列免预约，带有效证件原件从B1东门安检刷证入馆。",
+        "东馆专项体验用官方小程序预约。人民广场馆特展可用上博小程序、携程旅行App，境外游客可用Trip.com，馆方亦设现场售票处。",
         "行前如有特展夜场或临时调整疑问，访问 shanghaimuseum.net 或致电 +86-21-60226699 确认。"
       ],
       "actionable_steps_en": [
-        "For China's flagship ancient bronze/ceramics/calligraphy collections, head to Shanghai Museum East Wing (open Mondays, closed Tuesdays): walk in directly at B1 East Gate with your original passport.",
-        "For East Wing's interactive/digital galleries or People's Square special exhibitions (closed Mondays), book via the official '上海博物馆参观预约' mini-program or reservation.shanghaimuseum.net.",
+        "For East Wing permanent galleries, individuals can enter at B1 East Gate with original ID and no reservation.",
+        "Use the official mini-program for East Wing activities. For the People’s Square exhibition, use the museum mini-program, Ctrip app or Trip.com for overseas visitors. An on-site ticket office is available.",
         "Confirm current special exhibition hours or evening sessions at shanghaimuseum.net or +86-21-60226699."
       ],
       "pitfalls_or_warnings": [
-        "不要在周二去东馆，也不要在周一去人民广场馆——两馆闭馆日相反！",
+        "常规周二东馆闭馆、周一人民广场馆闭馆，国定节假日除外。",
         "东馆常设展免预约且免费，切勿在非官方平台花钱买所谓「东馆入馆代约票」。"
       ],
       "structured_facts": {
@@ -1373,12 +1405,12 @@
           "上海博物馆东馆",
           "Shanghai Museum East"
         ],
-        "requirement": "walk_in_weekdays_required_holidays",
+        "requirement": "venue_specific",
         "window_days": null,
         "release_time": null,
         "passport_accepted": true,
         "passport_required": true,
-        "passport_entry_mode": "direct_passport_walkin_east_wing_or_official_ticket_peoples_sq",
+        "passport_entry_mode": "original_id_east_wing_or_special_exhibition_ticket_peoples_square",
         "closed_weekdays": [
           "tuesday_east_wing",
           "monday_peoples_square"
@@ -1392,12 +1424,19 @@
         },
         "official_only": true,
         "partner_links": false,
-        "opening_hours_zh": "东馆：10:00-18:00（17:00停入，周二闭馆）；人民广场馆：09:00-17:00（16:00停入，周一闭馆）；国定节假日除外",
+        "opening_hours_zh": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
         "ticket_price_cny": {
           "east_wing_permanent": 0,
           "peoples_square_special_exhibition": null
         },
-        "validity_days": 1
+        "validity_days": 1,
+        "peoples_square_exhibition": {
+          "release": "每月1日12:00开放下月正价票",
+          "exemptions": "一名成人可携两名6周岁及以下免票儿童，残障人士凭有效证件免票。",
+          "channels": "官方小程序、携程旅行App、Trip.com及现场售票处。",
+          "combined_day_evening": "9:00–21:00，19:00止入，按日期确认。"
+        },
+        "east_wing_extension": "2026-12-23至2027-01-03 10:00–21:00，20:00止入。"
       },
       "sources": [
         {
@@ -1411,12 +1450,25 @@
           "publisher": "上海博物馆官网",
           "tier": "S1",
           "excerpt": "上海博物馆双馆开放时间、展讯与官方参观指南总入口。"
+        },
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037",
+          "tier": "S1",
+          "publisher": "上海博物馆",
+          "excerpt": "2026年特展购票指南列现场售票、免票及每月放票安排。"
+        },
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "tier": "S1",
+          "publisher": "上海博物馆",
+          "excerpt": "人民广场馆参观须知列日场15时、日场连夜场19时止入。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
         "peoples_square_special_exhibition_ticket_price_cny",
-        "east_wing_digital_gallery_window_days"
+        "east_wing_digital_gallery_window_days",
+        "east_wing_extension"
       ]
     },
     {

@@ -14,49 +14,49 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "全国高铁 12306 外籍护照核验、电子客票人工检票口与行李/充电宝安检红线",
       "title_en": "China HSR 12306 Foreign Passport Verification, Manual Gates, Cutoff Times & Luggage/Power Bank Rules",
-      "summary_zh": "中国高铁全面实行无纸化电子客票，外籍旅客须在 12306 英文官网/App 严格按护照机读区姓名顺序注册并完成身份核验（支持在线传护照页照片核验，或持原件护照到任意火车站人工窗口秒级核验）。进站与检票时原件护照即车票；若自动闸机无法识别外籍护照，请直接走闸机侧端“人工检票通道（人工通道）”。检票口通常发车前 15–20 分钟开检、发车前 5 分钟准时停检！动车组携带行李长宽高总和限 130 厘米、20 公斤，充电宝额定能量 ≤100Wh 且标识清晰（高铁不强制查 3C，但喷雾限 150 毫升）。",
-      "summary_en": "China High-Speed Rail uses paperless e-tickets linked directly to your original passport. Register on Railway 12306 (`12306.cn/en` or app) matching your passport bio-page name order exactly; complete identity verification online or instantaneously at any station ticket counter. Automated gates often reject foreign passports—head straight to the staffed Manual Channel (人工通道) next to the turnstiles. Gates open ~15–20 min before departure and close strictly 5 min prior (arrive 45–60 min early). Limits on G/D/C trains: luggage ≤130 cm (L+W+H) & 20 kg; power banks ≤100Wh with legible labels (no 3C mark mandate on rail); pressurized aerosols ≤150 ml.",
+      "summary_zh": "外籍旅客可在12306按提示核验身份，未通过时可补充证件资料或到车站窗口办理。乘车带购票时使用的有效证件，闸机识别失败时找工作人员。停检按乘车站公告。动车组每件携带品长宽高之和不超过130厘米，普通旅客总重20公斤。充电宝须标识清晰、单块不超过100Wh。喷雾按容器及成分分类。",
+      "summary_en": "Use 12306 identity verification or visit a ticket counter if verification fails. Bring the valid ID used for booking and ask staff for help at the gate. Check station-specific deadlines. On EMU trains, each item measures up to 130 cm in total dimensions, with a 20 kg allowance for ordinary passengers. Power banks require clear markings and up to 100 Wh each. Spray limits depend on container and contents.",
       "applicability": {
         "who": "持有外国护照乘坐中国内地高铁/动车（G/D/C字头）的所有国际旅客",
         "when": "全年全国铁路网适用",
         "conditions": [
-          "必须携带原件实体护照，手机护照照片不可过闸机或人工检票口",
-          "若在第三方平台（如 Trip.com）购票，同样以实体护照直接进站乘车，无需换取纸质车票"
+          "带购票时使用的有效证件，护照购票者携带相应护照。",
+          "核对车票信息及车站公告。"
         ],
         "limitations": [
-          "香港西九龙跨境高铁停检时间为发车前 30 分钟（非内地常规 5 分钟），详见跨境高铁专条",
-          "130 厘米限规在实务中很少拿尺逐件测量，但超宽超大箱需能通过 X 光安检仪且不阻塞车厢过道"
+          "跨境列车另核口岸通关及停检时间。",
+          "按铁路携带品目录核实物品类型和数量。"
         ]
       },
       "actionable_steps_zh": [
-        "购票核验：下载 Railway 12306 App 或访问英文网站，按护照机读区格式（通常姓在前、名在后，不含非标准缩写）填报姓名；若提示“待核验”，在 App 上传护照信息页与自拍核验，或首次乘车提前 20 分钟在火车站售票厅人工窗口扫码核验（一次核验长期有效）。",
-        "提前到站：超级高铁站安检与步行耗时大，务必在发车前 45–60 分钟到达车站入口。",
-        "进站与检票：实名进站口与候车室检票口均直接寻找最左侧或最右侧带“人工通道 / Manual”标识的通道，递交原件护照由工作人员核验放行。",
-        "严守 5 分钟关闸红线：检票口通常提前 15–20 分钟开始检票，发车前 5 分钟闸机与人工口准时锁闭，切勿在候车厅商店逗留误车。",
-        "安检前自查：检查充电宝 ≤100Wh 且参数字迹清晰，勿随身携带瑞士军刀/折叠水果刀（刀刃超 60mm 禁带），自喷压力容器（防晒喷雾/止汗喷雾）单瓶不超过 150 毫升。"
+        "按12306提示填写证件信息，未通过时可修改重交、上传证件资料或到窗口核验。",
+        "提前到站并预留安检和步行时间。",
+        "用购票证件核验，闸机无法读取时请工作人员协助。",
+        "按车站公告提前到检票口。",
+        "含易燃成分的非自喷压力容器喷雾单件不超过100毫升，每种1件。自喷压力容器单件不超过150毫升，每种1件，合计不超过600毫升。"
       ],
       "actionable_steps_en": [
-        "Register on Railway 12306 matching your passport bio-page name order strictly. Complete online passport verification in-app, or visit any station ticket window with your physical passport for instant permanent verification.",
-        "Arrive at mega-stations 45–60 minutes before departure to clear security and walk to your gate.",
-        "At both station entry and platform boarding gates, go directly to the staffed Manual Channel (人工通道) at the end of the turnstile bank and hand over your original passport.",
-        "Board promptly when gates open (15–20 min before departure); gates lock strictly 5 minutes before departure.",
-        "Pre-check carry-on items: power banks ≤100Wh with crisp labels, no pocket knives (>60mm blades banned), and aerosol sprays ≤150 ml per can."
+        "Follow 12306 verification prompts. If unsuccessful, resubmit, upload ID documents or use a ticket counter.",
+        "Allow time for security and walking.",
+        "Present the ID used for booking and ask staff if the gate cannot read it.",
+        "Follow station announcements for boarding deadlines.",
+        "Flammable non-pressurized sprays are limited to one 100 ml container per type. Pressurized sprays are limited to one 150 ml container per type and 600 ml in total."
       ],
       "pitfalls_or_warnings": [
-        "姓名拼写或顺序与护照机读区不符会导致 12306 核验失败或无法刷护照进站。",
-        "千万不要等到发车前 10 分钟才从地铁口跑向安检——超级站从地铁出站到检票口仅步行就需 10–20 分钟！"
+        "核对姓名和证件号码，按提示处理核验失败。",
+        "核对车站公布的停检时间和携带品目录。"
       ],
       "structured_facts": {
         "paper_ticket_required": false,
-        "original_passport_mandatory": true,
-        "recommended_arrival_buffer_min": "45-60",
-        "gate_open_before_departure_min": "15-20",
-        "gate_close_before_departure_min": 5,
+        "original_passport_mandatory": null,
+        "recommended_arrival_buffer_min": null,
+        "gate_open_before_departure_min": null,
+        "gate_close_before_departure_min": null,
         "luggage_limits_g_d_c": {
           "max_linear_cm": 130,
           "max_weight_adult_kg": 20,
@@ -65,9 +65,15 @@
         "power_bank_rules_rail": {
           "max_wh": 100,
           "clear_label_required": true,
-          "ccc_3c_mark_required": false
+          "ccc_3c_mark_required": null
         },
-        "aerosol_max_ml_per_can": 150
+        "aerosol_max_ml_per_can": null,
+        "spray_limits_ml": {
+          "flammable_non_pressurized": 100,
+          "pressurized": 150,
+          "pressurized_total": 600,
+          "items_per_type": 1
+        }
       },
       "sources": [
         {
@@ -77,10 +83,22 @@
           "excerpt": "Official foreign traveler guide to Railway 12306 English registration, passport verification, and paperless e-ticket boarding."
         },
         {
-          "url": "https://www.chinajob.com/city_content/detail.php?id=LX0kME1Z7PHtFtexSS",
-          "publisher": "ChinaJob (Official Expat Information Portal)",
-          "tier": "S2",
-          "excerpt": "12306 online passport photo verification and station ticket window verification workflow for foreign passengers."
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "excerpt": "铁路客运规程第22条要求按车站公告查停检时间。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.12306.cn/mormhweb/zxdt/202206/t20220617_37625.html",
+          "publisher": "中国铁路12306",
+          "excerpt": "禁限携带目录区分喷雾类型、容量和数量，列充电宝能量上限。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+          "publisher": "中国铁路12306",
+          "excerpt": "随身携带品重量及动车组尺寸限制。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -96,53 +114,44 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "中国高铁站台“蓝/黄/紫/绿/橙”多色地标速读指南与复兴号座位指示灯含义",
-      "title_en": "Decoding China HSR Platform Color-Coded Ground Markers (Blue/Yellow/Purple/Green/Orange) & Overhead Seat Lights",
-      "summary_zh": "由于同一高铁站台会停靠 8 节短编组、16 节/17 节长编组或重联动车组及正/反编列车，地面刷有蓝、黄、紫、绿（部分车站含橙色）等多色车厢地标。旅客无须死记编组规则，只需掌握三步法：① 候车室/检票口大屏确认本车次指定地标颜色；② 下站台看上方悬挂屏再次核对颜色及车厢方向；③ 沿对应颜色找到车票车厢号并在黄色安全警戒线内排队，车门将精准对位停靠。上车后复兴号行李架下方绿/黄/红三色灯对应座位售票状态。",
-      "summary_en": "Because the same HSR platform serves 8-car, 16-car/17-car, double-coupled, and forward/reverse-oriented trains, platform floors display multi-colored carriage markers (blue, yellow, purple, green, and occasionally orange). You do NOT need to memorize trainset geometry—use the 3-step visual check: (1) check the concourse/gate screen for your train's assigned marker color, (2) re-confirm color and carriage range (e.g., Cars 1–8 vs 9–16) on the overhead platform display, and (3) queue behind the yellow safety line at the floor marker matching your color and car number. Onboard Fuxing trains, overhead seat lights show Green (unreserved now & next stop), Yellow (sold at next stop), or Red (currently sold).",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "高铁站台地标和复兴号座位指示灯",
+      "title_en": "High-speed train platform markers and Fuxing seat indicators",
+      "summary_zh": "部分站台用不同颜色标注车厢位置，按车次对应颜色及车厢号找候车位置。复兴号座位灯红色表示当前有旅客，黄色表示当前无人但下一站有旅客，绿色表示本站和下一站均无旅客。",
+      "summary_en": "Some platforms use colors to identify carriage positions. Match the train’s displayed color and carriage number. Fuxing seat lights show red for a passenger on the current segment, yellow for a passenger boarding at the next stop, and green for neither segment.",
       "applicability": {
         "who": "在中国全国各大高铁站乘车的所有旅客",
-        "when": "全天候适用",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "各地铁路局对具体颜色对应的车型/编组映射略有差异，必须以现场大屏当日提示为准，不可仅凭经验硬记"
+          "仅在设有对应标识的站台按现场指引使用。"
         ],
         "limitations": [
-          "部分重联 16 节列车（两组 8 节车厢连挂）的第 8 车厢与第 9 车厢内部不互通！若排错颜色站到另一半编组，上车后无法从车厢内部走到目标车厢，须提前找准颜色地标"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "第一步（检票前看屏）：在候车室检票口上方电子屏，核对车次右侧显示的【地标颜色】（如“蓝色地标”/“黄色地标”/“紫色地标”/“绿色地标”）及检票状态。",
-        "第二步（下站台抬头确认）：通过扶梯下至站台后，第一时间抬头看站台上方悬挂屏，确认本车次地标颜色及“1–8车厢 / 9–16车厢”分别在左侧还是右侧。",
-        "第三步（低头对色排队）：只看地面与大屏指定颜色一致的数字牌（例如车票为 05 车，就站到蓝色“05”旁），且双脚保持在醒目的黄色安全警戒线以内。",
-        "若遇 16 节重联列车：务必确认 1–8 车厢与 9–16 车厢方向，切勿走错半截车组（8 车与 9 车车头对接、车内无法穿行）。",
-        "上车找座及识别空座（复兴号）：留意行李架底部指示灯——红灯代表当前已售、绿灯代表本站及下站均未售、黄灯代表下站将有乘客上车。"
+        "核对车次、站台和屏幕所列地标。",
+        "按对应颜色找车厢号，站在安全线内。",
+        "上车按票面座位乘坐，座位灯状态随售票变化。"
       ],
       "actionable_steps_en": [
-        "Step 1 (Before gate): Check the gate overhead screen for your train number and its assigned ground marker color (e.g., Blue / Yellow / Purple / Green / Orange).",
-        "Step 2 (On platform): Look up at the overhead platform board to verify the marker color and whether your car (e.g., Cars 1–8 vs 9–16) is left or right.",
-        "Step 3 (On floor): Walk to the floor marker matching BOTH the assigned color and your ticket's carriage number, queuing strictly behind the yellow safety line.",
-        "Double-coupled 16-car warning: Cars 8 and 9 are physically separated nose-to-nose—you cannot walk between Cars 1–8 and Cars 9–16 onboard, so board the correct half!",
-        "On Fuxing trains, check overhead luggage-rack LEDs: Red = sold now, Yellow = sold at next station, Green = currently unsold."
+        "Check the train number, platform and displayed marker.",
+        "Find the carriage number in the indicated color and stay behind the safety line.",
+        "Use your assigned seat. Lights change as bookings change."
       ],
       "pitfalls_or_warnings": [
-        "千万不要盲目跟着前排人群排队——同一站台两侧常分别停靠不同车次，或相邻时段停靠不同颜色地标的列车。",
-        "重联 16 节动车组 8 车与 9 车之间无法从车厢内部穿行！一旦从错侧上车，只能在停站间隙飞奔下车改换另一半车厢。"
+        "各站地标可能不同，勿按颜色推算编组。",
+        "座位灯仅供参考，座位问题向乘务员咨询。"
       ],
       "structured_facts": {
-        "common_color_mapping_typical": {
-          "blue": "Typically 8-car standard/forward formation",
-          "purple": "Typically 8-car reverse formation",
-          "yellow_or_orange": "Typically 16-car long/double-coupled standard formation",
-          "green": "Typically 16-car reverse or specific formation (always verify on station screen)"
-        },
-        "double_coupled_car8_car9_walkthrough": false,
+        "common_color_mapping_typical": null,
+        "double_coupled_car8_car9_walkthrough": null,
         "fuxing_overhead_seat_lights": {
-          "red": "Sold for current segment",
-          "yellow": "Unoccupied now, sold at next station",
-          "green": "Unsold for current and next segment"
+          "red": "Passenger on current segment",
+          "yellow": "Passenger from next stop",
+          "green": "No passenger on current or next segment"
         }
       },
       "sources": [
@@ -150,13 +159,13 @@
           "url": "https://www.ourchinastory.com/cn/8168/%E9%AB%98%E9%93%81%E8%AF%9D%E4%BD%A0%E7%9F%A5%E4%B9%8B%E4%B8%89%EF%BD%9C%E9%AB%98%E9%93%81%E6%9C%88%E5%8F%B0%E2%80%9C%E5%BD%A9%E8%89%B2%E5%9C%B0%E6%A0%87%E2%80%9D%E8%A6%81%E6%80%8E%E6%A0%B7%E7%9C%8B%EF%BC%9F",
           "publisher": "Our China Story (当代中国)",
           "tier": "S2",
-          "excerpt": "Explains blue, yellow, purple, and green HSR platform markers representing 8-car/16-car and forward/reverse formations and the 3-step screen-to-floor matching method."
+          "excerpt": "说明部分站台按车次对应地标颜色寻找车厢号。"
         },
         {
-          "url": "https://www.reddit.com/r/chinalife/comments/1h6c5cf/train_station_how_do_i_know_what_color_to_follow/",
-          "publisher": "Reddit r/chinalife (Supplementary Traveler Confirmation)",
-          "tier": "S3",
-          "excerpt": "Traveler guidance confirming concourse/platform screens specify which floor color marker corresponds to each train."
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261214_4990041.html",
+          "publisher": "北京市政府",
+          "excerpt": "复兴号座位指示灯颜色含义及动态更新。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -605,76 +614,77 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "成都东站（Chengdu East）：东西广场区分、地铁 2/7 号线、直通天府机场与 B1 24小时智能柜",
-      "title_en": "Chengdu East Railway Station: East/West Squares, Metro 2 & 7, TFU Links & B1 24h Smart Lockers",
-      "summary_zh": "成都东站（地铁站名“成都东客站”）是西南最大高铁枢纽，分为东广场（紧邻汽车客运总站与主要公交枢纽）与西广场（核心落客与出租车/网约车区）。地下 B1/B2 直连地铁 2 号线（直达春熙路/天府广场/宽窄巷子片区）与 7 号线环线（至火车南站换乘 18 号线赴天府机场 TFU，总程约 60–65 分钟、11 元；亦可在站内直乘高铁赴 TFU，或于西广场乘机场巴士 2 号线）。成都东客站负一层落客通道已配备 24 小时智能行李寄存柜。",
-      "summary_en": "Chengdu East Railway Station (metro stop 'East Chengdu Railway Station') splits into East Square (long-distance coach terminal & major city buses) and West Square (main passenger drop-off, taxis, and TFU Airport Bus No. 2). Underground B1/B2 connects directly to Metro Line 2 (Chunxi Rd / Tianfu Sq) and loop Line 7 (transfer at Chengdu South to Line 18 for TFU in ~60–65 min, ~CNY 11; direct HSR trains also link to TFU). Level B1 drop-off corridor offers 24-hour smart luggage lockers.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都东站地铁2、7号线与东广场方向寄存",
+      "title_en": "Chengdu East: Metro Lines 2 and 7 and luggage storage toward East Square",
+      "summary_zh": "成都东客站可乘地铁2号线、7号线。行李寄存请向东广场方向出站，到汽车客运站负一层落客通道，运营方介绍该处设24小时智能柜。",
+      "summary_en": "Chengdu East is served by Metro Lines 2 and 7. For storage, exit toward East Square and go to the coach station’s B1 drop-off passage. The operator described 24-hour lockers there.",
       "applicability": {
         "who": "经成都东站往返重庆、西安、九寨沟/黄龙（镇江关/黄龙九寨方向）、乐山/峨眉山及天府机场的旅客",
-        "when": "全天（B1 智能行李寄存柜 24 小时开放；地铁按常规运营时段）",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "成都地铁全网支持境外 Visa/Mastercard/AmEx 非接触式拍卡过闸",
-          "外籍护照进出站与检票走人工通道"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "往返乐山/峨眉山/都江堰/九寨沟方向的动车可能分布于成都东站、成都南站或犀浦站，购票前务必核实发车站"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "抵站进城：通过人工通道持护照出站，下至 B1/B2 换乘地铁 2 号线（约 15–20 分钟直达春熙路/天府广场）或 7 号线，可直接拍境外信用卡进站。",
-        "转乘前往天府机场（TFU）：方案一（最准点省钱）乘地铁 7 号线至火车南站转 18 号线（约 60–65 分钟、约 11 元）；方案二在 12306 提前购票乘高铁从成都东站直达天府机场站（约 27–35 分钟）；方案三去西广场汽车站乘机场大巴 2 号线（约 60 分钟、约 35–40 元）。",
-        "行李寄存：需 24 小时随时存取可前往成都东客站负一层落客通道 24 小时智能行李寄存柜扫码办理。",
-        "出发前往成都东站：如打车送站，优先定位“西广场落客平台”或“东广场进站口”，并留足 45–60 分钟安检与步行时间。"
+        "按标识前往地铁2号线或7号线。",
+        "往天府机场可查7号线至火车南站换18号线，或查成都东站至天府机场站列车。",
+        "往东广场方向出站，到汽车客运站负一层落客通道核实柜格和收费。"
       ],
       "actionable_steps_en": [
-        "Exit HSR via the manual passport lane and descend to B1/B2 for Metro Line 2 (~15–20 min to Chunxi Rd / Tianfu Sq) or Line 7, tapping a foreign contactless bank card directly.",
-        "To reach Tianfu Airport (TFU): take Metro Line 7 to Chengdu South and transfer to Line 18 (~60–65 min, ~CNY 11), book a direct HSR train from Chengdu East to Tianfu Airport Station (~27–35 min), or board Airport Bus No. 2 at West Square (~60 min, ~CNY 35–40).",
-        "For 24/7 luggage storage, use the smart lockers on the B1 drop-off corridor.",
-        "Arrive 45–60 minutes before train departure to pass security and navigate the large concourse."
+        "Follow signs to Lines 2 and 7.",
+        "For Tianfu Airport, check Line 7 to South Railway Station then Line 18, or rail tickets from Chengdu East.",
+        "Exit toward East Square and check locker availability and charges in the coach station B1 drop-off passage."
       ],
       "pitfalls_or_warnings": [
-        "川西九寨沟/黄龙动车发车车次常有早班且抢手，注意核对发车站是“成都东”还是“成都南”或“成都西”。",
-        "节假日成都东站东/西广场地面出租车与网约车排长龙，强烈推荐直接坐地铁 2 号线进市区。"
+        "核对站名和方向，预留换乘及进站时间。"
       ],
       "structured_facts": {
         "station_zh": "成都东站",
         "squares": {
-          "east": "Long-distance coach station & main city bus hub",
-          "west": "Primary drop-off, taxis & TFU Airport Bus No. 2"
+          "east": "Coach station access",
+          "west": null
         },
         "metro_lines": [
           "Line 2",
           "Line 7"
         ],
         "tfu_connections": [
-          "Metro Line 7 -> South Station -> Line 18 (~60-65 min, ~CNY 11)",
-          "Direct HSR to Tianfu Airport Station (~27-35 min)",
-          "Airport Bus No. 2 from West Square (~60 min, ~CNY 35-40)"
+          "Line 7 via South Railway Station to Line 18",
+          "Check railway departures to Tianfu Airport"
         ],
-        "luggage_storage_24h": "B1 drop-off corridor 24-hour smart luggage lockers",
-        "foreign_card_metro_tap": true
+        "luggage_storage_24h": "Coach station B1 drop-off passage toward East Square",
+        "foreign_card_metro_tap": null
       },
       "sources": [
         {
           "url": "https://sichuan.scol.com.cn/ggxw/202507/83093344.html",
-          "publisher": "Sichuan Online (四川在线 · 省级官方媒体)",
-          "tier": "S2",
-          "excerpt": "Chengdu East Railway Station upgrades B1 drop-off corridor smart luggage lockers to 24-hour service."
+          "publisher": "四川在线",
+          "excerpt": "成都交投旅业负责人介绍东广场方向汽车客运站负一层落客通道24小时智能柜。",
+          "tier": "S2"
         },
         {
-          "url": "https://www.chinajob.com/city/detail.php?id=LTUYajDuW21ctOUj8U&city_id=vqfCSR2glJ3NcmheQS",
-          "publisher": "ChinaJob (Official Expat Information Portal)",
-          "tier": "S2",
-          "excerpt": "Chengdu Metro contactless foreign bank card acceptance across the entire rail network."
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/sichuan/detail/1577.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "线路示例列成都东客站地铁2、7号线。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinaairlinetravel.com/railway-station/chengdu-east/departures.html",
-          "publisher": "China Airline Travel (Supplementary Layout Reference)",
-          "tier": "S3",
-          "excerpt": "Chengdu East Railway Station East/West Square layout, Metro Lines 2/7 B1/B2 access, and boarding screen workflow."
+          "url": "https://www.forestry.gov.cn/c/stafa/hypx/391237.jhtml",
+          "publisher": "国家林草局",
+          "excerpt": "从天府机场乘18号线至火车南站换乘7号线。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202401/t20240109_12800223.html",
+          "publisher": "重庆市政府",
+          "excerpt": "铁路调图报道列成都东与天府机场之间的列车。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -690,39 +700,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "西安北站（Xi'an North）：南北广场超大候车厅、地铁 2/4/14 号线直通机场 T5 与兵马俑接驳",
-      "title_en": "Xi'an North Railway Station: North/South Squares, Metro 2/4/14 Direct to XIY T5 & Concourse Buffers",
-      "summary_zh": "西安北站是西北核心高铁枢纽，分南北双广场，候车大厅东西跨度极大，进站步行需预留充足缓冲。地下无缝接入三条地铁：2 号线（南北中轴直达钟楼、永宁门/南门、小寨）、4 号线（直连西安火车站、大明宫、大雁塔）、以及 14 号线（约 30–35 分钟直达西安咸阳国际机场 T5 与 T1–T3 机场西站）。外籍旅客进出站与检票请径直走人工护照通道。",
-      "summary_en": "Xi'an North Railway Station (North & South Squares) is Northwest China's largest HSR hub, featuring a massive departure concourse requiring extra walking buffer. Underground metro links include Line 2 (Bell Tower, South Gate/Yongningmen, Xiaozhai), Line 4 (historic Xi'an Railway Station, Daming Palace, Big Wild Goose Pagoda), and Line 14 (direct ~30–35 min rail link to Xi'an Xianyang Airport T5 and T1–T3). Foreign passport holders should head directly to manual lanes at entry and boarding gates.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安北站南北广场与地铁2、4、14号线",
+      "title_en": "Xi’an North: North and South squares and Metro Lines 2, 4 and 14",
+      "summary_zh": "西安北站有南北广场，地铁2、4、14号线在此换乘。前往咸阳机场乘14号线，按航站楼选择机场（T5）站或机场西站。",
+      "summary_en": "Xi’an North has north and south squares and connects to Metro Lines 2, 4 and 14. For the airport, use Line 14 and choose Airport T5 or Airport West according to your terminal.",
       "applicability": {
         "who": "经西安北站乘高铁往返北京、成都、洛阳/郑州、华山北或衔接西安咸阳机场 T5 的旅客",
-        "when": "全年适用（地铁 14 号线机场方向末班较早，夜间赶飞机须核对时刻）",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "西安北站地处城北远郊（距钟楼约 15 公里），乘地铁 2 号线进城约 30–35 分钟，比地面堵车可靠得多",
-          "去兵马俑可乘地铁 4 号线到西安站或地铁 9 号线华清池转公交，切勿轻信站外拉客黑车"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "南北广场相距较远，与酒店接送或亲友会合须提前约定“南广场”还是“北广场”及具体出口编号"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "抵站进城：持护照经人工出站口进入到达层，直接沿地铁标识换乘地铁 2 号线（至钟楼/永宁门城墙）或 4 号线（至大雁塔/大唐不夜城/西安火车站）。",
-        "空铁联运赴西安咸阳机场（XIY）：在西安北站地下换乘地铁 14 号线（往机场西方向），约 30–35 分钟直达“机场（T5）站”（国际及部分国内）或“机场西站”（T1–T3）。",
-        "游览华山（华山北站）：在西安北站乘高铁约 30 分钟即可直达华山北站，往返当日轻松成行。",
-        "出发赶车：西安北站候车厅规模庞大且旺季安检人多，务必提前 45–60 分钟到达车站，核对检票口 A/B 面后再候车。"
+        "按出站标识确认所在广场，接送时核对出口。",
+        "进城按目的地选择地铁2号线或4号线。",
+        "往机场核对14号线机场西方向，T5与T1至T3分别在机场（T5）及机场西下车。",
+        "按车站公告核对检票口及停检时间。"
       ],
       "actionable_steps_en": [
-        "Exit HSR via the manual passport lane and follow signs underground to Metro Line 2 (Bell Tower / South Gate) or Line 4 (Big Wild Goose Pagoda / Xi'an Railway Station).",
-        "To connect to Xi'an Xianyang Airport (XIY), transfer underground to Metro Line 14 (~30–35 min to 'Airport T5' for international flights or 'Airport West' for T1–T3).",
-        "For Mt. Huashan day trips, frequent HSR trains run from Xi'an North to Huashan North in ~30 minutes.",
-        "Arrive 45–60 minutes before departure—Xi'an North's concourse is huge and peak-season queues are long."
+        "Check the square and exit number for pickup.",
+        "Choose Line 2 or 4 for your destination.",
+        "For the airport take Line 14 toward Airport West. Use Airport T5 for T5 and Airport West for T1–T3.",
+        "Check the boarding gate and station deadline."
       ],
       "pitfalls_or_warnings": [
-        "切勿混淆“西安站”（明城墙边老站，以普速及部分动车为主）与“西安北站”（主力高铁站）——两站可用地铁 4 号线直连。",
-        "西安北站出口周边常有招揽“兵马俑一日游/拼车”的黑导游与黑车，一律拒绝，乘官方地铁或正规滴滴。"
+        "核对站名和方向，预留换乘及进站时间。"
       ],
       "structured_facts": {
         "station_zh": "西安北站",
@@ -731,24 +739,30 @@
           "South Square"
         ],
         "metro_lines": {
-          "Line 2": "Bell Tower, Yongningmen (South Gate), Xiaozhai",
-          "Line 4": "Xi'an Railway Station, Daming Palace, Big Wild Goose Pagoda",
-          "Line 14": "Direct to XIY Airport T5 & Airport West (~30-35 min)"
+          "Line 2": "Xi’an North",
+          "Line 4": "Xi’an North",
+          "Line 14": "Airport T5 and Airport West"
         },
-        "recommended_arrival_buffer_min": "45-60"
+        "recommended_arrival_buffer_min": null
       },
       "sources": [
         {
           "url": "https://shx.chinadaily.com.cn/a/202502/17/WS67b295e4a310ff9bbd9f35a8.html",
           "publisher": "China Daily Shaanxi",
           "tier": "S2",
-          "excerpt": "Xi'an Metro Line 14 links Xi'an North Railway Station directly with Xi'an Xianyang International Airport Terminal 5 (~30+ min)."
+          "excerpt": "西安地铁14号线机场T5站开通及机场西站方向。"
         },
         {
-          "url": "https://www.chinaairlinetravel.com/railway-station/xian-north/departures.html",
-          "publisher": "China Airline Travel (Supplementary Station Guide)",
-          "tier": "S3",
-          "excerpt": "Xi'an North Railway Station North/South squares, manual foreigner entry/gate checks, and large concourse layout."
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/1831494658425413633.html",
+          "publisher": "西安经开区",
+          "excerpt": "列西安北站南北广场和地铁2、4、14号线。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html",
+          "publisher": "西安经开区",
+          "excerpt": "2026年春运站区服务与接送安排。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -764,40 +778,35 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "杭州东站（Hangzhou East）：著名迷宫破局法、地铁 19 号线直通机场与 B1 编号网约车区",
-      "title_en": "Hangzhou East Railway Station: Navigating East/West Squares, Line 19 to HGH & B1 Numbered DiDi Zones",
-      "summary_zh": "杭州东站以庞大的对称东西广场布局著称（常被旅客戏称为迷宫）。地下 B1/B2 汇聚地铁 1 号线（直达西湖龙翔桥/定安路）、4 号线（钱江新城）、6 号线及 19 号线机场快线（约 23–35 分钟直达萧山机场 HGH，亦可往杭州西站）。特别提醒：杭州东站地面主路严禁网约车停靠违停重罚，叫滴滴必须下至 B1 层按“网约车”标识进入编号停车区（如 A3 区等）再在 App 核对精确区号；杭州地铁不支持外卡拍卡，请备支付宝乘车码。",
-      "summary_en": "Hangzhou East Railway Station is famously vast with symmetrical East and West Squares that can easily disorient newcomers. Underground B1/B2 connects Metro Lines 1 (direct to West Lake / Longxiangqiao), 4, 6, and 19 (Airport Express reaching HGH in ~23–35 min). Curbside rideshare pickups on ground driveways are strictly banned/fined—descend to B1 following '网约车 (Online Car-Hailing)' signs into numbered pickup zones/pillars and match the exact bay code in DiDi. Note: Hangzhou Metro requires Alipay Transport QR (no direct foreign card tap).",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州东站地铁19号线与三处网约车上客区",
+      "title_en": "Hangzhou East: Metro Line 19 and ride-hailing pickup areas",
+      "summary_zh": "杭州东站1、4号线在站内，6、19号线在东广场。19号线连接萧山国际机场。2025年指引列网约车上客区为东广场B1的P1、西广场B2的P6及西广场地面P西。",
+      "summary_en": "Lines 1 and 4 are inside Hangzhou East station, while Lines 6 and 19 are at East Square. Line 19 serves Xiaoshan Airport. The 2025 guide lists pickup at P1 on East Square B1, P6 on West Square B2 and the ground-level P West lot.",
       "applicability": {
-        "who": "经杭州东站往返上海（最快约 45 分钟）、黄山、南京或衔接萧山机场 HGH 的旅客",
-        "when": "全年适用",
+        "who": "经杭州东站乘车或前往萧山机场的旅客。",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "乘杭州地铁须先在支付宝“出行”切换为杭州生成乘车码（不可直接刷境外信用卡实体卡）",
-          "外籍护照进出站与检票直接走侧端人工通道，检票口发车前 5 分钟关闭"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "东广场与西广场地下步行穿越距离较远，出到达口后务必先看清自己所在广场方向再决定叫车或换乘",
-          "注意区分“杭州东站”（主枢纽）、“杭州站”（城站，近西湖）和“杭州西站”（城西新站）"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "抵站去西湖：出高铁人工通道后，直接按地下蓝色/绿色地铁标识乘地铁 1 号线（至龙翔桥站/凤起路站，约 20–25 分钟），比在站内找网约车和市区堵车省心得多。",
-        "转乘前往杭州萧山机场（HGH）：在地下直接寻地铁 19 号线（杭州东站东广场站），约 23–35 分钟直达萧山国际机场，切勿误坐耗时 60 分钟的 1 号线去机场。",
-        "必须在杭州东站叫滴滴：严禁在 1 楼地面路边下单！按醒目标识步行至 B1 地下“网约车上客区”，记清所在区号与柱号（如某区几号柱）并在支付宝滴滴小程序内精准选择同一编号上车点。",
-        "出发候车：抵达 2F/3F 中央候车大厅后核对头顶大屏检票口（如 1A/2B），提前 45–60 分钟到达并直走人工护照通道。"
+        "前往机场按东广场19号线标识核对方向。",
+        "叫车前确认所在广场和预约上客点。",
+        "按现场标识核对P1、P6或P西及具体位置。"
       ],
       "actionable_steps_en": [
-        "Heading to West Lake? Skip ground traffic and ride Metro Line 1 directly from B1/B2 to Longxiangqiao (~20–25 min) using Alipay's Hangzhou Transport QR code.",
-        "Heading to Hangzhou Xiaoshan Airport (HGH)? Follow signs to Metro Line 19 (East Square side, ~23–35 min)—avoid slower Line 1 (~60 min).",
-        "Ordering DiDi? Do NOT wait on ground curbsides. Descend to B1 following '网约车 (Online Car-Hailing)' signs, locate your exact zone/pillar number, and select that exact bay in the DiDi mini-program.",
-        "For departures, allow 45–60 minutes and use staffed manual passport lanes at both entry and boarding gates."
+        "Follow East Square signs for Line 19 to the airport.",
+        "Check your square and pickup point before booking.",
+        "Match the booking to P1, P6 or P West using current signs."
       ],
       "pitfalls_or_warnings": [
-        "地铁 19 号线（机场快线）站厅偏东广场方向，与其他线路（1/4 号线）换乘步行约 5–8 分钟，换乘赶飞机请留足步程。",
-        "在杭州东站地面打车极易被系统定位错误导致司机取消订单，务必先走到 B1 编号网约车区再叫车。"
+        "核对站名和方向，预留换乘及进站时间。"
       ],
       "structured_facts": {
         "station_zh": "杭州东站",
@@ -809,29 +818,35 @@
           "Line 1",
           "Line 4",
           "Line 6",
-          "Line 19 (Airport Express to HGH in ~23-35 min)"
+          "Line 19 to Xiaoshan Airport"
         ],
-        "direct_foreign_card_metro_tap": false,
-        "didi_pickup_rule": "B1 numbered underground e-hailing zones/pillars only (curbside strictly fined)"
+        "direct_foreign_card_metro_tap": null,
+        "didi_pickup_rule": "P1 East Square B1, P6 West Square B2, P West ground level. Check signs and app."
       },
       "sources": [
         {
           "url": "https://www.hzairport.com/emobile/guide/metro.html",
           "publisher": "Hangzhou Xiaoshan International Airport Official Website",
           "tier": "S1",
-          "excerpt": "Metro Line 19 Airport Express directly connects Hangzhou East Railway Station (East Square) with Hangzhou Xiaoshan International Airport."
+          "excerpt": "机场地铁页面列萧山机场1、7和19号线。"
         },
         {
-          "url": "https://www.chinajob.com/city/detail.php?id=zkk4BKmn6CYlef7c4j&city_id=l5ywPe0ZhmTuy9cMGn&cata2=city_in_focus",
-          "publisher": "ChinaJob (Official Expat Information Portal)",
-          "tier": "S2",
-          "excerpt": "Hangzhou Metro digital payment via Alipay Transport QR and Apple Pay Hangzhou Transit Card."
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-02/08/content_8855776.htm",
+          "publisher": "杭州政协网",
+          "excerpt": "2025年2月8日指引列P1、P6和P西三个网约车上客区。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinaairlinetravel.com/railway-station/hangzhou-east/departures.html",
-          "publisher": "China Airline Travel (Supplementary Station Guide)",
-          "tier": "S3",
-          "excerpt": "Hangzhou East Railway Station East/West Square layout, 2F/3F departure gates, 5-min cutoff, and manual passport lanes."
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-02/05/content_8853589.htm",
+          "publisher": "杭州政协网",
+          "excerpt": "1、4号线在站内，6、19号线在东广场。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-08/25/content_9288884.htm",
+          "publisher": "杭州政协网",
+          "excerpt": "19号线途经火车东站东广场及萧山国际机场。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -927,66 +942,68 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "南京南站（Nanjing South）：3F出发/1F换乘/B1地铁（1/3/S1/S3）、直达禄口机场与智能寄存",
-      "title_en": "Nanjing South Railway Station: Vertical Layout, Metro 1/3/S1/S3, Direct NKG Link & Smart Lockers",
-      "summary_zh": "南京南站是亚洲大型铁路枢纽之一，采用清晰垂直分层：3F 巨型高架候车出发厅、1F 地面到达与公交/出租车换乘、B1/B2 地下地铁枢纽。四条地铁汇聚于此：1 号线（新街口/玄武湖）、3 号线（夫子庙/鸡鸣寺/南京站）、S1 机场线（约 35 分钟、约 8 元直达禄口机场 NKG）及 S3 号线。站内地铁层配备自助智能寄存柜（约 4–6 元/小时，24 小时封顶约 40–60 元），地下车库设指定网约车上客区。",
-      "summary_en": "Nanjing South Railway Station uses a clean vertical layout: 3F elevated Departure Hall, 1F Arrivals/Buses/Taxis, and B1/B2 underground Metro hub serving Lines 1 (Xinjiekou), 3 (Confucius Temple / Nanjing Station), S1 (Airport Line direct to NKG in ~35 min, ~CNY 8), and S3. Metro exits and concourses feature scan-to-use smart luggage lockers (~CNY 4–6/hr, ~CNY 40–60/24h cap), while DiDi pickups operate inside underground designated parking zones rather than curbside driveways.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南京南站五线换乘、禄口机场及地铁寄存",
+      "title_en": "Nanjing South: five metro lines, airport connection and lockers",
+      "summary_zh": "南京南站汇集1、3、6、S1和S3号线。2026年9月29日起6号线和S1贯通，往禄口机场可在南京南站不下车换乘。南京南站地铁站有行李寄存柜，收费按柜机显示核实。",
+      "summary_en": "Nanjing South serves Lines 1, 3, 6, S1 and S3. Since September 29, 2026, Line 6 and S1 have operated through Nanjing South without a transfer for Lukou Airport. Metro lockers are available. Check prices on the locker display.",
       "applicability": {
         "who": "经南京南站往返上海/杭州/北京/武汉/黄山或空铁联运禄口机场（NKG）的旅客",
-        "when": "全年适用（S1 机场线运营约 06:00–23:00，末班以南京地铁实时公告为准）",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "南京南站分北广场与南广场，高架出发车道禁止网约车接单停靠",
-          "外籍旅客进出站与检票走侧端人工护照通道"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "南京另有市中心的“南京站”（紧邻玄武湖，亦停靠沪宁城际部分高铁与普速车），购票与打车须核对站名",
-          "地铁 S1 线与 1/3 号线换乘步行有一定距离，换乘赶航班请预留 10 分钟站内步程"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "抵站进城：通过人工通道出站至到达层，下至地下地铁厅乘 1 号线（往新街口/珠江路/玄武门）或 3 号线（往夫子庙/鸡鸣寺/大行宫/总统府片区）。",
-        "空铁联运赴禄口机场（NKG）：直接换乘地铁 S1 号线（往空港新城江宁方向），约 35 分钟、约 8 元直达禄口机场站（GTC B1 层）。",
-        "轻装游玩南京：可在地铁站内或到达层使用自助智能行李寄存柜（小中大格约 4/5/6 元/小时，24 小时封顶约 40–60 元），或前往出发层中央小红帽等人工寄存点。",
-        "叫滴滴：切勿在高架路边下单，沿黄色“网约车 / Ride-Hailing”指示下入地下指定停车区并按区号与司机汇合。"
+        "核实车票上的南京南站或南京站。",
+        "赴机场核对S1方向和当日末班。",
+        "向地铁工作人员询问寄存柜位置和收费。"
       ],
       "actionable_steps_en": [
-        "Exit HSR via the manual passport lane and descend to the metro concourse for Line 1 (Xinjiekou / Xuanwu Lake) or Line 3 (Confucius Temple / Jiming Temple / Presidential Palace area).",
-        "To connect to Nanjing Lukou Airport (NKG), board Metro Line S1 directly (~35 min, ~CNY 8 to Lukou International Airport Station).",
-        "For day-trip luggage storage, use station smart lockers (~CNY 4–6/hr by locker size, ~CNY 40–60/24h cap) or staffed luggage counters.",
-        "For DiDi, follow yellow '网约车' signage to underground pickup bays rather than waiting on elevated driveways."
+        "Distinguish Nanjing South from Nanjing Station.",
+        "Check the S1 direction and last departure for the airport.",
+        "Ask metro staff about locker location and charges."
       ],
       "pitfalls_or_warnings": [
-        "南京南站候车厅体量极大且检票口按南北两侧排列，务必提前 45–60 分钟到达车站避免赶不上发车前 5 分钟关闸。",
-        "区分“南京南站”与玄武湖畔的“南京站”，两站可通过地铁 1 号线或 3 号线直连（约 25–30 分钟）。"
+        "南京站与南京南站不同。",
+        "寄存柜勿存放贵重、危险或违禁物品。"
       ],
       "structured_facts": {
         "station_zh": "南京南站",
-        "levels": {
-          "3F": "Departure & Waiting Hall",
-          "1F": "Arrivals, Buses & Taxis",
-          "B1_B2": "Metro Concourse & Underground E-hailing Garages"
-        },
-        "squares": [
-          "North Square",
-          "South Square"
-        ],
+        "levels": null,
+        "squares": null,
         "metro_lines": [
           "Line 1",
           "Line 3",
-          "Line S1 (to NKG Airport ~35 min, ~CNY 8)",
+          "Line 6",
+          "Line S1 to Lukou Airport",
           "Line S3"
         ],
-        "smart_lockers_reference_cny": "4-6/hour, ~40-60/24h cap"
+        "smart_lockers_reference_cny": null
       },
       "sources": [
         {
           "url": "https://m.jstv.com/news/2024/12/21/1320118559050989568.html",
           "publisher": "Jiangsu Broadcasting Corporation (荔枝新闻 / JSTV)",
           "tier": "S2",
-          "excerpt": "Nanjing South Railway Station and metro smart luggage locker rates (~CNY 4/5/6 per hour by size, ~40–60/24h cap)."
+          "excerpt": "南京南站地铁站设有寄存柜，文中收费示例来自红山动物园站。"
+        },
+        {
+          "url": "https://zgjssw.gov.cn/shixianchuanzhen/nanjing/202609/t20260930_8594610.shtml",
+          "publisher": "江苏省委新闻网",
+          "excerpt": "南京南站五线换乘及6号线和S1贯通。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html",
+          "publisher": "南京市政府",
+          "excerpt": "2026年9月29日6号线开通并与S1贯通，S1末班同步调整。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

@@ -429,8 +429,8 @@
       "update_cadence": "quarterly",
       "title_zh": "上海迪士尼从下客区到剧场，坡道和轮椅席怎么确认",
       "title_en": "Checking drop-off access and theatre seating at Shanghai Disney Resort",
-      "summary_zh": "度假区 2024 年 12 月资料列主要下客区和剧场的无障碍电梯、坡道，剧场另有专用轮椅席。部分现场表演可提前预约免费中国手语翻译。",
-      "summary_en": "A December 2024 resort release describes accessible lifts and ramps at major drop-offs and theatres, designated theatre wheelchair seating and advance reservations for free Chinese Sign Language interpretation at selected live shows.",
+      "summary_zh": "上海迪士尼度假区2024年12月资料列主要下客区及剧场有无障碍电梯和坡道，剧场有专用轮椅席。听障旅客可提前预约部分现场表演的免费中国手语翻译。",
+      "summary_en": "The resort’s December 2024 release lists accessible lifts and ramps at major drop-off areas and theatres, plus wheelchair seating in theatres. Guests with hearing disabilities can reserve free Chinese Sign Language interpretation for selected live shows.",
       "applicability": {
         "who": "需要无障碍观演路线或手语的游客",
         "when": "确认具体演出前",
@@ -461,7 +461,7 @@
         ],
         "scope": "major drop-offs and theatres",
         "wheelchair_seating": true,
-        "interpretation": "Chinese Sign Language, selected live shows, free by advance reservation",
+        "interpretation": "Free Chinese Sign Language interpretation for guests with hearing disabilities at selected live shows, by advance reservation",
         "official_only": true,
         "partner_links": false
       },
@@ -470,7 +470,7 @@
           "url": "https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2024/12/Press-Release-Shanghai-Disney-Resort-Hosts-Annual-Accessibility-Forum-on-the-International-Day-of-Persons-with-Disabilities.pdf#page=6",
           "publisher": "上海迪士尼度假区",
           "tier": "S1",
-          "excerpt": "官方发布第六页列主要下客区、剧场无障碍设备及轮椅席，并说明部分现场演出可预订中国手语翻译。"
+          "excerpt": "2024年12月公告第六页列无障碍设施、轮椅席及听障旅客可预约的中国手语服务。"
         }
       ],
       "conflicts": [],

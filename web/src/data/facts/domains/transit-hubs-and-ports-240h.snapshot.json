@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "domain_sha256": "d939a2f3c8c5b444195ecfc4039d0ad59b68f6fede7ec82355e0c03c5aaa77f2",
-  "pack_count": 6,
-  "entry_count": 74,
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "domain_sha256": "e42e9b09698d05110921adf93059ae7bdf721540ecac32be0ea69220db1516cd",
+  "pack_count": 10,
+  "entry_count": 83,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 68,
+    "official_fact": 77,
     "community_experience": 6
   },
   "source_tier_counts": {
-    "S1": 65,
+    "S1": 74,
     "S2": 3,
     "S3": 6
   },
@@ -901,6 +901,490 @@
           "publisher": "国家移民管理局·过境免签政策",
           "tier": "S1",
           "excerpt": "国家移民管理局列离开口岸限定区域前的临时入境许可要求。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t237.transit_hubs_240h.cz_can",
+      "domain": "transit_hubs_240h",
+      "subtopic": "international_domestic",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "广州南航国际转国内，直挂后还要等什么",
+      "title_en": "China Southern baggage clearance in Guangzhou",
+      "summary_zh": "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关。英文指南列在海关指定中转区域等工作人员处理行李查验，完成后再继续。",
+      "summary_en": "China Southern requires an onward boarding pass and bag tag for hands-free transfer. After immigration, contact staff and wait at the designated customs area for baggage clearance.",
+      "applicability": {
+        "who": "广州白云旅客",
+        "when": "广州南航国际转国内，直挂后还要等什么",
+        "conditions": [
+          "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关"
+        ],
+        "limitations": [
+          "直挂不代表免查验或免入境手续"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示行李牌和续程登机牌",
+        "向中转人员确认放行后再走"
+      ],
+      "actionable_steps_en": [
+        "Show the bag tag and boarding pass",
+        "Wait for confirmation of clearance"
+      ],
+      "pitfalls_or_warnings": [
+        "直挂不代表免查验或免入境手续"
+      ],
+      "structured_facts": {
+        "scope": "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关",
+        "rule": "英文指南列在海关指定中转区域等工作人员处理行李查验，完成后再继续",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/sg/zh/tourguide/airport_service/transfers/flightsTwo_hub/chengnuo/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关。"
+        },
+        {
+          "url": "https://www.csair.com/newh5/en/tourguide/transit_flow/flightsTwo_hub/luggage_transport/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "英文指南列在海关指定中转区域等工作人员处理行李查验，完成后再继续。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t237.transit_hubs_240h.mu_3u_pvg",
+      "domain": "transit_hubs_240h",
+      "subtopic": "international_domestic",
+      "cities": [
+        "shanghai",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "澳新经浦东转川航去成都，哪些出发地列入直挂",
+      "title_en": "Eastern to Sichuan Airlines via Pudong",
+      "summary_zh": "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流。指定联程票可始发地一次值机并直挂终点，在浦东按中转指引配合海关监管。",
+      "summary_en": "From 1 June 2026, Eastern lists designated connections from Sydney, Melbourne, Brisbane and Auckland via Pudong to either Chengdu airport. Through tickets pairing Eastern or Shanghai Airlines with Sichuan Airlines allow one check-in and through baggage. Follow transfer and customs instructions.",
+      "applicability": {
+        "who": "上海浦东旅客",
+        "when": "澳新经浦东转川航去成都，哪些出发地列入直挂",
+        "conditions": [
+          "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流"
+        ],
+        "limitations": [
+          "不推定其他始发地或分开票也有直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认属于指定联程",
+        "核对行李牌终点和续程登机牌"
+      ],
+      "actionable_steps_en": [
+        "Confirm eligibility",
+        "Check the bag tag and onward boarding pass"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定其他始发地或分开票也有直挂"
+      ],
+      "structured_facts": {
+        "scope": "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流",
+        "rule": "指定联程票可始发地一次值机并直挂终点，在浦东按中转指引配合海关监管",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202606/t20260601_29989.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流。指定联程票可始发地一次值机并直挂终点，在浦东按中转指引配合海关监管。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t237.transit_hubs_240h.mu_ho_pvg",
+      "domain": "transit_hubs_240h",
+      "subtopic": "international_domestic",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "温哥华经浦东转吉祥到兰州是否列入扩容",
+      "title_en": "Vancouver to Lanzhou via Pudong on Eastern and Juneyao",
+      "summary_zh": "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程。两段分别乘东航或上航与吉祥航空的联程旅客可在始发地一次值机和直挂终点。",
+      "summary_en": "The June 2026 expansion lists Vancouver and Lanzhou both ways. Eligible itineraries pairing Eastern or Shanghai Airlines with Juneyao allow check-in and baggage tagging to the final stop at origin.",
+      "applicability": {
+        "who": "上海浦东旅客",
+        "when": "温哥华经浦东转吉祥到兰州是否列入扩容",
+        "conditions": [
+          "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程"
+        ],
+        "limitations": [
+          "不能把指定组合外推到所有国内站或免除入境检查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在温哥华核对两段值机和行李牌",
+        "抵达浦东按中转标识走"
+      ],
+      "actionable_steps_en": [
+        "Check both boarding passes and the bag tag in Vancouver",
+        "Follow transfer signs at Pudong"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把指定组合外推到所有国内站或免除入境检查"
+      ],
+      "structured_facts": {
+        "scope": "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程",
+        "rule": "两段分别乘东航或上航与吉祥航空的联程旅客可在始发地一次值机和直挂终点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202606/t20260618_30045.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程。两段分别乘东航或上航与吉祥航空的联程旅客可在始发地一次值机和直挂终点。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t238.transit_hubs_240h.ca_ckg",
+      "domain": "transit_hubs_240h",
+      "subtopic": "domestic_international",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国航国内经重庆转布达佩斯，怎样核对通程",
+      "title_en": "Air China through check-in via Chongqing",
+      "summary_zh": "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班。通程在始发站领取两个航段登机牌并将行李托运至终点。",
+      "summary_en": "Air China lists domestic flights connecting at Chongqing to Dubai or Budapest, both sectors operated by Air China. Through check-in means collecting both boarding passes and tagging luggage to the final destination at origin.",
+      "applicability": {
+        "who": "国航通程旅客",
+        "when": "国航国内经重庆转布达佩斯，怎样核对通程",
+        "conditions": [
+          "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班"
+        ],
+        "limitations": [
+          "两段分开出票不能仅凭航司相同认定通程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对两段实际承运人和联程状态",
+        "出发时核对行李牌终点"
+      ],
+      "actionable_steps_en": [
+        "Verify both operators and the through itinerary",
+        "Check the destination on the bag tag"
+      ],
+      "pitfalls_or_warnings": [
+        "两段分开出票不能仅凭航司相同认定通程"
+      ],
+      "structured_facts": {
+        "scope": "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班",
+        "rule": "通程在始发站领取两个航段登机牌并将行李托运至终点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/activity/20240603104157/tcdjypdd/tcdjypdd.html?share=true",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航重庆江北通程说明列国航实际承运的国内段转国航实际承运的迪拜或布达佩斯航班。通程在始发站领取两个航段登机牌并将行李托运至终点。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t238.transit_hubs_240h.ca_online",
+      "domain": "transit_hubs_240h",
+      "subtopic": "domestic_international",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国航网上值机完成，分开购票还需要查什么",
+      "title_en": "Air China online check-in with separate bookings",
+      "summary_zh": "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼。有托运行李须及早去机场柜台确认中转是否需提取。",
+      "summary_en": "Air China’s check-in completion page asks passengers to check the arrival and onward departure terminals and confirm baggage collection at the airport counter.",
+      "applicability": {
+        "who": "国航网上值机旅客",
+        "when": "国航网上值机完成，分开购票还需要查什么",
+        "conditions": [
+          "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼"
+        ],
+        "limitations": [
+          "网上值机成功不能证明分开出票已合并或自动直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别核对两张票的航站楼",
+        "到始发柜台出示两段行程确认行李去向"
+      ],
+      "actionable_steps_en": [
+        "Check the terminals on both tickets",
+        "Show both itineraries to the airport counter and confirm your luggage routing"
+      ],
+      "pitfalls_or_warnings": [
+        "网上值机成功不能证明分开出票已合并或自动直挂"
+      ],
+      "structured_facts": {
+        "scope": "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼",
+        "rule": "有托运行李须及早去机场柜台确认中转是否需提取",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://et.airchina.com.cn/cn/service/check-in/connecting/step_4.shtml",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航网上值机完成页要求核对中转到达航站楼与下一段始发航站楼。有托运行李须及早去机场柜台确认中转是否需提取。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t238.transit_hubs_240h.cz_can_exit",
+      "domain": "transit_hubs_240h",
+      "subtopic": "domestic_international",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航广州国内转国际，转外航能直接免提吗",
+      "title_en": "China Southern domestic to international baggage at Guangzhou",
+      "summary_zh": "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地。转乘外国航空公司航班不在广州免重新托运的常规说明内。",
+      "summary_en": "China Southern describes through baggage requests at the origin for domestic-to-international transfers at Guangzhou. Its no-confirm guidance excludes transfers to foreign airlines.",
+      "applicability": {
+        "who": "南航旅客",
+        "when": "南航广州国内转国际，转外航能直接免提吗",
+        "conditions": [
+          "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地"
+        ],
+        "limitations": [
+          "不能保证转外航直挂或据此推断所有联程均需重托"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问始发柜台行李牌能否开至终点",
+        "转外航时另核提取及托运柜台"
+      ],
+      "actionable_steps_en": [
+        "Ask whether your baggage can be tagged to the final stop",
+        "Confirm collection and check-in separately for a foreign carrier"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证转外航直挂或据此推断所有联程均需重托"
+      ],
+      "structured_facts": {
+        "scope": "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地",
+        "rule": "转乘外国航空公司航班不在广州免重新托运的常规说明内",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/en/tourguide/transit_flow/flightsTwo_hub/luggage_transport/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航广州中转说明列国内转国际旅客可在始发站申请行李直挂目的地。转乘外国航空公司航班不在广州免重新托运的常规说明内。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t239.transit_hubs_240h.hgh_t4",
+      "domain": "transit_hubs_240h",
+      "subtopic": "security_transfer",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "杭州东航系国内航班转国际，先查T4南北区",
+      "title_en": "Hangzhou T4 domestic to international connections",
+      "summary_zh": "杭州英文门户2026年12月2日报道，东航、上海航空和中国联合航空实际承运的国内航班转至T4南区。上述国内航班转T4北区国际或地区航班可在同楼隔离区内衔接，报道列无需二次安检。",
+      "summary_en": "Hangzhou’s December 2026 notice places domestic flights operated by China Eastern, Shanghai Airlines and China United in T4 South. Connections to international or regional services in T4 North can stay airside without repeat screening.",
+      "applicability": {
+        "who": "杭州萧山旅客",
+        "when": "杭州东航系国内航班转国际，先查T4南北区",
+        "conditions": [
+          "杭州英文门户2026年12月2日报道，东航、上海航空和中国联合航空实际承运的国内航班转至T4南区"
+        ],
+        "limitations": [
+          "不能推及其他航司或免除出境手续"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对实际承运人及门牌",
+        "在中转柜台确认行李及出境手续"
+      ],
+      "actionable_steps_en": [
+        "Check the operating airline and gate",
+        "Confirm baggage and exit procedures at the transfer desk"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推及其他航司或免除出境手续"
+      ],
+      "structured_facts": {
+        "scope": "杭州英文门户2026年12月2日报道，东航、上海航空和中国联合航空实际承运的国内航班转至T4南区",
+        "rule": "上述国内航班转T4北区国际或地区航班可在同楼隔离区内衔接，报道列无需二次安检",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2026-12/02/c_299873.htm",
+          "publisher": "杭州英文门户",
+          "tier": "S1",
+          "excerpt": "杭州英文门户2026年12月2日报道，东航、上海航空和中国联合航空实际承运的国内航班转至T4南区。上述国内航班转T4北区国际或地区航班可在同楼隔离区内衔接，报道列无需二次安检。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t239.transit_hubs_240h.pvg_guide",
+      "domain": "transit_hubs_240h",
+      "subtopic": "security_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "浦东跨楼换乘，分开出票怎样查路径",
+      "title_en": "Pudong transfer guidance for separate tickets",
+      "summary_zh": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。",
+      "summary_en": "The Shanghai Airport WeChat transfer guide covers T1 and S1, T2 and S2. For separate tickets it describes collecting and rechecking bags. Enter both flights for a suggested route and time estimate.",
+      "applicability": {
+        "who": "上海机场旅客",
+        "when": "浦东跨楼换乘，分开出票怎样查路径",
+        "conditions": [
+          "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2"
+        ],
+        "limitations": [
+          "路线参考时间不能保证衔接成功或免安检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择非联程中转",
+        "核对实际柜台和安检安排"
+      ],
+      "actionable_steps_en": [
+        "Select a non-through connection",
+        "Confirm the actual counters and screening route"
+      ],
+      "pitfalls_or_warnings": [
+        "路线参考时间不能保证衔接成功或免安检"
+      ],
+      "structured_facts": {
+        "scope": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2",
+        "rule": "非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20261112/e730eb64b17743fe97fdb8fbfa9e1b08.html",
+          "publisher": "上海市国资委",
+          "tier": "S1",
+          "excerpt": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t239.transit_hubs_240h.security_zone",
+      "domain": "transit_hubs_240h",
+      "subtopic": "security_transfer",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国内跨楼中转，离开隔离区还要过安检吗",
+      "title_en": "Domestic connections and leaving the secure area",
+      "summary_zh": "民用航空安全检查规则第四十三条规定境内到达并在境内中转通常不重复安检。离开候机隔离区或接触未安检人员、物品属于例外。",
+      "summary_en": "Article 43 normally avoids repeat screening on domestic connections within China. Leaving the secure area or contact with unscreened people or items is an exception.",
+      "applicability": {
+        "who": "候机隔离区旅客",
+        "when": "国内跨楼中转，离开隔离区还要过安检吗",
+        "conditions": [
+          "民用航空安全检查规则第四十三条规定境内到达并在境内中转通常不重复安检"
+        ],
+        "limitations": [
+          "不能把国内规则用于境外到达或绕开现场安检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问跨楼路线是否保持在隔离区内",
+        "离开隔离区后按指引重新安检"
+      ],
+      "actionable_steps_en": [
+        "Check whether the transfer stays airside",
+        "If you leave the secure area, follow signs for screening again"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把国内规则用于境外到达或绕开现场安检"
+      ],
+      "structured_facts": {
+        "scope": "民用航空安全检查规则第四十三条规定境内到达并在境内中转通常不重复安检",
+        "rule": "离开候机隔离区或接触未安检人员、物品属于例外",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/W020240422546847593391.pdf#page=11",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "民用航空安全检查规则第四十三条规定境内到达并在境内中转通常不重复安检。离开候机隔离区或接触未安检人员、物品属于例外。"
         }
       ]
     },
@@ -1853,82 +2337,88 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "重庆江北国际机场（CKG T3A/T3B）：2025年4月T3B卫星厅投运、11月新增24h直接过境与10号线末班车",
-      "title_en": "Chongqing Jiangbei International Airport (CKG T3A/T3B): April 2025 T3B Satellite Opening, Nov 2025 24h Direct Transit, and Rail Line 10",
-      "summary_zh": "重庆江北国际机场全球最大单体卫星厅T3B（X型构型）已于2025年4月9日正式投运，形成T2+T3A+T3B三楼四跑道格局。所有值机、托运、安检与到达提取行李统一在T3A办理，J/K/L/M登机口位于T3B并由单程约3分钟的无人驾驶跨座式单轨捷运相连。重庆江北机场亦于2025年11月5日正式加入24小时直接过境免办边检手续名单，并支持57国240小时过境免签（重庆全市+跨24省）；轨道交通10号线末班车约23:00。",
-      "summary_en": "Chongqing Jiangbei International Airport (CKG) opened T3B — the world's largest standalone X-shaped satellite concourse — on April 9, 2025. All check-in, baggage drop, security, and baggage claim remain in T3A, while gates J, K, L, and M sit in T3B linked by a 3-minute automated monorail APM. On November 5, 2025, CKG was added to China's 24-hour airside direct transit (no border inspection) network alongside its 240-hour TWOV port status; Rail Transit Line 10 last trains depart around 23:00.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场T3A与T3B接驳、24小时直接过境",
+      "title_en": "Chongqing Jiangbei Airport T3A and T3B connections and 24-hour direct transit",
+      "summary_zh": "重庆江北机场T3B卫星厅于2025年4月9日启用。2025年12月23日起国内、国际及地区航班均在T3乘坐。按航司指引到T3A指定值机区，J/K/L/M登机口经捷运前往T3B。机场另介绍T3B自助办票及刷证安检服务。2025年11月5日起符合条件的24小时直接过境可免办边检查验。",
+      "summary_en": "T3B opened on April 9, 2025. Chongqing’s notice moved domestic, international and regional flights to T3 from December 23, 2025. Follow airline instructions for check-in at T3A and take the people mover to T3B for gates J/K/L/M. The airport also reports self-service ticketing and ID-based security at T3B. Eligible direct transit within 24 hours has been exempt from border inspection since November 5, 2025.",
       "applicability": {
         "who": "经重庆江北国际机场（CKG）国际转机、240小时过境免签或搭乘T3A/T3B航班的旅客",
         "when": "T3B自2025年4月9日投运；24h直接过境自2025年11月5日生效；2026年持续运行",
         "conditions": [
-          "T3B仅承担停机与登机功能，绝不可直接打车前往T3B，必须先到T3A主航站楼值机过检",
-          "使用24小时直接过境免办边检须持24小时内国际联程票且不离开口岸限定区域"
+          "按航司和机场标识核实值机区及登机口。",
+          "持24小时内国际联程机票，不出机场直接转机前往第三国或地区。"
         ],
         "limitations": [
-          "轨道交通10号线常规末班车约23:00，深夜抵渝须改乘机场快车夜间专线或出租车/网约车",
-          "T3A与T2之间不直通空侧，跨T2/T3换乘须经陆侧摆渡车或轨道交通10号线"
+          "轨道交通10号线末班按车站公告确认。",
+          "需离开口岸限定区域时，向边检核实入境手续。"
         ]
       },
       "actionable_steps_zh": [
-        "登机牌显示登机口为J、K、L、M时，务必在T3A提前办好值机安检，并额外预留15-20分钟搭乘3分钟无人驾驶跨座式单轨捷运前往T3B卫星厅。",
-        "国际转国际在24小时内且行李直挂时，走CKG自2025年11月5日起启用的24小时直接过境免办边检通道；计划入城游览则走240小时过境免签专用查验窗口。",
-        "在23:00前抵达市区方向可乘轨道交通10号线（江北机场T3航站楼站），该站台内同时设有重庆轨道便民寄存与快递服务点，T3A航站楼大厅亦设官方行李暂存。"
+        "按航司指引办理值机及安检。J/K/L/M登机口乘捷运前往T3B，车程约3分钟，另留步行及候车时间。",
+        "国际转机先向航司核实联程和行李安排。需要入城时向边检核实适用的入境条件。",
+        "乘轨道交通10号线前，核对当日方向和末班时间。"
       ],
       "actionable_steps_en": [
-        "If your boarding pass lists a J, K, L, or M gate, complete check-in and security at T3A and allow an extra 15–20 minutes for the 3-minute driverless monorail APM ride to Satellite T3B.",
-        "For under-24-hour through-checked international connections, use CKG's 24-hour airside direct transit channel (active since Nov 5, 2025); to enter Chongqing, apply at the 240h TWOV desk.",
-        "Board Rail Transit Line 10 at Jiangbei Airport T3 Station before ~23:00 for city access; both T3A and the Line 10 T3 metro station provide luggage storage facilities."
+        "Follow airline check-in and security directions. For J/K/L/M gates take the approximately three-minute people mover to T3B. Allow time for walking and waiting.",
+        "Confirm onward travel and baggage routing with the airline. Ask border officers about entry eligibility before leaving the airport.",
+        "Check the direction and last departure for Line 10."
       ],
       "pitfalls_or_warnings": [
-        "切勿在网约车App中误选“T3B航站楼”为出发落客点——T3B无值机与安检柜台，必须选择T3A出发层！",
-        "2025年11月前的旧版攻略常称重庆不能走24小时免边检直转，该政策已于2025年11月5日正式落地。"
+        "按航司指定值机区办理，勿仅凭登机口判断落客点。",
+        "免办边检查验仅适用符合条件的直接过境。"
       ],
       "structured_facts": {
         "iata": "CKG",
         "active_terminals": [
-          "T2",
-          "T3A (Main Check-in/Security/Immigration)",
-          "T3B (Satellite Concourse, Gates J/K/L/M)"
+          "T3A",
+          "T3B satellite concourse"
         ],
         "t3b_opened_date": "2025-04-09",
         "t3a_to_t3b_apm_minutes": 3,
         "supports_240h_twov": true,
         "supports_24h_direct_airside_transit": true,
         "direct_24h_effective_date": "2025-11-05",
-        "rail_link": "Chongqing Rail Transit Line 10 (T3 & T2) / Line 3 (T2)",
-        "line10_operating_hours": "06:30-23:00",
+        "rail_link": "Chongqing Rail Transit Line 10 (T3 and T2 stations)",
+        "line10_operating_hours": null,
         "luggage_storage_available": true,
         "verified_storage_rate_cny": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "luggage_storage_location": "T3 metro station paid area"
       },
       "sources": [
         {
-          "url": "https://m.bjnews.com.cn/detail/1744273725129560.html",
-          "publisher": "新京报（权威媒体）",
-          "tier": "S2",
-          "excerpt": "报道重庆江北机场T3B卫星厅2025年4月9日投运，T3A集中办理值机安检行李，J/K/L/M登机口乘约3分钟单轨捷运至T3B。"
-        },
-        {
-          "url": "https://www.cqnews.net/1/detail/1435686906140643328/web/content_1435686906140643328.html",
-          "publisher": "华龙网（重庆官方重点新闻网）",
-          "tier": "S2",
-          "excerpt": "确认自2025年11月5日起重庆江北国际机场正式实施24小时直接过境免办边检手续。"
-        },
-        {
-          "url": "https://www.cqnews.net/1/detail/1332309289550053376/app/content_1332309289550053376.html",
-          "publisher": "华龙网（重庆官方重点新闻网）",
-          "tier": "S2",
-          "excerpt": "介绍江北机场T3航站楼轨道站便民寄存柜与快递一站式服务。"
-        },
-        {
-          "url": "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html",
-          "publisher": "Beijing Municipal Government Official Portal",
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "publisher": "重庆市人民政府",
           "tier": "S1",
-          "excerpt": "NIA announcement adding Chongqing Jiangbei International Airport to the 24-hour direct airside transit network on Nov 5, 2025."
+          "excerpt": "2025年12月23日起航班调整至T3，T2和T3之间可乘10号线，T3值机区域按航司区分。"
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202601/t20260101_15284900_app.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "机场负责人介绍T3B自助办票、刷证安检及T3A与T3B间捷运。"
+        },
+        {
+          "url": "https://admin.cq.gov.cn/ywdt/bmts/202604/t20260427_15636748.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "轨道T3航站楼站付费区智能柜支持寄存及寄递，最大格口可容纳28寸箱。"
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202503/t20250328_14452741.html",
+          "publisher": "重庆市政府",
+          "tier": "S1",
+          "excerpt": "T3旅客办理乘机手续及J/K/L/M登机口换乘指引。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "第五项列重庆江北机场直接过境条件，第六项列240小时政策。"
         }
       ]
     },
@@ -5536,94 +6026,52 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "2026外籍旅客来华入境免签决策优先级矩阵（全站决策引擎与Transit Flash标准路径）",
-      "title_en": "2026 China Visa-Free Entry Decision Precedence Matrix (Engine Routing Logic for #B01 Transit Flash)",
-      "summary_zh": "面对双边互免、50国30天单方面免签、海南81国30天免签、57国240小时过境免签、19机场24小时直接过境与区域团签的多层叠加体系，旅客与产品引擎应按“全国全口岸免签 -> 区域独立免签 -> 240h第三国过境 -> 24h纯空侧直转 -> 区域跟团免签 -> 预先办签”的严格优先级顺序判定，避免把本可直接30天免签的旅客误导入苛刻的240h过境规则。",
-      "summary_en": "With overlapping frameworks — bilateral mutual exemption, 50-country 30-day unilateral exemption, Hainan 81-country regional exemption, 57-country 240h TWOV, 19-airport 24h airside transit, and regional tour-group waivers — travelers and decision engines must evaluate eligibility strictly from broadest to narrowest to avoid unnecessarily forcing 30-day visa-free nationals into stricter 240h TWOV rules.",
+      "title_zh": "来华入境、过境与区域免签条件核对",
+      "title_en": "Checking entry, transit and regional visa exemptions for China",
+      "summary_zh": "按护照、国籍、目的、行程、口岸、停留时间和活动范围分别核实免签或签证条件。双边互免、单方面免签、海南免签、过境及团体免签各有适用条件。多项符合时向边检核实实际入境类别。",
+      "summary_en": "Compare entry options by passport, nationality, purpose, itinerary, port, length of stay and permitted area. Bilateral, unilateral, Hainan, transit and group exemptions have separate conditions. Confirm the applicable entry category with border officers.",
       "applicability": {
         "who": "所有规划经中国中转或短期访问的外籍旅客与入境资格校验工具",
         "when": "2026年12月现行政策全量生效口径",
         "conditions": [
-          "按护照国籍、入出境口岸、行程路径（A->中国->C 或 A->中国->A）、出行形式（自由行或跟团）与停留城市5个维度依次判定"
+          "按国籍、证件、出行目的、口岸、行程、停留时间、活动区域和是否随团分别核实。"
         ],
         "limitations": [
           "工作、长期留学、常驻记者等非短期访问事由均须跳过免签矩阵，直接申办对应种类签证",
-          "多重政策叠加时以中国边检现场核准的法定最有利且符合行程事实的入境类别为准"
+          "最终按边检查验结果及获准停留条件执行。"
         ]
       },
       "actionable_steps_zh": [
-        "第1级（最优）：核对国籍是否在“双边普通护照互免”或“50国30天单方面免签（延长至2028-12-31）”名单内；若命中且停留<=30天，可走全国任意开放口岸、支持往返且不限跨省。",
-        "第2级：若目的地仅限海南省且停留<=30天，核对国籍是否在“海南81国专项免签（2026-12-18起）”名单内。",
-        "第3级：若非全国免签国籍（如美国、墨西哥、印尼、越南、乌克兰、塞尔维亚/波黑等非30天单免国按需核对），检查是否满足“57国 + 65口岸 + 24省限区 + A->中国->C联程票 <= 240小时”。",
-        "第4级：若停留<=24小时且纯空侧不取行李，核查是否经19个免边检机场直转（不限国籍）；否则评估邮轮15天/广东144h/西双版纳6天团签或提前申办中国签证。"
+        "按国籍和护照类型核实双边协定或单方面免签名单、目的及期限。",
+        "海南免签按现行81国名单及区域限制核实。经广州白云机场中转的新增安排自2027年2月1日起实施。",
+        "240小时过境须核对57国普通护照、指定口岸、第三国或地区联程客票与活动范围。",
+        "24小时直接过境须核实联程与限定区域。免办边检查验仅限指定机场和符合条件的直接转机。团体免签须另核行程和组织条件。"
       ],
       "actionable_steps_en": [
-        "Tier 1 (Broadest): Check bilateral ordinary-passport mutual exemption or the 50-country 30-day unilateral policy (valid through Dec 31, 2028); if matched and stay <= 30 days, use any open port nationwide including round trips.",
-        "Tier 2: If visiting Hainan Province only for <= 30 days, check Hainan's 81-country dedicated exemption (effective Dec 18, 2026).",
-        "Tier 3: If not nationally visa-free (e.g., US, Mexico, Indonesia, Vietnam, Ukraine), evaluate 57-country 240-hour TWOV (65 ports, 24 provincial stay zones, confirmed A -> China -> C onward ticket).",
-        "Tier 4: For <= 24-hour airside connections with through-checked bags, evaluate 24h direct transit across 19 airports (all nationalities); otherwise evaluate Cruise 15d / Guangdong 144h / Xishuangbanna 6d group waivers or apply for a Chinese visa in advance."
+        "Check the relevant bilateral agreement or unilateral exemption, including passport, purpose and duration.",
+        "Check the 81-country Hainan list and regional limits. The Guangzhou Baiyun connection arrangement takes effect on February 1, 2027.",
+        "For 240-hour transit, check the 57-country list, ordinary passport, designated ports, confirmed onward travel and permitted area.",
+        "For 24-hour transit, verify onward travel and the restricted area. Inspection exemptions apply only at designated airports for eligible direct connections. Check group conditions separately."
       ],
       "pitfalls_or_warnings": [
-        "典型错误：英国、加拿大、澳大利亚、法国、德国、日本、韩国护照旅客在2026年仍以为自己必须凑“第三国联程票”走240h过境免签——实际上这50国已享30天单方面免签，可直接往返且全口岸通用。",
-        "反之，美国护照目前仍不在30天单方面免签名单内，240小时过境免签（含港澳台作为C）仍是美国短期免签旅客的核心主力路径。"
+        "不同免签政策的口岸、活动范围和停留期限不能互相套用。",
+        "没有适用免签安排时应提前办理相应签证。"
       ],
       "structured_facts": {
-        "decision_precedence_order": [
-          {
-            "rank": 1,
-            "policy": "Bilateral Mutual Visa-Free (Ordinary Passports)",
-            "stay": "Typically 30d (max 90d/180d)",
-            "ports": "All open ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 2,
-            "policy": "Unilateral 30-Day Visa-Free (50 countries; 49 valid through 2028-12-31 + Brunei open-ended)",
-            "stay": "30 days",
-            "ports": "All open ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 3,
-            "policy": "Hainan 30-Day Regional Visa-Free (81 countries effective 2026-12-18)",
-            "stay": "30 days (Hainan only)",
-            "ports": "Hainan open ports (plus CAN 24h transfer from 2027-02-01)",
-            "third_country_required": false
-          },
-          {
-            "rank": 4,
-            "policy": "240-Hour Visa-Free Transit (57 countries, 65 ports, 24 provinces)",
-            "stay": "240 hours from 00:00 next day",
-            "ports": "65 designated ports",
-            "third_country_required": true
-          },
-          {
-            "rank": 5,
-            "policy": "24-Hour Airside Direct Transit (all nationalities, 19 no-inspection airports)",
-            "stay": "24 hours airside",
-            "ports": "19 airports (no border inspection)",
-            "third_country_required": true
-          },
-          {
-            "rank": 6,
-            "policy": "Regional Tour Group Waivers (Cruise 15d / Guangdong 144h / Hainan HKM 144h / Xishuangbanna ASEAN 6d)",
-            "stay": "6-15 days (group only)",
-            "ports": "Policy-specific ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 7,
-            "policy": "Pre-arranged Chinese Visa (L/M/F/Q/X/Z etc.)",
-            "stay": "Per visa endorsement",
-            "ports": "All open ports",
-            "third_country_required": false
-          }
-        ],
+        "decision_precedence_order": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "policy_checks": [
+          "Bilateral and unilateral exemptions",
+          "Hainan regional exemption",
+          "240-hour transit",
+          "24-hour transit and designated direct-transfer airports",
+          "Group exemptions",
+          "Visa requirements"
+        ]
       },
       "sources": [
         {
@@ -5639,16 +6087,16 @@
           "excerpt": "57国65口岸240小时过境免签政策核心适用标准。"
         },
         {
-          "url": "https://en.nia.gov.cn/n147413/c188188/content.html",
-          "publisher": "National Immigration Administration (English Portal)",
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "24-hour direct transit expansion to 10 more airports effective November 5, 2025."
+          "excerpt": "海南81国名单及广州白云机场中转措施生效日期。"
         },
         {
-          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
-          "publisher": "新华网",
-          "tier": "S2",
-          "excerpt": "2026年12月18日起海南30天入境免签扩大至81国，叠加全国免签共108国。"
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "公告第五、六项分别规定24小时直接过境免办查验与240小时过境政策。"
         }
       ]
     },
@@ -5984,8 +6432,8 @@
       "update_cadence": "monthly",
       "title_zh": "中国30天单方面免签政策最新动态：涵盖50国，49国已延长至2028年12月31日",
       "title_en": "China 30-Day Unilateral Visa-Free Policy: 50 Eligible Countries, Extended Through December 31, 2028",
-      "summary_zh": "截至2026年12月，中国30天单方面免签政策已覆盖50个国家（含2025年11月新增瑞典、2026年2月17日新增英国与加拿大、俄罗斯及拉美/海湾多国）。2026年12月1日，外交部与国家移民管理局正式宣布将49国单方面免签延长至2028年12月31日24时（文莱为常态化无期限安排），适用于全国所有对外开放海陆空口岸，无需第三国联程客票。",
-      "summary_en": "As of December 2026, China's 30-day unilateral visa-free policy covers 50 countries (including Sweden added Nov 2025, the UK and Canada effective Feb 17, 2026, Russia, GCC states, and Latin American nations). On December 1, 2026, MFA and NIA officially extended the policy for 49 countries through December 31, 2028 (Brunei remains open-ended), permitting entry via all open ports without a third-country onward ticket requirement.",
+      "summary_zh": "截至2026年12月1日，50国符合条件的普通护照持有人可按单方面免签政策来华经商、旅游、探亲访友、交流访问或过境，停留不超过30个自然日，自入境次日起算。49国政策延至2028年12月31日24时，文莱未设期限。适用对外国人开放的海陆空口岸，法律法规或双边安排另有规定除外。请备好行程或邀请材料，入境以边检查验为准。",
+      "summary_en": "As of December 1, 2026, eligible ordinary passport holders from 50 countries may visit China visa-free for business, tourism, visits to relatives or friends, exchanges or transit for up to 30 calendar days starting the day after entry. The policy runs through December 31, 2028 for 49 countries. Brunei has no stated end date. It covers ports open to foreigners, subject to legal and bilateral exceptions. Carry evidence of your travel purpose. Entry is subject to border checks.",
       "applicability": {
         "who": "持50个单方面免签国家普通护照人员",
         "when": "2026年12月1日公告延长至2028年12月31日24时（文莱无截止期）",
@@ -6087,7 +6535,12 @@
           ]
         },
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": null,
+          "event_through": "2028-12-31",
+          "status_as_of_2026_12_30": "dated"
+        }
       },
       "sources": [
         {

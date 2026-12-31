@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave239-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s239.payments_tax_shopping.atm-capture",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_atm_capture",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中行ATM吞卡先核哪家银行",
+      "title_en": "ATM operator and issuer after capture",
+      "summary_zh": "中国银行自助设备说明建议确认吞卡后立即联系机具管理银行，再联系发卡行确认账户交易。",
+      "summary_en": "Bank of China advises contacting the machine operator first after confirmed card capture and then the issuer to check transactions.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "中行自助机吞卡"
+        ],
+        "limitations": [
+          "不保证原卡能取回"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录设备地点，使用银行官方渠道联系。"
+      ],
+      "actionable_steps_en": [
+        "Note the location and contact the banks through official channels."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证原卡能取回"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "中行自助机吞卡",
+        "details": [
+          "先找机具管理银行",
+          "再向发卡行核账户交易"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.bankofchina.com/custserv/cs7/cs72/201011/t20101126_1216705.html",
+          "publisher": "中国银行",
+          "tier": "S1",
+          "excerpt": "中国银行自助设备说明建议确认吞卡后立即联系机具管理银行，再联系发卡行确认账户交易。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "中行ATM吞卡先核哪家银行",
+        "ATM operator and issuer after capture"
+      ]
+    },
+    {
+      "id": "cdx_s239.payments_tax_shopping.temporary-block",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_temporary_block",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港汇丰信用卡临时锁卡后哪些付款仍可能发生",
+      "title_en": "HSBC HK temporary credit card block",
+      "summary_zh": "香港汇丰信用卡临时锁卡可通过网银或应用操作。自动扣款和部分感应交易等仍可能继续，60天未解锁会自动报失。",
+      "summary_en": "HSBC HK supports temporary credit card blocking online or in its app. Recurring payments and some contactless transactions may continue. After 60 days the card is reported lost.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "香港汇丰信用卡"
+        ],
+        "limitations": [
+          "不推断所有交易停止或其他卡适用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对交易记录及报失状态。"
+      ],
+      "actionable_steps_en": [
+        "Review activity and the reported status."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断所有交易停止或其他卡适用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "香港汇丰信用卡",
+        "details": [
+          "自动扣款和部分感应交易可继续",
+          "60天未解锁自动报失"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hsbc.com.hk/help/card-support/lost-or-stolen/",
+          "publisher": "香港汇丰银行",
+          "tier": "S1",
+          "excerpt": "香港汇丰信用卡临时锁卡可通过网银或应用操作。自动扣款和部分感应交易等仍可能继续，60天未解锁会自动报失。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "香港汇丰信用卡临时锁卡后哪些付款仍可能发生",
+        "HSBC HK temporary credit card block"
+      ]
+    }
+  ]
+}

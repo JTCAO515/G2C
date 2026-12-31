@@ -7,14 +7,14 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/care-and-wellness.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `b501c73904eb07ef36ec62c8b406ecbaf32805eea4fb5a297aa1ea6cb6964753`
-- **Entries**: 125 (10 packs · 121 official_fact · 4 community_experience · S1=121, S2=0, S3=4)
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `9bf8da72d976a4537fed58534c2cdb8c9b5925865dae1bfc86f69ae7c05c227d`
+- **Entries**: 137 (11 packs · 133 official_fact · 4 community_experience · S1=133, S2=0, S3=4)
 - **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Non-clinical administrative information only — not medical advice, diagnosis, or treatment guidance. For medical emergencies in mainland China, call 120.
 
-## Entries (125)
+## Entries (137)
 
 ### Traveler Community Experience: Administrative Tradeoffs Between Standard Public Outpatient Wings and International Departments (境外旅客社区经验：公立普通门诊/体检部与国际医疗部的行政动线权衡)
 - **ID**: `care.checkup.community-traveler-public-vs-intl-tradeoffs` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -32,21 +32,20 @@
   - [S3] Reddit r/chinatravelhelp（公开社区帖子）: https://www.reddit.com/r/chinatravelhelp/comments/1pw71lf/a_foreigners_guide_to_using_local_public/
 
 ### Public Hospital Checkup Administrative Prep: Fasting Windows, Diet & Bladder-Filling Notices (公立医院体检空腹、饮食清淡及憋尿项目行政准备清单)
-- **ID**: `care.checkup.fasting-and-previsit-admin-checklist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+- **ID**: `care.checkup.fasting-and-previsit-admin-checklist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: nationwide
-- **Summary (EN)**: Per official checkup center instructions published by Grade-A Tertiary hospitals (including PUMCH and HKU-SZH), morning blood draws and upper-abdominal ultrasound exams generally require fasting (commonly 6 to 12 hours depending on the hospital's specific written notice) and avoiding alcohol or heavy meals beforehand. Pelvic/urinary ultrasound items typically require drinking water to fill the bladder after fasting items are finished.
-- **Summary (ZH)**: 根据北京协和医院、香港大学深圳医院等公立三甲医院体检中心官方须知，常规体检中涉及抽血及上腹部超声等项目通常要求在上午空腹完成（一般禁食至少6至12小时，具体小时数严格以预约医院发出的《体检须知》为准），体检前数日宜清淡饮食并避免饮酒；部分下腹/泌尿或盆腔超声项目则需在完成空腹项目后饮水憋尿。
+- **Summary (EN)**: Check your own hospital’s instructions for food, water and test order. HKU-Shenzhen Hospital lists six hours without food for blood draws and fasting ultrasound and two hours without food or water for the carbon-13 breath test. Confirm the requirements for each appointment.
+- **Summary (ZH)**: 按本人预约医院及项目的正式体检须知确认饮食、饮水和检查顺序。香港大学深圳医院列抽血和空腹彩超禁食6小时，碳13呼气试验禁食禁水2小时。不同医院和项目须分别确认。
 - **Actionable steps**:
-  - Read the exact official checkup notice issued with your booking 1-3 days ahead to confirm the required fasting window (e.g., HKU-SZH's published notice requires fasting for at least 6 hours before blood draws and fasting abdominal ultrasound).
-  - Avoid alcohol and heavy late-night meals the evening before, and complete fasting lab draws and upper-abdominal ultrasound first upon morning check-in.
-  - If your package includes urinary or pelvic ultrasound requiring a full bladder, wait until staff confirm fasting tests are done before drinking water or eating.
+  - Confirm the food and water restrictions and any special preparation for each test.
+  - HKU-Shenzhen Hospital advises light meals for three days before the checkup and avoiding heavy drinking. Follow staff for test order.
+  - Ask staff when to drink water for a full-bladder examination and how to coordinate fasting tests.
   - If you take regular prescribed medications or have ongoing medical conditions, proactively inform hospital medical staff before the appointment and follow a licensed physician's direct instructions—never adjust medications on your own.
 - **Pitfalls / warnings**:
   - 严禁依据非医疗旅行指南自行决定停药或服药剂量；任何涉及长期用药与检查前准备的临床问题均须直接咨询医院执业医师。
   - 部分专项检查（如呼气试验或胃肠镜）有更严格的饮食与禁水要求，须提前向院方领取专项准备单。
 - **Sources**:
-  - [S1] 香港大学深圳医院官网（体检中心须知）: https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html
-  - [S1] 北京协和医院官网: https://www.pumch.cn/detail/12386.html
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html
 
 ### MRI & CT Imaging Administrative Safety Checklist: Metal Removal, Implants & Attire (医学影像（MRI/CT）金属物品摘除、体内植入物申报与着装行政安全须知)
 - **ID**: `care.checkup.mri-ct-imaging-metal-and-attire-prep` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -343,22 +342,22 @@
   - [S1] 北京市人民政府英文网: https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html
   - [S1] 北京市人民政府外事办公室官网: https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html
 
-### Hospital Medical Record Copying Rules: Passport Verification & Power of Attorney for Third-Party Pickup (公立医院病历资料复印法定范围、护照核验与代办授权委托书规范)
-- **ID**: `care.insurance.medical-record-copying-and-authorization` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+### Hospital Medical Record Copies and Proxy Documentation (公立医院病历复制与代理申请材料)
+- **ID**: `care.insurance.medical-record-copying-and-authorization` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: nationwide
-- **Summary (EN)**: Under the National Health Commission's Regulations on Medical Record Management in Medical Institutions (2013 edition), hospitals provide copies of statutory medical records (outpatient records, admission/discharge summaries, lab/pathology/imaging reports, consent forms, etc.) to patients or their authorized representatives. Foreign visitors verify identity using an original valid passport; any third-party proxy pickup requires both parties' valid IDs and a written Authorization Letter signed by the patient.
-- **Summary (ZH)**: 依据国家卫生健康委《医疗机构病历管理规定》（2013年版），医疗机构依法向患者本人或其合法委托代理人提供门（急）诊病历、入院记录、检验检查报告单、出院记录、医学影像资料等客观病历资料复制服务。外籍人士可使用有效护照原件办理；如委托他人（如家属或合规陪诊机构人员）代为复印领取，必须提供双方有效证件原件及患者亲笔签名的《授权委托书》。
+- **Summary (EN)**: Article 18 of the 2013 medical record rules requires valid identification for a patient requesting copies. A proxy must provide valid identification for both parties, legally recognized proof of the agency relationship and written authorization. Ask the hospital about passport acceptance and originals.
+- **Summary (ZH)**: 按《医疗机构病历管理规定》（2013年版）第十八条，患者本人申请复制病历须提供有效身份证明。代理人须提供双方有效身份证明、代理关系的法定证明材料和授权委托书。外籍患者应向医院确认护照及原件要求。
 - **Actionable steps**:
   - Before leaving the hospital, ask the Medical Records Office (病案室) or IMC desk about record-archiving lead times, counter hours, and copying fees.
-  - For in-person pickup, present your original valid passport and patient/admission ID. For third-party proxy pickup, download the hospital's official Authorization Letter template (such as the template published on HKU-SZH's website), sign it personally, and specify the exact scope (copying/collecting records only).
-  - The authorized proxy must bring both original valid IDs and the signed Authorization Letter, and verify that all copied pages bear the hospital's official medical-records stamp.
+  - Ask whether the hospital accepts your passport and requires a patient ID or its own form. HKU-SZH publishes a sample authorization form.
+  - Provide both IDs, legally recognized proof of the agency relationship and authorization. Check the pages received.
 - **Pitfalls / warnings**:
-  - 切勿将空白签名纸或宽泛的“全权代理书”交给陌生人或陪诊员；委托书必须限定为具体医院、具体日期的“病历资料复印与领取”。
-  - 口头委托或仅凭微信聊天截图无法通过公立医院病案室法定核验。
+  - 不要交出空白签名纸，明确委托事项和权限。
+  - 请院方确认代理关系证明材料及委托书的具体形式。
 - **Sources**:
-  - [S1] 国家卫生健康委员会官网: https://www.nhc.gov.cn/yzygj/c100068/201312/c9955f0471c04450a9f9ab74648fbdd4.shtml
+  - [S1] 济南市人民政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_af6ab101a4c14dc1a021f13f1b429748.html
+  - [S1] 威海市卫生健康委: https://www.weihai.gov.cn/art/2024/5/15/art_131218_4569405.html
   - [S1] 香港大学深圳医院官网: https://www.hku-szh.org/attachment/0/71/71902/776793.pdf
-  - [S1] 首都医科大学附属北京地坛医院官网: https://www.bjdth.com.cn/Html/News/Articles/6771.html
 
 ### Pay-and-Claim Reimbursement Essentials: Official Electronic Medical Invoices & Itemized Bills (非直付“先垫付后理赔”必备凭证：医疗收费电子票据与费用明细清单指引)
 - **ID**: `care.insurance.pay-and-claim-e-invoice-and-itemized-bill` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -556,22 +555,21 @@
 - **Sources**:
   - [S3] Reddit r/chinatravelhelp（公开社区帖子）: https://www.reddit.com/r/chinatravelhelp/comments/1pw71lf/a_foreigners_guide_to_using_local_public/
 
-### Foreign Passport Real-Name Registration at Chinese Public Hospitals: Manual Counter vs. Kiosks & Apps (外籍旅客持护照赴公立医院实名建档：人工窗口与移动端/自助机实操动线)
-- **ID**: `care.wayfinding.passport-realname-registration-and-kiosk-vs-window` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Hospital Registration for Foreign Visitors: ID, Online Booking and Counters (外籍旅客在公立医院预约与建档：证件、线上渠道和人工窗口)
+- **ID**: `care.wayfinding.passport-realname-registration-and-kiosk-vs-window` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide
-- **Summary (EN)**: Chinese public hospitals enforce strict real-name patient profiles. First-time foreign visitors must present an original valid passport (or Foreign Permanent Resident ID). Because many self-service kiosks only scan Chinese national ID chips and some mobile mini-programs require mainland phone verification, first-time passport holders should generally go to the hospital's Manual Registration/Card-Issuing Counter (人工建档窗口) or International Department reception to create a single patient ID, keeping passport name spelling identical on all future visits.
-- **Summary (ZH)**: 中国公立医院全面实行实名制建档与就诊，外籍人士首次前往医院必须携带有效护照原件（或外国人永久居留身份证）。由于多数公立医院院内自助机默认识读二代居民身份证芯片且部分线上小程序需中国内地手机号验证，持普通外国护照的首次就诊者通常应优先前往门诊大厅“人工建卡/建档窗口”或国际医疗部服务台建立唯一就诊ID档案，并在后续挂号与复诊中始终保持护照英文姓名拼写完全一致。
+- **Summary (EN)**: Ask the hospital which ID it accepts, how to create a patient record and what to show on arrival. In July 2025 Beijing reported use of passports and foreign permanent resident IDs for booking and an English-language Jingtong 114 pilot at selected hospitals. A booking alone does not confirm registration.
+- **Summary (ZH)**: 首次就诊先向目标医院核实受理的证件、建档方式和到院核验要求。北京外办2025年7月介绍了护照及外国人永久居留身份证在预约渠道的应用，以及京通小程序114英文版在部分医院试点的情况。能预约不代表已建档。
 - **Actionable steps**:
-  - Bring your original valid passport, a reachable local phone number (or hotel contact), and your hotel address written in Chinese.
-  - If lobby self-service kiosks only read Chinese national ID cards, go directly to the Manual Registration/Profile Window (人工挂号/建档窗口) or Information Desk with your passport to create your patient profile.
+  - Ask the hospital which ID, original documents and contact details it needs.
+  - If the kiosk cannot read your passport, ask the information desk for a staffed counter or another registration channel.
   - Save the issued patient card, hospital ID number, or electronic QR barcode, and note the exact spelling/order/capitalization entered into the hospital system.
   - Reuse that exact patient ID and name format for follow-up bookings, report printing, and e-invoice retrieval so your records are not split across duplicate profiles.
 - **Pitfalls / warnings**:
-  - 线上预约时若姓名顺序（Given Name / Surname）与医院窗口首次建档不一致，会导致现场无法识别预约号源。
-  - 部分医院已取消实体就诊卡改为纯电子就诊二维码，办理完人工建档后当场请窗口工作人员协助扫码绑定或打印条形码凭条。
+  - 预约姓名与已有档案不一致时请医院核对，避免重复建档。
+  - 在院方确认前，勿假定有实体就诊卡或电子二维码。
 - **Sources**:
-  - [S1] 北京市人民政府外事办公室官网: https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html
-  - [S1] 北京市人民政府英文网: https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html
+  - [S1] 北京市人民政府外事办公室: https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html
 
 ### China's 24 Solar Terms & Traditional Tea Heritage (UNESCO ICH): Cultural Customs for Seasonal Living (二十四节气与中国传统制茶技艺（联合国教科文组织人类非遗）：四时生活与茶文化常识)
 - **ID**: `care.wellness.24-solar-terms-and-tea-cultural-customs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -1123,8 +1121,8 @@
 ### AIG HK documentation for hospital income and lost earnings (香港AIG住院津贴和收入损失为何需要不同证明)
 - **ID**: `cdx_r19.care_and_wellness.aig-cash` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
-- **Summary (EN)**: AIG HK's travel checklist for hospital income or lost earnings asks for a medical certificate showing diagnosis and hospital days plus a discharge summary.
-- **Summary (ZH)**: 香港AIG旅行索偿表对住院现金或收入损失列明医生出具的诊断及住院日数证明、出院总结。
+- **Summary (EN)**: AIG Hong Kong’s travel claim form asks for a medical certificate confirming diagnosis and hospital days, plus a discharge summary, for hospital cash and lost earnings. For lost earnings, add an employer letter confirming employment and pay during sick leave.
+- **Summary (ZH)**: 香港AIG旅行索偿表列住院现金及收入损失均须医生的诊断和住院日数证明及出院总结。收入损失另附公司或雇主证明，列病假期间在职及薪酬金额。
 - **Actionable steps**:
   - For lost earnings add an employer letter confirming employment and pay during sick leave.
   - “Could the certificate specify the length of stay?”
@@ -1460,6 +1458,176 @@
 - **Sources**:
   - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2551/185871.htm
   - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Authorising an insurer to request Jinan records (济南市人民医院保险方能直接复印病历吗)
+- **ID**: `cdx_r29.care_and_wellness.jn-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: For discharge records, Jinan People’s Hospital requires original resident ID cards for both parties and a letter of authorization from proxies, including insurers and lawyers.
+- **Summary (ZH)**: 济南市人民医院出院病历复印须知将商业保险、律师列入代理人要求，需患者及代理人居民身份证原件和委托书。
+- **Actionable steps**:
+  - Check scope, signatures and dates. Ask about passports first.
+  - “How is a foreign passport checked?”
+- **Pitfalls / warnings**:
+  - 保单不替代授权，护照适配未确认。
+- **Sources**:
+  - [S1] 济南市人民医院（市政府公开）: https://qsy.jinan.gov.cn/colqsy11523/art/2025/art_qsy11523_qsy70715.html
+  - [S1] 济南市人民医院（市政府公开）: https://qsy.jinan.gov.cn/colqsy11481/art/2025/art_qsy11481_qsy69295.html
+
+### Picking a Jinan People's Hospital records counter (济南市人民医院出院后到哪层复印)
+- **ID**: `cdx_r29.care_and_wellness.jn-campus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: After more than ten working days use the southwest corner of outpatient floor 4 at South or the one-stop centre on outpatient floor 1 at North during normal working hours.
+- **Summary (ZH)**: 出院超过10个工作日，正常白天上班时间可到南院区门诊四楼西南角病案科或北院区门诊一楼一站式服务中心。
+- **Actionable steps**:
+  - Alternatively use the hospital WeChat inpatient services menu.
+  - “Where is the North desk?”
+- **Pitfalls / warnings**:
+  - 未核实护照支持或境外邮寄。
+- **Sources**:
+  - [S1] 济南市人民医院（市政府公开）: https://qsy.jinan.gov.cn/colqsy11523/art/2025/art_qsy11523_qsy70715.html
+  - [S1] 济南市人民医院（市政府公开）: https://qsy.jinan.gov.cn/colqsy11481/art/2025/art_qsy11481_qsy69295.html
+
+### Retrieving a PKU Third outpatient receipt (北医三院门诊电子收据丢了)
+- **ID**: `cdx_r29.care_and_wellness.new-receipt` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: From 2025 retrieve outpatient receipts in the hospital app, service account or 电子票夹 and export an image.
+- **Summary (ZH)**: 2025年起用北医三院服务号、应用或电子票夹小程序查门诊电子票据，可导出图片。
+- **Actionable steps**:
+  - Use a kiosk for printing. Staff counters no longer issue paper receipts.
+  - “Where is the kiosk?”
+- **Pitfalls / warnings**:
+  - 账户关联和外籍证件适配另核。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://puh3.net.cn/info/2541/151651.htm
+  - [S1] 北京大学第三医院: https://puh3.net.cn/info/2541/145601.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Missing older PKU Third paper receipts (北医三院旧纸票遗失后如何补证明)
+- **ID**: `cdx_r29.care_and_wellness.old-receipt` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For payments through 2024 without a paper receipt at a kiosk or online, request payment evidence. For a lost cashier receipt bring a stamped letter explaining the purpose from the requesting unit.
+- **Summary (ZH)**: 2024年及以前自助或线上缴费未开纸票，可办交费证明。人工窗口已出纸票又丢失，需票据使用单位盖章介绍信说明用途。
+- **Actionable steps**:
+  - Visit main outpatient floor 1, Window 16, Monday to Friday 08:00–17:00.
+  - “I need proof of payment.”
+- **Pitfalls / warnings**:
+  - 仅限门急诊，不保证补原票。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://puh3.net.cn/info/2541/151651.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Passport booking and check-in at PKU Third (北医三院护照预约后要取纸号吗)
+- **ID**: `cdx_r29.care_and_wellness.passport-book` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The hospital lists passport, personal phone number and real name. Non-insured patients who booked and paid in the app or WeChat proceed to triage.
+- **Summary (ZH)**: 北医三院实名预约列护照、本人手机号及真实姓名。非医保患者用微信或应用预约并完成在线缴费，直接到分诊台。
+- **Actionable steps**:
+  - Check the location and time.
+  - “Where is triage for my booking?”
+- **Pitfalls / warnings**:
+  - 不推广至114电话预约或境外手机号。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2401/113061.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Checking a reversed PKU Third receipt (北医三院电子票显示已开红票)
+- **ID**: `cdx_r29.care_and_wellness.red-note` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: A refunded receipt marked 已开红票 cannot support reimbursement.
+- **Summary (ZH)**: 退费后电子票显示已开红票，不能再作为报销凭证。
+- **Actionable steps**:
+  - For receipts from the past year use 票据查验 in the 财政票据 WeChat account and scan the top right QR code.
+  - “Which receipt was refunded?”
+- **Pitfalls / warnings**:
+  - 不推定其他票据有效性。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://puh3.net.cn/info/2541/145601.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Refunding a booked service at PKU Third (北医三院预约项目退费需带原卡吗)
+- **ID**: `cdx_r29.care_and_wellness.refund-appointment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Cancel the booking first. Ask the doctor to mark, sign and stamp a qualifying document for refund.
+- **Summary (ZH)**: 已预约检查等项目先取消预约，请科室医生在指定单据上标注退费项目、签退盖章。
+- **Actionable steps**:
+  - Show the original card for POS payment at the counter.
+  - “Which document should be signed?”
+- **Pitfalls / warnings**:
+  - 不保证退款或时限。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://puh3.net.cn/info/2541/145611.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### A missed appointment at PKU Third (北医三院错过门诊后还能线上退号吗)
+- **ID**: `cdx_r29.care_and_wellness.refund-late` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: After a missed appointment, patients without medical insurance who booked through the hospital app or service account can request cancellation in the original mobile channel within three days of the session opening if they have not collected a ticket, checked in at triage or seen a clinician.
+- **Summary (ZH)**: 错过门诊后，非医保患者通过北医三院应用或服务号预约，未取号、未分诊且未就诊，可在开诊后3日内通过手机原渠道申请退号。
+- **Actionable steps**:
+  - Ask onsite after ticket collection or triage.
+  - “Can you check my cancellation options?”
+- **Pitfalls / warnings**:
+  - 已完成诊疗开具交费申请单不能退号。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://puh3.net.cn/info/2541/166081.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2401/113061.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Choosing a PKU Third airport check-up number (北医三院机场分部体检预约电话)
+- **ID**: `cdx_r29.care_and_wellness.screen-branch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For Capital Airport call 010-64581188 ext 5006 for individuals or 4031 for groups.
+- **Summary (ZH)**: 首都机场院区体检分部个人预约拨010-64581188转5006，团队转4031。
+- **Actionable steps**:
+  - For Daxing call 010-81688120 ext 8066 or 8067.
+  - “Which branch holds my booking?”
+- **Pitfalls / warnings**:
+  - 仅体检预约咨询，非口岸服务。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5731/167351.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Rescheduling a PUMCH check-up paid onsite (北京协和现场缴费后改体检日期)
+- **ID**: `cdx_r29.care_and_wellness.screen-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: PUMCH directs onsite payers to its website for the first change. Subsequent changes can use the app.
+- **Summary (ZH)**: 北京协和指南称现场付费者首次改约用医院官网。通过官网改约后可在应用再次改约。
+- **Actionable steps**:
+  - Select the person and package under 我的预约 and verify the date.
+  - “How do I change a booking paid onsite?”
+- **Pitfalls / warnings**:
+  - 以当前界面、可约日期为准。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/department_ims/doctor/detail/12386.html
+  - [S1] 北京协和医院: https://www.pumch.cn/research/gudie.html
+
+### Report timing after an unfinished HKU-SZH check-up (港大深圳医院体检未完成如何算报告日期)
+- **ID**: `cdx_r29.care_and_wellness.screen-date` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Return within ten working days for routine outstanding checks. Some equipment-based checks require an on-site appointment. Missing the deadline generally means forfeiting the check without a refund, except for CT, MRI and carbon-13 breath tests.
+- **Summary (ZH)**: 普通未完成项目须在10个工作日内返回补检，工作时间可直接前往。部分大型设备项目需现场预约。逾期一般视为弃检且费用不退，CT、MRI、碳13呼气试验除外。
+- **Actionable steps**:
+  - Allow 15 working days from completion of all checks, with possible extensions for holidays or special circumstances.
+  - “Which date starts the report period?”
+- **Pitfalls / warnings**:
+  - 逾期和特殊项目按院方另核，不推定报告丢失。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html
+  - [S1] 深圳市卫健委: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### Finding a PUMCH check-up report (北京协和手机里找不到体检报告)
+- **ID**: `cdx_r29.care_and_wellness.screen-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: In the PUMCH app open 健康体检中心 then 体检报告查看.
+- **Summary (ZH)**: 北京协和应用首页进入健康体检中心，再点体检报告查看。
+- **Actionable steps**:
+  - Select the patient and visit for overall and department reports.
+  - “Can you help me find my previous visit?”
+- **Pitfalls / warnings**:
+  - 不保证可下载英文版或历史留存期。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/department_ims/doctor/detail/12386.html
+  - [S1] 北京协和医院: https://www.pumch.cn/research/gudie.html
 
 ### Ask about reserving record copies before leaving Chengdu (成都华西医院，出院就走如何提前登记复印病历)
 - **ID**: `cdx_r5.care_and_wellness.cd-west-china-archive-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29

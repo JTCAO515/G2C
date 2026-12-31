@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave30-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t31.transport.urc_fast",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "乌鲁木齐快速过站廊桥",
+      "title_en": "Urumqi through-flight bridges",
+      "summary_zh": "符合条件的国际航班国内段旅客，国际转国内在D279旁。国内转国际在C279旁，须按现场查验指引。",
+      "summary_en": "Eligible through passengers use D279 for international to domestic and C279 for domestic to international. Follow inspection directions.",
+      "applicability": {
+        "who": "天山机场旅客",
+        "when": "乌鲁木齐快速过站廊桥",
+        "conditions": [
+          "符合条件的国际航班国内段旅客，国际转国内在D279旁"
+        ],
+        "limitations": [
+          "不推广至分票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核过站资格",
+        "按方向找廊桥"
+      ],
+      "actionable_steps_en": [
+        "Confirm eligibility",
+        "Follow signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不推广至分票"
+      ],
+      "structured_facts": {
+        "scope": "符合条件的国际航班国内段旅客，国际转国内在D279旁",
+        "rule": "国内转国际在C279旁，须按现场查验指引"
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202509/20391766381c48fe9b6263d4e6f6085e.shtml",
+          "publisher": "乌鲁木齐市政府",
+          "tier": "S1",
+          "excerpt": "符合条件的国际航班国内段旅客，国际转国内在D279旁。国内转国际在C279旁，须按现场查验指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "天山机场",
+        "快速过站"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.urc_split",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "分票转国际要不要过安检",
+      "title_en": "Separate bookings at Urumqi",
+      "summary_zh": "乌鲁木齐天山国际机场启用报道列国内转国际非一票到底通道在到达厅10号转盘对面，提供值机及安检。机场中转柜台开放与国际值机时段同步，实际受理航班须确认。",
+      "summary_en": "The opening notice puts the separate-ticket domestic-to-international transfer lane opposite arrivals belt 10. It provides check-in and security screening. The airport transfer counter follows international check-in hours. Confirm whether it serves your flight.",
+      "applicability": {
+        "who": "乌鲁木齐机场旅客",
+        "when": "分票转国际要不要过安检",
+        "conditions": [
+          "国内转国际非一票到底通道在到达厅10号转盘对面"
+        ],
+        "limitations": [
+          "仅为2025年启用说明，实际航班及柜台时段需核对，不能直接去登机口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问航班受理",
+        "核行李去向"
+      ],
+      "actionable_steps_en": [
+        "Verify coverage",
+        "Confirm bag handling"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证免检或所有分票航班均能使用该通道"
+      ],
+      "structured_facts": {
+        "scope": "国内转国际非一票到底通道在到达厅10号转盘对面",
+        "rule": "提供值机及安检，机场中转柜台时段随国际值机安排，具体航班另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202505/d12dd338a5fd4cbfb4742092cc907562.shtml",
+          "publisher": "乌鲁木齐市政府",
+          "tier": "S1",
+          "excerpt": "国内转国际非一票到底通道在到达厅10号转盘对面。提供值机及安检，机场柜台开放随国际值机时段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "乌鲁木齐机场",
+        "国内转国际"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.urc_zone",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "快速过站能否出去见人",
+      "title_en": "Leaving a restricted transit route",
+      "summary_zh": "乌鲁木齐口岸公告自2026年12月3日起施行五年。国际中转及快速过站查验动线属限定区域，进出须接受边检管理，未经批准不得进出。",
+      "summary_en": "The five-year notice effective 3 December 2026 covers international transfer and rapid transit inspection routes. Entry and exit are subject to border checks and require approval.",
+      "applicability": {
+        "who": "乌鲁木齐天山机场旅客",
+        "when": "快速过站能否出去见人",
+        "conditions": [
+          "乌鲁木齐口岸公告自2026年12月3日起施行五年"
+        ],
+        "limitations": [
+          "不代判入境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留在指定路线",
+        "咨询边检"
+      ],
+      "actionable_steps_en": [
+        "Stay on the route",
+        "Ask border staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判入境"
+      ],
+      "structured_facts": {
+        "scope": "乌鲁木齐口岸公告自2026年12月3日起施行五年",
+        "rule": "国际中转及快速过站查验动线属限定区域，未经批准不得进出"
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c124151/202612/1f79ad6a2b594ea4b740c8e28944cf8c.shtml",
+          "publisher": "乌鲁木齐市政府",
+          "tier": "S1",
+          "excerpt": "乌鲁木齐口岸公告自2026年12月3日起施行五年。国际中转及快速过站查验动线属限定区域，进出受边检管理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "乌鲁木齐天山机场",
+        "口岸限定区域"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.lxa_lane",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "拉萨晚到和公务舱安检",
+      "title_en": "Lhasa security lanes",
+      "summary_zh": "拉萨T3安检19号为头等及公务舱。20号为晚到等特殊旅客绿色通道。",
+      "summary_en": "Lhasa T3 lane 19 serves first and business class. Lane 20 serves late and other eligible travellers.",
+      "applicability": {
+        "who": "拉萨贡嘎机场旅客",
+        "when": "拉萨晚到和公务舱安检",
+        "conditions": [
+          "拉萨T3安检19号为头等及公务舱"
+        ],
+        "limitations": [
+          "不保证赶上"
+        ]
+      },
+      "actionable_steps_zh": [
+        "询问安检人员",
+        "核登机时间"
+      ],
+      "actionable_steps_en": [
+        "Ask screening staff",
+        "Check boarding time"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证赶上"
+      ],
+      "structured_facts": {
+        "scope": "拉萨T3安检19号为头等及公务舱",
+        "rule": "20号为晚到等特殊旅客绿色通道"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250930_502251.html",
+          "publisher": "西藏自治区文旅厅",
+          "tier": "S1",
+          "excerpt": "拉萨T3安检19号为头等及公务舱。20号为晚到等特殊旅客绿色通道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "拉萨贡嘎机场",
+        "特殊安检"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.kwe_meal",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "贵阳当日餐食与隔夜休息",
+      "title_en": "Guiyang meal and lounge eligibility",
+      "summary_zh": "贵阳当日国内中转餐食列11时30分至12时30分、17时30分至18时30分。隔夜不足48小时可问免费休息室，两项均排除往返。",
+      "summary_en": "Guiyang lists meals for same-day domestic transfers at 11:30–12:30 and 17:30–18:30. Overnight connections under 48 hours may use the lounge. Both exclude round trips.",
+      "applicability": {
+        "who": "贵阳龙洞堡旅客",
+        "when": "贵阳当日餐食与隔夜休息",
+        "conditions": [
+          "贵阳当日国内中转餐食列11时30分至12时30分、17时30分至18时30分"
+        ],
+        "limitations": [
+          "不保证有房"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示两段行程",
+        "核当日资格"
+      ],
+      "actionable_steps_en": [
+        "Show both legs",
+        "Check eligibility"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证有房"
+      ],
+      "structured_facts": {
+        "scope": "贵阳当日国内中转餐食列11时30分至12时30分、17时30分至18时30分",
+        "rule": "隔夜不足48小时可问免费休息室，两项均排除往返"
+      },
+      "sources": [
+        {
+          "url": "https://www.eguizhou.gov.cn/2025-07/17/c_1140226.htm",
+          "publisher": "贵州省英文政府网",
+          "tier": "S1",
+          "excerpt": "贵阳当日国内中转餐食列11时30分至12时30分、17时30分至18时30分。隔夜不足48小时可问免费休息室，两项均排除往返。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "贵阳龙洞堡",
+        "中转休息室"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.xiy_rest",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安六小时与隔夜住宿",
+      "title_en": "Xi’an rest versus overnight stay",
+      "summary_zh": "春秋西安指南列4至8小时短休，8至48小时一晚住宿及接送。至少提前24小时预约，单间可能补差。",
+      "summary_en": "Spring lists terminal rest at 4–8 hours and one night with transfers at 8–48 hours. Book at least 24 hours ahead. Single rooms may cost extra.",
+      "applicability": {
+        "who": "春秋航空旅客",
+        "when": "西安六小时与隔夜住宿",
+        "conditions": [
+          "春秋西安指南列4至8小时短休，8至48小时一晚住宿及接送"
+        ],
+        "limitations": [
+          "不承诺房量"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实际间隔",
+        "联系机场确认"
+      ],
+      "actionable_steps_en": [
+        "Check interval",
+        "Confirm with airport"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺房量"
+      ],
+      "structured_facts": {
+        "scope": "春秋西安指南列4至8小时短休，8至48小时一晚住宿及接送",
+        "rule": "至少提前24小时预约，单间可能补差"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋西安指南列4至8小时短休，8至48小时一晚住宿及接送。至少提前24小时预约，单间可能补差。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "西安中转"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.ca_deadline",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国航住宿以到达时间倒推",
+      "title_en": "Air China hotel deadlines",
+      "summary_zh": "普通型须前序到达前24小时预订，豪华型提前50小时。豪华型仅销售热线，普通型另可用官网或App。",
+      "summary_en": "Book standard rooms 24 hours and luxury 50 hours before arrival. Luxury uses the hotline only. Standard also accepts web or app requests.",
+      "applicability": {
+        "who": "国航旅客",
+        "when": "前序计划落地为北京时间2027年1月1日至12月31日",
+        "conditions": [
+          "普通型须前序到达前24小时预订，豪华型提前50小时"
+        ],
+        "limitations": [
+          "不保证订到"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按北京时间倒推",
+        "查房量"
+      ],
+      "actionable_steps_en": [
+        "Use Beijing time",
+        "Check availability"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证订到"
+      ],
+      "structured_facts": {
+        "scope": "普通型须前序到达前24小时预订，豪华型提前50小时",
+        "rule": "豪华型仅销售热线，普通型另可用官网或App"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/zzzs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "普通型须前序到达前24小时预订，豪华型提前50小时。豪华型仅销售热线，普通型另可用官网或App。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "天府机场"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.ca_day",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "同日凌晨转机能否订房",
+      "title_en": "Same-day connection in Hangzhou",
+      "summary_zh": "同日须前序到达在0至4时含端点且间隔至少10小时。隔日须10至24小时，杭州列普通型。",
+      "summary_en": "Same-day arrival must be between midnight and 04:00 inclusive with at least ten hours until departure. Overnight requires 10–24 hours. Hangzhou lists standard rooms.",
+      "applicability": {
+        "who": "国航旅客",
+        "when": "前序计划落地为北京时间2027年1月1日至12月31日",
+        "conditions": [
+          "同日须前序到达在0至4时含端点且间隔至少10小时"
+        ],
+        "limitations": [
+          "不保证资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核日期",
+        "查舱位"
+      ],
+      "actionable_steps_en": [
+        "Check dates",
+        "Verify fare class"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证资格"
+      ],
+      "structured_facts": {
+        "scope": "同日须前序到达在0至4时含端点且间隔至少10小时",
+        "rule": "隔日须10至24小时，杭州列普通型"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/zzzs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "同日须前序到达在0至4时含端点且间隔至少10小时。隔日须10至24小时，杭州列普通型。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "杭州中转"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.ca_group",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "同行人航变后整单房间",
+      "title_en": "One traveller changes a group hotel booking",
+      "summary_zh": "多人订单一人航变或取消可能导致整单取消。仍合资格须在时限内重订，超时或无房可咨询95583。",
+      "summary_en": "A change or cancellation for one passenger can cancel the entire booking. Rebook if eligible within the deadline. Ask 95583 if late or full.",
+      "applicability": {
+        "who": "国航旅客",
+        "when": "前序计划落地为北京时间2027年1月1日至12月31日",
+        "conditions": [
+          "多人订单一人航变或取消可能导致整单取消"
+        ],
+        "limitations": [
+          "不保证保留"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查全单状态",
+        "确认新订单"
+      ],
+      "actionable_steps_en": [
+        "Check whole order",
+        "Confirm replacement"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证保留"
+      ],
+      "structured_facts": {
+        "scope": "多人订单一人航变或取消可能导致整单取消",
+        "rule": "仍合资格须在时限内重订，超时或无房可咨询95583"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/zzzs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "多人订单一人航变或取消可能导致整单取消。仍合资格须在时限内重订，超时或无房可咨询95583。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "中转住宿"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.ca_docs",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国际抵达已订房要带什么",
+      "title_en": "Hotel documents after international arrival",
+      "summary_zh": "国际进港须自行确认入境及停留许可。酒店核购票证件及相关航段登机牌，须预订成功才可入住。",
+      "summary_en": "Confirm entry and stay permission independently. The hotel checks the travel document used to buy the ticket and boarding passes for the relevant flights. A confirmed booking is required.",
+      "applicability": {
+        "who": "国航旅客",
+        "when": "前序计划落地为北京时间2027年1月1日至12月31日",
+        "conditions": [
+          "国际进港须自行确认入境及停留许可"
+        ],
+        "limitations": [
+          "不代判入境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存登机牌",
+        "先核口岸要求"
+      ],
+      "actionable_steps_en": [
+        "Keep boarding passes",
+        "Check border requirements"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判入境"
+      ],
+      "structured_facts": {
+        "scope": "国际进港须自行确认入境及停留许可",
+        "rule": "酒店核购票证件及相关航段登机牌，须预订成功才可入住"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/zzzs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国际进港须自行确认入境及停留许可。酒店核购票证件及相关航段登机牌，须预订成功才可入住。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "酒店入住"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.ca_carrier",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "两段CA代码但实际承运不同",
+      "title_en": "Operating carriers on CA connections",
+      "summary_zh": "国航住宿须999联程且两段挂CA。国际转国际两段均须国航实际承运，国内转国际的国际段也须国航实际承运，国内段可由国航、深航或山航承运。",
+      "summary_en": "A 999 through ticket and CA codes are required. Air China must operate both legs of an international-to-international transfer. On a domestic-to-international transfer, Air China must operate the international leg. The domestic leg may be operated by Air China, Shenzhen Airlines or Shandong Airlines.",
+      "applicability": {
+        "who": "国航旅客",
+        "when": "前序计划落地为北京时间2027年1月1日至12月31日",
+        "conditions": [
+          "国航住宿须999联程且两段挂CA"
+        ],
+        "limitations": [
+          "不保证代码共享"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实际承运人",
+        "查订单资格"
+      ],
+      "actionable_steps_en": [
+        "Check operators",
+        "Verify booking"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证代码共享"
+      ],
+      "structured_facts": {
+        "scope": "国航住宿须999联程且两段挂CA",
+        "rule": "国际转国际两段均须国航实际承运，国内转国际仅国内段可由深航或山航承运"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/zzzs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航住宿须999联程且两段挂CA。国际转国际两段均须国航实际承运，国内转国际国内段可由深航或山航承运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "CA联程"
+      ]
+    },
+    {
+      "id": "cdx_t31.transport.ca_extras",
+      "domain": "transport",
+      "subtopic": "transit_procedure",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国航休息室和住宿能否一起订",
+      "title_en": "Combining Air China add-ons",
+      "summary_zh": "每航空段仅可预订一项增值服务，住宿与中转休息室不能同时订。已办或计划办升舱产品的客票不可订住宿。",
+      "summary_en": "One add-on per segment. Transit accommodation and lounge cannot be booked together. Purchased or planned upgrade products exclude accommodation.",
+      "applicability": {
+        "who": "国航旅客",
+        "when": "前序计划落地为北京时间2027年1月1日至12月31日",
+        "conditions": [
+          "每航空段仅可预订一项增值服务，住宿与中转休息室不能同时订"
+        ],
+        "limitations": [
+          "不保证退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核已选服务",
+        "询问变更条件"
+      ],
+      "actionable_steps_en": [
+        "Review add-ons",
+        "Ask about changes"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证退款"
+      ],
+      "structured_facts": {
+        "scope": "每航空段仅可预订一项增值服务，住宿与中转休息室不能同时订",
+        "rule": "已办或计划办升舱产品的客票不可订住宿"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/zzzs/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "每航空段仅可预订一项增值服务，住宿与中转休息室不能同时订。已办或计划办升舱产品的客票不可订住宿。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "增值服务"
+      ]
+    }
+  ]
+}

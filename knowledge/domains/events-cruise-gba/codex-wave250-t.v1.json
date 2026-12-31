@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "codex-wave250-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t250.events_cruise_gba.turbo_child",
+      "domain": "events_cruise_gba",
+      "subtopic": "air_sea",
+      "cities": [
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港上环到澳门外港，满一岁要买船票吗",
+      "title_en": "TurboJET age threshold on the Hong Kong–Macao service",
+      "summary_zh": "喷射飞航香港澳门线票价备注列儿童满一岁必须购票。未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外。",
+      "summary_en": "TurboJET requires a ticket from age one on its Hong Kong–Macao service. The under-12 discount excludes the listed premium cabins and seats.",
+      "applicability": {
+        "who": "喷射飞航旅客",
+        "when": "香港上环到澳门外港，满一岁要买船票吗",
+        "conditions": [
+          "喷射飞航香港澳门线票价备注列儿童满一岁必须购票"
+        ],
+        "limitations": [
+          "不推定一岁以下免登记或适用机场联运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按乘船日年龄向售票方核对票种",
+        "确认舱位及婴儿登船手续"
+      ],
+      "actionable_steps_en": [
+        "Check age on the sailing date with the seller",
+        "Confirm the cabin and infant boarding procedure"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定一岁以下免登记或适用机场联运"
+      ],
+      "structured_facts": {
+        "scope": "喷射飞航香港澳门线票价备注列儿童满一岁必须购票",
+        "rule": "未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/zh-cn/%E6%B5%B7-%E8%88%B9-cn/",
+          "publisher": "喷射飞航",
+          "tier": "S1",
+          "excerpt": "喷射飞航香港澳门线票价备注列儿童满一岁必须购票。未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "喷射飞航",
+        "上环",
+        "外港"
+      ]
+    },
+    {
+      "id": "cdx_t250.events_cruise_gba.coach_sky",
+      "domain": "events_cruise_gba",
+      "subtopic": "air_sea",
+      "cities": [
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海天中转客车能从香港市区去澳门吗",
+      "title_en": "SkyPier coach service versus a city trip",
+      "summary_zh": "香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸。该车服务航班转乘旅客，香港市区出发且不转机应另查公众跨境车船。",
+      "summary_en": "Hong Kong’s Transport Department lists SkyPier Terminal coaches between the airport and the Macao and Zhuhai bridge ports for air connections. For a city journey without a flight, use a public cross-border service.",
+      "applicability": {
+        "who": "海天中转大楼客车旅客",
+        "when": "海天中转客车能从香港市区去澳门吗",
+        "conditions": [
+          "香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸"
+        ],
+        "limitations": [
+          "不能把桥上普通穿梭巴士和禁区客车视为同一服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认是否为航空中转",
+        "市区出发另查公众跨境车船"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether you have an air connection",
+        "For a city departure, check public cross-border buses or ferries"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把桥上普通穿梭巴士和禁区客车视为同一服务"
+      ],
+      "structured_facts": {
+        "scope": "香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸",
+        "rule": "该车服务航班转乘旅客，香港市区出发且不转机应另查公众跨境车船",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/sc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "海天中转大楼客车服务航班转乘旅客，另列公众穿梭巴士。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海天中转大楼客车",
+        "港珠澳大桥澳门口岸",
+        "珠海口岸"
+      ]
+    }
+  ]
+}

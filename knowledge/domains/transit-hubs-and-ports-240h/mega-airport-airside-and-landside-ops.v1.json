@@ -245,7 +245,10 @@
       "structured_facts": {
         "iata": "PVG",
         "active_terminals": [
-          "T1", "S1", "T2", "S2"
+          "T1",
+          "S1",
+          "T2",
+          "S2"
         ],
         "apm_transit_minutes": 3,
         "apm_operates_24h": true,
@@ -910,82 +913,88 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "重庆江北国际机场（CKG T3A/T3B）：2025年4月T3B卫星厅投运、11月新增24h直接过境与10号线末班车",
-      "title_en": "Chongqing Jiangbei International Airport (CKG T3A/T3B): April 2025 T3B Satellite Opening, Nov 2025 24h Direct Transit, and Rail Line 10",
-      "summary_zh": "重庆江北国际机场全球最大单体卫星厅T3B（X型构型）已于2025年4月9日正式投运，形成T2+T3A+T3B三楼四跑道格局。所有值机、托运、安检与到达提取行李统一在T3A办理，J/K/L/M登机口位于T3B并由单程约3分钟的无人驾驶跨座式单轨捷运相连。重庆江北机场亦于2025年11月5日正式加入24小时直接过境免办边检手续名单，并支持57国240小时过境免签（重庆全市+跨24省）；轨道交通10号线末班车约23:00。",
-      "summary_en": "Chongqing Jiangbei International Airport (CKG) opened T3B — the world's largest standalone X-shaped satellite concourse — on April 9, 2025. All check-in, baggage drop, security, and baggage claim remain in T3A, while gates J, K, L, and M sit in T3B linked by a 3-minute automated monorail APM. On November 5, 2025, CKG was added to China's 24-hour airside direct transit (no border inspection) network alongside its 240-hour TWOV port status; Rail Transit Line 10 last trains depart around 23:00.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场T3A与T3B接驳、24小时直接过境",
+      "title_en": "Chongqing Jiangbei Airport T3A and T3B connections and 24-hour direct transit",
+      "summary_zh": "重庆江北机场T3B卫星厅于2025年4月9日启用。2025年12月23日起国内、国际及地区航班均在T3乘坐。按航司指引到T3A指定值机区，J/K/L/M登机口经捷运前往T3B。机场另介绍T3B自助办票及刷证安检服务。2025年11月5日起符合条件的24小时直接过境可免办边检查验。",
+      "summary_en": "T3B opened on April 9, 2025. Chongqing’s notice moved domestic, international and regional flights to T3 from December 23, 2025. Follow airline instructions for check-in at T3A and take the people mover to T3B for gates J/K/L/M. The airport also reports self-service ticketing and ID-based security at T3B. Eligible direct transit within 24 hours has been exempt from border inspection since November 5, 2025.",
       "applicability": {
         "who": "经重庆江北国际机场（CKG）国际转机、240小时过境免签或搭乘T3A/T3B航班的旅客",
         "when": "T3B自2025年4月9日投运；24h直接过境自2025年11月5日生效；2026年持续运行",
         "conditions": [
-          "T3B仅承担停机与登机功能，绝不可直接打车前往T3B，必须先到T3A主航站楼值机过检",
-          "使用24小时直接过境免办边检须持24小时内国际联程票且不离开口岸限定区域"
+          "按航司和机场标识核实值机区及登机口。",
+          "持24小时内国际联程机票，不出机场直接转机前往第三国或地区。"
         ],
         "limitations": [
-          "轨道交通10号线常规末班车约23:00，深夜抵渝须改乘机场快车夜间专线或出租车/网约车",
-          "T3A与T2之间不直通空侧，跨T2/T3换乘须经陆侧摆渡车或轨道交通10号线"
+          "轨道交通10号线末班按车站公告确认。",
+          "需离开口岸限定区域时，向边检核实入境手续。"
         ]
       },
       "actionable_steps_zh": [
-        "登机牌显示登机口为J、K、L、M时，务必在T3A提前办好值机安检，并额外预留15-20分钟搭乘3分钟无人驾驶跨座式单轨捷运前往T3B卫星厅。",
-        "国际转国际在24小时内且行李直挂时，走CKG自2025年11月5日起启用的24小时直接过境免办边检通道；计划入城游览则走240小时过境免签专用查验窗口。",
-        "在23:00前抵达市区方向可乘轨道交通10号线（江北机场T3航站楼站），该站台内同时设有重庆轨道便民寄存与快递服务点，T3A航站楼大厅亦设官方行李暂存。"
+        "按航司指引办理值机及安检。J/K/L/M登机口乘捷运前往T3B，车程约3分钟，另留步行及候车时间。",
+        "国际转机先向航司核实联程和行李安排。需要入城时向边检核实适用的入境条件。",
+        "乘轨道交通10号线前，核对当日方向和末班时间。"
       ],
       "actionable_steps_en": [
-        "If your boarding pass lists a J, K, L, or M gate, complete check-in and security at T3A and allow an extra 15–20 minutes for the 3-minute driverless monorail APM ride to Satellite T3B.",
-        "For under-24-hour through-checked international connections, use CKG's 24-hour airside direct transit channel (active since Nov 5, 2025); to enter Chongqing, apply at the 240h TWOV desk.",
-        "Board Rail Transit Line 10 at Jiangbei Airport T3 Station before ~23:00 for city access; both T3A and the Line 10 T3 metro station provide luggage storage facilities."
+        "Follow airline check-in and security directions. For J/K/L/M gates take the approximately three-minute people mover to T3B. Allow time for walking and waiting.",
+        "Confirm onward travel and baggage routing with the airline. Ask border officers about entry eligibility before leaving the airport.",
+        "Check the direction and last departure for Line 10."
       ],
       "pitfalls_or_warnings": [
-        "切勿在网约车App中误选“T3B航站楼”为出发落客点——T3B无值机与安检柜台，必须选择T3A出发层！",
-        "2025年11月前的旧版攻略常称重庆不能走24小时免边检直转，该政策已于2025年11月5日正式落地。"
+        "按航司指定值机区办理，勿仅凭登机口判断落客点。",
+        "免办边检查验仅适用符合条件的直接过境。"
       ],
       "structured_facts": {
         "iata": "CKG",
         "active_terminals": [
-          "T2",
-          "T3A (Main Check-in/Security/Immigration)",
-          "T3B (Satellite Concourse, Gates J/K/L/M)"
+          "T3A",
+          "T3B satellite concourse"
         ],
         "t3b_opened_date": "2025-04-09",
         "t3a_to_t3b_apm_minutes": 3,
         "supports_240h_twov": true,
         "supports_24h_direct_airside_transit": true,
         "direct_24h_effective_date": "2025-11-05",
-        "rail_link": "Chongqing Rail Transit Line 10 (T3 & T2) / Line 3 (T2)",
-        "line10_operating_hours": "06:30-23:00",
+        "rail_link": "Chongqing Rail Transit Line 10 (T3 and T2 stations)",
+        "line10_operating_hours": null,
         "luggage_storage_available": true,
         "verified_storage_rate_cny": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "luggage_storage_location": "T3 metro station paid area"
       },
       "sources": [
         {
-          "url": "https://m.bjnews.com.cn/detail/1744273725129560.html",
-          "publisher": "新京报（权威媒体，S2）",
-          "tier": "S2",
-          "excerpt": "报道重庆江北机场T3B卫星厅2025年4月9日投运，T3A集中办理值机安检行李，J/K/L/M登机口乘约3分钟单轨捷运至T3B。"
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "publisher": "重庆市人民政府",
+          "excerpt": "2025年12月23日起航班调整至T3，T2和T3之间可乘10号线，T3值机区域按航司区分。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.cqnews.net/1/detail/1435686906140643328/web/content_1435686906140643328.html",
-          "publisher": "华龙网（重庆官方重点新闻网，S2）",
-          "tier": "S2",
-          "excerpt": "确认自2025年11月5日起重庆江北国际机场正式实施24小时直接过境免办边检手续。"
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202601/t20260101_15284900_app.html",
+          "publisher": "重庆市人民政府",
+          "excerpt": "机场负责人介绍T3B自助办票、刷证安检及T3A与T3B间捷运。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.cqnews.net/1/detail/1332309289550053376/app/content_1332309289550053376.html",
-          "publisher": "华龙网（重庆官方重点新闻网，S2）",
-          "tier": "S2",
-          "excerpt": "介绍江北机场T3航站楼轨道站便民寄存柜与快递一站式服务。"
+          "url": "https://admin.cq.gov.cn/ywdt/bmts/202604/t20260427_15636748.html",
+          "publisher": "重庆市人民政府",
+          "excerpt": "轨道T3航站楼站付费区智能柜支持寄存及寄递，最大格口可容纳28寸箱。",
+          "tier": "S1"
         },
         {
-          "url": "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html",
-          "publisher": "Beijing Municipal Government Official Portal",
-          "tier": "S1",
-          "excerpt": "NIA announcement adding Chongqing Jiangbei International Airport to the 24-hour direct airside transit network on Nov 5, 2025."
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202503/t20250328_14452741.html",
+          "publisher": "重庆市政府",
+          "excerpt": "T3旅客办理乘机手续及J/K/L/M登机口换乘指引。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "第五项列重庆江北机场直接过境条件，第六项列240小时政策。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

@@ -545,13 +545,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "medium",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "外卡移动支付退款到账周期、3% 手续费退还与防拒付争议常识",
-      "title_en": "International Card Refund Timelines, 3% Service Fee Refund Rules & Chargeback Reality",
-      "summary_zh": "通过外卡版支付宝/微信完成消费后发生商家退款时，本金原路退回原境外银行卡，一般需 3–10 个工作日入账，并按退款当日汇率折算；平台手续费的退还规则依平台协议（全额退款常按比例退回平台服务费，但发卡行外币费与汇率差通常无法弥补）。因已公开披露 3% 手续费条款，直接向发卡行发起 Chargeback 拒付极难成功。",
-      "summary_en": "Refunds on foreign cards used via Alipay or WeChat Pay return to the original card, typically posting in 3–10 business days at the refund-date exchange rate. Platform fee handling follows gateway terms (full/partial refunds generally return proportional platform service fees on Alipay, though issuer foreign transaction fees and FX spread differences remain non-recoverable). Filing a bank chargeback over the disclosed 3% fee rarely succeeds.",
+      "title_zh": "外卡移动支付退款、手续费与交易争议",
+      "title_en": "Foreign card refunds, transaction fees and payment disputes",
+      "summary_zh": "使用境外卡通过支付宝或微信支付后，向商家申请退款并在原交易中核实退款记录。北京朝阳区外卡支付指引说明交易手续费按退款金额比例退还，具体以支付页面为准。到账时间、折算汇率及发卡行费用请向发卡行核实。",
+      "summary_en": "For foreign card payments via Alipay or Weixin Pay, request a refund from the merchant and check the original transaction. Beijing Chaoyang’s guide describes proportional reimbursement of transaction fees, subject to the payment page. Ask the issuer about posting time, exchange rates and issuer fees.",
       "applicability": {
         "who": "在华使用外卡扫码消费后需要退货、取消门票/酒店或处理错扣账单的旅客",
         "when": "发生商家退款、重复扣款或账单争议时",
@@ -559,49 +559,41 @@
           "须保留支付平台交易单号（Transaction ID）及商家退款凭证截图"
         ],
         "limitations": [
-          "跨境退款入账时长取决于卡组织与境外发卡行清算周期，无法实时到账",
+          "核对平台退款状态与发卡行入账记录，具体到账时间由支付渠道和发卡行确认。",
           "不同支付渠道与发卡行对退货手续费和外币费的退回政策存在差异，以结算账单与当期协议为准"
         ]
       },
       "actionable_steps_zh": [
         "申请退款后，要求商家通过原交易发起“原路退款（Original Refund）”，切勿接受现金私下折退却不留凭据，以免后续对账不清。",
         "在支付宝/微信账单详情页截图保存商户订单号、平台交易号和“已退款（Refunded）”状态。",
-        "耐心等待 3–10 个工作日核对境外银行卡账单，注意入账金额可能因退款当日汇率波动出现微小差额。",
-        "若发生明显未交付服务或重复扣款，先通过支付宝/微信英文客服提交订单争议凭证，优先走平台调解；避免滥用银行 Chargeback 导致支付账号被永久风控封禁。"
+        "对照退款凭证和银行卡账单，未到账或金额有差异时向平台和发卡行核实。",
+        "未交付或重复扣款时保存凭证，及时联系商家、平台和发卡行，确认争议处理渠道和时限。"
       ],
       "actionable_steps_en": [
         "Request an official original-path refund from the merchant through the payment platform and verify the 'Refunded' status inside your transaction record.",
         "Save screenshots of the merchant order number, Alipay/WeChat transaction ID, and refund confirmation.",
-        "Allow 3–10 business days for the credit to appear on your overseas card statement, expecting minor variance from refund-date exchange rates.",
-        "For billing errors or undelivered goods, open a dispute with Alipay/WeChat English customer support first rather than immediately initiating a bank chargeback, which can permanently restrict your wallet account."
+        "Compare the refund receipt with the card statement. Ask the platform and issuer about delays or differences.",
+        "For duplicate charges or undelivered goods, preserve evidence and promptly ask the merchant, platform and issuer about dispute procedures and deadlines."
       ],
       "pitfalls_or_warnings": [
-        "因“不知情 3% 国际卡服务费”向发卡行提起拒付（Chargeback）通常会被驳回，且可能引发支付宝/微信账号封停或欠款冻结。",
-        "退款按退款日汇率计算，且发卡行原本收取的外币交易费往往不予退还。"
+        "平台交易手续费与发卡行外币费用分别核对，退款页面是确认平台手续费的依据。",
+        "争议处理结果和提交期限由具体交易及发卡行规则决定。"
       ],
       "structured_facts": {
-        "typical_refund_posting_business_days": "3-10",
-        "refund_fx_rate_basis": "refund_processing_date",
-        "alipay_3pct_fee_refund_policy": "Proportional reimbursement under platform terms; verify live in-app refund receipt",
-        "issuer_ftf_typically_refunded": false
+        "typical_refund_posting_business_days": null,
+        "refund_fx_rate_basis": null,
+        "alipay_3pct_fee_refund_policy": "Verify the proportional fee refund on the payment page.",
+        "issuer_ftf_typically_refunded": null
       },
       "sources": [
         {
-          "url": "https://docs.alipayplus.com/alipayplus/alipayplus/integration_cashier_acq_unified/refund?version=durian",
-          "publisher": "Ant International / Alipay+ Official Documentation",
-          "tier": "S1",
-          "excerpt": "Official Alipay+ acquiring refund specification describing original-method refund processing and settlement rules."
-        },
-        {
           "url": "https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay",
-          "publisher": "Beijing Chaoyang District Government Official Portal",
-          "tier": "S1",
-          "excerpt": "Notes Alipay international card 3% service fee policy and proportional fee reimbursement on refunds."
+          "publisher": "北京市朝阳区政府",
+          "excerpt": "境外卡支付指引列交易手续费按退款金额比例退还，并提示核对支付页面。",
+          "tier": "S1"
         }
       ],
-      "conflicts": [
-        "Official Alipay guidance notes proportional reimbursement of the 3% service fee upon refund, whereas some community/third-party summaries report the 3% fee or FX spread as effectively non-recoverable on certain platforms/issuers; travelers should inspect the exact refunded amount on their bank statement."
-      ],
+      "conflicts": [],
       "needs_recheck_fields": [
         "alipay_3pct_fee_refund_policy"
       ]

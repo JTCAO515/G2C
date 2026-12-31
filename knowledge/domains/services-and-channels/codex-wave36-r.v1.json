@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave36-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r37.services_channels.kf-fx",
+      "domain": "services_channels",
+      "subtopic": "个人外汇",
+      "tags": [
+        "个人外汇",
+        "开封旅客",
+        "外汇局"
+      ],
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "开封个人外汇业务咨询",
+      "title_en": "Personal foreign exchange enquiries in Kaifeng",
+      "summary_zh": "外汇局河南省分局公布开封个人外汇咨询电话0371-23887285。",
+      "summary_en": "SAFE lists 0371-23887285 for personal FX in Kaifeng.",
+      "applicability": {
+        "who": "开封旅客",
+        "when": "开封个人外汇业务咨询",
+        "conditions": [
+          "外汇局河南省分局公布开封个人外汇咨询电话0371-23887285。"
+        ],
+        "limitations": [
+          "咨询电话不办理兑换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "资本项目另列0371-23887229，先分清事项。",
+        "「我想咨询个人换汇手续。」"
+      ],
+      "actionable_steps_en": [
+        "Capital matters use 0371-23887229.",
+        "“I need advice on personal foreign exchange.”"
+      ],
+      "pitfalls_or_warnings": [
+        "咨询电话不办理兑换。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "个人外汇0371-23887285",
+        "procedure": "资本项目另号"
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/henan/file/file/20260526/e07ad16adb49491ea42e9f2883c677ca.pdf#page=1",
+          "publisher": "国家外汇管理局河南省分局",
+          "tier": "S1",
+          "excerpt": "个人外汇和资本项目分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r37.services_channels.kf-help",
+      "domain": "services_channels",
+      "subtopic": "旅游困难",
+      "tags": [
+        "旅游困难",
+        "开封旅客",
+        "12345"
+      ],
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "开封游客旧热线还能用吗",
+      "title_en": "Checking old tourist contacts in Kaifeng",
+      "summary_zh": "开封游客公开信列12345，并把另一条热线标为临时增设。",
+      "summary_en": "Kaifeng's visitor notice lists 12345 and describes another number as temporary.",
+      "applicability": {
+        "who": "开封旅客",
+        "when": "开封游客旧热线还能用吗",
+        "conditions": [
+          "开封游客公开信列12345，并把另一条热线标为临时增设。"
+        ],
+        "limitations": [
+          "不沿用临时号码或承诺外语。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旅行困难先拨12345，说明景区和具体问题。",
+        "「我需要问旅游消费问题。」"
+      ],
+      "actionable_steps_en": [
+        "Use 12345 and name the attraction and issue.",
+        "“I have a tourism purchase question.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用临时号码或承诺外语。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "12345可问",
+        "procedure": "旧临时热线未确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.yuwangtai.gov.cn/kfsywtqwz/c00977/pc/content/content_1891392878993784832.html",
+          "publisher": "开封市禹王台区政府",
+          "tier": "S1",
+          "excerpt": "游客信列12345及临时增设热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r37.services_channels.tc-dispute",
+      "domain": "services_channels",
+      "subtopic": "异地调解",
+      "tags": [
+        "异地调解",
+        "腾冲游客",
+        "马站乡"
+      ],
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离开腾冲马站后怎么跟进消费投诉",
+      "title_en": "Following up on a Mazhan complaint",
+      "summary_zh": "腾冲马站市场监管所披露游客通过12345投诉后离开辖区，工作人员曾用微信线上调解。",
+      "summary_en": "Mazhan market officials describe remote WeChat mediation after a visitor left with a 12345 complaint pending.",
+      "applicability": {
+        "who": "腾冲游客",
+        "when": "离开腾冲马站后怎么跟进消费投诉",
+        "conditions": [
+          "腾冲马站市场监管所披露游客通过12345投诉后离开辖区，工作人员曾用微信线上调解。"
+        ],
+        "limitations": [
+          "案例不保证微信接待或调解结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先通过原工单询问远程跟进。",
+        "「我已离开腾冲，可以远程沟通吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use the original case for follow-up.",
+        "“Can we continue remotely?”"
+      ],
+      "pitfalls_or_warnings": [
+        "案例不保证微信接待或调解结果。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "原12345工单跟进",
+        "procedure": "有微信调解实例"
+      },
+      "sources": [
+        {
+          "url": "https://tengchong.gov.cn/info/1015/5894333.htm",
+          "publisher": "腾冲市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "12345投诉后离开辖区，马站所曾微信调解。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r37.services_channels.tc-office",
+      "domain": "services_channels",
+      "subtopic": "文旅咨询",
+      "tags": [
+        "文旅咨询",
+        "腾冲旅客",
+        "文旅局"
+      ],
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲旅行社服务问题向哪里询问",
+      "title_en": "Tengchong tourism agency enquiries",
+      "summary_zh": "腾冲文旅局列旅行社等行业监管职责，办公电话0875-5151919。",
+      "summary_en": "The Tengchong culture and tourism bureau lists agency oversight. Call 0875-5151919.",
+      "applicability": {
+        "who": "腾冲旅客",
+        "when": "腾冲旅行社服务问题向哪里询问",
+        "conditions": [
+          "腾冲文旅局列旅行社等行业监管职责，办公电话0875-5151919。"
+        ],
+        "limitations": [
+          "非全天热线，不承诺受理投诉。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "周一至五8:00–11:30、14:30–17:30咨询，法定节假日除外。",
+        "「请转旅行社业务咨询。」"
+      ],
+      "actionable_steps_en": [
+        "Office hours are Monday to Friday 08:00–11:30 and 14:30–17:30 except public holidays.",
+        "“Could you direct me to agency enquiries?”"
+      ],
+      "pitfalls_or_warnings": [
+        "非全天热线，不承诺受理投诉。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "腾冲文旅局0875-5151919",
+        "procedure": "午间暂停，节假日除外"
+      },
+      "sources": [
+        {
+          "url": "https://tengchong.gov.cn/bmgk/tcswhhlyj/fdzdgknr/jggk.htm",
+          "publisher": "腾冲市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "公布办公电话和时段，行业管理含旅行社。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r37.services_channels.hh-office",
+      "domain": "services_channels",
+      "subtopic": "证件接待",
+      "tags": [
+        "证件接待",
+        "呼和浩特外籍旅客",
+        "新城区",
+        "回民区"
+      ],
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特新城和回民区出入境窗口怎么分",
+      "title_en": "Comparing Hohhot exit-entry halls",
+      "summary_zh": "移民局英文目录列新城区政务中心二楼在太和北街左右城南门，回民区政务中心二楼在海西路107号。",
+      "summary_en": "NIA lists Xincheng on floor 2 by the south gate of Zuoyoucheng on Taihe North Street and Huimin at 107 Haixi Road on floor 2.",
+      "applicability": {
+        "who": "呼和浩特外籍旅客",
+        "when": "呼和浩特新城和回民区出入境窗口怎么分",
+        "conditions": [
+          "移民局英文目录列新城区政务中心二楼在太和北街左右城南门，回民区政务中心二楼在海西路107号。"
+        ],
+        "limitations": [
+          "译写地址须复核，未证实通办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按预约分局在办证机构查询核实。",
+        "「我该去哪个区的接待厅？」"
+      ],
+      "actionable_steps_en": [
+        "Verify your booked branch in the office finder.",
+        "“Which hall should I visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "译写地址须复核，未证实通办。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "回民区海西路107号二楼",
+        "procedure": "新城区另址"
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "新城和回民公安出入境厅各列不同地址。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1598761/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "办证机构查询核窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r37.services_channels.jy-call",
+      "domain": "services_channels",
+      "subtopic": "窗口时段",
+      "tags": [
+        "窗口时段",
+        "嘉峪关旅客",
+        "公安大厅"
+      ],
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关午休还能问出入境联系方式吗",
+      "title_en": "Checking Jiayuguan police enquiry hours",
+      "summary_zh": "甘肃政务网列嘉峪关出入境及派出所电话查询窗口均为法定工作日8:30–12:00及14:30–18:00。",
+      "summary_en": "Both Jiayuguan directory desks list working days 08:30–12:00 and 14:30–18:00.",
+      "applicability": {
+        "who": "嘉峪关旅客",
+        "when": "嘉峪关午休还能问出入境联系方式吗",
+        "conditions": [
+          "甘肃政务网列嘉峪关出入境及派出所电话查询窗口均为法定工作日8:30–12:00及14:30–18:00。"
+        ],
+        "limitations": [
+          "查询时段不能当成办证时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "窗口咨询电话0937-5906658，页面另列查询电话0937-12367。",
+        "「下午几点能来咨询？」"
+      ],
+      "actionable_steps_en": [
+        "For the desk call 0937-5906658. The page separately lists 0937-12367 for enquiries.",
+        "“When can I visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "查询时段不能当成办证时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "法定工作日下午14:30起",
+        "procedure": "查询电话0937-5906658"
+      },
+      "sources": [
+        {
+          "url": "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620200013908237G3622009062000&taskHandleItem=11620200013908237G362200906200001",
+          "publisher": "甘肃政务服务网",
+          "tier": "S1",
+          "excerpt": "出入境电话查询列工作日时段及电话。"
+        },
+        {
+          "url": "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620200013908237G3622009063000&taskHandleItem=11620200013908237G362200906300001",
+          "publisher": "甘肃政务服务网",
+          "tier": "S1",
+          "excerpt": "派出所电话查询时段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r37.services_channels.jy-night",
+      "domain": "services_channels",
+      "subtopic": "演出咨询",
+      "tags": [
+        "演出咨询",
+        "嘉峪关旅客",
+        "天下嘉峪关"
+      ],
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关夜游何时恢复在哪里问",
+      "title_en": "Checking Jiayuguan evening show status",
+      "summary_zh": "2026年11月1日起天下嘉峪关夜游灯光剧暂停，恢复另告。",
+      "summary_en": "The evening light show paused on 1 November 2026 pending a reopening notice.",
+      "applicability": {
+        "who": "嘉峪关旅客",
+        "when": "嘉峪关夜游何时恢复在哪里问",
+        "conditions": [
+          "2026年11月1日起天下嘉峪关夜游灯光剧暂停，恢复另告。"
+        ],
+        "limitations": [
+          "白天开放不证明夜场恢复。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查嘉峪关关城景区或夜游嘉峪关官方渠道，问0937-6396110。",
+        "「请核实今晚是否有演出。」"
+      ],
+      "actionable_steps_en": [
+        "Check the official attraction channels or call 0937-6396110.",
+        "“Is there a show tonight?”"
+      ],
+      "pitfalls_or_warnings": [
+        "白天开放不证明夜场恢复。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "暂停恢复另告",
+        "procedure": "官方渠道或0937-6396110"
+      },
+      "sources": [
+        {
+          "url": "https://zwfw.gansu.gov.cn/jiayuguan/tsfw/lyzq/lyzx/lyzc/art/2026/art_15da0bdf7ca7419a8ce785ed26539db3.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "夜游暂停，恢复另行通知，列官方渠道及电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r37.services_channels.cz-jh",
+      "domain": "services_channels",
+      "subtopic": "景区问询",
+      "tags": [
+        "景区问询",
+        "池州旅客",
+        "九华山"
+      ],
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "池州九华山景区问证件找哪里",
+      "title_en": "Jiuhua Mountain visitor enquiries",
+      "summary_zh": "生态中国网2020年资料列池州青阳县九华山景区电话0566-2831288。入境游客先问现场窗口及护照原件核验要求。",
+      "summary_en": "A 2020 listing gives 0566-2831288 for Jiuhua Mountain in Qingyang County, Chizhou. Confirm the ticket window and original passport requirements before visiting.",
+      "applicability": {
+        "who": "池州旅客",
+        "when": "池州九华山景区问证件找哪里",
+        "conditions": [
+          "生态中国网旅游服务页列池州青阳县九华山风景区官方电话0566-2831288。"
+        ],
+        "limitations": [
+          "未证实外语或护照办理条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明具体入口、到访日期和证件类型。",
+        "「外国护照在这个入口怎样核验？」"
+      ],
+      "actionable_steps_en": [
+        "Ask about the exact gate, date and document.",
+        "“How is a foreign passport checked here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实外语或护照办理条件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "青阳县九华山",
+        "procedure": "电话0566-2831288"
+      },
+      "sources": [
+        {
+          "url": "https://www.eco.gov.cn/news_info/40491.html",
+          "publisher": "生态中国网",
+          "tier": "S1",
+          "excerpt": "公开旅游服务页列青阳县及官方电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r37.services_channels.yj-language",
+      "domain": "services_channels",
+      "subtopic": "赛事咨询",
+      "tags": [
+        "赛事咨询",
+        "大冬会参赛观赛者",
+        "12367"
+      ],
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延吉大冬会出入境韩语咨询",
+      "title_en": "Korean enquiries for Winter Games visitors in Yanji",
+      "summary_zh": "吉林省公布大冬会参赛及观赛者可用12367赛事多语专线，中英俄日韩法全天服务。",
+      "summary_en": "Jilin lists round-the-clock Chinese, English, Russian, Japanese, Korean and French on 12367 for Games participants and spectators.",
+      "applicability": {
+        "who": "大冬会参赛观赛者",
+        "when": "延吉大冬会出入境韩语咨询",
+        "conditions": [
+          "吉林省公布大冬会参赛及观赛者可用12367赛事多语专线，中英俄日韩法全天服务。"
+        ],
+        "limitations": [
+          "仅赛事期间相关诉求，不延伸常规服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "赛事相关咨询说明赛事身份和航班。一般游客可拨普通12367，按语音提示选择韩语咨询。",
+        "「我来观赛，可以用韩语咨询吗？」"
+      ],
+      "actionable_steps_en": [
+        "For Games enquiries, state your role and flight. Other visitors can use regular 12367 and select Korean in the voice menu.",
+        "“May I speak Korean about my visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅赛事期间相关诉求，不延伸常规服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "赛事人员及观众12367多语",
+        "procedure": "有韩语，限赛事"
+      },
+      "sources": [
+        {
+          "url": "https://jl.gov.cn/yaowen/202612/t20261225_3697697.html",
+          "publisher": "吉林省人民政府",
+          "tier": "S1",
+          "excerpt": "吉林赛事专线列六语全天，延吉机场列专窗。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c194788/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "普通12367热线列韩语等24小时人工咨询支持。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r37.services_channels.yj-fast",
+      "domain": "services_channels",
+      "subtopic": "通关备案",
+      "tags": [
+        "通关备案",
+        "延吉旅客",
+        "快捷通道"
+      ],
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延吉机场快捷通道该向谁核实",
+      "title_en": "Checking expedited clearance in Yanji",
+      "summary_zh": "吉林省发布会列延吉口岸快捷通关人员信息采集备案点，符合条件者完成备案后可选快捷通道。",
+      "summary_en": "Jilin lists a registration point in Yanji. Eligible travellers may use expedited clearance after registration.",
+      "applicability": {
+        "who": "延吉旅客",
+        "when": "延吉机场快捷通道该向谁核实",
+        "conditions": [
+          "吉林省发布会列延吉口岸快捷通关人员信息采集备案点，符合条件者完成备案后可选快捷通道。"
+        ],
+        "limitations": [
+          "不按规划推断免备案或通关速度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向边检核实证件和备案状态。",
+        "「我的证件是否需要先备案？」"
+      ],
+      "actionable_steps_en": [
+        "Ask border inspection about your document and status.",
+        "“Do I need to register first?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不按规划推断免备案或通关速度。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "延吉有信息采集备案点",
+        "procedure": "符合条件者完成备案后可用"
+      },
+      "sources": [
+        {
+          "url": "https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2026/jlsdzyjglbf_201612/index.html",
+          "publisher": "吉林省人民政府",
+          "tier": "S1",
+          "excerpt": "延吉设采集备案点，符合条件者完成备案后可选快捷通道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

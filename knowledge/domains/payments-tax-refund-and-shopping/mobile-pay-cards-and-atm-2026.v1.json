@@ -80,7 +80,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "nationwide_small_merchant_pos_coverage_pct"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "payments.mobile.alipay-foreign-card-fees-and-limits",
@@ -165,7 +166,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "unverified_simplified_limit_usd"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "payments.mobile.wechat-pay-foreign-card-fees-and-limits",
@@ -246,7 +248,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "promo_active_in_2027_confirmed"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "payments.mobile.passport-kyc-and-risk-control-unblocking",
@@ -258,60 +261,52 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "支付宝/微信支付护照实名认证（KYC）要求与账户安全风控解封流程",
-      "title_en": "Alipay & WeChat Pay Passport Real-Name Verification (KYC) & Risk-Control Appeal Process",
-      "summary_zh": "根据央行支付便利化规定，外籍来华旅客在支付宝与微信支付上进行小额简易消费可免填身份信息，但达到一定金额或使用乘车码、小程序购票及高额消费（最高单笔5,000美元、年累计50,000美元）时必须完成有效护照实名认证（上传护照信息页及人脸活体核验）。当境外新账号出现异常设备切换、发卡行拒付或大额突发消费时，平台反洗钱与反欺诈风控可能临时限制支付，须通过App内自助申诉或官方英文客服人工核验解封。",
-      "summary_en": "Under PBOC simplified payment guidelines, minor everyday transactions may work under basic tiers, but unlocking higher limits (up to US$5,000 per transaction / US$50,000 annually), transit QR codes, and full Mini Program checkout requires real-name verification using a valid passport photo page and facial scan. Automated anti-fraud controls may temporarily restrict newly registered overseas accounts upon sudden high-value charges, repeated bank declines, or unusual device changes; users must unlock via in-app verification appeals or official English customer support.",
+      "title_zh": "支付宝与微信支付的身份核验和交易异常处理",
+      "title_en": "Identity checks and payment issues in Alipay and Weixin Pay",
+      "summary_zh": "人民银行介绍的外籍来华移动支付限额为单笔5000美元、年累计5万美元。实际可用额度和身份核验步骤按平台、账户和发卡行提示确认。遇到限制时通过官方应用或发卡行核实。",
+      "summary_en": "The PBOC described mobile payment limits for foreign visitors of USD 5,000 per transaction and USD 50,000 annually. Confirm actual limits and verification steps with the platform and card issuer. Use official support channels for restrictions.",
       "applicability": {
         "who": "准备或正在使用支付宝、微信支付的外籍旅客",
-        "when": "建议出发前至少提前7–14天在母国完成实名认证，抵达前即确认账号正常",
+        "when": "绑定银行卡、支付或遇到交易限制时",
         "conditions": [
-          "实名信息须使用仍在有效期内的本人护照原件拍摄（切勿翻拍屏幕或使用模糊复印件）",
-          "持卡人姓名建议与护照实名拼音一致，以大幅降低支付通道风控拦截概率"
+          "按平台提示使用本人有效证件和银行卡。"
         ],
         "limitations": [
-          "不同支付平台及发卡行的实时风控模型为动态黑盒机制，无法保证100%不触发安全复核",
-          "官方英文人工客服响应时间在节假日高峰期可能延长"
+          "实际核验方式、支付限额和处理时间以平台及发卡行要求为准。"
         ]
       },
       "actionable_steps_zh": [
-        "出发前在光线充足处使用手机拍摄护照信息页完成Alipay/WeChat实名认证，确保护照号、姓名拼写与到期日自动识别准确无误。",
-        "绑定本人名下境外银行卡，并提前在发卡行App中开启境外消费与3D Secure（短信/App推送验证），确保漫游状态下能接收发卡行验证短信或App弹窗。",
-        "若支付界面弹出账户限制或交易风控拦截，切勿在短时间内连续反复重试扣款；按App内“自助解除限制（Lift restriction）”提示补传护照及银行卡照片核验。",
-        "如自助申诉未通过，通过Alipay App内英文在线客服（Help Center / Customer Service）或WeChat内置英文客服提交工单，准备护照号、绑定手机号及失败交易截图以便人工处理。"
+        "在官方应用中按要求核验身份，核对证件信息。",
+        "确认银行卡支付权限和发卡行验证方式。",
+        "交易失败时先核实订单状态，按官方应用提示处理。",
+        "有疑问时通过官方客服或发卡行核实，留存交易编号。"
       ],
       "actionable_steps_en": [
-        "Complete passport KYC well before departure in bright lighting, verifying that OCR accurately captures your passport number, full name spelling, and expiration date.",
-        "Link cards in your own name matching your passport and ensure 3D Secure verification (via bank app push notification or roaming SMS) works while abroad.",
-        "If a payment fails or an account restriction pops up, stop repeated retry attempts immediately and follow the in-app self-service appeal workflow to upload clear passport/card verification photos.",
-        "If automated appeal fails, escalate through the official in-app English customer support center in Alipay or WeChat with your passport number, registered mobile number, and screenshots of the error message."
+        "Follow the official app’s identity checks.",
+        "Confirm card permissions and issuer verification requirements.",
+        "Check the order status before retrying and follow official prompts.",
+        "Keep the transaction ID and contact official support or the issuer."
       ],
       "pitfalls_or_warnings": [
         "切勿轻信社交平台上任何收费“代解封微信/支付宝”的第三方中介，提供护照或验证码存在严重盗刷与身份泄密风险。",
-        "短期内在同一商户反复尝试失败扣款，极易同时触发支付平台风控与境外发卡行锁卡。"
+        "遇到交易失败先查订单及扣款状态，避免重复付款。"
       ],
       "structured_facts": {
-        "passport_original_photo_required": true,
-        "facial_verification_typically_required": true,
+        "passport_original_photo_required": null,
+        "facial_verification_typically_required": null,
         "cardholder_name_match_recommended": true,
         "verified_official_english_hotline_numbers": null,
-        "simplified_no_id_tier_available": true
+        "simplified_no_id_tier_available": null
       },
       "sources": [
         {
-          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
-          "publisher": "中国政府网英文版（PBOC官方支付指南）",
-          "tier": "S1",
-          "excerpt": "官方指南明确小额免验身份简易额度以及通过护照完成实名核验解锁更高支付限额的流程。"
-        },
-        {
-          "url": "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
-          "publisher": "中国驻美国大使馆官网（2026年7月官方支付指南）",
-          "tier": "S1",
-          "excerpt": "列明外籍旅客开通移动支付实名认证要求、发卡行校验提示与异常情况求助渠道。"
+          "url": "https://app.www.gov.cn/govdata/gov/202403/02/512516/article.html",
+          "publisher": "国务院客户端",
+          "excerpt": "人民银行介绍简化核验及外籍来华人员移动支付单笔、年累计交易限额。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -490,7 +485,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_pos_merchant_count_nationwide_2026"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "payments.transit.beijing-metro-foreign-card-tap",
@@ -815,7 +811,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "domestic_atm_operator_fee_cny_by_bank"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "payments.ecny.foreign-visitor-soft-wallet-guide",

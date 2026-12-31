@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave252-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f252.payments_tax_shopping.birthday-benefit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "birthday_benefit",
+      "cities": [
+        "nationwide"
+      ],
+      "tags": [
+        "中国内地",
+        "Mainland China",
+        "星巴克中国",
+        "Starbucks China"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜生日星有礼有效期",
+      "title_en": "Starbucks China · Birthday reward window",
+      "summary_zh": "星享俱乐部常见问题2.17至2.18说明，已获得生日星有礼的会员从生日当天起算14天。可在柜台或星巴克App、微信小程序的啡快服务兑换指定中杯常规手工饮品或指定蛋糕。",
+      "summary_en": "For members who received the birthday reward, the 14-day window starts on the birthday itself. Redeem a designated medium regular handcrafted drink or cake at the counter or through the Starbucks app or WeChat pickup service.",
+      "applicability": {
+        "who": "在中国内地安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "星巴克中国｜生日星有礼有效期",
+          "生日当天计为首日，有效期14天"
+        ],
+        "limitations": [
+          "仅限账户已获权益，适用门店和产品查券面。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这个生日礼今天还有效吗？能换哪款蛋糕？",
+        "仅限账户已获权益，适用门店和产品查券面。"
+      ],
+      "actionable_steps_en": [
+        "Is my birthday reward still valid today? Which cakes qualify?",
+        "Show staff in Chinese: \"这个生日礼今天还有效吗？能换哪款蛋糕？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限账户已获权益，适用门店和产品查券面。"
+      ],
+      "structured_facts": {
+        "scope": "星巴克中国｜生日星有礼有效期",
+        "details": [
+          "生日当天计为首日，有效期14天",
+          "限指定饮品或蛋糕，柜台及啡快可兑换"
+        ],
+        "show_staff_zh": "这个生日礼今天还有效吗？能换哪款蛋糕？",
+        "staff_question_en": "Is my birthday reward still valid today? Which cakes qualify?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/msr/",
+          "publisher": "星巴克中国",
+          "excerpt": "有效期为14天（含生效当天）",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f252.payments_tax_shopping.roastery-exclusions",
+      "domain": "payments_tax_shopping",
+      "subtopic": "roastery_exclusions",
+      "cities": [
+        "nationwide"
+      ],
+      "tags": [
+        "中国内地",
+        "Mainland China",
+        "星巴克中国",
+        "Starbucks China"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜上海烘焙工坊的好礼排除项",
+      "title_en": "Starbucks China · Shanghai Roastery exclusions",
+      "summary_zh": "星巴克中国的特定饮品排除清单列上海烘焙工坊全部饮品。另有专门抵用券时先查券面指定商品和门店。",
+      "summary_en": "Starbucks China’s drink exclusion list covers all drinks sold at the Shanghai Roastery. For a separate voucher, check its eligible items and outlets.",
+      "applicability": {
+        "who": "在中国内地安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "星巴克中国｜上海烘焙工坊的好礼排除项",
+          "排除清单涵盖该工坊所有饮品"
+        ],
+        "limitations": [
+          "此清单针对星享俱乐部好礼的特定饮品，不能据此判断所有券或优惠叠加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这张券能在烘焙工坊换这杯饮品吗？",
+        "此清单针对星享俱乐部好礼的特定饮品，不能据此判断所有券或优惠叠加。"
+      ],
+      "actionable_steps_en": [
+        "Can I use this voucher for this drink at the Roastery?",
+        "Show staff in Chinese: \"这张券能在烘焙工坊换这杯饮品吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "此清单针对星享俱乐部好礼的特定饮品，不能据此判断所有券或优惠叠加。"
+      ],
+      "structured_facts": {
+        "scope": "星巴克中国｜上海烘焙工坊的好礼排除项",
+        "details": [
+          "排除清单涵盖该工坊所有饮品",
+          "另有专用券时按券面查适用范围"
+        ],
+        "show_staff_zh": "这张券能在烘焙工坊换这杯饮品吗？",
+        "staff_question_en": "Can I use this voucher for this drink at the Roastery?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/legal/stores-that-do-not-sell-specific-beverage/",
+          "publisher": "星巴克中国",
+          "excerpt": "以下门店销售的所有饮品",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

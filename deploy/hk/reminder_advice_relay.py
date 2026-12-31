@@ -1,9 +1,9 @@
 """Private worker relay for the model-written closing advice of trip reminder cards (A-7 #2851), closed by default.
 
 The api answers GET /v1/trip-reminders and asks this socket, with a short timeout, for the advice already written for
-its cards; the worker owns the DeepSeek key, the HK cash journal and the cache (cj_api.lio_reminder_text). Nothing here
-waits for a model. Both sides act only with `CJ_LIO_TRIP_REMINDER_MODEL=1`; a worker whose switches change re-executes,
-so the worker reads it once at startup.
+its cards; the worker owns the DashScope key (`CJ_MODEL_API_KEY`), the HK cash journal and the cache
+(cj_api.lio_reminder_text). Nothing here waits for a model. Both sides act only with `CJ_LIO_TRIP_REMINDER_MODEL=1`;
+a worker whose switches change re-executes, so the worker reads it once at startup.
 """
 from contextlib import contextmanager
 import fcntl
@@ -137,15 +137,16 @@ def advice_socket(service, *, path=SOCKET):
 
 def build(authorization_guard):
     """The worker's service from its environment and the original HK journal."""
-    from cj_api.lio_reminder_text import AdviceCache, DeepSeekAdvice, ReminderAdvice
+    from cj_api.lio_reminder_text import AdviceCache, DashScopeAdvice, ReminderAdvice
     from cj_trip.local_reminder_read import known_names
     from cj_usage.authorization_budget import AuthorizationBudget, HK_JOURNAL_ROOT
-    from cj_usage.reminder_budget import ReminderBudget
-    model = DeepSeekAdvice(os.environ['CJ_DEEPSEEK_API_KEY'])
+    from cj_usage.reminder_budget import ReminderBudget, resolve_region
+    region = resolve_region()
+    model = DashScopeAdvice(os.environ['CJ_MODEL_API_KEY'], region=region)
     journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)
     known_names()  # a place list that does not load keeps the whole feature off, before anything is paid for
-    return ReminderAdvice(AdviceCache(HK_JOURNAL_ROOT / 'reminder-advice.sqlite'), model, ReminderBudget(journal),
-                          known_names)
+    return ReminderAdvice(AdviceCache(HK_JOURNAL_ROOT / 'reminder-advice.sqlite'), model,
+                          ReminderBudget(journal, region=region), known_names)
 
 
 @contextmanager

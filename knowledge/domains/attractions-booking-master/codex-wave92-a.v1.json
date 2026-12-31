@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave92-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a93.booking_rules.shipbuilding_day_ticket",
+      "domain": "booking_rules",
+      "subtopic": "shipbuilding_day_ticket",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国船政文化博物馆 免费票可留到次日吗",
+      "title_en": "Same-day free tickets at China Shipbuilding Culture Museum",
+      "summary_zh": "中国船政文化博物馆免费参观，馆方建议提前预约。2024年福州市外事办附录列免费参观券凭有效证件领取，仅当日有效。请向馆方确认现行领票流程。",
+      "summary_en": "Admission is free and the museum recommends advance booking. The 2024 city guide lists same-day tickets collected with valid ID. Check whether the current procedure still requires collection.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免费票可留到次日吗",
+        "conditions": [
+          "中国船政文化博物馆 免费票可留到次日吗"
+        ],
+        "limitations": [
+          "现行领票和具体证件要求向馆方核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查馆方预约和入场要求。",
+        "旧指南写参观券仅当日有效，勿预设可留到明天。"
+      ],
+      "actionable_steps_en": [
+        "Check current booking and entry instructions.",
+        "The earlier guide says tickets are valid only on the day of issue. Do not assume they carry over."
+      ],
+      "pitfalls_or_warnings": [
+        "现行领票和具体证件要求向馆方核实。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国船政文化博物馆",
+        "venue_en": "China Shipbuilding Culture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国船政文化博物馆 免费票可留到次日吗",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": "2024-06-30"
+          }
+        ],
+        "free_ticket_required": null,
+        "validity": null,
+        "historical_ticket_rule": "2024年附录列本人有效证件领票，仅当日有效。"
+      },
+      "sources": [
+        {
+          "url": "https://www.fjczwh.com/Home/Visit?id=museum",
+          "publisher": "中国船政文化景区",
+          "tier": "S1",
+          "excerpt": "中国船政文化博物馆导览列免费参观、建议提前预约、09:00至17:00开放、16:30停入，讲解200元每场。"
+        },
+        {
+          "url": "https://fzwb.fuzhou.gov.cn/zwgk/zcwj/202407/P020250106539938522698.pdf#page=183",
+          "publisher": "福州市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "散客凭身份证或其他有效证件领票参观"
+        }
+      ],
+      "conflicts": [
+        "景区导览明确免费参观、建议预约。2024年附录四列免费票凭有效证件申领且当日有效，现行页未说明现场领票细节。"
+      ],
+      "needs_recheck_fields": [
+        "current_booking_conditions"
+      ],
+      "tags": [
+        "中国船政文化博物馆",
+        "China Shipbuilding Culture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.shipbuilding_midday",
+      "domain": "booking_rules",
+      "subtopic": "shipbuilding_midday",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国船政文化博物馆 午间入馆和节假日开放",
+      "title_en": "Midday and holiday visits at China Shipbuilding Culture Museum",
+      "summary_zh": "中国船政文化博物馆现行导览列9:00至17:00开放，16:30停止入馆。旧附录列不同的午间安排。中午能否入馆及节假日安排请先向馆方确认。",
+      "summary_en": "The current museum guide lists 09:00–17:00, with last entry at 16:30. An older guide gives different midday hours. Confirm noon access and public holiday arrangements before visiting.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "午间入馆和节假日开放",
+        "conditions": [
+          "中国船政文化博物馆 午间入馆和节假日开放"
+        ],
+        "limitations": [
+          "不能保证中午一定开放或沿用旧版除夕安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对开放日期与当日入馆时间。",
+        "中午、法定节假日及除夕安排请查最新公告。"
+      ],
+      "actionable_steps_en": [
+        "Check current opening dates and last entry.",
+        "Confirm midday, holiday and Lunar New Year’s Eve arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证中午一定开放或沿用旧版除夕安排。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国船政文化博物馆",
+        "venue_en": "China Shipbuilding Culture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国船政文化博物馆 午间入馆和节假日开放",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": "2024-06-30"
+          },
+          {
+            "notice_date": "2026-11-13",
+            "page_date": "2026-11-13"
+          }
+        ],
+        "lunch_reopening": null,
+        "holiday_lunch_open": null,
+        "lunar_eve_closed": null,
+        "hours": "09:00–17:00",
+        "last_entry": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://www.fjczwh.com/Home/Visit?id=museum",
+          "publisher": "中国船政文化景区",
+          "tier": "S1",
+          "excerpt": "中国船政文化博物馆导览列免费参观、建议提前预约、09:00至17:00开放、16:30停入，讲解200元每场。"
+        },
+        {
+          "url": "https://fzwb.fuzhou.gov.cn/zwgk/zcwj/202407/P020250106539938522698.pdf#page=183",
+          "publisher": "福州市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "国家法定节假日期间中午不闭馆，除夕日闭馆一天"
+        },
+        {
+          "url": "https://www.fjczwh.com/Home/News",
+          "publisher": "中国船政文化景区",
+          "tier": "S1",
+          "excerpt": "2026年秋假公告列周一常规闭馆，11月23日临时开放。"
+        }
+      ],
+      "conflicts": [
+        "现行景区导览列9:00至17:00、16:30止入。旧附录列11:40和17:10停入及除夕闭馆，与当前时刻不符。2026年秋假公告另列周一常规闭馆。"
+      ],
+      "needs_recheck_fields": [
+        "lunch_reopening",
+        "holiday_lunch_open",
+        "lunar_eve_closed"
+      ],
+      "tags": [
+        "中国船政文化博物馆",
+        "China Shipbuilding Culture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.shipbuilding_school_group",
+      "domain": "booking_rules",
+      "subtopic": "shipbuilding_school_group",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国船政文化博物馆 学生团预约和讲解",
+      "title_en": "School group bookings at China Shipbuilding Culture Museum",
+      "summary_zh": "馆方建议提前预约，现行导览列讲解服务每场200元。2024年附录曾列中小学生和未成年人团队提前三天预约并提供免费讲解。学生团是否仍享该政策，须向馆方确认。",
+      "summary_en": "The museum recommends advance booking and lists guided tours at RMB 200 per session. A 2024 guide listed free tours for school and minor groups booked three days ahead. Confirm whether that exception still applies.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "学生团预约和讲解",
+        "conditions": [
+          "中国船政文化博物馆 学生团预约和讲解"
+        ],
+        "limitations": [
+          "不保证前一天预约成功或学生团免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向馆方核查学生团预约提前量。",
+        "确认费用和是否仍有学生团免费安排。"
+      ],
+      "actionable_steps_en": [
+        "Confirm how far ahead a school group must book.",
+        "Ask about the fee and any current school-group exemption."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证前一天预约成功或学生团免费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国船政文化博物馆",
+        "venue_en": "China Shipbuilding Culture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国船政文化博物馆 学生团预约和讲解",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": "2024-06-30"
+          }
+        ],
+        "school_advance_days": null,
+        "group_advance_days": null,
+        "school_guide_free": null,
+        "guide_fee_cny_per_session": 200
+      },
+      "sources": [
+        {
+          "url": "https://www.fjczwh.com/Home/Visit?id=museum",
+          "publisher": "中国船政文化景区",
+          "tier": "S1",
+          "excerpt": "中国船政文化博物馆导览列免费参观、建议提前预约、09:00至17:00开放、16:30停入，讲解200元每场。"
+        },
+        {
+          "url": "https://fzwb.fuzhou.gov.cn/zwgk/zcwj/202407/P020250106539938522698.pdf#page=183",
+          "publisher": "福州市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "中小学生、未成年人团队参观提前三天预约"
+        }
+      ],
+      "conflicts": [
+        "2024年附录列学生团提前三天和免费讲解。景区现行导览列讲解200元每场、建议提前预约，未重申学生团免费。"
+      ],
+      "needs_recheck_fields": [
+        "school_advance_days",
+        "school_guide_free",
+        "group_advance_days"
+      ],
+      "tags": [
+        "中国船政文化博物馆",
+        "China Shipbuilding Culture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.mawei_submarine",
+      "domain": "booking_rules",
+      "subtopic": "mawei_submarine",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "马尾中国船政文化景区 退役潜艇登艇指南",
+      "title_en": "Submarine visit instructions at Mawei Shipbuilding Culture Scenic Area",
+      "summary_zh": "马尾中国船政文化景区潜艇登艇需提前在“船政文化”小程序预约购票。2026年10月试运营消息另列福州日报微信公众号回复“潜艇参观”可查购票方式和参观指南。",
+      "summary_en": "Book submarine admission in advance through the 船政文化 mini-program. The October 2026 trial notice also directs visitors to send 潜艇参观 to Fuzhou Daily’s WeChat account for instructions.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "退役潜艇登艇指南",
+        "conditions": [
+          "马尾中国船政文化景区 退役潜艇登艇指南"
+        ],
+        "limitations": [
+          "按所选日期核对预约及登艇条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在船政文化小程序预约潜艇参观。",
+        "按试运营消息可向福州日报微信公众号回复“潜艇参观”查询指南。"
+      ],
+      "actionable_steps_en": [
+        "Book the submarine visit via 船政文化.",
+        "For instructions, the trial notice lists 潜艇参观 as the keyword for Fuzhou Daily’s WeChat account."
+      ],
+      "pitfalls_or_warnings": [
+        "按所选日期核对预约及登艇条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "马尾中国船政文化景区",
+        "venue_en": "Mawei Shipbuilding Culture Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "马尾中国船政文化景区 退役潜艇登艇指南",
+        "notice_date": "2026-10-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-20",
+            "page_date": "2026-10-20"
+          },
+          {
+            "notice_date": null,
+            "page_date": "2026-12-01"
+          }
+        ],
+        "trial_notice": "2026-10-20",
+        "guide_channel": "福州日报微信公众号",
+        "keyword": "潜艇参观",
+        "booking_channel": "船政文化小程序"
+      },
+      "sources": [
+        {
+          "url": "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202610/t20261020_5383679.htm",
+          "publisher": "福州市人民政府",
+          "tier": "S1",
+          "excerpt": "后台回复“潜艇参观”"
+        },
+        {
+          "url": "https://www.mawei.gov.cn/xjwz/zwgk/zfxxgkzdgz/ggtywh/gyxwhfwhdjtyss/202612/t20261201_5398495.htm",
+          "publisher": "福州市马尾区人民政府",
+          "tier": "S1",
+          "excerpt": "潜艇参观需在船政文化小程序提前预约购票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "马尾中国船政文化景区",
+        "Mawei Shipbuilding Culture Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.lanes_guide_booking",
+      "domain": "booking_rules",
+      "subtopic": "lanes_guide_booking",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三坊七巷 讲解预约入口",
+      "title_en": "Booking a guided visit at Three Lanes and Seven Alleys",
+      "summary_zh": "通过“三坊七巷官方旅游平台”小程序查自助购票和讲解预约。按想去的故居或景点确认各自票种和时间。",
+      "summary_en": "Use the Three Lanes and Seven Alleys official mini program for ticketing and guide reservations. Check ticket types and times for each residence or site you plan to visit.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "讲解预约入口",
+        "conditions": [
+          "三坊七巷 讲解预约入口"
+        ],
+        "limitations": [
+          "平台提供预约入口，具体开放日期及外语讲解以当期页面为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过“三坊七巷官方旅游平台”小程序查自助购票和讲解预约。",
+        "按想去的故居或景点确认各自票种和时间。"
+      ],
+      "actionable_steps_en": [
+        "Use the Three Lanes and Seven Alleys official mini program for ticketing and guide reservations.",
+        "Check ticket types and times for each residence or site you plan to visit."
+      ],
+      "pitfalls_or_warnings": [
+        "平台提供预约入口，具体开放日期及外语讲解以当期页面为准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "三坊七巷",
+        "venue_en": "Three Lanes and Seven Alleys",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "三坊七巷 讲解预约入口",
+        "notice_date": "2026-05-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-05-13",
+            "page_date": "2026-05-13"
+          }
+        ],
+        "platform_zh": "三坊七巷官方旅游平台",
+        "guide_booking": true
+      },
+      "sources": [
+        {
+          "url": "https://gzw.fuzhou.gov.cn/zwgk/gqfc/202605/t20260513_5321458.htm",
+          "publisher": "福州市国资委",
+          "tier": "S1",
+          "excerpt": "集自助购票、讲解预约、交通接驳等功能于一体"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "三坊七巷",
+        "Three Lanes and Seven Alleys"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.gushan_exhibition",
+      "domain": "booking_rules",
+      "subtopic": "gushan_exhibition",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "鼓山旅游景区 松涛楼里哪个展馆要预约",
+      "title_en": "Exhibitions in Songtao Tower at Gushan Scenic Area",
+      "summary_zh": "鼓山摩崖石刻展示馆和新时代党建联盟生活馆同在松涛楼。景区答复明确后者需要预约，前者请另查当日参观条件。",
+      "summary_en": "Songtao Tower houses both the cliff inscription exhibition and the Party alliance activity hall. The scenic area specifies a booking for the latter. Check same-day conditions for the inscription exhibition separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "松涛楼里哪个展馆要预约",
+        "conditions": [
+          "鼓山旅游景区 松涛楼里哪个展馆要预约"
+        ],
+        "limitations": [
+          "只确认两馆位置和明确列出的预约要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鼓山摩崖石刻展示馆和新时代党建联盟生活馆同在松涛楼。",
+        "景区答复明确后者需要预约，前者请另查当日参观条件。"
+      ],
+      "actionable_steps_en": [
+        "Songtao Tower houses both the cliff inscription exhibition and the Party alliance activity hall.",
+        "The scenic area specifies a booking for the latter. Check same-day conditions for the inscription exhibition separately."
+      ],
+      "pitfalls_or_warnings": [
+        "只确认两馆位置和明确列出的预约要求。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鼓山旅游景区",
+        "venue_en": "Gushan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "鼓山旅游景区 松涛楼里哪个展馆要预约",
+        "notice_date": "2026-02-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-02-09",
+            "page_date": "2026-02-09"
+          }
+        ],
+        "building": "松涛楼",
+        "booking_required_for": "新时代党建联盟生活馆"
+      },
+      "sources": [
+        {
+          "url": "https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/rwls/202602/t20260209_5283382.htm",
+          "publisher": "福州市鼓岭旅游度假区管理委员会",
+          "tier": "S1",
+          "excerpt": "新时代党建联盟生活馆（松涛楼，需预约）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "鼓山旅游景区",
+        "Gushan Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.jzg_winter_fare",
+      "domain": "booking_rules",
+      "subtopic": "jzg_winter_fare",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "九寨沟景区 淡季门票与观光车和保险",
+      "title_en": "Winter admission, bus and insurance at Jiuzhaigou Valley",
+      "summary_zh": "淡季景区门票和观光车票分别为每人80元。另列每人10元保险费，按个人意愿选择。",
+      "summary_en": "Winter admission and the sightseeing bus are each 80 yuan per person. The separate 10-yuan insurance charge is optional.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "淡季门票与观光车和保险",
+        "conditions": [
+          "九寨沟景区 淡季门票与观光车和保险"
+        ],
+        "limitations": [
+          "限2026年11月16日至2027年3月31日公告所列普通票价，优惠另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "淡季景区门票和观光车票分别为每人80元。",
+        "另列每人10元保险费，按个人意愿选择。"
+      ],
+      "actionable_steps_en": [
+        "Winter admission and the sightseeing bus are each 80 yuan per person.",
+        "The separate 10-yuan insurance charge is optional."
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年11月16日至2027年3月31日公告所列普通票价，优惠另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九寨沟景区",
+        "venue_en": "Jiuzhaigou Valley",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九寨沟景区 淡季门票与观光车和保险",
+        "notice_date": "2026-11-05",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-05",
+            "page_date": "2026-11-05"
+          }
+        ],
+        "effective_from": "2026-11-16",
+        "effective_through": "2027-03-31",
+        "entry_cny": 80,
+        "bus_cny": 80,
+        "optional_insurance_cny": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuzhai.com/intelligent-service/test/11504-2026-11-05-09-00-20",
+          "publisher": "九寨沟风景名胜区管理局",
+          "tier": "S1",
+          "excerpt": "保险费：10元/人，自愿购买"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "九寨沟景区",
+        "Jiuzhaigou Valley"
+      ]
+    },
+    {
+      "id": "cdx_a93.booking_rules.jzg_no_stay",
+      "domain": "booking_rules",
+      "subtopic": "jzg_no_stay",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "九寨沟景区 淡季连游两日住哪里",
+      "title_en": "Overnight stays during winter at Jiuzhaigou Valley",
+      "summary_zh": "淡季游览时不能在景区内过夜，住宿请选沟外。闭园时间为18时，请预留出园时间。",
+      "summary_en": "Overnight stays inside the scenic area are prohibited. Book accommodation outside the valley. The park closes at 6 pm. Allow time to leave before closing.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "淡季连游两日住哪里",
+        "conditions": [
+          "九寨沟景区 淡季连游两日住哪里"
+        ],
+        "limitations": [
+          "限2026年11月16日至2027年3月31日公告，次日入园资格及票务另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "淡季游览时不能在景区内过夜，住宿请选沟外。",
+        "闭园时间为18时，请预留出园时间。"
+      ],
+      "actionable_steps_en": [
+        "Overnight stays inside the scenic area are prohibited. Book accommodation outside the valley.",
+        "The park closes at 6 pm. Allow time to leave before closing."
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年11月16日至2027年3月31日公告，次日入园资格及票务另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九寨沟景区",
+        "venue_en": "Jiuzhaigou Valley",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九寨沟景区 淡季连游两日住哪里",
+        "notice_date": "2026-11-05",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-05",
+            "page_date": "2026-11-05"
+          }
+        ],
+        "effective_from": "2026-11-16",
+        "effective_through": "2027-03-31",
+        "overnight_allowed": false,
+        "closing": "18:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuzhai.com/intelligent-service/test/11504-2026-11-05-09-00-20",
+          "publisher": "九寨沟风景名胜区管理局",
+          "tier": "S1",
+          "excerpt": "严禁在景区内住宿"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "九寨沟景区",
+        "Jiuzhaigou Valley"
+      ]
+    }
+  ]
+}

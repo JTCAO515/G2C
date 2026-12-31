@@ -1,0 +1,736 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave32-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t33.transport.cz_time",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "常州地铁延误超时",
+      "title_en": "Changzhou metro timeout",
+      "summary_zh": "常州轨交进付费区后有效120分钟。超时加收线网最高单程票价，不可抗力或轨交原因除外。",
+      "summary_en": "Changzhou allows 120 minutes inside the paid zone. A network maximum fare surcharge applies except for force majeure or metro causes.",
+      "applicability": {
+        "who": "常州地铁旅客",
+        "when": "常州地铁延误超时",
+        "conditions": [
+          "常州轨交进付费区后有效120分钟"
+        ],
+        "limitations": [
+          "不预判责任"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核进站时间",
+        "向站务说明故障"
+      ],
+      "actionable_steps_en": [
+        "Check entry time",
+        "Report disruption"
+      ],
+      "pitfalls_or_warnings": [
+        "不预判责任"
+      ],
+      "structured_facts": {
+        "scope": "常州轨交进付费区后有效120分钟",
+        "rule": "超时加收线网最高单程票价，不可抗力或轨交原因除外"
+      },
+      "sources": [
+        {
+          "url": "https://www.changzhou.gov.cn/gi_news/779167713679032",
+          "publisher": "常州市交通运输局",
+          "tier": "S1",
+          "excerpt": "常州轨交进付费区后有效120分钟。超时加收线网最高单程票价，不可抗力或轨交原因除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "常州地铁",
+        "超时"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.cz_ref",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "常州不用的单程票能异站退吗",
+      "title_en": "Unused Changzhou tickets",
+      "summary_zh": "单程票仅购买当日在购买站进站。未用可当日到任一站退，隔日作废。",
+      "summary_en": "Enter only at the purchase station that day. Refund unused tickets at any station that day. They expire overnight.",
+      "applicability": {
+        "who": "常州地铁旅客",
+        "when": "常州不用的单程票能异站退吗",
+        "conditions": [
+          "单程票仅购买当日在购买站进站"
+        ],
+        "limitations": [
+          "不保证延期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购票日",
+        "找站务退票"
+      ],
+      "actionable_steps_en": [
+        "Check date",
+        "Ask staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证延期"
+      ],
+      "structured_facts": {
+        "scope": "单程票仅购买当日在购买站进站",
+        "rule": "未用可当日到任一站退，隔日作废"
+      },
+      "sources": [
+        {
+          "url": "https://www.changzhou.gov.cn/gi_news/779167713679032",
+          "publisher": "常州市交通运输局",
+          "tier": "S1",
+          "excerpt": "单程票仅购买当日在购买站进站。未用可当日到任一站退，隔日作废。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "常州地铁",
+        "单程票"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.cz_fail",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "常州突发故障退票",
+      "title_en": "Changzhou disruption refund",
+      "summary_zh": "故障或突发事件致轨道交通不能正常运行时受影响乘客可退。7日内到任一站按当次购票金额办理。",
+      "summary_en": "Affected riders may claim the trip fare at any station within seven days of a service failure or emergency.",
+      "applicability": {
+        "who": "常州地铁旅客",
+        "when": "常州突发故障退票",
+        "conditions": [
+          "故障或突发事件致轨道交通不能正常运行时受影响乘客可退"
+        ],
+        "limitations": [
+          "不承诺自动到账"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留行程记录",
+        "找站务核实"
+      ],
+      "actionable_steps_en": [
+        "Keep trip record",
+        "Check with staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺自动到账"
+      ],
+      "structured_facts": {
+        "scope": "故障或突发事件致轨道交通不能正常运行时受影响乘客可退",
+        "rule": "7日内到任一站按当次购票金额办理"
+      },
+      "sources": [
+        {
+          "url": "https://www.changzhou.gov.cn/gi_news/779167713679032",
+          "publisher": "常州市交通运输局",
+          "tier": "S1",
+          "excerpt": "故障或突发事件致轨道交通不能正常运行时受影响乘客可退。7日内到任一站按当次购票金额办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "常州地铁",
+        "故障退票"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.cz_receipt",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "常州电子票与储值卡发票",
+      "title_en": "Changzhou metro receipts",
+      "summary_zh": "电子车票凭行程记录领发票。NFC模拟卡和储值票在购买或充值时领取。",
+      "summary_en": "Use trip records for electronic tickets. NFC simulated cards and stored value tickets use purchase or top-up receipts.",
+      "applicability": {
+        "who": "常州地铁旅客",
+        "when": "常州电子票与储值卡发票",
+        "conditions": [
+          "电子车票凭行程记录领发票"
+        ],
+        "limitations": [
+          "不承诺补开"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核支付方式",
+        "留对应记录"
+      ],
+      "actionable_steps_en": [
+        "Check medium",
+        "Keep relevant record"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺补开"
+      ],
+      "structured_facts": {
+        "scope": "电子车票凭行程记录领发票",
+        "rule": "NFC模拟卡和储值票在购买或充值时领取"
+      },
+      "sources": [
+        {
+          "url": "https://www.changzhou.gov.cn/gi_news/779167713679032",
+          "publisher": "常州市交通运输局",
+          "tier": "S1",
+          "excerpt": "电子车票凭行程记录领发票。NFC模拟卡和储值票在购买或充值时领取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "常州地铁",
+        "电子车票"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.nj_ticket",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南京单程票过闸失败",
+      "title_en": "Nanjing gate failure",
+      "summary_zh": "南京地铁单程票验票未进闸可在验票后20分钟内同站免费进站。超时作废回收，无进出站信息的未用票才可按当日原站退票。",
+      "summary_en": "After validation without entry, retry at the same station within 20 minutes. Later the ticket expires. Unused tickets with no records qualify for same-day refunds at the seller.",
+      "applicability": {
+        "who": "南京地铁旅客",
+        "when": "南京单程票过闸失败",
+        "conditions": [
+          "南京地铁单程票验票未进闸可在验票后20分钟内同站免费进站"
+        ],
+        "limitations": [
+          "不保证退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核验票时刻",
+        "找问询处"
+      ],
+      "actionable_steps_en": [
+        "Check validation time",
+        "Ask staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证退款"
+      ],
+      "structured_facts": {
+        "scope": "南京地铁单程票验票未进闸可在验票后20分钟内同站免费进站",
+        "rule": "超时作废回收，无进出站信息的未用票才可按当日原站退票"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/zwgk/gzk/202310/t20231012_4030065.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "南京地铁单程票验票未进闸可在验票后20分钟内同站免费进站。超时作废回收，无进出站信息的未用票才可按当日原站退票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南京地铁",
+        "单程票"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.nj_bus",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南京公交刷卡机故障",
+      "title_en": "Nanjing bus reader failure",
+      "summary_zh": "南京公交规则列行驶中车载刷卡设备故障时出示乘车卡可免费乘车。无人售票车正常投币不找零。",
+      "summary_en": "If the bus card reader fails while the bus is in service, show your transit card to ride free. On buses without a conductor, normal cash payments receive no change.",
+      "applicability": {
+        "who": "南京公交旅客",
+        "when": "南京公交刷卡机故障",
+        "conditions": [
+          "南京公交规则列行驶中车载刷卡设备故障时出示乘车卡可免费乘车"
+        ],
+        "limitations": [
+          "不套手机故障"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请司机核设备",
+        "出示乘车卡"
+      ],
+      "actionable_steps_en": [
+        "Ask driver to verify",
+        "Show card"
+      ],
+      "pitfalls_or_warnings": [
+        "不套手机故障"
+      ],
+      "structured_facts": {
+        "scope": "南京公交规则列行驶中车载刷卡设备故障时出示乘车卡可免费乘车",
+        "rule": "无人售票车正常投币不找零"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/zwgk/gzk/202310/t20231012_4030065.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "南京公交规则列行驶中车载刷卡设备故障时出示乘车卡可免费乘车。无人售票车正常投币不找零。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南京公交",
+        "乘车卡"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.tc_card",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "太仓分段公交漏刷实体卡",
+      "title_en": "Taicang missed tap",
+      "summary_zh": "太仓梯形票价前门上后门下，随上下车刷两次。实体卡漏刷下车时下次上车按前次上车站到终点补扣。",
+      "summary_en": "Tap at the front on boarding and at the rear on exit. Missed card exits trigger a charge to the previous route’s terminus on the next boarding.",
+      "applicability": {
+        "who": "太仓公交旅客",
+        "when": "太仓分段公交漏刷实体卡",
+        "conditions": [
+          "太仓梯形票价前门上后门下，随上下车刷两次"
+        ],
+        "limitations": [
+          "不猜费用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查前次行程",
+        "核补扣"
+      ],
+      "actionable_steps_en": [
+        "Check previous trip",
+        "Review adjustment"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜费用"
+      ],
+      "structured_facts": {
+        "scope": "太仓梯形票价前门上后门下，随上下车刷两次",
+        "rule": "实体卡漏刷下车时下次上车按前次上车站到终点补扣"
+      },
+      "sources": [
+        {
+          "url": "https://www.taicang.gov.cn/taicang/jtgg/202307/47a33e352496437faebbf6a09df0525a.shtml",
+          "publisher": "太仓市政府",
+          "tier": "S1",
+          "excerpt": "太仓梯形票价前门上后门下，随上下车刷两次。实体卡漏刷下车时下次上车按前次上车站到终点补扣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "太仓公交",
+        "梯形票价"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.tc_qr",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "太仓漏扫下车码后还能坐车吗",
+      "title_en": "Taicang QR exit omission",
+      "summary_zh": "分段公交忘扫下车码，72小时后按上车站到终点补扣。补扣未完成前仍可扫码乘车。",
+      "summary_en": "A missed exit scan triggers a charge to the terminus after 72 hours. The code remains usable before adjustment.",
+      "applicability": {
+        "who": "太仓公交旅客",
+        "when": "太仓漏扫下车码后还能坐车吗",
+        "conditions": [
+          "分段公交忘扫下车码，72小时后按上车站到终点补扣"
+        ],
+        "limitations": [
+          "不保证免扣"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查订单",
+        "核扣款"
+      ],
+      "actionable_steps_en": [
+        "Check trip",
+        "Review charge"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免扣"
+      ],
+      "structured_facts": {
+        "scope": "分段公交忘扫下车码，72小时后按上车站到终点补扣",
+        "rule": "补扣未完成前仍可扫码乘车"
+      },
+      "sources": [
+        {
+          "url": "https://www.taicang.gov.cn/taicang/jtgg/202307/47a33e352496437faebbf6a09df0525a.shtml",
+          "publisher": "太仓市政府",
+          "tier": "S1",
+          "excerpt": "分段公交忘扫下车码，72小时后按上车站到终点补扣。补扣未完成前仍可扫码乘车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "太仓公交",
+        "乘车码"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.tc_group",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "太仓同行人共用一部手机",
+      "title_en": "Shared phone on Taicang buses",
+      "summary_zh": "分段公交同机同站不支持连续刷码，一部手机只供一人。可准备多张卡或现金，分段车不支持银联闪付和云闪付。",
+      "summary_en": "One phone serves one rider. Repeated scans at the same stop are unavailable. Bring separate cards or cash. UnionPay QuickPass is excluded on these buses.",
+      "applicability": {
+        "who": "太仓公交旅客",
+        "when": "太仓同行人共用一部手机",
+        "conditions": [
+          "分段公交同机同站不支持连续刷码，一部手机只供一人"
+        ],
+        "limitations": [
+          "不推广全城"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认票制",
+        "分开支付"
+      ],
+      "actionable_steps_en": [
+        "Check fare type",
+        "Pay separately"
+      ],
+      "pitfalls_or_warnings": [
+        "不推广全城"
+      ],
+      "structured_facts": {
+        "scope": "分段公交同机同站不支持连续刷码，一部手机只供一人",
+        "rule": "可准备多张卡或现金，分段车不支持银联闪付和云闪付"
+      },
+      "sources": [
+        {
+          "url": "https://www.taicang.gov.cn/taicang/jtgg/202307/47a33e352496437faebbf6a09df0525a.shtml",
+          "publisher": "太仓市政府",
+          "tier": "S1",
+          "excerpt": "分段公交同机同站不支持连续刷码，一部手机只供一人。可准备多张卡或现金，分段车不支持银联闪付和云闪付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "太仓公交",
+        "分段计价"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.cross",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "suzhou",
+        "shanghai",
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海公交码跨城优惠",
+      "title_en": "Shanghai QR outside Shanghai",
+      "summary_zh": "苏州政府2025年10月试运行通知列上海公共交通乘车码可用于苏州、常州和昆山市区公交。异地扫码暂不享当地票价折扣及换乘优惠。",
+      "summary_en": "The October 2025 trial notice lists Shanghai’s public transport code for city buses in Suzhou, Changzhou and Kunshan. Local fare discounts and transfer benefits were unavailable for cross-city scans under that notice.",
+      "applicability": {
+        "who": "上海公共交通乘车码旅客",
+        "when": "上海公交码跨城优惠",
+        "conditions": [
+          "上海公共交通乘车码可用于苏州常州昆山市区公交"
+        ],
+        "limitations": [
+          "不推地铁"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核公交线路",
+        "查看实际扣款"
+      ],
+      "actionable_steps_en": [
+        "Check bus route",
+        "Review fare"
+      ],
+      "pitfalls_or_warnings": [
+        "不推地铁"
+      ],
+      "structured_facts": {
+        "scope": "上海公共交通乘车码可用于苏州常州昆山市区公交",
+        "rule": "异地扫码暂不享当地票价折扣及换乘优惠"
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202510/bd01addb8710410da4e126d3e3753491.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "上海公共交通乘车码可用于苏州常州昆山市区公交。"
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/jtcx/202510/673eaf5a96604fed8adb358907275c5f.shtml",
+          "publisher": "苏州市政府",
+          "tier": "S1",
+          "excerpt": "异地扫码暂不享当地票价折扣及换乘优惠。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海公共交通乘车码",
+        "苏周到"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.sz_miss",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳试点公交漏刷次数",
+      "title_en": "Shenzhen missed exit charges",
+      "summary_zh": "深圳通试点公交漏刷下车在下次乘车自动补扣。前三次按最低票价，超过三次取上车点至起止站票价较大值。",
+      "summary_en": "The pilot charges missed exits on the next ride. The first three use the minimum fare. Later cases use the higher fare to either terminus.",
+      "applicability": {
+        "who": "深圳通旅客",
+        "when": "深圳试点公交漏刷次数",
+        "conditions": [
+          "深圳通试点公交漏刷下车在下次乘车自动补扣"
+        ],
+        "limitations": [
+          "不猜统计周期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核试点车辆",
+        "问深圳通核记录"
+      ],
+      "actionable_steps_en": [
+        "Check pilot route",
+        "Ask Shenzhen Tong"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜统计周期"
+      ],
+      "structured_facts": {
+        "scope": "深圳通试点公交漏刷下车在下次乘车自动补扣",
+        "rule": "前三次按最低票价，超过三次取上车点至起止站票价较大值"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/ztfw/jtly/wyw_184784/ywzsk_184570/content/post_12769638.html",
+          "publisher": "深圳市政府",
+          "tier": "S1",
+          "excerpt": "深圳通试点公交漏刷下车在下次乘车自动补扣。前三次按最低票价，超过三次取上车点至起止站票价较大值。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳通",
+        "上下车扫码"
+      ]
+    },
+    {
+      "id": "cdx_t33.transport.sz_union",
+      "domain": "transport",
+      "subtopic": "fare_media",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳试点公交上车扣全程",
+      "title_en": "Shenzhen UnionPay fare adjustment",
+      "summary_zh": "深圳上下车刷卡试点银联卡上车扣全程。到站核算后退多扣部分，优惠看银联卡活动。",
+      "summary_en": "Pilot buses charge the full route on UnionPay at boarding. Excess is returned after exit calculation. Discounts depend on card campaigns.",
+      "applicability": {
+        "who": "深圳公交旅客",
+        "when": "深圳试点公交上车扣全程",
+        "conditions": [
+          "深圳上下车刷卡试点银联卡上车扣全程"
+        ],
+        "limitations": [
+          "不保证到账时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下车刷同卡",
+        "对账"
+      ],
+      "actionable_steps_en": [
+        "Tap out with the same card",
+        "Review charges"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证到账时间"
+      ],
+      "structured_facts": {
+        "scope": "深圳上下车刷卡试点银联卡上车扣全程",
+        "rule": "到站核算后退多扣部分，优惠看银联卡活动"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/ztfw/jtly/wyw_184784/ywzsk_184570/content/post_12769638.html",
+          "publisher": "深圳市政府",
+          "tier": "S1",
+          "excerpt": "深圳上下车刷卡试点银联卡上车扣全程。到站核算后退多扣部分，优惠看银联卡活动。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "深圳公交",
+        "银联卡"
+      ]
+    }
+  ]
+}

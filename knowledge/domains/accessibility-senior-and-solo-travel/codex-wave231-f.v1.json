@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave231-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f231.accessibility_senior_solo.shapotou-lesson",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "shapotou_lesson",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "沙坡头",
+        "Shapotou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沙坡头｜学生治沙研学体验",
+      "title_en": "Shapotou · Desert field study",
+      "summary_zh": "国家林草局报道中卫沙坡头学生研学包括沙漠徒步和扎草方格。家庭行程可向景区询问课程形式及体力要求。",
+      "summary_en": "A forestry authority report describes desert walking and straw-grid making by students at Shapotou. Ask about family access and walking requirements.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "沙坡头｜学生治沙研学体验",
+          "报道列徒步及扎草方格"
+        ],
+        "limitations": [
+          "2024年学生团活动实例，不能当作家庭常规开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这项课程接受家庭报名吗？",
+        "2024年学生团活动实例，不能当作家庭常规开放。"
+      ],
+      "actionable_steps_en": [
+        "Can families book this activity?",
+        "Show staff in Chinese: \"这项课程接受家庭报名吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "2024年学生团活动实例，不能当作家庭常规开放。"
+      ],
+      "structured_facts": {
+        "scope": "沙坡头｜学生治沙研学体验",
+        "details": [
+          "报道列徒步及扎草方格",
+          "家庭参与另核"
+        ],
+        "show_staff_zh": "这项课程接受家庭报名吗？",
+        "staff_question_en": "Can families book this activity?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/c/www/xxgcjqmtgz/566273.jhtml",
+          "publisher": "国家林业和草原局",
+          "excerpt": "中学生在宁夏中卫沙坡头景区参加沙漠徒步、扎草方格研学活动。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f231.accessibility_senior_solo.goji-family",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "goji_family",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "中宁舟塔",
+        "Zhouting, Zhongning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中宁舟塔｜采摘与种植科普",
+      "title_en": "Zhouta, Zhongning · Goji picking and learning",
+      "summary_zh": "文旅部2022年中宁研学路线将舟塔特色枸杞采摘园定位于舟塔乡上桥村。园内设采摘体验园和种植科普园，出发前核实采摘季和参观安排。",
+      "summary_en": "The ministry’s 2022 guide places the Zhouta goji picking garden in Shangqiao Village, Zhouta Township, Zhongning. The site has separate picking and cultivation education areas. Confirm access and seasonal dates.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "中宁舟塔｜采摘与种植科普",
+          "舟塔乡上桥村的舟塔特色枸杞采摘园"
+        ],
+        "limitations": [
+          "不承诺当季可采摘或可直接入园。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "孩子可以参加哪项科普体验？",
+        "不承诺当季可采摘或可直接入园。"
+      ],
+      "actionable_steps_en": [
+        "Which educational activity can children join?",
+        "Confirm the picking season and access to the educational displays before visiting."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺当季可采摘或可直接入园。"
+      ],
+      "structured_facts": {
+        "scope": "中宁舟塔｜采摘与种植科普",
+        "details": [
+          "舟塔乡上桥村的舟塔特色枸杞采摘园",
+          "园内分设采摘体验园及种植科普园"
+        ],
+        "show_staff_zh": "孩子可以参加哪项科普体验？",
+        "staff_question_en": "Which educational activity can children join?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcszbwg2022/ningxia/detail/2022.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "舟塔特色枸杞采摘园位于舟塔乡上桥村，设立枸杞采摘体验园、认购园和枸杞种植科普园。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f231.accessibility_senior_solo.changtan-sketch",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "changtan_sketch",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "北长滩村",
+        "North Changtan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北长滩村｜亲子写生地点",
+      "title_en": "North Changtan · Family sketching",
+      "summary_zh": "文旅部线路列北长滩村临河的自驾车营地，介绍研学与写生活动。家庭想停留写生可先核对营地开放和使用条件。",
+      "summary_en": "The tourism guide lists a riverside campsite in North Changtan with educational visits and sketching. Check access and site rules before planning a family stop.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "北长滩村｜亲子写生地点",
+          "北长滩有临河自驾车营地"
+        ],
+        "limitations": [
+          "不推断可随意露营、进入临水区域或现场有课程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "今天能在营地安排写生活动吗？",
+        "不推断可随意露营、进入临水区域或现场有课程。"
+      ],
+      "actionable_steps_en": [
+        "Can we sketch at the campsite today?",
+        "Show staff in Chinese: \"今天能在营地安排写生活动吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不推断可随意露营、进入临水区域或现场有课程。"
+      ],
+      "structured_facts": {
+        "scope": "北长滩村｜亲子写生地点",
+        "details": [
+          "北长滩有临河自驾车营地",
+          "介绍列写生活动，使用条件另核"
+        ],
+        "show_staff_zh": "今天能在营地安排写生活动吗？",
+        "staff_question_en": "Can we sketch at the campsite today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3832.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "北长滩自驾车营地临河而建，可开展研学旅行、写生创作等活动。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

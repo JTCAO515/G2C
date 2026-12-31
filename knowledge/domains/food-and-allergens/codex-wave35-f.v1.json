@@ -1,0 +1,1012 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave35-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f36.food_and_allergens.four-flavours",
+      "tags": [
+        "开封鼓楼",
+        "Gulou, Kaifeng",
+        "四味菜",
+        "Four-flavour stew"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "开封鼓楼｜四味菜",
+      "title_en": "Gulou, Kaifeng · Four-flavour stew",
+      "summary_zh": "四味菜又称四味烩菜，以羊肉汤烩制焖牛脯、烧丸子、煨面筋和黄花菜。只挑牛肉和面筋仍接触羊肉汤。",
+      "summary_en": "The four-flavour stew uses lamb broth with beef brisket, meatballs, gluten and daylily. Selecting only beef and gluten does not avoid the broth.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "开封鼓楼 · 四味菜",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "丸子肉种待核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“汤底是羊肉汤吗？丸子用什么肉？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it lamb broth? What meat is in the balls?”",
+        "Show staff in Chinese: \"汤底是羊肉汤吗？丸子用什么肉？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "丸子肉种待核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "开封鼓楼",
+        "venue_or_area_en": "Gulou, Kaifeng",
+        "source_scope": "regional_example",
+        "item_zh": "四味菜",
+        "item_en": "Four-flavour stew",
+        "documented_components_zh": [
+          "四味菜又称四味烩菜，以羊肉汤烩制",
+          "四项为焖牛脯、烧丸子、煨面筋和黄花菜"
+        ],
+        "show_staff_zh": "汤底是羊肉汤吗？丸子用什么肉？",
+        "staff_question_en": "Is it lamb broth? What meat is in the balls?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "汤底是羊肉汤吗",
+          "丸子用什么肉"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html",
+          "tier": "S1",
+          "publisher": "开封市鼓楼区政府",
+          "excerpt": "四味菜又称四味烩菜，以羊肉汤烩制，四项为焖牛脯、烧丸子、煨面筋和黄花菜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.carp-noodles",
+      "tags": [
+        "开封鼓楼",
+        "Gulou, Kaifeng",
+        "鲤鱼焙面",
+        "Carp with fine noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "开封鼓楼｜鲤鱼焙面",
+      "title_en": "Gulou, Kaifeng · Carp with fine noodles",
+      "summary_zh": "由糖醋熘鱼和焙龙须面组合，焙面细如发丝，蓬松酥脆。",
+      "summary_en": "The Kaifeng dish combines sweet-and-sour carp with crisp, hair-thin dragon beard noodles. Check the noodle flour separately.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "开封鼓楼 · 鲤鱼焙面",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "面粉与油脂另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“焙面用什么面粉？鱼汁能另放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which flour is used for the noodles? Can the sweet-and-sour sauce be served separately?”",
+        "Show staff in Chinese: \"焙面用什么面粉？鱼汁能另放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "面粉与油脂另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "开封鼓楼",
+        "venue_or_area_en": "Gulou, Kaifeng",
+        "source_scope": "regional_example",
+        "item_zh": "鲤鱼焙面",
+        "item_en": "Carp with fine noodles",
+        "documented_components_zh": [
+          "由糖醋熘鱼和焙龙须面组合",
+          "焙面细如发丝，蓬松酥脆"
+        ],
+        "show_staff_zh": "焙面用什么面粉？鱼汁能另放吗？",
+        "staff_question_en": "What flour is in the noodles? Can the fish sauce be separate?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "焙面用什么面粉",
+          "鱼汁能另放吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html",
+          "tier": "S1",
+          "publisher": "开封市鼓楼区政府",
+          "excerpt": "由糖醋熘鱼和焙龙须面组合，焙面细如发丝，蓬松酥脆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.almond-drink",
+      "tags": [
+        "开封鼓楼",
+        "Gulou, Kaifeng",
+        "宫廷杏仁茶",
+        "Almond drink"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "开封鼓楼｜宫廷杏仁茶",
+      "title_en": "Gulou, Kaifeng · Almond drink",
+      "summary_zh": "底料以杏仁粉用沸水冲制，另加杏仁、花生、芝麻、玫瑰和桂花等。去掉配料仍有杏仁粉。",
+      "summary_en": "The base is almond powder brewed with boiling water. Additional toppings include almonds, peanuts, sesame, rose and osmanthus. Removing the toppings leaves the almond base.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "开封鼓楼 · 宫廷杏仁茶",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "杏仁品种及混料不明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“花生和芝麻是另加的吗？底粉有什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are peanuts and sesame added separately? What is in the base?”",
+        "Show staff in Chinese: \"花生和芝麻是另加的吗？底粉有什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "杏仁品种及混料不明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "开封鼓楼",
+        "venue_or_area_en": "Gulou, Kaifeng",
+        "source_scope": "regional_example",
+        "item_zh": "宫廷杏仁茶",
+        "item_en": "Almond drink",
+        "documented_components_zh": [
+          "底料以杏仁粉用沸水冲制",
+          "另加花生、芝麻、玫瑰和桂花等"
+        ],
+        "show_staff_zh": "花生和芝麻是另加的吗？底粉有什么？",
+        "staff_question_en": "Are peanuts and sesame added separately? What is in the base?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "花生和芝麻是另加的吗",
+          "底粉有什么"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html",
+          "tier": "S1",
+          "publisher": "开封市鼓楼区政府",
+          "excerpt": "底料以杏仁粉用沸水冲制，另加花生、芝麻、玫瑰和桂花等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.fried-jelly",
+      "tags": [
+        "开封鼓楼",
+        "Gulou, Kaifeng",
+        "炒凉粉",
+        "Fried starch jelly"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "开封鼓楼｜炒凉粉",
+      "title_en": "Gulou, Kaifeng · Fried starch jelly",
+      "summary_zh": "主要原料为红薯凉粉，炒制后外焦里嫩，有豆豉酱香。",
+      "summary_en": "Sweet potato jelly is stir-fried to a crisp exterior with a fermented bean aroma.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "开封鼓楼 · 炒凉粉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未列全部酱料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“用的是什么淀粉？豆豉酱和油里有肉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which starch is used? Is there meat in the sauce or oil?”",
+        "Show staff in Chinese: \"用的是什么淀粉？豆豉酱和油里有肉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列全部酱料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "开封鼓楼",
+        "venue_or_area_en": "Gulou, Kaifeng",
+        "source_scope": "regional_example",
+        "item_zh": "炒凉粉",
+        "item_en": "Fried starch jelly",
+        "documented_components_zh": [
+          "主要原料为红薯凉粉",
+          "炒制后外焦里嫩，有豆豉酱香"
+        ],
+        "show_staff_zh": "用的是什么淀粉？豆豉酱和油里有肉吗？",
+        "staff_question_en": "Which starch is used? Is there meat in the sauce or oil?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "用的是什么淀粉",
+          "豆豉酱和油里有肉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html",
+          "tier": "S1",
+          "publisher": "开封市鼓楼区政府",
+          "excerpt": "主要原料为红薯凉粉，炒制后外焦里嫩，有豆豉酱香。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.kangmo",
+      "tags": [
+        "开封鼓楼",
+        "Gulou, Kaifeng",
+        "羊肉炕馍",
+        "Lamb flatbread"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "开封鼓楼｜羊肉炕馍",
+      "title_en": "Gulou, Kaifeng · Lamb flatbread",
+      "summary_zh": "薄白面饼夹羊肉末，调味列葱末、盐和孜然。",
+      "summary_en": "Thin flour flatbread encloses minced lamb seasoned with scallion, salt and cumin.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "开封鼓楼 · 羊肉炕馍",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "调味可否调整未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“葱和孜然已经拌在羊肉里吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are scallion and cumin already mixed with the lamb?”",
+        "Show staff in Chinese: \"葱和孜然已经拌在羊肉里吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "调味可否调整未知。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "开封鼓楼",
+        "venue_or_area_en": "Gulou, Kaifeng",
+        "source_scope": "regional_example",
+        "item_zh": "羊肉炕馍",
+        "item_en": "Lamb flatbread",
+        "documented_components_zh": [
+          "薄白面饼夹羊肉末",
+          "调味列葱末、盐和孜然"
+        ],
+        "show_staff_zh": "葱和孜然已经拌在羊肉里吗？",
+        "staff_question_en": "Are scallion and cumin already mixed with the lamb?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "葱和孜然已经拌在羊肉里吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html",
+          "tier": "S1",
+          "publisher": "开封市鼓楼区政府",
+          "excerpt": "薄白面饼夹羊肉末，调味列葱末、盐和孜然。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.fusui-basket",
+      "tags": [
+        "崇左扶绥",
+        "Fusui, Chongzuo",
+        "扶绥簸箕宴",
+        "Fusui basket feast"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "崇左扶绥｜扶绥簸箕宴",
+      "title_en": "Fusui, Chongzuo · Fusui basket feast",
+      "summary_zh": "竹编簸箕盛五色糯米饭和糍粑，同盘另列香煎河鱼与野菜。",
+      "summary_en": "The bamboo platter pairs five-colour sticky rice and rice cakes with fried river fish and wild vegetables.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "崇左扶绥 · 扶绥簸箕宴",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不确定分盘和用油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“鱼能单独盛吗？糯米饭用什么油？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can the fish be served separately? What oil is used for the rice?”",
+        "Show staff in Chinese: \"鱼能单独盛吗？糯米饭用什么油？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不确定分盘和用油。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "崇左扶绥",
+        "venue_or_area_en": "Fusui, Chongzuo",
+        "source_scope": "regional_example",
+        "item_zh": "扶绥簸箕宴",
+        "item_en": "Fusui basket feast",
+        "documented_components_zh": [
+          "竹编簸箕盛五色糯米饭和糍粑",
+          "同盘另列香煎河鱼与野菜"
+        ],
+        "show_staff_zh": "鱼能单独盛吗？糯米饭用什么油？",
+        "staff_question_en": "Can the fish be served separately? What oil is used for the rice?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "鱼能单独盛吗",
+          "糯米饭用什么油"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangmen.gov.cn/bmpd/jmswhgdlytyj/zwgk/gzdt/content/post_3336585.html",
+          "tier": "S1",
+          "publisher": "江门市文化广电旅游体育局",
+          "excerpt": "竹编簸箕盛五色糯米饭和糍粑，同盘另列香煎河鱼与野菜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.fusui-roast",
+      "tags": [
+        "崇左扶绥",
+        "Fusui, Chongzuo",
+        "扶绥烤猪",
+        "Fusui roast pork"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "崇左扶绥｜扶绥烤猪",
+      "title_en": "Fusui, Chongzuo · Fusui roast pork",
+      "summary_zh": "当地示例为烤猪，外皮酥脆，另搭特制蘸酱，酱料细节未列。",
+      "summary_en": "The local roast pork has crisp skin and a house dipping sauce with unspecified ingredients.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "崇左扶绥 · 扶绥烤猪",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "仅限地方示例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“烤前腌料和蘸酱分别用什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What is in the marinade and the dipping sauce?”",
+        "Show staff in Chinese: \"烤前腌料和蘸酱分别用什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限地方示例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "崇左扶绥",
+        "venue_or_area_en": "Fusui, Chongzuo",
+        "source_scope": "regional_example",
+        "item_zh": "扶绥烤猪",
+        "item_en": "Fusui roast pork",
+        "documented_components_zh": [
+          "当地示例为烤猪，外皮酥脆",
+          "另搭特制蘸酱，酱料细节未列"
+        ],
+        "show_staff_zh": "烤前腌料和蘸酱分别用什么？",
+        "staff_question_en": "What is in the marinade and the dipping sauce?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "烤前腌料和蘸酱分别用什么"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangmen.gov.cn/bmpd/jmswhgdlytyj/zwgk/gzdt/content/post_3336585.html",
+          "tier": "S1",
+          "publisher": "江门市文化广电旅游体育局",
+          "excerpt": "当地示例为烤猪，外皮酥脆，另搭特制蘸酱，酱料细节未列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.ersi-base",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "饵丝",
+        "Tengchong ersi"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜饵丝",
+      "title_en": "Tengchong · Tengchong ersi",
+      "summary_zh": "当地大米经浸泡蒸煮舂捣揉制成丝，示例汤底用猪骨鸡骨，另加花生和肉丝。",
+      "summary_en": "Rice is soaked, steamed, pounded and kneaded into strands. The example uses pork and chicken bones for broth, plus peanuts and shredded meat. Avoiding pork requires checking the broth as well as the toppings.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 饵丝",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未确认每店汤底。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“饵丝是纯米做的吗？汤底有猪骨吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the strands made only of rice? Does the stock use pork bones?”",
+        "Show staff in Chinese: \"饵丝是纯米做的吗？汤底有猪骨吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认每店汤底。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "饵丝",
+        "item_en": "Tengchong ersi",
+        "documented_components_zh": [
+          "当地大米经浸泡蒸煮舂捣揉制成丝",
+          "示例汤底用猪骨鸡骨，另加花生和肉丝"
+        ],
+        "show_staff_zh": "饵丝是纯米做的吗？汤底有猪骨吗？",
+        "staff_question_en": "Are the strands made only of rice? Does the stock use pork bones?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "饵丝是纯米做的吗",
+          "汤底有猪骨吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/1015/5469333.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "当地大米经浸泡蒸煮舂捣揉制成丝，示例汤底用猪骨鸡骨，另加花生和肉丝。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.dagongjia",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "大加工",
+        "Historical dagongjia"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜大加工",
+      "title_en": "Tengchong · Historical dagongjia",
+      "summary_zh": "旧时腾冲国营食馆的大加工指饵丝，汤用大骨熬制，帽指浇头，当时用精肉。",
+      "summary_en": "Dagongjia was a name for ersi at a state-run eatery in Tengchong. It used bone stock. The term 帽 refers to the topping, then made with lean meat.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 大加工",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "历史做法，现售另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在的大加工还用骨汤和肉帽吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does today's version still use bone stock and a meat topping?”",
+        "Show staff in Chinese: \"现在的大加工还用骨汤和肉帽吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "历史做法，现售另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "大加工",
+        "item_en": "Historical dagongjia",
+        "documented_components_zh": [
+          "大加工是旧时国营食馆饵丝称呼",
+          "当时用大骨汤和精肉帽"
+        ],
+        "show_staff_zh": "现在的大加工还用骨汤和肉帽吗？",
+        "staff_question_en": "Does today's version still use bone stock and a meat topping?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "现在的大加工还用骨汤和肉帽吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/1015/5361843.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "大加工是旧时国营食馆饵丝称呼，当时用大骨汤和精肉帽。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.bobo",
+      "tags": [
+        "安顺镇宁",
+        "Zhenning, Anshun",
+        "镇宁波波糖",
+        "Zhenning bobo candy"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "安顺镇宁｜镇宁波波糖",
+      "title_en": "Zhenning, Anshun · Zhenning bobo candy",
+      "summary_zh": "铜仁网2022年转载贵州日报，称镇宁波波糖早期为白芝麻味，后来有绿茶、玫瑰及肉松等口味。礼盒逐款看标签。",
+      "summary_en": "A 2022 report describes the original white sesame flavour and later green tea, rose and meat floss varieties. Check each label in a gift box.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "安顺镇宁 · 镇宁波波糖",
+          "限2022年转载报道中的口味示例，实际配方以包装为准。"
+        ],
+        "limitations": [
+          "口味介绍不代替标签。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这盒有肉松味吗？各口味都含芝麻吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this box include meat floss? Does every flavour contain sesame?”",
+        "Show staff in Chinese: \"这盒有肉松味吗？各口味都含芝麻吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "口味介绍不代替标签。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "安顺镇宁",
+        "venue_or_area_en": "Zhenning, Anshun",
+        "source_scope": "regional_example",
+        "item_zh": "镇宁波波糖",
+        "item_en": "Zhenning bobo candy",
+        "documented_components_zh": [
+          "早期为白芝麻味",
+          "后来有绿茶、玫瑰及肉松等口味"
+        ],
+        "show_staff_zh": "这盒有肉松味吗？各口味都含芝麻吗？",
+        "staff_question_en": "Does this box include meat floss? Does every flavour contain sesame?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这盒有肉松味吗",
+          "各口味都含芝麻吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2022/0118/259447.shtml",
+          "tier": "S1",
+          "publisher": "铜仁网",
+          "excerpt": "早期为白芝麻味，后来有绿茶、玫瑰及肉松等口味。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.laosuiyuan",
+      "tags": [
+        "呼和浩特老绥元",
+        "Laosuiyuan, Hohhot",
+        "老绥元烧麦",
+        "Laosuiyuan shaomai"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特老绥元｜老绥元烧麦",
+      "title_en": "Laosuiyuan, Hohhot · Laosuiyuan shaomai",
+      "summary_zh": "品牌介绍曾研发低脂羊肉烧麦，另开发冷冻加热即食的预包装烧麦。",
+      "summary_en": "The profile mentions a lower-fat lamb shaomai and a separate range of frozen heat-and-serve packs.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "呼和浩特老绥元 · 老绥元烧麦",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "两种描述不能合并为同款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这包是羊肉款吗？需要怎样加热？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the lamb version? How do I heat it?”",
+        "Show staff in Chinese: \"这包是羊肉款吗？需要怎样加热？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "两种描述不能合并为同款。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "呼和浩特老绥元",
+        "venue_or_area_en": "Laosuiyuan, Hohhot",
+        "source_scope": "published_dish",
+        "item_zh": "老绥元烧麦",
+        "item_en": "Laosuiyuan shaomai",
+        "documented_components_zh": [
+          "品牌介绍曾研发低脂羊肉烧麦",
+          "另开发冷冻加热即食的预包装烧麦"
+        ],
+        "show_staff_zh": "这包是羊肉款吗？需要怎样加热？",
+        "staff_question_en": "Is this the lamb version? How do I heat it?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这包是羊肉款吗",
+          "需要怎样加热"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://nyncj.dg.gov.cn/zzzl/content/post_4524734.html",
+          "tier": "S1",
+          "publisher": "东莞市农业农村局",
+          "excerpt": "品牌介绍曾研发低脂羊肉烧麦，另开发冷冻加热即食的预包装烧麦。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f36.food_and_allergens.shaomai-supply",
+      "tags": [
+        "呼和浩特烧麦供货",
+        "Hohhot shaomai supply",
+        "烧麦馅与皮",
+        "Shaomai supply"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特烧麦供货｜烧麦馅与皮",
+      "title_en": "Hohhot shaomai supply · Shaomai supply",
+      "summary_zh": "锡林郭勒文明网转载的2023年报道列苏尼特右旗源玺源加工苏尼特羊肉，烧麦馅与面皮送往呼和浩特、包头等地餐饮企业。具体门店另核。",
+      "summary_en": "A 2023 report identifies a Sonid Right Banner supplier processing local lamb and shipping shaomai fillings and wrappers to restaurants in Hohhot and Baotou. Check the individual restaurant.",
+      "applicability": {
+        "who": "查核地方菜用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "呼和浩特烧麦供货 · 烧麦馅与皮",
+          "仅限2023年供应商报道，不代表每家门店。"
+        ],
+        "limitations": [
+          "未列具体接收门店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这家烧麦的馅和皮是自制还是外购？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are your filling and wrappers made here or supplied separately?”",
+        "Show staff in Chinese: \"这家烧麦的馅和皮是自制还是外购？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体接收门店。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "呼和浩特烧麦供货",
+        "venue_or_area_en": "Hohhot shaomai supply",
+        "source_scope": "regional_example",
+        "item_zh": "烧麦馅与皮",
+        "item_en": "Shaomai supply",
+        "documented_components_zh": [
+          "苏尼特右旗供货商加工苏尼特羊肉",
+          "馅与面皮送往呼和浩特、包头等地餐饮企业"
+        ],
+        "show_staff_zh": "这家烧麦的馅和皮是自制还是外购？",
+        "staff_question_en": "Are your filling and wrappers made here or supplied separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这家烧麦的馅和皮是自制还是外购"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://wenming.xlgl.gov.cn/wenming/xwzx/qxdt/b303301cc4fe4116abc555a8b224eb76/index.html",
+          "tier": "S1",
+          "publisher": "锡林郭勒文明网（转载锡林郭勒日报）",
+          "excerpt": "苏尼特右旗供货商加工苏尼特羊肉，馅与面皮送往呼和浩特、包头等地餐饮企业。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

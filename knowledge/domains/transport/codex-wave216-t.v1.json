@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave216-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t216.transport.airport_east",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌三峡机场到宜昌东站，在哪个汽车站下车",
+      "title_en": "Yichang airport bus to Yichang East railway station",
+      "summary_zh": "南航宜昌机场指南列进城巴士先到宜昌汽车客运中心站，再经五一广场和宜昌长途汽车客运站。湖北省交通运输厅把汽车客运中心站列在城东大道火车东站东侧。",
+      "summary_en": "China Southern lists the coach centre before Wuyi Square and the long-distance bus station. The provincial transport directory places the coach centre east of Yichang East railway station on Chengdong Avenue.",
+      "applicability": {
+        "who": "宜昌三峡机场旅客",
+        "when": "宜昌三峡机场到宜昌东站，在哪个汽车站下车",
+        "conditions": [
+          "南航宜昌机场指南列进城巴士先到宜昌汽车客运中心站，再经五一广场和宜昌长途汽车客运站"
+        ],
+        "limitations": [
+          "不能把两个汽车站混为一处，实际班次和停靠须当天确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向司机确认停靠汽车客运中心站",
+        "下车后按宜昌东站进站标识走"
+      ],
+      "actionable_steps_en": [
+        "Confirm the coach centre stop with the driver",
+        "Follow signs for Yichang East railway departures"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把两个汽车站混为一处，实际班次和停靠须当天确认"
+      ],
+      "structured_facts": {
+        "scope": "南航宜昌机场指南列进城巴士先到宜昌汽车客运中心站，再经五一广场和宜昌长途汽车客运站",
+        "rule": "湖北省交通运输厅把汽车客运中心站列在城东大道火车东站东侧",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/sg/zh/tourguide/airport_service/airports_info/domestic/1ch4oroj2mbqn.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航宜昌机场指南列进城巴士先到宜昌汽车客运中心站，再经五一广场和宜昌长途汽车客运站。"
+        },
+        {
+          "url": "https://jtt.hubei.gov.cn/zfxxgk/fdzdgknr/ggqsy/dlky/202410/t20241030_5392908.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "湖北省交通运输厅把汽车客运中心站列在城东大道火车东站东侧。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌三峡机场",
+        "宜昌汽车客运中心站",
+        "Yichang East"
+      ]
+    },
+    {
+      "id": "cdx_t216.transport.xinghan_start",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "去兴山，宜兴高铁的宜昌端是哪一站",
+      "title_en": "Yichang North or East for the Yichang–Xingshan high-speed line",
+      "summary_zh": "湖北省发改委通车说明列宜兴高铁起自宜昌北站，经夷陵区到兴山站。宜昌北至兴山最快30分钟是开通时公布的最快用时。",
+      "summary_en": "The provincial opening notice identifies Yichang North as the start of the line via Yiling to Xingshan. Thirty minutes was the fastest journey quoted at opening.",
+      "applicability": {
+        "who": "宜兴高铁旅客",
+        "when": "去兴山，宜兴高铁的宜昌端是哪一站",
+        "conditions": [
+          "湖北省发改委通车说明列宜兴高铁起自宜昌北站，经夷陵区到兴山站"
+        ],
+        "limitations": [
+          "不能把最快用时当作每班时长，也不能据线路起点推断所有车次停站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在铁路12306核对车票上的出发站",
+        "若人在宜昌东站，另留换站时间"
+      ],
+      "actionable_steps_en": [
+        "Check the departure station on your 12306 ticket",
+        "Allow time to change stations if you are at Yichang East"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把最快用时当作每班时长，也不能据线路起点推断所有车次停站"
+      ],
+      "structured_facts": {
+        "scope": "湖北省发改委通车说明列宜兴高铁起自宜昌北站，经夷陵区到兴山站",
+        "rule": "宜昌北至兴山最快30分钟是开通时公布的最快用时",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgw.hubei.gov.cn/gzjj/dtyw/tpxw/202610/t20261008_6027654.shtml",
+          "publisher": "湖北省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "湖北省发改委通车说明列宜兴高铁起自宜昌北站，经夷陵区到兴山站。宜昌北至兴山最快30分钟是开通时公布的最快用时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜兴高铁",
+        "宜昌北站",
+        "Yichang North",
+        "Xingshan"
+      ]
+    },
+    {
+      "id": "cdx_t216.transport.port_names",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌三峡国际游轮中心与秭归茅坪码头怎么区分",
+      "title_en": "Yichang Three Gorges International Cruise Centre and Maoping",
+      "summary_zh": "湖北省港航事业发展中心将宜昌三峡国际游轮中心码头定位在西陵区夜明珠的长江与黄柏河交汇处。湖北省交通运输厅将茅坪作业码头列在宜昌港秭归港区。",
+      "summary_en": "The international cruise centre pier is at the Yangtze and Huangbai confluence in Yemingzhu, Xiling District. Maoping pier belongs to the Zigui port area of Yichang Port.",
+      "applicability": {
+        "who": "宜昌三峡国际游轮中心旅客",
+        "when": "宜昌三峡国际游轮中心与秭归茅坪码头怎么区分",
+        "conditions": [
+          "湖北省港航事业发展中心将宜昌三峡国际游轮中心码头定位在西陵区夜明珠的长江与黄柏河交汇处"
+        ],
+        "limitations": [
+          "竣工验收与港区名录不能证明具体航次从哪一个泊位开船"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对船票的集合点与登船码头",
+        "向船公司确认是否还要转车及具体泊位"
+      ],
+      "actionable_steps_en": [
+        "Check both the meeting point and boarding pier",
+        "Ask the operator about any transfer and the assigned berth"
+      ],
+      "pitfalls_or_warnings": [
+        "竣工验收与港区名录不能证明具体航次从哪一个泊位开船"
+      ],
+      "structured_facts": {
+        "scope": "湖北省港航事业发展中心将宜昌三峡国际游轮中心码头定位在西陵区夜明珠的长江与黄柏河交汇处",
+        "rule": "湖北省交通运输厅将茅坪作业码头列在宜昌港秭归港区",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hubei.gov.cn/ghj/zwdt/syyw/202612/t20261218_6149506.shtml",
+          "publisher": "湖北省港航事业发展中心",
+          "tier": "S1",
+          "excerpt": "湖北省港航事业发展中心将宜昌三峡国际游轮中心码头定位在西陵区夜明珠的长江与黄柏河交汇处。"
+        },
+        {
+          "url": "https://jtt.hubei.gov.cn/zfxxgk/fdzdgknr/ggqsy/sllk/202409/t20240912_5334342.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "湖北省交通运输厅将茅坪作业码头列在宜昌港秭归港区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌三峡国际游轮中心",
+        "茅坪作业码头",
+        "Maoping Port"
+      ]
+    }
+  ]
+}

@@ -18,40 +18,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "带娃家庭（学龄前/小学生）行程节奏、城市取舍与 12306 儿童票官方规则决策树",
       "title_en": "Family-with-Kids China Decision Tree: Pacing, City Picks & Official 12306 Child Ticket Rules",
-      "summary_zh": "带娃2周行程核心原则是「最多3大落脚点（每城3-5晚）+ 高互动低徒步场景」，首选成都（大熊猫）+ 上海（迪士尼+磁浮）+ 北京（环球影城+慕田峪滑道）或港广（香港迪士尼/广州长隆）；铁路12306已全面按**乘车当日周岁年龄**计票（<6岁免票需申报、6-14岁儿童优惠票、≥14岁成人票），所有儿童均须持护照原件实名核验。",
-      "summary_en": "For 2-week family trips, cap bases at 3 hubs (3-5 nights each) prioritizing interactive, low-trek cities: Chengdu (pandas) + Shanghai (Disneyland + Maglev) + Beijing (Universal + Mutianyu toboggan) or HK/Guangzhou. China Railway 12306 prices child tickets strictly by age on travel date (<6 free w/ declaration, 6-13 discount, 14+ adult), requiring each child's passport.",
+      "summary_zh": "两周家庭行程可考虑两至三个落脚点，每城留出休息时间。铁路按乘车日年龄计算。每名持票成人可免费带一名未满6岁且不单独占座的儿童，购票时须申明。超额或需单独座位须购儿童优惠票。满6岁未满14岁购儿童优惠票，满14岁购全价票。",
+      "summary_en": "For a two-week family trip, consider two or three bases with time to rest. Rail tickets use age on the travel date. Each ticketed adult may declare one child under 6 traveling free without a separate seat. Extra children or a separate seat require a child discount ticket. Buy a child discount ticket from age 6 to under 14 and full fare from age 14.",
       "applicability": {
         "who": "携0-14岁儿童入境中国旅行的亲子家庭",
         "when": "全年适用（强烈建议避开五一5月1-5日与国庆10月1-7日，人流拥挤极不适合童车与幼童）",
         "conditions": [
-          "12306铁路规则：每名购票成年人仅可免费携带1名未满6周岁且不单独占座的儿童，须在购票时申报免费儿童并登记儿童护照；超额或需单独占座则购买儿童优惠票",
-          "已满6周岁且未满14周岁须购儿童优惠票（二等/一等座通常约为成人公布票价5折）；满14周岁购全价成人票"
+          "未满14岁一般须随成人乘车，通勤上学及铁路同意旅途监护的例外另核。",
+          "儿童优惠票乘车日期、车次、席别须与成人相同，到站不能更远。"
         ],
         "limitations": [
-          "景区/地铁儿童免票仍多按身高（如1.2m/1.3m/1.4m）与年龄双轨标准，与铁路12306纯按年龄制不同，需逐一核查",
-          "高海拔地区（香格里拉/拉萨/稻城）与极端台阶山岳（张家界长线徒步/黄山）不建议携学龄前低龄幼童前往"
+          "景区和地铁儿童票按各自规则核实。",
+          "高海拔及台阶密集地区按家庭体力规划。"
         ]
       },
       "actionable_steps_zh": [
         "2周黄金亲子三角：北京4-5天（慕田峪长城缆车上+滑道下、北京环球影城、故宫半日轻览）→高铁/航班→成都3-4天（开园即入大熊猫基地、川剧变脸）→航班→上海4天（上海迪士尼1-2天、磁浮列车、自然博物馆/潮玩Pop Mart）。",
         "华南暖冬亲子替代：香港（香港迪士尼/海洋公园/天星小轮）+ 广州/珠海长隆野生动物与海洋度假区。",
-        "12306儿童票实操：为每位儿童（含怀抱免票婴儿）准备独立护照信息并在12306或授权购票平台提前申报/购儿童票，乘车走人工核验通道或刷护照进站。",
+        "购票时申明免费儿童，登记每名儿童有效身份证件。外籍旅客可用有效护照，乘车时带好登记证件。",
         "体力防崩节奏：每日仅排1个核心景点+1个轻松互动点，预订含泳池或近地铁的家庭房/连通房，推车选用轻量一键折叠伞车（景区与地铁安检频次高）。"
       ],
       "actionable_steps_en": [
         "2-Week Gold Family Trio: Beijing (4-5d: Mutianyu cable car + toboggan, Universal Beijing, light Forbidden City) -> Chengdu (3-4d: Panda Base at opening, Sichuan opera) -> Shanghai (4d: Shanghai Disneyland, Maglev, pop-culture stores).",
         "Warm-Winter Family Alternative: Hong Kong (Disneyland/Ocean Park/Star Ferry) + Guangzhou/Zhuhai Chimelong parks.",
-        "12306 Rail Rules Execution: Register every child's passport (even free lap children under 6) during booking; buy child discount tickets for ages 6-13 or any under-6 child needing a dedicated seat.",
+        "Declare free children when booking. Foreign travelers may use valid passports. Carry the registered ID for each child. Discount tickets must match the accompanying adult’s date, train and class, with no farther destination.",
         "Pacing & Stroller Gear: Cap days at 1 major sight + 1 light activity; bring an ultra-light foldable stroller for frequent metro/rail X-ray checkpoints."
       ],
       "pitfalls_or_warnings": [
-        "未提前在12306申报免票6岁以下儿童，进站时会被要求到车站窗口补办实名申报，耽误检票时间。",
-        "切勿在五一或国庆期间带娃硬挤故宫、西湖或兵马俑；成都熊猫基地务必清晨开园入园，午后酷热熊猫几乎全在室内睡觉。"
+        "免费儿童须购票时申明，超额或单独占座须购儿童优惠票。",
+        "节假日高峰留出排队、换乘和休息时间。"
       ],
       "structured_facts": {
         "china_railway_12306_child_rules": {
@@ -59,9 +59,11 @@
           "under_6_free_quota_per_adult": 1,
           "under_6_seat_occupied_rule": "Must buy child discount ticket if occupying a seat or exceeding 1 free child per adult",
           "under_6_advance_declaration_required": true,
-          "age_6_to_under_14": "Child discount ticket (~50% off adult seat fare)",
+          "age_6_to_under_14": "Child discount ticket, age 6 inclusive to under 14",
           "age_14_and_over": "Full adult ticket",
-          "child_passport_required_for_all_ages": true
+          "child_passport_required_for_all_ages": null,
+          "identity_document": "Valid document used for booking or declaration. Foreign passengers may use valid passports.",
+          "accompaniment": "Under 14 normally travel with an adult. Exceptions for school commutes or carrier-approved supervision."
         },
         "recommended_max_bases_for_14d": 3,
         "avoid_with_toddlers": [
@@ -75,19 +77,13 @@
           "url": "https://www.12306.cn/en/faq.html",
           "publisher": "China Railway 12306 Official English FAQ",
           "tier": "S1",
-          "excerpt": "Official 12306 age-based child ticket rules: under 6 free (1 per adult, no seat), 6 to under 14 child discount ticket, 14+ adult ticket."
+          "excerpt": "12306英文FAQ列护照可用于外籍旅客实名购票，儿童年龄边界以中文运输规程第十五条为准。"
         },
         {
-          "url": "https://govt.chinadaily.com.cn/s/202501/20/WS678db121498eec7e1f72da92/tips-for-high-speed-train-travel-with-children.html",
-          "publisher": "China Daily (Government Portal)",
-          "tier": "S2",
-          "excerpt": "All children including free-riding infants must be declared with valid ID (passport for foreign children) to pass station gates."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1yexyu6/17_nights_in_china_with_an_11yearoldwhere_between/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Family travelers advise max 3 bases in 2 weeks (Beijing, Chengdu, Shanghai), early Panda Base arrival, and Mutianyu toboggan."
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁集团铁路旅客运输规程第十五条规定儿童年龄、免费名额、申明和席位规则。"
         }
       ],
       "conflicts": [],
@@ -107,103 +103,78 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "银发长辈与行动不便/轮椅旅客无障碍城市取舍与 12306/故宫服务决策树",
-      "title_en": "Senior & Wheelchair-Accessible China Decision Tree: Flat-Terrain Cities, 12306 Assistance & Palace Museum Ramps",
-      "summary_zh": "银发与轮椅旅客优先选择平坦现代或游船观景城市（上海、杭州西湖电瓶船、桂林漓江大船、北京中轴线无障碍通道），规避重庆极端坡梯、张家界长陡阶与3000米+高原；高铁可提前≥6小时在12306「重点旅客预约」申请免费轮椅、绿色通道与站车交接，故宫午门提供免费轮椅租借与中轴坡道/升降梯。",
-      "summary_en": "Prioritizes flat modern hubs and seated-scenery options (Shanghai, Hangzhou West Lake electric boats, Guilin Li River cruises, Beijing's barrier-free Central Axis) while avoiding Chongqing's stairs, Zhangjiajie treks, and >3,000m altitude. Leverages China Railway 12306 Key Passenger wheelchair assistance (>=6h ahead) and Palace Museum free Meridian Gate wheelchair loans & ramps.",
+      "title_zh": "行动不便旅客的12306特殊重点服务和故宫轮椅",
+      "title_en": "12306 special assistance and Palace Museum wheelchairs",
+      "summary_zh": "12306特殊重点旅客预约适用于旅行中依靠辅助器具行动等需特殊照顾者。申请成功后可获站内免费轮椅及协助乘降。故宫观众服务中心列免费轮椅服务，午门通道和归还地点按现场确认。",
+      "summary_en": "12306 special assistance is for eligible passengers requiring additional care, including mobility aid users. Approved requests include free station wheelchairs and boarding assistance. The Palace Museum visitor service center lists free wheelchairs. Confirm access and return arrangements on site.",
       "applicability": {
-        "who": "65岁以上银发长辈、膝关节不便者、需使用轮椅或助行器的入境旅客及其陪同家人",
-        "when": "强烈推荐春秋平季（4月中下或10月中旬-11月），避开严寒结冰、酷暑与国内节假日人潮",
+        "who": "有行动辅助需求的旅客及陪同人员。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "12306重点旅客预约服务建议于发车前≥6小时在线提交（不足6小时须提前≥60分钟到发车站服务台现场办理）",
-          "故宫午门免费轮椅先到先得（可发邮件至gugong@dpm.org.cn咨询预约），须经午门西侧无障碍通道与中轴坡道/升降梯游览，神武门左侧坡道离园"
+          "铁路服务需符合条件且申请成功。",
+          "故宫设施和轮椅供应按现场安排核实。"
         ],
         "limitations": [
-          "虽高铁站、机场与现代地铁普遍有无障碍电梯，但老街区路缘坡道与古建青石板路仍较颠簸，且部分古殿高门槛限制室内进入",
-          "景区与铁路高频安检要求过机与人工手检，轮椅或助行器通行耗时明显多于普通旅客"
+          "站内免费轮椅与车内设施分开确认。"
         ]
       },
       "actionable_steps_zh": [
-        "城市红黑榜：首选上海（全域平坦+地铁电梯完善）、杭州西湖（电瓶船/观光车代步）、桂林（漓江大型四星游船坐看山水）、北京（故宫中轴无障碍线+颐和园游船+慕田峪缆车段）；黑榜慎选重庆、张家界核心陡阶、黄山及高海拔香格里拉/拉萨。",
-        "铁路12306重点旅客预约：在12306 App「温馨服务→重点旅客预约」填报乘车人信息与轮椅需求（自带折叠轮椅一般不计入常规行李限额），享优先安检、提前登车与复兴号无障碍车厢。",
-        "故宫无障碍实操：走午门西侧坡道与优先通道→租用午门免费轮椅（押证件/押金）→沿中轴线坡道经金水桥、太和门广场外景→使用乾清门西侧升降梯入内廷与御花园→从神武门左侧永久坡道出园并还车。",
-        "每日节奏铁律：每日最多排1-2个轻松景点，中间强制留2小时茶馆/回酒店午休，市内短途优先用网约车（专车/商务车）减少地铁长走廊换乘步行。"
+        "在12306提交有效车票、需求和证明材料。",
+        "乘车前至少6小时线上提交，不足6小时到乘车站现场申请，最迟开车前60分钟办理。",
+        "故宫先向观众服务中心询问轮椅领取与归还，向午门工作人员确认无障碍入口。",
+        "按实际通行条件预留休息及换乘时间。"
       ],
       "actionable_steps_en": [
-        "City Green/Red List: Favor Shanghai (flat & elevator-equipped), Hangzhou West Lake (seated electric boats), Guilin (large Li River cruise vessels), and Beijing's accessible Central Axis; avoid Chongqing's steep stairways, Zhangjiajie/Huangshan climbs, and >3,000m altitude.",
-        "12306 Key Passenger Service: Reserve wheelchair/escort assistance via 12306 ('Warm Services -> Key Passenger') at least 6h before departure (or at station counter >=60 min prior) for priority gates, boarding help, and Fuxing accessible carriages.",
-        "Palace Museum Barrier-Free Route: Enter west side of Meridian Gate (Wumen) for priority ramp & free wheelchair loan (advance inquiries: gugong@dpm.org.cn) -> stick to Central Axis ramps and Gate of Heavenly Purity west lift -> exit Shenwumen left ramp.",
-        "Daily Pacing: Limit to 1-2 gentle stops per day with a midday hotel/teahouse rest; use ride-hailing cars to eliminate long metro corridor walks."
+        "Submit ticket details, needs and supporting records via 12306.",
+        "Apply online at least six hours before travel. Within six hours, apply at the station no later than 60 minutes before departure.",
+        "Ask the Palace Museum visitor service center about wheelchairs and check accessibility at Meridian Gate.",
+        "Allow time for rest and transfers."
       ],
       "pitfalls_or_warnings": [
-        "雨雪天气古建筑石板与木坡道极易打滑，轮椅出行务必选晴干日造访故宫与古典园林。",
-        "切勿仅因某景点「有缆车」就默认全程无障碍——多数山区缆车上下站之间仍有百余级石阶，出行前务必核实是否全程无台阶。"
+        "核实全程无障碍通道、临时关闭与换乘安排。"
       ],
       "structured_facts": {
         "railway_12306_key_passenger_service": {
           "advance_online_hours": 6,
           "fallback_station_counter_minutes": 60,
           "includes": [
-            "priority security/gates",
-            "station wheelchair or escort",
-            "early boarding",
-            "Fuxing accessible carriage & restroom"
+            "Priority security and ticket checks",
+            "Station wheelchair",
+            "Boarding assistance"
           ],
-          "foldable_personal_wheelchair_exempt_from_baggage_limit": true
+          "foldable_personal_wheelchair_exempt_from_baggage_limit": null
         },
         "palace_museum_accessibility": {
           "official_only": true,
           "partner_links": false,
-          "wheelchair_loan": "Free at Meridian Gate (Wumen), return at Shenwumen",
-          "advance_email": "gugong@dpm.org.cn",
-          "recommended_route": "Main Central Axis ramps + Gate of Heavenly Purity west lift"
+          "wheelchair_loan": "Free at visitor service center, confirm availability and return",
+          "advance_email": null,
+          "recommended_route": null
         },
-        "senior_friendly_cities": [
-          "Shanghai",
-          "Hangzhou",
-          "Guilin (river cruise)",
-          "Beijing (central axis)"
-        ],
-        "high_barrier_destinations": [
-          "Chongqing",
-          "Zhangjiajie",
-          "Huangshan",
-          "High-altitude Tibet/West Sichuan"
-        ]
+        "senior_friendly_cities": null,
+        "high_barrier_destinations": null
       },
       "sources": [
         {
-          "url": "https://www.dpm.org.cn/classify_detail/158538.html",
-          "publisher": "The Palace Museum Official (dpm.org.cn)",
-          "tier": "S1",
-          "excerpt": "Official Palace Museum visitor route and barrier-free accessibility information."
+          "url": "https://kyfw.12306.cn/otn/view/icentre_qxyyInfo.html",
+          "publisher": "中国铁路12306",
+          "excerpt": "特殊重点旅客申请条件、时限及站内免费轮椅。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.dpm.org.cn/Visit.html",
-          "publisher": "The Palace Museum Official (dpm.org.cn)",
-          "tier": "S1",
-          "excerpt": "Official Palace Museum visit policies, opening rules, and accessibility/concession entry details."
+          "url": "https://www.mct.gov.cn/preview/whzx/zsdw/ggbwy/202407/t20240723_954279.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "暑期服务报道提到午门轮椅爱心通道。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.12306.cn/en/faq.html",
-          "publisher": "China Railway 12306 Official English FAQ",
-          "tier": "S1",
-          "excerpt": "Official 12306 passenger service guidelines for special/reduced-mobility travelers."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Trip report traveling with elderly parents advising 1-2 sights/day, West Lake seated boats, and Palace Museum wheelchair help."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1pirvny/wheelchair_friendly_destination_in_china/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Community guidance on wheelchair-friendly vs high-stair destinations across China."
+          "url": "https://young.dpm.org.cn/node/123",
+          "publisher": "故宫博物院",
+          "excerpt": "观众服务中心列免费轮椅服务。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -568,66 +539,53 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
-      "update_cadence": "event_driven",
-      "title_zh": "广交会（Canton Fair）境外轻买手三期品类匹配、办证与大湾区串联决策树",
-      "title_en": "Canton Fair Overseas Buyer Decision Tree: Phases 1–3 Matching, Badge Registration & GBA Extension",
-      "summary_zh": "广交会每年春秋两季（4-5月及10-11月）在广州琶洲分三期举办：一期电子家电机械五金车辆、二期家居礼品建材家具、三期玩具服饰纺织文具食品健康。境外采购商务必提前在官方Buyer Service System（buyer.cantonfair.org.cn）免费预注册生成二维码与邀请函，并在机场/码头/合作酒店提前领实体证避开开馆首日长队。",
-      "summary_en": "Held biannually in Guangzhou Pazhou (Apr/May & Oct/Nov) across 3 industry phases—Phase 1 (electronics/machinery/hardware), Phase 2 (homewares/gifts/building materials/furniture), Phase 3 (toys/fashion/textiles/stationery/food)—overseas buyers should pre-register free via buyer.cantonfair.org.cn and collect badges at airport/hotel counters to skip Day 1 queues.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广交会境外采购商预注册与分期安排",
+      "title_en": "Canton Fair overseas buyer registration and exhibition phases",
+      "summary_zh": "广交会境外采购商须核实当届预注册安排。第139届通知要求新老采购商均提前预注册。广州市商务局公布第141届计划分三期，2027年4月15至19日、4月23至27日、5月1至5日。",
+      "summary_en": "Check the current Canton Fair registration instructions. The 139th session required advance registration for both new and returning overseas buyers. Guangzhou lists the planned 141st session phases as April 15–19, April 23–27 and May 1–5, 2027.",
       "applicability": {
         "who": "赴广州参加广交会看厂选品的境外采购商、电商轻买手与商务旅客",
-        "when": "春季（4月中旬-5月上旬）与秋季（10月中旬-11月上旬），每期约5天、期与期间隔数天换展",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "官方境外采购商预注册与电子邀请函均免费（无需付费找第三方代办），领证须带护照原件、预注册二维码回执与纸质名片",
-          "需M商务签证者可通过官方系统免费自助生成广交会邀请函（若属30天单方面免签国普通护照可按免签商务入境）"
+          "按当届境外采购商通知办理。"
         ],
         "limitations": [
-          "广交会期间琶洲及珠江新城酒店价格通常飙涨2-4倍且早晚高峰8号线极度拥挤，务必提前2-3个月订房",
-          "展馆A/B/C/D四区体量巨大，单期至少需安排3-4整天并提前锁定目标展位号"
+          "第141届日期来自展位申请通知，实际安排以当届发布为准。"
         ]
       },
       "actionable_steps_zh": [
-        "行前30-60天：按采购品类精准匹配期次（一期电子/家电/五金/照明；二期日用/礼品/建材/家具；三期服装/鞋包/玩具/纺织/办公/食品），登陆官方系统（buyer.cantonfair.org.cn，避免使用易拒收验证邮件的Yahoo邮箱）免费预注册并下载邀请函与QR回执。",
-        "抵穗领证捷径：落地白云机场CAN、广州南站、琶洲客运港或指定合作酒店的广交会境外采购商办证点直接免费换领实体采购商证（该证历届长期有效，切勿遗失，补办收费），彻底避开开馆首日展馆入口数小时排队。",
-        "通勤住宿避堵策略：选住地铁8号线（新港东/琶洲站直达）或带免费广交会穿梭巴士的珠江新城/海珠/番禺酒店，闭馆高峰（17:00-18:30）可改在展馆咖啡区晚走40分钟避地铁人潮。",
-        "展后大湾区轻串联（+3-5天）：顺游佛山（家具/陶瓷/顺德工厂带与美食）→高铁抵深圳（华强北电子/供应链）→西九龙高铁抵香港国际枢纽离境。"
+        "在广交会官网或官方App核对届次及采购品类。",
+        "通过官方采购商系统确认参会和办证，按当届通知核实证件、收费和领取地点。",
+        "按期次安排通勤和住宿，留意换展空档。",
+        "展后行程另核跨境入境条件。"
       ],
       "actionable_steps_en": [
-        "30-60 Days Prior: Match your product category to Phase 1 (electronics/appliances/hardware/machinery), Phase 2 (housewares/gifts/furniture/building), or Phase 3 (fashion/toys/textiles/food); register free at buyer.cantonfair.org.cn (avoid Yahoo emails per official tip) for QR receipt & M-visa invitation letter.",
-        "Skip Day-1 Queues: Collect your physical Buyer Badge upon arrival at CAN airport, Pazhou ferry terminal, or partner hotel desks with original passport, QR receipt, and business card (keep the badge—it remains reusable across future sessions).",
-        "Hotel & Commute Hack: Book 2-3 months ahead near Metro Line 8 or hotels providing free Canton Fair shuttles; avoid the 17:00-18:30 exit crush.",
-        "Post-Fair GBA Factory/City Loop (+3-5d): Extend to Foshan (furniture/ceramics/Shunde cuisine), Shenzhen (electronics ecosystem), and Hong Kong via West Kowloon HSR."
+        "Check the session and product categories through the official Canton Fair website or app.",
+        "Use the official buyer service system and verify documents, fees and collection locations.",
+        "Plan accommodation and transport around the exhibition dates.",
+        "Check cross-border requirements separately for onward travel."
       ],
       "pitfalls_or_warnings": [
-        "官方预注册与邀请函完全免费，切勿向非官方收费代理网站支付高额「广交会办证费」。",
-        "广交会三期之间有换展空档期，切忌买错机票导致抵达时正好落入换展闭馆日或错配品类期次。"
+        "勿把往届采购商证件、收费或领取地点直接套用至新一届。"
       ],
       "structured_facts": {
-        "official_registration_portal": "https://buyer-h5.cantonfair.org.cn/register/buyer/email?source_type=16",
-        "registration_fee_cny": 0,
+        "official_registration_portal": null,
+        "registration_fee_cny": null,
         "phases": {
-          "phase_1": "Electronics, home appliances, machinery, hardware, vehicles, lighting",
-          "phase_2": "Housewares, gifts, decorations, building materials, furniture",
-          "phase_3": "Toys, maternity/kids, fashion/apparel, home textiles, stationery, food, health/recreation"
+          "phase_1": "2027-04-15 to 2027-04-19",
+          "phase_2": "2027-04-23 to 2027-04-27",
+          "phase_3": "2027-05-01 to 2027-05-05"
         },
         "seasons": [
           "Spring (Apr-May)",
           "Autumn (Oct-Nov)"
         ],
-        "required_badge_documents": [
-          "Original passport",
-          "Pre-registration QR receipt",
-          "Business card"
-        ]
+        "required_badge_documents": null
       },
       "sources": [
-        {
-          "url": "https://buyer-h5.cantonfair.org.cn/register/buyer/email?source_type=16",
-          "publisher": "Canton Fair Official Buyer Service System",
-          "tier": "S1",
-          "excerpt": "Official free overseas buyer pre-registration portal for Phases 1-3 and badge QR generation."
-        },
         {
           "url": "https://gd.china-embassy.gov.cn/eng/fwxx_1/jhhz/202602/t20260224_11862233.htm",
           "publisher": "Chinese Embassy Official Notice",
@@ -635,10 +593,10 @@
           "excerpt": "Official diplomatic guidance confirming Canton Fair overseas buyer registration via the official Buyer Service System."
         },
         {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1xbkhxe/china_tips_for_a_very_lastminute_canton_fair_visit/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Buyers emphasize pre-registering online before arrival to avoid multi-hour Day 1 registration lines."
+          "url": "https://sw.gz.gov.cn/ztzl/hzcj/gjh/141j/content/post_11095863.html",
+          "publisher": "广州市商务局",
+          "excerpt": "第141届出口展展位通知列三期计划日期。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -656,103 +614,53 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "义乌国际商贸城（一至五区）合规小商品轻买手选品与长三角高铁串联决策树",
-      "title_en": "Yiwu International Trade City (Districts 1–5) Compliant Small-Commodity Buyer & Yangtze HSR Decision Tree",
-      "summary_zh": "义乌国际商贸城（官方数字平台Chinagoods）按1-5区清晰划分全球常规日用百货、饰品玩具、五金箱包、文体美妆、鞋袜纺织与进口商品批发品类，距上海虹桥高铁仅约1小时19分-1小时45分（杭州东约30-40分），适合低MOQ正规小商品选品；仅面向正规自主品牌/白牌与合法知识产权贸易采购。",
-      "summary_en": "Yiwu International Trade City (official Chinagoods directory) organizes tens of thousands of compliant wholesale booths across Districts 1–5, just 1h19m–1h45m by HSR from Shanghai Hongqiao. Ideal for small-commodity and lower-MOQ sourcing focused strictly on legitimate, IP-compliant official trade.",
+      "title_zh": "义乌国际商贸城五区采购与出行核对",
+      "title_en": "Yiwu International Trade City: sourcing and transport checks",
+      "summary_zh": "义乌国际商贸城由五个相连的市场区组成。按采购品类确认具体展区和商户，出行前核实营业日期与铁路班次。",
+      "summary_en": "Yiwu International Trade City comprises five connected market districts. Confirm the relevant district, supplier, opening dates and train schedule before travelling.",
       "applicability": {
         "who": "跨境电商卖家、礼品/日用百货/饰品文具等正规小商品轻买手与长三角商旅结合客",
-        "when": "全年营业（仅春节前后约2-3周集中休市停业，节前1周至正月十二切勿空跑）",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "出发前先按1-5区官方品类分区锁定1-2个目标区，单区动辄数千摊位，1天绝无可能逛完五个区",
-          "仅采购具合法自主知识产权、无商标侵权之正规白牌/OEM小商品，出口须走正规报关与合规物流"
+          "按实际采购需求确认营业和品类分布。"
         ],
         "limitations": [
-          "多数展位属批发展示厅（MOQ起订量多在1箱起，不主打单件零售），纯游客零买体验有限",
-          "摊主英语水平参差不齐，深度议价、打样与装柜拼箱常需配备中文翻译 App 或当地合规采购代理"
+          "各商户销售条件可能不同。"
         ]
       },
       "actionable_steps_zh": [
-        "行前按区定向（官方Chinagoods品类地图）：一区（玩具/仿真花/饰品/节庆工艺品）；二区（箱包伞具/五金工具/小家电厨卫/钟表）；三区（眼镜/办公文具/体育户外/美妆/画框）；四区（袜类/日用百货/鞋帽围巾内衣）；五区（进口商品馆/家纺床品/宠物用品/汽配）。",
-        "高铁极速串联：上海虹桥站乘高频G字头高铁约1小时19分-1小时45分直达义乌站（或杭州东约35分钟），轻选品建议在义乌安排至少2-4天住商贸城附近酒店，穿极舒适运动鞋日行2万步。",
-        "现场高效选品法：按「拍照记录展位号门牌+索要微信/名片+记录单价/MOQ/交期/纸箱体积」标准化建表；切勿在未核实知识产权资质的情况下采购任何疑似知名品牌外观/Logo商品。",
-        "商旅收官：选品结束后高铁1.5h返上海或35分钟抵杭州西湖休闲2-3天，从上海PVG/萧山HGH离境。"
+        "按商品品类向市场查询所在区和商户。",
+        "查往返义乌的当日车次及接驳。",
+        "询问起订量、报价、交期及授权资料。",
+        "按照适用法规核实报关、知识产权和物流要求。"
       ],
       "actionable_steps_en": [
-        "Pre-Target Official Districts (Chinagoods): District 1 (toys, artificial flowers, fashion jewelry, festival crafts); District 2 (bags/luggage, umbrellas, hardware, small appliances, kitchenware); District 3 (eyewear, stationery, sports, cosmetics); District 4 (hosiery, daily necessities, shoes/hats/apparel); District 5 (imported goods, bedding, pet supplies, auto accessories).",
-        "HSR Access & Minimum Stay: Ride direct HSR from Shanghai Hongqiao to Yiwu (~1h19m-1h45m) or Hangzhou East (~35 min); allocate 2-4 days for real sourcing (1 day barely covers a single district) and wear cushioned walking shoes.",
-        "Compliant Sourcing Workflow: Photograph booth numbers, collect WeChat contacts, log unit price/MOQ/carton specs, and verify IP compliance for legitimate white-label/OEM products.",
-        "Leisure Pair-Up: Return by HSR to Hangzhou West Lake or Shanghai for 2-3 relaxation days before flying home."
+        "Ask the market about the district and supplier for your product.",
+        "Check trains and onward connections.",
+        "Confirm minimum orders, prices, delivery and licensing.",
+        "Verify applicable customs, IP and logistics requirements."
       ],
       "pitfalls_or_warnings": [
-        "春节期间（农历腊月下旬至正月十二左右）义乌国际商贸城全面休市，务必避开春节前后3周安排选品行程。",
-        "合规红线：绝不触碰任何侵犯商标权或著作权的商品，确保采购与出口报关100%符合中国及目的国知识产权法规。"
+        "节假日先确认各区休市安排。",
+        "采购前核实商品授权及来源。"
       ],
       "structured_facts": {
-        "official_directory": "https://tz.chinagoods.com/entitymarket",
-        "hsr_from_shanghai_hongqiao_hours_range": [
-          1.3,
-          1.75
-        ],
-        "districts_summary": {
-          "district_1": [
-            "Toys",
-            "Artificial flowers",
-            "Fashion jewelry",
-            "Festival/decorative crafts"
-          ],
-          "district_2": [
-            "Bags & luggage",
-            "Umbrellas",
-            "Hardware & tools",
-            "Small appliances & kitchenware"
-          ],
-          "district_3": [
-            "Eyewear",
-            "Stationery & office",
-            "Sports & leisure",
-            "Cosmetics & frames"
-          ],
-          "district_4": [
-            "Socks & hosiery",
-            "Daily necessities",
-            "Shoes & towels",
-            "Hats, scarves & apparel"
-          ],
-          "district_5": [
-            "Imported commodities",
-            "Bedding & home textiles",
-            "Pet supplies",
-            "Auto accessories"
-          ]
-        },
-        "recommended_min_sourcing_days": [
-          2,
-          4
-        ],
-        "compliant_licensed_wholesale_only": true
+        "official_directory": null,
+        "hsr_from_shanghai_hongqiao_hours_range": null,
+        "districts_summary": null,
+        "recommended_min_sourcing_days": null,
+        "compliant_licensed_wholesale_only": true,
+        "connected_districts": 5
       },
       "sources": [
         {
-          "url": "https://tz.chinagoods.com/entitymarket",
-          "publisher": "Yiwu China Commodity City Official Platform (Chinagoods)",
-          "tier": "S1",
-          "excerpt": "Official entity market directory detailing Yiwu International Trade City Districts 1 to 5 product zoning."
-        },
-        {
-          "url": "https://tz.chinagoods.com/",
-          "publisher": "Yiwu China Commodity City Official Platform (Chinagoods)",
-          "tier": "S1",
-          "excerpt": "Official floor-by-floor trade service and market zone catalog."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1nxzapm/firsttime_china_trip_for_canton_fair_need_travel/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Sourcing travelers note Yiwu requires at least 3-4 days for serious product discovery due to its enormous multi-district scale."
+          "url": "https://zhejiang.chinatax.gov.cn/art/2024/10/8/art_13230_625625.html",
+          "publisher": "浙江省税务局",
+          "excerpt": "义乌国际商贸城由五个区连接组成。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

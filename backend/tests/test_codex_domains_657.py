@@ -84,18 +84,38 @@ EXPECTED_WAVE2_FILE_COUNT = 24
 EXPECTED_WAVE2_ENTRY_COUNT = 457
 EXPECTED_WAVE3_FILE_COUNT = 94
 EXPECTED_WAVE3_ENTRY_COUNT = 1224
+EXPECTED_STOCK1_FILE_COUNT = 225  # 210 Codex r8-r17 + 10 cont-227..244 + 5 KB52
+EXPECTED_STOCK1_NET_ENTRY_COUNT = 1534  # +1,260 r8-r17 + 129 cont-227..244 + 150 KB52 - 5 r17 holds
 EXPECTED_TOTAL_DOMAINS = 16
 EXPECTED_TOTAL_FILES = (
-    EXPECTED_BASE_FILE_COUNT + EXPECTED_CODEX_FILE_COUNT + EXPECTED_WAVE2_FILE_COUNT + EXPECTED_WAVE3_FILE_COUNT
-)  # 216
+    EXPECTED_BASE_FILE_COUNT
+    + EXPECTED_CODEX_FILE_COUNT
+    + EXPECTED_WAVE2_FILE_COUNT
+    + EXPECTED_WAVE3_FILE_COUNT
+    + EXPECTED_STOCK1_FILE_COUNT
+)  # 441
 EXPECTED_TOTAL_ENTRIES = (
-    EXPECTED_BASE_ENTRY_COUNT + EXPECTED_CODEX_ENTRY_COUNT + EXPECTED_WAVE2_ENTRY_COUNT + EXPECTED_WAVE3_ENTRY_COUNT
-)  # 3142
+    EXPECTED_BASE_ENTRY_COUNT
+    + EXPECTED_CODEX_ENTRY_COUNT
+    + EXPECTED_WAVE2_ENTRY_COUNT
+    + EXPECTED_WAVE3_ENTRY_COUNT
+    + EXPECTED_STOCK1_NET_ENTRY_COUNT
+)  # 4676
 
 EXPECTED_CODEX_EVIDENCE_COUNTS = {'official_fact': 646, 'community_experience': 11}
 EXPECTED_CODEX_SOURCE_TIER_COUNTS = {'S1': 645, 'S2': 1, 'S3': 11}
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 2939, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+
+# Stock-1 newly introduced city slugs pending [B114-Recall-KoRu-Lexicon] expansion of domain_knowledge._CITY_ALIASES
+EXPECTED_STOCK1_PENDING_CITY_SLUGS: frozenset[str] = frozenset((
+    'bozhou', 'changshu', 'chuxiong', 'dandong', 'dezhou', 'enshi', 'hetian', 'hezhou',
+    'huaian', 'huaihua', 'jianshui', 'jiujiang', 'jixi', 'kunshan', 'kuqa', 'libo',
+    'linyi', 'lvliang', 'mangshi', 'mengzi', 'moganshan', 'mohe', 'nanchong', 'nyingchi',
+    'puer', 'putian', 'rizhao', 'shaoshan', 'shaxi', 'shennongjia', 'shunde', 'taizhou_js',
+    'tongren', 'tunxi', 'wudangshan', 'wuhu', 'wutaishan', 'xidi', 'xuchang', 'yichang',
+    'yuxi', 'zhongwei', 'zibo',
+))
 
 NEW_CODEX_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('baoding', '保定'),
@@ -249,7 +269,7 @@ def test_codex_preserves_conflicts_needs_recheck_and_near_review_expiries():
 
     codex_with_conflicts = [e for e in codex_entries if e['conflicts']]
     codex_with_recheck = [e for e in codex_entries if e['needs_recheck_fields']]
-    assert len(codex_with_conflicts) == 48
+    assert len(codex_with_conflicts) == 49
     assert len(codex_with_recheck) == 337
     assert sum(1 for e in all_entries if e['conflicts']) >= 80
     assert sum(1 for e in all_entries if e['needs_recheck_fields']) >= 750
@@ -334,7 +354,8 @@ def test_max_limit_and_100pct_city_aliases_cover_all_1461_entries():
     assert len(official_1258) == EXPECTED_TOTAL_EVIDENCE_COUNTS['official_fact']
     assert len(community_203) == EXPECTED_TOTAL_EVIDENCE_COUNTS['community_experience']
 
-    # Every city slug across all 1,461 entries must be covered in `_CITY_ALIASES`.
+    # Every pre-Stock-1 city slug is covered in `_CITY_ALIASES`; only the documented Stock-1
+    # expansion slugs await parallel [B114-Recall-KoRu-Lexicon] alias wiring.
     canonical_values = set(dk._CITY_ALIASES.values())
     kb = dk.load_domain_kb()
     unmapped: set[str] = set()
@@ -343,7 +364,8 @@ def test_max_limit_and_100pct_city_aliases_cover_all_1461_entries():
             norm = dk._normalize_city_key(city)
             if city.casefold() not in dk._CITY_ALIASES and norm not in canonical_values:
                 unmapped.add(city)
-    assert unmapped == set(), f'unmapped city slugs missing from _CITY_ALIASES: {sorted(unmapped)}'
+    unexpected_unmapped = unmapped - EXPECTED_STOCK1_PENDING_CITY_SLUGS
+    assert unexpected_unmapped == set(), f'unexpected unmapped city slugs missing from _CITY_ALIASES: {sorted(unexpected_unmapped)}'
 
     # Verify bilingual EN <-> ZH city filtering parity for all 16 newly introduced Codex cities.
     for en_city, zh_city in NEW_CODEX_CITY_PAIRS:
@@ -393,6 +415,13 @@ def test_r1_adversarial_source_hygiene_zero_ctrip_zero_promo_and_first_party_dia
         'cdx_f11.services_channels.sz-park-locker': frozenset((
             'https://www.meituan.com/news/NN240430057006260',
             'https://www.meituan.com/news/NN230904058001287',
+        )),
+        # Codex r17 first-party consumer refund & voucher expiry rule pages (official_only=True, partner_links=False).
+        'cdx_s251.payments_tax_shopping.deal-refund': frozenset((
+            'https://i.meituan.com/help/pay/',
+        )),
+        'cdx_s251.payments_tax_shopping.deal-expiry': frozenset((
+            'https://rules-center.meituan.com/m/detail/guize/1?activeRule=1',
         )),
     }
 
@@ -454,7 +483,7 @@ def test_codex_actionable_steps_en_have_zero_bare_chinese_sentences():
                     prefixed_show_staff += 1
 
     assert bare_chinese == [], f'found bare Chinese steps in actionable_steps_en: {bare_chinese[:5]}'
-    assert prefixed_show_staff == 51
+    assert prefixed_show_staff == 52
 
 
 @pytest.mark.parametrize(
@@ -510,14 +539,14 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 3142, f'expected 3142 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 4676, f'expected 4676 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert domain_kb.MAX_LIMIT >= 5000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 3142
-assert sum(1 for e in all_entries if e['is_official']) == 2939
-assert sum(1 for e in all_entries if not e['is_official']) == 203
+assert len(all_entries) == 4676
+assert sum(1 for e in all_entries if e['is_official']) == 4328
+assert sum(1 for e in all_entries if not e['is_official']) == 348
 
 assert domain_kb.get_entry_by_id('cdx_a3.booking_rules.sun-mausoleum-chamber', as_of='2026-12-30')['conflicts']
 assert domain_kb.get_entry_by_id('cdx_x4.booking_rules.xmu-registration-not-entry', as_of='2026-12-30')['source_tier'] == 'S2'

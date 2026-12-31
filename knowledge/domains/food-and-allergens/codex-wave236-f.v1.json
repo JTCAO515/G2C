@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave236-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f236.food_and_allergens.jinsha-wonton",
+      "domain": "food_and_allergens",
+      "subtopic": "jinsha_wonton",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "金沙厅",
+        "Jin Sha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "金沙厅｜两款猪肉馄饨的配料",
+      "title_en": "Jin Sha · Two pork wonton listings",
+      "summary_zh": "杭州西子湖四季酒店金沙厅英文菜单的午餐点心列猪肉馄饨配虾和辣酱。主食栏同名馄饨另列青菜和猪油渣。",
+      "summary_en": "Jin Sha lists prawn and chilli sauce with boiled pork wontons under lunch dim sum. Its rice and noodles section lists greens and pork crackling for a dish with the same name.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "金沙厅｜两款猪肉馄饨的配料",
+          "午餐点心猪肉馄饨列虾和辣酱"
+        ],
+        "limitations": [
+          "仅限该菜单两个栏目，去掉辣酱不能判断虾是否去除，须核实馅料及共用器具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这份猪肉馄饨里有虾吗？能把辣酱另放吗？",
+        "仅限该菜单两个栏目，去掉辣酱不能判断虾是否去除，须核实馅料及共用器具。"
+      ],
+      "actionable_steps_en": [
+        "Are there prawns in these pork wontons? Can the chilli sauce come on the side?",
+        "Show staff in Chinese: \"这份猪肉馄饨里有虾吗？能把辣酱另放吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该菜单两个栏目，去掉辣酱不能判断虾是否去除，须核实馅料及共用器具。"
+      ],
+      "structured_facts": {
+        "scope": "金沙厅｜两款猪肉馄饨的配料",
+        "details": [
+          "午餐点心猪肉馄饨列虾和辣酱",
+          "主食同名款另列青菜和猪油渣，不能据此排除虾"
+        ],
+        "show_staff_zh": "这份猪肉馄饨里有虾吗？能把辣酱另放吗？",
+        "staff_question_en": "Are there prawns in these pork wontons? Can the chilli sauce come on the side?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/restaurants/jin_sha/jin_sha_main/",
+          "publisher": "杭州西子湖四季酒店金沙厅",
+          "excerpt": "Boiled Pork Wonton (3) Prawn, Chilli Sauce",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f236.food_and_allergens.jinsha-croaker",
+      "domain": "food_and_allergens",
+      "subtopic": "jinsha_croaker",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "金沙厅",
+        "Jin Sha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "金沙厅｜黄鱼汤面与猪肉竹笋汤面",
+      "title_en": "Jin Sha · Yellow croaker and pork noodle soups",
+      "summary_zh": "金沙厅英文主食菜单分别列腌菜黄鱼汤面和猪肉竹笋汤面。黄鱼那一项没有列猪肉，汤底是否含猪肉或猪油须另问。",
+      "summary_en": "Jin Sha lists braised noodle soup with preserved vegetables and yellow croaker separately from noodle soup with pork and bamboo shoots. The croaker listing does not specify pork. Ask whether the broth contains pork or lard.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "金沙厅｜黄鱼汤面与猪肉竹笋汤面",
+          "黄鱼汤面列腌菜和黄鱼，猪肉竹笋属另一款汤面"
+        ],
+        "limitations": [
+          "两份汤面分列，菜名及配料简介不能排除汤底或共用器具中的猪肉成分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "黄鱼面汤底里有猪肉或猪油吗？",
+        "两份汤面分列，菜名及配料简介不能排除汤底或共用器具中的猪肉成分。"
+      ],
+      "actionable_steps_en": [
+        "Does the yellow croaker noodle broth contain pork or lard?",
+        "Show staff in Chinese: \"黄鱼面汤底里有猪肉或猪油吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "两份汤面分列，菜名及配料简介不能排除汤底或共用器具中的猪肉成分。"
+      ],
+      "structured_facts": {
+        "scope": "金沙厅｜黄鱼汤面与猪肉竹笋汤面",
+        "details": [
+          "黄鱼汤面列腌菜和黄鱼，猪肉竹笋属另一款汤面",
+          "未列猪肉不能证明汤底不含猪肉或猪油，须向餐厅核实"
+        ],
+        "show_staff_zh": "黄鱼面汤底里有猪肉或猪油吗？",
+        "staff_question_en": "Does the yellow croaker noodle broth contain pork or lard?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/restaurants/jin_sha/jin_sha_main/",
+          "publisher": "杭州西子湖四季酒店金沙厅",
+          "excerpt": "Braised Noodle Soup — Preserved Vegetable, Yellow Croaker; Noodle Soup — Pork, Bamboo Shoots",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f236.food_and_allergens.jinsha-crab",
+      "domain": "food_and_allergens",
+      "subtopic": "jinsha_crab",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "金沙厅",
+        "Jin Sha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "金沙厅｜三门蟹花雕与酱油选项",
+      "title_en": "Jin Sha · Sanmen crab preparations",
+      "summary_zh": "金沙厅中文餐厅页列鸡油花雕蒸三门蟹，英文菜单另列米酒蒸或酱油蒸。忌酒时先确认下单选项和调味。",
+      "summary_en": "The Chinese restaurant page names a Sanmen crab preparation with chicken fat and Huadiao wine. The English menu lists rice wine or soy sauce. Confirm the preparation before ordering.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "金沙厅｜三门蟹花雕与酱油选项",
+          "中文介绍列鸡油花雕蒸"
+        ],
+        "limitations": [
+          "两页描述范围不同，不能推定酱油做法完全无酒或无动物油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这份三门蟹用花雕酒还是酱油？有鸡油吗？",
+        "两页描述范围不同，不能推定酱油做法完全无酒或无动物油。"
+      ],
+      "actionable_steps_en": [
+        "Is the crab made with Huadiao wine or soy sauce? Is chicken fat used?",
+        "Show staff in Chinese: \"这份三门蟹用花雕酒还是酱油？有鸡油吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "两页描述范围不同，不能推定酱油做法完全无酒或无动物油。"
+      ],
+      "structured_facts": {
+        "scope": "金沙厅｜三门蟹花雕与酱油选项",
+        "details": [
+          "中文介绍列鸡油花雕蒸",
+          "英文菜单列米酒或酱油选择，须问实际做法"
+        ],
+        "show_staff_zh": "这份三门蟹用花雕酒还是酱油？有鸡油吗？",
+        "staff_question_en": "Is the crab made with Huadiao wine or soy sauce? Is chicken fat used?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/restaurants/jin_sha/jin_sha_main/",
+          "publisher": "杭州西子湖四季酒店金沙厅",
+          "excerpt": "Sanmen Crab Steamed with Rice Wine or Soy Sauce",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.fourseasons.com/zh/hangzhou/dining/restaurants/jin_sha/jin_sha_main/",
+          "publisher": "杭州西子湖四季酒店金沙厅",
+          "excerpt": "Sanmen Crab Steamed with Rice Wine or Soy Sauce",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

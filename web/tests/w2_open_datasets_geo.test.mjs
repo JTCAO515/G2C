@@ -1,5 +1,5 @@
 // PR-W2 Offline CI verification:
-// 1. Deterministic whitelist-sanitized fact sync (16 domains / 216 packs / 3,142 entries,
+// 1. Deterministic whitelist-sanitized fact sync (16 domains / 441 packs / 4,676 entries,
 //    49 attractions incl. 30 official-only zero-commission, 100 cities / 2,525 places / 592 CC0 coords).
 // 2. Full /datasets catalog + 6 flagship thematic open datasets (HTML + JSON + Markdown)
 //    + 16 vertical domain streams (JSON + Markdown) under CC-BY-4.0 with valid Schema.org DataCatalog & Dataset JSON-LD.
@@ -55,6 +55,12 @@ const FORBIDDEN_PROSE_TIER_RE = /(?:^|[^A-Za-z0-9])S[123](?![0-9A-Za-z])/;
 const LEGIT_S123_PROSE_PATTERNS = [
   /PVG\s+T1\/T2\/S1\/S2/g,
   /PVG\s+S1\/S2/g,
+  /T1及S1、T2及S2/g,
+  /T1\s+and\s+S1,\s*T2\s+and\s+S2/gi,
+  /T[12][与和及/、]S[12]/g,
+  /\bT[12]\s+and\s+S[12]\b/gi,
+  /S[12]三层/g,
+  /\bIn\s+S[12],/g,
   /T1\+S1/g,
   /T2\+S2/g,
   /S1\/S2\s*卫星厅/g,
@@ -67,6 +73,7 @@ const LEGIT_S123_PROSE_PATTERNS = [
   /市郊铁路\s*S2\s*线/g,
   /Suburban\s+Railway\s+Line\s+S2/gi,
   /地铁\s*S[123]\s*(?:号线|线|\/)/g,
+  /1、3、6、S1和S3号线/g,
   /(?:Metro\s+)?Lines?\s+(?:1\/3\/)?S[123](?:\/S[123])?/gi,
   /1\/3\/S[13](?:\/S3)?(?:\s*号线)?/g,
   /S[123]\s*(?:号线|线|机场线)/g,
@@ -82,7 +89,15 @@ const LEGIT_S123_PROSE_PATTERNS = [
   /Metro\s+1\/3\/S1\/S3/g,
   /Metro\s+S1/g,
   /未列\s*S1/g,
-  /\bS1\s+is\s+not\s+on\s+the\s+extended/gi,
+  /与\s*S1\s*贯通/g,
+  /S1\s*(?:末班|站|方向)/g,
+  /Lines?\s+1,\s*3,\s*6,\s*S1\s+and\s+S3/gi,
+  /Line\s+6\s+and\s+S1/gi,
+  /\bS1\s+and\s+Line\s+6\b/gi,
+  /\bS1\s+last\s+trains\b/gi,
+  /\bS1\s+direction\b/gi,
+  /signs\s+to\s+S1\b/gi,
+  /\bS1\s+is\s+not\s+on\s+the\s+(?:extended|extension)/gi,
   /^\s*S[123]\s*$/g,
   /Z\/Q1\/X1\/S1/g,
   /Z、Q1、X1、S1、J1/g,
@@ -211,7 +226,7 @@ function auditJsonTree(node, fileLabel, prefix = '') {
   }
 }
 
-test('sync-facts.mjs --check passes deterministically with 16 domains/3,142 entries, 49 attractions/30 official-only, 100 cities/2,525 places', () => {
+test('sync-facts.mjs --check passes deterministically with 16 domains/4,676 entries, 49 attractions/30 official-only, 100 cities/2,525 places', () => {
   const out = execFileSync(process.execPath, [path.join(WEB, 'scripts/sync-facts.mjs'), '--check'], {
     encoding: 'utf8',
   });
@@ -239,10 +254,10 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/3,142 entr
     fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
   );
   assert.equal(domainsIdx.total_domains, 16);
-  assert.equal(domainsIdx.total_packs, 216);
-  assert.equal(domainsIdx.total_entries, 3142);
-  assert.equal(domainsIdx.evidence_counts.official_fact, 2939);
-  assert.equal(domainsIdx.evidence_counts.community_experience, 203);
+  assert.equal(domainsIdx.total_packs, 441);
+  assert.equal(domainsIdx.total_entries, 4676);
+  assert.equal(domainsIdx.evidence_counts.official_fact, 4328);
+  assert.equal(domainsIdx.evidence_counts.community_experience, 348);
   assert.match(domainsIdx.corpus_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(domainsIdx.domains.map((d) => d.domain_dir).sort(), [...EXPECTED_16_DOMAINS].sort());
 });
@@ -478,7 +493,7 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     assert.ok(!FORBIDDEN_HTTP_URL_RE.test(md), `${mdRel}: leaked non-HTTPS http:// URL`);
     assert.doesNotMatch(md, /<script|\/Users\/|file:\/\/\/|(?:^|[\s"'(=])\/home\/[a-z0-9._-]+\/|CJ Agent/i);
   }
-  assert.equal(domainEntriesTotal, 3142, 'all 16 domain streams must sum to 3,142 bilingual entries');
+  assert.equal(domainEntriesTotal, 4676, 'all 16 domain streams must sum to 4,676 bilingual entries');
 
   // Verify PR #3766 P2 & PR #3771 R1 P1-1 sanitization polish in sync-facts.mjs source & output:
   // 1) Airline baggage recheck idioms preserved (bag/routine/reclaim and/reclaim, recheck),
@@ -511,13 +526,41 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
   // Verify legitimate transit/airport/visa S1/S2/S3 tokens survived prose tier sanitization intact.
   const transportJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transport.json'), 'utf8');
   assert.ok(transportJson.includes('Metro Line S1'), 'transport.json must preserve Metro Line S1');
-  assert.ok(transportJson.includes('S3 号线'), 'transport.json must preserve Nanjing S3 号线');
+  assert.ok(transportJson.includes('1、3、6、S1和S3号线'), 'transport.json must preserve Nanjing 1、3、6、S1和S3号线');
   const transit240hJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transit-hubs-and-ports-240h.json'), 'utf8');
   assert.ok(transit240hJson.includes('PVG T1/T2/S1/S2'), 'transit-hubs-and-ports-240h.json must preserve PVG T1/T2/S1/S2');
+  assert.ok(
+    transit240hJson.includes('T1及S1、T2及S2') && transit240hJson.includes('T1 and S1, T2 and S2'),
+    'cdx_t239.transit_hubs_240h.pvg_guide must preserve Pudong T1/S1/T2/S2 satellite concourses',
+  );
+  assert.ok(
+    !transit240hJson.includes('T1及官方') && !transit240hJson.includes('T1 and official'),
+    'cdx_t239.transit_hubs_240h.pvg_guide must never corrupt S1/S2 into 官方/official',
+  );
+  const servicesJson = fs.readFileSync(path.join(WEB, 'datasets/domains/services-and-channels.json'), 'utf8');
+  assert.ok(
+    servicesJson.includes('T1与S2分店') &&
+      servicesJson.includes('T1 and S2') &&
+      servicesJson.includes('S2三层') &&
+      servicesJson.includes('In S2,'),
+    'cdx_f239.services_channels.pudong-bluefrog must preserve Pudong T1/S2 satellite tokens intact',
+  );
+  assert.ok(
+    !servicesJson.includes('T1与官方') &&
+      !servicesJson.includes('T1 and official') &&
+      !servicesJson.includes('官方三层') &&
+      !servicesJson.includes('In official,'),
+    'cdx_f239.services_channels.pudong-bluefrog must never corrupt S2 into 官方/official',
+  );
   const paymentsJson = fs.readFileSync(path.join(WEB, 'datasets/domains/payments-tax-refund-and-shopping.json'), 'utf8');
   assert.ok(paymentsJson.includes('市郊铁路S2线'), 'payments dataset must preserve Beijing 市郊铁路S2线');
   const livingJson = fs.readFileSync(path.join(WEB, 'datasets/domains/living-and-expat-ops.json'), 'utf8');
-  assert.ok(livingJson.includes('Z/Q1/X1/S1'), 'living dataset must preserve China S1 visa code');
+  assert.ok(
+    livingJson.includes('Dependent (S1)') && livingJson.includes('私人事务类（S1）'),
+    'living dataset must preserve China S1 visa code',
+  );
+  const abmJson = fs.readFileSync(path.join(WEB, 'datasets/domains/attractions-booking-master.json'), 'utf8');
+  assert.ok(!abmJson.includes('已暂未') && !abmJson.includes('列入复核'), 'attractions-booking-master.json must have zero awkward 已暂未 / 列入复核 phrasing');
 
   // 4) Value-level sanitization & zero-http audit across ALL 23 synced snapshots
   const allSnapshotFiles = [
@@ -550,7 +593,7 @@ test('llms.txt, llms-full.txt, sitemap.xml and GEO Benchmark 120 pass complete o
   ]) {
     assert.ok(txt.includes('/datasets'), `${label} missing /datasets`);
     assert.ok(txt.includes('CC-BY-4.0'), `${label} missing CC-BY-4.0`);
-    assert.ok(txt.includes('3142'), `${label} missing 3142 entries count`);
+    assert.ok(txt.includes('4676'), `${label} missing 4676 entries count`);
     assert.ok(txt.includes('49'), `${label} missing 49 attractions`);
     assert.ok(txt.includes('100'), `${label} missing 100 cities`);
     assert.ok(txt.includes('2525'), `${label} missing 2525 places`);

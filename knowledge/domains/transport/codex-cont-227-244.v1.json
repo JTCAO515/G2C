@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-cont-227-244-transport",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h232.transport.bomi-g318-closure",
+      "domain": "transport",
+      "subtopic": "bomi_g318_closure",
+      "cities": [
+        "nyingchi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "波密新G318过境段｜冬季夜间也封路",
+      "title_en": "Bomi bypass: winter closure on the new G318",
+      "summary_zh": "波密县公告列新G318过境段K3940+577至G559扎墨公路交叉口，2026年12月15日至2027年2月28日全天双向封闭施工，禁止车辆通行。",
+      "summary_en": "Bomi’s notice closes the new G318 bypass from K3940+577 to the G559 junction in both directions around the clock from 15 December 2026 through 28 February 2027. No vehicles may pass.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "波密新G318过境段"
+        ],
+        "limitations": [
+          "公告只指新过境段，原计划3月1日恢复须再核，不推定整条G318封闭。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查波密县最新通告，向司机核对是否途经封闭段。",
+        "如果涉及该段，改用现场允许的路线或调整日期。"
+      ],
+      "actionable_steps_en": [
+        "Check Bomi’s latest notice and ask whether your route crosses the closed section.",
+        "Use an authorised alternative or change the date."
+      ],
+      "pitfalls_or_warnings": [
+        "公告只指新过境段，原计划3月1日恢复须再核，不推定整条G318封闭。"
+      ],
+      "structured_facts": {
+        "effective_from": "2026-12-15",
+        "effective_through": "2027-02-28",
+        "section": "G318 K3940+577至G559交叉口",
+        "both_directions": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261209_572567.html",
+          "publisher": "波密县交通运输局",
+          "tier": "S1",
+          "excerpt": "新过境段施工时段为全天双向封闭，禁止任何车辆通行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective_from",
+        "effective_through",
+        "section",
+        "both_directions"
+      ],
+      "tags": [
+        "波密",
+        "G318",
+        "扎墨公路",
+        "Bomi bypass"
+      ]
+    },
+    {
+      "id": "cdx_h232.transport.lhasa-air-link",
+      "domain": "transport",
+      "subtopic": "lhasa_air_link",
+      "cities": [
+        "nyingchi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西藏航空冬春航季｜拉萨至林芝恢复航线",
+      "title_en": "Tibet Airlines winter season: Lhasa–Nyingchi service",
+      "summary_zh": "西藏自治区文旅厅2026年11月介绍，西藏航空冬春航季恢复拉萨至林芝航线。",
+      "summary_en": "A November 2026 notice from Tibet’s tourism department reports that Tibet Airlines resumed its Lhasa–Nyingchi route for the winter season.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "西藏航空冬春航季"
+        ],
+        "limitations": [
+          "航季介绍不列每日班次或当日运行情况，不能推定每天都有航班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向西藏航空查询出行日和方向的可售航班。",
+        "再按实际到达时间安排机场接送。"
+      ],
+      "actionable_steps_en": [
+        "Check Tibet Airlines for your date and direction.",
+        "Schedule onward transport using the actual arrival time."
+      ],
+      "pitfalls_or_warnings": [
+        "航季介绍不列每日班次或当日运行情况，不能推定每天都有航班。"
+      ],
+      "structured_facts": {
+        "published_on": "2026-11-02",
+        "carrier": "西藏航空",
+        "route": "拉萨—林芝",
+        "season": "2026冬春航季",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/xydt/202611/t20261102_564956.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "航季网络调整介绍列恢复拉萨至林芝航线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "carrier",
+        "route",
+        "season"
+      ],
+      "tags": [
+        "西藏航空",
+        "拉萨林芝",
+        "Tibet Airlines",
+        "Lhasa Nyingchi"
+      ]
+    },
+    {
+      "id": "cdx_h232.transport.medog-g559-direction",
+      "domain": "transport",
+      "subtopic": "medog_g559_direction",
+      "cities": [
+        "nyingchi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "墨脱扎墨公路｜解除临时管制后能双向走吗",
+      "title_en": "Medog G559: direction rules after a temporary closure",
+      "summary_zh": "墨脱公安2026年12月16日公告解除G559嘎隆拉隧道至达木边境检查站一段的临时管制，但扎墨公路仍为单号日出县、双号日进县。",
+      "summary_en": "Medog police lifted the temporary restriction between Galongla Tunnel and Damu border checkpoint on G559 on 16 December 2026. The road still allows outbound traffic on odd dates and inbound traffic on even dates.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "墨脱扎墨公路"
+        ],
+        "limitations": [
+          "临时解除不等于永久开放，不能据此保证天气、检查站通行或其他路段状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按日期和方向核对，再查最新管制通知。",
+        "按公告备好防滑链，服从现场指挥。"
+      ],
+      "actionable_steps_en": [
+        "Check the calendar date and direction, then look for newer restrictions.",
+        "Carry snow chains as instructed and follow on-site directions."
+      ],
+      "pitfalls_or_warnings": [
+        "临时解除不等于永久开放，不能据此保证天气、检查站通行或其他路段状态。"
+      ],
+      "structured_facts": {
+        "published_on": "2026-12-16",
+        "section": "G559 K325至K360",
+        "odd": "出县",
+        "even": "进县",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261216_573652.html",
+          "publisher": "墨脱县公安局",
+          "tier": "S1",
+          "excerpt": "解除公告列具体路段、时间和仍执行的单双号方向限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "section",
+        "odd",
+        "even"
+      ],
+      "tags": [
+        "墨脱",
+        "扎墨公路",
+        "G559",
+        "Medog"
+      ]
+    },
+    {
+      "id": "cdx_h233.transport.hangde-fare",
+      "domain": "transport",
+      "subtopic": "hangde_fare",
+      "cities": [
+        "moganshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭德线｜德清高铁站到黄龙体育中心怎样买票",
+      "title_en": "Deqing Railway Station to Huanglong Sports Center: fares and tickets",
+      "summary_zh": "杭德市域铁路与杭州地铁按一票制联程计价。开通公告列德清高铁站到黄龙体育中心全程10元，支持杭州地铁单程票、交通卡或码、银联IC卡等。",
+      "summary_en": "The Hangzhou–Deqing line uses a through fare with the Hangzhou metro. The opening notice lists CNY 10 from Deqing Railway Station to Huanglong Sports Center. Hangzhou metro single tickets, transit cards or codes and UnionPay IC cards are among the listed options.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "杭德线"
+        ],
+        "limitations": [
+          "只指市域铁路和地铁，不能用国铁车票代替，也不保证所有境外银行卡可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在站内售票机或客服处核到站和票价。",
+        "使用银联卡时核对是否为可用的IC卡。"
+      ],
+      "actionable_steps_en": [
+        "Check the destination and fare at the ticket machine or service desk.",
+        "If using UnionPay, confirm that your IC card is accepted."
+      ],
+      "pitfalls_or_warnings": [
+        "只指市域铁路和地铁，不能用国铁车票代替，也不保证所有境外银行卡可用。"
+      ],
+      "structured_facts": {
+        "service_from": "2026-12-30",
+        "full_fare_cny": 10,
+        "scope": "杭德市域铁路与杭州地铁",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-12/29/content_9444640.htm",
+          "publisher": "杭州政协网",
+          "tier": "S1",
+          "excerpt": "开通公告列联程计价、全程价格及票种。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_from",
+        "full_fare_cny",
+        "scope"
+      ],
+      "tags": [
+        "杭德市域铁路",
+        "德清高铁站",
+        "黄龙体育中心",
+        "Hangzhou Metro"
+      ]
+    },
+    {
+      "id": "cdx_h233.transport.hangde-trial-pass",
+      "domain": "transport",
+      "subtopic": "hangde_trial_pass",
+      "cities": [
+        "moganshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭德线｜免费试乘券能留到正式开通后用吗",
+      "title_en": "Hangzhou–Deqing rail: can a trial voucher be used after opening?",
+      "summary_zh": "杭德线免费试乘活动安排在2026年12月26日至28日。试乘券仅限票面时间，过期失效。12月30日开通公告列普通票种和联程票价。",
+      "summary_en": "The free trial ran from 26 to 28 December 2026. Vouchers expire after the time printed on them. The 30 December opening notice lists regular tickets and through fares.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "杭德线"
+        ],
+        "limitations": [
+          "免费试乘与景区票根优惠适用期不同，不能推断票根仍可免费乘车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查看券面日期。",
+        "开通后按普通乘车方式购票，景区票根权益另查。"
+      ],
+      "actionable_steps_en": [
+        "Check the date printed on your voucher.",
+        "For travel after opening, use a regular ticket and check any attraction benefits separately."
+      ],
+      "pitfalls_or_warnings": [
+        "免费试乘与景区票根优惠适用期不同，不能推断票根仍可免费乘车。"
+      ],
+      "structured_facts": {
+        "trial_from": "2026-12-26",
+        "trial_through": "2026-12-28",
+        "opening": "2026-12-30",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-12/22/content_9441010.htm",
+          "publisher": "杭州政协网",
+          "tier": "S1",
+          "excerpt": "试乘活动列券面限制和过期失效。"
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-12/29/content_9444640.htm",
+          "publisher": "杭州政协网",
+          "tier": "S1",
+          "excerpt": "开通安排列正式票制和票种。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "trial_from",
+        "trial_through",
+        "opening"
+      ],
+      "tags": [
+        "杭德线试乘券",
+        "德清",
+        "Hangzhou Deqing trial voucher"
+      ]
+    },
+    {
+      "id": "cdx_h235.transport.zibo-pass-same-day",
+      "domain": "transport",
+      "subtopic": "zibo_pass_same_day",
+      "cities": [
+        "zibo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "淄博北｜旅游计次票临时改车次怎么处理",
+      "title_en": "Zibo North: changing a booked trip on the tourist rail pass",
+      "summary_zh": "济南、淄博、潍坊、青岛旅游计次票的公开说明列预约及直接刷证两种方式。改行程要在开车前通过原预约渠道取消，未按时取消算一次乘车。",
+      "summary_en": "The Jinan–Zibo–Weifang–Qingdao rail pass allows seat reservations or direct entry with ID when seats remain. Cancel a reservation through the original channel before departure. A missed cancellation counts as a trip.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "淄博北"
+        ],
+        "limitations": [
+          "仅限此计次产品，不能保证换乘车次有座，未核境外证件自助机识读。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核原预约和车次开车时刻。",
+        "取消后再查新车次的对应区间和席别，直接刷证须有余座并使用购票证件原件。"
+      ],
+      "actionable_steps_en": [
+        "Check the booked departure time.",
+        "After cancellation, check the new train for the correct segment and class. Direct entry requires available seats and the original ID used for purchase."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限此计次产品，不能保证换乘车次有座，未核境外证件自助机识读。"
+      ],
+      "structured_facts": {
+        "published_on": "2025-07-14",
+        "cancel_before": "开车前",
+        "cancel_channel": "原预约渠道",
+        "walkup_needs": "对应区间和席别有余座",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/view/travel_pass_order.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "旅游计次票页列济南至青岛经淄博和潍坊产品。"
+        },
+        {
+          "url": "https://www.yantai.gov.cn/art/2025/7/14/art_11748_3277880.html",
+          "publisher": "烟台市人民政府",
+          "tier": "S1",
+          "excerpt": "产品说明列预约取消和直接刷证乘车的分别条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cancel_before",
+        "cancel_channel",
+        "walkup_needs"
+      ],
+      "tags": [
+        "淄博北",
+        "旅游计次票",
+        "Zibo North",
+        "seat reservation"
+      ]
+    },
+    {
+      "id": "cdx_r235.transport.donglin-parking",
+      "domain": "transport",
+      "subtopic": "停车时段",
+      "tags": [
+        "停车时段",
+        "东林佛教文化游览区自驾游客",
+        "管理处停车场"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山东林佛教文化游览区管理处停车场的分段收费",
+      "title_en": "Parking charges at the Donglin Buddhist Cultural Area",
+      "summary_zh": "庐山市2025年清单列东林佛教文化游览区管理处停车场九座及以下小型车按每车次收费，三至五小时一档为7元。",
+      "summary_en": "Lushan City’s 2025 list places small vehicles with up to nine seats in the CNY 7 bracket for three to five hours at the Donglin Buddhist Cultural Area administration car park.",
+      "applicability": {
+        "who": "东林佛教文化游览区自驾游客",
+        "when": "庐山东林佛教文化游览区管理处停车场的分段收费",
+        "conditions": [
+          "庐山市2025年清单列东林佛教文化游览区管理处停车场九座及以下小型车按每车次收费，三至五小时一档为7元。"
+        ],
+        "limitations": [
+          "不外推到其他东林停车场、门票或停车场开放时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若计划停四小时，先核实停车场名称及现场价格牌，再按对应档位付费。",
+        "「这是不是东林佛教文化游览区管理处停车场？四小时按哪一档收费？」"
+      ],
+      "actionable_steps_en": [
+        "For a four-hour stay, check the car park name and posted tariff before paying.",
+        "“Is this the Donglin Buddhist Cultural Area administration car park? Which rate applies for four hours?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不外推到其他东林停车场、门票或停车场开放时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "限定管理处停车场九座及以下小型车",
+        "procedure": "四小时按清单三至五小时档每车次7元，现场复核"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/bmxzxxgk/bumeng/fgw/fdzdgknr_194951/jgsf_198975/202506/t20250625_6935853.html",
+          "publisher": "庐山市发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "庐山市收费清单对东林佛教文化游览区管理处停车场九座及以下小型车列分段车次收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r235.transport.sandie-parking",
+      "domain": "transport",
+      "subtopic": "停车收费",
+      "tags": [
+        "停车收费",
+        "三叠泉自驾游客",
+        "停车场"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山三叠泉停车两小时后怎样计费",
+      "title_en": "Parking beyond two hours at Lushan’s Sandiequan",
+      "summary_zh": "庐山市2025年清单列三叠泉景区停车场小型车两小时内每车次5元，之后每小时加1元，零头按一小时算。",
+      "summary_en": "Lushan City’s 2025 schedule lists CNY 5 for the first two hours for a small car at Sandiequan, then CNY 1 per additional hour or part thereof.",
+      "applicability": {
+        "who": "三叠泉自驾游客",
+        "when": "庐山三叠泉停车两小时后怎样计费",
+        "conditions": [
+          "庐山市2025年清单列三叠泉景区停车场小型车两小时内每车次5元，之后每小时加1元，零头按一小时算。"
+        ],
+        "limitations": [
+          "限三叠泉停车场，未确认现价、过夜计费或七座边界。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "以五座车停两小时十分钟为例，按该表为6元。入场前核对现行公示。",
+        "「我开五座车，超过两小时的零头怎么收费？」"
+      ],
+      "actionable_steps_en": [
+        "A five-seat car parked for two hours and ten minutes would cost CNY 6 on that schedule. Check the current sign first.",
+        "“How do you charge for part of an hour after the first two hours?”"
+      ],
+      "pitfalls_or_warnings": [
+        "限三叠泉停车场，未确认现价、过夜计费或七座边界。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "清单列前两小时5元，超出不足一小时按一小时加1元",
+        "procedure": "例子合计6元，仍须核当日公示"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/bmxzxxgk/bumeng/fgw/fdzdgknr_194951/jgsf_198975/202506/t20250625_6935853.html",
+          "publisher": "庐山市发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "庐山市2025年收费清单列三叠泉小型车两小时内5元，超时每小时加1元，不足一小时按一小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_t240.transport.pvg_to_sha",
+      "domain": "transport",
+      "subtopic": "inter_airport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "浦东落地转虹桥，柜台开放也可能已过截止",
+      "title_en": "Pudong counter for same-day Hongqiao departures",
+      "summary_zh": "上海市政府列浦东T2国内到达C区旁虹桥值机柜台，办理当日虹桥出发的国航、深航、山航、海航、祥鹏、天津航空及西藏航空实际承运国内航班。柜台每日5时至20时开放，办理截止为续程计划起飞前3.5小时。",
+      "summary_en": "Pudong T2’s Hongqiao counter by domestic arrivals Exit C serves same-day domestic departures operated by seven listed airlines, including Air China. It opens 05:00–20:00 and closes check-in 3.5 hours before scheduled departure.",
+      "applicability": {
+        "who": "浦东机场旅客",
+        "when": "浦东落地转虹桥，柜台开放也可能已过截止",
+        "conditions": [
+          "上海市政府列浦东T2国内到达C区旁虹桥值机柜台，办理当日虹桥出发的国航、深航、山航、海航、祥鹏、天津航空及西藏航空实际承运国内航班"
+        ],
+        "limitations": [
+          "柜台营业时间不等于可办至闭柜，不保证后续航班可赶上"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对承运人及剩余时间",
+        "已过截止时联系航司并确认虹桥办理方式"
+      ],
+      "actionable_steps_en": [
+        "Check the operator and time remaining",
+        "If past the cutoff, ask the airline about check-in at Hongqiao"
+      ],
+      "pitfalls_or_warnings": [
+        "柜台营业时间不等于可办至闭柜，不保证后续航班可赶上"
+      ],
+      "structured_facts": {
+        "scope": "上海市政府列浦东T2国内到达C区旁虹桥值机柜台，办理当日虹桥出发的国航、深航、山航、海航、祥鹏、天津航空及西藏航空实际承运国内航班",
+        "rule": "柜台每日5时至20时开放，办理截止为续程计划起飞前3.5小时",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261103/e8091009bb11401e8ada25711235affa.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海市政府列浦东T2国内到达C区旁虹桥值机柜台，办理当日虹桥出发的国航、深航、山航、海航、祥鹏、天津航空及西藏航空实际承运国内航班。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261104/718a3d2ae3b1440985dc1692d453c6e2.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "柜台每日5时至20时开放，办理截止为续程计划起飞前3.5小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "浦东机场",
+        "虹桥机场",
+        "跨场柜台"
+      ]
+    }
+  ]
+}

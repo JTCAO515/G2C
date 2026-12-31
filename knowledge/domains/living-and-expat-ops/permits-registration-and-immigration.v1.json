@@ -170,19 +170,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "持 Z/Q1/X1/S1 签证入境后 30 日内申办居留证件法定窗口",
-      "title_en": "Mandatory 30-Day Window to Convert Z/Q1/X1/S1 Visas into a Residence Permit",
-      "summary_zh": "依据《中华人民共和国出境入境管理法》第三十条，所持签证注明入境后需要办理居留证件的外国人（如工作类 Z 签、家庭团聚类 Q1 签、长期学习类 X1 签、长期私人事务类 S1 签等），应当自入境之日起 30 日内，向拟居留地县级以上地方人民政府公安机关出入境管理机构申请办理外国人居留证件；同时须在入境 24 小时内完成临时住宿登记并按规定采集指纹等生物识别信息。",
-      "summary_en": "Under Article 30 of the Exit and Entry Administration Law of the PRC, foreign nationals holding visas specifying post-entry residence permit conversion—including Z (work), Q1 (family reunion), X1 (long-term study), and S1 (long-term private affairs/dependents)—must apply for a Foreigner's Residence Permit at the local county-or-above PSB Exit-Entry Administration within 30 calendar days of entry. Applicants must also complete 24-hour accommodation registration and submit biometric data such as fingerprints.",
+      "title_zh": "签注明需办居留证件者入境后30日申请",
+      "title_en": "30-Day Residence Permit Application for Visas Requiring One",
+      "summary_zh": "所持签证注明入境后须办居留证件者，应自入境之日起30日内向拟居留地县级以上公安出入境管理机构申请，提交材料并留存生物信息。旅馆办理住宿登记及报送，非旅馆住所由本人或留宿人在入住后24小时内登记。",
+      "summary_en": "If your visa specifies a residence permit after entry, apply within 30 days of entry to the competent local exit-entry authority. Submit documents and provide biometrics. Hotels handle registration and reporting. At other accommodation, the guest or host must register within 24 hours of moving in.",
       "applicability": {
-        "who": "持 Z、Q1、X1、S1、J1 等长期定居/工作/学习类签证初次入境中国内地的外籍人士",
+        "who": "签证注明入境后需要办理居留证件的外国人",
         "when": "自入境之日起 30 日历日内（以入境边检验讫章或电子记录日期起算）",
         "conditions": [
-          "签证页通常印有“入境后30日内办理居留证件（Must apply for residence permit within 30 days of entry）”提示",
-          "首次申请 1 年期及以上居留证件的年满 18 周岁申请人通常须提交境内卫生检疫部门（国际旅行卫生保健中心）出具的《境外人员体格检查记录验证证明》或体检证明"
+          "按签证注明的要求办理。",
+          "申请有效期1年以上居留证件时按规定提交健康证明。"
         ],
         "limitations": [
           "30 日期限包含周末与法定节假日，切勿拖至最后数日，因出入境体检出报告与预约窗口均需提前排期",
@@ -190,20 +190,18 @@
         ]
       },
       "actionable_steps_zh": [
-        "入境后 24 小时内第一时间完成酒店或旅馆外临时住宿登记，获取《境外人员临时住宿登记表》。",
-        "第 1 周内预约并前往当地国际旅行卫生保健中心（卫生检疫部门）完成入境体检或境外体检报告核验（如属于首次申请 1 年以上居留证的法定情形）。",
-        "同步与雇主（工作类）、学校（学习类）或亲属（团聚类）集齐对应证明材料：工作许可通知/电子社保卡、录用单位公函、录取与 JW201/202 电子表或亲属关系公证/附加证明书。",
-        "务必在入境第 30 日届满前，本人携护照原件前往拟居留地公安机关出入境管理机构受理窗口面审、留存指纹并领取带照片的《受理回执》。"
+        "入住时核对住宿登记责任。",
+        "按居留事由核实证件及健康证明要求。",
+        "提前预约并在法定时限内提交申请，保留受理回执。"
       ],
       "actionable_steps_en": [
-        "Complete Temporary Accommodation Registration within 24 hours of arrival (automatically via hotel or online/PSB for private housing) and obtain the registration form.",
-        "Within week 1, schedule and complete the physical examination or overseas medical-report verification at the local International Travel Healthcare Center if required for a 1-year+ initial residence permit.",
-        "Gather category-specific documents with your employer, university, or family sponsor (Work Permit Notification/e-SSC, company cover letter, JW201/202, or apostilled family relationship certificates).",
-        "Submit your passport and complete packet in person at the local PSB Exit-Entry hall well before day 30, provide fingerprints, and collect the official stamped receipt slip (受理回执)."
+        "Check who handles registration at your accommodation.",
+        "Confirm supporting documents and health certificate requirements for your application.",
+        "Arrange the appointment, submit within the deadline and keep the receipt."
       ],
       "pitfalls_or_warnings": [
-        "Z/Q1/X1/S1 签证本身通常仅单次入境有效，在换发居留许可完成前切勿擅自出境，否则签证失效需重新在境外申请。",
-        "超过入境 30 日未提交居留证件申请将构成非法居留，按《出境入境管理法》第七十八条面临警告或每日 500 元（总额不超过 1 万元）罚款甚至拘留。"
+        "核对签证入境次数、有效期和申请期间出境要求。",
+        "预约不等于提交。"
       ],
       "structured_facts": {
         "legal_basis": "《中华人民共和国出境入境管理法》第三十条、第三十一条",
@@ -217,9 +215,9 @@
       "sources": [
         {
           "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
-          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法全文）",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "第三十条规定所持签证注明入境后需要办理居留证件的，应当自入境之日起三十日内向公安机关出入境管理机构申请；工作类居留证最短90日、非工作类最短180日、最长5年。"
+          "excerpt": "出境入境管理法第三十及三十九条规定居留申请和住宿登记。"
         },
         {
           "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
@@ -243,65 +241,78 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "工作/团聚/学习类居留许可提前 30 日续签规则（《出境入境管理法》第32条）",
       "title_en": "30-Day Advance Renewal Rule for Work, Family & Study Residence Permits (Article 32)",
-      "summary_zh": "依据《中华人民共和国出境入境管理法》第三十二条，在中国境内居留的外国人申请延长居留期限的，应当在居留证件有效期限届满 30 日前向居留地县级以上地方人民政府公安机关出入境管理机构提出申请，并提交与居留事由相应的续签材料。受理期间公安机关收存护照原件并出具法定《受理回执》，申请人凭受理回执可在境内合法停留，审批时限一般为 15 个工作日内（各地可能更短）。",
-      "summary_en": "Under Article 32 of the Exit and Entry Administration Law, foreign nationals wishing to extend their Residence Permit (work, family reunion, study, or private affairs) must submit their renewal application to the local PSB Exit-Entry Administration at least 30 days before the current permit expires. While the PSB holds the physical passport during processing (statutorily up to 15 working days for residence permits), the official receipt slip (受理回执) serves as proof of lawful stay in China.",
+      "summary_zh": "申请延长居留期限须在居留证件到期30日前向居留地县级以上公安出入境管理机构提出。护照等旅行证件被收存期间可凭受理回执合法居留。条例第18条写回执有效期不超过15日，服务指南写不超过15个工作日，以受理机关核实的期限为准。",
+      "summary_en": "Apply for an extension at least 30 days before expiry with the local exit-entry authority. While your passport or other travel document is retained, the receipt supports lawful residence. Article 18 specifies up to 15 days for the receipt, whereas the service guide says up to 15 working days. Confirm the applicable deadline with the authority.",
       "applicability": {
         "who": "持有中国工作类、团聚类、学习类、私人事务类有效外国人居留证件且拟继续在华居留的外籍人士",
         "when": "现行居留证件有效期届满前至少 30 日（工作类须先提前在人社/科技系统完成工作许可延期）",
         "conditions": [
-          "工作类续签须在工作许可有效期届满前先办妥工作许可延期（通常须在许可到期前 30 日以上线上提交）",
-          "须持有最新的有效《境外人员临时住宿登记表》与有效期充足的护照"
+          "按居留事由准备申请表、旅行证件、照片和相关证明。",
+          "工作类另核实工作许可延期手续。"
         ],
         "limitations": [
           "若护照剩余有效期不足目标续签时长，建议先向所属国驻华使领馆换发新护照，再一并办理居留许可延期",
-          "审批期间护照被收存，无法出境（如确有紧急出境需求须向受理机关咨询撤件或分段办理）；本条目不构成法律意见"
+          "护照收存期间请向受理机构核实出境安排，回执不能替代旅行证件。"
         ]
       },
       "actionable_steps_zh": [
         "提前 60 天启动倒排日程：先核查护照剩余有效期与空白签证页，再由用人单位在“外国人来华工作管理服务系统”办理工作许可延期（团聚/学习类则向亲属或高校准备续签证明与住宿登记表）。",
-        "务必在居留证件有效期届满 30 日前，通过地方公安出入境微信公众号、政务网或“移民局12367”平台预约续签窗口。",
-        "按预约时间携护照、最新《境外人员临时住宿登记表》、延期后的工作许可电子证照信息（或学校/亲属材料）及标准照片到场提交。",
-        "妥善保管公安机关签发的带照片《受理回执》（勿塑封损坏），待领证日期凭回执取回贴有新居留许可的护照，并在取证后核查是否需更新住宿登记及银行 KYC 信息。"
+        "按当地方式预约并在到期30日前实际提交申请。",
+        "按受理机关清单提交材料。",
+        "保管回执，确认有效期及领取时间。"
       ],
       "actionable_steps_en": [
         "Start preparing 60 days ahead: check remaining passport validity and blank pages, and for work permits have your employer file the online Work Permit extension first (for family/study permits, obtain updated sponsor or university letters).",
-        "Book an appointment via the local PSB Exit-Entry WeChat account, municipal portal, or NIA 12367 platform so your filing occurs at least 30 days before your current Residence Permit expires.",
-        "Attend the appointment with your passport, updated Temporary Accommodation Registration form, renewed work permit details (or family/school documents), and compliant ID photos.",
-        "Keep the stamped photo receipt slip (受理回执) intact until passport collection; upon receiving the new permit, update accommodation registration and bank/tax KYC dates as needed."
+        "Arrange an appointment and submit the application at least 30 days before expiry.",
+        "Submit the required documents for your category.",
+        "Keep the receipt and confirm expiry and collection dates."
       ],
       "pitfalls_or_warnings": [
-        "工作类居留许可续签卡点往往不在公安窗口，而在前置的工作许可延期（若距工作许可到期不足 30 日提交可能触发系统驳回或按新办处理），务必提前沟通雇主 HR。",
+        "预约不等于已提交申请。",
         "不予延长居留期限的，依法应当在原有效期内按期离境，切勿滞留。"
       ],
       "structured_facts": {
         "legal_basis": "《中华人民共和国出境入境管理法》第三十二条、《外国人入境出境管理条例》",
         "advance_filing_days": 30,
-        "statutory_decision_limit_working_days": 15,
+        "statutory_decision_limit_working_days": null,
         "receipt_slip_legal_stay": true,
-        "international_travel_allowed_during_processing": false,
-        "disclaimer": "仅作政策信息参考，不构成法律意见"
+        "international_travel_allowed_during_processing": null,
+        "disclaimer": "仅作政策信息参考，不构成法律意见",
+        "regulation_receipt_max_days": 15,
+        "service_guide_receipt_max_working_days": 15,
+        "receipt_slip_legal_stay_scope": "旅行证件因办证被收存期间"
       },
       "sources": [
         {
-          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
-          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法全文）",
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "第三十二条：申请延长居留期限的，应当在居留证件有效期限届满三十日前向居留地县级以上地方人民政府公安机关出入境管理机构提出申请。"
+          "excerpt": "出境入境管理法第三十二条规定提前30日申请。"
         },
         {
           "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1014161/content.html",
-          "publisher": "国家移民管理局官网（中华人民共和国外国人入境出境管理条例）",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "明确护照被收存期间可凭受理回执在中国境内合法停留，及居留证件审批时限不超过十五个工作日。"
+          "excerpt": "条例第十八条列回执期限和旅行证件收存期间合法居留。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "服务指南列回执自受理日起不超过15个工作日。"
         }
       ],
-      "conflicts": [],
-      "needs_recheck_fields": []
+      "conflicts": [
+        "条例第18条为15日，服务指南为15个工作日，向受理机关核实。"
+      ],
+      "needs_recheck_fields": [
+        "receipt_validity_and_decision_deadline"
+      ]
     },
     {
       "id": "living.permits.accommodation-registration-24h-law",
@@ -808,61 +819,68 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "在华更换雇主的工作许可注销衔接与离职 30 日停留证件（人道/善后缓冲）规则",
-      "title_en": "Changing Employers in China: Work Permit Cancellation & 30-Day Stay Permit Buffer Rules",
-      "summary_zh": "外籍员工与原用人单位解除劳动关系后，原单位须按规定在系统办理工作许可注销并出具《外国人来华工作许可注销证明》。若在境内直接转聘新雇主，须在原工作类居留许可有效期内完成新工作许可申办，并及时赴公安出入境办理居留证件单位变更（期间在旧证注销后、新证获批前严禁提前到新单位上班）；若离职后不再续聘或需处理离境善后，应向公安出入境交验护照、注销证明等材料注销工作居留许可，并申请停留期不超过 30 日的停留证件后按期离境。",
-      "summary_en": "Upon terminating employment, the departing employer must cancel the foreign employee's Work Permit online and provide the official Cancellation Certificate (外国人来华工作许可注销证明). To transfer directly to a new PRC employer in-country, the new employer must secure a new Work Permit while the existing residence permit remains valid, followed promptly by PSB Residence Permit transfer (working during the gap between cancellation and new approval is illegal). If departing China or winding up affairs after termination, the foreigner must cancel the Work Residence Permit at PSB Exit-Entry and may apply for a Stay Permit (停留证件) valid for up to 30 days.",
+      "title_zh": "在华转聘与居留事由终止后的人道停留申请",
+      "title_en": "Changing Employers and Humanitarian Stay Applications in China",
+      "summary_zh": "常州科技局说明转聘先由原单位注销工作许可，再由新单位申请。向出入境管理机构核对居留手续。居留事由终止且因人道原因需继续停留时，可提交居留证件和证明材料申请不超过30日的停留证件，是否签发由主管机关决定。",
+      "summary_en": "Changzhou’s science bureau describes cancellation by the former employer followed by a new work permit application. Check residence procedures with exit-entry authorities. If the reason for residence ends and humanitarian grounds require a continued stay, submit the residence permit and evidence. A stay permit of up to 30 days may be issued.",
       "applicability": {
         "who": "在华合法持工作许可与工作类居留许可、计划跳槽转聘或离职离境的外籍雇员",
         "when": "与原雇主劳动合同到期或提前解除前后",
         "conditions": [
-          "原雇主应依法在劳动关系终止后及时办理工作许可注销，不得无理扣押护照或拒开《外国人来华工作许可注销证明》及离职证明",
-          "转聘新雇主若跨岗位大类或原工作居留许可已失效，可能需按新办流程或先转停留证件再办理"
+          "先核实工作许可注销和新申请程序。",
+          "人道停留须有相应证明。"
         ],
         "limitations": [
-          "停留证件（俗称人道/善后停留签）单次签发最长不超过 30 日且通常不可用于工作，是否准予签发及具体天数由公安出入境审核决定",
+          "停留期限与签发由主管机关决定。",
           "各省市对注销证明开具后须在多少天内到公安出入境办理居留变更/注销的实操口径略有差异，建议离职前先致电 12367 确认；本条目不构成法律意见"
         ]
       },
       "actionable_steps_zh": [
         "【离职前同步排期】在向原雇主递交辞呈前，确认新雇主是否具备聘用外籍人员资质及预计审批周期，避免原居留许可到期与新许可审批“断档”。",
-        "【获取双证明】离职当日或最迟按法定期限从原单位取得盖章版《离职证明》与系统打印的《外国人来华工作许可注销证明》（同时也是社保退保、公积金提取的必需凭证）。",
-        "【路径 A：境内转聘】由新雇主立即在“外国人来华工作管理服务系统”提交境内转聘申请；获批新工作许可/电子社保卡信息后，务必在 10 日内前往公安出入境办理居留许可单位信息变更。",
-        "【路径 B：离职离境或缓冲】如暂未落实新雇主或准备离境，携护照、注销证明、住宿登记表前往公安出入境注销原工作类居留许可，并申请不超过 30 日的停留证件以合法办理退租、税务及资金汇出等收尾事务。"
+        "向原单位核实注销进度及所需证明。",
+        "新雇主按规定申请新工作许可。居留证件登记事项变更时，自变更之日起10日内申请变更。",
+        "如需继续停留，及时向出入境管理机构说明理由并核实材料与离境期限。"
       ],
       "actionable_steps_en": [
         "[Coordinate Before Resigning] Confirm your new employer's foreign-hiring eligibility and processing timeline before resigning so your permit validity does not lapse mid-transfer.",
-        "[Collect Both Official Letters] Obtain both the stamped Employment Release Letter (离职证明) and the system-generated Work Permit Cancellation Certificate (外国人来华工作许可注销证明)—also needed for pension and housing fund withdrawals.",
-        "[Track A: In-Country Transfer] Have the new employer submit the transfer application immediately in the Work Permit system; once approved, visit PSB Exit-Entry within 10 days to update the employer on your Residence Permit.",
-        "[Track B: Departure / Winding Up] If not transferring immediately, visit PSB Exit-Entry with your passport, cancellation certificate, and accommodation slip to cancel your Work Residence Permit and apply for a Stay Permit (up to 30 days) to settle tax, banking, and lease checkout legally."
+        "Check cancellation and supporting documents with the former employer.",
+        "The new employer applies for a new permit. If registered residence particulars change, apply for amendment within ten days of the change.",
+        "Contact exit-entry authorities promptly about the grounds, documents and departure deadline."
       ],
       "pitfalls_or_warnings": [
         "严禁“空档期试岗”：旧工作许可注销后、新雇主工作许可与居留变更尚未批复前，即便已签新合同也不得提前到岗办公，否则构成非法就业。",
-        "切勿误以为“原工作居留许可贴纸还有半年有效期，离职后就能继续安心待到到期”——居留事由终止后必须依法变更或转为停留证件，否则存在被认定违规居留的风险。"
+        "离职不自动获得额外30天。"
       ],
       "structured_facts": {
-        "key_document": "外国人来华工作许可注销证明",
+        "key_document": "居留证件和相关证明材料，转聘另核注销证明",
         "stay_permit_max_days": 30,
         "work_allowed_on_stay_permit": false,
         "work_allowed_during_transfer_gap": false,
         "inquiry_hotline": "12367",
-        "disclaimer": "仅作政策信息参考，不构成法律意见"
+        "disclaimer": "仅作政策信息参考，不构成法律意见",
+        "stay_permit_max_days_scope": "居留事由终止且因人道原因需继续停留"
       },
       "sources": [
         {
-          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/201903/t20190316_1015.html",
-          "publisher": "国家移民管理局政务服务平台",
+          "url": "https://www.changzhou.gov.cn/talk/message_detail.php?sort=asc&theme_id=699178600620786",
+          "publisher": "常州市科技局",
           "tier": "S1",
-          "excerpt": "官方发布外国人居留事由变更及申请换发居留证件或办理停留证件办事指引。"
+          "excerpt": "境内更换单位先由原单位注销工作许可，再由新单位申请。"
         },
         {
           "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html",
-          "publisher": "国家移民管理局官网（外国人停留证件签发服务指南）",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "明确外国人居留事由终止因人道或善后原因需要继续停留的，可交验护照与相关证明申请停留期不超过30日的停留证件。"
+          "excerpt": "居留事由终止并因人道原因须继续停留时可申请不超过30日的停留证件。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "出境入境管理法第33条规定登记事项变更期限，第41条规定外国人在华工作须具备相应许可。"
         }
       ],
       "conflicts": [],

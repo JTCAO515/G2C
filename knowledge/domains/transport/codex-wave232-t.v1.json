@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave232-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t232.transport.river_address",
+      "domain": "transport",
+      "subtopic": "day_of_travel",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌游轮公司登记地址能当上船点吗",
+      "title_en": "Yichang cruise operator address versus boarding point",
+      "summary_zh": "湖北省交通运输厅名录列宜昌交运三峡游轮有限公司地址在三斗坪镇，业务为宜昌城区至太平溪、茅坪旅客运输。另列宜昌长江三峡旅游客运有限公司在沿江大道142号提供候船及上下船服务。",
+      "summary_en": "The provincial directory lists a Sandouping address for Yichang Jiaoyun Three Gorges Cruises and passenger services from town to Taipingxi and Maoping. It separately lists boarding facilities at 142 Yanjiang Avenue under another operator.",
+      "applicability": {
+        "who": "宜昌交运三峡游轮旅客",
+        "when": "宜昌游轮公司登记地址能当上船点吗",
+        "conditions": [
+          "湖北省交通运输厅名录列宜昌交运三峡游轮有限公司地址在三斗坪镇，业务为宜昌城区至太平溪、茅坪旅客运输"
+        ],
+        "limitations": [
+          "公司地址和另一家候船点均不能证明具体航次登船地点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向船票所列承运方核对当日集合处和开船点",
+        "让接送司机按确认的码头前往"
+      ],
+      "actionable_steps_en": [
+        "Ask your ticketed operator for the meeting and boarding points",
+        "Give your driver the confirmed pier"
+      ],
+      "pitfalls_or_warnings": [
+        "公司地址和另一家候船点均不能证明具体航次登船地点"
+      ],
+      "structured_facts": {
+        "scope": "湖北省交通运输厅名录列宜昌交运三峡游轮有限公司地址在三斗坪镇，业务为宜昌城区至太平溪、茅坪旅客运输",
+        "rule": "另列宜昌长江三峡旅游客运有限公司在沿江大道142号提供候船及上下船服务",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hubei.gov.cn/zfxxgk/fdzdgknr/ggqsy/sllk/202409/t20240912_5334336.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "湖北省交通运输厅名录列宜昌交运三峡游轮有限公司地址在三斗坪镇，业务为宜昌城区至太平溪、茅坪旅客运输。"
+        },
+        {
+          "url": "https://jtt.hubei.gov.cn/zfxxgk/fdzdgknr/ggqsy/sllk/202409/t20240910_5331772.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "另列宜昌长江三峡旅游客运有限公司在沿江大道142号提供候船及上下船服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌交运三峡游轮",
+        "沿江大道142号",
+        "三斗坪"
+      ]
+    },
+    {
+      "id": "cdx_t232.transport.yiling_station",
+      "domain": "transport",
+      "subtopic": "day_of_travel",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌夷陵客运站和东站旁的客运中心站",
+      "title_en": "Yiling coach station versus the East station coach centre",
+      "summary_zh": "湖北省交通运输厅列宜昌夷陵客运站在夷陵区夷兴大道233号，信息渠道为电子屏。宜昌汽车客运中心站则在伍家岗区城东大道火车东站东侧。",
+      "summary_en": "Yiling coach station is listed at 233 Yixing Avenue in Yiling District, with station information on electronic displays. The coach centre is east of Yichang East railway station on Chengdong Avenue in Wujiagang.",
+      "applicability": {
+        "who": "宜昌夷陵客运站旅客",
+        "when": "宜昌夷陵客运站和东站旁的客运中心站",
+        "conditions": [
+          "湖北省交通运输厅列宜昌夷陵客运站在夷陵区夷兴大道233号，信息渠道为电子屏"
+        ],
+        "limitations": [
+          "两个站不可混用，不能推定同一班车可异站上车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给司机看票面完整站名",
+        "到夷陵站后核对电子屏及检票信息"
+      ],
+      "actionable_steps_en": [
+        "Show your driver the full departure station name",
+        "Check the display and boarding information at Yiling"
+      ],
+      "pitfalls_or_warnings": [
+        "两个站不可混用，不能推定同一班车可异站上车"
+      ],
+      "structured_facts": {
+        "scope": "湖北省交通运输厅列宜昌夷陵客运站在夷陵区夷兴大道233号，信息渠道为电子屏",
+        "rule": "宜昌汽车客运中心站则在伍家岗区城东大道火车东站东侧",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hubei.gov.cn/zfxxgk/fdzdgknr/ggqsy/dlky/202410/t20241030_5392825.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "湖北省交通运输厅列宜昌夷陵客运站在夷陵区夷兴大道233号，信息渠道为电子屏。"
+        },
+        {
+          "url": "https://jtt.hubei.gov.cn/zfxxgk/fdzdgknr/ggqsy/dlky/202410/t20241030_5392908.shtml",
+          "publisher": "湖北省交通运输厅",
+          "tier": "S1",
+          "excerpt": "宜昌汽车客运中心站则在伍家岗区城东大道火车东站东侧。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌夷陵客运站",
+        "宜昌汽车客运中心站",
+        "Yiling"
+      ]
+    },
+    {
+      "id": "cdx_t232.transport.dam_vehicle",
+      "domain": "transport",
+      "subtopic": "day_of_travel",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "自驾进三峡坝区，预约门票能代替车辆手续吗",
+      "title_en": "Vehicle access to the Three Gorges Dam area",
+      "summary_zh": "湖北公安2025年出行指引将三峡大坝游客换乘中心列为自驾目的地，进入坝区还需车辆通行证。指引列网上申请或凭行驶证和驾驶证在朱家湾、冯家湾、岱石检查站办理临时证。",
+      "summary_en": "The Hubei police guide points drivers to the dam visitor transfer centre and describes a separate vehicle permit. It lists online application or temporary permits with vehicle registration and a driving licence at three checkpoints.",
+      "applicability": {
+        "who": "三峡大坝游客换乘中心旅客",
+        "when": "自驾进三峡坝区，预约门票能代替车辆手续吗",
+        "conditions": [
+          "湖北公安2025年出行指引将三峡大坝游客换乘中心列为自驾目的地，进入坝区还需车辆通行证"
+        ],
+        "limitations": [
+          "旧出行提示不保证当日检查站受理、外国驾照适用或取得通行许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核对当天车辆手续和可用检查站",
+        "再核实游客预约与换乘安排"
+      ],
+      "actionable_steps_en": [
+        "Check current vehicle requirements and available checkpoints",
+        "Confirm visitor reservations and transfers separately"
+      ],
+      "pitfalls_or_warnings": [
+        "旧出行提示不保证当日检查站受理、外国驾照适用或取得通行许可"
+      ],
+      "structured_facts": {
+        "scope": "湖北公安2025年出行指引将三峡大坝游客换乘中心列为自驾目的地，进入坝区还需车辆通行证",
+        "rule": "指引列网上申请或凭行驶证和驾驶证在朱家湾、冯家湾、岱石检查站办理临时证",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gat.hubei.gov.cn/bmdt/gayw/202509/t20250929_5782731.shtml",
+          "publisher": "湖北省公安厅",
+          "tier": "S1",
+          "excerpt": "湖北公安2025年出行指引将三峡大坝游客换乘中心列为自驾目的地，进入坝区还需车辆通行证。指引列网上申请或凭行驶证和驾驶证在朱家湾、冯家湾、岱石检查站办理临时证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "三峡大坝游客换乘中心",
+        "车辆通行证",
+        "Three Gorges Dam"
+      ]
+    }
+  ]
+}

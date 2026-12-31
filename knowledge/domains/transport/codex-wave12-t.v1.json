@@ -775,8 +775,8 @@
       "update_cadence": "monthly",
       "title_zh": "三亚 T1 自己寄的箱子，能按失物时间到凌晨两点取吗",
       "title_en": "Sanya T1, can I collect paid storage at the lost property closing time?",
-      "summary_zh": "T1 普通寄存在一楼到达厅 B、C 出口之间，失物招领在 7 号门西侧。T3 寄存按值机 E 岛 E20 旁指引。失物页的 06:30 至次日 02:00 不能作为付费寄存提取承诺。",
-      "summary_en": "At T1, paid storage is between arrivals exits B and C on level 1. Lost property is west of door 7. At T3 look for storage beside E20. The lost property hours of 06:30–02:00 do not establish paid pickup hours.",
+      "summary_zh": "三亚机场T1付费寄存在一楼到达厅B、C出口之间，7号门西侧是失物招领。两项服务各自均列06:30至次日02:00，凌晨1点取件先问寄存柜台。T3寄存在值机E岛E20旁。",
+      "summary_en": "Paid storage at Sanya Airport T1 is between arrivals exits B and C on level 1. Lost property is west of door 7. Both services independently list 06:30–02:00 the next day. Confirm a 01:00 collection with the storage desk. At T3, storage is beside E20 on check-in island E.",
       "applicability": {
         "who": "抵达三亚后付费寄存、准备赶车的人",
         "when": "计划深夜回柜取件时",
@@ -796,7 +796,7 @@
         "Collect earlier if late access is unconfirmed, then arrange the onward ride."
       ],
       "pitfalls_or_warnings": [
-        "未核实付费柜台末次取件时间，不能套用失物网页。"
+        "服务时段不是最迟取件承诺，按原寄存凭据向柜台确认。"
       ],
       "structured_facts": {
         "storage_T1": "1F B、C出口之间",
@@ -806,7 +806,11 @@
           "06:30",
           "次日02:00"
         ],
-        "storage_last_pickup": null
+        "storage_last_pickup": null,
+        "storage_window": [
+          "06:30",
+          "次日02:00"
+        ]
       },
       "sources": [
         {
@@ -1075,8 +1079,8 @@
       "update_cadence": "monthly",
       "title_zh": "火车票变更到站，托运行李也会自动改到新站吗",
       "title_en": "Does changing my rail destination redirect my checked bag?",
-      "summary_zh": "变更车票到站后，国铁托运行李要另办到站变更，限一次，新到站须能办理行李。装运前按新旧运费补退差价。装运后原运费不退，另收原到站至新到站的运费。",
-      "summary_en": "After a ticket destination change, request a separate checked-baggage change. One change is allowed and the new station must handle baggage. Before dispatch the fare difference is adjusted. After dispatch the original charge stands and the extra journey is payable.",
+      "summary_zh": "改签变更到站时须同步办理托运行李变更或取消。到站变更限一次，新站须能办理行李。装运前按新旧运费补退差价；装运后原运费不退，另收原到站至新到站运费。变更到站或退票未同时办理行李变更，到站另收2倍行李运费。",
+      "summary_en": "When changing the ticket destination, arrange a separate baggage change or cancellation at the same time. One baggage change is allowed, and the new station must handle baggage. Before dispatch the fare difference is adjusted. After dispatch the original fee stands and the extra journey is charged. If the baggage change was not made when changing destination or refunding the ticket, the arrival station charges an additional twice the baggage fee.",
       "applicability": {
         "who": "已办国铁行李托运又改票的旅客",
         "when": "确定新的到站后",
@@ -1088,22 +1092,23 @@
         ]
       },
       "actionable_steps_zh": [
-        "出示原行李票和新行程，请站方查是否已装运。",
-        "确认新站能办行李、费用和提取地点后再申请，保留新凭证。"
+        "改签时同时办理行李变更或取消。已改票未同步办理的，立即持原行李票及新行程向车站核实。",
+        "确认是否已装运、新站能否办理行李、费用和领取地，保留新凭证。"
       ],
       "actionable_steps_en": [
-        "Ask staff to verify dispatch status against the baggage record and new itinerary.",
-        "Confirm the new station accepts bags, check charges and keep the revised receipt."
+        "Arrange the baggage change or cancellation when changing the ticket. If you have already changed it, ask the station immediately with your baggage record and new itinerary.",
+        "Check dispatch status, the new station’s baggage service, charges and collection location. Keep the revised receipt."
       ],
       "pitfalls_or_warnings": [
-        "不适用于普通寄存、快递或铁路中断后的特殊处理。另有实际杂费时由站方核算。"
+        "未同时办理行李变更与已装运后办理变更是不同收费情形，按实际办理状态向车站核实。"
       ],
       "structured_facts": {
         "change_limit": 1,
         "station_requirement": "行李办理站",
         "before_dispatch": "按始发至新到站运费补退差",
         "after_dispatch": "已收不退，另收原到站至新到站运费",
-        "effective": "2026-06-01"
+        "effective": "2026-06-01",
+        "not_changed_together": "变更到站或退票未同时办理行李变更，由到站另收2倍行李运费"
       },
       "sources": [
         {

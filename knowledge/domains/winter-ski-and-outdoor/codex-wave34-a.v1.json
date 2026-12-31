@@ -1,0 +1,839 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave34-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.observatory-change",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "observatory-change",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 联票中途下车",
+      "title_en": "A cable car stopover at Purple Mountain Observatory",
+      "summary_zh": "成人天文台加索道全程往返联票含天文台门票，可在天文台站中途下车。参观后留票继续乘索道上山。",
+      "summary_en": "The adult observatory and return cable car bundle allows a stop at Observatory Station. Keep the ticket to continue uphill after visiting.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "联票中途下车",
+        "conditions": [
+          "紫金山天文台 联票中途下车"
+        ],
+        "limitations": [
+          "单程索道票不推断有相同权益。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "成人天文台加索道全程往返联票含天文台门票，可在天文台站中途下车。",
+        "参观后留票继续乘索道上山。"
+      ],
+      "actionable_steps_en": [
+        "The adult observatory and return cable car bundle allows a stop at Observatory Station.",
+        "Keep the ticket to continue uphill after visiting."
+      ],
+      "pitfalls_or_warnings": [
+        "单程索道票不推断有相同权益。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 联票中途下车",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "stopover": true
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "参观完毕后，可凭票再坐索道上山参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "紫金山天文台",
+        "Purple Mountain Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.observatory-paper",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "observatory-paper",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 索道联票现场买",
+      "title_en": "Buying the cable car bundle at Purple Mountain Observatory",
+      "summary_zh": "索道售票处出售天文台加索道往返纸质联票。也可用莫愁文旅小程序购买电子联票。",
+      "summary_en": "The cable car ticket office sells paper observatory and return ride bundles. The Mochou Tourism mini app offers a digital version.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "索道联票现场买",
+        "conditions": [
+          "紫金山天文台 索道联票现场买"
+        ],
+        "limitations": [
+          "不保证即时余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "索道售票处出售天文台加索道往返纸质联票。",
+        "也可用莫愁文旅小程序购买电子联票。"
+      ],
+      "actionable_steps_en": [
+        "The cable car ticket office sells paper observatory and return ride bundles.",
+        "The Mochou Tourism mini app offers a digital version."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证即时余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 索道联票现场买",
+        "notice_date": "2026-01-16",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-16",
+            "page_date": "2026-01-16"
+          }
+        ],
+        "paper": true,
+        "online": "莫愁文旅"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202601/t20260116_5770282.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "索道售票处同步销售纸质票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "紫金山天文台",
+        "Purple Mountain Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.sunspots",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "sunspots",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 太阳黑子体验",
+      "title_en": "Sunspot viewing at Purple Mountain Observatory",
+      "summary_zh": "太阳黑子观测随天气开放，需另购20元体验票。先核实当日安排，按专业人员指导使用望远镜。",
+      "summary_en": "Sunspot viewing depends on weather and requires a separate CNY 20 ticket. Check the session first and use the telescope with professional guidance.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "太阳黑子体验",
+        "conditions": [
+          "紫金山天文台 太阳黑子体验"
+        ],
+        "limitations": [
+          "联票不含此项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "太阳黑子观测随天气开放，需另购20元体验票。",
+        "先核实当日安排，按专业人员指导使用望远镜。"
+      ],
+      "actionable_steps_en": [
+        "Sunspot viewing depends on weather and requires a separate CNY 20 ticket.",
+        "Check the session first and use the telescope with professional guidance."
+      ],
+      "pitfalls_or_warnings": [
+        "联票不含此项。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 太阳黑子体验",
+        "notice_date": "2026-01-16",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-16",
+            "page_date": "2026-01-16"
+          }
+        ],
+        "extra_cny": 20,
+        "weather": true
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202601/t20260116_5770282.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "视天气情况开放，需另外购票，20元/张"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "紫金山天文台",
+        "Purple Mountain Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.green-bus",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "green-bus",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 绿色观光车与索道",
+      "title_en": "Green shuttle versus cable car at Purple Mountain Observatory",
+      "summary_zh": "白马公园站或紫金山索道站可乘绿色观光车。天文台加观光车往返联票30元，索道另有票种。",
+      "summary_en": "Board the green bus at White Horse Park or Purple Mountain Cableway Station. The observatory and return bus bundle costs CNY 30. Cable car fares are separate.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "绿色观光车与索道",
+        "conditions": [
+          "紫金山天文台 绿色观光车与索道"
+        ],
+        "limitations": [
+          "索道站名不表示含索道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "白马公园站或紫金山索道站可乘绿色观光车。",
+        "天文台加观光车往返联票30元，索道另有票种。"
+      ],
+      "actionable_steps_en": [
+        "Board the green bus at White Horse Park or Purple Mountain Cableway Station.",
+        "The observatory and return bus bundle costs CNY 30. Cable car fares are separate."
+      ],
+      "pitfalls_or_warnings": [
+        "索道站名不表示含索道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 绿色观光车与索道",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "bus_bundle_cny": 30
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "天文台门票+观光车往返票30元/人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "紫金山天文台",
+        "Purple Mountain Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.winter-stop",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter-stop",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 冬季车与入园截止",
+      "title_en": "Winter entry and transport cutoffs at Purple Mountain Observatory",
+      "summary_zh": "12月至次年1月观光车运营至17:15，天文台11月至次年3月16:30停止入园。先核回程车，运营结束时刻不能当末班发车。",
+      "summary_en": "The shuttle runs until 17:15 in December and January. Observatory entry ends at 16:30 from November through March. Check return departures separately. Operating hours do not give a final departure.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "冬季车与入园截止",
+        "conditions": [
+          "紫金山天文台 冬季车与入园截止"
+        ],
+        "limitations": [
+          "不承诺特定站点有车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "12月至次年1月观光车运营至17:15，天文台11月至次年3月16:30停止入园。",
+        "先核回程车，运营结束时刻不能当末班发车。"
+      ],
+      "actionable_steps_en": [
+        "The shuttle runs until 17:15 in December and January. Observatory entry ends at 16:30 from November through March.",
+        "Check return departures separately. Operating hours do not give a final departure."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺特定站点有车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 冬季车与入园截止",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "winter_entry": "16:30",
+        "service_end": "17:15"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "冬季营运时间12月1日至1月31日：8:30-17:15"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "紫金山天文台",
+        "Purple Mountain Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.cable-child",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "cable-child",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 儿童索道价格边界",
+      "title_en": "Child cable car fare boundaries at Purple Mountain Observatory",
+      "summary_zh": "索道儿童票列1.2米以下含1.2米往返10元，1.2至1.4米含上限往返50元。正好1.2米先问售票处，天文台门票另核。",
+      "summary_en": "The listed return fares are CNY 10 through 1.2 m and CNY 50 for 1.2 to 1.4 m inclusive at the upper end. Confirm exactly 1.2 m at the ticket desk. Check museum admission separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "儿童索道价格边界",
+        "conditions": [
+          "紫金山天文台 儿童索道价格边界"
+        ],
+        "limitations": [
+          "两个区间下界表述有重叠疑点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "索道儿童票列1.2米以下含1.2米往返10元，1.2至1.4米含上限往返50元。",
+        "正好1.2米先问售票处，天文台门票另核。"
+      ],
+      "actionable_steps_en": [
+        "The listed return fares are CNY 10 through 1.2 m and CNY 50 for 1.2 to 1.4 m inclusive at the upper end.",
+        "Confirm exactly 1.2 m at the ticket desk. Check museum admission separately."
+      ],
+      "pitfalls_or_warnings": [
+        "两个区间下界表述有重叠疑点。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 儿童索道价格边界",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "exact_120": null
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "1.2米（含）以下儿童单程票5元/人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_120"
+      ],
+      "tags": [
+        "紫金山天文台",
+        "Purple Mountain Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.four-sites",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "four-sites",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "钟山风景区 四景点联票范围",
+      "title_en": "Four-site bundle at Zhongshan Scenic Area",
+      "summary_zh": "联票列明孝陵、灵谷、音乐台、美龄宫四处。中山陵另须线上预约，实名购票可用护照。",
+      "summary_en": "The bundle covers Ming Tomb, Linggu, the Music Hall and Meiling Palace. Reserve Sun Yat-sen Mausoleum separately online. A passport is listed for named ticket purchases.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "四景点联票范围",
+        "conditions": [
+          "钟山风景区 四景点联票范围"
+        ],
+        "limitations": [
+          "不推断联票含索道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联票列明孝陵、灵谷、音乐台、美龄宫四处。",
+        "中山陵另须线上预约，实名购票可用护照。"
+      ],
+      "actionable_steps_en": [
+        "The bundle covers Ming Tomb, Linggu, the Music Hall and Meiling Palace.",
+        "Reserve Sun Yat-sen Mausoleum separately online. A passport is listed for named ticket purchases."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断联票含索道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "钟山风景区",
+        "venue_en": "Zhongshan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "钟山风景区 四景点联票范围",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "bundle_count": 4,
+        "passport": true
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202506/t20250623_5591074.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "以上四个景点联票：100元/人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "钟山风景区",
+        "Zhongshan Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.ming-late",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ming-late",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "钟山风景区 明孝陵景区和馆内截止",
+      "title_en": "Ming Tomb and museum hours at Zhongshan Scenic Area",
+      "summary_zh": "明孝陵景区12月至1月售票至17:30。明孝陵博物馆16:30停止入馆，普通周一闭馆。",
+      "summary_en": "Ming Tomb ticket sales run until 17:30 in December and January. Museum entry ends at 16:30 and ordinary Mondays are closed.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "明孝陵景区和馆内截止",
+        "conditions": [
+          "钟山风景区 明孝陵景区和馆内截止"
+        ],
+        "limitations": [
+          "节日看馆方通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明孝陵景区12月至1月售票至17:30。",
+        "明孝陵博物馆16:30停止入馆，普通周一闭馆。"
+      ],
+      "actionable_steps_en": [
+        "Ming Tomb ticket sales run until 17:30 in December and January.",
+        "Museum entry ends at 16:30 and ordinary Mondays are closed."
+      ],
+      "pitfalls_or_warnings": [
+        "节日看馆方通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "钟山风景区",
+        "venue_en": "Zhongshan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "钟山风景区 明孝陵景区和馆内截止",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "winter_sales_end": "17:30",
+        "museum_entry_end": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202506/t20250623_5591074.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "明孝陵博物馆、东吴大帝孙权纪念馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "钟山风景区",
+        "Zhongshan Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.pass-sites",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "pass-sites",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 另两处长城景区",
+      "title_en": "Two additional Great Wall sites at Jiayuguan Pass",
+      "summary_zh": "日间关城票可用于免票参观长城第一墩和悬壁长城。保留票据供查验，另核各景点开放和交通。",
+      "summary_en": "A daytime pass ticket covers admission to the First Beacon Tower and Overhanging Great Wall. Keep the ticket and verify hours and transport for each site.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "另两处长城景区",
+        "conditions": [
+          "嘉峪关关城景区 另两处长城景区"
+        ],
+        "limitations": [
+          "不推断接驳免费或多次进关城。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间关城票可用于免票参观长城第一墩和悬壁长城。",
+        "保留票据供查验，另核各景点开放和交通。"
+      ],
+      "actionable_steps_en": [
+        "A daytime pass ticket covers admission to the First Beacon Tower and Overhanging Great Wall.",
+        "Keep the ticket and verify hours and transport for each site."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断接驳免费或多次进关城。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 另两处长城景区",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "extra_sites": [
+          "长城第一墩",
+          "悬壁长城"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "凭嘉峪关关城景区门票可免票参观长城第一墩景区、悬壁长城景区"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关关城景区",
+        "Jiayuguan Pass"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.pass-revisit",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "pass-revisit",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 日间票重入与遗失",
+      "title_en": "Re-entry and lost tickets at Jiayuguan Pass",
+      "summary_zh": "日间须知列门票扫描即失效，遗失不补。先完成关城参观再离场，保管原票供查验。",
+      "summary_en": "Daytime tickets expire once scanned and lost tickets are not replaced. Finish the visit before leaving and keep your ticket for inspection.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "日间票重入与遗失",
+        "conditions": [
+          "嘉峪关关城景区 日间票重入与遗失"
+        ],
+        "limitations": [
+          "日场门票一经售出不退换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间须知列门票扫描即失效，遗失不补。",
+        "先完成关城参观再离场，保管原票供查验。"
+      ],
+      "actionable_steps_en": [
+        "Daytime tickets expire once scanned and lost tickets are not replaced.",
+        "Finish the visit before leaving and keep your ticket for inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "日场门票一经售出不退换。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 日间票重入与遗失",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "replacement": false,
+        "reentry": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "门票一经扫描，即为失效"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关关城景区",
+        "Jiayuguan Pass"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.west-snow",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "west-snow",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山西景区 西景区冬季主峰换乘",
+      "title_en": "Winter transfers to the western summit at Changbai Mountain West",
+      "summary_zh": "12月17日信息称自11月27日起西景区主峰公路环保巴士暂停。雪地摩托从粉雪谷出发，可自愿另购或改游锦江大峡谷。",
+      "summary_en": "The 17 December update reports suspension of the west summit road bus since 27 November. The optional paid snowmobile trip starts at Fenxue Valley. Jinjiang Canyon is another option.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "西景区冬季主峰换乘",
+        "conditions": [
+          "长白山西景区 西景区冬季主峰换乘"
+        ],
+        "limitations": [
+          "无复运日期，不外推到北坡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "12月17日信息称自11月27日起西景区主峰公路环保巴士暂停。",
+        "雪地摩托从粉雪谷出发，可自愿另购或改游锦江大峡谷。"
+      ],
+      "actionable_steps_en": [
+        "The 17 December update reports suspension of the west summit road bus since 27 November.",
+        "The optional paid snowmobile trip starts at Fenxue Valley. Jinjiang Canyon is another option."
+      ],
+      "pitfalls_or_warnings": [
+        "无复运日期，不外推到北坡。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长白山西景区",
+        "venue_en": "Changbai Mountain West",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长白山西景区 西景区冬季主峰换乘",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_from": "2026-11-27",
+        "restart": null
+      },
+      "sources": [
+        {
+          "url": "https://www.changbaishan.gov.cn/zbsly/lydt/202612/t20261217_272639.html",
+          "publisher": "长白山保护开发区管理委员会",
+          "tier": "S1",
+          "excerpt": "通往长白山主峰公路的环保巴士暂停运营"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restart"
+      ],
+      "tags": [
+        "长白山西景区",
+        "Changbai Mountain West"
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.west-contact",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "west-contact",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山池西区 直通车与乘车咨询",
+      "title_en": "Checking a missed coach at Changbai Mountain Chixi",
+      "summary_zh": "池西区旅游服务页列景区直通车客服4009660431。一般长白山乘车咨询列13674495855，询问后续班次和原票处理。",
+      "summary_en": "Chixi lists 4009660431 for direct scenic coaches. For general transport enquiries call 13674495855 and ask about later departures and your ticket.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "直通车与乘车咨询",
+        "conditions": [
+          "长白山池西区 直通车与乘车咨询"
+        ],
+        "limitations": [
+          "未证明免费改签或加车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "池西区旅游服务页列景区直通车客服4009660431。",
+        "一般长白山乘车咨询列13674495855，询问后续班次和原票处理。"
+      ],
+      "actionable_steps_en": [
+        "Chixi lists 4009660431 for direct scenic coaches.",
+        "For general transport enquiries call 13674495855 and ask about later departures and your ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明免费改签或加车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长白山池西区",
+        "venue_en": "Changbai Mountain Chixi",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长白山池西区 直通车与乘车咨询",
+        "notice_date": "2026-05-22",
+        "source_dates": [
+          {
+            "notice_date": "2026-05-22",
+            "page_date": "2026-05-22"
+          }
+        ],
+        "coach": "4009660431",
+        "general": "13674495855"
+      },
+      "sources": [
+        {
+          "url": "https://cxq.changbaishan.gov.cn/mlcx/lvyoufuwu/",
+          "publisher": "长白山池西区",
+          "tier": "S1",
+          "excerpt": "景区直通车客服     4009660431"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "长白山池西区",
+        "Changbai Mountain Chixi"
+      ]
+    }
+  ]
+}

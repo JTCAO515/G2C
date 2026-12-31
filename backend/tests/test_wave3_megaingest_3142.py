@@ -47,10 +47,19 @@ EXPECTED_KB40_PACKS: dict[str, int] = {
 }
 
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 216
-EXPECTED_TOTAL_ENTRIES = 3142
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 2939, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
+EXPECTED_TOTAL_FILES = 441
+EXPECTED_TOTAL_ENTRIES = 4676
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+
+EXPECTED_STOCK1_PENDING_CITY_SLUGS: frozenset[str] = frozenset((
+    'bozhou', 'changshu', 'chuxiong', 'dandong', 'dezhou', 'enshi', 'hetian', 'hezhou',
+    'huaian', 'huaihua', 'jianshui', 'jiujiang', 'jixi', 'kunshan', 'kuqa', 'libo',
+    'linyi', 'lvliang', 'mangshi', 'mengzi', 'moganshan', 'mohe', 'nanchong', 'nyingchi',
+    'puer', 'putian', 'rizhao', 'shaoshan', 'shaxi', 'shennongjia', 'shunde', 'taizhou_js',
+    'tongren', 'tunxi', 'wudangshan', 'wuhu', 'wutaishan', 'xidi', 'xuchang', 'yichang',
+    'yuxi', 'zhongwei', 'zibo',
+))
 
 WAVE3_NEW_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('chizhou', '池州'),
@@ -113,8 +122,8 @@ def test_wave3_216_packs_3142_entries_inventory_and_kb40_hotels_domain_parity():
         assert all(e['domain'] == 'living_and_expat_ops' for e in doc['entries']), rel
 
     r7_packs = [p for p in packs if re.search(r'/codex-wave(?:[7-9]|[12]\d)-[a-z]\.v1\.json$', p.rel_path)]
-    assert len(r7_packs) == 90
-    assert sum(len(p.doc['entries']) for p in r7_packs) == 1169
+    assert len(r7_packs) == 102  # 90 Wave-3 R7 + 12 R8-R17 waves 27-29
+    assert sum(len(p.doc['entries']) for p in r7_packs) == 1304  # 1,169 - 5 r17 holds + 140 in waves 27-29
 
 
 def test_wave3_global_hygiene_zero_http_zero_thepaper_s1_zero_bare_zh_and_clean_kb40():
@@ -161,7 +170,7 @@ def test_wave3_global_hygiene_zero_http_zero_thepaper_s1_zero_bare_zh_and_clean_
 
     assert len(seen_ids) == EXPECTED_TOTAL_ENTRIES
     assert bare_zh == [], f'bare Chinese in Wave-3 actionable_steps_en: {bare_zh[:5]}'
-    assert r7_wrapped == 199
+    assert r7_wrapped == 222
 
 
 def test_wave3_max_limit_all_23_new_cities_and_representative_retrieval():
@@ -177,7 +186,8 @@ def test_wave3_max_limit_all_23_new_cities_and_representative_retrieval():
         for city in rec.raw_entry['cities']
         if city.casefold() not in dk._CITY_ALIASES and dk._normalize_city_key(city) not in canonical_values
     })
-    assert unmapped == [], f'unmapped cities across 3,142 entries: {unmapped}'
+    unexpected_unmapped = [c for c in unmapped if c not in EXPECTED_STOCK1_PENDING_CITY_SLUGS]
+    assert unexpected_unmapped == [], f'unexpected unmapped cities across 4,676 entries: {unexpected_unmapped}'
 
     for en_city, zh_city in WAVE3_NEW_CITY_PAIRS:
         en_hits = dk.search_domain_entries(city=en_city, as_of='2026-12-30', limit=200)

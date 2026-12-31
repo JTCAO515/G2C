@@ -12,80 +12,83 @@
         "chengdu"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "成都天府国际机场（TFU）进城交通：地铁18号线快慢车、19号线直达双流、机场高铁与通宵巴士",
-      "title_en": "Chengdu Tianfu Airport (TFU): Metro Line 18 Express/Local, Line 19 to CTU, Airport HSR & Overnight Buses",
-      "summary_zh": "成都天府国际机场（TFU）位于市区东南约 50–60 公里，T1（国际）与 T2（国内）下方 B1 层直接接入地铁 18 号线（往火车南站约 33–35 分钟，分直达/快车/普车，常规末班约 23:03）与地铁 19 号线（直达快车约 30 分钟无缝连通双流机场 CTU）；地下亦设天府机场高铁站（27–35 分钟直达成都东站）。地铁停运后，天府机场专线巴士 1–5 号线提供通宵夜间班次（23:30 后票价上浮，参考 15→25 元）。",
-      "summary_en": "Located ~50–60 km southeast of downtown Chengdu, Tianfu International Airport (TFU; T1 international, T2 domestic) connects at B1 to Metro Line 18 (~33–35 min to Chengdu South Railway Station; express/direct vs local trains share platforms; last regular train ~23:03) and Metro Line 19 (direct non-stop express trains reach Shuangliu Airport CTU in ~30 min). An underground HSR station also runs trains to Chengdu East (~27–35 min). After rail closes, 24-hour Tianfu Airport Express Buses run overnight into the city.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都天府机场地铁18、19号线和高铁换乘",
+      "title_en": "Chengdu Tianfu Airport: Metro Lines 18 and 19 and railway connections",
+      "summary_zh": "天府机场综合交通换乘中心北区为地铁、高铁换乘大厅。18号线往火车南站，19号线可到双流机场2航站楼东站。高铁和夜间巴士按实际班次核实。",
+      "summary_en": "The north section of Tianfu Airport’s GTC serves metro and rail transfers. Line 18 serves South Railway Station and Line 19 serves Shuangliu Airport Terminal 2 East. Check current train and night bus schedules.",
       "applicability": {
         "who": "经成都天府国际机场（TFU）抵达进城、转乘高铁或双机场互转的旅客",
-        "when": "地铁 18/19 号线约 06:00–23:03；机场高铁约 08:23–22:22；机场专线巴士覆盖通宵",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "成都地铁全网已支持境外 Visa / Mastercard / AmEx / UnionPay 非接触式拍卡过闸（亦可刷支付宝乘车码）",
-          "地铁 18 号线与 19 号线均混跑快车/直达车与普车，上车前务必查看站台电子屏列车类型"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "TFU 距市区春熙路/宽窄巷子距离遥远，打车通常需 60–90 分钟且费用较高，优先走地铁 18 号线换乘市区线",
-          "机场高铁班次间隔较地铁长且需提前在 12306 实名购票"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "出关取行李后，按标识下至航站楼 B1 综合交通中心进入“天府机场1号2号航站楼站”。",
-        "前往成都市中心（春熙路/天府广场）：乘地铁 18 号线至火车南站（约33–35分钟），站内换乘地铁 1 号线北上进城；前往成都东站可在火车南站换乘地铁 7 号线（全程约60–65分钟、约11元），或购票乘地下天府机场高铁直达成都东站。",
-        "双机场互转（TFU ↔ CTU）：直接在同一交通中心选乘地铁 19 号线（留意站台屏显的直达/快车班次，最快约30分钟直达双流机场2航站楼东站）。",
-        "23:00 后抵港：前往 T1/T2 1楼机场专线巴士乘车点，乘坐天府机场夜班专线（如直达春熙路、成都东站、火车南站等线路）或打滴滴/出租车。"
+        "按标识到GTC北区。",
+        "乘18号线至火车南站，可换7号线；往成都东站另查天府机场站高铁。",
+        "双机场互转时核对19号线停站和航站楼。",
+        "晚到时向机场确认可用巴士或出租车。"
       ],
       "actionable_steps_en": [
-        "Descend to B1 Ground Transportation Center to enter 'Tianfu International Airport Terminal 1 & Terminal 2' metro station.",
-        "For downtown Chengdu (Chunxi Rd / Tianfu Sq): ride Metro Line 18 (~33–35 min) to Chengdu South Railway Station and transfer to Line 1. For Chengdu East Railway Station, transfer at Chengdu South to Line 7 (~60–65 min, ~CNY 11) or book a direct HSR train from the underground Tianfu Airport HSR station (~27–35 min).",
-        "To transfer to Shuangliu Airport (CTU): board Metro Line 19 (check overhead displays for direct/express trains reaching CTU T2 East in ~30 min).",
-        "After 23:00: head to 1F Airport Express Bus bays for 24-hour overnight shuttle lines to Chengdu East, Chengdu South, or downtown, or use DiDi/taxis."
+        "Follow signs to the north section of the GTC.",
+        "Use Line 18 to South Railway Station for Line 7, or check rail tickets to Chengdu East.",
+        "For Shuangliu, verify Line 19 stops and your terminal.",
+        "For late arrivals, ask about available buses or taxis."
       ],
       "pitfalls_or_warnings": [
-        "务必分清成都两个机场代码：TFU（天府，远郊、绝大多数国际航班）与 CTU（双流，近郊、国内干线为主），跑错机场耗时极长！",
-        "地铁 18/19 号线直达快车不经停中间站，如需在西博城/兴隆湖下车，切勿误登直达车。"
+        "核对天府机场TFU与双流机场CTU，按实际航班选择机场。"
       ],
       "structured_facts": {
         "iata": "TFU",
-        "distance_to_downtown_km": "50-60",
+        "distance_to_downtown_km": null,
         "metro_line_18": {
-          "duration_to_south_stn_min": "33-35",
-          "last_train_approx": "23:03",
-          "express_and_local_mixed": true,
-          "foreign_card_tap": true
+          "duration_to_south_stn_min": null,
+          "last_train_approx": null,
+          "express_and_local_mixed": null,
+          "foreign_card_tap": null
         },
         "metro_line_19_to_ctu": {
-          "nonstop_express_duration_min": 30,
+          "nonstop_express_duration_min": null,
           "connects_to": "Shuangliu Airport Terminal 2 East"
         },
-        "airport_hsr_to_chengdu_east_min": "27-35",
+        "airport_hsr_to_chengdu_east_min": null,
         "night_bus": {
-          "available_24h": true,
-          "reference_fare_shift_cny": "15 daytime / 25 after 23:30 (line-dependent)"
+          "available_24h": null,
+          "reference_fare_shift_cny": null
         }
       },
       "sources": [
         {
-          "url": "https://www.chinajob.com/city_content/detail.php?id=zdXSHoswcV0SI4jPVy",
-          "publisher": "ChinaJob (Official Expat Information Portal)",
-          "tier": "S2",
-          "excerpt": "Chengdu Metro Line 19 non-stop express connects Tianfu International Airport (TFU) and Shuangliu International Airport (CTU) in roughly 30 minutes."
+          "url": "https://tjxzf.gov.cn/xwzx/bmxx/13248491.html",
+          "publisher": "通江县政府",
+          "excerpt": "天府机场GTC北区为高铁和地铁换乘大厅，介绍18号线接驳。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinajob.com/city/detail.php?id=LTUYajDuW21ctOUj8U&city_id=vqfCSR2glJ3NcmheQS",
-          "publisher": "ChinaJob (Official Expat Information Portal)",
-          "tier": "S2",
-          "excerpt": "Chengdu Metro network-wide contactless tap-to-ride with overseas Visa, Mastercard, American Express, and UnionPay cards."
+          "url": "https://www.sport.gov.cn/xqzx/n11006/c30044612/content.html",
+          "publisher": "国家体育总局",
+          "excerpt": "交通指引列天府机场乘19号线往双流机场2航站楼东站。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinaairlinetravel.com/airport-guide/chengdu-tianfu/metro.html",
-          "publisher": "China Airline Travel (Supplementary Timetable Reference)",
-          "tier": "S3",
-          "excerpt": "TFU B1 metro station access, express vs local Line 18 service, ~23:03 last train reference."
+          "url": "https://www.forestry.gov.cn/c/stafa/hypx/391237.jhtml",
+          "publisher": "国家林草局",
+          "excerpt": "从天府机场乘18号线至火车南站换乘7号线。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202401/t20240109_12800223.html",
+          "publisher": "重庆市政府",
+          "excerpt": "铁路调图报道列成都东与天府机场之间的列车。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -264,88 +267,80 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "西安咸阳国际机场（XIY）全新 T5 航站楼、地铁14号线早末班提醒与寄存指引",
-      "title_en": "Xi'an Xianyang Airport (XIY): New Terminal 5, Early Metro Line 14 Last Train (~22:24) & Luggage Storage",
-      "summary_zh": "西安咸阳国际机场三期 T5 航站楼已于 2025 年 2 月投运，承担全部国际及港澳台航班并内设全球首座机场在地文物博物馆（西部机场博物馆）。地铁 14 号线“机场（T5）站”于 2025 年 2 月 18 日开通，位于 T5 GTC 内步行不到 5 分钟，约 30–35 分钟直达西安北站（换 2/4 号线进城），但末班车较早（T5 站约 22:24、机场西 T1–T3 站约 22:20）！错过末班可乘 T5 1F 512 号门机场大巴夜班线（约25元）或打车。",
-      "summary_en": "Xi'an Xianyang Airport's new Terminal 5 (opened Feb 2025, featuring the Xi'an Western Airport Museum) handles all international and HK/Macau/Taiwan flights. Metro Line 14's 'Airport (T5)' Station (opened Feb 18, 2025 inside T5 GTC, <5 min walk) links directly to Xi'an North Railway Station in ~30–35 min (transfer to Lines 2/4 for downtown). WATCH THE EARLY LAST TRAIN: Line 14 closes around 22:24 from T5 and 22:20 from Airport West (T1–T3). Late arrivals use airport buses at T5 1F Gate 512 (~CNY 25) or taxis/DiDi.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安咸阳机场T5与地铁14号线",
+      "title_en": "Xi’an Xianyang Airport T5 and Metro Line 14",
+      "summary_zh": "2025年2月机场T5站开通，国际及港澳台航班转场至T5。地铁14号线机场（T5）站和机场西站分别服务不同航站楼。进城前核对西安北站方向及当日末班。",
+      "summary_en": "Airport T5 station opened in February 2025. International and Hong Kong, Macao and Taiwan flights moved to T5. Metro Line 14 serves Airport T5 and Airport West at different terminals. Check the direction toward Xi’an North and the last train.",
       "applicability": {
         "who": "经西安咸阳国际机场 T5（国际/国内）或 T2/T3 进出港的旅客",
-        "when": "地铁 14 号线约 06:00–22:24（T5 站）；机场大巴夜班线覆盖 22:00 至末班航班结束",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "T5 为独立综合交通枢纽，对应地铁站为“机场（T5）站”；T1/T2/T3 对应地铁站为“机场西站”，切勿下错站",
-          "机场主要依靠人工行李寄存柜台而非自助寄存柜"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "21:30 后落地的国际航班办理边检取行李后极大概率赶不上 22:24 的地铁 14 号线末班车",
-          "T5 新启用的行李寄存具体点位与实时收费（参考 10–20 元/件/日）建议通过官方热线 +86-29-96788 复核"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "国际抵达 T5 后（出关在 22:10 前）：按标识步行不到 5 分钟进入 GTC 综合交通中心，乘坐地铁 14 号线至“西安北站”（约 30–35 分钟），再站内换乘地铁 2 号线直达钟楼/永宁门，或换乘 4 号线前往大雁塔/西安站。",
-        "22:20 后出关：步行至 T5 1 楼 512 号门附近机场巴士售票/乘车点，乘坐市区夜班线（参考 25 元）或至 B1 交通中心正规出租车/网约车区叫车。",
-        "离港出发务必核对航站楼：国际及部分东航等国内航班在 T5，其余国内航班在 T2/T3；乘地铁 14 号线赴机场时在对应站点下车，国际航班预留 2.5–3 小时到场。",
-        "行李寄存：前往 T5 2 楼或 T2/T3 2 楼出发厅人工行李寄存柜台办理（需护照；实时确认电话 +86-29-96788）。"
+        "按航司通知核实航站楼。",
+        "乘14号线时核对机场（T5）和机场西（T1、T2、T3）站。",
+        "夜间到达时向机场问询处确认巴士或出租车安排。",
+        "行李寄存另问机场工作人员。"
       ],
       "actionable_steps_en": [
-        "If exiting T5 arrivals before 22:10, walk <5 minutes into the GTC to board Metro Line 14 to Xi'an North Railway Station (~30–35 min), then transfer to Line 2 (Bell Tower / South Gate) or Line 4 (Big Wild Goose Pagoda / Xi'an Railway Station).",
-        "After 22:20, go to T5 Level 1 near Gate 512 for late-night airport shuttle buses (~CNY 25 to downtown Xi'an) or descend to B1 GTC for regulated taxis/DiDi.",
-        "On departure, verify whether your flight uses T5 ('Airport T5' station) or T2/T3 ('Airport West' station), and allow 2.5–3 hours for international flights.",
-        "For baggage storage, use staffed left-luggage counters (not automated lockers) on Level 2 of T5 or T2/T3 (airport hotline: +86-29-96788)."
+        "Check the terminal with your airline.",
+        "Distinguish Airport T5 from Airport West for T1–T3.",
+        "Ask about buses or taxis for night arrivals.",
+        "Ask airport staff about storage."
       ],
       "pitfalls_or_warnings": [
-        "西安地铁 14 号线末班车（约 22:20/22:24）明显早于北京/上海/深圳机场轨道线，夜航抵港切勿以为 23:00 还有地铁。",
-        "T5 与 T2/T3 之间有距离，乘地铁 14 号线看清站名“机场（T5）”与“机场西（T1/T2/T3）”，避免下错站误机。"
+        "核对站名和方向，预留换乘及进站时间。"
       ],
       "structured_facts": {
         "iata": "XIY",
         "terminal_5_opened": "2025-02",
         "international_terminal": "T5",
         "metro_line_14": {
-          "t5_station": "Airport (T5) — opened 2025-02-18 inside GTC",
+          "t5_station": "Airport T5",
           "t1_t3_station": "Airport West",
-          "duration_to_xian_north_min": "30-35",
-          "last_train_from_t5_approx": "22:24",
-          "last_train_from_airport_west_approx": "22:20"
+          "duration_to_xian_north_min": null,
+          "last_train_from_t5_approx": null,
+          "last_train_from_airport_west_approx": null
         },
         "airport_bus": {
-          "t5_location": "Level 1 near Gate 512",
-          "fare_downtown_approx_cny": 25,
-          "night_service": "Approx 22:00 until last arriving flight"
+          "t5_location": null,
+          "fare_downtown_approx_cny": null,
+          "night_service": null
         },
         "luggage_storage": {
-          "type": "Staffed counters (T5 2F, T2/T3 2F)",
-          "reference_rate_cny_per_day": "10-20 (unverified official tariff table)",
+          "type": null,
+          "reference_rate_cny_per_day": null,
           "official_exact_tariff_table": null
         },
-        "hotline": "+86-29-96788"
+        "hotline": null
       },
       "sources": [
         {
-          "url": "https://regional.chinadaily.com.cn/en/2025-02/17/c_1070731.htm",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Xi'an Xianyang International Airport Terminal 5 Phase III expansion opening in February 2025 as international and domestic hub."
-        },
-        {
           "url": "https://shx.chinadaily.com.cn/a/202502/17/WS67b295e4a310ff9bbd9f35a8.html",
-          "publisher": "China Daily Shaanxi",
-          "tier": "S2",
-          "excerpt": "Metro Line 14 Airport (T5) Station opens February 18, 2025 inside T5 GTC with under-5-minute walk to terminal."
+          "publisher": "中国日报网陕西频道",
+          "excerpt": "机场T5站开通及国际、港澳台航班转场通知，列机场西方向。",
+          "tier": "S2"
         },
         {
-          "url": "https://www.travelchinaguide.com/cityguides/xian-metro-line-14.htm",
-          "publisher": "TravelChinaGuide (Supplementary Timetable Reference)",
-          "tier": "S3",
-          "excerpt": "Line 14 last train reference: 22:24 from Airport T5 and 22:20 from Airport West toward Heshao/Xi'an North."
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/1831494658425413633.html",
+          "publisher": "西安经开区",
+          "excerpt": "西安北站交通指引列2、4和14号线。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
         "structured_facts.metro_line_14.last_train_from_t5_approx",
-        "structured_facts.luggage_storage.official_exact_tariff_table"
+        "structured_facts.airport_bus",
+        "structured_facts.luggage_storage"
       ]
     },
     {
@@ -451,88 +446,94 @@
         "chongqing"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "重庆江北国际机场（CKG）T3/T2 轨道10号线与3号线、机场快线 K01 及一站式行李寄存",
-      "title_en": "Chongqing Jiangbei Airport (CKG): Rail Transit Lines 10 & 3, K01 Night Bus & One-Stop Luggage Storage",
-      "summary_zh": "重庆江北国际机场（CKG）国际及绝大多数主力国内航班停靠 T3（T3A/T3B），部分国内航司在 T2。重庆轨道交通 10 号线同时直通 T3 与 T2，约 20 分钟直达重庆北站（南/北广场）并延伸至七星岗（换1号线到解放碑），末班约 22:50–22:53；轨道 3 号线仅通 T2（末班约 22:30）。轨交停运后，机场快线 K01（T3/T2 至解放碑）持续运营至末班抵达航班后 30 分钟；T3A 配备人工寄存与顺丰一站式寄存寄递服务。",
-      "summary_en": "Chongqing Jiangbei Airport (CKG) operates international and most mainline domestic flights from Terminal 3 (T3A/T3B) and select domestic carriers from T2. Chongqing Rail Transit (CRT) Line 10 directly serves BOTH T3 and T2 (~20 min to Chongqing North Station and onward to Qixinggang for Jiefangbei; last train ~22:50–22:53), while Line 3 serves T2 ONLY (last train ~22:30). After rail closes, Airport Express Bus K01 runs to Jiefangbei until 30 min after the final arriving flight. T3 features left-luggage counters plus SF Express integrated luggage/locker hubs.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场T3轨道10号线、K01及轨道站寄存",
+      "title_en": "Chongqing Jiangbei Airport T3: Line 10, K01 and metro station luggage storage",
+      "summary_zh": "重庆市政府公告称2025年12月23日起国内、国际及地区航班均在T3乘坐。出行前核对航司最新通知。轨道10号线连接机场与重庆北站，也可在T2、T3之间转换。K01经观音桥直达解放碑，末班随航班调整。轨道T3航站楼站付费区有智能寄递柜。",
+      "summary_en": "Chongqing announced that domestic, international and regional flights moved to T3 on December 23, 2025. Check your airline’s latest notice. Line 10 connects the airport with Chongqing North and links T2 and T3. K01 serves Jiefangbei via Guanyinqiao, with the last bus adjusted to flights. Smart luggage lockers are in the paid area of the T3 metro station.",
       "applicability": {
-        "who": "经重庆江北国际机场 T3 或 T2 抵离、中转短游解放碑/洪崖洞或接驳重庆北站的旅客",
-        "when": "轨道 10 号线末班约 22:53（T3）；机场快线 K01 至末班航班落地后 30 分钟",
+        "who": "经重庆江北国际机场抵离或接驳重庆北站的旅客",
+        "when": "按车站及机场巴士当日安排确认末班",
         "conditions": [
-          "T3 与 T2 间有免费陆侧航站楼摆渡巴士及轨道 10 号线（1站）连接",
-          "重庆山地路网与桥梁高峰极易拥堵，返回机场务必优先选轨道 10 号线或预留 2–3 小时"
+          "按航司通知确认出发航站楼。",
+          "轨道站寄存须按要求通过安检并实名办理。"
         ],
         "limitations": [
-          "轨道 3 号线不到 T3，从 T3 出发/抵达请务必认准 B1 层的轨道 10 号线",
-          "轨道 10 号线末班车精确时刻以重庆轨道交通官方站内屏显为准"
+          "轨道站智能柜与机场航站楼柜台位置不同。",
+          "具体末班、柜格及收费按现场信息核实。"
         ]
       },
       "actionable_steps_zh": [
-        "T3 国际抵达后，在 B1 层综合交通枢纽直接乘轨道交通 10 号线进城：约 20 分钟到重庆北站南/北广场，继续南行至七星岗站换乘 1 号线可达解放碑/洪崖洞核心区。",
-        "22:50 后出关：步行至机场巴士站台搭乘机场快线 K01 直达解放碑（末班航班落地后 30 分钟收班），或至 1 楼到达层外正规出租车排队通道/滴滴上客区。",
-        "转机轻装逛重庆：在 T3A 国际到达层 1F / 国内到达层 2F 行李寄存处（约 05:30 至末班航班）或 T3 一站式顺丰便民服务站/智能柜存放行李（支持 28 寸行李箱）。",
-        "返程赴机场：切忌低估重庆晚高峰跨江大桥拥堵，国际航班至少提前 3 小时、国内航班提前 2 小时抵达航站楼。"
+        "按轨道10号线标识前往T3航站楼站，核对重庆北站方向。",
+        "夜间向机场巴士站确认K01上车点和末班。",
+        "寄存时在轨道站付费区查看可用柜格、价格和取件时间。",
+        "返程提前核对航站楼和车次，预留安检时间。"
       ],
       "actionable_steps_en": [
-        "From T3 Arrivals, descend to B1 and ride CRT Line 10 (~20 min to Chongqing North Station North/South Squares, continuing to Qixinggang to transfer to Line 1 for Jiefangbei/Hongyadong).",
-        "After ~22:50, board Airport Express Bus K01 to Jiefangbei (runs until 30 minutes after the final arriving flight), or head to the regulated taxi stand outside 1F Arrivals.",
-        "For layover sightseeing, store bags at T3A staffed left-luggage counters (1F International / 2F Domestic Arrivals, ~05:30–last flight) or T3's SF Express one-stop service hub/smart lockers (fits up to 28-inch suitcases).",
-        "On departure, respect Chongqing's bridge traffic jams: prefer CRT Line 10 and arrive 3 hours early for international flights (2 hours domestic)."
+        "Follow Line 10 signs to the T3 metro station and check the direction for Chongqing North.",
+        "Ask the airport bus stop about K01 boarding and the last departure.",
+        "Check locker availability, fees and retrieval time inside the metro paid area.",
+        "Confirm the terminal and allow time for security."
       ],
       "pitfalls_or_warnings": [
-        "重庆江北 T3 只有轨道 10 号线，没有 3 号线！返程如果坐 3 号线到了 T2 才发现航班在 T3，需再坐免费摆渡车或转 10 号线赶往 T3。",
-        "重庆地势立体，酒店门前主干道往往分上下多层，打滴滴返回机场前确认上车定位楼层，避免司机兜圈耽误值机。"
+        "T2轨道站名不能代表航班在T2办理。",
+        "K01末班取决于航班调整，提前确认当天安排。"
       ],
       "structured_facts": {
         "iata": "CKG",
         "active_terminals": [
-          "T3 (T3A/T3B — international & main domestic)",
-          "T2 (select domestic)"
+          "T3 per December 2025 notice. Check airline updates."
         ],
         "crt_line_10": {
           "serves": [
             "T3",
             "T2"
           ],
-          "duration_to_chongqing_north_min": 20,
-          "last_train_t3_approx": "22:53",
-          "last_train_t2_approx": "22:50"
+          "duration_to_chongqing_north_min": null,
+          "last_train_t3_approx": null,
+          "last_train_t2_approx": null
         },
-        "crt_line_3": {
-          "serves": [
-            "T2 only"
-          ],
-          "last_train_t2_approx": "22:30"
-        },
+        "crt_line_3": null,
         "airport_bus_k01": {
-          "destination": "Jiefangbei (via T3 & T2)",
-          "end_rule": "30 minutes after the last arriving flight",
+          "destination": "Jiefangbei via Guanyinqiao",
+          "end_rule": "Adjusted to flight operations",
           "exact_fare_cny": null
         },
         "luggage_storage": {
-          "t3_locations": "T3A 1F International Arrivals / 2F Domestic Arrivals + SF Express one-stop hub & smart lockers (up to 28-inch)",
-          "t2_location": "2F Departures near Check-in Islands 2C/2E",
-          "reference_rate_cny_per_day": "5-15 (unverified official tariff table)",
+          "t3_locations": "T3 metro station paid area, smart lockers",
+          "t2_location": null,
+          "reference_rate_cny_per_day": null,
           "official_exact_tariff_table": null
         }
       },
       "sources": [
         {
-          "url": "https://www.ichongqing.info/2025/01/28/super-convenient-chongqing-launches-one-stop-luggage-and-parcel-services-at-major-transit-hubs/",
-          "publisher": "iChongqing (Chongqing International Communication Center)",
-          "tier": "S2",
-          "excerpt": "Chongqing launches one-stop SF Express luggage storage, parcel delivery, and smart lockers (up to 28-inch suitcases) at Jiangbei Airport T3 and major hubs."
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "publisher": "重庆市人民政府",
+          "excerpt": "2025年12月23日起航班调整至T3，T2和T3之间可乘10号线，T3值机区域按航司区分。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinaairlinetravel.com/airport-guide/chongqing-jiangbei/luggage.html",
-          "publisher": "China Airline Travel (Supplementary Timetable & Storage Reference)",
-          "tier": "S3",
-          "excerpt": "CKG T3A/T2 left-luggage locations and CRT Line 10/3 last train references (~22:53 / 22:30)."
+          "url": "https://admin.cq.gov.cn/ywdt/bmts/202604/t20260427_15636748.html",
+          "publisher": "重庆市人民政府",
+          "excerpt": "轨道T3航站楼站付费区智能柜支持寄存及寄递，最大格口可容纳28寸箱。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://jtysw.cq.gov.cn/sy_240/jdtp/202502/t20250225_14342897.html",
+          "publisher": "重庆市交通运输委员会",
+          "excerpt": "10号线连接江北机场、重庆北站，T3航站楼站上线寄存取服务。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202606/t20260618_15761852_wap.html",
+          "publisher": "重庆市人民政府",
+          "excerpt": "K01经观音桥直达解放碑，末班随航班调整。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -552,80 +553,82 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "昆明长水国际机场（KMG）地铁6号线、空港快线夜班巴士与单体大航站楼寄存缓冲",
-      "title_en": "Kunming Changshui Airport (KMG): Metro Line 6, Airport Express Buses & Single-Terminal Storage/Buffer",
-      "summary_zh": "昆明长水国际机场（KMG）采用单一巨型航站楼布局（海拔约2100米，廊桥步行距离长）。地铁 6 号线（机场线）位于 B2 层，约 06:20–23:00 运行，20–33 分钟直达市区塘子巷站（换乘 1/2 号线，票价约 5–7 元）。23:00 后抵港可于 B1 层乘坐空港快线（约 25 元，至昆明火车站/昆明南站，营运至末班航班结束）。航站楼 F3 出发层及 B1 到达层设有人工及顺丰合作行李寄存站点。",
-      "summary_en": "Kunming Changshui International Airport (KMG) operates a single vast terminal (~2,100m altitude with long concourse walks). Metro Line 6 (B2 level, ~06:20–23:00, ~CNY 5–7) links directly to Tangzixiang in downtown Kunming (~20–33 min; transfer to Lines 1/2; Line 3 at East Coach Station; Line 4 at Juhua). Past 23:00, Konggang Express Airport Buses depart from B1 (~CNY 25 to Kunming Station/South Station) until final flights clear. Staffed and SF-partnered luggage storage counters operate on F3 Departures and B1 Arrivals.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明长水机场地铁6号线及空港快线",
+      "title_en": "Kunming Changshui Airport: Metro Line 6 and airport buses",
+      "summary_zh": "昆明地铁6号线连接长水机场与主城区。往昆明南站可在菊华站换乘4号线。空港快线须按目的地和班次核实。",
+      "summary_en": "Metro Line 6 connects Changshui Airport to central Kunming. Transfer at Juhua to Line 4 for Kunming South. Confirm airport bus routes and schedules.",
       "applicability": {
         "who": "经昆明长水国际机场（KMG）进出云南、中转东南亚或衔接丽江/大理高铁的旅客",
-        "when": "地铁 6 号线约 06:20–23:00；空港快线至末班航班抵达结束",
+        "when": "按当日运营安排核实。",
         "conditions": [
-          "前往昆明南站（乘高铁去大理/丽江/西双版纳）可乘地铁 6 号线换 4 号线，或于 B1 层直乘空港快线昆明南站线",
-          "航站楼行李寄存需携带护照原件并通过 X 光安检"
+          "按实际方向、站点和当日公告确认。"
         ],
         "limitations": [
-          "长水机场冬季及清晨偶发大雾导致航班集中延误，高峰值机与安检排队较长",
-          "最新空港快线班次动态须通过微信“云南空港快线”核对"
+          "未确认的时刻、收费和服务以现场信息为准。"
         ]
       },
       "actionable_steps_zh": [
-        "06:20–23:00 抵达进城：直接乘电梯下至航站楼 B2 层搭乘地铁 6 号线（每 10–15 分钟一班，5–7 元），可在东部汽车站换 3 号线、菊华换 4 号线（往昆明南站方向）、或坐到终点塘子巷站换 1/2 号线进市中心。",
-        "23:00 后抵达：下至 B1 层空港快线售票及乘车区（约 25 元），乘 2 号线前往昆明火车站/市区，或按标识乘坐正规出租车/滴滴。",
-        "行李寄存：前往 F3 出发层西侧/A 区或 B1 到达层西侧/A 出口附近的人工或合作寄存服务点（凭护照过 X 光机登记，参考封顶约 50 元/大件/日）。",
-        "离港出发：长水单体航站楼远机位与长指廊步行较远，国内航班至少提前 2 小时、国际航班提前 3 小时抵达。"
+        "按标识找地铁6号线，确认塘子巷方向和当日末班。",
+        "去昆明南站时在菊华站换乘4号线。",
+        "乘空港快线前核对目的站和发车时间，寄存另问机场。"
       ],
       "actionable_steps_en": [
-        "Between 06:20 and 23:00, descend to B2 for Metro Line 6 (every 10–15 min, ~CNY 5–7): transfer at East Coach Station (Line 3), Juhua (Line 4 toward Kunming South HSR), or terminus Tangzixiang (Lines 1/2 downtown).",
-        "After 23:00, proceed to B1 for Konggang Express Airport Buses (~CNY 25 toward Kunming Railway Station, running until final arrivals) or official taxis/DiDi.",
-        "For luggage storage, locate staffed or SF Express partner counters on F3 Departures (west / Area A) or B1 Arrivals (west / Exit A); bring your passport for X-ray screening.",
-        "For departures, allow 2 hours domestic / 3 hours international due to long terminal concourse walks and potential morning fog peaks."
+        "Check Line 6 toward Tangzixiang and the last train.",
+        "Transfer at Juhua to Line 4 for Kunming South.",
+        "Check airport bus destinations and times. Ask the airport about luggage storage."
       ],
       "pitfalls_or_warnings": [
-        "昆明有“昆明站”（市区普通/部分动车）与“昆明南站”（呈贡远郊主力高铁站）两个火车站，乘空港快线或地铁中转去大理/丽江前务必看清车票站名！",
-        "长水机场地处高原，拉大件行李疾走赶机易气喘，务必比平原机场多预留 15–20 分钟步行余量。"
+        "昆明站和昆明南站是不同车站，按车票选目的地。"
       ],
       "structured_facts": {
         "iata": "KMG",
-        "terminal_count": 1,
+        "terminal_count": null,
         "metro_line_6": {
-          "station_location": "Level B2",
-          "hours_approx": "06:20-23:00",
-          "headway_min": "10-15",
-          "duration_to_tangzixiang_min": "20-33",
-          "fare_approx_cny": "5-7"
+          "station_location": null,
+          "hours_approx": null,
+          "headway_min": null,
+          "duration_to_tangzixiang_min": null,
+          "fare_approx_cny": null
         },
         "airport_bus": {
-          "location": "Level B1",
-          "fare_approx_cny": 25,
-          "night_rule": "Operates until final arriving flights clear",
-          "official_wechat_query": "云南空港快线"
+          "location": null,
+          "fare_approx_cny": null,
+          "night_rule": null,
+          "official_wechat_query": null
         },
         "luggage_storage": {
-          "locations": "F3 Departures (West / Area A) and B1 Arrivals (West / Exit A)",
+          "locations": null,
           "exact_official_tariff_cny": null
         }
       },
       "sources": [
         {
-          "url": "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=acavv5pkf5ki1&title=%E6%98%86%E6%98%8E",
-          "publisher": "China Southern Airlines Official KMG Airport Guide",
-          "tier": "S1",
-          "excerpt": "Kunming Changshui Airport Metro Line 6 on B2, Konggang Express Airport Buses on B1 (CNY 25 to Kunming Station / South Station; WeChat '云南空港快线')."
+          "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/202012/t20201207_1252373.html",
+          "publisher": "国家发展改革委",
+          "excerpt": "昆明地铁6号线二期贯通主城区与长水机场。",
+          "tier": "S1"
         },
         {
-          "url": "https://travel.stackexchange.com/questions/142313/storing-luggage-at-kunming-changshui-airport",
-          "publisher": "Travel StackExchange (Supplementary Field Report)",
-          "tier": "S3",
-          "excerpt": "Attended left-luggage counters at KMG require X-ray security check and passport, capping around CNY 50/day for large bags."
+          "url": "https://www.hh.gov.cn/info/9031/792022.htm",
+          "publisher": "红河州人民政府",
+          "excerpt": "昆明长水机场乘6号线往塘子巷方向，菊华换乘4号线去昆明南站。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.ynjc.gov.cn/jcqzfxxgk/zxgkxx4207/20250126/1582604.html",
+          "publisher": "江川区政府",
+          "excerpt": "空港快线及机场、昆明站、昆明南站联运服务。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
         "structured_facts.metro_line_6.hours_approx",
-        "structured_facts.luggage_storage.exact_official_tariff_cny"
+        "structured_facts.airport_bus",
+        "structured_facts.luggage_storage"
       ]
     },
     {
@@ -636,86 +639,79 @@
         "nanjing"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "南京禄口国际机场（NKG）地铁 S1 机场线直通南京南站、夜班巴士与 T1/T2 寄存指引",
-      "title_en": "Nanjing Lukou Airport (NKG): Metro Line S1 Direct to Nanjing South HSR, Night Bus & T1/T2 Storage",
-      "summary_zh": "南京禄口国际机场（NKG）T1 与 T2 经室内连廊共用综合交通中心（GTC）。地铁 S1 号线（机场线）位于 GTC B1 层，约 35 分钟（约 8 元）直达亚洲级高铁枢纽南京南站（无缝换乘 1/3/S3 号线及全国高铁），机场方向末班车约 22:42。22:42 后抵港可在 T1/T2 1F 2–4 号门乘机场大巴 1 号线（至南京火车站/市区，约 20–25 元，营运至末班航班）。T1（1F 3号门）与 T2（2F B岛）设人工寄存（约 06:30–23:00）。",
-      "summary_en": "Nanjing Lukou International Airport (NKG) links Terminals 1 and 2 via covered walkways to a shared Ground Transportation Center (GTC). Metro Line S1 (B1 GTC) runs directly to Nanjing South Railway Station in ~35 minutes (~CNY 8; connect to Lines 1/3/S3 and nationwide HSR), with the last train from the airport around 22:42. Late arrivals take Airport Bus Line 1 from T1/T2 1F Gates 2–4 (~CNY 20–25, running until the last flight). Staffed luggage counters operate in T1 (1F Gate 3) and T2 (2F Island B), ~06:30–23:00.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南京禄口机场S1线与6号线贯通及夜间接驳查询",
+      "title_en": "Nanjing Lukou Airport: Metro Line S1 and Line 6 through service and late arrivals",
+      "summary_zh": "南京地铁6号线自2026年9月29日起与S1贯通运营，经过南京南站无需换乘。S1末班同步调整，出行前核对禄口机场站进城方向当日末班。夜间接驳及行李寄存可向机场核实。",
+      "summary_en": "Since September 29, 2026, Nanjing Metro Line 6 and S1 operate through Nanjing South without a transfer. S1 last trains have changed. Check the city-bound departure at Lukou Airport station on your travel date. Ask the airport about late transport and baggage storage.",
       "applicability": {
         "who": "经南京禄口国际机场（NKG）进出港或衔接南京南站高铁前往长三角/华东各城的旅客",
-        "when": "地铁 S1 线约 06:00–22:42；机场大巴 1 号线覆盖 08:00 至末班航班落地",
+        "when": "按当日车站及机场公告核实",
         "conditions": [
-          "T1 与 T2 步行通过交通中心相连，乘地铁 S1 线无须辨别分站",
-          "机场大巴 1 号线 22:00 后发车间隔拉长至 30–45 分钟"
+          "确认机场站进城方向、终点和末班时间。"
         ],
         "limitations": [
-          "城西线等其他机场巴士通常 21:00 左右收班，深夜仅保障 1 号线",
-          "T1/T2 人工寄存 23:00 关门，深夜寄存或南京南站中转可改用南京南站智能寄存柜"
+          "夜间巴士、寄存点及服务时段须向机场核实。"
         ]
       },
       "actionable_steps_zh": [
-        "22:35 前抵达：循“地铁 S1 / Metro”标识穿过连廊下至 GTC B1 层，乘坐地铁 S1 号线约 35 分钟直达南京南站（约 8 元），再换乘 1 号线（新街口/玄武湖）或 3 号线（夫子庙/鸡鸣寺/南京站）。",
-        "22:42 后抵港：前往 T1 或 T2 1 楼到达厅 2–4 号门外机场大巴站，乘坐机场 1 号线进城（约 20–25 元，营运至末班航班）或至官方出租车/网约车区。",
-        "行李寄存：T1 前往 1F 到达厅 3 号门附近客服/寄存处（+86-25-69822772），T2 前往 2F 国内出发 B 岛附近（+86-25-69820507），均约 06:30–23:00；若已抵达南京南站，亦可使用地铁站智能柜（约 4–6 元/小时，24 小时封顶约 40–60 元）。"
+        "按机场地铁标识前往S1站，确认南京南站方向及末班时间。",
+        "若地铁停运，向机场问询处查询当晚机场巴士及正规出租车上客点。",
+        "寄存前确认航站楼、柜台位置、费用及取件时间。南京市英文指南列机场服务电话+86 25 96066。"
       ],
       "actionable_steps_en": [
-        "Before 22:35, follow 'Metro S1' signs to B1 of the shared GTC and ride Line S1 (~35 min, ~CNY 8) directly to Nanjing South Railway Station, then transfer to Line 1 (Xinjiekou) or Line 3 (Confucius Temple / Nanjing Railway Station).",
-        "After 22:42, head outside 1F Gates 2–4 (T1 or T2) for Airport Bus Line 1 (~CNY 20–25, running until the last arriving flight) or regulated taxis/DiDi.",
-        "For baggage storage (06:30–23:00), visit T1 1F near Gate 3 (+86-25-69822772) or T2 2F near Island B (+86-25-69820507); smart lockers are also available at Nanjing South Station (~CNY 4–6/hr, ~CNY 40–60/24h cap)."
+        "Follow signs to S1 and check the direction toward Nanjing South and the last train.",
+        "After metro service ends, ask the airport about available buses and official taxi ranks.",
+        "Check the terminal, counter, fees and collection time before storing luggage. The city guide lists the airport hotline +86 25 96066."
       ],
       "pitfalls_or_warnings": [
-        "地铁 S1 线机场站 22:42 发末班车，夜航落地极易错过，请提前确认 1 号线大巴站点位置。",
-        "南京禄口机场距市中心约 40 公里，赶早班机（07:30 前起飞）时地铁首班车（约 06:00）可能时间过紧，建议改乘早班大巴或预约滴滴。"
+        "南京南站及栖霞山站始发时刻不能直接用作机场站时刻。",
+        "夜间抵达或赶早班机时按当日交通安排预留时间。"
       ],
       "structured_facts": {
         "iata": "NKG",
         "metro_s1": {
-          "station_location": "GTC Level B1 (between T1 & T2)",
-          "duration_to_nanjing_south_min": 35,
-          "fare_approx_cny": 8,
-          "last_train_from_airport_approx": "22:42"
+          "station_location": "Lukou Airport",
+          "duration_to_nanjing_south_min": null,
+          "fare_approx_cny": null,
+          "last_train_from_airport_approx": null
         },
         "airport_bus_line_1": {
-          "boarding_location": "T1 & T2 1F Gates 2-4",
-          "hours": "08:00 until last arriving flight (30-45 min headway after 22:00)",
-          "fare_approx_cny": "20-25"
+          "boarding_location": null,
+          "hours": null,
+          "fare_approx_cny": null
         },
         "luggage_storage": {
-          "t1_location": "1F Arrivals near Gate 3 (+86-25-69822772)",
-          "t2_location": "2F Domestic Departures near Island B (+86-25-69820507)",
-          "hours_approx": "06:30-23:00",
-          "reference_rate_cny": "10 (≤4h) / 20 (day) + overnight surcharge (unverified official tariff table)",
+          "t1_location": null,
+          "t2_location": null,
+          "hours_approx": null,
+          "reference_rate_cny": null,
           "official_exact_tariff_table": null
         }
       },
       "sources": [
         {
-          "url": "https://m.jstv.com/news/2024/12/21/1320118559050989568.html",
-          "publisher": "Jiangsu Broadcasting Corporation (荔枝新闻 / JSTV)",
-          "tier": "S2",
-          "excerpt": "Official media coverage of Nanjing Metro/Nanjing South smart luggage locker hourly and 24-hour cap pricing (~CNY 4–6/hr, ~40–60/day)."
+          "url": "https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html",
+          "publisher": "南京市人民政府",
+          "excerpt": "2026年9月29日起6号线与S1贯通运行，S1末班同步调整。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.travelchinaguide.com/cityguides/jiangsu/nanjing/subway-line-s1.htm",
-          "publisher": "TravelChinaGuide (Supplementary Timetable Reference)",
-          "tier": "S3",
-          "excerpt": "Last S1 train from Lukou International Airport toward Nanjing South at 22:42."
-        },
-        {
-          "url": "https://www.chinaairlinetravel.com/airport-guide/nanjing-lukou/luggage.html",
-          "publisher": "China Airline Travel (Supplementary Counter Reference)",
-          "tier": "S3",
-          "excerpt": "NKG T1 (1F Gate 3) and T2 (2F Island B) left-luggage counters, 06:30–23:00, phone numbers."
+          "url": "https://english.nanjing.gov.cn/LINKS/ServiceGuideforForeigners/202405/P020241213555830235764.pdf#page=14",
+          "publisher": "南京市政府英文服务指南",
+          "excerpt": "PDF第14页机场交通章节列南京禄口机场服务电话。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
         "structured_facts.metro_s1.last_train_from_airport_approx",
-        "structured_facts.luggage_storage.official_exact_tariff_table"
+        "structured_facts.airport_bus_line_1",
+        "structured_facts.luggage_storage"
       ]
     },
     {
@@ -727,82 +723,127 @@
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
-      "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
-      "title_zh": "厦门高崎国际机场（XMN）T3/T4 地铁差异、官方寄存低价锚点与鼓浪屿轻装衔接",
-      "title_en": "Xiamen Gaoqi Airport (XMN): T3 vs T4 Metro Split, Official Storage & Gulangyu Ferry Luggage Strategy",
-      "summary_zh": "厦门高崎国际机场（XMN）位于厦门岛内，距市区与码头极近，但 T3（含国际/厦航/南航等）与 T4（其余国内航司）衔接差异明显：T4 步行直连地铁 3 号线高崎站，而 T3 航站楼内无直连地铁，需乘 24 小时免费跨楼摆渡车至 T4 或直接在 T3 乘机场快线（9号门外）/BRT/打车。官网核实：T3（1F 7号门，+86-592-5706036）与 T4（1F 3号门/9号门对面，+86-592-5706016）均设官方寄存（05:30 至末班航班，参考约 3–10 元/件/日）。去鼓浪屿（全岛禁车）强烈建议把大箱寄存在机场或邮轮中心厦鼓码头周边。",
-      "summary_en": "Located on Xiamen Island close to downtown, Xiamen Gaoqi Airport (XMN) splits flights between T3 (international, XiamenAir, China Southern, etc.) and T4 (other domestic carriers). Crucially, T4 connects on foot to Metro Line 3, whereas T3 has NO direct inside-terminal metro—T3 arrivals must take the free 24/7 T3↔T4 shuttle, Airport Express (T3 Exit 9 / T4 Exit 7, ~CNY 10–15), BRT feeder, or taxi/DiDi. Official luggage storage operates at T3 (1F Gate 7, +86-592-5706036) and T4 (1F Gate 3/opposite Gate 9, +86-592-5706016) from 05:30 until the last arriving flight (~CNY 3–10/day). Store heavy suitcases on the mainland before ferrying to pedestrian-only Gulangyu Island.",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-19",
+      "update_cadence": "event_driven",
+      "title_zh": "厦门高崎 T3 与 T4 转乘、行李寄存和鼓浪屿出发码头",
+      "title_en": "Xiamen Gaoqi T3 and T4 transfers, bag storage and ferries to Gulangyu",
+      "summary_zh": "先看出行日和航班。高崎 T4 可乘 BRT 快速公交，不要按“地铁 3 号线高崎站直连”赶车。T3 与 T4 有免费陆侧摆渡，夜间先核末班。两楼到达厅都有寄存柜台。白天去鼓浪屿须核对船票上的出发码头。",
+      "summary_en": "Confirm the airport and date first. At Gaoqi T4 follow signs for BRT buses. Do not rely on a direct metro connection. The free landside shuttle between T3 and T4 is not guaranteed overnight. Both arrivals halls offer bag storage. For Gulangyu, use the departure pier printed on your ticket.",
       "applicability": {
-        "who": "经厦门高崎国际机场（XMN）抵达进岛游玩、前往鼓浪屿或换乘厦门北站高铁的旅客",
-        "when": "机场寄存 05:30 至末班航班落地；T3↔T4 摆渡车 24 小时运行",
+        "who": "使用厦门高崎机场、经机场衔接厦门轮渡的旅客",
+        "when": "仅在高崎机场仍运营且承运人确认航班使用该机场时",
         "conditions": [
-          "游客日间前往鼓浪屿须从东渡“邮轮中心厦鼓码头”乘船，外籍旅客凭护照提前通过“厦门市轮渡有限公司”官方渠道预约船票",
-          "XMN 官方寄存按每 24 小时计费，不足 1 日按 1 日计"
+          "按机场名、航班和日期核实。已公布的切换计划为北京时间 2027 年 1 月 21 日零时。"
         ],
         "limitations": [
-          "因高崎机场未来远期有向翔安新机场转场规划，2026 年底当前仍以高崎 XMN 运营为准，远期出行须复核通航动态",
-          "BRT 快速公交需从航站楼乘摆渡/短驳车或步行至最近高架站"
+          "机场不同版本的跨楼车时段不一致，需现场核对。新机场的柜台、交通和时间需另查。",
+          "不可把计划日期视为已完成切换，不承诺航班、实时报价、寄存余位或轮渡开行。"
         ]
       },
       "actionable_steps_zh": [
-        "落地后确认航站楼：T4 旅客可直接步行乘地铁 3 号线进市区/厦门火车站；T3 国际到达旅客若乘地铁可坐 24 小时免费摆渡车到 T4，但进市区或去鼓浪屿码头直接打车/滴滴（距邮轮中心厦鼓码头仅约 20–30 分钟）或乘 T3 9 号门外机场快线更省事。",
-        "计划当天直接上鼓浪屿：鼓浪屿全岛禁止机动车且多台阶石板路，务必把 24–28 寸大箱寄存在 XMN 官方寄存点（T3 1F 7号门或 T4 1F 3号门，05:30 至末班航班）或邮轮中心码头/中山路附近合规寄存点，仅背轻便过夜包登岛。",
-        "去厦门北站赶高铁：可乘机场快线或 BRT 快 1/快 6 线，或打车/滴滴跨海大桥约 25–35 分钟。"
+        "先核机票和航司最新通知。按公布计划，2027 年 1 月 21 日零时起转至翔安，旧楼信息不作新机场指引。",
+        "在高崎 T4 找快速公交标识。夜间跨楼先向服务台确认末班，停运时询问可用地面交通。",
+        "两楼寄存处均在到达厅。官网列明 05:30 至到达航班结束，按 24 小时计日，不足一天按一天。先核费用与最后取件时间。",
+        "日间东渡客运码头可往三丘田或内厝澳。第一码头、嵩屿客运码头也有前往内厝澳的游客航线，先买票再按票面前往。"
       ],
       "actionable_steps_en": [
-        "Identify your terminal: T4 connects directly on foot to Metro Line 3; from T3 (international arrivals), either take the free 24/7 shuttle to T4 for Metro Line 3, board the Airport Express outside Exit 9, or take a quick 20–30 min taxi/DiDi directly to downtown or the Gulangyu ferry pier.",
-        "Heading to Gulangyu Island? Since Gulangyu is car-free with steep stone steps, store bulky suitcases at XMN's official storage (T3 1F Gate 7 or T4 1F Gate 3, 05:30–last flight) or near Dongdu Cruise Terminal, taking only an overnight backpack.",
-        "Book tourist Gulangyu ferry tickets in advance with your passport via official Xiamen Ferry channels (daytime departures from Dongdu Cruise International Terminal)."
+        "Check the airline notice and travel date. The planned move to Xiang’an is at midnight at the start of 21 January 2027, China time. Do not reuse Gaoqi directions there.",
+        "Follow BRT signs at Gaoqi T4. For late transfers, check the last shuttle at the airport desk and ask about other transport if it has stopped.",
+        "At either arrivals hall, the listed storage hours start at 05:30 and end with arriving flights. Each started 24-hour period counts as a day. Check the price and collection deadline.",
+        "Check the pier on the ticket. Daytime options include Dongdu for Sanqiutian or Neicuoao, and First Wharf or Songyu for Neicuoao. Confirm the sailing before heading out."
       ],
       "pitfalls_or_warnings": [
-        "切勿拖着 28 寸大箱登鼓浪屿——无出租车且满岛坡道石阶，极其狼狈。",
-        "白班去鼓浪屿外地游客不能从旧轮渡码头（中山路对面）上岛（仅夜间开放给游客），日间必须去东渡邮轮中心厦鼓码头。"
+        "候机楼开放不代表摆渡车全天运行。请勿把 BRT 车站当成地铁站。",
+        "A terminal open overnight does not establish overnight shuttle service. BRT is a bus service."
       ],
       "structured_facts": {
-        "iata": "XMN",
-        "t3_t4_metro_split": {
-          "t4": "Walkable to Metro Line 3 (Gaoqi Metro Station)",
-          "t3": "No direct inside-terminal metro; use 24/7 free T3<->T4 shuttle, Airport Express, or taxi/DiDi"
-        },
-        "airport_express": {
-          "t3_platform": "1F Arrivals near Exit 9",
-          "t4_platform": "1F Arrivals near Exit 7",
-          "fare_approx_cny": "10-15"
-        },
+        "airport_zh": "厦门高崎国际机场",
+        "planned_switch_china_time": "2027-01-21T00:00:00+08:00",
+        "free_landside_transfer": true,
+        "overnight_shuttle_confirmed": null,
+        "terminal4_ground_option": "BRT",
         "luggage_storage": {
-          "t3_location": "1F Arrivals Hall near Gate 7 (+86-592-5706036)",
-          "t4_location": "1F Arrivals Hall near Gate 3 / opposite Gate 9 (+86-592-5706016)",
-          "hours": "05:30 until last arriving flight",
-          "reference_rate_cny_per_24h": "3-10 (by size; fraction of a day counts as 1 day)"
+          "t3": "arrivals hall",
+          "t4": "arrivals hall",
+          "hours": "05:30 until arrivals finish, confirm collection",
+          "billing": "per started 24 hours"
         },
-        "gulangyu_daytime_tourist_pier": "Dongdu Cruise International Terminal (邮轮中心厦鼓码头)"
+        "daytime_guest_piers": [
+          "第一码头",
+          "东渡客运码头",
+          "嵩屿客运码头"
+        ]
       },
       "sources": [
         {
+          "url": "https://www.xiamenairport.com.cn/jcjt/jcjt.aspx",
+          "publisher": "厦门高崎国际机场 · 机场交通",
+          "tier": "S1",
+          "excerpt": "机场列明 T4 候机楼可乘多条快速公交线路。没有在此页找到 T4 步行直达地铁 3 号线的说明。"
+        },
+        {
           "url": "https://xiamenairport.com.cn/lkzn/lkxz-xlfw.aspx",
-          "publisher": "Xiamen Gaoqi International Airport Official Website",
+          "publisher": "厦门高崎国际机场 · 行李服务",
           "tier": "S1",
-          "excerpt": "Official T3 (+86-592-5706036) and T4 (+86-592-5706016) luggage storage hours (05:30 until last arriving flight), billed per 24 hours."
+          "excerpt": "两座候机楼到达厅设寄存柜台，按 24 小时计日，不满一天按一天计，当日服务至到达航班结束。"
         },
         {
-          "url": "https://www.ana.co.jp/en/jp/guide/prepare/airport-guide/international/xmn.html",
-          "publisher": "All Nippon Airways (ANA) Official XMN Airport Guide",
+          "url": "https://www.xiamenairport.com.cn/lkzn/cjwtjd.aspx",
+          "publisher": "厦门高崎国际机场 · 常见问题",
           "tier": "S1",
-          "excerpt": "XMN Airport Express departure platforms at T3 Exit 9 and T4 Exit 7."
+          "excerpt": "T3 和 T4 间陆侧接驳免费。页面列出的首末班范围并非通宵。"
         },
         {
-          "url": "https://www.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/X_Ariport/202208/t20220822_22476.html",
-          "publisher": "China Eastern Airlines Official XMN Airport Guide",
+          "url": "https://www.xiamenairport.com.cn/lkzn/fwcn.aspx",
+          "publisher": "厦门高崎国际机场 · 服务承诺",
           "tier": "S1",
-          "excerpt": "XMN T4 terminal arrival facilities and luggage storage location opposite Gate 9."
+          "excerpt": "列明免费跨楼接驳与服务时间。首班及间隔与常见问题略有不同。"
+        },
+        {
+          "url": "https://www.xiamenairport.com.cn/gywm/kgdt-open.aspx?id=1431&name=%E7%A9%BA%E6%B8%AF%E8%B5%84%E8%AE%AF",
+          "publisher": "厦门高崎国际机场 · 2024-08-28 空港资讯",
+          "tier": "S1",
+          "excerpt": "当年消息把公共空间开放与跨楼车延时分开说明，不能据此承诺全天有车。"
+        },
+        {
+          "url": "https://m.xmferry.com/wx/hbjgd/index.htm",
+          "publisher": "厦门轮渡有限公司 · 游客出行指南",
+          "tier": "S1",
+          "excerpt": "日间游客可从第一、东渡客运、嵩屿客运三个码头出发，目的码头和班次不同，应先看船票。"
+        },
+        {
+          "url": "https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm",
+          "publisher": "国务院台办新闻发布会 · 2026-12-16",
+          "tier": "S1",
+          "excerpt": "厦门翔安机场拟于 2027 年 1 月 21 日零时启用，高崎机场计划同一时刻停用。"
+        },
+        {
+          "url": "https://www.ch.com/News/c28f04d34efd4accb704036dbbfe2e3d.html",
+          "publisher": "春秋航空 · 厦门航班转场提醒",
+          "tier": "S1",
+          "excerpt": "该航司已公布转场安排。个人航班仍需按承运人通知核对。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "机场问答、服务承诺与2024年新闻页面列出的首末班或发车间隔并不一致。只确定免费接驳这一点，具体班次另询。"
+      ],
       "needs_recheck_fields": [
-        "structured_facts.luggage_storage.reference_rate_cny_per_24h"
+        "structured_facts.planned_switch_china_time",
+        "structured_facts.overnight_shuttle_confirmed",
+        "structured_facts.luggage_storage.hours",
+        "structured_facts.daytime_guest_piers"
+      ],
+      "tags": [
+        "厦门高崎国际机场",
+        "Xiamen Gaoqi Airport",
+        "XMN",
+        "terminal transfer",
+        "Gulangyu",
+        "BRT",
+        "厦门翔安国际机场",
+        "行李寄存"
       ]
     },
     {

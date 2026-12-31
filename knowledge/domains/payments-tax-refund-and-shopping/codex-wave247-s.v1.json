@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave247-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s247.payments_tax_shopping.parcel-id",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_parcel_id",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外国旅客交寄非信件物品实名",
+      "title_en": "Parcel identity checks for foreign senders",
+      "summary_zh": "实名收寄办法列外国公民护照为有效证件。寄件人拒绝出示证件或登记身份，或详情单姓名与证件不符时，非信件邮件快件不得收寄。",
+      "summary_en": "Foreign passports are listed as valid ID. Non-letter shipments cannot be accepted if identification or registration is refused or the sender name does not match.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "中国境内交寄包裹"
+        ],
+        "limitations": [
+          "不保证物品符合国际寄递条件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "持本人有效证件如实填写。"
+      ],
+      "actionable_steps_en": [
+        "Use valid personal ID and enter matching details."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证物品符合国际寄递条件"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "中国境内交寄包裹",
+        "details": [
+          "外国公民护照列有效证件",
+          "非信件寄件人姓名须一致"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3308114.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "实名收寄办法列外国公民护照为有效证件。寄件人拒绝出示证件或登记身份，或详情单姓名与证件不符时，非信件邮件快件不得收寄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "外国旅客交寄非信件物品实名",
+        "Parcel identity checks for foreign senders"
+      ]
+    },
+    {
+      "id": "cdx_s247.payments_tax_shopping.ems-tracking",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_ems_tracking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国际EMS礼品追踪与包装",
+      "title_en": "International EMS tracking and packing",
+      "summary_zh": "中国邮政国际及港澳台EMS提供跟踪查询，另列代客包装与保价等服务。",
+      "summary_en": "China Post lists tracking for international EMS and separate services such as packing and declared-value cover.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "从中国大陆寄国际EMS"
+        ],
+        "limitations": [
+          "不保证目的地受理或代包装免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在寄件前查目的地和服务费。"
+      ],
+      "actionable_steps_en": [
+        "Check destination eligibility and fees before sending."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证目的地受理或代包装免费"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "从中国大陆寄国际EMS",
+        "details": [
+          "国际EMS提供跟踪",
+          "另有包装服务"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/pcp-web/intl/shipping/product/product_1.html",
+          "publisher": "中国邮政EMS",
+          "tier": "S1",
+          "excerpt": "中国邮政国际及港澳台EMS提供跟踪查询，另列代客包装与保价等服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "国际EMS礼品追踪与包装",
+        "International EMS tracking and packing"
+      ]
+    }
+  ]
+}

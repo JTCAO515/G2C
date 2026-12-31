@@ -1,0 +1,623 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave40-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r41.services_channels.bj-local",
+      "domain": "services_channels",
+      "subtopic": "内地居民报失",
+      "tags": [
+        "内地居民报失",
+        "内地旅客",
+        "北京公安出入境"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京分局报失证明适用哪些证件",
+      "title_en": "Beijing district loss certificates for mainland residents",
+      "summary_zh": "北京分局可为内地居民仍有效的普通护照、港澳或台湾通行证遗失开具报失证明。",
+      "summary_en": "Beijing district halls list loss certificates for mainland residents' valid ordinary passports or Hong Kong, Macao or Taiwan permits.",
+      "applicability": {
+        "who": "内地旅客",
+        "when": "北京分局报失证明适用哪些证件",
+        "conditions": [
+          "北京分局可为内地居民仍有效的普通护照、港澳或台湾通行证遗失开具报失证明。"
+        ],
+        "limitations": [
+          "不套用外籍护照。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在北京公安出入境微信服务号预约查询下查就近办理地点。",
+        "「这份证件能在分局出具证明吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use the official WeChat office finder.",
+        "“Can this district issue the report?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用外籍护照。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "有效通行证可到分局",
+        "procedure": "北京公安出入境服务号查地点"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260521_4660609.html",
+          "publisher": "北京市政府",
+          "tier": "S1",
+          "excerpt": "有效期内证件分局出具，微信可查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.gz-resident",
+      "domain": "services_channels",
+      "subtopic": "通行证补办",
+      "tags": [
+        "通行证补办",
+        "港澳台居民",
+        "广州出入境"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳居民在广州遗失通行证能用周六延时吗",
+      "title_en": "Guangzhou weekend hours for permit loss",
+      "summary_zh": "广州公安2025年全运会指引为港澳台居民列办证大厅工作日9:00–12:00及13:00–17:00。周六延时列在内地居民项，请核当前大厅安排。",
+      "summary_en": "Guangzhou’s 2025 Games guidance listed weekdays 09:00–12:00 and 13:00–17:00 for residents of Hong Kong, Macao and Taiwan. Saturday extensions were listed for mainland residents. Check current hours before visiting.",
+      "applicability": {
+        "who": "港澳台居民",
+        "when": "港澳居民在广州遗失通行证能用周六延时吗",
+        "conditions": [
+          "广州公安旧指引列港澳台居民前往办证大厅申请补发或一次性证件，工作日9:00–12:00及13:00–17:00。"
+        ],
+        "limitations": [
+          "旧指南不保证当前排班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "周六延时列在内地居民项，先核当前安排。",
+        "「我持港澳居民通行证，周六能办吗？」"
+      ],
+      "actionable_steps_en": [
+        "Saturday hours appear under mainland residents. Verify first.",
+        "“Can I apply on Saturday?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧指南不保证当前排班。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "港澳台另列工作日大厅",
+        "procedure": "周六不能直接套用"
+      },
+      "sources": [
+        {
+          "url": "https://zsj.gz.gov.cn/zwfw/zwfwdt/zwfwxx/content/post_10524841.html",
+          "publisher": "广州市公安局（市政务局转载）",
+          "tier": "S1",
+          "excerpt": "港澳台居民另列工作日办证大厅，内地周六延时另列。"
+        },
+        {
+          "url": "https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9339149.html",
+          "publisher": "广州市公安局",
+          "tier": "S1",
+          "excerpt": "2026年10月30日更新内地、港澳和台湾居民网点表，另列港澳居民通行证补发及一次性证件指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r41.services_channels.sh-report",
+      "domain": "services_channels",
+      "subtopic": "报失日期",
+      "tags": [
+        "报失日期",
+        "上海外籍旅客",
+        "出入境"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海护照报失后哪个日期算起",
+      "title_en": "Dating a Shanghai passport loss report",
+      "summary_zh": "上海市公安出入境通常两个工作日内出具遗失报告，取得后向本国领馆申请新证。",
+      "summary_en": "Shanghai exit-entry usually issues the report within two working days. Take it to your consulate.",
+      "applicability": {
+        "who": "上海外籍旅客",
+        "when": "上海护照报失后哪个日期算起",
+        "conditions": [
+          "上海市公安出入境通常两个工作日内出具遗失报告，取得后向本国领馆申请新证。"
+        ],
+        "limitations": [
+          "不延长原停留期，须核剩余期限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取得新护照后，向酒店或居住地附近派出所更新住宿登记。自遗失报告签发日起30天内办相应停居留手续。",
+        "「请核实我的证明签发日。」"
+      ],
+      "actionable_steps_en": [
+        "Update accommodation details with your hotel or local police station using the new passport number. Complete the applicable stay or residence formalities within 30 days of the report’s issue date.",
+        "“What is the issue date?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不延长原停留期，须核剩余期限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "通常两工作日出报告",
+        "procedure": "自签发日起30日内办相应手续"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240409/0a88d0dfa144414884f91996f6b23e64.html",
+          "publisher": "上海市政府英文网",
+          "tier": "S1",
+          "excerpt": "通常两个工作日出证明，相关手续自证明签发日起算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.sh-interview",
+      "domain": "services_channels",
+      "subtopic": "出入境证",
+      "tags": [
+        "出入境证",
+        "无法补发护照的外国人",
+        "线上预约"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海无法补发护照时出入境证能全程网办吗",
+      "title_en": "In-person interview for a Shanghai exit-entry permit",
+      "summary_zh": "上海英文指南列因遗失、损毁或被盗抢而无有效旅行证件且无法由本国驻华馆补发者，须本人向公安出入境申请出入境证并面谈。",
+      "summary_en": "If your travel document was lost, damaged or stolen and your mission in China cannot replace it, Shanghai requires an in-person exit-entry permit application and interview.",
+      "applicability": {
+        "who": "无法补发护照的外国人",
+        "when": "上海无法补发护照时出入境证能全程网办吗",
+        "conditions": [
+          "上海英文指南列无法向本国驻华馆补办旅行证件者，出入境证须本人向公安出入境申请并面谈。"
+        ],
+        "limitations": [
+          "线上进度不代表已获证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备护照报失证明、使领馆照会，或损毁或失效证件及临时身份证明，按个案确认。可在线预约及查进度。",
+        "「请确认面谈地点。」"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether you need a loss report, a consular note, or the damaged or invalid document together with temporary identification. Booking and status checks are online.",
+        "“Where is the interview?”"
+      ],
+      "pitfalls_or_warnings": [
+        "线上进度不代表已获证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "平台预约查进度",
+        "procedure": "本人到场面谈"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-OnlineServices/20231210/07f4db2eabdd4090a5e0afa55cba8f27.html",
+          "publisher": "上海市政府英文网",
+          "tier": "S1",
+          "excerpt": "现场申请面谈，线上预约和进度查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.visa-wet",
+      "domain": "services_channels",
+      "subtopic": "签证损毁",
+      "tags": [
+        "签证损毁",
+        "外籍旅客",
+        "补发"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "签证被水泡坏还能出示旧本吗",
+      "title_en": "Damaged visa evidence after water damage",
+      "summary_zh": "中国签证损毁申请补发，移民局列损毁护照或所属国驻华使领馆照会，以及新的有效护照或其他国际旅行证件。",
+      "summary_en": "For damaged visa replacement NIA lists the damaged passport or a consular note, plus a new valid passport or travel document.",
+      "applicability": {
+        "who": "外籍旅客",
+        "when": "签证被水泡坏还能出示旧本吗",
+        "conditions": [
+          "中国签证损毁申请补发，移民局列损毁护照或所属国驻华使领馆照会，以及新的有效护照或其他国际旅行证件。"
+        ],
+        "limitations": [
+          "不凭损毁旧本通行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留旧本向公安出入境询问。",
+        "「这本损坏的护照作为证明可以吗？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the damaged document for review.",
+        "“Can this damaged passport serve as evidence?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不凭损毁旧本通行。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "损毁旧本或领事照会",
+        "procedure": "另需新有效证件"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "损毁护照或使领馆照会及新的有效护照等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.visa-older",
+      "domain": "services_channels",
+      "subtopic": "代理申请",
+      "tags": [
+        "代理申请",
+        "年满60岁外籍旅客",
+        "签证补发"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "年满60岁旅客可让亲属代办签证补发吗",
+      "title_en": "A relative applying for a visa replacement for a senior",
+      "summary_zh": "移民局列已满60岁者签证补发可由亲属、邀请方或相关专门服务机构代申请。",
+      "summary_en": "NIA lists relatives, hosts or authorised specialist services for visa replacement for applicants aged 60 or over.",
+      "applicability": {
+        "who": "年满60岁外籍旅客",
+        "when": "年满60岁旅客可让亲属代办签证补发吗",
+        "conditions": [
+          "移民局列已满60岁者签证补发可由亲属、邀请方或相关专门服务机构代申请。"
+        ],
+        "limitations": [
+          "不表示免面谈或可代领。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认授权材料及面谈要求。",
+        "「亲属代交还要本人到场吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check authorization and interview requirements.",
+        "“Must I also attend?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不表示免面谈或可代领。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "已满60岁可由亲属代申请",
+        "procedure": "仍需配合面谈"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "年满60岁签证补发可由亲属等代申请，仍配合面谈。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.visa-return",
+      "domain": "services_channels",
+      "subtopic": "代交范围",
+      "tags": [
+        "代交范围",
+        "再次入境旅客",
+        "签证延期"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "再次入境的旅客能委托申请签证延期吗",
+      "title_en": "A repeat visitor requesting visa extension by proxy",
+      "summary_zh": "签证延期按移民局须知，非首次入境且境内停居留记录良好可由邀请方、亲属或有关专门机构代申请。",
+      "summary_en": "Repeat visitors with good stay records may use a host, relative or relevant specialist service for a visa extension.",
+      "applicability": {
+        "who": "再次入境旅客",
+        "when": "再次入境的旅客能委托申请签证延期吗",
+        "conditions": [
+          "签证延期按移民局须知，非首次入境且境内停居留记录良好可由邀请方、亲属或有关专门机构代申请。"
+        ],
+        "limitations": [
+          "不能直接套用首次居留证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "应在签证注明的停留期限届满7日前申请，先请公安出入境核实代办资格及文件。",
+        "「这次申请能由邀请方代交吗？」"
+      ],
+      "actionable_steps_en": [
+        "Apply seven days before the permitted stay expires. Confirm representative eligibility and paperwork with exit-entry authorities.",
+        "“May my host submit the application?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能直接套用首次居留证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "非首次且记录良好",
+        "procedure": "邀请方等可代申请"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "非首次且记录良好可由指定人员代办，首次居留条件另列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.res-pickup",
+      "domain": "services_channels",
+      "subtopic": "领取要求",
+      "tags": [
+        "领取要求",
+        "外籍居留申请人",
+        "受理回执"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外国人居留证签发后可让朋友去领吗",
+      "title_en": "Collecting a residence document in person",
+      "summary_zh": "国家移民管理局居留证件签发指南要求批准签发后由本人持受理回执到公安出入境现场领取。",
+      "summary_en": "The national guide requires personal collection with the receipt at exit-entry after approval.",
+      "applicability": {
+        "who": "外籍居留申请人",
+        "when": "外国人居留证签发后可让朋友去领吗",
+        "conditions": [
+          "国家移民管理局居留证件签发指南要求批准签发后由本人持受理回执到公安出入境现场领取。"
+        ],
+        "limitations": [
+          "代申请资格不自动延及代领。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "江西工作类居留指引另列按情况委托代领或邮寄。先向原受理机构确认当地是否允许和所需材料。",
+        "「我无法按时到场，怎么办？」"
+      ],
+      "actionable_steps_en": [
+        "Jiangxi’s work-residence guide also lists proxy collection or mailing in some cases. Ask the original office whether a local exception applies and which documents are required.",
+        "“What if I cannot attend on time?”"
+      ],
+      "pitfalls_or_warnings": [
+        "代申请资格不自动延及代领。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "全国指南本人持回执",
+        "procedure": "到公安出入境现场领取"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356308/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "签发后本人持回执现场领取。"
+        },
+        {
+          "url": "https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml",
+          "publisher": "赣州市赣县区人民政府",
+          "tier": "S1",
+          "excerpt": "江西工作类居留指引列按情况现场领取、委托代领或邮寄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.res-damage",
+      "domain": "services_channels",
+      "subtopic": "居留补发",
+      "tags": [
+        "居留补发",
+        "外籍居留证件持有人",
+        "损毁"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "损毁的居留证件能作为补发材料吗",
+      "title_en": "Evidence for a damaged residence document",
+      "summary_zh": "居留证件损毁时，移民局补发指南列出示被损毁证件或提交报失证明、使领馆照会等。",
+      "summary_en": "NIA lists the damaged document itself or alternatives such as a loss certificate or consular note.",
+      "applicability": {
+        "who": "外籍居留证件持有人",
+        "when": "损毁的居留证件能作为补发材料吗",
+        "conditions": [
+          "居留证件损毁时，移民局补发指南列出示被损毁证件或提交报失证明、使领馆照会等。"
+        ],
+        "limitations": [
+          "不保证直接补发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "另备新的有效护照或国际旅行证件，向原受理机关核实。",
+        "「这份受损证件还要带吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring a new valid passport or travel document and check with the office.",
+        "“Should I bring the damaged document?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证直接补发。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可出示损毁证件",
+        "procedure": "另备新的有效旅行证件"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356308/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "损毁证件可出示原件，另需新的有效旅行证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r41.services_channels.receipt-date",
+      "domain": "services_channels",
+      "subtopic": "回执期限",
+      "tags": [
+        "回执期限",
+        "外籍申请人",
+        "居留证件"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "签证补发和居留申请回执期限一样吗",
+      "title_en": "Different application receipt validity periods",
+      "summary_zh": "移民局列签证及停留证件受理回执自受理起不超过7个工作日，居留证件不超过15个工作日。",
+      "summary_en": "NIA lists up to seven working days for visa or stay document receipts and up to fifteen for residence receipts.",
+      "applicability": {
+        "who": "外籍申请人",
+        "when": "签证补发和居留申请回执期限一样吗",
+        "conditions": [
+          "移民局列签证及停留证件受理回执自受理起不超过7个工作日，居留证件不超过15个工作日。"
+        ],
+        "limitations": [
+          "非统一等待时间或离境证明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐张核对回执日期和取件通知。",
+        "「我这份回执有效到哪天？」"
+      ],
+      "actionable_steps_en": [
+        "Check the date and collection instructions for each.",
+        "“When does this receipt expire?”"
+      ],
+      "pitfalls_or_warnings": [
+        "非统一等待时间或离境证明。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "签证或停留回执不超七工作日",
+        "procedure": "居留不超十五工作日"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "签证停留证件回执不超过七工作日，居留不超过十五工作日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

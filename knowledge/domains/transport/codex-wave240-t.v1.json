@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave240-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t240.transport.sha_late",
+      "domain": "transport",
+      "subtopic": "inter_airport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "虹桥夜间停收浦东出港行李及柜台调整",
+      "title_en": "Late baggage drop from Hongqiao to Pudong",
+      "summary_zh": "东航2026年3月通知列虹桥空港通柜台及原空铁联运中心21:30后不再收运浦东出港行李。原空铁中心已关闭，2026年12月26日起新站在虹桥枢纽B1高铁到达东出口外，浦东T1国际补托运列H13，国内列B24。",
+      "summary_en": "China Eastern’s March notice stopped Pudong bag acceptance after 21:30 at Hongqiao’s airport and former rail-air desks. The former rail-air centre closed. From 26 December 2026, its replacement outside the rail arrivals east exit on B1 lists H13 for international and B24 for domestic bag drop at Pudong T1.",
+      "applicability": {
+        "who": "从虹桥转往浦东的东航旅客",
+        "when": "核对3月旧通知及2026年12月26日起的新站安排",
+        "conditions": [
+          "东航2026年3月通知列虹桥空港通柜台及原空铁联运中心21:30后不再收运浦东出港行李"
+        ],
+        "limitations": [
+          "原空铁中心国际K13为旧通知，新站只列浦东T1国际H13。先核航站楼、办理时限和当晚接驳。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对所用柜台及浦东出发航站楼。",
+        "新站办理浦东T1航班须在起飞前3.5小时截止，符合条件时可办理值机选座并领取夜宵定班线车票。"
+      ],
+      "actionable_steps_en": [
+        "Check which service desk and Pudong terminal you need.",
+        "The new desk stops processing Pudong T1 flights 3.5 hours before departure. If eligible, check in and collect the night bus ticket there."
+      ],
+      "pitfalls_or_warnings": [
+        "原空铁中心国际K13为旧通知，新站只列浦东T1国际H13。先核航站楼、办理时限和当晚接驳。"
+      ],
+      "structured_facts": {
+        "scope": "东航2026年3月通知列虹桥空港通柜台及原空铁联运中心21:30后不再收运浦东出港行李",
+        "rule": "原空铁中心已关闭，2026年12月26日起新站在虹桥枢纽B1高铁到达东出口外，浦东T1国际补托运列H13，国内列B24",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202603/t20260318_29703.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "2026年3月通知列21:30后停收浦东出港行李，国际补托运柜台当时为K13。"
+        },
+        {
+          "url": "https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261224_31142.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "2026年12月26日启用新站，原空铁中心关闭，浦东T1国际H13、国内B24。"
+        }
+      ],
+      "conflicts": [
+        "3月通知列国际K13，12月新站公告列浦东T1国际H13。新站按12月公告核对。"
+      ],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "虹桥空港通",
+        "浦东",
+        "夜间托运"
+      ]
+    },
+    {
+      "id": "cdx_t240.transport.sha_direct",
+      "domain": "transport",
+      "subtopic": "inter_airport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东航空港通升级服务，免提后在哪里领登机牌",
+      "title_en": "China Eastern Hongqiao to Pudong through baggage",
+      "summary_zh": "东航升级说明列广州等指定始发地至虹桥、当日转浦东部分国际航班，符合条件时始发地办理值机和托运。无需在虹桥提箱，乘机场联络线至浦东指定柜台领取续程登机牌和行李提取联。",
+      "summary_en": "China Eastern lists selected same-day connections from Guangzhou and other origins via Hongqiao to international departures at Pudong. Eligible passengers check bags at origin and collect the onward boarding pass and baggage claim slip at the designated Pudong counter.",
+      "applicability": {
+        "who": "东航空港通旅客",
+        "when": "东航空港通升级服务，免提后在哪里领登机牌",
+        "conditions": [
+          "东航升级说明列广州等指定始发地至虹桥、当日转浦东部分国际航班，符合条件时始发地办理值机和托运"
+        ],
+        "limitations": [
+          "不能把同城换机场自动当成免提，指定航班与实际办理状态需确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在始发站确认航班已纳入升级服务",
+        "核对行李标识及浦东指定柜台"
+      ],
+      "actionable_steps_en": [
+        "Confirm eligibility at origin",
+        "Check the luggage tag and designated Pudong desk"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把同城换机场自动当成免提，指定航班与实际办理状态需确认"
+      ],
+      "structured_facts": {
+        "scope": "东航升级说明列广州等指定始发地至虹桥、当日转浦东部分国际航班，符合条件时始发地办理值机和托运",
+        "rule": "无需在虹桥提箱，乘机场联络线至浦东指定柜台领取续程登机牌和行李提取联",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202507/t20250729_28658.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航升级说明列广州等指定始发地至虹桥、当日转浦东部分国际航班，符合条件时始发地办理值机和托运。无需在虹桥提箱，乘机场联络线至浦东指定柜台领取续程登机牌和行李提取联。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "东航空港通",
+        "虹桥转浦东",
+        "行李转运"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave93-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r94.services_channels.wuzhen-walk",
+      "domain": "services_channels",
+      "subtopic": "景区找路",
+      "tags": [
+        "景区找路",
+        "已入园游客",
+        "乌镇旅游服务",
+        "步行导览"
+      ],
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌镇入园后怎样找散落的景点",
+      "title_en": "Finding sights inside Wuzhen",
+      "summary_zh": "乌镇景区在2024年介绍过“乌镇旅游服务”小程序的步行导航、点位检索和语音导游。",
+      "summary_en": "Wuzhen described walking directions, point searches and audio guides in the 乌镇旅游服务 mini program in 2024.",
+      "applicability": {
+        "who": "已入园游客",
+        "when": "乌镇入园后怎样找散落的景点",
+        "conditions": [
+          "乌镇景区在2024年介绍过“乌镇旅游服务”小程序的步行导航、点位检索和语音导游。"
+        ],
+        "limitations": [
+          "功能以现场版本为准，未核实外语或离线支持。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入景区后搜索目的地，核对路标与入口。",
+        "「请问这个景点在小程序里叫什么名字？」"
+      ],
+      "actionable_steps_en": [
+        "Look up your destination after entering and check the signs and entrance.",
+        "“What is this attraction called in the mini program?”"
+      ],
+      "pitfalls_or_warnings": [
+        "功能以现场版本为准，未核实外语或离线支持。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可查乌镇旅游服务小程序",
+        "procedure": "有步行导航及点位检索"
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202407/t20240709_953962.htm",
+          "publisher": "文化和旅游部转载中国旅游报",
+          "tier": "S1",
+          "excerpt": "景区负责人介绍小程序的步行导航、点位检索和语音导览。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r94.services_channels.wuzhen-shuttle",
+      "domain": "services_channels",
+      "subtopic": "景区游览车",
+      "tags": [
+        "景区游览车",
+        "乌镇站点候车游客",
+        "扫码呼车",
+        "游览车"
+      ],
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌镇景区车站扫码后怎样等车",
+      "title_en": "Calling a Wuzhen sightseeing shuttle at a stop",
+      "summary_zh": "乌镇景区2024年介绍，游客可在车站扫码呼叫游览车，调度人员根据车船余量和呼叫人数安排。",
+      "summary_en": "In 2024 Wuzhen described a scan-to-request system at sightseeing shuttle stops. Dispatchers allocate vehicles according to availability and demand.",
+      "applicability": {
+        "who": "乌镇站点候车游客",
+        "when": "乌镇景区车站扫码后怎样等车",
+        "conditions": [
+          "乌镇景区2024年介绍，游客可在车站扫码呼叫游览车，调度人员根据车船余量和呼叫人数安排。"
+        ],
+        "limitations": [
+          "未确认全部站点、票价、到达时间或末班车，扫码不等于订座。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实站点标识，按现场提示提交呼叫，向工作人员问候车位置。",
+        "「请问这里扫码叫的是去哪个方向的游览车？」"
+      ],
+      "actionable_steps_en": [
+        "Check the stop sign, follow the local prompts and ask where to wait.",
+        "“Which way does the shuttle requested here go?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认全部站点、票价、到达时间或末班车，扫码不等于订座。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可在车站扫码呼叫游览车",
+        "procedure": "调度按余量及呼叫人数安排，不保证即时到车"
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202407/t20240709_953962.htm",
+          "publisher": "文化和旅游部转载中国旅游报",
+          "tier": "S1",
+          "excerpt": "景区介绍游览车站扫码呼叫，调度依据余量及呼叫人数。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r94.services_channels.zunyi-access",
+      "domain": "services_channels",
+      "subtopic": "轮椅协助",
+      "tags": [
+        "轮椅协助",
+        "遵义会议会址游客",
+        "旅游警察",
+        "绿色通道"
+      ],
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "遵义会议会址推轮椅到现场找谁",
+      "title_en": "Wheelchair assistance at the Zunyi Conference Site",
+      "summary_zh": "遵义会议会址周边有佩戴“旅游警察”标识的人员提供引导。2026年报道记录红花岗分局执勤人员曾通过绿色通道帮助轮椅游客入园。",
+      "summary_en": "Officers marked 旅游警察 provide guidance near the Zunyi Conference Site. A 2026 report describes officers helping a wheelchair user enter via a priority route.",
+      "applicability": {
+        "who": "遵义会议会址游客",
+        "when": "遵义会议会址推轮椅到现场找谁",
+        "conditions": [
+          "遵义会议会址周边有佩戴“旅游警察”标识的人员提供引导。2026年报道记录红花岗分局执勤人员曾通过绿色通道帮助轮椅游客入园。"
+        ],
+        "limitations": [
+          "个案不能保证免预约、免排队或全程无障碍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向值勤人员说明行动需要，问当天入口和预约核验方式。",
+        "「请问轮椅从哪个入口走，在哪里核验预约？」"
+      ],
+      "actionable_steps_en": [
+        "Ask on-duty staff about today’s entrance and reservation checks.",
+        "“Where should a wheelchair user enter and have the booking checked?”"
+      ],
+      "pitfalls_or_warnings": [
+        "个案不能保证免预约、免排队或全程无障碍。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可向现场旅游警察询问",
+        "procedure": "有绿色通道协助轮椅游客个案，不承诺免预约"
+      },
+      "sources": [
+        {
+          "url": "https://chinapeace.gov.cn/chinapeace/c100060/2026-10/01/content_12858700.shtml",
+          "publisher": "中国长安网转载人民公安报",
+          "tier": "S1",
+          "excerpt": "2026年报道记录会址景区民警为轮椅游客提供绿色通道协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r94.services_channels.zunyi-volunteers",
+      "domain": "services_channels",
+      "subtopic": "旺季问路",
+      "tags": [
+        "旺季问路",
+        "遵义暑期自驾游客",
+        "志愿服务岗",
+        "高速服务区"
+      ],
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "遵义暑期自驾途中哪里问志愿者",
+      "title_en": "Where to look for summer visitor volunteers in Zunyi",
+      "summary_zh": "2025年报道介绍遵义暑期旅游志愿服务岗曾设在高速公路服务区、收费站出口、景点和游客聚集街区。",
+      "summary_en": "A 2025 report describes summer visitor volunteers in Zunyi at expressway service areas, toll exits, attractions and busy visitor streets.",
+      "applicability": {
+        "who": "遵义暑期自驾游客",
+        "when": "遵义暑期自驾途中哪里问志愿者",
+        "conditions": [
+          "2025年报道介绍遵义暑期旅游志愿服务岗曾设在高速公路服务区、收费站出口、景点和游客聚集街区。"
+        ],
+        "limitations": [
+          "2025年报道为旺季服务实例，未列固定排班或语言。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在服务区停车后询问当日旅游志愿服务点，先说明目的地。",
+        "「这里有旅游志愿者可以帮我确认去老城的方向吗？」"
+      ],
+      "actionable_steps_en": [
+        "After parking at a service area, ask if a visitor volunteer is on duty and give your destination.",
+        "“Can a visitor volunteer here help me find the old town?”"
+      ],
+      "pitfalls_or_warnings": [
+        "2025年报道为旺季服务实例，未列固定排班或语言。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "2025年报道介绍遵义暑期旅游志愿服务岗",
+        "procedure": "曾在高速服务区、收费站出口等处设置，先核当日安排"
+      },
+      "sources": [
+        {
+          "url": "https://www.zyshgzb.gov.cn/n1/2025/0117/c459940-40404170.html",
+          "publisher": "中共中央社会工作部",
+          "tier": "S1",
+          "excerpt": "2025年报道介绍暑期旅游志愿服务岗设置地点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r94.services_channels.zhuhai-hotlines",
+      "domain": "services_channels",
+      "subtopic": "政务求助",
+      "tags": [
+        "政务求助",
+        "在珠外籍人士",
+        "12345涉外专线",
+        "12367"
+      ],
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海出入境咨询和涉外政务诉求怎么分",
+      "title_en": "Which Zhuhai line handles immigration or public services",
+      "summary_zh": "珠海公安局指引出入境业务咨询、意见建议拨12367，按语音选择事项。市级2026年方案列有12345涉外专线，供在珠外国人反映政务诉求。",
+      "summary_en": "Zhuhai police direct immigration questions and feedback to 12367, with voice prompts by service type. The city’s 2026 plan lists a 12345 line for foreign residents and visitors to raise public service issues.",
+      "applicability": {
+        "who": "在珠外籍人士",
+        "when": "珠海出入境咨询和涉外政务诉求怎么分",
+        "conditions": [
+          "珠海公安局指引出入境业务咨询、意见建议拨12367，按语音选择事项。市级2026年方案列有12345涉外专线，供在珠外国人反映政务诉求。"
+        ],
+        "limitations": [
+          "未确认各语种、在线时段或电话直接办证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先分清问题类别，接通后确认受理单位。",
+        "「我想问出入境业务，请帮我转到相应服务。」"
+      ],
+      "actionable_steps_en": [
+        "Choose the line by topic and confirm the responsible office.",
+        "“Could you connect me to the relevant immigration service?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认各语种、在线时段或电话直接办证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "出入境业务拨12367按语音选择",
+        "procedure": "在珠外国人反映一般政务诉求可问12345涉外专线"
+      },
+      "sources": [
+        {
+          "url": "https://ga.zhuhai.gov.cn/hdjl/rdwt/crj/content/post_3397661.html",
+          "publisher": "珠海市公安局",
+          "tier": "S1",
+          "excerpt": "公安局提示出入境咨询或建议拨12367后按业务选择。"
+        },
+        {
+          "url": "https://swj.zhuhai.gov.cn/zwgk/zcfgjjd/content/post_3914472.html",
+          "publisher": "珠海市商务局及市委外办",
+          "tier": "S1",
+          "excerpt": "2026年行动方案列出12345涉外专线供在珠外国人反映诉求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r94.services_channels.zhuhai-language",
+      "domain": "services_channels",
+      "subtopic": "语言协助",
+      "tags": [
+        "语言协助",
+        "需现场政务咨询的外籍人士",
+        "珠海市政务服务中心",
+        "多语种"
+      ],
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海政务大厅可先问多语种协助",
+      "title_en": "Asking about language support at Zhuhai service halls",
+      "summary_zh": "珠海2026年行动方案提出在市政务服务中心各服务厅提供多语种服务。到场前可向12345涉外专线询问负责该事项的服务厅及当天语言安排。",
+      "summary_en": "Zhuhai’s 2026 plan calls for multilingual support at the municipal government service halls. Ask the 12345 foreign service line which hall handles your request and which languages are available that day.",
+      "applicability": {
+        "who": "需现场政务咨询的外籍人士",
+        "when": "珠海政务大厅可先问多语种协助",
+        "conditions": [
+          "珠海2026年行动方案提出在市政务服务中心各服务厅提供多语种服务。到场前可向12345涉外专线询问负责该事项的服务厅及当天语言安排。"
+        ],
+        "limitations": [
+          "方案未列具体语言清单、每个窗口排班或区级大厅同等服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把事项名称和所需语言告诉工作人员，确认是否需要预约协助。",
+        "「请问哪个大厅可以用我熟悉的语言协助办理？」"
+      ],
+      "actionable_steps_en": [
+        "State the service and language you need and ask if assistance requires booking.",
+        "“Which hall can help me in my preferred language?”"
+      ],
+      "pitfalls_or_warnings": [
+        "方案未列具体语言清单、每个窗口排班或区级大厅同等服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市级方案提出服务厅多语种服务",
+        "procedure": "具体韩语安排未确认，可向12345涉外专线核实"
+      },
+      "sources": [
+        {
+          "url": "https://swj.zhuhai.gov.cn/zwgk/zcfgjjd/content/post_3914472.html",
+          "publisher": "珠海市商务局及市委外办",
+          "tier": "S1",
+          "excerpt": "行动方案提出市政务服务中心各服务厅提供多语种服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r94.services_channels.suzhou-late",
+      "domain": "services_channels",
+      "subtopic": "晚间咨询",
+      "tags": [
+        "晚间咨询",
+        "苏州站到达游客",
+        "东北街中心站",
+        "苏州火车站吧台"
+      ],
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州站傍晚到达后还能去哪问景点预约",
+      "title_en": "Where to ask about reservations after arriving in Suzhou",
+      "summary_zh": "苏州市文旅局名录列苏州站北广场地下通道的旅游咨询吧台9:00至17:00，东北街231号中心站8:30至20:30。两处都有景点预约引导。",
+      "summary_en": "Suzhou lists its tourist desk in the railway station’s north square underpass as open 09:00–17:00 and the center at 231 Dongbei Street as open 08:30–20:30. Both offer booking guidance.",
+      "applicability": {
+        "who": "苏州站到达游客",
+        "when": "苏州站傍晚到达后还能去哪问景点预约",
+        "conditions": [
+          "苏州市文旅局名录列苏州站北广场地下通道的旅游咨询吧台9:00至17:00，东北街231号中心站8:30至20:30。两处都有景点预约引导。"
+        ],
+        "limitations": [
+          "公布时段仅指咨询点，未承诺代约、景点余票或夜间入园。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "傍晚到站先问东北街中心站是否仍在服务，再决定是否过去。",
+        "「今晚还能到东北街咨询明天的景点预约吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check whether the Dongbei Street center is still open before going there.",
+        "“Can I get advice tonight on booking tomorrow’s visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "公布时段仅指咨询点，未承诺代约、景点余票或夜间入园。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "车站吧台公布17:00结束",
+        "procedure": "东北街231号中心站列至20:30，可问预约引导"
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/list_tt.shtml",
+          "publisher": "苏州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "火车站吧台列9:00至17:00，东北街中心站列8:30至20:30，两处均有预约引导。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r94.services_channels.suzhou-taihu",
+      "domain": "services_channels",
+      "subtopic": "景点购票",
+      "tags": [
+        "景点购票",
+        "东山游客",
+        "太湖游客中心",
+        "太湖旅游区"
+      ],
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州太湖景区购票找哪个游客中心",
+      "title_en": "Where to ask about buying Taihu attraction tickets",
+      "summary_zh": "苏州文旅局名录明确列出太湖游客中心销售太湖旅游区景区门票，地点为吴中区东山镇湖滨路8号，服务时段8:00至16:30。吴江区全域旅游服务中心列有预约引导。",
+      "summary_en": "Suzhou lists ticket sales for Taihu tourist attractions at the Taihu Visitor Center, 8 Hubin Road, Dongshan, Wuzhong, from 08:00 to 16:30. The Wujiang tourism center lists reservation guidance.",
+      "applicability": {
+        "who": "东山游客",
+        "when": "苏州太湖景区购票找哪个游客中心",
+        "conditions": [
+          "苏州文旅局名录明确列出太湖游客中心销售太湖旅游区景区门票，地点为吴中区东山镇湖滨路8号，服务时段8:00至16:30。吴江区全域旅游服务中心列有预约引导。"
+        ],
+        "limitations": [
+          "未列全部可售景点、余票或证件要求，不能据预约引导推定吴江中心售票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问太湖游客中心是否销售目标景点当天的票。",
+        "「请问这里可以购买我想去的景点门票吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check whether the Taihu center sells tickets for your particular attraction today.",
+        "“Can I buy a ticket here for the attraction I want to visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未列全部可售景点、余票或证件要求，不能据预约引导推定吴江中心售票。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "东山镇湖滨路8号太湖游客中心列景区售票",
+        "procedure": "服务时段8:00至16:30，先核具体景点"
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/list_tt.shtml",
+          "publisher": "苏州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "太湖游客中心明确列出景区售票及预约引导，吴江中心列预约引导等服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

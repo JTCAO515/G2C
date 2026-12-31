@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave31-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s32.payments_tax_shopping.jd-select",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东酒店附近自提",
+      "title_en": "JD pickup near a hotel",
+      "summary_zh": "在收货人信息选附近自提点，配送方式显示上门自提。没有可选点时该地址暂不支持。",
+      "summary_en": "Select a pickup point under recipient details. No listed point means pickup is unavailable for that address.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "京东下单前"
+        ],
+        "limitations": [
+          "不能保证酒店代收"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核地址",
+        "查配送方式"
+      ],
+      "actionable_steps_en": [
+        "Check the address",
+        "Review delivery options"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证酒店代收"
+      ],
+      "structured_facts": {
+        "scope": "京东下单前",
+        "details": [
+          "在收货人信息选附近自提点，配送方式显示上门自提",
+          "没有可选点时该地址暂不支持"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/100-965.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "在收货人信息选附近自提点，配送方式显示上门自提。没有可选点时该地址暂不支持。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "京东酒店附近自提",
+        "JD pickup near a hotel"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.jd-hold",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东到点后保留期",
+      "title_en": "JD pickup holding period",
+      "summary_zh": "货物到达自提点后保留三个自然日。收到自提短信应尽快取件。",
+      "summary_en": "JD holds goods at the point for three calendar days after arrival. Collect promptly after the text.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "京东自提点到货"
+        ],
+        "limitations": [
+          "未核超期后退款或续存",
+          "京东帮助页发布于2017年3月，当前取货截止时间请按该单通知和自提点核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查到货日期",
+        "联系点位核截止时间"
+      ],
+      "actionable_steps_en": [
+        "Check arrival date",
+        "Confirm the deadline"
+      ],
+      "pitfalls_or_warnings": [
+        "未核超期后退款或续存"
+      ],
+      "structured_facts": {
+        "scope": "京东自提点到货",
+        "details": [
+          "货物到达自提点后保留三个自然日",
+          "收到自提短信应尽快取件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/100-178.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "货物到达自提点后保留三个自然日。收到自提短信应尽快取件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "京东到点后保留期",
+        "JD pickup holding period"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.jd-switch",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东换酒店改地址",
+      "title_en": "Changing a JD hotel address",
+      "summary_zh": "订单详情有修改订单按钮才可修改。一般可改末级和详细地址，跨区域不支持。",
+      "summary_en": "Look for the edit button in order details. Local address changes may be possible, but cross-region changes are excluded.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "已提交京东订单"
+        ],
+        "limitations": [
+          "不保证转到另一家酒店"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核按钮",
+        "检查可改范围"
+      ],
+      "actionable_steps_en": [
+        "Check the button",
+        "Review the permitted area"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证转到另一家酒店"
+      ],
+      "structured_facts": {
+        "scope": "已提交京东订单",
+        "details": [
+          "订单详情有修改订单按钮才可修改",
+          "一般可改末级和详细地址，跨区域不支持"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/75-244.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "订单详情有修改订单按钮才可修改。一般可改末级和详细地址，跨区域不支持。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "京东换酒店改地址",
+        "Changing a JD hotel address"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.jd-delay",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东配送延期确认",
+      "title_en": "Rescheduling JD delivery",
+      "summary_zh": "中小件一般可延后1至7天，大件一般1至90天。以修改页和订单跟踪成功提示为准。",
+      "summary_en": "Typical delays are 1–7 days for smaller parcels and 1–90 for large items. Check available dates and confirmation in tracking.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "可修改的京东订单"
+        ],
+        "limitations": [
+          "不同地址可选范围不同"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选可用日期",
+        "核跟踪提示"
+      ],
+      "actionable_steps_en": [
+        "Choose a date",
+        "Check tracking confirmation"
+      ],
+      "pitfalls_or_warnings": [
+        "不同地址可选范围不同"
+      ],
+      "structured_facts": {
+        "scope": "可修改的京东订单",
+        "details": [
+          "中小件一般可延后1至7天，大件一般1至90天",
+          "以修改页和订单跟踪成功提示为准"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/75-244.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "中小件一般可延后1至7天，大件一般1至90天。以修改页和订单跟踪成功提示为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "京东配送延期确认",
+        "Rescheduling JD delivery"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.mi-shop",
+      "domain": "payments_tax_shopping",
+      "subtopic": "mi_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小米商城米家自提短信",
+      "title_en": "Xiaomi store pickup text",
+      "summary_zh": "收到自提短信时按指定米家网点提货。小米商城订单详情可查物流状态。",
+      "summary_en": "Use the Mi Home location specified by text. Check delivery status in Xiaomi order details.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "收到米家自提提示"
+        ],
+        "limitations": [
+          "未核其他门店代取及证件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找对应订单",
+        "对照短信地址"
+      ],
+      "actionable_steps_en": [
+        "Find the order",
+        "Match the text address"
+      ],
+      "pitfalls_or_warnings": [
+        "未核其他门店代取及证件"
+      ],
+      "structured_facts": {
+        "scope": "收到米家自提提示",
+        "details": [
+          "收到自提短信时按指定米家网点提货",
+          "小米商城订单详情可查物流状态"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mi.com/c/service/help_center/delivery",
+          "publisher": "小米商城",
+          "tier": "S1",
+          "excerpt": "收到自提短信时按指定米家网点提货。小米商城订单详情可查物流状态。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "小米商城米家自提短信",
+        "Xiaomi store pickup text"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.mi-carrier",
+      "domain": "payments_tax_shopping",
+      "subtopic": "mi_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小米第三方配送查件",
+      "title_en": "Xiaomi carrier tracking",
+      "summary_zh": "个人中心我的订单可查看物流。也可用运单号在承运公司官网查询。",
+      "summary_en": "Check My Orders or enter the waybill number on the carrier’s official site.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "小米商城快递配送"
+        ],
+        "limitations": [
+          "未核前台已签收"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核承运方",
+        "查看最新状态"
+      ],
+      "actionable_steps_en": [
+        "Identify the carrier",
+        "Check current status"
+      ],
+      "pitfalls_or_warnings": [
+        "未核前台已签收"
+      ],
+      "structured_facts": {
+        "scope": "小米商城快递配送",
+        "details": [
+          "个人中心我的订单可查看物流",
+          "也可用运单号在承运公司官网查询"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mi.com/c/service/help_center/delivery",
+          "publisher": "小米商城",
+          "tier": "S1",
+          "excerpt": "个人中心我的订单可查看物流。也可用运单号在承运公司官网查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "小米第三方配送查件",
+        "Xiaomi carrier tracking"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.ikea-collect",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ikea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家仓库提货凭据",
+      "title_en": "IKEA warehouse collection proof",
+      "summary_zh": "按订单确认指示到商场或仓库自提点。提货处出示短信或线上订单页面。",
+      "summary_en": "Follow the assigned store or warehouse instructions. Show the text or online order at collection.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "宜家中国订单选自提"
+        ],
+        "limitations": [
+          "未确认护照单独可提或允许代取"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按订单核对自提点。收到短信或应用推送后24小时内取货，超时宜家会作退货处理。",
+        "自提页和配送页收费说明不同，按结算页核实。"
+      ],
+      "actionable_steps_en": [
+        "Check the pickup point and collect within 24 hours of the text or app notification. IKEA processes uncollected goods as returns.",
+        "The pickup and delivery pages differ on fees. Check the checkout screen."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认护照单独可提或允许代取"
+      ],
+      "structured_facts": {
+        "scope": "宜家中国订单选自提",
+        "details": [
+          "按订单确认指示到商场或仓库自提点",
+          "提货处出示短信或线上订单页面"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/click-collect/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "按订单确认指示到商场或仓库自提点。提货处出示短信或线上订单页面。"
+        },
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/delivery/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "配送页列线上订单线下自提免费，和自提页所列会员、非会员收费口径不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "宜家仓库提货凭据",
+        "IKEA warehouse collection proof"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.ikea-parcel",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ikea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家包裹尺寸限制",
+      "title_en": "IKEA parcel limits",
+      "summary_zh": "单件低于30公斤且外包装长低于100厘米。宽高各低于70厘米且三边和低于165厘米。",
+      "summary_en": "Each parcel must be under 30 kg, under 100 cm long, under 70 cm wide and high, and under 165 cm combined.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "宜家中国快递包裹配送"
+        ],
+        "limitations": [
+          "尺寸合格仍须核产品和地址"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核包装尺寸",
+        "查结账选项"
+      ],
+      "actionable_steps_en": [
+        "Check packed sizes",
+        "Review checkout"
+      ],
+      "pitfalls_or_warnings": [
+        "尺寸合格仍须核产品和地址"
+      ],
+      "structured_facts": {
+        "scope": "宜家中国快递包裹配送",
+        "details": [
+          "单件低于30公斤且外包装长低于100厘米",
+          "宽高各低于70厘米且三边和低于165厘米"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/delivery/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "单件低于30公斤且外包装长低于100厘米。宽高各低于70厘米且三边和低于165厘米。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "宜家包裹尺寸限制",
+        "IKEA parcel limits"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.ikea-mirror",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ikea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家镜子与食品配送",
+      "title_en": "IKEA mirrors and food delivery",
+      "summary_zh": "食品不在包裹配送范围。镜子系列也排除，桌面台式镜除外。",
+      "summary_en": "Food and mirrors are excluded from parcel delivery, except tabletop mirrors.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "宜家中国包裹快递"
+        ],
+        "limitations": [
+          "例外不保证可配送"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分开核产品",
+        "查看其他配送选项"
+      ],
+      "actionable_steps_en": [
+        "Check items separately",
+        "Review alternatives"
+      ],
+      "pitfalls_or_warnings": [
+        "例外不保证可配送"
+      ],
+      "structured_facts": {
+        "scope": "宜家中国包裹快递",
+        "details": [
+          "食品不在包裹配送范围",
+          "镜子系列也排除，桌面台式镜除外"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/delivery/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "食品不在包裹配送范围。镜子系列也排除，桌面台式镜除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "宜家镜子与食品配送",
+        "IKEA mirrors and food delivery"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.ikea-reschedule",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ikea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家货车配送改期",
+      "title_en": "IKEA truck rescheduling",
+      "summary_zh": "个人原因应提前一天联系线上客服，只可向后改一次。当天改期加收与原单相同的配送费。",
+      "summary_en": "Ask online support a day ahead for one postponement. Same-day changes cost another delivery fee equal to the original.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "宜家中国非极速达货车配送"
+        ],
+        "limitations": [
+          "小件包裹和极速达不能改期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系线上客服",
+        "确认新日期"
+      ],
+      "actionable_steps_en": [
+        "Contact online support",
+        "Confirm the new date"
+      ],
+      "pitfalls_or_warnings": [
+        "小件包裹和极速达不能改期"
+      ],
+      "structured_facts": {
+        "scope": "宜家中国非极速达货车配送",
+        "details": [
+          "个人原因应提前一天联系线上客服，只可向后改一次",
+          "当天改期加收与原单相同的配送费"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/delivery/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "个人原因应提前一天联系线上客服，只可向后改一次。当天改期加收与原单相同的配送费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "宜家货车配送改期",
+        "IKEA truck rescheduling"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.ikea-missed",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ikea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家无人签收后再送",
+      "title_en": "IKEA missed delivery",
+      "summary_zh": "地址错误或无人签收等导致二次配送时加收与原单相同的配送费。可联系服务商重新约时间或找客服。",
+      "summary_en": "A failed delivery caused by an incorrect address or missing recipient incurs another equivalent delivery fee. Contact the provider or support.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "个人原因导致配送失败"
+        ],
+        "limitations": [
+          "不承诺免费重送"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核失败原因",
+        "预约新时间"
+      ],
+      "actionable_steps_en": [
+        "Confirm the cause",
+        "Arrange a new time"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺免费重送"
+      ],
+      "structured_facts": {
+        "scope": "个人原因导致配送失败",
+        "details": [
+          "地址错误或无人签收等导致二次配送时加收与原单相同的配送费",
+          "可联系服务商重新约时间或找客服"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/delivery/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "地址错误或无人签收等导致二次配送时加收与原单相同的配送费。可联系服务商重新约时间或找客服。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "宜家无人签收后再送",
+        "IKEA missed delivery"
+      ]
+    },
+    {
+      "id": "cdx_s32.payments_tax_shopping.ikea-sameday",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ikea_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家当天送货预约",
+      "title_en": "IKEA same-day delivery booking",
+      "summary_zh": "当天配送时段为19至21时。线上结算页或线下商场员工可确认是否有该选项。",
+      "summary_en": "The same-day slot is 19:00–21:00. Check availability at checkout or with store staff.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "宜家中国当日送货或极速达"
+        ],
+        "limitations": [
+          "不保证所有酒店可送"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核库存与地址",
+        "确认收件人"
+      ],
+      "actionable_steps_en": [
+        "Check stock and address",
+        "Confirm recipient"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有酒店可送"
+      ],
+      "structured_facts": {
+        "scope": "宜家中国当日送货或极速达",
+        "details": [
+          "当天配送时段为19至21时",
+          "线上结算页或线下商场员工可确认是否有该选项"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/customer-service/services/delivery/",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "当天配送时段为19至21时。线上结算页或线下商场员工可确认是否有该选项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "宜家当天送货预约",
+        "IKEA same-day delivery booking"
+      ]
+    }
+  ]
+}

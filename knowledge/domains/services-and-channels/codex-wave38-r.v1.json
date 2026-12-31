@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave38-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r39.services_channels.nc-work",
+      "domain": "services_channels",
+      "subtopic": "工作居留",
+      "tags": [
+        "工作居留",
+        "江西外籍员工",
+        "工作许可"
+      ],
+      "cities": [
+        "nanchang",
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江西工作许可办完能否线上办居留",
+      "title_en": "From work permit to residence in Jiangxi",
+      "summary_zh": "江西工作许可由单位线上申请，工作类居留证件须本人到工作地公安出入境窗口。",
+      "summary_en": "Employers apply online for work permits. Work-related residence applications require personal attendance at the workplace jurisdiction's exit-entry desk.",
+      "applicability": {
+        "who": "江西外籍员工",
+        "when": "江西工作许可办完能否线上办居留",
+        "conditions": [
+          "江西工作许可由单位线上申请，工作类居留证件须本人到工作地公安出入境窗口。"
+        ],
+        "limitations": [
+          "未证实任意区可办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核单位所在设区市或经批准的县级窗口，南昌经开区列入。",
+        "「我的单位在经开区，应该去哪个窗口？」"
+      ],
+      "actionable_steps_en": [
+        "Check the city or authorised local office, including Nanchang Economic Development Zone.",
+        "“Which desk serves my employer?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实任意区可办理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "工作许可单位线上",
+        "procedure": "工作类居留本人线下"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml",
+          "publisher": "赣州市赣县区政府",
+          "tier": "S1",
+          "excerpt": "工作许可线上，居留本人线下，列南昌经开区等例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r39.services_channels.nc-trans",
+      "domain": "services_channels",
+      "subtopic": "翻译补件",
+      "tags": [
+        "翻译补件",
+        "江西外籍员工",
+        "居留证件"
+      ],
+      "cities": [
+        "nanchang",
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江西工作居留材料只有英文怎么办",
+      "title_en": "Translation requirements for Jiangxi work residence papers",
+      "summary_zh": "江西工作类居留证件清单列工作许可证明及在华单位证明函件。",
+      "summary_en": "Jiangxi lists work permit evidence and an employer letter for work residence documents.",
+      "applicability": {
+        "who": "江西外籍员工",
+        "when": "江西工作居留材料只有英文怎么办",
+        "conditions": [
+          "江西工作类居留证件清单列工作许可证明及在华单位证明函件。"
+        ],
+        "limitations": [
+          "材料按个案确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非中文证明备中文译件，加盖用人单位公章。",
+        "「可以帮我核实译件和盖章吗？」"
+      ],
+      "actionable_steps_en": [
+        "Provide Chinese translations bearing the employer's seal for non-Chinese evidence.",
+        "“Could you check the translation and seal?”"
+      ],
+      "pitfalls_or_warnings": [
+        "材料按个案确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "非中文证明需中文译件",
+        "procedure": "用人单位盖公章"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml",
+          "publisher": "赣州市赣县区政府",
+          "tier": "S1",
+          "excerpt": "非中文证明需中文译件盖单位章。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r39.services_channels.nc-collect",
+      "domain": "services_channels",
+      "subtopic": "领证",
+      "tags": [
+        "领证",
+        "江西外籍员工",
+        "受理回执"
+      ],
+      "cities": [
+        "nanchang",
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江西工作居留领证时已离城怎么办",
+      "title_en": "Collecting a Jiangxi residence document after leaving town",
+      "summary_zh": "江西指引列工作居留签发后凭外国人签证证件受理回执现场领取，也可按情况委托代领或邮寄。",
+      "summary_en": "Jiangxi lists pickup with the acceptance receipt or, depending on circumstances, proxy collection or delivery.",
+      "applicability": {
+        "who": "江西外籍员工",
+        "when": "江西工作居留领证时已离城怎么办",
+        "conditions": [
+          "江西指引列工作居留签发后凭外国人签证证件受理回执现场领取，也可按情况委托代领或邮寄。"
+        ],
+        "limitations": [
+          "不保证境外寄件或免本人申请。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核回执和代理材料。",
+        "「可否委托朋友取件？」"
+      ],
+      "actionable_steps_en": [
+        "Check authority documents first.",
+        "“May a friend collect for me?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证境外寄件或免本人申请。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "凭回执现场领取",
+        "procedure": "按情况核实委托或邮寄"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml",
+          "publisher": "赣州市赣县区政府",
+          "tier": "S1",
+          "excerpt": "签发后凭回执现场领或按情况委托邮寄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r39.services_channels.nc-interview",
+      "domain": "services_channels",
+      "subtopic": "面谈通知",
+      "tags": [
+        "面谈通知",
+        "江西外籍员工",
+        "出入境"
+      ],
+      "cities": [
+        "nanchang",
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江西申请工作居留后接到面谈通知",
+      "title_en": "An interview request during Jiangxi processing",
+      "summary_zh": "工作类居留申请受理后公安可通过电话等核实，必要时通知本人或相关单位面谈。",
+      "summary_en": "Police may check by phone and request an interview with the applicant or organisation.",
+      "applicability": {
+        "who": "江西外籍员工",
+        "when": "江西申请工作居留后接到面谈通知",
+        "conditions": [
+          "工作类居留申请受理后公安可通过电话等核实，必要时通知本人或相关单位面谈。"
+        ],
+        "limitations": [
+          "无正当理由未按约面谈可不予签发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "时间冲突尽快向受理机关说明并问安排。",
+        "「我无法按原时间到场，怎样确认新的安排？」"
+      ],
+      "actionable_steps_en": [
+        "Contact the office promptly about any conflict.",
+        "“How can I confirm a different time?”"
+      ],
+      "pitfalls_or_warnings": [
+        "无正当理由未按约面谈可不予签发。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "受理后仍可能面谈",
+        "procedure": "无正当理由缺席可能不签发"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml",
+          "publisher": "赣州市赣县区政府",
+          "tier": "S1",
+          "excerpt": "必要时通知面谈，未按约无正当理由可不签发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r39.services_channels.nn-my",
+      "domain": "services_channels",
+      "subtopic": "领事紧急",
+      "tags": [
+        "领事紧急",
+        "马来西亚公民",
+        "南宁领馆"
+      ],
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "马来西亚驻南宁领事紧急联系与一般咨询",
+      "title_en": "Emergency and routine numbers for Malaysia in Nanning",
+      "summary_zh": "马来西亚外交部列南宁馆一般咨询+86 771 5662562，紧急联系+86 159 7778 3818。",
+      "summary_en": "Malaysia lists +86 771 5662562 for general enquiries and +86 159 7778 3818 for emergencies in Nanning.",
+      "applicability": {
+        "who": "马来西亚公民",
+        "when": "马来西亚驻南宁领事紧急联系与一般咨询",
+        "conditions": [
+          "马来西亚外交部列南宁馆一般咨询+86 771 5662562，紧急联系+86 159 7778 3818。"
+        ],
+        "limitations": [
+          "未核实全天值班或到馆开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明所在地和紧急事由，普通咨询用办公电话。",
+        "「我在广西有紧急领事请求。」"
+      ],
+      "actionable_steps_en": [
+        "Give location and urgency.",
+        "“I need urgent consular assistance in Guangxi.”"
+      ],
+      "pitfalls_or_warnings": [
+        "未核实全天值班或到馆开放。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "紧急+86 159 7778 3818",
+        "procedure": "一般+86 771 5662562"
+      },
+      "sources": [
+        {
+          "url": "https://www.kln.gov.my/web/guest/overseas-missions",
+          "publisher": "马来西亚外交部",
+          "tier": "S1",
+          "excerpt": "南宁一般电话与紧急电话分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r39.services_channels.nn-mail",
+      "domain": "services_channels",
+      "subtopic": "领事邮件",
+      "tags": [
+        "领事邮件",
+        "马来西亚公民",
+        "领事咨询"
+      ],
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "马来西亚驻南宁馆领事事项发哪个邮箱",
+      "title_en": "Writing to Malaysia's consular team in Nanning",
+      "summary_zh": "马来西亚外交部目录把nng.consular@kln.gov.my标为南宁馆领事邮箱，另列mwnanning@kln.gov.my。",
+      "summary_en": "Malaysia lists nng.consular@kln.gov.my for Nanning consular matters and mwnanning@kln.gov.my separately.",
+      "applicability": {
+        "who": "马来西亚公民",
+        "when": "马来西亚驻南宁馆领事事项发哪个邮箱",
+        "conditions": [
+          "马来西亚外交部目录把nng.consular@kln.gov.my标为南宁馆领事邮箱，另列mwnanning@kln.gov.my。"
+        ],
+        "limitations": [
+          "邮件只作咨询，不承诺远程受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "询问所需材料及预约方式。",
+        "「请问这个事项需要预约吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask about paperwork and appointments.",
+        "“Do I need an appointment?”"
+      ],
+      "pitfalls_or_warnings": [
+        "邮件只作咨询，不承诺远程受理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "领事邮箱nng.consular@kln.gov.my",
+        "procedure": "另列一般联系邮箱，具体受理另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.kln.gov.my/web/guest/overseas-missions",
+          "publisher": "马来西亚外交部",
+          "tier": "S1",
+          "excerpt": "南宁领事专用邮箱。"
+        },
+        {
+          "url": "https://www.kln.gov.my/web/chn_nanning/post/notice-on-the-closure-of-the-consulate-general-of-malaysia-in-nanning",
+          "publisher": "马来西亚驻南宁总领事馆",
+          "tier": "S1",
+          "excerpt": "领馆列两个邮箱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

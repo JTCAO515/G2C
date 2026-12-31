@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave225-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t225.services_channels.warm_rooms",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "漠河站冬季到站后能在哪里暖身寄包",
+      "title_en": "Winter arrival services outside Mohe railway station",
+      "summary_zh": "2026年12月17日当地报道列漠河火车站站前两处林区工段主题暖棚候车室，面向抵站游客免费开放。室内列热水、手机充电、无线网络和行李寄存。",
+      "summary_en": "A local notice dated 17 December 2026 describes two heated waiting rooms outside Mohe railway station, free for arriving visitors. Listed amenities include hot water, phone charging, Wi-Fi and luggage storage.",
+      "applicability": {
+        "who": "漠河火车站旅客",
+        "when": "漠河站冬季到站后能在哪里暖身寄包",
+        "conditions": [
+          "2026年12月17日当地报道列漠河火车站站前两处林区工段主题暖棚候车室，面向抵站游客免费开放"
+        ],
+        "limitations": [
+          "冬季设施报道不证明全天开放、过夜寄存或机场也有同样服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出站询问站前暖棚候车室",
+        "寄包前核对可存尺寸和最晚取件时间"
+      ],
+      "actionable_steps_en": [
+        "Ask for the heated waiting rooms outside the station",
+        "Check bag size limits and the final collection time"
+      ],
+      "pitfalls_or_warnings": [
+        "冬季设施报道不证明全天开放、过夜寄存或机场也有同样服务"
+      ],
+      "structured_facts": {
+        "scope": "2026年12月17日当地报道列漠河火车站站前两处林区工段主题暖棚候车室，面向抵站游客免费开放",
+        "rule": "室内列热水、手机充电、无线网络和行李寄存",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dxaljwjw.gov.cn/content/1250.html",
+          "publisher": "大兴安岭地区纪委监委",
+          "tier": "S1",
+          "excerpt": "2026年12月17日当地报道列漠河火车站站前两处林区工段主题暖棚候车室，面向抵站游客免费开放。室内列热水、手机充电、无线网络和行李寄存。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "漠河火车站",
+        "暖棚候车室",
+        "Mohe railway station"
+      ]
+    },
+    {
+      "id": "cdx_t225.services_channels.village_hotline",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北极村夜间咨询，游客中心是否通宵开放",
+      "title_en": "Beiji Village after-hours information",
+      "summary_zh": "漠河市政府2026年6月列北极村24小时咨询电话。市政府另有北极村景区游客服务中心的现场服务记录。",
+      "summary_en": "Mohe publishes a 24-hour telephone enquiry service for Beiji Village. It separately documents a visitor service centre at the attraction.",
+      "applicability": {
+        "who": "北极村旅客",
+        "when": "北极村夜间咨询，游客中心是否通宵开放",
+        "conditions": [
+          "漠河市政府2026年6月列北极村24小时咨询电话"
+        ],
+        "limitations": [
+          "热线全天不等于实体窗口全天，不保证外语接听"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在市政府旅游投诉电话栏目找北极村咨询条目",
+        "夜间先问游客中心当日开放时段"
+      ],
+      "actionable_steps_en": [
+        "Find the Beiji Village enquiry entry on the municipal website",
+        "Ask about visitor centre hours before going there at night"
+      ],
+      "pitfalls_or_warnings": [
+        "热线全天不等于实体窗口全天，不保证外语接听"
+      ],
+      "structured_facts": {
+        "scope": "漠河市政府2026年6月列北极村24小时咨询电话",
+        "rule": "市政府另有北极村景区游客服务中心的现场服务记录",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mohe.gov.cn/mohe/c101205/202606/c13_339381.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市政府2026年6月列北极村24小时咨询电话。"
+        },
+        {
+          "url": "https://mohe.gov.cn/mohe/c101071/202610/c13_347906.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "市政府另有北极村景区游客服务中心的现场服务记录。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北极村",
+        "游客服务中心",
+        "Beiji Village"
+      ]
+    },
+    {
+      "id": "cdx_t225.services_channels.tour_help",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "漠河找旅行社与投诉用车问题的渠道",
+      "title_en": "Mohe travel agency information and complaints",
+      "summary_zh": "漠河市政府旅游查询页列旅行社查询入口，并提示选择正规车辆和旅行社。旅游出行权益受损时该页列12345投诉热线。",
+      "summary_en": "Mohe’s visitor page links to travel agency information and advises using legitimate operators and vehicles. It lists 12345 for travel complaints.",
+      "applicability": {
+        "who": "漠河旅游查询旅客",
+        "when": "漠河找旅行社与投诉用车问题的渠道",
+        "conditions": [
+          "漠河市政府旅游查询页列旅行社查询入口，并提示选择正规车辆和旅行社"
+        ],
+        "limitations": [
+          "名录不能证明具体车辆资质，也不保证投诉结果"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在市政府旅游查询页核对旅行社名称",
+        "发生纠纷时保留订单记录并说明实际行程"
+      ],
+      "actionable_steps_en": [
+        "Check the agency name on the city’s visitor page",
+        "Keep booking records and explain what happened if you complain"
+      ],
+      "pitfalls_or_warnings": [
+        "名录不能证明具体车辆资质，也不保证投诉结果"
+      ],
+      "structured_facts": {
+        "scope": "漠河市政府旅游查询页列旅行社查询入口，并提示选择正规车辆和旅行社",
+        "rule": "旅游出行权益受损时该页列12345投诉热线",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101203/lyxz.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市政府旅游查询页列旅行社查询入口，并提示选择正规车辆和旅行社。旅游出行权益受损时该页列12345投诉热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "漠河旅游查询",
+        "旅行社查询",
+        "旅游投诉"
+      ]
+    }
+  ]
+}

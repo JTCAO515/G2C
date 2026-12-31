@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave233-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s233.booking_rules.tianqiaogou-family",
+      "domain": "booking_rules",
+      "subtopic": "dandong_tianqiaogou_family",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东天桥沟雪场亲子嬉雪与套餐",
+      "title_en": "Tianqiaogou family snow activities",
+      "summary_zh": "辽宁2026年11月雪季介绍天桥沟滑雪场有亲子嬉雪专区和住宿加滑雪套餐。具体开放项目另查。",
+      "summary_en": "The November 2026 preview lists a family snow area and lodging plus skiing packages at Tianqiaogou. Check which activities are open.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "丹东天桥沟雪季"
+        ],
+        "limitations": [
+          "不保证当日雪道开放或套餐包含嬉雪"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前确认当日营业及套餐范围。"
+      ],
+      "actionable_steps_en": [
+        "Check current access and package inclusions."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日雪道开放或套餐包含嬉雪"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "丹东天桥沟雪季",
+        "details": [
+          "介绍列亲子嬉雪专区",
+          "住宿加滑雪套餐需另核范围"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/ywdt/jrln/tpxw/2026112608555579855/index.shtml",
+          "publisher": "辽宁省人民政府",
+          "tier": "S1",
+          "excerpt": "辽宁2026年11月雪季介绍天桥沟滑雪场有亲子嬉雪专区和住宿加滑雪套餐。具体开放项目另查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东天桥沟雪场亲子嬉雪与套餐",
+        "Tianqiaogou family snow activities"
+      ]
+    }
+  ]
+}

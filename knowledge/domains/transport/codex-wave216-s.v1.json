@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave216-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s216.transport.lichuan-cave",
+      "domain": "transport",
+      "subtopic": "enshi_lichuan_cave",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "利川站去腾龙洞在哪换车",
+      "title_en": "Lichuan station to Tenglong Cave",
+      "summary_zh": "湖北文旅2026年7月指南列利川站出站乘6路至法院站，再步行或打车去游客中心换景交车。",
+      "summary_en": "The July 2026 guide suggests bus 6 from Lichuan station to Fayuan, then walking or taking a taxi to the visitor centre for the scenic shuttle.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "利川站到腾龙洞"
+        ],
+        "limitations": [
+          "不保证现时班次或公交直达洞口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向司机核实法院站下车点。"
+      ],
+      "actionable_steps_en": [
+        "Ask where to get off for Fayuan."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现时班次或公交直达洞口"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "利川站到腾龙洞",
+        "details": [
+          "6路到法院站",
+          "步行或打车至游客中心换景交车"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/ztzl/wltztwhlvj/wltztalzs/wltztwljdz/202607/t20260715_5977273.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "湖北文旅2026年7月指南列利川站出站乘6路至法院站，再步行或打车去游客中心换景交车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "利川站去腾龙洞在哪换车",
+        "Lichuan station to Tenglong Cave"
+      ]
+    },
+    {
+      "id": "cdx_s216.transport.canyon-road",
+      "domain": "transport",
+      "subtopic": "enshi_canyon_road",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施大峡谷自驾遇S233拥堵",
+      "title_en": "Driving to Enshi Grand Canyon on S233",
+      "summary_zh": "湖北公安2025年指南列S233虎岔口至营上村委会段在国家法定节假日全天禁止中型及以上货车通行。自驾遇堵可查G318经罗针田、利川团堡前往大峡谷。",
+      "summary_en": "Hubei’s 2025 guide lists an all-day ban on medium and larger goods vehicles on the Huchakou–Yingshang village committee section of S233 on statutory holidays. If congested, check the G318 route via Luozhentian and Tuanbao.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "参考节假日自驾指南"
+        ],
+        "limitations": [
+          "不保证道路实时畅通或现行管制"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核实当日交通。"
+      ],
+      "actionable_steps_en": [
+        "Check the latest road conditions."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证道路实时畅通或现行管制"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "参考节假日自驾指南",
+        "details": [
+          "S233虎岔口至营上村委会段法定节假日全天禁行中型及以上货车",
+          "自驾绕行可查G318经罗针田及利川团堡"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gat.hubei.gov.cn/bmdt/gayw/202509/t20250929_5782731.shtml",
+          "publisher": "湖北省公安厅",
+          "tier": "S1",
+          "excerpt": "湖北公安2025年指南列S233虎岔口至营上村委会段在国家法定节假日全天禁止中型及以上货车通行。自驾遇堵可查G318经罗针田、利川团堡前往大峡谷。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施大峡谷自驾遇S233拥堵",
+        "Driving to Enshi Grand Canyon on S233"
+      ]
+    }
+  ]
+}

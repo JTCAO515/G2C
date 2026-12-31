@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave34-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t35.transport.sh_sales",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海枢纽大客流买票",
+      "title_en": "Staffed tickets at Shanghai hubs",
+      "summary_zh": "上海轨道交通相邻铁路航空水运公路枢纽站遇大客流应开人工售票窗口。集中到达时应增开人工窗口，必要时增设应急票窗口。",
+      "summary_en": "Stations next to rail, air, water or road hubs must open staffed ticket windows during heavy demand. When crowds arrive together, stations must open extra staffed windows and add emergency ticket counters if needed.",
+      "applicability": {
+        "who": "上海轨道交通旅客",
+        "when": "上海枢纽大客流买票",
+        "conditions": [
+          "上海轨道交通相邻铁路航空水运公路枢纽站遇大客流应开人工售票窗口"
+        ],
+        "limitations": [
+          "不保证固定窗口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找服务中心",
+        "询人工窗口"
+      ],
+      "actionable_steps_en": [
+        "Find service centre",
+        "Ask for staffed sales"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证固定窗口"
+      ],
+      "structured_facts": {
+        "scope": "上海轨道交通相邻铁路航空水运公路枢纽站遇大客流应开人工售票窗口",
+        "rule": "集中到达时应增开人工窗口，必要时增设应急票窗口"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨道交通相邻铁路航空水运公路枢纽站遇大客流应开人工售票窗口。集中到达时应增开人工窗口，必要时增设应急票窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海轨道交通",
+        "人工售票"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.sh_cash",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海外卡拍闸失败怎么买票",
+      "title_en": "Shanghai ticket purchase after a failed tap",
+      "summary_zh": "上海轨道交通服务中心提供境内外银行卡刷卡购票。也提供小额兑币，按规定提供发票。",
+      "summary_en": "Shanghai service centres offer ticket sales using domestic or overseas bank cards and small change. Receipts are available under applicable rules.",
+      "applicability": {
+        "who": "上海地铁旅客",
+        "when": "上海外卡拍闸失败怎么买票",
+        "conditions": [
+          "上海轨道交通服务中心提供境内外银行卡刷卡购票"
+        ],
+        "limitations": [
+          "不保证每张卡成功"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核原扣款",
+        "向服务中心购票"
+      ],
+      "actionable_steps_en": [
+        "Check prior charge",
+        "Ask at service centre"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每张卡成功"
+      ],
+      "structured_facts": {
+        "scope": "上海轨道交通服务中心提供境内外银行卡刷卡购票",
+        "rule": "也提供小额兑币，按规定提供发票"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨道交通服务中心提供境内外银行卡刷卡购票。也提供小额兑币，按规定提供发票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海地铁",
+        "服务中心"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.sh_delay",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海轨交故障延误证明",
+      "title_en": "Shanghai metro delay evidence",
+      "summary_zh": "上海轨交故障等导致延误15分钟以上应出具延误证明。持有效票可在任一站按原价退票。",
+      "summary_en": "For disruption delays of at least 15 minutes the operator must issue proof. Valid tickets qualify for original-fare refunds at any station.",
+      "applicability": {
+        "who": "上海地铁旅客",
+        "when": "上海轨交故障延误证明",
+        "conditions": [
+          "上海轨交故障等导致延误15分钟以上应出具延误证明"
+        ],
+        "limitations": [
+          "不承诺后段赔偿"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留票据",
+        "问服务中心"
+      ],
+      "actionable_steps_en": [
+        "Keep ticket",
+        "Ask service centre"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺后段赔偿"
+      ],
+      "structured_facts": {
+        "scope": "上海轨交故障等导致延误15分钟以上应出具延误证明",
+        "rule": "持有效票可在任一站按原价退票"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨交故障等导致延误15分钟以上应出具延误证明。持有效票可在任一站按原价退票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海地铁",
+        "延误证明"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.sh_exit",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海地铁大箱出闸受阻",
+      "title_en": "Shanghai gate assistance",
+      "summary_zh": "上海轨交服务中心附近应设专用通道。不能正常出入站时站务应办理票务处理。",
+      "summary_en": "Look for the dedicated passage near the service centre. Staff handle ticket problems preventing entry or exit.",
+      "applicability": {
+        "who": "上海地铁旅客",
+        "when": "上海地铁大箱出闸受阻",
+        "conditions": [
+          "上海轨交服务中心附近应设专用通道"
+        ],
+        "limitations": [
+          "不保证免补"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请站务核票",
+        "按指定通道走"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to check ticket",
+        "Use directed passage"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免补"
+      ],
+      "structured_facts": {
+        "scope": "上海轨交服务中心附近应设专用通道",
+        "rule": "不能正常出入站时站务应办理票务处理"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨交服务中心附近应设专用通道。不能正常出入站时站务应办理票务处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海地铁",
+        "专用通道"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.sh_lift",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "电梯停用时找人工协助",
+      "title_en": "Shanghai lift outage",
+      "summary_zh": "上海轨交电梯停用应设护栏和警示。无障碍换乘必要时应提供人工服务，可查设施配置。",
+      "summary_en": "Out-of-service lifts require barriers and warnings. Ask for accessible routes and staff assistance when needed.",
+      "applicability": {
+        "who": "上海地铁旅客",
+        "when": "电梯停用时找人工协助",
+        "conditions": [
+          "上海轨交电梯停用应设护栏和警示"
+        ],
+        "limitations": [
+          "不猜电梯位置"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开停用设备",
+        "向站务问替代"
+      ],
+      "actionable_steps_en": [
+        "Avoid closed lift",
+        "Ask for an alternative"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜电梯位置"
+      ],
+      "structured_facts": {
+        "scope": "上海轨交电梯停用应设护栏和警示",
+        "rule": "无障碍换乘必要时应提供人工服务，可查设施配置"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨交电梯停用应设护栏和警示。无障碍换乘必要时应提供人工服务，可查设施配置。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海地铁",
+        "无障碍电梯"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.sh_doors",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "站台门打不开怎样下车",
+      "title_en": "Shanghai platform door fault",
+      "summary_zh": "上海轨交站台门打不开时通过广播或标识引导其他门下车。大面积故障可能越站，车站须广播告知。",
+      "summary_en": "Follow announcements or signs to another door. Widespread faults can cause a skipped stop with an announcement.",
+      "applicability": {
+        "who": "上海地铁旅客",
+        "when": "站台门打不开怎样下车",
+        "conditions": [
+          "上海轨交站台门打不开时通过广播或标识引导其他门下车"
+        ],
+        "limitations": [
+          "不保证停车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "听广播",
+        "按指引换门"
+      ],
+      "actionable_steps_en": [
+        "Listen for announcements",
+        "Follow directions"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证停车"
+      ],
+      "structured_facts": {
+        "scope": "上海轨交站台门打不开时通过广播或标识引导其他门下车",
+        "rule": "大面积故障可能越站，车站须广播告知"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨交站台门打不开时通过广播或标识引导其他门下车。大面积故障可能越站，车站须广播告知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海地铁",
+        "站台门"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.sh_map",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海出站找接驳公交",
+      "title_en": "Finding connecting buses in Shanghai",
+      "summary_zh": "上海轨交出入口、服务中心和站台应提供公交站点及出入口位置。同时公示换乘指引及本站首末班信息。",
+      "summary_en": "Entrances, service centres and platforms should show bus stops and exits as well as transfer and first or last train information.",
+      "applicability": {
+        "who": "上海地铁旅客",
+        "when": "上海出站找接驳公交",
+        "conditions": [
+          "上海轨交出入口、服务中心和站台应提供公交站点及出入口位置"
+        ],
+        "limitations": [
+          "不猜班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查站内图",
+        "向站务核方向"
+      ],
+      "actionable_steps_en": [
+        "Read station map",
+        "Confirm direction"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜班次"
+      ],
+      "structured_facts": {
+        "scope": "上海轨交出入口、服务中心和站台应提供公交站点及出入口位置",
+        "rule": "同时公示换乘指引及本站首末班信息"
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2025ngfxwj/20250122/45e2177ec30648c696ad6f5b5b9739a1.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "上海轨交出入口、服务中心和站台应提供公交站点及出入口位置。同时公示换乘指引及本站首末班信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海地铁",
+        "公交站点"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.hk_child",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "跨境高铁单独补买儿童票",
+      "title_en": "Buying a child ticket separately",
+      "summary_zh": "跨境高铁网上及售票机不能单独购买儿童票。车站票务柜位或售票窗口可单独办理，需使用儿童本人的身份证明文件。",
+      "summary_en": "Online and machine sales exclude standalone child tickets. Station ticket counters may sell them separately. Bring the child’s own identity document.",
+      "applicability": {
+        "who": "港铁高铁旅客",
+        "when": "跨境高铁单独补买儿童票",
+        "conditions": [
+          "港铁跨境票网上及售票机不能单独购买儿童票"
+        ],
+        "limitations": [
+          "不保证余票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核成人订单。",
+        "携儿童身份证明到车站票务柜位或售票窗口办理。"
+      ],
+      "actionable_steps_en": [
+        "Check the adult booking.",
+        "Bring the child’s identity document to the station ticket counter."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证余票"
+      ],
+      "structured_facts": {
+        "scope": "港铁跨境票网上及售票机不能单独购买儿童票",
+        "rule": "车站票务柜位或售票窗口例外"
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/sc/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "港铁跨境票网上及售票机不能单独购买儿童票。车站票务柜位或售票窗口例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "港铁高铁",
+        "儿童票"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.hk_machine",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "西九龙售票机支付上限",
+      "title_en": "West Kowloon machine payment limits",
+      "summary_zh": "香港西九龙售票机只支持指定移动支付及感应信用卡。感应信用卡及列明的Apple Pay等每笔上限1000港元。",
+      "summary_en": "Machines accept selected mobile payments and contactless credit cards. Listed wallets including Apple Pay and contactless cards have a HKD 1,000 transaction cap.",
+      "applicability": {
+        "who": "西九龙站旅客",
+        "when": "西九龙售票机支付上限",
+        "conditions": [
+          "香港西九龙售票机只支持指定移动支付及感应信用卡"
+        ],
+        "limitations": [
+          "不保证柜台支付"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核金额",
+        "超限问票务柜台"
+      ],
+      "actionable_steps_en": [
+        "Check total",
+        "Ask a ticket counter"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证柜台支付"
+      ],
+      "structured_facts": {
+        "scope": "香港西九龙售票机只支持指定移动支付及感应信用卡",
+        "rule": "感应信用卡及列明的Apple Pay等每笔上限1000港元"
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/sc/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "香港西九龙售票机只支持指定移动支付及感应信用卡。感应信用卡及列明的Apple Pay等每笔上限1000港元。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "西九龙站",
+        "售票机"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.hk_free",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "西九龙买完票在哪里申明免费儿童",
+      "title_en": "Free child declaration at West Kowloon",
+      "summary_zh": "香港西九龙售票机购票后回主页，选择免费乘车儿童申明，按提示登记儿童的身份证明资料。",
+      "summary_en": "After purchase return to the machine home screen and select the free child declaration. Follow the prompts to register the child’s identity document.",
+      "applicability": {
+        "who": "香港西九龙旅客",
+        "when": "西九龙买完票在哪里申明免费儿童",
+        "conditions": [
+          "香港西九龙售票机购票后回主页"
+        ],
+        "limitations": [
+          "不代判年龄"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核儿童适用条件",
+        "确认登记状态"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility",
+        "Verify registration"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判年龄"
+      ],
+      "structured_facts": {
+        "scope": "香港西九龙售票机购票后回主页",
+        "rule": "选择免费乘车儿童申明并按提示登记儿童身份证明资料"
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/sc/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "香港西九龙售票机购票后回主页。选择免费乘车儿童申明并按提示登记。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香港西九龙",
+        "免费乘车儿童"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.gz_gates",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州南站走错地铁入口",
+      "title_en": "Guangzhou South metro entrances",
+      "summary_zh": "广州南站2021年高铁转地铁指引列C、E、G、J、K、L口单向免检。B、H、I2仍需安检，D、F仅出站。先核现场标识，地铁转高铁仍须按铁路要求安检。",
+      "summary_en": "The 2021 guide lists C, E, G, J, K and L for one-way transfers from high-speed rail to the metro without a second check. B, H and I2 require screening. D and F are exit only. Check current signs. The reverse transfer requires railway screening.",
+      "applicability": {
+        "who": "广州南站旅客",
+        "when": "广州南站走错地铁入口",
+        "conditions": [
+          "广州南高铁到达转地铁指南列C、E、G、J、K、L口单向免检"
+        ],
+        "limitations": [
+          "不保证入口开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核现场开放",
+        "按标识选入口"
+      ],
+      "actionable_steps_en": [
+        "Confirm access",
+        "Follow signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证入口开放"
+      ],
+      "structured_facts": {
+        "scope": "广州南高铁到达转地铁指南列C、E、G、J、K、L口单向免检",
+        "rule": "B、H、I2仍需安检，D、F仅出站"
+      },
+      "sources": [
+        {
+          "url": "https://gzw.gz.gov.cn/qy/qydt/content/post_7105674.html",
+          "publisher": "广州市国资委",
+          "tier": "S1",
+          "excerpt": "广州南高铁到达转地铁指南列C、E、G、J、K、L口单向免检。B、H、I2仍需安检，D、F仅出站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "广州南站",
+        "单向免安检"
+      ]
+    },
+    {
+      "id": "cdx_t35.transport.gz_platform",
+      "domain": "transport",
+      "subtopic": "assisted_transfer",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州南站一站台换乘例外",
+      "title_en": "Guangzhou South platform 1 exception",
+      "summary_zh": "广州南站2021年联程指南列南端扶梯通往一层南端换乘区。当时涉及1站台的双向接续须先出站再实名验证进站，出发前向站务确认现行安排。",
+      "summary_en": "The 2021 guide directs connecting riders to the southern level-one transfer area. At that time transfers to or from platform 1 required exiting and repeating identity verification. Confirm current arrangements with station staff.",
+      "applicability": {
+        "who": "广州南站旅客",
+        "when": "广州南站一站台换乘例外",
+        "conditions": [
+          "广州南站联程指南列南端扶梯到一层南端换乘区"
+        ],
+        "limitations": [
+          "旧指引须现场核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问站务现行安排",
+        "核下段检票口"
+      ],
+      "actionable_steps_en": [
+        "Ask for current procedure",
+        "Check next gate"
+      ],
+      "pitfalls_or_warnings": [
+        "旧指引须现场核实"
+      ],
+      "structured_facts": {
+        "scope": "广州南站联程指南列南端扶梯到一层南端换乘区",
+        "rule": "当时涉及1站台的双向接续须先出站再实名验证进站"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_7104854.html",
+          "publisher": "广州市交通运输局",
+          "tier": "S1",
+          "excerpt": "广州南站联程指南列南端扶梯到一层南端换乘区。当时涉及1站台的双向接续须先出站再实名验证进站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "广州南站",
+        "便捷换乘"
+      ]
+    }
+  ]
+}

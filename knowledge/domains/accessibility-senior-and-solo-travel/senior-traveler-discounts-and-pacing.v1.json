@@ -292,79 +292,74 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "西安兵马俑、成都大熊猫基地、黄山与张家界外籍 60+/65+ 长者门票政策核实",
       "title_en": "Terracotta Warriors, Chengdu Panda Base, Huangshan & Zhangjiajie — Foreign Senior Ticket Verification",
-      "summary_zh": "四大中西部热点景区对 60–64 岁与 65+ 岁年龄线划分差异显著：西安秦始皇帝陵博物院（兵马俑）仅 65 周岁及以上免费，60–64 岁须购成人全价票（120 元）；成都大熊猫繁育研究基地（含熊猫谷）60 周岁及以上即免门票且支持外籍护照免预约走护照专用通道核验入园；黄山风景区与张家界国有核心景区普遍执行 60–64 岁首道大门票半价、65 周岁及以上免首道大门票（均支持外籍护照，但不含索道、电梯与环保车）。",
-      "summary_en": "Age cutoffs vary sharply across major western/central China icons: Xi'an's Terracotta Warriors offers free entry only for ages 65+ (ages 60–64 pay full 120 RMB adult fare); Chengdu Research Base of Giant Panda Breeding grants free entry to ages 60+ with original foreign passport via the dedicated Passport & Other Documents lane (reservation-exempt for seniors, though younger companions must pre-book); Huangshan and Zhangjiajie state-owned parks generally grant half-price main admission for ages 60–64 and free main admission for ages 65+ with foreign passports, excluding all cable cars, elevators, and shuttle buses.",
+      "summary_zh": "秦始皇帝陵博物院列65周岁及以上中国籍老人免费预约，外籍长者须另核实票种。成都大熊猫繁育研究基地列60周岁及以上老人免票、免预约，凭本人证件原件核验。熊猫谷另有票务说明。黄山和张家界外籍长者优惠待核实。",
+      "summary_en": "The Terracotta Warriors ticket notice specifies Chinese nationals aged 65 or older for free reservations. Foreign seniors should confirm their ticket category. Chengdu Panda Base lists free entry without booking for seniors aged 60 or older with original ID. Panda Valley has separate rules. Foreign senior concessions at Huangshan and Zhangjiajie require confirmation.",
       "applicability": {
         "who": "前往西安兵马俑、成都大熊猫基地、黄山、张家界的 60 周岁及以上外籍长者",
         "when": "全年淡旺季（黄山与张家界冬游季与平旺季票价基数不同）",
         "conditions": [
-          "所有景区核验优惠均必须出示有效护照原件（人证合一）",
-          "兵马俑、黄山、张家界均要求享受免票/半价的长者提前线上用护照实名预约对应票种，切勿无预约空降现场"
+          "按馆区、年龄及证件类别核实票种和预约要求。"
         ],
         "limitations": [
-          "黄山（云谷/玉屏/太平索道及景区换乘车）与张家界（环保车、百龙天梯、天门山索道等）内部交通费用占游览总支出比例极高，60+/65+ 长者一般须另行购票",
-          "张家界、黄山山岳步道垂直落差大、台阶极多，高龄或膝关节不适长者应慎选徒步路段并充分利用索道/电梯"
+          "景区门票和内部交通分别核实。"
         ]
       },
       "actionable_steps_zh": [
-        "西安兵马俑：核对年龄——满 65 周岁者通过 bmy.com.cn 用护照预约免费票；60–64 周岁者须正常预约成人全价票（120 元），切勿误选免票导致现场无法入园。",
-        "成都大熊猫基地：满 60 周岁外籍长者携护照原件走“护照及其他证件通道（Lane for Passport & Other Documents）”核验免费入园；未满 60 岁同行亲友仍须提前线上预约购票。",
-        "黄山风景区：提前在“黄山旅游官方平台”用护照预约 60–64 岁半价票（参考平旺季半价 95 元/冬游季 75 元）或 65+ 岁 0 元免票，并另行全价购买索道及换乘车票。",
-        "张家界核心景区：通过官方渠道用护照预约 60–64 岁首道大门票半价或 65+ 岁免票，并在窗口核实当日环保车、索道及电梯的适用票价。"
+        "兵马俑所有访客须预约，核实外籍票种后持预约证件原件入场。",
+        "成都基地60岁及以上老人持原件核验，同行者按自身票种确认预约。熊猫谷另查专页。",
+        "向黄山景区核实外籍长者优惠、预约及交通收费。",
+        "向张家界具体景区核实同类要求。"
       ],
       "actionable_steps_en": [
-        "Terracotta Warriors: If aged 65+, reserve a free ticket on bmy.com.cn with your passport; if aged 60–64, book a standard 120 RMB adult ticket to avoid entry denial.",
-        "Chengdu Panda Base: Seniors aged 60+ present their original passport at the 'Lane for Passport & Other Documents' for free entry; younger companions must still book online in advance.",
-        "Huangshan: Pre-book 60–64 half-price (approx. 95 RMB peak / 75 RMB winter) or 65+ free main admission via the official Huangshan platform using your passport, and purchase full-price cable car and shuttle tickets separately.",
-        "Zhangjiajie: Reserve 60–64 half-price or 65+ free main park entry with your passport and verify exact shuttle, cable-car, and Bailong Elevator fares at official ticket counters."
+        "Reserve in advance for the Terracotta Warriors. Confirm foreign ticket eligibility and bring the original ID used for booking.",
+        "Seniors aged 60 or older should present original ID at Chengdu Panda Base. Companions should check their own ticket rules. See separate Panda Valley details.",
+        "Confirm foreign senior discounts, booking and transport charges with Huangshan.",
+        "Check those details with the specific Zhangjiajie attraction."
       ],
       "pitfalls_or_warnings": [
-        "切勿将兵马俑（65 岁才免、60–64 岁全价）与成都熊猫基地（60 岁即免）混淆，订票前务必以护照公历出生日期精确核算周岁。",
-        "黄山实行全网分时预约且现场不售票，65 岁以上免票老人同样必须提前线上锁定 0 元预约名额。"
+        "不要把中国籍老人免票条件直接套用至外国护照。",
+        "无预约要求不等于免证件核验。"
       ],
       "structured_facts": {
-        "terracotta_warriors_60_64": "全价（120元）",
-        "terracotta_warriors_65plus": "免门票（须提前用护照线上实名预约）",
-        "chengdu_panda_base_60plus": "免门票（持护照原件走护照通道，免预约）",
-        "huangshan_60_64_main_ticket": "半价（平旺季参考95元/冬游季75元，须提前预约）",
-        "huangshan_65plus_main_ticket": "免首道大门票（须提前预约0元票，不含索道与换乘车）",
-        "zhangjiajie_60_64_main_ticket": "首道大门票半价（不含环保车/索道/电梯）",
-        "zhangjiajie_65plus_main_ticket": "首道大门票免费（环保车/索道/电梯以现场为准）",
+        "terracotta_warriors_60_64": null,
+        "terracotta_warriors_65plus": "中国籍老人免费预约，外籍另核实",
+        "chengdu_panda_base_60plus": "免票免预约，凭本人身份证件原件核验",
+        "huangshan_60_64_main_ticket": null,
+        "huangshan_65plus_main_ticket": null,
+        "zhangjiajie_60_64_main_ticket": null,
+        "zhangjiajie_65plus_main_ticket": null,
         "zhangjiajie_65plus_shuttle_discount_foreign_verified": null
       },
       "sources": [
         {
           "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
-          "publisher": "秦始皇帝陵博物院官网",
+          "publisher": "秦始皇帝陵博物院",
           "tier": "S1",
-          "excerpt": "官网票务页面明确 65 周岁及以上老人免费政策及全员实名预约规则。"
-        },
-        {
-          "url": "https://m.panda.org.cn/cn/pandavalley/tickets/",
-          "publisher": "成都大熊猫繁育研究基地官网",
-          "tier": "S1",
-          "excerpt": "公布 60 周岁及以上老年人免票及外籍护照核验入园通道规则。"
+          "excerpt": "免费预约说明明确65岁以上中国籍老人；所有访客均须预约。"
         },
         {
           "url": "https://www.panda.org.cn/yd/service/",
-          "publisher": "成都大熊猫繁育研究基地官网",
+          "publisher": "成都大熊猫繁育研究基地",
           "tier": "S1",
-          "excerpt": "公布园区游客服务与特殊人群核验指南。"
+          "excerpt": "基地列60岁及以上老人免票免预约，持本人证件原件核验。"
         },
         {
-          "url": "https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1",
-          "publisher": "黄山旅游发展股份有限公司（黄山景区官网）",
+          "url": "https://m.panda.org.cn/cn/pandavalley/tickets/",
+          "publisher": "成都大熊猫繁育研究基地熊猫谷",
           "tier": "S1",
-          "excerpt": "公布黄山风景区 60–64 岁半价、65 岁以上免大门票及索道/换乘车不参与老年优待政策。"
+          "excerpt": "熊猫谷另列年满60岁免预约、护照入园核验规则。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
+        "terracotta_warriors_foreign_senior_eligibility",
+        "huangshan_foreign_senior_terms",
+        "zhangjiajie_foreign_senior_terms",
         "zhangjiajie_65plus_shuttle_discount_foreign_verified"
       ]
     },
@@ -380,36 +375,35 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "大城市公交地铁敬老卡对短期外籍长者的真实限制（北京养老助残卡 vs 上海敬老津贴改革）",
       "title_en": "Urban Senior Transit Cards vs. Short-Term Foreign Visitors — Beijing Senior Card & Shanghai Cash-Subsidy Reform",
-      "summary_zh": "短期访华的 60+/65+/70+ 外籍长者一般无法享受中国城市的本地公交地铁免费乘车优待：北京市「北京通—养老助残卡」仅免费乘坐地面公交（不含地铁），且外籍申请者须持外国人永久居留证或满足 6 个月以上常住登记等条件；上海市更已于 2016 年 5 月起全面取消原 70 岁以上免费乘车制度，改为仅面向上海户籍 65 岁以上老人的现金“老年综合津贴”。短期外籍银发旅客乘公交地铁须按常规购票、刷外卡或扫码。",
-      "summary_en": "Short-term foreign senior visitors are generally ineligible for local free senior transit cards in Chinese cities. Beijing's 'Beijing Tong Senior & Disability Card' covers ground buses only (not the subway) and requires foreign applicants to hold Permanent Residence or 6+ months of local residence registration. Shanghai abolished free senior bus/metro transit in May 2016 in favor of a cash allowance restricted strictly to Shanghai-hukou residents aged 65+. Foreign senior tourists must pay standard fares via contactless cards, transit QR codes, or regular transit passes.",
+      "summary_zh": "北京通养老助残卡办卡指南列外国公民须提供护照原件、外国人永久居留证原件，以及居住证或居住6个月以上的临时住宿登记表原件。持卡优待涵盖地面公交，轨道交通须充值。上海自2016年建立老年综合津贴制度，现行通知适用沪籍65岁及以上老人。短期旅客按普通票准备。",
+      "summary_en": "Beijing lists an original passport, foreign permanent residence card and either a residence permit or temporary accommodation registration covering at least six months. The senior benefit covers ground buses, while rail travel requires credit. Shanghai’s allowance applies to local household registrants aged 65 or older. Short-term visitors should plan for standard fares.",
       "applicability": {
         "who": "在中国一线及主要旅游城市搭乘公交、地铁的短期外籍 60+/65+/70+ 长者",
         "when": "全年现行地方政策",
         "conditions": [
-          "短期免签或旅游签证入境的外籍长者无本地户籍或居住证，不满足地方福利敬老卡申领门槛",
-          "在上海，无论本地户籍还是外地/外籍长者，乘坐公交地铁均无基于年龄的免费乘车优待"
+          "北京按申领指南核对每项原件，上海津贴核对户籍和年龄。"
         ],
         "limitations": [
-          "极少数二三线城市偶有面向不限户籍 65+/70+ 老人免费乘公交的举措，但验票多依赖国内身份证刷卡，短期外籍旅客仍应按正常购票做准备"
+          "其他城市须单独核实。"
         ]
       },
       "actionable_steps_zh": [
-        "不要花时间在银行或社区网点尝试为短期旅游的外籍长者申办北京通—养老助残卡或上海敬老卡。",
-        "在北京、上海乘坐地铁直接采用 Visa/Mastercard 非接触外卡拍卡过闸、购买 Beijing Pass / 上海公共交通卡，或在支付宝/微信开通对应城市乘车码。",
-        "乘坐地铁与公交时仍可正常礼貌就座车厢内“老弱病残孕爱心专座”，并在需要轮椅或上下车帮助时免费使用地铁无障碍爱心预约服务。"
+        "短期访客按普通票准备。",
+        "在车站核实可用支付方式。",
+        "如需无障碍帮助，向车站询问服务范围。"
       ],
       "actionable_steps_en": [
-        "Do not spend travel time attempting to apply for local municipal senior welfare cards (such as Beijing's Senior Card or Shanghai's Senior Allowance Card) during a short tourist stay.",
-        "Pay regular fares seamlessly using contactless Visa/Mastercard Tap-to-Ride (in Beijing/Shanghai), a regular Beijing Pass or Shanghai Public Transportation Card, or Alipay/WeChat transit QR codes.",
-        "Foreign seniors remain fully welcome to use onboard priority seating ('Care Seats') and free metro accessibility/escort services."
+        "Plan for ordinary tickets on a short visit.",
+        "Check accepted payment methods at the station.",
+        "Ask station staff about accessibility assistance."
       ],
       "pitfalls_or_warnings": [
-        "即便拥有北京通—养老助残卡的本地常住老人，乘坐北京地铁亦不免费（仅免地面常规公交，且不含定制公交/旅游专线）。",
+        "北京地面公交优待不等于轨道交通免费。",
         "切勿听信“70 岁以上持护照可在上海免费坐地铁”的过时传言，该政策已于 2016 年废止。"
       ],
       "structured_facts": {
@@ -418,14 +412,15 @@
         "beijing_senior_card_short_term_tourist_eligible": false,
         "shanghai_free_senior_transit_abolished_year": 2016,
         "shanghai_senior_allowance_foreign_tourist_eligible": false,
-        "other_cities_foreign_passport_free_bus_uniform": null
+        "other_cities_foreign_passport_free_bus_uniform": null,
+        "beijing_foreign_applicant_documents": "护照原件、外国人永久居留证原件、居住证或居住6个月以上的临时住宿登记表原件"
       },
       "sources": [
         {
           "url": "https://www.beijing.gov.cn/fuwu/bmfw/bmzt/ylzck/",
-          "publisher": "北京市人民政府门户网站",
+          "publisher": "北京市政府",
           "tier": "S1",
-          "excerpt": "公布北京通—养老助残卡申领条件（京籍、持居住证外埠及持永居/长期居留登记外籍老人）与延期管理规范。"
+          "excerpt": "外籍申请者材料分列护照、永居证及居住证或半年以上住宿登记表。"
         },
         {
           "url": "https://mzj.beijing.gov.cn/art/2018/11/29/art_10690_504.html",
@@ -438,6 +433,12 @@
           "publisher": "上海市人民政府门户网站",
           "tier": "S1",
           "excerpt": "明确上海自 2016 年 5 月起取消 70 岁以上免费乘车制度，改为仅向上海户籍 65 岁以上老人发放老年综合津贴。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw9820/20200906/0001-9820_1120221.html",
+          "publisher": "上海市政府",
+          "tier": "S1",
+          "excerpt": "2016年发布会解释老年综合津贴与原免费乘车政策衔接。"
         }
       ],
       "conflicts": [],
@@ -1046,66 +1047,60 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
-      "title_zh": "银发外籍旅客在华酒店接待权益（不得以无涉外资质拒收）与适老化选房核查",
-      "title_en": "Senior Foreign Travelers' Hotel Rights (No Refusal Policy) & Age-Friendly Room Checklist",
-      "summary_zh": "依据公安部、商务部、国家移民管理局 2024 年联合回应及《出境入境管理法》第 39 条，中国境内旅馆业不得以“无涉外资质”为由拒绝接待外籍旅客，入住时由酒店前台依法完成 24 小时内住宿登记即可。对银发长者而言，选房应优先确认有全楼直梯、无浴缸高跨门槛的步入式淋浴间、防滑垫与近电梯低楼层，避免入住无电梯的历史老宅或步梯民宿。",
-      "summary_en": "Under joint 2024 guidance from China's Ministry of Public Security, Ministry of Commerce, and National Immigration Administration (alongside Article 39 of the Exit and Entry Administration Law), hotels in China may not refuse foreign guests on the grounds of lacking 'foreign-guest qualification,' and the hotel handles mandatory 24-hour registration at check-in. For senior travelers, prioritize properties with full elevator access, walk-in showers (avoiding high tub walls), non-slip mats, and quiet rooms close to elevators rather than walk-up heritage guesthouses.",
+      "title_zh": "外籍长者住宿接待、登记与选房核实",
+      "title_en": "Hotel Registration and Room Checks for Older Foreign Guests",
+      "summary_zh": "地方部门和平台不应以资质门槛限制住宿经营者接待境外人员。旅馆负责住宿登记并报送。非旅馆住所由本人或留宿人在入住后24小时内登记。长者可向酒店核实电梯、浴室门槛与防滑设施。",
+      "summary_en": "Local authorities and platforms should not impose qualification barriers on accommodation providers hosting overseas guests. Hotels handle registration and reporting. For non-hotel stays the guest or host registers within 24 hours of moving in. Ask about lifts, shower thresholds and slip-resistant features.",
       "applicability": {
         "who": "在中国城市及景区周边入住酒店或合规旅馆的外籍银发长者",
         "when": "全年适用",
         "conditions": [
-          "办理入住须出示每位入住人的有效护照原件供前台扫描上传至公安住宿登记系统",
-          "如入住非旅馆类私人住宅或亲友家，须在抵达后 24 小时内通过国家移民局线上平台（NIA 12367）或派出所完成临时住宿登记"
+          "核实酒店证件及设施要求。",
+          "非旅馆登记可通过移民局渠道或当地公安机关办理。"
         ],
         "limitations": [
-          "尽管政策明确不得以无涉外资质拒收，部分偏远县城或低价小型旅社仍可能因前台不熟悉护照录入或缺乏英语服务造成办理缓慢，银发旅客仍优先选正规连锁或星级酒店",
-          "古镇特色客栈与老城四合院多为无电梯木质楼梯或高门槛，不适合膝关节及平衡功能较弱的长者"
+          "具体条件及临时调整请向服务方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "预订酒店时优先选择现代中高星连锁或国际品牌酒店，明确筛查“电梯直达客房层”“干湿分离步入式淋浴（非浴缸跨入）”及“24 小时前台”。",
+        "向分店确认电梯、淋浴间及前台服务。",
         "预订备注中用中英文写明需求：“长者入住，请安排靠近电梯、安静禁烟房间，并提供浴室防滑垫/淋浴凳（如有）”。",
-        "抵达前台时直接递交护照原件，由酒店依法在 24 小时内完成公安住宿登记；如需后续签证延期或备案，可请前台顺手打印一份《境外人员临时住宿登记表》。",
-        "如在合规酒店无故遭遇以“不接待外宾”为由拒住，可即时拨打当地 12345 政务热线或国家移民管理局 12367 咨询反映。"
+        "办理入住时确认住宿登记，按需询问登记凭据。",
+        "遇接待争议时留存订单并向平台或当地主管部门咨询。"
       ],
       "actionable_steps_en": [
-        "Choose modern mid-to-upscale chains or international brands with full elevator access, walk-in showers (avoiding high-walled bathtubs), and 24-hour reception.",
+        "Ask the property about lifts, showers and reception.",
         "Add a bilingual booking note requesting a quiet, non-smoking room near the elevator plus a non-slip bathroom mat or shower stool if available.",
-        "Present original passports for every guest at check-in so the hotel files mandatory 24-hour registration automatically; request a printed registration slip if needed for visa errands.",
-        "If an otherwise lawful hotel refuses check-in citing lack of foreign-guest eligibility, contact local hotline 12345 or the 24/7 NIA 12367 platform for guidance."
+        "Confirm registration and ask about proof if required.",
+        "For disputes retain the booking and ask the platform or local authority for guidance."
       ],
       "pitfalls_or_warnings": [
-        "切勿在古镇或景区老宅仅凭漂亮照片预订民宿，很多二三层木楼既无电梯又伴随陡窄楼梯与潮湿石阶，对银发长者跌倒风险极高。",
-        "部分酒店默认不提供浴室防滑垫或需单独向客房部索取，入住第一晚洗澡前务必先检查地面防滑与夜间起夜地脚灯。"
+        "照片与品牌不能保证房间配置。",
+        "提前核实防滑垫或淋浴凳供应。"
       ],
       "structured_facts": {
         "hotels_may_refuse_for_no_foreign_license": false,
-        "legal_registration_window_hours": 24,
-        "legal_basis": "《中华人民共和国出境入境管理法》第39条；2024年公安部/商务部/国家移民局联合回应",
+        "legal_registration_window_hours": null,
+        "legal_basis": "出境入境管理法第39条及商务部等七部门2024年通知",
         "nationwide_online_registration_for_non_hotels": true,
-        "walk_in_shower_standard_in_all_hotels": null
+        "walk_in_shower_standard_in_all_hotels": null,
+        "non_hotel_registration_window_hours": 24
       },
       "sources": [
         {
-          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
-          "publisher": "国家移民管理局英文官网（en.nia.gov.cn）",
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html",
+          "publisher": "商务部",
           "tier": "S1",
-          "excerpt": "载明《出境入境管理法》第 39 条旅馆住宿登记义务及非旅馆住所 24 小时内登记规定。"
+          "excerpt": "通知列资质门槛、接待和登记要求。"
         },
         {
-          "url": "https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html",
-          "publisher": "中国政府网英文版（english.www.gov.cn）",
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "2026 年 3 月官方发布国家移民管理局全国统一境外人员线上住宿登记服务及 12367 平台入口。"
-        },
-        {
-          "url": "https://www.news.cn/government/20250716/b8ee6b49c5814c17b007815fd3f6b5d9/c.html",
-          "publisher": "新华网",
-          "tier": "S2",
-          "excerpt": "报道旅馆业不得以无涉外资质拒收外籍旅客及提升涉外住宿登记数字化便利化进展。"
+          "excerpt": "旅馆负责登记及报送，非旅馆入住后24小时登记，2026年9月全国推广网上办理。"
         }
       ],
       "conflicts": [],

@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave93-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s94.transport.nantong-transfer",
+      "domain": "transport",
+      "subtopic": "nantong_service",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南通地铁无障碍换乘",
+      "title_en": "Nantong accessible interchange",
+      "summary_zh": "南通地铁和平桥站和文峰站均可在一号线与二号线间无障碍换乘。",
+      "summary_en": "Hepingqiao and Wenfeng offer accessible transfers between Lines 1 and 2. Check lift availability on site.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "地铁一号线转二号线"
+        ],
+        "limitations": [
+          "不推断电梯即时状态"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核方向",
+        "问电梯位置"
+      ],
+      "actionable_steps_en": [
+        "Check direction",
+        "Ask about lifts"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断电梯即时状态"
+      ],
+      "structured_facts": {
+        "scope": "地铁一号线转二号线",
+        "details": [
+          "和平桥站可在一号线与二号线之间无障碍换乘",
+          "文峰站也可无障碍换乘，两站电梯即时状态另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jsgzw.jiangsu.gov.cn/art/2023/12/27/art_11706_11110860.html",
+          "publisher": "江苏省国资委",
+          "tier": "S1",
+          "excerpt": "和平桥站和文峰站均可在1号线与2号线之间无障碍换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "南通地铁无障碍换乘",
+        "Nantong accessible interchange"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.zhangye-info",
+      "domain": "transport",
+      "subtopic": "zhangye_service",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "张掖汽车西站查班次",
+      "title_en": "Zhangye West coach departures",
+      "summary_zh": "汽车西站通过张掖出行账号发布发班时间。平台包括抖音和快手。",
+      "summary_en": "Zhangye West coach station posts departure information through 张掖出行 on Douyin and Kuaishou.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "张掖汽车西站班线"
+        ],
+        "limitations": [
+          "不保证具体车次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核账号",
+        "向车站确认当日班次"
+      ],
+      "actionable_steps_en": [
+        "Verify the account",
+        "Confirm departures"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证具体车次"
+      ],
+      "structured_facts": {
+        "scope": "张掖汽车西站班线",
+        "details": [
+          "汽车西站通过张掖出行账号发布发班时间",
+          "平台包括抖音和快手"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/jtj/dzdt/gzdt/202503/t20250327_1378737.html",
+          "publisher": "张掖市交通运输局",
+          "tier": "S1",
+          "excerpt": "汽车西站通过张掖出行账号发布发班时间。平台包括抖音和快手。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "张掖汽车西站查班次",
+        "Zhangye West coach departures"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.macau-ticket",
+      "domain": "transport",
+      "subtopic": "macau_service",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨自助机付款",
+      "title_en": "Macao LRT ticket machine payments",
+      "summary_zh": "澳门轻轨自助售票机只接受澳门元现金及轻轨通。客户服务中心另支持信用卡、支付宝及微信支付等。",
+      "summary_en": "Ticket machines accept only MOP cash and Macao LRT cards. Customer service centres also accept credit cards, Alipay and WeChat Pay.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "轻轨车站购买单程票"
+        ],
+        "limitations": [
+          "不保证所有境外卡可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核设备类型",
+        "需要扫码时找柜台"
+      ],
+      "actionable_steps_en": [
+        "Check machine type",
+        "Ask at the counter"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有境外卡可用"
+      ],
+      "structured_facts": {
+        "scope": "轻轨车站购买单程票",
+        "details": [
+          "自助售票机仅收澳门元现金及轻轨通，不能用信用卡",
+          "客户服务中心列信用卡等方式，具体卡种先核实"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mlm.com.mo/tc/general_ticket.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "自助售票机只接受澳门元现金及轻轨通。客户服务中心另支持信用卡、支付宝及微信支付等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "澳门轻轨自助机付款",
+        "Macao LRT ticket machine payments"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.macau-token",
+      "domain": "transport",
+      "subtopic": "macau_service",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨单程代币补差",
+      "title_en": "Macao LRT token fare difference",
+      "summary_zh": "单程票只限发出当日使用。目的地超出票值须在离开付费区前补差额。",
+      "summary_en": "A single ticket is valid only on issue day. Pay any shortfall before leaving the paid area.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "单程票改去更远车站"
+        ],
+        "limitations": [
+          "不推断跨日可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票值",
+        "出闸前问站员"
+      ],
+      "actionable_steps_en": [
+        "Check value",
+        "Ask staff before exiting"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断跨日可用"
+      ],
+      "structured_facts": {
+        "scope": "单程票改去更远车站",
+        "details": [
+          "单程票只限发出当日使用",
+          "目的地超出票值须在离开付费区前补差额"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mlm.com.mo/tc/notice_ticketing.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "单程票只限发出当日使用。目的地超出票值须在离开付费区前补差额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "澳门轻轨单程代币补差",
+        "Macao LRT token fare difference"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.macau-time",
+      "domain": "transport",
+      "subtopic": "macau_service",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨付费区超时",
+      "title_en": "Macao LRT time in paid area",
+      "summary_zh": "澳门轻轨付费区一般不得停留超过60分钟。超时每30分钟加收相当于成人单程最低票价的费用，有合理理由或获许可除外。",
+      "summary_en": "The normal limit in the paid area is 60 minutes. Each extra 30 minutes costs the lowest adult single fare unless there is a valid reason or operator permission.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "轻轨付费区"
+        ],
+        "limitations": [
+          "不保证豁免"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核进闸时间",
+        "遇延误问站员"
+      ],
+      "actionable_steps_en": [
+        "Check entry time",
+        "Ask about delays"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证豁免"
+      ],
+      "structured_facts": {
+        "scope": "轻轨付费区",
+        "details": [
+          "付费区一般不得停留超过60分钟",
+          "超时每30分钟加收成人单程最低票价，合理理由或获许可除外"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mlm.com.mo/tc/notice_LRTticket.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "一般不得停留超过60分钟。超时每30分钟加收成人单程最低票价，合理理由或获许可除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "澳门轻轨付费区超时",
+        "Macao LRT time in paid area"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.macau-lost",
+      "domain": "transport",
+      "subtopic": "macau_service",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨乘车时丢票",
+      "title_en": "Lost Macao LRT ticket",
+      "summary_zh": "应立即向轻轨人员报失。规则列应付成人单程最高票价。",
+      "summary_en": "Report the loss immediately to LRT staff. The highest adult single fare applies.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "乘车期间遗失车票"
+        ],
+        "limitations": [
+          "不能用普通最低票价估计"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找工作人员",
+        "按要求处理"
+      ],
+      "actionable_steps_en": [
+        "Find staff",
+        "Follow instructions"
+      ],
+      "pitfalls_or_warnings": [
+        "不能用普通最低票价估计"
+      ],
+      "structured_facts": {
+        "scope": "乘车期间遗失车票",
+        "details": [
+          "应立即向轻轨人员报失",
+          "规则列应付成人单程最高票价"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mlm.com.mo/tc/notice_LRTticket.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "应立即向轻轨人员报失。规则列应付成人单程最高票价。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "澳门轻轨乘车时丢票",
+        "Lost Macao LRT ticket"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.macau-balance",
+      "domain": "transport",
+      "subtopic": "macau_service",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨通退余额",
+      "title_en": "Macao LRT card balance return",
+      "summary_zh": "澳门轻轨通持卡人可到各站客户服务中心办理余额退还或转至另一张轻轨通。参加过增值优惠计划的卡不可退余额，购卡费不退。",
+      "summary_en": "Macao LRT cardholders can ask at any station customer service centre to refund the balance or transfer it to another LRT card. Cards used in the top-up promotion are ineligible for balance refunds. The card fee is non-refundable.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "普通轻轨通退余额"
+        ],
+        "limitations": [
+          "不推断所有卡均可退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带卡咨询",
+        "核优惠记录"
+      ],
+      "actionable_steps_en": [
+        "Bring the card",
+        "Check promotional history"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断所有卡均可退款"
+      ],
+      "structured_facts": {
+        "scope": "普通轻轨通退余额",
+        "details": [
+          "各站客户服务中心办理余额退还或转至另一张轻轨通",
+          "参加过增值优惠的卡不可退余额，购卡费不退"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mlm.com.mo/tc/notice_LRTticket.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "可到各站客户服务中心办余额退还或转另一张卡。参加过增值优惠计划的卡不可退余额，卡费不退。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "澳门轻轨通退余额",
+        "Macao LRT card balance return"
+      ]
+    },
+    {
+      "id": "cdx_s94.transport.macau-count",
+      "domain": "transport",
+      "subtopic": "macau_service",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨跨海段计站",
+      "title_en": "Macao LRT cross-sea station count",
+      "summary_zh": "每个涉及妈阁与海洋的跨海段加计一站。横琴与莲花跨海段也加计一站。",
+      "summary_en": "Each sea crossing between Barra and Ocean or Hengqin and Lotus adds one station for fare calculation.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "妈阁至海洋或横琴至莲花"
+        ],
+        "limitations": [
+          "不据此推算全程票价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核起终点",
+        "按票价表计站"
+      ],
+      "actionable_steps_en": [
+        "Check endpoints",
+        "Use fare table"
+      ],
+      "pitfalls_or_warnings": [
+        "不据此推算全程票价"
+      ],
+      "structured_facts": {
+        "scope": "妈阁至海洋或横琴至莲花",
+        "details": [
+          "每个涉及妈阁与海洋的跨海段加计一站",
+          "横琴与莲花跨海段也加计一站"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mlm.com.mo/tc/general_ticket.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "每个涉及妈阁与海洋的跨海段加计一站。横琴与莲花跨海段也加计一站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "澳门轻轨跨海段计站",
+        "Macao LRT cross-sea station count"
+      ]
+    }
+  ]
+}

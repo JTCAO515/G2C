@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave251-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t251.transport.rail_cities",
+      "domain": "transport",
+      "subtopic": "baggage_delivery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "铁路行李票的到达城市能改成另一座城吗",
+      "title_en": "Railway checked baggage and ticket destinations",
+      "summary_zh": "铁路旅客运输规程第三十四条规定凭有效车票和身份证件在行李办理站之间托运。行李票和车票的出发、到达城市须一致。",
+      "summary_en": "Article 34 requires a valid passenger ticket and ID for checked baggage between stations that handle it. The origin and destination cities must match the passenger ticket.",
+      "applicability": {
+        "who": "铁路托运行李旅客",
+        "when": "铁路行李票的到达城市能改成另一座城吗",
+        "conditions": [
+          "铁路旅客运输规程第三十四条规定凭有效车票和身份证件在行李办理站之间托运"
+        ],
+        "limitations": [
+          "同城不保证两站实际办理，不能推定跨城快递同样受限"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对两端车站是否办理行李",
+        "不同城市的寄送另问独立寄递服务"
+      ],
+      "actionable_steps_en": [
+        "Verify that both stations handle baggage",
+        "Ask about a separate delivery service for a different city"
+      ],
+      "pitfalls_or_warnings": [
+        "同城不保证两站实际办理，不能推定跨城快递同样受限"
+      ],
+      "structured_facts": {
+        "scope": "铁路旅客运输规程第三十四条规定凭有效车票和身份证件在行李办理站之间托运",
+        "rule": "行李票和车票的出发、到达城市须一致",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "铁路旅客运输规程第三十四条规定凭有效车票和身份证件在行李办理站之间托运。行李票和车票的出发、到达城市须一致。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路托运行李",
+        "行李票",
+        "行李办理站"
+      ]
+    },
+    {
+      "id": "cdx_t251.transport.mu_door",
+      "domain": "transport",
+      "subtopic": "baggage_delivery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东航上门取件与只送到机场有何区别",
+      "title_en": "China Eastern door-to-check-in baggage service",
+      "summary_zh": "东航2026年6月公告列指定机场的东航、上航头等舱、公务舱及符合舱位要求的国内经济舱。东航APP畅易行专区预约顺丰上门取件，国内航线可代办托运，国际航线仍须本人到柜台办托运及清关。",
+      "summary_en": "China Eastern’s June 2026 announcement lists eligible first, business and selected domestic economy passengers at designated airports. Book SF pickup in the airline app. Domestic check-in can be handled on your behalf. For international flights, complete bag drop and customs formalities yourself.",
+      "applicability": {
+        "who": "东航旅客",
+        "when": "东航上门取件与只送到机场有何区别",
+        "conditions": [
+          "东航2026年6月公告列指定机场的东航、上航头等舱、公务舱及符合舱位要求的国内经济舱"
+        ],
+        "limitations": [
+          "不能保证所有经济舱、出发地或航班可用，须核实际承运人及舱位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对航线和舱位是否可预约",
+        "确认托运完成状态并保留凭证"
+      ],
+      "actionable_steps_en": [
+        "Check route and fare eligibility",
+        "Confirm bag drop and retain the receipt"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证所有经济舱、出发地或航班可用，须核实际承运人及舱位。"
+      ],
+      "structured_facts": {
+        "scope": "东航2026年6月公告列指定机场的东航、上航头等舱、公务舱及符合舱位要求的国内经济舱",
+        "rule": "东航APP畅易行专区预约顺丰上门取件，国内航线可代办托运，国际航线仍须本人到柜台办托运及清关",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202606/t20260618_30046.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "顺丰上门取件后，国内航线可代办托运；国际航线仍须本人办托运及清关。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "东航",
+        "行李无忧",
+        "上门托运"
+      ]
+    }
+  ]
+}
