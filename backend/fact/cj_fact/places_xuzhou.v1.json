@@ -357,7 +357,18 @@
       "intro_long_en": "Atop Hubu Hill stands Xima Terrace, built in 206 BCE by Western Chu hegemon Xiang Yu to inspect his cavalry—Xuzhou's oldest surviving historic site. Wrapping down the hill is a atmospheric maze of Ming and Qing merchant mansions (including the Cui and Zheng courtyards) blending northern courtyard solidity with Jiangnan refinement, right next to Huilongwo.",
       "visit_minutes": 120,
       "best_time_zh": "下午 14:30-17:00 先登戏马台与逛明清古民居，傍晚无缝步行转入隔壁回龙窝赏夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.2569,
+          "lng": 117.1838
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11075450",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -607,7 +618,18 @@
         "Distinguish 'Xuzhoudong (徐州东)'—the main HSR hub—from downtown 'Xuzhou (徐州)' Station when booking on 12306.",
         "Verify your passport in the English 12306 app and always carry your physical passport; use staffed verification lanes if an automated e-gate rejects it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.268933,
+          "lng": 117.299983
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11070551",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1062,6 +1084,98 @@
       }
     },
     {
+      "id": "pl_xz_xuzhou_w89a_hyatt_xiangyue",
+      "city": "xuzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "享悦中餐厅",
+      "name_en": "Xiangyue at Hyatt Regency Xuzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省徐州市鼓楼区淮海东路29号徐州苏宁凯悦酒店60层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "徐州苏宁凯悦酒店的中餐厅。",
+      "intro_short_en": "A Chinese restaurant at Hyatt Regency Xuzhou.",
+      "intro_long_zh": "徐州苏宁凯悦酒店享悦中餐厅在60层，介绍徐州本地风味和各地菜肴。酒店资料另列Market Café在42层。",
+      "intro_long_en": "Xiang Yue at Hyatt Regency Xuzhou serves local and regional dishes on level 60. Market Café is on level 42.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_w89a_longines_suning",
+      "city": "xuzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表零售商店盛时表行徐州苏宁广场店",
+      "name_en": "Longines Prime Time Xuzhou Suning Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "徐州市淮海东路29号苏宁广场一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/prime-time-xuz-suning-plaza-store-xuzhou-1713682"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "watch",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "苏宁广场一楼的浪琴表零售店。",
+      "intro_short_en": "A Longines retailer on the first floor of Suning Plaza.",
+      "intro_long_zh": "苏宁广场一楼的浪琴表零售店。品牌官网列明由盛时表行经营的徐州苏宁广场门店，出发前确认服务。",
+      "intro_long_en": "A Longines retailer on the first floor of Suning Plaza. The brand lists the Prime Time branch here. Confirm the service you need before going.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_xz_xzhmu_hospital",
       "city": "xuzhou",
       "category": "service",
@@ -1112,7 +1226,18 @@
       "services_zh": "综合医院急诊（24小时）及各科门诊公开指引；总机 0516-85609999，门诊咨询 0516-85802116，全国急救电话 120。",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.264193,
+          "lng": 117.175911
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11070557",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

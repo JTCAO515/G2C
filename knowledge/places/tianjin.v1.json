@@ -812,7 +812,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.139649,
+          "lng": 117.175233
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2482974",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1180,7 +1191,18 @@
       "services_zh": "三级甲等综合医院院址导引、国际诊疗中心官方挂号入口与120急救电话提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.116125,
+          "lng": 117.178487
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10939975",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -1,0 +1,587 @@
+{
+  "version": "g2c-places.1",
+  "city": "kaili",
+  "places": [
+    {
+      "id": "pl_kaili_biasha_miao_village",
+      "city": "kaili",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "岜沙苗寨（“中国最后一个枪手部落”古树文化村）",
+      "name_en": "Biasha Miao Village ('China's Last Gunmen Tribe' Ancient Tree Settlement)",
+      "aliases_zh": [
+        "从江岜沙苗寨",
+        "芭沙苗寨"
+      ],
+      "aliases_en": [
+        "Basha Miao Village Congjiang"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州从江县丙妹镇岜沙村（距从江县城约7.5公里，距从江高铁站约45-50分钟车程）",
+      "address_en": "Biasha Village, Bingmei Town, Congjiang County, Qiandongnan Prefecture, Guizhou",
+      "address_source": null,
+      "district_zh": "从江县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.news.cn/politics/20231227/0f8ede0c4365454f95ecb0c37f564e03/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/politics/20231227/0f8ede0c4365454f95ecb0c37f564e03/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "火药礼仪鸣枪声响较大，带幼儿或对巨响敏感的旅客在寨门迎宾时可稍退一步捂耳观看。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:30（芦笙场与“镰刀剃头”民俗展演通常每日分上午10:00/11:00、下午14:30/16:00定时场次，以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区游客中心购票（成人门票+景交车+民俗展演套票参考约80元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "隐于从江高山密林中的“中国最后一个枪手部落”，保留古老生命树崇拜、发髻“户棍”…",
+      "intro_short_en": "Famed globally as 'China's Last Gunmen Tribe,' where forest-worshipping Miao men wear top…",
+      "intro_long_zh": "隐匿于从江县城南侧海拔550余米的茂密原始冷杉枫林山脊上，由宰庄、大寨等5个杉树皮顶木楼自然寨组成。岜沙苗族世代虔诚奉行“古树崇拜”——每个人出生便种下一棵生命树，离世后不立墓碑而以树代碑，造就了郁郁葱葱的森林生态。男子至今挽着秦汉遗风的头顶发髻“户棍”、身着自织亮布铜扣直筒裤、肩挎经合法备案的礼仪猎枪，现场展示用锋利弯镰刀在一分钟内利落剃去四周头发仅留发髻的“镰刀剃头”绝技。",
+      "intro_long_en": "Perched amid ancient cedar forests above Congjiang County (~45–50 minutes from Zhaoxing Dong Village or Congjiang HSR Station), Biasha Miao Village is celebrated for its profound tree-of-life ecology—every resident has a tree planted at birth and another upon passing instead of tombstones—as well as men sporting ancient 'Hugun' topknots shaved cleanly with curved iron sickles and ceremonial black-powder muskets permitted for heritage display.",
+      "visit_minutes": 150,
+      "best_time_zh": "从肇兴侗寨包车往返半日游（务必卡准上午或下午固定民俗展演开场前20分钟入园）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_congjiang_station",
+      "city": "kaili",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "从江站（贵广高铁·肇兴侗寨10分钟直达门户）",
+      "name_en": "Congjiang High-Speed Railway Station (10-Min Gateway to Zhaoxing Dong Village)",
+      "aliases_zh": [
+        "从江高铁站",
+        "洛香从江站"
+      ],
+      "aliases_en": [
+        "Congjiang HSR Station"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州从江县洛香镇（紧贴黎平县肇兴侗寨景区仅约3-4公里！）",
+      "address_en": "Luoxiang Town, Congjiang County, Qiandongnan, Guizhou (just 3–4 km from Zhaoxing Dong Village!)",
+      "address_source": null,
+      "district_zh": "从江县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若串联“肇兴侗寨 + 西江千户苗寨”，两地分属贵广高铁（从江站）与沪昆高铁（凯里南站），中间无直达横向高铁，可先经贵阳高铁中转（最快约2.5小时）或包车走高速（约2.5-3小时）。",
+      "hub_type": "rail",
+      "code": "COJ",
+      "terminals": null,
+      "to_city_zh": [
+        "出站即有官方接驳中巴/公交（约10元）或出租车（约15-20元），仅需8-10分钟直达肇兴侗寨游客服务中心！",
+        "前往从江县城或岜沙苗寨车程反而需约45-55分钟，站前有客运班车或包车"
+      ],
+      "to_city_en": [
+        "Shuttle bus (~10 CNY) or taxi (~15–20 CNY) reaches Zhaoxing Dong Village Visitor Center in just 8–10 minutes (3.5 km)!",
+        "Note: Congjiang county town and Biasha Miao Village are actually ~45–55 min away by mountain road"
+      ],
+      "foreigner_tips_zh": [
+        "桂林西/阳朔至从江站高铁仅约45-65分钟！强烈推荐海外旅客走“桂林阳朔 → 从江站（肇兴侗寨+堂安梯田+岜沙） → 贵阳/荔波”黄金跨省连线"
+      ],
+      "foreigner_tips_en": [
+        "Only 45–65 minutes by high-speed train from Yangshuo or Guilin West, 1.5 hours from Guiyang East/North, and ~3.5 hours from Guangzhou South—making Zhaoxing an effortless add-on to any Guilin/Yangshuo itinerary"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_hampton_by_hilton",
+      "city": "kaili",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "凯里希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Kaili",
+      "aliases_zh": [
+        "希尔顿欢朋凯里开发区店"
+      ],
+      "aliases_en": [
+        "Hampton by Hilton Kaili South HSR"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州凯里市凯开大道73号（凯里经济开发区，紧邻凯里南高铁站与苗侗风情园）",
+      "address_en": "73 Kaikai Ave, Kaili City, Qiandongnan Prefecture, Guizhou (minutes from Kaili South HSR Station)",
+      "address_source": "official",
+      "district_zh": "凯里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/llbkkhx-hampton-kaili/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/llbkkhx-hampton-kaili/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/llbkkhx-hampton-kaili/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若周末专程为淘苗绣蜡染而来并衔接凯里南高铁进出，住这家比住老城区更省往返时间。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "距凯里南高铁站与绣里淘非遗市集仅5-10分钟的希尔顿品牌涉外酒店",
+      "intro_short_en": "Standardized Hilton-brand hotel at 73 Kaikai Avenue—just 5–10 minutes from both Kaili Sou…",
+      "intro_long_zh": "坐落于凯里经济开发区主干道凯开大道73号，地理位置对高铁自由行旅客极为讨巧：出凯里南站打车仅需数分钟即可办理护照入住，距离爆火的苗侗风情园“绣里淘”周末非遗集市亦在咫尺之间；配备免费热早餐（常含贵州特色米粉档口）、健身房与免费自助洗烘房，高性价比且品质零踩雷。",
+      "intro_long_en": "Located at 73 Kaikai Avenue in Kaili's modern development zone, Hampton by Hilton Kaili puts international rail travelers within a 5-to-10-minute taxi ride of Kaili South High-Speed Railway Station (for Xijiang shuttles) and the famous Xiulitao Miao embroidery bazaar, complete with free hot breakfast and guest laundry.",
+      "star": 4,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_qiandongnan_ethnic_museum",
+      "city": "kaili",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黔东南民族博物馆（凯里民族博物馆）",
+      "name_en": "Qiandongnan Ethnic Museum (Kaili Minorities Museum)",
+      "aliases_zh": [
+        "黔东南州民族博物馆",
+        "凯里博物馆"
+      ],
+      "aliases_en": [
+        "Kaili Ethnic Museum"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州凯里市广场路5号（凯里市中心民族风情广场/大十字旁）",
+      "address_en": "5 Guangchang Rd (beside Central Plaza), Kaili City, Qiandongnan Prefecture, Guizhou",
+      "address_source": "official",
+      "district_zh": "凯里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qdn.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.qdn.gov.cn/",
+      "sources": [
+        "https://www.qdn.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距凯里南站打车约20-25分钟，紧邻凯里市中心温德姆酒店与老城酸汤鱼名店圈。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆，周一闭馆）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "馆门凭有效身份证或外国护照原件免费实名登记参观",
+        "booking_url": null
+      },
+      "intro_short_zh": "建筑融合侗族鼓楼重檐顶的公立人类学宝库，馆藏逾万件各支系苗绣百鸟衣、锻制银冠与…",
+      "intro_short_en": "Crowned with a traditional Drum Tower roof on Kaili's central plaza",
+      "intro_long_zh": "屹立于凯里老城市中心广场路，主体建筑头顶雄伟的侗族宝塔式鼓楼飞檐。黔东南被联合国教科文组织列为世界少数民族文化保护圈之一，仅苗族和侗族内部就有数十种服饰截然不同的支系（长裙苗、短裙苗、西江系、施洞系、百鸟衣等）。先花1.5小时在此欣赏破线绣、锡绣、蜡染、重达数斤的纯银凤冠及清水江独木龙舟真品，再去逛村寨与“绣里淘”非遗市集，眼力与体验将提升数倍。",
+      "intro_long_en": "Before heading out to villages or textile markets, spend 90 minutes inside this free public museum on Kaili's central square. Its galleries systematically explain the astonishing diversity among Qiandongnan's Miao and Dong sub-groups—displaying rare 'Hundred-Bird Coats,' tin-thread and split-silk embroideries, towering hand-hammered silver headdresses, and dragon-boat carvings.",
+      "visit_minutes": 90,
+      "best_time_zh": "抵达凯里首日上午参观，下午顺接逛绣里淘市集或前往朗德/西江",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_qiandongnan_peoples_hospital",
+      "city": "kaili",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黔东南州人民医院（应急医疗联络点）",
+      "name_en": "Qiandongnan Prefecture People's Hospital (Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "黔东南苗族侗族自治州人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Qiandongnan Prefecture"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州凯里市韶山南路31号",
+      "address_en": "31 South Shaoshan Rd, Kaili City, Qiandongnan Prefecture, Guizhou",
+      "address_source": "official",
+      "district_zh": "凯里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00291"
+        ]
+      },
+      "official_url": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00291",
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00291"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立三甲医院公开地址与急救电话（120 / 0855-8219411），实际诊疗请遵医嘱。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开总机参考：0855-8219411）",
+      "hours_source": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00291",
+      "intro_short_zh": "黔东南州龙头公立三甲综合医院，为苗侗村寨与山区徒步旅客提供24小时官方急救医疗…",
+      "intro_short_en": "Qiandongnan Prefecture's leading Grade-3A public general hospital in central Kaili",
+      "intro_long_zh": "位于凯里市中心韶山南路31号，是辐射整个黔东南苗族侗族自治州的核心三级甲等公立综合医疗救治中心。外籍旅客在西江、朗德或梯田山区行程中如遇突发外伤或急症（各景区设有基层急救点，重症转送本院），可拨打120并持护照原件与保险单就诊。本条目严守非诊疗原则，一切医疗诊断与处置均须由执业医师现场决定。",
+      "intro_long_en": "Situated at 31 South Shaoshan Road in downtown Kaili, Qiandongnan Prefecture People's Hospital is the region's primary Grade-3A public hospital providing 24-hour emergency trauma and acute medical care. Bring your physical passport and insurance policy; dial 120 for ambulance dispatch or +86 855 821 9411 for hospital inquiry. Strictly public emergency directory info—zero clinical or medication advice.",
+      "services_zh": "24小时公立三甲医院急诊救治与黔东南旅行突发医疗联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_south_station",
+      "city": "kaili",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "凯里南站（沪昆高铁·西江千户苗寨核心门户）",
+      "name_en": "Kaili South High-Speed Railway Station (Gateway to Xijiang & Langde)",
+      "aliases_zh": [
+        "凯里高铁站",
+        "凯里南火车站"
+      ],
+      "aliases_en": [
+        "Kailinan Railway Station"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州凯里市经济开发区金汇大道",
+      "address_en": "Jinhui Ave, Economic Development Zone, Kaili City, Qiandongnan, Guizhou",
+      "address_source": null,
+      "district_zh": "凯里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意区分“凯里南站”（高铁站，在开发区）与“凯里站”（老普速火车站，可坐75分钟绿皮慢火车直达镇远古城中心）。",
+      "hub_type": "rail",
+      "code": "QNA",
+      "terminals": null,
+      "to_city_zh": [
+        "出站口客运集散点常态化滚动发班“西江千户苗寨景区直通车”（车程约45-50分钟，票价参考约30-35元），打车/拼车去西江约40分钟（整车约110-140元）",
+        "打车前往苗侗风情园“绣里淘”市集仅约8-10分钟，至凯里老城市中心约20-25分钟"
+      ],
+      "to_city_en": [
+        "Official tourist shuttle buses depart right outside arrivals directly to Xijiang Miao Village North/West Gates (~45–50 min, ~30–35 CNY), or ~110–140 CNY by private Didi/taxi",
+        "Just 8–10 min by taxi to Xiulitao Embroidery Market & Hampton by Hilton, or ~20–25 min to old downtown Kaili"
+      ],
+      "foreigner_tips_zh": [
+        "贵阳北至凯里南高铁仅约35-42分钟，长沙南至凯里南约2.5小时，昆明南至凯里南约2.5小时，串联贵阳—黄果树—凯里苗寨极丝滑"
+      ],
+      "foreigner_tips_en": [
+        "Just 38 minutes by bullet train from Guiyang North, and ~2.5 hours from Changsha South or Kunming South; use manual verification lanes with your physical passport"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_wyndham_downtown",
+      "city": "kaili",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "凯里市中心温德姆酒店",
+      "name_en": "Wyndham Kaili Downtown",
+      "aliases_zh": [
+        "凯里温德姆大酒店"
+      ],
+      "aliases_en": [
+        "Wyndham Kaili"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州凯里市市区核心商业带（近民族博物馆与老城美食商圈）",
+      "address_en": "Central Downtown District, Kaili City, Qiandongnan Prefecture, Guizhou",
+      "address_source": null,
+      "district_zh": "凯里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.wyndhamhotels.com/zh-cn/wyndham/-/wyndham-kaili-downtown"
+        ]
+      },
+      "official_url": "https://www.wyndhamhotels.com/zh-cn/wyndham/-/wyndham-kaili-downtown",
+      "sources": [
+        "https://www.wyndhamhotels.com/zh-cn/wyndham/-/wyndham-kaili-downtown"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "打车前往凯里南高铁站约20-25分钟，前往苗侗风情园“绣里淘”集市约10-15分钟。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "黔东南标杆级温德姆全服务国际酒店，可安心寄存大行李箱后轻装往返西江苗寨与朗德古…",
+      "intro_short_en": "Qiandongnan's premier full-service international Wyndham hotel—an ideal base to store hea…",
+      "intro_long_zh": "由于西江千户苗寨与诸多黔东南古村皆为木结构民宿（隔音相对有限且多石阶搬运不便），许多聪明的外籍旅客选择以凯里市中心温德姆酒店为主基地：享受全服务国际五星床品、室内泳池、行政酒廊与规范外宾接待，轻松步行或短途打车打卡凯里民族博物馆、绣里淘苗绣集市与正宗红酸汤鱼总店，并可将大箱子寄存礼宾部轻装去苗寨住1晚再回城。",
+      "intro_long_en": "Because historic timber guesthouses inside Miao villages often lack soundproofing and elevator access up steep stone stairs, Wyndham Kaili Downtown serves as Qiandongnan's smartest full-service international hub—offering smooth foreign-passport check-in, indoor pool amenities, easy access to Kaili's museum, weekend embroidery bazaar, and sour-soup fish institutions, plus secure luggage storage for light overnight village excursions.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_xijiang_qianhu_miao_village",
+      "city": "kaili",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西江千户苗寨",
+      "name_en": "Xijiang Qianhu Miao Village (Thousand-Household Miao Village)",
+      "aliases_zh": [
+        "西江苗寨",
+        "千户苗寨"
+      ],
+      "aliases_en": [
+        "Xijiang Miao Village",
+        "Thousand Households Miao Village"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州雷山县西江镇南贵村（西门/北门游客服务中心换乘入寨，距凯里南站约45分钟车程）",
+      "address_en": "Nangui Village, Xijiang Town, Leishan County, Qiandongnan Prefecture, Guizhou (~45 min from Kaili South HSR)",
+      "address_source": null,
+      "district_zh": "雷山县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qdn.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.qdn.gov.cn/",
+      "sources": [
+        "https://www.qdn.gov.cn/",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=guizhou&type=0"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【行李防崩溃贴士】半山观景民宿视野绝佳但往往要爬数百级陡峭石阶，订房前务必确认民宿是否离观景台车站近或提供行李挑夫接站服务；否则优先住白水河平坝近风雨桥位置。",
+      "subcategory": "history",
+      "hours_zh": "村寨24小时开放（景区售票与4程观光车主力高频时段约08:00-23:30，夜间有应急值班车）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“西江千户苗寨”官方公众号或“一码游贵州”实名预约，外籍游客凭护照原件可在北门/西门人工售票窗购票（成人门票90元+必选4程观光车20元合计110元",
+        "booking_url": null
+      },
+      "intro_short_zh": "全世界最大的苗族聚居古寨，千余栋深色木质吊脚楼顺两座大山层叠至云端",
+      "intro_short_en": "The world's largest Miao settlement, where over 1,000 dark-timber stilt houses cascade do…",
+      "intro_long_zh": "坐落于雷山县东北雷公山麓的白水河谷，由十余个依山而建的自然村寨相连成片，千余户穿斗式枫木吊脚楼不用一钉一铆顺着陡峭山坡层层叠叠直抵山巅，谷底白水河上架起7座秀丽风雨桥，东引梯田云雾缭绕。每当夜幕降临，对面观景台望去漫山遍野数千盏暖黄屋檐灯同时亮起，形似巨型牛角星河，在YouTube与Instagram海外旅行圈极具震撼号召力；白天还可在芦笙场观看苗族古歌、盛装银饰巡游与西江苗族博物馆。",
+      "intro_long_en": "Cradled inside a lush valley at the foot of Mount Leigong (~45 minutes by direct shuttle from Kaili South HSR Station), Xijiang links over a thousand traditional nail-free timber stilt houses climbing twin mountainsides above seven covered wind-and-rain bridges and terraced paddies. At twilight, thousands of warm amber eaves-lamps transform the entire valley into a glowing constellation viewed from the opposite ridge platform.",
+      "visit_minutes": 720,
+      "best_time_zh": "蓝调时刻（日落后15-30分钟）登观景台拍万家灯火与天际深蓝同框最佳；清晨07:00-08:30炊烟晨雾时街巷最宁静原生态",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_zhaoxing_dong_village",
+      "city": "kaili",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "肇兴侗寨（“侗乡第一寨”五座鼓楼群）",
+      "name_en": "Zhaoxing Dong Village (Five Drum Towers Dong Heritage Village)",
+      "aliases_zh": [
+        "黎平肇兴侗寨",
+        "仁义礼智信五团鼓楼"
+      ],
+      "aliases_en": [
+        "Zhaoxing Village Liping"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州黎平县肇兴镇（距贵广高铁“从江站”仅约10分钟车程）",
+      "address_en": "Zhaoxing Town, Liping County, Qiandongnan Prefecture, Guizhou (~10 min from Congjiang HSR Station)",
+      "address_source": null,
+      "district_zh": "黎平县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qdn.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.qdn.gov.cn/",
+      "sources": [
+        "https://www.qdn.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【跨省黄金高铁提示】肇兴侗寨所在的“从江站”位于桂林—贵阳高铁正线上（桂林西至从江仅约50-60分钟，贵阳东至从江约1.5小时，广州南至从江约3.5小时），海外游客从桂林阳朔玩完直接坐1小时高铁来肇兴极其顺路！",
+      "subcategory": "history",
+      "hours_zh": "古寨24小时开放（游客中心观光接驳车及寨门迎宾侗歌表演集中在白天至晚22:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "游客服务中心人工窗口或“一码游贵州”实名购票（成人门票参考约80元，寨口至寨内往返观光摆渡车约20元按需另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "距从江高铁站仅10分钟的千年侗寨，五座榫卯宝塔式“仁义礼智信”鼓楼与靛蓝亮布捶…",
+      "intro_short_en": "One of China's grandest Dong minority villages—just 10 minutes from Congjiang HSR Station…",
+      "intro_long_zh": "四面环山建于盆地溪流两岸，相比西江苗寨的陡峭山坡，肇兴侗寨主街地势平缓易行且生活气息极浓：全寨按“仁、义、礼、智、信”五大房族分团聚居，对应矗立着5座纯杉木榫卯密檐宝塔式鼓楼、5座花桥（风雨桥）与5座古戏台。漫步溪畔随处可见侗家阿婆晾晒蓝靛染布、木槌敲打闪亮“侗布”，每日早晚更能现场聆听零伴奏多声部人类非遗——“侗族大歌”天籁合唱。",
+      "intro_long_en": "Nestled on a gentle valley floor just 10 minutes from Congjiang High-Speed Railway Station (direct bullet trains from Guangzhou, Guilin, and Guiyang), Zhaoxing is famous for its five towering cedarwood Drum Towers named after Confucian virtues (Benevolence, Righteousness, Courtesy, Wisdom, Trust), five flower bridges, indigo dye vats drying along the stream, and hauntingly beautiful polyphonic UNESCO Dong Grand Songs.",
+      "visit_minutes": 720,
+      "best_time_zh": "住1晚感受鼓楼篝火夜景与次日清晨阿婆河边槌布晨景；衔接半日堂安梯田徒步最完美",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_kaili_zhenyuan_ancient_town",
+      "city": "kaili",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "镇远古城（含青龙洞悬空古建群与舞阳河太极湾）",
+      "name_en": "Zhenyuan Ancient Town (Wuyang River Taiji Bend & Qinglong Cave Cliff Temples)",
+      "aliases_zh": [
+        "镇远古镇",
+        "舞阳河S湾古城"
+      ],
+      "aliases_en": [
+        "Zhenyuan Old Town"
+      ],
+      "address_zh": "贵州省黔东南苗族侗族自治州镇远县舞阳镇兴隆街与顺城街（湘黔铁路“镇远站”位于县城内，或自凯里/三穗高铁转乘约1小时）",
+      "address_en": "Wuyang Town, Zhenyuan County, Qiandongnan Prefecture, Guizhou",
+      "address_source": null,
+      "district_zh": "镇远县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qdn.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.qdn.gov.cn/",
+      "sources": [
+        "https://www.qdn.gov.cn/",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=guizhou&type=0"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "交通方式二选一：1）乘沪昆高铁至“三穗站”出站转乘约50分钟景区专线大巴/打车直达；2）从凯里站乘传统普速火车约1小时15分钟直接停靠古城内的“镇远站”。",
+      "subcategory": "history",
+      "hours_zh": "古城街区全天24小时免费开放；青龙洞古建筑群约08:00-17:30开放，石屏山约06:30-20:30开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城免大门票；内部单项按需现场购票（青龙洞参考约60元，石屏山登顶俯瞰S湾约30元，夜间画舫游船约60-80元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "碧绿舞阳河以完美“太极S湾”穿城而过的两千年免门票水墨山水古城",
+      "intro_short_en": "An admission-free 2,200-year-old riverside town split in a dramatic Yin-Yang 'S' curve by…",
+      "intro_long_zh": "拥有2200余年设县史的湘黔古驿道咽喉重镇，碧绿平静的舞阳河以一道浑然天成的“S形太极图”将古城一分为二（北岸旧府城、南岸旧卫城），七孔古石桥“祝圣桥”与桥心魁星阁横跨江面。东岸中和山绝壁上贴崖架空修筑着全国重点文保“青龙洞古建筑群”（融佛教寺院、道教宫观、儒家紫阳书院与万寿宫会馆于一崖，被誉为“南方悬空寺”）；登北侧石屏山苗疆古长城更可将整座太极水城尽收眼底。",
+      "intro_long_en": "Bisected by an emerald 'S'-bend of the Wuyang River into historic civil and military quarters, 5A-rated Zhenyuan Ancient Town requires no general admission ticket. Highlights include the pavilion-topped Ming-dynasty Zhusheng Stone Bridge, the cliff-clinging Qinglong Cave temple complex ('Hanging Monastery of the South' blending Buddhist, Taoist, and Confucian halls), and sweeping Yin-Yang town panoramas from Shiping Mountain.",
+      "visit_minutes": 360,
+      "best_time_zh": "清晨或傍晚登石屏山俯拍舞阳河太极S湾倒影，入夜沿岸红灯笼亮起如东方威尼斯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

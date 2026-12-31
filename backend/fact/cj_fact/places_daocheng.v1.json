@@ -63,6 +63,414 @@
       }
     },
     {
+      "id": "pl_dc_daocheng_axi_black_pottery_workshop",
+      "city": "daocheng",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "稻城国家级非遗阿西土陶（藏族黑陶）传习与展销工坊",
+      "name_en": "Daocheng Axi Black Pottery National ICH Workshop & Gallery",
+      "aliases_zh": [
+        "赤土乡阿西土陶非遗工坊",
+        "稻城藏族黑陶制作体验馆"
+      ],
+      "aliases_en": [
+        "Axi Tibetan Black Pottery Workshop Daocheng"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县赤土乡阿西村及香格里拉镇非遗展销门店",
+      "address_en": "Axi Village, Chitu Township & Shangri-La Town ICH Shops, Daocheng County, Ganzi",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cul/2012/11-28/4364548.shtml",
+        "https://www.rmzxw.com.cn/scjb/zsjt/zsty/2014/06/20/342227.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "陶器乘高海拔航班托运易碎，购买后请务必要求工坊用加厚气泡膜封装或直接顺丰寄递回国/返程城市。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "第二批国家级非遗稻城“阿西土陶”纯手工藏族黑陶传习与伴手礼工坊",
+      "intro_short_en": "National ICH Axi Tibetan black-pottery artisan workshops between Daocheng & Yading.",
+      "intro_long_zh": "产自稻城县赤土乡阿西村的阿西土陶列入国家级非物质文化遗产名录，采用当地特有红黏土经纯手工捏塑、木拍打磨与松枝封灰渗碳烧制成沉稳黑陶，镶嵌藏式吉祥白瓷纹饰，便携黑陶茶杯与香插是稻城最具文化分量的手信。",
+      "intro_long_en": "Inscribed as a second-batch National Intangible Cultural Heritage, Axi Black Pottery is hand-formed in Axi Village (along the road connecting Daocheng town and Yading) using local red clay and pine-ash reduction firing. Travelers can watch master potters and purchase portable black-ceramic teacups and incense holders.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_jinzhu_bus_tourist_center",
+      "city": "daocheng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "稻城县客运中心（金珠镇全域旅游班线集散与行李暂存点）",
+      "name_en": "Daocheng County Bus Terminal & Jinzhu Tourist Transit Center",
+      "aliases_zh": [
+        "稻城汽车站旅游集散服务点"
+      ],
+      "aliases_en": [
+        "Daocheng Jinzhu Coach Station & Luggage Desk"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县金珠镇亚丁路客运服务片区",
+      "address_en": "Yading Road Coach Terminal Area, Jinzhu Town, Daocheng County, Ganzi, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cul/2011/07-11/3172892.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "高原山区长途班车多为清晨一班发车，外籍旅客请提前一日持护照到站窗口确认班次与路况。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "稻城县城金珠镇官方公路客运枢纽，连接康定、理塘及云南香格里拉班线",
+      "intro_short_en": "Official coach hub in Daocheng county seat for Kangding, Litang & Yunnan buses.",
+      "intro_long_zh": "位于稻城县城金珠镇的稻城县客运中心，是川西G318转S217陆路进出稻城以及大香格里拉环线跨省前往云南迪庆香格里拉的官方长途班车总站，提供护照人工实名购票、县城至香格里拉镇接驳咨询及站内小件行李暂存服务。",
+      "intro_long_en": "Situated in Jinzhu Town (the Daocheng county seat), Daocheng County Bus Terminal is the official overland coach hub linking Kangding, Chengdu, Litang, and cross-provincial routes to Shangri-La (Diqing, Yunnan), offering passport ticket windows and daytime baggage storage.",
+      "services_zh": "跨州跨省长途客运班车护照实名购票、县城至日瓦交通咨询及候车行李暂存服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_riwa_guozhuang_night_plaza",
+      "city": "daocheng",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "香格里拉镇中心广场康巴锅庄民俗夜游",
+      "name_en": "Shangri-La Town Plaza Evening Kham Guozhuang Circle-Dance Gathering",
+      "aliases_zh": [
+        "日瓦镇锅庄广场民俗夜游"
+      ],
+      "aliases_en": [
+        "Riwa Tibetan Guozhuang Folk Dance Night"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县香格里拉镇中心文化广场",
+      "address_en": "Central Cultural Plaza, Shangri-La Town (Riwa), Daocheng County, Ganzi, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sichuan.scol.com.cn/ggxw/202401/82443253.html",
+        "https://www.chinanews.com.cn/cul/2011/07-11/3172892.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "高原夜晚降温迅速且海拔近2900米，初到第一晚建议观赏为主、适度慢步参与并注意添衣保暖。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "香格里拉镇夜间原生态康巴藏族锅庄圆圈舞公共民俗互动广场",
+      "intro_short_en": "Free open-air evening Kham Tibetan Guozhuang circle-dance gathering in Riwa.",
+      "intro_long_zh": "每逢旅游季晴朗夜晚，稻城亚丁门户香格里拉镇中心文化广场便响起欢快弦子与藏歌，当地藏族居民身着民族服饰带领八方游客手挽手围圈共跳康巴锅庄舞，是零距离感受川西高原淳朴社区烟火气的免费夜间文化体验。",
+      "intro_long_en": "On clear evenings during the travel season, local Tibetan residents gather in traditional attire at Shangri-La Town's central cultural plaza to lead visitors hand-in-hand in rhythmic Kham Guozhuang circle dances—an authentic, free community celebration at the gateway to Yading.",
+      "booking": "none",
+      "booking_channel_zh": "开放式市政文化广场免费观摩参与（雨雪天暂停）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_shangrila_town_health_center",
+      "city": "daocheng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "香格里拉镇中心卫生院（亚丁景区门户公立基层急诊导航）",
+      "name_en": "Shangri-La Town Central Health Center (Yading Gateway Public Clinic Navigation)",
+      "aliases_zh": [
+        "日瓦中心卫生院",
+        "稻城县香格里拉镇公立卫生院"
+      ],
+      "aliases_en": [
+        "Riwa Public Health & Altitude First-Aid Center"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县香格里拉镇（日瓦）镇区主干道",
+      "address_en": "Main Street, Shangri-La Town (Riwa), Daocheng County, Ganzi, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sichuan.scol.com.cn/ggxw/202401/82443253.html",
+        "https://www.chinanews.com.cn/cul/2011/07-11/3172892.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于海拔较低的香格里拉镇，距亚丁景区较近；仅提供公开地址与急诊联络信息，如感严重高反请及时就医或拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拔2900米香格里拉镇（日瓦）就近公立基层医疗应急导航（急救120）",
+      "intro_short_en": "Closest public medical clinic in 2,900m Shangri-La Town (70km closer than county seat).",
+      "intro_long_zh": "香格里拉镇中心卫生院位于亚丁景区住宿大本营香格里拉镇（日瓦，海拔约2900米），解决了稻城县人民医院远在70余公里外高海拔县城的时空痛点，为镇区留宿游客提供就近公立门急诊评估与转诊衔接。请携护照挂号，危急情况直拨120。",
+      "intro_long_en": "Because Daocheng County People's Hospital sits over 70 km north at a higher 3,750m elevation, Shangri-La Town Central Health Center in Riwa (2,900m) is the vital nearby public clinic for the vast majority of Yading visitors staying at the park gateway. Bring your passport; dial 120 in emergencies.",
+      "services_zh": "香格里拉镇（日瓦）就近公立基层门急诊挂号与上级医院转诊导航（急救直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_yading_airport_altitude_desk",
+      "city": "daocheng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "稻城亚丁机场航站楼旅客问询、高海拔应急医疗点与行李服务台",
+      "name_en": "Daocheng Yading Airport (4,411m) Passenger Desk, Medical Oxygen & Luggage",
+      "aliases_zh": [
+        "稻城亚丁机场旅客服务中心"
+      ],
+      "aliases_en": [
+        "DCY Airport High-Altitude Passenger & Baggage Service"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县桑堆镇海子山稻城亚丁机场航站楼大厅",
+      "address_en": "Terminal Hall, Daocheng Yading Airport (DCY, 4,411m), Sangdui Town, Daocheng County",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinanews.com.cn/tp/hd2011/2013/09-16/246223.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/tp/hd2011/2013/09-16/246223.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "落地若感明显胸闷眩晕请立即就近向航站楼驻场医务点求助吸氧；本条仅提供应急站点导航，不含临床诊疗建议。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拔4411米航站楼应急吸氧医疗点、行李协助与直降日瓦大巴问询台",
+      "intro_short_en": "4,411m DCY terminal medical oxygen first-aid post, baggage desk & Riwa bus info.",
+      "intro_long_zh": "稻城亚丁机场（DCY）坐落于海拔4411米的海子山，为全球海拔最高民用机场。航站楼到达与出发层配备驻场医务应急吸氧站、旅客综合问询与行李搬运暂存协助柜台，强烈建议落地旅客避免提重箱奔跑，直接换乘机场大巴下撤至海拔2900米的香格里拉镇适应。",
+      "intro_long_en": "Perched at 4,411 meters above sea level—the world's highest civilian airport—Daocheng Yading Airport (DCY) staffs an on-site medical first-aid oxygen post, passenger inquiry and baggage assistance counter, and direct shuttle bus dispatch descending immediately to lower-elevation Shangri-La Town (2,900m).",
+      "services_zh": "4411米航站楼驻场医务应急吸氧求助、行李协助暂存与香格里拉镇机场大巴换乘指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_yading_code_theatre",
+      "city": "daocheng",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "亚丁密码大剧院（《亚丁密码》大型浸没式冒险秀）",
+      "name_en": "Yading Code Grand Theatre ('The Yading Code' Immersive Adventure Show)",
+      "aliases_zh": [
+        "《亚丁·藏地密码》演艺剧场",
+        "香格里拉镇亚丁密码大剧院"
+      ],
+      "aliases_en": [
+        "Yading Mima Immersive Show Shangri-La Town"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县香格里拉镇（亚丁密码大剧院）",
+      "address_en": "Shangri-La Town (Riwa), Daocheng County, Ganzi Tibetan Autonomous Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/cyfz/202601/P020260115559797721269.pdf",
+        "https://sc.cri.cn/2021-05-26/21476be9-6956-304b-161b-eabfd78cae6b.html",
+        "https://sichuan.scol.com.cn/ggxw/202401/82443253.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "剧场位于海拔约2900米的香格里拉镇，室内恒温舒适，前半段含平缓移步互动空间，对高原初抵旅客较为友好。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入选文旅部全国旅游演艺精品名录的藏地大型浸没式冒险演艺",
+      "intro_short_en": "MCT National Boutique Tourism Performance: immersive Tibetan adventure show in Riwa.",
+      "intro_long_zh": "坐落于香格里拉镇的《亚丁密码》改编自经典探险IP《藏地密码》，由稻城亚丁景区与域上和美联合打造并入选文化和旅游部第二批全国旅游演艺精品名录，采用行进式多空间“浸没观演”与看台特效结合模式展现康巴非遗与雪域秘境。",
+      "intro_long_en": "Selected for China's Ministry of Culture and Tourism Second Batch of National Boutique Tourism Performances (Jan 2026), 'The Yading Code' at Shangri-La Town adapts the bestselling adventure novel 'The Tibet Code' into a multi-room promenade and main-stage spectacle celebrating Kham Tibetan folklore.",
+      "booking": "required",
+      "booking_channel_zh": "稻城亚丁景区官方公众号、“亚丁密码”官方票务小程序或剧院售票窗口",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_yading_tianjie_street",
+      "city": "daocheng",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "香格里拉镇亚丁天街（高原徒步装备、便携供氧与藏风文创街区）",
+      "name_en": "Shangri-La Town Yading Sky Street (Trekking Gear, Oxygen & Crafts)",
+      "aliases_zh": [
+        "亚丁天街商业广场",
+        "日瓦香格里拉镇旅游商业街"
+      ],
+      "aliases_en": [
+        "Yading Tianjie Commercial Promenade Riwa"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县香格里拉镇（日瓦）中心商业街区",
+      "address_en": "Central Commercial Quarter, Shangri-La Town (Riwa), Daocheng County, Ganzi, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sichuan.scol.com.cn/ggxw/202401/82443253.html",
+        "https://www.chinanews.com.cn/cul/2011/07-11/3172892.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "压缩氧气罐在镇上正规商超购买性价比远高于山上补给点，但未用完的氧气罐严禁随身或托运登机。",
+      "subcategory": "shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "亚丁门户日瓦核心商业街，集中补给高原便携氧气瓶、徒步护具与藏地特产",
+      "intro_short_en": "Yading gateway commercial street for trekking gear, portable oxygen cans & local gifts.",
+      "intro_long_zh": "坐落于海拔约2900米香格里拉镇（日瓦）核心区的亚丁天街商业带，是进入亚丁景区前最重要的物资补给与伴手礼采购街区，遍布高原户外装备租赁零售店、便携氧气罐超市、藏香唐卡文创铺与甘孜高原菌菇特产店。",
+      "intro_long_en": "Located at ~2,900m elevation in Shangri-La Town (Riwa), Yading Sky Street is the essential pre-trekking retail hub outside Yading Reserve, stocked with trekking poles, rain ponchos, portable oxygen canisters, Tibetan incense studios, and packaged highland mushroom and yak-jerky shops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dc_daocheng_yading_village_cultural_shops",
+      "city": "daocheng",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "亚丁村藏文化活态聚落文创与非遗体验空间",
+      "name_en": "Yading Village Restored Tibetan Heritage & Creative Souvenir Quarter",
+      "aliases_zh": [
+        "亚丁村文化博物馆周边文创聚落"
+      ],
+      "aliases_en": [
+        "Yading Village Cultural Creative Boutiques"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县稻城亚丁景区内亚丁村保护恢复文化街巷",
+      "address_en": "Restored Heritage Lanes, Yading Village (Inside Yading Scenic Area), Daocheng, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sichuan.scol.com.cn/ggxw/202401/82443253.html",
+        "https://sc.cri.cn/2021-05-26/21476be9-6956-304b-161b-eabfd78cae6b.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于亚丁景区检票口内，海拔约3900米，逛村选购时请放慢步速避免剧烈奔跑诱发高反。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "保护恢复焕新的亚丁村传统石木藏寨官方文创与康巴非遗手作聚落",
+      "intro_short_en": "Restored stone-house Tibetan cultural boutiques inside 3,900m Yading Village.",
+      "intro_long_zh": "依托四川省重点推进的亚丁村抢救性保护恢复项目，传统康巴石木藏房在保留原真历史风貌基础上引入亚丁三神山主题文创店、藏香手作坊与阿西黑陶展示空间，让游客在雪山草甸环抱中选购高品质官方在地文化纪念品。",
+      "intro_long_en": "Following Sichuan Province's landmark heritage restoration of Yading Village (~3,900m), traditional Kham stone dwellings now house curated Yading Three Sacred Mountains creative shops, Tibetan incense studios, and local handicraft galleries overlooking snow-capped peaks.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_dc_luorong_pasture",
       "city": "daocheng",
       "category": "attraction",
@@ -276,14 +684,15 @@
       "sources": [
         "https://biodiversity.unesco.org/profile/site/CNYa2003/",
         "https://govt.chinadaily.com.cn/s/202101/27/WS60111e39498eaba5051c1936/daocheng-yading-scenic-area-sichuan-province.html",
-        "https://cbgc.scol.com.cn/news/8162135"
+        "https://cbgc.scol.com.cn/news/8162135",
+        "https://www.cqnews.net/web/content_1574331173844901888.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
       "notes": "【非临床高海拔安全提示】景区核心游览区海拔跨度极大（约3880-4700米），建议优先住宿低海拔的香格里拉镇（约2900米）循序适应，抵高首日放缓节奏、避免剧烈奔跑与饮酒、注意防风保暖并多喝温水；徒步期间若感明显头晕、胸闷或乏力，应立即停止上升、原地休息并尽快撤回低海拔区域。景区票务电话0836-6966022，景区救援电话0836-6966027。",
       "subcategory": "park",
-      "hours_zh": "冬春季（2026年11月26日-2027年4月15日）游客中心检票08:20-15:50，观光车08:30-16:00（返程末班约18:00）；旺季发车更早，以官方实时公告为准",
-      "hours_source": null,
+      "hours_zh": "据景区公告转载，2026年11月26日至2027年4月15日游客中心售票08:20–15:50。游客中心至扎灌崩大巴08:30–16:00，返程10:00–18:00。最晚入园时间另核，冰雪天气可能临时调整。",
+      "hours_source": "https://www.cqnews.net/web/content_1574331173844901888.html",
       "ticket": {
         "booking": "required",
         "passport_required": true,
@@ -347,14 +756,15 @@
       "official_url": null,
       "sources": [
         "https://cbgc.scol.com.cn/news/8162135",
-        "https://www.513337.com/tourism/news/11386.html"
+        "https://www.513337.com/tourism/news/11386.html",
+        "https://www.cqnews.net/web/content_1574331173844901888.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
       "notes": "从香格里拉镇乘出租车或当地小巴约10分钟可达；若需次日二次入园，切记首日在游客中心或景区内按官方流程完成人像/证件登记。",
       "subcategory": "visitor_center",
-      "hours_zh": "冬春季（2026年11月26日-2027年4月15日）检票08:20-15:50、发车08:30-16:00（以官方当日公告为准）",
-      "hours_source": null,
+      "hours_zh": "据景区公告转载，2026年11月26日至2027年4月15日游客中心售票08:20–15:50。游客中心至扎灌崩大巴08:30–16:00，返程10:00–18:00。最晚入园时间另核，冰雪天气可能临时调整。",
+      "hours_source": "https://www.cqnews.net/web/content_1574331173844901888.html",
       "intro_short_zh": "亚丁景区唯一实名检票、咨询与必乘37公里盘山观光大巴发车枢纽",
       "intro_short_en": "The sole ticketing, passport-check, and mandatory 37-km mountain shuttle departure hub.",
       "intro_long_zh": "稻城亚丁游客中心位于香格里拉镇往亚丁村方向约7公里处，所有社会车辆均须停放于此，旅客经实名核验后换乘景区环保大巴沿盘山公路爬升约37公里（车程约1小时）直抵海拔3800余米的扎灌崩徒步起点。大厅设有票务咨询（0836-6966022）、应急救助服务与二次入园人像核验窗口。",

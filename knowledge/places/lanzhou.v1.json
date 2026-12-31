@@ -45,7 +45,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.07034,
+          "lng": 103.85098
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404175",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -644,6 +655,100 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_lz_lanzhou_w29r_gsdoc",
+      "city": "lanzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "甘肃外办涉外文书受理点",
+      "name_en": "Gansu Foreign Affairs Office Document Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "兰州市南昌路805号",
+      "address_en": "805 Nanchang Road, Lanzhou",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "甘肃辖区涉外公证书可询认证或附加证明书。",
+      "intro_short_en": "Ask about legalization or apostilles for Gansu documents.",
+      "intro_long_zh": "甘肃辖区涉外公证书可询认证或附加证明书。先核文书用途和辖区。",
+      "intro_long_en": "Ask about legalization or apostilles for Gansu documents. Check purpose and jurisdiction first.",
+      "services_zh": "甘肃辖区涉外公证书可询认证或附加证明书。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_lz_lanzhou_w37a_oldsite",
+      "city": "lanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "八路军兰州办事处纪念馆",
+      "name_en": "Eighth Route Army Lanzhou Office Memorial",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "酒泉路314号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/08/20/29263.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "兰州酒泉路的历史旧址展馆。",
+      "intro_short_en": "A historic exhibition site on Jiuquan Road in Lanzhou.",
+      "intro_long_zh": "兰州酒泉路的历史旧址展馆。此处列原状陈列展，另有甘南路旧址。",
+      "intro_long_en": "A historic exhibition site on Jiuquan Road in Lanzhou. This site has restored period displays. There is another site on Gannan Road.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

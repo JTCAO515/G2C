@@ -1,0 +1,697 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhongshan",
+  "places": [
+    {
+      "id": "pl_zhongshan_guzhen_lighting_capital",
+      "city": "zhongshan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国灯都·古镇星光联盟与利和灯饰博览中心采购区",
+      "name_en": "Guzhen International Lighting Capital (Star Alliance & Lihe Lighting Expo Centers)",
+      "aliases_zh": [
+        "古镇灯饰博览中心",
+        "星光联盟全球品牌灯饰中心",
+        "利和灯博中心"
+      ],
+      "aliases_en": [
+        "Guzhen Lighting Market",
+        "Star Alliance Global Brand Lighting Center"
+      ],
+      "address_zh": "广东省中山市古镇镇中兴大道68号（星光联盟）与同兴路101号（利和灯博中心）核心灯饰商圈",
+      "address_en": "68 Zhongxing Ave (Star Alliance) & 101 Tongxing Rd (Lihe Lighting Expo Center), Guzhen Town, Zhongshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "古镇镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zs.gov.cn/gzz/",
+          "https://www.wingontravel.com/discovery/content/zhongshan-guangdong-lighting-1-day.html"
+        ]
+      },
+      "official_url": "https://www.zs.gov.cn/gzz/",
+      "sources": [
+        "https://www.zs.gov.cn/gzz/",
+        "https://www.wingontravel.com/discovery/content/zhongshan-guangdong-lighting-1-day.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "广珠城际铁路设有“古镇站”，出站步行或短途打车即达利和广场与利和灯博中心；跨国寄送灯具建议直接确认卖场合作的国际物流报关电压标准（110V/220V）。",
+      "subcategory": "trade_mart",
+      "hours_zh": "各大灯饰卖场通常每日09:00-18:00营业（春节前后工厂休市期除外）",
+      "hours_source": null,
+      "intro_short_zh": "占据中国灯饰市场半壁江山的“世界灯都”旗舰展厅群",
+      "intro_short_en": "Showstopping multi-story lighting megamalls in Guzhen—China's 'Lighting Capital'—packed w…",
+      "intro_long_zh": "中山古镇镇被誉为“中国灯饰之都”，产品出口全球130多个国家和地区。沿中兴大道与同兴路矗立的星光联盟全球品牌灯饰中心（内设挑高近60米巨型光影中庭）及利和灯饰博览中心（紧邻古镇站与中山利和威斯汀酒店），汇集上千家高端水晶灯、现代极简建筑照明、户外景观灯与智能家居品牌旗舰展厅，即便不作大宗贸易采购，其如同光影艺术宫殿般的视觉冲击力也值得专程探访。",
+      "intro_long_en": "Supplying a massive share of China's domestic and export luminaire market, Guzhen Town turns industrial sourcing into a dazzling visual spectacle. Flagship complexes like Star Alliance (famed for its soaring 11-story LED-crowned atrium) and the Lihe Lighting Expo Center next to The Westin showcase thousands of crystal, architectural, and smart-home lighting studios welcoming both international buyers and curious travelers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_hot_spring_resort",
+      "city": "zhongshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中山温泉旅游度假区（中山温泉宾馆·岭南名汤）",
+      "name_en": "Zhongshan Hot Spring Resort",
+      "aliases_zh": [
+        "中山温泉宾馆",
+        "三乡中山温泉"
+      ],
+      "aliases_en": [
+        "Zhongshan Hot Spring Hotel"
+      ],
+      "address_zh": "广东省中山市三乡镇雍陌村中山温泉旅游度假区",
+      "address_en": "Yongmo Village, Sanxiang Town, Zhongshan, Guangdong",
+      "address_source": null,
+      "district_zh": "三乡镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hotspringzhongshan.cn/"
+        ]
+      },
+      "official_url": "https://www.hotspringzhongshan.cn/",
+      "sources": [
+        "https://www.hotspringzhongshan.cn/",
+        "https://www.zs.gov.cn/zjzs/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "泡温泉需自备泳衣泳裤；毗邻的雍陌村历史文化街区与郑观应故居步行/短途车程即可顺路免费游览。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "温泉园区每日约09:00-24:00开放（具体泡池开放及清场时间以度假区当日公示为准）",
+      "hours_source": null,
+      "intro_short_zh": "1980年由霍英东、何鸿燊等投资兴建的中国改革开放历史地标名泉",
+      "intro_short_en": "Opened in 1980 as China's first joint-venture resort hotel of the Reform Era",
+      "intro_long_zh": "坐落于三乡镇千年古村雍陌村畔的中山温泉宾馆，于1980年12月开业，是中国改革开放后第一家中外合作旅游企业，1984年更留下“不走回头路”的历史佳话。度假区引自天然地热氯化钠泉眼，数十座露天园林汤池掩映于岭南亭台与热带棕榈之间，紧邻罗三妹山登山步道与中山高尔夫球会，兼具深厚年代人文底蕴与康养度假舒适度。",
+      "intro_long_en": "Financed by Hong Kong and Macau entrepreneurs Henry Fok and Stanley Ho and opened in December 1980, Zhongshan Hot Spring Resort holds a milestone place in China's Reform and Opening-Up history. Surrounded by lush gardens beneath Luosanmei Hill in Sanxiang Town, its mineral-rich sodium-chloride thermal pools pair restorative soaking with easy access to Yongmo Ancient Village and authentic Sanxiang rice noodles.",
+      "booking": "recommended",
+      "booking_channel_zh": "中山温泉宾馆官网、“中山温泉”官方微信公众号或主流平台预订日归温泉票及住宿套餐（票价依平日/周末浮动）",
+      "duration_minutes": 180,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_maan_sunrise_coast",
+      "city": "zhongshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "翠亨新区马鞍岛深中通道日出观景带与翠亨国家湿地公园",
+      "name_en": "Ma'an Island Shenzhen–Zhongshan Link Sunrise Coast & Cuiheng National Wetland Park",
+      "aliases_zh": [
+        "深中通道日出观赏点",
+        "马鞍岛东岸海堤",
+        "翠亨国家湿地公园"
+      ],
+      "aliases_en": [
+        "Shenzhen-Zhongshan Link Viewing Coast",
+        "Cuiheng Ma'an Island Coastal Promenade"
+      ],
+      "address_zh": "广东省中山市翠亨新区马鞍岛东岸滨海区域（近深中通道登陆点及香山大道南段）",
+      "address_en": "East Coast of Ma'an Island (near Shenzhen–Zhongshan Link landing), Cuiheng New District, Zhongshan, Guangdong",
+      "address_source": null,
+      "district_zh": "翠亨新区（马鞍岛）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202406/30/WS6680eb45a31095c51c50b816.html",
+          "https://www.sz.gov.cn/en_szgov/news/infocus/gba/news/content/post_11012953.html"
+        ]
+      },
+      "official_url": "https://www.zs.gov.cn/chxq/",
+      "sources": [
+        "https://www.zs.gov.cn/chxq/",
+        "https://www.chinadaily.com.cn/a/202406/30/WS6680eb45a31095c51c50b816.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/gba/news/content/post_11012953.html",
+        "https://www.cnbayarea.org.cn/city/zhongshan/zxdt/content/post_1272028.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "深中通道桥隧主线为全封闭高速公路严禁违停拍照，观赏与拍摄大桥请务必导航至马鞍岛东岸地面观景带；周末日出时段车辆较多请服从现场交警引导停放。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "东岸滨海观景步道全天开放（翠亨国家湿地公园仅日间开放，具体入园时段以园区现场公示为准）",
+      "hours_source": null,
+      "intro_short_zh": "直面伶仃洋与24公里跨海超级工程深中通道主桥的绝美海上日出海岸线",
+      "intro_short_en": "Ma'an Island's sweeping Lingdingyang shoreline framing dramatic sunrises behind the 24-km…",
+      "intro_long_zh": "2024年6月30日全长约24公里的深中通道正式通车，翠亨新区马鞍岛一跃成为深中“半小时生活圈”的西岸登陆第一站。马鞍岛东岸临海步道与草坪正对宏伟的深中大桥跨海悬索桥身，清晨红日自伶仃洋海平面与大桥索塔间喷薄而出，迅速成为粤港澳大湾区最火爆的海上日出打卡带；岛西南侧的翠亨国家湿地公园则保留大片红树林滩涂与候鸟栖息栈道。",
+      "intro_long_en": "Since the 24-kilometer Shenzhen–Zhongshan Link opened in June 2024—slashing cross-estuary travel from Shenzhen to ~30 minutes—Ma'an Island's eastern seawall has become one of the Greater Bay Area's signature sunrise viewpoints, offering unobstructed vistas of the towering suspension bridge across Lingdingyang Bay alongside the mangrove boardwalks of Cuiheng National Wetland Park.",
+      "booking": "none",
+      "booking_channel_zh": "马鞍岛东岸深中通道观景海岸与翠亨国家湿地公园均免费开放",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_museum",
+      "city": "zhongshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中山市博物馆（含中山华侨历史博物馆新馆群）",
+      "name_en": "Zhongshan Museum (New Museum Complex & Overseas Chinese History Museum)",
+      "aliases_zh": [
+        "中山市博物馆新馆",
+        "中山华侨历史博物馆"
+      ],
+      "aliases_en": [
+        "Zhongshan City Museum"
+      ],
+      "address_zh": "广东省中山市石岐街道孙文中路197号",
+      "address_en": "197 Sunwen Middle Rd, Shiqi Subdistrict, Zhongshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "石岐街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zsmuseum.cn/museum-portal/",
+          "https://www.zsmuseum.cn/museum-portal/searchExhibitionDetail/?id=1256"
+        ]
+      },
+      "official_url": "https://www.zsmuseum.cn/museum-portal/",
+      "sources": [
+        "https://www.zsmuseum.cn/museum-portal/",
+        "https://www.zsmuseum.cn/museum-portal/searchExhibitionDetail/?id=1256",
+        "https://www.zs.gov.cn/sqq/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "老城区孙文中路周边街巷较窄、停车位紧缺，强烈建议打车前往或从孙文西路步行串联；周一例行闭馆切勿跑空。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.zsmuseum.cn/museum-portal/",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "普通散客免预约凭有效证件免费入馆（节假日客流高峰或团队参观请关注“中山市博物馆”微信公众号查询）",
+        "booking_url": "https://www.zsmuseum.cn/museum-portal/"
+      },
+      "intro_short_zh": "镶嵌于石岐老城侨房街巷中的岭南现代灰砖博物馆群，系统呈现香山五千年海丝史与遍布…",
+      "intro_short_en": "An architecturally striking slate-brick museum complex woven into historic Shiqi lanes",
+      "intro_long_zh": "焕新扩建的中山市博物馆新馆群坐落于石岐老城孙文中路197号，建筑采用青灰瓦面与园林院落式布局，将周边百年民国侨房与古树巧妙包裹入馆区空间。馆内设“风起伶仃洋——中山历史陈列”及专题“沧海之阔——中山华侨历史陈列”，从澳门开埠前的香山海防贸易讲到太平洋彼岸、澳洲与南洋华侨的奋斗足迹，展陈水准极高。",
+      "intro_long_en": "Nestled among preserved Republican-era diaspora residences in old Shiqi, the expanded Zhongshan Museum complex blends minimalist grey-brick courtyards with historic gardens. Its flagship exhibitions—'Winds Over Lingdingyang' and the Zhongshan Overseas Chinese History Museum—vividly trace how old Xiangshan County shaped Macau's early maritime trade and sent waves of pioneers across the Americas, Australia, and Southeast Asia.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午或午后避暑观展极佳，观展后步行约10分钟即可抵达孙文西路步行街。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_new_passenger_port",
+      "city": "zhongshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "新中山客运口岸（翠亨新区马鞍岛·香港市区与香港机场高速船码头）",
+      "name_en": "New Zhongshan Passenger Port (Ma'an Island Ferry Terminal to Hong Kong & HKIA)",
+      "aliases_zh": [
+        "新中山港客运码头",
+        "马鞍岛中山客运口岸",
+        "中港客运新码头"
+      ],
+      "aliases_en": [
+        "Zhongshan Passenger Port (Ma'an Island)",
+        "Zhongshan Hong Kong Ferry Terminal"
+      ],
+      "address_zh": "广东省中山市翠亨新区马鞍岛东汇路66号",
+      "address_en": "66 Donghui Rd, Ma'an Island, Cuiheng New District, Zhongshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "翠亨新区（马鞍岛）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.cnbayarea.org.cn/city/zhongshan/zxdt/content/post_1272028.html"
+        ]
+      },
+      "official_url": "https://www.zs.gov.cn/chxq/",
+      "sources": [
+        "https://www.cnbayarea.org.cn/city/zhongshan/zxdt/content/post_1272028.html",
+        "https://www.zs.gov.cn/chxq/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【极重要防踩坑】部分老旧地图或旧攻略仍标注火炬开发区沿江东路“旧中山港”，该旧址已于2024年11月底永久停航！打车务必核对目的地为“新中山客运口岸（翠亨新区东汇路66号）”；台风预警期间航班可能停航。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_qijiang_park",
+      "city": "zhongshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "岐江公园（粤中造船厂工业遗址公园）",
+      "name_en": "Qijiang Park (Post-Industrial Shipyard Waterfront Park)",
+      "aliases_zh": [
+        "中山岐江公园",
+        "粤中造船厂旧址公园"
+      ],
+      "aliases_en": [
+        "Zhongshan Shipyard Park"
+      ],
+      "address_zh": "广东省中山市西区街道中山一路与西堤路交汇处（岐江河西岸，岐江桥南侧）",
+      "address_en": "Junction of Zhongshan 1st Rd & Xidi Rd (West Bank of Qijiang River), Xiqu Subdistrict, Zhongshan, Guangdong",
+      "address_source": null,
+      "district_zh": "西区街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.turenscape.com/en/project.html"
+        ]
+      },
+      "official_url": "https://www.zs.gov.cn/xq/",
+      "sources": [
+        "https://www.zs.gov.cn/xq/",
+        "https://www.turenscape.com/en/project.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与孙文西路文化旅游步行街仅一桥（岐江桥）之隔，北侧紧邻中山喜来登酒店；夜间江畔蚊虫略多，夏季建议备驱蚊水。",
+      "subcategory": "landmark",
+      "hours_zh": "全天24小时开放",
+      "hours_source": "https://www.zs.gov.cn/xq/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式市政公园，免票免预约直接入园",
+        "booking_url": null
+      },
+      "intro_short_zh": "由俞孔坚团队在粤中造船厂旧址上打造的国际景观设计经典之作",
+      "intro_short_en": "An internationally acclaimed post-industrial landscape park by Kongjian Yu (Turenscape)",
+      "intro_long_zh": "岐江公园原为建于1953年的粤中造船厂，由景观建筑师俞孔坚领衔改造并斩获2002年美国景观设计师协会（ASLA）年度荣誉设计奖，开创了中国工业遗产再生与生态海绵景观的先河。园内保留了高耸龙门吊架、旧船坞、铁轨栈桥及包裹于玻璃钢构中的“琥珀水塔”，并与岐江潮汐湿地、古榕林浑然一体，是全球建筑与城市规划爱好者到访中山的必看坐标。",
+      "intro_long_en": "Converted from the 1953 Yuezhong Shipyard by landscape architect Kongjian Yu and winner of the 2002 ASLA Honor Award, Qijiang Park is a landmark of contemporary Chinese landscape architecture. Rusted steel gantries, dry docks, rail tracks, and the glowing 'Amber Water Tower' stand preserved amidst tidal river wetlands and ancient banyan trees right opposite Sunwen West Road.",
+      "visit_minutes": 75,
+      "best_time_zh": "傍晚日落至夜间亮灯时段，“琥珀水塔”灯光倒映岐江水面极富建筑美感，可顺游对岸孙文西路骑楼街。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_railway_station",
+      "city": "zhongshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "中山站与中山北站（广珠城际铁路主城双枢纽）",
+      "name_en": "Zhongshan Railway Station & Zhongshan North Station (Guangzhou–Zhuhai Intercity Hubs)",
+      "aliases_zh": [
+        "城轨中山站",
+        "城轨中山北站"
+      ],
+      "aliases_en": [
+        "Zhongshan HSR Station",
+        "Zhongshan North Intercity Station"
+      ],
+      "address_zh": "中山站：中山市火炬开发区濠头世纪大道旁；中山北站：中山市石岐街道民盈西路（近石岐老城）",
+      "address_en": "Zhongshan Station: Shiji Ave, Torch Development Zone; Zhongshan North Station: Minying West Rd, Shiqi Subdistrict, Zhongshan, Guangdong",
+      "address_source": null,
+      "district_zh": "火炬开发区 / 石岐街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "按目的地精准选站可省半小时市内车程：去孙文西路/石岐佬优先选“中山北站”或“中山站”；去孙中山故居优先选“南朗站”；去古镇灯博中心优先选“古镇站”。中山目前暂无市内地铁，出站换乘网约车最便捷。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_shenzhong_bus_hub",
+      "city": "zhongshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "深中航空港与中山博览中心深中跨市公交枢纽",
+      "name_en": "Shenzhong Airport Terminal & Zhongshan Expo Center Cross-Sea Express Bus Hub",
+      "aliases_zh": [
+        "深圳机场中山航空港",
+        "中山博览中心招呼站",
+        "深中跨市公交总站"
+      ],
+      "aliases_en": [
+        "Shenzhen Airport Zhongshan City Terminal",
+        "Zhongshan Expo Center Shenzhong Bus Hub"
+      ],
+      "address_zh": "广东省中山市东区街道博爱六路20号中山博览中心（9号门深中航空港及跨市公交枢纽区）",
+      "address_en": "Gate 9, Zhongshan Expo Center, 20 Bo'ai 6th Rd, Dongqu Subdistrict, Zhongshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "东区街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/jtzx/wycx/gjcx/cxtx/content/post_11481390.html",
+          "https://www.szairport.com/szairport/lwgdgd/202008/3614976bbe9d482a9955c56186f1e5cf.shtml",
+          "https://www.chinadaily.com.cn/a/202406/30/WS6680eb45a31095c51c50b816.html"
+        ]
+      },
+      "official_url": "https://jtys.sz.gov.cn/jtzx/wycx/gjcx/cxtx/content/post_11481390.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/jtzx/wycx/gjcx/cxtx/content/post_11481390.html",
+        "https://www.szairport.com/szairport/lwgdgd/202008/3614976bbe9d482a9955c56186f1e5cf.shtml",
+        "https://www.chinadaily.com.cn/a/202406/30/WS6680eb45a31095c51c50b816.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意一人一座高速行车全程须系安全带，满座即止不售站票；若人在马鞍岛或孙中山故居附近，也可就近前往“翠亨新区（中山国际人才港）”站搭乘T01B线（15元，约45分钟达深圳前海湾）。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_sheraton",
+      "city": "zhongshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "中山喜来登酒店",
+      "name_en": "Sheraton Zhongshan Hotel",
+      "aliases_zh": [
+        "岐江畔中山喜来登"
+      ],
+      "aliases_en": [
+        "Sheraton Zhongshan"
+      ],
+      "address_zh": "广东省中山市西区街道西堤路28号（岐江公园北侧，与孙文西路步行街隔江相望）",
+      "address_en": "28 Xidi Rd, Qijiang Park North, Xiqu Subdistrict, Zhongshan, Guangdong 528403",
+      "address_source": "official",
+      "district_zh": "西区街道（毗邻石岐中心）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/zissi-sheraton-zhongshan-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/zissi-sheraton-zhongshan-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/zissi-sheraton-zhongshan-hotel/overview/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从深圳经深中通道跨市公交抵达“中山博览中心”枢纽后，打车至酒店仅约15-20分钟，是初访中山人文美食之旅最省心的落脚点。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "坐拥岐江中心城脉黄金水岸的万豪系国际酒店，下楼即逛岐江公园与孙文西路百年骑楼老…",
+      "intro_short_en": "Zhongshan's premier downtown riverfront Marriott property",
+      "intro_long_zh": "中山喜来登酒店坐落于主城区岐江河西岸西堤路28号，地理位置在全市观光住宿中首屈一指：南邻世界景观名作岐江公园，东跨岐江桥步行数分钟即达孙文西路文化旅游步行街、粉红钟楼与中山市博物馆，驱车约10分钟可达石岐佬中山菜馆与中山北站。江景客房可俯瞰岐江两岸历史老城与游船夜景，配备户外泳池、中餐厅及国际水准双语礼宾服务。",
+      "intro_long_en": "Positioned directly on the Qijiang River waterfront in central Zhongshan, Sheraton Zhongshan Hotel puts travelers within a five-minute stroll of both Qijiang Park and the Nanyang arcades of Sunwen West Road. River-view rooms overlook historic Shiqi across the water, offering international travelers effortless city-walk access, an outdoor pool, Cantonese and Western dining, and full Marriott Bonvoy service standards.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_sun_yat_sen_hometown",
+      "city": "zhongshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "孙中山故里旅游区（孙中山故居纪念馆·翠亨古村·辛亥革命纪念公园）",
+      "name_en": "Sun Yat-sen Hometown Tourist Area (Museum of Dr. Sun Yat-sen & Cuiheng Historic Village)",
+      "aliases_zh": [
+        "孙中山故居纪念馆",
+        "翠亨村孙中山故居",
+        "孙中山故里5A景区"
+      ],
+      "aliases_en": [
+        "Museum of Dr. Sun Yat-sen",
+        "Former Residence of Sun Yat-sen in Cuiheng"
+      ],
+      "address_zh": "广东省中山市南朗街道翠亨大道93号（翠亨村）",
+      "address_en": "93 Cuiheng Ave, Cuiheng Village, Nanlang Subdistrict, Zhongshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "南朗街道（翠亨新区）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sunyat-sen.org/",
+          "https://govt.chinadaily.com.cn/s/201811/30/WS647ec801498ea274927bcc8a/the-museum-of-dr-sun-yat-sen.html"
+        ]
+      },
+      "official_url": "https://www.sunyat-sen.org/",
+      "sources": [
+        "https://www.sunyat-sen.org/",
+        "https://govt.chinadaily.com.cn/s/201812/17/WS5c171588498ee2f0291e3e77/sun-yat-sens-hometown-zhongshan.html",
+        "https://govt.chinadaily.com.cn/s/201811/30/WS647ec801498ea274927bcc8a/the-museum-of-dr-sun-yat-sen.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "罕见实行“全年无休（周一亦正常开放）+散客免预约免费入馆”的国家级博物馆；故居小楼内部保护文物仅限外廊瞻仰不登二楼，请勿使用闪光灯。",
+      "subcategory": "landmark",
+      "hours_zh": "全年每日09:00-17:30（17:00停止入场）；5-9月周末及全年法定节假日延长至09:00-18:00（17:30停止入场）",
+      "hours_source": "https://www.sunyat-sen.org/",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "孙中山故居纪念馆散客免预约免费入馆（团队或重大节假日限流时段可关注“孙中山故居纪念馆”/“孙中山故里”官方微信公众号）；毗邻的中山影视城单独售票",
+        "booking_url": "https://www.sunyat-sen.org/"
+      },
+      "intro_short_zh": "中山唯一国家5A级景区，围绕1892年孙中山亲手设计的中西合璧红色小楼",
+      "intro_short_en": "Zhongshan's flagship 5A heritage complex in Cuiheng Village, centering on Dr",
+      "intro_long_zh": "孙中山故里旅游区坐落于珠江口西岸南朗翠亨村，核心为孙中山故居纪念馆——那栋由孙中山先生于1892年亲自设计的赭红色南洋拱廊骑楼式二层小楼，院内植有其当年从檀香山带回亲手栽种的酸子树。景区还串联起翠亨传统民居群、孙中山生平事迹陈列馆、杨殷故居与辛亥革命纪念公园，是读懂近代中国与香山华侨文化的必访之地。",
+      "intro_long_en": "Set in historic Cuiheng Village facing the Pearl River Estuary, this National 5A site anchors on the distinctive ochre-red two-story veranda house designed by Dr. Sun Yat-sen himself in 1892, complete with a courtyard tamarind tree he planted from Honolulu. Surrounding galleries, Qing-dynasty Lingnan farmsteads, and the 1911 Revolution Memorial Park trace China's modern transformation and Xiangshan's overseas-Chinese heritage.",
+      "visit_minutes": 180,
+      "best_time_zh": "全年皆宜，平日上午09:00-11:30光线柔和且避开旅行团高峰；距深中通道马鞍岛出口仅约15-20分钟车程。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_sunwen_west_qilou",
+      "city": "zhongshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "孙文西路文化旅游步行街与香山商业文化博物馆",
+      "name_en": "Sunwen West Road Cultural Pedestrian Street & Xiangshan Commercial Culture Museum",
+      "aliases_zh": [
+        "孙文西路步行街",
+        "石岐南洋骑楼老街",
+        "思豪大酒店粉红钟楼"
+      ],
+      "aliases_en": [
+        "Sunwenxi Road Qilou Arcade Street",
+        "Xiangshan Commercial Culture Museum"
+      ],
+      "address_zh": "广东省中山市石岐街道孙文西路（香山商业文化博物馆位于孙文西路152号）",
+      "address_en": "Sunwen West Rd (Xiangshan Commercial Culture Museum at No. 152), Shiqi Subdistrict, Zhongshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "石岐街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zsmuseum.cn/museum-portal/",
+          "https://www.zsnews.cn/travel/index/view/cateid/382/id/783278.html"
+        ]
+      },
+      "official_url": "https://www.zsmuseum.cn/museum-portal/",
+      "sources": [
+        "https://www.zsmuseum.cn/museum-portal/",
+        "https://www.zs.gov.cn/sqq/",
+        "https://www.zsnews.cn/travel/index/view/cateid/382/id/783278.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "步行街西端跨过岐江桥即达岐江公园与中山喜来登酒店，东北向步行约10分钟可达中山市博物馆新馆，极其适合半日老城Citywalk串联。",
+      "subcategory": "landmark",
+      "hours_zh": "步行街全天24小时开放；香山商业文化博物馆09:00-17:00（16:30停止入场，周一闭馆）",
+      "hours_source": "https://www.zsmuseum.cn/museum-portal/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "步行街全天免票自由漫步；香山商业文化博物馆散客免费入馆（周一闭馆）",
+        "booking_url": "https://www.zsmuseum.cn/museum-portal/"
+      },
+      "intro_short_zh": "中山石岐百年南洋欧陆风情骑楼老街，以粉色思豪大酒店钟楼与展现四大百货先驱史的香…",
+      "intro_short_en": "Shiqi's century-old Nanyang Qilou arcade boulevard, crowned by a pastel-pink heritage clo…",
+      "intro_long_zh": "孙文西路古称迎恩街，自20世纪20年代起由大批旅居澳洲、南洋的香山华侨返乡兴建起雕刻繁复的巴洛克与岭南结合式骑楼商铺。街西端矗立着标志性的粉红色原思豪大酒店欧式尖顶钟楼，152号原石岐镇总商会旧址则辟为中国首座商业文化专题馆——香山商业文化博物馆，生动复原了马应彪（先施）、郭乐（永安）等香山华侨开创中国近代四大百货公司的传奇历史。",
+      "intro_long_en": "Built largely in the 1920s by overseas-Chinese merchants returning from Australia and Southeast Asia, Sunwen West Road lines Shiqi's historic core with ornate pastel Qilou colonnades and its iconic pink clocktower (the former Seahoo Hotel). At No. 152, the former Chamber of Commerce houses the Xiangshan Commercial Culture Museum",
+      "visit_minutes": 120,
+      "best_time_zh": "下午15:30至傍晚华灯初上时段，可先参观香山商业文化博物馆，随后衔接岐江桥日落与岐江河夜景。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongshan_westin_guzhen",
+      "city": "zhongshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "中山利和威斯汀酒店",
+      "name_en": "The Westin Zhongshan Guzhen",
+      "aliases_zh": [
+        "古镇利和威斯汀酒店"
+      ],
+      "aliases_en": [
+        "Westin Zhongshan Guzhen"
+      ],
+      "address_zh": "广东省中山市古镇镇同兴路98号（利和中心高层塔楼39-60层，近古镇城轨站）",
+      "address_en": "98 Tongxing Rd, Guzhen Town, Zhongshan, Guangdong 528421",
+      "address_source": "official",
+      "district_zh": "古镇镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ziswz-the-westin-zhongshan-guzhen/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ziswz-the-westin-zhongshan-guzhen/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ziswz-the-westin-zhongshan-guzhen/overview/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意酒店位于中山西北部古镇镇（非常适合灯饰商务及往返广州南站），距石岐老城及孙中山故居车程约35-50分钟；若以市区人文观光为主可优先考虑石岐的中山喜来登酒店。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "盘踞“中国灯都”305米摩天地标39层之上的万豪系云端酒店",
+      "intro_short_en": "Soaring atop Guzhen's 305-meter Lihe Center skyscraper adjacent to the Lighting Expo Comp…",
+      "intro_long_zh": "中山利和威斯汀酒店位于古镇镇地标摩天大楼利和中心39至60层，高空大堂与全景落地窗客房可将“灯都”璀璨夜景及西江水系尽收眼底。酒店与利和灯饰博览中心、利和购物广场商业综合体一体相连，紧邻广珠城际“古镇站”（乘动车约35-40分钟直达广州南站），配备威斯汀天梦之床、高空室内恒温泳池及全日制西餐厅，是国际灯饰买手与高端商旅下榻古镇的首选。",
+      "intro_long_en": "Occupying floors 39 through 60 of Guzhen's landmark Lihe Center tower, The Westin Zhongshan Guzhen delivers sweeping skyline views, Westin Heavenly Beds, a sky-high indoor pool, and bilingual business hospitality. Directly linked to the Lihe Lighting Expo Center and steps from Guzhen Station on the Guangzhou–Zhuhai Intercity Railway, it serves as the premier base for global lighting buyers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

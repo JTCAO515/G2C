@@ -1,0 +1,715 @@
+{
+  "version": "g2c-places.1",
+  "city": "linfen",
+  "places": [
+    {
+      "id": "pl_linfen_guangsheng_temple_feihong_pagoda",
+      "city": "linfen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洪洞广胜寺景区（世界最高五彩琉璃塔“飞虹塔”与水神庙元代戏曲壁画）",
+      "name_en": "Guangsheng Monastery & Feihong ('Flying Rainbow') Glazed Pagoda",
+      "aliases_zh": [
+        "洪洞广胜寺",
+        "飞虹琉璃塔",
+        "广胜三绝水神庙"
+      ],
+      "aliases_en": [
+        "Guangsheng Temple Hongtong",
+        "Feihong Glazed Pagoda"
+      ],
+      "address_zh": "山西省临汾市洪洞县广胜寺镇霍山南麓（距临汾市区东北约45公里、距洪洞西高铁站约25分钟车程）",
+      "address_en": "Southern Foot of Mount Huo, Guangshengsi Town (~25-min drive from Hongtong West HSR Station, ~50 min from Linfen), Hongtong County, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "洪洞县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://jcgov.gov.cn/dtxx/sxyw/202412/t20241213_2073909.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jcgov.gov.cn/dtxx/sxyw/202412/t20241213_2073909.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "强烈建议在水神庙与上寺聘请官方人工讲解（或租导览器），否则极易错过水神庙壁画角落里的元代“高尔夫（捶丸）”、冰镇瓜果与元杂剧戏班绝妙细节；壁画殿绝对禁止闪光灯！",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月-10月）08:00-18:00（17:30停止入园）；淡季（11月-次年3月）08:00-17:30（17:00停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方授权平台实名购票（上寺+下寺+水神庙通票参考约70元，上下山景交摆渡车20元自愿选购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "以吉尼斯认证世界最高多彩琉璃“飞虹塔”与水神庙元代戏曲打球壁画震撼中外艺术史的…",
+      "intro_short_en": "A first-batch National Key Relic crowning Mount Huo with the world's tallest multicolored…",
+      "intro_long_zh": "始建于东汉建和元年（147年）的洪洞广胜寺以“广胜三绝”名震全球东方艺术史：上寺矗立着明正德至嘉靖年间重修、高达47.31米的世界最高五彩琉璃塔——“飞虹塔”，通体满镶黄绿蓝紫琉璃菩萨、金刚、盘龙与莲瓣，阳光下流光溢彩（86版《西游记》“扫塔辨奇冤”与3A游戏《黑神话：悟空》实景原型）",
+      "intro_long_en": "Founded in 147 CE and famed across global art museums (as sections of its Lower Temple Yuan murals now reside in New York's Met and Kansas City's Nelson-Atkins), Guangsheng Monastery stuns visitors in situ with two supreme treasures: the 47.31-meter Ming-dynasty Feihong ('Flying Rainbow') Pagoda—certified by Guinness as the world's tallest multicolored glazed ceramic tower and featured in Black Myth: Wukong—and the 1324 Water God Temple frescoes…",
+      "visit_minutes": 210,
+      "best_time_zh": "晴天午后14:00-16:30阳光直射飞虹塔西、南立面时，五彩琉璃宝光最为璀璨夺目",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_hongtong_dahuaishu",
+      "city": "linfen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洪洞大槐树寻根祭祖园（国家5A景区·明代大移民“华人老家”）",
+      "name_en": "Hongtong Dahuaishu Ancestor Memorial Garden (5A 'Ancestral Home of Global Chinese')",
+      "aliases_zh": [
+        "洪洞大槐树",
+        "古大槐树处"
+      ],
+      "aliases_en": [
+        "Hongtong Giant Locust Tree Park"
+      ],
+      "address_zh": "山西省临汾市洪洞县大槐树镇公园街2号（距洪洞西高铁站仅约15分钟车程，距广胜寺约25分钟）",
+      "address_en": "2 Gongyuan Street, Dahuaishu Town (~15-min drive from Hongtong West HSR Station), Hongtong County, Linfen, Shanxi",
+      "address_source": "official",
+      "district_zh": "洪洞县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=shanxi&type=0"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=shanxi&type=0",
+        "https://www.jfdaily.com/news/detail?id=819537"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "洪洞县内同在霍山一线的“广胜寺+大槐树+明代监狱（苏三监狱）”包车或打车串联仅需1天。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月-10月）07:30-18:30；淡季（11月-次年3月）08:30-17:30（闭园前半小时停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“洪洞大槐树寻根祭祖园”官方公众号或景区窗口购票（旺季成人票约80元，淡季约60元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "铭刻明初50年间18次百万官方大移民记忆的国家5A级“天下华人寻根圣地”",
+      "intro_short_en": "China's iconic 5A genealogy sanctuary commemorating the massive 1370–1417 Ming-dynasty mi…",
+      "intro_long_zh": "“问我祖先在何处，山西洪洞大槐树。”明洪武至永乐年间长达半个世纪里，明廷在人口稠密的山西平阳府洪洞广济寺大槐树下设局驻员，先后18次组织逾百万民众迁往战乱后荒芜的豫鲁冀京津皖苏等地，其后裔如今遍布全球数十国。园区保留了民国石碑“古大槐树处”、第二/三代槐树、移民古道及收录数百个汉族姓氏源流的恢宏祭祖堂，每日定时上演催人泪下的实景街头移民情景剧。",
+      "intro_long_en": "Immortalized by the folk rhyme 'Ask me where my ancestors came from—the Giant Locust Tree of Hongtong, Shanxi,' this 5A heritage park marks the gathering point where over a million settlers were dispatched in 18 imperial waves between 1370 and 1417 to repopulate northern and central China. Overseas Chinese visitors trace hundreds of family surnames inside the grand Ancestral Worship Hall and watch outdoor historical reenactments.",
+      "visit_minutes": 120,
+      "best_time_zh": "清明节祭祖大典前后文化氛围最浓；日常入园请先拍门口当日《铁锅记》《大槐树移民》免费实景演出时刻表",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_hukou_waterfall",
+      "city": "linfen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山西黄河壶口瀑布旅游区（吉县侧·“千里黄河一壶收”与龙洞仰观）",
+      "name_en": "Hukou Waterfall of the Yellow River (Shanxi Jixian Side & 'Dragon Cave')",
+      "aliases_zh": [
+        "黄河壶口瀑布山西侧",
+        "吉县壶口瀑布",
+        "壶口龙洞"
+      ],
+      "aliases_en": [
+        "Yellow River Hukou Waterfall Shanxi",
+        "Hukou Falls Jixian"
+      ],
+      "address_zh": "山西省临汾市吉县壶口镇（晋陕大峡谷东岸，距临汾市区/临汾西高铁站约130公里，高速车程约1小时45分）",
+      "address_en": "Hukou Town, Jixian County (east bank of Jin–Shaan Grand Canyon, ~1h 45m drive west of Linfen West HSR Station), Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "吉县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=shanxi&type=0"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=shanxi&type=0",
+        "https://www.xhby.net/content/s656933f2e4b06569fa939f67.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "临汾西高铁站及鼓楼客运站有壶口瀑布旅游直通车（单程约1小时45分）；龙洞底部水雾极大如同大雨，进入前请备一次性雨衣并套好相机防水罩。",
+      "subcategory": "park",
+      "hours_zh": "旺季（4月-10月）07:00-18:30；淡季（11月-次年3月）08:00-17:00（视黄河实时水情与冰凌安全动态调整）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“黄河壶口瀑布旅游区”官方公众号或游客中心窗口凭护照购票（成人大门票约100元+必乘往返观光车20元合计约120元；下“龙洞”如开放需现场另购约20元小票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "宽数百米的滔滔黄河骤然收束跌入30米石槽的世界第一大黄色瀑布",
+      "intro_short_en": "The world's largest yellow waterfall where the 300-meter-wide Yellow River plunges into a…",
+      "intro_long_zh": "奔涌于晋陕大峡谷间的黄河在临汾吉县壶口镇由300余米宽骤然被两岸坚硬砂岩挤压至30-50米宽，犹如巨壶倾注跌落深槽，激起数十米高的金色水雾与震耳欲聋的雷鸣（第四套人民币50元背面取景地）。相比对岸陕西宜川侧的侧面俯视，山西临汾吉县侧不仅正对主瀑正面“水底冒烟”与晴日横跨大河的双彩虹，更拥有独一无二的地下观瀑石阶“龙洞”，可钻入瀑布下方平视甚至仰望浑黄怒涛迎面砸落的磅礴气势。",
+      "intro_long_en": "Featured on China's fourth-series 50-yuan banknote, Hukou Waterfall compresses the 300-meter-wide Yellow River into a 30-meter rock cauldron thundering up clouds of golden mist and rainbows. Visiting from Linfen's Shanxi (east) bank rewards travelers with the frontal upstream panorama plus exclusive access down into 'Longdong' (Dragon Cave)—a subterranean grotto peering straight up into the crashing amber torrent.",
+      "visit_minutes": 150,
+      "best_time_zh": "每年4-5月“桃花汛”（山桃盛开、冰消水涨）与9-11月“秋风排浪”（水量宏大且晴天上午09:00-11:30极易拍到跨河彩虹）；严冬1-2月则有冰瀑玉柱奇观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_peoples_hospital",
+      "city": "linfen",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "临汾市人民医院（24小时应急医疗联络点）",
+      "name_en": "Linfen People's Hospital (24h Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "山西省临汾市人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Linfen"
+      ],
+      "address_zh": "山西省临汾市尧都区滨河西路彩虹桥西（鼓楼西大街延伸段319号）",
+      "address_en": "319 Gulou West Street Extension (west of Rainbow Bridge, Binhe West Rd), Yaodu District, Linfen, Shanxi",
+      "address_source": "official",
+      "district_zh": "尧都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lfsrmyy.cn/"
+        ]
+      },
+      "official_url": "https://www.lfsrmyy.cn/",
+      "sources": [
+        "https://www.lfsrmyy.cn/",
+        "https://www.lfsrmyy.cn/about/address/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供医院官网公开地址与24小时急救咨询电话（120 / 0357-2695114 / 0357-2695120），实际诊疗请遵执业医师指导。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开咨询与急救转运热线：0357-2695114 / 0357-2695120）",
+      "hours_source": "https://www.lfsrmyy.cn/",
+      "intro_short_zh": "临汾市龙头公立三级甲等综合医院，紧邻临汾西高铁站板块",
+      "intro_short_en": "Linfen's premier Grade-3A public general hospital near Linfen West HSR Station",
+      "intro_long_zh": "坐落于尧都区鼓楼西大街319号（彩虹桥西河西新区，距临汾西高铁站仅数公里），是晋南地区核心三级甲等综合医院与区域急救中心。外籍旅客在晋南游览期间如遇突发伤病，请立即拨打120急救电话并携带本人护照原件及旅行医疗保险凭证挂号。本条目仅提供公开官方地址与联络电话，一切医学诊断均由医院执业医师现场决定。",
+      "intro_long_en": "Located at 319 Gulou West Street Extension on the west bank of the Fen River—just minutes from Linfen West High-Speed Railway Station—Linfen People's Hospital is the city's flagship Grade-3A public emergency medical center. Bring your physical passport and travel insurance policy; dial 120 or +86 357 269 5120 for emergency assistance. Strictly public directory data—zero clinical or medication advice.",
+      "services_zh": "公立三甲综合医院24小时急诊与晋南旅行应急医疗联络（非诊疗名录信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_pingyang_woodblock_yuluxiang_pear_crafts",
+      "city": "linfen",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "平阳木版年画、襄汾晋作古典家具文创与隰县玉露香梨风物馆",
+      "name_en": "Pingyang Woodblock New-Year Prints & Xixian Jade-Dew Pear Heritage Shops",
+      "aliases_zh": [
+        "平阳木版年画非遗工坊",
+        "鼓楼南北街临汾文创与特产店"
+      ],
+      "aliases_en": [
+        "Pingyang Woodblock Print & Linfen Heritage Souvenirs"
+      ],
+      "address_zh": "山西省临汾市尧都区鼓楼广场、贡院街非遗文创街区及广胜寺/小西天文创店",
+      "address_en": "Drum Tower Plaza, Gongyuan Cultural Quarter & Museum/Temple Gift Shops, Yaodu District, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "尧都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.xhby.net/content/s656933f2e4b06569fa939f67.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xhby.net/content/s656933f2e4b06569fa939f67.html",
+        "https://jcgov.gov.cn/dtxx/sxyw/202412/t20241213_2073909.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "生鲜隰县玉露香梨仅限在中国境内高铁旅途享用（切勿携带生鲜水果闯关国际入境检疫）；木版年画与博物馆金属文创可放心带回各国。",
+      "subcategory": "craft_and_souvenir",
+      "hours_zh": "09:30-21:00",
+      "hours_source": null,
+      "intro_short_zh": "传承宋金雕版之都血脉的国家级非遗“平阳木版年画”",
+      "intro_short_en": "Hand-printed National Heritage 'Pingyang Woodblock Prints' tracing back to Jin–Yuan dynas…",
+      "intro_long_zh": "金元时期的平阳府（今临汾）曾是中国北方最大雕版印刷与戏曲刊刻重镇，藏于俄罗斯艾尔米塔什博物馆的中国现存最早木版年画孤本金代《随朝窈窕呈倾国之芳容（四美图）》正刻印于平阳。如今在临汾非遗工坊与陶寺、广胜寺、小西天官方文创空间，不仅可购得手工刷印宣纸“平阳木版年画”，还有五彩斑斓的飞虹琉璃塔立体金属冰箱贴、陶寺彩绘龙盘复刻文创，而在境内旅途中更别忘了买几颗皮薄无渣如冰糖汁水的“隰县玉露香梨”现吃。",
+      "intro_long_en": "During the 12th–14th centuries, Pingyang (modern Linfen) served as northern China's woodblock-printing capital—producing the famed Jin-dynasty 'Four Beauties' print now housed in St. Petersburg's Hermitage. Today, visitors pick up hand-pulled Pingyang woodblock prints on rice paper (ultralight for international luggage), intricate Feihong Glazed Pagoda and Taosi Dragon-Plate museum editions",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_taerpo_huamo_shadow_puppet_craft",
+      "city": "linfen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "云丘山塔尔坡千年古村“晋南花馍捏制”与皮影婚俗非遗体验",
+      "name_en": "Ta'erpo 2,500-Year Stone Village Shanxi Huamo Dough-Sculpting & Folk Experience",
+      "aliases_zh": [
+        "塔尔坡非遗花馍体验",
+        "云丘山晋南民俗院落互动"
+      ],
+      "aliases_en": [
+        "Shanxi Huamo Ceremonial Bun Workshop Mount Yunqiu"
+      ],
+      "address_zh": "山西省临汾市乡宁县云丘山5A景区塔尔坡古村非遗院落群",
+      "address_en": "Ta'erpo Ancient Village inside Mount Yunqiu 5A Scenic Area, Xiangning County, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "乡宁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml"
+        ]
+      },
+      "official_url": "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml",
+      "sources": [
+        "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "亲手捏制的现蒸红枣花馍松软微甜，趁热品尝风味绝佳。",
+      "subcategory": "craft",
+      "hours_zh": "09:00-17:00（古村婚俗与皮影展演每日上下午多场定时开演）",
+      "hours_source": "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml",
+      "intro_short_zh": "在2500年原石窑洞古院里看乡村阿婶仅凭一把小剪刀将发面团雕成龙凤花鸟“国家级…",
+      "intro_short_en": "Inside 2,500-year-old stone cave courtyards, learn from village artisans how scissors",
+      "intro_long_zh": "晋南闻喜、乡宁、襄汾一带的“花馍（面塑）”被列入国家级非物质文化遗产，号称“可食用的东方民间雕塑”。在云丘山塔尔坡全石砌古窑洞院落中，当地巧手大娘仅凭一双剪刀、一把竹梳与几颗晋南大红枣，几分钟便将发酵麦面团捏塑成栩栩如生的石榴、盘龙、瑞兽与寿桃，蒸熟出笼麦香扑鼻；隔壁古院还轮番上演碗碗腔皮影戏、石磨山泉豆腐与古法捣辣椒面，零语言障碍即可沉浸体验黄土高原民俗。",
+      "intro_long_en": "Recognized as a National Intangible Cultural Heritage art form, Southern Shanxi Huamo turns fermented wheat dough into exuberant edible sculptures for weddings and festivals. In the stone cave courtyards of Ta'erpo Ancient Village, local grandmothers guide visitors using simple scissors, wooden combs, and jujubes to shape auspicious birds and blossoms—alongside live shadow-puppetry and stone-mill tofu tasting.",
+      "booking": "none",
+      "booking_channel_zh": "云丘山景区内塔尔坡古村花馍院/豆腐坊现场随到随体验",
+      "duration_minutes": 90,
+      "language_support": false,
+      "price_cny": 30,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_taosi_archaeological_site_museum",
+      "city": "linfen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "陶寺遗址博物馆与陶寺国家考古遗址公园（距今4300年“最初中国”与世界最古老观象台）",
+      "name_en": "Taosi Site Museum & Archaeological Park (4,300-Year-Old 'Earliest China' & Ancient Observatory)",
+      "aliases_zh": [
+        "襄汾陶寺遗址博物馆",
+        "陶寺古观象台遗址"
+      ],
+      "aliases_en": [
+        "Taosi Archaeological Museum Linfen"
+      ],
+      "address_zh": "山西省临汾市襄汾县陶寺乡陶寺村（距临汾市区南约35公里，车程约40分钟）",
+      "address_en": "Taosi Village, Taosi Township (~35 km / 40-min drive south of central Linfen), Xiangfen County, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "襄汾县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.peopleapp.com/column/30047701235-500005992892"
+        ]
+      },
+      "official_url": "https://www.peopleapp.com/column/30047701235-500005992892",
+      "sources": [
+        "https://www.peopleapp.com/column/30047701235-500005992892",
+        "https://www.xhby.net/content/s656933f2e4b06569fa939f67.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "对东方早期考古学与天文学感兴趣的欧美访客评价极高，建议搭配展厅多媒体与遗址区古观象台一并参访。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-18:00（17:00停止入馆）；每周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“陶寺遗址博物馆”官方微信公众号实名分时预约或现场服务台凭护照购票（成人常设展门票约50元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "实证距今4300年“尧都平阳·最初中国”的全新考古殿堂",
+      "intro_short_en": "Opened in late 2024 at the 4,300-year-old capital linked to legendary Emperor Yao",
+      "intro_long_zh": "位于襄汾县塔儿山麓的陶寺遗址（约公元前2300年—前1900年），是中华文明探源工程确认的早期国家都城遗址，与文献记载的“尧都平阳”高度契合。全新落成的“地中之国”主题博物馆集中展出230件（套）国宝级出土真品：威严神秘的彩绘蟠龙盘、比甲骨文早近千年的朱书“文尧”扁壶、早期铜铃铜齿轮形器，以及在室外遗址公园原址复原、比英国巨石阵年代相当甚至更精密的13根夯土柱缝“二十节气太阳古观象台”。",
+      "intro_long_en": "Dating to 2300–1900 BCE along the Fen River basin, Taosi is one of the cornerstone capitals of China's Origins of Civilization project, widely associated with the legendary sage-ruler Yao. Its striking new museum displays 230+ excavated treasures—including painted coiled-dragon ritual platters, brush-written vermilion characters predating Shang oracle bones by nearly a millennium, early cast bronzes",
+      "visit_minutes": 150,
+      "best_time_zh": "四季皆宜（避开周一闭馆）；临汾市区开通直达陶寺遗址博物馆的城际旅游公交专线",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_west_railway_station",
+      "city": "linfen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "临汾西站（大西高铁核心门户·壶口与小西天景区直通车起点）",
+      "name_en": "Linfen West Railway Station (Datong–Xi'an HSR Main Hub)",
+      "aliases_zh": [
+        "临汾西高铁站"
+      ],
+      "aliases_en": [
+        "Linfenxi HSR Station"
+      ],
+      "address_zh": "山西省临汾市尧都区河西新城（汾河西岸，距市中心鼓楼约6公里）",
+      "address_en": "Hexi New Town (west bank of Fen River, ~6 km from downtown Drum Tower), Yaodu District, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "尧都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "老城区另有办理普速列车的“临汾站”，所有D/G字头动车高铁一律在“临汾西站”乘降。",
+      "hub_type": "rail",
+      "code": "LXV",
+      "terminals": null,
+      "to_city_zh": [
+        "跨过汾河大桥打车15分钟（约15-20元）即达临汾尧都主城区及各大酒店",
+        "出站旅游集散服务点设有早班发往黄河壶口瀑布、隰县小西天及陶寺遗址博物馆的旅游专线/拼包车服务"
+      ],
+      "to_city_en": [
+        "~15-min taxi (~15–20 CNY) across the Fen River bridge to downtown Linfen hotels",
+        "Station tourist transport center dispatches morning shuttle buses and car-charters to Hukou Waterfall, Xiaoxitian, and Taosi Museum"
+      ],
+      "foreigner_tips_zh": [
+        "坐拥“北京/大同—太原南—平遥古城—临汾西—运城北—西安北”一条线刷遍山西古建的无敌高铁位置：太原南至临汾西约1小时20分，平遥古城至临汾西仅约50分钟，临汾西至运城北仅约35-45分钟，临汾西至西安北约1小时45分！",
+        "精细选站加分项：若当天只去广胜寺+大槐树，大西高铁前一站“洪洞西站”离广胜寺仅25分钟车程；若去云丘山，后两站“侯马西站”离云丘山仅40分钟车程"
+      ],
+      "foreigner_tips_en": [
+        "Perfectly strung along the Datong–Taiyuan–Pingyao–Linfen–Yuncheng–Xi'an HSR heritage spine: just ~50 min south of Pingyao Ancient City, ~40 min north of Yuncheng North, and ~1h 45m from Xi'an North!",
+        "Micro-routing tip: Same-line 'Hongtong West' station sits just 25 min from Guangsheng Pagoda, while 'Houma West' sits 40 min from Mount Yunqiu"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_xiaoxitian_hanging_sculptures",
+      "city": "linfen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "隰县小西天景区（千佛庵·中国明清满堂彩绘悬塑艺术巅峰）",
+      "name_en": "Xiaoxitian Temple / Thousand Buddha Hermitage (Masterpiece of Ming Hanging Sculptures)",
+      "aliases_zh": [
+        "隰县小西天",
+        "千佛庵悬塑",
+        "黑神话悟空小西天原型地"
+      ],
+      "aliases_en": [
+        "Little Western Paradise Xixian",
+        "Xiaoxitian Hanging Clay Sculptures"
+      ],
+      "address_zh": "山西省临汾市隰县龙泉镇城北凤凰山巅（距临汾市区西北约125公里，高速车程约1小时45分）",
+      "address_en": "Phoenix Hill, Longquan Town (~125 km NW of central Linfen, ~1h 45m drive), Xixian County, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "隰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.xhby.net/content/s656933f2e4b06569fa939f67.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xhby.net/content/s656933f2e4b06569fa939f67.html",
+        "https://jcgov.gov.cn/dtxx/sxyw/202412/t20241213_2073909.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "动线组合：小西天（隰县）与壶口瀑布（吉县）同在临汾西翼吕梁山脉，包车一日可走“临汾—小西天—壶口瀑布—临汾”黄金西线环线，避免走回头路。",
+      "subcategory": "history",
+      "hours_zh": "夏季（5月1日-9月30日）07:30-18:00（17:00停止入园）；冬季（10月1日-4月30日）08:00-17:30（16:30停止售票）；每月最后一天全天闭馆保养",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 35,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“隰县小西天景区”官方微信公众号提前实名分时预约（成人票仅35元；外籍护照如微信预约受限可凭护照原件在游客中心窗口核验购票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "在不足170平方米殿宇内凌空悬塑近两千尊贴金彩绘神佛仙乐的明末绝唱",
+      "intro_short_en": "An awe-inspiring 17th-century hilltop sanctuary packing nearly 2,000 gilded overhanging c…",
+      "intro_long_zh": "创建于明崇祯二年（1629年）的隰县千佛庵（小西天）高踞凤凰山绝壁之上。踏入面积仅169.6平方米的上院大雄宝殿，几乎所有中外访客都会屏住呼吸：自梁架至四壁层层前倾悬挑着多达1900余尊高自3.2米至拇指大小的明末清初彩绘泥塑——天宫楼阁、飞天乐伎、孔雀鹦鹉与五大主佛历经近四百年竟纤尘不染、金碧辉煌，被公认为“中国悬塑艺术之绝唱”。",
+      "intro_long_en": "Perched atop three-cliffed Phoenix Hill since 1629, Xixian's Xiaoxitian ('Little Western Paradise') houses what art historians call the pinnacle of Chinese hanging sculpture. Stepping across the threshold of its modest 170-square-meter Main Hall reveals a breathtaking, three-dimensional celestial cosmos of nearly 2,000 polychrome and gold-leaf clay figures—from life-sized Buddhas to thumb-sized celestial musicians—cantilevered dynamically from w…",
+      "visit_minutes": 120,
+      "best_time_zh": "强烈建议抢约上午07:30-09:00首档入园避开排队高峰；9-10月前往还能在殿外品尝清脆甘甜的国家地理标志“隰县玉露香梨”！",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_yaodu_airport",
+      "city": "linfen",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "临汾尧都机场（LFQ）",
+      "name_en": "Linfen Yaodu Airport (LFQ)",
+      "aliases_zh": [
+        "临汾乔李机场",
+        "临汾机场"
+      ],
+      "aliases_en": [
+        "Linfen Qiaoli Airport",
+        "Linfen Airport LFQ"
+      ],
+      "address_zh": "山西省临汾市尧都区乔李镇（距临汾市中心约15公里，距洪洞大槐树仅约20分钟车程）",
+      "address_en": "Qiaoli Town (~15 km north of downtown Linfen, ~20-min drive from Hongtong Dahuaishu), Yaodu District, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "尧都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/F_Ariport/"
+        ]
+      },
+      "official_url": "https://www.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/F_Ariport/",
+      "sources": [
+        "https://www.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/F_Ariport/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "机场三字码为LFQ（Linfen Qiaoli缩写），搜票时输入“临汾”或“LFQ”均可。",
+      "hub_type": "airport",
+      "code": "LFQ",
+      "terminals": null,
+      "to_city_zh": [
+        "打车前往临汾尧都主城区或临汾西高铁站约20-25分钟（约30-40元），向北前往洪洞大槐树仅约20分钟、广胜寺约35分钟",
+        "机场巴士随航班时刻发往市区鼓楼/平阳广场"
+      ],
+      "to_city_en": [
+        "~20–25 min by taxi (~30–40 CNY) to downtown Linfen or Linfen West HSR Station, and just ~20–35 min north to Hongtong Dahuaishu and Guangsheng Pagoda",
+        "Airport shuttle buses connect arrival flights with downtown Pingyang Square"
+      ],
+      "foreigner_tips_zh": [
+        "华东华南长途旅客可采取“直飞临汾尧都机场（LFQ）入 → 高铁40分钟南下运城 → 运城盐湖国际机场（YCU）或西安咸阳机场（XIY）出”的不走回头路晋南开口航线！"
+      ],
+      "foreigner_tips_en": [
+        "Long-haul domestic flyers from Shanghai, Guangzhou, Shenzhen, or Chengdu can fly directly into LFQ to start a southbound Linfen -> Yuncheng -> Xi'an heritage itinerary without backtracking"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_yunqiushan_ice_cave_ancient_villages",
+      "city": "linfen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "乡宁云丘山景区（国家5A景区·世界罕见万年万年冰洞群与千年石砌塔尔坡古村）",
+      "name_en": "Mount Yunqiu (Yunqiushan 5A Scenic Area: Permafrost Ice Caves & Stone Yaodong Villages)",
+      "aliases_zh": [
+        "云丘山万年冰洞群",
+        "塔尔坡古村落"
+      ],
+      "aliases_en": [
+        "Mount Yun Scenic Area Linfen",
+        "Yunqiushan Ice Caves"
+      ],
+      "address_zh": "山西省临汾市乡宁县关王庙乡大河村（地处临汾与运城交界处，距侯马西高铁站约40分钟、距临汾市区约1.5小时）",
+      "address_en": "Dahe Village, Guanwangmiao Township (~40 min from Houma West HSR Station, between Linfen & Yuncheng), Xiangning County, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "乡宁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml",
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=shanxi&type=0"
+        ]
+      },
+      "official_url": "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml",
+      "sources": [
+        "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=shanxi&type=0"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "冰洞地面铺有防滑垫但温度极低，不建议穿露趾凉鞋入洞；乘大西高铁在“侯马西站”下车打车去云丘山仅约40分钟（比临汾西站更近）。",
+      "subcategory": "park",
+      "hours_zh": "旺季（4月-10月）07:30-18:00；淡季（11月-次年3月）08:00-17:00",
+      "hours_source": "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "云丘山官网（yunqiushan.cn）或官方公众号购票（旺季首道门票80元/淡季40元+必乘摆渡观光车20元；进入万年冰洞群需另购约120元专项票）",
+        "booking_url": "https://www.yunqiushan.cn/zhphone/cxjn/mpxx.shtml"
+      },
+      "intro_short_zh": "非永久冻土带却在盛夏结满璀璨冰笋冰柱的世界级反季“万年冰洞群”",
+      "intro_short_en": "A 5A karst mountain marvel pairing a sub-zero subterranean permafrost ice-cave labyrinth—…",
+      "intro_long_zh": "横跨吕梁山南端与汾渭盆地交界的云丘山，拥有两项令海外游客叹为观止的独特资产：其一是世界三大冰洞奇观之一的“云丘山冰洞群”，在并无高海拔冰川的暖温带山体内部，因奇特的多腔体冷空气重力热交换机制，形成全年零下结满巨大晶莹冰瀑、冰钟乳与冰笋的梦幻水晶宫；其二是拥有2500余年历史、依山叠筑全石拱窑洞与地道暗堡的“塔尔坡古村落”，至今保留晋南婚俗、花馍、皮影与辣椒坊活态非遗。",
+      "intro_long_en": "Positioned midway between Linfen and Yuncheng, 5A-rated Mount Yunqiu astonishes summer travelers with one of Earth's rarest non-polar permafrost cave systems—subterranean chambers glittering year-round with towering natural icicles, ice stalagmites, and frozen waterfalls at -5°C even when outside temperatures top 35°C—alongside Ta'erpo, a 2,500-year-old hillside village of vaulted stone cave dwellings.",
+      "visit_minutes": 300,
+      "best_time_zh": "5-10月体验“洞外盛夏骄阳、洞内零下冰雪”冰火两重天反差最强烈；10月中下旬满山红叶映衬石窑洞绝美",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_linfen_yunqiushan_kangjiaping_yaodong_hotel",
+      "city": "linfen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "云丘山康家坪古村窑洞大院（百年晋南石砌窑洞精品度假酒店）",
+      "name_en": "Yunqiu Mountain Kangjiaping Yaodong Courtyard Boutique Hotel",
+      "aliases_zh": [
+        "云丘山窑洞大院",
+        "康家坪民宿窑洞酒店"
+      ],
+      "aliases_en": [
+        "Kangjiaping Cave Dwelling Hotel Mount Yunqiu"
+      ],
+      "address_zh": "山西省临汾市乡宁县关王庙乡云丘山5A风景区内康家坪古村（住客于景区游客中心办理报备乘专车入村）",
+      "address_en": "Kangjiaping Ancient Village inside Mount Yunqiu 5A Scenic Area, Xiangning County, Linfen, Shanxi",
+      "address_source": null,
+      "district_zh": "乡宁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.yunqiushan.cn/zhphone/djyqs/xjyq.shtml"
+        ]
+      },
+      "official_url": "https://www.yunqiushan.cn/zhphone/djyqs/xjyq.shtml",
+      "sources": [
+        "https://www.yunqiushan.cn/zhphone/djyqs/xjyq.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "抵达云丘山游客中心停车场后切勿自行买散客门票，直接前往酒店住客专属接待中心凭护照核验即可免首道大门票乘酒店接驳车入村。",
+      "subcategory": "heritage_resort",
+      "intro_short_zh": "把数百年古村落石拱窑洞爆改为奢华地暖山居，让海外旅客零妥协睡进黄土高原“冬暖夏…",
+      "intro_short_en": "Centuries-old vaulted stone cave courtyards inside Mount Yunqiu lovingly transformed into…",
+      "intro_long_zh": "许多欧美旅行者对中国黄土高原传统“窑洞（Yaodong）”充满好奇却担心卫生简陋，云丘山5A景区内的康家坪古村窑洞大院给出了满分答案：几十座有数百年历史的明清手工石砌拱券院落掩映在古槐与核桃树下，内部植入现代化干湿分离卫浴、地暖、天窗采光及山景茶院，冬暖夏凉、隔音静谧，推开雕花木窗即是云雾群山。",
+      "intro_long_en": "For international travelers eager to sleep inside a genuine Shanxi vaulted cave dwelling (Yaodong) without sacrificing five-star comfort, Kangjiaping inside Mount Yunqiu restores an entire Ming–Qing stone hamlet into atmospheric courtyard suites equipped with skylights, radiant floor heating, modern rain showers, and complimentary park admission.",
+      "star": 5,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

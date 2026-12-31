@@ -1936,6 +1936,49 @@
       }
     },
     {
+      "id": "pl_qd_qingdao_w29s_longines_direct",
+      "city": "qingdao",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表直营店青岛万象城",
+      "name_en": "Longines Qingdao MixC Boutique",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛市市南区山东路10号华润中心万象城G-103号商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/longines-boutique-qingdao-mixcity-qingdao-31796"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "万象城G-103号浪琴直营店。",
+      "intro_short_en": "Longines boutique at G-103.",
+      "intro_long_zh": "万象城G-103号浪琴直营店。目录列换电池服务，先核表款。",
+      "intro_long_en": "Longines boutique at G-103. Check the model for battery replacement.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_qd_qingdao_w7h_jiaodong_metro_help",
       "city": "qingdao",
       "category": "service",
@@ -2516,7 +2559,18 @@
           "https://www.marriott.com/en-us/hotels/taoxr-the-st-regis-qingdao/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.056389,
+          "lng": 120.364722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q29837420",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2558,14 +2612,15 @@
         "https://www.tsingtaomuseum.com/",
         "https://www.tsingtaomuseum.com/articleTitleCus/1790371205849559041?viewName=newCanguanDetail",
         "https://www.tsingtaomuseum.com/articleTitleCus/1823961726126940161?viewName=newPiaowu2Detail",
-        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqbwzg/202009/t20200910_520368.shtml"
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqbwzg/202009/t20200910_520368.shtml",
+        "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
-      "notes": "与现有库中 pl_qd_exp_qd_tailiu_draft_beer_tour（台柳路纯生之旅）严格区分并互为替代指引。",
+      "notes": "登州路总馆与台柳路纯生之旅为不同体验点，改造期间出行前请先核对馆方最新开放区域。",
       "subcategory": "museum",
-      "hours_zh": "【重要维护公告】2026-12-01至预计2027-02-21闭馆维护；恢复后常规参考：7-8月07:30-19:30，5-6/9-10月08:00-18:30，11-4月08:30-17:30（闭馆前1小时停检）",
-      "hours_source": "https://www.tsingtaomuseum.com/articleTitleCus/1790371205849559041?viewName=newCanguanDetail",
+      "hours_zh": "2026年12月1日起主馆改造。预计2027年2月21日先恢复部分区域，6月下旬整体开放。实际时间及可进入区域以馆方后续公告为准。",
+      "hours_source": "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail",
       "ticket": {
         "booking": "recommended",
         "passport_required": true,
@@ -2576,10 +2631,10 @@
       },
       "intro_short_zh": "1903年德式老厂房改建的国家一级博物馆，含鲜酿生啤品鉴",
       "intro_short_en": "Historic 1903 brewery museum with fresh beer tasting (closed Dec 2026–Feb 2027)",
-      "intro_long_zh": "坐落于1903年青岛啤酒发源地登州路56号，涵盖A馆百年历史与B馆老酿造车间及现打原浆品鉴。重要提醒：主馆于2026年12月1日起闭馆升级，预计2027年2月21日恢复，期间沿街文创与台柳路纯生之旅正常开放。",
-      "intro_long_en": "Housed in the original 1903 brewery at 56 Dengzhou Road with heritage galleries, historic mash tuns, and unfiltered draft tastings. IMPORTANT: Closed for renovation Dec 1, 2026 to approx. Feb 21, 2027; visit Tailiu Road Draft Beer Tour meanwhile.",
+      "intro_long_zh": "登州路总馆自2026年12月1日起改造。馆方预计2027年2月21日恢复部分区域，6月下旬整体开放。沿街店铺或其他体验点营业不能证明主馆开放。",
+      "intro_long_en": "Renovation began on 1 December 2026. The museum estimates limited access from 21 February 2027 and full reopening in late June. Check the latest notice. Open street shops do not indicate that the main museum is open.",
       "visit_minutes": 120,
-      "best_time_zh": "2027年2月下旬恢复开放后优先上午入馆避团客；维护期间可打卡沿街1903面包坊或转往台柳路纯生之旅",
+      "best_time_zh": "先核馆方最新公告，再决定是否前往登州路总馆。",
       "location": {
         "wgs84": {
           "lat": 36.07889,

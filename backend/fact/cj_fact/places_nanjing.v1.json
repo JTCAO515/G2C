@@ -807,7 +807,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/nanjing/nkgha/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.062472,
+          "lng": 118.778056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q382121",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1605,7 +1616,18 @@
       "intro_short_en": "Use the Yingtian Street address to identify the Golden Eagle mall in Hexi.",
       "intro_long_zh": "河西新城的购物中心，前往时可用应天大街门牌区分金鹰其他门店。购物前向具体商户确认支付方式及退换货条件。",
       "intro_long_en": "Use the Yingtian Street address to identify the Golden Eagle mall in Hexi. Check accepted payment methods and return terms with the individual shop.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.02604,
+          "lng": 118.73488
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19458573",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1963,6 +1985,274 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_w29s_apple_wonder",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "Apple 虹悦城",
+      "name_en": "Apple Wonder City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市雨花台区应天大街619号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "雨花台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.apple.com.cn/retail/wondercity/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "虹悦城直营店设天才吧。",
+      "intro_short_en": "Genius Bar at Wonder City.",
+      "intro_long_zh": "虹悦城直营店设天才吧。核对雨花台区门牌及预约。",
+      "intro_long_en": "Genius Bar at Wonder City. Confirm the Yuhuatai address and appointment.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_w33r_hexichild",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "南京市儿童医院河西院区国际医疗部",
+      "name_en": "Nanjing Children's Hospital Hexi International Department",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市建邺区江东南路8号2号楼3楼",
+      "address_en": "Floor 3, Building 2, 8 Jiangdong South Road, Jianye, Nanjing",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.njjy.gov.cn/jyyw/202610/t20261030_6028895.html",
+        "https://wjw.nanjing.gov.cn/njswshjhsywyh/202605/t20260514_5839731.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际医疗部实行预约制，部分服务支持商保直付。",
+      "intro_short_en": "Appointments required. Direct billing for some services.",
+      "intro_long_zh": "国际医疗部实行预约制，部分服务支持商保直付。须先获得预约，现场无号源。",
+      "intro_long_en": "Appointments required. Direct billing for some services. Book first. No walk-in slots.",
+      "services_zh": "国际医疗部实行预约制，部分服务支持商保直付。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_w33s_sun_post",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "中山陵主题邮局",
+      "name_en": "Sun Yat-sen Mausoleum Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市中山陵景区内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "中山陵景区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2501/9520-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中山陵景区邮局有梧桐大道明信片。",
+      "intro_short_en": "Plane tree avenue postcards at the mausoleum post office.",
+      "intro_long_zh": "中山陵景区邮局有梧桐大道明信片。门口有墨绿邮筒和老式自行车。",
+      "intro_long_en": "Plane tree avenue postcards at the mausoleum post office. Look for a green mailbox and vintage bicycle.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_w37s_nikon_guankang",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康南京特约维修店（南京冠康数码科技有限公司）",
+      "name_en": "Nikon Guankang Nanjing Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市玄武区洪武北路121号苏苑大厦801室",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "苏苑大厦801室的尼康特约店。",
+      "intro_short_en": "Nikon service partner in room 801.",
+      "intro_long_zh": "苏苑大厦801室的尼康特约店。先找冠康数码核受理范围。",
+      "intro_long_en": "Nikon service partner in room 801. Ask Guankang about the model.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_w41h_xuanwu_archive",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "玄武湖景区黄册库咨询点",
+      "name_en": "Xuanwu Lake Huangceku Information Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市玄武湖景区黄册库咨询点",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.nanjing.gov.cn/whyw/202612/t20261207_6057355.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "黄册库咨询点对应文化展陈游线。",
+      "intro_short_en": "Ask about exhibition routes at Huangceku information point.",
+      "intro_long_zh": "黄册库咨询点对应文化展陈游线。先与同行人核对黄册库名称。咨询点与综合游客中心不同，借车另问。",
+      "intro_long_en": "Ask about exhibition routes at Huangceku information point. Agree on Huangceku as the landmark. Ask separately about mobility aid loans.",
+      "services_zh": "黄册库咨询点对应文化展陈游线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_w41h_xuanwu_jiefang",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "玄武湖景区解放门咨询点",
+      "name_en": "Xuanwu Lake Jiefang Gate Information Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市玄武湖景区解放门咨询点",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.nanjing.gov.cn/whyw/202612/t20261207_6057355.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "解放门咨询点可问湖城联动线路。",
+      "intro_short_en": "Ask about routes connecting the lake and city at Jiefang Gate.",
+      "intro_long_zh": "解放门咨询点可问湖城联动线路。按解放门找咨询点。轮椅和寄存列于综合游客中心，先问工作人员方向。",
+      "intro_long_en": "Ask about routes connecting the lake and city at Jiefang Gate. Ask for the full visitor centre for wheelchair loans and left luggage.",
+      "services_zh": "解放门咨询点可问湖城联动线路。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

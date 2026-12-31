@@ -1,0 +1,605 @@
+{
+  "version": "g2c-places.1",
+  "city": "qinhuangdao",
+  "places": [
+    {
+      "id": "pl_qinhuangdao_aranya_anlan_hotel",
+      "city": "qinhuangdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "北戴河新区阿那亚安澜酒店",
+      "name_en": "Anlan Hotel (Aranya Gold Coast)",
+      "aliases_zh": [
+        "阿那亚安澜酒店",
+        "昌黎安澜酒店"
+      ],
+      "aliases_en": [
+        "Aranya Anlan Hotel",
+        "Anlan Hotel Qinhuangdao"
+      ],
+      "address_zh": "河北省秦皇岛市昌黎县北戴河新区黄金海岸阿那亚社区内（毗邻阿那亚高尔夫运动公园与艺术中心）",
+      "address_en": "Inside Aranya Gold Coast Community, Beidaihe New Area (Changli County), Qinhuangdao, Hebei",
+      "address_source": null,
+      "district_zh": "北戴河新区（昌黎黄金海岸）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://m.anlanhotel.cn/",
+          "https://www.aranya.cc/"
+        ]
+      },
+      "official_url": "https://m.anlanhotel.cn/",
+      "sources": [
+        "https://m.anlanhotel.cn/",
+        "https://www.aranya.cc/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍护照住客预订后建议提前一天联系酒店前台确认护照号已录入阿那亚园区门禁及北戴河站社区接驳班车系统，确保入园顺畅。",
+      "subcategory": "resort_hotel",
+      "intro_short_zh": "位于阿那亚社区腹地的自然系生活方式度假酒店，入住即解锁阿那亚全园区通行码、食堂…",
+      "intro_short_en": "A modern forest-and-golf view resort hotel inside Aranya whose reservation unlocks full c…",
+      "intro_long_zh": "阿那亚安澜酒店掩映于阿那亚社区湿地与松林高尔夫绿意之间，建筑简洁明快且均配观景露台，步行或搭乘酒店/社区免费摆渡车数分钟即达阿那亚艺术中心、海边市集、阿那亚礼堂与孤独图书馆。相较日归访客的限时单馆预约，入住安澜酒店可从容观赏无人清晨的海边日出并体验口碑极佳的社区食堂。",
+      "intro_long_en": "Surrounded by pine woods and fairways inside the gated Aranya Gold Coast community, Anlan Hotel offers spacious minimalist rooms with private balconies and complimentary shuttles to the beach, Aranya Chapel, Lonely Library, and UCCA Dune. Staying on-site grants full resident-guest privileges—including community dining halls, vehicle registration, and stress-free sunrise access to the beachfront landmarks.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_aranya_landmarks",
+      "city": "qinhuangdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "阿那亚黄金海岸社区核心建筑群（孤独图书馆·阿那亚礼堂）",
+      "name_en": "Aranya Gold Coast Community Landmarks (Lonely Library & Aranya Chapel)",
+      "aliases_zh": [
+        "阿那亚社区",
+        "三联书店海边公益图书馆",
+        "孤独图书馆",
+        "阿那亚礼堂"
+      ],
+      "aliases_en": [
+        "Aranya Qinhuangdao",
+        "The Seashore Library",
+        "Lonely Library",
+        "Aranya Auditorium"
+      ],
+      "address_zh": "河北省秦皇岛市昌黎县北戴河新区黄金海岸阿那亚社区内",
+      "address_en": "Aranya Gold Coast Community, Beidaihe New Area (Changli County), Qinhuangdao, Hebei",
+      "address_source": null,
+      "district_zh": "北戴河新区（昌黎黄金海岸）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.aranya.cc/",
+          "https://www.chinadaily.com.cn/a/202409/06/WS66dadf72a3103711928a692e_3.html"
+        ]
+      },
+      "official_url": "https://www.aranya.cc/",
+      "sources": [
+        "https://www.aranya.cc/",
+        "https://www.chinadaily.com.cn/a/202409/06/WS66dadf72a3103711928a692e_3.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "1）切勿轻信二手平台所谓“黄牛带入/代刷业主码”，闸口实行严格人脸与实名订单核验；2）孤独图书馆室内严禁摄影拍照以维护阅读安静，礼堂与图书馆外滩拍照不受限；3）前往阿那亚高铁首选“北戴河站”（打车约35-40分钟），切勿误买80公里外的山海关站。",
+      "subcategory": "landmark",
+      "hours_zh": "海滩外景全天可观；孤独图书馆与礼堂内部按官方App预约时段开放（孤独图书馆通常逢周一闭馆，以阿那亚App实时公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“阿那亚”官方App或微信小程序实名预约（孤独图书馆门票0元但名额极少、通常每日09:30放次日号且每人每年限约",
+        "booking_url": "https://www.aranya.cc/"
+      },
+      "intro_short_zh": "矗立于昌黎黄金海岸孤寂沙滩上的当代建筑美学圣地，汇聚极简混凝土“孤独图书馆”与…",
+      "intro_short_en": "China's iconic contemporary seaside architectural community on the Changli Gold Coast",
+      "intro_long_zh": "阿那亚黄金海岸社区坐落于秦皇岛北戴河新区昌黎黄金海岸，以先锋建筑与海边戏剧、音乐、当代艺术生活闻名中外。建筑师董功设计的海边公益图书馆（“孤独图书馆”）与纯白几何锥体“阿那亚礼堂”静立于空旷沙滩之上，与海浪晨曦交相辉映；即使未抢到两馆内部名额，合法入园后在沙滩外围亦可自由欣赏与拍摄建筑全貌。",
+      "intro_long_en": "Set along the sweeping dunes of Changli's Gold Coast in Qinhuangdao, Aranya has become China's premier coastal design and arts enclave. Designed by architect Dong Gong (Vector Architects), the raw-concrete Seashore Library ('Lonely Library') and cantilevered white Aranya Chapel stand directly on the open beach",
+      "visit_minutes": 240,
+      "best_time_zh": "清晨海上日出时分沙滩人少光影绝美；6月阿那亚戏剧节期间文化演出云集但需提前数周抢票订房。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_beidaihe_station",
+      "city": "qinhuangdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "北戴河站（北戴河海滨与阿那亚首选高铁枢纽）",
+      "name_en": "Beidaihe Railway Station (Primary HSR Gateway for Beidaihe & Aranya)",
+      "aliases_zh": [
+        "北戴河火车站",
+        "北戴河高铁站"
+      ],
+      "aliases_en": [
+        "Beidaihe Train Station",
+        "Beidaihe HSR Station"
+      ],
+      "address_zh": "河北省秦皇岛市北戴河区站南大街54号",
+      "address_en": "54 Zhannan Avenue, Beidaihe District, Qinhuangdao, Hebei",
+      "address_source": "official",
+      "district_zh": "北戴河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.qhd.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "出站乘出租车或网约车请走站前官方排队上客区，切勿轻信出站口揽客黑车（尤其是声称“无需预约能带进阿那亚”的拉客司机）。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_geziwo_park",
+      "city": "qinhuangdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北戴河鸽子窝公园（鹰角亭日出与大潮坪候鸟湿地）",
+      "name_en": "Pigeon Nest Park (Geziwo Park — Beidaihe Sunrise & Migratory Bird Wetland)",
+      "aliases_zh": [
+        "鸽子窝公园",
+        "鹰角石",
+        "北戴河大潮坪"
+      ],
+      "aliases_en": [
+        "Geziwo Park",
+        "Eagle Rock Park Beidaihe"
+      ],
+      "address_zh": "河北省秦皇岛市北戴河区鸽赤路25号（北戴河东山最东端海岬）",
+      "address_en": "25 Gechi Rd, eastern headland of Beidaihe District, Qinhuangdao, Hebei",
+      "address_source": "official",
+      "district_zh": "北戴河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://global.chinadaily.com.cn/a/202611/10/WS6af31dbae4b03ebf8519ba17.html",
+          "https://www.chinadaily.com.cn/a/202606/17/WS6a326097a310986e2b4608b8.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://global.chinadaily.com.cn/a/202611/10/WS6af31dbae4b03ebf8519ba17.html",
+        "https://www.chinadaily.com.cn/a/202606/17/WS6a326097a310986e2b4608b8.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "清晨看日出请提前一晚查好秦皇岛日出准确时刻并提早40分钟抵达鹰角亭占机位，海边凌晨气温偏低须备防风外套。",
+      "subcategory": "park",
+      "hours_zh": "旺季（约5-9月）凌晨日出前（约03:00-04:00）至18:00；淡季（约10-4月）约08:00-17:30（视每日日出时刻动态微调）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 25,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口窗口或主流旅游平台购票（旺季成人参考价约25元，淡季优惠价约5-10元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "北戴河最负盛名的观海上日出圣地与国际候鸟迁徙观测大潮坪",
+      "intro_short_en": "Beidaihe's premier Bohai Sea sunrise headland and an internationally renowned tidal-flat…",
+      "intro_long_zh": "鸽子窝公园坐落于北戴河海滨最东端的临海悬崖之上，巨石嶙峋的鹰角石与鹰角亭是观赏“红日浴海”奇景的标志性制高点。退潮时展露的广阔大潮坪与相邻七里海、新河口湿地吸引白鹤、东方白鹳及成群海鸥栖息觅食，每年3-5月与9-11月吸引全球观鸟爱好者携长焦镜头造访。",
+      "intro_long_en": "Perched on a rocky promontory at the eastern tip of Beidaihe, Pigeon Nest Park (Geziwo) has been China's most celebrated coastal sunrise viewpoint for over a century and inspired Mao Zedong's famous 1954 poem on Beidaihe. Below Eagle Pavilion, vast intertidal mudflats draw flocks of gulls year-round and endangered cranes, storks, and shorebirds during spring and autumn migrations.",
+      "visit_minutes": 120,
+      "best_time_zh": "夏季晴朗清晨观“红日浴海”日出，退潮时段可在大潮坪浅滩漫步；3-5月及9-11月为国际观鸟黄金季。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_great_wall_museum",
+      "city": "qinhuangdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山海关中国长城博物馆",
+      "name_en": "Shanhaiguan China Great Wall Museum",
+      "aliases_zh": [
+        "中国长城文化博物馆（山海关）",
+        "山海关长城博物馆新馆"
+      ],
+      "aliases_en": [
+        "China Great Wall Museum Shanhaiguan"
+      ],
+      "address_zh": "河北省秦皇岛市山海关区角山路（角山长城山麓、山海关古城北侧）",
+      "address_en": "Jiaoshan Rd (at the foot of Jiaoshan Great Wall, north of Shanhaiguan Pass), Shanhaiguan District, Qinhuangdao, Hebei",
+      "address_source": null,
+      "district_zh": "山海关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.greatwallmuseum.com/",
+          "https://www.ncha.gov.cn/art/2025/6/21/art_722_196680.html"
+        ]
+      },
+      "official_url": "https://www.greatwallmuseum.com/",
+      "sources": [
+        "https://www.greatwallmuseum.com/",
+        "https://www.ncha.gov.cn/art/2025/6/21/art_722_196680.html",
+        "https://wenwu.hebei.gov.cn/system/2024/03/04/030278981.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意区分古城内早年的小型旧展馆与角山脚下2025年新开的3万平方米“山海关中国长城博物馆”主馆；打车定位请确认“角山路山海关中国长城博物馆”，游毕可顺路攀登紧邻的角山长城。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.greatwallmuseum.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，须提前通过官方渠道或“乐游冀”微信小程序实名分时预约，持本人有效身份证件/护照核验入馆",
+        "booking_url": "https://www.greatwallmuseum.com/"
+      },
+      "intro_short_zh": "2025年6月全新开馆的国家一级规格长城专题旗舰博物馆，坐落角山脚下",
+      "intro_short_en": "Opened in June 2025 at the foot of Jiaoshan, this 30,000-sqm flagship national museum sho…",
+      "intro_long_zh": "山海关中国长城博物馆新馆坐落于角山长城山麓，总建筑面积约3万平方米、展陈面积约1万平方米，于2025年6月15日正式对公众开放。馆内设《世界遗产 民族脊梁——中国长城历史文化陈列展》《天下第一关——万里长城山海关专题展》及历代甲胄兵器、非遗与数字化体验展厅，并配套长城邮局与文创空间，是系统理解万里长城营造技艺与边塞文明的最高规格殿堂。",
+      "intro_long_en": "Inaugurated on June 15, 2025 as a flagship landmark of the Great Wall National Cultural Park, the new Shanhaiguan China Great Wall Museum spans 30,000 square meters beneath the crags of Jiaoshan. Housing more than 11,000 cultural relics across five permanent galleries, immersive digital theaters, and armor-and-weaponry exhibitions, it provides an essential historical foundation before climbing Shanhaiguan, Jiaoshan, or Laolongtou.",
+      "visit_minutes": 120,
+      "best_time_zh": "四季皆宜（室内恒温舒适，夏季避暑或冬季避寒极佳）；避开周一闭馆日。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_laolongtou",
+      "city": "qinhuangdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "老龙头景区（明长城入海石城）",
+      "name_en": "Laolongtou Scenic Area (Old Dragon's Head Sea-Meeting Great Wall)",
+      "aliases_zh": [
+        "山海关老龙头",
+        "澄海楼",
+        "入海石城"
+      ],
+      "aliases_en": [
+        "Old Dragon's Head",
+        "Laolongtou Great Wall"
+      ],
+      "address_zh": "河北省秦皇岛市山海关区老龙头路1号（山海关城南约5公里渤海之滨）",
+      "address_en": "1 Laolongtou Rd (~5 km south of Shanhaiguan Pass on the Bohai coast), Shanhaiguan District, Qinhuangdao, Hebei",
+      "address_source": "official",
+      "district_zh": "山海关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34799",
+          "https://www.chinadaily.com.cn/a/202603/21/WS69be42d9a310d6866eb3f131.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34799",
+        "https://www.chinadaily.com.cn/a/202603/21/WS69be42d9a310d6866eb3f131.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "拍摄入海石城全景的最佳机位不仅在澄海楼上，更推荐走下东侧沙滩或西侧海神庙栈桥远眺城墙入海全貌。",
+      "subcategory": "history",
+      "hours_zh": "旺季（约4-10月）约07:30-18:00；淡季（约11-3月）约08:00-17:00（闭园前半小时停止入园，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“山海关景区”官方微信公众号、主流旅游平台或景区窗口实名购票（淡旺季成人参考价约50-60元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "明代万里长城唯一探入渤海浪涛的“入海石城”，犹如巨龙昂首饮海",
+      "intro_short_en": "The only section of the Ming Great Wall that juts directly into the Bohai Sea like a drin…",
+      "intro_long_zh": "老龙头位于山海关城南约5公里的渤海海岸，由明万历年间抗倭名将戚继光主持修筑花岗岩“入海石城”，将长城防线直接延伸进浩瀚大海。景区涵盖入海石城、澄海楼、宁海城兵营、海神庙及沙滩海岸，游客可站在沙滩与海神庙栈桥回望巨石长城劈波斩浪的震撼景致。",
+      "intro_long_en": "Fortified with massive granite blocks by Ming commander Qi Jiguang in 1579, Laolongtou ('Old Dragon's Head') plunges over 20 meters into the surf of the Bohai Sea. The seaside complex pairs the wave-battered stone headwall and two-story Chenghai Pavilion with the reconstructed Ninghai coastal naval garrison, Sea God Temple, and a sandy beach offering sweeping photo angles.",
+      "visit_minutes": 120,
+      "best_time_zh": "晴朗午后顺光拍摄入海石城效果最佳；农历二月初二“龙抬头”前后常举办国家级舞龙民俗盛会。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_railway_station",
+      "city": "qinhuangdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "秦皇岛站（海港区主城与山海关走廊高铁枢纽）",
+      "name_en": "Qinhuangdao Railway Station (Haigang Downtown & Shanhaiguan Corridor HSR Hub)",
+      "aliases_zh": [
+        "秦皇岛火车站",
+        "秦皇岛高铁站"
+      ],
+      "aliases_en": [
+        "Qinhuangdao Train Station"
+      ],
+      "address_zh": "河北省秦皇岛市海港区北环路与迎宾路交汇处",
+      "address_en": "Intersection of Beihuan Rd and Yingbin Rd, Haigang District, Qinhuangdao, Hebei",
+      "address_source": null,
+      "district_zh": "海港区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/",
+          "https://www.chinadaily.com.cn/a/202505/12/WS68214bd3a310a04af22beb48.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.qhd.gov.cn/",
+        "https://www.chinadaily.com.cn/a/202505/12/WS68214bd3a310a04af22beb48.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "经典不走回头路路线推荐：“北戴河站进（游阿那亚+北戴河）→ 入住金梦海湾 → 游老龙头/天下第一关/长城博物馆 → 山海关站或秦皇岛站出”。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_shangrila_hotel",
+      "city": "qinhuangdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "秦皇岛香格里拉大酒店",
+      "name_en": "Shangri-La Qinhuangdao",
+      "aliases_zh": [
+        "秦皇岛香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Qinhuangdao"
+      ],
+      "address_zh": "河北省秦皇岛市海港区河滨路123号（金梦海湾一线海景带）",
+      "address_en": "123 Hebin Road (Jinmeng Bay Waterfront), Haigang District, Qinhuangdao, Hebei",
+      "address_source": "official",
+      "district_zh": "海港区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/en/qinhuangdao/shangrila/",
+          "https://www.shangri-la.com/cn/qinhuangdao/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/en/qinhuangdao/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/en/qinhuangdao/shangrila/",
+        "https://www.shangri-la.com/cn/qinhuangdao/shangrila/",
+        "https://www.shangri-la.com/cn/qinhuangdao/shangrila/about/map-directions/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紧邻奥体中心与秦皇小巷美食街区，晚间步行或短途打车觅食非常方便；邻近同岸线高星级海景备选还有秦皇国际大酒店。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落于海港区金梦海湾一线海岸的国际五星级旗舰酒店，直通沙滩木栈道",
+      "intro_short_en": "Qinhuangdao's premier international 5-star beachfront hotel on Jinmeng Bay",
+      "intro_long_zh": "秦皇岛香格里拉大酒店位于海港区河滨路123号金梦海湾核心岸线，绝大多数客房拥有开阔渤海海景或私享阳台，步出酒店花园即踏上海滨沙滩与木栈道。酒店地理位置居中，向西前往北戴河鸽子窝公园约15-20分钟车程，向东前往山海关与秦皇岛站亦十分便利，是外籍旅客与家庭度假的最稳妥首选。",
+      "intro_long_en": "Fronting the sandy shoreline of Jinmeng Bay at 123 Hebin Road, Shangri-La Qinhuangdao pairs sweeping Bohai Sea views, an indoor heated pool, and direct coastal boardwalk access with dependable international five-star service. Its central location between Beidaihe to the west and Shanhaiguan to the east makes it an ideal base for exploring the entire Qinhuangdao coast.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_shanhaiguan_first_pass",
+      "city": "qinhuangdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山海关天下第一关景区（镇东楼与山海关古城）",
+      "name_en": "Shanhaiguan 'First Pass Under Heaven' Scenic Area (Zhendong Tower & Ancient Town)",
+      "aliases_zh": [
+        "天下第一关",
+        "山海关古城",
+        "镇东楼"
+      ],
+      "aliases_en": [
+        "First Pass Under Heaven",
+        "Shanhai Pass"
+      ],
+      "address_zh": "河北省秦皇岛市山海关区东大街1号",
+      "address_en": "1 East Street (Dong Dajie), Shanhaiguan District, Qinhuangdao, Hebei",
+      "address_source": "official",
+      "district_zh": "山海关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34799",
+          "https://govt.chinadaily.com.cn/s/202204/19/WS625e0d3b498e6a12c122a448/great-wall-holds-a-collage-of-scenery.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34799",
+        "https://govt.chinadaily.com.cn/s/202204/19/WS625e0d3b498e6a12c122a448/great-wall-holds-a-collage-of-scenery.html",
+        "https://www.qhd.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距山海关站步行仅约15分钟；建议与老龙头景区（车程约15分钟）及山海关中国长城博物馆串联为完整长城东起点一日游。",
+      "subcategory": "history",
+      "hours_zh": "旺季（约4-10月）约07:30-18:00；淡季（约11-3月）约08:00-17:00（古城街巷全天开放，以景区实时公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“山海关景区”官方微信公众号/小程序或现场售票窗口凭身份证/护照实名购票（单景点参考价约40元，亦设古城及老龙头联票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "明代万里长城东段核心咽喉关城，城楼高悬“天下第一关”巨匾，北倚燕山、南连渤海。",
+      "intro_short_en": "The strategic Ming Dynasty eastern fortress of the Great Wall",
+      "intro_long_zh": "始建于明洪武十四年（1381年）的山海关关城北依燕山、南襟渤海，自古为华北通往东北的军事锁钥，被列入世界文化遗产名录与国家5A级旅游景区。登临东门镇东楼可近观明代名臣萧显所书“天下第一关”雄浑巨匾、完整瓮城防御体系，并漫步古城十字街巷体验浑锅与边关历史。",
+      "intro_long_en": "Constructed in 1381 by Ming general Xu Da at the narrow coastal corridor linking North China and Manchuria, Shanhaiguan preserves an intact Ming walled garrison, barbican (wengcheng), and the monumental Zhendong Gate bearing the Ming calligraphic plaque 'First Pass Under Heaven.' Visitors can walk the ramparts and stroll the surrounding ancient town lanes free of charge.",
+      "visit_minutes": 150,
+      "best_time_zh": "5-10月气候宜人，夏季傍晚城墙光影与古城夜游灯会体验尤佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_qinhuangdao_ucca_dune",
+      "city": "qinhuangdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "UCCA沙丘美术馆（阿那亚海滩洞穴当代艺术体验）",
+      "name_en": "UCCA Dune Art Museum (Aranya Subterranean Coastal Art Experience)",
+      "aliases_zh": [
+        "沙丘美术馆",
+        "UCCA Dune"
+      ],
+      "aliases_en": [
+        "UCCA Dune",
+        "Dune Art Museum Qinhuangdao"
+      ],
+      "address_zh": "河北省秦皇岛市昌黎县北戴河新区黄金海岸阿那亚社区海滩沙丘下",
+      "address_en": "Beneath the coastal sand dunes, Aranya Gold Coast Community, Changli County, Qinhuangdao, Hebei",
+      "address_source": null,
+      "district_zh": "北戴河新区（昌黎黄金海岸）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://ucca.org.cn/en/visit/",
+          "https://ucca.org.cn/visit/"
+        ]
+      },
+      "official_url": "https://ucca.org.cn/en/visit/",
+      "sources": [
+        "https://ucca.org.cn/en/visit/",
+        "https://ucca.org.cn/visit/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "换展布展期间可能阶段性闭馆数日，出行前务必在 ucca.org.cn/en/visit/ 或阿那亚App核对当期在展日期，再预订高铁票。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "周二至周日 09:30-18:00（17:30停止入场）；每周一闭馆",
+      "hours_source": "https://ucca.org.cn/en/visit/",
+      "intro_short_zh": "隐匿于黄金海岸天然沙丘之下的洞穴式当代美术馆，既是国际建筑大奖杰作",
+      "intro_short_en": "An award-winning cave-like contemporary art museum buried beneath coastal sand dunes—and…",
+      "intro_long_zh": "由OPEN建筑事务所主持设计、UCCA尤伦斯当代艺术中心馆群运营的UCCA沙丘美术馆消隐于阿那亚海边天然沙丘之下，十个犹如细胞与远古洞穴般的有机混凝土展厅透过天窗与观海长廊引入自然天光及渤海浪声。每年轮番呈现高水准国际当代艺术特展，且可与园区内的阿那亚艺术中心、海边剧场串联成完整的海岸文化巡礼。",
+      "intro_long_en": "Designed by OPEN Architecture and operated by Beijing's UCCA Center for Contemporary Art, UCCA Dune disappears beneath vegetated coastal dunes to protect the fragile shoreline ecosystem. Inside, interconnected organic concrete chambers frame skylights, contemporary installations, and sudden tunnel views of the Bohai Sea",
+      "booking": "required",
+      "booking_channel_zh": "UCCA官网/小程序或“阿那亚”App提前实名购票（票价随当期特展浮动，成人参考约60-100元；购票后按指引生成阿那亚访客入园核验码）",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

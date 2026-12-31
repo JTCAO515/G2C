@@ -65,6 +65,7 @@
     "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
     "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
     "https://www.szmuseum.com/Activity/Details/jyhd?type=0&guid=b6375df53b984a45835ab0454da4099a",
+    "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml",
     "https://www.sxd.cn/SocialEducation?type=203",
     "https://www.sxd.cn/",
     "https://www.njmuseum.com/",
@@ -110,6 +111,7 @@
     "https://s.visitbeijing.com.cn/attraction/101409",
     "https://english.beijing.gov.cn/specials/centralaxis/landmarksalongthecentralaxis/index.html",
     "https://www.templeofheavenpark.com",
+    "https://www.tiantanpark.cn/guide_service.html",
     "https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html",
     "https://www.sstm-sam.org.cn/",
     "https://www.shanghaidisneyresort.com/zh-cn/legal/park-rules",
@@ -201,6 +203,7 @@
         "https://www.dpm.org.cn/Visit.html"
       ],
       "checked_on": "2026-12-15",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-palace-museum",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -266,6 +269,7 @@
         "https://pcticket.chnmuseum.cn/museum-en/"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-national-museum",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -326,6 +330,7 @@
         "https://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-mao-mausoleum",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -384,6 +389,7 @@
         "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-tiananmen-rostrum",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -439,6 +445,7 @@
         "https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202111/t20211119_2541156.html"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-tiananmen-square",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -558,6 +565,7 @@
         "https://www.mutianyugreatwall.com/cndetailcon3450"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-mutianyu",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -612,6 +620,7 @@
         "https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202407/t20240725_3758812.html"
       ],
       "checked_on": "2026-12-10",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-badaling",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -652,11 +661,13 @@
       "notes": {
         "en": [
           "All visitors, including international visitors, must book with their real name on the official website or WeChat account; passports are accepted",
-          "The Chinese and English pages list different opening hours; check on the day"
+          "The Chinese and English pages list different opening hours; check on the day",
+          "Book with your passport via the official website (bmy.com.cn), official WeChat, or the overseas multi-currency booking platform. Typical peak hours (Mar 16-Nov 15): 08:30-17:00 last entry; off-peak (Nov 16-Mar 15): 08:30-16:30 last entry"
         ],
         "zh": [
           "所有观众（含外籍观众）须在官方网站或官方微信公众号实名预约，可用护照",
-          "中英文官网写的开放时间不一致，以现场为准"
+          "中英文官网写的开放时间不一致，以现场为准",
+          "建议优先通过官网（bmy.com.cn）、官方微信公众号或境外融合服务平台用护照实名预订；参考时段旺季（3月16日-11月15日）08:30-17:00停检、淡季（11月16日-次年3月15日）08:30-16:30停检"
         ]
       },
       "official_channel": {
@@ -744,6 +755,7 @@
         "https://en.sxhm.com/en/new/qin_han.html"
       ],
       "checked_on": "2026-12-15",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/xian-shaanxi-history-museum",
       "city_guide_url": "https://go2china.space/cities/xian"
     },
@@ -805,6 +817,7 @@
         "https://pcticket.xablbwg.cn/museum/"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/xian-beilin-museum",
       "city_guide_url": "https://go2china.space/cities/xian"
     },
@@ -872,6 +885,7 @@
         "https://www.panda.org.cn/cn/service/notice/"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/chengdu-panda-base",
       "city_guide_url": "https://go2china.space/cities/chengdu"
     },
@@ -937,6 +951,7 @@
         "https://www.cdmuseum.com/gonggao/202508/4061.html"
       ],
       "checked_on": "2026-12-26",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/chengdu-museum",
       "city_guide_url": "https://go2china.space/cities/chengdu"
     },
@@ -1063,6 +1078,7 @@
         "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east"
       ],
       "checked_on": "2026-12-15",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/shanghai-museum-east",
       "city_guide_url": "https://go2china.space/cities/shanghai"
     },
@@ -1132,6 +1148,7 @@
         "https://www.szmuseum.com/News/Details/0aa7486c-1d6a-49d1-8fe5-9ac80a915623"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/suzhou-suzhou-museum-main",
       "city_guide_url": "https://go2china.space/cities/suzhou"
     },
@@ -1196,6 +1213,7 @@
         "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/suzhou-humble-administrators-garden",
       "city_guide_url": "https://go2china.space/cities/suzhou"
     },
@@ -1218,7 +1236,9 @@
       "window_days": null,
       "release_time": null,
       "passport": "accepted",
-      "closed_weekdays": null,
+      "closed_weekdays": [
+        "monday"
+      ],
       "open_on_public_holidays": true,
       "limits": {
         "en": [
@@ -1232,17 +1252,17 @@
       },
       "notes": {
         "en": [
-          "Separately ticketed, low-capacity night tour of Humble Administrator's Garden. Daytime tickets are not valid; reserve timed evening slots in advance via official mini-programs.",
-          "Hours: Evening sessions vary by season; check the official booking calendar for active dates and slots",
-          "Check active night-tour dates and slots in the '君到苏州' or '苏州博物馆全预约' mini-program.",
-          "Book with real-name passport details and confirm the 201 Dongbei Street South Gate entrance.",
+          "Separately ticketed, low-capacity night tour of Humble Administrator's Garden. Daytime tickets are not valid; closed Mondays except statutory public holidays, and advance real-name booking is required.",
+          "Hours: 18:30-22:00 (last entry 21:00), closed Mondays except public holidays; check the official booking calendar for seasonal or holiday shifts",
+          "Check active night-tour dates and slots in the '拙政问雅服务号', '君到苏州', or '苏州博物馆全预约' WeChat mini-programs.",
+          "Book with real-name passport details and confirm the 201 Dongbei Street South Gate night hall entrance.",
           "Arrive 15 minutes early with your original passport."
         ],
         "zh": [
-          "拙政园独立夜游项目，严格限流并需提前实名预约指定批次，与日间门票不可通用；如参加与苏博联动的特辑场次须在苏博小程序抢约。",
-          "开放时间：夜间按季节与场次开放，具体日期与班次以官方购票日历为准",
-          "提前数日在「君到苏州」或「苏州博物馆全预约」查看可约夜游日期与批次。",
-          "实名下单并确认入园时间与集合口（东北街201号南门）。",
+          "拙政园独立夜游项目，严格限流并需提前实名预约指定批次，与日间门票不可通用；除国家法定节假日外每周一闭园（与日间园林全年开放不同）。",
+          "开放时间：周二至周日及法定节假日 18:30-22:00（21:00停止检票入园），季节或节假日微调以官方购票日历为准",
+          "提前在「拙政问雅服务号」、「君到苏州」或「苏州博物馆全预约」查看可约夜游日期与批次。",
+          "实名下单并确认入园时间与集合口（东北街201号南大门夜游服务厅）。",
           "按约定时间提前15分钟携护照实物核验入园。"
         ]
       },
@@ -1257,9 +1277,11 @@
       "partner_links": true,
       "commercial_policy": "official_primary_optional_partner",
       "sources": [
-        "https://www.szmuseum.com/Activity/Details/jyhd?type=0&guid=b6375df53b984a45835ab0454da4099a"
+        "https://www.szmuseum.com/Activity/Details/jyhd?type=0&guid=b6375df53b984a45835ab0454da4099a",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml"
       ],
-      "checked_on": "2026-12-28",
+      "checked_on": "2026-12-30",
       "ticket_card_url": "https://go2china.space/tickets/suzhou-zhuozheng-wenya-night",
       "city_guide_url": "https://go2china.space/cities/suzhou"
     },
@@ -1327,6 +1349,7 @@
         "https://www.sxd.cn/"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/deyang-sanxingdui-museum",
       "city_guide_url": "https://go2china.space/cities/chengdu"
     },
@@ -1394,6 +1417,7 @@
         "https://www.xhby.net/content/s669868a9e4b03f2293aa7e38.html"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/nanjing-nanjing-museum",
       "city_guide_url": "https://go2china.space/cities/nanjing"
     },
@@ -1461,6 +1485,7 @@
         "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/nanjing-sun-yat-sen-mausoleum",
       "city_guide_url": "https://go2china.space/cities/nanjing"
     },
@@ -1530,6 +1555,7 @@
         "https://www.xinhuanet.com/politics/2020-03/19/c_1125735841.htm"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/nanjing-nanjing-massacre-memorial",
       "city_guide_url": "https://go2china.space/cities/nanjing"
     },
@@ -1601,6 +1627,7 @@
         "https://m.xmferry.com/hxjpj/"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/xiamen-gulangyu-ferry",
       "city_guide_url": "https://go2china.space/cities/xiamen"
     },
@@ -1669,6 +1696,7 @@
         "https://news.xmnn.cn/xmxw/202601/t20260118_389334.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/xiamen-xiamen-university",
       "city_guide_url": "https://go2china.space/cities/xiamen"
     },
@@ -1739,6 +1767,7 @@
         "https://en.lingyinsi.org/detail_15142.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/hangzhou-lingyin-feilaifeng",
       "city_guide_url": "https://go2china.space/cities/hangzhou"
     },
@@ -1874,6 +1903,7 @@
         "https://zjpc.zjmuseum.com.cn/museum/"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/hangzhou-zhejiang-provincial-museum",
       "city_guide_url": "https://go2china.space/cities/hangzhou"
     },
@@ -1937,6 +1967,7 @@
         "https://www.wuhan.gov.cn/sy/whyw/202407/t20240702_2423525.shtml"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/wuhan-yellow-crane-tower",
       "city_guide_url": "https://go2china.space/cities/wuhan"
     },
@@ -2007,6 +2038,7 @@
         "https://www.hbww.org.cn/xwdt/p/10432.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/wuhan-hubei-provincial-museum",
       "city_guide_url": "https://go2china.space/cities/wuhan"
     },
@@ -2075,6 +2107,7 @@
         "https://cn.zhangjiajieguide.com/jingdianyugonglue/senlingongyuan/menpiao.html"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/zhangjiajie-national-forest-park",
       "city_guide_url": "https://go2china.space/cities/zhangjiajie"
     },
@@ -2144,6 +2177,7 @@
         "https://yuyues.hnmuseum.com/w/home"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/changsha-hunan-museum",
       "city_guide_url": "https://go2china.space/cities/changsha"
     },
@@ -2212,6 +2246,7 @@
         "https://www.abatour.com/"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/jiuzhaigou-scenic-area",
       "city_guide_url": "https://go2china.space/cities/jiuzhaigou"
     },
@@ -2280,6 +2315,7 @@
         "https://www.mgk.org.cn/"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/dunhuang-mogao-caves",
       "city_guide_url": "https://go2china.space/cities/dunhuang"
     },
@@ -2348,6 +2384,7 @@
         "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/lhasa-potala-palace",
       "city_guide_url": "https://go2china.space/cities/lhasa"
     },
@@ -2414,6 +2451,7 @@
         "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32002442.shtml"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/harbin-ice-and-snow-world",
       "city_guide_url": "https://go2china.space/cities/harbin"
     },
@@ -2545,9 +2583,10 @@
         "https://www.bjgyol.com.cn/",
         "https://s.visitbeijing.com.cn/attraction/101409",
         "https://english.beijing.gov.cn/specials/centralaxis/landmarksalongthecentralaxis/index.html",
-        "https://www.templeofheavenpark.com"
+        "https://www.templeofheavenpark.com",
+        "https://www.tiantanpark.cn/guide_service.html"
       ],
-      "checked_on": "2026-12-28",
+      "checked_on": "2026-12-30",
       "ticket_card_url": "https://go2china.space/tickets/beijing-temple-of-heaven",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -2614,6 +2653,7 @@
         "https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/beijing-lama-temple",
       "city_guide_url": "https://go2china.space/cities/beijing"
     },
@@ -2682,6 +2722,7 @@
         "https://www.sstm-sam.org.cn/"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/shanghai-astronomy-museum",
       "city_guide_url": "https://go2china.space/cities/shanghai"
     },
@@ -2748,6 +2789,7 @@
         "https://www.shanghaidisneyresort.com/zh-cn/legal/park-rules"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/shanghai-disney-resort",
       "city_guide_url": "https://go2china.space/cities/shanghai"
     },
@@ -2819,6 +2861,7 @@
         "https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html"
       ],
       "checked_on": "2026-12-28",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/guangzhou-guangdong-museum",
       "city_guide_url": "https://go2china.space/cities/guangzhou"
     },
@@ -2888,6 +2931,7 @@
         "https://www.chnmus.net/ch/information/notice/details.html?id=7400058784204197888"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/zhengzhou-henan-museum",
       "city_guide_url": "https://go2china.space/cities/zhengzhou"
     },
@@ -3022,6 +3066,7 @@
         "https://www.ctnews.com.cn/dongtai/content/2025-06/25/content_175505.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/lijiang-jade-dragon-snow-mountain-cableway",
       "city_guide_url": "https://go2china.space/cities/lijiang"
     },
@@ -3159,6 +3204,7 @@
         "https://qdlaoshan.cn/News-info-nid-6295.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/qingdao-laoshan-scenic-area",
       "city_guide_url": "https://go2china.space/cities/qingdao"
     },
@@ -3230,6 +3276,7 @@
         "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/chongqing-three-gorges-museum",
       "city_guide_url": "https://go2china.space/cities/chongqing"
     },
@@ -3364,6 +3411,7 @@
         "https://www.djy517.com/online.html?channelCode=mpyd"
       ],
       "checked_on": "2026-12-30",
+      "dual_verified": true,
       "ticket_card_url": "https://go2china.space/tickets/chengdu-dujiangyan-irrigation-system",
       "city_guide_url": "https://go2china.space/cities/dujiangyan"
     }

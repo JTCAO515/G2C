@@ -3,6 +3,317 @@
   "city": "dunhuang",
   "places": [
     {
+      "id": "pl_dh_dunhuang_general_hospital",
+      "city": "dunhuang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "敦煌市总医院（敦煌市医院·核心公立综合医院急诊导航）",
+      "name_en": "Dunhuang General Hospital (Dunhuang Municipal Public Emergency Navigation)",
+      "aliases_zh": [
+        "敦煌市医院",
+        "敦煌市人民医院"
+      ],
+      "aliases_en": [
+        "Dunhuang City Hospital"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市沙州镇阳关东路主城区（敦煌市总医院主院区）",
+      "address_en": "Yangguan East Road Downtown Area, Shazhou Town, Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gs.chinanews.com.cn/news/2026/08-07/395181.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院位置与急诊挂号指引，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "敦煌市核心公立综合医院24小时急诊与戈壁沙漠应急就医导航（急救120）",
+      "intro_short_en": "Dunhuang's primary public general hospital for 24h emergency care; dial 120.",
+      "intro_long_zh": "敦煌市总医院（敦煌市医院）坐落于沙州镇主城区，由于敦煌地处河西走廊西端绿洲、距地级市中心数百公里，该院承担全域海内外游客沙漠高温脱水、意外外伤及突发急症的首席公立急救保障，设一站式患者服务中心。请持护照挂号，危急情况直拨120。",
+      "intro_long_en": "Situated in central Shazhou Town—hundreds of kilometers across the Gobi from neighboring prefecture seats—Dunhuang General Hospital (Dunhuang City Hospital) is the oasis city's primary public emergency hospital for heatstroke, desert injuries, and acute illness, offering a one-stop patient service desk. Bring your passport; dial 120 in emergencies.",
+      "services_zh": "公立综合医院24小时急诊救治、夜间导诊与患者一站式服务台挂号导航（急救直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_ledong_dunhuang_show",
+      "city": "dunhuang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《乐动敦煌》洞窟式沉浸体验剧与上元市集",
+      "name_en": "'Sound of Dunhuang' Cave-Style Immersive Theatre & Shangyuan Market",
+      "aliases_zh": [
+        "乐动敦煌演艺综合体",
+        "乐动敦煌上元市集夜游"
+      ],
+      "aliases_en": [
+        "Ledong Dunhuang Immersive Cave Show"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市莫高大道文旅演艺产业带（乐动敦煌文旅产业综合体）",
+      "address_en": "Mogao Avenue Performing Arts Belt, Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/12/14/30549.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202607/t20260715_966534.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "音乐与乐舞视觉跨越语言障碍，极受外籍旅客喜爱；冬春季赴敦煌前请先查询剧目是否已完成升级恢复开演。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "复原壁画五弦琵琶与胡旋舞的“活的第736窟”沉浸剧及上元市集",
+      "intro_short_en": "Cave-style immersive musical drama reviving Mogao mural instruments & Tang night market.",
+      "intro_long_zh": "自2023年首演已逾3500场的《乐动敦煌》，依据藏经洞古乐谱复原五弦琵琶、莲花阮、筚篥等古乐器与102套壁画服饰，打造可穿行互动的“第736窟”演艺空间，剧场外配套唐风上元市集夜游（2026年12月中旬起阶段性升级休整，2027新岁重启）。",
+      "intro_long_en": "Staged over 3,500 times since 2023, 'Sound of Dunhuang' reconstructs ancient five-stringed pipas, lotus lutes, and 102 mural costumes from Mogao manuscripts inside a walkable 'Cave 736' theatre paired with the Tang-style Shangyuan Night Market (temporarily closed from Dec 10, 2026 for winter upgrades; reopening early 2027).",
+      "booking": "required",
+      "booking_channel_zh": "“乐动敦煌”官方微信公众号/小程序实名预约购票（2026年12月10日起阶段性焕新休演至2027年初）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_mogao_airport_passenger_service",
+      "city": "dunhuang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "敦煌莫高国际机场航空口岸旅客问询与行李寄存服务台",
+      "name_en": "Dunhuang Mogao International Airport Passenger Inquiry & Baggage Desk",
+      "aliases_zh": [
+        "敦煌机场问询与行李寄存处"
+      ],
+      "aliases_en": [
+        "DNH Airport Terminal Passenger & Luggage Service"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市莫高镇敦煌莫高国际机场T3国内与国际航站楼服务大厅",
+      "address_en": "T3 Domestic & International Terminal Hall, Dunhuang Mogao International Airport (DNH)",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gswbj.gov.cn/a/2026/03/13/27719.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/03/13/27719.html",
+        "https://www.gs.chinanews.com.cn/news/2023/08-18/363081.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意：鸣沙山采集的沙粒纪念瓶在安检时可能需开包查验，大瓶流沙工艺品建议办理托运。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "距莫高窟数字中心仅约5分钟车程的航站楼行李寄存与口岸旅客问询台",
+      "intro_short_en": "DNH Airport terminal luggage storage & inquiry desk 5 min from Mogao Digital Center.",
+      "intro_long_zh": "敦煌莫高国际机场（DNH）紧邻莫高窟数字展示中心与敦煌火车站，航站楼大厅设综合旅客问询柜台、行李寄存与打包服务处及市区机场巴士接驳引导，方便早班机抵达直接去莫高窟或晚班机离敦前暂存行李。",
+      "intro_long_en": "Conveniently located just minutes from the Mogao Digital Exhibition Center and Dunhuang Railway Station, Dunhuang Mogao International Airport (DNH) provides terminal passenger inquiry desks, luggage storage and wrapping counters, and shuttle connections into downtown Dunhuang.",
+      "services_zh": "航站楼旅客问询、大件行李寄存打包、国际包机口岸通关引导与市区机场大巴接驳咨询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_mogao_digital_center_service",
+      "city": "dunhuang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "莫高窟数字展示中心游客服务大厅（官方检票集散与免费行李寄存处）",
+      "name_en": "Mogao Grottoes Digital Exhibition Center Visitor Hall & Official Luggage Desk",
+      "aliases_zh": [
+        "莫高窟数字展示中心行李寄存与护照取票处"
+      ],
+      "aliases_en": [
+        "Mogao Digital Center Ticket, Shuttle & Baggage Storage"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市阳关东路8899号（莫高窟数字展示中心）",
+      "address_en": "No. 8899 Yangguan East Road, Dunhuang, Jiuquan, Gansu",
+      "address_source": "official",
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mgk.org.cn/",
+          "https://www.dha.ac.cn/"
+        ]
+      },
+      "official_url": "https://www.mgk.org.cn/",
+      "sources": [
+        "https://www.mgk.org.cn/",
+        "https://www.dha.ac.cn/",
+        "https://ydyl.gansu.gov.cn/gsydyl/gjjl/szsl/202402/t20240220_17258.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "切勿直接打车前往15公里外的莫高窟实体洞窟大门（无检票观影记录无法直接进窟）；窟区入口处另设小件相机二次免费寄存处。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "莫高窟唯一官方集散门户，提供护照取票、外语讲解预约与大件行李相机寄存",
+      "intro_short_en": "Mandatory Mogao Grottoes check-in hub with passport tickets & free luggage storage.",
+      "intro_long_zh": "位于阳关东路8899号（距敦煌火车站仅约1.5公里）的莫高窟数字展示中心，是莫高窟“数字观影+摆渡入窟”开放模式的唯一总集散枢纽。外籍旅客在此凭护照换票、预约英日韩等外语讲解并免费寄存行李箱与单反相机，下火车或赶晚班机可直接衔接。",
+      "intro_long_en": "Located at No. 8899 Yangguan East Road (just ~1.5 km from Dunhuang Railway Station and ~4 km from Dunhuang Airport), the Mogao Digital Exhibition Center is the mandatory check-in hub for Mogao Grottoes. Because suitcases and cameras are strictly prohibited inside the caves, official free baggage and camera storage, foreign-passport ticket counters, and foreign-language tour desks are provided here.",
+      "services_zh": "莫高窟护照人工取票、外语洞窟讲解办理、大件行李箱与相机免费寄存及窟区往返摆渡车",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_mogao_official_creative_yinju",
+      "city": "dunhuang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "敦煌研究院官方文创馆与敦煌印局",
+      "name_en": "Dunhuang Academy Official Cultural Shop & Dunhuang Seal Bureau",
+      "aliases_zh": [
+        "莫高窟官方文创商店",
+        "敦煌印局文创空间"
+      ],
+      "aliases_en": [
+        "Mogao Grottoes Official Museum Store & Dunhuang Yinju"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市阳关东路8899号莫高窟数字展示中心文创区及市区敦煌印局",
+      "address_en": "No. 8899 Yangguan East Rd (Mogao Digital Center) & Downtown Dunhuang Seal Bureau",
+      "address_source": "official",
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dha.ac.cn/"
+        ]
+      },
+      "official_url": "https://www.dha.ac.cn/",
+      "sources": [
+        "https://www.dha.ac.cn/",
+        "https://www.gs.chinanews.com.cn/news/2026/10-08/396826.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "莫高窟官方文创收益部分反哺石窟文物数字化保护，推荐优先在此选购正版纪念品。",
+      "subcategory": "cultural_creative",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "敦煌研究院正版九色鹿/三兔共耳官方文创馆与百枚套色印章体验局",
+      "intro_short_en": "Authorized Dunhuang Academy museum gift stores & polychrome stamp-art studio.",
+      "intro_long_zh": "由敦煌研究院正版监制的莫高窟官方文创商店（位于阳关东路8899号数字展示中心及窟区）联动市区热门新空间“敦煌印局”，发售九色鹿、第407窟三兔共耳藻井、反弹琵琶等高精度考据文创与百余枚套色印章通关文牒。",
+      "intro_long_en": "Authorized by Dunhuang Academy at the Mogao Digital Exhibition Center (No. 8899 Yangguan East Road) alongside downtown's Dunhuang Seal Bureau (Dunhuang Yinju), these flagship creative stores offer museum-authenticated Nine-Colored Deer and Three-Hares gifts plus polychrome Silk Road passport stamp books.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_mogaoli_artisan_village",
+      "city": "dunhuang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "莫高里工匠村（敦煌彩塑与壁画泥版画非遗手作工坊基地）",
+      "name_en": "Mogaoli Artisan Village (Dunhuang Painted Sculpture & Clay-Mural ICH Workshops)",
+      "aliases_zh": [
+        "敦煌莫高里非遗工匠村"
+      ],
+      "aliases_en": [
+        "Mogaoli Intangible Heritage Craft Village Dunhuang"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市莫高镇新墩村（往莫高窟数字展示中心途经片区）",
+      "address_en": "Xindun Village, Mogao Town (En Route to Mogao Digital Center), Dunhuang, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gs/202509/t20250912_962160.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "手绘泥版壁画具一定重量与脆性，工坊提供木盒防震包装与快递寄送服务。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "非遗大师驻村的敦煌彩塑与古法澄板土矿物壁画临摹手作收藏基地",
+      "intro_short_en": "Master-led artisan village crafting authentic mineral-pigment clay murals & sculptures.",
+      "intro_long_zh": "位于敦煌市莫高镇的莫高里工匠村，集结敦煌彩塑制作技艺与古法地仗泥皮壁画临摹非遗工坊，遵循千年莫高窟“党河澄板土+麦草麻刀+天然矿物颜料”传统工艺制作便携泥版画框与飞天彩塑文创，兼具非遗体验与艺术收藏价值。",
+      "intro_long_en": "Situated in Mogao Town on the way to the grottoes, Mogaoli Artisan Village brings together master sculptors and muralists preserving traditional Dunhuang painted-sculpture and earthen-plaster mineral-pigment techniques, offering framed clay-panel mural replicas and hands-on craft workshops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_dh_dunhuang_museum",
       "city": "dunhuang",
       "category": "attraction",
@@ -75,6 +386,157 @@
       }
     },
     {
+      "id": "pl_dh_dunhuang_p15_mesh",
+      "city": "dunhuang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "敦煌福朋喜来登酒店 The mesh 餐厅",
+      "name_en": "The mesh, Four Points by Sheraton Dunhuang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "甘肃省酒泉市敦煌市三危路以北、飞天大道以西888-1号敦煌福朋喜来登酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.marriott.com/en-gb/hotels/dnhfp-four-points-dunhuang/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "敦煌福朋喜来登酒店在三危路以北、飞天大道以西888-1号。The mesh 是酒店内的全日自助餐厅。",
+      "intro_long_en": "The mesh is the hotel's all-day buffet restaurant.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_shengdian_desert_show",
+      "city": "dunhuang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《敦煌盛典》大型沙漠实景演艺（360度旋转看台夜秀）",
+      "name_en": "'Dunhuang Grand Ceremony' Desert Live Show (360° Rotating Auditorium)",
+      "aliases_zh": [
+        "敦煌山庄《敦煌盛典》沙漠实景演出",
+        "敦煌大剧院《千手千眼》联动丝路演艺"
+      ],
+      "aliases_en": [
+        "Dunhuang Shengdian Outdoor Desert Spectacle"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市敦月公路鸣沙山麓敦煌盛典实景剧场",
+      "address_en": "Dunyue Road at Foot of Mingsha Mountain, Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/10/20/29856.html",
+        "https://www.gswbj.gov.cn/a/2026/08/13/29176.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大漠戈壁夜晚温差大且偶有风沙，露天看台观演建议携带防风外套与口罩；冬季休演期可关注敦煌大剧院室内演艺动态。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "鸣沙山星空下首创360度旋转移动看台的大型沙漠丝路实景夜秀",
+      "intro_short_en": "Open-air desert night spectacle beneath Mingsha dunes with a 360° rotating khán台.",
+      "intro_long_zh": "坐落于鸣沙山脚下的《敦煌盛典》是国内首部大型沙漠实景演艺，突破传统舞台局限，通过360度旋转行走式露天观众席与包裹式洞窟山体投影、驼队马帮真景演出，在戈壁夜空下再现古丝绸之路商旅传奇（春夏季至金秋开演）。",
+      "intro_long_en": "Set outdoors beneath the starry dunes of Mingsha Mountain, 'Dunhuang Grand Ceremony' features a 360-degree rotating and sliding open-air auditorium surrounded by desert projections, live camel caravans, and flying-Apsara wirework recreating Silk Road romance from spring through autumn.",
+      "booking": "recommended",
+      "booking_channel_zh": "“敦煌盛典”官方微信公众号或实景剧场售票窗口按当晚场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_shuju_bookstore_creative",
+      "city": "dunhuang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "敦煌书局（敦煌文献美学书店与丝路官方文创馆）",
+      "name_en": "Dunhuang Bookstore (Dunhuang Aesthetics Bookshop & Official Creative Space)",
+      "aliases_zh": [
+        "党河风情线敦煌书局"
+      ],
+      "aliases_en": [
+        "Dunhuang Shuju Cultural Space"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市沙州镇党河风情线南岸文化商业片区（敦煌书局）",
+      "address_en": "Danghe Riverfront Cultural Zone, Shazhou Town, Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gs/202509/t20250912_962160.html",
+        "https://www.gs.chinanews.com.cn/news/2026/10-08/396826.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "场内阅读与文创空间安静，拍照请关闭闪光灯并保持轻声。",
+      "subcategory": "cultural_creative",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "党河畔敦煌主题美学书店，汇集两万册敦煌画册与正版藻井飞天文创",
+      "intro_short_en": "Aesthetic Dunhuang-studies bookshop along Danghe River curating authentic cave-art gifts.",
+      "intro_long_zh": "坐落于敦煌市区党河风情线的敦煌书局，将莫高窟藏经洞经卷、壁画矿物设色与现代空间美学融为一体，汇集海量中英文敦煌艺术图录及“敦煌1900”官方原创丝巾、器皿、香薰与文具，是选购高品位正版敦煌伴手礼的城市文化客厅。",
+      "intro_long_en": "Located along the Danghe Riverfront in downtown Dunhuang, Dunhuang Bookstore merges Mogao Grottoes mural palettes and Library Cave aesthetics with over 20,000 Dunhuang-studies art books and original 'Dunhuang 1900' silk scarves, ceramics, bookmarks, and stationery.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_dh_dunhuang_station",
       "city": "dunhuang",
       "category": "hub",
@@ -126,7 +588,18 @@
         "Check whether your 12306 ticket is for Dunhuang (敦煌, 10 km away) or Liuyuan South (柳园南, ~120 km away).",
         "Carry the original passport used to book and use staffed gates if automated scanners cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.1678,
+          "lng": 94.7835
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11079372",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -595,7 +1068,18 @@
       "intro_long_en": "Immortalized by Tang poet Wang Wei, Yangguan guarded the southern Silk Road out of the Hexi Corridor. Visitors explore the Yangguan Museum and ride out to the solitary Han beacon tower overlooking the Gobi desert.",
       "visit_minutes": 120,
       "best_time_zh": "上午作为敦煌西线首站游览，午后顺路前往玉门关与雅丹看日落",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.92725,
+          "lng": 94.05904
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q909541",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

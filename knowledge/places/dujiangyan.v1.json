@@ -137,6 +137,364 @@
       }
     },
     {
+      "id": "pl_djy_dujiangyan_bonski_indoor_snow_world",
+      "city": "dujiangyan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "成都热雪奇迹（都江堰四季恒温室内真雪滑雪与冰雪演艺馆）",
+      "name_en": "Chengdu BONSKI Indoor Ski Dome (All-Season Snow World Dujiangyan)",
+      "aliases_zh": [
+        "原成都融创雪世界",
+        "都江堰热雪奇迹室内滑雪场"
+      ],
+      "aliases_en": [
+        "Chengdu Sunac Snow Park / BONSKI Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市玉堂街道至臻路成都融创文旅城（成都热雪奇迹）",
+      "address_en": "Zhizhen Road Sunac Cultural Tourism City, Yutang Subdistrict, Dujiangyan, Chengdu",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202410/t20241021_955787.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "场馆免费提供雪服与雪鞋，但贴身保暖速干衣袜及防水滑雪手套建议自备或现场选购。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "常年-6℃的西南超大型室内真雪乐园，含多级专业雪道与冰雕娱雪区",
+      "intro_short_en": "Year-round -6°C mega indoor real-snow ski dome & ice playground in Dujiangyan.",
+      "intro_long_zh": "位于都江堰玉堂街道的成都热雪奇迹（原成都融创雪世界），是西南地区标杆性超大型全天候恒温-6℃室内真雪娱乐综合体，拥有初、中、高级分级雪道、单板公园及彩色冰雕娱雪乐园，票价含基础防寒雪服雪具，四季皆可畅玩。",
+      "intro_long_en": "Located in Dujiangyan's Sunac Cultural Tourism City, Chengdu BONSKI (formerly Sunac Snow World) is one of the world's largest indoor real-snow domes maintained at -6°C year-round, offering beginner-to-advanced ski runs, a terrain park, ice-sculpture snow play zones, and included suit/gear rentals.",
+      "booking": "recommended",
+      "booking_channel_zh": "“热雪奇迹”官方微信小程序或场馆售票大厅凭护照实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_p15_add_crowne",
+      "city": "dujiangyan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "都江堰皇冠假日酒店ADD餐厅",
+      "name_en": "ADD Restaurant, Crowne Plaza Dujiangyan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "四川省成都市都江堰市都江堰大道388号都江堰皇冠假日酒店二楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/dujiangyan-chengdu/ctudu/hoteldetail/dining",
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/dujiangyan-chengdu/ctudu/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "ADD餐厅在都江堰皇冠假日酒店二楼。酒店介绍该餐厅提供西式自助餐。",
+      "intro_long_en": "The second-floor ADD Restaurant offers a Western-style buffet.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_panda_irrigation_gift_street",
+      "city": "dujiangyan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "灌县古城幸福路“都江堰好礼”文创与地理标志特产街区",
+      "name_en": "Guanxian Ancient Town Xingfu Road Official Panda & Heritage Gift Quarter",
+      "aliases_zh": [
+        "都江堰景区文创旗舰店街区",
+        "灌县古城幸福路伴手礼街"
+      ],
+      "aliases_en": [
+        "Dujiangyan Official Cultural Creative & Specialty Street"
+      ],
+      "address_zh": "四川省成都市都江堰市灌口街道幸福路与南桥景区门户文创商业带",
+      "address_en": "Xingfu Road & Nanqiao Gateway Creative Zone, Guankou Subdistrict, Dujiangyan, Chengdu",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+        ]
+      },
+      "official_url": "https://www.djy517.com/",
+      "sources": [
+        "https://www.djy517.com/",
+        "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "生鲜猕猴桃及腌腊肉制品受多数国家入境动植物检疫限制，境外旅客建议优先选购大熊猫与水利主题文创商品。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "连接离堆公园站与景区正门的熊猫主题文创、水利非遗模型与特产商街",
+      "intro_short_en": "Pedestrian creative retail corridor linking Lidui Station to Dujiangyan Scenic Gate.",
+      "intro_long_zh": "沿着离堆公园快铁站通往都江堰景区正门的幸福路步行走廊，聚集了青城山—都江堰官方授权文创旗舰店、自拍大熊猫IP周边潮玩铺以及都江堰红心猕猴桃冻干、青城山老腊肉正规品牌手信店，方便出园上高铁前顺路采购。",
+      "intro_long_en": "Stretching along Xingfu Road between Lidui Park Railway Station and the main entrance of Dujiangyan Irrigation System, this pedestrian retail avenue features authorized scenic-area souvenir shops, Selfie-Panda IP merchandise boutiques, and freeze-dried Dujiangyan kiwifruit gift stores.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_peoples_hospital",
+      "city": "dujiangyan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "都江堰市人民医院（都江堰市医疗中心·三级甲等公立医院导航）",
+      "name_en": "Dujiangyan People's Hospital (Dujiangyan Medical Center · Grade-3A Navigation)",
+      "aliases_zh": [
+        "都江堰市医疗中心"
+      ],
+      "aliases_en": [
+        "People's Hospital of Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市宝莲路622号",
+      "address_en": "No. 622 Baolian Road, Dujiangyan City, Chengdu, Sichuan",
+      "address_source": "official",
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cdwjw.chengdu.gov.cn/cdwjw/c181450/2026-11/10/9b4f8724d4504589afce174bf677622a/files/8070ba7108e947ffbb6425526aae0ff6.docx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院就医地址与急诊挂号指引，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "都江堰龙头公立三级甲等综合医院门急诊与创伤救治导航（急救120）",
+      "intro_short_en": "Dujiangyan's flagship Grade-3A public general hospital navigation; dial 120.",
+      "intro_long_zh": "都江堰市人民医院（都江堰市医疗中心）位于宝莲路622号，为国家公立三级甲等综合医院，承担都江堰市域、青城山景区及前往川西阿坝门户路段的24小时急危重症与外伤救治。外籍旅客请携护照挂号，紧急救护直拨120。",
+      "intro_long_en": "Located at No. 622 Baolian Road, Dujiangyan People's Hospital (Dujiangyan Medical Center) is the city's primary Grade-3A public general hospital providing 24-hour emergency and trauma care for visitors to Dujiangyan, Mount Qingcheng, and indoor ski venues. Bring your passport; dial 120 in emergencies.",
+      "services_zh": "公立三级甲等综合医院24小时急诊通道与门诊挂号导航（紧急医疗救援直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_qingcheng_dao_tea_center",
+      "city": "dujiangyan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "青城道茶文化展示体验中心（国家地理标志都江堰茶叶与非遗贡茶坊）",
+      "name_en": "Mount Qingcheng Daoist Tea Heritage & Tasting Boutique",
+      "aliases_zh": [
+        "青城道茶现代产业园体验馆",
+        "青城山雪芽道茶伴手礼中心"
+      ],
+      "aliases_en": [
+        "Qingcheng Dao Tea Specialty Center Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市玉堂街道与青城山镇青城道茶文化产业带",
+      "address_en": "Yutang Subdistrict & Mount Qingcheng Town Tea Heritage Belt, Dujiangyan, Chengdu",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202410/t20241021_955787.html",
+        "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "春茶采摘季（每年3月下旬至4月）可预约现场采茶制茶互动；洞天乳酒属液态酒精饮品，乘机须办理托运。",
+      "subcategory": "local_specialty",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青城山麓“青城道茶”地理标志茗茶品鉴、手工炒茶观摩与原产伴手礼馆",
+      "intro_short_en": "Mount Qingcheng geographical-indication Daoist tea tasting & gift center.",
+      "intro_long_zh": "青城山自唐宋以来即为巴蜀名茶重镇。位于玉堂至青城山麓的青城道茶展示体验中心融合生态茶园观光、传统手工制茶技艺展示与品茗零售，提供明码标价的青城雪芽、青城道茶原产铁罐礼盒，是极具道韵山水特色的正宗手信。",
+      "intro_long_en": "Rooted in Mount Qingcheng's Tang- and Song-era tea heritage, the Qingcheng Daoist Tea Center combines organic tea-garden tastings, traditional pan-firing demonstrations, and factory-direct gift tins of Qingcheng Xueya green tea and highland black tea.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_qingchengshan_tourist_center",
+      "city": "dujiangyan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "青城山前山景区游客中心（官方行李寄存、护照票务与景区直通车点）",
+      "name_en": "Mount Qingcheng Front Mountain Official Visitor & Luggage Storage Center",
+      "aliases_zh": [
+        "青城山景区游客服务中心"
+      ],
+      "aliases_en": [
+        "Qingchengshan Scenic Area Visitor & Baggage Center"
+      ],
+      "address_zh": "四川省成都市都江堰市青城山镇青城山路青城山前山景区建福宫外游客中心片区",
+      "address_en": "Mount Qingcheng Front Gate Visitor Center Area, Qingchengshan Town, Dujiangyan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.djy517.com/",
+      "sources": [
+        "https://www.djy517.com/",
+        "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "青城山全程多陡峭石阶，严禁携拉杆箱登山，请务必在山下游客中心完成寄存后再检票进山。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青城山前山官方游客中心，提供登山前大件行李寄存、护照票务与跨景区直通车",
+      "intro_short_en": "Official Mount Qingcheng visitor center for pre-hike luggage storage & scenic shuttles.",
+      "intro_long_zh": "位于青城山前山景区入口处的官方游客服务中心，衔接青城山快铁站摆渡观光车终点，为上午游都江堰、下午登青城山的串联游客提供大件行李箱寄存、外籍护照实名检票人工协助、导览咨询及返程景区直通车接驳。",
+      "intro_long_en": "Positioned at the entrance plaza of UNESCO-listed Mount Qingcheng (Front Mountain), this official visitor center provides secure baggage storage before climbing stone mountain trails, foreign-passport ticket activation desks, and official direct shuttle buses linking Dujiangyan Irrigation System and Panda Valley.",
+      "services_zh": "登山前大件行李寄存、外籍护照实名票务核验、索道状态播报与都江堰跨景区直通车接驳",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_scenic_visitor_center",
+      "city": "dujiangyan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "都江堰景区离堆大门官方游客中心（多语种入境服务与行李寄存处）",
+      "name_en": "Dujiangyan Scenic Area Main Gate Official Visitor & Luggage Storage Center",
+      "aliases_zh": [
+        "都江堰景区游客中心",
+        "离堆公园大门行李寄存与多语种服务台"
+      ],
+      "aliases_en": [
+        "Dujiangyan Irrigation System Visitor Service & Locker Center"
+      ],
+      "address_zh": "四川省成都市都江堰市公园路都江堰景区离堆大门入口广场（游客中心）",
+      "address_en": "Lidui Main Gate Plaza, Gongyuan Road, Dujiangyan City, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+        ]
+      },
+      "official_url": "https://www.djy517.com/",
+      "sources": [
+        "https://www.djy517.com/",
+        "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若计划采用省力的“秦堰楼（6号门）上山俯瞰鱼嘴、一路下坡从离堆大门出园”经典路线，可先在离堆大门游客中心存箱后再打车5分钟至秦堰楼入园。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "都江堰景区正门官方游客中心，配备多语种智能翻译、护照换票与行李寄存",
+      "intro_short_en": "Official Dujiangyan Main Gate visitor center with multilingual & luggage services.",
+      "intro_long_zh": "位于离堆大门广场的都江堰景区官方游客中心，面向海内外入境游客配备多语种智能翻译终端、外籍护照购换票专窗、多语种语音导览器租赁、应急医务室及大件行李寄存服务，方便从成都犀浦乘快铁一日游旅客轻装入园。",
+      "intro_long_en": "Situated at the Lidui Main Gate plaza of the UNESCO-listed Dujiangyan Irrigation System, this official visitor center features AI multilingual translation terminals, foreign-passport ticketing windows, multilingual audio-guide rentals, first-aid support, and large-luggage storage for day-trippers from Chengdu.",
+      "services_zh": "外籍护照门票人工核验、多语种智能翻译与讲解器租借、大件行李寄存及应急医疗点",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_djy_dujiangyan_station",
       "city": "dujiangyan",
       "category": "hub",
@@ -188,13 +546,171 @@
         "Despite the name, Lidui Park Station is closer to the irrigation works and Selfie Panda; use Dujiangyan Station as an easy backup when Lidui trains sell out.",
         "Depart Chengdu from Xipu Station (Metro Lines 2 & 6) for the fastest ~25-minute ride."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.95906,
+          "lng": 103.636542
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5312688",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_sunac_land_shows",
+      "city": "dujiangyan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "成都融创乐园（巴蜀三国马秀与大型冰舞剧场主题乐园）",
+      "name_en": "Chengdu Sunac Land (Bashu Theme Park, Equestrian Stunt & Ice Theatre)",
+      "aliases_zh": [
+        "都江堰融创主题乐园"
+      ],
+      "aliases_en": [
+        "Sunac Theme Park Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市玉堂街道至臻路成都融创文旅城园区",
+      "address_en": "Zhizhen Road Sunac Cultural Tourism City, Yutang Subdistrict, Dujiangyan, Chengdu",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202410/t20241021_955787.html",
+        "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距南桥片区约15分钟车程，适合亲子家庭安排半日至一日游乐与室内看秀。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "融合三国古战马实景特技秀、室内冰舞剧场与夜游巡游的巴蜀主题乐园",
+      "intro_short_en": "Sichuan-themed amusement park staging Three Kingdoms horse stunt shows & ice musicals.",
+      "intro_long_zh": "成都融创乐园坐落于都江堰青城山麓，设置天府耍都、蜀汉风云、藏羌秘境等六大主题区，除大型游乐设施外，核心看点涵盖三国实景马秀剧场、室内大型冰上音乐舞剧及节假日夜间光影花车与非遗火龙铁花演艺。",
+      "intro_long_en": "Set at the foot of Mount Qingcheng in Dujiangyan, Chengdu Sunac Land features six Sichuan- and Three Kingdoms-themed zones highlighted by live equestrian battle-stunt amphitheatre shows, an indoor figure-skating musical theatre,飛行 cinema rides, and holiday evening light parades.",
+      "booking": "recommended",
+      "booking_channel_zh": "“成都融创文旅城”官方微信小程序或乐园售票窗口购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_sunac_mall",
+      "city": "dujiangyan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "成都融创茂（都江堰大型商业购物中心）",
+      "name_en": "Chengdu Sunac Mall (Dujiangyan Flagship Shopping Complex)",
+      "aliases_zh": [
+        "都江堰融创茂购物中心"
+      ],
+      "aliases_en": [
+        "Dujiangyan Sunac Shopping Mall"
+      ],
+      "address_zh": "四川省成都市都江堰市玉堂街道至臻路成都融创文旅城（成都融创茂）",
+      "address_en": "Zhizhen Road, Yutang Subdistrict, Dujiangyan City, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202410/t20241021_955787.html",
+        "https://www.sctyzx.gov.cn/cd/202508/54317689.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可乘都江堰M-TR旅游客运专线直达融创站，场内汇集品牌零售与休闲餐饮。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "都江堰最大全业态现代商业综合体，汇聚冰雪户外装备与熊猫文创名品",
+      "intro_short_en": "Dujiangyan's largest modern shopping mall featuring skiwear, panda gifts & dining.",
+      "intro_long_zh": "位于青城山与都江堰两大景区之间的成都融创茂，是都江堰规模最大的现代商业购物中心，无缝连通室内滑雪场，集结国内外运动户外品牌、大熊猫主题潮玩文创店、大型商超与多元餐饮，满足全天候一站式购物补给需求。",
+      "intro_long_en": "Positioned between Mount Qingcheng and the Dujiangyan Irrigation System, Chengdu Sunac Mall is Dujiangyan's largest full-service shopping complex, directly linked to the indoor ski dome and housing sportswear brands, giant-panda creative boutiques, supermarkets, and family services.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_w37t_qingcheng_bus",
+      "city": "dujiangyan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青城山站公交车场1号站台",
+      "name_en": "Qingchengshan Station Bus Platform 1",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青城山站出站左转约100米公交车场1号站台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.eco.gov.cn/news_info/49797.html",
+      "sources": [
+        "https://www.eco.gov.cn/news_info/49797.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "去青城山景区停车场可核101路。",
+      "intro_short_en": "Check bus 101 to the scenic area car park.",
+      "intro_long_zh": "2021年青城前山攻略列青城山站出站左转约100米公交车场1号站台，可查101路往景区停车场。请先确认现行站台与线路。",
+      "intro_long_en": "The 2021 guide to Front Qingcheng Mountain lists platform 1 about 100 m left of Qingchengshan Station’s exit for bus 101 to the scenic car park. Confirm the current stop and route.",
+      "services_zh": "去青城山景区停车场可核101路。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -588,7 +1104,18 @@
         "Skip unlicensed touts outside the station—use official shuttles, Bus 101, or ride-hailing.",
         "Book return trains to Chengdu Xipu ahead on weekends."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.894758,
+          "lng": 103.604897
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7267794",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

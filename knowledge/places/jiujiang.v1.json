@@ -1,0 +1,772 @@
+{
+  "version": "g2c-places.1",
+  "city": "jiujiang",
+  "places": [
+    {
+      "id": "pl_jiujiang_donglin_temple_giant_buddha",
+      "city": "jiujiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "庐山东林寺与东林大佛（佛教净土宗祖庭与48米鎏金阿弥陀佛）",
+      "name_en": "Donglin Temple (Birthplace of Pure Land Buddhism) & 48m Donglin Giant Buddha",
+      "aliases_zh": [
+        "东林寺",
+        "东林大佛（净土苑）"
+      ],
+      "aliases_en": [
+        "Donglin Monastery Jiujiang",
+        "Donglin Big Buddha"
+      ],
+      "address_zh": "江西省九江市濂溪区赛阳镇庐山西麓（祖庭东林寺；东林大佛净土苑位于庐山市温泉镇，两处车程约25分钟）",
+      "address_en": "Saiyang Town (Ancestral Donglin Temple) & Wenquan Town (Donglin Giant Buddha), Western/Southern Lushan Foothills, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "濂溪区 / 庐山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://whc.unesco.org/en/list/778/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/778/",
+      "sources": [
+        "https://whc.unesco.org/en/list/778/",
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【着装红线切记】夏季游九江务必穿长裤（长过脚踝）和有袖上衣、包趾鞋前往，否则在入口处会被礼貌劝阻或需借围裙遮挡；两处相距约20公里（非同一大门），打车导航务必看清“东林寺（赛阳）”还是“东林大佛（温泉镇）”。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:00（约16:30停止进入；注意东林大佛净土苑通常每周一闭苑维护，出发前请核实）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "两处均零门票全免费开放、门前免费领清香（严守庄严着装规定方可入内）",
+        "booking_url": null
+      },
+      "intro_short_zh": "东晋高僧慧远创立、影响日本净土真宗的1600年净土宗祖庭",
+      "intro_short_en": "Founded in 386 CE as the global cradle of Pure Land Buddhism—completely free and non-comm…",
+      "intro_long_zh": "始建于东晋太元十一年（386年）的庐山西麓东林寺，由高僧慧远大师创建并结白莲社，与陶渊明、陆修静留下“虎溪三笑”千古佳话，更是汉传佛教净土宗及日本净土宗、净土真宗共同尊奉的世界级祖庭（鉴真东渡曾携东林教义赴日）。距老寺约25分钟车程的温泉镇东林大佛（净土苑），则沿恢宏唐代中轴线层层抬升900余级台阶，托起通高48米（用了48公斤黄金贴金）的阿弥陀佛圣像，两处皆零门票、零商业叫卖",
+      "intro_long_en": "Established in 386 CE by Master Huiyuan at the western foot of Mount Lu, Donglin Monastery is the ancestral birthplace of Pure Land Buddhism—revered across China, Japan, and East Asia and famed for the 'Three Laughs at Tiger Brook' parable. Roughly 25 minutes south rises its sister sanctuary, the 48-meter-tall gilded Donglin Giant Buddha atop sweeping Tang-style staircases. Both sites remain 100% free of admission fees or commercial hawking.",
+      "visit_minutes": 180,
+      "best_time_zh": "避开周一（东林大佛例行维护日）；春秋晴朗清晨登949级台阶仰望金佛背靠庐山云雾最为震撼",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_first_peoples_hospital",
+      "city": "jiujiang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "九江市第一人民医院（生命活水医院·24小时应急医疗联络点）",
+      "name_en": "Jiujiang No. 1 People's Hospital / Water of Life Hospital (24h Emergency Contact)",
+      "aliases_zh": [
+        "九江生命活水医院",
+        "九江市第一人民医院活水院区与八里湖总院"
+      ],
+      "aliases_en": [
+        "Jiujiang First People's Hospital"
+      ],
+      "address_zh": "江西省九江市浔阳区塔岭南路48号（活水院区老城核心） / 八里湖新区八里湖东路77号（八里湖总院）",
+      "address_en": "48 Taling South Rd (Downtown Huoshui Campus) / 77 Balihu East Rd (Balihu Main Campus), Jiujiang, Jiangxi",
+      "address_source": "official",
+      "district_zh": "浔阳区 / 濂溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chictr.org.cn/hvshowproject.html?id=264705&v=1.0"
+        ]
+      },
+      "official_url": "https://www.jiujiang.gov.cn/",
+      "sources": [
+        "https://www.chictr.org.cn/hvshowproject.html?id=264705&v=1.0",
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开双院区地址与急救联络电话（120 / 0792-8999888），实际诊疗请遵执业医师指导。",
+      "subcategory": "visitor_center",
+      "hours_zh": "两院区急诊24小时开诊（全国医疗急救电话：120；院方公开总机/总值班：0792-8999888 / 0792-8582052）",
+      "hours_source": "https://www.jiujiang.gov.cn/",
+      "intro_short_zh": "始创于1893年的九江龙头公立三级甲等综合医院，提供双院区24小时官方急诊联络…",
+      "intro_short_en": "Founded in 1893, Jiujiang's leading Grade-3A public general hospital listed strictly as a…",
+      "intro_long_zh": "前身为1893年创办的“生命活水医院”，现为九江地区规模最大的公立三级甲等综合医院，在老城南湖畔（塔岭南路48号活水院区，紧邻远洲喜来登酒店）与八里湖新区（八里湖东路77号）均设大型院区（注：庐山山顶牯岭镇亦设有庐山市人民医院牯岭院区做山上初级急救）。外籍旅客紧急就医请拨打120并持护照原件与保险单挂号。本条目仅提供公开目录信息，一切医疗决策由执业医师现场决定。",
+      "intro_long_en": "Tracing its heritage to the 1893 Water of Life Hospital, Jiujiang No. 1 People's Hospital operates major Grade-3A emergency campuses right in historic downtown (48 Taling South Rd, minutes from Sheraton Jiujiang) and Balihu New District (77 Balihu East Rd). Bring your physical passport and travel insurance; dial 120 for emergency dispatch or +86 792 899 9888. Strictly public directory data—zero clinical or medication advice.",
+      "services_zh": "百年公立三甲医院24小时急诊与庐山/江湖旅行应急医疗联络（非诊疗名录信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_hampton_by_hilton_changhong",
+      "city": "jiujiang",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "九江长虹大道希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Jiujiang Changhong Avenue",
+      "aliases_zh": [
+        "九江火车站长虹大道希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton by Hilton Jiujiang Downtown"
+      ],
+      "address_zh": "江西省九江市浔阳区长虹大道（近九江火车站与万达商圈主干道）",
+      "address_en": "Changhong Ave (near Jiujiang Railway Station corridor), Xunyang District, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "浔阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/zh-hant/hotels/jiuldhx-hampton-jiujiang-changhong-avenue/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hant/hotels/jiuldhx-hampton-jiujiang-changhong-avenue/",
+      "sources": [
+        "https://www.hilton.com/zh-hant/hotels/jiuldhx-hampton-jiujiang-changhong-avenue/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可通过希尔顿荣誉客会App预订并积分，持护照原件快速办理入住。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "九江主轴长虹大道上的希尔顿欢朋门店，极近九江火车站",
+      "intro_short_en": "Well-situated Hilton-brand hotel on Changhong Avenue near Jiujiang Railway Station",
+      "intro_long_zh": "坐落于九江市区交通动脉长虹大道，紧邻九江火车站，驱车前往庐山交通索道、东林寺或浔阳江畔均在15-25分钟圈内。延续希尔顿欢朋国际标准床品、免费自助热早餐与24小时健身洗衣房，适合注重干净高效与高性价比的自由行国际旅客。",
+      "intro_long_en": "Positioned along Jiujiang's central Changhong Avenue minutes from Jiujiang Railway Station, this Hampton by Hilton property offers consistent international bedding, complimentary hot breakfast buffets, and guest laundry rooms ideal before or after a multi-day trek on Mount Lu.",
+      "star": 4,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_kuling_villa_walk_lushan_cinema",
+      "city": "jiujiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "牯岭云端万国别墅漫步与《庐山恋》吉尼斯老影院怀旧观影体验",
+      "name_en": "Kuling Cloud-Town Villa Architecture Walk & Guinness-Record 'Romance on Lushan' Cinema",
+      "aliases_zh": [
+        "庐山恋电影院观影",
+        "牯岭镇近代历史别墅群漫步"
+      ],
+      "aliases_en": [
+        "Lushan Lian Cinema & Kuling Heritage Villa Walk"
+      ],
+      "address_zh": "江西省九江市庐山市牯岭镇河西路与东谷长冲河历史别墅街区（庐山恋电影院位于牯岭东谷）",
+      "address_en": "East Valley Villa Quarter & Hexi Rd, Guling Town (atop Mount Lu, inside Lushan Scenic Area), Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "庐山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://whc.unesco.org/en/list/778/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/778/",
+      "sources": [
+        "https://whc.unesco.org/en/list/778/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "即便不懂中文对白，在百年老教堂影院看半小时1980年代胶片质感的庐山风光亦极具时代情怀。",
+      "subcategory": "architecture_tour",
+      "hours_zh": "别墅林荫街区全天可漫步；庐山恋电影院通常09:00-21:00每日多场循环放映",
+      "hours_source": null,
+      "intro_short_zh": "漫步百年雪松掩映的18国风格花岗岩山居别墅群，走进创吉尼斯世界纪录、40余年只…",
+      "intro_short_en": "Stroll misty cedar-lined lanes past 19th-century stone villas in 18 global styles",
+      "intro_long_zh": "19世纪末英籍传教士李德立按英文“Cooling（清凉）”谐音命名“牯岭（Kuling）”，在海拔千米的庐山东谷溪畔兴建了英式都铎、美式回廊、哥特教堂等600余栋编号就地取材的青石红顶别墅，赛珍珠（诺奖得主，《大地》作者）童年与盛年长期在此生活写作。",
+      "intro_long_en": "Named 'Kuling'—a pun on 'cooling'—in the 1890s, Mount Lu's East Valley preserves over 600 numbered granite summer villas built in British, American, French, and German vernacular styles (including Nobel laureate Pearl S. Buck's longtime family cottage). Cap a cedar-shaded walk at the historic 1897 chapel-turned-Lushan Lian Cinema",
+      "booking": "none",
+      "booking_channel_zh": "庐山恋电影院现场售票窗口或“一机游庐山”购观影票（约30-40元）；东谷石板街别墅外观漫步免费",
+      "duration_minutes": 150,
+      "language_support": false,
+      "price_cny": 35,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_lushan_airport",
+      "city": "jiujiang",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "九江庐山机场（JIU）",
+      "name_en": "Jiujiang Lushan Airport (JIU)",
+      "aliases_zh": [
+        "九江机场",
+        "马回岭庐山机场"
+      ],
+      "aliases_en": [
+        "Lushan Airport",
+        "Jiujiang Airport JIU"
+      ],
+      "address_zh": "江西省九江市柴桑区岷山乡与马回岭镇交界处（距九江市区约33公里，距庐山南山换乘中心约10公里）",
+      "address_en": "Minshan & Mahuiling border (~33 km SW of downtown Jiujiang, ~10 km from Lushan South Gate), Chaisang District, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "柴桑区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jiujiang.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "支线机场航班非全天候密集排布，请按当日实际起降时刻提前1.5-2小时到场值机。",
+      "hub_type": "airport",
+      "code": "JIU",
+      "terminals": null,
+      "to_city_zh": [
+        "打车前往庐山南山换乘中心或东林大佛仅约15-20分钟，前往庐山交通索道下站约25分钟，前往九江市中心约40分钟（配套航班时段有机场大巴往返市区）"
+      ],
+      "to_city_en": [
+        "Just ~15–20 min by taxi to Lushan South Gate or Donglin Giant Buddha, ~25 min to Lushan Cableway, and ~40 min to downtown Jiujiang"
+      ],
+      "foreigner_tips_zh": [
+        "开通北京、上海、深圳、成都、西安、海口等部分干线航点；若无匹配航班，飞抵南昌昌北国际机场（KHN，在九江与南昌正中间！）打车或空铁联运至庐山仅约1小时，航班选择多十倍"
+      ],
+      "foreigner_tips_en": [
+        "Offers select domestic flights from Beijing, Shanghai, Shenzhen, and Chengdu; for far wider flight schedules, fly into Nanchang Changbei International Airport (KHN), located barely 1 hour south of Mount Lu!"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_lushan_railway_station",
+      "city": "jiujiang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "庐山站（京港高铁/武九高铁旗舰大站·距庐山索道最近）",
+      "name_en": "Lushan Railway Station (Main HSR Megahub Nearest Lushan Cableway)",
+      "aliases_zh": [
+        "庐山高铁站",
+        "九江柴桑庐山站"
+      ],
+      "aliases_en": [
+        "Lushan HSR Station Jiujiang"
+      ],
+      "address_zh": "江西省九江市柴桑区柴桑南路396号（东站房/西站房高架候车，距庐山交通索道下站仅约10-15分钟车程）",
+      "address_en": "396 Chaisang South Rd (~10–15 min drive from Lushan Cableway Lower Station), Chaisang District, Jiujiang, Jiangxi",
+      "address_source": "official",
+      "district_zh": "柴桑区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若下一站前往景德镇或婺源，可同时在12306比对“九江站”与“庐山站”发往“景德镇北站”（最快约55分钟）的车次。",
+      "hub_type": "rail",
+      "code": "LSG",
+      "terminals": null,
+      "to_city_zh": [
+        "出站乘旅游专线车或打车约10-15分钟（约20元）即达“庐山交通索道下站”（最快上山通道）或东林寺",
+        "打车前往九江市中心南湖/浔阳楼约25-30分钟"
+      ],
+      "to_city_en": [
+        "Closest rail hub to Mount Lu: just a 10–15 min taxi or shuttle (~20 CNY) to the Lushan Cableway Lower Station (reaching hilltop Kuling Town in 7 min) or Donglin Temple",
+        "Taxi to downtown Jiujiang (Nanhu Lake / Xunyang Pavilion) takes ~25–30 min"
+      ],
+      "foreigner_tips_zh": [
+        "经京港（安九）、武九、昌九高铁，南昌西至庐山站最快约35-45分钟，武汉至庐山站约1.5小时，合肥至庐山站约1.5小时，深圳北/香港西九龙、上海虹桥、北京西均有直达G字头高速动车",
+        "注意：“庐山站”位于山下柴桑区（并非在山顶！），同时九江市区另有一座“九江站”（距长江边与景德镇方向动车更近），换乘勿混淆两站"
+      ],
+      "foreigner_tips_en": [
+        "Major G-train junction linking Nanchang West (~40 min), Wuhan (~1.5h), Hefei (~1.5h), Shanghai, Beijing, Shenzhen, and Hong Kong West Kowloon",
+        "Note: Lushan Station sits at the western foot of the mountain (not on the summit), while downtown Jiujiang has a separate 'Jiujiang Station' near the Yangtze waterfront"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_lushan_scenic_area",
+      "city": "jiujiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "庐山风景名胜区（UNESCO 世界文化遗产·牯岭云端别墅城与三叠泉）",
+      "name_en": "Mount Lu (Lushan National Park) UNESCO World Cultural Landscape",
+      "aliases_zh": [
+        "庐山",
+        "牯岭街",
+        "三叠泉",
+        "含鄱口与五老峰"
+      ],
+      "aliases_en": [
+        "Lushan Mountain",
+        "Mount Lushan",
+        "Kuling Town"
+      ],
+      "address_zh": "江西省九江市庐山市牯岭镇（常用入口为北山换乘中心、南山换乘中心及庐山交通索道下站）",
+      "address_en": "Guling Town (accessed via North Gate, South Gate, or Lushan Cableway Lower Station), Lushan City, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "庐山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/778/",
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=jiangxi&type=0"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/778/",
+      "sources": [
+        "https://whc.unesco.org/en/list/778/",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=jiangxi&type=0",
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【上山防晕车与省力攻略】盘山公路弯道近400个，易晕车旅客强烈建议从庐山站打车至“庐山交通索道下站”，仅7分钟即可凌空飞上山顶牯岭镇核心街区；山顶东西两线景点分散，必买山上观光车通票。",
+      "subcategory": "park",
+      "hours_zh": "景区全天开放（庐山交通索道及山上观光车通常07:30-18:30运营，美庐别墅等室内历史场馆约08:30-17:30，部分馆周一闭馆）",
+      "hours_source": "https://whc.unesco.org/en/list/778/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“一机游庐山”官方微信/支付宝小程序或换乘中心人工窗口凭护照实名购票（核心通票160元/7日有效；山上7日无限次观光车90元或交通索道往返120元另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "集千古诗词文脉、海拔千米云端万国别墅小镇“牯岭”与飞流三千尺瀑布于一身的中国首…",
+      "intro_short_en": "China's landmark UNESCO Cultural Landscape, crowning misty 1,100 m peaks with poetic wate…",
+      "intro_long_zh": "素有“匡庐奇秀甲天下”美誉的庐山北临长江、东濒鄱阳湖，是李白《望庐山瀑布》、苏轼“不识庐山真面目”等数千首古典名篇的诞生圣地。与其他名山大川截然不同的是，海拔1164米的山顶坐落着一整座生活气息浓郁的云端欧陆风情山城——牯岭镇，保存有英、美、德、法等18国风格的600余栋近代历史石头别墅（含美庐别墅、庐山会议旧址），串联起如琴湖花径、锦绣谷悬崖步道、含鄱口日出与落差155米的“三叠泉”飞瀑。",
+      "intro_long_en": "Inscribed by UNESCO in 1996 as a World Cultural Landscape rising between the Yangtze River and Poyang Lake, Mount Lu inspired centuries of classical Chinese poetry by Li Bai and Su Shi. Uniquely perched at 1,164 meters atop the mountain sits Kuling Town—a walkable cloud-top resort dotted with over 600 late-19th and early-20th-century stone villas in 18 international architectural styles, ringed by pine-clad cliffs, churning cloud seas",
+      "visit_minutes": 480,
+      "best_time_zh": "5-10月盛夏山顶均温仅22℃左右（中国近代四大避暑胜地之一）；11月上旬红枫银杏映衬近代石别墅极具油画感；冬季雾凇雪景亦绝美",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_lushan_yunwu_tea_quarter",
+      "city": "jiujiang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "牯岭正街·庐山云雾茶与梁义隆九江桂花茶饼老字号专营街",
+      "name_en": "Kuling Main Street Lushan Cloud-Mist Green Tea & Heritage Tea Biscuit Shops",
+      "aliases_zh": [
+        "庐山云雾茶专卖街",
+        "牯岭正街伴手礼街"
+      ],
+      "aliases_en": [
+        "Lushan Yunwu Tea Quarter"
+      ],
+      "address_zh": "江西省九江市庐山市牯岭镇牯岭正街（山上核心商业步行街，山下大中路亦有直营老号）",
+      "address_en": "Guling Main Street, Guling Town (atop Mount Lu) & Dazhong Rd (downtown Jiujiang), Jiangxi",
+      "address_source": null,
+      "district_zh": "庐山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.jiujiang.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.jiujiang.gov.cn/",
+      "sources": [
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "防坑贴士：庐山海拔千米导致茶树发芽晚，若3月初有人兜售所谓“庐山高山明前头采新茶”多为山下低海拔外地茶冒充，请认准带地理标志防伪标的正规品牌门店。",
+      "subcategory": "tea_and_specialty",
+      "hours_zh": "08:30-22:00",
+      "hours_source": null,
+      "intro_short_zh": "云端山城牯岭正街茶香四溢，可试饮选购条索披毫的地理标志“庐山云雾茶”与酥香九江…",
+      "intro_short_en": "Cloud-top tea boutiques on Kuling Main Street offering geo-certified Lushan Cloud-Mist al…",
+      "intro_long_zh": "常年每年近200天云雾缭绕、昼夜温差大的千米高山气候，造就了中国传统十大名茶之一“庐山云雾茶”条索粗壮显白毫、汤色清澈回甘持久的独特兰香品质。在山顶牯岭正街或山下市区正规老字号茶庄，一盏新泡庐山云雾茶配两枚小巧酥脆的中华老字号“九江桂花茶饼”，正是延续自宋代苏东坡笔下的浔阳雅致茶点绝配。",
+      "intro_long_en": "Shrouded in mountain fog nearly 200 days a year, Mount Lu's high-altitude terraces produce Lushan Yunwu (Cloud-Mist) Tea—one of China's Ten Famous Teas, prized for silvery down-covered leaves and a brisk, orchid-sweet finish. Reputable tea houses along Kuling Main Street invite travelers to taste fresh brews alongside crisp, bite-sized Jiujiang osmanthus-sesame tea cakes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_poyang_wucheng_migratory_birds",
+      "city": "jiujiang",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "鄱阳湖吴城候鸟小镇（全球98%越冬白鹤栖息地与“水上公路”）",
+      "name_en": "Poyang Lake Wucheng Migratory Bird Town & 'Water Highway'",
+      "aliases_zh": [
+        "永修吴城候鸟小镇",
+        "鄱阳湖国家级自然保护区大湖池观鸟点",
+        "永吴公路水上公路"
+      ],
+      "aliases_en": [
+        "Wucheng Birdwatching Town Poyang Lake",
+        "Yongwu Submerged Highway"
+      ],
+      "address_zh": "江西省九江市永修县吴城镇（鄱阳湖腹地半岛，经著名“永吴水上公路”大湖池段进入）",
+      "address_en": "Wucheng Town (reached via the seasonal Yongwu 'Water Highway' across Poyang Lake wetlands), Yongxiu County, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "永修县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.hkgstv.com/cms/wenlv/6220.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jiujiang.gov.cn/",
+        "https://www.hkgstv.com/cms/wenlv/6220.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【生态保护红线】鄱阳湖候鸟保护区全域严禁放飞无人机、严禁穿鲜艳红黄衣服闯入滩涂惊鸟或鸣笛。",
+      "subcategory": "park",
+      "hours_zh": "古镇街区全天开放；大湖池、常湖池、朱市湖生态观鸟点及保护区宣教馆通常08:00-17:30开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "吴城古镇街区及外围观鸟点免大门票（镇内观鸟接驳观光车或特定室内馆按现场公示购票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "每年冬季迎接全球近98%西伯利亚白鹤与数十万候鸟越冬的世界级湿地圣殿",
+      "intro_short_en": "One of Asia's greatest winter birding sanctuaries—hosting ~98% of the world's critically…",
+      "intro_long_zh": "位于赣江与修水汇入鄱阳湖交界处的千年古商埠吴城镇，是江西鄱阳湖国家级自然保护区核心驻地。每年秋冬湖水退去露出广袤苔草洲滩，来自西伯利亚的数千只极危白鹤（江西省鸟）、东方白鹳、白枕鹤与数万只小天鹅遮天蔽日在此栖息觅食，吸引全球BBC生态摄影师与观鸟者朝圣；镇上还留存吉安会馆、望湖亭及通往湖心的永吴公路大湖池漫水景观段。",
+      "intro_long_en": "Perched on a wetland peninsula deep inside Poyang Lake Nature Reserve, historic Wucheng Town transforms every November through February into one of Earth's premier birdwatching spectacles, welcoming roughly 98% of the global Siberian crane population alongside tens of thousands of tundra swans and Oriental white storks. Its approach road—the Yongwu 'Water Highway'—famously skims across seasonal floodwaters in early summer.",
+      "visit_minutes": 210,
+      "best_time_zh": "观越冬白鹤天鹅必选11月下旬-次年2月中旬清晨07:00-09:30或傍晚；强烈建议自备高倍双筒望远镜或长焦镜头",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_sheraton_hotel",
+      "city": "jiujiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "九江远洲喜来登酒店（原九江远洲国际大酒店·南湖国际五星旗舰）",
+      "name_en": "Sheraton Jiujiang Hotel",
+      "aliases_zh": [
+        "九江喜来登酒店",
+        "九江远洲国际大酒店"
+      ],
+      "aliases_en": [
+        "Sheraton Jiujiang",
+        "Yuanzhou International Hotel Jiujiang"
+      ],
+      "address_zh": "江西省九江市浔阳区南湖路116号（紧邻南湖与甘棠湖公园，近九江站与浔阳楼）",
+      "address_en": "116 Nanhu Rd (beside Nanhu & Gantang Lakes, near Jiujiang Station & Xunyang Pavilion), Xunyang District, Jiujiang, Jiangxi",
+      "address_source": "official",
+      "district_zh": "浔阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com.cn/hotels/jiusi-sheraton-jiujiang-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com.cn/hotels/jiusi-sheraton-jiujiang-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com.cn/hotels/jiusi-sheraton-jiujiang-hotel/overview/",
+        "https://hotel.liontravel.com/detail/cn-jiujiang-sheraton-jiujiang-(ex-smile-natural-international-hotel-jiujiang)?hotelCode=CNJIU002"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "上庐山轻装住1晚牯岭镇时，可将大件行李寄存在山下喜来登礼宾部（适合前后两晚连住客人）。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落九江老城南湖畔的万豪系国际五星旗舰，支持外卡与英语礼宾",
+      "intro_short_en": "Marriott's full-service five-star Sheraton overlooking Nanhu Lake in central Jiujiang",
+      "intro_long_zh": "坐落于浔阳区南湖路116号，推窗可揽南湖与甘棠湖双湖烟波、远眺庐山北麓轮廓。作为九江市区最具国际标准的万豪旗下喜来登酒店，不仅提供流畅的外籍护照入住、外卡预授权及英语礼宾叫车服务，步行即可逛烟水亭与大中路步行街，打车10分钟抵九江站或浔阳楼，25分钟抵庐山北山/索道口。",
+      "intro_long_en": "Overlooking leafy Nanhu Lake at 116 Nanhu Road in historic Xunyang District, Sheraton Jiujiang Hotel provides full Marriott Bonvoy international standards—English-speaking reception, major foreign credit card acceptance, indoor pool, and lake-view rooms—within 10 minutes of Jiujiang Station and the Yangtze River promenade, and 25 minutes from the Lushan Cableway.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_shizhongshan_poyang_confluence",
+      "city": "jiujiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "湖口石钟山景区（苏轼《石钟山记》原址·长江与鄱阳湖“江湖两色”奇观）",
+      "name_en": "Stone Bell Hill (Shizhongshan: Yangtze River & Poyang Lake Two-Color Confluence)",
+      "aliases_zh": [
+        "湖口石钟山",
+        "长江鄱阳湖交汇口石钟山"
+      ],
+      "aliases_en": [
+        "Shizhong Mountain Hukou",
+        "Mount Shizhong"
+      ],
+      "address_zh": "江西省九江市湖口县双钟镇登云路（距九江市区向东约30公里，过鄱阳湖大桥即达）",
+      "address_en": "Dengyun Rd, Shuangzhong Town (~30 km east of downtown Jiujiang across Poyang Lake Bridge), Hukou County, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "湖口县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.jiujiang.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "九江站打车或乘城际公交/动车至湖口站仅约20-35分钟，也可买石钟山+鞋山岛游船联票近距离穿行双色分界线。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:30（约17:00停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 49,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或线上平台购票（成人首道门票参考约45-49元，观江湖交汇游船按需另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "苏东坡月夜泛舟写下《石钟山记》的石灰岩临江孤山，登顶俯瞰浑黄长江与碧绿鄱阳湖“…",
+      "intro_short_en": "The storied limestone promontory from Su Shi's 1084 essay 'Record of Stone Bell Hill,' ov…",
+      "intro_long_zh": "扼守于鄱阳湖注入万里长江的湖口咽喉处，石钟山海拔虽仅数十米，却因山脚中空石灰岩溶洞受风浪撞击发出如洪钟噌吰声响，以及北宋大文豪苏轼元丰七年（1084年）亲临夜探写下千古名篇《石钟山记》而列入中国文化名山。立于悬崖之巅的“江天一览亭”，脚下正是黄褐色的滚滚长江干流与清澈碧绿的鄱阳湖出水拉出一道长达数里的双色分界奇观。",
+      "intro_long_en": "Guarding the exact bottleneck where Poyang Lake—China's largest freshwater lake—empties into the mighty Yangtze River 30 km east of downtown Jiujiang, hollow limestone cliffs here boom like bronze bells when waves strike their caverns, inspiring Song poet Su Shi's famous 1084 investigative essay. From the cliff-top pavilion, visitors witness a razor-sharp two-color seam dividing ochre Yangtze currents from clear jade lake waters.",
+      "visit_minutes": 120,
+      "best_time_zh": "夏秋晴朗午后光线充足时，“江湖两色”黄绿分界线对比度最高；距景德镇高铁亦顺路（九江—湖口—景德镇九景衢线）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_white_deer_grotto_academy",
+      "city": "jiujiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "白鹿洞书院（海内第一书院·宋代理学宗师朱熹讲学圣地）",
+      "name_en": "White Deer Grotto Academy (Bailudong Shuyuan)",
+      "aliases_zh": [
+        "庐山白鹿洞书院",
+        "中国四大书院之首"
+      ],
+      "aliases_en": [
+        "White Deer Cave Academy",
+        "Bailudong Confucian Academy"
+      ],
+      "address_zh": "江西省九江市庐山市五老峰南麓后屏山之南（距庐山市区/星子约10公里）",
+      "address_en": "Southern Foothills of Five Old Men Peaks, Lushan City, Jiujiang, Jiangxi",
+      "address_source": null,
+      "district_zh": "庐山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/778/",
+          "https://mus.museum.cn/museum/960c84e6-bc89-431c-9d19-909bb190a4a3"
+        ]
+      },
+      "official_url": "https://mus.museum.cn/museum/960c84e6-bc89-431c-9d19-909bb190a4a3",
+      "sources": [
+        "https://mus.museum.cn/museum/960c84e6-bc89-431c-9d19-909bb190a4a3",
+        "https://whc.unesco.org/en/list/778/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "动线提示：白鹿洞书院与秀峰、观音桥同处庐山南麓山下（庐山市星子方向），建议在下山日或包车环山日一并游览，勿从山顶牯岭镇专门折返。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:30（约17:00停止入园）",
+      "hours_source": "https://mus.museum.cn/museum/960c84e6-bc89-431c-9d19-909bb190a4a3",
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "持7日有效期内的庐山160元核心大门票可免费刷证入园；单独游览于景区窗口或“一机游庐山”购40元单点票",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于南唐（940年）、朱熹亲订教规影响东亚书院制度近千年的“中国四大书院之首…",
+      "intro_short_en": "Founded in 940 CE and revitalized by Neo-Confucian master Zhu Xi in 1179",
+      "intro_long_zh": "隐于庐山五老峰南麓古松参天、贯道溪潺潺的幽谷之中，白鹿洞书院并非“山洞”，而是因唐代李渤兄弟在此读书养白鹿得名。南唐升元四年（940年）建“庐山国学”，南宋淳熙六年（1179年）理学集大成者朱熹知南康军时主持重修并亲订《白鹿洞书院揭示》，成为此后八百年中国乃至朝鲜半岛、日本古代书院教育制度的典范母本。",
+      "intro_long_en": "Tucked inside a tranquil pine-and-stream valley beneath Lushan's Five Old Men Peaks (not an actual cave, despite its name honoring a Tang scholar's tame white deer), White Deer Grotto Academy became China's foremost center of higher learning after Neo-Confucian philosopher Zhu Xi rebuilt it in 1179. His academy charter shaped university ideals across China, Korea, and Japan for eight centuries.",
+      "visit_minutes": 90,
+      "best_time_zh": "清晨开园时古松掩映、溪声书韵极静谧，可与庐山南麓秀峰瀑布（李白诗原型地）串联半日游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jiujiang_xunyang_pavilion_pipa_riverfront",
+      "city": "jiujiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "浔阳楼、锁江楼与琵琶亭（九江长江诗酒文化滨江风光带）",
+      "name_en": "Xunyang Pavilion, Suojiang Pagoda & Pipa Pavilion Yangtze Waterfront",
+      "aliases_zh": [
+        "浔阳楼",
+        "白居易琵琶亭",
+        "浔阳江景区"
+      ],
+      "aliases_en": [
+        "Xunyang Tower Jiujiang",
+        "Pipa Pavilion Yangtze River"
+      ],
+      "address_zh": "江西省九江市浔阳区滨江东路908号（浔阳楼，沿长江滨江东路串联锁江楼塔与琵琶亭）",
+      "address_en": "908 Binjiang East Rd (along the Yangtze River promenade linking Suojiang Pagoda & Pipa Pavilion), Xunyang District, Jiujiang, Jiangxi",
+      "address_source": "official",
+      "district_zh": "浔阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.jiujiang.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jiujiang.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "三处之间骑共享单车或沿滨江漫步道散步吹江风非常惬意，距离九江站打车仅约10分钟。",
+      "subcategory": "history",
+      "hours_zh": "楼阁展馆通常08:30-17:30（部分夏秋旺季开设夜游延时开放；滨江江滩绿道全天24小时免费开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "各楼阁售票窗口现场购票或买浔阳江三景点联票（浔阳楼、琵琶亭单点票均约20元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "因《水浒传》宋江题反诗与白居易《琵琶行》“浔阳江头夜送客”传诵千年的万里长江诗…",
+      "intro_short_en": "Jiujiang's poetic Yangtze River promenade linking Water Margin's Xunyang Pavilion",
+      "intro_long_zh": "古称“浔阳”“江州”的九江坐拥152公里壮阔长江岸线。矗立于滨江东路的宋风四层“浔阳楼”因施耐庵《水浒传》中宋江醉酒题反诗、李逵劫法场名扬海内外，登顶凭栏可见浩荡江轮穿梭；沿江东行依次经过始建于明万历年间微倾不倒的“锁江楼宝塔”，以及纪念唐代大诗人白居易贬谪江州司马时写下千古长诗《琵琶行》的汉唐风飞檐“琵琶亭”，正对气势磅礴的九江公铁两用长江大桥落日。",
+      "intro_long_en": "Stretching along downtown Jiujiang's breezy Yangtze River embankment, this literary promenade links three storied landmarks: Song-style Xunyang Pavilion—immortalized in the classic novel Water Margin (Outlaws of the Marsh)—the 1586 Ming-dynasty Suojiang Brick Pagoda, and Pipa Pavilion beneath the great Yangtze Bridge, celebrating Tang poet Bai Juyi's 816 CE masterpiece 'Song of the Pipa Player.'",
+      "visit_minutes": 120,
+      "best_time_zh": "下午15:30至日落时分，先登浔阳楼远眺长江百舸争流，傍晚在琵琶亭江岸赏长江大桥落日与大桥亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

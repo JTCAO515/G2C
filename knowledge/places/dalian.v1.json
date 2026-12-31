@@ -160,7 +160,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.081665,
+          "lng": 121.999269
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5210918",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -212,7 +223,18 @@
       "services_zh": "三级甲等综合医院长春路院区地址导引、官方门户挂号入口与120急救电话提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.910079,
+          "lng": 121.611843
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30296190",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -267,7 +289,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.92857,
+          "lng": 121.6679
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q62030442",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -450,7 +483,18 @@
       "intro_short_en": "Dalian's premier instant tax-refund luxury mall with multilingual support and Visa.",
       "intro_long_zh": "位于西岗区五四路66号的高端商业综合体，汇聚国际奢华服饰、珠宝腕表、环球餐饮、溜冰场及百丽宫影城。2025年7月起成为大连首批离境退税及“即买即退”试点商场（首批34家商户授牌），配备多语种政策指引与外语服务保障。",
       "intro_long_en": "At 66 Wusi Road in Xigang District, Olympia 66 combines international luxury boutiques, dining, an ice rink, and Palace Cinema. Launching Dalian's instant tax-refund pilot in July 2025 with 34 inaugural tax-free stores, the mall provides multilingual refund guides, foreign-language staff, and Visa/UnionPay pre-authorization.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.906111,
+          "lng": 121.604444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16924953",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -841,6 +885,184 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_w29s_apple_olympia",
+      "city": "dalian",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "Apple 大连恒隆广场",
+      "name_en": "Apple Olympia 66 Dalian",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大连市西岗区五四路66号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "西岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.apple.com.cn/retail/olympia66dalian/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "恒隆广场设天才吧。",
+      "intro_short_en": "Genius Bar at Olympia 66.",
+      "intro_long_zh": "恒隆广场设天才吧。特殊营业时间可能暂停服务。",
+      "intro_long_en": "Genius Bar at Olympia 66. Service may pause during special hours.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_w29t_arrival_fx",
+      "city": "dalian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大连周水子机场到达厅外币兑换人工柜台",
+      "name_en": "Dalian Arrival Currency Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大连周水子国际机场到达厅外币兑换人工柜台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/dalian/2024/0520/2134.html",
+      "sources": [
+        "https://www.safe.gov.cn/dalian/2024/0520/2134.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "抵达后可询人民币零钱包。",
+      "intro_short_en": "Ask about small RMB notes in arrivals.",
+      "intro_long_zh": "抵达后可询人民币零钱包。请按现场指引核实服务。",
+      "intro_long_en": "Ask about small RMB notes in arrivals. Confirm service on site.",
+      "services_zh": "抵达后可询人民币零钱包。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_w29t_depart_fx",
+      "city": "dalian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "大连周水子机场出发厅外币兑换人工柜台",
+      "name_en": "Dalian Departure Currency Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大连周水子国际机场出发厅外币兑换人工柜台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/dalian/2024/0520/2134.html",
+      "sources": [
+        "https://www.safe.gov.cn/dalian/2024/0520/2134.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出发厅人工兑换服务有多语种牌价。",
+      "intro_short_en": "Check displayed rates at the staffed departure counter.",
+      "intro_long_zh": "出发厅人工兑换服务有多语种牌价。请按现场指引核实服务。",
+      "intro_long_en": "Check displayed rates at the staffed departure counter. Confirm service on site.",
+      "services_zh": "出发厅人工兑换服务有多语种牌价。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_w41s_nikon_shenzhou",
+      "city": "dalian",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康大连特约维修店（大连神州电器服务有限公司）",
+      "name_en": "Nikon Shenzhou Dalian Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大连市西岗区长江路良玖大厦816室",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "西岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "良玖大厦816室尼康特约店。",
+      "intro_short_en": "Nikon partner in room 816 of Liangjiu Building.",
+      "intro_long_zh": "良玖大厦816室尼康特约店。按神州电器服务公司名称核对。",
+      "intro_long_en": "Nikon partner in room 816 of Liangjiu Building. Look for Shenzhou service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

@@ -538,7 +538,18 @@
       "services_zh": "三级甲等公立综合医院导览与实名挂号指引；紧急情况请直拨120急救电话",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.661579,
+          "lng": 112.399016
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30261621",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -918,7 +929,18 @@
       "intro_short_en": "Registered specialty museum showcasing handcrafted Luoyang peony porcelain.",
       "intro_long_zh": "洛阳牡丹瓷博物馆为洛阳市官方名录备案的非国有博物馆，坐落于洛龙区牡丹宫，集中展示将传统白瓷烧造与洛阳牡丹造型结合的手工牡丹瓷艺术精品，适合欣赏并鉴选地道洛阳工艺伴手礼。",
       "intro_long_en": "Listed in Luoyang's official registered museum directory, the Peony Porcelain Museum in Luolong District showcases delicate handcrafted white porcelain sculpted into Luoyang's signature peonies—an authentic venue to appreciate local ceramic craft.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.643333,
+          "lng": 112.479167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q140796916",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

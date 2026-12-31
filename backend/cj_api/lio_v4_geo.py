@@ -372,6 +372,43 @@ def _build_full_city_meta_tables() -> tuple[dict[str, CityAdminMeta], dict[str, 
             {'zh': '伊宁', 'en': 'Yining', 'ja': '伊寧', 'ko': '이닝',
              'fr': 'Yining', 'es': 'Yining', 'ru': 'Инин', 'de': 'Yining'},
         ),
+        # Batch 8 (6 destination-level slugs mapping onto their GB/T 2260 prefecture city_keys)
+        (
+            'kaili',
+            'CN_522600',
+            {'zh': '凯里', 'en': 'Kaili', 'ja': '凱里', 'ko': '카일리',
+             'fr': 'Kaili', 'es': 'Kaili', 'ru': 'Кайли', 'de': 'Kaili'},
+        ),
+        (
+            'libo',
+            'CN_522700',
+            {'zh': '荔波', 'en': 'Libo', 'ja': '茘波', 'ko': '리보',
+             'fr': 'Libo', 'es': 'Libo', 'ru': 'Либо', 'de': 'Libo'},
+        ),
+        (
+            'moganshan',
+            'CN_330500',
+            {'zh': '莫干山', 'en': 'Moganshan', 'ja': '莫干山', 'ko': '모간산',
+             'fr': 'Moganshan', 'es': 'Moganshan', 'ru': 'Моганьшань', 'de': 'Moganshan'},
+        ),
+        (
+            'mohe',
+            'CN_232700',
+            {'zh': '漠河', 'en': 'Mohe', 'ja': '漠河', 'ko': '모허',
+             'fr': 'Mohe', 'es': 'Mohe', 'ru': 'Мохэ', 'de': 'Mohe'},
+        ),
+        (
+            'wudangshan',
+            'CN_420300',
+            {'zh': '武当山', 'en': 'Wudangshan', 'ja': '武当山', 'ko': '우당산',
+             'fr': 'Wudangshan', 'es': 'Wudangshan', 'ru': 'Уданшань', 'de': 'Wudangshan'},
+        ),
+        (
+            'mangshi',
+            'CN_533100',
+            {'zh': '芒市', 'en': 'Mangshi', 'ja': '芒市', 'ko': '망스',
+             'fr': 'Mangshi', 'es': 'Mangshi', 'ru': 'Манши', 'de': 'Mangshi'},
+        ),
     ):
         parent = by_key.get(ck)
         if parent is not None and dest_slug not in by_slug:

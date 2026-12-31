@@ -600,7 +600,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.921597,
+          "lng": 116.412104
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4881179",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -694,7 +705,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.933219,
+          "lng": 116.429592
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q9391393",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1126,9 +1148,9 @@
       "name_en": "National Museum of China Level 3 East Corridor Smart Lockers",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "北京市中国国家博物馆馆内三层东侧长廊休息区",
+      "address_zh": "北京市东城区东长安街16号中国国家博物馆馆内三层东侧长廊休息区智能存包柜",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1173,9 +1195,9 @@
       "name_en": "National Museum of China North Gate Bag Storage",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "北京市中国国家博物馆北门入口外地下一层",
+      "address_zh": "北京市东城区东长安街16号中国国家博物馆北门入口外东侧地下一层存包处",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1187,7 +1209,8 @@
       "official_url": null,
       "sources": [
         "https://www.chnmuseum.cn/cg/",
-        "https://www.chnmuseum.cn/zx/gbxw/202506/t20250619_271949.shtml"
+        "https://www.chnmuseum.cn/zx/gbxw/202506/t20250619_271949.shtml",
+        "https://www.chnmuseum.cn/zx/gbxw/202609/t20260923_282658.shtml"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1313,9 +1336,9 @@
       "name_en": "Beijing Department Store Tax Refund Service, Level 4",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "北京市东城区王府井大街北京市百货大楼四层会员中心",
+      "address_zh": "北京市东城区王府井大街255号北京市百货大楼四层会员中心退税服务点",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": "东城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1326,7 +1349,9 @@
       },
       "official_url": null,
       "sources": [
-        "https://www.beijing.gov.cn/ywdt/gqrd/202506/t20250606_4108066.html"
+        "https://www.beijing.gov.cn/ywdt/gqrd/202506/t20250606_4108066.html",
+        "https://www.beijing.gov.cn/ywdt/gqrd/202505/t20250527_4099736.html",
+        "https://french.beijing.gov.cn/beijing2022/gamesservice/olympicgifts/202103/t20210324_2318683.html"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1361,9 +1386,9 @@
         "王府井东安市场三层退税开单机"
       ],
       "aliases_en": [],
-      "address_zh": "北京市东城区王府井东安市场三层收款台旁",
+      "address_zh": "北京市东城区王府井大街138号东安市场三层收款台旁离境退税自助开单机",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": "东城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1375,7 +1400,8 @@
       "official_url": null,
       "sources": [
         "https://www.bjdch.gov.cn/ywdt/dcyw/202604/t20260408_4576956.html",
-        "https://www.beijing.gov.cn/ywdt/gqrd/202506/t20250606_4108066.html"
+        "https://www.beijing.gov.cn/ywdt/gqrd/202506/t20250606_4108066.html",
+        "https://cgj.beijing.gov.cn/xxgk/xzzfjgs/gcxx/gcxx/202010/P020250626575947071584.pdf"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1408,9 +1434,9 @@
       "name_en": "National Museum of China East Gift Shop",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "北京市中国国家博物馆二层东侧文创体验区",
+      "address_zh": "北京市东城区东长安街16号中国国家博物馆二层东侧文创体验区",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1422,7 +1448,8 @@
       "official_url": null,
       "sources": [
         "https://www.chnmuseum.cn/wc/wckj/202511/t20251108_277532.shtml",
-        "https://www.chnmuseum.cn/zx/gbxw/202609/t20260923_282658.shtml"
+        "https://www.chnmuseum.cn/zx/gbxw/202609/t20260923_282658.shtml",
+        "https://www.chnmuseum.cn/cg/"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -1577,6 +1604,278 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_bj_beijing_w33r_changying",
+      "city": "beijing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "北京朝阳医院常营院区国际医疗部门诊",
+      "name_en": "Beijing Chaoyang Hospital Changying International Clinic",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市朝阳区东十里堡路3号院常营院区门诊楼5层西区",
+      "address_en": "West Wing, Floor 5, Outpatient Building, 3 Dongshilipu Road, Chaoyang, Beijing",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://rsj.beijing.gov.cn/xxgk/gkzp/202606/t20260611_4695706.html",
+        "https://wjw.beijing.gov.cn/xwzx_20031/jcdt/202408/t20240813_3772995.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际门诊位于五层西区，可咨询商保直付。",
+      "intro_short_en": "International outpatient and insurance enquiries in the west wing.",
+      "intro_long_zh": "国际门诊位于五层西区，可咨询商保直付。按常营院区预约核对，不保证保险支付。",
+      "intro_long_en": "International outpatient and insurance enquiries in the west wing. Check the campus and insurance eligibility.",
+      "services_zh": "国际门诊位于五层西区，可咨询商保直付。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bj_beijing_w33r_xinlongze",
+      "city": "beijing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "北京积水潭医院新龙泽院区国际医疗部门诊",
+      "name_en": "Beijing Jishuitan Hospital Xinlongze International Clinic",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市昌平区回龙观镇龙域环路38号院门诊楼二层C4、C5区",
+      "address_en": "C4 and C5, Floor 2, Outpatient Building, 38 Longyu Ring Road, Huilongguan, Changping, Beijing",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wjw.beijing.gov.cn/xwzx_20031/jcdt/202107/t20210709_2433188.html",
+        "https://wjw.beijing.gov.cn/xwzx_20031/jcdt/202206/t20220624_2751035.html",
+        "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261201_4961794.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际部门诊有独立诊区，可问商保身份核验。",
+      "intro_short_en": "Separate international clinic areas for commercial insurance enquiries.",
+      "intro_long_zh": "国际部门诊有独立诊区。商保直付患者按预约携有效身份证件原件和保险卡，到门诊护士站核验身份。按实际保单核实直付资格。",
+      "intro_long_en": "For a commercial insurance appointment, bring original valid ID and your insurance card to the international outpatient nursing station. Confirm direct billing with your insurer.",
+      "services_zh": "国际部门诊有独立诊区，可问商保身份核验。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bj_beijing_w33s_canal_post",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "北京大运河博物馆主题邮局",
+      "name_en": "Beijing Grand Canal Museum Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市通州区绿心路1号院5号楼北京大运河博物馆展陈大楼一层东侧主题邮局",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cpac.chinapost.com.cn/gg/report/2407/14690-1.htm",
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202312/t20231224_3508782.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "展陈大楼一层东侧的主题邮局。",
+      "intro_short_en": "Post office on the east side of the first floor.",
+      "intro_long_zh": "展陈大楼一层东侧的主题邮局。有古法凸版印刷明信片体验介绍。",
+      "intro_long_en": "Post office on the east side of the first floor. Ask about letterpress postcards.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bj_beijing_w33s_hongen_post",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "北京中轴线主题邮局",
+      "name_en": "Beijing Central Axis Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区豆腐池胡同23号宏恩观内北京中轴线主题邮局",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2403/26517-1.htm",
+        "https://www.chinapost.com.cn/cn/report/2504/22273-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宏恩观内设中轴线主题邮局。",
+      "intro_short_en": "Central Axis post office inside Hong’en Temple.",
+      "intro_long_zh": "宏恩观内设中轴线主题邮局。有北京城楼记忆明信片等文创。",
+      "intro_long_en": "Central Axis post office inside Hong’en Temple. Look for historic city gate postcards.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bj_beijing_w33s_season_post",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "二十四节气主题邮局",
+      "name_en": "Beijing Solar Terms Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区地安门外大街81号二层二十四节气主题邮局（什刹海边，北京中轴线与京杭大运河交汇处）",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hapost.chinapost.com.cn/cn/report/2604/1023-1.htm",
+        "https://www.chinapost.com.cn/cn/report/2504/22273-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "什刹海边的节气邮品和文创点。",
+      "intro_short_en": "Seasonal postal gifts by Shichahai.",
+      "intro_long_zh": "什刹海边的节气邮品和文创点。介绍列节气邮票冰箱贴。",
+      "intro_long_en": "Seasonal postal gifts by Shichahai. Ask about magnets featuring solar-term stamps.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bj_beijing_w37s_nikon_direct",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康北京直营店售后服务受理点",
+      "name_en": "Nikon Beijing Direct Store Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市朝阳区三里屯路19号三里屯太古里南区三层S3-30尼康直营店售后服务受理点",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+        "https://map.beijing.gov.cn/place?categoryId=lsjzbsxm&placeId=67db7c4f390fd0441a027f0b",
+        "https://www.nikon.com.cn/sc_CN/where_to_buy/nikon_store_bj.page?lang="
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "太古里南区三层尼康直营点。",
+      "intro_short_en": "Nikon service in Taikoo Li South.",
+      "intro_long_zh": "太古里南区三层尼康直营点。提供接机及简易维修咨询。",
+      "intro_long_en": "Nikon service in Taikoo Li South. Ask about intake and minor repairs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -6910,26 +7209,26 @@
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
         "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/",
         "https://s.visitbeijing.com.cn/attraction/101407",
-        "https://www.summerpalace-china.com"
+        "https://www.summerpalace.net.cn/visit.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",
-      "notes": null,
+      "notes": "官网全价票。4月1日至10月31日普通票30元、联票60元，11月1日至次年3月31日普通票20元、联票50元。园中园及减免另核。",
       "subcategory": "history",
       "hours_zh": "大门：旺季06:00-20:00（19:00停入）、淡季06:30-19:00（18:00停入）；园中园：旺季08:00-18:30（18:00停入）、淡季08:30-17:00（16:30停入），园中园周一闭馆（节假日除外）",
       "hours_source": "https://www.summerpalace-china.com",
       "ticket": {
         "booking": "recommended",
         "passport_required": true,
-        "price_cny": 60,
+        "price_cny": null,
         "closed_weekdays": [],
         "booking_channel_zh": "微信小程序“颐和园”/“畅游公园”或现场窗口",
-        "booking_url": "https://www.summerpalace-china.com"
+        "booking_url": "https://www.summerpalace.net.cn/visit.html"
       },
       "intro_short_zh": "沿昆明湖看皇家园林的山水布局",
       "intro_short_en": "Follow Kunming Lake through a former imperial garden.",
-      "intro_long_zh": "沿昆明湖看皇家园林的山水布局。从湖岸望向万寿山，再到长廊近看彩画和木构。",
-      "intro_long_en": "Follow Kunming Lake through a former imperial garden. Look up to Longevity Hill from the waterfront, then see the painted beams of the Long Corridor up close.",
+      "intro_long_zh": "从昆明湖看万寿山和长廊。购票前区分普通门票和含园中园的联票，60元只对应旺季全价联票。园中园还要核对开放日。",
+      "intro_long_en": "Walk along Kunming Lake for views of Longevity Hill and the Long Corridor. Full-price admission is CNY 30 in April–October and CNY 20 in November–March. The combined tickets are CNY 60 and 50 respectively. Check inner sites separately.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {

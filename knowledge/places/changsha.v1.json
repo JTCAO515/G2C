@@ -438,7 +438,18 @@
         "Some Zhangjiajie trains depart from Changsha Station's intercity side (Jintai Square) rather than Changsha South—check your ticket closely.",
         "Bring your original booking passport and use staffed inspection lanes if e-gates cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.1958,
+          "lng": 113.011
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11653156",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -495,7 +506,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.413094,
+          "lng": 112.831884
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q140129442",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -600,6 +622,188 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cs_changsha_w29s_ifs_advance",
+      "city": "changsha",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "长沙国金中心即买即退集中点",
+      "name_en": "Changsha IFS Advance Refund Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长沙市芙蓉区解放西路188号长沙国金中心",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "芙蓉区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202609/t20260906_34057554.html",
+        "https://www.apple.com.cn/retail/changsha/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国金中心设即买即退集中点。",
+      "intro_short_en": "Changsha IFS hosts an advance refund point.",
+      "intro_long_zh": "国金中心设即买即退集中点。在商场问具体柜台位置，逐店确认资格。",
+      "intro_long_en": "Changsha IFS hosts an advance refund point. Ask for the counter and check store eligibility.",
+      "services_zh": "国金中心设即买即退集中点。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cs_changsha_w33h_hunan_entry",
+      "city": "changsha",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "湖南省博物馆观众服务中心",
+      "name_en": "Hunan Museum Visitor Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长沙市湖南烈士公园西门入馆通道预检分流后观众服务中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/mtjj/202604/t20260413_33953438.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "公园西门经连廊到服务中心，之后才检票。",
+      "intro_short_en": "From the park west gate, use the covered walkway before ticket control.",
+      "intro_long_zh": "公园西门经连廊到服务中心，之后才检票。按预检分流指引到中心，再过闸到博物馆西广场安检。随行人员先确认入馆要求。",
+      "intro_long_en": "From the park west gate, use the covered walkway before ticket control. Follow pre-screening to the centre, then ticket gates and security at the west plaza.",
+      "services_zh": "公园西门经连廊到服务中心，之后才检票。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cs_changsha_w33h_xiang",
+      "city": "changsha",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "长沙南站湘遇长南·雷锋服务站",
+      "name_en": "Changsha South Lei Feng Service Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长沙南站候车大厅湘遇长南·雷锋服务站",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hunan.gov.cn/topic/kjbh/hmszfz/gzjxs8/szdt08/202610/t20261008_34076364.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "重点旅客可问轮椅接送，独行长者可问提示卡。",
+      "intro_short_en": "Ask about wheelchair assistance and travel reminders for older passengers.",
+      "intro_long_zh": "长沙南站候车大厅湘遇长南·雷锋服务站可问重点旅客轮椅接送预约。国庆报道列带娃旅客免费领防走失手环，独行长者可问提示卡。普通日期另核值班时段及库存。",
+      "intro_long_en": "At the Lei Feng desk in the waiting hall, ask about advance wheelchair assistance for eligible passengers. The holiday report lists free child safety bands and travel reminder cards for older travellers. Check current hours and availability.",
+      "services_zh": "重点旅客可问轮椅接送，独行长者可问提示卡。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cs_changsha_w41s_nikon_photo",
+      "city": "changsha",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康长沙特约维修店（摄影族摄影器材技术服务中心）",
+      "name_en": "Nikon Changsha Photography Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长沙市芙蓉区解放东路80号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "芙蓉区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "解放东路80号尼康特约店。",
+      "intro_short_en": "Nikon service on Jiefang East Road.",
+      "intro_long_zh": "解放东路80号尼康特约店。名录列摄影族摄影器材技术服务中心。",
+      "intro_long_en": "Nikon service on Jiefang East Road. Check the name 摄影族 on arrival.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -733,7 +937,8 @@
       "sources": [
         "https://enghunan.gov.cn/hneng/SP/sp2026/DepartureTaxRefund2026/DepartureTaxRefund2026Updates/202603/t20260305_34040175.html",
         "https://www.hunan.gov.cn/hnszf/hnyw/sy/hnyw1/202501/t20250128_33577410.html",
-        "https://www.hunan.gov.cn/topic/qdgj/nxkl/gzjxs/sz/202510/t20251017_33841725.html"
+        "https://www.hunan.gov.cn/topic/qdgj/nxkl/gzjxs/sz/202510/t20251017_33841725.html",
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202509/t20250928_33816027.html"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -741,10 +946,10 @@
       "subcategory": "tax_refund_mall",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "五一商圈湖南首家市内免税店与即买即退集中退税点",
-      "intro_short_en": "Wuyi Square department store hosting Hunan's first downtown duty-free & tax hub.",
-      "intro_long_zh": "位于五一商圈黄兴中路27号的长沙王府井百货为湖南官方指定“即买即退”集中退税点，其8层规划落址湖南首家市内免税店，销售全球名品及湖南特产、国潮文创、工艺品等便携消费品。",
-      "intro_long_en": "Located at No. 27 Huangxing Middle Road in Wuyi Square, Changsha Wangfujing is one of Hunan's official refund-upon-purchase hubs and home to Hunan's first downtown duty-free shop on 8F (for travelers departing by air or cruise within 60 days).",
+      "intro_short_zh": "五一商圈的王府井百货，内设市内免税店。",
+      "intro_short_en": "A department store in the Wuyi shopping area with a downtown duty-free shop.",
+      "intro_long_zh": "黄兴中路27号王府井百货八楼的长沙市内免税店于2025年9月26日亮相。办理离境退税请另找集中退付服务，核对适用门店、商品与手续。",
+      "intro_long_en": "The downtown duty-free shop opened on the eighth floor of Wangfujing at 27 Huangxing Middle Road in September 2025. For a departure tax refund, check the separate service desk, participating stores and required documents.",
       "location": null,
       "rank": null,
       "review": {
@@ -796,7 +1001,18 @@
       "intro_short_en": "Official museum & institute showcase for Hunan's heritage Xiang embroidery.",
       "intro_long_zh": "湖南湘绣博物馆设于湖南省湘绣研究所内，是国内首家系统展示湘绣历史与工艺的专业博物馆，可近距离欣赏双面全异绣等国家级非遗绝技并了解正宗湖湘刺绣工艺品，适合文化收藏型旅客探访。",
       "intro_long_en": "Located within the Hunan Embroidery Research Institute in Furong District, China's first dedicated Xiang embroidery museum showcases historic and contemporary masterworks—offering foreign visitors an authoritative window into authentic Hunan needlecraft.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.20185,
+          "lng": 113.00404
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137386083",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -908,7 +1124,18 @@
       "services_zh": "三甲公立医院国际医疗部地址导航与涉外实名预约指引；急救请直拨120",
       "needs_passport": true,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.21587,
+          "lng": 112.97855
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17163852",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

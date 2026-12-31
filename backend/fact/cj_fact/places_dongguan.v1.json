@@ -1,0 +1,843 @@
+{
+  "version": "g2c-places.1",
+  "city": "dongguan",
+  "places": [
+    {
+      "id": "pl_dongguan_agarwood_museum",
+      "city": "dongguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中国沉香文化博物馆（寮步莞香非遗地标）",
+      "name_en": "China Agarwood Culture Museum",
+      "aliases_zh": [
+        "东莞沉香文化博物馆",
+        "寮步香市博物馆"
+      ],
+      "aliases_en": [
+        "Dongguan Agarwood Museum",
+        "Guanxiang Culture Museum"
+      ],
+      "address_zh": "广东省东莞市寮步镇祥富路283号（香市文化旅游区香市公园旁）",
+      "address_en": "283 Xiangfu Rd (beside Xiangshi Park), Liaobu Town, Dongguan, Guangdong",
+      "address_source": "official",
+      "district_zh": "寮步镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dg.gov.cn/liaobu/"
+        ]
+      },
+      "official_url": "https://www.dg.gov.cn/liaobu/",
+      "sources": [
+        "https://www.dg.gov.cn/liaobu/",
+        "https://www.dg.gov.cn/liaobu/gk/xzcj/content/post_1705402.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "逢周一闭馆；馆后紧邻风景秀丽的香市公园与神仙脚印摩崖区域，可一并散步游览。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入馆）；逢周一闭馆（国家法定节假日除外）",
+      "hours_source": "https://www.dg.gov.cn/liaobu/",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费不免票，凭有效身份证件或护照现场登记核验入馆（团队参观建议提前预约）",
+        "booking_url": "https://www.dg.gov.cn/liaobu/"
+      },
+      "intro_short_zh": "由何镜堂院士主持设计的中国首座国字号沉香主题博物馆",
+      "intro_short_en": "Designed by Academician He Jingtang as China's premier museum dedicated to agarwood (oud)…",
+      "intro_long_zh": "极少有人知道，“香港（Fragrant Harbor）”之名正是源于明清时期东莞寮步盛产的名贵香料“莞香”先运抵寮步香市集散、再转运至尖沙咀与石排湾码头出口南洋与阿拉伯世界。由上海世博会中国馆总设计师何镜堂院士操刀的中国沉香文化博物馆，建筑造型宛如一方古朴精雕的巨型莞香香盒，馆内典藏清代宫廷乾隆御制金漆嵌象牙香盒及世界各地珍稀奇楠沉香，幽香氤氲、文化纵深极强。",
+      "intro_long_en": "Long before Dongguan became a global electronics workshop, its Liaobu market exported prized 'Guanxiang' agarwood downriver to ships at Tsim Sha Tsui—the very trade that gave Hong Kong ('Fragrant Harbor') its name. Designed by renowned architect He Jingtang to resemble a monumental carved incense box, China's first national agarwood museum displays Imperial Qing censers, rare Qinan oud specimens, and centuries-old Asian incense rituals.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日白天观展清凉静心，下午16:00出馆后打车10分钟恰好衔接同在寮步镇的“西溪古村”赏古村落日与水畔晚餐。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_art_toy_nancheng",
+      "city": "dongguan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国潮玩之都·鸿福路巨型LAURA地标与国贸城/汇一城X11旗舰商圈",
+      "name_en": "China Capital of Art Toys: Giant LAURA Landmark & X11 Flagship District (Hongfu Road CBD)",
+      "aliases_zh": [
+        "鸿福路12米LAURA篮球少女雕塑",
+        "民盈国贸城与海德汇一城潮玩商圈",
+        "X11潮玩集合店东莞旗舰"
+      ],
+      "aliases_en": [
+        "Dongguan Art Toy Capital CBD",
+        "Hongfu Road LAURA Statue & X11 Flagship"
+      ],
+      "address_zh": "广东省东莞市南城街道/东城街道鸿福路与东莞大道交汇处（海德·汇一城广场与民盈·国贸城，地铁2号线鸿福路站）",
+      "address_en": "Intersection of Hongfu Rd & Dongguan Ave (One Mall / Minying International Trade Center), Nancheng/Dongcheng CBD, Dongguan, Guangdong",
+      "address_source": null,
+      "district_zh": "南城街道 / 东城街道",
+      "nearest_metro": {
+        "station_zh": "鸿福路站",
+        "station_en": "Hongfu Road",
+        "line": "Line 2",
+        "exit": "E"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202411/22/WS6743e55ca310f1265a1cf671.html",
+          "https://www.dg.gov.cn/nancheng/"
+        ]
+      },
+      "official_url": "https://www.chinadaily.com.cn/a/202411/22/WS6743e55ca310f1265a1cf671.html",
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202411/22/WS6743e55ca310f1265a1cf671.html",
+        "https://www.dg.gov.cn/nancheng/",
+        "https://www.dggdjt.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "地铁2号线“鸿福路站”地下通道直连民盈·国贸城与海德·汇一城两大商业体及东莞洲际酒店；若想深入源头工厂展厅选品，可另行前往东北方向的“石排镇中国潮玩之都·潮玩中心”。",
+      "subcategory": "shopping_district",
+      "hours_zh": "户外LAURA潮玩雕塑广场全天开放；海德·汇一城与民盈·国贸城商场通常每日10:00-22:00（周五周六部分延长至22:30）",
+      "hours_source": null,
+      "intro_short_zh": "生产全国85%潮玩的“中国潮玩之都”城市客厅，打卡12米高篮球少女LAURA巨…",
+      "intro_short_en": "Urban showcase of Dongguan—officially 'China's Capital of Art Toys' producing ~85% of the…",
+      "intro_long_zh": "如今的东莞早已不仅是传统代工基地，更是官方认证的“中国潮玩之都”——中国近85%的潮流玩具以及全球约四分之一的动漫衍生品均诞生于东莞本土产业链（孕育出ToyCity、摩动核国风机甲、拼酷金属拼装等原创品牌及石排潮玩产业集群）。位于主城CBD地铁2号线鸿福路站上盖的海德·汇一城与民盈·国贸城双巨无霸商圈，街头矗立着12米高、怀抱篮球的东莞本土原创潮玩IP“LAURA（劳拉）”巨型雕塑",
+      "intro_long_en": "Producing nearly 85% of China's designer art toys and roughly a quarter of the world's animation collectibles, Dongguan proudly wears its official title as 'China's Capital of Art Toys.' That creative identity comes alive at the Hongfu Road CBD intersection (Metro Line 2)",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_banyan_tree_songshan_lake",
+      "city": "dongguan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "东莞松山湖悦榕庄",
+      "name_en": "Banyan Tree Dongguan Songshan Lake",
+      "aliases_zh": [
+        "松山湖悦榕庄酒店"
+      ],
+      "aliases_en": [
+        "Banyan Tree Songshan Lake"
+      ],
+      "address_zh": "广东省东莞市松山湖高新技术产业开发区湖岸路7号",
+      "address_en": "7 Hu'an Rd (Lakeshore Rd), Songshan Lake, Dongguan, Guangdong 523808",
+      "address_source": "official",
+      "district_zh": "松山湖园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.banyantree.com/china/dongguan"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/dongguan",
+      "sources": [
+        "https://www.banyantree.com/china/dongguan"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "酒店紧邻松山湖环湖绿道，住客可直接出门步入湖畔栈道散步或骑行；距深圳市区车程仅约40-50分钟，周末房源紧俏建议提前预订。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "隐于松山湖一线碧水与苍翠松林间的当代岭南园林奢华度假村",
+      "intro_short_en": "Guangdong's flagship Banyan Tree sanctuary on the shores of Songshan Lake",
+      "intro_long_zh": "东莞松山湖悦榕庄坐落于松山湖南岸静谧半岛湖岸路7号，将广府传统白墙黛瓦、锅耳山墙、长廊水院与现代极简度假美学融为一体。宽敞的湖景套房与临水别墅多配有户外私密泡池及亲水露台，无边际泳池直连浩渺松山湖面并可远眺对岸欧式建筑群轮廓，辅以招牌悦榕Spa、米其林星厨理念粤菜餐厅“白云”与东南亚风味“明月”餐厅，堪称珠三角城市微度假天花板。",
+      "intro_long_en": "Set on a tranquil lakeside peninsula at 7 Hu'an Road in Songshan Lake, Banyan Tree Dongguan Songshan Lake reinterprets classical Cantonese courtyard architecture—complete with wok-ear gables, lotus colonnades, and wooden boats—into an ultra-refined urban resort. Spacious suites and villas feature private outdoor soaking tubs overlooking the lake and distant European-style spires, complemented by an infinity pool, Banyan Tree Spa",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_gde_exhibition_center",
+      "city": "dongguan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广东现代国际展览中心（厚街国际名家具展与制造业会展门户）",
+      "name_en": "Guangdong Modern International Exhibition Center (GDE, Houjie)",
+      "aliases_zh": [
+        "厚街现代国际展览中心",
+        "国际名家具（东莞）展览会展馆"
+      ],
+      "aliases_en": [
+        "GDE Exhibition Center Dongguan",
+        "Famous Furniture Fair Dongguan Venue"
+      ],
+      "address_zh": "广东省东莞市厚街镇家具大道1号（S256省道与家具大道交汇处，地铁2号线展览中心站）",
+      "address_en": "1 Jiaju Ave (Furniture Ave), Houjie Town, Dongguan, Guangdong",
+      "address_source": "official",
+      "district_zh": "厚街镇",
+      "nearest_metro": {
+        "station_zh": "展览中心站",
+        "station_en": "Exhibition Center",
+        "line": "Line 2",
+        "exit": "B1"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.gde.cc/"
+        ]
+      },
+      "official_url": "https://www.gde.cc/",
+      "sources": [
+        "https://www.gde.cc/",
+        "https://www.dggdjt.com/",
+        "https://www.dg.gov.cn/houjie/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从香港西九龙乘高铁抵虎门站后站内换乘地铁2号线2站直达“展览中心站”，全程最快不到1小时即可从香港市区抵达展馆大厅，是国际买手效率最高的跨境采购动线。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "专业展会期间通常09:00-17:30开放（非展期主展馆闭馆布展；毗邻的9号馆名家居世博园常年日常营业）",
+      "hours_source": "https://www.gde.cc/",
+      "intro_short_zh": "“世界工厂”东莞对接全球供应链的旗舰会展地标，地铁2号线距虎门高铁站仅2站",
+      "intro_short_en": "Dongguan's massive manufacturing trade-fair complex in Houjie—just two Metro Line 2 stops…",
+      "intro_long_zh": "广东现代国际展览中心坐落于厚街镇家具大道核心，室内外展览总面积逾30万平方米，是见证东莞“世界工厂”制造实力与全球供应链枢纽地位的地标场馆。每年春秋两季举办的“国际名家具（东莞）展览会”连同全屋定制与机械智造大展吸引逾百个国家与地区的采购商",
+      "intro_long_en": "Spanning massive exhibition halls along Houjie's 5-kilometer Furniture Avenue, Guangdong Modern International Exhibition Center (GDE) anchors Dongguan's global B2B sourcing calendar—headlined each March and August by the International Famous Furniture Fair alongside precision machinery and smart-manufacturing expos",
+      "booking": "required",
+      "booking_channel_zh": "各专业国际贸易展会须在主办方官网/公众号凭名片与护照/身份证预先实名登记换取买家证（常年展贸馆名家居世博园散客可直接进入参观）",
+      "duration_minutes": 180,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_humen_garment_sourcing",
+      "city": "dongguan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "虎门富民时装城与黄河时装城服装商贸采购区",
+      "name_en": "Humen Fumin Fashion City & Garment Wholesale Sourcing District",
+      "aliases_zh": [
+        "虎门富民服装城",
+        "虎门黄河时装城",
+        "虎门服装批发市场商圈"
+      ],
+      "aliases_en": [
+        "Fumin Fashion City Humen",
+        "Humen Garment Wholesale Market"
+      ],
+      "address_zh": "广东省东莞市虎门镇银龙路24号（富民时装城）及虎门大道黄河时装城连片服饰商圈",
+      "address_en": "24 Yinlong Rd (Fumin Fashion City) & Humen Ave Garment District, Humen Town, Dongguan, Guangdong",
+      "address_source": "official",
+      "district_zh": "虎门镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dg.gov.cn/humen/yw/hmxw/content/post_4303541.html"
+        ]
+      },
+      "official_url": "https://www.dg.gov.cn/humen/yw/hmxw/content/post_4303541.html",
+      "sources": [
+        "https://www.dg.gov.cn/humen/yw/hmxw/content/post_4303541.html",
+        "https://www.dg.gov.cn/humen/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "富民时装城主打一手批发与拿版（单件零售需礼貌询问档主是否支持散卖“拿样”），黄河时装城部分楼层则对散客零售更友好；距虎门高铁站仅约3公里（打车约10分钟），距林则徐销烟池旧址步行仅约15分钟，可轻松顺游。",
+      "subcategory": "trade_mart",
+      "hours_zh": "专业批发档口多为早市至傍晚约08:30-18:00（黄河时装城商业零售楼层营业至约21:30；春节休市期除外）",
+      "hours_source": null,
+      "intro_short_zh": "享誉华南的“中国服装服饰名城”源头采购心脏，富民时装城与黄河时装城汇聚数千家快…",
+      "intro_short_en": "Southern China's historic fast-fashion apparel wholesale hub in central Humen",
+      "intro_long_zh": "虎门镇不仅以近代史迹闻名，更是改革开放以来崛起的“中国服装服饰名城”。以1993年创办的龙头专业市场“虎门富民时装城”及一街之隔的“黄河时装城”、大莹女装城为核心的平方英里商圈内，密集分布着数千家前店后厂的原创女装、韩版潮服、童装及面辅料批发档口。得益于虎门高铁站17分钟通达广深、约40分钟直联香港西九龙的交通优势，这里至今仍是粤港澳买手、东南亚客商与跨境电商卖家高频看版拿货的供应链宝地。",
+      "intro_long_en": "Alongside its Opium War monuments, Humen Town earned fame in modern China as a powerhouse of fast-fashion manufacturing. Centered on the landmark Fumin Fashion City (founded in 1993) and neighboring Huanghe Fashion Plaza, thousands of factory-direct booths showcase seasonal womenswear, streetwear, children's apparel, and textiles—attracting Hong Kong boutiques, Southeast Asian buyers",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_humen_railway_station",
+      "city": "dongguan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "虎门站（广深港高铁核心枢纽·换乘东莞地铁2号线与穗深城际）",
+      "name_en": "Humen Railway Station (Guangzhou–Shenzhen–Hong Kong HSR & Metro Line 2 Hub)",
+      "aliases_zh": [
+        "虎门高铁站",
+        "地铁虎门火车站",
+        "虎门北站（穗深城际）"
+      ],
+      "aliases_en": [
+        "Humen HSR Station"
+      ],
+      "address_zh": "广东省东莞市虎门镇白沙社区站北路1号（省道S256莞太路旁）",
+      "address_en": "1 Zhanbei Rd, Baisha Community, Humen Town, Dongguan, Guangdong",
+      "address_source": "official",
+      "district_zh": "虎门镇",
+      "nearest_metro": {
+        "station_zh": "虎门火车站",
+        "station_en": "Humen Railway Station",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.dggdjt.com/",
+        "https://gdjt.dg.gov.cn/xwzx/gzdt/content/post_4472270.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前往鸦片战争博物馆（林则徐销烟池/威远炮台）或虎门富民时装城，在虎门站下车打车仅需10-15分钟；前往南城/东城国贸CBD，直接在站内换乘地铁2号线至“鸿福路站”比高峰期打车更快捷准点。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_intercontinental",
+      "city": "dongguan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "东莞洲际酒店",
+      "name_en": "InterContinental Dongguan",
+      "aliases_zh": [
+        "民盈国贸中心东莞洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Dongguan by IHG"
+      ],
+      "address_zh": "广东省东莞市东城街道鸿福东路1号民盈·国贸中心T4栋（地铁2号线鸿福路站直达商圈）",
+      "address_en": "Tower T4, Minying International Trade Center, 1 East Hongfu Rd, Dongguan, Guangdong 523000",
+      "address_source": "official",
+      "district_zh": "东城街道 / 南城CBD交汇核心",
+      "nearest_metro": {
+        "station_zh": "鸿福路站",
+        "station_en": "Hongfu Road",
+        "line": "Line 2",
+        "exit": "E"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/dongguan/dgwho/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/dongguan/dgwho/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/dongguan/dgwho/hoteldetail",
+        "https://www.dggdjt.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "行政区划位于东城与南城交界的鸿福东路1号（常与南城鸿福路CBD并称），出酒店步行即达国贸城美食层与海德·汇一城LAURA潮玩雕塑。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "矗立于东莞第一高楼民盈·国贸中心城市综合体的IHG旗舰奢华酒店",
+      "intro_short_en": "Dongguan's premier downtown luxury business hotel inside the landmark Minying Internation…",
+      "intro_long_zh": "东莞洲际酒店坐落于城市中心大道与鸿福东路交汇处的摩天地标——民盈·国贸中心综合体T4塔楼，室内设计巧妙汲取可园岭南窗花与黄旗山山水意境。全景落地窗客房一面俯瞰繁华CBD天际线与12米巨型LAURA潮玩广场，一面远眺苍翠黄旗山城市公园；酒店地下直通民盈·国贸城购物中心与东莞地铁2号线“鸿福路站”，乘地铁约20-30分钟即可免堵车直达厚街广东现代国际展览中心或虎门高铁站。",
+      "intro_long_en": "Anchoring the landmark Minying International Trade Center in Dongguan's central business district, InterContinental Dongguan blends Lingnan garden motifs from nearby Keyuan with sleek international luxury overlooking Banner Mountain (Huangqishan) and the downtown skyline",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_keyuan_garden",
+      "city": "dongguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "可园博物馆（岭南四大名园之一）",
+      "name_en": "Keyuan Garden Museum (One of the Four Famous Classical Gardens of Lingnan)",
+      "aliases_zh": [
+        "东莞可园",
+        "岭南名园可园"
+      ],
+      "aliases_en": [
+        "Keyuan Garden",
+        "Dongguan Keyuan Museum"
+      ],
+      "address_zh": "广东省东莞市莞城街道可园路32号",
+      "address_en": "32 Keyuan Rd, Guancheng Subdistrict, Dongguan, Guangdong",
+      "address_source": "official",
+      "district_zh": "莞城街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dgkeyuan.org/",
+          "https://www.dgkeyuan.org/micro/article/1762.html"
+        ]
+      },
+      "official_url": "https://www.dgkeyuan.org/",
+      "sources": [
+        "https://www.dgkeyuan.org/",
+        "https://www.dgkeyuan.org/micro/article/1762.html",
+        "https://www.dg.gov.cn/zjdz/tj/content/post_3658897.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【闭馆日特别提醒】可园逢“周二”闭馆（周一正常开放！），恰好可与周一闭馆的虎门林则徐纪念馆或沉香文化博物馆错峰搭配；乘东莞地铁2号线至“天宝站”或“东城站”后换乘短途网约车约10分钟可达。",
+      "subcategory": "landmark",
+      "hours_zh": "平时09:00-17:30（17:00停止进园并清场）；国家法定节假日及寒暑假08:30-17:30；逢周二闭馆（法定节假日除外）",
+      "hours_source": "https://www.dgkeyuan.org/",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 8,
+        "closed_weekdays": [
+          2
+        ],
+        "booking_channel_zh": "散客无需提前预约，古建筑区现场购票8元/人（综合展馆区免费；15人及以上团体需提前3个工作日按官网指引报备）",
+        "booking_url": "https://www.dgkeyuan.org/"
+      },
+      "intro_short_zh": "与顺德清晖园、佛山梁园、番禺余荫山房并称“岭南四大名园”的清代咫尺山林杰作",
+      "intro_short_en": "Built in 1850 as one of Guangdong's Four Famous Lingnan Classical Gardens",
+      "intro_long_zh": "东莞可园始建于清道光三十年（1850年），为清代官至江西按察使的张敬修所筑。全园面积仅三亩三，却将住宅、客厅、别墅、庭院、花圃与书斋精妙揉合，创造出“咫尺山林”的立体空间——130余间亭台楼阁由环回曲折的回廊天桥上下贯通，“空处有景，疏处不虚”，登临最高处“邀山阁”可俯瞰莞城风貌。这里更曾资助培养了居巢、居廉兄弟，开创“撞水撞粉”技法，成为近代岭南画派的摇篮。",
+      "intro_long_en": "Constructed in 1850 by Qing scholar-general Zhang Jingxiu on a compact 2,200-square-meter plot, Keyuan Garden achieves an extraordinary maze of over 130 halls, skybridges, lotus ponds, and Manchurian-glass windows climbing up to the four-story Yaoshan Pavilion. Beyond its architectural ingenuity, Keyuan hosted artists Ju Chao and Ju Lian, making it the historic cradle of the Lingnan School of Chinese Painting.",
+      "visit_minutes": 90,
+      "best_time_zh": "周三至周日上午09:00-11:00入园清幽雅致，游毕步行数分钟即可在莞城振华路/中山路老街吃一碗正宗脆皮烧鹅濑粉。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_nanshe_ancient_village",
+      "city": "dongguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南社明清古村落（茶山八百年广府宗祠水乡）",
+      "name_en": "Nanshe Ming and Qing Ancient Village",
+      "aliases_zh": [
+        "茶山南社古村",
+        "南社古民居群"
+      ],
+      "aliases_en": [
+        "Nanshe Ancient Village"
+      ],
+      "address_zh": "广东省东莞市茶山镇南社村（近茶南路）",
+      "address_en": "Nanshe Village, Chashan Town, Dongguan, Guangdong",
+      "address_source": null,
+      "district_zh": "茶山镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dg.gov.cn/chashan/2019xb/zjcs/wlcs/lyjd/content/post_4249571.html"
+        ]
+      },
+      "official_url": "https://www.dg.gov.cn/chashan/2019xb/zjcs/wlcs/lyjd/content/post_4249571.html",
+      "sources": [
+        "https://www.dg.gov.cn/chashan/2019xb/zjcs/wlcs/lyjd/content/post_4249571.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距东莞火车站及东莞地铁2号线“茶山站”仅约4-5公里（出地铁打车约10分钟即达），非常适合与仅相距约15分钟车程的寮步西溪古村、中国沉香文化博物馆串联半日游。",
+      "subcategory": "landmark",
+      "hours_zh": "每日约08:30-22:00（夜间有古塘灯光景观，具体停止售票时间以景区现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口售票窗口现场购票或主流旅游平台购票（成人门票参考价30元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "珠三角保存最完整的八百年明清广府血缘古村落，30座镬耳山墙古祠堂与红砂岩古民居…",
+      "intro_short_en": "One of the Pearl River Delta's best-preserved 800-year-old Cantonese clan villages",
+      "intro_long_zh": "南社古村始建于南宋末年，距今逾800年历史，是珠江三角洲极为罕见的大规模原真性明清古建筑群落。全村围绕狭长中心水塘呈梳式布局，完整留存谢氏大宗祠、百岁公祠、资政第等30余座雕梁画栋的祠堂及250余栋青砖红砂岩古民居，高耸的广府镬耳山墙、精美的石湾陶塑脊饰与百年古榕倒映碧水之中，周末及节假日更有传统粤剧、茶山公仔非遗展演。",
+      "intro_long_en": "Founded in the Southern Song Dynasty over 800 years ago by the Xie clan, Nanshe preserves more than 30 ornate ancestral halls and 250 Ming- and Qing-dynasty red-sandstone and grey-brick residences arranged in traditional comb-like alleys around central lotus ponds. Towering wok-ear fire gables, Shiwan ceramic roof ridge sculptures, and ancient banyans make it Guangdong's quintessential living Cantonese heritage village.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午09:00-11:30或下午15:30至傍晚亮灯时分，水塘倒影与古祠光线极适合摄影。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_opium_war_museum",
+      "city": "dongguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鸦片战争博物馆（虎门林则徐销烟池旧址·海战博物馆·威远炮台）",
+      "name_en": "The Opium War Museum Complex (Lin Zexu Destruction Pools, Sea Battle Museum & Weiyuan Fort)",
+      "aliases_zh": [
+        "虎门销烟池旧址",
+        "海战博物馆与威远炮台",
+        "虎门林则徐纪念馆"
+      ],
+      "aliases_en": [
+        "Opium War Museum Humen",
+        "Sea Battle Museum & Weiyuan Battery"
+      ],
+      "address_zh": "林则徐销烟池旧址：东莞市虎门镇解放路113号；海战博物馆与威远炮台：虎门镇威远岛南面社区（虎门大桥桥底江畔）",
+      "address_en": "Lin Zexu Site: 113 Jiefang Rd, Humen Town; Sea Battle Museum & Weiyuan Fort: Weiyuan Island (beneath Humen Bridge), Humen Town, Dongguan, Guangdong",
+      "address_source": "official",
+      "district_zh": "虎门镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html"
+        ]
+      },
+      "official_url": "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html",
+      "sources": [
+        "https://www.dg.gov.cn/12345/201801/page/km/FAQ/faqDetail.html?klpId=1003493&page=1&orgId=-9999$title=undefined",
+        "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从广深港高铁/地铁2号线“虎门站”打车至林则徐销烟池约15分钟、再打车至威远岛海战博物馆约15分钟；两个片区需在官方微信号内分别勾选预约，切勿只约其一。",
+      "subcategory": "landmark",
+      "hours_zh": "08:30-17:30（17:00停止入馆，17:15清场）；虎门林则徐纪念馆周一闭馆，海战博物馆周二闭馆（法定节假日除外）",
+      "hours_source": "https://govt.chinadaily.com.cn/s/202102/08/WS6020dae7498e7a02c6f686a6/the-opium-wars-museum.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "必须提前通过“鸦片战争博物馆”官方微信公众号分馆区（“虎门林则徐纪念馆”与“海战博物馆·威远炮台”两个板块）实名分时预约，凭预约码及本人有效证件/护照核验入园",
+        "booking_url": "https://www.dg.gov.cn/humen/"
+      },
+      "intro_short_zh": "揭开中国近代史序幕的世界级历史现场，涵盖1839年林则徐虎门销烟池遗址及珠江口…",
+      "intro_short_en": "China's landmark modern-history complex at the Pearl River mouth",
+      "intro_long_zh": "鸦片战争博物馆是纪念1839年林则徐虎门销烟与第一次鸦片战争海防抗争的国家一级博物馆，分为相距约7公里的两大核心片区：位于虎门镇区的“虎门林则徐纪念馆”完整保存了当年海水浸化法销毁鸦片的两个销烟池旧址；位于珠江入海口咽喉威远岛的“海战博物馆与威远炮台”则依山傍海矗立于宏伟的虎门大桥正下方，花岗岩暗炮台遗垒、古铁炮与全景海战史料陈列极具历史沧桑感与视觉张力。",
+      "intro_long_en": "Guarding the strategic Boca Tigris (Humen) strait where the Pearl River meets the sea, this National First-Class Museum spans two major sites ~7 km apart: the Lin Zexu Memorial Hall in Humen Town preserving the original 1839 lime-and-seawater opium destruction pools, and the dramatic Weiyuan Island precinct directly beneath the Humen Suspension Bridge, where granite Qing coastal artillery casemates flank the encyclopedic Sea Battle Museum.",
+      "visit_minutes": 210,
+      "best_time_zh": "建议周三至周日前往以便同日串联两馆（避开周一林则徐馆闭馆、周二海战馆闭馆）；周末及节假日名额紧俏务必提前3-7天在公众号预约。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_railway_station",
+      "city": "dongguan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "东莞站与东莞南站（广深城际“和谐号”与赣深高铁南北铁路门户）",
+      "name_en": "Dongguan Railway Station & Dongguan South HSR Station",
+      "aliases_zh": [
+        "石龙茶山东莞火车站",
+        "塘厦东莞南站"
+      ],
+      "aliases_en": [
+        "Dongguan Intercity Station (Shilong/Chashan)",
+        "Dongguan South Railway Station"
+      ],
+      "address_zh": "东莞站：东莞市石龙镇西湖社区与茶山镇交界环湖西路（地铁2号线北端终点）；东莞南站：东莞市塘厦镇林村社区（赣深高铁）",
+      "address_en": "Dongguan Station: Huanhu West Rd, Shilong/Chashan border (Metro Line 2 North Terminus); Dongguan South Station: Lincun, Tangxia Town, Dongguan, Guangdong",
+      "address_source": null,
+      "district_zh": "石龙镇/茶山镇 & 塘厦镇",
+      "nearest_metro": {
+        "station_zh": "东莞火车站",
+        "station_en": "Dongguan Railway Station",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.dggdjt.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【东莞选站防迷路指南】东莞铁路站名极易混淆：①去厚街/虎门/南城CBD选“虎门站”或“东莞站”（两站分别扼守地铁2号线南北两端）；②去常平/樟木头选广深城际“常平站/樟木头站”；③去塘厦选赣深高铁“东莞南站”（暂无地铁直连主城）。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_roast_goose_laifen",
+      "city": "dongguan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "东莞烧鹅濑粉与非遗腊味老街寻味（莞城中山餐馆·厚街烧鹅濑老字号）",
+      "name_en": "Dongguan Roast Goose Laifen & Heritage Cantonese Street Dining (Guancheng & Houjie)",
+      "aliases_zh": [
+        "莞城中山餐馆凌舍好烧鹅",
+        "厚街烧鹅濑粉",
+        "金鹅银濑"
+      ],
+      "aliases_en": [
+        "Dongguan Lychee-Wood Roast Goose Rice Noodles",
+        "Guancheng Zhongshan Restaurant Roast Goose"
+      ],
+      "address_zh": "莞城老城核心：东莞市莞城街道中山路（近可园，如1985年创立的中山餐馆）；厚街发源地：厚街镇新兴路/厚街大道老牌濑粉店群",
+      "address_en": "Zhongshan Rd, Guancheng Subdistrict (near Keyuan Garden) & Xinxing Rd / Houjie Ave, Houjie Town, Dongguan, Guangdong",
+      "address_source": null,
+      "district_zh": "莞城街道 / 厚街镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dg.gov.cn/houjie/zjhj/whsh/hjts/content/post_4541033.html"
+        ]
+      },
+      "official_url": "https://www.dg.gov.cn/houjie/zjhj/whsh/hjts/content/post_4541033.html",
+      "sources": [
+        "https://www.dg.gov.cn/houjie/zjhj/whsh/hjts/content/post_4541033.html",
+        "https://www.dg.gov.cn/guancheng/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "地道吃法是要求店员“烧鹅肶免斩、另碟或轻浸面汤”，既保留上半面鹅皮的极致酥脆，又让下半面吸饱鲜甜高汤。",
+      "subcategory": "local_specialty",
+      "hours_zh": "老字号烧鹅濑粉铺多为07:00-14:30及16:30-20:30（招牌烧鹅左肶每日分上下午两轮新鲜出炉，售完即止）",
+      "hours_source": null,
+      "intro_short_zh": "被誉为“金鹅银濑”的东莞第一美食名片：荔枝柴明火烤制的爆汁脆皮黑棕鹅腿",
+      "intro_short_en": "Dongguan's undisputed culinary obsession: crispy lychee-wood-roasted goose leg served who…",
+      "intro_long_zh": "在东莞美食版图中，“烧鹅濑粉”拥有无可撼动的统治地位。正宗莞式烧鹅选用乌鬃鹅并以东莞盛产的荔枝柴明火挂炉烧制，皮如琥珀酥脆、脂香带果木清甜；濑粉则以优质晚造粘米粉兑温水手打穿过孔槽落锅烫熟，洁白柔韧。将整只斩件或豪迈不斩的原只“烧鹅肶（鹅腿）”铺于雪白濑粉上，浇入慢熬数小时的鹅骨秘制老火高汤——逛完可园顺步至莞城中山路（如传承四十载市级非遗技艺的莞城中山餐馆），或在厚街看展后钻入街巷老铺",
+      "intro_long_en": "Known locally as 'Golden Goose, Silver Noodles,' roast goose laifen is Dongguan's quintessential comfort meal. Plump Cantonese black-mane geese are roasted over fragrant lychee wood until their skin shatters crisp, then laid—famously as an uncut whole drumstick ('goose leg laifen')—over springy rice-flour noodles swimming in piping-hot herbal goose-bone broth",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_songshan_lake",
+      "city": "dongguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "松山湖生态景区（松湖烟雨环湖绿道与华为溪流背坡村欧式小镇湖畔远眺）",
+      "name_en": "Songshan Lake Scenic Area (Songhu Yanyu Greenway & Exterior Views of Huawei European Town)",
+      "aliases_zh": [
+        "松湖烟雨",
+        "松山湖华为欧洲小镇远眺点",
+        "查理大桥康桥观景带"
+      ],
+      "aliases_en": [
+        "Songhu Yanyu",
+        "Songshan Lake & Huawei Ox Horn Campus Lakeside View"
+      ],
+      "address_zh": "广东省东莞市松山湖高新技术产业开发区沁园路/大学路（松湖烟雨主入口及滨湖西路查理大桥观景段）",
+      "address_en": "Qinyuan Rd / Daxue Rd (Songhu Yanyu Entrance & Binhu West Rd Lakeside Greenway), Songshan Lake High-Tech Zone, Dongguan, Guangdong",
+      "address_source": null,
+      "district_zh": "松山湖园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ssl.dg.gov.cn/gkmlpt/guide",
+          "https://ssl.dg.gov.cn/gkmlpt/content/4/4516/post_4516993.html"
+        ]
+      },
+      "official_url": "https://ssl.dg.gov.cn/gkmlpt/guide",
+      "sources": [
+        "https://ssl.dg.gov.cn/gkmlpt/guide",
+        "https://ssl.dg.gov.cn/gkmlpt/content/4/4516/post_4516993.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【重要防坑】华为溪流背坡村非公共收费景点，任何声称收钱代预约入园的非官方渠道均有极高诈骗或被安保劝返风险；外围环湖骑行（入口租赁单车约30-50元/小时）视野已非常震撼。湖区紧邻东莞松山湖悦榕庄。",
+      "subcategory": "landmark",
+      "hours_zh": "松湖烟雨及环湖公共绿道全天开放（沿途单车租赁驿站与观光车多在08:30-18:30运营）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "松湖烟雨与环湖公共绿道免费免预约直接进入（切勿轻信任何街头或网络所谓“付费带进华为欧洲小镇内部”的黄牛骗局！）",
+        "booking_url": "https://ssl.dg.gov.cn/gkmlpt/guide"
+      },
+      "intro_short_zh": "8平方公里碧波湖泊与数十公里花海环湖绿道交织的科创绿洲",
+      "intro_short_en": "An 8-sq-km lakeside parkland encircled by cycling greenways",
+      "intro_long_zh": "“松湖烟雨”被评为新莞城八景之首，8平方公里的天然淡水湖泊四周蜿蜒着超过30公里的生态滨湖绿道、落羽杉湿地与四季花海，是大湾区科创高地松山湖的生态心脏。紧邻湖岸而建的华为溪流背坡村融合牛津、海德堡、格拉纳达等十二座欧洲经典建筑组团并以红色复古小火车串联",
+      "intro_long_en": "Crowning Dongguan's Songshan Lake High-Tech Zone, Songhu Yanyu wraps an 8-square-kilometer freshwater lake in over 30 km of lush cycling greenways, bald-cypress coves, and flowering peninsulas. Rising along the lakeshore is Huawei's famous Ox Horn Campus (Xiliu Beipo Village), modeled on classic European university towns linked by a bright-red electric train",
+      "visit_minutes": 180,
+      "best_time_zh": "2-3月黄花风铃木盛放如金色长廊，12-1月湖畔落羽杉转红，晴天下午15:30-17:30顺光拍摄湖畔欧式古堡与红色小火车最出片。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dongguan_xixi_ancient_village",
+      "city": "dongguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西溪古村（寮步五百年明代红砂岩水乡聚落）",
+      "name_en": "Xixi Ancient Village",
+      "aliases_zh": [
+        "寮步西溪古村",
+        "东莞西溪明代古村"
+      ],
+      "aliases_en": [
+        "Liaobu Xixi Ancient Village"
+      ],
+      "address_zh": "广东省东莞市寮步镇西溪村（莞樟路旁）",
+      "address_en": "Xixi Village, Liaobu Town, Dongguan, Guangdong",
+      "address_source": null,
+      "district_zh": "寮步镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dg.gov.cn/liaobu/gk/xzcj/content/post_1705402.html"
+        ]
+      },
+      "official_url": "https://www.dg.gov.cn/liaobu/gk/xzcj/content/post_1705402.html",
+      "sources": [
+        "https://www.dg.gov.cn/liaobu/gk/xzcj/content/post_1705402.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若偏爱未经商业改建的原生态古祠堂建筑群请选茶山“南社明清古村落”（门票30元）；若偏爱免票傍晚散步、水岸晚餐与文创夜游则选寮步“西溪古村”。",
+      "subcategory": "landmark",
+      "hours_zh": "开放式古村全天可入（村内餐饮文创店铺多在11:00-22:30营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免门票、免预约自由进出",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于明弘治二年（1489年）的红砂岩围墙古村，大塘灯笼夜景与活化古宅茶馆展现…",
+      "intro_short_en": "A free-entry Ming-dynasty clan village built in 1489 with distinctive red-sandstone walls…",
+      "intro_long_zh": "西溪古村始建于明弘治二年（1489年），现存明清古祠堂十余间、古民居近二百间及独特的红砂岩古围墙与碉楼。不同于纯静态博物馆式的古村，西溪在保留明代棋盘式深巷肌理的同时引入了莞香手作、独立书屋、粤式私房菜及临塘清吧——每当夜幕降临，半月形大池塘四周红灯笼倒映水面，既有五百年广府古韵又极具年轻松弛气息。",
+      "intro_long_en": "Established in 1489 during the Ming Dynasty, Xixi Ancient Village pairs nearly 200 historic red-sandstone-and-brick dwellings and defensive watchtowers with lively contemporary adaptive reuse. Free to enter day and night, its crescent-shaped central pond glows after sunset with reflections of red lanterns, waterside Cantonese kitchens, agarwood craft shops, and courtyard teahouses.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚17:00至晚间21:00华灯初上、水塘灯影摇曳时氛围最佳，紧邻松山湖北部与中国沉香文化博物馆。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

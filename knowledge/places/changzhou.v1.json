@@ -753,6 +753,304 @@
       }
     },
     {
+      "id": "pl_czh_changzhou_w41a_culture",
+      "city": "changzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "常州市文化馆",
+      "name_en": "Changzhou Cultural Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "双桂坊45号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.changzhou.gov.cn/html/wgxj/2025/EFABJFDB_0211/89842.html",
+        "https://www.changzhou.gov.cn/api/mobile/news2018.php?fid=365173932092558&type=ns"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "双桂坊的文化馆设大家剧场和艺术空间。",
+      "intro_short_en": "The cultural centre houses Dajia Theatre and art galleries.",
+      "intro_long_zh": "双桂坊的文化馆设大家剧场和艺术空间。馆内设绘本角落与版藏工坊，体验活动需核对当期安排。",
+      "intro_long_en": "The cultural centre houses Dajia Theatre and art galleries. Look for the picture-book corner and print workshop. Check current activities.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w41f_feast",
+      "city": "changzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "常州武进九洲喜来登盛宴标帜餐厅",
+      "name_en": "Feast Signature Restaurant",
+      "aliases_zh": [
+        "盛宴标帜餐厅"
+      ],
+      "aliases_en": [
+        "Feast at Sheraton Changzhou Wujin"
+      ],
+      "address_zh": "武进区延政西大道1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武进区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wj.gov.cn/html/czwj/2025/MIDIAICO_0922/536629.html",
+      "sources": [
+        "https://www.wj.gov.cn/html/czwj/2025/MIDIAICO_0922/536629.html",
+        "https://www.marriott.com/en-us/hotels/czxws-sheraton-changzhou-wujin-hotel/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "区级文旅介绍列常州特色自助菜及国际美食。",
+      "intro_short_en": "The guide highlights a buffet with local and international food.",
+      "intro_long_zh": "武进区2025年介绍列盛宴标帜餐厅常州特色自助菜及国际美食。酒店官网介绍开放式厨房，具体供应另核。",
+      "intro_long_en": "The 2025 district guide lists local Changzhou and international dishes. The hotel’s Feast Signature Restaurant describes a buffet and open kitchen. Check availability.",
+      "cuisine_zh": "自助餐",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w41f_huyue",
+      "city": "changzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "常州武进九洲喜来登湖月日本餐厅",
+      "name_en": "Kogetsu Japanese Restaurant",
+      "aliases_zh": [
+        "湖月日本餐厅"
+      ],
+      "aliases_en": [
+        "Huyue Japanese Restaurant"
+      ],
+      "address_zh": "武进区延政西大道1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武进区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wj.gov.cn/html/czwj/2025/MIDIAICO_0922/536629.html",
+      "sources": [
+        "https://www.wj.gov.cn/html/czwj/2025/MIDIAICO_0922/536629.html",
+        "https://www.marriott.com/en-us/hotels/czxws-sheraton-changzhou-wujin-hotel/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武进文旅介绍列寿司、天妇罗、刺身及铁板烧。",
+      "intro_short_en": "The guide lists sushi, tempura, sashimi and teppanyaki.",
+      "intro_long_zh": "武进区2025年介绍列湖月日本餐厅的寿司、天妇罗、刺身及铁板烧。酒店英文餐饮页称Kogetsu，具体菜品另核。",
+      "intro_long_en": "The 2025 district guide lists sushi, tempura, sashimi and teppanyaki. The hotel calls the Japanese restaurant Kogetsu. Check the menu before visiting.",
+      "cuisine_zh": "日式料理",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w41f_laofandian",
+      "city": "changzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "常州武进九洲喜来登香港老饭店",
+      "name_en": "Hong Kong Old Restaurant",
+      "aliases_zh": [
+        "香港老饭店"
+      ],
+      "aliases_en": [
+        "Hong Kong Lao Fandian"
+      ],
+      "address_zh": "武进区延政西大道1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武进区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wj.gov.cn/html/czwj/2025/MIDIAICO_0922/536629.html",
+      "sources": [
+        "https://www.wj.gov.cn/html/czwj/2025/MIDIAICO_0922/536629.html",
+        "https://www.marriott.com/en-us/hotels/czxws-sheraton-changzhou-wujin-hotel/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "区级文旅介绍以老上海菜为基础，并设包间。",
+      "intro_short_en": "The guide describes Shanghai cuisine and private rooms.",
+      "intro_long_zh": "武进区2025年介绍列香港老饭店以老上海菜为基础，设16个包间。酒店英文页标题为Hong Kong Old Restaurant，包间及菜品另核。",
+      "intro_long_en": "The 2025 district guide describes Shanghai dishes and 16 private rooms. The hotel lists Hong Kong Old Restaurant. Check room availability and the current menu.",
+      "cuisine_zh": "上海菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w41s_longines_center",
+      "city": "changzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表旗舰店盛时表行常州购物中心",
+      "name_en": "Longines Prime Time Changzhou Shopping Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "常州市延陵西路1-7号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/longines-boutique-prime-time-changzhou-shopping-center-store-changzhou-1324253"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "常州购物中心浪琴旗舰店。",
+      "intro_short_en": "Longines boutique at Changzhou Shopping Centre.",
+      "intro_long_zh": "常州购物中心浪琴旗舰店。官网列腕表选购，换表带先问门店。",
+      "intro_long_en": "The Longines boutique at Changzhou Shopping Centre lists watch sales. Ask whether strap replacement is available.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w41s_museum_shop",
+      "city": "changzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "常州博物馆一楼文创商店",
+      "name_en": "Changzhou Museum Gift Shop",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省常州市新北区龙城大道1288号常州博物馆一楼文创商店",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html",
+        "https://zfcg.changzhou.gov.cn/html/ns/class_fscg_htgg/194051319727501.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "一楼文创店有冰箱贴、挂件等。",
+      "intro_short_en": "Magnets and ornaments on the first floor.",
+      "intro_long_zh": "一楼文创店有冰箱贴、挂件等。文旅局介绍有旋转钱币设计。",
+      "intro_long_en": "Magnets and ornaments on the first floor. The city describes a rotating coin design.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_czh_czx",
       "city": "changzhou",
       "category": "hub",

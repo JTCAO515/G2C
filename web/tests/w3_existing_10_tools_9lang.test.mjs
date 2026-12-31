@@ -286,9 +286,9 @@ test('T04/T06/T07/T10/T11/T14 pure data-driven logic expansions', () => {
   }
   assert.equal(JSON.stringify(TOOLS_W3_SHARED_I18N.ar).includes('→'), false, 'Arabic shared i18n must use RTL ← arrows, not →');
 
-  // T10: 100-city taxi directory + 7 phrases + monotonic 1080×1350 PNG layout
+  // T10: full-city taxi directory + 7 phrases + monotonic 1080×1350 PNG layout
   const taxiDir = buildTaxiCityDirectory(citiesSnapshot.cities);
-  assert.equal(taxiDir.length, 100, 'expected all 100 cities in taxi directory');
+  assert.equal(taxiDir.length, citiesSnapshot.cities.length, `expected all ${citiesSnapshot.cities.length} cities in taxi directory`);
   for (const city of taxiDir) {
     assert.ok(city.p.length >= 1, `city ${city.s} has 0 places in taxi directory`);
   }

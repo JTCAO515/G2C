@@ -2495,7 +2495,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.1451,
+          "lng": 113.258
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q20668388",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3043,6 +3054,141 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_w29s_nikon_jiecheng",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康广州特约维修店（广州市越秀区捷诚摄影器材维修中心）",
+      "name_en": "Nikon Jiecheng Guangzhou Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区东华南路96号东山100海印摄影城4楼D03室",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海印摄影城4楼D03室尼康特约店。",
+      "intro_short_en": "Nikon partner at D03 on floor four.",
+      "intro_long_zh": "海印摄影城4楼D03室尼康特约店。按捷诚摄影器材维修中心名称查找。",
+      "intro_long_en": "Nikon partner at D03 on floor four. Look for Jiecheng camera service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_w33t_gz_air",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "白云机场广州南站空铁中转服务点",
+      "name_en": "Guangzhou South Air Rail Service Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市番禺区广州南站出站层西门旅客服务柜台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_9166260.html",
+      "sources": [
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_9166260.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可查航班及咨询行李门到门。",
+      "intro_short_en": "Ask about flights and door-to-door baggage services.",
+      "intro_long_zh": "可查航班及咨询行李门到门。请按现场指引核实服务。",
+      "intro_long_en": "Ask about flights and door-to-door baggage services. Confirm service on site.",
+      "services_zh": "可查航班及咨询行李门到门。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_w37s_nikon_direct",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康广州直营店售后服务受理点",
+      "name_en": "Nikon Guangzhou Direct Store Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市天河区天河路228号正佳广场三楼3B021-30尼康直营店售后服务受理点",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+        "https://www.nikon.com.cn/sc_CN/corporate_news/2024/Q4.tag/news/1663.dcr",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8929272.html",
+        "https://www.nikon.com.cn/sc_CN/where_to_buy/nikon_store_gz.page?lang="
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "正佳广场三楼尼康直营受理点。",
+      "intro_short_en": "Nikon service at 3B021-30 on level three.",
+      "intro_long_zh": "正佳广场三楼尼康直营受理点。列接机及部分固件升级。",
+      "intro_long_en": "Nikon service at 3B021-30 on level three. Device intake and selected firmware updates are listed.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_w7a_sun_yat_sen_hall",
       "city": "guangzhou",
       "category": "experience",
@@ -3293,7 +3439,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.110347,
+          "lng": 113.300192
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11088591",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

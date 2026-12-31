@@ -114,7 +114,18 @@
       "services_zh": "公立三级甲等医院导航、1号楼一站式服务中心、官方小程序挂号（0757-83163168）及120急救提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.0089,
+          "lng": 113.11917
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q132432329",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -543,6 +554,58 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fs_foshan_w87a_lingnan_market",
+      "city": "foshan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "岭南·市集",
+      "name_en": "Lingnan Market at Cordis Foshan",
+      "aliases_zh": [
+        "佛山岭南天地康得思酒店岭南·市集"
+      ],
+      "aliases_en": [],
+      "address_zh": "广东省佛山市禅城区人民路97号佛山岭南新天地康得思酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cordishotels.com/sc/foshan/dine/",
+        "https://www.cordishotels.com/sc/foshan/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "佛山岭南新天地康得思酒店内的餐厅。",
+      "intro_short_en": "A restaurant at Cordis Foshan in Lingnan Tiandi.",
+      "intro_long_zh": "佛山岭南新天地康得思酒店内的岭南·市集。餐饮页列开放式厨房及单点服务，餐期和座位请另核。",
+      "intro_long_en": "Lingnan Market is inside Cordis Foshan. The hotel describes an open kitchen and à la carte dining. Check hours and availability.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -1163,7 +1226,18 @@
         "Shunde has several intercity stops: choose Shunde (顺德) for Qinghui Garden or Ronggui (容桂) if heading to Zhu Rou Po flagship.",
         "Book Guangzhu Intercity trains on 12306 with your passport and use staffed gates if scanners cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.877565,
+          "lng": 113.271377
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7505049",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

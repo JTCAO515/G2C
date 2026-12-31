@@ -627,6 +627,56 @@
       }
     },
     {
+      "id": "pl_tyn_taiyuan_p15_caifeng_intercontinental",
+      "city": "taiyuan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "太原洲际酒店彩丰楼中餐厅",
+      "name_en": "Cai Feng Lou, InterContinental Taiyuan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山西省太原市晋源区长兴南街8号太原洲际酒店三层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/cn/zh/taiyuan/tynha/hoteldetail/dining",
+        "https://www.ihg.com/intercontinental/hotels/cn/zh/taiyuan/tynha/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "太原洲际酒店在晋源区长兴南街8号。彩丰楼在酒店三层，介绍粤菜和本地美食。",
+      "intro_long_en": "Cai Feng Lou is on the hotel's third floor and serves Cantonese and local dishes.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_tyn_taiyuan_rumeng_jinyang",
       "city": "taiyuan",
       "category": "experience",
@@ -974,7 +1024,18 @@
         "Most interprovincial high-speed trains stop at Taiyuan South—double-check your ticket station name.",
         "Present your original passport at the staffed lane if automatic gates cannot scan it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.8599,
+          "lng": 112.582
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q988020",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

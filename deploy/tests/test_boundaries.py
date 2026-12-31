@@ -137,6 +137,8 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
                  'contracts/ui/AnswerBlock-v2.schema.json','contracts/ui/place-thumbs.v1.json','contracts/ui/AnswerBlock-v2.examples.json',
                  'contracts/ui/check_contract.py',
                  'knowledge/places/beijing.v1.json','knowledge/places/city-boxes.amap.json',
+                 'knowledge/places/i18n/places-server-batch1.fr.v1.json',
+                 'knowledge/places/i18n/README.md',
                  'knowledge/places/candidates/beijing.cand.json','knowledge/places/dev/places-dev-pack.v1.json',
                  'knowledge/places/review/notes.json','knowledge/places/test_generate_i18n.py',
                  'knowledge/places/generate.py',
@@ -171,6 +173,7 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
         'eval/optimization/cases.v2.json','eval/optimization/score_v2.py',
         'knowledge/attractions/booking-rules.v1.json',
         'knowledge/places/beijing.v1.json','knowledge/places/city-boxes.amap.json',
+        'knowledge/places/i18n/places-server-batch1.fr.v1.json',
         'scripts/module.py','tooling/optimization/uv.lock']
     assert (destination/'eval/lio_simulated_user/core.py').read_text()=='eval/lio_simulated_user/core.py'
     assert (destination/'backend/auth/cj_auth/common_passwords.txt').read_text()=='backend/auth/cj_auth/common_passwords.txt'

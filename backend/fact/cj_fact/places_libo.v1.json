@@ -1,0 +1,545 @@
+{
+  "version": "g2c-places.1",
+  "city": "libo",
+  "places": [
+    {
+      "id": "pl_libo_airport",
+      "city": "libo",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "黔南荔波机场（LLB）",
+      "name_en": "Qiannan Libo Airport (LLB)",
+      "aliases_zh": [
+        "荔波机场"
+      ],
+      "aliases_en": [
+        "Libo Airport",
+        "Libo Airport LLB"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县玉屏街道水甫村（距荔波县城约13公里，距小七孔景区约40分钟车程）",
+      "address_en": "Shuifu Village, Yuping Subdistrict, Libo County, Qiannan Prefecture, Guizhou (~13 km from Libo town)",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.libo.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "支线航季变动较快，务必以12306/航司当季实际排班为准。",
+      "hub_type": "airport",
+      "code": "LLB",
+      "terminals": null,
+      "to_city_zh": [
+        "打车前往荔波县城约20分钟，前往小七孔东门游客中心约40-45分钟（航班落地配有对应机场巴士进城）"
+      ],
+      "to_city_en": [
+        "~20 min by taxi or flight-synced shuttle to Libo county town, and ~40–45 min to Xiaoqikong East Gate"
+      ],
+      "foreigner_tips_zh": [
+        "【空铁联运最优解】贵阳龙洞堡机场（KWE）地下即设“龙洞堡高铁站”或15分钟达贵阳东/北站，飞贵阳转1小时高铁去荔波班次远比直飞LLB密集灵活"
+      ],
+      "foreigner_tips_en": [
+        "LLB handles limited seasonal regional flights; most international travelers find far more flight choices flying into Guiyang Airport (KWE) and taking the 1-hour bullet train to Libo Station"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_daqikong_scenic_area",
+      "city": "libo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "荔波大七孔景区（东方凯旋门“天生桥”与喀斯特恐怖峡）",
+      "name_en": "Libo Daqikong Scenic Area (Natural Arch Bridge & Karst Gorge)",
+      "aliases_zh": [
+        "大七孔",
+        "天生桥东方凯旋门"
+      ],
+      "aliases_en": [
+        "Daqikong",
+        "Seven Large Arches Scenic Area"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县小七孔镇（紧邻小七孔东门售票大厅步行可达！）",
+      "address_en": "Adjacent to Xiaoqikong East Gate Visitor Center, Libo County, Qiannan Prefecture, Guizhou",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1248/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10",
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "买“大小七孔联票”有效期长达数日，第一天下午先轻松玩2小时大七孔、第二天一早全力刷小七孔也是极佳的错峰策略。",
+      "subcategory": "park",
+      "hours_zh": "08:00-16:30停止入园",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "通常已包含在大小七孔景区通票内（无需重复买大门票，峡谷单程游船参考约20元/人现场选乘）",
+        "booking_url": null
+      },
+      "intro_short_zh": "紧邻小七孔东门的险峻峡谷画卷，仰望高60余米被誉为“东方凯旋门”的巨型喀斯特天…",
+      "intro_short_en": "Right next door to Xiaoqikong's East Gate, this dramatic canyon features emerald river bo…",
+      "intro_long_zh": "如果说小七孔以柔美秀水取胜，一墙之隔的大七孔则尽显地下暗河崩塌形成的雄奇险峻：沿碧绿澄澈的打狗河溯峡而上，两岸百米悬崖对峙出幽深的“恐怖峡”，行至深处迎面矗立着高逾60米、跨度20余米的天然巨型喀斯特穹拱——“天生桥”，阳光穿过巨大洞拱洒在翡翠河面上，被地质学家赞为“东方凯旋门”，再往前可见幽蓝神秘的妖风洞地下暗河口。",
+      "intro_long_en": "Sharing the main East Gate plaza with Xiaoqikong, Daqikong complements its neighbor's gentle cascades with sheer canyon drama. Visitors cruise or stroll up an emerald river gorge through 'Terror Canyon' to stand beneath Tianshengqiao—a colossal 60-meter-tall natural limestone arch dubbed the ' Triumphal Arch of the East'—and peer into the misty mouth of Yaofeng Cave. Easily completed in 1.5–2 hours.",
+      "visit_minutes": 120,
+      "best_time_zh": "游完小七孔从东门出来若在15:30前且尚有余力，直接花1.5小时“船进走回”顺刷大七孔最省时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_maolan_karst_forest",
+      "city": "libo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "茂兰国家级自然保护区（原始锥状喀斯特漏斗森林）",
+      "name_en": "Maolan National Nature Reserve (UNESCO Primary Cone-Karst Forest)",
+      "aliases_zh": [
+        "茂兰喀斯特原始森林",
+        "青龙涧与金狮洞野洞徒步"
+      ],
+      "aliases_en": [
+        "Maolan Karst Biosphere Reserve"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县茂兰镇/永康乡（距荔波县城东南约25-30公里）",
+      "address_en": "Maolan Town, Libo County, Qiannan Prefecture, Guizhou (~25–30 km southeast of Libo town)",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1248/"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1248/",
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【硬核户外安全铁律】雨季草丛有旱蚂蟥与蚊虫，务必穿高帮徒步鞋、扎紧长裤袜口；漏斗森林地形高度相似且无手机信号盲区多，必须聘请本地向导带路。",
+      "subcategory": "park",
+      "hours_zh": "日间开放（建议08:30-16:30白昼入山，严禁傍晚后单独进洞或进漏斗林）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "保护区大门管理站实名登记购票（进山门票参考约50元/人；穿越原始森林与野洞向导费另行协商计价）",
+        "booking_url": null
+      },
+      "intro_short_zh": "地球同纬度仅存的大面积原始喀斯特森林秘境，头灯探秘纯天然野溶洞、徒步青龙潭与锥…",
+      "intro_short_en": "Earth's largest surviving subtropical primary cone-karst forest—an off-the-beaten-path UN…",
+      "intro_long_zh": "如果嫌小七孔游客太多，距荔波县城约40分钟车程的茂兰国家级自然保护区则是欧美硬核生态徒步者眼中的终极宝藏：在岩石裸露的锥状喀斯特峰丛漏斗之上，竟奇迹般生长着超过2万公顷郁郁葱葱的原生常绿落叶阔叶混交林（树木根系直接扎入坚硬石灰岩缝隙）。跟随本地保护站向导，可徒步翡翠溪涧“青龙潭”、螃蟹沟水上林，并佩戴头灯深入完全没有五彩俗气灯饰的原始野溶洞“金狮洞”或穿越“漏斗森林”，体验真正的探险级中国喀斯特。",
+      "intro_long_en": "For adventurous travelers craving raw wilderness away from Xiaoqikong's crowds, UNESCO-listed Maolan National Nature Reserve protects over 20,000 hectares of virgin forest rooted directly atop razor-sharp limestone cone karsts. There are no tour buses or neon-lit caves here: hire a local reserve guide and bring a headlamp to trek Funnel Forest, wade emerald Qinglong Creek, and explore pitch-dark, untouched stalactite caverns.",
+      "visit_minutes": 300,
+      "best_time_zh": "4-5月夜间保护区边缘溪谷偶可见萤火虫漫天，9-11月旱季少蚂蟥最适宜漏斗森林徒步",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_railway_station",
+      "city": "libo",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "荔波站（贵南高铁·15分钟直通小七孔核心枢纽）",
+      "name_en": "Libo High-Speed Railway Station (Guiyang–Nanning HSR Gateway)",
+      "aliases_zh": [
+        "荔波高铁站",
+        "朝阳镇荔波站"
+      ],
+      "aliases_en": [
+        "Libo HSR Station"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县朝阳镇（距小七孔景区东门仅约10-12公里、15-20分钟车程！）",
+      "address_en": "Chaoyang Town, Libo County, Qiannan Prefecture, Guizhou (~15–20 min from Xiaoqikong East Gate)",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "下高铁直接去玩小七孔的旅客：坐15分钟接驳车到“小七孔东门游客中心”寄存大行李箱即可立刻进园，无需先绕回荔波县城放行李！",
+      "hub_type": "rail",
+      "code": "LBO",
+      "terminals": null,
+      "to_city_zh": [
+        "出站即有无缝衔接的“小七孔东门/西门景区直通大巴”（至小七孔东门仅约15-20分钟，票价约10-15元；打车约25-35元）！",
+        "前往荔波县城（古镇/樟江美食街）有高铁快线公交或打车约20-25分钟"
+      ],
+      "to_city_en": [
+        "Direct shuttle buses wait outside arrivals to Xiaoqikong East Gate in just 15–20 minutes (~10–15 CNY), or ~25–35 CNY by taxi!",
+        "Express buses and taxis connect north to Libo county town & Ancient Town in ~20–25 minutes"
+      ],
+      "foreigner_tips_zh": [
+        "贵阳北/贵阳东至荔波站最快仅约1小时，广西南宁东至荔波站最快仅约1小时15分！非常适合打造“贵阳（黄果树）→ 荔波小七孔 → 南宁（崇左德天瀑布）/桂林”西南世界级喀斯特高铁大环线！"
+      ],
+      "foreigner_tips_en": [
+        "350 km/h bullet trains reach Libo in ~1 hour from Guiyang North and ~1h 15m from Nanning East—unlocking an effortless high-speed karst corridor linking Huangguoshu Waterfall, Libo Xiaoqikong, and Guangxi!"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_shuichun_river_rafting",
+      "city": "libo",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "水春河峡谷皮划艇/橡皮艇激流漂流体验",
+      "name_en": "Shuichun River Karst Canyon Whitewater Rafting",
+      "aliases_zh": [
+        "荔波水春河漂流"
+      ],
+      "aliases_en": [
+        "Shuichunhe Whitewater Rafting"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县水春河漂流游客服务中心（县城北郊樟江上游，终点直抵荔波县城附近）",
+      "address_en": "Shuichun River Rafting Center, Yuping Subdistrict, Libo County, Guizhou",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10",
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严禁穿拖鞋（极易被激流冲走），务必穿带后跟绑带的涉水鞋或旧运动鞋，眼镜请系防掉绳，护照与电子车钥匙寄存起漂点储物柜切勿带上船！",
+      "subcategory": "boat_tour",
+      "hours_zh": "漂流季每日约09:30-15:30分批次发船（以当日水文安全调度为准）",
+      "hours_source": null,
+      "intro_short_zh": "在翡翠般清澈的世界遗产级樟江峡谷中乘橡皮艇连闯迎客滩、白龙浪等十余道天然激流险…",
+      "intro_short_en": "Splash down 13 kilometers of crystal-clear emerald karst rapids and calm forest gorges ri…",
+      "intro_long_zh": "不同于人工水泥滑道漂流，水春河漂流全程在天然碧绿清澈的樟江上游喀斯特峡谷中进行，河水洁净清凉。在约2.5小时的航程中，橡皮艇有张有弛：过险滩（白龙浪、急流滩）时浪花扑面欢呼不断，入平缓深潭时则可放下船桨打水仗、仰望两岸峭壁猕猴与原始森林，漂流终点起水码头靠近荔波县城，冲洗换衣后恰好无缝去吃热腾腾的樟江烤鱼。",
+      "intro_long_en": "Unlike artificial concrete chutes, Shuichun River Rafting runs through a natural emerald limestone canyon just upstream of Libo town. Over ~2.5 hours, rafts alternate between thrilling whitewater drops—guarded by river safety crews—and tranquil jade pools ideal for water fights beneath jungle cliffs, finishing right near downtown hot showers and dinner streets.",
+      "booking": "recommended",
+      "booking_channel_zh": "水春河游客中心或“一码游贵州”/主流平台实名预订（全程漂流含接驳参考约170-200元）",
+      "duration_minutes": 150,
+      "language_support": false,
+      "price_cny": 185,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_shuichun_river_scenic",
+      "city": "libo",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "水春河风景区（樟江上游13公里喀斯特画廊峡谷）",
+      "name_en": "Shuichun River Scenic Canyon (Upper Zhangjiang Karst Gorge)",
+      "aliases_zh": [
+        "荔波水春河峡谷"
+      ],
+      "aliases_en": [
+        "Shuichunhe Gorge"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县玉屏街道水春村（紧邻荔波县城北侧樟江上游）",
+      "address_en": "Shuichun Village, Yuping Subdistrict, Libo County, Qiannan Prefecture, Guizhou",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10",
+        "https://www.libo.gov.cn/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紧靠荔波县城（而小七孔在距县城约30分钟的孟柳镇），住县城酒店的旅客半天即可轻松往返。",
+      "subcategory": "park",
+      "hours_zh": "08:30-16:00（视当日樟江上游水位与季节发船班次运营）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "水春河游客码头窗口或官方平台购买观光船/漂流票（休闲游船与漂流按项目分开计价，参考约100-190元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "樟江5A景区三大板块之一，13公里原始喀斯特丹青峡谷串联梅滩、白岩、龙王洞等二…",
+      "intro_short_en": "One of the three core zones of Libo's 5A Zhangjiang National Park—a 13 km emerald limesto…",
+      "intro_long_zh": "水春河是樟江上游最具野趣的一段峡谷长廊，全长约13公里，两岸奇峰夹峙、古木参天，河水在宁静如镜的碧绿深潭（梅滩、苦竹滩）与浪花飞溅的天然岩石浅滩之间交替变幻。不想湿身的家庭与摄影旅客可选择平稳的峡谷机动观光游船欣赏峭壁倒影，热爱刺激的户外玩家则可在夏季换乘橡皮艇搏浪闯滩。",
+      "intro_long_en": "Forming the upstream third of Libo's 5A Zhangjiang Scenic Area just north of the county town, the 13-kilometer Shuichun River Gorge winds past sheer forest-cloaked karst cliffs, alternating tranquil jade pools with twenty-nine natural rapids accessible by either dry sightseeing boat or summer whitewater rafts.",
+      "visit_minutes": 150,
+      "best_time_zh": "5-10月水量丰沛、两岸浓荫蔽日最为凉爽",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_xiaoqikong_east_gate_visitor_center",
+      "city": "libo",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "荔波小七孔东门游客服务中心（大件行李寄存与高铁直通总站）",
+      "name_en": "Xiaoqikong East Gate Visitor Service Center (Luggage Storage & HSR Shuttle Hub)",
+      "aliases_zh": [
+        "小七孔东大门综合服务中心"
+      ],
+      "aliases_en": [
+        "Xiaoqikong East Entrance Service Center"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县孟柳小镇旁小七孔景区东大门广场",
+      "address_en": "Xiaoqikong East Gate Plaza beside Mengliu Town, Libo County, Qiannan Prefecture, Guizhou",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10",
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "千万别把箱子存在西门却从东门出园（两门盘山相距较远）；统一在“东门服务中心”存箱+进出换乘是最稳妥的不绕路法则。",
+      "subcategory": "luggage",
+      "hours_zh": "07:30-19:00（行李寄存提取务必留意当日闭园下班截止时间）",
+      "hours_source": null,
+      "intro_short_zh": "集外宾护照人工售票、28寸大箱寄存与15分钟荔波高铁站接驳大巴于一体的小七孔核…",
+      "intro_short_en": "All-in-one East Gate hub offering oversized suitcase storage",
+      "intro_long_zh": "由于贵南高铁“荔波站”距小七孔东门仅15-20分钟车程，东门游客服务中心成为整个黔南自由行效率最高的综合服务节点：旅客早上下高铁乘直通巴士抵此后，可直接在人工服务区办妥护照门票、将沉重行李箱存入大件行李寄存处，轻装畅游小七孔与隔壁大七孔，傍晚取箱后即可直接乘接驳车回荔波站赶晚班高铁赴贵阳或南宁，亦设景区医疗救护点（县域综合医院急诊可拨120连线荔波县人民医院）。",
+      "intro_long_en": "Positioned 15–20 minutes from Libo HSR Station and shared by both Xiaoqikong and Daqikong entrances, the East Gate Visitor Service Center lets rail travelers drop 28-inch suitcases at staffed/locker storage, verify foreign passports at manual ticket counters, access on-site first aid (with 120 link to Libo County People's Hospital), and catch direct return shuttles to high-speed trains or Xijiang tourist coaches.",
+      "services_zh": "外籍护照人工票务核验、大件行李寄存、景区医务急救点与高铁/跨城直通车换乘",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_xiaoqikong_scenic_area",
+      "city": "libo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "荔波小七孔景区（世界自然遗产“地球腰带上的绿宝石”）",
+      "name_en": "Libo Xiaoqikong Scenic Area (Seven Small Arches UNESCO Karst)",
+      "aliases_zh": [
+        "小七孔",
+        "荔波樟江小七孔",
+        "小七孔古桥"
+      ],
+      "aliases_en": [
+        "Xiaoqikong",
+        "Seven Small Arches Bridge",
+        "Emerald on Earth's Belt"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县孟柳风情小镇旁（分东门主游客中心与西门入口，距贵南高铁荔波站仅约15-20分钟车程）",
+      "address_en": "East & West Gates near Mengliu Town, Libo County, Qiannan Prefecture, Guizhou (~15–20 min from Libo HSR Station)",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1248/",
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1248/",
+        "https://whc.unesco.org/en/list/1248/maps/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35067&curId=10",
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【动线铁律】即使行李寄存在“东门游客中心”，也可在东门坐景区内部直达大巴先拉到最高点“卧龙潭（近西门）”，然后一路顺流下坡玩回东门取行李！玩水上森林必湿鞋，建议穿防滑溯溪凉鞋。",
+      "subcategory": "park",
+      "hours_zh": "08:00-16:30停止入园（暑期旺季常提前至07:30开园，特大暴雨涨水期局部亲水栈道可能临时管控）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“荔波小七孔售票官网”公众号或“一码游贵州”实名分时预约，外籍游客持护照原件可在东门/西门窗口办理（旺季门票120元/淡季100元+必购观光车40元",
+        "booking_url": null
+      },
+      "intro_short_zh": "北纬25度世界自然遗产核心区，孔雀蓝卧龙潭弧形钙华坝、水上森林与1835年青藤…",
+      "intro_short_en": "Crown jewel of the UNESCO South China Karst: turquoise Wolong Pond waterfalls",
+      "intro_long_zh": "位于荔波县城西南，因响水河上横跨一座建于清道光十五年（1835年）的七孔青石古桥而得名，被誉为“地球腰带上的绿宝石”。长达12公里的狭长幽谷浓缩了喀斯特水景的极致美学：蓝绿如宝石的“卧龙潭”弧形落水坝在海外短视频平台播放量数以亿计；“鸳鸯湖”可在水上迷宫树林间泛舟划透明船；“水上森林”允许游客直接踩水踏石逆流穿行林间；最后沿着“68级跌水瀑布”与拉雅瀑布一路漫步抵达静谧倒影如画的小七孔古桥。",
+      "intro_long_en": "Inscribed under UNESCO's South China Karst and nicknamed the 'Emerald on the Belt of the Earth,' Xiaoqikong strings 12 kilometers of unreal turquoise waters across a lush subtropical canyon. Highlights include the viral crescent waterfall weir of Wolong Pond, paddling through Yuanyang Lake's flooded tree labyrinth, splashing barefoot up the Water Forest stream, and crossing the moss-covered 1835 Seven Small Arches stone bridge.",
+      "visit_minutes": 360,
+      "best_time_zh": "4-10月水色最呈蒂芙尼蓝绿（避开连日特大暴雨次日）；强烈建议08:00首批从西门或东门入园避开团队大军",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_libo_yaoshan_ancient_village",
+      "city": "libo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "瑶山古寨（白裤瑶“人类文明活化石”文化村）",
+      "name_en": "Yaoshan Ancient Village (White-Trousered Yao Heritage Settlement)",
+      "aliases_zh": [
+        "荔波瑶山古寨",
+        "拉片白裤瑶村"
+      ],
+      "aliases_en": [
+        "Yaoshan White-Trousered Yao Village"
+      ],
+      "address_zh": "贵州省黔南布依族苗族自治州荔波县瑶山瑶族乡拉片村（紧邻小七孔东门仅约5公里，车程约10分钟！）",
+      "address_en": "Lapian Village, Yaoshan Yao Township, Libo County, Guizhou (~5 km / 10 min from Xiaoqikong East Gate)",
+      "address_source": null,
+      "district_zh": "荔波县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.libo.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.libo.gov.cn/",
+      "sources": [
+        "https://www.libo.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "小七孔东门与荔波高铁站均极近，下午+傍晚连玩瑶山古寨比单纯回县城刷手机丰富得多。",
+      "subcategory": "history",
+      "hours_zh": "08:30-20:30（19:30停止入场；大型实景篝火晚会通常于晚间19:30-20:30左右上演，以当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区游客中心或主流平台购票（成人门票参考约70-80元，含古寨非遗工坊参观与晚间篝火风情演艺）",
+        "booking_url": null
+      },
+      "intro_short_zh": "距小七孔东门仅10分钟的联合国认定“白裤瑶”古村",
+      "intro_short_en": "Just 10 minutes from Xiaoqikong East Gate, this heritage village showcases the ancient 'W…",
+      "intro_long_zh": "聚居着被联合国教科文组织称为“人类文明活化石”的瑶族支系——白裤瑶（因男子常年穿着及膝白布裤、女子身着绘有瑶王印图腾的“两片瑶”贯首衣得名）。古寨完整保留了不用一钉、底部套光滑陶坛防鼠防潮的独特“禾仓群”建筑奇观，设有竹编、陶艺、粘膏树汁蜡染工坊及瑶浴康养民宿，入夜铜鼓敲响、火铳迎宾与猴鼓舞篝火晚会气氛热烈。",
+      "intro_long_en": "Only 5 km from Xiaoqikong's East Gate, Yaoshan preserves the distinctive traditions of the White-Trousered Yao minority. Visitors wander among ingenious rat-proof stilted rice granaries perched atop glazed clay jars, watch artisans paint textiles with wild tree-resin resist ('niangao'), and stay into dusk for booming bronze-drum and monkey-dance bonfire shows.",
+      "visit_minutes": 150,
+      "best_time_zh": "下午16:30从小七孔东门出来后直接打车10分钟过来逛古寨、吃瑶王宴并看晚间篝火演出",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

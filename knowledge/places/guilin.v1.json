@@ -622,6 +622,50 @@
       }
     },
     {
+      "id": "pl_gl_guilin_w33s_xiangshan_post",
+      "city": "guilin",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "桂林象山景区主题邮局",
+      "name_en": "Guilin Elephant Hill Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "桂林市象山景区内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "象山景区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2201/11545-1.htm",
+        "https://www.chinapost.com.cn/cn/report/2403/26517-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "象山景区邮局曾推出桂林三宝明信片。",
+      "intro_short_en": "Elephant Hill post office with Three Treasures postcards.",
+      "intro_long_zh": "象山景区邮局曾推出桂林三宝明信片。邮政还列漓江赋邮折。",
+      "intro_long_en": "Elephant Hill post office with Three Treasures postcards. China Post also mentions a Li River folder.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_gl_guilin_w7f_shang_palace",
       "city": "guilin",
       "category": "food",

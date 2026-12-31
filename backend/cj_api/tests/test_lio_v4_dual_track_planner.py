@@ -190,8 +190,8 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
         cls.planner = DualTrackPlanner(catalog=cls.catalog)
 
     def test_real_tier1_catalog_loads_all_100_city_packs_2525_places_cached_and_versioned(self) -> None:
-        self.assertEqual(len(self.catalog.city_keys), 98)
-        self.assertEqual(self.catalog.place_count, 2525)
+        self.assertEqual(len(self.catalog.city_keys), 123)
+        self.assertEqual(self.catalog.place_count, 3438)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)
@@ -242,15 +242,15 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
                 for ent in res.verified_entities:
                     self.assertTrue(ent.belongs_to_city(city_key))
 
-        # Wave-3 enrichment promoted former sparse packs (Hohhot CN_150100, Xining CN_630100) into
-        # curated Tier-1 coverage; non-catalog cities (e.g. Zibo CN_370300) still route to metered tier2_amap.
-        for promoted_ck in ('CN_150100', 'CN_630100'):
+        # Wave-3/Batch-8 enrichment promoted Hohhot (CN_150100), Xining (CN_630100), and Zibo (CN_370300) into
+        # curated Tier-1 coverage; non-catalog cities (e.g. Dezhou CN_371400) still route to metered tier2_amap.
+        for promoted_ck in ('CN_150100', 'CN_630100', 'CN_370300'):
             self.assertIn(promoted_ck, self.catalog.city_keys)
             self.assertTrue(self.catalog.has_curated_itinerary_coverage(promoted_ck, min_visits=1))
         uncurated_req = DualTrackPlanRequest(
-            plan_id='uncurated-route-zibo',
+            plan_id='uncurated-route-dezhou',
             mode='single_city',
-            legs=(DualTrackLegRequest(leg_no=1, city_key='CN_370300', days=(1, 2)),),
+            legs=(DualTrackLegRequest(leg_no=1, city_key='CN_371400', days=(1, 2)),),
             pace='relaxed',
         )
         self.assertEqual(self.planner.select_track(uncurated_req), 'tier2_amap')
@@ -639,26 +639,26 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
 
     def _sample_tier2_pois(self) -> dict[tuple[str, str], tuple[AmapPoiRecord, ...]]:
         return {
-            ('CN_370300', '景点'): (
-                AmapPoiRecord('B0ZB001', '淄博陶瓷琉璃博物馆', '370303', 36.8135, 118.0278, 'attraction', name_en='Zibo Ceramics Museum', district_zh='张店区'),
-                AmapPoiRecord('B0ZB002', '海岱楼钟书阁', '370303', 36.8205, 118.0315, 'attraction', name_en='Haidai Pavilion', district_zh='张店区'),
-                AmapPoiRecord('B0ZB003', '八大局便民市场', '370303', 36.8131, 118.0549, 'attraction', name_en='Badaju Market', district_zh='张店区'),
-                AmapPoiRecord('B0ZB004', '齐盛湖公园', '370303', 36.8190, 118.0295, 'attraction', name_en='Qisheng Lake Park', district_zh='张店区'),
+            ('CN_371400', '景点'): (
+                AmapPoiRecord('B0DZ001', '德州市博物馆', '371402', 37.4342, 116.3592, 'attraction', name_en='Dezhou Museum', district_zh='德城区'),
+                AmapPoiRecord('B0DZ002', '苏禄王墓', '371402', 37.4651, 116.3105, 'attraction', name_en='Tomb of the King of Sulu', district_zh='德城区'),
+                AmapPoiRecord('B0DZ003', '长河公园', '371402', 37.4395, 116.3550, 'attraction', name_en='Changhe Park', district_zh='德城区'),
+                AmapPoiRecord('B0DZ004', '董子园景区', '371402', 37.4418, 116.3318, 'attraction', name_en='Dongzi Garden', district_zh='德城区'),
                 # Stray Beijing POI returned by Amap — MUST be excluded by admin_parent_chain!
                 AmapPoiRecord('B0STRAYBJ', '故宫博物院（异城串入）', '110101', 39.9163, 116.3971, 'attraction', name_en='Stray Beijing Palace'),
             ),
-            ('CN_370300', '美食'): (
-                AmapPoiRecord('B0ZBFOOD1', '张店博山菜馆', '370303', 36.8112, 118.0465, 'food', name_en='Zhangdian Boshan Kitchen', district_zh='张店区'),
+            ('CN_371400', '美食'): (
+                AmapPoiRecord('B0DZFOOD1', '德州扒鸡老字号', '371402', 37.4480, 116.3082, 'food', name_en='Dezhou Braised Chicken House', district_zh='德城区'),
             ),
-            ('CN_370300', '火车站'): (
-                AmapPoiRecord('B0ZBHUB1', '淄博站', '370303', 36.7985, 118.0412, 'hub', hub_type='rail', name_en='Zibo Railway Station', district_zh='张店区'),
+            ('CN_371400', '火车站'): (
+                AmapPoiRecord('B0DZHUB1', '德州东站', '371402', 37.4320, 116.4630, 'hub', hub_type='rail', name_en='Dezhou East Railway Station', district_zh='德城区'),
             ),
-            ('CN_441900', '景点'): (
-                AmapPoiRecord('B0DG001', '可园博物馆', '441900', 23.0432, 113.7438, 'attraction', name_en='Keyuan Garden Museum'),
-                AmapPoiRecord('B0DG002', '松山湖风景区', '441900', 22.9278, 113.8842, 'attraction', name_en='Songshan Lake Scenic Area'),
+            ('CN_441200', '景点'): (
+                AmapPoiRecord('B0ZQ001', '七星岩风景区', '441202', 23.0768, 112.4730, 'attraction', name_en='Seven Star Crags'),
+                AmapPoiRecord('B0ZQ002', '鼎湖山风景区', '441203', 23.1685, 112.5482, 'attraction', name_en='Dinghushan Scenic Area'),
             ),
-            ('CN_441900', '美食'): (
-                AmapPoiRecord('B0DGFOOD1', '莞城烧鹅濑粉馆', '441900', 23.0410, 113.7455, 'food', name_en='Guancheng Roast Goose Noodles'),
+            ('CN_441200', '美食'): (
+                AmapPoiRecord('B0ZQFOOD1', '端州裹蒸粽老店', '441202', 23.0512, 112.4685, 'food', name_en='Duanzhou Guozheng Zongzi'),
             ),
             ('CN_441300', '景点'): (
                 AmapPoiRecord('B0HZ001', '惠州西湖', '441302', 23.0938, 114.3982, 'attraction', name_en='Huizhou West Lake'),
@@ -697,10 +697,10 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
             mono_ns_clock=clock,
         )
 
-        # 1. All 5 Tier 2 cities outside 100-city curated catalog succeed with dynamic canonical whitelist
+        # 1. All 5 Tier 2 cities outside 125-city curated catalog succeed with dynamic canonical whitelist
         for city_slug, city_key in (
-            ('zibo', 'CN_370300'),
-            ('dongguan', 'CN_441900'),
+            ('dezhou', 'CN_371400'),
+            ('zhaoqing', 'CN_441200'),
             ('huizhou', 'CN_441300'),
             ('mianyang', 'CN_510700'),
             ('baoji', 'CN_610300'),
@@ -724,7 +724,7 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
                     self.assertTrue(ent.belongs_to_city(city_key))
                     self.assertNotEqual(ent.canonical_id, 'amap:B0STRAYBJ')
                 # Base Tier 1 immutable catalog MUST NOT be mutated by per-turn Tier 2 whitelist
-                self.assertIsNone(self.catalog.registry.get('amap:B0ZB001'))
+                self.assertIsNone(self.catalog.registry.get('amap:B0DZ001'))
 
         # Verify EVERY Amap call had a prior budget reservation and matching settled receipt!
         self.assertEqual(len(budget_gate.reservations), len(amap_port.calls))
@@ -732,24 +732,24 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
         for resv, call in zip(budget_gate.reservations, amap_port.calls):
             self.assertLessEqual(resv.reserved_at_mono_ns, call['called_mono_ns'])
 
-        # 2. Mixed Tier 1 + Tier 2 multi-leg: Beijing -> Zibo
+        # 2. Mixed Tier 1 + Tier 2 multi-leg: Beijing -> Dezhou
         mixed = planner.plan(
             DualTrackPlanRequest(
-                plan_id='mixed-bj-zb',
+                plan_id='mixed-bj-dz',
                 mode='multi_leg',
                 legs=(
                     DualTrackLegRequest(leg_no=1, city_key='beijing', days=(1,)),
-                    DualTrackLegRequest(leg_no=2, city_key='zibo', days=(2,)),
+                    DualTrackLegRequest(leg_no=2, city_key='dezhou', days=(2,)),
                 ),
                 scope='acct:u:t2',
-                run_id='run_mixed_bj_zb',
+                run_id='run_mixed_bj_dz',
                 pace='relaxed',
             )
         )
         self.assertEqual(mixed.track, 'tier2_amap')
         self.assertTrue(mixed.verified, msg=mixed.violations)
         assert mixed.rendered is not None
-        self.assertIn('北京 → 淄博', mixed.rendered.title)
+        self.assertIn('北京 → 德州', mixed.rendered.title)
 
         # 3. Niche custom_queries inside a Tier 1 city automatically routes to Tier 2 & schedules the niche POI!
         niche = planner.plan(
@@ -776,7 +776,7 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
             DualTrackPlanRequest(
                 plan_id='t2-no-gate',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='zibo', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='dezhou', days=(1,)),),
             )
         )
         self.assertFalse(r_no_gate.verified)
@@ -792,7 +792,7 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
             DualTrackPlanRequest(
                 plan_id='t2-breaker-open',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='zibo', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='dezhou', days=(1,)),),
             )
         )
         self.assertFalse(r_denied.verified)
@@ -808,7 +808,7 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
             DualTrackPlanRequest(
                 plan_id='t2-budget-exhausted',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='zibo', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='dezhou', days=(1,)),),
                 run_id='run_tight_1',
             )
         )
@@ -818,13 +818,13 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
 
         # 4. Amap failure or broken stream -> explicit TIER2_AMAP_LOOKUP_FAILED, no silent fallback/consult downgrade
         gate_ok = InMemoryMeteringBudgetGate(max_calls_per_run=10)
-        amap_fail = _FakeAmapPort(pois, fail_on_queries={('CN_370300', '景点')})
+        amap_fail = _FakeAmapPort(pois, fail_on_queries={('CN_371400', '景点')})
         planner_fail = DualTrackPlanner(catalog=self.catalog, amap_port=amap_fail, budget_gate=gate_ok)
         r_fail = planner_fail.plan(
             DualTrackPlanRequest(
                 plan_id='t2-provider-502',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='zibo', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='dezhou', days=(1,)),),
                 run_id='run_fail_502',
             )
         )
@@ -837,10 +837,10 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
 
         # 5. Spoofed out-of-bbox coordinates returned by Amap -> fail-closed
         spoof_pois = {
-            ('CN_370300', '景点'): (
-                AmapPoiRecord('B0SPOOF', '伪造淄博博物馆', '370303', 39.9163, 116.3971, 'attraction'),  # Beijing coords!
+            ('CN_371400', '景点'): (
+                AmapPoiRecord('B0SPOOF', '伪造德州博物馆', '371402', 39.9163, 116.3971, 'attraction'),  # Beijing coords!
             ),
-            ('CN_370300', '美食'): (),
+            ('CN_371400', '美食'): (),
         }
         r_spoof = DualTrackPlanner(
             catalog=self.catalog,
@@ -850,7 +850,7 @@ class Tier2AmapBudgetGateAndWhitelistTests(unittest.TestCase):
             DualTrackPlanRequest(
                 plan_id='t2-spoof-bbox',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='zibo', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='dezhou', days=(1,)),),
                 run_id='run_spoof',
             )
         )
@@ -1850,10 +1850,10 @@ class R1AdversarialHardeningTests(unittest.TestCase):
 
         # 5. Hidden thought `<think>` inside body_markdown (via Tier 2 POI name) fails closed!
         amap_think = _FakeAmapPort({
-            ('CN_370300', '景点'): (
-                AmapPoiRecord('B0THK1', '陶瓷博物馆 <think>leak</think>', '370303', 36.8135, 118.0278, 'attraction'),
+            ('CN_371400', '景点'): (
+                AmapPoiRecord('B0THK1', '德州博物馆 <think>leak</think>', '371402', 37.4342, 116.3592, 'attraction'),
             ),
-            ('CN_370300', '美食'): (),
+            ('CN_371400', '美食'): (),
         })
         p_think = DualTrackPlanner(
             catalog=self.catalog,
@@ -1864,7 +1864,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             DualTrackPlanRequest(
                 plan_id='r1-p1-4-think-body',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='zibo', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='dezhou', days=(1,)),),
             )
         )
         self.assertFalse(res_think.verified)
@@ -1877,7 +1877,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             for raw in json.loads(pack_path.read_text(encoding='utf-8')).get('places', ()):
                 if raw.get('category') == 'experience' and raw.get('booking') == 'required':
                     json_exp_req.add(raw['id'])
-        self.assertEqual(len(json_exp_req), 62)
+        self.assertEqual(len(json_exp_req), 77)
         for pid in json_exp_req:
             rec = self.catalog.get(pid)
             assert rec is not None
@@ -1887,7 +1887,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             r for r in (self.catalog.get(e.canonical_id) for e in self.catalog.registry._entities.values())
             if r is not None and r.category == 'service' and r.official_booking.needs_passport
         ]
-        self.assertEqual(len(svc_pass), 151)
+        self.assertEqual(len(svc_pass), 233)
 
         hongyadong = self.catalog.get('pl_cq_hongyadong')
         jingshan = self.catalog.get('pl_bj_jingshan')
@@ -1948,12 +1948,12 @@ class R1AdversarialHardeningTests(unittest.TestCase):
         self.assertEqual(res_no_transit.verified_block_count, 0)
         self.assertIn('MISSING_INTERCITY_TRANSIT', {v.code for v in res_no_transit.violations})
 
-        # 2. Unboxed Zibo (CN_370300) spoofed with Beijing Badaling coords (40.35, 116.01) -> blocked!
+        # 2. Unboxed Dezhou (CN_371400) spoofed with Beijing Badaling coords (40.35, 116.01) -> blocked!
         amap_bad_unboxed = _FakeAmapPort({
-            ('CN_370300', '景点'): (
-                AmapPoiRecord('B0ZBBAD1', '伪造淄博博物馆（八达岭坐标）', '370303', 40.354, 116.017, 'attraction'),
+            ('CN_371400', '景点'): (
+                AmapPoiRecord('B0DZBAD1', '伪造德州博物馆（八达岭坐标）', '371402', 40.354, 116.017, 'attraction'),
             ),
-            ('CN_370300', '美食'): (),
+            ('CN_371400', '美食'): (),
         })
         res_bad_unboxed = DualTrackPlanner(
             catalog=self.catalog,
@@ -1961,20 +1961,20 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             budget_gate=InMemoryMeteringBudgetGate(),
         ).plan(
             DualTrackPlanRequest(
-                plan_id='r1-p2-3-bad-zb',
+                plan_id='r1-p2-3-bad-dz',
                 mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='CN_370300', days=(1,)),),
+                legs=(DualTrackLegRequest(leg_no=1, city_key='CN_371400', days=(1,)),),
             )
         )
         self.assertFalse(res_bad_unboxed.verified)
         self.assertEqual(res_bad_unboxed.violations[0].code, 'TIER2_AMAP_LOOKUP_FAILED')
 
-        # 3. Legitimate Zibo (36.8135, 118.0278) AND same-province Huizhou (CN_441300, 23.0938, 114.3982) PASS!
+        # 3. Legitimate Dezhou (37.4342, 116.3592) AND same-province Huizhou (CN_441300, 23.0938, 114.3982) PASS!
         amap_good_unboxed = _FakeAmapPort({
-            ('CN_370300', '景点'): (
-                AmapPoiRecord('B0ZBOK1', '淄博陶瓷琉璃博物馆', '370303', 36.8135, 118.0278, 'attraction'),
+            ('CN_371400', '景点'): (
+                AmapPoiRecord('B0DZOK1', '德州市博物馆', '371402', 37.4342, 116.3592, 'attraction'),
             ),
-            ('CN_370300', '美食'): (),
+            ('CN_371400', '美食'): (),
             ('CN_441300', '景点'): (
                 AmapPoiRecord('B0HZOK1', '惠州西湖', '441302', 23.0938, 114.3982, 'attraction'),
             ),
@@ -1985,7 +1985,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             amap_port=amap_good_unboxed,
             budget_gate=InMemoryMeteringBudgetGate(max_calls_per_run=20),
         )
-        for ck in ('CN_370300', 'CN_441300'):
+        for ck in ('CN_371400', 'CN_441300'):
             r_ok = p_unboxed.plan(
                 DualTrackPlanRequest(
                     plan_id=f'r1-p2-3-ok-{ck}',

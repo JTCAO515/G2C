@@ -869,7 +869,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": 150,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.483754,
+          "lng": 120.238724
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q115260508",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -918,7 +929,18 @@
       "intro_short_en": "Downtown Wuxi luxury mall with 200+ international brands and a restored Ming stage.",
       "intro_long_zh": "无锡恒隆广场位于梁溪区人民中路139号市中心核心商圈，汇聚逾200家高端零售店铺，包括路易威登、卡地亚、古驰、宝格丽、圣罗兰等国际品牌与众多无锡首店。项目同时原址复修保留了始建于约1369年的明代城隍庙古戏台，兼具现代时尚与历史底蕴。",
       "intro_long_en": "Located at 139 Renminzhong Road in downtown Liangxi District, Center 66 Wuxi houses more than 200 upscale stores including Louis Vuitton, Cartier, Gucci, BVLGARI, and Saint Laurent alongside flagship debut boutiques. Its complex uniquely integrates a restored Ming-era Chenghuang Temple theatre stage dating back to around 1369.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.575111,
+          "lng": 120.296
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q38250640",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -988,7 +1010,18 @@
         "Double-check your ticket for Wuxi East (无锡东) vs. central Wuxi Station (无锡)—they are far apart on different rail lines.",
         "Use your original passport at e-gates or staffed lanes (no paper ticket pickup required after 12306 booking)."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.6003,
+          "lng": 120.454
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4390935",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1042,7 +1075,18 @@
       "intro_short_en": "Landmark Wuxi department store offering instant tax refunds and sealed-bag clearance.",
       "intro_long_zh": "无锡大东方百货位于梁溪区中山路343号核心商圈，深耕精品百货逾30年。商场不仅是无锡首批离境退税及“即买即退”试点商店，还推行“封装打码”便利措施——境外旅客现场办理退税并封装后，离境时在无锡硕放机场等长三角口岸可享免拆封核验。",
       "intro_long_en": "Standing at 343 Zhongshan Road for over 30 years, Grand Orient is Wuxi's flagship heritage department store. Beyond supporting departure tax refunds and instant refund-upon-purchase, it participates in Wuxi's sealed-bag barcode pilot, enabling faster un-opened customs verification at Wuxi Shuofang Airport and other Yangtze River Delta ports.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.57866,
+          "lng": 120.2944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85878118",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1095,7 +1139,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.5169,
+          "lng": 120.2745
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8039397",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1214,7 +1269,18 @@
       "services_zh": "公立三级甲等综合医院导航、门诊挂号指引、总机0510-82700775/82700778及120急救提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.54217,
+          "lng": 120.31934
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11085959",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1284,7 +1350,18 @@
         "When booking intercity trains from Shanghai, Suzhou, or Nanjing, choosing central Wuxi Station (无锡) saves significant transfer time into downtown.",
         "The station has North and South Squares—check signs carefully before calling a DiDi, and carry your physical passport for rail gates."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.5892,
+          "lng": 120.301
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5969824",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1399,7 +1476,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.4502,
+          "lng": 120.2618
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q86728823",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1692,6 +1780,104 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_w87s_kitchen",
+      "city": "wuxi",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "无锡蠡湖万豪酒店Wuxi Kitchen",
+      "name_en": "Wuxi Kitchen at Marriott Lihu Lake",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "无锡市滨湖区环湖路188号无锡蠡湖万豪酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/dining/?hydration=false"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "开放式厨房及分区自助餐。",
+      "intro_short_en": "Open kitchen and buffet at Wuxi Marriott Lihu Lake.",
+      "intro_long_zh": "开放式厨房及分区自助餐。酒店列有付费早餐，按房价方案核实。",
+      "intro_long_en": "Open kitchen and buffet at Wuxi Marriott Lihu Lake. Breakfast is listed for a fee. Check the room plan.",
+      "cuisine_zh": "国际餐饮",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_w87s_man_ho",
+      "city": "wuxi",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "无锡蠡湖万豪酒店Man Ho餐厅",
+      "name_en": "Man Ho Wuxi Marriott Lihu Lake",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "无锡市滨湖区环湖路188号无锡蠡湖万豪酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/dining/?hydration=false"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "蠡湖万豪酒店的粤菜餐厅。",
+      "intro_short_en": "Cantonese restaurant at Wuxi Marriott Lihu Lake.",
+      "intro_long_zh": "蠡湖万豪酒店的粤菜餐厅。酒店餐饮页列大厅和八间包厢。",
+      "intro_long_en": "Cantonese restaurant at Wuxi Marriott Lihu Lake. The hotel lists a main dining room and eight private rooms.",
+      "cuisine_zh": "粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

@@ -269,6 +269,364 @@
       }
     },
     {
+      "id": "pl_yj_yanji_baili_city_mall",
+      "city": "yanji",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "延吉百利城（核心商圈离境退税现代购物中心）",
+      "name_en": "Yanji Baili City Shopping Mall (Departure Tax-Refund Center)",
+      "aliases_zh": [
+        "百利城购物中心",
+        "延百百利城"
+      ],
+      "aliases_en": [
+        "Baili City Mall Yanji"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市人民路核心十字商圈（延吉百利城）",
+      "address_en": "Renmin Road Central Commercial Crossing, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261105_3684365.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261105_3684365.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "境外旅客开具离境退税申请单须出示本人有效护照原件并索取增值税普通发票。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "一楼礼宾台设多语种“离境退税”专窗的延吉核心时尚购物中心",
+      "intro_short_en": "Trendy central Yanji shopping mall with a dedicated 1F departure tax-refund concierge.",
+      "intro_long_zh": "据吉林省人民政府官网2026年11月报道，延吉市百利城一楼礼宾台专门设有醒目的外语“离境退税”服务标识，配备俄语等外语导视系统、多语广播、外语导购单页及外籍游客大巴专用车位，汇聚潮流服饰、数码电子与精致餐饮，是境外游客在延吉享受退税购物的代表性商场。",
+      "intro_long_en": "Featured by the Jilin Provincial Government in November 2026 for its international shopper amenities, Yanji Baili City operates a dedicated 1st-floor departure tax-refund concierge desk alongside multilingual signage, foreign-language shopping guides, and modern fashion and lifestyle brands.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_department_store_tax_refund",
+      "city": "yanji",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "延吉百货大楼（吉林首批离境退税商店·多语种国际化百货）",
+      "name_en": "Yanji Department Store (First-Batch Departure Tax-Refund Flagship)",
+      "aliases_zh": [
+        "延百大楼",
+        "延吉百货大楼总店"
+      ],
+      "aliases_en": [
+        "Yanji Department Store Tax-Refund Mall"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市解放路中心商圈（延吉百货大楼）",
+      "address_en": "Jiefang Road Central Commercial Area, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261105_3684365.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261105_3684365.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "市区百货与离境退税购物点；鲜泡菜与发酵米酒乘机须密封包装后办理托运。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "吉林首批离境退税旗舰百货，地下精品超市荟萃延边特产与多语导视",
+      "intro_short_en": "Jilin first-batch departure tax-refund store famed for Korean-Chinese specialties.",
+      "intro_long_zh": "坐落于延吉市中心解放路商圈的延吉百货大楼，是延边州最具公信力的老牌商业旗舰及吉林省首批离境退税商店。商场针对外籍入境旅客全面升级多语种导视、俄语广播及退税开单服务，其负一层精品超市明码标价汇集长白山人参礼盒、朝鲜族辣白菜与传统米酒，品质规范可靠。",
+      "intro_long_en": "Anchored in downtown Yanji's Jiefang Road district, Yanji Department Store is Yanbian's flagship retail institution and a first-batch Jilin departure tax-refund store, featuring multilingual signage, tax-refund counters, and a celebrated basement supermarket stocked with Changbai ginseng and Korean-Chinese delicacies.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_hailan_pearl_tower",
+      "city": "yanji",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "延吉海兰明珠塔（360度云端观景、气象博物馆与高空夜游新地标）",
+      "name_en": "Yanji Hailan Pearl Tower (360° Sky Deck, Weather Museum & Night Hub)",
+      "aliases_zh": [
+        "海兰明珠塔",
+        "帽儿山脚海兰明珠气象观光塔"
+      ],
+      "aliases_en": [
+        "Hailan Pearl Observation Tower Yanji"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市南部帽儿山脚下（海兰明珠塔）",
+      "address_en": "Foot of Mao'ershan Mountain, Southern Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/dfwhxx/202508/t20250807_9299295.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与帽儿山国家森林公园徒步登山本体区分；紧邻中国朝鲜族民俗园与恐龙王国，适合下午民俗旅拍后傍晚登塔赏日落夜景。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2025年焕新开放的延吉云端观景高塔，俯瞰布尔哈通河夜景与塔下音乐秀",
+      "intro_short_en": "Yanji's 2025 sky observation tower with panoramic night views & plaza concerts.",
+      "intro_long_zh": "坐落于延吉市帽儿山麓的海兰明珠塔由气象塔创造性升级为文旅融合高空新地标，于2025年正式迎客。登塔可360度俯瞰延吉盆地、布尔哈通河与海兰江风光，内部融合气象科普展陈、云端咖啡与高空玻璃观景体验，夏季夜晚塔下常态化举办消暑夜游音乐派对。",
+      "intro_long_en": "Rising at the foot of Mao'ershan Mountain and newly opened to visitors in 2025, Yanji's Hailan Pearl Tower transforms a meteorological tower into a landmark sky deck offering 360-degree views over the Burhatong River valley, a weather museum, cloud-top cafe, and summer night-music parties.",
+      "booking": "recommended",
+      "booking_channel_zh": "海兰明珠塔售票大厅或官方小程序购买登塔观光/体验票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_korean_arts_center_sijiruge",
+      "city": "yanji",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "延吉市朝鲜族文化艺术中心演艺剧场（《四季如歌》朝鲜族风情诗画）",
+      "name_en": "Yanji Korean Ethnic Cultural Arts Center ('Four Seasons Like a Song' Show)",
+      "aliases_zh": [
+        "《四季如歌》朝鲜族歌舞演艺",
+        "延吉朝鲜族艺术中心剧场"
+      ],
+      "aliases_en": [
+        "Yanji Korean Folk Dance & Music Theater"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市城区延吉市朝鲜族文化艺术中心演艺剧场",
+      "address_en": "Yanji Korean Ethnic Cultural Arts Center Performance Theater, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/yccg/201405/t20140526_2597395.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "冬季淡季或院团外出巡演期间场次可能调整，建议出行当日提前向剧场或酒店礼宾确认。",
+      "subcategory": "show",
+      "hours_zh": "《四季如歌》常规晚场参考19:30-20:45（淡旺季具体开演日期以剧场当日公告为准）",
+      "hours_source": "https://whhlyt.jl.gov.cn/ggfw/whcg/yccg/201405/t20140526_2597395.html",
+      "intro_short_zh": "驻场演绎长鼓舞、伽倻琴与人类非遗农乐舞的《四季如歌》专业剧场",
+      "intro_short_en": "Municipal theater staging 'Four Seasons Like a Song' Korean-Chinese folk dance & music.",
+      "intro_long_zh": "列入吉林省文化和旅游厅官方演出场馆名录的延吉市朝鲜族文化艺术中心演艺剧场，面向国内外游客驻场上演中国朝鲜族民俗风情诗画《四季如歌》，通过春夏秋冬四季流转精彩呈现人类非遗中国朝鲜族农乐舞（象帽舞）、长鼓舞、扇子舞与伽倻琴弹唱等传统艺术瑰宝。",
+      "intro_long_en": "Listed in the Jilin Department of Culture and Tourism's official venue directory, the Yanji Korean Ethnic Cultural Arts Center stages 'Four Seasons Like a Song', showcasing UNESCO-recognized Korean-Chinese Farmers' Dance with ribboned hats, hourglass-drum dances, and gayageum zither music.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧场售票窗口或延吉官方文旅票务渠道预订",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_longmart_crossborder_bonded_center",
+      "city": "yanji",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "隆玛特跨境电商保税直购体验中心（延吉综试区正规进口商超）",
+      "name_en": "Longmart Cross-Border E-Commerce Bonded Direct-Purchase Center",
+      "aliases_zh": [
+        "吉林隆玛特保税直购中心",
+        "隆玛特日韩俄跨境商品馆"
+      ],
+      "aliases_en": [
+        "Longmart Cross-Border Bonded Experience Store Yanji"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市跨境电子商务综合试验区保税直购体验门店",
+      "address_en": "Cross-Border E-Commerce Pilot Zone Bonded Direct-Purchase Store, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202512/t20251217_3518698.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购买跨境保税区模式商品须遵守中国海关个人年度跨境电商额度与实名身份核验规则；一般完税进口商品可直接现场结算提货。",
+      "subcategory": "imported_goods",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海关智慧监管“秒级放行”的延吉综试区日韩俄正规跨境保税直购中心",
+      "intro_short_en": "Customs-supervised bonded retail center for authentic Korean, Japanese & Russian goods.",
+      "intro_long_zh": "延吉地处中俄朝三国交界、面向东北亚开放前沿。位于延吉跨境电商综试区的隆玛特跨境电商保税直购体验中心接入海关智慧监管系统，实现跨境保税商品线上核验“秒级放行”，为旅客提供全程海关溯源的正品韩国美妆护肤、俄罗斯糖果巧克力及东北亚进口生活好物。",
+      "intro_long_en": "Operating under smart customs supervision inside the China (Yanji) Cross-Border E-Commerce Comprehensive Pilot Zone, Longmart's Bonded Direct-Purchase Center offers customs-traceable authentic Korean cosmetics, Japanese household goods, and Russian confectionery with instant clearance.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_mengdumei_ski_hot_spring",
+      "city": "yanji",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "延吉梦都美民俗旅游度假区（国家4A级滑雪场与低氘温泉中心）",
+      "name_en": "Yanji Mengdumei Folk Tourism Resort (4A Ski Area & Hot Springs)",
+      "aliases_zh": [
+        "延吉梦都美滑雪场",
+        "春兴村梦都美温泉滑雪度假区"
+      ],
+      "aliases_en": [
+        "Mengdumei Ski & Hot Spring Resort Yanji"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市依兰镇春兴村（梦都美民俗旅游度假区）",
+      "address_en": "Chunxing Village, Yilan Town, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tyj.jl.gov.cn/xwzx/sxdt/202512/t20251205_9367327.html",
+        "https://www.ndrc.gov.cn/xwdt/ztzl/qgxcly/202105/t20210524_1301994.html",
+        "https://www.mct.gov.cn/preview/special/9160/llxl/202009/t20200922_875303.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "滑雪属于高风险冰雪运动，务必佩戴头盔护具并量力选择雪道；雪季确切开板与封板日随当年气温降雪调整。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "距延吉市区约20分钟的国家4A级城市近郊滑雪场与四季温泉度假区",
+      "intro_short_en": "4A ski resort & year-round hot-spring complex in Chunxing Village, 20 min from Yanji.",
+      "intro_long_zh": "位于延吉市依兰镇春兴村，被国家发改委与吉林省体育局列入精品乡村民俗与冰雪运动重点场馆。冬季作为延边新雪季开板主阵地提供初、中、高级雪道与雪具租赁，滑完雪即可步入度假区室内外养生温泉，夏秋季则联动春兴朝鲜族古村落开展露营与民俗游乐。",
+      "intro_long_en": "Set beside historic Korean-Chinese Chunxing Village just 20 minutes from downtown Yanji and featured by China's NDRC and Jilin Provincial Bureau of Sports, Mengdumei Resort pairs winter alpine ski runs and equipment rentals with year-round indoor and outdoor hot-spring baths.",
+      "booking": "recommended",
+      "booking_channel_zh": "梦都美度假区官方小程序或雪具大厅/温泉前台实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_p15_ji_yue_xuan",
+      "city": "yanji",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "延吉希尔顿逸林酒店 Ji Yue Xuan 中餐厅",
+      "name_en": "Ji Yue Xuan, DoubleTree by Hilton Yanji",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市公园路2551号延吉希尔顿逸林酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hilton.com/en/hotels/ynjdidi-doubletree-yanji/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "延吉希尔顿逸林酒店在公园路2551号。Ji Yue Xuan 介绍粤菜和湘菜。",
+      "intro_long_en": "Ji Yue Xuan serves Cantonese and Hunan cuisine at DoubleTree by Hilton Yanji.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_yj_yanji_w25r_jibianli",
       "city": "yanji",
       "category": "service",
@@ -314,6 +672,197 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_w41a_arts",
+      "city": "yanji",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "延边朝鲜族自治州群众艺术馆",
+      "name_en": "Yanbian Community Arts Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吉林省延吉市爱丹路1587号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/whg/201705/t20170512_3117783.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "延边州群众艺术馆设小剧场。",
+      "intro_short_en": "A regional arts centre with a small theatre.",
+      "intro_long_zh": "2017年资料介绍，延边州群众艺术馆设小剧场。与延边一中、二中毗邻，另设排练厅和琴房。请核实当前馆址与活动安排。",
+      "intro_long_en": "The 2017 guide describes this location. A regional arts centre with a small theatre. Near Yanbian schools one and two, it also has rehearsal and piano rooms. Confirm current access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_w41a_city",
+      "city": "yanji",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "延吉市文化馆",
+      "name_en": "Yanji Municipal Cultural Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "延吉市天池路2800号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/whg/201705/t20170511_3112958.html",
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3114532.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "延吉市级文化馆，设演出、展览等公共服务。",
+      "intro_short_en": "A municipal culture centre with performances and exhibitions.",
+      "intro_long_zh": "吉林省文旅厅2017年分别列延吉市文化馆和市博物馆同在天池路2800号。文化馆列演出、展览等公共服务，现场按场馆名称问入口。",
+      "intro_long_en": "The 2017 guide describes this location. A municipal culture centre with performances and exhibitions. The city museum shares its address. Ask for the cultural centre by name. Confirm current access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_w41a_museum",
+      "city": "yanji",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "延吉市博物馆",
+      "name_en": "Yanji City Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "延吉市天池路2800号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3114532.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天池路的市级博物馆。",
+      "intro_short_en": "The municipal museum on Tianchi Road.",
+      "intro_long_zh": "2017年资料介绍，天池路的市级博物馆。第一展厅以布尔哈通河畔古迹为主题，与金达莱广场相邻。请核实当前馆址与活动安排。",
+      "intro_long_en": "The 2017 guide describes this location. The municipal museum on Tianchi Road. The first gallery explores local river heritage. Jindalai Square is nearby. Confirm current access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_w41r_workcontact",
+      "city": "yanji",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "延边州外国专家局工作许可联系点",
+      "name_en": "Yanbian Foreign Work Permit Contact",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "延吉市建工街492号",
+      "address_en": "492 Jiangong Street, Yanji",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://fuwu.most.gov.cn/html/fwsx/wgrlhgzxk/ggtz/20170707/123124210.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "科技部目录列延边州外国专家局联系方式。",
+      "intro_short_en": "Directory contact for overseas employees in Yanbian.",
+      "intro_long_zh": "科技部旧目录列延边州外国专家局，延吉市建工街492号及0433-2879153。请先确认当前负责机构及现场办理地址。",
+      "intro_long_en": "An older national directory lists the Yanbian Foreign Experts Bureau at 492 Jiangong Street, Yanji, with 0433-2879153. Confirm the current agency and location before visiting.",
+      "services_zh": "科技部目录列延边州外国专家局联系方式。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -387,6 +936,107 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yj_yanji_west_station_tourist_luggage_desk",
+      "city": "yanji",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "延吉西站旅客旅游咨询、行李寄存协助与长白山集散换乘服务点",
+      "name_en": "Yanji West HSR Station Tourist Inquiry, Baggage Help & Changbai Transit Desk",
+      "aliases_zh": [
+        "延吉西站文旅志愿服务驿站",
+        "延吉高铁西站旅游集散服务点"
+      ],
+      "aliases_en": [
+        "Yanji West Station Tourist Information & Baggage Assistance"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市朝阳川镇延吉西站出站口旅客综合服务区",
+      "address_en": "Arrivals Hall Passenger Service Area, Yanji West HSR Station, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/stdt/202405/t20240506_8904111.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "延吉西站出站旅客问询与行李寄存服务台，可咨询延吉市区及长白山方向接驳班车。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随延吉西站动车组列车到发时段运行",
+      "hours_source": null,
+      "intro_short_zh": "高铁延吉西站出站旅游咨询、行李寄存引导与长白山/市区换乘服务点",
+      "intro_short_en": "Arrivals tourist inquiry, luggage help & transit desk at Yanji West HSR Station.",
+      "intro_long_zh": "延吉西站是全国游客乘高铁进入延边及联动长白山、珲春防川的第一门户。站内出站旅客服务台及节假日常态驻点的文旅志愿服务驿站，为抵延游客提供行李寄存协助引导、热门景点预约指导以及前往延大网红墙、民俗园与长白山北景区的正规公交客运换乘指引。",
+      "intro_long_en": "Serving as the primary high-speed rail gateway to Yanji, Changbai Mountain, and Fangchuan, the Yanji West Station arrivals passenger desk and tourism volunteer post assist travelers with luggage-storage locations, attraction reservations, and legitimate bus/taxi transfers.",
+      "services_zh": "高铁出站行李寄存引导、景区预约咨询、市区快速公交及长白山正规客运换乘指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yj_yanji_yanbian_university_hospital",
+      "city": "yanji",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "延边大学附属医院（延边医院·全州唯一三级甲等公立综合医院导航）",
+      "name_en": "Affiliated Hospital of Yanbian University (Yanbian's Sole Grade-3A Hospital)",
+      "aliases_zh": [
+        "延边医院"
+      ],
+      "aliases_en": [
+        "Yanbian Hospital (Grade-3A Public General Hospital)"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市局子街1327号",
+      "address_en": "No. 1327 Juzi Street, Yanji, Yanbian, Jilin",
+      "address_source": "official",
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00170"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于延吉市局子街1327号的三甲公立综合医院（总机0433-2660156），仅提供公开院址与就医导航，危急请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院当日公示为准",
+      "hours_source": null,
+      "intro_short_zh": "延边州唯一国家三级甲等公立综合医院导航（急救直拨120）",
+      "intro_short_en": "Yanbian Prefecture's sole Grade-3A public general hospital in Yanji; dial 120 in crisis.",
+      "intro_long_zh": "延边大学附属医院（延边医院）创建于1946年，位于延吉市核心区局子街1327号（联系电话0433-2660156），为吉林省卫健委委属、延边朝鲜族自治州唯一一所国家三级甲等综合医院及区域医疗中心，汉朝双语沟通便利。本条目仅作非临床就医导航，危急重症请直拨120。",
+      "intro_long_en": "Founded in 1946 at 1327 Juzi Street in downtown Yanji (0433-2660156), the Affiliated Hospital of Yanbian University (Yanbian Hospital) is Yanbian Prefecture's sole Grade-3A public general hospital and regional emergency center, with widespread Chinese–Korean bilingual staff. Dial 120 for emergencies.",
+      "services_zh": "延边州唯一三级甲等公立医院24小时急诊与综合门诊导航（0433-2660156）；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

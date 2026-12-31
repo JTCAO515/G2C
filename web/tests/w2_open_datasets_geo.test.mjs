@@ -1,9 +1,9 @@
 // PR-W2 Offline CI verification:
 // 1. Deterministic whitelist-sanitized fact sync (16 domains / 441 packs / 4,676 entries,
-//    49 attractions incl. 30 official-only zero-commission, 100 cities / 2,525 places / 592 CC0 coords).
+//    49 attractions incl. 30 official-only zero-commission, 125 cities / 3,438 places / 677 CC0 coords).
 // 2. Full /datasets catalog + 6 flagship thematic open datasets (HTML + JSON + Markdown)
 //    + 16 vertical domain streams (JSON + Markdown) under CC-BY-4.0 with valid Schema.org DataCatalog & Dataset JSON-LD.
-// 3. Expanded /cities (100 cities) & /tickets (49 attractions) static SSR audit + ADR-0018 zero-commission hard lock.
+// 3. Expanded /cities (125 cities) & /tickets (49 attractions) static SSR audit + ADR-0018 zero-commission hard lock.
 // 4. Hard security/sanitization gates across ALL exported JSONs: zero amap/gaode/gcj02/bd09/ODbL keys or coordinates,
 //    zero unverified_lead, zero search-engine URLs, zero non-HTTPS URLs, zero internal review notes.
 // 5. Updated llms.txt, llms-full.txt, sitemap.xml & GEO Benchmark 120 (--check & --score) + 30-question backward compat.
@@ -226,17 +226,17 @@ function auditJsonTree(node, fileLabel, prefix = '') {
   }
 }
 
-test('sync-facts.mjs --check passes deterministically with 16 domains/4,676 entries, 49 attractions/30 official-only, 100 cities/2,525 places', () => {
+test('sync-facts.mjs --check passes deterministically with 16 domains/4,676 entries, 49 attractions/30 official-only, 125 cities/3,438 places', () => {
   const out = execFileSync(process.execPath, [path.join(WEB, 'scripts/sync-facts.mjs'), '--check'], {
     encoding: 'utf8',
   });
   assert.match(out, /All 23 fact snapshots match canonical sources/);
 
   const citiesSnap = JSON.parse(fs.readFileSync(path.join(WEB, 'src/data/facts/cities_places.snapshot.json'), 'utf8'));
-  assert.equal(citiesSnap.city_count, 100);
-  assert.equal(citiesSnap.cities.length, 100);
-  assert.equal(citiesSnap.total_places, 2525);
-  assert.equal(citiesSnap.cc0_coordinates_count, 592);
+  assert.equal(citiesSnap.city_count, 125);
+  assert.equal(citiesSnap.cities.length, 125);
+  assert.equal(citiesSnap.total_places, 3438);
+  assert.equal(citiesSnap.cc0_coordinates_count, 677);
   assert.equal(citiesSnap.license, 'CC-BY-4.0');
 
   const attrSnap = JSON.parse(
@@ -270,11 +270,11 @@ test('all 100 city pages and 49 attraction ticket pages render cleanly with ADR-
   const titles = new Map();
   const descs = new Map();
 
-  // 100 cities + /cities index
+  // 125 cities + /cities index
   const citiesIdxHtml = fs.readFileSync(path.join(WEB, 'cities/index.html'), 'utf8');
   assertCleanStaticHtml(citiesIdxHtml, 'cities/index.html', `${SITE_URL}/cities`, titles, descs);
-  assert.ok(citiesIdxHtml.includes('100 China city guides'));
-  assert.ok(citiesIdxHtml.includes('2525'));
+  assert.ok(citiesIdxHtml.includes('125 China city guides'));
+  assert.ok(citiesIdxHtml.includes('3438'));
 
   for (const city of citiesSnap.cities) {
     const rel = `cities/${city.slug}/index.html`;
@@ -343,6 +343,9 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
   assert.ok(fs.existsSync(catalogPath), 'missing web/datasets/index.html');
   const catalogHtml = fs.readFileSync(catalogPath, 'utf8');
   assertCleanStaticHtml(catalogHtml, catalogRel, `${SITE_URL}/datasets`, titles, descs);
+  assert.ok(catalogHtml.includes('125 Cities'), 'datasets/index.html must show 125 Cities in title');
+  assert.ok(catalogHtml.includes('125 China City Guides'), 'datasets/index.html must show 125 China City Guides CTA');
+  assert.ok(!catalogHtml.includes('100 Cities') && !catalogHtml.includes('100 China City Guides'), 'datasets/index.html must have no residual 100 Cities copy');
 
   const catalogLd = JSON.parse(
     catalogHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1],
@@ -410,19 +413,23 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
       }
     }
     if (slug === 'china-100-cities-bilingual-places-directory') {
-      assert.equal(parsed.cities.length, 100);
-      assert.equal(parsed.summary_stats.total_places, 2525);
-      assert.equal(parsed.summary_stats.exported_places_count, 2525);
-      assert.equal(parsed.summary_stats.cc0_coordinates_count, 592);
-      assert.equal(parsed.summary_stats.exported_cc0_coordinates_count, 592);
+      assert.equal(parsed.cities.length, 125);
+      assert.equal(parsed.summary_stats.total_places, 3438);
+      assert.equal(parsed.summary_stats.exported_places_count, 3438);
+      assert.equal(parsed.summary_stats.cc0_coordinates_count, 677);
+      assert.equal(parsed.summary_stats.exported_cc0_coordinates_count, 677);
       assert.equal(parsed.summary_stats.truncated, false);
       const actualPlaces = parsed.cities.reduce((sum, c) => sum + c.places.length, 0);
       const actualCc0 = parsed.cities.reduce(
         (sum, c) => sum + c.places.filter((p) => p.coordinates !== null).length,
         0,
       );
-      assert.equal(actualPlaces, 2525, 'exported places array must contain all 2,525 places');
-      assert.equal(actualCc0, 592, 'exported places array must contain all 592 CC0-1.0 coordinates');
+      assert.equal(actualPlaces, 3438, 'exported places array must contain all 3,438 places');
+      assert.equal(actualCc0, 677, 'exported places array must contain all 677 CC0-1.0 coordinates');
+      // P2-2: Verify visible directory HTML/MD shows 125 cities while preserving SEO slug
+      assert.ok(html.includes('Explore all 125 City Guides'), `${htmlRel}: missing 125 City Guides link`);
+      assert.ok(html.includes('All 125 China cities bilingual places summary'), `${htmlRel}: missing 125 cities table heading`);
+      assert.ok(html.includes('each of the 125 cities'), `${htmlRel}: missing 125 cities FAQ`);
       // P2-3: Ensure JSON-LD FAQ has no raw <slug> angle bracket
       assert.ok(!JSON.stringify(ld).includes('<slug>'), `${htmlRel}: JSON-LD must not contain raw <slug>`);
     }
@@ -595,8 +602,9 @@ test('llms.txt, llms-full.txt, sitemap.xml and GEO Benchmark 120 pass complete o
     assert.ok(txt.includes('CC-BY-4.0'), `${label} missing CC-BY-4.0`);
     assert.ok(txt.includes('4676'), `${label} missing 4676 entries count`);
     assert.ok(txt.includes('49'), `${label} missing 49 attractions`);
-    assert.ok(txt.includes('100'), `${label} missing 100 cities`);
-    assert.ok(txt.includes('2525'), `${label} missing 2525 places`);
+    assert.ok(txt.includes('125'), `${label} missing 125 cities`);
+    assert.ok(txt.includes('3438'), `${label} missing 3438 places`);
+    assert.ok(!txt.includes('49 attractions & 100 cities'), `${label} must not contain stale "49 attractions & 100 cities"`);
     for (const slug of FLAGSHIP_SLUGS) {
       assert.ok(txt.includes(`/datasets/${slug}`), `${label} missing flagship ${slug}`);
     }

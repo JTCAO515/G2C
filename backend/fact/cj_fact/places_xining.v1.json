@@ -672,6 +672,106 @@
       }
     },
     {
+      "id": "pl_xn_xining_w88h_hanqingyuan",
+      "city": "xining",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "西宁新华联索菲特瀚清源清真餐厅",
+      "name_en": "Du Nord-ouest Halal Restaurant, Sofitel Xining",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Hanqingyuan Restaurant, Sofitel Xining"
+      ],
+      "address_zh": "西宁市城西区五四西路63号西宁新华联索菲特大酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sofitel.accor.com/zh/hotels/9567/R003.restaurant.html",
+        "https://all.accor.com/hotel/9567/index.en.shtml",
+        "https://sofitel.accor.com/en/hotels/9567/R003.restaurant.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的瀚清源餐厅，提供西北风味。",
+      "intro_short_en": "A restaurant at Sofitel Xining serving northwestern Chinese cuisine.",
+      "intro_long_zh": "酒店内的瀚清源餐厅，提供西北风味。酒店餐饮页列地方特色餐食和六间包厢。具体菜单、包厢订位及饮食要求请向餐厅确认。",
+      "intro_long_en": "A restaurant at Sofitel Xining serving northwestern Chinese cuisine. The hotel lists local dishes and six private rooms. Confirm menu choices, dietary needs and room bookings directly.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_xn_xining_w88h_hehuang",
+      "city": "xining",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "河湟文化博物馆",
+      "name_en": "Hehuang Culture Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西宁市湟中区鲁沙尔镇迎宾大道1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.huangzhong.gov.cn/html/y/5826.html",
+        "https://www.huangzhong.gov.cn/html/tpxw/10344.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": null,
+      "intro_short_zh": "河湟历史文物及民俗文化专题馆。",
+      "intro_short_en": "A museum of Hehuang history and folk culture.",
+      "intro_long_zh": "河湟历史文物及民俗文化专题馆。湟中区旅游介绍列馆址，区政府研学报道介绍主展区文物与民俗展陈。团体活动另行确认。",
+      "intro_long_en": "A museum of Hehuang history and folk culture. The district visitor guide gives the address. A school visit report describes historical and folk exhibits. Enquire separately about group activities.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_xn_xining_wangfujing_daxiangcheng",
       "city": "xining",
       "category": "shopping",

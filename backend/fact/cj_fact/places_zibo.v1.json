@@ -1,0 +1,658 @@
+{
+  "version": "g2c-places.1",
+  "city": "zibo",
+  "places": [
+    {
+      "id": "pl_zibo_blue_horizon_hotel",
+      "city": "zibo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "淄博蓝海国际大饭店（柳泉路店）",
+      "name_en": "Zibo Blue Horizon International Hotel (Liuquan Road)",
+      "aliases_zh": [
+        "淄博蓝海大饭店"
+      ],
+      "aliases_en": [
+        "Blue Horizon International Hotel Zibo"
+      ],
+      "address_zh": "山东省淄博市高新区鲁泰大道48号（近柳泉路）",
+      "address_en": "48 Lutai Ave (near Liuquan Rd), Hi-Tech Zone, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "张店区 / 高新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lanhai.cn/fHotel/initHomePage?id=11227"
+        ]
+      },
+      "official_url": "https://www.lanhai.cn/fHotel/initHomePage?id=11227",
+      "sources": [
+        "https://www.lanhai.cn/fHotel/initHomePage?id=11227"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距淄博北站车程约10-15分钟，前往海岱楼钟书阁与淄博陶瓷琉璃馆约10-15分钟车程。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "山东高星级酒店代表品牌主力店，衔接淄博北站高铁门户与海岱楼新区",
+      "intro_short_en": "A well-regarded upscale Shandong hotel near Zibo's northern Hi-Tech Zone and Zibo North H…",
+      "intro_long_zh": "淄博蓝海国际大饭店坐落于高新区鲁泰大道与柳泉路交汇商圈，北接济青高铁淄博北站、西邻齐盛湖海岱楼与陶瓷琉璃馆。酒店秉承山东蓝海集团“美食+美居”特色，馆内钟鼎楼鲁菜与丰盛早餐兼具胶东海鲜与淄博地方风味，性价比与服务口碑稳健。",
+      "intro_long_en": "Positioned along Lutai Avenue between Zibo North High-Speed Railway Station and downtown Zhangdian cultural landmarks, Zibo Blue Horizon International Hotel pairs full-service five-star-standard guestrooms with Blue Horizon's signature Shandong banquet restaurants and generous regional breakfast spreads.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_ceramics_glaze_museum",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "淄博陶瓷琉璃馆（中国陶瓷琉璃馆）",
+      "name_en": "Zibo Ceramics and Glaze Museum",
+      "aliases_zh": [
+        "淄博陶瓷琉璃博物馆",
+        "中国陶瓷琉璃馆"
+      ],
+      "aliases_en": [
+        "China Ceramics and Glass Museum",
+        "Zibo Ceramic Museum"
+      ],
+      "address_zh": "山东省淄博市张店区联通路417号（淄博市文化中心广场内）",
+      "address_en": "417 Liantong Rd (Zibo Cultural Center), Zhangdian District, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "张店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202102/03/WS601a56da498e7a02c6f6355e/zibo-ceramics-museum.html",
+          "https://www.chinadailyhk.com/hk/article/633211"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20240903/065a5cba64a3432ab97f8c408044449d/c.html",
+        "https://govt.chinadaily.com.cn/s/202102/03/WS601a56da498e7a02c6f6355e/zibo-ceramics-museum.html",
+        "https://www.chinadailyhk.com/hk/article/633211"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "馆区体量大、上下五层展厅丰富，建议预留2.5小时以上；地下与顶层文创区可挑选品质可靠的淄博琉璃杯盏与陶瓷伴手礼，游毕可顺路前往不远处的海岱楼钟书阁看夜景。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆；周末及节假日延时开放安排以馆方实时公告为准），周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.news.cn/local/20240903/065a5cba64a3432ab97f8c408044449d/c.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "通过“淄博陶瓷琉璃博物馆”官方微信公众号或支付宝小程序提前实名分时预约（免费预约，持护照外籍游客如线上受限可携护照原件在服务台协助核验登记）",
+        "booking_url": null
+      },
+      "intro_short_zh": "国内规模最大、展品最系统的陶瓷与琉璃专题国家一级博物馆",
+      "intro_short_en": "China's premier National First-Class museum dedicated to ceramics and colored glaze (liul…",
+      "intro_long_zh": "淄博陶瓷琉璃馆坐落于张店区文化中心，展览面积宏大，完整串联新石器时代后李文化古陶、宋金黑釉与雨点釉、当代人民大会堂国宴用瓷，以及博山宫廷琉璃、鸡油黄与鲁派内画艺术，配合数字全息互动展陈，是读懂淄博“中国陶琉名城”底蕴的首站。",
+      "intro_long_en": "Anchored in Zibo's downtown Cultural Center, this flagship National First-Class Museum traces over ten millennia of Shandong kiln heritage alongside dazzling Boshan colored-glass artistry, including imperial 'chicken-fat yellow' glaze, tea-dust glazes, and contemporary state-banquet porcelain.",
+      "visit_minutes": 150,
+      "best_time_zh": "四季皆宜；节假日与周末预约名额十分紧俏，务必提前3-5天锁定门票时段。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_haidailou_zhongshuge",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海岱楼钟书阁（齐盛湖公园）",
+      "name_en": "Haidailou Zhongshuge Bookstore (Qisheng Lake Park)",
+      "aliases_zh": [
+        "齐盛湖海岱楼",
+        "淄博钟书阁"
+      ],
+      "aliases_en": [
+        "Haidai Tower Zhongshuge",
+        "Zhongshuge Zibo"
+      ],
+      "address_zh": "山东省淄博市张店区中润大道与北京路交叉口西北侧齐盛湖公园湖心岛海岱楼",
+      "address_en": "Haidai Tower, Qisheng Lake Park (near Zhongrun Ave & Beijing Rd), Zhangdian District, Zibo, Shandong",
+      "address_source": null,
+      "district_zh": "张店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sdxc.gov.cn/sy/xcdt/202211/t20221111_11046913.htm",
+          "https://www.nationalreading.gov.cn/ydkj/swsh/202503/t20250312_887300.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sdxc.gov.cn/sy/xcdt/202211/t20221111_11046913.htm",
+        "https://www.nationalreading.gov.cn/ydkj/swsh/202503/t20250312_887300.html",
+        "https://www.news.cn/book/20260402/16780aeaef464a28a90090936b5eab4e/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与淄博陶瓷琉璃馆相距仅约10分钟车程，非常适合安排“下午陶琉馆+傍晚海岱楼夜景”半日动线。",
+      "subcategory": "landmark",
+      "hours_zh": "书店通常每日 09:30-21:30（齐盛湖公园全天开放，海岱楼夜景亮灯通常于日落后开启）",
+      "hours_source": "https://www.sdxc.gov.cn/sy/xcdt/202211/t20221111_11046913.htm",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费免预约直接入园入馆（法定节假日大客流时按现场引导排队入内）",
+        "booking_url": null
+      },
+      "intro_short_zh": "矗立于齐盛湖心岛的67米汉风高阁与现象级魔幻书店，镜面穹顶融入齐瓦当与编钟意象",
+      "intro_short_en": "A striking 67-meter Han-style lakeside tower housing China's famous Zhongshuge bookstore",
+      "intro_long_zh": "海岱楼取名自《尚书·禹贡》“海岱惟青州”，高67米、气势恢宏地坐落于齐盛湖公园中心。楼内的钟书阁是品牌单体规模最大的独栋古阁门店，一层一主题巧妙嵌入齐国瓦当、编钟、古车马、溶洞与陶琉美学，日落亮灯后楼阁倒映湖面，已成为淄博现代新城最具标志性的文化会客厅。",
+      "intro_long_en": "Rising 67 meters on an island in Qisheng Lake Park, Haidai Tower houses Zhongshuge's largest standalone pavilion bookstore. Inside, mirrored ceilings and sweeping U-shaped shelves incorporate Qi-dynasty roof tiles, bronze chime bells, and Zibo ceramic elements, while twilight illuminations turn the lakeside bridge into a favorite evening promenade.",
+      "visit_minutes": 90,
+      "best_time_zh": "建议日落前1小时抵达，先逛内部魔幻书厅，出楼即可拍摄齐盛湖蓝调时刻海岱楼灯光倒影。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_hongye_shiyan",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山东文旅·红叶柿岩旅游区",
+      "name_en": "Hongye Shiyan Tourist Area",
+      "aliases_zh": [
+        "红叶柿岩",
+        "博山和尚房红叶柿岩"
+      ],
+      "aliases_en": [
+        "Red Leaf Shiyan Scenic Area"
+      ],
+      "address_zh": "山东省淄博市博山区域城镇和尚房村6号（滨莱高速博山出口西行约100米）",
+      "address_en": "6 Heshangfang Village, Yucheng Town, Boshan District, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "博山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gaj.zibo.gov.cn/gongkai/channel_62c7d1b0328b0c0108580036/doc_6ac7589ea802544d26b79b72.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://gaj.zibo.gov.cn/gongkai/channel_62c7d1b0328b0c0108580036/doc_6ac7589ea802544d26b79b72.html",
+        "https://gaj.zibo.gov.cn/QWFB/Article.aspx?type=4&id=796685"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紧邻高速博山出口，交通便捷；秋季红叶周末高峰易出现车辆缓行，建议工作日或早9点前入园。",
+      "subcategory": "park",
+      "hours_zh": "通常 08:30-17:30（夏秋夜游季延时开放时间以景区官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或“山东文旅红叶柿岩”官方微信号购票（成人首道大门票参考约60元，漂流/滑车套票另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "鲁中山地人气生态度假区，集万亩秋日黄栌红叶岭、齐长城古道、石头古村“颜神里”与…",
+      "intro_short_en": "A scenic mountain valley in Boshan combining fiery autumn smoke-tree foliage",
+      "intro_long_zh": "红叶柿岩坐落于博山和尚房村群山环抱之中，背靠古老齐长城遗址，每逢深秋漫山黄栌层林尽染；山谷底部保留着数百年石头院落古村与溪流街市，山上设云桥观景台、凌空玻璃水滑道及山地滑车，兼顾自然登高与轻松游乐体验。",
+      "intro_long_en": "Cradled in the limestone hills of Boshan right off the Binzhou–Laiwu Expressway, Hongye Shiyan pairs dramatic October–November crimson hillsides and ancient Qi Great Wall remnants with restored stone-walled mountain hamlets, cliff viewpoints, and an exhilarating elevated glass water slide.",
+      "visit_minutes": 210,
+      "best_time_zh": "10月中旬至11月中旬红叶最佳观赏期最为惊艳；春夏季花海与清凉漂流同样宜人。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_north_station",
+      "city": "zibo",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "淄博北站（济青高铁高速枢纽）",
+      "name_en": "Zibo North High-Speed Railway Station",
+      "aliases_zh": [
+        "淄博北高铁站"
+      ],
+      "aliases_en": [
+        "Zibo Bei Railway Station",
+        "Zibo North HSR Station"
+      ],
+      "address_zh": "山东省淄博市张店区（高新区）四宝山街道齐鲁大道",
+      "address_en": "Qilu Ave, Sibaoshan Subdistrict (Hi-Tech Zone), Zhangdian District, Zibo, Shandong",
+      "address_source": null,
+      "district_zh": "张店区 / 高新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.news.cn/gangao/20261228/798f5f6e88124b5eaa15bdd1068de97a/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "淄博北站与市中心的淄博站相距约14公里（车程约25-30分钟），换乘或返程检票前务必看清票面站名。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_pusongling_memorial",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "蒲松龄纪念馆（蒲松龄故居·聊斋）",
+      "name_en": "Pu Songling Memorial Hall (Former Residence of Pu Songling)",
+      "aliases_zh": [
+        "蒲松龄故居",
+        "淄川蒲家庄聊斋故居"
+      ],
+      "aliases_en": [
+        "Pu Songling Museum",
+        "Liaozhai Former Residence"
+      ],
+      "address_zh": "山东省淄博市淄川区洪山镇蒲家庄71号",
+      "address_en": "71 Pujiazhuang Village, Hongshan Town, Zichuan District, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "淄川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202501/03/WS677791cb498eec7e1f72c564/pu-songling-museum.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sdxc.gov.cn/sy/xcdt/202601/t20260127_17363029.htm",
+        "https://www.sdxc.gov.cn/fzgg/whzh/202605/t20260529_17786791.htm",
+        "https://govt.chinadaily.com.cn/s/202501/03/WS677791cb498eec7e1f72c564/pu-songling-museum.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "处于张店市区前往博山（颜神古镇/博山菜）的顺路途经线上，建议包车或打车串联“蒲松龄纪念馆→博山聚乐村午餐→颜神古镇”。",
+      "subcategory": "history",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场），周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.sdxc.gov.cn/sy/xcdt/202601/t20260127_17363029.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证件/护照登记或通过官方预约渠道实名预约入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "清代短篇志怪文学巨著《聊斋志异》作者蒲松龄生前著书立说的北方古朴四合院故居",
+      "intro_short_en": "The tranquil Qing-dynasty courtyard home of Pu Songling",
+      "intro_long_zh": "蒲松龄纪念馆坐落于淄川区洪山镇蒲家庄青石古巷深处，是在蒲松龄生前居住创作的“聊斋”老院基础上扩建而成的国家一级博物馆。园内古树掩映，完整保留了聊斋正房、蒲松龄康熙年间传世画像与手稿印章展陈，村东沟畔更有当年先生设茶待客、搜集民间奇闻的“柳泉”古迹。",
+      "intro_long_en": "Set inside shaded courtyard gardens in Zichuan's Pujiazhuang Village, this National First-Class Museum preserves the study ('Liaozhai') where Qing writer Pu Songling composed 'Strange Tales from a Chinese Studio'. Exhibits display rare early editions, manuscripts, seals, and nearby Willow Spring (Liuquan), where he famously traded tea for travelers' folklore.",
+      "visit_minutes": 90,
+      "best_time_zh": "春秋季庭院古槐石榴幽雅清静，适合串联淄川与博山南线一日游。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_qi_culture_football_museums",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "齐文化博物院与临淄足球博物馆",
+      "name_en": "Qi Culture Museum & Linzi Football Museum",
+      "aliases_zh": [
+        "齐文化博物馆",
+        "临淄蹴鞠博物馆"
+      ],
+      "aliases_en": [
+        "Qi Heritage Museum",
+        "Linzi Cuju Football Museum"
+      ],
+      "address_zh": "山东省淄博市临淄区临淄大道308号（齐都文化城内）",
+      "address_en": "308 Linzi Ave (Qidu Cultural Complex), Linzi District, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "临淄区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202606/23/WS6a4b430f498e23165e070748/discovery-origin-of-football-at-football-museum-in-shandong.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202606/23/WS6a4b430f498e23165e070748/discovery-origin-of-football-at-football-museum-in-shandong.html",
+        "https://www.olympic.cn/museum/news/benguan/2015/0917/24030.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于临淄区，距张店市中心约35-45分钟车程；若时间充裕，可顺道探访附近的齐国故城排水道口或东周殉马坑遗址。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场），周一闭馆（国家法定节假日除外）",
+      "hours_source": "https://govt.chinadaily.com.cn/s/202606/23/WS6a4b430f498e23165e070748/discovery-origin-of-football-at-football-museum-in-shandong.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "基本陈列免费，凭有效身份证件/护照核验或通过官方公众号实名登记入馆（特殊体验与临展以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "坐落于八百年齐国故都临淄的双博物馆群：一边饱览牺尊等春秋战国齐国重器",
+      "intro_short_en": "Set in ancient Qi capital Linzi, this twin museum complex pairs Warring States bronzes wi…",
+      "intro_long_zh": "临淄曾为春秋五霸之首、战国七雄之一的齐国都城长达八百余年。齐文化博物馆以韶乐与齐故城城墙为设计灵感，珍藏战国青铜牺尊等重磅文物；紧邻的临淄足球博物馆则是2004年国际足联（FIFA）正式确认“中国临淄为世界足球起源地”的核心纪念展馆，系统呈现战国汉唐蹴鞠演变至现代世界足球的2400年历程。",
+      "intro_long_en": "Linzi served for over eight centuries as the prosperous capital of the State of Qi. Here, the monumental Qi Culture Museum showcases prized Warring States bronzes and Jixia Academy heritage right beside the Linzi Football Museum—celebrating FIFA's official recognition of ancient Chinese Cuju in Linzi as the earliest origin of football.",
+      "visit_minutes": 180,
+      "best_time_zh": "四季皆宜，对历史考古与世界体育史感兴趣的海外游客尤具吸引力。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_sheraton_hotel",
+      "city": "zibo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "淄博喜来登酒店",
+      "name_en": "Sheraton Zibo Hotel",
+      "aliases_zh": [
+        "张店喜来登酒店"
+      ],
+      "aliases_en": [
+        "Zibo Sheraton"
+      ],
+      "address_zh": "山东省淄博市张店区金晶大道68号",
+      "address_en": "68 Jinjing Ave, Zhangdian District, Zibo, Shandong 255000",
+      "address_source": "official",
+      "district_zh": "张店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com.cn/hotels/tnasi-sheraton-zibo-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com.cn/hotels/tnasi-sheraton-zibo-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com.cn/hotels/tnasi-sheraton-zibo-hotel/overview/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从淄博站打车至酒店仅约10分钟；若乘高铁抵达淄博北站，打车至酒店约25分钟。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "淄博市中心标志性万豪系国际豪华酒店，距淄博站与八大局便民市场仅约10分钟车程",
+      "intro_short_en": "Zibo's flagship Marriott international hotel on central Jinjing Avenue",
+      "intro_long_zh": "淄博喜来登酒店坐落于张店区黄金主干道金晶大道68号，毗邻万象汇商业综合体，前往市中心的淄博站、八大局便民市场及水晶街烧烤街区均十分快捷。酒店配备高空城景客房、室内恒温泳池、行政酒廊与中西全日制餐厅，是海外游客与国际商务客人在淄博下榻的首选地标。",
+      "intro_long_en": "Rising over central Zhangdian District adjacent to MixC Mall, Sheraton Zibo Hotel offers spacious skyline rooms, an indoor heated pool, Club Lounge, and dependable English-speaking front-desk support—providing effortless taxi access to Zibo Railway Station, Badaju Market, and the Zibo Ceramics and Glaze Museum.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_station",
+      "city": "zibo",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "淄博站（市中心胶济客专铁路枢纽）",
+      "name_en": "Zibo Railway Station (Downtown Rail Hub)",
+      "aliases_zh": [
+        "淄博火车站",
+        "张店淄博站"
+      ],
+      "aliases_en": [
+        "Zibo Station"
+      ],
+      "address_zh": "山东省淄博市张店区车站街道杏园西路（南北广场连通柳泉路南端）",
+      "address_en": "Xingyuan West Rd (North & South Plazas), Zhangdian District, Zibo, Shandong",
+      "address_source": null,
+      "district_zh": "张店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.news.cn/gangao/20261228/798f5f6e88124b5eaa15bdd1068de97a/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "淄博站分南广场与北广场，打车或接站请提前核对车票提示的进出站口方向，并与北郊的“淄博北站”严格区分。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_yanshen_ancient_town",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "颜神古镇（博山13座明清古圆窑与琉璃古村）",
+      "name_en": "Yanshen Ancient Town (Boshan Ming/Qing Box Kilns & Glaze Heritage Village)",
+      "aliases_zh": [
+        "博山颜神古镇",
+        "山头古窑村"
+      ],
+      "aliases_en": [
+        "Yanshen Old Town",
+        "Boshan Ancient Kiln Town"
+      ],
+      "address_zh": "山东省淄博市博山区山头街道南沟街57号",
+      "address_en": "57 Nangou St, Shantou Subdistrict, Boshan District, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "博山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202402/17/WS65d47057498ed2d7b7ea7d1e/the-glowing-glass.html",
+          "https://www.chinadailyhk.com/hk/article/605251"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202402/17/WS65d47057498ed2d7b7ea7d1e/the-glowing-glass.html",
+        "https://www.chinadailyhk.com/hk/article/605251"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紧邻博山陶琉大观园与博山老城鲁菜馆，建议安排博山一日游一并造访；古镇石板坡道较多，请穿舒适平底鞋。",
+      "subcategory": "landmark",
+      "hours_zh": "通常 08:30-21:00（夜间亮灯及节假日琉璃表演时段以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票处或官方微信公众号/旅游平台购票（成人首道门票参考约50元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "完整保留13座明清古圆窑与斑驳匣钵古墙的“活态陶琉古镇”",
+      "intro_short_en": "An atmospheric kiln-district heritage town in Boshan preserving 13 Ming/Qing round cerami…",
+      "intro_long_zh": "博山古称“颜神镇”，自宋明以来便是北方陶瓷与琉璃烧造重镇。颜神古镇在山头古窑村基础上修旧如旧，完整留存13座明清古圆窑、层层圆形耐火匣钵砌成的沧桑胡同、侯家楼明清大院以及上世纪五十年代第五陶瓷厂工业锯齿厂房，并设有琉璃艺术馆与匠人吹制现场演示。",
+      "intro_long_en": "Named after Boshan's historical title 'Yanshen', this revitalized pottery quarter safeguards 13 Ming- and Qing-dynasty dome kilns, alleys built from stacked circular clay saggers, ancestral courtyards, and 1950s ceramic factory halls repurposed into contemporary glass galleries and live flame-working studios.",
+      "visit_minutes": 150,
+      "best_time_zh": "午后至傍晚光线斜照匣钵古墙极富质感，入夜古窑灯光亮起氛围感十足。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zibo_zhoucun_ancient_city",
+      "city": "zibo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "周村古商城（旱码头明清古街·周村烧饼博物馆）",
+      "name_en": "Zhoucun Ancient Commercial City & Crispy Sesame Cake Museum",
+      "aliases_zh": [
+        "周村大街",
+        "天下第一村周村古商城"
+      ],
+      "aliases_en": [
+        "Zhoucun Ancient Mall",
+        "Zhoucun Ancient Town"
+      ],
+      "address_zh": "山东省淄博市周村区新建中路1号（核心街区涵盖大街、丝市街、银子市街）",
+      "address_en": "1 Xinjian Middle Rd (Dajie, Sishi St & Yinzishi St), Zhoucun District, Zibo, Shandong",
+      "address_source": "official",
+      "district_zh": "周村区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202502/13/WS67adb7dc498eec7e1f72f3b9/zhoucun-ancient-town-shandong-province.html",
+          "https://www.chinadailyhk.com/hk/article/633211"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202502/13/WS67adb7dc498eec7e1f72f3b9/zhoucun-ancient-town-shandong-province.html",
+        "https://www.chinadailyhk.com/hk/article/633211"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从张店市区或淄博站打车前往约30-40分钟；刚出炉的现烤周村烧饼比盒装伴手礼更酥香，建议现场趁热品尝并搭配当地特色美食“周村煮锅”。",
+      "subcategory": "landmark",
+      "hours_zh": "古商城主街全天开放；内部收费展馆约08:30-17:30（冬季约至17:00，以景区现场公示为准）",
+      "hours_source": "https://govt.chinadaily.com.cn/s/202502/13/WS67adb7dc498eec7e1f72f3b9/zhoucun-ancient-town-shandong-province.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "主街及周村烧饼博物馆常规参观免费；如需进入大染坊、票号馆、瑞蚨祥等收费展馆可现场或线上购买景区联票（成人参考约50元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "被乾隆御赐“天下第一村”的明清北方丝绸商埠“旱码头”，青石板街两侧老字号林立",
+      "intro_short_en": "A preserved Ming- and Qing-dynasty 'Dry Wharf' silk-trading town famed for merchant court…",
+      "intro_long_zh": "周村古商城保存着逾5万平方米原汁原味的明清商业建筑群，涵盖大街、丝市街、银子市街及瑞蚨祥发祥遗存、大德通票号与电视剧《大染坊》取景院落。街内的周村烧饼博物馆可近距离观看国家级非遗“薄如秋叶、落地珠散玉碎”的周村大酥烧饼贴炉烘烤技艺。",
+      "intro_long_en": "Once Shandong's busiest inland silk and banking hub, Zhoucun Ancient Commercial City retains bluestone-paved merchant streets—Dajie, Silk Street, and Silver Street—lined with historic pawnshops, dye works, and the Zhoucun Sesame Cake Museum, where bakers pull wafer-thin sesame crisps fresh from traditional ovens.",
+      "visit_minutes": 150,
+      "best_time_zh": "四季皆宜，下午游览展馆并衔接傍晚红灯笼亮灯后的古街漫步与周村煮锅晚餐体验最佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

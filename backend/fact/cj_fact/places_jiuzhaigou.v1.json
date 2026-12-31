@@ -551,6 +551,364 @@
       }
     },
     {
+      "id": "pl_jzg_jiuzhaigou_bianbian_ich_street",
+      "city": "jiuzhaigou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "九寨沟边边街（“九寨非遗第一街·藏羌活态文化廊”文创街区）",
+      "name_en": "Jiuzhaigou Bianbian Street ('First ICH Street' Tibetan-Qiang Craft Promenade)",
+      "aliases_zh": [
+        "漳扎镇边边街非遗商业街",
+        "九寨非遗第一街"
+      ],
+      "aliases_en": [
+        "Bianbian Cultural & Shopping Street Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇白水河畔（边边街非遗街区）",
+      "address_en": "Baishui Riverbank, Zhangzha Town (Valley Entrance Area), Jiuzhaigou County, Aba, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jzg.gov.cn/jzgrmzf/c100051/202611/68d6f57d197d4e5cba1d91b63018076a.shtml",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202611/225a4820ef0d4ae891be15777fa852d8.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购银饰或名贵中药材（虫草、贝母）请认准街区挂牌正规店铺并索要明码标价票据。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2026焕新2.2公里“九寨非遗第一街”，汇集藏羌银饰织绣与高原手信",
+      "intro_short_en": "Upgraded 2.2km riverside Tibetan-Qiang intangible-heritage & souvenir shopping street.",
+      "intro_long_zh": "紧邻九寨沟沟口白水河畔的边边街全长2.2公里，于2026年升级打造为“九寨非遗第一街·藏羌活态文化廊”，汇集羌族银饰手工锻制、藏羌织绣工坊、九寨熊猫文创铺与正规包装高原菌菇牦牛肉特产店，免票开放。",
+      "intro_long_en": "Stretching 2.2 km along the Baishui River near the Jiuzhaigou Valley entrance and newly upgraded in 2026 as 'Jiuzhai's First Intangible Cultural Heritage Street', Bianbian Street brings together Qiang silversmithing, Tibetan-Qiang embroidery studios, panda creative shops, and highland specialty stores.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_bianbian_open_stage_guozhuang",
+      "city": "jiuzhaigou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "边边街露天传唱舞台（国家级非遗南坪曲子、㑇舞与锅庄篝火夜游）",
+      "name_en": "Bianbian Street Open-Air ICH Stage (Nanping Ballads, Zhou Mask Dance & Bonfire)",
+      "aliases_zh": [
+        "九寨沟南坪曲子体验区与夜间锅庄广场"
+      ],
+      "aliases_en": [
+        "Jiuzhaigou Bianbian Street Evening Bonfire & Folk Stage"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇边边街露天传唱舞台广场",
+      "address_en": "Open-Air Folk Stage Plaza, Bianbian Street, Zhangzha Town, Jiuzhaigou County, Aba",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jzg.gov.cn/jzgrmzf/c100051/202611/68d6f57d197d4e5cba1d91b63018076a.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "沟口海拔约2000米（远低于景区内长海3100米及黄龙3500米），夜间气候凉爽宜人，高反风险极低。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "免费观赏国家级非遗南坪琵琶曲子、白马㑇舞与篝火锅庄的沟口夜游广场",
+      "intro_short_en": "Free riverside folk stage hosting National ICH Nanping ballads, mask dance & bonfires.",
+      "intro_long_zh": "位于漳扎镇边边街的露天传唱舞台与非遗体验区，打破封闭展馆围墙，常态化在旅游季及非遗周免费展演国家级非物质文化遗产“南坪曲子”、白马藏族十二相面具“㑇舞”及川西藏族山歌，入夜燃起篝火邀游客共跳锅庄。",
+      "intro_long_en": "Set along Zhangzha Town's riverside promenade, this open-air cultural stage hosts free public showcases of National ICH Nanping Pipa Ballads, ancient Baima Tibetan twelve-animal 'Zhou' mask dances, and lively evening bonfire Guozhuang circle dances with local residents.",
+      "booking": "none",
+      "booking_channel_zh": "公共开放式露天非遗舞台免费观赏参与",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_huamei_meilihui_town",
+      "city": "jiuzhaigou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "九寨华美胜地·美丽汇商业小镇（中查沟文创与户外品牌街区）",
+      "name_en": "Jiuzhai Huamei Resort Meilihui Commercial Town (Outdoor Gear & Crafts)",
+      "aliases_zh": [
+        "九寨鲁能美丽汇小镇",
+        "中查沟美丽汇商业街"
+      ],
+      "aliases_en": [
+        "Meilihui Resort Shopping Village Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查沟度假区（美丽汇商业小镇）",
+      "address_en": "Zhongcha Valley Resort Zone, Zhangzha Town, Jiuzhaigou County, Aba, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jzg.gov.cn/jzgrmzf/c101771/202504/45aef0008ae54de5b18e4bd757e756d2.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jzg.gov.cn/jzgrmzf/c101771/202504/45aef0008ae54de5b18e4bd757e756d2.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距九寨沟沟口车程约15分钟，管理规范透明、零拉客推销，是九寨沟品质感最高的现代商业补给区。",
+      "subcategory": "shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中查沟国际度假酒店群核心商业小镇，集结户外品牌、非遗馆与精品超市",
+      "intro_short_en": "Modern resort retail village in Zhongcha Valley for outdoor apparel, crafts & groceries.",
+      "intro_long_zh": "位于漳扎镇中查沟国际度假区中心的美丽汇商业小镇，环绕康莱德、希尔顿与英迪格酒店群布局，融合藏式坡屋顶建筑美学与现代连锁商业，入驻知名户外运动服饰专卖店、藏羌非遗文创集合店及平价便利超市。",
+      "intro_long_en": "Anchoring the Zhongcha Valley luxury resort cluster (surrounded by Conrad, Hilton, and Hotel Indigo), Meilihui Commercial Town blends Tibetan alpine architecture with branded outdoor-apparel outfitters, Tibetan-Qiang creative concept stores, pharmacies, and convenience supermarkets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_huanglongjiuzhai_hsr_transfer_center",
+      "city": "jiuzhaigou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黄龙九寨站市政综合旅游换乘枢纽（2026扩建候车厅、景区直通车与行李寄存）",
+      "name_en": "Huanglongjiuzhai HSR Integrated Tourist Transfer & Luggage Service Hub",
+      "aliases_zh": [
+        "黄龙九寨站景区直通车换乘大厅",
+        "黄龙九寨高铁站行李寄存与寄送点"
+      ],
+      "aliases_en": [
+        "Huanglongjiuzhai HSR Shuttle Bus & Baggage Storage Terminal"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州松潘县川主寺镇黄龙九寨站站前综合换乘枢纽",
+      "address_en": "Integrated Transfer Complex, Huanglongjiuzhai HSR Station, Chuanzhusi, Songpan, Aba",
+      "address_source": null,
+      "district_zh": "松潘县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://abazhou.gov.cn/abazhou/c109371/202608/3a69ae70bbeb43de935704192c207b52.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://abazhou.gov.cn/abazhou/c109371/202608/3a69ae70bbeb43de935704192c207b52.shtml",
+        "https://www.songpan.gov.cn/spxrmzf/c100050/202608/16c2d311908a4070b05d7a20c7ba8e8c.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意海拔近2980米！若上午下高铁计划“先游黄龙景区、傍晚再去九寨沟住宿”，请在此站或黄龙游客中心妥善寄存大行李箱。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2026年8月全新扩建投用的高铁换乘枢纽，5分钟换乘九寨/黄龙大巴与存箱",
+      "intro_short_en": "Expanded (Aug 2026) HSR transfer hub with 5-min Huanglong/Jiuzhai buses & luggage.",
+      "intro_long_zh": "川青铁路（成都东最快约1小时39分直达）黄龙九寨站市政配套改造工程于2026年8月18日全面投用，候车承载力跃升至4500人，通过765㎡独立专用廊道实现5分钟内换乘94车位景区直通大巴直赴黄龙或九寨沟口，并配套站区志愿服务与行李寄存指引。",
+      "intro_long_en": "Completed on August 18, 2026 via a 95-million-CNY upgrade, the Huanglongjiuzhai HSR Integrated Transfer Complex expanded waiting capacity to 4,500 passengers with a dedicated 765-sqm covered corridor cutting transfer time to under 5 minutes onto 94 direct shuttle bays serving Huanglong and Jiuzhaigou—plus luggage storage for travelers visiting Huanglong en route.",
+      "services_zh": "5分钟廊道换乘九寨沟/黄龙官方直通大巴、4500人分区候车厅、行李寄存及旅游问询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_jiuhuang_airport_altitude_service",
+      "city": "jiuzhaigou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "九寨黄龙机场高海拔（3448米）航站楼旅客问询、应急医疗点与行李服务台",
+      "name_en": "Jiuzhai Huanglong Airport (3,448m) Passenger Desk, First-Aid Oxygen & Luggage",
+      "aliases_zh": [
+        "九黄机场旅客服务中心与行李寄存处"
+      ],
+      "aliases_en": [
+        "JZH Airport High-Altitude Passenger & Baggage Service Desk"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州松潘县川主寺镇九寨黄龙机场T2航站楼大厅",
+      "address_en": "Terminal Hall, Jiuzhai Huanglong Airport (JZH, 3,448m), Chuanzhusi, Songpan, Aba",
+      "address_source": null,
+      "district_zh": "松潘县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.songpan.gov.cn/spxrmzf/c100050/202608/119293cc2ee84196a1a30bebcdcb90d4.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jzg.gov.cn/jzgrmzf/c100051/202509/9441662374df478f93fbb7192c0f4b0f.shtml",
+        "https://www.songpan.gov.cn/spxrmzf/c100050/202608/119293cc2ee84196a1a30bebcdcb90d4.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "九黄机场距黄龙九寨高铁站同处松潘川主寺片区（车程约30分钟），遇高原天气航班波动时可灵活切换高铁返蓉。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拔3448米九黄机场航站楼医务吸氧点、行李服务与空铁接驳问询台",
+      "intro_short_en": "3,448m JZH terminal medical oxygen post, baggage desk & scenic shuttle bus counter.",
+      "intro_long_zh": "坐落于海拔3448米高原台地的九寨黄龙机场（JZH），航站楼大厅配备高海拔医务应急供氧点、综合旅客问询与行李打包暂存柜台、发往九寨沟口及黄龙景区的机场大巴售票处，并在高原低云大雾航班调整时指引就近换乘川青铁路黄龙九寨站。",
+      "intro_long_en": "Perched at 3,448 meters (nearly 1,500m higher than the Jiuzhaigou valley entrance), Jiuzhai Huanglong Airport (JZH) staffs a terminal medical oxygen first-aid station, passenger inquiry and baggage storage counter, direct airport coach ticketing, and transfer guidance to nearby Huanglongjiuzhai HSR Station during mountain weather delays.",
+      "services_zh": "3448米航站楼医务应急吸氧点、行李暂存打包、九寨/黄龙机场大巴购票及空铁改签问询",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_p15_neighborhood_cafe",
+      "city": "jiuzhaigou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "九寨英迪格酒店游•藏邻里餐厅",
+      "name_en": "Neighborhood Cafe, Hotel Indigo Jiuzhai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇九寨英迪格酒店一楼",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/cn/zh/jiuzhaigou/lnljh/hoteldetail/dining",
+        "https://www.ihg.com/hotelindigo/hotels/cn/zh/jiuzhaigou/lnljh/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "九寨英迪格酒店位于九寨沟县漳扎镇。游•藏邻里餐厅在酒店一楼，介绍有午间套餐。",
+      "intro_long_en": "Neighborhood Cafe is on the first floor and offers a set lunch.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_second_peoples_hospital_zhangzha",
+      "city": "jiuzhaigou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "九寨沟县第二人民医院（漳扎镇景区门户公立医院急诊导航）",
+      "name_en": "Jiuzhaigou County Second People's Hospital (Zhangzha Valley-Gate Emergency Navigation)",
+      "aliases_zh": [
+        "漳扎镇九寨沟县第二人民医院"
+      ],
+      "aliases_en": [
+        "Zhangzha Public Hospital Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇（九寨沟景区所在地核心医疗院区）",
+      "address_en": "Zhangzha Town (Jiuzhaigou Valley Entrance Hotel Belt), Jiuzhaigou County, Aba, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jzg.gov.cn/jzgrmzf/c104979/202501/4335c73653bd4fb3b97148ffb9b6ba78/files/f2db97ace45d429aa0e5d7c07023ee84.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于漳扎镇沟口片区，距景区更近；仅提供公开地址与急救联络方式，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "位于沟口漳扎镇住宿区的就近公立医院急诊与高反就医导航（急救120）",
+      "intro_short_en": "Closest public hospital right in Zhangzha hotel zone (40km closer than county seat).",
+      "intro_long_zh": "九寨沟县第二人民医院直接坐落于九寨沟景区所在地漳扎镇核心酒店带，解决了县人民医院远在40公里外南坪县城的痛点，专门承担沟口数万留宿游客夜间高原反应、急性肠胃不适及外伤的就近公立门急诊救治。请携护照挂号，危急情况直拨120。",
+      "intro_long_en": "While Jiuzhaigou County People's Hospital sits ~40 km away in Nanping county seat, Jiuzhaigou County Second People's Hospital is located directly inside Zhangzha Town where virtually all valley visitors stay—serving as the immediate public emergency hospital for altitude sickness and acute injuries. Bring your passport; dial 120 in emergencies.",
+      "services_zh": "漳扎镇景区门户公立综合医院门急诊挂号与高原旅游突发急救导航（急救直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_jzg_jiuzhaigou_valley",
       "city": "jiuzhaigou",
       "category": "attraction",
@@ -662,7 +1020,7 @@
       "intro_short_en": "Hot water rooms flank the ground-floor hall. Ask ticket staff about wheelchair hire.",
       "intro_long_zh": "沟口一楼大厅两侧有开水房。验票工作人员可解答轮椅、童车租用和游线问题。先核实当日供水、可借设备和实际办理位置。",
       "intro_long_en": "Hot water rooms flank the ground-floor hall at the valley entrance. Ticket staff can advise on wheelchair or stroller hire and routes. Confirm the exact rental point, water supply and equipment availability.",
-      "services_zh": "沟口一楼大厅两侧有开水房，可问轮椅租用。",
+      "services_zh": "沟口一楼大厅两侧有开水房。向验票工作人员咨询轮椅租用。",
       "needs_passport": null,
       "english_support": null,
       "location": null,
@@ -672,6 +1030,107 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_xiangba_incense_embroidery_craft",
+      "city": "jiuzhaigou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "九寨藏香与藏羌织绣非遗手作伴手礼工坊",
+      "name_en": "Jiuzhaigou Traditional Tibetan Incense & Qiang-Tibetan Embroidery Studios",
+      "aliases_zh": [
+        "祥巴藏香与藏羌织绣非遗体验店"
+      ],
+      "aliases_en": [
+        "Jiuzhaigou Tibetan Incense & Embroidery Heritage Shops"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇非遗传习工坊与文创展销区",
+      "address_en": "Zhangzha Town Intangible Heritage Workshop & Retail Zone, Jiuzhaigou County, Aba",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jzg.gov.cn/jzgrmzf/c100051/202611/68d6f57d197d4e5cba1d91b63018076a.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购线香请注意勿带打火机或火柴登机（中国民航安检严禁随身或托运任何火种）。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "古法柏木草本九寨藏香与国家级非遗藏羌织绣手作伴手礼工坊",
+      "intro_short_en": "Artisan studios crafting natural柏木 Tibetan incense & Tibetan-Qiang embroidered gifts.",
+      "intro_long_zh": "九寨沟县拥有百余项非物质文化遗产项目，漳扎镇非遗工坊将高原柏木与天然芳香草本古法水磨制成的安神藏香，以及色彩绚丽的国家级非遗藏羌织绣转化为便携线香礼盒、刺绣杯垫与民族风挂饰，文化内涵醇厚。",
+      "intro_long_en": "Drawing on Jiuzhaigou County's over 100 registered intangible cultural heritage traditions, local artisan studios in Zhangzha Town produce natural highland cypress-and-herb Tibetan incense gift boxes alongside hand-stitched Tibetan-Qiang embroidered coasters, sachets, and shawls.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_zangmi_grand_theatre",
+      "city": "jiuzhaigou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "九寨沟藏谜大剧院（杨丽萍总编导大型原生态歌舞乐《藏谜》）",
+      "name_en": "Jiuzhaigou Tibetan Riddle Theatre (Yang Liping's 'Tibetan Riddle' Show)",
+      "aliases_zh": [
+        "《藏谜》大剧院",
+        "九寨沟原生态歌舞乐《藏谜》"
+      ],
+      "aliases_en": [
+        "Zangmi Grand Theatre Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇沟口演艺片区（藏谜大剧院）",
+      "address_en": "Zhangzha Town Valley Gateway Performing Arts Area, Jiuzhaigou County, Aba, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jiuzhai.com/intelligent-service/get-accommodation",
+        "https://www.jiuzhai.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若偏爱声光电舞台机关特效可选《九寨千古情》，若偏爱纯正藏族原生态音乐服饰艺术则强烈推荐《藏谜》。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "杨丽萍总编导、容中尔甲出品的藏族原生态歌舞乐殿堂《藏谜》驻场剧院",
+      "intro_short_en": "Resident theatre for 'Tibetan Riddle', Yang Liping's indigenous Tibetan stage epic.",
+      "intro_long_zh": "坐落于漳扎镇沟口片区的九寨沟藏谜大剧院，常年驻演由容中尔甲总制作、杨丽萍总编导的大型原生态歌舞乐《藏谜》，完整呈现不同藏区华美传统服饰、六弦琴弹唱、劳作“打阿嘎”及九寨独有非遗白马藏族面具舞，艺术水准极高。",
+      "intro_long_en": "Located near the valley entrance in Zhangzha Town, Tibetan Riddle Grand Theatre stages the acclaimed indigenous song-and-dance production 'Tibetan Riddle'—produced by Rongzhong Erjia and choreographed by Yang Liping—showcasing authentic six-stringed lute ballads, 'Da Aga' rhythmic stamping, and rare Baima Tibetan mask dances.",
+      "booking": "recommended",
+      "booking_channel_zh": "藏谜大剧院官方票务公众号、阿坝旅游网或剧院售票大厅购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

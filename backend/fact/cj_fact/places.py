@@ -36,6 +36,12 @@ CITIES = {
     'xining': 'xn', 'xishuangbanna': 'xsbn', 'xuzhou': 'xz', 'yangshuo': 'ys', 'yangzhou': 'yz',
     'yanji': 'yj', 'yantai': 'yt', 'yinchuan': 'yc', 'yining': 'yn', 'yiwu': 'yw',
     'zhangye': 'zhangye', 'zhengzhou': 'zz', 'zhenjiang': 'zhenjiang', 'zhuhai': 'zuh', 'zunyi': 'zunyi',
+    'baoding': 'baoding', 'dandong': 'dandong', 'dongguan': 'dongguan', 'enshi': 'enshi', 'handan': 'handan',
+    'hezhou': 'hezhou', 'jiujiang': 'jiujiang', 'kaili': 'kaili', 'libo': 'libo', 'linfen': 'linfen',
+    'mangshi': 'mangshi', 'moganshan': 'moganshan', 'mohe': 'mohe', 'nyingchi': 'nyingchi', 'puer': 'puer',
+    'qinhuangdao': 'qinhuangdao', 'shennongjia': 'shennongjia', 'tongren': 'tongren', 'wudangshan': 'wudangshan',
+    'yichang': 'yichang', 'zhanjiang': 'zhanjiang', 'zhongshan': 'zhongshan', 'zhongwei': 'zhongwei',
+    'zhoushan': 'zhoushan', 'zibo': 'zibo',
 }
 CATEGORIES = frozenset({'attraction', 'food', 'shopping', 'hotel', 'hub', 'experience', 'service'})
 MAX_BYTES = 8 * 1024 * 1024

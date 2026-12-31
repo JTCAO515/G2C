@@ -1006,6 +1006,49 @@
       }
     },
     {
+      "id": "pl_sy_sanya_w33s_daxiaodongtian_post",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "三亚大小洞天主题邮局",
+      "name_en": "Sanya Daxiaodongtian Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "三亚市大小洞天旅游景区主游览线路上",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2408/12759-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景区主游线上的爱情主题邮局。",
+      "intro_short_en": "Love-themed post office on the main scenic route.",
+      "intro_long_zh": "景区主游线上的爱情主题邮局。中国邮政介绍有景区特色邮品。",
+      "intro_long_en": "Love-themed post office on the main scenic route. China Post describes locally themed gifts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_sy_sanya_w7s_lv_haitang",
       "city": "sanya",
       "category": "shopping",
@@ -1049,6 +1092,59 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_sy_sanya_w88h_runyuan",
+      "city": "sanya",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "金茂三亚亚龙湾丽思卡尔顿酒店润园中餐厅",
+      "name_en": "Pearl Chinese Restaurant, The Ritz-Carlton Sanya, Yalong Bay",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Runyuan Chinese Restaurant, The Ritz-Carlton Sanya Yalong Bay"
+      ],
+      "address_zh": "海南省三亚市亚龙湾国家旅游度假区金茂三亚亚龙湾丽思卡尔顿酒店内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ritzcarlton.com/zh-cn/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/dining/",
+        "https://www.ritzcarlton.com/zh-cn/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/overview/",
+        "https://www.ritzcarlton.com/en/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "亚龙湾丽思卡尔顿酒店内的中餐厅。",
+      "intro_short_en": "A Chinese restaurant inside The Ritz-Carlton Sanya, Yalong Bay.",
+      "intro_long_zh": "亚龙湾丽思卡尔顿酒店内的中餐厅。酒店餐饮页列粤菜、海南菜与川菜。到店前核对餐厅位置及当日菜单。",
+      "intro_long_en": "A Chinese restaurant inside The Ritz-Carlton Sanya, Yalong Bay. The dining page lists Cantonese, Hainan and Sichuan cuisines. Confirm the location and current menu before visiting.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
@@ -1243,14 +1339,15 @@
       "official_url": "https://www.visitsanya.com/zh/19676.html",
       "sources": [
         "https://www.visitsanya.com/zh/19676.html",
-        "https://www.visitsanya.com/zh/53793.html"
+        "https://www.visitsanya.com/zh/53793.html",
+        "https://hbj.sanya.gov.cn/sthjsite/hjzl/202610/454d365b73fd4c3cad9bc047b8c41230.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "非住店游客可通过亚龙湾中心广场、海底世界或百花谷公共海滩入口免费步入海滩，无需理会所谓海滩入场收费。",
       "subcategory": "park",
-      "hours_zh": "海滩全天免费开放（水上运动及海滩救生值守一般 08:30-17:30）",
-      "hours_source": "https://www.visitsanya.com/zh/19676.html",
+      "hours_zh": null,
+      "hours_source": null,
       "ticket": {
         "booking": "none",
         "passport_required": false,
@@ -1261,8 +1358,8 @@
       },
       "intro_short_zh": "沙细水清浪缓的「天下第一湾」，三亚首选可泳海滩。",
       "intro_short_en": "Crescent bay of powdery white sand and calm turquoise waters ideal for swimming.",
-      "intro_long_zh": "亚龙湾以绵延约7公里的细腻白沙滩、湛蓝通透的海水与成熟的一线海景国际度假酒店群被誉为「天下第一湾」。相比风浪湍急的海棠湾，亚龙湾可安全下海畅游，且背靠亚龙湾热带天堂森林公园，实现山海兼享。",
-      "intro_long_en": "Known as China's premier swimming bay, Yalong Bay curves for 7 km of fine white sand and calm clear water backed by luxury beachfront resorts and rainforest hills. Beach access is free via public walkways or resort grounds.",
+      "intro_long_zh": "在亚龙湾沿海岸游览。下水前先确认开放水域及当日安全提示，听从现场管理人员指引。以往的水质监测不能说明此刻海况或救生员值守情况。",
+      "intro_long_en": "Enjoy the coast at Yalong Bay. Before entering the water, check which areas are open and follow current warnings and staff guidance. Past water tests cannot confirm current sea conditions or lifeguard coverage.",
       "visit_minutes": 240,
       "best_time_zh": "11月至次年4月干季阳光充沛、海水能见度佳，上午下海最凉爽清透",
       "location": {

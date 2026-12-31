@@ -32,7 +32,7 @@ APP_BUNDLED_CITIES = (
     'harbin', 'sanya', 'dunhuang', 'huangshan', 'tianjin', 'foshan',
 )
 
-# City -> id abbreviation (all 100 server-side China cities). The GCJ-02 boxes below catch out-of-city namesakes.
+# City -> id abbreviation (all 125 server-side China cities). The GCJ-02 boxes below catch out-of-city namesakes.
 # Existing boxes are unchanged; the expansion uses Amap's administrative outlines.
 CITIES = {
     'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
@@ -56,6 +56,13 @@ CITIES = {
     'xining': 'xn', 'xishuangbanna': 'xsbn', 'xuzhou': 'xz', 'yangshuo': 'ys', 'yangzhou': 'yz',
     'yanji': 'yj', 'yantai': 'yt', 'yinchuan': 'yc', 'yining': 'yn', 'yiwu': 'yw',
     'zhangye': 'zhangye', 'zhengzhou': 'zz', 'zhenjiang': 'zhenjiang', 'zhuhai': 'zuh', 'zunyi': 'zunyi',
+    # Batch 8 (25 server-side expansion cities: #KB45 120a + #KB46 120b + #KB63 130 5-city -> 125 China cities total)
+    'baoding': 'baoding', 'dandong': 'dandong', 'dongguan': 'dongguan', 'enshi': 'enshi', 'handan': 'handan',
+    'hezhou': 'hezhou', 'jiujiang': 'jiujiang', 'kaili': 'kaili', 'libo': 'libo', 'linfen': 'linfen',
+    'mangshi': 'mangshi', 'moganshan': 'moganshan', 'mohe': 'mohe', 'nyingchi': 'nyingchi', 'puer': 'puer',
+    'qinhuangdao': 'qinhuangdao', 'shennongjia': 'shennongjia', 'tongren': 'tongren', 'wudangshan': 'wudangshan',
+    'yichang': 'yichang', 'zhanjiang': 'zhanjiang', 'zhongshan': 'zhongshan', 'zhongwei': 'zhongwei',
+    'zhoushan': 'zhoushan', 'zibo': 'zibo',
 }
 NEW_CITY_ADCODES = {
     'xian': '610100', 'hangzhou': '330100', 'suzhou': '320500', 'nanjing': '320100', 'xiamen': '350200',
@@ -116,7 +123,7 @@ ADDRESS_SOURCES = frozenset({'official', 'map'})
 # A number followed by 号, in digits or Chinese numerals, is a street door number, except when the word after it names a
 # line, a building, a gate or another numbered thing (whole words: 7号航天科技大厦 is a door, 2号航站楼 is not), or when
 # the number follows a Latin letter (SS02号 is a unit code).
-_NOT_A_DOOR = ('线', '線', '楼', '樓', '门', '門', '口', '厅', '廳', '馆', '館', '座', '铺', '鋪', '站台', '站厅', '站廳', '航站',
+_NOT_A_DOOR = ('线', '線', '楼', '樓', '门(?!诊)', '門(?!診)', '口', '厅', '廳', '馆', '館', '座', '铺', '鋪', '站台', '站厅', '站廳', '航站',
                '登机', '登機', '登船', '码头', '碼頭', '展厅', '展廳', '展馆', '展館', '展位', '出口', '出入口', '卫生间', '衛生間',
                '柜台', '櫃台')
 DOOR_NUMBER = re.compile(r'(?<![A-Za-z0-9])(?:[0-9]+|[一二三四五六七八九十百]+)\s*[号號](?!' + '|'.join(_NOT_A_DOOR) + ')')

@@ -1,0 +1,726 @@
+{
+  "version": "g2c-places.1",
+  "city": "nyingchi",
+  "places": [
+    {
+      "id": "pl_nyingchi_basum_tso",
+      "city": "nyingchi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "巴松措景区（错高湖与湖心岛措宗贡巴寺）",
+      "name_en": "Basum Tso Scenic Area (Draksum Tso Lake & Tsozong Gongba Island Monastery)",
+      "aliases_zh": [
+        "巴松错",
+        "错高湖"
+      ],
+      "aliases_en": [
+        "Lake Basong Tso",
+        "Draksum-tso"
+      ],
+      "address_zh": "西藏自治区林芝市工布江达县错高乡（林拉高等级公路转巴松措支线，距林芝巴宜区约120公里）",
+      "address_en": "Cuogao Township, Gongbo'gyamda County, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "工布江达县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://m.airchina.com.cn/c/invoke/bdgl/lzy@pgzhcn",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.linzhi.gov.cn/",
+      "sources": [
+        "https://m.airchina.com.cn/c/invoke/bdgl/lzy@pgzhcn",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.linzhi.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【阶梯适应黄金节点】从林芝巴宜区（约2,980米）经巴松措（约3,480米）过渡后再经林拉高速前往拉萨（3,650米），是科学平缓适应高原海拔的经典动线（不涉及临床建议）。",
+      "subcategory": "park",
+      "hours_zh": "约08:30-18:30（观光车按景区当日首末班时刻运行）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 165,
+        "closed_weekdays": [],
+        "booking_channel_zh": "接待旅行社凭入藏函统筹购票（旺季门票约120元+观光车45元合计165元，淡季门票减半约60元+车票45元；游船另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "被誉为“东方小瑞士”的翡翠色高山冰川圣湖，碧波中央浮岛耸立着古朴的宁玛派措宗贡…",
+      "intro_short_en": "An emerald alpine glacial lake framed by snowpeaks along the Nyingchi–Lhasa highway",
+      "intro_long_zh": "坐落于工布江达县雪峰与原始冷杉林环抱的深谷中，藏语意为“绿色的水”，是藏传佛教宁玛派著名圣湖。整座冰川堰塞湖水色随日光呈翡翠绿至孔雀蓝渐变，登达切拉观景台可俯瞰浮于碧水中央的桃心形“扎西岛”与建于唐末/明代的措宗贡巴寺，雪山“燃烧的火焰峰”杰青那拉嘎布倒映湖面；深入湖尾结巴村与新措沟更可领略静谧冰川牧场风光。",
+      "intro_long_en": "Meaning 'Green Water' in Tibetan, 5A-rated Basum Tso sits at ~3,480 meters amid virgin fir forests and 6,000-meter snowpeaks between Nyingchi and Lhasa. A wooden pontoon bridge leads onto tiny Tashi Island to visit centuries-old Tsozong Gongba Nyingma Monastery, while elevated overlooks capture turquoise waters worthy of the Swiss Alps. Requires a licensed Tibet Travel Permit tour.",
+      "visit_minutes": 210,
+      "best_time_zh": "4-5月雪峰未融湖水翠绿，10月中下旬湖岸彩林金黄倒映雪山最为绚烂",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_bomi_peach_blossom_valley",
+      "city": "nyingchi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "波密桃花沟（波堆藏布雪山野桃十里画廊）",
+      "name_en": "Bomi Peach Blossom Valley (Bodui Tsangpo Wild Peach Corridor)",
+      "aliases_zh": [
+        "波密倾多桃花沟",
+        "中国最大桃花谷"
+      ],
+      "aliases_en": [
+        "Bome Peach Blossom Valley",
+        "Bomi Wild Peach Gorge"
+      ],
+      "address_zh": "西藏自治区林芝市波密县扎木镇至如纳村、倾多镇、玉许乡波堆藏布河谷沿线",
+      "address_en": "Bodui Tsangpo Valley (Runa Village to Qingduo & Yuxu Townships), Bomi County, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "波密县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.linzhi.gov.cn/",
+      "sources": [
+        "https://www.linzhi.gov.cn/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从林芝巴宜区经通麦特大桥前往波密车程约3.5-4小时（318国道天险通麦段现已全线隧道大桥化，通行安全大幅提升，但雨雪季仍须听从导游路况判断）。",
+      "subcategory": "park",
+      "hours_zh": "全天开放（仅建议白昼08:00-18:30通行峡谷乡村公路）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式自然村落峡谷免收大门票（村民自家青稞田拍照偶有5-10元卫生维护费，须提前礼貌征得同意）",
+        "booking_url": null
+      },
+      "intro_short_zh": "曾获吉尼斯认证的中国最大野生桃花谷，绵延30公里的数万株数百年野生古桃树在皑皑…",
+      "intro_short_en": "A 30-kilometer glacial valley in Bomi County where tens of thousands of centuries-old wil…",
+      "intro_long_zh": "位于林芝东部“冰川之乡”波密县城西北的波堆藏布江河谷，从入口嘎朗村、如纳村一路延伸至倾多镇与玉许乡，绵延逾30公里。不同于平原人工修剪的矮小果园，波密分布着树龄动辄二三百年的高大野生光核桃树，虬枝苍劲挺拔，每年早春在四周终年不化的冰川雪峰、翠绿青稞麦田与藏式红白民居映衬下织就粉雾长廊，非花期亦有壮美的米堆冰川与岗云杉林环绕。",
+      "intro_long_en": "Stretching roughly 30 km along the Bodui Tsangpo River northwest of Bomi County town (~2,750 m elevation), Bomi Peach Blossom Valley hosts China's largest concentration of ancient wild plateau peach trees (Prunus mira). Every late March to early April, gnarled 300-year-old trunks burst into clouds of pink blossoms against emerald barley fields and sheer glaciated peaks. Mandatory Tibet Travel Permit tour required.",
+      "visit_minutes": 240,
+      "best_time_zh": "每年3月20日-4月10日为波密桃花盛放黄金期（比拉萨早开、按如纳村→倾多镇→玉许乡由低海拔向高海拔依次盛开）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_gala_peach_blossom_village",
+      "city": "nyingchi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "嘎拉桃花村（林芝桃花旅游文化节主会场）",
+      "name_en": "Gala Peach Blossom Village (Nyingchi Peach Blossom Festival Main Venue)",
+      "aliases_zh": [
+        "林芝桃花村",
+        "嘎拉村"
+      ],
+      "aliases_en": [
+        "Gala Village Nyingchi"
+      ],
+      "address_zh": "西藏自治区林芝市巴宜区林芝镇真巴村嘎拉自然村（318国道旁，距巴宜区市中心仅约10-12公里）",
+      "address_en": "Gala Village, Linzhi Town, Bayi District, Nyingchi, Tibet (~10 km from downtown Bayi)",
+      "address_source": null,
+      "district_zh": "巴宜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.linzhi.gov.cn/",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.linzhi.gov.cn/",
+      "sources": [
+        "https://www.linzhi.gov.cn/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若在5月至次年2月非桃花季抵达林芝，请让导游直接将行程调整为尼洋河湿地、卡定沟或巴松措，无需进入嘎拉村。",
+      "subcategory": "landmark",
+      "hours_zh": "桃花节开园期（约3月中旬-4月下旬）08:30-18:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "桃花节期间由接待社或村口售票处购票（参考票价约30元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "距离林芝市区最近的“雪域桃花第一村”，千余株野生古桃树层叠铺满尼洋河畔山坡",
+      "intro_short_en": "Official opening venue of the annual Nyingchi Peach Blossom Festival just 15 minutes from…",
+      "intro_long_zh": "坐落于巴宜区八一镇东南仅约15分钟车程的尼洋河畔缓坡上，是历届林芝桃花旅游文化节的官方开幕主会场。村内完整保育着1200余株百年野生桃树，登上三层观景高台放眼望去，粉白云霞般的野生桃花林与谷底明黄色的油菜花田、碧绿的尼洋河水及远方洁白雪峰构成四色立体画卷，还常举办工布响箭、锅庄舞等藏东南民俗体验。",
+      "intro_long_en": "Located just 10–12 km southeast of downtown Bayi along the Nyang River (~2,900 m), Gala Village hosts the grand opening of Nyingchi's annual Peach Blossom Festival each late March. Wooden viewing towers overlook more than 1,200 wild centuries-old peach trees blooming simultaneously alongside bright yellow rapeseed fields, turquoise river braids, and snow-dusted peaks.",
+      "visit_minutes": 120,
+      "best_time_zh": "仅限每年3月20日-4月15日前后花期造访；早晨09:00前入园避开旅游大巴潮",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_hilton_linzhi_resort",
+      "city": "nyingchi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "林芝工布庄园希尔顿酒店",
+      "name_en": "Hilton Linzhi Resort",
+      "aliases_zh": [
+        "林芝希尔顿酒店",
+        "米林工布庄园希尔顿"
+      ],
+      "aliases_en": [
+        "Hilton Nyingchi Resort"
+      ],
+      "address_zh": "西藏自治区林芝市米林市热嘎村（省道306旁雅鲁藏布江畔，距林芝米林机场仅约10分钟车程）",
+      "address_en": "Rega Village along Provincial Rd S306, Mainling City, Nyingchi, Tibet (~10 min from LZY Airport)",
+      "address_source": null,
+      "district_zh": "米林市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/zh-hans/hotels/hghlihi-hilton-linzhi-resort/",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hans/hotels/hghlihi-hilton-linzhi-resort/",
+      "sources": [
+        "https://www.hilton.com/zh-hans/hotels/hghlihi-hilton-linzhi-resort/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "3月下旬-4月中旬林芝桃花节期间房态极紧俏，务必随入藏函办理提前1-2个月锁定。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落于工布藏王庄园旧址、背倚喜马拉雅余脉面朝雅鲁藏布江的国际五星度假村",
+      "intro_short_en": "Foreign-licensed five-star Hilton resort on the banks of the Yarlung Tsangpo River at a g…",
+      "intro_long_zh": "依傍昔日工布藏王庄园遗址修筑于米林市雅鲁藏布江河谷台地，海拔仅约2,950米（比拉萨低约700米），森林环抱、空气湿润富氧。庄园占地广阔，藏式石木建筑群内设室内恒温泳池、观星露台及后山野生黄牡丹园，春可赏庄园古桃盛放、秋可观江岸彩林。对飞抵米林机场（LZY）开启西藏之旅的海外旅客而言，落地10分钟即入住国际五星环境静养适应，堪称全藏最理想的第一晚落脚点。",
+      "intro_long_en": "Built on the historic estate of the King of Kongpo overlooking the Yarlung Tsangpo River just 10 minutes from Nyingchi Mainling Airport (LZY), Hilton Linzhi Resort sits at a lush, oxygen-rich ~2,950 meters—roughly 700 meters lower than Lhasa. Combining Tibetan stone-and-timber architecture with Hilton five-star amenities, indoor heated pool, and full foreign-guest licensing",
+      "star": 5,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_lulang_forest",
+      "city": "nyingchi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鲁朗林海与鲁朗国际旅游小镇",
+      "name_en": "Lulang Forest & Lulang International Tourism Town",
+      "aliases_zh": [
+        "鲁朗林海观景台",
+        "扎西岗高山牧场",
+        "东方瑞士鲁朗"
+      ],
+      "aliases_en": [
+        "Lulang Alpine Forest",
+        "Tashigang Pasture"
+      ],
+      "address_zh": "西藏自治区林芝市巴宜区鲁朗镇（318国道川藏南线林芝段核心区，距八一镇约70公里）",
+      "address_en": "Lulang Town along Highway G318, Bayi District, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "巴宜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.linzhi.gov.cn/",
+      "sources": [
+        "https://www.linzhi.gov.cn/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【非临床海拔起伏提醒】去鲁朗翻越色季拉山口（4,728米）时气温骤降风力强劲，在山口拍照停留不宜过久、切勿奔跑，下到鲁朗小镇（约3,350米）富氧林区休整用餐会舒适很多。",
+      "subcategory": "park",
+      "hours_zh": "鲁朗小镇与318沿线全天开放；鲁朗林海收费观景栈道及扎西岗牧场一般08:30-18:30开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "鲁朗国际旅游小镇及高山湿地公园核心公共景观带免费开放（若进入特定林海田园套票观景台约60-90元按需由旅行社安排）",
+        "booking_url": null
+      },
+      "intro_short_zh": "藏语意为“龙王谷·叫人不想家的地方”，云杉冷杉林海、木篱草甸牛羊与雪峰勾勒出纯…",
+      "intro_short_en": "Nyingchi's 'Little Switzerland' along Highway G318, where spruce-clad peaks",
+      "intro_long_zh": "位于巴宜区以东约70公里的318国道旁，藏语意为“神仙居住的地方”。这里彻底颠覆了海外游客对青藏高原“荒凉戈壁”的刻板印象：连绵起伏的原始云杉与松林之下，溪流蜿蜒穿过开满野花的高山草甸，牦牛与藏马悠闲吃草，粤藏援建的高品质“鲁朗国际旅游小镇”与扎西岗藏族村落镶嵌湖畔，更是品尝正宗墨脱石锅鸡的发源大本营。",
+      "intro_long_en": "Shattering stereotypes of Tibet as arid steppe, Lulang Valley (~3,350 m) unfolds 70 km east of downtown Nyingchi in sweeping subalpine spruce forests, wildflower meadows, wooden rail fences, and grazing yaks reminiscent of Switzerland. Visitors stroll the admission-free Lulang International Tourism Town wetlands and Tashigang meadows before feasting on Lulang's famous herbal stone-pot chicken.",
+      "visit_minutes": 180,
+      "best_time_zh": "5-6月高山杜鹃花海盛放，7-8月绿草如茵，10月彩林与雪顶层次最丰富",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_mainling_airport",
+      "city": "nyingchi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "林芝米林机场（LZY）",
+      "name_en": "Nyingchi Mainling Airport (LZY)",
+      "aliases_zh": [
+        "米林机场",
+        "林芝机场"
+      ],
+      "aliases_en": [
+        "Mainling Airport",
+        "Nyingchi Airport LZY"
+      ],
+      "address_zh": "西藏自治区林芝市米林市境雅鲁藏布江河谷（距林芝巴宜区八一镇约50公里，距林芝希尔顿约10分钟）",
+      "address_en": "Yarlung Tsangpo River Valley, Mainling City, Nyingchi, Tibet (~50 km from downtown Bayi)",
+      "address_source": null,
+      "district_zh": "米林市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://m.airchina.com.cn/c/invoke/bdgl/lzy@pgzhcn",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://m.airchina.com.cn/c/invoke/bdgl/lzy@pgzhcn",
+      "sources": [
+        "https://m.airchina.com.cn/c/invoke/bdgl/lzy@pgzhcn",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【核心操作红线】飞西藏任何机场均必须持“入藏函纸质原件”登机（电子扫描件不可飞），旅行社通常会将原件寄送到您飞林芝前一晚入住的内地酒店前台。",
+      "hub_type": "airport",
+      "code": "LZY",
+      "terminals": null,
+      "to_city_zh": [
+        "外籍旅客落地出口由报备西藏旅行社导游与合规旅游车直接接机（至林芝希尔顿约10分钟，经机场高速至巴宜区市区约45-50分钟，向东至雅鲁藏布大峡谷派镇约1.5小时）"
+      ],
+      "to_city_en": [
+        "Foreign visitors are met directly outside arrivals by their licensed Tibet tour guide & vehicle (~10 min to Hilton Linzhi Resort, ~45–50 min via expressway to downtown Bayi, ~1.5h to Grand Canyon Pai Town)"
+      ],
+      "foreigner_tips_zh": [
+        "始发地（多为成都天府/双流、重庆、广州、西安等）飞林芝大多为清晨06:00-08:30早班机，务必提前一晚在始发城市酒店收到旅行社快递/闪送的纸质入藏函原件！",
+        "选靠窗座位可在晴朗清晨空中俯瞰川藏横断山脉与南迦巴瓦雪峰群"
+      ],
+      "foreigner_tips_en": [
+        "Airlines strictly inspect your ORIGINAL physical paper Tibet Travel Permit at the departure check-in counter (e.g., Chengdu, Chongqing, Guangzhou) before issuing a boarding pass—plan 1 night in your gateway city to receive the couriered permit before early-morning LZY flights!",
+        "At ~2,949 m, LZY is Tibet's lowest-elevation airport—widely recommended as the gentlest entry point for acclimatizing before taking the scenic train up to Lhasa (3,650 m)"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_nyang_river_valley_drive",
+      "city": "nyingchi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "尼洋河风光带与雅尼国家湿地（两江碧黄交汇）观景体验",
+      "name_en": "Nyang River Scenic Corridor & Yani National Wetland Confluence Tour",
+      "aliases_zh": [
+        "雅尼国家湿地公园",
+        "苯日神山尼洋河两江汇流"
+      ],
+      "aliases_en": [
+        "Yani National Wetland Park",
+        "Nyang & Yarlung Tsangpo Confluence"
+      ],
+      "address_zh": "西藏自治区林芝市巴宜区至米林市省道306（岗派公路）雅尼湿地与两江汇流观景带",
+      "address_en": "Yani Wetland along Provincial Rd S306 between Bayi District and Mainling City, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "巴宜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.linzhi.gov.cn/",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.linzhi.gov.cn/",
+      "sources": [
+        "https://www.linzhi.gov.cn/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "江边河谷午后风沙偶起，拍照注意护好镜头与墨镜，禁止在河滩流沙边缘下水涉险。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "08:30-18:30",
+      "hours_source": null,
+      "intro_short_zh": "在海拔2,920米的辫状水系沙洲湿地，俯瞰碧蓝清澈的“神女眼泪”尼洋河与浑厚雅…",
+      "intro_short_en": "A gentle ~2,920 m river-valley experience viewing braided turquoise channels of the Nyang…",
+      "intro_long_zh": "尼洋河在工布藏族传说中被称为“神女的眼泪”，水色常年清澈如蓝绿琉璃。在其汇入雅鲁藏布江的宽阔河谷中，形成了近万公顷辫状水道纵横、柳树沙洲星罗棋布的“雅尼国家湿地”以及神奇的江畔佛掌沙丘（雪山、碧水、金沙同框）。在尼洋河与雅鲁藏布江交汇口，一清一浊两股巨流并肩奔腾泾渭分明，由于海拔仅约2,920米且全无爬坡消耗，是飞抵林芝当日最舒缓治愈的视觉洗礼。",
+      "intro_long_en": "Poetically called 'Fairy's Tears,' the crystal-turquoise Nyang River fans into a vast 8,000-hectare braided-channel wetland and golden riverside 'Buddha's Palm' sand dune before colliding in a sharp two-color line with the silty Yarlung Tsangpo. At an effortless ~2,920 m elevation right between LZY Airport, Nyingchi Station, and Grand Canyon Pai Town, it makes a zero-strain arrival stop.",
+      "booking": "none",
+      "booking_channel_zh": "由西藏接待旅行社随行程安排（公路沿途两江交汇观景免费；进入雅尼国家湿地景区玻璃栈道+游船/观光车按挂牌选购）",
+      "duration_minutes": 90,
+      "language_support": false,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_peoples_hospital",
+      "city": "nyingchi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "林芝市人民医院（高原应急医疗联络点）",
+      "name_en": "Nyingchi People's Hospital (Plateau Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "林芝地区人民医院（旧称）",
+        "广东省援建三甲林芝市人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Nyingchi"
+      ],
+      "address_zh": "西藏自治区林芝市巴宜区八一镇澳门路（市中心核心医疗区）",
+      "address_en": "Aomen Rd, Bayi Town, Bayi District, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "巴宜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lzsrmyyservice.cn/portal/departments.jhtml",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.lzsrmyyservice.cn/portal/departments.jhtml",
+      "sources": [
+        "https://www.lzsrmyyservice.cn/portal/departments.jhtml",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【就医与合规提示】1）仅提供公开医院地址与急救电话（120 / 0894-5828252），实际诊疗请遵医嘱；2）外籍旅客在林芝全程须持有效入藏函（Tibet Travel Permit）随团，遇不适请及时联系导游协助送医。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开咨询总机参考：0894-5828252 / 0894-5822850）",
+      "hours_source": "https://www.lzsrmyyservice.cn/portal/departments.jhtml",
+      "intro_short_zh": "藏东南最高等级公立三甲综合医院（海拔约2,980米）",
+      "intro_short_en": "Southeastern Tibet's premier Grade-3A public general hospital in downtown Bayi (~2,980 m)…",
+      "intro_long_zh": "坐落于林芝市巴宜区八一镇澳门路，由广东省多家顶尖三甲医院长期组团式援建，是整个藏东南地区设备最完善、急危重症救治能力最强的三级甲等公立综合医院。外籍旅客在藏期间全程有旅行社导游陪同，一旦在翻越色季拉山口或高原行程中出现持续加重的剧烈头痛、呼吸困难、胸闷呕吐等急症警示，应第一时间终止升高海拔并由导游送至本院急诊评估。本条目仅提供公开机构信息，一切诊断与处置均须由医院执业医师决定。",
+      "intro_long_en": "Located on Aomen Road in central Bayi District (~2,980 m) and backed by long-term medical specialist partnerships from Guangdong Province, Nyingchi People's Hospital is southeastern Tibet's flagship Grade-3A public hospital with 24-hour emergency care. In any acute altitude or travel emergency, immediately alert your licensed tour guide, halt further ascent, and dial 120 or +86 894 582 8252 with your passport and travel insurance",
+      "services_zh": "24小时公立三甲医院急诊救治与藏东南高原突发医疗应急联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_railway_station",
+      "city": "nyingchi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "林芝站（拉林高原电气化铁路枢纽）",
+      "name_en": "Nyingchi Railway Station (Lhasa–Nyingchi Plateau Railway Hub)",
+      "aliases_zh": [
+        "林芝火车站",
+        "拉林铁路林芝站"
+      ],
+      "aliases_en": [
+        "Linzhi Railway Station"
+      ],
+      "address_zh": "西藏自治区林芝市巴宜区布久乡孜热村（距巴宜区八一镇市中心约15-18公里，车程约20-25分钟）",
+      "address_en": "Zire Village, Bujiu Township, Bayi District, Nyingchi, Tibet (~16 km south of downtown Bayi)",
+      "address_source": null,
+      "district_zh": "巴宜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "座位下方或上方备有应急鼻吸管接口（若需一次性吸氧管可免费向列车员申领，属乘车舒适服务，非医疗建议）。",
+      "hub_type": "rail",
+      "code": "LZH",
+      "terminals": null,
+      "to_city_zh": [
+        "距巴宜区八一镇市中心约20-25分钟车程，距林芝米林机场约35分钟车程；外籍旅客由报备旅行社专车接驳"
+      ],
+      "to_city_en": [
+        "~20–25 min drive south of downtown Bayi and ~35 min from Mainling Airport (LZY); foreign travelers transfer via their licensed tour vehicle"
+      ],
+      "foreigner_tips_zh": [
+        "高原绿巨人“复兴号”全车厢持续弥散供氧且每个座位下方设有独立吸氧接口，3.5-4小时沿雅鲁藏布江峡谷平稳爬升至拉萨，风景绝美且体感极为舒适",
+        "3-4月林芝桃花节及暑期拉萨—林芝动车票一票难求，务必请接待旅行社在12306放票第一时间代抢或自行凭护照绑定同步候补"
+      ],
+      "foreigner_tips_en": [
+        "The green plateau Fuxing bullet train features continuous cabin-wide oxygen enrichment plus individual seat oxygen ports, gliding along the Yarlung Tsangpo valley to Lhasa in just ~3.5–4 hours",
+        "Passport and Tibet Travel Permit are checked at manual security lanes; book tickets immediately on release during March–April peach blossom season"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_songtsam_basum_tso",
+      "city": "nyingchi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "松赞巴松措林卡",
+      "name_en": "Songtsam Linka Retreat Lake Basong Tso",
+      "aliases_zh": [
+        "巴松措松赞林卡酒店",
+        "结巴村松赞巴松措"
+      ],
+      "aliases_en": [
+        "Songtsam Basomtso Linka"
+      ],
+      "address_zh": "西藏自治区林芝市工布江达县错高乡巴松措景区内结巴村湖畔",
+      "address_en": "Jieba Village inside Basum Tso Scenic Area, Gongbo'gyamda County, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "工布江达县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.songtsam.com/",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.songtsam.com/",
+      "sources": [
+        "https://www.songtsam.com/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "入住景区内部需购买巴松措门票并由接待社车辆按景区规程报备驶入或换乘酒店接驳；弥散供氧有助于提升睡眠质量，但仍需保持慢节奏活动（不替代医疗评估）。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落于巴松措翡翠湖岸与“燃烧的火焰峰”雪山倒影前的零碳藏式奢华林卡",
+      "intro_short_en": "Songtsam's flagship low-carbon lakeside Linka resort inside Basum Tso (~3,480 m)",
+      "intro_long_zh": "依巴松措景区腹地结巴村湖湾而建，直面翡翠般澄碧的圣湖与终年积雪的“杰青那拉嘎布（燃烧的火焰峰）”及“国王的宝座峰”。作为松赞集团首个大规模绿色低碳能源示范林卡，百余间工布藏式石木客房均接入室内弥散供氧与地暖系统，并配备无边湖景露台、藏式SPA与高品质中西餐厅，是衔接林芝（2,980米）向拉萨（3,650米）阶梯式舒适进藏的殿堂级驿站。",
+      "intro_long_en": "Nestled along the quiet shores of Jieba Village inside Basum Tso National Park (~3,480 m), Songtsam Linka Retreat Lake Basong Tso faces the emerald glacial lake and the snow-covered 'Burning Flame' peak. Pioneering solar-assisted low-carbon hospitality in Tibet, its Kongpo-style stone buildings provide in-room diffused oxygen, radiant floor heating, and seamless bilingual guest care for permit-holding international travelers heading toward Lhasa.",
+      "star": 5,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_songtsam_namcha_barwa",
+      "city": "nyingchi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "松赞南迦巴瓦山居",
+      "name_en": "Songtsam Lodge Namcha Barwa",
+      "aliases_zh": [
+        "大峡谷松赞南迦巴瓦山居",
+        "达林村松赞山居"
+      ],
+      "aliases_en": [
+        "Songtsam Namcha Barwa Mountain Retreat"
+      ],
+      "address_zh": "西藏自治区林芝市米林市派镇达林村（雅鲁藏布大峡谷北岸公路尽头，正面直视南迦巴瓦峰）",
+      "address_en": "Dalin Village, Pai Town (inside Yarlung Tsangpo Grand Canyon), Mainling City, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "米林市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://m.songtsam.com/en/hotel/info/17",
+          "https://www.songtsam.com/"
+        ]
+      },
+      "official_url": "https://m.songtsam.com/en/hotel/info/17",
+      "sources": [
+        "https://m.songtsam.com/en/hotel/info/17",
+        "https://www.songtsam.com/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅33间房，3-4月桃花季与10-12月日照金山季往往提前数月售罄；直接委托松赞官方定制含入藏函的川藏/拉林线闭环最省心。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "立于大峡谷公路尽头达林村的藏地传奇隐世美宿，每一扇客房落地窗都正对南迦巴瓦与加…",
+      "intro_short_en": "Songtsam's legendary 33-suite sanctuary at the road's end in Dalin Village",
+      "intro_long_zh": "坐落于索松村更深处的雅鲁藏布大峡谷北岸公路尽头——达林村青稞梯田高坡之上，完全避开了日间观光车团队喧嚣。全店33间套房每一间均朝向海拔7,782米的南迦巴瓦峰与7,294米的加拉白垒峰，住客无需顶着严寒挤公共观景台，躺在温暖藏式火炉旁的沙发或露台上端着热酥油茶，即可独享日落“日照金山”与璀璨高原银河。松赞团队本身具备极成熟的欧美高端入境管家接待体系。",
+      "intro_long_en": "Perched above barley terraces at the end of the north-bank canyon road in tiny Dalin Village—beyond even Suosong's day-trippers—Songtsam Lodge Namcha Barwa guarantees direct, unobstructed floor-to-ceiling views of 7,782 m Namcha Barwa and 7,294 m Gyala Peri from every one of its 33 suites. Songtsam's acclaimed bilingual butler team can also coordinate full foreign Tibet Travel Permit journeys.",
+      "star": 5,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nyingchi_yarlung_tsangpo_grand_canyon",
+      "city": "nyingchi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "雅鲁藏布大峡谷旅游区（含索松村仰望南迦巴瓦峰）",
+      "name_en": "Yarlung Tsangpo Grand Canyon Scenic Area (Suosong Village & Mount Namcha Barwa View)",
+      "aliases_zh": [
+        "雅鲁藏布大峡谷",
+        "南迦巴瓦峰观景核心区",
+        "索松村桃花雪山"
+      ],
+      "aliases_en": [
+        "Yarlung Zangbo Grand Canyon",
+        "Mount Namjagbarwa Viewing Zone"
+      ],
+      "address_zh": "西藏自治区林芝市米林市派镇（分大峡谷南岸主游客中心与北岸索松村线路）",
+      "address_en": "Pai Town, Mainling City, Nyingchi, Tibet",
+      "address_source": null,
+      "district_zh": "米林市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.linzhi.gov.cn/",
+      "sources": [
+        "https://www.xizang.gov.cn/xwzx_406/bmkx/202511/t20251128_511599.html",
+        "https://gat.xizang.gov.cn/xwzx_3233/gsgg_205/202105/t20210508_201820.html",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.linzhi.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【合规与高原安全提示】1）外籍游客切勿在无入藏函情况下自行前往派镇检查站；若拟深入墨脱等边境区域，须提前确认外籍准入与边防许可政策；2）派镇/索松村海拔约3,000米，初抵请放缓步伐、防风保暖、多饮温水，若出现持续头痛或气短加重应立即告知导游就医。",
+      "subcategory": "park",
+      "hours_zh": "旺季（3月-10月）约08:30-19:00；淡季（11月-次年2月）约09:30-18:00（入住索松村过夜团队入园时限以景区北岸卡口公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 240,
+        "closed_weekdays": [],
+        "booking_channel_zh": "外籍游客由西藏接待社凭入藏函统筹购票（常规大门票150元+必乘观光车90元合计240元；“冬游西藏”期间门票减免政策以自治区当年官方公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "地球最深峡谷（最深处达6,009米）与海拔7,782米“羞女峰”南迦巴瓦日照金…",
+      "intro_short_en": "Earth's deepest canyon, framing jaw-dropping sunset views of 7,782-meter Mount Namcha Bar…",
+      "intro_long_zh": "位于米林市派镇，全长504.6公里、最深处达6,009米，是世界第一大峡谷暨国家5A级旅游景区。雅鲁藏布江在此围绕海拔7,782米的“中国最美雪山”南迦巴瓦峰劈出震撼的马蹄形大拐弯。景区北岸的索松村悬于江畔百米台地之上，每年3月下旬至4月中旬上千株百年野生雪域古桃树迎风怒放，粉红花海与近在咫尺的南迦巴瓦冰川“日照金山”同框，是海外摄影师梦寐以求的终极机位。",
+      "intro_long_en": "Carving up to 6,009 meters deep around 7,782-meter Mount Namcha Barwa in Mainling, the Yarlung Tsangpo Grand Canyon is the deepest gorge on Earth. From cliffside Suosong Village on the north bank (~3,000 m elevation), travelers witness golden alpenglow lighting Namcha Barwa's icy pyramid—framed each late March to mid-April by centuries-old wild pink peach blossoms. Licensed Tibet Travel Permit tour accompaniment is mandatory.",
+      "visit_minutes": 360,
+      "best_time_zh": "3月20日-4月15日桃花雪山同框最浪漫；10月-次年2月旱季云雾散尽看到南迦巴瓦全貌与日照金山的概率全年最高",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

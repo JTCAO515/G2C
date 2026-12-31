@@ -632,7 +632,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.860892,
+          "lng": 121.6156
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q118448614",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -740,7 +751,18 @@
       "services_zh": "公立三级甲等综合医院地址导航、实名预约挂号指引、公开电话0574-87291583与120急救提示",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.87025,
+          "lng": 121.542611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15930918",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -798,7 +820,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.894564,
+          "lng": 121.543917
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10945972",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1216,6 +1249,49 @@
       }
     },
     {
+      "id": "pl_nb_ningbo_w41s_nikon_suohua",
+      "city": "ningbo",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康宁波特约维修店（宁波市海曙区索华电子有限公司）",
+      "name_en": "Nikon Suohua Ningbo Service",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "宁波市海曙区环城西路南段127号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海曙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "环城西路南段尼康特约维修店。",
+      "intro_short_en": "Nikon repair partner on South Huancheng West Road.",
+      "intro_long_zh": "环城西路南段尼康特约维修店。品牌名录列索华电子。",
+      "intro_long_en": "Nikon repair partner on South Huancheng West Road. The directory names Suohua Electronics.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_nb_ningbo_w7t_arrival_desk",
       "city": "ningbo",
       "category": "service",
@@ -1261,6 +1337,109 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_w86a_yinli_indigo",
+      "city": "ningbo",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "银里·邻里餐厅",
+      "name_en": "Yinli Neighbourhood Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省宁波市宁东路545号宁波英迪格酒店一层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/cn/zh/ningbo/ngbgo/hoteldetail/dining",
+        "https://www.ihg.com/zh-cn/destined/properties/NGBGO"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁波英迪格酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside Hotel Indigo Ningbo.",
+      "intro_long_zh": "宁波英迪格酒店内的餐厅。酒店介绍侧重宁波风味，餐厅位于酒店一层。",
+      "intro_long_en": "A restaurant inside Hotel Indigo Ningbo. The hotel describes Ningbo cuisine and places the restaurant on its first floor.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_w86a_yuexuan_hyatt",
+      "city": "ningbo",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "悦轩",
+      "name_en": "Dining Room at Park Hyatt Ningbo",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Yuexuan at Park Hyatt Ningbo"
+      ],
+      "address_zh": "宁波市东钱湖大堰路188号宁波柏悦酒店1楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/zh-CN/ninph-park-hyatt-ningbo-resort-and-spa/dining",
+        "https://www.hyatt.com/park-hyatt/zh-CN/ninph-park-hyatt-ningbo-resort-and-spa",
+        "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa/dining"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东钱湖畔宁波柏悦酒店的悦轩餐厅。",
+      "intro_short_en": "The Dining Room is on the first floor of Park Hyatt Ningbo by Dongqian Lake.",
+      "intro_long_zh": "东钱湖畔宁波柏悦酒店的悦轩餐厅。酒店餐饮页介绍中西餐饮，具体餐期与供应另核。",
+      "intro_long_en": "The Dining Room is on the first floor of Park Hyatt Ningbo by Dongqian Lake. Hyatt describes Chinese and Western dishes. Confirm meal times before visiting.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

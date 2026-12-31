@@ -1960,6 +1960,104 @@
       }
     },
     {
+      "id": "pl_cd_chengdu_w29r_sgconsul",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "新加坡驻成都总领事馆",
+      "name_en": "Consulate General of Singapore in Chengdu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市锦江区人民南路二段1号仁恒置地广场30楼1号",
+      "address_en": "30-01, Yanlord Landmark, 1 Section 2 Renmin South Road, Jinjiang, Chengdu",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_677076/1206x1_677090/ggzwwjjgxx_677094/200908/t20090803_8005425.shtml",
+        "https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "领区含四川、重庆和陕西。",
+      "intro_short_en": "Singapore consular contact for Sichuan, Chongqing and Shaanxi.",
+      "intro_long_zh": "领区含四川、重庆和陕西。先用办公电话核实到访安排。",
+      "intro_long_en": "Singapore consular contact for Sichuan, Chongqing and Shaanxi. Call the office to arrange access.",
+      "services_zh": "领区含四川、重庆和陕西。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_w33f_minfeng",
+      "city": "chengdu",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "岷风园",
+      "name_en": "Minfengyuan",
+      "aliases_zh": [
+        "新都岷风园"
+      ],
+      "aliases_en": [],
+      "address_zh": "新都区新军街300号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "新都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+      "sources": [
+        "https://cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新都农家风味餐厅，介绍列柴火鸡和红烧羊排。",
+      "intro_short_en": "The Xindu guide lists rustic chicken and braised lamb ribs.",
+      "intro_long_zh": "新都农家风味餐厅，介绍列柴火鸡和红烧羊排。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The Xindu guide lists rustic chicken and braised lamb ribs. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "川西农家菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_cd_chengdu_w7f_cafe_z",
       "city": "chengdu",
       "category": "food",
@@ -3003,7 +3101,7 @@
       "confidence": "medium",
       "notes": "出发前通过景区官方公众号检查实名票务和游客入口。",
       "subcategory": "history",
-      "hours_zh": "旺季（3月2日-10月31日）08:00-18:00（17:30停检）；淡季（11月1日-次年3月1日）08:00-17:30（17:00停检）",
+      "hours_zh": "1月1日至2月28日08:00–17:00，17:00停售当日票。3月1日至12月31日08:00–18:00，17:30停售当日票。停检时刻、闰日及临时调整另核。",
       "hours_source": "https://www.djy517.com/online.html?channelCode=mpyd",
       "ticket": {
         "booking": "required",

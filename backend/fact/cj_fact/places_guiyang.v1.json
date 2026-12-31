@@ -657,6 +657,49 @@
       }
     },
     {
+      "id": "pl_gy_guiyang_w29s_longines_mixc",
+      "city": "guiyang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表零售店亨吉利贵阳万象汇店",
+      "name_en": "Longines Harmony Guiyang MixC One",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵阳市观山湖区兴筑西路88号贵阳万象汇一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "观山湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/harmony-gy-mixc-one-store-guiyang-1686455"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "万象汇一楼可咨询换表链。",
+      "intro_short_en": "Ask about bracelet replacement on level one.",
+      "intro_long_zh": "万象汇一楼可咨询换表链。品牌列有换电池服务。",
+      "intro_long_en": "Ask about bracelet replacement on level one. Battery replacement is also listed.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_gy_guiyang_w7r_longdongbao_payment",
       "city": "guiyang",
       "category": "service",
@@ -700,6 +743,104 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_w86s_baiwei",
+      "city": "guiyang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "贵阳万丽酒店Bai Wei餐厅",
+      "name_en": "Bai Wei at Renaissance Guiyang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵阳市观山湖区林城东路8号贵阳万丽酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "观山湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.marriott.com.cn/hotels/kwebr-renaissance-guiyang-hotel/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "万丽酒店内供应当地特色菜的餐厅。",
+      "intro_short_en": "Local food at Renaissance Guiyang.",
+      "intro_long_zh": "万丽酒店内供应当地特色菜的餐厅。酒店列午晚餐时段向公众开放，具体菜单另问。",
+      "intro_long_en": "Local food at Renaissance Guiyang. The hotel lists public lunch and dinner service.",
+      "cuisine_zh": "中餐",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_w86s_new_dynasty",
+      "city": "guiyang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "贵阳万丽酒店New Dynasty餐厅",
+      "name_en": "New Dynasty Renaissance Guiyang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵阳市观山湖区林城东路8号贵阳万丽酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "观山湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.marriott.com.cn/hotels/kwebr-renaissance-guiyang-hotel/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内粤菜餐厅，列九间包厢。",
+      "intro_short_en": "Cantonese restaurant with nine private rooms.",
+      "intro_long_zh": "酒店内粤菜餐厅，列九间包厢。向餐厅核当日包厢安排及用餐条件。",
+      "intro_long_en": "Cantonese restaurant with nine private rooms. Ask the restaurant about room availability.",
+      "cuisine_zh": "粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

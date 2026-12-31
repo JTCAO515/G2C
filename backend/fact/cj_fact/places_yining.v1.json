@@ -390,6 +390,470 @@
       }
     },
     {
+      "id": "pl_yn_yining_airport_intl_port_service_desk",
+      "city": "yining",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "伊犁伊宁国际机场国际口岸旅客服务与外卡ATM支付便利区",
+      "name_en": "Yining International Airport Port Passenger Assistance & Foreign-Card ATM Zone",
+      "aliases_zh": [
+        "伊宁国际机场涉外旅客服务区",
+        "YIN国际口岸通关与支付便民点"
+      ],
+      "aliases_en": [
+        "YIN International Airport Passenger & Foreign-Card Service Counter"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市飞机场路伊犁伊宁国际机场航站楼",
+      "address_en": "Terminal Building, Ili Yining International Airport (YIN), Feijichang Rd, Yining",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.xjyl.gov.cn/xjylz/c112426/202603/e795082ea366487b95d6e8a7967929ec.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112426/202603/e795082ea366487b95d6e8a7967929ec.shtml",
+        "https://www.xjyl.gov.cn/xjylz/c112410/202404/a2b573925a024f10a990e4c766b60d23.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "伊宁国际机场航站楼口岸旅客通关与外币兑换咨询台，出入境请预留充足联检时间。",
+      "subcategory": "exchange",
+      "hours_zh": "随伊犁伊宁国际机场国内外进出港航班时段开放",
+      "hours_source": null,
+      "intro_short_zh": "新疆第三座常态化国际航空口岸旅客通关问询、行李帮扶与外卡取现区",
+      "intro_short_en": "International port passenger desk, baggage help & foreign-card ATM service at YIN Airport.",
+      "intro_long_zh": "伊犁伊宁国际机场已正式升级为永久对外开放的常态化国际航空口岸（新疆第三座国际空港），开通阿拉木图等中亚国际航线及疆内“朝发夕返”支线快线。航站楼公共区持续优化中亚及各国入境旅客通关指引、行李帮扶及外卡人民币取现配套，与机场交通枢纽本体条目互补。",
+      "intro_long_en": "Now permanently opened as Xinjiang's third regular international air port with direct Central Asian flights (such as Almaty), Ili Yining International Airport (YIN) provides international arrival/departure assistance, baggage support, and foreign-bank-card RMB cash withdrawal facilities inside the terminal.",
+      "services_zh": "常态化国际航空口岸通关问询、进出港行李帮扶与境外银行卡ATM人民币取现引导",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_ili_grand_theatre",
+      "city": "yining",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "伊犁大剧院（《喀赞其之恋》等原创民族歌舞剧与音乐会核心殿堂）",
+      "name_en": "Ili Grand Theatre (Flagship Venue for Ethnic Dance Dramas & Concerts)",
+      "aliases_zh": [
+        "伊宁伊犁大剧院"
+      ],
+      "aliases_en": [
+        "Ili Prefecture Grand Theater Yining"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市滨河新区/南岸文化核心区（伊犁大剧院）",
+      "address_en": "Urban Cultural Core District (Ili Grand Theatre), Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112426/202612/e9a2af15333f48ef8a6049078bdb41a8.shtml",
+        "https://www.yining.gov.cn/yining/wtlyj/202410/23d2f201c96d4d1bb6374604c7e472e7.shtml",
+        "https://www.yining.gov.cn/yining/wtlyj/202611/97d7a976ac0747ed9500116e133c151e.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "新疆晚场演出开演时间多按当地作息设在北京时间20:30或21:00左右，请仔细核对票面北京时间。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "伊犁州最高规格现代专业剧场，2026年热演原创歌舞剧《喀赞其之恋》",
+      "intro_short_en": "Ili Prefecture's flagship performing-arts center staging 'Love of Kazanqi' & concerts.",
+      "intro_long_zh": "伊犁大剧院是伊犁哈萨克自治州规模最大、声学舞美设施最先进的标志性公共演艺中心。据伊犁州与伊宁市人民政府2026年11-12月最新报道，剧院常态化上演大型原创民族歌舞剧《喀赞其之恋》、援疆精品歌舞剧《同是江南》及迎新交响音乐会，淋漓展现伊犁河谷多民族歌舞魅力。",
+      "intro_long_en": "As Ili Kazakh Autonomous Prefecture's premier performing-arts hall in Yining, Ili Grand Theatre hosts major original ethnic dance dramas—including the 2026 production 'Love of Kazanqi' and 'Both Are Jiangnan'—alongside symphony concerts and regional music festivals.",
+      "booking": "recommended",
+      "booking_channel_zh": "伊犁大剧院官方票务渠道或伊犁州文旅局惠民演出预约通道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_ili_valley_tourist_distribution_center",
+      "city": "yining",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "伊宁市旅游集散与草原景区直通咨询服务中心",
+      "name_en": "Yining Municipal Tourist Distribution & Grassland Shuttle Inquiry Center",
+      "aliases_zh": [
+        "伊犁州客运总站/伊宁旅游集散中心",
+        "伊宁那拉提赛里木湖直通车咨询点"
+      ],
+      "aliases_en": [
+        "Yining Tourist Distribution & Ili Grassland Bus Center"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市交通节点旅游集散与客运换乘服务区",
+      "address_en": "Transport-Node Tourist Distribution & Coach Hub Area, Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112795/202211/43bb8279ba3f4669b893947f90780f01.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "独库公路与伊昭公路每年仅夏季通车且禁行7座以上大客车，出发前请在此核实最新交通管制公告。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "伊宁衔接赛里木湖、那拉提与喀拉峻草原的正规旅游客运集散与咨询中心",
+      "intro_short_en": "Official Yining tourist transit center for buses to Sayram Lake & Nalati Grasslands.",
+      "intro_long_zh": "那拉提、喀拉峻与赛里木湖等世界级草原湖泊距伊宁市区均在140至260公里之间，且持外国驾照无法直接在中国境内免换证租车自驾。依托伊宁交通节点建设的旅游集散与咨询服务中心，为中外自由行游客提供正规县际客运班车、景区直通车、季节性伊昭/独库公路通行路况问询及合规营运包车指引。",
+      "intro_long_en": "Because iconic sights like Sayram Lake, Kalajun, and Nalati lie 140–260 km from Yining—and foreign driver's licenses cannot rent cars in mainland China without a Chinese permit—this official municipal tourist distribution center connects travelers to intercounty coaches, scenic shuttles, and licensed charters.",
+      "services_zh": "赛里木湖/那拉提/喀拉峻景区直通班线换乘、季节性公路路况问询与合规营运包车引导",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_ili_xinhua_hospital",
+      "city": "yining",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "伊犁哈萨克自治州新华医院（国家三级甲等公立综合医院急诊与就医导航）",
+      "name_en": "Ili Prefecture Xinhua Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "伊犁州新华医院",
+        "原伊犁地区人民医院"
+      ],
+      "aliases_en": [
+        "Xinhua Hospital of Ili Kazakh Autonomous Prefecture"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市兴业路316号（总院区）",
+      "address_en": "No. 316 Xingye Road, Yining, Ili Kazakh Autonomous Prefecture, Xinjiang (Main Campus)",
+      "address_source": "official",
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c118480/202311/f054653cfe144e75afcf78e081019379.shtml",
+        "https://wjw.xinjiang.gov.cn/hfpc/zhgl4/202309/d0b81897e39a42c79c39203d80d31b56.shtml",
+        "https://wjw.xinjiang.gov.cn/hfpc/yljggl/201603/99a046bb3f254fd3a67f4e6ac5edbb69.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于伊宁市兴业路316号的三甲公立综合医院（电话0999-8020925），仅提供公开院址与就医指引，危急请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；门诊按新疆当地作息时段开放",
+      "hours_source": null,
+      "intro_short_zh": "伊宁市兴业路国家三级甲等公立综合医院导航（急救直拨120）",
+      "intro_short_en": "Grade-3A Ili Xinhua Public General Hospital in Yining; dial 120 in emergencies.",
+      "intro_long_zh": "伊犁哈萨克自治州新华医院（前身为伊犁地区人民医院）经新疆维吾尔自治区卫健委评审确定并通过新周期复审为国家三级甲等综合医院，总院区位于伊宁市兴业路316号（门诊咨询0999-8020925）。本条目仅供伊犁河谷旅行者非临床急诊就医导航，突发危急重症请直拨120。",
+      "intro_long_en": "Officially accredited and re-certified by the Xinjiang Health Commission as a Grade-3A public general hospital, Ili Prefecture Xinhua Hospital operates its main campus at 316 Xingye Road in Yining (outpatient desk 0999-8020925), providing 24-hour emergency care for Ili Valley travelers. Dial 120 in emergencies.",
+      "services_zh": "国家三级甲等公立医院24小时急诊与综合门诊就医导航（0999-8020925）；直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_kazanqi_autonomous_ich_bazaar",
+      "city": "yining",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "喀赞其自治区级“非遗集市”（手工皮具、哈萨克毡绣与锡伯刺绣巴扎）",
+      "name_en": "Kazanqi Autonomous-Region ICH Bazaar (Leathercraft & Kazakh Embroidery)",
+      "aliases_zh": [
+        "喀赞其景区非遗集市",
+        "伊宁非遗手工艺集市"
+      ],
+      "aliases_en": [
+        "Kazanqi Intangible Cultural Heritage Craft Market Yining"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市喀赞其民俗旅游区核心非遗集市片区",
+      "address_en": "ICH Bazaar Core Zone, Kazanqi Folk Tourism Area, Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xinjiang.gov.cn/wlt/tzgg/202305/627763f977fe4348b36f879db0d26282.shtml",
+        "https://www.xjyl.gov.cn/xjylz/c112431/202312/156f09cc5bfc41ff95f2e383b8692a72.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于喀赞其片区的自治区级挂牌非遗手作展销集市，汇集维吾尔族与哈萨克族传统工艺品。",
+      "subcategory": "ich_bazaar",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新疆官方认定的伊犁州唯一自治区级非遗集市，主打手工皮具与毡绣",
+      "intro_short_en": "Ili's sole officially accredited Xinjiang ICH Bazaar for leatherwork & Kazakh embroidery.",
+      "intro_long_zh": "经新疆维吾尔自治区文化和旅游厅正式公示认定，伊宁市喀赞其景区非遗集市为伊犁州唯一的自治区级“非遗集市”。集市汇聚多民族非遗传承人工作坊，现场制作并明码展销伊宁百年手工牛皮靴包、哈萨克族花毡刺绣、塔塔尔传统刺绣与手工铜壶，与汉人街美食巴扎形成纯手工艺选购互补。",
+      "intro_long_en": "Officially accredited by the Xinjiang Department of Culture and Tourism as Ili Prefecture's sole Autonomous-Region Intangible Cultural Heritage Bazaar, this artisan market gathers multi-ethnic master workshops crafting Yining handmade leather boots and bags, Kazakh felt embroidery, and hammered copperware.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_lavender_essential_oil_retail",
+      "city": "yining",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "伊宁薰衣草精油与伊犁河谷芳香植物正规品牌体验馆",
+      "name_en": "Yining Ili Lavender Essential Oil & Botanical Aromatherapy Direct Stores",
+      "aliases_zh": [
+        "伊宁伊犁薰衣草官方品牌直营店",
+        "六星街与伊宁城区薰衣草芳香文创馆"
+      ],
+      "aliases_en": [
+        "Ili Valley Lavender Essential Oil & Sachet Boutiques Yining"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市开发区及六星街核心商圈品牌直营门店",
+      "address_en": "Development Zone & Liuxing Street Authorized Lavender Direct Stores, Yining, Ili",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112795/202211/43bb8279ba3f4669b893947f90780f01.shtml",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106706/202307/0214ae0bd8a24a32b43af8eb0ea32233.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "单瓶10–30ml薰衣草精油符合民航100ml以下随身液态携带标准，大容量纯露须办理托运。",
+      "subcategory": "local_specialty",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中国薰衣草之乡伊宁城区正规备案单方精油、纯露与干花香囊直营店",
+      "intro_short_en": "Certified Ili Valley lavender essential-oil, hydrosol & sachet boutiques in Yining.",
+      "intro_long_zh": "伊犁河谷与法国普罗旺斯同处北纬43度芳香植物黄金带，占中国薰衣草产量九成以上。在伊宁市开发区及六星街等旅游休闲街区的正规龙头香料企业直营馆，无需远赴城郊农田即可选购具备国家化妆品备案与地理标志溯源的纯正薰衣草单方精油、纯露喷雾与助眠香枕。",
+      "intro_long_en": "Sharing the 43°N latitude of Provence, the Ili River Valley produces over 90% of China's lavender. Authorized brand boutiques in Yining's Development Zone and Liuxing Street let visitors shop lab-certified pure lavender essential oils, hydrosols, and dried-blossom sleep sachets without detouring to distant farms.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_liuxing_bayan_folk_performance",
+      "city": "yining",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "六星街民族团结手风琴乐队与伊犁赛乃姆庭院民俗夜演",
+      "name_en": "Liuxing Street Multi-Ethnic Bayan Accordion Band & Ili Sanam Courtyard Shows",
+      "aliases_zh": [
+        "六星街手风琴乐队演艺",
+        "伊宁伊犁赛乃姆非遗歌舞夜演"
+      ],
+      "aliases_en": [
+        "Liuxing Street Accordion Ensemble & Ili Sanam Evening Performance"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市六星街国家级夜间文旅消费集聚区中心广场及演艺庭院",
+      "address_en": "Central Plaza & Courtyard Stages, Liuxing Street National Night-Tourism Cluster, Yining",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112431/202312/156f09cc5bfc41ff95f2e383b8692a72.shtml",
+        "https://www.ihchina.cn/project_details/13095/",
+        "https://www.kashi.gov.cn/ksdqxzgs/c106706/202307/0214ae0bd8a24a32b43af8eb0ea32233.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "六星街晚间手风琴现场音乐与民族非遗舞蹈演艺，演出时段随季节调整请行前确认。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级夜间文旅集聚区内的多民族巴扬手风琴现场合奏与伊犁赛乃姆夜演",
+      "intro_short_en": "Live multi-ethnic bayan accordion concerts & National ICH Ili Sanam dancing at night.",
+      "intro_long_zh": "在入选国家级夜间文化和旅游消费集聚区的六星街音乐广场与民俗庭院，每逢傍晚至夜间，由俄罗斯族、哈萨克族、维吾尔族、汉族等多民族乐手组成的手风琴乐队现场奏响巴扬琴欢快旋律，带领中外游客共跳国家级非遗“伊犁赛乃姆”与黑走马，是伊宁最具感染力的夜间演艺现场。",
+      "intro_long_en": "Inside Yining's National Nighttime Culture and Tourism Consumption Cluster, multi-ethnic musicians perform live bayan accordion concerts each evening across plazas and garden courtyards, inviting visitors to join spirited National Intangible Heritage Ili Sanam and Kara Jorga dances.",
+      "booking": "none",
+      "booking_channel_zh": "街区广场公益演出免费观赏；特色民俗演艺庭院按现场消费或演出票入座",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_p15_caifeng_yining",
+      "city": "yining",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "伊宁绿发洲际酒店彩丰楼中餐厅",
+      "name_en": "Cai Feng Lou, InterContinental Yining",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市滨河大道999号伊宁绿发洲际酒店负1楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/cn/zh/yining/yinng/hoteldetail/dining",
+        "https://www.ihg.com/intercontinental/hotels/cn/zh/yining/yinng/hoteldetail"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "伊宁绿发洲际酒店在滨河大道999号。彩丰楼位于酒店负1楼。",
+      "intro_long_en": "Cai Feng Lou is on basement level 1 at InterContinental Yining.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_yn_yining_silu_zhiguang_night_bazaar",
+      "city": "yining",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "伊宁丝路之光旅游小镇（首批自治区级夜间经济示范街区文创市集）",
+      "name_en": "Yining Silk Road Light Tourism Town (Night-Economy Craft & Retail Plaza)",
+      "aliases_zh": [
+        "丝路之光旅游小镇商业街",
+        "伊宁丝路之光夜市文创区"
+      ],
+      "aliases_en": [
+        "Silk Road Light Night Economy Block Yining"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市开发区深圳路片区（丝路之光旅游小镇，近伊宁站）",
+      "address_en": "Shenzhen Road Development Zone (near Yining Railway Station), Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112876/202009/935e35731cf44d25a9c2a7d0faecda99.shtml",
+        "https://www.xjyl.gov.cn/xjylz/c112795/202211/43bb8279ba3f4669b893947f90780f01.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "夏秋季夜晚21:30天黑后市集最为热闹；液体蜂蜜单瓶超100毫升乘机须办理行李托运。",
+      "subcategory": "cultural_shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻伊宁火车站的首批自治区级夜间经济示范街区与伊犁风物文创集市",
+      "intro_short_en": "Xinjiang Night-Economy Demonstration Block near Yining Station for local crafts.",
+      "intro_long_zh": "坐落于伊宁火车站附近的丝路之光旅游小镇，荣登首批新疆维吾尔自治区级夜间经济示范街区榜单。街区以丝路建筑美学融合非遗文创市集、伊犁黑蜂蜂蜜与树上干杏农特产专营、中亚商贸风物店及夜间喷泉灯光秀，非常适合乘火车抵离伊宁的游客晚间休闲选购伴手礼。",
+      "intro_long_en": "Located close to Yining Railway Station and recognized among Xinjiang's first Autonomous-Region Nighttime Economy Demonstration Blocks, Silk Road Light Tourism Town blends Silk Road architectural plazas with evening craft markets, Ili black-bee honey, tree-dried apricots, and Central Asian gifts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_yn_yining_station",
       "city": "yining",
       "category": "hub",
@@ -505,6 +969,49 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_yn_yining_w37s_longines_tianbai",
+      "city": "yining",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表零售店周大福伊犁天百店",
+      "name_en": "Longines CTF Yili Tianbai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "伊宁市斯大林东路18号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/ctf-yili-tianbai-store-yili-1575463"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "周大福伊犁天百店列腕表选购服务。",
+      "intro_short_en": "The Yili Tianbai store lists watch shopping.",
+      "intro_long_zh": "浪琴列伊犁天百店在斯大林东路18号，电话0999-8030191。更换表带须先向门店核实。",
+      "intro_long_en": "Longines lists the Tianbai store at 18 Stalin East Road. Call 0999-8030191 to check whether it can replace a strap.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     }
   ]

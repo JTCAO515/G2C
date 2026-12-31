@@ -1,5 +1,5 @@
 // Syncs verified official facts from backend/fact/cj_fact/, knowledge/visitor/,
-// knowledge/places/*.v1.json (all 100 cities / 2,525 official places), and
+// knowledge/places/*.v1.json (all 125 cities / 3,438 official places), and
 // knowledge/domains/*/*.v1.json (all 16 vertical domains / 441 packs / 4,676 entries)
 // into web/src/data/facts/*.snapshot.json with strict whitelist sanitization
 // (ADR-0018, ADR-0020, AMap §3.4, zero OSM ODbL contamination, zero unverified_lead,
@@ -48,8 +48,8 @@ const SELECTED_CITY_IDS = new Set([
   'visitor.shenzhen.metro-pos-ticket',
 ]);
 
-// All 100 cities from knowledge/places/*.v1.json.
-// Ordered deterministically: 14 core cities -> 11 flagship expansion cities -> 75 cities A-Z.
+// All 125 cities from knowledge/places/*.v1.json.
+// Ordered deterministically: 14 core cities -> 11 flagship expansion cities -> 100 expansion cities A-Z.
 const CITY_META = [
   // Core 14
   { slug: 'beijing', name_en: 'Beijing', name_zh: '北京' },
@@ -78,10 +78,11 @@ const CITY_META = [
   { slug: 'huangshan', name_en: 'Huangshan', name_zh: '黄山' },
   { slug: 'tianjin', name_en: 'Tianjin', name_zh: '天津' },
   { slug: 'foshan', name_en: 'Foshan', name_zh: '佛山' },
-  // Expansion 26-100 (A-Z)
+  // Expansion 26-125 (A-Z)
   { slug: 'altay', name_en: 'Altay', name_zh: '阿勒泰' },
   { slug: 'anshun', name_en: 'Anshun', name_zh: '安顺' },
   { slug: 'baishan', name_en: 'Baishan', name_zh: '白山' },
+  { slug: 'baoding', name_en: 'Baoding', name_zh: '保定' },
   { slug: 'beihai', name_en: 'Beihai', name_zh: '北海' },
   { slug: 'changchun', name_en: 'Changchun', name_zh: '长春' },
   { slug: 'changsha', name_en: 'Changsha', name_zh: '长沙' },
@@ -91,15 +92,20 @@ const CITY_META = [
   { slug: 'chizhou', name_en: 'Chizhou', name_zh: '池州' },
   { slug: 'chongzuo', name_en: 'Chongzuo', name_zh: '崇左' },
   { slug: 'dalian', name_en: 'Dalian', name_zh: '大连' },
+  { slug: 'dandong', name_en: 'Dandong', name_zh: '丹东' },
   { slug: 'daocheng', name_en: 'Daocheng', name_zh: '稻城' },
   { slug: 'datong', name_en: 'Datong', name_zh: '大同' },
+  { slug: 'dongguan', name_en: 'Dongguan', name_zh: '东莞' },
   { slug: 'dujiangyan', name_en: 'Dujiangyan', name_zh: '都江堰' },
+  { slug: 'enshi', name_en: 'Enshi', name_zh: '恩施' },
   { slug: 'fenghuang', name_en: 'Fenghuang', name_zh: '凤凰' },
   { slug: 'fuzhou', name_en: 'Fuzhou', name_zh: '福州' },
   { slug: 'ganzhou', name_en: 'Ganzhou', name_zh: '赣州' },
   { slug: 'guiyang', name_en: 'Guiyang', name_zh: '贵阳' },
   { slug: 'haikou', name_en: 'Haikou', name_zh: '海口' },
+  { slug: 'handan', name_en: 'Handan', name_zh: '邯郸' },
   { slug: 'hefei', name_en: 'Hefei', name_zh: '合肥' },
+  { slug: 'hezhou', name_en: 'Hezhou', name_zh: '贺州' },
   { slug: 'hohhot', name_en: 'Hohhot', name_zh: '呼和浩特' },
   { slug: 'hongkong', name_en: 'Hong Kong', name_zh: '香港' },
   { slug: 'hulunbuir', name_en: 'Hulunbuir', name_zh: '呼伦贝尔' },
@@ -107,35 +113,48 @@ const CITY_META = [
   { slug: 'jiayuguan', name_en: 'Jiayuguan', name_zh: '嘉峪关' },
   { slug: 'jinan', name_en: 'Jinan', name_zh: '济南' },
   { slug: 'jingdezhen', name_en: 'Jingdezhen', name_zh: '景德镇' },
+  { slug: 'jiujiang', name_en: 'Jiujiang', name_zh: '九江' },
   { slug: 'kaifeng', name_en: 'Kaifeng', name_zh: '开封' },
+  { slug: 'kaili', name_en: 'Kaili', name_zh: '凯里' },
   { slug: 'kashgar', name_en: 'Kashgar', name_zh: '喀什' },
   { slug: 'langzhong', name_en: 'Langzhong', name_zh: '阆中' },
   { slug: 'lanzhou', name_en: 'Lanzhou', name_zh: '兰州' },
   { slug: 'leshan', name_en: 'Leshan', name_zh: '乐山' },
   { slug: 'lhasa', name_en: 'Lhasa', name_zh: '拉萨' },
+  { slug: 'libo', name_en: 'Libo', name_zh: '荔波' },
+  { slug: 'linfen', name_en: 'Linfen', name_zh: '临汾' },
   { slug: 'luoyang', name_en: 'Luoyang', name_zh: '洛阳' },
   { slug: 'macau', name_en: 'Macau', name_zh: '澳门' },
+  { slug: 'mangshi', name_en: 'Mangshi', name_zh: '芒市' },
+  { slug: 'moganshan', name_en: 'Moganshan', name_zh: '莫干山' },
+  { slug: 'mohe', name_en: 'Mohe', name_zh: '漠河' },
   { slug: 'nanchang', name_en: 'Nanchang', name_zh: '南昌' },
   { slug: 'nanning', name_en: 'Nanning', name_zh: '南宁' },
   { slug: 'nantong', name_en: 'Nantong', name_zh: '南通' },
   { slug: 'ningbo', name_en: 'Ningbo', name_zh: '宁波' },
+  { slug: 'nyingchi', name_en: 'Nyingchi', name_zh: '林芝' },
   { slug: 'pingyao', name_en: 'Pingyao', name_zh: '平遥' },
+  { slug: 'puer', name_en: "Pu'er", name_zh: '普洱' },
+  { slug: 'qinhuangdao', name_en: 'Qinhuangdao', name_zh: '秦皇岛' },
   { slug: 'quanzhou', name_en: 'Quanzhou', name_zh: '泉州' },
   { slug: 'qufu', name_en: 'Qufu', name_zh: '曲阜' },
   { slug: 'shangrila', name_en: 'Shangri-La', name_zh: '香格里拉' },
   { slug: 'shantou', name_en: 'Shantou', name_zh: '汕头' },
   { slug: 'shaoxing', name_en: 'Shaoxing', name_zh: '绍兴' },
+  { slug: 'shennongjia', name_en: 'Shennongjia', name_zh: '神农架' },
   { slug: 'shenyang', name_en: 'Shenyang', name_zh: '沈阳' },
   { slug: 'shigatse', name_en: 'Shigatse', name_zh: '日喀则' },
   { slug: 'taian', name_en: "Tai'an", name_zh: '泰安' },
   { slug: 'taiyuan', name_en: 'Taiyuan', name_zh: '太原' },
   { slug: 'tengchong', name_en: 'Tengchong', name_zh: '腾冲' },
+  { slug: 'tongren', name_en: 'Tongren', name_zh: '铜仁' },
   { slug: 'turpan', name_en: 'Turpan', name_zh: '吐鲁番' },
   { slug: 'urumqi', name_en: 'Urumqi', name_zh: '乌鲁木齐' },
   { slug: 'weifang', name_en: 'Weifang', name_zh: '潍坊' },
   { slug: 'weihai', name_en: 'Weihai', name_zh: '威海' },
   { slug: 'weinan', name_en: 'Weinan', name_zh: '渭南' },
   { slug: 'wenzhou', name_en: 'Wenzhou', name_zh: '温州' },
+  { slug: 'wudangshan', name_en: 'Wudangshan', name_zh: '武当山' },
   { slug: 'wuxi', name_en: 'Wuxi', name_zh: '无锡' },
   { slug: 'wuyishan', name_en: 'Wuyishan', name_zh: '武夷山' },
   { slug: 'wuyuan', name_en: 'Wuyuan', name_zh: '婺源' },
@@ -146,13 +165,19 @@ const CITY_META = [
   { slug: 'yangzhou', name_en: 'Yangzhou', name_zh: '扬州' },
   { slug: 'yanji', name_en: 'Yanji', name_zh: '延吉' },
   { slug: 'yantai', name_en: 'Yantai', name_zh: '烟台' },
+  { slug: 'yichang', name_en: 'Yichang', name_zh: '宜昌' },
   { slug: 'yinchuan', name_en: 'Yinchuan', name_zh: '银川' },
   { slug: 'yining', name_en: 'Yining', name_zh: '伊宁' },
   { slug: 'yiwu', name_en: 'Yiwu', name_zh: '义乌' },
   { slug: 'zhangye', name_en: 'Zhangye', name_zh: '张掖' },
+  { slug: 'zhanjiang', name_en: 'Zhanjiang', name_zh: '湛江' },
   { slug: 'zhengzhou', name_en: 'Zhengzhou', name_zh: '郑州' },
   { slug: 'zhenjiang', name_en: 'Zhenjiang', name_zh: '镇江' },
+  { slug: 'zhongshan', name_en: 'Zhongshan', name_zh: '中山' },
+  { slug: 'zhongwei', name_en: 'Zhongwei', name_zh: '中卫' },
+  { slug: 'zhoushan', name_en: 'Zhoushan', name_zh: '舟山' },
   { slug: 'zhuhai', name_en: 'Zhuhai', name_zh: '珠海' },
+  { slug: 'zibo', name_en: 'Zibo', name_zh: '淄博' },
   { slug: 'zunyi', name_en: 'Zunyi', name_zh: '遵义' },
 ];
 
@@ -762,8 +787,8 @@ function buildCitiesPlacesSnapshot() {
     };
   });
 
-  if (cities.length !== 100) {
-    throw new Error(`Expected 100 cities from knowledge/places/, found ${cities.length}`);
+  if (cities.length !== 125) {
+    throw new Error(`Expected 125 cities from knowledge/places/, found ${cities.length}`);
   }
 
   return {
@@ -850,6 +875,7 @@ function buildAttractionBookingRulesSnapshot() {
         : 'official_primary_optional_partner',
       sources,
       checked_on: r.checked_on,
+      ...(typeof r.dual_verified === 'boolean' ? { dual_verified: r.dual_verified } : {}),
     };
   });
 

@@ -1,0 +1,650 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhoushan",
+  "places": [
+    {
+      "id": "pl_zhoushan_dongji_islands",
+      "city": "zhoushan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东极岛景区（庙子湖岛与东福山岛）",
+      "name_en": "Dongji Islands (Miaozihu & Dongfushan Islands)",
+      "aliases_zh": [
+        "东极岛",
+        "中街山列岛",
+        "后会无期取景地"
+      ],
+      "aliases_en": [
+        "Dongji Archipelago",
+        "Easternmost Islands of Zhoushan"
+      ],
+      "address_zh": "浙江省舟山市普陀区东极镇（须由沈家门半升洞码头乘海轮约2小时抵达庙子湖岛）",
+      "address_en": "Dongji Town Archipelago, Putuo District, Zhoushan, Zhejiang (~2h ferry from Shenjiamen Banshengdong Pier)",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.zhoushan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zhoushan.gov.cn/",
+      "sources": [
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【两大铁律避坑】1）去东极岛在“沈家门半升洞码头”，去普陀山在“朱家尖蜈蚣峙码头”，两码头相距约10公里千万别跑错；2）外海2小时航程涌浪明显，易晕船者务必登船前30分钟备好防晕船贴/物理防护并选下舱中后部座位。",
+      "subcategory": "park",
+      "hours_zh": "海岛全天免费开放（沈家门半升洞往返庙子湖客轮按每日潮汐与气象班表定时开航）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上岛免景区大门票；船票须提前经“舟山海星轮船/东极海运”官方微信平台实名抢票（沈家门—庙子湖单程船票按舱位约100-260元，庙子湖换乘东福山小船约30元",
+        "booking_url": null
+      },
+      "intro_short_zh": "远离大陆架泥沙带的东海最东端湛蓝秘境群岛，红白灯塔、花岗岩石屋渔村与海上第一缕…",
+      "intro_short_en": "Zhoushan's dramatic far-eastern Pacific archipelago of deep-blue waters",
+      "intro_long_zh": "位于舟山群岛最东端外海，彻底越过近岸黄海泥沙分界线，海水呈现出清澈深邃的太平洋蔚蓝。因电影《后会无期》名扬海外，主要由三座风格各异的住人岛屿组成：主岛“庙子湖岛”拥有网红红白灯塔与财伯公塑像；最东端的“东福山岛”以4小时壮美环岛悬崖步道、大树湾千年石屋群与中国海上第一缕日出闻名；“青浜岛”则保留着层叠如“海上布达拉宫”的石砌古渔村。",
+      "intro_long_en": "Sitting two hours out in the open East China Sea beyond the silty coastal shelf, the Dongji Islands boast vivid cobalt-blue water and rugged granite cliffs made famous by the road-movie 'The Continent.' Visitors ferry from Shenjiamen Banshengdong Pier to Miaozihu Island (home to the iconic red-and-white lighthouse), then hop inter-island boats to Dongfushan Island for a spectacular 4-hour cliffside coastal hike, abandoned stone villages",
+      "visit_minutes": 1440,
+      "best_time_zh": "5月下旬-10月上旬海水最蓝、船班最密；7-9月留意台风预警，冬季风大班次极少",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_guanyin_dharma_realm",
+      "city": "zhoushan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "观音法界（观音圣坛）",
+      "name_en": "Guanyin Dharma Realm (Guanyin Altar)",
+      "aliases_zh": [
+        "朱家尖观音法界",
+        "观音文化园"
+      ],
+      "aliases_en": [
+        "Guanyin Cultural Park Zhujiajian",
+        "Guanyin Shengtan"
+      ],
+      "address_zh": "浙江省舟山市普陀区朱家尖街道白山景区南侧香莲路（紧邻普陀山机场与蜈蚣峙码头，无需乘船）",
+      "address_en": "Xianglian Rd, Zhujiajian Island, Putuo District, Zhoushan, Zhejiang (land-accessible near HSN Airport)",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhoushan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zhoushan.gov.cn/",
+      "sources": [
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "入坛安检禁止携带打火机、外带香烛与航拍无人机；圆通大厅整点/半点常有穹顶灯光音乐秀，进馆先看电子屏时刻表。",
+      "subcategory": "landmark",
+      "hours_zh": "09:00-17:00（16:00停止售票与入园，具体穹顶光影秀场次以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 90,
+        "closed_weekdays": [],
+        "booking_channel_zh": "观音法界官方微信公众号、现场售票大厅或主流旅游平台实名购票（成人香花券/门票参考约90元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "坐落于朱家尖、与普陀山隔海相望的史诗级当代佛教建筑艺术殿堂",
+      "intro_short_en": "A breathtaking contemporary Buddhist architectural masterpiece on Zhujiajian Island featu…",
+      "intro_long_zh": "坐落于朱家尖白山脚下，与海天佛国普陀山隔莲花洋遥相对望，被海外建筑与旅行博主誉为“东方神圣圣殿（Eastern Vatican-scale Sanctuary）”。主体建筑“观音圣坛”采用“一主两从”品字形毗卢观音坐姿意象，内部高达数十米的圆通大厅千手观音穹顶融合当代光影投射《观音纳须弥》、桧木精雕、琉璃壁画与当代佛教博物馆展陈，即使非宗教信徒也会为其极致的东方空间建筑美学深深折服。",
+      "intro_long_en": "Directly across the water from Mount Putuo on land-connected Zhujiajian Island—just 5 minutes from HSN Airport and Wugongzhi Ferry Terminal—Guanyin Dharma Realm has become a viral architectural sensation. Inside its monumental nine-story Guanyin Altar, visitors ascend levels of intricate hinoki woodcarvings, glazed reliefs, and museum galleries surrounding a towering central rotunda with scheduled dome light-and-sound shows.",
+      "visit_minutes": 180,
+      "best_time_zh": "下午13:00-16:30避开烈日或遇海上大风停航无法登普陀山时作为绝佳室内替代方案",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_hilton",
+      "city": "zhoushan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "舟山希尔顿酒店",
+      "name_en": "Hilton Zhoushan",
+      "aliases_zh": [
+        "东港希尔顿酒店"
+      ],
+      "aliases_en": [
+        "Hilton Zhoushan Putuo Donggang"
+      ],
+      "address_zh": "浙江省舟山市普陀区东港街道海洲路777号（面朝莲花洋，邻近沈家门渔港与半升洞码头）",
+      "address_en": "777 Haizhou Rd, Donggang Subdistrict, Putuo District, Zhoushan, Zhejiang",
+      "address_source": "official",
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/zh-hans/hotels/hsnzhhi-hilton-zhoushan/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hans/hotels/hsnzhhi-hilton-zhoushan/",
+      "sources": [
+        "https://www.hilton.com/zh-hans/hotels/hsnzhhi-hilton-zhoushan/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "计划次日早班从半升洞码头乘船去东极岛的旅客，住舟山希尔顿可将大件行李免费寄存礼宾部，仅背双肩包轻装登岛。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "面朝莲花洋遥望普陀山的东港地标国际酒店，串联东极岛半升洞码头与沈家门海鲜夜排档…",
+      "intro_short_en": "Hilton's waterfront high-rise facing Mount Putuo across the Lotus Sea",
+      "intro_long_zh": "坐落于舟山本岛东端普陀东港海洲路777号，与朱家尖跨海大桥相连，海景客房可隔莲花洋远眺普陀山与南海观音轮廓。相比纯度假海滩区域，酒店紧邻杉杉普陀天地商圈与滨海步道，驱车10分钟即达沈家门半升洞码头（赶早班东极岛轮渡极省心）和沈家门渔港夜排档，跨桥12-15分钟即达朱家尖蜈蚣峙码头与普陀山机场，性价比与交通辐射力兼优。",
+      "intro_long_en": "Standing on Donggang's waterfront promenade across the bay from Mount Putuo, Hilton Zhoushan offers international five-star amenities, English front-desk support, and unmatched logistical balance: 10 minutes south to Shenjiamen's seafood stalls and Banshengdong Pier (for morning Dongji Island ferries), and 15 minutes across the bridge to Zhujiajian's Putuoshan Pier and HSN Airport.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_hospital",
+      "city": "zhoushan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "浙江省舟山医院（海岛应急医疗联络点）",
+      "name_en": "Zhoushan Hospital (Archipelago Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "舟山市人民医院",
+        "舟山医院定沈路总院"
+      ],
+      "aliases_en": [
+        "Zhoushan Hospital of Zhejiang Province"
+      ],
+      "address_zh": "浙江省舟山市定海区临城街道定沈路739号（舟山本岛新城核心，连接普陀东港与定海）",
+      "address_en": "739 Dingshen Rd, Lincheng Subdistrict, Dinghai District, Zhoushan, Zhejiang",
+      "address_source": "official",
+      "district_zh": "定海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhoushan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zhoushan.gov.cn/",
+      "sources": [
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立三甲医院公开院址与急救联络电话（120 / 0580-2064699），实际诊疗请遵医嘱。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开门诊咨询参考：0580-2064699）",
+      "hours_source": null,
+      "intro_short_zh": "舟山群岛龙头公立三甲综合医院，为跨海跳岛及海鲜急性过敏等突发急症提供24小时官…",
+      "intro_short_en": "Zhoushan Archipelago's flagship Grade-3A public general hospital on the main island",
+      "intro_long_zh": "坐落于舟山本岛临城新区定沈路739号（介于定海与沈家门/普陀东港之间的快速干道旁，距舟山希尔顿酒店约15-20分钟车程），是舟山群岛医疗急救核心依托。外籍旅客在海岛徒步或品尝海鲜期间如遇突发急症，请立即拨打120急救电话并备妥护照原件（若在东极岛或普陀山岛上，岛内设有卫生院/人民医院分院处理初诊并衔接海事快艇急救通道）。本条目严守非诊疗原则，不提供任何用药建议。",
+      "intro_long_en": "Located at 739 Dingshen Road in Lincheng New District along the main artery linking Dinghai and Putuo/Shenjiamen (~15–20 minutes from Hilton Zhoushan), Zhoushan Hospital is the archipelago's top Grade-3A public medical center with 24-hour emergency care. Dial 120 in any emergency (on outlying islands like Putuoshan or Dongji, island clinics coordinate emergency marine transfers)",
+      "services_zh": "24小时公立三甲综合医院急诊救治与海岛应急医疗联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_nanhai_guanyin",
+      "city": "zhoushan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普陀山南海观音立像",
+      "name_en": "Nanhai Guanyin Statue (South Sea Guanyin)",
+      "aliases_zh": [
+        "南海观音大佛",
+        "紫竹林南海观音"
+      ],
+      "aliases_en": [
+        "33-Meter Guanyin Bronze Statue",
+        "South China Sea Guanyin"
+      ],
+      "address_zh": "浙江省舟山市普陀区普陀山南端双峰山南麓龙湾岗（紧邻紫竹林与不肯去观音院）",
+      "address_en": "Longwangang headland, southern tip of Putuoshan Island, Putuo District, Zhoushan, Zhejiang",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34880&curId=10"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34880&curId=10"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从南海观音出口沿海岸木栈道步行约15分钟即可直接走回普陀山轮渡码头，避开下午岛内巴士排队高峰。",
+      "subcategory": "landmark",
+      "hours_zh": "约06:30-17:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 6,
+        "closed_weekdays": [],
+        "booking_channel_zh": "入口现场购买6元香花券（建议自备现金零钱）",
+        "booking_url": null
+      },
+      "intro_short_zh": "矗立于东海岬角之巅的33米亚金铜铸露天观音圣像，背倚碧海蓝天",
+      "intro_short_en": "Putuoshan's iconic 33-meter golden bronze Bodhisattva statue rising above a wave-washed P…",
+      "intro_long_zh": "坐落于普陀山南端龙湾岗礁石岬角之上，总高33米（其中佛像高18米、莲台2米、台基13米），采用新型仿金铜精密铸造，左手托法轮、右手施无畏印，慈眉俯视浩瀚莲花洋。沿礼佛广场石阶缓步仰视，海风涛声与金色圣像相映成辉，基座内部设有功德厅与百尊观音文化浮雕，步行数分钟还可串联紫竹林禅院与唐代“不肯去观音院”。",
+      "intro_long_en": "Towering 33 meters above the rocky southern headland of Putuoshan Island, the gleaming bronze Nanhai Guanyin faces out across the Lotus Sea toward Zhujiajian. Framed by crashing surf and ocean breezes, the monument sits within an easy coastal walk of Purple Bamboo Forest (Zizhulin) and the historic 'Unwilling-to-Leave Guanyin Shrine' that sparked Japanese and East Asian pilgrimages over a millennium ago.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午顺光时金色铜像与湛蓝海天反差最鲜明；离岛返程前最后一站游览动线最顺（离普陀山客运码头极近）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_puji_temple",
+      "city": "zhoushan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普济禅寺",
+      "name_en": "Puji Chan Temple",
+      "aliases_zh": [
+        "普陀山前寺",
+        "普济寺"
+      ],
+      "aliases_en": [
+        "Puji Monastery",
+        "Front Temple of Putuoshan"
+      ],
+      "address_zh": "浙江省舟山市普陀区普陀山白华顶南麓灵鹫峰下（海印池畔）",
+      "address_en": "South foot of Baihua Peak, Putuoshan Island, Putuo District, Zhoushan, Zhejiang",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34880&curId=10"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34880&curId=10"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "过圆通宝殿门槛切忌脚踩门槛（应跨步迈过），寺外不远处即为百步沙海滩，礼佛后可顺路看海。",
+      "subcategory": "history",
+      "hours_zh": "约06:00-17:30（早课与香会日以寺院现场牌示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 5,
+        "closed_weekdays": [],
+        "booking_channel_zh": "寺门售票窗现场支付5元香花券（已含在普陀山岛内游览动线，建议自备5元现金）",
+        "booking_url": null
+      },
+      "intro_short_zh": "普陀山规模最大、香火最盛的第一主刹（俗称“前寺”），圆通宝殿可容百人同拜",
+      "intro_short_en": "Putuoshan's grandest imperial monastery ('Front Temple')",
+      "intro_long_zh": "始建于北宋元丰三年（1080年），清康熙、雍正年间大规模皇家敕建，是普陀山供奉观音的主刹与全山佛事活动中心。寺前海印池（放生池）横跨永寿桥等三座古石桥，夏日荷花盛放映衬鹅黄院墙与古樟树冠，极具东方禅意美学；主殿“圆通宝殿”采用宏大无梁空间设计，气宇轩昂。寺内斋堂在固定饭点亦对游客提供平价素斋体验。",
+      "intro_long_en": "Originally founded during the Northern Song dynasty and expanded under Qing imperial patronage, Puji Chan Temple is Putuoshan's spiritual centerpiece. Visitors cross carved stone bridges over lotus-covered Haiyin Pond before entering saffron-walled courtyards shaded by ancient camphors and the cavernous Yuantong Main Hall.",
+      "visit_minutes": 75,
+      "best_time_zh": "清晨06:30-08:00海雾未散、晨钟袅袅时最为清净庄严",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_putuoshan_airport",
+      "city": "zhoushan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "舟山普陀山国际机场（HSN）",
+      "name_en": "Zhoushan Putuoshan International Airport (HSN)",
+      "aliases_zh": [
+        "普陀山机场",
+        "舟山机场"
+      ],
+      "aliases_en": [
+        "Putuoshan Airport",
+        "Zhoushan Airport HSN"
+      ],
+      "address_zh": "浙江省舟山市普陀区朱家尖街道机场路（距朱家尖蜈蚣峙码头仅约3公里，车程约5-8分钟）",
+      "address_en": "Jichang Rd, Zhujiajian Island, Putuo District, Zhoushan, Zhejiang (~3 km from Wugongzhi Ferry Pier)",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.zhoushan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zhoushan.gov.cn/",
+      "sources": [
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从上海或杭州、宁波乘高铁来的旅客，最推荐高铁坐到“宁波站”，出站即在宁波汽车南站换乘直达“朱家尖蜈蚣峙码头”的跨海大巴（约1小时45分钟）。",
+      "hub_type": "airport",
+      "code": "HSN",
+      "terminals": null,
+      "to_city_zh": [
+        "出租车/机场接驳车5-8分钟（约3公里）直达朱家尖蜈蚣峙码头（普陀山轮渡港）及观音法界",
+        "出租车约15分钟抵达东港（舟山希尔顿）或沈家门半升洞码头（东极岛轮渡港）"
+      ],
+      "to_city_en": [
+        "Just 5–8 min by taxi (~3 km) to Zhujiajian Wugongzhi Ferry Terminal (for Putuoshan) and Guanyin Dharma Realm",
+        "~15 min by taxi across the bridge to Donggang (Hilton Zhoushan) and Shenjiamen Banshengdong Pier (for Dongji Islands)"
+      ],
+      "foreigner_tips_zh": [
+        "舟山暂未通高铁：从上海南浦大桥/虹桥或宁波火车站南广场均有高频跨海高速大巴直达朱家尖蜈蚣峙码头（上海出发约4-4.5小时，宁波出发约1.5-2小时）"
+      ],
+      "foreigner_tips_en": [
+        "Zhoushan currently has no train station (Yongzhou HSR under construction); overland travelers take direct cross-sea coaches from Ningbo Railway Station (~1.5–2h) or Shanghai Nanpu Bridge (~4–4.5h)"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_putuoshan_scenic_area",
+      "city": "zhoushan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普陀山风景名胜区（海天佛国）",
+      "name_en": "Mount Putuo Scenic Area (Putuoshan Island)",
+      "aliases_zh": [
+        "普陀山",
+        "海天佛国",
+        "南海圣境"
+      ],
+      "aliases_en": [
+        "Putuoshan",
+        "Mount Putuo Buddhist Sanctuary"
+      ],
+      "address_zh": "浙江省舟山市普陀区普陀山镇（须由朱家尖蜈蚣峙码头或沈家门半升洞码头乘船登岛）",
+      "address_en": "Putuoshan Island, Putuo District, Zhoushan, Zhejiang (ferry access via Zhujiajian Wugongzhi Pier)",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34880&curId=10"
+        ]
+      },
+      "official_url": "https://www.zhoushan.gov.cn/",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34880&curId=10",
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【外籍游客关键贴士】1）岛上三大寺（普济5元、法雨5元、慧济5元）及南海观音（6元）门口香花券常倾向收人民币零钱现金，建议备好50-100元小额纸币；2）殿内严禁对佛像拍照，着装不宜过于暴露。",
+      "subcategory": "history",
+      "hours_zh": "全岛景区全天开放（常规客船约06:30-21:50往返，岛上主要寺院约06:30-17:30开放，大风大雾天气实时调整航线）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“普陀山一码通/舟山海星轮船”官方微信小程序实名预约，外籍游客凭护照原件可在朱家尖蜈蚣峙码头人工专窗办理“大门票（旺季160元/淡季120元）+单程船票30元”",
+        "booking_url": null
+      },
+      "intro_short_zh": "屹立东海莲花洋上的中国四大佛教名山之一，古刹黄墙、金沙碧浪与千年古樟交融的“海…",
+      "intro_short_en": "One of China's Four Sacred Buddhist Mountains—an island sanctuary of golden temples",
+      "intro_long_zh": "孤悬于舟山群岛东南部莲花洋中，是享誉东亚与东南亚华人世界的观音道场，自唐代“不肯去观音院”起香火绵延千余年。全岛面积约12.5平方公里，无私人机动车喧嚣，由官方岛内巴士与佛顶山索道串联普济、法雨、慧济三大古寺及33米南海观音铜像、百步沙与千步沙海滩。外籍旅客由朱家尖蜈蚣峙码头乘船约15分钟即可登岛。",
+      "intro_long_en": "Rising out of the East China Sea 15 minutes by ferry from Zhujiajian Island, Mount Putuo (Putuoshan) is the island sanctuary dedicated to Guanyin (Bodhisattva of Compassion) and one of Chinese Buddhism's four sacred peaks. Car-free roads wind beneath 1,000-year-old camphor trees past saffron-walled monasteries, coastal cliffs, and golden beaches, served by island shuttle buses and the Fodingshan cableway.",
+      "visit_minutes": 420,
+      "best_time_zh": "3-5月与9-11月海风温润；避开农历二月十九、六月十九、九月十九三大观音香会期极端客流与房价高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_shenjiamen_seafood_stalls",
+      "city": "zhoushan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "沈家门渔港海鲜夜排档",
+      "name_en": "Shenjiamen Fishing Port Night Seafood Stalls",
+      "aliases_zh": [
+        "沈家门夜排档",
+        "滨港路海鲜排档长廊"
+      ],
+      "aliases_en": [
+        "Shenjiamen Bingang Road Seafood Stalls"
+      ],
+      "address_zh": "浙江省舟山市普陀区沈家门街道滨港路十里渔港沿线",
+      "address_en": "Bingang Rd Waterfront, Shenjiamen Fishing Port, Putuo District, Zhoushan, Zhejiang",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.zhoushan.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【海鲜防坑贴士】认准滨港路官方统一编号门店，点菜时指着价签确认“单价/斤（500g）”及称重后总金额写上点菜单再确认烹饪（避开每年5-7月东海伏季休渔期口感更佳，8月初小开渔梭子蟹上市最鲜）。",
+      "subcategory": "seafood",
+      "hours_zh": "主要为16:30-次日01:30（部分门店兼营午市11:00-14:00）",
+      "hours_source": null,
+      "intro_short_zh": "沿十里沈家门渔港铺开的霓虹海鲜排档长廊，吹海风看千帆停泊",
+      "intro_short_en": "Zhoushan's iconic harborfront stretch of numbered open-air seafood stalls facing hundreds…",
+      "intro_long_zh": "沈家门渔港是中国最大的天然渔港之一，沿滨港路绵延上千米的统一编号海鲜夜排档与锚泊港湾的数百艘渔船灯火交相辉映。食客直接在水族箱前看货现点：清蒸舟山三疣梭子蟹、雷达网带鱼、葱油蛏子、盐水白灼活虾、辣炒佛手（狗爪螺）与红膏呛蟹尽显东海本味。当地市场监管部门对滨港路正规编号排档实施电子计价秤联网与明码标价监管。",
+      "intro_long_en": "Stretching along Bingang Road directly beside one of China's largest active fishing fleets, the numbered Shenjiamen Night Seafood Stalls let diners pick live East China Sea catches—swimming crabs, hairtail fish, razor clams, and gooseneck barnacles—straight from tanks to enjoy steamed or wok-tossed beside the harbor breeze.",
+      "cuisine_zh": "舟山东海鲜活海鲜",
+      "price_per_person_cny": 160,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_westin_zhujiajian",
+      "city": "zhoushan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "舟山朱家尖绿城威斯汀度假酒店",
+      "name_en": "The Westin Zhujiajian Resort, Zhoushan",
+      "aliases_zh": [
+        "舟山威斯汀度假酒店",
+        "朱家尖威斯汀"
+      ],
+      "aliases_en": [
+        "Westin Zhujiajian Zhoushan"
+      ],
+      "address_zh": "浙江省舟山市普陀区朱家尖街道假日路1288号（东沙与南沙海湾之间）",
+      "address_en": "1288 Jiari Rd, Zhujiajian Subdistrict, Putuo District, Zhoushan, Zhejiang",
+      "address_source": "official",
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hsnwi-the-westin-zhujiajian-resort-zhoushan/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/hsnwi-the-westin-zhujiajian-resort-zhoushan/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/hsnwi-the-westin-zhujiajian-resort-zhoushan/overview/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "暑期7-8月周末及观音香会期满房极快，建议提前3-4周预订海景房。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "依山面海坐拥东沙海湾日出的万豪国际奢华度假村，15分钟直达普陀山轮渡港与观音法…",
+      "intro_short_en": "Marriott's premier beachfront resort overlooking Dongsha Bay on Zhujiajian Island",
+      "intro_long_zh": "坐落于朱家尖假日路1288号东沙与南沙海湾交接岬角，背倚苍翠山林、直面浩瀚东海。酒店设有室内外双泳池、海景阳台客房与独栋别墅，清晨可在阳台直赏东沙海上日出；同时完美避开了普陀山岛内高溢价且需拖箱渡海的住宿不便，驱车10-15分钟即可轻装抵达蜈蚣峙码头乘船礼佛或游览观音法界。",
+      "intro_long_en": "Set between Dongsha and Nansha bays at 1288 Jiari Road on Zhujiajian Island, The Westin Zhujiajian Resort offers Pacific sunrise balconies, indoor/outdoor pools, and full Marriott international hospitality—letting foreign travelers keep heavy luggage on land while visiting Putuoshan Pier, Guanyin Dharma Realm, and HSN Airport just 10–15 minutes away.",
+      "star": 5,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhoushan_wugongzhi_ferry_terminal",
+      "city": "zhoushan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "朱家尖蜈蚣峙客运码头（普陀山核心轮渡枢纽）",
+      "name_en": "Zhujiajian Wugongzhi Passenger Ferry Terminal (Main Gateway to Mount Putuo)",
+      "aliases_zh": [
+        "蜈蚣峙码头",
+        "朱家尖慈航广场码头"
+      ],
+      "aliases_en": [
+        "Wugongzhi Wharf",
+        "Cihang Plaza Putuoshan Ferry Pier"
+      ],
+      "address_zh": "浙江省舟山市普陀区朱家尖街道慈航广场（形似布达拉宫的红白坡屋顶客运大楼）",
+      "address_en": "Cihang Plaza, Zhujiajian Island, Putuo District, Zhoushan, Zhejiang",
+      "address_source": null,
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhoushan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zhoushan.gov.cn/",
+      "sources": [
+        "https://www.zhoushan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "慈航广场服务中心提供大件行李付费寄存，即使在普陀山住1晚也可轻装背小包上岛。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "码头慈航广场即设有长途客运站，直发宁波火车南站、杭州及上海南浦大桥跨海大巴",
+        "打车前往舟山普陀山机场（HSN）或观音法界仅约5-8分钟，设有超大型自驾停车场与行李寄存处"
+      ],
+      "to_city_en": [
+        "Adjacent Cihang Coach Terminal runs direct cross-sea buses to Ningbo Railway Station (~1.5–2h), Hangzhou, and Shanghai",
+        "5–8 min by taxi to HSN Airport and Guanyin Dharma Realm; equipped with luggage storage counters"
+      ],
+      "foreigner_tips_zh": [
+        "外籍游客持护照原件在售票大厅人工窗口购买普陀山进山大门票+往返船票，走人工核验通道检票登船（普通客船单程30元，商务快艇单程约100元可免排长队）"
+      ],
+      "foreigner_tips_en": [
+        "Foreign passport holders purchase combined Putuoshan entry + ferry tickets at staffed counters and board via manual verification lanes (regular ferry 30 CNY each way, ~15 min; VIP speedboat ~100 CNY skips peak queues)"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

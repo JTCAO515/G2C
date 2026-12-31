@@ -1,0 +1,773 @@
+{
+  "version": "g2c-places.1",
+  "city": "wudangshan",
+  "places": [
+    {
+      "id": "pl_wudangshan_danjiangkou_fish_sanhe_soup",
+      "city": "wudangshan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "武当山特区丹江口“翘嘴鲌”全鱼宴与十堰三合汤老街餐饮",
+      "name_en": "Danjiangkou Reservoir Topmouth Culter Fish & Shiyan Sanhe Beef-Dumpling Soup Street",
+      "aliases_zh": [
+        "丹江口清蒸翘嘴白鱼",
+        "十堰竹山三合汤"
+      ],
+      "aliases_en": [
+        "Danjiangkou White Fish & Shiyan Sanhetang Soup"
+      ],
+      "address_zh": "湖北省十堰市武当山旅游经济特区太极湖路、永乐盛世商业街及玉虚路餐饮带",
+      "address_en": "Taijihu Rd, Yongle Street & Yuxu Rd, Wudangshan Zone, Shiyan, Hubei",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.shiyan.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shiyan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "提醒外国食客：清蒸翘嘴鲌鲜度封神但背肉有细小分叉鱼刺，务必用筷子慢夹细品；三合汤默认带香辣牛油，不吃辣点单时说“不要辣（No chili oil）”即得鲜醇清牛骨原汤！",
+      "subcategory": "local_cuisine",
+      "hours_zh": "三合汤早餐至夜宵07:00-22:30；丹江鱼馆11:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "饮用水源地丹江口水库特产洁白鲜嫩“清蒸翘嘴鲌”，再配一碗牛肉片、红薯粉与小饺子…",
+      "intro_short_en": "Sweet steamed 'Qiaozuibo' whitefish raised in drinking-water-pure Danjiangkou Reservoir",
+      "intro_long_zh": "武当山脚下的太极湖即是浩瀚的南水北调水源地丹江口水库，水质常年保持可直接作为饮用水源的一级清澈标准。在此纯净深水中生长的地理标志名鱼“丹江口翘嘴鲌（翘嘴白）”只需简单清蒸淋豉油便鲜甜无一丝土腥味（注意翘嘴鱼有细小Y形肌间刺，外宾食用需细嚼，或改选无细刺的丹江鲶鱼/鮰鱼汤）",
+      "intro_long_en": "Because Mount Wudang rises directly beside Danjiangkou Reservoir—the ultra-pure drinking-water source supplying Beijing—local restaurants along Taijihu Road and Yuxu Street specialize in delicate steamed Danjiangkou Qiaozuibo whitefish (note: contains fine bones; pick reservoir catfish for boneless ease)",
+      "cuisine_zh": "丹江口库区鲜鱼与十堰地方小吃",
+      "price_per_person_cny": 65,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_doubletree_hilton_shiyan",
+      "city": "wudangshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "十堰希尔顿逸林酒店",
+      "name_en": "DoubleTree by Hilton Shiyan",
+      "aliases_zh": [
+        "希尔顿逸林十堰北京北路店"
+      ],
+      "aliases_en": [
+        "DoubleTree by Hilton Hotel Shiyan"
+      ],
+      "address_zh": "湖北省十堰市张湾区/茅箭区交界北京北路57号（万达广场商圈，距十堰武当山机场约20分钟、距武当山景区约40分钟）",
+      "address_en": "57 North Beijing Rd (near Wanda Plaza), Shiyan, Hubei",
+      "address_source": "official",
+      "district_zh": "张湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xfnshdi-doubletree-shiyan/rooms/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xfnshdi-doubletree-shiyan/rooms/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xfnshdi-doubletree-shiyan/rooms/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若追求早起爬武当山零通勤选住“武当山君澜”；若追求纯正希尔顿国际连锁积分/西式早餐与市区繁华商场配套选住“十堰希尔顿逸林”。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "十堰武当山区域头牌希尔顿集团国际五星酒店，紧邻万达与十堰市博物馆",
+      "intro_short_en": "The region's premier international-chain five-star hotel at 57 North Beijing Road in Shiy…",
+      "intro_long_zh": "坐落于十堰市新核心商务轴线北京北路57号，毗邻十堰万达广场与十堰市博物馆。作为整个十堰—武当山旅游圈国际认可度最高的五星连锁酒店，配备室内恒温泳池、24小时健身中心、国际信用卡无忧结算与招牌热巧克力曲奇迎宾；驱车经高速前往武当山景区山门约35-40分钟，前往十堰武当山机场（WDS）或十堰东高铁站仅约15-20分钟。",
+      "intro_long_en": "Located at 57 North Beijing Road beside Wanda Plaza and Shiyan Museum, DoubleTree by Hilton Shiyan delivers full international five-star reliability—English-speaking staff, international credit-card acceptance, indoor heated pool, and warm welcome cookies—just 15–20 minutes from Shiyan Wudangshan Airport (WDS) and Shiyan East HSR Station, and 40 minutes via expressway from Mount Wudang.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_golden_summit",
+      "city": "wudangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "武当山风景区·金顶（天柱峰1612.1米明代铜铸鎏金金殿与太和宫）",
+      "name_en": "Wudangshan Scenic Area — Golden Summit (1,612 m Tianzhu Peak Gilded Bronze Hall & Taihe Palace)",
+      "aliases_zh": [
+        "武当山金顶",
+        "太和宫金殿",
+        "天柱峰金顶"
+      ],
+      "aliases_en": [
+        "Wudang Mountains Golden Summit",
+        "Golden Hall of Mount Wudang"
+      ],
+      "address_zh": "湖北省十堰市武当山旅游经济特区（全员由山门游客中心统一换乘景区观光大巴至琼台乘太和索道，或至南岩徒步登顶）",
+      "address_en": "Wudangshan Tourism Economic Zone, Shiyan, Hubei (shuttle access from Main Mountain Gate Visitor Center)",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/705/",
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34976&curId=10"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/705/",
+      "sources": [
+        "https://whc.unesco.org/en/list/705/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34976&curId=10",
+        "https://peking.bjd.com.cn/content/s68fb0f21e4b02424b0c1faf0.html",
+        "https://www.shiyan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "即便乘坐太和索道到金顶上站，最后登顶金殿仍需攀爬一段极陡峭狭长的明代石阶（分“九连蹬”上行单向道与下行道），膝盖不便者务必穿抓地运动鞋扶稳铁链慢行！",
+      "subcategory": "history",
+      "hours_zh": "夏季约07:00-17:30，冬季约07:30-17:00（太和索道通常16:30左右停运，夜间徒步看日出者须关注南岩古神道夜间照明与冰冻天气管制公告）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 254,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“武当山智慧旅游”官方小程序实名预约，外籍游客持护照原件在山门游客中心人工窗口办理（大门票+金顶27元+紫霄宫15元+必乘3日观光车90元联票合计约254-2…",
+        "booking_url": null
+      },
+      "intro_short_zh": "雄踞海拔1,612.1米天柱峰巅的世界文化遗产皇冠——明永乐年间以20吨精铜3…",
+      "intro_short_en": "Crowning 1,612 m Tianzhu Peak, this UNESCO World Heritage summit features a dazzling 1416…",
+      "intro_long_zh": "1994年即列入世界文化遗产名录，“北建故宫，南修武当”——明成祖朱棣调集三十万工匠历时十二年敕建武当皇家道场，而耸立于七十二峰之巅天柱峰绝顶（海拔1,612.1米）的太和宫与紫金城“金殿”正是全山巅峰之作：整座金殿于明永乐十四年（1416年）在北京铸件运上绝顶严丝合缝拼装，通体铜铸鎏金且无一丝缝隙，历经六百余年雷电风霜依然金光灿烂，殿内长明灯六百年不灭，云海翻涌时宛若“天上宫阙”。",
+      "intro_long_en": "Built simultaneously with Beijing's Forbidden City by Ming Emperor Yongle using 300,000 artisans and inscribed as a UNESCO World Heritage Site in 1994, Wudangshan's Golden Summit crowns sheer 1,612.1-meter Tianzhu Peak. Enclosed by stone 'Forbidden Purple City' walls floating above seas of clouds stands the extraordinary 1416 Golden Hall—cast entirely from 20 tons of copper gilded with 300 kg of gold using seamless mortise-and-tenon joinery.",
+      "visit_minutes": 300,
+      "best_time_zh": "雨后初晴云海托起紫金城红墙最震撼；轻松一日线选“山门坐车→太子坡→琼台乘索道上下金顶→紫霄宫→南岩”；硬核徒步线从南岩走3小时明代古神道登顶",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_nanyan_palace",
+      "city": "wudangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南岩宫（千仞绝壁嵌空石殿与天下第一险“龙头香”）",
+      "name_en": "Nanyan Palace (South Cliff Hanging Stone Palace & 'Dragon-Head Incense' Beam)",
+      "aliases_zh": [
+        "武当山南岩",
+        "绝壁龙头香",
+        "天乙真庆宫石殿"
+      ],
+      "aliases_en": [
+        "South Cliff Palace Wudang",
+        "Dragon Head Incense Beam"
+      ],
+      "address_zh": "湖北省十堰市武当山风景区独阳岩南向绝壁（武当山观光大巴东线终点核心站，亦是徒步登金顶古神道起点）",
+      "address_en": "Duyang Cliff inside Wudangshan Scenic Area, Shiyan, Hubei",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/705/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/705/",
+      "sources": [
+        "https://whc.unesco.org/en/list/705/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34976&curId=10"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从乌鸦岭停车场下到南岩宫绝壁步道往返约1.5-2小时（有适度上下台阶）；若选择不坐索道全程徒步登金顶，明代古神道起点（经榔梅祠、七星树、朝天宫约3-3.5小时爬升）正是由此出发。",
+      "subcategory": "history",
+      "hours_zh": "随武当山景区开放（约07:30-17:30；南岩片区酒店民宿聚集，亦适合山上住1晚看次日金顶日出）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在武当山进山大门票及观光车通票内，无需另购小门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "整座元代石雕宫殿嵌于百丈垂直悬崖岩缝间，悬空挑出2.9米雕龙石梁直指金顶的“天…",
+      "intro_short_en": "Carved straight into a sheer vertical cliff face, Nanyan features China's largest Yuan-dy…",
+      "intro_long_zh": "因整座独阳岩朝向正南天柱峰金顶而得名，是中国古人“天人合一”悬崖建筑美学的巅峰杰作：元代工匠不用一根木材，纯以青石仿木榫卯雕凿出中国现存最大的石殿“天乙真庆宫石殿”，牢牢镶嵌在万丈绝壁的半空岩槽中。殿外悬崖边缘凌空伸出一根长2.9米、宽仅约30厘米的双龙盘雕悬臂石梁——“龙头香”，龙头顶端香炉正遥对云雾中的天柱峰金顶，令无数海外YouTube与Instagram观众叹为观止。",
+      "intro_long_en": "Widely regarded as the most breathtaking of Wudangshan's thirty-six cliffs, Nanyan Palace embeds a masterpiece 14th-century Yuan-dynasty all-stone temple directly into a sheer vertical precipice. Jutting 2.9 meters horizontally out over the bottomless abyss is the legendary 'Dragon-Head Incense' carved stone beam—only 30 cm wide and aimed straight across the clouds toward the Golden Summit.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午游完金顶与紫霄宫后抵南岩看峡谷夕照；若计划住山上，南岩乌鸦岭酒店民宿街吃住配套最全",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_narada_resort",
+      "city": "wudangshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "武当山君澜度假酒店（太极湖畔东方道家美学度假村）",
+      "name_en": "Narada Resort & Spa Wudangshan (Taiji Lake Taoist Wellness Resort)",
+      "aliases_zh": [
+        "武当山太极湖君澜酒店"
+      ],
+      "aliases_en": [
+        "Narada Wudangshan Resort"
+      ],
+      "address_zh": "湖北省十堰市武当山旅游经济特区太极湖东路18号（武当山北麓太极湖畔，距景区山门约5-8分钟车程）",
+      "address_en": "18 East Taijihu Rd, Wudangshan Tourism Economic Zone, Shiyan, Hubei",
+      "address_source": "official",
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://wudangshan-hubei.naradas.cn/"
+        ]
+      },
+      "official_url": "https://wudangshan-hubei.naradas.cn/",
+      "sources": [
+        "https://wudangshan-hubei.naradas.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从“武当山西站（高铁站）”打车至酒店仅需约15-20分钟，是专程深度游武当山的首选下榻地。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落武当山麓太极湖畔的顶尖中式山水度假酒店，5分钟直抵景区山门",
+      "intro_short_en": "Wudangshan's premier lakeside sanctuary at the foot of the sacred peaks—just 5–8 minutes…",
+      "intro_long_zh": "依武当山北麓、傍碧波浩渺的丹江口水库（太极湖）而筑，将中式飞檐院落与“道法自然”禅意美学融入山水之间。相比十堰市区酒店需40分钟车程往返，入住武当山君澜度假酒店距武当山检票山门与玉虚宫仅5-8分钟车程，清晨可在湖山薄雾中跟随驻店太极导师习练传统武当太极与八段锦，随后从容抢早班大巴进山登金顶。",
+      "intro_long_en": "Nestled along tranquil Taiji Lake (Danjiangkou Reservoir) at 18 East Taijihu Road just 5–8 minutes from Wudangshan's main entrance gate and Yuxu Palace, Narada Resort & Spa Wudangshan is the mountain zone's top luxury resort—offering misty lakeside courtyards, foreign-guest reception, and guided morning Tai Chi / Qigong sessions for guests.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_shiyan_airport",
+      "city": "wudangshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "十堰武当山机场（WDS）",
+      "name_en": "Shiyan Wudangshan Airport (WDS)",
+      "aliases_zh": [
+        "武当山机场",
+        "十堰机场"
+      ],
+      "aliases_en": [
+        "Wudangshan Airport",
+        "Wudangshan Airport WDS"
+      ],
+      "address_zh": "湖北省十堰市茅箭区白浪经济开发区机场大道（距十堰市区约15公里，距武当山风景区山门约30-35公里）",
+      "address_en": "Jichang Ave, Maojian District, Shiyan, Hubei (~30–35 km from Wudangshan Scenic Gate)",
+      "address_source": null,
+      "district_zh": "茅箭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.shiyan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.shiyan.gov.cn/",
+      "sources": [
+        "https://www.shiyan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意十堰武当山机场（WDS）不是海拔2580米的神农架红坪小机场，WDS海拔适中、跑道条件优良，全年航班准点率与频次都非常稳健。",
+      "hub_type": "airport",
+      "code": "WDS",
+      "terminals": null,
+      "to_city_zh": [
+        "机场快线大巴2号线直达武当山景区山门（票价约15-20元，车程约40分钟），打车/网约车至武当山约30-35分钟（约70-90元）",
+        "机场快线1号线或打车20分钟（约30-40元）直达十堰市中心及希尔顿逸林酒店"
+      ],
+      "to_city_en": [
+        "Airport Shuttle Line 2 (~15–20 CNY, ~40 min) or taxi (~70–90 CNY, ~30–35 min) connects directly to Wudangshan Main Gate",
+        "Airport Shuttle Line 1 or a 20-min taxi reaches downtown Shiyan and DoubleTree by Hilton"
+      ],
+      "foreigner_tips_zh": [
+        "北京、上海、广州、深圳、西安海外入境旅客无需绕道武汉，可直接买联程国内段2小时直飞WDS落地武当山脚；亦是“武当山 + 神农架”鄂西世遗双联线最顺畅的北端进出港"
+      ],
+      "foreigner_tips_en": [
+        "Direct flights from Beijing, Shanghai, Guangzhou, Shenzhen, Hangzhou, Xi'an, and Chengdu make WDS an effortless fly-in gateway—perfect for starting a north-to-south 'Wudangshan -> Shennongjia -> Three Gorges Yichang' UNESCO corridor!"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_shiyan_museum",
+      "city": "wudangshan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "十堰市博物馆（百万年“郧县人”古人类头骨化石与武当道教文物展）",
+      "name_en": "Shiyan Museum (Million-Year 'Yunxian Man' Hominin Fossils & Wudang Heritage)",
+      "aliases_zh": [
+        "十堰博物馆"
+      ],
+      "aliases_en": [
+        "Shiyan Municipal Museum"
+      ],
+      "address_zh": "湖北省十堰市茅箭区北京北路91号（十堰市区文化中心，紧邻十堰希尔顿逸林酒店商圈）",
+      "address_en": "91 North Beijing Rd, Maojian District, Shiyan, Hubei",
+      "address_source": "official",
+      "district_zh": "茅箭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.shiyan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.shiyan.gov.cn/",
+      "sources": [
+        "https://www.shiyan.gov.cn/",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/hb_7730/202310/t20231024_949295.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与十堰希尔顿逸林酒店同在北京北路核心带（车程仅约5分钟），雨天或候机极佳去处。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆，周一闭馆，法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "十堰市博物馆微信公众号免费预约，外籍旅客凭护照原件于前台人工核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费饱览震动国际考古学界的距今约100万年“郧县人”直立人头骨化石专题、恐龙龙…",
+      "intro_short_en": "Admission-free museum in central Shiyan showcasing world-renowned 1-million-year-old 'Yun…",
+      "intro_long_zh": "十堰不仅是道教圣山武当山所在地，其辖区学堂梁子出土的1号、2号、3号距今约100万年的“郧县人”古人类头骨化石更是改写东亚直立人演化认知的世界级考古发现。十堰市博物馆坐落于茅箭区北京北路91号，常设“走入恐龙时代（青龙山恐龙蛋与骨骼共生奇观）”、“远古人类家园（郧县人专题）”、“仙山琼阁武当山（明代皇家御赐铜鎏金真武造像精品）”、“水滴石穿南水北调丹江口”与东风汽车工业史五大核心展陈。",
+      "intro_long_en": "Located on North Beijing Road in Shiyan's modern city center (minutes from DoubleTree by Hilton and ~20 minutes from WDS Airport), Shiyan Museum offers free entry to five fascinating galleries: the internationally celebrated ~1-million-year-old 'Yunxian Man' Homo erectus skull discoveries, rare dinosaur bone-and-egg fossils, imperial Ming gilt-bronze Taoist sculptures from Mount Wudang, and Danjiangkou water-project heritage.",
+      "visit_minutes": 90,
+      "best_time_zh": "往返十堰武当山机场（WDS）途中预留1.5小时参观，避开周一闭馆日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_shiyan_taihe_hospital",
+      "city": "wudangshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "十堰市太和医院（鄂西北龙头三甲应急医疗联络点）",
+      "name_en": "Shiyan Taihe Hospital (Northwest Hubei Grade-3A Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "湖北医药学院附属太和医院",
+        "武当山太和医院总院（另设武当山院区）"
+      ],
+      "aliases_en": [
+        "Taihe Hospital Shiyan"
+      ],
+      "address_zh": "湖北省十堰市茅箭区人民南路32号（总院；武当山特区太和路亦设太和医院武当山院区就近接诊）",
+      "address_en": "32 South Renmin Rd, Maojian District, Shiyan, Hubei (plus Wudangshan Branch in Wudangshan Zone)",
+      "address_source": "official",
+      "district_zh": "茅箭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00215"
+        ]
+      },
+      "official_url": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00215",
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00215",
+        "https://www.shiyan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立三甲医院公开院址与急救联络电话（120 / 0719-8801888），实际诊疗请遵医嘱。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时开诊（全国医疗急救电话：120；院方公开服务联络参考：0719-8801484 / 0719-8801888）",
+      "hours_source": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00215",
+      "intro_short_zh": "名字恰与武当金顶“太和宫”同源的鄂西北头号公立三甲医院",
+      "intro_short_en": "Northwest Hubei's premier Grade-3A public general hospital (with both its downtown Shiyan…",
+      "intro_long_zh": "总院坐落于十堰市茅箭区人民南路32号（湖北医药学院附属医院），是整个十堰、武当山乃至毗邻神农架北麓区域救治等级最高的国家级三甲医疗中心，并在武当山特区山下直设武当山院区。外籍旅客在攀登陡峭金顶九连蹬或习武运动中如遇扭伤骨折或突发急症，请立即拨打120并持本人护照原件与旅行保险单就诊。本条目严守非诊疗原则，一切医学诊断与治疗须由医院执业医师现场决定。",
+      "intro_long_en": "Headquartered at 32 South Renmin Road in downtown Shiyan with a direct branch hospital right inside the Wudangshan Tourism Zone, Grade-3A Shiyan Taihe Hospital provides top-tier 24-hour emergency trauma and acute medical backup for Mount Wudang climbers and martial-arts visitors. Dial 120 for emergency dispatch (public contact: +86 719 880 1888 / 880 1484) and bring your physical passport",
+      "services_zh": "24小时公立三甲综合医院急诊救治与武当山登山外伤应急医疗联络（非诊疗信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_tai_chi_kungfu_experience",
+      "city": "wudangshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "武当太极拳/八段锦晨练与正统武当功夫武馆体验（玉虚宫及特区国际武馆群）",
+      "name_en": "Wudang Tai Chi & Qigong Morning Practice at Traditional Martial Arts Academies",
+      "aliases_zh": [
+        "武当山太极武馆外宾体验课",
+        "玉虚宫太极拳晨练"
+      ],
+      "aliases_en": [
+        "Wudang Kung Fu & Taiji Academy Experience"
+      ],
+      "address_zh": "湖北省十堰市武当山旅游经济特区玉虚宫广场、太极湖畔及特区备案传统武当武术馆群",
+      "address_en": "Yuxu Palace Square, Taiji Lake & Licensed Traditional Wudang Martial Arts Academies, Wudangshan Zone, Shiyan",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/705/"
+        ]
+      },
+      "official_url": "https://www.shiyan.gov.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/705/",
+        "https://www.shiyan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选择武馆短期课或长训班时，认准武当山特区文旅部门备案、有清晰公开课价体系与英文助教的正规传统武馆（切勿轻信山门路边野生拉客“大师”）。",
+      "subcategory": "martial_arts",
+      "hours_zh": "玉虚宫广场公益观摩晨练06:30-08:30；正规武馆半日/单次外宾体验课一般09:00-11:30或14:30-17:00（需提前预约）",
+      "hours_source": null,
+      "intro_short_zh": "在张三丰内家拳发源地的红墙古柏与晨雾间，跟随具备英语教学经验的武当传人亲习一套…",
+      "intro_short_en": "Learn authentic Wudang Tai Chi, Qigong, and Baduanjin breathing forms from bilingual mart…",
+      "intro_long_zh": "对成千上万海外旅行者而言，来武当山的终极梦想绝不只是走马观花拍照，而是亲自换上一袭宽松棉麻练功服，在太极发祥圣地跟真正的武当武术传人调息行拳。武当山特区国际化程度远超想象，每年吸引数千名欧美长期习武学员常驻。无论您只停留1天还是数日，清晨07:00到免费的玉虚宫红墙古柏下感受中外弟子齐练拂尘太极剑的气场，或预约一堂2.5小时全英文解构“以柔克刚、动静相兼”的武当太极十三势/八段锦呼吸体验课",
+      "intro_long_en": "Revered worldwide alongside Shaolin ('Respect Shaolin in the North, Revere Wudang in the South') as the birthplace of internal martial arts and Tai Chi, Wudangshan hosts a thriving international community of foreign Kung Fu students. Even short-stay visitors can watch dawn sword and horsetail-whisk practice for free outside UNESCO's Yuxu Palace at 07:00, join complimentary hotel morning sessions at Narada Resort",
+      "booking": "recommended",
+      "booking_channel_zh": "玉虚宫外围清晨观摩跟练免费；系统2-3小时英语双语道长太极/八段锦私教或小班课通过入住酒店礼宾（如君澜酒店）或武当山特区官方备案国际武馆提前1-3天预约",
+      "duration_minutes": 150,
+      "language_support": true,
+      "price_cny": 300,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_taizipo",
+      "city": "wudangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太子坡（复真观·红墙绿瓦“九曲黄河墙”与一柱十二梁奇观）",
+      "name_en": "Taizipo (Prince Slope / Fuzhen Temple — Nine-Bend Red Wall & Twelve-Beams-on-One-Pillar)",
+      "aliases_zh": [
+        "武当山太子坡",
+        "复真观九曲黄河墙"
+      ],
+      "aliases_en": [
+        "Prince Slope Wudangshan",
+        "Nine-Bend Yellow River Wall"
+      ],
+      "address_zh": "湖北省十堰市武当山风景区狮子峰60度陡坡（山门进山第一核心大巴分流换乘站：往左去琼台索道，往右去紫霄南岩）",
+      "address_en": "Shizi Peak Slope inside Wudangshan Scenic Area (Main Mid-Mountain Bus Transfer Hub), Shiyan, Hubei",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/705/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/705/",
+      "sources": [
+        "https://whc.unesco.org/en/list/705/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34976&curId=10",
+        "https://peking.bjd.com.cn/content/s68fb0f21e4b02424b0c1faf0.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "因为从山门上来的每一辆大巴都会先停太子坡换乘去琼台（索道）或南岩，顺便花45分钟逛完太子坡完全零绕路！",
+      "subcategory": "landmark",
+      "hours_zh": "随武当山景区开放（约07:30-17:30）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在武当山进山大门票内，无需另付小门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "顺60度山脊蜿蜒流淌的朱红琉璃瓦“九曲黄河墙”，与五层木阁中12根大梁交汇于同…",
+      "intro_short_en": "Famous on Instagram for its undulating crimson-and-emerald 'Nine-Bend Yellow River Wall'…",
+      "intro_long_zh": "相传真武大帝幼年为净乐国太子时在此读书修道（“铁杵磨成针”典故发生地），整座复真观巧妙依60度陡峭山脊而建，拥有享誉建筑界的“太子坡四绝”：一是夹道蜿蜒起伏如波浪巨龙、朱红墙体配翠绿琉璃瓦顶的网红打卡机位“九曲黄河墙”；二是武当山最高木构建筑五云楼顶层，十二根交叉承重木梁不偏不倚全部榫卯交汇在一根直立木柱顶端（“一柱十二梁”力学奇迹）；外加一里四道门与十里桂花香。",
+      "intro_long_en": "Serving as Wudangshan's mid-mountain bus transfer junction, Taizipo (Prince Slope) packs two of Chinese architecture's most celebrated marvels into an easy 45-minute visit: the sinuous crimson-walled, green-tiled 'Nine-Bend Yellow River Wall' curving uphill like twin dragons, and the five-story Wuyun Pavilion whose top floor ingeniously balances twelve intersecting structural beams atop a single upright timber column.",
+      "visit_minutes": 60,
+      "best_time_zh": "早08:00第一班大巴上山先冲九曲黄河墙空镜人像，拍完直接在此站换去琼台索道冲金顶！",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_west_station",
+      "city": "wudangshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "武当山西站（汉十高铁·距武当山景区大门仅15-20分钟）",
+      "name_en": "Wudangshan West High-Speed Railway Station (15-Min HSR Gateway to Mount Wudang)",
+      "aliases_zh": [
+        "武当山高铁站",
+        "六里坪武当山西站"
+      ],
+      "aliases_en": [
+        "Wudangshanxi Railway Station"
+      ],
+      "address_zh": "湖北省十堰市丹江口市六里坪镇（汉十高铁正线，距武当山景区检票山门仅约13-16公里，车程约15-20分钟！）",
+      "address_en": "Liuliping Town, Danjiangkou/Wudangshan Zone, Shiyan, Hubei (~15–20 min from Wudangshan Main Gate)",
+      "address_source": null,
+      "district_zh": "丹江口市（武当山旁）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.shiyan.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【隐藏王炸联运】武汉天河机场（WUH）每天有数班高铁直接从机场航站楼地下发往“武当山西站”，国际航班落地武汉连市区都不用进就能一路坐高铁直达武当山脚！",
+      "hub_type": "rail",
+      "code": "WXA",
+      "terminals": null,
+      "to_city_zh": [
+        "出站即有301路定制公交专线（约25-30分钟，数元即达）或出租车/网约车（仅约15-20分钟，约30-40元）直达武当山景区游客中心山门及君澜度假酒店！"
+      ],
+      "to_city_en": [
+        "Direct Bus 301 (~25–30 min) or taxi/Didi (~15–20 min, ~30–40 CNY) takes you straight to Wudangshan Main Gate Visitor Center and Narada Resort!"
+      ],
+      "foreigner_tips_zh": [
+        "武汉汉口站至武当山西站高铁最快仅约2小时-2小时20分！沿途更可1小时串联“襄阳东站（唐城/古隆中）”，是武汉北上鄂西北文化线的头号黄金走廊"
+      ],
+      "foreigner_tips_en": [
+        "High-speed trains from Wuhan Hankou Station arrive in just ~2–2.3 hours! Note station choice: pick 'Wudangshan West' for the mountain gate (15 min), or 'Shiyan East' (one 12-min stop farther) if staying downtown at DoubleTree by Hilton"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_yuxu_palace",
+      "city": "wudangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "玉虚宫（武当山麓免费的明代最大皇家道教“故宫级”宫城遗址）",
+      "name_en": "Yuxu Palace (Jade Void Palace — Admission-Free Ming Imperial Palace Complex at Foot of Wudang)",
+      "aliases_zh": [
+        "玄天玉虚宫",
+        "武当山老营玉虚宫"
+      ],
+      "aliases_en": [
+        "Jade Void Temple Wudangshan"
+      ],
+      "address_zh": "湖北省十堰市武当山旅游经济特区老营城区玉虚路步行街尽头（位于山门外城区中心，无需买武当山大门票！）",
+      "address_en": "End of Yuxu Pedestrian Street, Laoying Town (outside the main park gate), Wudangshan Zone, Shiyan, Hubei",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://whc.unesco.org/en/list/705/"
+        ]
+      },
+      "official_url": "https://www.shiyan.gov.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/705/",
+        "https://www.shiyan.gov.cn/",
+        "https://peking.bjd.com.cn/content/s68fb0f21e4b02424b0c1faf0.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从武当山景区检票山门步行或打车5分钟顺着玉虚路笔直走到底即是玉虚宫正门，千万别只爬山而漏掉山下这座世界遗产巨制！",
+      "subcategory": "history",
+      "hours_zh": "约08:30-17:00（周一是否例行维护以门前公告为准；宫门外玉虚路步行街全天24小时开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "位于景区山门外，凭身份证或护照原件免费登记入宫参观",
+        "booking_url": null
+      },
+      "intro_short_zh": "位于山下城区且完全免门票的世界遗产宫城，规制堪比微缩紫禁城",
+      "intro_short_en": "An admission-free UNESCO Ming imperial palace complex right in town at the foot of Mount…",
+      "intro_long_zh": "明永乐年间大修武当时，三十万军民工匠大本营驻扎于此（故镇名“老营”），并按北京紫禁城皇家宫城形制敕建了全武当规模最宏大的“玄天玉虚宫”（原占地达三城、宫院两千余间）。虽历史上经历火毁洪灾，经国家文物保护修缮后的琉璃宫墙、宫门金水桥、两座高达9米重近百吨的巨型永乐御碑亭及玉虚大殿依然气势磅礴，且因不收门票、远离山上司乘匆忙的旅游团，反而成为全武当山最具宁静气场与太极江湖气息的宝藏地。",
+      "intro_long_en": "Built by Emperor Yongle on the scale of a miniature Forbidden City in Laoying Town at the foot of Mount Wudang—outside the paid scenic gate—UNESCO-inscribed Yuxu (Jade Void) Palace is completely free to enter with passport registration. Massive crimson walls, marble bridges, giant imperial turtle steles",
+      "visit_minutes": 75,
+      "best_time_zh": "抵达武当山特区当天下午，或次日清晨07:00-08:30早起看红墙下中外弟子晨练武当太极拳！",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wudangshan_zixiao_palace",
+      "city": "wudangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "紫霄宫（展旗峰下保存最宏大完整的明代皇家道教祖庭）",
+      "name_en": "Zixiao Palace (Purple Cloud Palace — Ming Imperial Taoist Main Temple)",
+      "aliases_zh": [
+        "武当山紫霄宫",
+        "紫霄福地"
+      ],
+      "aliases_en": [
+        "Purple Cloud Temple Wudang"
+      ],
+      "address_zh": "湖北省十堰市武当山风景区展旗峰下（武当山景区内核心观光大巴必经大站）",
+      "address_en": "Beneath Zhanqi Peak inside Wudangshan Scenic Area, Shiyan, Hubei",
+      "address_source": null,
+      "district_zh": "武当山特区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/705/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/705/",
+      "sources": [
+        "https://whc.unesco.org/en/list/705/",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/hb_7730/202310/t20231024_949295.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紫霄宫大巴站就在宫门外平路边，无需高强度爬山，体力消耗极小却能看到最高等级明代官式木构艺术。",
+      "subcategory": "history",
+      "hours_zh": "随武当山景区开放（约07:30-17:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 15,
+        "closed_weekdays": [],
+        "booking_channel_zh": "一般已包含在武当山景区全程通票内（若未含则在宫门补15元小门票，可备15元现金或扫码）",
+        "booking_url": null
+      },
+      "intro_short_zh": "背倚展旗峰苍松翠柏的明永乐重檐孔雀蓝琉璃瓦皇家大殿",
+      "intro_short_en": "Wudangshan's best-preserved Ming imperial Taoist monastery—famed for its peacock-blue gla…",
+      "intro_long_zh": "背依奇峰如旗的展旗峰、面对禹迹池与宝珠峰，是武当山现存最宏伟完整的明代木构皇家庙观群。朱红高墙与三层崇台之上，孔雀蓝琉璃瓦覆盖的重檐歇山式“紫霄大殿”建于明永乐十一年（1413年），是目前中国仅存极罕见的明代道教重檐木结构巨制，两侧矗立高大御碑亭（巨型赑屃驼永乐圣旨碑）。每日清晨与傍晚常可见蓄发束髻的武当道长在松柏庭院中习练太极或吟诵仙乐般的道教早晚课。",
+      "intro_long_en": "Backed by the pine-clad cliffs of Zhanqi Peak, Zixiao (Purple Cloud) Palace is Wudangshan's grandest surviving Ming-dynasty timber complex and the active headquarters of the Wudang Taoist Association. Visitors ascend three tiers of carved white-stone balustrades to the 1413 Main Hall crowned in vivid peacock-blue glazed tiles—featured in Hou Hsiao-hsien's Cannes-winning film 'The Assassin'—where resident topknotted Taoist monks practice daily ch…",
+      "visit_minutes": 75,
+      "best_time_zh": "清晨早课或下午15:30后斜阳洒在孔雀蓝琉璃屋脊与红墙上最具古画质感",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

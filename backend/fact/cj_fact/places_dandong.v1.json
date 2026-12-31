@@ -1,0 +1,592 @@
+{
+  "version": "g2c-places.1",
+  "city": "dandong",
+  "places": [
+    {
+      "id": "pl_dandong_border_compliance_service",
+      "city": "dandong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "鸭绿江沿江公园与中朝边境游览拍摄合规安全指引",
+      "name_en": "Yalu Riverfront Promenade & China–DPRK Border Photography & Safety Compliance Guide",
+      "aliases_zh": [
+        "鸭绿江公园",
+        "滨江中路沿江观景带",
+        "丹东中朝边境游览合规提示"
+      ],
+      "aliases_en": [
+        "Yalu River Park Promenade",
+        "Dandong Border Travel Compliance Advisory"
+      ],
+      "address_zh": "辽宁省丹东市振兴区滨江中路鸭绿江公园沿江景观带（中朝友谊桥、断桥至锦江街段）",
+      "address_en": "Binjiang Middle Rd Yalu River Park Waterfront Promenade, Zhenxing District, Dandong, Liaoning",
+      "address_source": null,
+      "district_zh": "振兴区（及沿江边境一线）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nia.gov.cn/",
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370074685/index.shtml"
+        ]
+      },
+      "official_url": "https://www.nia.gov.cn/",
+      "sources": [
+        "https://www.nia.gov.cn/",
+        "https://www.dandong.gov.cn/",
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370074685/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "如遇出入境或涉外通行疑问，可随时拨打中国国家移民管理局24小时多语种服务热线12367（支持英文服务）；紧急警务求助拨打110。",
+      "subcategory": "visitor_center",
+      "hours_zh": "鸭绿江公园沿江步道全天24小时免费开放；国家移民管理政务服务热线12367提供全天候多语种出入境咨询",
+      "hours_source": "https://www.nia.gov.cn/",
+      "intro_short_zh": "漫步免费的鸭绿江滨江长廊一览双桥夜景，同步掌握丹东边境无人机严禁航拍、边防禁摄…",
+      "intro_short_en": "Stroll Dandong's free Yalu Riverfront Park promenade while observing essential China–DPRK…",
+      "intro_long_zh": "滨江中路“鸭绿江公园”是丹东市民与游客全天免费漫步、远眺中朝友谊桥货车通行及对岸新义州风貌的开放式城市客厅。为确保外籍与国内旅客在丹东市区、虎山“一步跨”及宽甸河口安全顺畅游览，请牢记四大边境合规准则：1）随身携带护照/身份证原件，配合G331沿边公路例行查验及酒店24小时住宿登记；2）鸭绿江边境线、大桥口岸及浪头军民合用机场全域严禁未经批准放飞无人机（UAV）",
+      "intro_long_en": "Running freely along Binjiang Middle Road beside the Broken Bridge and Sino-Korean Friendship Bridge, Yalu River Park is Dandong's scenic riverfront promenade—and requires zero special border permits for foreign travelers legally in China. To keep your trip trouble-free across Dandong, Hushan's 'One Step Across,' and Hekou",
+      "services_zh": "漫步免费的鸭绿江滨江长廊一览双桥夜景，同步掌握丹东边境无人机严禁航拍、边防禁摄与界河红线合规须知。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_fenghuang_mountain",
+      "city": "dandong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "丹东凤凰山风景名胜区（“万里长城第一名山”奇险山脊）",
+      "name_en": "Fenghuangshan (Phoenix Mountain) National Scenic Area",
+      "aliases_zh": [
+        "凤城凤凰山",
+        "辽东第一山",
+        "老牛背"
+      ],
+      "aliases_en": [
+        "Phoenix Mountain Dandong",
+        "Mount Fenghuang Fengcheng"
+      ],
+      "address_zh": "辽宁省丹东市凤城市凤山路800号（距丹东市区西北约55公里，近沈丹高铁凤凰城站）",
+      "address_en": "800 Fengshan Rd, Fengcheng City (~55 km northwest of central Dandong, near Fenghuangcheng HSR Station), Dandong, Liaoning",
+      "address_source": "official",
+      "district_zh": "凤城市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/index.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/index.shtml",
+        "https://www.ln.gov.cn/web/sqgk/lyzy/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从丹东市区前往最省心方式：丹东站乘沈丹高铁约18-22分钟至“凤凰城站”，出站打车约10分钟即达景区大门；攀爬老牛背建议佩戴防滑线手套。",
+      "subcategory": "park",
+      "hours_zh": "旺季（4-10月）约06:30/07:00-17:30（约16:00停止入园）；淡季（11-3月）约07:00-16:00（以景区当日气象公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或主流旅游平台实名购票（旺季门票参考80元、淡季约60元；观光车、索道及玻璃栈道按需另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "素有“国门名山、辽东第一山”之誉的花岗岩险峰名胜",
+      "intro_short_en": "Liaoning's dramatic granite peak in Fengcheng, famous across Northeast China for hair-rai…",
+      "intro_long_zh": "丹东凤凰山位于凤城市郊，最高峰攒云峰海拔836.4米，虽绝对海拔不算极高，却凭拔地而起的裸露花岗岩峰林与两侧万丈深渊造就出不亚于华山的惊险体感。西山主线串联“箭眼”“老牛背”（仅容一人抓铁索骑跨通过的光滑石脊）、“百步紧”与高空玻璃栈道，并保存有高句丽山城遗迹与古刹庙宇，从丹东站乘高铁仅约20分钟即达凤凰城站。",
+      "intro_long_en": "Rising abruptly to 836 meters outside Fengcheng City (just a 20-minute HSR hop from Dandong Station to Fenghuangcheng Station), Phoenix Mountain delivers some of Northeast China's most thrilling granite ridge scrambles. Chained knife-edge crests such as 'Laoniubei' (Old Ox Back) and 'Baibujin', cliff-clinging walkways, ancient Goguryeo fortress remnants, and fiery October maple slopes draw hikers from across Liaoning.",
+      "visit_minutes": 300,
+      "best_time_zh": "5-10月气候最佳，尤以10月上中旬漫山红枫与苍劲岩石交相辉映最壮观；雨天石脊湿滑请勿勉强攀爬险段。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_hekou_scenic_area",
+      "city": "dandong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "宽甸河口断桥与桃花岛风景区（含铁路抗美援朝博物馆）",
+      "name_en": "Hekou Scenic Area (Hekou Broken Bridge, Peach Blossom Groves & Korean War Railway Museum)",
+      "aliases_zh": [
+        "河口风景区",
+        "宽甸长甸河口村",
+        "河口断桥",
+        "铁路抗美援朝博物馆"
+      ],
+      "aliases_en": [
+        "Hekou Broken Bridge",
+        "Kuandian Hekou Peach Blossom Island"
+      ],
+      "address_zh": "辽宁省丹东市宽甸满族自治县长甸镇河口村（沿G331丹阿公路距丹东市区东北约56公里）",
+      "address_en": "Hekou Village, Changdian Town (~56 km upstream from downtown Dandong via Highway G331), Kuandian County, Dandong, Liaoning",
+      "address_source": null,
+      "district_zh": "宽甸满族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://rsj.dandong.gov.cn/html/DDRSJ/202607/0178349718318414.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://rsj.dandong.gov.cn/html/DDRSJ/202607/0178349718318414.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "沿途经G331沿边旅游公路可从市区一路串联“虎山长城 → 河口断桥 → 上河口铁路抗美援朝博物馆”一日包车游；边境公路沿线请随身携带身份证/护照备查。",
+      "subcategory": "landmark",
+      "hours_zh": "日间开放，约08:00-17:00（园内各分景点与铁路博物馆闭馆时间以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "河口各分景点（河口断桥、铁路抗美援朝博物馆及河口游船）可单项购票或购买景区联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "《在那桃花盛开的地方》采风原型地，集碧绿鸭绿江湾、志愿军渡江“河口断桥”、万亩…",
+      "intro_short_en": "A tranquil upstream Yalu River bend famed for spring peach blossoms",
+      "intro_long_zh": "宽甸长甸镇河口村位于鸭绿江中下游山水画廊腹地，是著名歌曲《在那桃花盛开的地方》的创作采风地。这里矗立着1950年彭德怀、毛岸英等率志愿军渡江入朝后遭轰炸损毁的公路桥“河口断桥”（原清城桥），上河口一带还保存有当年“打不烂、炸不断的钢铁运输线”历史见证——铁路抗美援朝博物馆及国门车站遗迹，山水田园与红色历史在此交融。",
+      "intro_long_en": "Located 56 km northeast of central Dandong along scenic border Highway G331, Hekou pairs emerald Yalu River bends and terraced orchards with poignant Korean War heritage. Visitors can walk out onto the concrete-and-arch Hekou Broken Bridge (formerly Qingcheng Bridge, a major 1950 CPV crossing site) and visit the nearby Railway Museum of the War to Resist US Aggression and Aid Korea at Shanghekou.",
+      "visit_minutes": 210,
+      "best_time_zh": "每年4月下旬至5月上旬“河口桃花节”漫山粉桃映碧江最绝美；8-9月可品尝著名的宽甸河口燕红大桃。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_hilton_garden_inn",
+      "city": "dandong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丹东希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Dandong",
+      "aliases_zh": [
+        "丹东站希尔顿花园酒店"
+      ],
+      "aliases_en": [
+        "Hilton Garden Inn Dandong Center"
+      ],
+      "address_zh": "辽宁省丹东市振兴区十纬路30号（近丹东站与鸭绿江断桥）",
+      "address_en": "30 Shiwei Road (between Dandong Railway Station and Yalu River Broken Bridge), Zhenxing District, Dandong, Liaoning",
+      "address_source": "official",
+      "district_zh": "振兴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com.cn/zh-cn/hotel/dandong/hilton-garden-inn-dandong-DDGZDGI/"
+        ]
+      },
+      "official_url": "https://www.hilton.com.cn/zh-cn/hotel/dandong/hilton-garden-inn-dandong-DDGZDGI/",
+      "sources": [
+        "https://www.hilton.com.cn/zh-cn/hotel/dandong/hilton-garden-inn-dandong-DDGZDGI/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若执着于零距离紧贴断桥的一线临江老牌四星体验，亦可参考江岸边的丹东中联大酒店（滨江中路）；若偏好国际连锁现代设施则首选希尔顿花园。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "坐落于十纬路核心黄金地段的希尔顿旗下国际连锁酒店",
+      "intro_short_en": "Dandong's most conveniently located international chain hotel on Shiwei Road",
+      "intro_long_zh": "丹东希尔顿花园酒店位于振兴区十纬路30号，紧邻百年银杏街区九纬路与七经街。从丹东站出站步行约8-10分钟即达酒店，再向东步行约10分钟便可抵达鸭绿江断桥与沿江游船码头，周边高丽街韩餐与海鲜烧烤环绕，配有全日餐厅、24小时健身房与自助洗衣房，是高铁自由行与外籍旅客落脚丹东的高性价比首选。",
+      "intro_long_en": "Situated at 30 Shiwei Road right beside the historic ginkgo boulevards, Hilton Garden Inn Dandong bridges Dandong Railway Station (~8–10 minutes on foot) and the Yalu River Broken Bridge waterfront (~10 minutes east). Offering Hilton's consistent international standards, foreign-passport check-in familiarity, self-service laundry, and a fitness center, it is a top practical base for foreign travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_hushan_great_wall",
+      "city": "dandong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "虎山长城景区（明长城东端起点与中朝“一步跨”）",
+      "name_en": "Hushan Great Wall Scenic Area (Easternmost Ming Great Wall & 'One Step Across')",
+      "aliases_zh": [
+        "虎山长城",
+        "万里长城东端起点",
+        "中朝边境一步跨"
+      ],
+      "aliases_en": [
+        "Tiger Mountain Great Wall",
+        "Yibukua One Step Across"
+      ],
+      "address_zh": "辽宁省丹东市宽甸满族自治县虎山镇（滨海公路319省道旁，距丹东市区东北约15-20公里）",
+      "address_en": "Hushan Town (along Highway S319, ~15–20 km northeast of central Dandong), Kuandian County, Dandong, Liaoning",
+      "address_source": null,
+      "district_zh": "宽甸满族自治县（近市区东北郊）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/ywdt/jrln/wzxx2018/2026110705591821413/index.shtml",
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370074685/index.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/ywdt/jrln/wzxx2018/2026110705591821413/index.shtml",
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370074685/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "虎山长城部分下山台阶坡度极陡，建议穿抓地力好的运动鞋并走完整环线以便不漏掉山脚江边的“一步跨”界碑；全程遵守边境铁丝网管理规定。",
+      "subcategory": "landmark",
+      "hours_zh": "旺季（4月1日-10月31日）约08:00/08:30-17:00；淡季（11月1日-3月31日）约08:30-16:30（闭园前半小时停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或主流旅游平台实名购票（成人门票参考价60元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "考古确证的明代万里长城最东端起点，登顶俯瞰鸭绿江与朝鲜于赤岛田野",
+      "intro_short_en": "The archaeologically verified easternmost terminus of the Ming Great Wall overlooking the…",
+      "intro_long_zh": "虎山长城突起于鸭绿江与叆河交汇平原之上，始建于明成化五年（1469年），20世纪90年代经国家文物考古专家确认为明万里长城东端起点（将长城东起点自山海关向东延伸逾千公里）。攀登过街城楼与主峰烽火台，脚下即是碧波荡漾的鸭绿江与对岸朝鲜统军亭、于赤岛田园村落；沿后山临江栈道下山即达著名的“一步跨”景点——枯水期中朝两国仅隔数米宽的浅溪与界网相望。",
+      "intro_long_en": "Built in 1469 at the confluence of the Yalu and Aihe rivers and archaeologically confirmed in the 1990s as the true easternmost starting point of the Ming Great Wall, Hushan ('Tiger Mountain') climbs steep riverside crags with sweeping views straight across into North Korean farmland on Yuchi Island. The circular descent boardwalk passes 'Yibukua' ('One Step Across'), where only a narrow creek and border fence separate China and the DPRK.",
+      "visit_minutes": 180,
+      "best_time_zh": "5-10月视野开阔、江岸葱郁；建议上午从丹东站/断桥乘旅游公交或打车（约30分钟）前往。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_korean_war_memorial",
+      "city": "dandong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "抗美援朝纪念馆",
+      "name_en": "Memorial Hall of the War to Resist US Aggression and Aid Korea",
+      "aliases_zh": [
+        "丹东抗美援朝纪念馆",
+        "英华山抗美援朝纪念塔与全景画馆"
+      ],
+      "aliases_en": [
+        "Korean War Memorial Hall Dandong"
+      ],
+      "address_zh": "辽宁省丹东市振兴区山上街7号（英华山上）",
+      "address_en": "7 Shanshang Street (Yinghua Hill), Zhenxing District, Dandong, Liaoning",
+      "address_source": "official",
+      "district_zh": "振兴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.kmycjng.com/",
+          "https://ex.chinadaily.com.cn/exchange/partners/70/rss/channel/www/columns/y38633/stories/WS6a275077a310d6866eb4d1c0.html"
+        ]
+      },
+      "official_url": "https://www.kmycjng.com/",
+      "sources": [
+        "https://www.kmycjng.com/",
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370067913/index.shtml",
+        "https://ex.chinadaily.com.cn/exchange/partners/70/rss/channel/www/columns/y38633/stories/WS6a275077a310d6866eb4d1c0.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍护照观众在线上预约如遇证件核验提示，请提前查阅官网公告并携带护照原件至现场人工服务窗口核验；馆内参观庄严肃穆，请遵守展厅礼仪与禁闪光灯规定。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（国家法定节假日除外）",
+      "hours_source": "https://www.kmycjng.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "抗美援朝纪念馆官网（kmycjng.com）或官方微信公众号/小程序提前1-7天免费实名分时预约，凭预约证件原件检票入场",
+        "booking_url": "https://www.kmycjng.com/"
+      },
+      "intro_short_zh": "中国唯一全面展示抗美援朝战争与运动历史的国家一级专题纪念馆",
+      "intro_short_en": "China's sole comprehensive national memorial museum dedicated to the 1950–1953 Korean War…",
+      "intro_long_zh": "抗美援朝纪念馆坐落于丹东市区英华山上，始建于1958年并经大规模改扩建焕新开放，是国家一级博物馆和国家4A级景区。全馆由庄严的53米高抗美援朝纪念塔（寓意1953年停战）、史料文物极为丰富的陈列馆、《清川江畔围歼战》360度巨幅旋转全景画馆及室外重武器装备国防教育园组成，展陈极具历史震撼力。",
+      "intro_long_en": "Perched atop Yinghua Hill overlooking central Dandong and the Yalu River, this extensively expanded first-class national museum chronicles the history of the Chinese People's Volunteers in the 1950–1953 war. Highlights include thousands of wartime artifacts, snowfield dioramas, a dramatic 360-degree revolving panoramic painting theater, the 53-meter granite Memorial Tower, and an outdoor military hardware park.",
+      "visit_minutes": 150,
+      "best_time_zh": "四季皆宜（避开周一闭馆日）；旺季及节假日务必提前数日准点线上抢约上午首场时段。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_langtou_airport",
+      "city": "dandong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "丹东浪头机场（DDG）",
+      "name_en": "Dandong Langtou Airport (DDG)",
+      "aliases_zh": [
+        "浪头机场",
+        "丹东机场"
+      ],
+      "aliases_en": [
+        "Dandong Airport",
+        "Dandong Airport DDG"
+      ],
+      "address_zh": "辽宁省丹东市振兴区浪头镇机场大街（市区西南郊，距丹东市中心及丹东站约14公里）",
+      "address_en": "Langtou Town (~14 km southwest of central Dandong), Zhenxing District, Dandong, Liaoning",
+      "address_source": null,
+      "district_zh": "振兴区（浪头镇）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/csmp/2025101310551566907/index.shtml",
+          "https://www.dandong.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/csmp/2025101310551566907/index.shtml",
+        "https://www.dandong.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "因属军民合用机场，外籍与国内旅客务必严格遵守机组遮光板要求与停机坪禁拍禁摄规定，切勿在跑道及候机坪区域举手机拍摄。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_railway_station",
+      "city": "dandong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "丹东站（沈丹高铁与丹大快铁核心枢纽）",
+      "name_en": "Dandong Railway Station (HSR & Border Rail Hub)",
+      "aliases_zh": [
+        "丹东火车站",
+        "丹东高铁站"
+      ],
+      "aliases_en": [
+        "Dandong Train Station"
+      ],
+      "address_zh": "辽宁省丹东市振兴区五经街2号（站前广场正中矗立毛泽东挥手塑像，距鸭绿江断桥步行约15分钟）",
+      "address_en": "2 Wujing Street (~15-minute walk west of Yalu River Broken Bridge), Zhenxing District, Dandong, Liaoning",
+      "address_source": "official",
+      "district_zh": "振兴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.dandong.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前往凤城凤凰山的旅客亦可在丹东站搭乘沈丹高铁，1站约20分钟即达“凤凰城站”；站前广场两侧亦有直达虎山长城景区的旅游公交专线。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_wanda_realm_hotel",
+      "city": "dandong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丹东富力万达嘉华酒店",
+      "name_en": "Wanda Realm Dandong",
+      "aliases_zh": [
+        "丹东万达嘉华酒店"
+      ],
+      "aliases_en": [
+        "Wanda Realm Hotel Dandong"
+      ],
+      "address_zh": "辽宁省丹东市振兴区锦山大街300号（毗邻丹东万达广场与安东老街）",
+      "address_en": "300 Jinshan Avenue (adjacent to Wanda Plaza & Andong Old Street), Zhenxing District, Dandong, Liaoning",
+      "address_source": "official",
+      "district_zh": "振兴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wandahotels.com/index.php?m=wap&c=index&a=hotel_profile&catid=65&id=35&siteid=2",
+          "https://whly.ln.gov.cn/whly/wlzt/sjly/xjbg/51AFDA0AF6904DC8ABBD6BE2E75CFDF4/index.shtml"
+        ]
+      },
+      "official_url": "https://www.wandahotels.com/index.php?m=wap&c=index&a=hotel_profile&catid=65&id=35&siteid=2",
+      "sources": [
+        "https://www.wandahotels.com/index.php?m=wap&c=index&a=hotel_profile&catid=65&id=35&siteid=2",
+        "https://whly.ln.gov.cn/whly/wlzt/sjly/xjbg/51AFDA0AF6904DC8ABBD6BE2E75CFDF4/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "对房间面积、泳池康体及商务接待要求高的旅客首选此店；若更看重推窗直视鸭绿江断桥，辽宁省文旅厅星级名录在册的老牌四星“丹东中联大酒店”亦可作为江景备选。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "丹东市区旗舰全服务豪华酒店，坐拥室内恒温泳池与宽敞客房，下楼即逛安东老街",
+      "intro_short_en": "Dandong's flagship full-service upscale hotel featuring an indoor heated pool",
+      "intro_long_zh": "丹东富力万达嘉华酒店坐落于振兴区锦山大街300号城市商业中心，拥有300余间宽敞典雅的现代客房与套房，配备品珍中餐厅、美食汇全日西餐厅、大堂酒廊及设施完善的室内恒温游泳池与健身中心。酒店与热门复古美食地标“安东老街”仅一街之隔，打车前往丹东站、抗美援朝纪念馆或鸭绿江断桥均在10分钟左右。",
+      "intro_long_en": "Anchoring central Dandong's commercial district at 300 Jinshan Avenue, Wanda Realm Dandong offers over 300 upscale rooms and suites, Cantonese and international dining, a fitness studio, and an indoor heated swimming pool. Andong Old Street sits steps away for effortless evening snacking, while Dandong Railway Station, the Korean War Memorial Hall, and the Yalu River Broken Bridge are each roughly a 10-minute taxi ride.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_dandong_yalu_broken_bridge",
+      "city": "dandong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鸭绿江断桥景区",
+      "name_en": "Yalu River Broken Bridge Scenic Area",
+      "aliases_zh": [
+        "鸭绿江断桥",
+        "鸭绿江第一桥旧址"
+      ],
+      "aliases_en": [
+        "Yalu River Broken Bridge",
+        "Dandong Broken Bridge"
+      ],
+      "address_zh": "辽宁省丹东市振兴区江岸路0号（滨江中路鸭绿江畔，毗邻中朝友谊桥）",
+      "address_en": "0 Jiang'an Rd (Binjiang Middle Rd waterfront beside the Sino-Korean Friendship Bridge), Zhenxing District, Dandong, Liaoning",
+      "address_source": "official",
+      "district_zh": "振兴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370074685/index.shtml",
+          "https://ex.chinadaily.com.cn/exchange/partners/70/rss/channel/www/columns/y38633/stories/WS6a275077a310d6866eb4d1c0.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/dd/2025101410370074685/index.shtml",
+        "https://ex.chinadaily.com.cn/exchange/partners/70/rss/channel/www/columns/y38633/stories/WS6a275077a310d6866eb4d1c0.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距丹东站步行仅约15分钟；断桥周边江畔严禁放飞无人机，下桥后即可在旁侧1号或2号码头无缝衔接鸭绿江游船。",
+      "subcategory": "history",
+      "hours_zh": "旺季（约4-10月）约07:30-20:00（约19:30停止入园）；淡季（约11-3月）约08:00-17:00（以景区窗口实时公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方微信公众号实名购票（成人票参考价30元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "横跨鸭绿江面止步江心的百年钢梁残桥遗址，桥身累累弹痕铭刻抗美援朝历史",
+      "intro_short_en": "Dandong's iconic 1911 steel truss bridge bombed mid-river during the Korean War in 1950",
+      "intro_long_zh": "鸭绿江断桥原为1909年始建、1911年竣工的鸭绿江第一座铁桥（曾具开闭式旋转桥孔）。1950年11月抗美援朝战争期间，桥体朝方一侧被美军轰炸机炸毁，中方所余四孔钢梁保留至今，桥身钢架上仍清晰可见当年炮火弹痕。漫步至江心断桥尽头观景台，近在咫尺便是并排横跨国界的中朝友谊桥（公铁两用桥）以及隔江相望的朝鲜平安北道新义州市。",
+      "intro_long_en": "Completed in 1911 as the first railway and swing-span bridge across the Yalu River, this historic iron structure was severed on its eastern half by US air raids in November 1950 during the Korean War. Today, the preserved four-span Chinese half—still bearing visible shrapnel scars—serves as a National Key Cultural Relic where visitors can walk out to mid-river right beside the active Sino-Korean Friendship Bridge overlooking Sinuiju.",
+      "visit_minutes": 75,
+      "best_time_zh": "傍晚日落前后登桥，可同时欣赏鸭绿江夕照与入夜后断桥金色景观灯光亮起。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB46 120b new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

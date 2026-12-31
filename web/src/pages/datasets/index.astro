@@ -28,7 +28,7 @@ const latestDate = [...flagships.map((f) => f.dateModified), ...domains.map((d) 
   .sort()
   .at(-1) || '2026-12-30';
 
-const title = 'China Travel Open Datasets (CC-BY-4.0 · 16 Domains, 49 Attractions, 100 Cities) — Go2China';
+const title = `China Travel Open Datasets (CC-BY-4.0 · ${OPEN_DOMAINS_INDEX.total_domains} Domains, ${ATTRACTIONS_TOTAL_RULES} Attractions, ${CITIES_COUNT} Cities) — Go2China`;
 const description =
   `Free machine-readable China travel datasets in HTML, JSON and Markdown (CC-BY-4.0): ${OPEN_DOMAINS_INDEX.total_domains} domains (${OPEN_DOMAINS_INDEX.total_entries} bilingual entries), ${ATTRACTIONS_TOTAL_RULES} attraction booking rules (${ATTRACTIONS_OFFICIAL_ONLY_COUNT} official-only zero-commission) and ${CITIES_COUNT} cities (${CITIES_TOTAL_PLACES} official places).`;
 const canonical = canonicalUrl('/datasets');
@@ -62,7 +62,7 @@ const jsonLd = buildDataCatalogJsonLd({
       <div class="guide-cta-actions" style="margin-top:14px;">
         <a class="btn btn-primary btn-sm" href="/tools">Open Free Interactive Tools →</a>
         <a class="btn btn-glass btn-sm" href="/tickets">49 Attraction Booking Cards →</a>
-        <a class="btn btn-glass btn-sm" href="/cities">100 China City Guides →</a>
+        <a class="btn btn-glass btn-sm" href="/cities">{CITIES_COUNT} China City Guides →</a>
         <a class="btn btn-glass btn-sm" href="/start">Starter Pack &amp; Trip Passes →</a>
       </div>
     </section>

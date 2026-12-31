@@ -662,7 +662,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.188861,
+          "lng": 113.555278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15921899",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -813,7 +824,18 @@
       "intro_short_en": "A central department store for children's clothes, baby supplies, cosmetics and homeware.",
       "intro_long_zh": "市中心百货公司，适合选购童装、婴儿用品、化妆品或家居用品。购物前向具体商户确认支付方式及退换货条件。",
       "intro_long_en": "A central department store for children's clothes, baby supplies, cosmetics and homeware. Check accepted payment methods and return terms with the individual shop.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.19097,
+          "lng": 113.54038
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11081132",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1243,19 +1265,20 @@
       "official_url": "https://www.marine.gov.mo/shop_detail.aspx?lang=Chn&local=TP&shopid=YTTOT",
       "sources": [
         "https://www.marine.gov.mo/shop_detail.aspx?lang=Chn&local=TP&shopid=YTTOT",
-        "https://www.marine.gov.mo/shop_detail.aspx?lang=Chn&local=TP&shopid=02"
+        "https://www.marine.gov.mo/shop_detail.aspx?lang=Chn&local=TP&shopid=02",
+        "https://www.macaotourism.gov.mo/zh-hans/travelessential/before-you-travel/travelling-to-macao"
       ],
       "checked_on": "2026-12-30",
-      "confidence": "high",
+      "confidence": "medium",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "可查询珠海湾仔、深圳福永和蛇口的船票。",
-      "intro_short_en": "Ask about Wanzai, Fuyong and Shekou tickets in public departures.",
-      "intro_long_zh": "可查询珠海湾仔、深圳福永和蛇口的船票。海事部门列有上述往返票务，先查当日航班及实际终点。",
-      "intro_long_en": "Ask about Wanzai, Fuyong and Shekou tickets in public departures. The maritime authority lists return tickets on these routes. Verify service for the date.",
-      "services_zh": "可查询珠海湾仔、深圳福永和蛇口的船票。",
+      "intro_short_zh": "离境大堂一层公众区可找粤通船务。先按船票核实登船码头。",
+      "intro_short_en": "Ask at the Level 1 departures desk. Verify the pier on the ticket before boarding.",
+      "intro_long_zh": "氹仔客运码头第一层离境大堂公众区可咨询粤通船务。售票处介绍提到珠海湾仔，但旅游局航线资料列澳门内港客运码头往返湾仔。先确认实际登船码头和当日船班，不要凭售票窗口位置判断。",
+      "intro_long_en": "Ask at the public Level 1 departures desk at Taipa Ferry Terminal. The sales listing mentions Wanzai, but the tourism authority lists the Zhuhai Wanzai route from Macau Inner Harbour. Verify the departure pier and sailing with the operator.",
+      "services_zh": "船票咨询。往珠海湾仔先查票面和运营方实际出发港。",
       "needs_passport": null,
       "english_support": null,
       "location": null,
@@ -1408,6 +1431,190 @@
       }
     },
     {
+      "id": "pl_mo_macau_w29h_areia_south",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "黑沙环公园黄营均图书馆",
+      "name_en": "Areia Preta Park Wong Ieng Kuan Library",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澳门黑沙环劳动节大马路黑沙环公园南区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.macauculture.gov.mo/gb/AccessibilityFacilities"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "公园南区馆有无障碍入口和阅览区字体放大机。",
+      "intro_short_en": "The south park library has accessible entry and a reading magnifier.",
+      "intro_long_zh": "公园南区馆有无障碍入口和阅览区字体放大机。认南区，北区为儿童馆。南区服务台列桌面感应线圈和放大镜。",
+      "intro_long_en": "The south park library has accessible entry and a reading magnifier. Use the south site. The children’s branch is north. Ask for the counter loop or magnifier.",
+      "services_zh": "公园南区馆有无障碍入口和阅览区字体放大机。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mo_macau_w29h_qingzhou",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青洲坊图书馆",
+      "name_en": "Ilha Verde Library",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澳门李宝椿街122号青洲坊大厦第二座1楼B",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.macauculture.gov.mo/gb/AccessibilityFacilities"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "第二座一楼B有助听线圈、放大镜和无障碍厕位。",
+      "intro_short_en": "Block 2, 1/F B offers a hearing loop, magnifier and accessible toilet.",
+      "intro_long_zh": "第二座一楼B有助听线圈、放大镜和无障碍厕位。先认第二座，电梯有凸字按钮，阅览区列视障阅读机。",
+      "intro_long_en": "Block 2, 1/F B offers a hearing loop, magnifier and accessible toilet. Use block 2. Raised lift buttons and a reading machine are listed.",
+      "services_zh": "第二座一楼B有助听线圈、放大镜和无障碍厕位。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mo_macau_w29h_seac",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "石排湾图书馆",
+      "name_en": "Seac Pai Van Library",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澳门路环蝴蝶谷大马路石排湾社区综合大楼6楼",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.macauculture.gov.mo/gb/AccessibilityFacilities"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "石排湾社区综合大楼六楼有无障碍出入口。",
+      "intro_short_en": "The sixth-floor library has an accessible entrance.",
+      "intro_long_zh": "石排湾社区综合大楼六楼有无障碍出入口。按升降机凸字按钮找六楼。服务台列感应线圈，阅报区有字体放大机。",
+      "intro_long_en": "The sixth-floor library has an accessible entrance. Use raised lift labels for level six. Ask about the loop and newspaper magnifier.",
+      "services_zh": "石排湾社区综合大楼六楼有无障碍出入口。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_mo_macau_w41t_outer_air",
+      "city": "macau",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "澳门外港码头候机楼",
+      "name_en": "Macao Outer Harbour City Terminal",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澳门外港码头离境层E/F柜台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_12648104.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "外港离境层可问深圳机场接驳服务。",
+      "intro_short_en": "Ask about Shenzhen Airport connections on departures level.",
+      "intro_long_zh": "外港离境层可问深圳机场接驳服务。请按现场指引核实服务。",
+      "intro_long_en": "Ask about Shenzhen Airport connections on departures level. Confirm service on site.",
+      "services_zh": "外港离境层可问深圳机场接驳服务。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_mo_mandarin_oriental_macau",
       "city": "macau",
       "category": "hotel",
@@ -1535,12 +1742,12 @@
         }
       ],
       "to_city_zh": [
-        "乘澳门轻轨氹仔线（06:30-23:15）约5-10分钟至路氹各站，约25分钟跨海直抵澳门半岛妈阁站。",
+        "澳门轻轨氹仔线周一至周四运营时段06:30–23:15，周五至周日及公众假期06:30–23:59。往妈阁等方向请按日期另查机场站末班。",
         "乘免费综合度假村穿梭巴士直达威尼斯人、伦敦人、银河、上葡京及新濠天地。",
         "乘公共巴士AP1往关闸、MT1/MT4往半岛，深夜00:00-06:00可乘N2通宵巴士（车资MOP 6）。"
       ],
       "to_city_en": [
-        "Macao LRT Taipa Line (06:30–23:15) links MFM to Cotai resorts in ~5–10 min and Barra (Peninsula) in ~25 min.",
+        "The Taipa Line operates 06:30–23:15 Monday to Thursday and 06:30–23:59 Friday to Sunday and on public holidays. Check the last departure from Airport station for your direction and date.",
         "Complimentary resort shuttles run directly outside arrivals to Cotai integrated resorts.",
         "Public buses AP1 (Border Gate) and overnight N2 (00:00–06:00) serve the city for MOP 6."
       ],

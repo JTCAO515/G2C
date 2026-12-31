@@ -302,7 +302,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.771761,
+          "lng": 118.497203
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7267882",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -351,13 +362,809 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.6961,
+          "lng": 119.092
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7979839",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_weifang_gaomi_puhui_mud_tiger_park",
+      "city": "weifang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "高密民间艺术博览园（国家级非遗扑灰年画与聂家庄泥叫虎工坊）",
+      "name_en": "Gaomi Folk Art Expo Park (National ICH Puhui Prints & Clay Roaring Tigers)",
+      "aliases_zh": [
+        "高密姜庄扑灰年画与聂家庄泥塑基地",
+        "高密三绝非遗手作坊"
+      ],
+      "aliases_en": [
+        "Gaomi Puhui New Year Paintings & Niejiazhuang Clay Tiger Studios"
+      ],
+      "address_zh": "山东省潍坊市高密市姜庄镇与柏城镇聂家庄非遗工坊片区",
+      "address_en": "Jiangzhuang Town & Niejiazhuang ICH Craft Zone, Gaomi City, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "高密市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/13905/",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sd/202208/t20220817_935382.htm",
+        "https://www.sdxc.gov.cn/sy/xcdt/202501/t20250123_15433647.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "泥叫虎为彩绘陶泥薄胎腰接牛皮纸风箱结构，携带登机时请用气泡膜妥善包裹防压。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗高密扑灰年画与会发声“聂家庄泥叫虎”原产地手作展销园",
+      "intro_short_en": "Origin studios for National ICH Gaomi pounced paintings & whistling clay tigers.",
+      "intro_long_zh": "潍坊高密拥有与杨家埠木版年画截然不同的国家级非遗“高密扑灰年画”（柳枝炭条扑稿手绘，“一版多画”）及腰部带皮囊哨音的国家级非遗“聂家庄泥叫虎”。当地政府在姜庄和聂家庄筹建民间艺术博览园与研修基地，供中外游客亲手绘制扑灰仕女画并选购彩绘泥叫虎伴手礼。",
+      "intro_long_en": "In Gaomi, a municipal folk-art expo and study base preserves two distinct National Intangible Cultural Heritage treasures: hand-painted Puhui charcoal-pounced New Year paintings and Niejiazhuang 'roaring' clay tigers fitted with waist bellows that whistle when squeezed.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_grand_theatre",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "潍坊大剧院（人民广场文化艺术中心保利院线剧场）",
+      "name_en": "Weifang Grand Theatre (People's Square Arts Center · Poly Theatre)",
+      "aliases_zh": [
+        "潍坊保利大剧院",
+        "潍坊市文化艺术中心大剧院"
+      ],
+      "aliases_en": [
+        "Weifang Poly Grand Theater"
+      ],
+      "address_zh": "山东省潍坊市高新技术产业开发区人民广场文化艺术中心（潍坊大剧院）",
+      "address_en": "Cultural Arts Center, People's Square, High-Tech Zone, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/newsCer/80",
+      "sources": [
+        "https://www.polytheatre.com/newsCer/80",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sd/202206/t20220623_934052.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "按具体剧目场次售票检票入场，建议提前核对保利票务排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "人民广场保利院线直营旗舰剧场，承办国际交响乐与精品舞台剧",
+      "intro_short_en": "Poly-operated municipal flagship theatre at People's Square hosting concerts & dramas.",
+      "intro_long_zh": "位于潍坊人民广场文化艺术中心轴线地标建筑群内，由北京保利剧院管理有限公司直营管理。作为“东亚文化之都”潍坊最高水准的表演艺术场馆，常年上演国内外交响音乐会、芭蕾舞剧、音乐剧、话剧及市民惠民演出季。",
+      "intro_long_en": "Anchored at the People's Square Cultural Arts Center and operated directly by the Poly Theatre chain, Weifang Grand Theatre serves as the flagship performing-arts hall for this East Asian Culture City, presenting international symphonies, ballets, musicals, and regional opera.",
+      "booking": "recommended",
+      "booking_channel_zh": "保利票务官方App/小程序或潍坊大剧院售票中心实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_peoples_hospital",
+      "city": "weifang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "潍坊市人民医院（三级甲等公立综合医院急诊与就医导航）",
+      "name_en": "Weifang People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "山东第二医科大学附属潍坊市人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Weifang"
+      ],
+      "address_zh": "山东省潍坊市奎文区广文街151号",
+      "address_en": "No. 151 Guangwen Street, Kuiwen District, Weifang, Shandong",
+      "address_source": "official",
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jnhrss.jinan.gov.cn/col116826/art/2024/art_116826_4799377.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于奎文区广文街151号的三甲公立综合医院，仅提供公开院址与急诊指引，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；常规门诊时间以医院当日公告为准",
+      "hours_source": null,
+      "intro_short_zh": "奎文中心城区核心三级甲等公立综合医院导航（急救直拨120）",
+      "intro_short_en": "Weifang's flagship downtown Grade-3A public general hospital; dial 120 in crisis.",
+      "intro_long_zh": "潍坊市人民医院院本部位于奎文区广文街151号，毗邻白浪河泰华城商圈与世界风筝博物馆片区，为山东省人社厅、财政厅、卫健委联合公示的国家三级甲等公立综合医院。本条目仅供来潍中外商旅人士非临床急诊就医地址参考，突发危急重症请立即直拨120。",
+      "intro_long_en": "Situated centrally at 151 Guangwen Street in Kuiwen District near the Bailang River corridor, Weifang People's Hospital is an officially accredited Grade-3A municipal public general hospital with 24-hour emergency services. Strictly non-clinical navigation; carry your passport and dial 120 for emergencies.",
+      "services_zh": "三级甲等公立综合医院24小时急诊与综合门诊就医地址导航；危急重症直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_qingzhou_ancient_city_visitor_center",
+      "city": "weifang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "青州古城国家5A级景区游客中心（官方导览、寄存与接驳服务）",
+      "name_en": "Qingzhou Ancient City 5A Scenic Area Visitor Service Center",
+      "aliases_zh": [
+        "青州古城游客服务中心",
+        "青州阜财门/偶园片区游客咨询点"
+      ],
+      "aliases_en": [
+        "Qingzhou Ancient City Tourist Information & Baggage Desk"
+      ],
+      "address_zh": "山东省潍坊市青州市范公亭西路与偶园街交会片区（青州古城游客中心）",
+      "address_en": "Fangongting West Rd & Ouyuan St Area, Qingzhou Ancient City, Qingzhou, Weifang",
+      "address_source": null,
+      "district_zh": "青州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sd/202206/t20220623_934052.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "青州古城游客服务中心提供游览咨询与便民服务；前往青州博物馆须另行提前在其官方公众号预约门票。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家5A级青州古城官方旅游咨询、非遗展演导览与便民寄存服务中心",
+      "intro_short_en": "Official 5A Qingzhou Ancient City visitor center for tour info & baggage storage.",
+      "intro_long_zh": "青州古城作为免收街区大门票的国家5A级旅游景区，常态化上演抖空竹、挫琴、八角鼓等数十项非遗街头展演，并与邻近的国家一级馆青州博物馆组成潍坊入境游热门半日/一日线。官方游客中心为乘高铁抵青州市站的散客提供便民寄存指引、官方讲解与游览动线咨询。",
+      "intro_long_en": "Serving the open-entry 5A Qingzhou Ancient City—just minutes from the national first-class Qingzhou Museum—this official visitor center offers sightseeing maps, daily street-ICH performance schedules, licensed guide bookings, wheelchair loans, and luggage-storage assistance for rail day-trippers.",
+      "services_zh": "5A古城游览咨询、街头非遗展演时刻问询、官方讲解预约与便民寄存无障碍服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_shandong_handcrafted_center",
+      "city": "weifang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "潍坊手造博物馆与“山东手造·潍有尚品”非遗展销中心",
+      "name_en": "Weifang Handcrafted Museum & 'Weiyou Shangpin' ICH Retail Center",
+      "aliases_zh": [
+        "山东手造潍有尚品展示馆",
+        "潍坊手造博物馆"
+      ],
+      "aliases_en": [
+        "Shandong Handcrafted Weifang Heritage Store"
+      ],
+      "address_zh": "山东省潍坊市城区“山东手造·潍有尚品”手造博物馆展示体验区",
+      "address_en": "Urban 'Shandong Handcrafted · Weiyou Shangpin' Exhibition & Retail Zone, Weifang",
+      "address_source": null,
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sdxc.gov.cn/fzgg/whsyfz/202207/t20220711_10515275.htm",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sd/202206/t20220623_934052.htm",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sd/202208/t20220817_935382.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "山东手造与风筝非遗展销体验中心，折叠绢扎风筝礼盒便于装入登机箱携带。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "山东首家手造主题展馆，一站式汇集潍坊风筝、核雕与老猫花灯百项精品",
+      "intro_short_en": "Shandong's first heritage craft gallery uniting 100+ Weifang kites & carvings.",
+      "intro_long_zh": "潍坊为联合国教科文组织认定的世界“手工艺与民间艺术之都”。作为山东首家手造博物馆及“山东手造·潍有尚品”官方推广平台，场馆荟萃全市遴选的百项传统工艺与300余件精品，从便携绢布风筝礼盒、桃核微雕到老猫花灯一应俱全，与各单项专题博物馆形成一站式选购互补。",
+      "intro_long_en": "Celebrating Weifang's UNESCO Creative City of Crafts and Folk Art status, this pioneering 'Shandong Handcrafted · Weiyou Shangpin' showcase brings together over 300 masterworks across 100 local traditions—including foldable silk kites, olive-pit micro-carvings, and Laomao lanterns.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_station_kite_festival_transit_desk",
+      "city": "weifang",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "潍坊站与潍坊北站综合旅游咨询及风筝会公交接驳服务点",
+      "name_en": "Weifang & Weifang North HSR Stations Tourist Inquiry & Kite-Park Bus Desk",
+      "aliases_zh": [
+        "潍坊火车站旅游咨询服务台",
+        "潍坊高铁北站文旅接驳引导点"
+      ],
+      "aliases_en": [
+        "Weifang Rail Hubs Tourist Information & Festival Shuttle Desk"
+      ],
+      "address_zh": "山东省潍坊市潍城区潍坊站及寒亭区潍坊北站出站旅客换乘服务区",
+      "address_en": "Arrivals Transit Area at Weifang Station (Weicheng) & Weifang North Station (Hanting), Weifang",
+      "address_source": null,
+      "district_zh": "潍城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/sd/202206/t20220623_934052.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "与两座铁路车站枢纽本体区分；前往世界风筝博物馆优先选离市区更近的“潍坊站”下车。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随车站列车到发时段运行",
+      "hours_source": null,
+      "intro_short_zh": "潍坊站与潍坊北站出站旅游问询、自助寄存指引与风筝会公交接驳窗口",
+      "intro_short_en": "Rail-arrivals tourist transit & Kite Festival shuttle inquiry points at Weifang stations.",
+      "intro_long_zh": "潍坊拥有市中心蝴蝶造型“潍坊站”与北部济青高铁“潍坊北站”双客运枢纽。两站出站综合换乘区为来潍中外游客提供前往世界风筝博物馆、杨家埠及南部世界风筝公园放飞场的公交专线指引与站内寄存问询，每年4月潍坊国际风筝会期间更承担核心接驳分流保障。",
+      "intro_long_en": "Operating across downtown butterfly-shaped Weifang Station and high-speed Weifang North Station, the arrivals transit service points guide visitors to station luggage facilities, municipal buses for the World Kite Museum and Yangjiabu, and dedicated April International Kite Festival shuttles.",
+      "services_zh": "双高铁站出站市区文旅公交换乘、站内寄存问询与国际风筝会专线接驳指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_taihua_city_mall",
+      "city": "weifang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "潍坊泰华城（首批省级夜间文旅消费集聚区与白浪河核心商圈）",
+      "name_en": "Weifang Taihua City Commercial Complex (Provincial Night-Tourism Hub)",
+      "aliases_zh": [
+        "世纪泰华广场",
+        "奎文门泰华城商圈"
+      ],
+      "aliases_en": [
+        "Taihua City Mall Weifang"
+      ],
+      "address_zh": "山东省潍坊市奎文区东风东街与白浪河畔（奎文门泰华城商圈）",
+      "address_en": "Dongfeng East St & Bailang Riverbank (Kuiwen Gate Area), Kuiwen District, Weifang",
+      "address_source": null,
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sdxc.gov.cn/sy/jrywsy/202208/t20220815_10672550.htm",
+        "https://rsj.panjin.gov.cn/2024_12/25_09/content-501537.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "参观完潍坊世界风筝博物馆后步行即可抵达用餐、逛集市及采购日用百货。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻风筝博物馆的白浪河畔旗舰综合体与首批省级夜间文旅消费集聚区",
+      "intro_short_en": "Flagship riverfront mall & Shandong night-tourism shopping cluster next to Kite Museum.",
+      "intro_long_zh": "坐落于潍坊市奎文区白浪河畔与古奎文门旁，与潍坊世界风筝博物馆隔街相望，获评山东省首批省级夜间文化和旅游消费集聚区。商圈由大型现代购物中心、中兴商业街及滨河休闲带组成，常年举办非遗文创大集与青年文化市集，与潍坊银座浪琴单表店完全独立。",
+      "intro_long_en": "Positioned along the Bailang River beside historic Kuiwen Gate and across from the World Kite Museum, Taihua City is Weifang's premier commercial complex and a first-batch Shandong Provincial Nighttime Culture and Tourism Consumption Cluster.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w33a_farmer",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "青州市农民画博物馆",
+      "name_en": "Qingzhou Farmers’ Painting Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青州市偶园街8号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "青州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=-1&filename=1906281935270475619.pdf",
+        "https://www.sdxc.gov.cn/sy/xcdt/202503/t20250323_15695131.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "偶园街上的农民画主题馆。",
+      "intro_short_en": "A museum of farmers’ paintings on Ouyuan Street.",
+      "intro_long_zh": "山东省早期博物馆名录列此馆址。偶园街上的农民画主题馆。按青州市馆名查找，仰天山路的青州博物馆另址。到访前核实馆址及接待情况。",
+      "intro_long_en": "An earlier Shandong museum directory lists this address. A museum of farmers’ paintings on Ouyuan Street. Use the full museum name. Qingzhou Museum on Yangtianshan Road is separate. Confirm the current location and access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w33a_guo",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "郭味蕖故居陈列馆",
+      "name_en": "Guo Weiqu Former Residence Gallery",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市潍城区东风西街郭味蕖美术馆1048号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "潍城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=-1&filename=1906281935270475619.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "潍城区郭味蕖故居陈列馆。",
+      "intro_short_en": "The former residence gallery of Guo Weiqu in Weicheng.",
+      "intro_long_zh": "山东省早期博物馆名录列潍城区郭味蕖故居陈列馆，馆址含郭味蕖美术馆。到访前确认故居陈列入口及接待情况。",
+      "intro_long_en": "An earlier Shandong museum directory lists this address. The former residence gallery of Guo Weiqu in Weicheng. The directory names Guo Weiqu Art Museum in the address. Ask for the residence exhibition entrance. Confirm the current location and access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w33a_lacquer",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "潍坊鸢都红木嵌银漆器博物馆",
+      "name_en": "Weifang Yandu Silver Inlay and Lacquer Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市坊子区北海路南首9002号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "坊子区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=-1&filename=1906281935270475619.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "坊子区的红木嵌银漆器专题博物馆。",
+      "intro_short_en": "A museum of silver inlay and lacquer on hardwood in Fangzi.",
+      "intro_long_zh": "山东省早期博物馆名录列此馆址。坊子区的红木嵌银漆器专题博物馆。到北海路南首按完整馆名找馆，参观条件另核。到访前核实馆址及接待情况。",
+      "intro_long_en": "An earlier Shandong museum directory lists this address. A museum of silver inlay and lacquer on hardwood in Fangzi. Use the full name at the southern end of Beihai Road and check access ahead. Confirm the current location and access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w33a_silk",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "昌邑市华裕茧绸文化博物馆",
+      "name_en": "Changyi Huayu Cocoon Silk Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "昌邑市柳疃镇昌灶路30号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "昌邑市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=-1&filename=1906281935270475619.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "昌邑柳疃镇的茧绸文化专题馆。",
+      "intro_short_en": "A cocoon silk museum in Liutuan, Changyi.",
+      "intro_long_zh": "山东省早期博物馆名录列昌邑市华裕茧绸文化博物馆在柳疃镇昌灶路30号。出发前确认馆址及接待安排。",
+      "intro_long_en": "An earlier Shandong museum directory lists this address. A cocoon silk museum in Liutuan, Changyi. The provincial list places it on Changzao Road. Confirm visitor access before leaving. Confirm the current location and access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w33a_wood",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "潍坊元善堂木雕文化博物馆",
+      "name_en": "Weifang Yuanshantang Woodcarving Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市高新技术开发区东风东街5012号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=-1&filename=1906281935270475619.pdf",
+        "https://www.sdxc.gov.cn/sy/xcdt/202503/t20250323_15695131.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高新区木雕专题馆。",
+      "intro_short_en": "A woodcarving museum in the high-tech district.",
+      "intro_long_zh": "山东省早期博物馆名录列此馆址。高新区木雕专题馆。按东风东街门牌区分同路的潍坊市博物馆。到访前核实馆址及接待情况。",
+      "intro_long_en": "An earlier Shandong museum directory lists this address. A woodcarving museum in the high-tech district. Check the number on Dongfeng East Street to distinguish the municipal museum. Confirm the current location and access before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w41r_immoffice",
+      "city": "weifang",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "潍坊市公安局出入境接待大厅",
+      "name_en": "Weifang Public Security Exit-Entry Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市高新区东方路3396号",
+      "address_en": "3396 Dongfang Road, High-tech Zone, Weifang",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.nia.gov.cn/n167/n262/index.html",
+        "https://fuwu.most.gov.cn/r/cms/zwpt/web/pdf/wgrlh/4.%E5%85%A8%E5%9B%BD%E5%A4%96%E5%9B%BD%E4%BA%BA%E6%9D%A5%E5%8D%8E%E5%B7%A5%E4%BD%9C%E8%AE%B8%E5%8F%AF%E5%8F%97%E7%90%86%E7%82%B9%E5%9C%B0%E5%9D%80%E5%8F%8A%E5%AF%B9%E5%A4%96%E5%92%A8%E8%AF%A2%E7%94%B5%E8%AF%9D.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "移民局列出入境大厅，科技部目录同址列政务服务中心。",
+      "intro_short_en": "NIA lists exit-entry reception at this service centre address.",
+      "intro_long_zh": "移民局列出入境大厅，科技部目录同址列政务服务中心。楼层另核，勿沿用其他部门的楼层。",
+      "intro_long_en": "NIA lists exit-entry reception at this service centre address. Confirm the floor separately.",
+      "services_zh": "移民局列出入境大厅，科技部目录同址列政务服务中心。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w41s_longines_inzone",
+      "city": "weifang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表东营亨得利潍坊银座店",
+      "name_en": "Longines Weifang Inzone",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市奎文区胜利东街4000号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/dy-hdl-weifang-inzone-store-wei-fang-1821739"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "brand_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "潍坊银座店列换电池和表链服务。",
+      "intro_short_en": "Battery and bracelet service at Weifang Inzone.",
+      "intro_long_zh": "潍坊银座店列换电池和表链服务。店名含东营，地址在潍坊。",
+      "intro_long_en": "Battery and bracelet service at Weifang Inzone. The store name includes Dongying but the address is in Weifang.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w88s_le_cafe",
+      "city": "weifang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "潍坊富力铂尔曼酒店Le Café全日制餐厅",
+      "name_en": "Le Café Pullman Weifang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市奎文区福寿东街6636号1号楼潍坊富力铂尔曼酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://pullman.accor.com/zh/hotels/weifang/9590/restaurants/r002.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内国际自助餐厅。",
+      "intro_short_en": "International buffet at Pullman Weifang.",
+      "intro_long_zh": "酒店内国际自助餐厅。官网列全日制餐厅，具体自助时段另问。",
+      "intro_long_en": "International buffet at Pullman Weifang. Ask about buffet sessions.",
+      "cuisine_zh": "国际餐饮",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wf_weifang_w88s_pinzhen",
+      "city": "weifang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "潍坊富力铂尔曼酒店品珍中餐厅",
+      "name_en": "Zhen at Pullman Weifang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "潍坊市奎文区福寿东街6636号1号楼潍坊富力铂尔曼酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://pullman.accor.com/zh/hotels/weifang/9590/restaurants/r001.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "出发前请确认当日营业时间与具体服务范围。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内鲁菜与融合菜餐厅。",
+      "intro_short_en": "Shandong and fusion dishes at Pullman Weifang.",
+      "intro_long_zh": "酒店内鲁菜与融合菜餐厅。可咨询午晚餐安排。",
+      "intro_long_en": "Shandong and fusion dishes at Pullman Weifang. Check lunch or dinner availability.",
+      "cuisine_zh": "鲁菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

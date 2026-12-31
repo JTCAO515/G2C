@@ -1,0 +1,535 @@
+{
+  "version": "g2c-places.1",
+  "city": "moganshan",
+  "places": [
+    {
+      "id": "pl_moganshan_crowne_plaza_deqing",
+      "city": "moganshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "德清莫干山皇冠假日酒店",
+      "name_en": "Crowne Plaza Deqing Moganshan",
+      "aliases_zh": [
+        "德清皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Deqing Moganshan by IHG"
+      ],
+      "address_zh": "浙江省湖州市德清县武康街道千秋东街555号（德清县城核心，介于德清高铁站与莫干山之间）",
+      "address_en": "555 East Qianqiu St, Wukang Subdistrict, Deqing County, Huzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/deqing/hghdq/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/deqing/hghdq/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/deqing/hghdq/hoteldetail"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非常适合晚班高铁抵达德清站首晚过渡，或不想走弯曲山路拖大行李箱的旅客。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "性价比极高的IHG国际五星大本营，15分钟直达德清高铁站与下渚湖、25分钟上莫…",
+      "intro_short_en": "IHG's full-service five-star base in Deqing town—offering international standards at a fr…",
+      "intro_long_zh": "当莫干山核心洋家乐周末房价动辄数千元或满房时，位于德清县城武康千秋东街的莫干山皇冠假日酒店提供了兼具国际标准与高性价比的稳健选择：拥有室内恒温泳池、全套外卡POS机与双语前台，向东10-15分钟即达德清高铁站和下渚湖湿地，向西20-25分钟即可进山游览庾村与莫干山风景区（山上法式庄园控另可参考紫岭村精品名宿“法国山居 Le Passage Mohkan Shan”）。",
+      "intro_long_en": "Located in Deqing's Wukang county center midway between Deqing HSR Station/Xiazhu Lake (10–15 min) and Moganshan's Yucun village (20–25 min), Crowne Plaza Deqing Moganshan delivers reliable IHG five-star comfort, indoor pool facilities, and international credit-card acceptance without peak-season mountain resort markups.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_deqing_station",
+      "city": "moganshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "德清站（宁杭高铁·莫干山主高铁门户）",
+      "name_en": "Deqing High-Speed Railway Station (Main HSR Gateway to Moganshan)",
+      "aliases_zh": [
+        "德清高铁站"
+      ],
+      "aliases_en": [
+        "Deqing Railway Station"
+      ],
+      "address_zh": "浙江省湖州市德清县舞阳街道金鹅山旁（距杭州东站最快仅13分钟，距莫干山庾村约35分钟车程）",
+      "address_en": "Wuyang Subdistrict, Deqing County, Huzhou, Zhejiang (~13 min by HSR from Hangzhou East)",
+      "address_source": null,
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购票认准“德清站（Deqing）”，离各度假村网约车响应速度快（但深山民宿夜间回德清站建议提前半天预约网约车或请民宿管家叫车）。",
+      "hub_type": "rail",
+      "code": "DRH",
+      "terminals": null,
+      "to_city_zh": [
+        "出站打车或网约车前往莫干山庾村/旅游集散中心约30-40分钟（约50-70元），或换乘Y1路旅游公交专线直达莫干山集散中心",
+        "出站打车前往下渚湖国家湿地公园仅约12-15分钟"
+      ],
+      "to_city_en": [
+        "Taxi/Didi to Moganshan Yucun or Transfer Center takes ~30–40 min (~50–70 CNY), or take Tourist Bus Y1 directly from the station hub",
+        "Taxi to Xiazhu Lake National Wetland Park takes only ~12–15 min"
+      ],
+      "foreigner_tips_zh": [
+        "杭州东站至德清站高铁最快仅13-16分钟！南京南站至德清站约1小时，上海虹桥/上海南经湖州或杭州中转/直达至德清站约1.5-2小时",
+        "距离最近的大型国际机场为杭州萧山国际机场（HGH，车程约1-1.2小时）"
+      ],
+      "foreigner_tips_en": [
+        "Bullet trains from Hangzhou East take just 13–16 minutes! Nanjing South is ~1 hour away, and Shanghai Hongqiao/South is ~1.5–2 hours",
+        "Nearest major airport is Hangzhou Xiaoshan International Airport (HGH), ~1–1.2 hours away by car or quick HSR via Hangzhou East"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_naked_castle",
+      "city": "moganshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "莫干山裸心堡度假村",
+      "name_en": "naked Castle Resort Moganshan",
+      "aliases_zh": [
+        "裸心堡",
+        "莫干山苏格兰古堡酒店"
+      ],
+      "aliases_en": [
+        "Naked Castle Moganshan"
+      ],
+      "address_zh": "浙江省湖州市德清县莫干山镇劳岭村三九坞12号（莫干山巅原1910年梅滕更城堡旧址）",
+      "address_en": "12 Sanjiuwu, Laoling Village, Moganshan Town, Deqing County, Huzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://nakedcastleresort.cn/",
+          "https://www.nakedretreats.cn/"
+        ]
+      },
+      "official_url": "https://nakedcastleresort.cn/",
+      "sources": [
+        "https://nakedcastleresort.cn/",
+        "https://www.nakedretreats.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "不住店若想打卡古堡景观，可提前致电酒店预订炮台楼正餐或城堡下午茶套餐（受当日满房率管控，切勿空跑）。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "在1910年苏格兰医师山顶城堡遗址上复建的云端古堡酒店",
+      "intro_short_en": "A dramatic mountaintop castle resort rebuilt on a 1910 Scottish physician's stone fortres…",
+      "intro_long_zh": "雄踞于莫干山海拔近800米峰顶，原址为1910年苏格兰传教医师梅滕更（Dr. Duncan Main）修筑的1号英式古堡别墅。裸心集团历时数年原址重塑石砌塔楼，内设“王室、地穴、瘾室”等五大主题城堡套房及悬崖崖景套房，配套挑出绝壁之上的透明底悬崖无边泳池与黑珍珠水准的“炮台楼”高端中餐厅，雨后云海翻涌时整座石堡宛如漂浮天际。",
+      "intro_long_en": "Crowning an 800-meter peak on the historic 1910 foundation of Scottish physician Dr. Duncan Main's stone castle, naked Castle pairs dramatic turret suites and cliff-hanging villas with fine Chinese dining at Paotai Lou and a famous cantilevered infinity pool suspended directly over rolling seas of bamboo mist.",
+      "star": 5,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_naked_stables",
+      "city": "moganshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "莫干山裸心谷度假村",
+      "name_en": "naked Stables Resort Moganshan",
+      "aliases_zh": [
+        "裸心谷",
+        "莫干山裸心谷树顶别墅"
+      ],
+      "aliases_en": [
+        "Naked Stables",
+        "naked Stables Private Reserve"
+      ],
+      "address_zh": "浙江省湖州市德清县筏头乡兰树坑村上下庄37号",
+      "address_en": "37 Shangxiazhuang, Lanshukeng Village, Moganshan Town, Deqing County, Huzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.nakedretreats.cn/"
+        ]
+      },
+      "official_url": "https://www.nakedretreats.cn/",
+      "sources": [
+        "https://www.nakedretreats.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "从德清高铁站打车至裸心谷约35-40分钟；度假村提供付费专车接站预约，树顶别墅非常适合2-4组家庭结伴预订。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "开创中国野奢度假浪潮的LEED铂金级私密山谷，拥有树顶泳池别墅、夯土小屋与专业…",
+      "intro_short_en": "China's pioneering LEED-Platinum luxury eco-resort, set in a private 60-acre bamboo valle…",
+      "intro_long_zh": "隐匿于莫干山南麓占地逾300亩的独立私密竹林茶园山谷之中，由南非企业家高天成（Grant Horsfield）创立，正式拉开了莫干山享誉全球的高端“洋家乐（Foreign-run Eco-Retreats）”序幕。度假村以可持续建筑打造出带山景露台按摩浴缸的“树顶别墅”与非洲风情圆形“夯土小屋”，坐拥森林无边泳池、专业马术中心、裸叶水疗（naked Leaf Spa）、有机农场与中法西餐厅",
+      "intro_long_en": "Founded by South African entrepreneur Grant Horsfield across a secluded wooded valley of bamboo groves and tea terraces, naked Stables sparked China's modern luxury eco-retreat movement and became the nation's first LEED Platinum resort. Guests stay in circular rammed-earth huts or multi-bedroom treetop villas with outdoor hot tubs, enjoying horseback riding stables, three scenic pools, forest spa pavilions, and full bilingual service.",
+      "star": 5,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_scenic_area",
+      "city": "moganshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "莫干山风景名胜区（剑池、芦花荡与百年万国别墅群）",
+      "name_en": "Moganshan Scenic Area (Sword Pool & Historic Mountain Villas)",
+      "aliases_zh": [
+        "莫干山主景区",
+        "武陵村与剑池景区"
+      ],
+      "aliases_en": [
+        "Mount Mogan National Park",
+        "Moganshan Villa Quarter"
+      ],
+      "address_zh": "浙江省湖州市德清县莫干山镇（私家车须停山下莫干山旅游集散中心换乘景交车上山）",
+      "address_en": "Moganshan Town, Deqing County, Huzhou, Zhejiang (shuttle access from Moganshan Transfer Center)",
+      "address_source": null,
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202311/t20231117_949774.html"
+        ]
+      },
+      "official_url": "https://www.deqing.gov.cn/",
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202311/t20231117_949774.html",
+        "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202012/t20201228_920220.html",
+        "https://www.deqing.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "注意区分“莫干山山上主景区”（需购门票换乘入山）与山脚“莫干山镇/庾村/洋家乐度假谷”（开放乡村，入住裸心谷、法国山居等山下度假村无需购买主景区门票）。",
+      "subcategory": "park",
+      "hours_zh": "主景区07:30-17:00（16:30停止入园；山上名人故居室内展馆多为08:30-16:30）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "莫干山旅游集散中心售票大厅或主流平台实名购票（大门票3日内有效：旺季7-8月及黄金周约85-100元、平季约65-80元、冬季淡季约42-50元",
+        "booking_url": null
+      },
+      "intro_short_zh": "曾获《纽约时报》全球必去榜单推荐的竹海避暑名山，两百余栋十九世纪末至民国石砌西…",
+      "intro_short_en": "Lush bamboo-cloaked hill station famed since the 1890s for over 200 historic stone villas…",
+      "intro_long_zh": "坐落于长三角腹地德清县，距杭州约1小时、距上海约2.5小时车程，以“竹、云、泉”三胜和清凉、绿荫、清静著称。自19世纪90年代起欧美人士与上海民国名流在此依山修筑了200余栋英美法式山石别墅（被誉为“世界近代建筑博物馆”）。核心游览点串联干将莫邪铸剑传说之地“剑池飞瀑”、武陵村松月庐、大坑怪石角日落悬崖步道与芦花荡公园。",
+      "intro_long_en": "Featured on The New York Times' global must-visit list and located an easy high-speed train hop from Shanghai and Hangzhou, Mount Mogan (Moganshan) has been East China's premier cool-air retreat since foreign residents and Shanghai elites built more than 200 stone-and-veranda villas across its bamboo ridges in the late 19th and early 20th centuries. Park shuttles link Sword Pool Waterfall, Wuling Village villas, and misty Dakeng cliff trails.",
+      "visit_minutes": 300,
+      "best_time_zh": "4-6月春笋新绿、7-8月比上海杭州低5-7℃清凉避暑、11月枫杏红黄交织；避开周末午后下山车队高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_tourism_transfer_hub",
+      "city": "moganshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "莫干山旅游集散（换乘）中心",
+      "name_en": "Moganshan Tourism Distribution & Shuttle Transfer Center",
+      "aliases_zh": [
+        "莫干山景区换乘中心",
+        "庾村集散中心"
+      ],
+      "aliases_en": [
+        "Moganshan Scenic Shuttle Hub"
+      ],
+      "address_zh": "浙江省湖州市德清县莫干山镇庾信北街117号（庾村北侧进山主入口）",
+      "address_en": "117 North Yuxin St, Moganshan Town, Deqing County, Huzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202311/t20231117_949774.html"
+        ]
+      },
+      "official_url": "https://www.deqing.gov.cn/",
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202311/t20231117_949774.html",
+        "https://www.deqing.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "再次提醒：如果您只是去住山下裸心谷、裸心堡或逛庾村、碧坞龙潭，无需进入此集散中心换乘，网约车可直接送到各度假村接待处。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "Y1路旅游公交直连德清高铁站，步行约10-15分钟即达庾村文化市集中心",
+        "站内统一换乘官方上山专线大巴抵达山上荫山街换乘站，再转环山小型观光车游览各别墅与剑池景点"
+      ],
+      "to_city_en": [
+        "Terminus of Tourist Bus Y1 from Deqing HSR Station, and a 10–15 min walk from Yucun Cultural Market",
+        "Mandatory boarding point for official mountain shuttle buses ascending to Yinshan Street and the hilltop villa loop"
+      ],
+      "foreigner_tips_zh": [
+        "外籍游客凭护照原件在人工售票窗口一并办理景区门票与上下山换乘车票；若预订了山上主景区内部酒店（如皇后饭店等），请提前联系酒店报备车牌或核实夜间进出规定"
+      ],
+      "foreigner_tips_en": [
+        "Bring your physical passport to the staffed ticket window for combined park + shuttle passes; private cars and Didis cannot drive up into the gated hilltop scenic zone"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_xiazhu_lake_wetland",
+      "city": "moganshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "下渚湖国家湿地公园",
+      "name_en": "Xiazhu Lake National Wetland Park",
+      "aliases_zh": [
+        "德清下渚湖",
+        "防风古国下渚湖"
+      ],
+      "aliases_en": [
+        "Xiazhuhu Wetland Park"
+      ],
+      "address_zh": "浙江省湖州市德清县下渚湖街道（距德清高铁站仅约10-15分钟车程）",
+      "address_en": "Xiazhuhu Subdistrict, Deqing County, Huzhou, Zhejiang (~10–15 min from Deqing HSR Station)",
+      "address_source": null,
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.huzhou.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.deqing.gov.cn/",
+      "sources": [
+        "https://www.deqing.gov.cn/",
+        "https://www.huzhou.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "下渚湖紧靠德清站而远离莫干山山顶，最佳动线是最后一天退房下山后顺道游览再去德清站乘高铁。",
+      "subcategory": "park",
+      "hours_zh": "08:30-16:30（末班进港游船约15:45-16:00截止，以码头当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 105,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区游客中心或主流旅游平台购买“门票+必乘三岛往返游船”联票（成人参考约100-115元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "距德清高铁站仅15分钟的600余座墩岛芦苇水巷迷宫",
+      "intro_short_en": "A tranquil reed-island labyrinth 15 minutes from Deqing HSR Station",
+      "intro_long_zh": "位于德清县城东南，水域中散布着600余座大小土墩岛屿与纵横交错的港汊芦苇荡，宛若水上迷宫。作为中国南方重要的濒危物种朱鹮易地保护繁育基地，游客乘游船穿梭芦苇水道登上朱鹮岛即可在生态观鸟廊近距离欣赏粉羽红冠的朱鹮与白鹭齐飞；登上蒹葭岛竹楼还可品尝德清流传千年的“甜茶—咸烘豆茶—清茶”特色三道茶。",
+      "intro_long_en": "Just 15 minutes from Deqing High-Speed Railway Station, Xiazhu Lake National Wetland Park weaves excursion boats through a serene maze of over 600 reed-fringed islets. Visitors step ashore on Crested Ibis Island—a flagship conservation sanctuary for the once-critically-endangered pink-winged bird—and sample Deqing's traditional sweet-and-savory three-course smoked-soybean tea.",
+      "visit_minutes": 180,
+      "best_time_zh": "3-4月油菜花满岛金黄、10-12月芦花飞雪与候鸟越冬期最美；极其适合返程去德清高铁站前顺游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_xinshi_ancient_town",
+      "city": "moganshan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "新市古镇",
+      "name_en": "Xinshi Ancient Water Town",
+      "aliases_zh": [
+        "德清新市古镇",
+        "仙潭新市"
+      ],
+      "aliases_en": [
+        "Xinshi Water Town Deqing"
+      ],
+      "address_zh": "浙江省湖州市德清县新市镇西河口街（德清东部水乡，距德清高铁站约30-35分钟车程）",
+      "address_en": "Xihekou St, Xinshi Town, Deqing County, Huzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.deqing.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.deqing.gov.cn/",
+      "sources": [
+        "https://www.deqing.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可从德清高铁站乘202路公交或打车直达；与莫干山竹海分处德清县东西两端，建议单独留半天体验水乡反差。",
+      "subcategory": "history",
+      "hours_zh": "古镇水街24小时免费开放；内部文史馆与名人故居通常08:30-16:30开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "全开放免费江南水乡古镇，免门票免预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "免门票、少商业喧嚣的原生态京杭运河支流江南水乡，保存36弄72桥明清骑楼河埠与…",
+      "intro_short_en": "An uncrowded, admission-free Jiangnan canal town in eastern Deqing with Qing-era watersid…",
+      "intro_long_zh": "位于德清县东部京杭大运河水网腹地，拥有一千七百余年建镇史，电影《林家铺子》《蚕花姑娘》曾在此实景拍摄。西河口老街完整保留了临河骑楼长廊、驳岸石雕河埠头与驾仙桥、太平桥等明清古石桥群；清晨在临河老茶馆花十几元吃一块滚烫流油的“新市方糕/茶糕”配一碗酥烂浓香的新市酱羊肉面，满眼皆是真实的江南慢生活。",
+      "intro_long_en": "For travelers seeking an authentic Jiangnan water town without heavy crowds or entry gates, 1,700-year-old Xinshi in eastern Deqing offers free access to covered Qing-dynasty canal arcades, carved stone mooring steps, and arched bridges—best enjoyed over a steaming morning bowl of Xinshi braised mutton noodles and savory pork-filled sticky-rice tea cakes.",
+      "visit_minutes": 150,
+      "best_time_zh": "清晨07:30-10:30吃早市茶糕羊肉面、看水巷晨雾生活气息最浓",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_moganshan_yucun_cultural_market",
+      "city": "moganshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "庾村文化市集（莫干山民国风情小镇广场）",
+      "name_en": "Yucun Cultural Market & Republic-Era Town Square",
+      "aliases_zh": [
+        "庾村广场",
+        "庾村1932",
+        "莫干山民国风情街"
+      ],
+      "aliases_en": [
+        "Yucun Village Square",
+        "Yucun 1932 Cultural Block"
+      ],
+      "address_zh": "浙江省湖州市德清县莫干山镇黄郛西路48号（莫干山脚核心小镇中心）",
+      "address_en": "48 West Huangfu Rd, Moganshan Town, Deqing County, Huzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "德清县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.deqing.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.deqing.gov.cn/",
+      "sources": [
+        "https://www.deqing.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "莫干山老车站纪念馆就在庾村主街旁（免费参观），与莫干山旅游集散换乘中心相距仅数分钟车程。",
+      "subcategory": "street",
+      "hours_zh": "街区广场全天24小时免费开放（精品咖啡馆、窑烤面包房与美术馆多在09:30-20:30营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "全开放式小镇街区，免门票免预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "莫干山脚梧桐掩映的1930年代蚕种场活化文创小镇",
+      "intro_short_en": "A leafy 1930s Republic-era village square at the foot of Mount Mogan filled with plane tr…",
+      "intro_long_zh": "位于莫干山脚主镇中心，源于20世纪30年代黄郛先生在此兴办乡村建设与蚕种场的历史建筑群。两排高大法国梧桐夹道延伸，红砖钟楼广场白鸽起落，旧蚕种场厂房被巧妙改造为自行车主题餐厅、柴火窑烤酸种面包工坊、精品手冲咖啡馆、陶艺设计买手店与莫干山老车站展馆，是山上山下所有洋家乐住客午后漫步、骑行歇脚的社交客厅。",
+      "intro_long_en": "Anchored by a 1930s red-brick clocktower and historic silkworm-breeding halls shaded by towering plane trees, Yucun Cultural Market serves as the laid-back social heart of Moganshan. Converted heritage buildings house wood-fired sourdough bakeries, bicycle-themed bistros, specialty coffee roasters, and ceramic studios popular with Shanghai's international weekend crowd.",
+      "visit_minutes": 120,
+      "best_time_zh": "午后14:30-17:30在梧桐树荫下喝手冲咖啡，周末常有户外手作市集",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB45 120a new-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

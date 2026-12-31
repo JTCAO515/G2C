@@ -272,6 +272,357 @@
       }
     },
     {
+      "id": "pl_ganzhou_ganzhou_fantawild_oriental_heritage",
+      "city": "ganzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "赣州方特东方欲晓主题公园（球幕飞行影院与大型高科技演艺乐园）",
+      "name_en": "Ganzhou Fantawild Glorious Orient Theme Park (Dome Flying Theatre & Shows)",
+      "aliases_zh": [
+        "赣州方特主题乐园"
+      ],
+      "aliases_en": [
+        "Fantawild Ganzhou Theme Park"
+      ],
+      "address_zh": "江西省赣州市章贡区水西镇方特大道片区（赣州方特东方欲晓）",
+      "address_en": "Fantawild Avenue, Shuixi Town, Zhanggong District, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/travel/20210517/C961109C71C00001FF681EE0101E1332/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "入园后建议先下载“方特旅游”官方App查看当日各大型室内剧场演艺的实时排期场次。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "一票畅玩巨型球幕影院《飞翔》、旋转剧场演艺与夜场烟花秀的主题乐园",
+      "intro_short_en": "High-tech theme park with 'Fly' dome cinema, revolving indoor stages & night shows.",
+      "intro_long_zh": "位于赣州市章贡区水西片区的赣州方特东方欲晓主题公园，融合巨型悬挂球幕飞行影院《飞翔》、大型室内实景与AR剧场演艺、近代上海十里洋场与北平街景复原街区及过山车游乐项目，节庆夜场并推出无人机光影烟花秀。",
+      "intro_long_en": "Situated in Shuixi Town of Zhanggong District, Ganzhou Fantawild Theme Park combines the giant suspended dome flying cinema 'Fly', revolving multi-set indoor theatrical productions, early-20th-century heritage streetscapes, thrill coasters, and seasonal nighttime drone-and-fireworks spectacles under an all-inclusive ticket.",
+      "booking": "recommended",
+      "booking_channel_zh": "“方特旅游”官方App/小程序或园区售票处实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_grand_theatre",
+      "city": "ganzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "赣州大剧院（赣南采茶戏与高雅演艺中心）",
+      "name_en": "Ganzhou Grand Theatre (Gannan Tea-Picking Opera & Performing Arts Center)",
+      "aliases_zh": [
+        "赣州市文化艺术中心大剧院"
+      ],
+      "aliases_en": [
+        "Ganzhou Municipal Grand Theater"
+      ],
+      "address_zh": "江西省赣州市章贡区章江新区长征大道文化艺术中心片区（赣州大剧院）",
+      "address_en": "Changzheng Avenue Cultural Arts Center Area, Zhangjiang New Area, Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/gzxx/202611/t20261111_967617.html",
+        "https://www.gzsrmyy.com/hzfw"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大型售票专业剧院，常演交响乐、话剧与歌舞剧，购票与场次以剧院官方排期为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "赣南最高规格现代表演艺术殿堂，常演国家级非遗赣南采茶戏与音乐会",
+      "intro_short_en": "Ganzhou's premier performing-arts theatre staging National ICH Gannan Tea-Picking Opera.",
+      "intro_long_zh": "坐落于章江新区文化广场旁的赣州大剧院，是赣南地区核心公共高雅演艺场馆，不仅引进国内外交响音乐会与精品舞剧，更是国家级非物质文化遗产“赣南采茶戏”（矮子步、单袖筒、扇子花绝活）大型精品剧目展演的首席舞台。",
+      "intro_long_en": "Located beside Cultural Plaza in Zhangjiang New Area, Ganzhou Grand Theatre is southern Jiangxi's flagship performing-arts venue—hosting touring symphony orchestras, dance dramas, and major productions of National ICH Gannan Tea-Picking Opera famed for its lively fan-and-sleeve choreography.",
+      "booking": "required",
+      "booking_channel_zh": "赣州大剧院官方票务公众号或剧院售票厅按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_mixc_mall",
+      "city": "ganzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "赣州华润万象城",
+      "name_en": "The MixC Ganzhou",
+      "aliases_zh": [
+        "赣州万象城"
+      ],
+      "aliases_en": [
+        "China Resources MixC Ganzhou"
+      ],
+      "address_zh": "江西省赣州市章贡区章江新区登峰大道核心商圈（赣州华润万象城）",
+      "address_en": "Dengfeng Avenue CBD, Zhangjiang New Area, Zhanggong District, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/bsskxw/202607/d36e053e3d934d059c1b12c7f0284b67.shtml",
+        "https://www.gzsrmyy.com/hzfw"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "紧邻章江新区星级酒店群与赣州市博物馆（新馆），适合博物馆参观后步行或短途打车前往。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "赣南区域旗舰级高端购物中心，汇聚众多国际品牌首店与精品商超",
+      "intro_short_en": "Southern Jiangxi's premier modern shopping complex in Zhangjiang New Area CBD.",
+      "intro_long_zh": "坐落于赣州市章贡区章江新区核心中轴的赣州华润万象城，是赣粤闽湘四省交界区域最具代表性的现代化商业地标，集结众多国内外知名时尚零售首店、户外生活装备、高品质生鲜特产超市及礼宾客户服务台。",
+      "intro_long_en": "Anchoring the Zhangjiang New Area CBD in Zhanggong District, The MixC Ganzhou is southern Jiangxi's flagship contemporary shopping mall, hosting international fashion and lifestyle brands, outdoor outfitters, a premium supermarket carrying local specialties, and concierge guest services.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_peoples_hospital",
+      "city": "ganzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "赣州市人民医院（南方医院赣州医院·三级甲等公立医院导航）",
+      "name_en": "Ganzhou People's Hospital (Nanfang Hospital Ganzhou · Grade-3A Navigation)",
+      "aliases_zh": [
+        "南方医科大学南方医院赣州医院",
+        "赣州市人民医院南院（梅关院区）与北院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Ganzhou (National Regional Medical Center)"
+      ],
+      "address_zh": "江西省赣州市章贡区梅关大道16号（南院主院区）及红旗大道北院区",
+      "address_en": "No. 16 Meiguan Avenue (South Main Campus) & Hongqi Ave North Campus, Zhanggong, Ganzhou",
+      "address_source": "official",
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gzsrmyy.com/hzfw",
+      "sources": [
+        "https://www.gzsrmyy.com/hzfw",
+        "https://rjxq.ganzhou.gov.cn/rjxqxxgk/c114023/202507/f0676472971f429da3a0b2730ab0171c.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院位置与急诊挂号指引，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家区域医疗中心共建公立三甲综合医院门急诊导航（急救直拨120）",
+      "intro_short_en": "National Regional Medical Center Grade-3A public hospital in Ganzhou; dial 120.",
+      "intro_long_zh": "赣州市人民医院（南方医科大学南方医院赣州医院）为国家区域医疗中心建设单位及公立三级甲等综合医院，章江新区梅关大道16号南院主院区与老城红旗大道北院区均设急诊救治通道。外籍旅客请携护照挂号，紧急救护直拨120。",
+      "intro_long_en": "Co-built with Nanfang Hospital as a National Regional Medical Center, Ganzhou People's Hospital is a premier Grade-3A public general hospital operating its modern South Main Campus at No. 16 Meiguan Avenue (Zhangjiang CBD) and North Campus near the historic Song City. Present a passport to register; dial 120 in emergencies.",
+      "services_zh": "国家区域医疗中心公立三甲医院（南北双院区）24小时急诊与门诊挂号导航（急救120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_shanshan_outlets",
+      "city": "ganzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "赣州杉杉奥特莱斯购物广场",
+      "name_en": "Ganzhou Shanshan Outlets Plaza",
+      "aliases_zh": [
+        "赣州杉杉奥莱"
+      ],
+      "aliases_en": [
+        "Shanshan Outlet Mall Ganzhou"
+      ],
+      "address_zh": "江西省赣州市章贡区沙河大道片区（赣州杉杉奥特莱斯购物广场）",
+      "address_en": "Shahe Avenue Area, Zhanggong District, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://dzswgf.mofcom.gov.cn/news/123/2026/3/1772690638882.html",
+        "https://swj.ganzhou.gov.cn/gzsswj/bsskxw/202607/d36e053e3d934d059c1b12c7f0284b67.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "场内顾客服务中心提供临时包裹寄存与童车借用，具体营业时间以商场当季公告为准。",
+      "subcategory": "outlets",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "赣南大型名品折扣奥特莱斯广场，主打国际运动户外与时尚品牌折扣",
+      "intro_short_en": "Large designer & sportswear outlet shopping plaza in Zhanggong District, Ganzhou.",
+      "intro_long_zh": "赣州杉杉奥特莱斯购物广场位于章贡区沙河片区，采用开放式街区与室内动线结合设计，汇聚两百余家国际国内名品、专业户外运动装备及休闲餐饮门店，是赣州市商务部门重点联动的区域性商旅消费目的地。",
+      "intro_long_en": "Located in Zhanggong District, Ganzhou Shanshan Outlets Plaza combines open-air promenades with indoor retail galleries featuring over 200 international and domestic fashion, sportswear, and outdoor gear brands at year-round outlet discounts—popular with weekend HSR visitors from Shenzhen and Hong Kong.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_songcheng_navel_orange_ich_market",
+      "city": "ganzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "江南宋城宋潮文创与赣南脐橙客家非遗特产市集（四贤坊—军门楼街区）",
+      "name_en": "Jiangnan Song City Cultural Creative & Gannan Navel Orange Specialty Quarter",
+      "aliases_zh": [
+        "江南宋城非遗文创街",
+        "赣州好礼与赣南脐橙伴手礼专营区"
+      ],
+      "aliases_en": [
+        "Ganzhou Song-Dynasty Creative & Hakka Specialty Street"
+      ],
+      "address_zh": "江西省赣州市章贡区江南宋城历史文化旅游区四贤坊至军门楼商业片区",
+      "address_en": "Sixianfang to Junmenlou Quarter, Jiangnan Song City Historic Zone, Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/bsskxw/202607/d36e053e3d934d059c1b12c7f0284b67.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "每年11月至次年1月为赣南鲜脐橙官方开采上市季；跨国离境旅客建议选购深加工脐橙糕或南酸枣糕替代鲜果。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江南宋城核心国风文创街区，展销宋城主题文创、客家手作与赣南脐橙手信",
+      "intro_short_en": "Song-style creative retail quarter offering Ganzhou heritage gifts & navel-orange treats.",
+      "intro_long_zh": "位于章贡老城江南宋城历史文化旅游区核心带的四贤坊—军门楼文创街区，串联宋代城墙与古浮桥动线，集结“宋城有礼”文创空间、赣南客家擂茶及齐云山南酸枣糕、赣南脐橙酥等国家地理标志深加工礼盒专营店。",
+      "intro_long_en": "Connecting the Song Dynasty City Wall and Ancient Pontoon Bridge in old Zhanggong District, the Sixianfang-Junmenlou retail quarter curates Song-inspired museum gifts, Hakka bamboo and pewter crafts, Qiyunshan wild-jujube cakes, and Gannan navel-orange pastries.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_songcheng_visitor_center",
+      "city": "ganzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "江南宋城历史文化旅游区官方游客中心（郁孤台/四贤坊咨询与行李寄存）",
+      "name_en": "Jiangnan Song City Historic Cultural Zone Official Visitor & Luggage Center",
+      "aliases_zh": [
+        "江南宋城游客服务中心"
+      ],
+      "aliases_en": [
+        "Ganzhou Song City Visitor Information & Storage Desk"
+      ],
+      "address_zh": "江西省赣州市章贡区建春门至四贤坊江南宋城核心入口游客服务中心",
+      "address_en": "Sixianfang & Jianchunmen Core Entrance, Jiangnan Song City Zone, Zhanggong, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/bsskxw/202607/d36e053e3d934d059c1b12c7f0284b67.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "江南宋城街区、古浮桥与古城墙主体免费开放，非常适合在此寄存行李后开展2–3小时深度宋韵Citywalk。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "串联宋城墙、八境台与古浮桥的江南宋城官方游客导览与行李寄存驿站",
+      "intro_short_en": "Official visitor & luggage station for walking tours of Ganzhou's Song Dynasty old town.",
+      "intro_long_zh": "江南宋城历史文化旅游区核心景区群集中在章贡老城2平方公里步行圈内，官方游客中心面向自由行旅客提供宋城徒步动线导览、人工及语音讲解预约、雨伞童车便民借用及随身行李暂存服务，方便退房后轻装漫游古浮桥与宋城墙。",
+      "intro_long_en": "Serving the walkable historic core linking Ganzhou's Song Dynasty City Wall, Bajing Pavilion, Ancient Pontoon Bridge, and Fushougou Drainage Museum, this official visitor center provides walking maps, guided-tour bookings, umbrella/stroller loans, and daytime luggage storage.",
+      "services_zh": "江南宋城徒步导览咨询、官方讲解预约、随身行李便民暂存与雨具轮椅应急借用",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_ganzhou_ganzhou_w21r_psbhall",
       "city": "ganzhou",
       "category": "service",
@@ -558,6 +909,416 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_anyuan",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "安远县迎宾馆",
+      "name_en": "Anyuan Guesthouse",
+      "aliases_zh": [
+        "安远迎宾馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "安远县欣山镇濂江路66号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "安远县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103375/202012/9358f63489d6480ab33613951bc5a091.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市级资料分别列赣菜名店与客家美食旅游旗舰店。",
+      "intro_short_en": "Local listings identify this venue for both Jiangxi and Hakka dining.",
+      "intro_long_zh": "安远县迎宾馆列入2021年百佳赣菜名店名单，2020年赣州客家美食旅游旗舰店名单也有列名。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Anyuan Guesthouse appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants and the 2020 Ganzhou Hakka dining list. Check the current location and opening status.",
+      "cuisine_zh": "客家菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_caishen",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "章贡区小财神餐厅",
+      "name_en": "Xiaocaishen Restaurant",
+      "aliases_zh": [
+        "小财神餐厅"
+      ],
+      "aliases_en": [],
+      "address_zh": "章贡区章江北大道滨江西苑1号楼一层店",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103375/202012/9358f63489d6480ab33613951bc5a091.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "列入赣菜名店与赣州客家美食旅游旗舰店两份名单。",
+      "intro_short_en": "Two local lists identify the venue for Jiangxi and Hakka dining.",
+      "intro_long_zh": "章贡区小财神餐厅列入2021年百佳赣菜名店名单，2020年赣州客家美食旅游旗舰店名单也有列名。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Xiaocaishen Restaurant appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants and the 2020 Ganzhou Hakka dining list. Check the current location and opening status.",
+      "cuisine_zh": "客家菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_ganlong",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "赣龙大酒店",
+      "name_en": "Ganlong Hotel",
+      "aliases_zh": [
+        "赣龙大酒店（红旗大道）"
+      ],
+      "aliases_en": [],
+      "address_zh": "章贡区红旗大道50号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市商务局2021年名单列章贡区赣龙大酒店。",
+      "intro_short_en": "The 2021 Jiangxi dining list includes Ganlong in Zhanggong.",
+      "intro_long_zh": "赣龙大酒店列入2021年百佳赣菜名店名单。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Ganlong Hotel appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants. Check the current location and opening status.",
+      "cuisine_zh": "赣菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_huangchu",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "赣州皇厨酒店",
+      "name_en": "Ganzhou Huangchu Hotel",
+      "aliases_zh": [
+        "皇厨酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "章贡区文明大道8号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "赣州市商务局2021年百佳赣菜名店名单列此店。",
+      "intro_short_en": "The 2021 Jiangxi dining list identifies this venue in Zhanggong.",
+      "intro_long_zh": "赣州皇厨酒店列入2021年百佳赣菜名店名单。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Ganzhou Huangchu Hotel appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants. Check the current location and opening status.",
+      "cuisine_zh": "赣菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_pinluyuan",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "兴国县品禄园酒店",
+      "name_en": "Pinluyuan Hotel Xingguo",
+      "aliases_zh": [
+        "品禄园酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "兴国县潋江镇潋江大道21号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "兴国县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "兴国县潋江镇的餐饮点，列入2021年百佳赣菜名店。",
+      "intro_short_en": "The 2021 Jiangxi dining list places Pinluyuan in Lianjiang town.",
+      "intro_long_zh": "兴国县品禄园酒店列入2021年百佳赣菜名店名单。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Pinluyuan Hotel Xingguo appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants. Check the current location and opening status.",
+      "cuisine_zh": "赣菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_rongsheng",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "全南县荣胜园",
+      "name_en": "Rongshengyuan Quannan",
+      "aliases_zh": [
+        "荣胜园"
+      ],
+      "aliases_en": [],
+      "address_zh": "全南县全南印象项目21号楼",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "全南县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市商务局2021年名单以全南印象项目楼号定位。",
+      "intro_short_en": "The 2021 Jiangxi dining list identifies the building in Quannan Impression.",
+      "intro_long_zh": "全南县荣胜园列入2021年百佳赣菜名店名单。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Rongshengyuan Quannan appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants. Check the current location and opening status.",
+      "cuisine_zh": "赣菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_w41f_ruijin",
+      "city": "ganzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "瑞金宾馆",
+      "name_en": "Ruijin Hotel",
+      "aliases_zh": [
+        "瑞金宾馆（东升街）"
+      ],
+      "aliases_en": [],
+      "address_zh": "瑞金市象湖镇东升街100号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "瑞金市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml",
+      "sources": [
+        "https://swj.ganzhou.gov.cn/gzsswj/c103283/202111/319e13da5b8c4527b3b611cd22e4520f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "地点按官方名单或文旅介绍，营业及菜单须临行确认。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市商务局名单列瑞金宾馆为百佳赣菜名店之一。",
+      "intro_short_en": "The city list includes Ruijin Hotel among the Jiangxi dining venues.",
+      "intro_long_zh": "瑞金宾馆列入2021年百佳赣菜名店名单。出发前请确认当前地址及营业情况。",
+      "intro_long_en": "Ruijin Hotel appears in the 2021 百佳赣菜名店 list of Jiangxi restaurants. Check the current location and opening status.",
+      "cuisine_zh": "赣菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_ganzhou_ganzhou_west_hsr_transfer_service",
+      "city": "ganzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "赣州西站综合客运枢纽旅客换乘与便民行李服务中心",
+      "name_en": "Ganzhou West HSR Integrated Passenger Transfer & Luggage Service Center",
+      "aliases_zh": [
+        "赣州西站旅游集散与便民寄存服务台"
+      ],
+      "aliases_en": [
+        "Ganzhou West HSR Tourist Shuttle & Locker Hub"
+      ],
+      "address_zh": "江西省赣州市赣州经济技术开发区凤岗镇赣州西站综合客运枢纽换乘层",
+      "address_en": "Integrated Transport Hub Concourse, Ganzhou West HSR Station, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://swj.ganzhou.gov.cn/gzsswj/bsskxw/202607/d36e053e3d934d059c1b12c7f0284b67.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "赣州西站与赣州黄金机场同处城西凤岗片区（车程仅约10分钟），适合空铁联运旅客快速中转。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "赣深高铁赣州西站公铁无缝换乘大厅，提供自助行李寄存与宋城旅游专线",
+      "intro_short_en": "Seamless bus-transfer concourse & baggage lockers at Ganzhou West HSR Station.",
+      "intro_long_zh": "依托京港高铁昌赣段与赣深段核心枢纽赣州西站建设的综合客运换乘大厅，距赣州黄金机场极近，站内布设旅客综合服务台、便民自助行李寄存柜以及直达江南宋城历史文化街区、章江新区及瑞金等县域的官方客运接驳线。",
+      "intro_long_en": "Built into the arrivals complex of Ganzhou West High-Speed Railway Station (~2 hours by direct bullet train from Shenzhen North and Hong Kong West Kowloon), this integrated passenger hub offers self-service luggage lockers, tourist inquiry desks, and express bus connections to Jiangnan Song City and neighboring counties.",
+      "services_zh": "高铁出站层自助行李寄存、江南宋城公交快线换乘、县域旅游客运接驳与旅客问询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
       }
     },
     {

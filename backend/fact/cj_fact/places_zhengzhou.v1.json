@@ -1090,7 +1090,18 @@
         "Triple-check whether your ticket says Zhengzhou East (郑州东) or downtown Zhengzhou (郑州)—they are ~25–30 min apart on Metro Line 1.",
         "Bring your original passport for e-gates or staffed lanes and arrive 40+ min early at this massive terminal."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.7601,
+          "lng": 113.773
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8070777",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1372,7 +1383,18 @@
         "Follow signs to West Square after disembarking to reach Metro Lines 1 & 10 smoothly.",
         "Most long-distance G-trains use Zhengzhou East instead—always verify station names and carry your original passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.7478,
+          "lng": 113.654
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q846763",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1841,6 +1863,398 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w29a_bojin",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "郑州博金书画艺术博物馆",
+      "name_en": "Zhengzhou Bojin Calligraphy and Painting Museum",
+      "aliases_zh": [
+        "博金艺术馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "郑州市南阳路134号博金商贸城六楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "惠济区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "商贸城六楼的书画艺术场馆。",
+      "intro_short_en": "A calligraphy and painting museum on floor six of Bojin Trade City.",
+      "intro_long_zh": "商贸城六楼的书画艺术场馆。馆内另有艺术长廊与画室，曾名博金艺术馆。",
+      "intro_long_en": "A calligraphy and painting museum on floor six of Bojin Trade City. Formerly Bojin Art Gallery, it also houses an art corridor and studio.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w29a_crystal",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "郑州晶石造器博物馆",
+      "name_en": "Zhengzhou Crystal Craft Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市管城回族区文德路鼎盛街黄金珠宝园E2号楼5层",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "管城回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "以水晶器物为主的专题馆。",
+      "intro_short_en": "A museum of crafted crystal objects.",
+      "intro_long_zh": "以水晶器物为主的专题馆。按黄金珠宝园E2号楼五层定位，展览包括生活器与礼乐器。",
+      "intro_long_en": "A museum of crafted crystal objects. Find floor five of E2 in the jewellery park for household and ritual objects.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w29a_hakka",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "郑州瞻世客家文化博物馆",
+      "name_en": "Zhengzhou Zhanshi Hakka Culture Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市管城回族区东大街与西大街交叉口向东100米福华大厦西门北侧",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "管城回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "以客家寻根中原为主题的展馆。",
+      "intro_short_en": "A museum tracing Hakka roots in the Central Plains.",
+      "intro_long_zh": "以客家寻根中原为主题的展馆。展厅陈列客家家具、瓷器和契书，按福华大厦西门北侧定位。",
+      "intro_long_en": "A museum tracing Hakka roots in the Central Plains. Find Hakka furniture, ceramics and deeds just north of Fuhua’s west entrance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w29a_silk",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "郑州市丝路文化博物馆",
+      "name_en": "Zhengzhou Silk Road Culture Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市管城回族区文德路鼎盛街商都双创基地E2号楼一层大厅",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "管城回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "商都双创基地的丝路文化展馆。",
+      "intro_short_en": "A Silk Road museum at the Shangdu innovation base.",
+      "intro_long_zh": "商都双创基地的丝路文化展馆。馆内呈现海陆丝路与万里茶道，可按一层大厅找馆。",
+      "intro_long_en": "A Silk Road museum at the Shangdu innovation base. The first-floor hall covers land and sea routes and the tea trade.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w29a_timber",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "郑州红木文化博物馆",
+      "name_en": "Zhengzhou Hardwood Culture Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市管城回族区未来路401号（未来路商城路交叉口东南角）",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "管城回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郑州木作与家具主题展馆。",
+      "intro_short_en": "A museum of woodworking and furniture in Zhengzhou.",
+      "intro_long_zh": "郑州木作与家具主题展馆。展陈涵盖榫卯结构与明清家具，活动另查。",
+      "intro_long_en": "A museum of woodworking and furniture in Zhengzhou. Displays cover mortise and tenon joints and Ming and Qing furniture.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w29a_zhenghong",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "正弘博物馆",
+      "name_en": "Zhenghong Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市惠济区迎宾路16号院99号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "惠济区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "惠济区的非国有博物馆。",
+      "intro_short_en": "A non-state museum in Huiji District.",
+      "intro_long_zh": "惠济区的非国有博物馆。展览方向涵盖艺术、历史与人文，按迎宾路院内门牌识别。",
+      "intro_long_en": "A non-state museum in Huiji District. The museum covers art, history and culture. Check the building number inside the compound.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w88f_hongyuanzhai",
+      "city": "zhengzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "鸿源斋清真豫菜",
+      "name_en": "Hongyuanzhai Henan Cuisine",
+      "aliases_zh": [
+        "鸿源斋（毛庄）"
+      ],
+      "aliases_en": [],
+      "address_zh": "惠济区开元路金河路毛庄2号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "惠济区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhengzhou.gov.cn/view423/8531197.jhtml",
+      "sources": [
+        "https://www.zhengzhou.gov.cn/view423/8531197.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "核对地点名称及当前服务。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郑州惠济线路列毛庄地址和地铁毛庄站A口。",
+      "intro_short_en": "The Huiji guide lists the Maozhuang address and metro exit A.",
+      "intro_long_zh": "郑州惠济线路列毛庄地址和地铁毛庄站A口。出发前请核对现场开放及服务条件。",
+      "intro_long_en": "The Huiji guide lists No. 2 Maozhuang, Kaiyuan Road and Jinhe Road, 500 metres on foot from Maozhuang Station Exit A. Confirm current operation and dietary requirements.",
+      "cuisine_zh": "豫菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w88f_tieniu",
+      "city": "zhengzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "铁牛黄河大鲤鱼",
+      "name_en": "Tieniu Yellow River Carp",
+      "aliases_zh": [
+        "铁牛黄河大鲤鱼（后六村）"
+      ],
+      "aliases_en": [],
+      "address_zh": "惠济区后六村16号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "惠济区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhengzhou.gov.cn/view423/8531197.jhtml",
+      "sources": [
+        "https://www.zhengzhou.gov.cn/view423/8531197.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "核对地点名称及当前服务。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "惠济美食线路列此处及张氏黄河大鲤鱼制作技艺。",
+      "intro_short_en": "The Huiji itinerary links this address to Yellow River carp cooking.",
+      "intro_long_zh": "惠济美食线路列此处及张氏黄河大鲤鱼制作技艺。出发前请核对现场开放及服务条件。",
+      "intro_long_en": "The Huiji guide lists Tieniu at No. 16 Houliu Village and describes the Zhang family’s Yellow River carp cooking technique. Confirm current service.",
+      "cuisine_zh": "黄河鲤鱼",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {

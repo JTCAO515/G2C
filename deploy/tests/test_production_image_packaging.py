@@ -57,7 +57,13 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         p.relative_to(ROOT).as_posix()
         for p in (ROOT / 'knowledge' / 'places').glob('*.v1.json')
     )
-    assert len(expected_place_packs) >= 100
+    assert len(expected_place_packs) >= 125
+
+    expected_place_i18n = sorted(
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / 'knowledge' / 'places' / 'i18n').glob('*.v1.json')
+    )
+    assert len(expected_place_i18n) == 24
 
     required_files = [
         'contracts/ui/AnswerBlock-v2.schema.json',
@@ -66,6 +72,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         'knowledge/attractions/booking-rules.v1.json',
         'backend/cj_api/geo_data/gbt2260_catalog.v1.json',
         *expected_place_packs,
+        *expected_place_i18n,
     ]
     for rel in required_files:
         exported_path = destination / rel
@@ -113,6 +120,10 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         and 'knowledge/places/city-boxes.amap.json' in step
         for step in copy_steps
     ), 'Dockerfile must COPY knowledge/places/*.v1.json and knowledge/places/city-boxes.amap.json'
+    assert any(
+        step.startswith('COPY ') and 'knowledge/places/i18n/*.v1.json' in step
+        for step in copy_steps
+    ), 'Dockerfile must COPY knowledge/places/i18n/*.v1.json'
     assert any(
         step.startswith('COPY ') and 'knowledge/attractions/booking-rules.v1.json' in step
         for step in copy_steps
@@ -229,8 +240,10 @@ validator = ab.get_answer_block_v2_validator()
 assert validator is not None
 
 registry = geo.CanonicalGeoRegistry.load_default()
-assert len(registry.city_keys) >= 98
-assert registry.entity_count >= 1629
+assert len(registry.city_keys) >= 123
+assert registry.entity_count >= 3438
+i18n_sidecars = sorted((root / 'knowledge' / 'places' / 'i18n').glob('*.v1.json'))
+assert len(i18n_sidecars) == 24, f'expected 24 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
 assert len(gate.venues) == 30
@@ -242,8 +255,8 @@ catalog = resolver.get_geo_catalog()
 assert len(catalog['cities']) >= 300
 
 tier1 = planner.get_tier1_catalog()
-assert len(tier1.city_keys) >= 98
-assert tier1.registry.entity_count >= 1629
+assert len(tier1.city_keys) >= 123
+assert tier1.registry.entity_count >= 3438
 assert tier1.get('pl_bj_gugong') is not None
 
 thumb_reg = ab.get_default_place_thumb_registry()

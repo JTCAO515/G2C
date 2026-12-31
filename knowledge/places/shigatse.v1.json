@@ -604,6 +604,508 @@
       }
     },
     {
+      "id": "pl_rkz_shigatse_everest_north_gate_visitor_center",
+      "city": "shigatse",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "珠峰景区北大门游客服务中心与扎西宗环保观光车换乘中心",
+      "name_en": "Mount Everest North Gate Visitor Center & Zhaxizong Eco-Bus Hub",
+      "aliases_zh": [
+        "定日扎果乡珠峰北大门游客中心",
+        "扎西宗观光车换乘中心"
+      ],
+      "aliases_en": [
+        "Qomolangma North Gate Visitor & Eco-Shuttle Transfer Center"
+      ],
+      "address_zh": "西藏自治区日喀则市定日县扎果乡（北大门游客服务中心）及扎西宗乡（观光车换乘中心）",
+      "address_en": "Zhaguo Township (North Gate Visitor Center) & Zhaxizong Township (Eco-Bus Hub), Tingri, Shigatse",
+      "address_source": null,
+      "district_zh": "定日县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202408/c00_31756701.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "前往珠峰景区的北大门及扎西宗换乘服务站，海拔逾4200米请注意保暖防风并随身携带证件。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "定日扎果乡珠峰北大门票务证件核验与扎西宗环保观光车换乘枢纽",
+      "intro_short_en": "Mandatory Everest North Gate permit/ticket desk and Zhaxizong eco-bus transfer hub.",
+      "intro_long_zh": "前往珠峰大本营观景区实行严格生态交通管理：游客须先在定日县扎果乡珠峰景区北大门游客服务中心办理门票购验与涉外入藏证件查验，再于扎西宗乡观光车换乘中心统一换乘景区新能源环保观光车前往绒布寺及大本营观景片区，中心配套高原休整与咨询服务。",
+      "intro_long_en": "All travelers bound for Mount Everest Base Camp must clear tickets and Tibet/border permits at the North Gate Visitor Center in Zhaguo Township, Tingri County, and transfer to mandatory electric eco-shuttle buses at the Zhaxizong Interchange Center before ascending toward Rongbuk.",
+      "services_zh": "珠峰景区实名购验票、涉外证件查验、新能源环保观光车统一换乘与高原游客休整服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_gyantse_carpet_factory",
+      "city": "shigatse",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西藏自治区江孜地毯厂（国家级非遗江孜卡垫生产性保护示范基地）",
+      "name_en": "Gyantse Carpet Factory (National ICH Tibetan Khaden Rug Base)",
+      "aliases_zh": [
+        "江孜卡垫厂",
+        "江孜藏毯非遗织造工坊"
+      ],
+      "aliases_en": [
+        "Gyantse Tibetan Rug & Khaden Workshop"
+      ],
+      "address_zh": "西藏自治区日喀则市江孜县江孜镇传统卡垫织造基地片区",
+      "address_en": "Gyantse Town Traditional Khaden Weaving Base, Gyantse County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "江孜县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/preview/special/3415/3423/201202/t20120206_228910.html",
+        "https://www.ihchina.cn/project_details/14290/",
+        "https://www.shanghai.gov.cn/nw15343/20260813/6442dd8513264f59b0d6f1789411ffb2.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大型羊毛藏毯分量较重，建议确认工厂合规国内/国际快递渠道寄送。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗江孜卡垫生产性保护基地，展销纯羊毛手工藏毯与氆氇",
+      "intro_short_en": "National ICH Gyantse Khaden rug production base offering handwoven Tibetan wool carpets.",
+      "intro_long_zh": "江孜素有西藏“卡垫之乡”美誉，“藏族邦典、卡垫织造技艺”列入首批国家级非物质文化遗产名录。西藏自治区江孜地毯厂作为文旅部认定的国家级非遗生产性保护示范基地，完整保留高原纯羊毛纺线、植物与传统染色及穿杆结扣手工编织工艺，并提供正规藏毯与江孜氆氇定制邮寄。",
+      "intro_long_en": "Designated by China's Ministry of Culture and Tourism as a National Intangible Cultural Heritage Productive Protection Base, Gyantse Carpet Factory preserves centuries-old highland wool spinning and hand-knotted Tibetan Khaden rug weaving, offering authentic carpets and Pulu wool textiles.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_gyantse_imprint_show",
+      "city": "shigatse",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《江孜印迹》后藏历史文化史诗演艺",
+      "name_en": "Imprint of Gyantse Historical & Folk Epic Performance",
+      "aliases_zh": [
+        "江孜印迹实景与室内史诗剧"
+      ],
+      "aliases_en": [
+        "Gyantse Imprint Tibetan Stage Epic"
+      ],
+      "address_zh": "西藏自治区日喀则市江孜县演艺剧场/达玛场演艺区（以当季演出排期场地为准）",
+      "address_en": "Gyantse Performance Venue / Dama Ground, Gyantse County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "江孜县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/xz/201506/t20150616_791641.htm",
+        "https://paper.people.com.cn/zgcsb/html/2017-02/13/content_1750360.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "高原演艺具有鲜明季节性与节庆排期特征（集中于夏秋旅游旺季及达玛节期间），冬季多休演，请务必行前确认。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "上海援藏联合江孜打造的后藏民族歌舞与英雄城历史史诗演艺",
+      "intro_short_en": "Epic Tibetan dance-drama chronicling Gyantse's folk heritage and heroic history.",
+      "intro_long_zh": "由江孜县与上海援藏团队倾力打造的西藏首个县级大型史诗剧《江孜印迹》，通过《山的印迹》《光的印迹》《盛世的印迹》《英雄的印迹》等篇章，融汇后藏传统锅庄、达玛节民俗歌舞与江孜保卫战历史叙事，并升级推出室内剧场版以拓展旅游旺季驻场展演。",
+      "intro_long_en": "Co-created by Gyantse County and Shanghai aid-Tibet cultural teams, Imprint of Gyantse is a landmark Tsang-region stage epic weaving traditional harvest dances, Dama horse-festival folklore, and Gyantse's historic defense into a dramatic multi-chapter theatrical production.",
+      "booking": "recommended",
+      "booking_channel_zh": "江孜文旅官方渠道或接待旅行社提前确认当季排期购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_gyantse_visitor_lounge",
+      "city": "shigatse",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "江孜县游客服务中心（“江孜会客厅”综合文旅驿站）",
+      "name_en": "Gyantse Visitor Service Center ('Gyantse Living Room' Hub)",
+      "aliases_zh": [
+        "江孜会客厅",
+        "江孜老城区游客服务中心"
+      ],
+      "aliases_en": [
+        "Gyantse Tourist Information & Cultural Lounge"
+      ],
+      "address_zh": "西藏自治区日喀则市江孜县老城区入口游客服务中心（江孜会客厅）",
+      "address_en": "Old Town Gateway Visitor Service Center, Gyantse County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "江孜县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shanghai.gov.cn/nw15343/20260813/6442dd8513264f59b0d6f1789411ffb2.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "适合走拉萨—羊湖—江孜—日喀则南线包车的旅客在此中途休整并了解白居寺、宗山古堡游览动线。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "浦东援藏2026年升级的“江孜会客厅”老城区一站式游客服务中心",
+      "intro_short_en": "Upgraded 2026 'Gyantse Living Room' one-stop visitor service hub in Gyantse Old Town.",
+      "intro_long_zh": "位于拉萨经羊卓雍措前往日喀则必经的历史名城江孜老城区门户，2026年由上海浦东援藏项目将原游客服务中心焕新升级为“江孜会客厅”，一站式整合白居寺与宗山古堡游览咨询、高原旅途休憩补给及江孜氆氇非遗文化导览服务。",
+      "intro_long_en": "Positioned at the gateway to historic Gyantse along the classic Lhasa–Yamdrok–Shigatse overland corridor, this municipal visitor service center was upgraded in 2026 with Shanghai Pudong support into the 'Gyantse Living Room', offering sightseeing guidance, rest facilities, and cultural orientation.",
+      "services_zh": "江孜古城与白居寺游览咨询、拉日南线中途高原休整及公共文旅导览服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_lhatse_duixie_folk_show",
+      "city": "shigatse",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "拉孜堆谐（国家级非遗藏族踢踏舞）与珠峰文化旅游节民俗展演",
+      "name_en": "Lhatse Duixie (National ICH Tibetan Tap Dance) & Everest Cultural Shows",
+      "aliases_zh": [
+        "拉孜堆谐非遗展演",
+        "珠峰文化旅游节民族歌舞汇演"
+      ],
+      "aliases_en": [
+        "Lhatse Duixie Tibetan Tap-Dance & Zhamunen Lute Performance"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区公共文化演艺广场及拉孜县非遗展演点",
+      "address_en": "Samzhubze Public Cultural Stages & Lhatse ICH Performance Venues, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/13071/",
+        "https://wlt.xizang.gov.cn/xwzx_69/xydt/202203/t20220310_287666.html",
+        "https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2019/2016sejesschy_143848/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体惠民展演或节庆专场时间以日喀则市文旅局及现场接待通知为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "弹奏扎木念六弦琴踏节而歌的国家级非遗后藏“拉孜堆谐”歌舞展演",
+      "intro_short_en": "National ICH Lhatse Duixie Tibetan tap-dancing accompanied by six-stringed lutes.",
+      "intro_long_zh": "“拉孜堆谐”是流传于日喀则雅鲁藏布江流域的国家级非物质文化遗产，舞者怀抱扎木念（藏族六弦琴）边弹边唱、脚踏铿锵踢踏舞步，曾亮相亚洲文化嘉年华。在每年珠峰文化旅游节及日喀则桑珠孜区、拉孜县非遗文化惠民舞台上均可近距离观赏这一雪域艺术瑰宝。",
+      "intro_long_en": "Inscribed on China's National Intangible Cultural Heritage list, Lhatse Duixie combines rhythmic Tibetan tap-dancing with live six-stringed dramyin lute playing and singing, regularly showcased during the Mount Everest Cultural Tourism Festival and public cultural performances across Shigatse.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_lhatse_tibetan_knife_craft",
+      "city": "shigatse",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "日喀则拉孜藏刀国家级非遗传承工坊（严禁随身乘机乘车须快递）",
+      "name_en": "Lhatse Tibetan Knife National ICH Workshops (Mail-Only Safety Rule)",
+      "aliases_zh": [
+        "拉孜县藏刀制作技艺传习点",
+        "后藏拉孜手工银鞘藏刀"
+      ],
+      "aliases_en": [
+        "Lhatse Hand-Forged Tibetan Knife Craft Studios"
+      ],
+      "address_zh": "西藏自治区日喀则市拉孜县及桑珠孜区非遗手工艺展销片区",
+      "address_en": "Lhatse County & Samzhubze District ICH Handicraft Zone, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "拉孜县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xizang.gov.cn/ztzl_69/zzqjfyccr/202506/t20250606_482742.html",
+        "https://wlt.xizang.gov.cn/xwzx_69/xydt/202203/t20220310_287666.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "国际旅客特别提示：跨境国际快递通常禁寄刀具且各国海关管制严格，海外游客建议仅观摩工艺或选购同工坊无刃银铜浮雕文创。",
+      "subcategory": "ich_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "千锤百炼的国家级非遗拉孜银鞘藏刀工坊（禁带乘机乘铁，仅限合规邮寄）",
+      "intro_short_en": "National ICH Lhatse silver-sheathed knife studios; barred on flights/trains, mail only.",
+      "intro_long_zh": "日喀则拉孜县是首批自治区级“非遗特色县”，拉孜藏刀锻制技艺传承逾千年，以精钢锻打刀身与雕花纯银、黄铜刀鞘闻名。游客在传承人工坊观赏选购时须严格遵守中国民航与铁路安检法规：任何工艺藏刀均严禁随身携带乘机或乘火车，须由正规门店办理合规寄递或改选无刃银铜饰品。",
+      "intro_long_en": "Crafted in Lhatse County, an official Tibet ICH specialty county, Lhatse Tibetan knives are renowned for hand-forged blades and intricately chased silver or brass scabbards. Strict security note: craft knives are prohibited on flights and trains in China; verify compliant courier shipping or opt for non-bladed silverwork.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_p15_coal",
+      "city": "shigatse",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "日喀则希尔顿酒店 Coal 烧烤餐厅",
+      "name_en": "Coal, Hilton Shigatse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西藏自治区日喀则市上海中路12号日喀则希尔顿酒店内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/dining/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店内的餐厅。",
+      "intro_short_en": "A restaurant inside the hotel.",
+      "intro_long_zh": "日喀则希尔顿酒店位于上海中路12号。Coal 是烧烤餐厅，介绍了自烤和服务人员代烤。",
+      "intro_long_en": "Coal offers table-side barbecue, with a choice of cooking it yourself or having staff do it.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_samzhubze_thangka_incense_bazaar",
+      "city": "shigatse",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "桑珠孜区后藏唐卡、藏香与珠峰文创特色商品街区",
+      "name_en": "Samzhubze Tsang-Style Thangka, Incense & Everest Souvenir Quarter",
+      "aliases_zh": [
+        "扎什伦布寺南侧民族手工艺街",
+        "吉祥日喀则非遗文创展销区"
+      ],
+      "aliases_en": [
+        "Samzhubze Tibetan Handicraft & Cultural Gifts Street"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区扎什伦布寺周边民族手工艺与文创商业街区",
+      "address_en": "Handicraft & Cultural Retail Street near Tashilhunpo Monastery, Samzhubze, Shigatse",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/xz/202504/t20250409_959281.htm",
+        "https://www.xizang.gov.cn/xwzx_406/xwrp/201812/t20181217_29345.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍游客入藏旅行须持有效入藏函并由合规旅行社接待，购物支持人民币现金及主流移动支付。",
+      "subcategory": "cultural_shopping_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "日喀则主城区汇聚后藏唐卡、藏香、氆氇与珠峰主题文创的伴手礼街区",
+      "intro_short_en": "Central Shigatse craft strip for Tsang Thangkas, Tibetan incense & Everest gifts.",
+      "intro_long_zh": "围绕桑珠孜区核心文旅圈打造的后藏民族手工艺与特色文创商业街区，集中展销“珠峰之乡·吉祥日喀则”系列文创、后藏画派唐卡、手工藏香、邦典围裙及高原青稞农特产品。建议在明码标价的正规文创店选购，严禁购买任何野生动植物违禁制品。",
+      "intro_long_en": "Clustered around central Samzhubze District near Tashilhunpo Monastery, this regulated handicraft and souvenir strip showcases 'Auspicious Shigatse' Everest cultural gifts, Tsang-school Thangka art, handmade Tibetan incense, Bangdian aprons, and highland barley specialties.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_tibetan_medicine_hospital",
+      "city": "shigatse",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "日喀则市藏医院（公立民族医重点医院高原就医导航）",
+      "name_en": "Shigatse Tibetan Medicine Hospital (Public Hospital Navigation)",
+      "aliases_zh": [
+        "日喀则藏医院"
+      ],
+      "aliases_en": [
+        "Shigatse Municipal Hospital of Tibetan Medicine"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区城区院区（日喀则市藏医院）",
+      "address_en": "Downtown Samzhubze District, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://chrm.mohrss.gov.cn/%E9%9B%AA%E5%9F%9F%E9%AB%98%E5%8E%9F%E8%B0%B1%E5%8D%8E%E7%AB%A0-%E6%B0%91%E7%94%9F%E7%A6%8F%E7%A5%89%E6%9A%96%E4%B8%87%E5%AE%B6-%E8%A5%BF%E8%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA%E6%88%90/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "日喀则市公立藏医医院，仅提供公开院址与急诊联络信息，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "日喀则市公立藏西医结合重点医院导航，与市人民医院互补（急救拨120）",
+      "intro_short_en": "Shigatse's municipal public Tibetan-and-general hospital backup; dial 120 in crisis.",
+      "intro_long_zh": "日喀则市藏医院位于海拔约3800米的桑珠孜主城区，已纳入国家中医特色重点医院建设工程，开设藏西医结合及综合门诊服务，与既有日喀则市人民医院共同构成后藏中心城市公立医疗保障网络。本条目仅供非临床就医导航，严重高原反应或急症请直拨120。",
+      "intro_long_en": "Located in 3,800-meter downtown Samzhubze and upgraded under China's National Key Ethnic-Medicine Hospital program, Shigatse Tibetan Medicine Hospital serves alongside Shigatse People's Hospital as a municipal public healthcare facility. Strictly non-clinical navigation; dial 120 for acute altitude sickness.",
+      "services_zh": "市级公立藏西医结合重点医院门诊导航；急性高原反应及危急重症请立即直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4b-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB44 Wave-4B 17-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_rkz_shigatse_w88r_shenlimall",
+      "city": "shigatse",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "日喀则神力时代广场",
+      "name_en": "Shigatse Shenli Times Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "日喀则市桑珠孜区神力时代广场",
+      "address_en": "Shenli Times Plaza, Samzhubze District, Shigatse",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://rikaze.xzdw.gov.cn/xwzx_455/ttxw/202602/t20260205_646716.html",
+        "https://rikaze.xzdw.gov.cn/fbt/gsgg_367/202512/t20251229_637073.html",
+        "https://swt.xizang.gov.cn/xwzx/gsgg/202411/t20241126_448920.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "shopping",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "日喀则市区综合商场，商务厅列商场及运营方。",
+      "intro_short_en": "Shopping plaza identified by the commerce authority.",
+      "intro_long_zh": "日喀则市区综合商场，商务厅列商场及运营方。区位确认至桑珠孜区，具体入口另核。",
+      "intro_long_en": "Shopping plaza identified by the commerce authority. Confirm the entrance within Samzhubze District.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_rkz_tashilhunpo",
       "city": "shigatse",
       "category": "attraction",

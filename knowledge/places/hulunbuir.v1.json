@@ -189,6 +189,604 @@
       }
     },
     {
+      "id": "pl_hlb_hulunbuir_ancient_city_block",
+      "city": "hulunbuir",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "呼伦贝尔古城旅游休闲街区（海拉尔国家级旅游休闲街区）",
+      "name_en": "Hulunbuir Ancient City Tourism & Leisure Street (Hailar)",
+      "aliases_zh": [
+        "海拉尔古城步行街",
+        "呼伦贝尔古城非遗文创市集"
+      ],
+      "aliases_en": [
+        "Hailar Ancient City Cultural & Shopping Quarter"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区正阳街历史商业片区（呼伦贝尔古城）",
+      "address_en": "Zhengyang Street Historic Commercial Area, Hailar District, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/rural?type=138",
+        "https://www.cnipa.gov.cn/art/2024/3/1/art_55_190504.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "国家知识产权部门在街区推进规范化保护；肉干与奶制品跨国携带出境前请核实目的地国海关检疫规定。",
+      "subcategory": "cultural_street",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拉尔中心清代商埠国家级旅游休闲街区，汇集草原特产与桦树皮非遗",
+      "intro_short_en": "National Tourism & Leisure Street in Hailar for grassland foods & birchbark crafts.",
+      "intro_long_zh": "位于海拉尔主城正阳街核心的呼伦贝尔古城旅游休闲街区，建于清代草原商贸重镇“呼伦贝尔城”旧址之上，获评国家级旅游休闲街区与知识产权保护规范化街区，云集草原风干牛肉、奶皮子老字号、桦树皮非遗工坊及冬季冰雕市集。",
+      "intro_long_en": "Built on the Qing-dynasty garrison and trading-post site in central Hailar and designated a National Tourism and Leisure Street by China's Ministry of Culture and Tourism, Hulunbuir Ancient City features air-dried beef jerky shops, artisanal dairy boutiques, birchbark handicraft studios, and seasonal winter ice markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_barag_horse_dance_show",
+      "city": "hulunbuir",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "巴尔虎蒙古部落（《马之舞》大型草原马术实景演艺）",
+      "name_en": "Barag Mongol Tribe Scenic Camp ('Dance of Horses' Grassland Equestrian Show)",
+      "aliases_zh": [
+        "陈巴尔虎旗巴尔虎蒙古部落《马之舞》"
+      ],
+      "aliases_en": [
+        "Barag Tribe Ma Zhi Wu Horse Stunt Show"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市陈巴尔虎旗G301国道草原旅游带（巴尔虎蒙古部落）",
+      "address_en": "G301 Grassland Corridor, Chen Barag Banner, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "陈巴尔虎旗",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nmgbb.gov.cn/nmgzzqjgbzw/zxdt/msdt/202512/t20251202_345325.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "露天草场看台日照强烈且草原阵风较大，观演请做好防晒并避免在马群奔跑护栏边撑伞惊马。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百骏奔腾的大型草原实景马术特技秀，展现套马、镫里藏身与博克民俗",
+      "intro_short_en": "Open-grassland Mongolian equestrian stunt spectacle featuring lassoing & horse acrobatics.",
+      "intro_long_zh": "坐落于海拉尔往满洲里途经陈巴尔虎草原的巴尔虎蒙古部落，《马之舞》由百余名专业蒙古族骑手与骏马实景出演，震撼呈现万马奔腾、飞驰拾哈达、镫里藏身、套烈马与双马叠罗汉等高难度传统骑术，零语言门槛极具视觉冲击力。",
+      "intro_long_en": "Staged on the open steppes of Chen Barag Banner along the Hailar-Manzhouli corridor, 'Dance of Horses' features over a hundred Mongolian riders and steeds performing thundering herd charges, wild-horse lassoing, saddle-hanging acrobatics, and traditional wrestling from late May to early October.",
+      "booking": "recommended",
+      "booking_channel_zh": "“巴尔虎蒙古部落”官方微信公众号或景区售票大厅按当日上午/下午场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_ewenki_taiyanghua_craft",
+      "city": "hulunbuir",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "鄂温克“太阳花”与桦树皮国家级非遗手作工坊展厅",
+      "name_en": "Ewenki 'Sun Flower' Fur-Beadwork & Birchbark National ICH Craft Studios",
+      "aliases_zh": [
+        "呼伦贝尔太阳花非遗文创馆",
+        "鄂温克族传统手工艺传习工坊"
+      ],
+      "aliases_en": [
+        "Hulunbuir Ewenki Sun-Flower & Birchbark Heritage Shop"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区与鄂温克族自治旗民族文化产业创业园片区",
+      "address_en": "Ethnic Cultural Creative Park Area, Ewenki Autonomous Banner & Hailar, Hulunbuir",
+      "address_source": null,
+      "district_zh": "鄂温克族自治旗",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nppa.gov.cn/xxfb/dfgz/202501/t20250117_882400.html",
+        "https://www.cnipa.gov.cn/art/2024/3/1/art_55_190504.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与根河敖鲁古雅使鹿部落景区相距逾250公里，不北上根河的旅客在海拉尔/鄂温克旗即可体验并购得正宗手工作品。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "寓意光明温暖的鄂温克“太阳花”珠绣挂饰与国家级非遗桦树皮手作工坊",
+      "intro_short_en": "Artisan workshops crafting Ewenki 'Sun Flower' bead-and-fur charms & birchbark boxes.",
+      "intro_long_zh": "紧邻海拉尔区的鄂温克族自治旗民族文化产业创业园及城区非遗工坊，集中传承鄂温克族标志性手工“太阳花”（以牛羊皮剪裁太阳光芒并缀彩石珠绣）及首批国家级非遗桦树皮制作技艺，是呼伦贝尔独一无二的原生态文化手信。",
+      "intro_long_en": "Centered in the Ethnic Cultural Creative Park connecting Hailar and Ewenki Autonomous Banner, local intangible-heritage artisans handcraft traditional Ewenki 'Sun Flower' leather-and-gemstone pendants—symbols of warmth and light—alongside National ICH embossed birchbark containers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_grand_theatre",
+      "city": "hulunbuir",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "呼伦贝尔大剧院",
+      "name_en": "Hulunbuir Grand Theatre",
+      "aliases_zh": [
+        "海拉尔呼伦贝尔大剧院"
+      ],
+      "aliases_en": [
+        "Hulunbuir Municipal Grand Theater Hailar"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区河东新区文化艺术中心片区（呼伦贝尔大剧院）",
+      "address_en": "Hedong New Area Cultural Center District, Hailar District, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nppa.gov.cn/xxfb/dfgz/202501/t20250117_882400.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于海拉尔区，距满洲里约200公里，是海拉尔市区核心夜间室内观演场所。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "十四冬开闭幕式殿堂级剧院，常演马头琴呼麦、三少民族歌舞与交响乐",
+      "intro_short_en": "14th Winter Games ceremony theatre staging Morin Khuur, Khoomei & ethnic dramas.",
+      "intro_long_zh": "坐落于海拉尔河东新区的呼伦贝尔大剧院，曾作为2024年第十四届全国冬季运动会开闭幕式举办地，常态化上演融合蒙古族呼麦、长调、马头琴与达斡尔、鄂温克、鄂伦春三少民族风情的精品歌舞晚会及冬季室内交响音乐会。",
+      "intro_long_en": "Host venue for the opening and closing ceremonies of China's 14th National Winter Games in Hailar, Hulunbuir Grand Theatre stages acclaimed Mongolian Morin Khuur, Khoomei throat-singing, and Daur/Ewenki/Oroqen ethnic dance-drama productions year-round.",
+      "booking": "required",
+      "booking_channel_zh": "呼伦贝尔大剧院官方微信公众号或剧院售票厅按当期剧目购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_hailar_airport_passenger_desk",
+      "city": "hulunbuir",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "呼伦贝尔海拉尔国际机场航空口岸旅客问询、冬装更衣与行李寄存服务台",
+      "name_en": "Hulunbuir Hailar International Airport Passenger Inquiry, Changing & Luggage Desk",
+      "aliases_zh": [
+        "海拉尔东山国际机场旅客服务与行李寄存处"
+      ],
+      "aliases_en": [
+        "HLD Airport Passenger Service, Winter Changing Room & Baggage Storage"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区机场大街呼伦贝尔海拉尔国际机场T2/国际航站楼大厅",
+      "address_en": "T2 & International Terminal Hall, Hulunbuir Hailar International Airport (HLD), Hailar",
+      "address_source": null,
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinanews.com.cn/cj/2026/06-21/10644588.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2026/06-21/10644588.shtml",
+        "https://www.chinanews.com.cn/sh/2026/09-01/10688279.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开启5–7天草原轻装环线包车前，可将回程才穿的城市衣物箱寄存在海拉尔机场或海拉尔首尾同住酒店。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拉尔国际机场航站楼行李寄存打包、极寒落地更衣引导与口岸问询台",
+      "intro_short_en": "HLD terminal baggage storage, winter-gear changing facilities & port inquiry counter.",
+      "intro_long_zh": "呼伦贝尔海拉尔国际机场（HLD）距海拉尔市中心仅约15分钟车程，开通多条国际地区航线与国内干线。航站楼大厅设综合旅客问询柜台、行李寄存与封包处及冬季便民更衣空间，方便飞抵草原旅客先换妥厚重防寒服或寄存多余箱包再开启环线自驾。",
+      "intro_long_en": "Situated just ~7 km from downtown Hailar with domestic trunk flights and international routes (including seasonal links to Seoul and Mongolia/Russia), Hulunbuir Hailar International Airport (HLD) provides terminal inquiry desks, luggage storage for multi-day grassland road trips, and winter changing rooms for arriving travelers.",
+      "services_zh": "航站楼大件行李寄存与打包、冬季防寒更衣便民引导、国际口岸问询及市区巴士接驳",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_hailar_station_tourist_hub",
+      "city": "hulunbuir",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "海拉尔站与海拉尔客运总站草原旅游集散服务区（班车换乘与行李寄存）",
+      "name_en": "Hailar Railway & Central Coach Station Grassland Transit & Luggage Hub",
+      "aliases_zh": [
+        "海拉尔火车站与客运站旅游换乘服务点"
+      ],
+      "aliases_en": [
+        "Hailar Rail-Bus Transfer & Baggage Storage Point"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区站前路海拉尔站与公路客运总站毗邻换乘区",
+      "address_en": "Zhanqian Road Rail & Central Bus Terminal Plaza, Hailar District, Hulunbuir",
+      "address_source": null,
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.chinanews.com.cn/sh/2026/09-01/10688279.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍旅客购买城际汽车票或铁路车票须走人工护照实名窗口，旺季清晨发往额尔古纳/恩和班车建议提前一日购票。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拉尔公铁联运总集散门户，发往额尔古纳、根河、满洲里班车与行李寄存点",
+      "intro_short_en": "Hailar's rail-and-coach hub for public buses to Ergun, Genhe & Manzhouli + luggage.",
+      "intro_long_zh": "毗邻而建的海拉尔火车站与海拉尔公路客运总站是呼伦贝尔非自驾/非包车旅客的核心公共交通集散枢纽，开通连接满洲里、牙克石、根河的铁路列车及发往额尔古纳、恩和俄罗斯民族乡的城际客运班车，配套实名售票窗与小件行李寄存。",
+      "intro_long_en": "Sitting side-by-side on Zhanqian Road, Hailar Railway Station and Hailar Central Coach Terminal form Hulunbuir's primary public-transport distribution hub for independent travelers—connecting trains to Manzhouli and Genhe with official intercity coaches to Ergun and Enhe, plus passport ticket windows and daytime luggage storage.",
+      "services_zh": "铁路与草原旗市城际大巴公铁换乘、外籍护照人工实名购票、旅游问询及站区行李寄存",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_manzhouli_border_trade_zone",
+      "city": "hulunbuir",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "满洲里中俄互市贸易区国际商贸大厅（官方边境互贸商城）",
+      "name_en": "Manzhouli Sino-Russian Border Trade Zone Duty-Regulated Shopping Hall",
+      "aliases_zh": [
+        "满洲里中俄互贸区免税交易大厅",
+        "满洲里互贸区俄货商城"
+      ],
+      "aliases_en": [
+        "Manzhouli Sino-Russian Mutual Trade Mall"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市满洲里市国门口岸东侧中俄互市贸易区",
+      "address_en": "Sino-Russian Border Trade Zone (East of National Gate Port), Manzhouli, Hulunbuir",
+      "address_source": null,
+      "district_zh": "满洲里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/m/cj/2017/04-23/8206787.shtml",
+        "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202011/t20201119_1507574.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大陆居民与外籍旅客入场选购及免税额度适用规则不同，请携带本人有效身份证件（身份证或护照）按现场海关互贸指引办理。",
+      "subcategory": "specialty_market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国务院批准国家级跨国互贸区官方商城，海关监管溯源正宗俄罗斯进口商品",
+      "intro_short_en": "State-approved border trade hall in Manzhouli for customs-verified Russian goods.",
+      "intro_long_zh": "满洲里中俄互市贸易区为国务院1992年批准设立的首个跨国界国家级开发区，区内官方国际商贸与免税交易大厅经海关规范监管，集中展销正宗俄罗斯蜂蜜、巧克力、紫金琥珀工艺品与套娃手信，有效杜绝代加工假俄货。",
+      "intro_long_en": "Established by China's State Council as the nation's first cross-border mutual trade zone adjacent to the Manzhouli land port, this customs-supervised trade hall offers authenticated Russian honey, chocolates, matryoshka crafts, and Baltic amber—protecting travelers from counterfeit 'Russian' street souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_p15_fada_plaza",
+      "city": "hulunbuir",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "海拉尔发达广场",
+      "name_en": "Hailar Fada Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "呼伦贝尔市海拉尔区巴尔虎东路发达广场",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://app.www.gov.cn/govdata/gov/202301/23/496486/article.html",
+        "https://www.hailar.gov.cn/OpennessContent/show/559863.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅确认商场及道路，未核店铺、门牌或营业。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拉尔区巴尔虎东路的商场",
+      "intro_short_en": "Shopping centre on Barhu East Road in Hailar District",
+      "intro_long_zh": "海拉尔发达广场位于呼伦贝尔市海拉尔区巴尔虎东路发达广场。",
+      "intro_long_en": "Hailar Fada Plaza is listed at Shopping centre on Barhu East Road in Hailar District.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_p15_genghis_square_boc",
+      "city": "hulunbuir",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中国银行呼伦贝尔市成吉思汗广场支行",
+      "name_en": "Bank of China Hulunbuir Genghis Khan Square Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "呼伦贝尔市海拉尔区胜利街道办事处诺敏路61号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/470/473/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/470/473/index_124.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅据网点目录定位。未核实时营业、外卡、开户、外汇、退税或外语服务。",
+      "subcategory": "bank_atm",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拉尔区诺敏路61号",
+      "intro_short_en": "61 Nuomin Road, Hailar District",
+      "intro_long_zh": "中国银行呼伦贝尔市成吉思汗广场支行位于呼伦贝尔市海拉尔区胜利街道办事处诺敏路61号。",
+      "intro_long_en": "Bank of China Hulunbuir Genghis Khan Square Branch is listed at 61 Nuomin Road, Hailar District.",
+      "services_zh": "银行网点定位，具体办理事项需向支行核实。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_peoples_hospital",
+      "city": "hulunbuir",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "呼伦贝尔市人民医院（三级甲等公立医院导航）",
+      "name_en": "Hulunbuir People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "内蒙古民族大学附属呼伦贝尔医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Hulunbuir"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区胜利大街20号",
+      "address_en": "No. 20 Shengli Avenue, Hailar District, Hulunbuir, Inner Mongolia",
+      "address_source": "official",
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://neimenggu.chinatax.gov.cn/nmgzzqswj/msxxgkml_19393/hlbesswj/hleswj_22852/202604/t20260415_892991.html",
+        "https://www.nhc.gov.cn/yzygj/c100068/202403/e0328f505bcc47619e464148b2304dc0/files/1732871019315_14550.docx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院位置与急诊挂号指引，实际诊疗请遵医嘱，危急情况请直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海拉尔核心公立三级甲等综合医院急诊与创伤冻伤导航（急救直拨120）",
+      "intro_short_en": "Hulunbuir's premier Grade-3A public general hospital in Hailar; dial 120.",
+      "intro_long_zh": "呼伦贝尔市人民医院位于海拉尔区胜利大街20号，为国家卫健委协作网成员大型公立三级甲等综合医院，承担呼伦贝尔大草原全域旅游突发外伤、极寒冰雪医疗应急及急危重症转诊救治。外籍旅客请持护照挂号，急救直拨120。",
+      "intro_long_en": "Located at No. 20 Shengli Avenue in central Hailar District, Hulunbuir People's Hospital is the region's flagship Grade-3A public general hospital handling grassland equestrian injuries, sub-zero frostbite emergencies, and acute medical care. Present your original passport to register; dial 120 in emergencies.",
+      "services_zh": "公立三级甲等综合医院24小时急诊通道与门诊挂号导航（紧急医疗救援直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave4a-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB43 Wave-4A 18-city enrichment (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_w86f_laodongbei",
+      "city": "hulunbuir",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "老东北家常饺子馆",
+      "name_en": "Lao Dongbei Dumpling House",
+      "aliases_zh": [
+        "老东北家常饺子馆（车站街）"
+      ],
+      "aliases_en": [],
+      "address_zh": "海拉尔区车站街8号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hailar.gov.cn/OpennessContent/show/559863.html",
+      "sources": [
+        "https://www.hailar.gov.cn/OpennessContent/show/559863.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "核对地点名称及当前服务。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2026年第一季度油烟排放信用评价列该店。",
+      "intro_short_en": "Listed in the district’s Q1 2026 emissions notice.",
+      "intro_long_zh": "海拉尔区2026年第一季度油烟排放信用评价公示列海拉尔区车站街8号，在营情况另核。",
+      "intro_long_en": "The first-quarter 2026 Hailar kitchen emissions notice lists 8 Chezhan Street. Check current operation.",
+      "cuisine_zh": "饺子",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hlb_hulunbuir_w86f_xiangzili",
+      "city": "hulunbuir",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "巷子里熏酱小酒馆",
+      "name_en": "Xiangzili Tavern",
+      "aliases_zh": [
+        "巷子里熏酱小酒馆（向阳街）"
+      ],
+      "aliases_en": [],
+      "address_zh": "海拉尔区向阳街1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hailar.gov.cn/OpennessContent/show/559863.html",
+      "sources": [
+        "https://www.hailar.gov.cn/OpennessContent/show/559863.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "核对地点名称及当前服务。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2026年第一季度油烟排放信用评价列该店。",
+      "intro_short_en": "Listed in the district’s Q1 2026 emissions notice.",
+      "intro_long_zh": "海拉尔区2026年第一季度油烟排放信用评价公示列海拉尔区向阳街1号，在营情况另核。",
+      "intro_long_en": "The first-quarter 2026 Hailar kitchen emissions notice lists 1 Xiangyang Street. Check current operation.",
+      "cuisine_zh": "熏酱",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_hlb_manzhouli_guomen",
       "city": "hulunbuir",
       "category": "attraction",
@@ -240,7 +838,18 @@
       "intro_long_en": "Overlooking the strategic rail corridor between China and Russia, Manzhouli's 5A-rated Border Gate Scenic Area showcases the towering fifth-generation National Gate, Boundary Marker No. 41, historic railway exhibits, and distant views of Zabaykalsk across the frontier.",
       "visit_minutes": 90,
       "best_time_zh": "上午至午后光线通透，适合观景并留意国际货运列车通过国门下方的经典画面。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 49.6281,
+          "lng": 117.3739
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11563884",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",

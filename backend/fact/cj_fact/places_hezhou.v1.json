@@ -1,0 +1,705 @@
+{
+  "version": "g2c-places.1",
+  "city": "hezhou",
+  "places": [
+    {
+      "id": "pl_hezhou_fuchuan_xiushui_zhuangyuan_village",
+      "city": "hezhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "富川秀水状元村与富川明城（宋元明清26名进士古村落）",
+      "name_en": "Fuchuan Xiushui 'Top-Scholar' Village & Ming Walled Old Town",
+      "aliases_zh": [
+        "秀水状元村",
+        "富川秀水村"
+      ],
+      "aliases_en": [
+        "Xiushui Zhuangyuan Village Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市富川瑶族自治县朝东镇秀水村（距贺州市区东北约65公里，近潇贺古道）",
+      "address_en": "Xiushui Village, Chaodong Town, Fuchuan Yao Autonomous County, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "富川瑶族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://gx.chinadaily.com.cn/a/202209/04/WS6314298fa3101c3ee7ae712e.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://gx.chinadaily.com.cn/a/202209/04/WS6314298fa3101c3ee7ae712e.html",
+        "https://www.gxjjw.gov.cn/staticpages/20250527/gxjjw6834fcf6-207189.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "村内仍有大量原住民日常起居，拍摄古宅内院前请先微笑征得老人同意。",
+      "subcategory": "history",
+      "hours_zh": "古村落全天开放（村内状元楼与宗祠参观点通常08:30-17:30）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式传统村落免首道大门票（部分特定展馆或体验以村委现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "宋至清代一村走出1名宋代状元与26名进士的潇贺古道书香瑶乡",
+      "intro_short_en": "An unspoiled karst-stream village along the ancient Xiao–He Corridor that remarkably prod…",
+      "intro_long_zh": "地处秦汉连接中原与岭南的“潇贺古道”要冲，富川朝东镇秀水村自唐宋建村以来崇文重教，仅一村之地竟在宋元明清科举中考出南宋开禧元年状元毛自知及26名历代进士，被誉为“天下第一状元村”。村口状元山喀斯特孤峰倒映碧绿秀水河，百年古樟与历代皇帝赐匾的毛氏宗祠、进士门楼静谧伫立，毫无商业喧嚣。",
+      "intro_long_en": "Positioned along the 2,000-year-old Xiao–He Overland Trail linking the Yangtze basin to Lingnan, Xiushui Village in Fuchuan Yao Autonomous County produced an astonishing 26 imperial Jinshi scholars—including Southern Song top-ranked Zhuangyuan Mao Zizhi—leaving behind ancestral halls, imperial plaque archways, and camphor-shaded karst streams untouched by mass tourism.",
+      "visit_minutes": 120,
+      "best_time_zh": "春耕水田如镜或秋收稻浪金黄时节，可顺道游览富川县城保存完整的明代石头古城与风雨桥",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_guposhan_forest_park",
+      "city": "hezhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "姑婆山旅游度假区（华南天然瀑布森林氧吧与方家茶园）",
+      "name_en": "Guposhan National Forest Park & Waterfall Eco-Resort",
+      "aliases_zh": [
+        "贺州姑婆山国家森林公园",
+        "仙姑瀑布与方家茶园"
+      ],
+      "aliases_en": [
+        "Mount Gupo Forest Park Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市平桂区黄田镇姑婆山大道（距贺州市中心约21公里、距贺州高铁站仅约20-25分钟车程）",
+      "address_en": "Guposhan Ave, Huangtian Town (~21 km north of downtown Hezhou, ~20–25 min from Hezhou HSR Station), Pinggui District, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "平桂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://gpsdjq.com.cn/"
+        ]
+      },
+      "official_url": "https://gpsdjq.com.cn/",
+      "sources": [
+        "https://gpsdjq.com.cn/",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "古窑冲一带偶有野生猕猴出没，观赏时请收好塑料袋与零食，切勿挑逗投喂以防抓伤；市区有16/17路旅游专线公交直达景区门口。",
+      "subcategory": "park",
+      "hours_zh": "08:30-17:00（16:30停止售票入园）",
+      "hours_source": "https://gpsdjq.com.cn/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 95,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“姑婆山旅游区”官方公众号或景区游客中心购票（成人大门票+必选多站点循环观光车约80-95元）",
+        "booking_url": "https://gpsdjq.com.cn/"
+      },
+      "intro_short_zh": "飞瀑流泉密布、负氧离子爆表的萌渚岭原始森林度假区",
+      "intro_short_en": "South China's lush sub-tropical waterfall forest sanctuary featuring misty tea plantation…",
+      "intro_long_zh": "地处湘桂粤三省交界萌渚岭南端，姑婆山森林覆盖率高达99.55%，因香港TVB经典剧集《茶是故乡浓》《酒是故乡醇》在此实景拍摄而在粤港澳及新马华人圈家喻户晓。搭乘景区环保观光车穿梭于参天古木与清溪之间，可依次打卡落差壮观的仙姑瀑布、仙姑大草坪、免费试饮糯米青梅酒的九铺香酒厂、云雾茶香氤氲的方家茶园以及古窑冲野生猕猴溪谷。",
+      "intro_long_en": "Blanketed in 99.5% forest cover just 25 minutes north of Hezhou HSR Station, Guposhan National Forest Park became a household name across Hong Kong and Southeast Asia as the filming backdrop for classic TVB dramas. Visitors ride convenient hop-on shuttles linking roaring Xiangu Waterfall, mist-kissed Fangjia Tea Plantation, traditional plum-wine cellars, and clear mountain streams.",
+      "visit_minutes": 240,
+      "best_time_zh": "4-10月丰水期瀑布水雾清凉沁人；建议上午入园并在方家茶园品一杯现泡高山绿茶",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_huangyao_ancient_town",
+      "city": "hezhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黄姚古镇景区（千年明清喀斯特峰林水乡古镇·国家5A景区）",
+      "name_en": "Huangyao Ancient Town (5A Ming–Qing Karst Water Village)",
+      "aliases_zh": [
+        "黄姚古镇",
+        "昭平黄姚古镇",
+        "带龙桥古镇"
+      ],
+      "aliases_en": [
+        "Huangyao Old Town Hezhou",
+        "The Painted Veil Filming Village"
+      ],
+      "address_zh": "广西壮族自治区贺州市昭平县黄姚镇（距贺州市区/贺州高铁站约60公里、距钟山西高铁站约30-35分钟车程、距阳朔约1.2小时高速）",
+      "address_en": "Huangyao Town (~30–35 min from Zhongshan West HSR Station, ~1h from Hezhou Station), Zhaoping County, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "昭平县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://h5.huangyao.cn/",
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=guangxi&type=0"
+        ]
+      },
+      "official_url": "https://h5.huangyao.cn/",
+      "sources": [
+        "https://h5.huangyao.cn/",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=guangxi&type=0",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "【高铁捷径秘籍】从桂林/阳朔或广州乘贵广高铁去黄姚古镇，买到“钟山西站”（打车仅约30-35分钟直达黄姚）比到“贺州站”（约60分钟）省时近半！古镇青石板路凹凸不平，拖拉杆箱入住前可请民宿老板到景区口帮忙接驳。",
+      "subcategory": "history",
+      "hours_zh": "古镇街区全天开放（检票及内部郭家大院、司马第等历史宅院展馆通常07:30/08:00-17:30）",
+      "hours_source": "https://h5.huangyao.cn/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 88,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“黄姚古镇景区”官方微信公众号/H5门户或游客中心窗口实名购票（成人首道门票参考价约88元，特定季节性文旅优惠以现场公告为准）",
+        "booking_url": "https://h5.huangyao.cn/"
+      },
+      "intro_short_zh": "喀斯特奇峰与盘根古榕怀抱中的宋明清千年古镇，好莱坞电影《面纱》取景地“带龙桥”…",
+      "intro_short_en": "A dreamy 1,000-year-old Ming–Qing flagstone town ringed by karst peaks and banyan-draped…",
+      "intro_long_zh": "发祥于宋代开宝年间、鼎盛于明清的黄姚古镇，坐落于姚江与珠江三条溪水交汇的喀斯特峰林盆地中。镇内8条全由天然青石板铺就的九宫八卦古街保存着300余间明清岭南封火墙大院、宗祠、古戏台与10余座亭台石桥。其中始建于明万历年间的双孔石拱桥“带龙桥”与岸边盘根错节的“龙爪榕”倒映碧水，曾作为好莱坞电影《面纱》取景地惊艳全球银幕，至今仍保留着村民临溪浣衣、晒制黑豆豉的恬静慢生活。",
+      "intro_long_en": "Dating back to the Song Dynasty (972 CE) and flourishing during the Ming and Qing eras, Huangyao sits encircled by dramatic limestone pinnacles where three clear streams braid beneath ancient banyan trees. Eight polished bluestone lanes wind past over 300 historic ancestral halls, defensive gates, and stone-step bridges—headlined by the 16th-century Dailong ('Dragon Belt') Bridge immortalized in the Hollywood film The Painted Veil.",
+      "visit_minutes": 240,
+      "best_time_zh": "清晨06:30-08:30团客未至、溪面薄雾升腾穿过带龙桥洞时堪称摄影封神时刻；春秋两季气温最舒适",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_huangyao_douchi_plum_workshop_street",
+      "city": "hezhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "黄姚古镇仙人古井·手工黑豆豉、话梅姜与木瓜丝老作坊街",
+      "name_en": "Huangyao Ancient-Well Fermented Black-Bean & Preserved Plum Craft Workshops",
+      "aliases_zh": [
+        "黄姚古镇豆豉作坊街",
+        "黄姚安乐街非遗特产铺"
+      ],
+      "aliases_en": [
+        "Huangyao Douchi Artisan Street"
+      ],
+      "address_zh": "广西壮族自治区贺州市昭平县黄姚古镇安乐街、金德街与仙人古井周边",
+      "address_en": "Anle Street, Jinde Street & Fairy Well Quarter, Huangyao Ancient Town, Zhaoping County, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "昭平县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://h5.huangyao.cn/"
+        ]
+      },
+      "official_url": "https://h5.huangyao.cn/",
+      "sources": [
+        "https://h5.huangyao.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "登机贴士：若不办理飞机托运，请选购“纯干粒袋装黄姚豆豉”和“昭平干茶叶”，避免买超100ml油浸玻璃罐在机场安检被拦。",
+      "subcategory": "local_specialty",
+      "hours_zh": "08:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "青石巷两侧竹匾晾晒乌黑油亮“黄姚豆豉”与爽脆木瓜丝的千年手作街",
+      "intro_short_en": "Sunlit bluestone lanes lined with bamboo trays of sun-drying Huangyao black beans",
+      "intro_long_zh": "穿行于黄姚安乐街与五口分槽取水的“仙人古井”旁，随处可见古宅门前竹匾上晾晒着乌黑发亮的发酵黑豆与金黄木瓜丝。作为清乾隆年间即享誉岭南的国家地理标志产品，“黄姚豆豉”既有纯干豆颗粒袋装（轻便无液体，可直接登机且回国蒸鱼炒菜极香），也有拌入指天椒、蒜蓉或脆木瓜丝的开盖即食拌饭酱，配昭平有机春茶一并购入极具地方风味。",
+      "intro_long_en": "Near Huangyao's multi-basin Fairy Ancient Well, family workshops dry bamboo trays of glossy black soybeans in the courtyard sun. Protected by National Geographical Indication status, authentic Huangyao Douchi comes in lightweight dry pouches (carry-on friendly and superb for home stir-fries) as well as ready-to-eat chili-garlic and crunchy green-papaya condiments alongside fragrant Zhaoping green and black teas.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_jade_stone_forest",
+      "city": "hezhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "贺州玉石林景区（亿年侏罗纪汉白玉石柱迷宫奇观）",
+      "name_en": "Hezhou Jade Stone Forest (White Marble Pillar Labyrinth)",
+      "aliases_zh": [
+        "贺州玉石林",
+        "黄田汉白玉石林"
+      ],
+      "aliases_en": [
+        "Yushilin White Marble Forest Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市平桂区黄田镇清面村（距贺州高铁站约15-20分钟车程，与姑婆山、十八水同处北线走廊）",
+      "address_en": "Qingmian Village, Huangtian Town (~15–20 min from Hezhou HSR Station, en route to Guposhan), Pinggui District, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "平桂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html",
+        "https://www.gxlvyouwang.com/lvyoujingdian/726.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "石林内树荫较少，晴天游览请做好防晒补水。",
+      "subcategory": "park",
+      "hours_zh": "08:30-17:30（16:30停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 72,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或主流OTA平台购票（成人门票参考价约72元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "不同于常规灰黑石林、通体由一亿年前侏罗纪洁白汉白玉大理岩柱构成的全国罕见“白玉…",
+      "intro_short_en": "A rare geological labyrinth of gleaming white Jurassic marble pillars",
+      "intro_long_zh": "形成于一亿多年前侏罗纪燕山期地质运动，后经千年游离锡矿手工淘洗剥离泥沙，深埋地下的纯白汉白玉石芽石柱奇迹般重见天日，并经生态修复转型为国家4A级地质奇观。阳光下洁白温润的大理岩剑峰直指苍穹，穿行于黑白交错的“一线天”窄峡、千年骆驼石与天然石桥之间，视觉质感与云南路南灰黑色石灰岩石林截然不同。",
+      "intro_long_en": "Formed over 100 million years ago during Jurassic tectonic shifts and uncovered by centuries of alluvial tin-panning before ecological restoration, Hezhou Jade Stone Forest stands apart from dark-gray limestone karsts: its dense forest of pinnacles, slot canyons, and natural arches is sculpted entirely from luminous white marble.",
+      "visit_minutes": 120,
+      "best_time_zh": "晴朗天气上午或下午斜阳照射汉白玉石峰泛出莹白光泽时拍照极出片；可与15分钟车程外的姑婆山同日串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_peoples_hospital",
+      "city": "hezhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "贺州市人民医院（24小时应急医疗联络点）",
+      "name_en": "Hezhou People's Hospital (24h Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "广西贺州市人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市八步区西约街150号（城西本部院区；另有城东新区院区）",
+      "address_en": "150 Xiyue Street (West Main Campus) & Chengdong New Campus, Babu District, Hezhou, Guangxi",
+      "address_source": "official",
+      "district_zh": "八步区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nhsa.gov.cn/art/2025/4/26/art_52_16368.html"
+        ]
+      },
+      "official_url": "https://www.nhsa.gov.cn/art/2025/4/26/art_52_16368.html",
+      "sources": [
+        "https://www.nhsa.gov.cn/art/2025/4/26/art_52_16368.html",
+        "https://gx.chinadaily.com.cn/a/202212/21/WS63a2a5d9a3102ada8b227a6d.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开院址与急救电话（120 / 0774-5282358），实际诊疗请遵执业医师指导。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时接诊（全国医疗急救电话：120；院方公开咨询电话：0774-5282358）",
+      "hours_source": "https://www.nhsa.gov.cn/art/2025/4/26/art_52_16368.html",
+      "intro_short_zh": "贺州市龙头公立三级甲等综合医院，为古镇与森林瀑布行程提供24小时官方急救联络备…",
+      "intro_short_en": "Hezhou's flagship Grade-3A public general hospital, listed strictly as a 24-hour emergenc…",
+      "intro_long_zh": "本部位于八步区老城核心西约街150号，并投用现代化城东院区，承担贺州全域急危重症与景区转运救治任务（若在昭平黄姚古镇遇突发急症，可先拨打120由黄姚镇卫生院/昭平县院初级处置或转送市院）。外籍旅客就医请随身携带护照原件与旅行保险单。本条目仅提供公开目录信息，一切诊疗决策均由医院执业医师现场决定。",
+      "intro_long_en": "Anchored at 150 Xiyue Street in central Babu District alongside its modern Chengdong Campus, Hezhou People's Hospital is the prefecture's primary Grade-3A public emergency medical center. Carry your physical passport and travel insurance documents; dial 120 for ambulance dispatch or +86 774 528 2358 for hospital inquiry. Strictly public directory data—zero clinical or medication advice.",
+      "services_zh": "公立三甲综合医院24小时急诊与桂东旅行应急医疗联络（非诊疗名录信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_railway_station",
+      "city": "hezhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "贺州站（贵广高铁粤桂湘交界核心门户）",
+      "name_en": "Hezhou Railway Station (Guiyang–Guangzhou HSR Main Hub)",
+      "aliases_zh": [
+        "贺州高铁站",
+        "贺州火车站"
+      ],
+      "aliases_en": [
+        "Hezhou HSR Station"
+      ],
+      "address_zh": "广西壮族自治区贺州市平桂区黄田镇站前大道（距市中心约6公里，北距玉石林/姑婆山约15-25分钟车程）",
+      "address_en": "Zhanqian Ave, Huangtian Town (~6 km north of downtown Hezhou, ~20 min south of Guposhan), Pinggui District, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "平桂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "重要事实核实：贺州无民航机场，切勿被错误攻略误导搜索贺州机票，广州白云机场或桂林两江机场+高铁即为标准进出路线。",
+      "hub_type": "rail",
+      "code": "HXZ",
+      "terminals": null,
+      "to_city_zh": [
+        "打车前往贺州八步市中心约15分钟（约15-20元），向北前往玉石林/姑婆山/十八水仅约15-25分钟",
+        "出站客运换乘区设有发往黄姚古镇的旅游专线大巴（车程约1-1.2小时）及市区1/11路公交"
+      ],
+      "to_city_en": [
+        "~15-min taxi (~15–20 CNY) south to downtown Hezhou, or ~15–25 min north to Jade Stone Forest, Guposhan, and Shibashui",
+        "Station bus plaza dispatches direct tourist coaches to Huangyao Ancient Town (~1–1.2h)"
+      ],
+      "foreigner_tips_zh": [
+        "贵广高铁提速至300km/h后，广州南至贺州站最快仅约1小时25-35分，桂林西/北至贺州站约50-60分钟，阳朔站至贺州站仅约30-40分钟，另有香港西九龙、深圳北直达列车！",
+        "【双站黄金分工】若行程只去黄姚古镇不住市区，优先查同线前一站“钟山西站”（打车去黄姚仅30分钟）；若车次不停钟山西或先游姑婆山，选车次多几倍的“贺州站”最稳"
+      ],
+      "foreigner_tips_en": [
+        "On the upgraded 300 km/h Guiyang–Guangzhou HSR, Hezhou sits just ~1.5h from Guangzhou South, ~35 min from Yangshuo, and ~55 min from Guilin, with direct trains from Shenzhen and Hong Kong West Kowloon",
+        "Hezhou has no commercial airport—high-speed rail from Guangzhou (CAN) or Guilin (KWL) is far faster than flying"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_shibashui_waterfall_gorge",
+      "city": "hezhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "十八水原生态景区（十级叠瀑群与落差近300米大佛瀑）",
+      "name_en": "Shibashui Original Ecological Waterfall Park",
+      "aliases_zh": [
+        "贺州十八水景区",
+        "黄田十八水瀑布"
+      ],
+      "aliases_en": [
+        "Eighteen Waters Waterfall Scenic Spot Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市平桂区黄田镇路花村（距贺州市区约21公里，紧邻姑婆山与玉石林）",
+      "address_en": "Luhua Village, Huangtian Town (~21 km north of downtown Hezhou, near Guposhan), Pinggui District, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "平桂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "靠近瀑布观景台水雾极大，拍照时注意保护相机镜头防水。",
+      "subcategory": "park",
+      "hours_zh": "08:00-18:00（16:30停止售票，17:00停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 78,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或线上平台购票（成人门票参考价约70-85元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "迂回十八道深潭水湾、十级巨瀑轰鸣跌落的岭南深谷秘境",
+      "intro_short_en": "A mist-drenched canyon trail threading past 18 emerald pools and 10 thundering multi-tier…",
+      "intro_long_zh": "因谷内有飞瀑十道、水湾十八处而得名“十八水”，是广西瀑布密度最高、气势最磅礴的原生态溪谷之一。栈道紧贴激流与古藤巨石盘旋而上，依次可零距离仰望总高近300米、宽数十米如银帘挂壁的“大佛瀑”、黄绸瀑与神龙瀑，水雾扑面而来，盛夏入谷瞬间降温近10℃。",
+      "intro_long_en": "Named for its 18 winding deep-forest pools and 10 dramatic waterfalls, Shibashui packs one of Guangxi's densest concentrations of cascades into a single shaded loop hike, highlighted by the roaring multi-step Dafo ('Giant Buddha') and Shenlong waterfalls.",
+      "visit_minutes": 150,
+      "best_time_zh": "5-9月丰水季瀑布水量最壮观（避免特大暴雨当日前往）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_vienna_international_hsr_hotel",
+      "city": "hezhou",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "维也纳国际酒店（贺州高铁站店）",
+      "name_en": "Vienna International Hotel (Hezhou High-Speed Railway Station)",
+      "aliases_zh": [
+        "贺州高铁站维也纳国际酒店"
+      ],
+      "aliases_en": [
+        "Vienna International Hotel Hezhou HSR"
+      ],
+      "address_zh": "广西壮族自治区贺州市八步区迎宾大道（贺州学院西校区旁，距贺州高铁站仅约10分钟车程）",
+      "address_en": "Yingbin Ave (beside Hezhou University West Campus, ~10 min from Hezhou HSR Station), Babu District, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "八步区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.jinjiang.com/",
+          "https://hotel.eztravel.com.tw/detail-hezhou-4146-1488733/vienna-international-hotel-hezhou-highspeed-railway-station/"
+        ]
+      },
+      "official_url": "https://www.jinjiang.com/",
+      "sources": [
+        "https://www.jinjiang.com/",
+        "https://hotel.eztravel.com.tw/detail-hezhou-4146-1488733/vienna-international-hotel-hezhou-highspeed-railway-station/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "如重心只游览黄姚古镇，更推荐直接住进黄姚古镇景区内的明清精品院落民宿以拍摄清晨薄雾。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "紧邻贺州高铁站与北线景区走廊的标准化涉外连锁酒店",
+      "intro_short_en": "Convenient chain hotel along Hezhou's Yingbin Avenue corridor—10 minutes from Hezhou HSR…",
+      "intro_long_zh": "位于八步区迎宾大道核心位置，距离贺州高铁站仅约10分钟车程，向北20分钟即抵玉石林与姑婆山国家森林公园，向东10分钟进入灵峰广场老城商圈。客房空间宽敞、隔音良好，配备自助早餐与停车位，是串联贺州北线山水的高性价比市区大本营。",
+      "intro_long_en": "Strategically situated on Yingbin Avenue just 10 minutes from Hezhou High-Speed Railway Station, this Vienna International property provides clean, reliable modern rooms, buffet breakfast, and passport-ready check-in right at the gateway to Guposhan Forest Park and Jade Stone Forest.",
+      "star": 4,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_xixi_forest_hot_spring_resort",
+      "city": "hezhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "贺州西溪森林温泉度假村（国家4A级山顶无边际森林温泉酒店）",
+      "name_en": "Hezhou Xixi Forest Hot Spring Resort",
+      "aliases_zh": [
+        "西溪森林温泉度假酒店",
+        "南乡西溪温泉"
+      ],
+      "aliases_en": [
+        "Xixi Forest Hot Spring Hotel Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市八步区南乡镇西溪村（距贺州市区东北约68公里，车程约1-1.2小时）",
+      "address_en": "Xixi Village, Nanxiang Town (~1–1.2h drive NE of downtown Hezhou), Babu District, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "八步区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html"
+        ]
+      },
+      "official_url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html",
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202509/t20250922_962339.html",
+        "https://www.yaochufa.com/package/137177"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请自备泳衣泳帽入公共温泉区；酒店距市区及贺州站约1小时山路车程，建议自驾、包车或提前向酒店前台（0774-5528888）预约高铁站接驳专线车。",
+      "subcategory": "hot_spring_resort",
+      "intro_short_zh": "隐于原始山林竹海间的百余眼梯田式天然地热泡池与悬空无边际温泉泳池",
+      "intro_short_en": "A 4A mountain-forest geothermal resort famed across Greater Bay Area travelers for terrac…",
+      "intro_long_zh": "地处八步区南乡镇群山怀抱之中，依托日出水量充沛、水温高达80余摄氏度的天然自涌偏硅酸地热泉脉，顺应山脊梯田高差层层铺开百余个生态石砌汤池与山巅悬挑无边际温泉泳池。清晨与傍晚泡在暖汤中平视云雾漫过连绵青峰，客房亦多配有独立私家阳台泡池。",
+      "intro_long_en": "Cradled in misty bamboo-clad hills 70 minutes northeast of downtown Hezhou, Xixi Forest Hot Spring Resort cascades more than 100 natural silica-rich geothermal pools down terraced mountain slopes, crowned by a panoramic hilltop infinity hot-spring pool and private-balcony spa villas.",
+      "star": 5,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_yao_oil_tea_huangyao_lantern_walk",
+      "city": "hezhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄姚古镇清晨薄雾带龙桥摄影与瑶乡非遗“打油茶”体验",
+      "name_en": "Huangyao Misty Dawn Bluestone Walk & Yao Intangible-Heritage Pounded Oil-Tea Experience",
+      "aliases_zh": [
+        "黄姚带龙桥晨雾漫步",
+        "贺州瑶族打油茶体验"
+      ],
+      "aliases_en": [
+        "Huangyao Dawn Walk & Yao Oil-Tea Ritual"
+      ],
+      "address_zh": "广西壮族自治区贺州市昭平县黄姚古镇带龙桥、鲤鱼街与古戏台茶肆区",
+      "address_en": "Dailong Bridge, Liyu Street & Old Stage Teahouses, Huangyao Ancient Town, Zhaoping County, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "昭平县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://h5.huangyao.cn/"
+        ]
+      },
+      "official_url": "https://h5.huangyao.cn/",
+      "sources": [
+        "https://h5.huangyao.cn/",
+        "https://gx.chinadaily.com.cn/a/202212/21/WS63a2a5d9a3102ada8b227a6d.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "走姚江“跳石桥”石墩间距约半步且湿滑，拍照时务必站稳切勿奔跑，以防落水湿鞋。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "晨雾古桥漫步06:30-08:30最佳；瑶族油茶铺体验08:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "独享清晨无人的千年青石桥与竹筏晨雾，再执木槌与老姜茶叶共捣一锅驱寒醒神的非遗瑶…",
+      "intro_short_en": "Wander mist-veiled Ming stone bridges before day-trippers arrive",
+      "intro_long_zh": "黄姚古镇最不可替代的体验发生在清晨八点半旅游大巴抵达之前：晨雾在姚江碧水与古榕气根间缓缓流淌，踏过31墩“跳石桥”与明代“带龙桥”，耳畔唯有溪流潺潺与木槌敲锅的笃笃声——步入巷角油茶铺，体验列入联合国人类非遗名录的“瑶族油茶习俗”，看茶娘用茶油爆香老姜、蒜米与高山老茶叶，以“7”字形山苍子木槌反复捶打出浓汤，撒上脆炒米、花生与葱花，辛香暖胃。",
+      "intro_long_en": "Huangyao's magic peaks at dawn before tour buses arrive: mist drifts beneath ancient banyan roots around Dailong Bridge and the 31-pillar Stepping-Stone Bridge, broken only by the rhythmic wooden tapping of iron woks. Step into a lane-side teahouse to experience UNESCO-recognized Yao Oil-Tea making—pounding seared ginger, garlic, and mountain tea leaves into a savory broth topped with puffed rice and peanuts.",
+      "booking": "none",
+      "booking_channel_zh": "持黄姚古镇有效门票住宿镇内，晨间自由漫步并到古镇茶肆点选现打油茶体验",
+      "duration_minutes": 120,
+      "language_support": false,
+      "price_cny": 25,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_hezhou_zhongshan_west_railway_station",
+      "city": "hezhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "钟山西站（距离黄姚古镇最近的贵广高铁捷径站）",
+      "name_en": "Zhongshan West Railway Station (Closest HSR Shortcut to Huangyao Ancient Town)",
+      "aliases_zh": [
+        "贺州钟山西高铁站",
+        "黄姚古镇最近高铁站"
+      ],
+      "aliases_en": [
+        "Zhongshanxi HSR Station Hezhou"
+      ],
+      "address_zh": "广西壮族自治区贺州市钟山县城厢镇（距黄姚古镇景区仅约28-32公里，车程约30-35分钟）",
+      "address_en": "Chengxiang Town (~30 km / 30–35 min drive to Huangyao Ancient Town), Zhongshan County, Hezhou, Guangxi",
+      "address_source": null,
+      "district_zh": "钟山县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "若晚班动车抵达钟山西站，建议提前让黄姚古镇所订民宿帮忙预约合规接站司机在出站口等候。",
+      "hub_type": "rail",
+      "code": "ZSZ",
+      "terminals": null,
+      "to_city_zh": [
+        "出站乘黄姚古镇旅游专线班车或网约车/出租车走汕昆高速，仅约30-35分钟直抵黄姚古镇景区大门（比从贺州站出发节省约半小时）",
+        "前往钟山百里水墨画廊荷塘喀斯特景区仅约15-20分钟车程"
+      ],
+      "to_city_en": [
+        "Fastest rail-to-road transfer to Huangyao Ancient Town: ~30–35 min via expressway by tourist shuttle bus or taxi (saving ~30 min vs. Hezhou Station)",
+        "Also just ~15–20 min from Zhongshan's Ten-Mile Ink-Painting Karst Gallery"
+      ],
+      "foreigner_tips_zh": [
+        "从阳朔站（兴坪）乘高铁至钟山西站仅需约18-22分钟，桂林西至钟山西约40分钟，广州南至钟山西约1小时45分",
+        "英文拼写防错：12306英文搜“Zhongshanxi”（广西贺州钟山西），绝非广东孙中山故里的“Zhongshan”！"
+      ],
+      "foreigner_tips_en": [
+        "Just one 20-minute HSR stop east of Yangshuo Station and ~40 min from Guilin West—making Huangyao an easy overnight detour from Guilin/Yangshuo",
+        "NAME-COLLISION WARNING: Search 'Zhongshanxi' (钟山西, in Guangxi) on 12306—do NOT confuse it with 'Zhongshan' (中山) in Guangdong Province!"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

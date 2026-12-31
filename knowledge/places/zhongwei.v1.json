@@ -1,0 +1,586 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhongwei",
+  "places": [
+    {
+      "id": "pl_zhongwei_desert_star_hotel",
+      "city": "zhongwei",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "中卫沙漠星星酒店（腾格里沙漠腹地观星野奢度假酒店）",
+      "name_en": "Desert Star Hotel Zhongwei (Tengger Desert Stargazing Resort)",
+      "aliases_zh": [
+        "沙漠星星酒店",
+        "沙坡头沙漠星星酒店"
+      ],
+      "aliases_en": [
+        "Shapotou Desert Star Hotel"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头旅游景区沙漠区腹地（须先导航至沙坡头景区时空之门游客中心星星酒店接待处办理入住并换乘沙漠接驳车）",
+      "address_en": "Deep Tengger Desert Zone, Shapotou Scenic Area (check in at 'Gate of Time & Space' Visitor Center for desert shuttle), Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ctg.cn/article/90"
+        ]
+      },
+      "official_url": "https://www.ctg.cn/article/90",
+      "sources": [
+        "https://www.ctg.cn/article/90",
+        "https://www.artisan.com.tw/blog/blog_article.aspx?article=1066"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大漠昼夜温差可达15℃以上，即便盛夏夜晚户外沙谷观星亦需备防风外套；另如需市区高性价比国际连锁备选，可选中卫沙坡头希尔顿欢朋酒店（hilton.com）。",
+      "subcategory": "desert_resort",
+      "intro_short_zh": "俯瞰如洁白五角星散落腾格里金色沙海深处的科幻度假村",
+      "intro_short_en": "A futuristic star-shaped resort 8 km deep inside the Tengger Desert dunes",
+      "intro_long_zh": "由中国旅游集团（中旅）于腾格里沙漠腹地倾力打造，白色五角星主楼与沙景木屋、星空帐篷错落镶嵌在360度无遮挡的连绵流动沙丘之间。住客无需自带露营装备，即可在恒温舒适客房推门踏沙看大漠日出、在360度全景星空剧场与沙谷观星台跟随天文讲师辨识银河星座，省去散客排长队进出沙坡头沙漠区的奔波。",
+      "intro_long_en": "Built by China Tourism Group eight kilometers deep inside the undulating dunes of Shapotou's Tengger Desert zone, Desert Star Hotel radiates like a white geometric constellation amid an endless sea of sand. Stays typically include Shapotou admission, 4WD dune transfers from the Gate of Time & Space lobby, buffet/hotpot dining, sunrise dune walks, and astronomer-led night-sky sessions.",
+      "star": 5,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_drum_tower_old_axis",
+      "city": "zhongwei",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "中卫鼓楼（明代塞上古城十字中轴地标）",
+      "name_en": "Zhongwei Drum Tower (Ming-Dynasty Oasis Crossroads Bell & Drum Pavilion)",
+      "aliases_zh": [
+        "中卫四牌坊鼓楼",
+        "中卫钟鼓楼"
+      ],
+      "aliases_en": [
+        "Zhongwei Bell and Drum Tower"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区鼓楼东街、西街、南街、北街十字交汇中心",
+      "address_en": "Central Intersection of Gulou East, West, South & North Streets, Shapotou District, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.nxzw.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nxzw.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "鼓楼位于十字环岛车流中心，拍摄夜景请站在街角人行步道使用长焦取景，切勿步入机动车间隙。",
+      "subcategory": "landmark",
+      "hours_zh": "外观全天开放（19:30-23:00亮灯时段尤为璀璨；请走环岛斑马线在人行道安全机位拍摄）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "城市公共历史建筑地标，外围全天免费观赏",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于明崇祯年间的塞上十字街心重檐楼阁，四向匾额“锁扼青铜”“控制边夷”铭刻黄…",
+      "intro_short_en": "Zhongwei's 17th-century Ming crossroads pavilion whose four directional plaques recall th…",
+      "intro_long_zh": "始建于明崇祯四年（1631年）的中卫鼓楼矗立于老城东、西、南、北四条大街正交原点，通高23米，基座四面辟券门通车行人，台上建三重飞檐歇山顶楼阁。四面高悬“控制边夷”（北）、“锁扼青铜”（东）、“金沙鸣钟”（西）、“河山一览”（南）四块气势雄浑的方位匾额，精准概括了中卫东扼青铜峡、西枕鸣沙山坡、北御塞外的大漠孤城地理格局。",
+      "intro_long_en": "Erected in 1631 at the exact cardinal crossroads of old Zhongwei, this 23-meter triple-eaved pavilion sits atop a four-arch brick base. Its four historic calligraphy plaques poetically map the oasis town's frontier geography—pointing west toward 'Singing Golden Sands' (Shapotou) and east toward Qingtong Gorge—and glow warmly under evening floodlights steps from Xiangyang Food Street.",
+      "visit_minutes": 30,
+      "best_time_zh": "日落蓝调时刻至晚21:00亮灯后，拍完即可步入紧邻的向阳街夜市吃晚餐",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_gaomiao_temple",
+      "city": "zhongwei",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中卫高庙保安寺",
+      "name_en": "Zhongwei Gaomiao Temple (Bao'an Monastery)",
+      "aliases_zh": [
+        "中卫高庙",
+        "高庙保安寺"
+      ],
+      "aliases_en": [
+        "Gaomiao Temple Zhongwei",
+        "High Temple of Zhongwei"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区公园北路（中卫老城中心红太阳广场北侧）",
+      "address_en": "Gongyuan North Rd (north of downtown Red Sun Square), Shapotou District, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ipc.fmprc.gov.cn/hdjc/200408/t20040826_783695.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://ipc.fmprc.gov.cn/hdjc/200408/t20040826_783695.htm",
+        "https://www.nxzw.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "高台上部木梯与砖阶坡度陡峭，穿防滑平底鞋更安全；古建木构严禁烟火。",
+      "subcategory": "history",
+      "hours_zh": "夏季约08:00-17:30（17:00停止入园）；冬季约08:30-17:00（以现场文保公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古建主体免首道大门票现场入园（地下民俗地宫展区如开放需现场另购约20元小票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "仅占地四千余平方米却在百级砖阶高台上叠筑260余间飞檐殿宇的明清“儒释道三教合…",
+      "intro_short_en": "An astonishingly vertical Ming–Qing temple complex stacking 260+ Confucian, Buddhist",
+      "intro_long_zh": "始建于明永乐年间、清代重修的中卫高庙，是中国西北罕见的“儒、释、道三教同坛”立体建筑奇观。工匠在仅4000余平方米的紧凑台基上，顺应近30米高差将牌坊、南天门、大雄宝殿、五岳庙、玉皇阁、圣母宫层层悬挑叠架，飞桥相连、斗拱密布，远望宛如一座凌空拔起的微缩木构天空之城，与步行10分钟外的鼓楼、向阳街共同构成中卫古城核心文脉。",
+      "intro_long_en": "Originally built in the early Ming Dynasty right in downtown Zhongwei, Gaomiao ('High Temple') packs more than 260 interlocking halls, skybridges, and upturned-eave towers onto a single steep brick platform rising nearly 30 meters. Uniquely uniting Buddhist, Taoist, and Confucian shrines under one soaring roofscape, it feels like a real-life Escher woodblock castle in the heart of the oasis city.",
+      "visit_minutes": 75,
+      "best_time_zh": "上午09:00-11:00阳光斜照南向层叠飞檐时建筑立体层次最鲜明；游毕可顺逛中卫鼓楼与向阳街午餐",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_goji_xishagua_specialty_street",
+      "city": "zhongwei",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "中宁道地红黑枸杞与香山硒砂瓜风物专营商圈",
+      "name_en": "Zhongning Geo-Authentic Goji Berry & Xiangshan Gravel-Melon Specialty Shops",
+      "aliases_zh": [
+        "中卫中宁枸杞专卖街",
+        "鼓楼特产伴手礼街"
+      ],
+      "aliases_en": [
+        "Zhongning Goji Berry Specialty Quarter Zhongwei"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区鼓楼东街及迎水桥旅游风物商业带",
+      "address_en": "Gulou East Street & Downtown Specialty Corridor, Shapotou District, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.nxzw.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.nxzw.gov.cn/",
+      "sources": [
+        "https://www.nxzw.gov.cn/",
+        "https://nx.cnr.cn/jdt/20231204/t20231204_526507645.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "避坑贴士：颜色过于鲜艳刺眼且闻起来有刺鼻酸味的散装枸杞多经过硫磺熏蒸，请认准自然暗红色、带地理标志防伪码的品牌密封包装；携带干果入境他国前请核查目的国海关检疫规定。",
+      "subcategory": "local_specialty",
+      "hours_zh": "09:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "“天下枸杞出宁夏，中宁枸杞甲天下”的原产本埠，可一站购齐免洗锁鲜红枸杞、枸杞原…",
+      "intro_short_en": "Home prefecture of China's world-renowned Zhongning County goji berries",
+      "intro_long_zh": "许多海内外养生爱好者知道宁夏枸杞，却不知其最核心的道地产区——中宁县正是中卫市下辖县。得益于黄河水与清水河苦咸水交汇冲积的富含矿物质土壤，正宗中宁枸杞粒大肉厚、尖端带清晰小白点、泡水绝大部分上浮且清甜无硫熏酸味。在鼓楼东街正规品牌旗舰店选购免洗独立小袋装红枸杞、冻干枸杞及宁夏八宝盖碗茶礼盒，是轻便又地道的中国西北伴手礼。",
+      "intro_long_en": "World-famous Ningxia goji berries (wolfberries) hail right here from Zhongwei's own Zhongning County, nourished by mineral-rich Yellow River alluvial soil. Authentic geo-indicated Zhongning berries feature a signature tiny white tip, float briskly in hot water, and taste naturally sweet without sulfur treatment—available in travel-ready freeze-dried pouches, pure juice sachets, and Ningxia Eight-Treasure herbal tea boxes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_peoples_hospital",
+      "city": "zhongwei",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中卫市人民医院（24小时应急医疗联络点）",
+      "name_en": "Zhongwei People's Hospital (24h Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "宁夏中卫市人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Zhongwei"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区鼓楼西街335号",
+      "address_en": "335 Gulou West Street, Shapotou District, Zhongwei, Ningxia",
+      "address_source": "official",
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://csp.ncmi.cn/WebManage/StrokeRecognition/CzdtUUDetailWeb?uid=25392"
+        ]
+      },
+      "official_url": "https://csp.ncmi.cn/WebManage/StrokeRecognition/CzdtUUDetailWeb?uid=25392",
+      "sources": [
+        "https://csp.ncmi.cn/WebManage/StrokeRecognition/CzdtUUDetailWeb?uid=25392",
+        "https://www.nxzw.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供公立医院公开院址与急救热线（120 / 0955-7012195），实际诊疗请遵执业医师指导。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科24小时接诊（全国医疗急救电话：120；院方公开咨询电话：0955-7012195）",
+      "hours_source": "https://csp.ncmi.cn/WebManage/StrokeRecognition/CzdtUUDetailWeb?uid=25392",
+      "intro_short_zh": "中卫市核心公立三级甲等综合医院，提供大漠行程24小时官方急诊联络备份（120…",
+      "intro_short_en": "Zhongwei's primary Grade-3A public general hospital, listed strictly as a 24-hour emergen…",
+      "intro_long_zh": "坐落于中卫市区鼓楼西街335号，距沙坡头景区与黄河宿集车程约20-30分钟，承担全市急危重症救治任务。外籍旅客在沙漠活动期间如遇严重中暑、外伤或突发疾病，请立即拨打120急救电话或联系酒店管家协助送医，并携带本人护照原件与旅行医疗保险单现场挂号。本条目仅提供公开官方地址与急救联络方式，一切医学处置均以医院执业医师现场判断为准。",
+      "intro_long_en": "Located at 335 Gulou West Street roughly 20–30 minutes from Shapotou Scenic Area, Zhongwei People's Hospital is the city's flagship Grade-3A public hospital with 24/7 emergency trauma and acute care. Bring your physical passport and travel insurance documents; dial 120 for emergency dispatch or +86 955 701 2195 for hospital inquiry. Strictly public directory data—zero clinical or medication advice.",
+      "services_zh": "公立三甲医院24小时急诊与沙漠旅行突发伤病应急联络（非诊疗名录信息）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_shapotou",
+      "city": "zhongwei",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中卫沙坡头旅游景区（大漠黄河交汇奇观）",
+      "name_en": "Shapotou Scenic Area (Tengger Desert & Yellow River Confluence)",
+      "aliases_zh": [
+        "沙坡头",
+        "宁夏沙坡头5A景区"
+      ],
+      "aliases_en": [
+        "Shapotou Tourism Area",
+        "Shapotou Desert Reserve"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区迎水桥镇（距中卫市区以西约16公里，腾格里沙漠东南缘）",
+      "address_en": "Yingshuiqiao Town (~16 km west of downtown Zhongwei, SE edge of Tengger Desert), Shapotou District, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ctg.cn/article/90",
+          "https://lyfw.mct.gov.cn/site/special/province?pkey=ningxia&type=0"
+        ]
+      },
+      "official_url": "https://www.ctg.cn/article/90",
+      "sources": [
+        "https://www.ctg.cn/article/90",
+        "https://lyfw.mct.gov.cn/site/special/province?pkey=ningxia&type=0",
+        "https://www.ctgii.com/scenic/holiday/232"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "大门票不含沙漠冲浪车、骆驼、羊皮筏子等二次体验项目；如计划多项体验，在官方小程序或窗口选购组合套票比单项补票更划算。官方咨询热线：400-15-51766。",
+      "subcategory": "park",
+      "hours_zh": "旺季（4月1日-10月31日）08:00-18:00（约17:00停止入园）；淡季（11月1日-3月31日）09:00-17:30（16:30停止入园）",
+      "hours_source": "https://www.ctg.cn/article/90",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“沙坡头旅游”官方微信小程序或景区游客中心窗口凭护照实名购票（旺季首道大门票参考价80元；羊皮筏子、沙漠冲浪车等项目可按需选购套票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "腾格里浩瀚金沙与九曲黄河在此零距离碰撞的国家首批5A景区，因唐诗“大漠孤烟直",
+      "intro_short_en": "China's iconic 5A desert-meets-river wonder where towering Tengger sand dunes plunge dire…",
+      "intro_long_zh": "坐落于中卫市区以西16公里处，沙坡头罕见地将腾格里大漠、黄河大拐弯、香山山脉与河套绿洲浓缩于同一画框，并因治沙奇迹“麦草方格”享誉联合国环保界。景区横跨黄河区与沙漠区：南岸黄河畔可从百米高“沙坡鸣钟”滑沙直抵河岸、飞越黄河索道；北侧腾格里沙漠腹地则可骑乘驼队深入沙海，亲历王维笔下“大漠孤烟直，长河落日圆”的苍茫意境。",
+      "intro_long_en": "Sixteen kilometers west of Zhongwei, Shapotou frames one of Asia's most dramatic geographic contrasts: 100-meter golden dunes of the Tengger Desert tumbling straight down to the rushing Yellow River, stabilized by globally acclaimed straw-checkerboard sand barriers. Visitors ride camels across undulating ridges, sled down 'singing sands,' and zipline across the Yellow River.",
+      "visit_minutes": 300,
+      "best_time_zh": "5-10月气候宜人；建议14:00后入园避开正午暴晒，留至日落时分拍摄黄河大漠金晖",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_shapotou_airport",
+      "city": "zhongwei",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "中卫沙坡头机场（ZHY）",
+      "name_en": "Zhongwei Shapotou Airport (ZHY)",
+      "aliases_zh": [
+        "中卫机场",
+        "沙坡头机场"
+      ],
+      "aliases_en": [
+        "Zhongwei Airport",
+        "Zhongwei Airport ZHY"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区迎水桥镇西北侧（距市中心约9公里，距沙坡头景区约15公里）",
+      "address_en": "NW of Yingshuiqiao Town (~9 km NW of downtown Zhongwei, ~15 km from Shapotou Scenic Area), Shapotou District, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nxzw.gov.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nxzw.gov.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "支线机场航线随冬春/夏秋航季调整较大，若班次不匹配可灵活选用“飞银川INC / 兰州LHW + 银兰高铁”方案。",
+      "hub_type": "airport",
+      "code": "ZHY",
+      "terminals": null,
+      "to_city_zh": [
+        "打车前往中卫市区约15-20分钟（约20-25元），前往沙坡头景区时空之门仅约20分钟，前往黄河宿集约35-40分钟"
+      ],
+      "to_city_en": [
+        "Taxi takes just ~15–20 min to downtown Zhongwei or Shapotou Scenic Area, and ~35–40 min across the river to Yellow River Suji"
+      ],
+      "foreigner_tips_zh": [
+        "常年或季班执飞北京、上海、西安、成都、重庆、深圳等航点；若国际联程航班无直飞ZHY，推荐飞抵银川河东国际机场（INC，空铁联运高铁站就在航站楼旁）换乘动车约1.5小时直达中卫南站"
+      ],
+      "foreigner_tips_en": [
+        "Serves direct domestic flights from hubs like Beijing, Xi'an, Chengdu, and Shanghai; if flight schedules are sparse, fly into Yinchuan Hedong Airport (INC) and catch a direct HSR train from the airport rail station to Zhongwei South"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_sheepskin_raft_desert_stargazing",
+      "city": "zhongwei",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄河非遗羊皮筏子漂流与腾格里暗夜观星体验",
+      "name_en": "Yellow River Intangible-Heritage Sheepskin Rafting & Tengger Desert Stargazing",
+      "aliases_zh": [
+        "沙坡头黄河羊皮筏子",
+        "腾格里沙漠露营观星"
+      ],
+      "aliases_en": [
+        "Yellow River Sheepskin Raft Drift",
+        "Tengger Desert Milky Way Tour"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头旅游景区黄河区码头及腾格里沙漠营地带",
+      "address_en": "Yellow River Pier & Tengger Desert Camp Zone, Shapotou Scenic Area, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ctg.cn/article/90",
+          "https://www.sasac.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.ctg.cn/article/90",
+      "sources": [
+        "https://www.ctg.cn/article/90",
+        "https://www.ctgii.com/scenic/holiday/232"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "上羊皮筏子上下筏瞬间鞋底易沾水花，建议穿凉鞋或备鞋套，贵重相机手机务必挂好防掉绳。",
+      "subcategory": "boat_tour",
+      "hours_zh": "羊皮筏子通常08:30-17:30（视水情风力）；沙漠观星体验通常21:00-23:00",
+      "hours_source": "https://www.ctg.cn/article/90",
+      "intro_short_zh": "乘14只吹气浑脱羊皮扎成的千年非遗筏子顺黄河漂流听船工花儿号子",
+      "intro_short_en": "Drift down the Yellow River aboard a centuries-old inflated-sheepskin raft to boatmen's f…",
+      "intro_long_zh": "“吹牛皮过黄河”在中卫是真实流传两千年的国家级非遗水运技艺：老筏工用菜籽油与盐水鞣制整张羊皮，吹气扎口制成14只鼓胀的“浑脱”气囊并绑于柳木框下，载着4-5名游客顺浑黄浩荡的黄河水稳稳漂向沙坡脚下，途中老船工高唱粗犷高亢的西北“花儿”民歌；待夜幕降临，远离城市光污染的腾格里大漠更化作中国顶级肉眼银河观星地。",
+      "intro_long_en": "One of northern China's most unforgettable living-heritage experiences: riding a traditional wooden frame buoyed by 14 hand-cured, air-inflated sheepskin bladders gently downstream along the Yellow River while veteran oarsmen sing soaring Northwest 'Hua'er' ballads—followed after dark by crystal-clear Milky Way stargazing across light-pollution-free Tengger dunes.",
+      "booking": "recommended",
+      "booking_channel_zh": "沙坡头景区黄河区码头官方票务窗口/小程序或入住沙漠营地酒店预约",
+      "duration_minutes": 120,
+      "language_support": false,
+      "price_cny": 120,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_south_railway_station",
+      "city": "zhongwei",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "中卫南站（银兰高铁核心枢纽）",
+      "name_en": "Zhongwei South Railway Station (Yinchuan–Lanzhou HSR Hub)",
+      "aliases_zh": [
+        "中卫南高铁站"
+      ],
+      "aliases_en": [
+        "Zhongwei South HSR Station"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区常乐镇（黄河南岸，距市中心约6公里、距黄河宿集约15公里）",
+      "address_en": "Changle Town (south bank of Yellow River, ~6 km from downtown & ~15 km from Yellow River Suji), Shapotou District, Zhongwei, Ningxia",
+      "address_source": null,
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://www.lzzfw.gov.cn/Wap/Show/320053"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "如预订黄河宿集各品牌民宿，出站前联系管家即可预约专车接站。",
+      "hub_type": "rail",
+      "code": "ZWN",
+      "terminals": null,
+      "to_city_zh": [
+        "打车前往中卫鼓楼/高庙市中心约15分钟（约15-20元），前往黄河宿集约20-25分钟，前往沙坡头景区约30分钟",
+        "出站可乘市区公交线路过黄河大桥直达鼓楼商圈"
+      ],
+      "to_city_en": [
+        "Taxi to downtown Zhongwei Drum Tower takes ~15 min (~15–20 CNY), ~20–25 min to Yellow River Suji, and ~30 min to Shapotou Scenic Area",
+        "City buses connect the station plaza across the Yellow River bridge to downtown"
+      ],
+      "foreigner_tips_zh": [
+        "银兰高铁全线贯通后，银川至中卫南最快约1小时10分，兰州西至中卫南最快约1小时49分，西安北亦有直达动车组串联丝路走廊",
+        "中卫共有两座客运火车站：高铁动车停黄河南岸“中卫南站”，包兰线绿皮普速列车停市区“中卫站”，打车务必看清车票站名"
+      ],
+      "foreigner_tips_en": [
+        "Fast bullet trains on the Yinchuan–Lanzhou HSR reach Zhongwei South in ~1h 10m from Yinchuan and ~1h 49m from Lanzhou West, with direct trains from Xi'an North",
+        "Double-check your ticket: high-speed D/G/C trains use Zhongwei South (south of the Yellow River), whereas classic overnight trains use downtown Zhongwei Station"
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_zhongwei_yellow_river_suji",
+      "city": "zhongwei",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "中卫黄河宿集（西坡 / 大乐之野 / 飞蔦集 / 元白等高端野奢民宿集群）",
+      "name_en": "Yellow River Suji Resort Cluster (LostVilla, Xipo, Fei Niao Ji & Yuanbai)",
+      "aliases_zh": [
+        "黄河宿集",
+        "大湾村黄河宿集",
+        "中卫摩洛哥风夯土民宿群"
+      ],
+      "aliases_en": [
+        "Huanghe Suji",
+        "Yellow River Homestead Cluster Zhongwei"
+      ],
+      "address_zh": "宁夏回族自治区中卫市沙坡头区常乐镇大湾村1号（黄河岸边、明长城遗址脚下，与沙坡头隔河相望）",
+      "address_en": "1 Dawan Village, Changle Town (beside the Yellow River & Ming Great Wall ruins, opposite Shapotou), Shapotou District, Zhongwei, Ningxia",
+      "address_source": "official",
+      "district_zh": "沙坡头区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://nx.cnr.cn/jdt/20231204/t20231204_526507645.shtml"
+        ]
+      },
+      "official_url": "https://nx.cnr.cn/jdt/20231204/t20231204_526507645.shtml",
+      "sources": [
+        "https://nx.cnr.cn/jdt/20231204/t20231204_526507645.shtml",
+        "https://app.xinhuanet.com/news/article.html?articleId=111c1ee83908861194f38f15f5ad0158",
+        "https://mooool.com/en/yuanbai-zhongwei-by-gtd.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍住客预订后建议提前1-2天联系所订民宿品牌管家报备护照信息与车牌号，方便门岗快速核验放行并安排中卫南站或机场接驳。",
+      "subcategory": "boutique_resort",
+      "intro_short_zh": "黄河拐弯处与明长城脚下的西北古村新生传奇，集合大乐之野、西坡、飞蔦集等中国顶尖…",
+      "intro_short_en": "China's celebrated desert-oasis design retreat where top boutique brands transformed an a…",
+      "intro_long_zh": "坐落于沙坡头对岸常乐镇大湾村古村落遗址之上，黄河宿集保留了西北原生黄土夯土矮墙、百年枣树、果园与背山明长城残垣，引入西坡、大乐之野、飞蔦集、南岸、墟里、元白等国内一线精品民宿品牌，并配套空山九帖书店、美术馆、泳池与野奢下午茶。暖沙色夯土建筑群宛如摩洛哥马拉喀什与塞上江南的诗意融合，距中卫南高铁站仅约20-25分钟车程，也是前往66号公路的起点。",
+      "intro_long_en": "Reborn from an abandoned rammed-earth farming hamlet wedged between a sweeping bend of the Yellow River, ancient jujube orchards, and Ming Great Wall ruins, Yellow River Suji brings together China's premier design hospitality collectives—including LostVilla, Xipo, Fei Niao Ji, and Yuanbai—complete with desert-view pools, art galleries, and sunset orchard dining.",
+      "star": 5,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-new125-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "KB63 130 5-city expansion (#2740); zero fabricated coordinates."
+      }
+    }
+  ]
+}

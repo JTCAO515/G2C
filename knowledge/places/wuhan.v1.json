@@ -927,7 +927,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.591944,
+          "lng": 114.387222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11124693",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -982,7 +993,18 @@
       "intro_short_en": "Luxury mall & Wuhan centralized instant tax-refund hub with sealed-bag pilot.",
       "intro_long_zh": "恒隆地产在华中打造的首个大型高端商业综合体，汇聚爱马仕、LV、迪奥、卡地亚等50余家国际名品。商场已设立武汉离境退税“即买即退”集中退付点，并支持“一单一包一码”快速海关核验。",
       "intro_long_en": "Hang Lung's flagship Central China luxury mall hosts over 50 international fashion brands including Hermès, Louis Vuitton, Dior, and Cartier. It operates a Wuhan centralized refund-upon-purchase desk and the one-form, one-bag, one-code customs pilot.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.580694,
+          "lng": 114.270222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21451544",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1352,7 +1374,18 @@
       "services_zh": "国家三甲医院英语国际门诊导览与预约指引（027-85726646）；急救请直拨120",
       "needs_passport": true,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.58651,
+          "lng": 114.26931
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11124475",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-31"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1842,9 +1875,9 @@
       "name_en": "Hubei Provincial Museum Flagship Gift Shop",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "武汉市湖北省博物馆南馆三楼外廊",
+      "address_zh": "湖北省武汉市武昌区东湖路160号湖北省博物馆南馆三楼外廊",
       "address_en": null,
-      "address_source": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1856,7 +1889,8 @@
       "official_url": null,
       "sources": [
         "https://www.hbww.org.cn/xwdt/p/10806.html",
-        "https://m-www.hbww.org.cn/p/10856.html"
+        "https://m-www.hbww.org.cn/p/10856.html",
+        "https://m-www.hbww.org.cn/p/10549.html"
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
@@ -2181,6 +2215,348 @@
         "reviewer": "kb-ingest-codex-r7-batch7",
         "reviewed_on": "2026-12-30",
         "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w29t_rail_desk",
+      "city": "wuhan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "武汉天河机场12306空铁联运服务中心",
+      "name_en": "Wuhan Airport Rail Connection Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武汉天河机场T3航站楼二层到达厅8号出口右侧",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wuhan.gov.cn/sy/whyw/202203/t20220311_1936465.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/sy/whyw/202203/t20220311_1936465.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可问铁路购票和换乘。",
+      "intro_short_en": "Ask about rail tickets and transfers.",
+      "intro_long_zh": "可问铁路购票和换乘。请按现场指引核实服务。",
+      "intro_long_en": "Ask about rail tickets and transfers. Confirm service on site.",
+      "services_zh": "可问铁路购票和换乘。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w33f_chendayan",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "陈大焱大连铁板鱿鱼",
+      "name_en": "Chen Dayan Griddled Squid",
+      "aliases_zh": [
+        "陈大焱大连铁板鲜鱿鱼"
+      ],
+      "aliases_en": [],
+      "address_zh": "武昌区粮道街210号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+      "sources": [
+        "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "粮道街的招牌为整条鱿鱼，另介绍鱿鱼板和须。",
+      "intro_short_en": "The guide highlights whole squid and describes body pieces and tentacles.",
+      "intro_long_zh": "粮道街的招牌为整条鱿鱼，另介绍鱿鱼板和须。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "At 210 Liangdao Street ask for 整条鱿鱼 (whole squid). The guide describes sauce brushed on repeatedly during grilling. Check availability and sauce ingredients before ordering.",
+      "cuisine_zh": "铁板鱿鱼",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w33f_fangfang",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "芳芳牛杂",
+      "name_en": "Fangfang Beef Offal",
+      "aliases_zh": [
+        "芳芳牛杂（大成路）"
+      ],
+      "aliases_en": [],
+      "address_zh": "武昌区大成路9号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+      "sources": [
+        "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武昌指南列招牌牛杂粉与特色枯豆丝。",
+      "intro_short_en": "The guide lists beef offal noodles and kudousi.",
+      "intro_long_zh": "武昌指南列招牌牛杂粉与特色枯豆丝。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The guide lists beef offal noodles and kudousi. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "武汉牛杂粉",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w33f_xiong",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "熊太婆原汤水饺",
+      "name_en": "Xiong Taipo Dumplings",
+      "aliases_zh": [
+        "熊太婆水饺"
+      ],
+      "aliases_en": [],
+      "address_zh": "武昌区粮道街双柏小区1栋3号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+      "sources": [
+        "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武昌指南分别列原汤水饺及酸辣水饺。",
+      "intro_short_en": "The guide lists original broth and hot-and-sour dumplings.",
+      "intro_long_zh": "武昌指南分别列原汤水饺及酸辣水饺。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The guide lists original broth and hot-and-sour dumplings. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "武汉水饺",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w33f_zhao",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "赵师傅油饼包烧麦",
+      "name_en": "Master Zhao Fried Bread and Shaomai",
+      "aliases_zh": [
+        "赵师傅油饼包烧麦（粮道街）"
+      ],
+      "aliases_en": [],
+      "address_zh": "武昌区粮道街139号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+      "sources": [
+        "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武昌指南介绍把烧麦塞入现炸油饼的组合。",
+      "intro_short_en": "The local guide describes shaomai stuffed inside freshly fried flatbread.",
+      "intro_long_zh": "武昌指南列粮道街139号赵师傅，现炸油饼中塞四个烧麦。肉种未列，按当日实物核实。",
+      "intro_long_en": "The guide describes four shaomai stuffed inside freshly fried flatbread at 139 Liangdao Street. Check the meat used and current availability.",
+      "cuisine_zh": "武汉过早",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w33h_meeting",
+      "city": "wuhan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "武汉地铁汉口火车站乘客会合点",
+      "name_en": "Hankou Metro Passenger Meeting Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武汉地铁2号线汉口火车站站厅乘客会合点",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wuhan.gov.cn/sy/whyw/202301/t20230108_2126537.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "站厅有乘客会合点，旁边有客运服务展示牌。",
+      "intro_short_en": "The metro concourse meeting point has a passenger services display nearby.",
+      "intro_long_zh": "武汉市政府2023年报道列地铁2号线汉口火车站站厅会合点。B口与会合点旁均有展示牌，未说明两者同址。先问站员现时位置及闸内外。",
+      "intro_long_en": "The 2023 report lists a meeting point in the Line 2 metro concourse. Passenger services displays are mentioned at both Exit B and the meeting point. Confirm the exact location and gate side with staff.",
+      "services_zh": "站厅有乘客会合点，旁边有客运服务展示牌。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_w33h_yaojie",
+      "city": "wuhan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "武汉地铁汉口火车站姚婕服务台",
+      "name_en": "Wuhan Metro Hankou Railway Station Yao Jie Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武汉地铁2号线汉口火车站站厅姚婕服务台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wuhan.gov.cn/sy/whyw/202301/t20230108_2126537.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "站厅服务台列轮椅、手写板和放大镜。",
+      "intro_short_en": "Ask for a wheelchair, writing board or magnifier in the metro concourse.",
+      "intro_long_zh": "武汉市政府2023年报道列地铁2号线汉口火车站站厅姚婕服务台的轮椅、手写板和放大镜。附近通道有爱心推车。向站员确认当前点位和借用。",
+      "intro_long_en": "The 2023 report lists wheelchairs, writing boards and magnifiers at the Yao Jie desk in Hankou Railway Station’s Line 2 metro concourse. Confirm the current location and equipment with station staff.",
+      "services_zh": "站厅服务台列轮椅、手写板和放大镜。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r17-batch8",
+        "reviewed_on": "2026-12-31",
+        "note": "Codex r8-r17 places-drafts.zip net delta (#2740); zero fabricated coordinates."
       }
     },
     {
