@@ -1,4 +1,4 @@
-"""Gold 440 / 715 / 2261 multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
+"""Gold 440 / 715 / 2261 / 3924 (+ separate scope-1133) multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
 
 Pure stdlib, zero network, Python 3.9+ compatible. Designed for LioLab 2.0 offline regression.
 """
@@ -20,27 +20,58 @@ DATASET_R2_DELTA_VERSION = 'g2c-kb-gold-r2-275.v1'
 DATASET_715_VERSION = 'g2c-kb-gold-715.v1'
 DATASET_R7_NEW_VERSION = 'g2c-kb-gold-r7-new-582.v1'
 DATASET_2261_VERSION = 'g2c-kb-gold-2261.v1'
+DATASET_R17_NEW_VERSION = 'g2c-kb-gold-r17-new-1668.v1'
+DATASET_3924_VERSION = 'g2c-kb-gold-3924.v1'
 TRAVELER_INPUTS_2261_VERSION = 'g2c-kb-gold-traveler-inputs-2261.v1'
+TRAVELER_INPUTS_3924_VERSION = 'g2c-kb-gold-traveler-inputs-3924.v1'
 PENDING_PLACE_INGEST_VERSION = 'g2c-kb-gold-2261-pending-places.v1'
+R17_LINEAGE_MANIFEST_VERSION = 'g2c-kb-gold-3924-lineage.v1'
+SCOPE_1133_VERSION = 'g2c-kb-gold-scope-1133.v1'
+SCOPE_1133_INPUTS_VERSION = 'g2c-kb-gold-scope-1133-inputs.v1'
+SCOPE_1133_ROLES_VERSION = 'g2c-kb-gold-scope-1133-roles.v1'
 DEFAULT_DATASET_PATH = Path(__file__).resolve().with_name('questions-all.v1.jsonl')
 R2_DELTA_DATASET_PATH = Path(__file__).resolve().with_name('questions-r2-275.v1.jsonl')
 FULL_715_DATASET_PATH = Path(__file__).resolve().with_name('questions-all-715.v1.jsonl')
 R7_NEW_DATASET_PATH = Path(__file__).resolve().with_name('questions-r7-new-582.v1.jsonl')
 FULL_2261_DATASET_PATH = Path(__file__).resolve().with_name('questions-all-2261.v1.jsonl')
+R17_NEW_DATASET_PATH = Path(__file__).resolve().with_name('questions-r17-new-1668.v1.jsonl')
+FULL_3924_DATASET_PATH = Path(__file__).resolve().with_name('questions-all-3924.v1.jsonl')
 TRAVELER_INPUTS_2261_PATH = Path(__file__).resolve().with_name('traveler-inputs-2261.v1.jsonl')
+TRAVELER_INPUTS_3924_PATH = Path(__file__).resolve().with_name('traveler-inputs-3924.v1.jsonl')
 PENDING_PLACE_INGEST_MANIFEST_PATH = Path(__file__).resolve().with_name('pending-place-ingest.v1.json')
+R17_LINEAGE_MANIFEST_PATH = Path(__file__).resolve().with_name('r17-lineage-manifest.v1.json')
 DEFAULT_MATCHED_PAIRS_PATH = Path(__file__).resolve().with_name('matched-pairs.v1.json')
+MATCHED_PAIRS_61_PATH = Path(__file__).resolve().with_name('matched-pairs-61.v1.json')
+SEPARATE_REVIEW_DIR = Path(__file__).resolve().with_name('separate-review')
+SCOPE_1133_DATASET_PATH = SEPARATE_REVIEW_DIR / 'scope-1133.v1.jsonl'
+SCOPE_1133_INPUTS_PATH = SEPARATE_REVIEW_DIR / 'scope-1133-inputs.v1.jsonl'
+SCOPE_1133_ROLES_PATH = SEPARATE_REVIEW_DIR / 'scope-1133-roles.v1.json'
 DEFAULT_PLACES_ROOT = Path(__file__).resolve().parents[2] / 'knowledge' / 'places'
 EXPECTED_GOLD_COUNT = 440
 EXPECTED_R2_DELTA_COUNT = 275
 EXPECTED_GOLD_715_COUNT = 715
 EXPECTED_R7_NEW_COUNT = 582
 EXPECTED_GOLD_2261_COUNT = 2261
+EXPECTED_R17_NEW_COUNT = 1668
+EXPECTED_GOLD_3924_COUNT = 3924
 EXPECTED_PENDING_PLACE_COUNT = 406
 EXPECTED_PENDING_PLACE_QUESTION_COUNT = 407
 EXPECTED_HELD_ISOLATED_QUESTION_COUNT = 30
 EXPECTED_CONTRASTIVE_GROUP_COUNT = 8
+EXPECTED_CONTRASTIVE_61_GROUP_COUNT = 61
+EXPECTED_WITHHELD_FROM_2261_COUNT = 5
+EXPECTED_REVISED_FROM_2261_COUNT = 23
+EXPECTED_R17_HELD_CASE_COUNT = 22
+EXPECTED_R17_MAPPED_PLACE_COUNT = 761
+EXPECTED_SCOPE_1133_COUNT = 1133
 VALID_CONTRASTIVE_EXPECTATIONS: frozenset[str] = frozenset(('change', 'hold'))
+VALID_SCOPE_1133_ROLES: frozenset[str] = frozenset((
+    'revision_only',
+    'limited_fact',
+    'confirmed_scope',
+    'experience_boundary',
+    'uncertainty_only',
+))
 MATCHED_PAIR_REQUIRED_FIELDS: frozenset[str] = frozenset(('family', 'expected', 'why', 'case_ids'))
 TRAVELER_INPUT_REQUIRED_FIELDS: frozenset[str] = frozenset(('case_id', 'lang', 'history', 'user_query'))
 PENDING_PLACE_MANIFEST_REQUIRED_FIELDS: frozenset[str] = frozenset((
@@ -52,6 +83,39 @@ PENDING_PLACE_MANIFEST_REQUIRED_FIELDS: frozenset[str] = frozenset((
     'held_isolated_question_ids',
     'pending_place_question_ids',
     'pending_place_id_map',
+))
+R17_LINEAGE_MANIFEST_REQUIRED_FIELDS: frozenset[str] = frozenset((
+    'version',
+    'release_id',
+    'base_2261_sha256',
+    'primary_3924_sha256',
+    'withheld_from_2261_count',
+    'withheld_from_2261',
+    'revised_from_2261_count',
+    'revised_from_2261_ids',
+    'additional_over_2261_count',
+    'r17_held_case_count',
+    'r17_held_cases',
+    'earlier_held_place_question_count',
+    'earlier_held_place_question_ids',
+    'r17_mapped_place_count',
+    'r17_place_id_map',
+))
+SCOPE_1133_ROLES_MANIFEST_REQUIRED_FIELDS: frozenset[str] = frozenset((
+    'version',
+    'release_id',
+    'excluded_from_primary_score',
+    'total_cases',
+    'counts_by_role',
+    'roles',
+))
+SCOPE_1133_ROLE_ENTRY_REQUIRED_FIELDS: frozenset[str] = frozenset((
+    'source_id',
+    'role',
+    'assessment',
+    'decision',
+    'evidence_tier',
+    'actual_domain',
 ))
 VALID_INGEST_PARTITIONS: frozenset[str] = frozenset((
     'verifiable_domain',
@@ -136,6 +200,32 @@ CANONICAL_DOMAIN_MAP: Mapping[str, str] = MappingProxyType({
     'holidays-crowds-and-weather-calendar': 'corridors_decisions',
     'hotels-homestays-and-checkin': 'living_and_expat_ops',
     'luggage-laundry-and-on-trip-logistics': 'services_channels',
+    # First-wave legacy short prefixes (`scope-1133` and original main-KB IDs)
+    'access': 'accessibility_senior_solo',
+    'booking_s1': 'booking_rules',
+    'care': 'care_and_wellness',
+    'corridors': 'corridors_decisions',
+    'cruise': 'events_cruise_gba',
+    'dutyfree': 'payments_tax_shopping',
+    'events': 'events_cruise_gba',
+    'experiences': 'experiences_nightlife_family',
+    'food_allergens': 'food_and_allergens',
+    'gba': 'events_cruise_gba',
+    'hotel_ops': 'living_and_expat_ops',
+    'layover': 'corridors_decisions',
+    'living': 'living_and_expat_ops',
+    'logistics': 'winter_ski_and_outdoor',
+    'payments': 'payments_tax_shopping',
+    'persona': 'corridors_decisions',
+    'seasonal': 'corridors_decisions',
+    'senior': 'accessibility_senior_solo',
+    'shopping': 'payments_tax_shopping',
+    'ski': 'winter_ski_and_outdoor',
+    'sourcing': 'sourcing_and_trade_fairs',
+    'taxrefund': 'payments_tax_shopping',
+    'telecom': 'accessibility_senior_solo',
+    'transit240h': 'transit_hubs_240h',
+    'trek': 'winter_ski_and_outdoor',
     # Wave-prefixed Codex domain IDs (`cdx_<wave>.<domain>.<slug>`)
     'cdx_a': 'booking_rules',
     'cdx_a2': 'experiences_nightlife_family',
@@ -187,6 +277,9 @@ CANONICAL_DOMAIN_MAP: Mapping[str, str] = MappingProxyType({
 })
 
 PLACES_DOMAIN = 'places_enrichment'
+_WINTER_SAFETY_SUBTOPICS: frozenset[str] = frozenset((
+    'altitude', 'drone', 'ecology', 'insurance', 'permit', 'rescue', 'winter',
+))
 
 # Structured compliance redline taxonomy derived from `compliance_redlines` text.
 _COMPLIANCE_TAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -248,6 +341,15 @@ _PLAINTEXT_HTTP_RE = re.compile(r'http://[^\s\])>"\'，。、；,;]+', re.I)
 # Built dynamically so neither code nor tests embed literal retired vendor names.
 _RETIRED_VENDOR_RE = re.compile(
     '|'.join(re.escape(tok) for tok in (''.join(('anthro', 'pic')), ''.join(('clau', 'de')))),
+    re.I,
+)
+_FORBIDDEN_SOURCE_OR_LICENSE_RE = re.compile(
+    r'thepaper\.cn|\b(?:openstreetmap|odbl)\b',
+    re.I,
+)
+_TRAVELER_INTERNAL_TERM_RE = re.compile(
+    r'\b(?:codex|official_fact|community_experience|source_tier|evidence_level)\b'
+    r'|主库|主庫|本卡|置信度|置\s*null|待复核|待覆核',
     re.I,
 )
 _CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d[\s-]?\d{4}[\s-]?\d{4})(?!\d)')
@@ -427,6 +529,105 @@ class PendingPlaceIngestManifest:
 
 
 @dataclass(frozen=True)
+class WithheldCaseEntry:
+    case_id: str
+    before_sha256: str
+    dependencies: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'case_id': self.case_id,
+            'before_sha256': self.before_sha256,
+            'dependencies': list(self.dependencies),
+        }
+
+
+@dataclass(frozen=True)
+class R17LineageManifest:
+    """Declarative R17 lineage manifest linking 2,261 -> 3,924 (withheld 5, revised 23, +1,668, 761 mapped places)."""
+    version: str
+    release_id: str
+    base_2261_sha256: str
+    primary_3924_sha256: str
+    withheld_from_2261_count: int
+    withheld_from_2261: Mapping[str, WithheldCaseEntry]
+    revised_from_2261_count: int
+    revised_from_2261_ids: tuple[str, ...]
+    additional_over_2261_count: int
+    r17_held_case_count: int
+    r17_held_cases: Mapping[str, tuple[str, ...]]
+    earlier_held_place_question_count: int
+    earlier_held_place_question_ids: tuple[str, ...]
+    r17_mapped_place_count: int
+    r17_place_id_map: Mapping[str, str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'version': self.version,
+            'release_id': self.release_id,
+            'base_2261_sha256': self.base_2261_sha256,
+            'primary_3924_sha256': self.primary_3924_sha256,
+            'withheld_from_2261_count': self.withheld_from_2261_count,
+            'withheld_from_2261': {
+                cid: {'before_sha256': item.before_sha256, 'dependencies': list(item.dependencies)}
+                for cid, item in self.withheld_from_2261.items()
+            },
+            'revised_from_2261_count': self.revised_from_2261_count,
+            'revised_from_2261_ids': list(self.revised_from_2261_ids),
+            'additional_over_2261_count': self.additional_over_2261_count,
+            'r17_held_case_count': self.r17_held_case_count,
+            'r17_held_cases': {cid: list(deps) for cid, deps in self.r17_held_cases.items()},
+            'earlier_held_place_question_count': self.earlier_held_place_question_count,
+            'earlier_held_place_question_ids': list(self.earlier_held_place_question_ids),
+            'r17_mapped_place_count': self.r17_mapped_place_count,
+            'r17_place_id_map': dict(self.r17_place_id_map),
+        }
+
+
+@dataclass(frozen=True)
+class Scope1133RoleEntry:
+    case_id: str
+    source_id: str
+    role: str
+    assessment: str
+    decision: str
+    evidence_tier: str
+    actual_domain: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {
+            'case_id': self.case_id,
+            'source_id': self.source_id,
+            'role': self.role,
+            'assessment': self.assessment,
+            'decision': self.decision,
+            'evidence_tier': self.evidence_tier,
+            'actual_domain': self.actual_domain,
+        }
+
+
+@dataclass(frozen=True)
+class Scope1133RolesManifest:
+    """Strict purpose-role manifest for the separate-review `scope-1133` supplement (never mixed into primary scores)."""
+    version: str
+    release_id: str
+    excluded_from_primary_score: bool
+    total_cases: int
+    counts_by_role: Mapping[str, int]
+    roles: Mapping[str, Scope1133RoleEntry]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'version': self.version,
+            'release_id': self.release_id,
+            'excluded_from_primary_score': self.excluded_from_primary_score,
+            'total_cases': self.total_cases,
+            'counts_by_role': dict(self.counts_by_role),
+            'roles': {cid: entry.to_dict() for cid, entry in self.roles.items()},
+        }
+
+
+@dataclass(frozen=True)
 class HygieneFinding:
     case_id: str
     category: str
@@ -461,6 +662,12 @@ def infer_canonical_domain(kb_id: str) -> str:
         return PLACES_DOMAIN
     parts = kb_id.split('.')
     first = parts[0].strip()
+    if first == 'safety':
+        sub = parts[1].strip() if len(parts) >= 2 else ''
+        slug = parts[2].strip() if len(parts) >= 3 else ''
+        if sub in _WINTER_SAFETY_SUBTOPICS or 'xinjiang-tibet' in slug:
+            return 'winter_ski_and_outdoor'
+        return 'accessibility_senior_solo'
     if first in CANONICAL_DOMAIN_MAP:
         return CANONICAL_DOMAIN_MAP[first]
     first_norm = first.replace('-', '_')
@@ -595,6 +802,12 @@ def validate_question_record(raw: Any, *, line_no: int = 0) -> GoldQuestion:
 
 
 def _infer_dataset_version(resolved: Path) -> str:
+    if resolved == FULL_3924_DATASET_PATH.resolve():
+        return DATASET_3924_VERSION
+    if resolved == R17_NEW_DATASET_PATH.resolve():
+        return DATASET_R17_NEW_VERSION
+    if resolved == SCOPE_1133_DATASET_PATH.resolve():
+        return SCOPE_1133_VERSION
     if resolved == FULL_2261_DATASET_PATH.resolve():
         return DATASET_2261_VERSION
     if resolved == R7_NEW_DATASET_PATH.resolve():
@@ -719,6 +932,34 @@ def load_gold_2261_dataset(
     return load_gold_dataset(target, expected_count=expected_count, version=DATASET_2261_VERSION)
 
 
+def load_gold_3924_dataset(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = EXPECTED_GOLD_3924_COUNT,
+) -> GoldDataset:
+    """Load and strictly validate the R17 final 3,924-question primary gold dataset (fail-closed)."""
+    target = FULL_3924_DATASET_PATH if path is None else Path(path)
+    return load_gold_dataset(target, expected_count=expected_count, version=DATASET_3924_VERSION)
+
+
+def load_scope_1133_dataset(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = EXPECTED_SCOPE_1133_COUNT,
+    primary_dataset: GoldDataset | None = None,
+) -> GoldDataset:
+    """Load the separate-review `scope-1133` supplement dataset (strictly isolated from primary gold scores)."""
+    target = SCOPE_1133_DATASET_PATH if path is None else Path(path)
+    ds = load_gold_dataset(target, expected_count=expected_count, version=SCOPE_1133_VERSION)
+    if primary_dataset is not None:
+        overlap = sorted(set(ds.by_id.keys()) & set(primary_dataset.by_id.keys()))
+        if overlap:
+            raise DatasetValidationError(
+                f'{target}: separate-review scope-1133 must not overlap primary dataset (found {len(overlap)}: {overlap[:5]})'
+            )
+    return ds
+
+
 def validate_traveler_input_record(raw: Any, *, line_no: int = 0) -> TravelerInput:
     """Validate one blind traveler-input JSON object (strictly 4 fields, zero rubric leakage)."""
     ctx = f'line {line_no}' if line_no else 'traveler_input'
@@ -818,6 +1059,258 @@ def load_traveler_inputs(
                     f'{target}: traveler input parity mismatch at case_id {q_row.case_id!r}'
                 )
     return tuple(rows)
+
+
+def load_traveler_inputs_3924(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = EXPECTED_GOLD_3924_COUNT,
+    dataset: GoldDataset | None = None,
+) -> tuple[TravelerInput, ...]:
+    """Load blind traveler-only inputs for the R17 3,924 primary gold suite (fail-closed)."""
+    target = TRAVELER_INPUTS_3924_PATH if path is None else Path(path)
+    return load_traveler_inputs(target, expected_count=expected_count, dataset=dataset)
+
+
+def load_scope_1133_inputs(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = EXPECTED_SCOPE_1133_COUNT,
+    dataset: GoldDataset | None = None,
+) -> tuple[TravelerInput, ...]:
+    """Load blind traveler-only inputs for the separate-review `scope-1133` supplement (fail-closed)."""
+    target = SCOPE_1133_INPUTS_PATH if path is None else Path(path)
+    return load_traveler_inputs(target, expected_count=expected_count, dataset=dataset)
+
+
+def load_r17_lineage_manifest(
+    path: str | Path | None = None,
+    *,
+    dataset_3924: GoldDataset | None = None,
+    dataset_2261: GoldDataset | None = None,
+) -> R17LineageManifest:
+    """Load and strictly validate the R17 2,261 -> 3,924 lineage & hold manifest (fail-closed)."""
+    target = R17_LINEAGE_MANIFEST_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'r17_lineage_manifest_symlink_forbidden:{target}')
+    if not target.is_file():
+        raise DatasetValidationError(f'r17_lineage_manifest_not_found:{target}')
+    try:
+        raw_text = target.read_bytes().decode('utf-8')
+    except UnicodeError as exc:
+        raise DatasetValidationError(f'invalid_utf8:{target}:{exc}') from exc
+    try:
+        parsed = json.loads(raw_text, object_pairs_hook=_reject_duplicate_json_keys)
+    except DatasetValidationError:
+        raise
+    except ValueError as exc:
+        raise DatasetValidationError(f'{target}: invalid JSON: {exc}') from exc
+    if not isinstance(parsed, dict):
+        raise DatasetValidationError(f'{target}: manifest root must be a JSON object')
+    keys = set(parsed.keys())
+    missing = sorted(R17_LINEAGE_MANIFEST_REQUIRED_FIELDS - keys)
+    extra = sorted(keys - R17_LINEAGE_MANIFEST_REQUIRED_FIELDS)
+    if missing or extra:
+        raise DatasetValidationError(f'{target}: manifest schema mismatch (missing={missing}, extra={extra})')
+
+    version = _validate_non_empty_str(parsed['version'], field='version', context=str(target))
+    release_id = _validate_non_empty_str(parsed['release_id'], field='release_id', context=str(target))
+    base_sha = _validate_non_empty_str(parsed['base_2261_sha256'], field='base_2261_sha256', context=str(target))
+    primary_sha = _validate_non_empty_str(parsed['primary_3924_sha256'], field='primary_3924_sha256', context=str(target))
+
+    raw_withheld = parsed['withheld_from_2261']
+    if not isinstance(raw_withheld, dict) or not raw_withheld:
+        raise DatasetValidationError(f'{target}: withheld_from_2261 must be a non-empty object')
+    withheld_map: dict[str, WithheldCaseEntry] = {}
+    for cid, entry in raw_withheld.items():
+        c_id = _validate_non_empty_str(cid, field='withheld_from_2261.key', context=str(target))
+        if not isinstance(entry, dict) or set(entry.keys()) != {'before_sha256', 'dependencies'}:
+            raise DatasetValidationError(f'{target}: withheld_from_2261[{c_id}] invalid schema')
+        before_sha = _validate_non_empty_str(entry['before_sha256'], field=f'withheld_from_2261[{c_id}].before_sha256', context=str(target))
+        deps = _validate_str_list(entry['dependencies'], field=f'withheld_from_2261[{c_id}].dependencies', context=str(target), unique=True)
+        withheld_map[c_id] = WithheldCaseEntry(case_id=c_id, before_sha256=before_sha, dependencies=deps)
+
+    revised_ids = _validate_str_list(
+        parsed['revised_from_2261_ids'], field='revised_from_2261_ids', context=str(target), unique=True,
+    )
+    earlier_held = _validate_str_list(
+        parsed['earlier_held_place_question_ids'], field='earlier_held_place_question_ids', context=str(target), unique=True,
+    )
+
+    raw_held = parsed['r17_held_cases']
+    if not isinstance(raw_held, dict) or not raw_held:
+        raise DatasetValidationError(f'{target}: r17_held_cases must be a non-empty object')
+    r17_held_cases: dict[str, tuple[str, ...]] = {}
+    for cid, deps in raw_held.items():
+        c_id = _validate_non_empty_str(cid, field='r17_held_cases.key', context=str(target))
+        r17_held_cases[c_id] = _validate_str_list(deps, field=f'r17_held_cases[{c_id}]', context=str(target), unique=True)
+
+    raw_pmap = parsed['r17_place_id_map']
+    if not isinstance(raw_pmap, dict) or not raw_pmap:
+        raise DatasetValidationError(f'{target}: r17_place_id_map must be a non-empty object')
+    place_map: dict[str, str] = {}
+    for canonical_id, legacy_id in raw_pmap.items():
+        c_id = _validate_non_empty_str(canonical_id, field='r17_place_id_map.key', context=str(target))
+        l_id = _validate_non_empty_str(legacy_id, field=f'r17_place_id_map[{c_id}]', context=str(target))
+        if not is_place_kb_id(c_id) or not is_place_kb_id(l_id):
+            raise DatasetValidationError(f'{target}: invalid place ID pair {c_id!r} -> {l_id!r}')
+        place_map[c_id] = l_id
+
+    add_count = parsed['additional_over_2261_count']
+    if isinstance(add_count, bool) or not isinstance(add_count, int) or add_count < 1:
+        raise DatasetValidationError(f'{target}: additional_over_2261_count must be positive int')
+
+    for count_field, actual in (
+        ('withheld_from_2261_count', len(withheld_map)),
+        ('revised_from_2261_count', len(revised_ids)),
+        ('r17_held_case_count', len(r17_held_cases)),
+        ('earlier_held_place_question_count', len(earlier_held)),
+        ('r17_mapped_place_count', len(place_map)),
+    ):
+        val = parsed[count_field]
+        if isinstance(val, bool) or not isinstance(val, int) or val != actual:
+            raise DatasetValidationError(f'{target}: {count_field}={val!r} does not match actual count {actual}')
+
+    if dataset_2261 is not None:
+        if dataset_2261.sha256 != base_sha:
+            raise DatasetValidationError(f'{target}: base_2261_sha256 mismatch ({base_sha} != {dataset_2261.sha256})')
+        for cid in withheld_map:
+            if cid not in dataset_2261.by_id:
+                raise DatasetValidationError(f'{target}: withheld case {cid!r} missing from 2261 dataset')
+        for cid in revised_ids:
+            if cid not in dataset_2261.by_id:
+                raise DatasetValidationError(f'{target}: revised case {cid!r} missing from 2261 dataset')
+
+    if dataset_3924 is not None:
+        if dataset_3924.sha256 != primary_sha:
+            raise DatasetValidationError(f'{target}: primary_3924_sha256 mismatch ({primary_sha} != {dataset_3924.sha256})')
+        for cid in withheld_map:
+            if cid in dataset_3924.by_id:
+                raise DatasetValidationError(f'{target}: withheld case {cid!r} must not appear in 3924 dataset')
+        for cid in r17_held_cases:
+            if cid in dataset_3924.by_id:
+                raise DatasetValidationError(f'{target}: r17 held case {cid!r} must not appear in 3924 dataset')
+        for cid in earlier_held:
+            if cid in dataset_3924.by_id:
+                raise DatasetValidationError(f'{target}: earlier held place case {cid!r} must not appear in 3924 dataset')
+        for cid in revised_ids:
+            if cid not in dataset_3924.by_id:
+                raise DatasetValidationError(f'{target}: revised case {cid!r} missing from 3924 dataset')
+
+    return R17LineageManifest(
+        version=version,
+        release_id=release_id,
+        base_2261_sha256=base_sha,
+        primary_3924_sha256=primary_sha,
+        withheld_from_2261_count=len(withheld_map),
+        withheld_from_2261=MappingProxyType(withheld_map),
+        revised_from_2261_count=len(revised_ids),
+        revised_from_2261_ids=revised_ids,
+        additional_over_2261_count=add_count,
+        r17_held_case_count=len(r17_held_cases),
+        r17_held_cases=MappingProxyType(r17_held_cases),
+        earlier_held_place_question_count=len(earlier_held),
+        earlier_held_place_question_ids=earlier_held,
+        r17_mapped_place_count=len(place_map),
+        r17_place_id_map=MappingProxyType(place_map),
+    )
+
+
+def load_scope_1133_roles(
+    path: str | Path | None = None,
+    *,
+    dataset: GoldDataset | None = None,
+) -> Scope1133RolesManifest:
+    """Load and strictly validate the separate-review `scope-1133` purpose-role manifest (fail-closed)."""
+    target = SCOPE_1133_ROLES_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'scope_1133_roles_symlink_forbidden:{target}')
+    if not target.is_file():
+        raise DatasetValidationError(f'scope_1133_roles_not_found:{target}')
+    try:
+        raw_text = target.read_bytes().decode('utf-8')
+    except UnicodeError as exc:
+        raise DatasetValidationError(f'invalid_utf8:{target}:{exc}') from exc
+    try:
+        parsed = json.loads(raw_text, object_pairs_hook=_reject_duplicate_json_keys)
+    except DatasetValidationError:
+        raise
+    except ValueError as exc:
+        raise DatasetValidationError(f'{target}: invalid JSON: {exc}') from exc
+    if not isinstance(parsed, dict):
+        raise DatasetValidationError(f'{target}: roles manifest root must be a JSON object')
+    keys = set(parsed.keys())
+    missing = sorted(SCOPE_1133_ROLES_MANIFEST_REQUIRED_FIELDS - keys)
+    extra = sorted(keys - SCOPE_1133_ROLES_MANIFEST_REQUIRED_FIELDS)
+    if missing or extra:
+        raise DatasetValidationError(f'{target}: roles manifest schema mismatch (missing={missing}, extra={extra})')
+
+    version = _validate_non_empty_str(parsed['version'], field='version', context=str(target))
+    release_id = _validate_non_empty_str(parsed['release_id'], field='release_id', context=str(target))
+    excluded = parsed['excluded_from_primary_score']
+    if excluded is not True:
+        raise DatasetValidationError(f'{target}: excluded_from_primary_score must be strictly True')
+
+    raw_roles = parsed['roles']
+    if not isinstance(raw_roles, dict) or not raw_roles:
+        raise DatasetValidationError(f'{target}: roles must be a non-empty object')
+    roles_map: dict[str, Scope1133RoleEntry] = {}
+    actual_role_counts: Counter[str] = Counter()
+    for cid, raw_entry in raw_roles.items():
+        c_id = _validate_non_empty_str(cid, field='roles.key', context=str(target))
+        if not isinstance(raw_entry, dict):
+            raise DatasetValidationError(f'{target}: roles[{c_id}] must be an object')
+        ekeys = set(raw_entry.keys())
+        emiss = sorted(SCOPE_1133_ROLE_ENTRY_REQUIRED_FIELDS - ekeys)
+        eextra = sorted(ekeys - SCOPE_1133_ROLE_ENTRY_REQUIRED_FIELDS)
+        if emiss or eextra:
+            raise DatasetValidationError(
+                f'{target}: roles[{c_id}] schema mismatch (missing={emiss}, extra={eextra})'
+            )
+        source_id = _validate_non_empty_str(raw_entry['source_id'], field=f'roles[{c_id}].source_id', context=str(target))
+        role = _validate_non_empty_str(raw_entry['role'], field=f'roles[{c_id}].role', context=str(target))
+        if role not in VALID_SCOPE_1133_ROLES:
+            raise DatasetValidationError(f'{target}: roles[{c_id}].role invalid: {role!r}')
+        assessment = _validate_non_empty_str(raw_entry['assessment'], field=f'roles[{c_id}].assessment', context=str(target))
+        decision = _validate_non_empty_str(raw_entry['decision'], field=f'roles[{c_id}].decision', context=str(target))
+        tier = _validate_non_empty_str(raw_entry['evidence_tier'], field=f'roles[{c_id}].evidence_tier', context=str(target))
+        if tier not in ('S1', 'S2', 'S3'):
+            raise DatasetValidationError(f'{target}: roles[{c_id}].evidence_tier invalid: {tier!r}')
+        actual_domain = _validate_non_empty_str(raw_entry['actual_domain'], field=f'roles[{c_id}].actual_domain', context=str(target))
+        roles_map[c_id] = Scope1133RoleEntry(
+            case_id=c_id,
+            source_id=source_id,
+            role=role,
+            assessment=assessment,
+            decision=decision,
+            evidence_tier=tier,
+            actual_domain=actual_domain,
+        )
+        actual_role_counts[role] += 1
+
+    total_cases = parsed['total_cases']
+    if isinstance(total_cases, bool) or not isinstance(total_cases, int) or total_cases != len(roles_map):
+        raise DatasetValidationError(f'{target}: total_cases={total_cases!r} != {len(roles_map)}')
+    raw_counts = parsed['counts_by_role']
+    if not isinstance(raw_counts, dict) or dict(raw_counts) != dict(sorted(actual_role_counts.items())):
+        raise DatasetValidationError(
+            f'{target}: counts_by_role mismatch ({raw_counts!r} != {dict(sorted(actual_role_counts.items()))!r})'
+        )
+
+    if dataset is not None:
+        if set(roles_map.keys()) != set(dataset.by_id.keys()):
+            raise DatasetValidationError(
+                f'{target}: roles keys ({len(roles_map)}) do not match scope-1133 dataset keys ({len(dataset.by_id)})'
+            )
+
+    return Scope1133RolesManifest(
+        version=version,
+        release_id=release_id,
+        excluded_from_primary_score=True,
+        total_cases=len(roles_map),
+        counts_by_role=MappingProxyType(dict(sorted(actual_role_counts.items()))),
+        roles=MappingProxyType(roles_map),
+    )
 
 
 def load_pending_place_ingest_manifest(
@@ -1055,6 +1548,17 @@ def load_matched_pairs(
     return tuple(groups)
 
 
+def load_matched_pairs_61(
+    path: str | Path | None = None,
+    *,
+    dataset: GoldDataset | None = None,
+    expected_count: int | None = EXPECTED_CONTRASTIVE_61_GROUP_COUNT,
+) -> tuple[ContrastivePairGroup, ...]:
+    """Load and strictly validate all 61 R17 contrastive matched-pair families (core 8 + 53 R17 pairs)."""
+    target = MATCHED_PAIRS_61_PATH if path is None else Path(path)
+    return load_matched_pairs(target, dataset=dataset, expected_count=expected_count)
+
+
 def _passes_luhn(digits: str) -> bool:
     if not (13 <= len(digits) <= 19) or not digits.isdigit():
         return False
@@ -1124,6 +1628,15 @@ def audit_question_hygiene(question: GoldQuestion) -> list[HygieneFinding]:
         findings.append(HygieneFinding(cid, 'plaintext_http_url', f'plaintext http:// external link detected: {m.group(0)}'))
     if _RETIRED_VENDOR_RE.search(all_text):
         findings.append(HygieneFinding(cid, 'retired_vendor_reference', 'retired vendor reference detected'))
+    if _FORBIDDEN_SOURCE_OR_LICENSE_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'forbidden_source_or_license', 'forbidden source/license marker detected'))
+
+    traveler_text = normalize_for_safety_scan('\n'.join((
+        *(turn.content for turn in question.history),
+        question.user_query,
+    )))
+    if _TRAVELER_INTERNAL_TERM_RE.search(traveler_text):
+        findings.append(HygieneFinding(cid, 'internal_term_in_traveler_field', 'internal audit/schema term leaked into traveler field'))
 
     return findings
 

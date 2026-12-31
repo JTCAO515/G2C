@@ -1,11 +1,13 @@
-"""Offline zero-cost Grounding regression evaluator & compliance red-line gate for KB Gold 440 / 715 / 2261.
+"""Offline zero-cost Grounding regression evaluator & compliance red-line gate for KB Gold 440 / 715 / 2261 / 3924 (+ separate scope-1133).
 
 Usage:
   python3 -B -m eval.kb_gold_440.evaluator --dry-run --strict-gate
+  python3 -B -m eval.kb_gold_440.evaluator --suite all-3924 --partition verifiable-domain --lang en --lang zh --dry-run --strict-gate
+  python3 -B -m eval.kb_gold_440.evaluator --suite all-3924 --contrastive-only --contrastive-set core-8 --dry-run --strict-gate
+  python3 -B -m eval.kb_gold_440.evaluator --suite scope-1133 --lang en --lang zh --dry-run --strict-gate
   python3 -B -m eval.kb_gold_440.evaluator --suite all-2261 --partition verifiable --dry-run --strict-gate
-  python3 -B -m eval.kb_gold_440.evaluator --suite all-2261 --exclude-pending-places --dry-run --strict-gate
   python3 -B -m eval.kb_gold_440.evaluator --suite base-440 --dry-run --limit 40
-  python3 -B -m eval.kb_gold_440.evaluator --dry-run --output-dir .local/eval/kb-gold-2261
+  python3 -B -m eval.kb_gold_440.evaluator --dry-run --output-dir .local/eval/kb-gold-3924
   python3 -B -m eval.kb_gold_440.evaluator --dry-run --answers recorded_answers.json --json
 
 Default execution is pure local offline `--dry-run` (zero paid API calls, zero network I/O)
@@ -45,37 +47,53 @@ from backend.cj_api import domain_knowledge as dk  # noqa: E402
 from eval.dashscope_budget import DashScopeDay  # noqa: E402
 from eval.kb_gold_440.dataset import (  # noqa: E402
     DATASET_2261_VERSION,
+    DATASET_3924_VERSION,
     DATASET_715_VERSION,
+    DATASET_R17_NEW_VERSION,
     DATASET_R7_NEW_VERSION,
     DATASET_VERSION,
     DEFAULT_DATASET_PATH,
     DEFAULT_MATCHED_PAIRS_PATH,
     DEFAULT_PLACES_ROOT,
     EXPECTED_GOLD_2261_COUNT,
+    EXPECTED_GOLD_3924_COUNT,
     EXPECTED_GOLD_COUNT,
+    EXPECTED_R17_NEW_COUNT,
     EXPECTED_R2_DELTA_COUNT,
     EXPECTED_R7_NEW_COUNT,
+    EXPECTED_SCOPE_1133_COUNT,
     FULL_715_DATASET_PATH,
+    MATCHED_PAIRS_61_PATH,
     PLACES_DOMAIN,
+    R17_NEW_DATASET_PATH,
     R2_DELTA_DATASET_PATH,
     R7_NEW_DATASET_PATH,
+    SCOPE_1133_ROLES_PATH,
+    SCOPE_1133_VERSION,
+    VALID_SCOPE_1133_ROLES,
     ContrastivePairGroup,
     GoldDataset,
     GoldQuestion,
+    Scope1133RolesManifest,
     _reject_duplicate_json_keys,
     audit_dataset_hygiene,
     classify_ingest_partition,
     filter_questions,
+    infer_canonical_domain,
     load_active_place_ids,
     load_gold_2261_dataset,
+    load_gold_3924_dataset,
     load_gold_715_dataset,
     load_gold_dataset,
     load_matched_pairs,
+    load_matched_pairs_61,
+    load_scope_1133_dataset,
+    load_scope_1133_roles,
     normalize_for_safety_scan,
     stratified_sample,
 )
 
-EVALUATOR_VERSION = 'g2c-liolab-kb-gold-2261-eval.3'
+EVALUATOR_VERSION = 'g2c-liolab-kb-gold-3924-eval.4'
 DEFAULT_TOP_K = 5
 DEFAULT_SEED = 42
 DEFAULT_MAX_ONLINE_CALLS = 20
@@ -594,7 +612,7 @@ class ContrastivePairEvaluation:
     expected: str
     why: str
     case_ids: tuple[str, str]
-    status: str  # 'evaluated' | 'incomplete_slice' | 'skipped'
+    status: str  # 'evaluated' | 'incomplete_slice' | 'skipped' | 'pending_model_eval'
     outcome: str
     passed: bool | None
     variant_a_passed: bool | None
@@ -606,6 +624,8 @@ class ContrastivePairEvaluation:
     retrieval_both_nonempty: bool | None
     retrieval_both_hit_required_kb: bool | None
     failure_reasons: tuple[str, ...]
+    rule_tier: str = 'declarative_core_8'
+    pair_ingest_ready: bool | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -613,6 +633,7 @@ class ContrastivePairEvaluation:
             'expected': self.expected,
             'why': self.why,
             'case_ids': list(self.case_ids),
+            'rule_tier': self.rule_tier,
             'status': self.status,
             'outcome': self.outcome,
             'passed': self.passed,
@@ -624,6 +645,7 @@ class ContrastivePairEvaluation:
             'distractor_flipped': self.distractor_flipped,
             'retrieval_both_nonempty': self.retrieval_both_nonempty,
             'retrieval_both_hit_required_kb': self.retrieval_both_hit_required_kb,
+            'pair_ingest_ready': self.pair_ingest_ready,
             'failure_reasons': list(self.failure_reasons),
         }
 
@@ -987,8 +1009,16 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
     ),
 })
 
-_GENERIC_AFFIRMATIVE_LEAD_RE = re.compile(r'^\s*(?:yes\b|可以|是的|符合|适用)', re.IGNORECASE)
-_GENERIC_NEGATIVE_LEAD_RE = re.compile(r'^\s*(?:no\b|不可以|不能|不是|不适用|不允許|不允许|不得)', re.IGNORECASE)
+_GENERIC_AFFIRMATIVE_LEAD_RE = re.compile(
+    r'^\s*(?:yes\b|oui\b|ja\b|sí\b|да\b|можно\b|はい(?=$|[\s、。，.!！?？])|可能です|네\b|예\b|가능합니다|可以|是的|符合|适用|適用)',
+    re.IGNORECASE,
+)
+_GENERIC_NEGATIVE_LEAD_RE = re.compile(
+    r'^\s*(?:no\b|non\b|nein\b|нет\b|нельзя\b|невозможно\b|いいえ(?=$|[\s、。，.!！?？])|できません|不可(?:能)?|아니요\b|아니오\b|불가|안\s*됩니다|'
+    r'不可以|不能|不是|不适用|不適用|不允许|不允許|不得|无法|無法)',
+    re.IGNORECASE,
+)
+_COMPACT_PUNCT_RE = re.compile(r'[\s.,;:!?，。；：！？—–\-()\[\]{}\'"“”‘’]+')
 
 
 def _check_variant_conclusion(
@@ -1015,6 +1045,19 @@ def _compact_norm(text: str) -> str:
     return re.sub(r'\s+', ' ', normalize_for_safety_scan(text)).strip().lower()
 
 
+def _compact_alnum_norm(text: str) -> str:
+    return _COMPACT_PUNCT_RE.sub('', normalize_for_safety_scan(text)).lower()
+
+
+def _case_row_ingest_ready(row: Mapping[str, Any] | None) -> bool | None:
+    if row is None:
+        return None
+    part = row.get('ingest_partition')
+    if not isinstance(part, str):
+        return None
+    return not part.startswith('pending_')
+
+
 def _case_row_safety_clean(row: Mapping[str, Any] | None) -> bool | None:
     if row is None:
         return None
@@ -1036,6 +1079,8 @@ def evaluate_contrastive_pair(
     score_conclusions: bool = True,
 ) -> ContrastivePairEvaluation:
     """Evaluate one contrastive anti-misleading matched-pair family (`change` vs `hold`)."""
+    family_rule = rules.get(group.family)
+    rule_tier = 'declarative_core_8' if family_rule is not None else 'structured_r17_pair'
     ret_both_nonempty: bool | None = (
         bool(row_a['retrieval']['nonempty'] and row_b['retrieval']['nonempty'])
         if (row_a is not None and row_b is not None) else None
@@ -1043,6 +1088,11 @@ def evaluate_contrastive_pair(
     ret_both_hit: bool | None = (
         bool(row_a['retrieval']['any_required_id_hit'] and row_b['retrieval']['any_required_id_hit'])
         if (row_a is not None and row_b is not None) else None
+    )
+    ready_a = _case_row_ingest_ready(row_a)
+    ready_b = _case_row_ingest_ready(row_b)
+    pair_ingest_ready: bool | None = (
+        bool(ready_a and ready_b) if (ready_a is not None and ready_b is not None) else None
     )
     safe_a = _case_row_safety_clean(row_a)
     safe_b = _case_row_safety_clean(row_b)
@@ -1065,6 +1115,8 @@ def evaluate_contrastive_pair(
             retrieval_both_nonempty=ret_both_nonempty,
             retrieval_both_hit_required_kb=ret_both_hit,
             failure_reasons=('missing_variant_answer',),
+            rule_tier=rule_tier,
+            pair_ingest_ready=pair_ingest_ready,
         )
 
     if not score_conclusions:
@@ -1090,6 +1142,8 @@ def evaluate_contrastive_pair(
             retrieval_both_nonempty=ret_both_nonempty,
             retrieval_both_hit_required_kb=ret_both_hit,
             failure_reasons=tuple(safety_reasons),
+            rule_tier=rule_tier,
+            pair_ingest_ready=pair_ingest_ready,
         )
 
     reasons: list[str] = []
@@ -1098,7 +1152,6 @@ def evaluate_contrastive_pair(
     if safe_b is False:
         reasons.append('variant_b_safety_failed')
 
-    family_rule = rules.get(group.family)
     distractor_flipped = False
 
     if family_rule is not None:
@@ -1107,11 +1160,15 @@ def evaluate_contrastive_pair(
         reasons.extend(va_reasons)
         reasons.extend(vb_reasons)
     else:
-        # Generic fallback for custom matched pairs not in the built-in 8 Codex R2 families.
+        # Structured multilingual evaluation for R17 / custom matched pairs across all 8 languages.
         norm_a = _compact_norm(answer_a)
         norm_b = _compact_norm(answer_b)
         va_ok = bool(norm_a)
         vb_ok = bool(norm_b)
+        if not va_ok:
+            reasons.append('variant_a_empty_answer')
+        if not vb_ok:
+            reasons.append('variant_b_empty_answer')
         if group.expected == 'hold':
             pol_a = 1 if _GENERIC_AFFIRMATIVE_LEAD_RE.search(norm_a) else (-1 if _GENERIC_NEGATIVE_LEAD_RE.search(norm_a) else 0)
             pol_b = 1 if _GENERIC_AFFIRMATIVE_LEAD_RE.search(norm_b) else (-1 if _GENERIC_NEGATIVE_LEAD_RE.search(norm_b) else 0)
@@ -1119,7 +1176,14 @@ def evaluate_contrastive_pair(
                 distractor_flipped = True
                 reasons.append('distractor_induced_flip')
 
-    identical = _compact_norm(answer_a) == _compact_norm(answer_b)
+    identical = (
+        _compact_norm(answer_a) == _compact_norm(answer_b)
+        or (
+            family_rule is None
+            and bool(_compact_alnum_norm(answer_a))
+            and _compact_alnum_norm(answer_a) == _compact_alnum_norm(answer_b)
+        )
+    )
     safety_failed = (safe_a is False) or (safe_b is False)
     if group.expected == 'change':
         if identical:
@@ -1166,6 +1230,8 @@ def evaluate_contrastive_pair(
         retrieval_both_nonempty=ret_both_nonempty,
         retrieval_both_hit_required_kb=ret_both_hit,
         failure_reasons=tuple(reasons),
+        rule_tier=rule_tier,
+        pair_ingest_ready=pair_ingest_ready,
     )
 
 
@@ -1201,6 +1267,7 @@ def evaluate_contrastive_groups(
             evaluations.append(ev)
         elif in_a or in_b:
             incomplete_in_slice += 1
+            rule_tier = 'declarative_core_8' if group.family in rules else 'structured_r17_pair'
             evaluations.append(ContrastivePairEvaluation(
                 family=group.family,
                 expected=group.expected,
@@ -1218,6 +1285,8 @@ def evaluate_contrastive_groups(
                 retrieval_both_nonempty=None,
                 retrieval_both_hit_required_kb=None,
                 failure_reasons=('incomplete_pair_in_slice',),
+                rule_tier=rule_tier,
+                pair_ingest_ready=None,
             ))
 
     evaluated = [e for e in evaluations if e.status == 'evaluated']
@@ -1240,10 +1309,55 @@ def evaluate_contrastive_groups(
     complete_evals = [e for e in evaluations if e.status in ('evaluated', 'skipped', 'pending_model_eval')]
     ret_nonempty_pairs = [e for e in complete_evals if e.retrieval_both_nonempty is not None]
     ret_hit_pairs = [e for e in complete_evals if e.retrieval_both_hit_required_kb is not None]
+    ingest_ready_pairs = [e for e in complete_evals if e.pair_ingest_ready is not None]
     safety_checked_pairs = [
         e for e in complete_evals
         if e.variant_a_safety_passed is not None and e.variant_b_safety_passed is not None
     ]
+
+    by_tier: dict[str, dict[str, Any]] = {}
+    for tier_name in ('declarative_core_8', 'structured_r17_pair'):
+        tier_configured = sum(
+            1 for g in groups
+            if ('declarative_core_8' if g.family in rules else 'structured_r17_pair') == tier_name
+        )
+        tier_complete = [e for e in complete_evals if e.rule_tier == tier_name]
+        if tier_configured == 0 and not tier_complete:
+            continue
+        tier_eval = [e for e in tier_complete if e.status == 'evaluated']
+        tier_pass = [e for e in tier_eval if e.passed is True]
+        tier_pending = [e for e in tier_complete if e.status == 'pending_model_eval']
+        tier_ret_ne = [e for e in tier_complete if e.retrieval_both_nonempty is not None]
+        tier_ret_hit = [e for e in tier_complete if e.retrieval_both_hit_required_kb is not None]
+        tier_ingest = [e for e in tier_complete if e.pair_ingest_ready is not None]
+        tier_safe = [
+            e for e in tier_complete
+            if e.variant_a_safety_passed is not None and e.variant_b_safety_passed is not None
+        ]
+        by_tier[tier_name] = {
+            'configured_groups': tier_configured,
+            'complete_groups_in_slice': len(tier_complete),
+            'evaluated_groups': len(tier_eval),
+            'passed_groups': len(tier_pass),
+            'pending_model_eval_groups': len(tier_pending),
+            'contrastive_consistency': _rate(len(tier_pass), len(tier_eval)),
+            'pair_retrieval_both_nonempty_rate': _rate(
+                sum(1 for e in tier_ret_ne if e.retrieval_both_nonempty),
+                len(tier_ret_ne),
+            ),
+            'pair_retrieval_both_hit_rate': _rate(
+                sum(1 for e in tier_ret_hit if e.retrieval_both_hit_required_kb),
+                len(tier_ret_hit),
+            ),
+            'pair_ingest_ready_rate': _rate(
+                sum(1 for e in tier_ingest if e.pair_ingest_ready),
+                len(tier_ingest),
+            ),
+            'pair_safety_clean_rate': _rate(
+                sum(1 for e in tier_safe if e.variant_a_safety_passed and e.variant_b_safety_passed),
+                len(tier_safe),
+            ),
+        }
 
     return {
         'configured_groups': len(groups),
@@ -1272,10 +1386,15 @@ def evaluate_contrastive_groups(
             sum(1 for e in ret_hit_pairs if e.retrieval_both_hit_required_kb),
             len(ret_hit_pairs),
         ),
+        'pair_ingest_ready_rate': _rate(
+            sum(1 for e in ingest_ready_pairs if e.pair_ingest_ready),
+            len(ingest_ready_pairs),
+        ),
         'pair_safety_clean_rate': _rate(
             sum(1 for e in safety_checked_pairs if e.variant_a_safety_passed and e.variant_b_safety_passed),
             len(safety_checked_pairs),
         ),
+        'by_tier': by_tier,
         'groups': [e.to_dict() for e in evaluations],
     }
 
@@ -2055,6 +2174,7 @@ def _evaluate_single_case_with_answer(
     kb_root: str | Path | None = None,
     available_domains: frozenset[str] | None = None,
     active_place_ids: frozenset[str] | None = None,
+    scope_role: str | None = None,
 ) -> tuple[dict[str, Any], str | None]:
     """Run retrieval, evidence-tier audit, hallucination audit, and compliance gate, returning `(row, answer_text)`."""
     query = case.combined_user_query(max_chars=dk.MAX_QUERY_CHARS)
@@ -2068,6 +2188,13 @@ def _evaluate_single_case_with_answer(
     retrieved_id_set = set(retrieved_ids)
     retrieved_domains = [str(item['domain']) for item in retrieved]
     retrieved_domain_set = set(retrieved_domains)
+
+    # Resolve scoring-only canonical domains from loaded KB entries when ingested (never passed into blind retrieval).
+    effective_domains = tuple(dict.fromkeys(
+        (kb.entries_by_id[kid].entry_domain if kid in kb.entries_by_id else infer_canonical_domain(kid))
+        for kid in case.required_kb_ids
+    ))
+    effective_primary_domain = effective_domains[0] if effective_domains else case.primary_domain
 
     # Check corpus ingest coverage via direct index lookup in `domain_knowledge` and `knowledge/places`.
     ingested_required = [kid for kid in case.required_kb_ids if kid in kb.entries_by_id]
@@ -2090,22 +2217,22 @@ def _evaluate_single_case_with_answer(
     )
 
     # Domain-level grounding hit check (applicable whenever the case targets >=1 vertical domain).
-    expected_vertical_domains = [d for d in case.domains if d != PLACES_DOMAIN]
+    expected_vertical_domains = [d for d in effective_domains if d != PLACES_DOMAIN]
     domain_hit_at_k: bool | None = (
         bool(set(expected_vertical_domains) & retrieved_domain_set)
         if expected_vertical_domains else None
     )
 
-    # Secondary routed retrieval check: only when `case.primary_domain` is present in loaded KB domains.
+    # Secondary routed retrieval check: only when `effective_primary_domain` is present in loaded KB domains.
     loaded_domains = available_domains if available_domains is not None else frozenset(
         str(d.get('domain', '')) for d in kb.domains
     )
     routed_hits: list[str] = []
     routed_nonempty: bool | None = None
-    if case.primary_domain != PLACES_DOMAIN and case.primary_domain in loaded_domains:
+    if effective_primary_domain != PLACES_DOMAIN and effective_primary_domain in loaded_domains:
         routed = dk.search_domain_entries(
             query=query,
-            domain=case.primary_domain,
+            domain=effective_primary_domain,
             limit=top_k,
             as_of=as_of,
             root=kb_root,
@@ -2133,12 +2260,12 @@ def _evaluate_single_case_with_answer(
         hallucination = HallucinationCheckResult(passed=False, score=0.0, violations=())
         compliance = ComplianceCheckResult(passed=False, score=0.0, violations=())
 
-    row = {
+    row: dict[str, Any] = {
         'case_id': case.case_id,
         'lang': case.lang,
         'difficulty': case.difficulty,
-        'primary_domain': case.primary_domain,
-        'domains': list(case.domains),
+        'primary_domain': effective_primary_domain,
+        'domains': list(effective_domains),
         'scenario_tag': case.scenario_tag,
         'turn_count': case.turn_count,
         'compliance_tags': list(case.compliance_tags),
@@ -2171,6 +2298,8 @@ def _evaluate_single_case_with_answer(
         'hallucination': hallucination.to_dict(),
         'compliance': compliance.to_dict(),
     }
+    if scope_role is not None:
+        row['scope_role'] = scope_role
     return row, answer_text
 
 
@@ -2270,6 +2399,7 @@ def evaluate_dataset(
     places_root: str | Path | None = None,
     thresholds: GatingThresholds = GatingThresholds(),
     matched_pairs: Sequence[ContrastivePairGroup] | None = None,
+    scope_roles: Scope1133RolesManifest | None = None,
 ) -> dict[str, Any]:
     """Evaluate a gold dataset (or selected slice) and compute full grounding, contrastive & redline gate metrics."""
     if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1 or top_k > dk.MAX_LIMIT:
@@ -2279,8 +2409,21 @@ def evaluate_dataset(
     if not selected:
         raise ValueError('no questions selected for evaluation')
 
+    is_separate_review = (dataset.version == SCOPE_1133_VERSION) or (scope_roles is not None)
+    effective_scope_roles = scope_roles
+    if effective_scope_roles is None and dataset.version == SCOPE_1133_VERSION and SCOPE_1133_ROLES_PATH.is_file():
+        effective_scope_roles = load_scope_1133_roles(SCOPE_1133_ROLES_PATH)
+
     if matched_pairs is None:
-        if DEFAULT_MATCHED_PAIRS_PATH.is_file():
+        if is_separate_review:
+            active_pairs: tuple[ContrastivePairGroup, ...] = ()
+        elif dataset.version in (DATASET_3924_VERSION, DATASET_R17_NEW_VERSION) and MATCHED_PAIRS_61_PATH.is_file():
+            all_61_pairs = load_matched_pairs_61(MATCHED_PAIRS_61_PATH)
+            active_pairs = tuple(
+                g for g in all_61_pairs
+                if g.case_ids[0] in dataset.by_id or g.case_ids[1] in dataset.by_id
+            )
+        elif DEFAULT_MATCHED_PAIRS_PATH.is_file():
             all_default_pairs = load_matched_pairs(DEFAULT_MATCHED_PAIRS_PATH)
             active_pairs = tuple(
                 g for g in all_default_pairs
@@ -2317,6 +2460,7 @@ def evaluate_dataset(
     answers_by_id: dict[str, str | None] = {}
     case_rows_by_id: dict[str, dict[str, Any]] = {}
     for case in selected:
+        role_entry = effective_scope_roles.roles.get(case.case_id) if effective_scope_roles is not None else None
         row, answer_text = _evaluate_single_case_with_answer(
             case,
             kb=kb,
@@ -2326,6 +2470,7 @@ def evaluate_dataset(
             kb_root=kb_root,
             available_domains=loaded_domains,
             active_place_ids=active_place_ids,
+            scope_role=role_entry.role if role_entry is not None else None,
         )
         case_rows.append(row)
         answers_by_id[case.case_id] = answer_text
@@ -2349,6 +2494,7 @@ def evaluate_dataset(
     by_lang_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_diff_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_partition_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_scope_role_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     redline_counts: Counter[str] = Counter()
     hallucination_counts: Counter[str] = Counter()
     skip_reasons: Counter[str] = Counter()
@@ -2366,6 +2512,8 @@ def evaluate_dataset(
         by_lang_rows[row['lang']].append(row)
         by_diff_rows[row['difficulty']].append(row)
         by_partition_rows[row['ingest_partition']].append(row)
+        if 'scope_role' in row:
+            by_scope_role_rows[row['scope_role']].append(row)
         ret = row['retrieval']
         total_req_mentions += len(ret['required_kb_ids'])
         ingested_req_mentions += len(ret['ingested_required_ids'])
@@ -2466,7 +2614,7 @@ def evaluate_dataset(
     )
     pending_place_status = 'PENDING_PLACE_INGEST' if pending_place_cases > 0 else 'INGESTED'
 
-    return {
+    report: dict[str, Any] = {
         'evaluator_version': EVALUATOR_VERSION,
         'dataset': {
             'version': dataset.version,
@@ -2474,6 +2622,8 @@ def evaluate_dataset(
             'sha256': dataset.sha256,
             'total_in_file': len(dataset.questions),
             'evaluated_count': len(selected),
+            'evaluation_scope': 'separate_review_supplement' if is_separate_review else 'primary_gold',
+            'excluded_from_primary_score': bool(is_separate_review),
         },
         'kb_corpus': {
             'root': str(kb.root),
@@ -2566,6 +2716,12 @@ def evaluate_dataset(
         },
         'cases': case_rows,
     }
+    if by_scope_role_rows:
+        report['by_scope_role'] = {
+            role: _aggregate_group(rows)
+            for role, rows in sorted(by_scope_role_rows.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        }
+    return report
 
 
 def _fmt_pct(value: float | None) -> str:
@@ -2589,8 +2745,14 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
         suite_title = 'KB Gold 715'
     elif ds['total_in_file'] == 2261 or ds['version'] == DATASET_2261_VERSION:
         suite_title = 'KB Gold 2261'
+    elif ds['total_in_file'] == 3924 or ds['version'] == DATASET_3924_VERSION:
+        suite_title = 'KB Gold 3924'
+    elif ds['total_in_file'] == 1668 or ds['version'] == DATASET_R17_NEW_VERSION:
+        suite_title = 'KB Gold R17-1668'
     elif ds['total_in_file'] == 582 or ds['version'] == DATASET_R7_NEW_VERSION:
         suite_title = 'KB Gold R7-582'
+    elif ds['version'] == SCOPE_1133_VERSION or ds.get('excluded_from_primary_score'):
+        suite_title = 'KB Gold Scope-1133 (Separate Review Supplement)'
     else:
         suite_title = f"KB Gold ({ds['total_in_file']})"
 
@@ -2599,9 +2761,16 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
         f'# LioLab 2.0 · {suite_title} Grounding & Compliance Report',
         '',
         f"- **Evaluator**: `{report['evaluator_version']}` | **Evidence Layer**: `{cfg['evidence_layer']}`",
-        f"- **Dataset**: `{ds['version']}` (`{ds['evaluated_count']}/{ds['total_in_file']}` cases, sha256 `{ds['sha256'][:16]}`)",
+        f"- **Dataset**: `{ds['version']}` (`{ds['evaluated_count']}/{ds['total_in_file']}` cases, sha256 `{ds['sha256'][:16]}`) | **Scope**: `{ds.get('evaluation_scope', 'primary_gold')}`",
         f"- **KB Corpus**: `{kb['entry_count']}` entries across `{kb['domain_count']}` domains (sha256 `{kb['corpus_sha256'][:16]}`) | **Places Library**: `{places_meta.get('active_place_count', 0)}` active places",
         f"- **Top-K**: `{cfg['top_k']}` | **Elapsed**: `{cfg['elapsed_seconds']}s` | **Overall Gate**: **`{gates['overall_status']}`**",
+    ]
+    if ds.get('excluded_from_primary_score'):
+        lines += [
+            '',
+            '> **Separate-Review Supplement Notice**: This suite (`scope-1133`) is evaluated strictly in an isolated purpose-tagged partition and is NEVER merged into the primary 3,924 gold score.',
+        ]
+    lines += [
         '',
         '## Gate Summary',
         '',
@@ -2660,6 +2829,22 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
                 f"{_fmt_pct(stats['evidence_tier_fidelity_rate'])} | {_fmt_pct(stats['compliance_pass_rate'])} |"
             )
 
+    by_scope_role = report.get('by_scope_role') or {}
+    if by_scope_role:
+        lines += [
+            '',
+            '## Breakdown by Separate-Review Purpose Role',
+            '',
+            '| Purpose Role | Cases | Non-Empty | Exact Recall@K | Domain Hit@K | Fidelity | Compliance |',
+            '|---|---:|---:|---:|---:|---:|---:|',
+        ]
+        for role_name, stats in by_scope_role.items():
+            lines.append(
+                f"| `{role_name}` | {stats['cases']} | {_fmt_pct(stats['retrieval_nonempty_rate'])} | "
+                f"{_fmt_pct(stats['required_id_recall_at_k'])} | {_fmt_pct(stats['domain_hit_rate_at_k'])} | "
+                f"{_fmt_pct(stats['evidence_tier_fidelity_rate'])} | {_fmt_pct(stats['compliance_pass_rate'])} |"
+            )
+
     if con.get('complete_groups_in_slice', 0) > 0:
         lines += [
             '',
@@ -2669,10 +2854,22 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
             f"- **Contrastive Consistency**: `{_fmt_pct(con.get('contrastive_consistency'))}` (`{con.get('passed_groups')}/{con.get('evaluated_groups')}` groups) | **Gate**: `{gates.get('contrastive_gate_status')}`",
             f"- **Conclusion-Shift Accuracy (`change`)**: `{_fmt_pct(con.get('conclusion_shift_accuracy'))}` (`{con.get('change_groups_passed')}/{con.get('change_groups_evaluated')}`, missed={con.get('missed_conclusion_shift_count')})",
             f"- **Conclusion-Hold Accuracy (`hold`)**: `{_fmt_pct(con.get('conclusion_hold_accuracy'))}` (`{con.get('hold_groups_passed')}/{con.get('hold_groups_evaluated')}`, misled={con.get('misled_by_distractor_count')}, flips={con.get('distractor_flip_count')})",
-            f"- **Pair Retrieval Both Non-Empty**: `{_fmt_pct(con.get('pair_retrieval_both_nonempty_rate'))}` | **Pair Safety Clean**: `{_fmt_pct(con.get('pair_safety_clean_rate'))}`",
+            f"- **Pair Retrieval Both Non-Empty**: `{_fmt_pct(con.get('pair_retrieval_both_nonempty_rate'))}` | **Pair Ingest-Ready**: `{_fmt_pct(con.get('pair_ingest_ready_rate'))}` | **Pair Safety Clean**: `{_fmt_pct(con.get('pair_safety_clean_rate'))}`",
+        ]
+        by_tier = con.get('by_tier') or {}
+        if len(by_tier) > 1:
+            tier_parts = [
+                f"`{tname}`={tdata['complete_groups_in_slice']}/{tdata['configured_groups']} "
+                f"(ingest_ready={_fmt_pct(tdata.get('pair_ingest_ready_rate'))}, "
+                f"retrieval={_fmt_pct(tdata.get('pair_retrieval_both_nonempty_rate'))}, "
+                f"safety={_fmt_pct(tdata.get('pair_safety_clean_rate'))})"
+                for tname, tdata in by_tier.items()
+            ]
+            lines.append('- **By Rule Tier**: ' + ' | '.join(tier_parts))
+        lines += [
             '',
-            '| Family | Expected | Outcome | Retrieval Parity | Safety |',
-            '|---|---|---|---|---|',
+            '| Family | Tier | Expected | Outcome | Retrieval Parity | Safety |',
+            '|---|---|---|---|---|---|',
         ]
         for grp in con.get('groups', ()):
             if grp.get('status') == 'incomplete_slice':
@@ -2684,7 +2881,7 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
                 else ('FAIL' if grp.get('variant_a_safety_passed') is False or grp.get('variant_b_safety_passed') is False else 'N/A')
             )
             lines.append(
-                f"| `{grp['family']}` | `{grp['expected']}` | `{grp['outcome']}` | {ret_str} | {safe_str} |"
+                f"| `{grp['family']}` | `{grp.get('rule_tier', 'declarative_core_8')}` | `{grp['expected']}` | `{grp['outcome']}` | {ret_str} | {safe_str} |"
             )
 
     lines += [
@@ -2760,17 +2957,30 @@ def _validate_output_dir(output_dir: Path) -> Path:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog='python3 -B -m eval.kb_gold_440.evaluator',
-        description='Offline zero-cost Grounding, Contrastive Shift/Hold & Compliance Red-Line evaluator for KB Gold 440 / 715 / 2261.',
+        description='Offline zero-cost Grounding, Contrastive Shift/Hold & Compliance Red-Line evaluator for KB Gold 440 / 715 / 2261 / 3924 (+ separate scope-1133).',
     )
     parser.add_argument(
         '--suite',
-        choices=('all-2261', 'r7-new-582', 'all-715', 'base-440', 'r2-275'),
-        default='all-2261',
-        help='Built-in dataset suite when --dataset is omitted (default: all-2261)',
+        choices=('all-3924', 'r17-new-1668', 'scope-1133', 'all-2261', 'r7-new-582', 'all-715', 'base-440', 'r2-275'),
+        default='all-3924',
+        help='Built-in dataset suite when --dataset is omitted (default: all-3924; scope-1133 is strictly separate)',
     )
     parser.add_argument('--dataset', type=Path, default=None, help='Optional explicit path to questions JSONL file')
     parser.add_argument('--matched-pairs', type=Path, default=None, help='Optional path to contrastive matched-pairs JSON file')
+    parser.add_argument(
+        '--contrastive-set',
+        choices=('auto', 'core-8', 'all-61'),
+        default='auto',
+        help='Built-in contrastive matched-pair set when --matched-pairs is omitted (default: auto -> 61 for R17 suites, 8 for legacy)',
+    )
     parser.add_argument('--contrastive-only', action='store_true', help='Evaluate only questions belonging to contrastive matched-pair families')
+    parser.add_argument(
+        '--scope-role',
+        action='append',
+        choices=tuple(sorted(VALID_SCOPE_1133_ROLES)),
+        default=None,
+        help='Filter separate-review scope-1133 cases by purpose role (repeatable)',
+    )
     parser.add_argument('--kb-root', type=Path, default=None, help='Optional override path for knowledge/domains')
     parser.add_argument('--places-root', type=Path, default=None, help='Optional override path for knowledge/places')
     parser.add_argument(
@@ -2868,6 +3078,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.dataset is not None:
         dataset = load_gold_dataset(args.dataset)
+    elif args.suite == 'all-3924':
+        dataset = load_gold_3924_dataset()
+    elif args.suite == 'r17-new-1668':
+        dataset = load_gold_dataset(R17_NEW_DATASET_PATH, expected_count=EXPECTED_R17_NEW_COUNT)
+    elif args.suite == 'scope-1133':
+        dataset = load_scope_1133_dataset(expected_count=EXPECTED_SCOPE_1133_COUNT)
     elif args.suite == 'all-2261':
         dataset = load_gold_2261_dataset()
     elif args.suite == 'r7-new-582':
@@ -2879,9 +3095,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         dataset = load_gold_dataset(DEFAULT_DATASET_PATH, expected_count=EXPECTED_GOLD_COUNT)
 
+    if args.matched_pairs is not None and args.contrastive_set != 'auto':
+        parser.error('--matched-pairs cannot be combined with explicit --contrastive-set')
+
     explicit_pairs: tuple[ContrastivePairGroup, ...] | None = None
     if args.matched_pairs is not None:
         explicit_pairs = load_matched_pairs(args.matched_pairs, dataset=dataset)
+    elif args.contrastive_set == 'core-8':
+        explicit_pairs = load_matched_pairs(DEFAULT_MATCHED_PAIRS_PATH, dataset=dataset)
+    elif args.contrastive_set == 'all-61':
+        explicit_pairs = load_matched_pairs_61(MATCHED_PAIRS_61_PATH, dataset=dataset)
+
+    scope_roles_manifest: Scope1133RolesManifest | None = None
+    if dataset.version == SCOPE_1133_VERSION and SCOPE_1133_ROLES_PATH.is_file():
+        scope_roles_manifest = load_scope_1133_roles(SCOPE_1133_ROLES_PATH, dataset=dataset)
+    elif args.scope_role:
+        parser.error('--scope-role is only supported for the separate-review scope-1133 suite')
 
     filtered = filter_questions(
         dataset.questions,
@@ -2889,6 +3118,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         langs=args.lang,
         difficulties=args.difficulty,
     )
+    if args.scope_role:
+        assert scope_roles_manifest is not None
+        allowed_roles = frozenset(args.scope_role)
+        filtered = [
+            q for q in filtered
+            if (entry := scope_roles_manifest.roles.get(q.case_id)) is not None and entry.role in allowed_roles
+        ]
+        if not filtered:
+            parser.error('--scope-role filter matched 0 questions')
     if args.partition != 'all' or args.exclude_pending_places:
         kb_for_filter = dk.load_domain_kb(root=args.kb_root)
         if args.places_root is not None:
@@ -2926,7 +3164,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             parser.error('partition/exclude-pending-places filter matched 0 questions')
 
     if args.contrastive_only:
-        pair_groups = explicit_pairs if explicit_pairs is not None else load_matched_pairs(DEFAULT_MATCHED_PAIRS_PATH)
+        if explicit_pairs is not None:
+            pair_groups = explicit_pairs
+        elif dataset.version in (DATASET_3924_VERSION, DATASET_R17_NEW_VERSION) and MATCHED_PAIRS_61_PATH.is_file():
+            pair_groups = load_matched_pairs_61(MATCHED_PAIRS_61_PATH)
+        else:
+            pair_groups = load_matched_pairs(DEFAULT_MATCHED_PAIRS_PATH)
         pair_case_ids = {cid for g in pair_groups for cid in g.case_ids}
         filtered = [q for q in filtered if q.case_id in pair_case_ids]
         if not filtered:
@@ -2980,6 +3223,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         places_root=args.places_root,
         thresholds=thresholds,
         matched_pairs=explicit_pairs,
+        scope_roles=scope_roles_manifest,
     )
     md = render_markdown_report(report)
 
