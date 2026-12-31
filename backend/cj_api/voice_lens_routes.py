@@ -61,6 +61,7 @@ class VoiceLensRuntimeService:
     lens_engine: LiveLensEnhanceEngine
     env: Mapping[str, str] | None = None
     auth_resolver: AuthResolver | None = None
+    call_lio_service: Any = None
 
     @classmethod
     def default_fail_closed(cls, *, env: Mapping[str, str] | None = None) -> 'VoiceLensRuntimeService':
@@ -388,3 +389,12 @@ def register_voice_lens_routes(
             },
             status_code=200,
         )
+
+    from .call_lio_routes import register_call_lio_routes
+
+    register_call_lio_routes(
+        app,
+        service=runtime.call_lio_service,
+        env=runtime.env,
+        auth_resolver=runtime.auth_resolver,
+    )

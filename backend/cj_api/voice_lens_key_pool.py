@@ -26,14 +26,19 @@ from typing import Callable, Literal, Mapping, Sequence
 from cj_strict_json import reject_duplicates
 
 from .voice_lens_config import (
+    GEMINI_LIVE_INTERACTIONS_CREATE_URL,
+    GEMINI_LIVE_INTERACTIONS_WS_URL,
+    GEMINI_LIVE_WS_URL,
     PROVIDER_DASHSCOPE_CN,
     PROVIDER_DASHSCOPE_SG,
     PROVIDER_GEMINI_LIVE,
     PROVIDER_IOS_ON_DEVICE,
+    QWEN_AUDIO_4_LIVE_MODEL,
     VoiceLensComplianceError,
     assert_provider_allowed,
+    build_qwen_live_ws_url,
     build_qwen_realtime_ws_url,
-    GEMINI_LIVE_WS_URL,
+    build_qwen_webrtc_token_url,
 )
 
 PoolRegion = Literal['overseas', 'cn_mainland']
@@ -137,7 +142,21 @@ class KeySlotConfig:
         assert_provider_allowed(self.provider, model=model)
         if self.provider == PROVIDER_GEMINI_LIVE:
             return GEMINI_LIVE_WS_URL
+        if model == QWEN_AUDIO_4_LIVE_MODEL:
+            return build_qwen_live_ws_url(region=self.region, workspace=self.workspace, model=model)
         return build_qwen_realtime_ws_url(region=self.region, workspace=self.workspace, model=model)
+
+    def live_endpoint_url(self, *, model: str = QWEN_AUDIO_4_LIVE_MODEL) -> str:
+        assert_provider_allowed(self.provider, model=model)
+        if self.provider == PROVIDER_GEMINI_LIVE:
+            return GEMINI_LIVE_INTERACTIONS_WS_URL
+        return build_qwen_live_ws_url(region=self.region, workspace=self.workspace, model=model)
+
+    def webrtc_token_url(self) -> str:
+        if self.provider == PROVIDER_GEMINI_LIVE:
+            assert_provider_allowed(self.provider, host='generativelanguage.googleapis.com')
+            return GEMINI_LIVE_INTERACTIONS_CREATE_URL
+        return build_qwen_webrtc_token_url(region=self.region, workspace=self.workspace)
 
     def __repr__(self) -> str:
         return (
@@ -253,7 +272,21 @@ class KeyLease:
         assert_provider_allowed(self.provider, model=model)
         if self.provider == PROVIDER_GEMINI_LIVE:
             return GEMINI_LIVE_WS_URL
+        if model == QWEN_AUDIO_4_LIVE_MODEL:
+            return build_qwen_live_ws_url(region=self.region, workspace=self.workspace, model=model)
         return build_qwen_realtime_ws_url(region=self.region, workspace=self.workspace, model=model)
+
+    def live_endpoint_url(self, *, model: str = QWEN_AUDIO_4_LIVE_MODEL) -> str:
+        assert_provider_allowed(self.provider, model=model)
+        if self.provider == PROVIDER_GEMINI_LIVE:
+            return GEMINI_LIVE_INTERACTIONS_WS_URL
+        return build_qwen_live_ws_url(region=self.region, workspace=self.workspace, model=model)
+
+    def webrtc_token_url(self) -> str:
+        if self.provider == PROVIDER_GEMINI_LIVE:
+            assert_provider_allowed(self.provider, host='generativelanguage.googleapis.com')
+            return GEMINI_LIVE_INTERACTIONS_CREATE_URL
+        return build_qwen_webrtc_token_url(region=self.region, workspace=self.workspace)
 
     def __repr__(self) -> str:
         return (

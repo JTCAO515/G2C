@@ -61,12 +61,14 @@ ALLOWED_PROVIDERS: frozenset[str] = frozenset((
 
 ALLOWED_MODELS_BY_PROVIDER: Mapping[str, frozenset[str]] = MappingProxyType({
     PROVIDER_DASHSCOPE_SG: frozenset((
+        'qwen-audio-4-live',
         'qwen3.8-omni-flash-realtime',
         'qwen3-omni-flash-realtime',
         'qwen-vl-ocr',
         'qwen3.8-flash',
     )),
     PROVIDER_DASHSCOPE_CN: frozenset((
+        'qwen-audio-4-live',
         'qwen3.8-omni-flash-realtime',
         'qwen3-omni-flash-realtime',
         'qwen-vl-ocr',
@@ -84,8 +86,14 @@ ALLOWED_MODELS_BY_PROVIDER: Mapping[str, frozenset[str]] = MappingProxyType({
 })
 
 _WORKSPACE_ID_RE = re.compile(r'^[A-Za-z0-9_-]{1,64}$', re.ASCII)
+_INTERACTION_ID_RE = re.compile(r'^[A-Za-z0-9_-]{1,128}$', re.ASCII)
 _SG_MAAS_HOST_RE = re.compile(r'^[A-Za-z0-9_-]{1,64}\.ap-southeast-1\.maas\.aliyuncs\.com$', re.ASCII)
 _CN_MAAS_HOST_RE = re.compile(r'^[A-Za-z0-9_-]{1,64}\.cn-beijing\.maas\.aliyuncs\.com$', re.ASCII)
+
+DASHSCOPE_SG_LIVE_HOST = 'dashscope-intl.aliyuncs.com'
+DASHSCOPE_CN_LIVE_HOST = 'dashscope.aliyuncs.com'
+QWEN_LIVE_WS_PATH = '/api-ws/v1/live'
+QWEN_WEBRTC_TOKEN_PATH = '/api/v1/live/webrtc/token'
 
 ALLOWED_EXACT_HOSTS_BY_PROVIDER: Mapping[str, frozenset[str]] = MappingProxyType({
     PROVIDER_DASHSCOPE_SG: frozenset((
@@ -107,8 +115,13 @@ GEMINI_LIVE_WS_URL = (
     'wss://generativelanguage.googleapis.com/ws/'
     'google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent'
 )
+GEMINI_LIVE_INTERACTIONS_API_BASE = 'https://generativelanguage.googleapis.com/v1beta'
+GEMINI_LIVE_INTERACTIONS_CREATE_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions'
+GEMINI_LIVE_INTERACTIONS_WS_URL = 'wss://generativelanguage.googleapis.com/v1beta/interactions/live'
+GEMINI_LIVE_DEFAULT_VOICE = 'Fola'
 GEMINI_LIVE_BIDI_MODEL = 'gemini-live-1'
 GEMINI_LIVE_CONTINUOUS_MODEL = 'gemini-4-live-translate'
+QWEN_AUDIO_4_LIVE_MODEL = 'qwen-audio-4-live'
 QWEN_OMNI_REALTIME_MODEL = 'qwen3.8-omni-flash-realtime'
 QWEN_VL_OCR_MODEL = 'qwen-vl-ocr'
 QWEN_FLASH_MODEL = 'qwen3.8-flash'
@@ -290,6 +303,66 @@ def build_qwen_realtime_ws_url(*, region: str, workspace: str | None, model: str
         host = suffix
     assert_provider_allowed(provider, model=model, host=host)
     return f'wss://{host}/api-ws/v1/realtime?model={model}'
+
+
+def _resolve_dashscope_live_host(*, region: str, workspace: str | None = None) -> tuple[str, str]:
+    """Resolve strictly region-isolated DashScope live host (Singapore vs Beijing)."""
+    if region == 'ap-southeast-1':
+        provider = PROVIDER_DASHSCOPE_SG
+        default_host = DASHSCOPE_SG_LIVE_HOST
+        ws_suffix = 'ap-southeast-1.maas.aliyuncs.com'
+    elif region == 'cn-beijing':
+        provider = PROVIDER_DASHSCOPE_CN
+        default_host = DASHSCOPE_CN_LIVE_HOST
+        ws_suffix = 'cn-beijing.maas.aliyuncs.com'
+    else:
+        raise VoiceLensComplianceError('unsupported_dashscope_region')
+    if workspace is not None and workspace.strip():
+        ws_id = workspace.strip()
+        if not _WORKSPACE_ID_RE.fullmatch(ws_id):
+            raise VoiceLensComplianceError('invalid_dashscope_workspace_id')
+        host = f'{ws_id}.{ws_suffix}'
+    else:
+        host = default_host
+    assert_provider_allowed(provider, host=host)
+    return provider, host
+
+
+def build_qwen_live_ws_url(
+    *,
+    region: str,
+    workspace: str | None = None,
+    model: str = QWEN_AUDIO_4_LIVE_MODEL,
+) -> str:
+    """Build strictly region-isolated DashScope ``/api-ws/v1/live`` URL for ``qwen-audio-4-live``."""
+    provider, host = _resolve_dashscope_live_host(region=region, workspace=workspace)
+    assert_provider_allowed(provider, model=model, host=host)
+    return f'wss://{host}{QWEN_LIVE_WS_PATH}?model={model}'
+
+
+def build_qwen_webrtc_token_url(*, region: str, workspace: str | None = None) -> str:
+    """Build strictly region-isolated DashScope ephemeral WebRTC direct-media token mint URL."""
+    provider, host = _resolve_dashscope_live_host(region=region, workspace=workspace)
+    assert_provider_allowed(provider, model=QWEN_AUDIO_4_LIVE_MODEL, host=host)
+    return f'https://{host}{QWEN_WEBRTC_TOKEN_PATH}'
+
+
+def build_gemini_live_interaction_urls(interaction_id: str) -> dict[str, str]:
+    """Build strictly validated Gemini Live Interactions ``v1beta`` direct-WebRTC & auth-token URLs."""
+    if type(interaction_id) is not str or not _INTERACTION_ID_RE.fullmatch(interaction_id.strip()):
+        raise VoiceLensComplianceError('invalid_gemini_interaction_id')
+    clean_id = interaction_id.strip()
+    assert_provider_allowed(
+        PROVIDER_GEMINI_LIVE,
+        model=GEMINI_LIVE_BIDI_MODEL,
+        host='generativelanguage.googleapis.com',
+    )
+    return {
+        'interactions_url': GEMINI_LIVE_INTERACTIONS_CREATE_URL,
+        'auth_tokens_url': f'{GEMINI_LIVE_INTERACTIONS_API_BASE}/interactions/{clean_id}/auth_tokens',
+        'webrtc_url': f'{GEMINI_LIVE_INTERACTIONS_API_BASE}/interactions/{clean_id}:webrtc',
+        'ws_url': GEMINI_LIVE_INTERACTIONS_WS_URL,
+    }
 
 
 def build_voice_lens_aigc_provenance(
