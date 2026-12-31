@@ -1383,10 +1383,10 @@ class RealTools:
         raw_query,request_ref,*rest=argument
         value=json.loads(raw_query)
         if type(value)is not dict or value.pop('version',None)!=version:
-            raise ProviderUnknown(f'{name} request invalid')
+            raise ProviderUnknown('local kb tool request invalid')
         expected_raw=canonical_tool(name,json.dumps(value))[1]
         if expected_raw!=(raw_query.encode()if type(raw_query)is str else raw_query):
-            raise ProviderUnknown(f'{name} request not canonical')
+            raise ProviderUnknown('local kb tool request not canonical')
         original=canonical(dict(name=name,query=json.loads(raw_query),request_ref=request_ref,synthetic_only=True))
         metadata={}
         def bind(operation,guard):
@@ -1396,15 +1396,15 @@ class RealTools:
                 self._require_national(operation.binding.scope)
                 return valid
             def invoke():
-                if checked()is not True:raise BudgetUnknown(f'original {name} authority unavailable')
+                if checked()is not True:raise BudgetUnknown('original local kb tool authority unavailable')
                 today=(datetime.now(timezone.utc)+timedelta(hours=8)).date()
                 try:
                     payload=runner(value,today)
                 except ValueError as exc:
-                    raise ProviderUnknown(f'{name} arguments unavailable')from exc
+                    raise ProviderUnknown('local kb tool arguments unavailable')from exc
                 except Exception as exc:
-                    raise BudgetUnknown(f'original {name} corpus unavailable')from exc
-                if checked()is not True:raise BudgetUnknown(f'original {name} authority changed')
+                    raise BudgetUnknown('original local kb tool corpus unavailable')from exc
+                if checked()is not True:raise BudgetUnknown('original local kb tool authority changed')
                 raw=canonical(payload)
                 metadata.update(endpoint='local:kb-bridge',response_sha256=hashlib.sha256(raw).hexdigest(),
                                 result_status=payload.get('status','ok'),actual_cost_cny='0',data_origin=payload.get('data_origin','local_kb_bridge'))

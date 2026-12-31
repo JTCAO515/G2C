@@ -1866,15 +1866,17 @@ def build_turn_grounding(
                     kept_c.append(c)
             city_hint = ','.join(kept_c) if kept_c else turn_cities[0][:dk_grounding.MAX_CITY_HINT_CHARS]
 
-    # Fetch slightly more candidates than max_entries so dedupe/threshold still leaves up to max_entries
-    fetch_entries = min(max_entries + 2, dk_grounding.MAX_ENTRIES_CAP)
+    # Fast path: only over-fetch extra candidates when F-1 dedupe or without_domains exclusion may drop hits.
+    need_overfetch = bool(existing_f1_cards or without_domains)
+    fetch_entries = min(max_entries + 2, dk_grounding.MAX_ENTRIES_CAP) if need_overfetch else max_entries
+    fetch_chars = max(effective_max_chars, dk_grounding.DEFAULT_MAX_CHARS) if need_overfetch else effective_max_chars
     raw_bundle = dk_grounding.build_lio_domain_grounding(
         request_text,
         locale=norm_loc,
         city_hint=city_hint,
         as_of=as_of_date,
         max_entries=fetch_entries,
-        max_chars=max(effective_max_chars, dk_grounding.DEFAULT_MAX_CHARS),
+        max_chars=fetch_chars,
         enforce_switch=False,
         include_expired=True,
         root=root,
@@ -1890,9 +1892,9 @@ def build_turn_grounding(
             audio_route_ids=audio_route_ids,
         )
 
-    kb = dk.load_domain_kb(root=root)
-    f1_sigs = [_f1_card_signals(c, existing_f1_meta) for c in existing_f1_cards]
-    protected_f1_keys = set(intent_named_card_keys) | {'entry-rules'}
+    kb = dk.load_domain_kb(root=root) if existing_f1_cards else None
+    f1_sigs = [_f1_card_signals(c, existing_f1_meta) for c in existing_f1_cards] if existing_f1_cards else []
+    protected_f1_keys = (set(intent_named_card_keys) | {'entry-rules'}) if existing_f1_cards else set()
 
     kept_blocks: list[dk_grounding.DomainGroundingBlock] = []
     deduped_entry_ids: list[str] = []
@@ -1901,7 +1903,7 @@ def build_turn_grounding(
     below_threshold_count = 0
 
     for blk in raw_bundle.blocks:
-        if _kb_block_excluded_by_without_domains(blk, without_domains):
+        if without_domains and _kb_block_excluded_by_without_domains(blk, without_domains):
             deduped_entry_ids.append(blk.entry_id)
             continue
 
@@ -1911,27 +1913,31 @@ def build_turn_grounding(
             below_threshold_count += 1
             continue
 
-        rec = kb.entries_by_id.get(blk.entry_id)
-        block_dv = bool(rec.raw_entry.get('dual_verified', False)) if rec is not None else False
-        block_cities = _extract_explicit_city_set(
-            f'{blk.entry_id} {blk.title}',
-            canonical_cities=rec.cities_canonical if rec is not None else (),
-        )
-
-        # Deduplicate against existing 147 F-1 cards by exact id / entity leaf / venue (same city & subtopic only)
-        overlap_f1 = next((sig for sig in f1_sigs if _block_overlaps_f1(blk, sig, block_cities=block_cities)), None)
-        if overlap_f1 is not None:
-            f1_key = str(overlap_f1['key'])
-            if f1_key in protected_f1_keys or not _block_beats_f1(blk, block_dv, overlap_f1):
-                deduped_entry_ids.append(blk.entry_id)
-                continue
-            pending_supersede.setdefault(f1_key, blk.entry_id)
+        if f1_sigs:
+            rec = kb.entries_by_id.get(blk.entry_id) if kb is not None else None
+            block_dv = bool(rec.raw_entry.get('dual_verified', False)) if rec is not None else False
+            block_cities = _extract_explicit_city_set(
+                f'{blk.entry_id} {blk.title}',
+                canonical_cities=rec.cities_canonical if rec is not None else (),
+            )
+            # Deduplicate against existing 147 F-1 cards by exact id / entity leaf / venue (same city & subtopic only)
+            overlap_f1 = next((sig for sig in f1_sigs if _block_overlaps_f1(blk, sig, block_cities=block_cities)), None)
+            if overlap_f1 is not None:
+                f1_key = str(overlap_f1['key'])
+                if f1_key in protected_f1_keys or not _block_beats_f1(blk, block_dv, overlap_f1):
+                    deduped_entry_ids.append(blk.entry_id)
+                    continue
+                pending_supersede.setdefault(f1_key, blk.entry_id)
 
         kept_blocks.append(blk)
         if len(kept_blocks) >= max_entries:
             break
 
-    final_bundle = _rebuild_filtered_bundle(raw_bundle, kept_blocks, max_chars=effective_max_chars)
+    # Fast path: reuse raw_bundle directly without re-assembly when every block survived and budget already holds.
+    if len(kept_blocks) == len(raw_bundle.blocks) and raw_bundle.char_count <= effective_max_chars:
+        final_bundle = raw_bundle
+    else:
+        final_bundle = _rebuild_filtered_bundle(raw_bundle, kept_blocks, max_chars=effective_max_chars)
     retained_entry_ids = {b.entry_id for b in final_bundle.blocks}
     superseded_f1_keys = tuple(
         f1_key for f1_key, repl_id in pending_supersede.items() if repl_id in retained_entry_ids
