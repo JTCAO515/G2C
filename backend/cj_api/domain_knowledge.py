@@ -1073,13 +1073,28 @@ def _resolve_city_masks(
     city_filter: str,
 ) -> tuple[int, int]:
     raw = re.sub(r'\s+', ' ', city_filter.strip()).casefold()
-    region_key = raw.replace('-', '_').replace(' ', '_')
-    if raw in _REGION_CITY_SETS:
-        target_cities = _REGION_CITY_SETS[raw]
-    elif region_key in _REGION_CITY_SETS:
-        target_cities = _REGION_CITY_SETS[region_key]
+    if ',' in raw:
+        expanded: set[str] = set()
+        for part in raw.split(','):
+            token = part.strip()
+            if not token:
+                continue
+            token_region = token.replace('-', '_').replace(' ', '_')
+            if token in _REGION_CITY_SETS:
+                expanded.update(_REGION_CITY_SETS[token])
+            elif token_region in _REGION_CITY_SETS:
+                expanded.update(_REGION_CITY_SETS[token_region])
+            else:
+                expanded.add(_normalize_city_key(token))
+        target_cities = frozenset(expanded)
     else:
-        target_cities = frozenset((_normalize_city_key(raw),))
+        region_key = raw.replace('-', '_').replace(' ', '_')
+        if raw in _REGION_CITY_SETS:
+            target_cities = _REGION_CITY_SETS[raw]
+        elif region_key in _REGION_CITY_SETS:
+            target_cities = _REGION_CITY_SETS[region_key]
+        else:
+            target_cities = frozenset((_normalize_city_key(raw),))
 
     exact_mask = 0
     for c in target_cities:

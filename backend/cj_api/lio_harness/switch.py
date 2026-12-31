@@ -63,6 +63,10 @@ V4_NO_LEGACY_FALLBACK = 'CJ_LIO_HARNESS_V4_NO_LEGACY_FALLBACK'
 # Build 109 WS-3 (#35 / #3653): emit closed `AnswerBlock.v2` (`lio_answer_block_v2:`) batches from the harness host.
 # Explicit '1' turns it on, explicit '0' forces it off; when absent it follows `CJ_LIO_ANSWER_RICH == 'on'`.
 ANSWER_BLOCK_V2 = 'CJ_LIO_ANSWER_BLOCK_V2'
+# [Harness-KB-1] (#2969): expose the 3 zero-network local-first knowledge tools (`search_domain_kb`,
+# `lookup_local_place`, `lookup_audio_guide`) in fixed canonical order in section ②. Only '0' or '1'; off by default
+# (fail-closed) so section ② tool definitions and prefix_key() stay byte-for-byte unchanged until enabled.
+KB_TOOLS = 'CJ_LIO_HARNESS_KB_TOOLS'
 EVERYONE = 'all'
 _LOCAL_ISSUER = 'https://local.g2c.invalid'
 _audit = logging.getLogger('cj_usage.audit')
@@ -145,9 +149,15 @@ def f3_tools_enabled(*, environ=None):
     return _on(F3_TOOLS, environ)
 
 
+def kb_tools_enabled(*, environ=None):
+    return _on(KB_TOOLS, environ)
+
+
 def tool_enabled(name, *, environ=None):
     """Whether the optional tool `name` may be listed and run now; each set of optional tools has its own switch."""
-    from .tools import F3_NAMES, TRANSIT_NAMES
+    from .tools import F3_NAMES, KB_NAMES, TRANSIT_NAMES
+    if name in KB_NAMES:
+        return kb_tools_enabled(environ=environ)
     if name in TRANSIT_NAMES:
         return transit_steps_enabled(environ=environ)
     return f3_tools_enabled(environ=environ) if name in F3_NAMES else currency_enabled(environ=environ)

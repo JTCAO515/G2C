@@ -270,7 +270,7 @@ def _situational_lines(request, state):
     return lines
 
 
-def dynamic_text(request, state, route, cards, *, draft_feasibility=None, trip_snapshot_text=None):
+def dynamic_text(request, state, route, cards, *, draft_feasibility=None, trip_snapshot_text=None, domain_kb_text=None):
     parts = [f'Today in China: {request.today.isoformat()}. '
              + (f'Confirmed destination: {state.city.name} ({state.city.adcode}).' if state.city is not None
                 else 'No destination city is confirmed.')]
@@ -294,6 +294,8 @@ def dynamic_text(request, state, route, cards, *, draft_feasibility=None, trip_s
     if cards:
         parts.append('Fact cards (reviewed; use one only for the place or topic it is about):\n'
                      + '\n'.join(f'[{card.key}] {card.text}' for card in cards))
+    if domain_kb_text:
+        parts.append(domain_kb_text)
     if state.updates:
         parts.append('Noted during this chat:\n' + '\n'.join('- ' + line for line in state.updates))
     writes = getattr(state, 'writes', ())
@@ -478,6 +480,7 @@ def assemble(
     draft_feasibility=None,
     trip_in_dynamic_tail=False,
     scope_epoch=None,
+    domain_kb_text=None,
 ):
     traveler, trip = traveler_text(state.traveler), trip_text(state.trip)
     earlier = _effective_earlier(request, state)
@@ -490,6 +493,7 @@ def assemble(
         request, state, route, cards,
         draft_feasibility=draft_feasibility,
         trip_snapshot_text=tail_trip,
+        domain_kb_text=domain_kb_text,
     )
     screen_msg = _untrusted_screen_data_message(request)
     if memory_prose is None:
@@ -529,6 +533,7 @@ def assemble(
             request, state, route, cards,
             draft_feasibility=draft_feasibility,
             trip_snapshot_text=tail_trip_prose,
+            domain_kb_text=domain_kb_text,
         )
     sections = (Section('1', 'system', SYSTEM_PROMPT), Section('2', 'tools', json.dumps(list(tools), ensure_ascii=False)),
                 Section('3', 'traveler', _join_parts(traveler, prose.prefix_text), private=True),

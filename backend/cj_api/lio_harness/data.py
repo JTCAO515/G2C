@@ -616,6 +616,9 @@ class TurnResult:
     reply: Reply | None = None
     reason: str | None = None  # why a declined turn goes back to the old chain
     trace: dict = field(default_factory=dict)
+    # Internal structured per-turn KB grounding bundle (`kb_harness_bridge.TurnGroundingResult`) for PR 2 projection
+    # and Step 6 verification; never serialized into prefix_key() or exposed as PII.
+    grounding_bundle: object = field(default=None, compare=False)
 
     @property
     def handled(self):

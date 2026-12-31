@@ -49,7 +49,7 @@ from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import (
     answer_block_v2_enabled, currency_enabled, effort_enabled, empty_reask_enabled, f3_tools_enabled,
-    transit_steps_enabled, v4_no_legacy_fallback_enabled,
+    kb_tools_enabled, transit_steps_enabled, v4_no_legacy_fallback_enabled,
 )
 from .lio_v4.answer_block_v2 import (
     AnswerBlockV2ValidationError,
@@ -521,12 +521,13 @@ class WorkerModel:
 
 
 def optional_definitions():
-    """The optional tools whose switch is on, in the order they follow the fixed list: convert_currency, the F3 tools, then
-    transit_route. The one place that says so: `WorkerTools.definitions` (the list the context and its prefix key are made
-    from) and `WorkerModel.complete` (the list the supplier is sent, #3427) both read it, so the model is offered what the
-    context says it was offered."""
+    """The optional tools whose switch is on, in the order they follow the fixed list: convert_currency, the F3 tools,
+    transit_route, then the 3 zero-network local KB tools. The one place that says so: `WorkerTools.definitions` (the
+    list the context and its prefix key are made from) and `WorkerModel.complete` (the list the supplier is sent,
+    #3427) both read it, so the model is offered what the context says it was offered."""
     return ((tools.OPTIONAL_TOOLS if currency_enabled() else ()) + (tools.F3_TOOLS if f3_tools_enabled() else ())
-            + (tools.TRANSIT_TOOLS if transit_steps_enabled() else ()))
+            + (tools.TRANSIT_TOOLS if transit_steps_enabled() else ())
+            + (tools.KB_TOOLS if kb_tools_enabled() else ()))
 
 
 class WorkerTools:

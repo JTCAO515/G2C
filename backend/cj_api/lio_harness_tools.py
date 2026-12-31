@@ -24,7 +24,9 @@ TOO_MANY_LOOKUPS = ('Too many lookups for one answer; this one was not made. Ans
 # The currency lookup reuses the travel-information activity: a new activity is a new App wire value (#2735 F3-c).
 ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': 'checking_travel_information',
             'visitor_fact': 'checking_travel_information', 'currency.1': 'checking_travel_information',
-            'lookup_fact': 'checking_travel_information', 'transit.1': 'checking_places'}
+            'lookup_fact': 'checking_travel_information', 'transit.1': 'checking_places',
+            'search_domain_kb': 'checking_travel_information', 'lookup_local_place': 'checking_places',
+            'lookup_audio_guide': 'checking_travel_information'}
 
 
 @dataclass(frozen=True)
@@ -57,6 +59,12 @@ def _next_step(tool, name, data):
         return None if data['rides'] else tools.TRANSIT_NO_ROUTE
     if name == 'lookup_fact':
         return tools.FACT_NO_CARD if data['content'].get('status') in ('not_found', 'not_covered') else None
+    if name == 'search_domain_kb':
+        return None if data.get('entries') else tools.no_results(tool)
+    if name == 'lookup_local_place':
+        return None if data.get('places') else tools.no_results(tool)
+    if name == 'lookup_audio_guide':
+        return None if data.get('tours') else tools.no_results(tool)
     if not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]:
         return tools.no_results(tool)
     return None
@@ -86,11 +94,24 @@ def _place_result(result, refs, arguments):
     return dict(result, places=places, query=query, routes=[dict(route, query=query) for route in result['routes']])
 
 
+def _ctx_locale(ctx):
+    req_locale = getattr(ctx.request, 'locale', None)
+    if isinstance(req_locale, str) and req_locale.strip():
+        from .voice_lens_i18n import normalize_voice_lens_locale
+        return normalize_voice_lens_locale(req_locale)
+    return 'zh' if ctx.chinese else 'en'
+
+
 def _canonical(name, arguments, ctx):
     """Use identical RUN-local bindings for duplicate detection and actual dispatch."""
     from .real_services import canonical_tool
     if name == 'lookup_fact':
         arguments = dict(arguments, locale='zh' if ctx.chinese else 'en')
+    elif name in (tools.SEARCH_DOMAIN_KB, tools.LOOKUP_LOCAL_PLACE):
+        arguments = dict(arguments, locale=_ctx_locale(ctx))
+    elif name == tools.LOOKUP_AUDIO_GUIDE:
+        if 'locale' not in arguments:
+            arguments = dict(arguments, locale=_ctx_locale(ctx))
     elif name == 'transit_route':
         points = {}
         for end in ('origin', 'destination'):
@@ -179,7 +200,7 @@ def call(name, arguments, ctx, *, dual_form=False):
     from cj_usage.authorization_budget import canonical
     if name in tools.CITY_TOOLS + tools.TRANSIT_NAMES and ctx.city is None:
         return ToolResult(tools.needs_city(name), ok=False)
-    if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES and not tool_enabled(name):
+    if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES + tools.KB_NAMES and not tool_enabled(name):
         # Never listed to the model while off; a call made anyway sends nothing and is not metered.
         return ToolResult(tools.unavailable(name), ok=False)
     run = ctx.run
@@ -257,7 +278,7 @@ def query(name, arguments, ctx):
     from cj_agent.provider import ProviderUnknown
     if name in tools.CITY_TOOLS + tools.TRANSIT_NAMES and ctx.city is None:
         return None
-    if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES and not tool_enabled(name):
+    if name in tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES + tools.KB_NAMES and not tool_enabled(name):
         return None
     if name in (tools.ASK_USER, tools.SHOW_CARD):
         return None  # nothing is sent; the loop compares the model's own call
@@ -382,6 +403,29 @@ def _project(key, name, data, arguments, chinese):
                 (Source(key, '高德地图公交路线' if chinese else 'Amap transit directions', None, data['retrieved_at']),))
     if name == 'lookup_fact':
         return _fact_content(data['content']), tuple(Source(key + ':' + ref, title, url) for ref, title, url in data['sources'])
+    if name == 'search_domain_kb':
+        sources = []
+        for idx, entry in enumerate(data.get('entries') or ()):
+            if entry.get('is_official') and entry.get('official_url'):
+                checked = entry.get('checked_on') or ''
+                label = (f"{entry.get('title', '')}（{checked}核对）" if (chinese and checked)
+                         else (f"{entry.get('title', '')} (checked {checked})" if checked else str(entry.get('title') or 'Official guidance')))
+                sources.append(Source(f'{key}:{idx}', label, entry['official_url']))
+        return data, tuple(sources)
+    if name == 'lookup_local_place':
+        sources = []
+        for idx, place in enumerate(data.get('places') or ()):
+            url = place.get('official_url')
+            if isinstance(url, str) and url.startswith('https://'):
+                rule = place.get('booking_rule')
+                checked = rule.get('checked_on') if isinstance(rule, dict) else ''
+                label = str(place.get('title') or place.get('name_zh') or 'Official venue')
+                if checked:
+                    label = f'{label}（{checked}核对）' if chinese else f'{label} (checked {checked})'
+                sources.append(Source(f'{key}:{idx}', label, url))
+        return data, tuple(sources)
+    if name == 'lookup_audio_guide':
+        return data, ()
     if name == 'visitor_fact':
         sources = tuple(Source(key + ':' + entry['id'], ('旅行信息（' + entry['checked_on'] + '核对）' if chinese else
                                                        'Travel guidance (checked ' + entry['checked_on'] + ')'),

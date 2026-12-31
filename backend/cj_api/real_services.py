@@ -259,6 +259,47 @@ def canonical_tool(name,raw,*,city=None):
         if value['locale']not in('zh','en')or any(type(v)is not str or not v.strip()or len(v)>120 for v in value.values()):
             raise ProviderUnknown('fact lookup arguments unavailable')
         return name,canonical(dict(value,version='FACT-lookup.1'))
+    if name=='search_domain_kb':
+        # [Harness-KB-1] (#2969): local zero-network 16-domain KB search (4,676 entries).
+        _KB_LOCALES=('zh','en','fr','ja','ru','es','ko','de')
+        if type(value)is not dict or not {'query','locale'}<=value.keys()<={'query','locale','domain','city','evidence_level','limit'}:
+            raise ProviderUnknown('domain kb search argument fields invalid')
+        if value['locale']not in _KB_LOCALES or type(value['query'])is not str or not value['query'].strip()or len(value['query'])>256:
+            raise ProviderUnknown('domain kb search arguments unavailable')
+        for opt,cap in (('domain',64),('city',64)):
+            if opt in value and (type(value[opt])is not str or not value[opt].strip()or len(value[opt])>cap):
+                raise ProviderUnknown('domain kb search arguments unavailable')
+        if 'evidence_level' in value and value['evidence_level']not in('official_fact','community_experience'):
+            raise ProviderUnknown('domain kb search arguments unavailable')
+        if 'limit' in value and (type(value['limit'])is not int or not 1<=value['limit']<=6):
+            raise ProviderUnknown('domain kb search arguments unavailable')
+        return name,canonical(dict(value,version='KB-search.1'))
+    if name=='lookup_local_place':
+        # [Harness-KB-1] (#2969): local zero-network 125-city / 3,438-place + 49-booking-rule lookup.
+        _KB_LOCALES=('zh','en','fr','ja','ru','es','ko','de')
+        _CATS=('attraction','experience','food','hotel','hub','service','shopping')
+        if type(value)is not dict or not {'locale'}<=value.keys()<={'locale','query','city','category','place_id','limit'}:
+            raise ProviderUnknown('local place lookup argument fields invalid')
+        if value['locale']not in _KB_LOCALES or not any(k in value for k in('place_id','query','city')):
+            raise ProviderUnknown('local place lookup arguments unavailable')
+        for opt,cap in (('query',120),('city',64),('place_id',80)):
+            if opt in value and (type(value[opt])is not str or not value[opt].strip()or len(value[opt])>cap):
+                raise ProviderUnknown('local place lookup arguments unavailable')
+        if 'category' in value and value['category']not in _CATS:
+            raise ProviderUnknown('local place lookup arguments unavailable')
+        if 'limit' in value and (type(value['limit'])is not int or not 1<=value['limit']<=6):
+            raise ProviderUnknown('local place lookup arguments unavailable')
+        return name,canonical(dict(value,version='KB-place.1'))
+    if name=='lookup_audio_guide':
+        # [Harness-KB-1] (#2969): local zero-network 15-city / 39-route / 336-waypoint 8-lang audio guide lookup.
+        _KB_LOCALES=('zh','en','fr','ja','ru','es','ko','de')
+        if type(value)is not dict or not {'city','locale'}<=value.keys()<={'city','query','locale'}:
+            raise ProviderUnknown('audio guide lookup argument fields invalid')
+        if value['locale']not in _KB_LOCALES or type(value['city'])is not str or not value['city'].strip()or len(value['city'])>64:
+            raise ProviderUnknown('audio guide lookup arguments unavailable')
+        if 'query' in value and (type(value['query'])is not str or not value['query'].strip()or len(value['query'])>120):
+            raise ProviderUnknown('audio guide lookup arguments unavailable')
+        return name,canonical(dict(value,version='KB-audio.1'))
     if name=='visitor_fact':
         from cj_fact.visitor import decode_query as visitor_query,decode_query_v3 as visitor_query_v3
         if type(value)is not dict or not {'topic'}<=value.keys()<={'topic','city'}:raise ProviderUnknown('visitor fact argument fields invalid')
@@ -626,6 +667,9 @@ class RealTools:
             'tool.lio_place_check.1':Registration('tool',self._place_check_input),
             'tool.currency.1':Registration('tool',self._currency_input),
             'tool.transit.1':Registration('tool',self._transit_input),
+            'tool.search_domain_kb':Registration('tool',self._search_domain_kb_input),
+            'tool.lookup_local_place':Registration('tool',self._lookup_local_place_input),
+            'tool.lookup_audio_guide':Registration('tool',self._lookup_audio_guide_input),
             **pipeline,
             'memory.lio_extract.1':Registration('memory',self._lio_memory_input),
             **{'tool.'+name:Registration('tool',lambda argument,name=name:self._tool_input(name,argument)) for name in {NATIVE_REGISTRATION[n] for n in self.names}},
@@ -937,10 +981,10 @@ class RealTools:
         if native_turn and argument.harness_extra_tools:
             if argument.harness_place_labels is not True or not argument.national:
                 raise BudgetUnknown('optional tools require a native harness turn')
-            from .lio_harness.tools import OPTIONAL_TOOLS, F3_TOOLS, TRANSIT_TOOLS
-            # Only the code-owned definitions of the three optional sets, whole: never a tool, a name or a parameter
+            from .lio_harness.tools import OPTIONAL_TOOLS, F3_TOOLS, TRANSIT_TOOLS, KB_TOOLS
+            # Only the code-owned definitions of the optional sets, whole: never a tool, a name or a parameter
             # the caller made up. They go after the fixed list and before edit_trip, as `WorkerTools.definitions` has them.
-            if any(tool not in (*OPTIONAL_TOOLS, *F3_TOOLS, *TRANSIT_TOOLS) for tool in argument.harness_extra_tools):
+            if any(tool not in (*OPTIONAL_TOOLS, *F3_TOOLS, *TRANSIT_TOOLS, *KB_TOOLS) for tool in argument.harness_extra_tools):
                 raise BudgetUnknown('optional tools are the code-owned ones')
             selected_tools = [*selected_tools, *argument.harness_extra_tools]
         if native_turn and argument.harness_trip_edit is True:
@@ -1333,6 +1377,60 @@ class RealTools:
         def complete(attempt,unit,output):
             return Receipt(attempt,'fact-lookup-local:'+metadata['response_sha256'],unit,1,output)
         return InvocationInput(original,None,bind,complete)
+
+    def _local_kb_tool_input(self,name,version,argument,runner):
+        """[Harness-KB-1] (#2969): zero-network, zero-fee local KB tool operation backed by `kb_harness_bridge`."""
+        raw_query,request_ref,*rest=argument
+        value=json.loads(raw_query)
+        if type(value)is not dict or value.pop('version',None)!=version:
+            raise ProviderUnknown(f'{name} request invalid')
+        expected_raw=canonical_tool(name,json.dumps(value))[1]
+        if expected_raw!=(raw_query.encode()if type(raw_query)is str else raw_query):
+            raise ProviderUnknown(f'{name} request not canonical')
+        original=canonical(dict(name=name,query=json.loads(raw_query),request_ref=request_ref,synthetic_only=True))
+        metadata={}
+        def bind(operation,guard):
+            def checked():
+                valid=guard()
+                self.services.require_scope(operation.binding.scope)
+                self._require_national(operation.binding.scope)
+                return valid
+            def invoke():
+                if checked()is not True:raise BudgetUnknown(f'original {name} authority unavailable')
+                today=(datetime.now(timezone.utc)+timedelta(hours=8)).date()
+                try:
+                    payload=runner(value,today)
+                except ValueError as exc:
+                    raise ProviderUnknown(f'{name} arguments unavailable')from exc
+                except Exception as exc:
+                    raise BudgetUnknown(f'original {name} corpus unavailable')from exc
+                if checked()is not True:raise BudgetUnknown(f'original {name} authority changed')
+                raw=canonical(payload)
+                metadata.update(endpoint='local:kb-bridge',response_sha256=hashlib.sha256(raw).hexdigest(),
+                                result_status=payload.get('status','ok'),actual_cost_cny='0',data_origin=payload.get('data_origin','local_kb_bridge'))
+                if self.tool_evidence is not None:self.tool_evidence.record(operation,name,raw,metadata)
+                yield raw.decode('utf8')
+            return invoke
+        def complete(attempt,unit,output):
+            return Receipt(attempt,f'{name}-local:'+metadata['response_sha256'],unit,1,output)
+        return InvocationInput(original,None,bind,complete)
+
+    def _search_domain_kb_input(self,argument):
+        from . import kb_harness_bridge as kb_bridge
+        return self._local_kb_tool_input('search_domain_kb','KB-search.1',argument,lambda v,today:kb_bridge.search_domain_kb(
+            query=v['query'],domain=v.get('domain'),city=v.get('city'),evidence_level=v.get('evidence_level'),
+            locale=v['locale'],as_of=today,limit=v.get('limit',3)))
+
+    def _lookup_local_place_input(self,argument):
+        from . import kb_harness_bridge as kb_bridge
+        return self._local_kb_tool_input('lookup_local_place','KB-place.1',argument,lambda v,today:kb_bridge.lookup_local_place(
+            place_id=v.get('place_id'),query=v.get('query'),city=v.get('city'),category=v.get('category'),
+            locale=v['locale'],as_of=today,limit=v.get('limit',3)))
+
+    def _lookup_audio_guide_input(self,argument):
+        from . import kb_harness_bridge as kb_bridge
+        return self._local_kb_tool_input('lookup_audio_guide','KB-audio.1',argument,lambda v,today:kb_bridge.lookup_audio_guide(
+            city=v['city'],query=v.get('query'),locale=v['locale']))
 
     def _currency_input(self,argument):
         """#2735 F3-c: `tool.currency.1`, the ECB's free daily reference rates for the new chain's convert_currency.
